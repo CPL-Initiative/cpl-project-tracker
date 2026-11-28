@@ -189,5 +189,33 @@ check(r4[B.BAR]["factors"]["page_finder"] == 90 and r4[B.BAR]["factors"]["lookup
       "a found page's record carries found_page, the page finder's scores, and a discount for 20 of 30 tested: %r"
       % r4[B.BAR])
 
+# ── conversions 5 and 13: the lookup's self-test floor and its minimum tested become bar factors ─
+_real = {k: getattr(C, k) for k in ("ncl_pages", "ncl_self_test", "ncl_claims", "ncl_answer")}
+_low = {"tested": 4, "hits": 2, "false": 1, "false_off_own": 0, "searches": False}
+try:
+    C.ncl_pages = lambda pages, college=None, year=None: []
+    C.ncl_self_test = lambda programs, feats, own, named=None: dict(_low)
+    C.ncl_claims = lambda own, feats: {}
+    C.ncl_answer = lambda prog, feats, claimed, programs: {"result": "found", "page": {"url": "https://c.edu/p.php"}}
+    progs = [{"control_number": "L1", "title": "Viticulture", "award": "A.S.", "closed_list": []},
+             {"control_number": "L2", "title": "Enology", "award": "A.S.", "closed_list": [{"code": "X 1"}]}]
+    answers, test = C.ncl_lookup(progs, [], {}, college="Low College")
+finally:
+    for k, v in _real.items():
+        setattr(C, k, v)
+a = answers.get("L1") or {}
+check(a.get("result") == "found" and "below_floor" in a and a.get("self_test_score") == 25
+      and test["score"] == 25 and test["sample"] == B.sample_discount(4, C.NCL_MIN_TESTED) == 0.7
+      and not any(x.get("result") == "not_searched" for x in answers.values()),
+      "a college under the self-test's old floor, on 4 of 10 tested, is looked up all the same; the answer carries "
+      "the score (2 right less 1 false of 4: 25) and the old floor's words: %r" % a)
+r5 = B.assess(found_rec, {"method": "catalog_lookup"}, {"self_test": dict(_low)})
+codes = [f["code"] for f in r5[B.FLAGS]]
+check(r5[B.BAR]["factors"]["lookup_self_test"] == 25 and "lookup_below_floor" in codes and "small_sample" in codes
+      and r5[B.BAR]["discounts"]["self_test_sample"] == 0.7 and r5[B.BAR]["value"] == round(25 * 0.7),
+      "its record's bar takes the self-test as a factor and the thin sample as a discount: %r" % r5[B.BAR])
+check(B.sample_discount(10, 10) == 1.0 and B.sample_discount(0, 10) == B.SAMPLE_FLOOR
+      and B.sample_discount(15, 30) == 0.75, "a sample discount runs from 1.0 at the old minimum to 0.5 at none")
+
 print("\n%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)

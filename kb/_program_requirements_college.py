@@ -1380,8 +1380,8 @@ def _compete(ranked: dict[str, list[dict]]) -> dict[str, dict]:
 # found 63% of the closed-list programs statewide and none at Cerritos or Riverside City (S652).
 NCL_LOOKUP_ENV = "NCL_CATALOG_LOOKUP"   # "0" (or off, false, no) runs a capture as before S652
 NCL_OWN = 1.0                           # a reading's words and the title's words are one set (round three)
-NCL_FLOOR = 0.8                         # the self-test's recall below which a college is not looked up
-NCL_MIN_TESTED = 10                     # fewer closed-list programs on read pages than this: no test, no lookup
+NCL_FLOOR = 0.8                         # the self-test's old floor: since S752 a measure on the bar, never a skip
+NCL_MIN_TESTED = 10                     # fewer tested than this: a discount on the bar (S752), never a skip
 NCL_LIST_FLOOR = 0.95                   # the catalog list's own recall below which nothing is filed not_listed
 PAGE_EXT = re.compile(r"\.(?:php|xml|s?html?|aspx?)$", re.I)
 # A query parameter that names no program: Acalog's print view (El Camino's preview_program.php?catoid=13&
@@ -2058,16 +2058,23 @@ def ncl_lookup(programs: list[dict], pages: list[dict], own: dict[str, str], lis
     """({control number: answer} for each no-closed-list program, the self-test). An answer is found (with
     the page); not_matched with the reason (title_has_no_words for a title of decorations alone;
     absent_from_catalog_list where no page read names the program, the capture holds the catalog's own list,
-    `listed`, that list passes its own test, and it lacks the program); or not_searched when the page self-test
-    fails. This slice files no not_listed (round three): the claim "not
+    `listed`, that list passes its own test, and it lacks the program). Since S752 (Sam, 2026-11-28,
+    r-no-hard-gates-confidence-bars-sam-2026-11-28, conversions 5 and 13) a self-test under the floor, or on fewer
+    than NCL_MIN_TESTED programs, no longer skips the lookup: every answer carries the college's self-test score
+    (self_test_score, kb/_program_confidence_bar.py self_test_factor) and, where the old floor would have skipped it,
+    below_floor; a page yield (ncl_yield) still runs only where the self-test clears, since it takes a page and its
+    record away from another program. This slice files no not_listed (round three): the claim "not
     listed in the catalog" waits for slice B, with its own gate; ncl_list_test is measured, not applied. own: {control number: page_stem()} of each closed-list program's page, which it claims
     first; named: the ones whose page names them by the search's own label (ncl_self_test). filed(control
     number): a closed-list program's filed record, or None; given, a found answer may take its page from the
     closed-list program holding it (ncl_yield, S668), naming it as took_from, and one that may not names why
     (yield_held: the holder, unjudged or refused_passing, and why); not given, no page moves. yielded: the filed
     capture's yields (ncl_filed_yields), which stand without the holder's record."""
+    import _program_confidence_bar as B
     feats = ncl_pages(pages, college, catalog_year)
     test = ncl_self_test(programs, feats, own, named)
+    test["score"] = B.self_test_factor(test)
+    test["sample"] = B.sample_discount(test.get("tested"), NCL_MIN_TESTED)
     claimed = ncl_claims(own, feats)
     lists = [ncl_page(e) for e in listed] if listed is not None else None
     test["catalog_list"] = ncl_list_test(programs, feats, own, lists) if lists is not None else None
@@ -2079,11 +2086,6 @@ def ncl_lookup(programs: list[dict], pages: list[dict], own: dict[str, str], lis
         cn = prog["control_number"]
         if not ncl_title_forms(prog.get("title")):
             out[cn] = {"result": "not_matched", "why": "title_has_no_words"}
-        elif not test["searches"]:
-            out[cn] = {"result": "not_searched", "why": "the matcher found %s of %s closed-list programs on their own "
-                       "page, %d on another program's and %d off their own page (floor %.0f%% of at least %d, none false)"
-                       % (test["hits"], test["tested"], test["false"], test["false_off_own"], NCL_FLOOR * 100,
-                          NCL_MIN_TESTED)}
         else:
             # The pages read are the catalog; the list is only its index (COBIx on #3300). The page search runs
             # first, and absent_from_catalog_list replaces its reason only when it found no page at all and the
@@ -2096,12 +2098,19 @@ def ncl_lookup(programs: list[dict], pages: list[dict], own: dict[str, str], lis
             # A page a closed-list program holds wrongly, given back (ncl_yield, S668): only where the capture
             # passes the read filed now (filed), and only a page the answer says went to closed-list.
             y = (ncl_yield(prog, feats, claimed, programs, filed, catalog_year, yielded)
-                 if filed is not None and ans["result"] == "not_matched" and ans["why"].startswith(NCL_WENT_TO)
-                 else None)
+                 if filed is not None and test["searches"] and ans["result"] == "not_matched"
+                 and ans["why"].startswith(NCL_WENT_TO) else None)
             if y and y["held"]:
                 ans = dict(ans, yield_held={"holder": y["holder"], "held": y["held"], "why": y["why"]})
             elif y:
                 ans = dict(y["answer"], took_from=y["holder"])
+            ans = dict(ans, self_test_score=test["score"])
+            if not test["searches"]:
+                # What the old floor would have said (it skipped the lookup); the score is on the bar instead.
+                ans["below_floor"] = ("the matcher found %s of %s closed-list programs on their own page, %d on another "
+                                      "program's and %d off their own page (the old floor: %.0f%% of at least %d, none "
+                                      "false)" % (test["hits"], test["tested"], test["false"], test["false_off_own"],
+                                                  NCL_FLOOR * 100, NCL_MIN_TESTED))
             out[cn] = ans
     return out, test
 

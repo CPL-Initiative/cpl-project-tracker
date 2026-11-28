@@ -5607,7 +5607,9 @@ check(all(sk[cn]["method"] == "no_closed_list" and sk[cn]["source"] is None and 
       "a looked-up program keeps method no_closed_list, no source and no text: nothing extracts it, the census counts it as before")
 check(sk["90001"]["source"]["url"] == SK + "programs/accounting-ca.php" and sk["90003"]["method"] == "sitemap_page",
       "the closed-list programs take their pages first")
-check(lk["90002"] == {"result": "not_matched", "why": "no page read names it by title and award"},
+# S752: an answer also carries the college's self-test score (and below_floor where the old floor would skip).
+_bare = lambda a: {k: v for k, v in (a or {}).items() if k not in ("self_test_score", "below_floor")}  # noqa: E731
+check(_bare(lk["90002"]) == {"result": "not_matched", "why": "no page read names it by title and award"},
       "a search that finds nothing files not_matched, never not_listed: %r" % lk["90002"])
 check(not any(a.get("result") == "not_listed" for a in lk.values()),
       "not_listed needs the catalog's own list behind it; a site search files none")
@@ -5662,16 +5664,19 @@ check(all(off_src[p["control_number"]] == sk_src[p["control_number"]] for p in S
       and {k: v for k, v in sk_rep.items() if k not in ("catalog_lookup", "seconds", "started")}
       == {k: v for k, v in off_rep.items() if k not in ("seconds", "started")},
       "the lookup leaves every closed-list program's source and the rest of the account byte for byte as before")
-# A college whose own closed-list programs the matcher does not find (their pages print another heading) is not
-# looked up: its programs file not_searched with the reason, never not_listed or not_matched.
+# A college whose own closed-list programs the matcher does not find (their pages print another heading). Since S752
+# (r-no-hard-gates-confidence-bars-sam-2026-11-28, conversion 5) it is looked up all the same: each answer carries the
+# self-test's score and the old floor's words (below_floor), and none files not_searched.
 gate_pages = {("programs/p%d.php" % i if v[1] else k): ((v[0] + " Overview Studies Extra") if v[1] else v[0], v[1])
               for i, (k, v) in enumerate(sorted(SK_PAGES.items()))}
 g_code, g_src, g_rep, _ = run_sk_capture("1", pages=gate_pages)
 g = {cn: (json.loads(t).get("catalog_lookup") or {}) for cn, t in g_src.items()}
 check(g_code == 0 and not g_rep["catalog_lookup"]["self_test"]["searches"]
       and g_rep["catalog_lookup"]["self_test"]["tested"] >= C.NCL_MIN_TESTED
-      and all(g[cn].get("result") == "not_searched" for cn in NCL_CNS),
-      "under the self-test's floor every no-closed-list program files not_searched: %r" % g_rep["catalog_lookup"]["self_test"])
+      and all(g[cn].get("result") != "not_searched" and g[cn].get("below_floor")
+              and isinstance(g[cn].get("self_test_score"), int) for cn in NCL_CNS),
+      "under the self-test's old floor every no-closed-list program is looked up, its answer marked below_floor with "
+      "the score: %r" % g_rep["catalog_lookup"]["self_test"])
 check(_rwf.get("on", _rwf.get(True))["workflow_dispatch"]["inputs"]["ncl_lookup"]["default"] == "1"
       and _rsteps["Capture"]["env"]["NCL_CATALOG_LOOKUP"] == "${{ github.event.inputs.ncl_lookup || '1' }}",
       "the college workflow's ncl_lookup input (default 1) sets the capture's NCL_CATALOG_LOOKUP")
@@ -5778,9 +5783,11 @@ check(y_test["searches"] and y_with["91002"].get("took_from") == "91001" and "to
       and not any("yield_held" in a for a in y_without.values()),
       "the lookup moves a page only when it is given the filed records (filed); without them, none moves")
 y_under, y_under_test = C.ncl_lookup(YIELD_PROGS, y_raw, y_own, filed=lambda cn: Y_FILED.get(cn))
-check(not y_under_test["searches"] and y_under["91002"]["result"] == "not_searched"
+check(not y_under_test["searches"] and y_under["91002"].get("below_floor")
+      and y_under["91002"]["result"] != "not_searched"
       and not any("took_from" in a or "yield_held" in a for a in y_under.values()),
-      "a college under the self-test's floor yields nothing: %r" % y_under["91002"])
+      "a college under the self-test's old floor is looked up (S752) and still yields nothing, since a yield takes a "
+      "page and its record from another program: %r" % y_under["91002"])
 # A failing record moves a page only from the capture's catalog year (the #3408 review): a 2024-2025 record at the same
 # address judges no 2026-2027 page. A record naming no year reads its filing's (kept_year); both empty is one year.
 y_old, _ = C.ncl_lookup(*y_args, filed=lambda cn: dict(Y_FILED[cn], catalog_year="2024-2025") if cn in Y_FILED else None)
@@ -5863,15 +5870,15 @@ def lt_list(names):
 lt_ans, lt_test = C.ncl_lookup(lt_progs, lt_pages, lt_own, lt_list(LT + ["Accounting"]),
                                {"L%d" % i for i in range(10)})
 check(lt_test["searches"] and lt_test["catalog_list"]["files_not_listed"]
-      and lt_ans["N2"] == {"result": "not_matched", "why": "absent_from_catalog_list"}
-      and lt_ans["N1"]["result"] == "not_matched" and lt_ans["N3"] == {"result": "not_matched", "why": "title_has_no_words"},
+      and _bare(lt_ans["N2"]) == {"result": "not_matched", "why": "absent_from_catalog_list"}
+      and lt_ans["N1"]["result"] == "not_matched" and _bare(lt_ans["N3"]) == {"result": "not_matched", "why": "title_has_no_words"},
       "a program absent from the catalog's own list files not_matched, absent_from_catalog_list (this slice files no "
       "not_listed, round three); a listed one with no page is not_matched; Cal-GETC, a title of decorations alone, "
       "is never looked up: %r" % lt_ans)
 lt_ans2, lt_test2 = C.ncl_lookup(lt_progs, lt_pages, lt_own, lt_list(LT[:7] + ["Accounting"]),
                                  {"L%d" % i for i in range(10)})
 check(not lt_test2["catalog_list"]["files_not_listed"] and lt_test2["catalog_list"]["recall"] == 0.7
-      and lt_ans2["N2"] == {"result": "not_matched", "why": "no page read names it by title and award"}
+      and _bare(lt_ans2["N2"]) == {"result": "not_matched", "why": "no page read names it by title and award"}
       and not any(a.get("result") == "not_listed" for a in list(lt_ans.values()) + list(lt_ans2.values())),
       "a list that fails its own test (Merced's 45 missed) gives no reason: the page search's own stands, and no "
       "answer is ever not_listed: %r"
@@ -5879,8 +5886,9 @@ check(not lt_test2["catalog_list"]["files_not_listed"] and lt_test2["catalog_lis
 lt_ans3, lt_test3 = C.ncl_lookup(lt_progs, lt_pages[:9], lt_own, lt_list(LT + ["Accounting"]),
                                  {"L%d" % i for i in range(9)})
 check(lt_test3["tested"] == 9 and lt_test3["hits"] == 9 and not lt_test3["searches"]
-      and lt_ans3["N2"]["result"] == "not_searched",
-      "fewer than NCL_MIN_TESTED (10) closed-list programs tested is no test: 9 of 9 does not open the lookup")
+      and lt_ans3["N2"]["result"] != "not_searched" and lt_ans3["N2"].get("below_floor")
+      and lt_test3["sample"] == 0.95,
+      "fewer than NCL_MIN_TESTED (10) tested is a discount (S752, conversion 13): 9 of 9 is looked up, sample 0.95")
 # The pages read are the catalog; the list is only its index (COBIx on #3300): a program the list lacks but a
 # read page names is found, even where the list passes its own test.
 lt_ans4, lt_test4 = C.ncl_lookup(lt_progs, lt_pages + [{"url": "https://c.edu/programs/welding/req",
@@ -5892,8 +5900,9 @@ check(lt_test4["catalog_list"]["files_not_listed"] and lt_ans4["N2"]["result"] =
       % lt_ans4["N2"])
 cd_ans, _ = C.ncl_lookup([_sk_prog("1", "Accounting", "A.S. Degree"), _sk_prog("2", "Welding", "A.S. Degree")],
                          [], {}, lt_list(["Accounting"]))
-check(cd_ans["1"]["result"] == "not_searched" and cd_ans["2"]["result"] == "not_searched",
-      "a college whose page self-test cannot run files not_searched, never not_listed: %r" % cd_ans)
+check(all(cd_ans[k]["result"] not in ("not_searched", "not_listed") and cd_ans[k].get("below_floor")
+          and cd_ans[k].get("self_test_score") == 50 for k in ("1", "2")),
+      "a college whose page self-test cannot run is looked up, unmeasured (50), never not_listed: %r" % cd_ans)
 # A transfer degree's page names no A.S. beside it (Diablo Valley's 01512 and 30218, the #3300 review).
 ece = C.ncl_page({"url": "https://dvc.example.edu/programs/ece/", "h1": "A.S. in Early Childhood Education for Transfer"})
 check(ece["kinds"] == {"adt"} and C.ncl_match(ece, _sk_prog("1", "Early Childhood Education", "A.S. Degree")) is None
