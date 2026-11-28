@@ -2,21 +2,21 @@
  "college": "Coastline Community College",
  "programs": 175,
  "with_closed_list": 159,
- "found": 144,
- "extracted": 154,
+ "found": 152,
+ "extracted": 162,
  "errors": 0,
  "passed_machine_checks": 127,
  "failed": {
-  "coverage": 12,
+  "coverage": 20,
   "invented": 0,
-  "arithmetic": 27,
+  "arithmetic": 32,
   "repeated": 1,
   "outcomes": 0
  },
- "cost_usd_run": 0.06,
- "cost_usd_filed": 8.52,
- "cost_per_program": 0.0553,
- "extract_calls": 1,
+ "cost_usd_run": 0.41,
+ "cost_usd_filed": 8.93,
+ "cost_per_program": 0.0551,
+ "extract_calls": 8,
  "extract_failed": [],
  "not_found": [
   {
@@ -179,5 +179,5 @@
    "status": "Active - Teachout Only"
   }
  ],
- "run": "46119872022"
+ "run": "46201815034"
 }
