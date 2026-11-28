@@ -58,7 +58,10 @@ THE THREE THINGS THIS ADDS TO THE 2026-09-20 TRIAL
 "similarity suggests, never merges"; Rule 7 says an unreliable signal must never
 gate identity; Rule 10 governs every shared-table write. The output is a ranked
 worklist for a curator and, downstream, a decision sheet. Nothing here is a
-decision.
+decision. The one exception is the found-page gate (`--ref fpg`, S752): under
+Sam's ruling r-jev-oracle-verdict-counts-confirmed-sam-2026-11-28 its
+oracle-error verdict above the bar is written back to a repo verdicts file as
+confirmed (see the FPG section). It still writes nothing to Supabase.
 
 RUN IT ON A RUNNER — typesafe.ai is egress-blocked from the agent sandbox
 (the proxy answers 403 to CONNECT on api.typesafe.ai), so a session cannot call
@@ -828,7 +831,231 @@ REFS = {
 }
 
 
-RECEIPT = os.path.join(HERE, "receipts", "cr_reference_decisions_2026-09-20_s280.json")
+# ── FPG: the found-page gate (S752, 2026-11-28) ─────────────────────────────
+# Sam, 2026-11-28 (S752): *"Jev only takes csr/cer/ccr/ccrr gates. Add a 'same page /
+# same program?' gate, so the 5 probable oracle errors ... can be ruled on. A Jev
+# oracle-error verdict counts as confirmed (my 11:30 ruling)."* Ruling slug: FPG_RULING.
+#
+# THE QUESTION. The page finder (kb/_program_requirements_college.py, ncl_found_recall)
+# counts a WRONG where the page the lookup found differs from the page the program's
+# passing filed record was read from (the ORACLE). A wrong is an ORACLE ERROR when the
+# finder was right and the filed record came from another award's page (an A.S.-T read
+# for an A.S.). So two pages are judged, each against the state's title, award and
+# listed codes, by the SAME question, "is this page this program's own page?":
+#
+#   * the FOUND page, the first look: an oracle error needs YES;
+#   * the ORACLE page, the negative restatement: an oracle error needs NO.
+#
+# ⚠️ EACH LOOK IS ITS OWN CALL, AND NEITHER IS TOLD WHICH PAGE IT HOLDS. A state that
+# said "the finder chose this page" or "the filed record came from this page" would
+# hand Jev the conclusion. The module header's rule (the skeptic never sees the verdict
+# it checks) is kept by never naming the role and by never showing one page's answer to
+# the other page's call.
+#
+# ⚠️ BOTH PAGES OWN IS NOT AN ORACLE ERROR. A college that serves a program under two
+# addresses, or two versions of one page, gives two YES answers; the wrong then stays
+# against the college, as it did before this gate.
+#
+# THE BAR. No calibration sitting exists for this question, so GATES has no "fpg" row and
+# gate_for("fpg") stays None (ladder item 3). The bar here is Sam's ruling: a Jev
+# oracle-error verdict counts as confirmed. FPG_CONFIRM is the routine's own symmetric
+# bar (GATE): the found page YES at p >= 0.85, the oracle page NO at p <= 0.15. A row
+# short of either, or with either page unread, keeps its verdict.
+#
+# ⚠️ THIS IS THE ONE PLACE THIS MODULE WRITES, AND IT WRITES A REPO FILE ONLY. Under the
+# ruling, an oracle-error verdict above the bar is written back to
+# kb/found_pages_wrong_verdicts_2026-11-28.json as confidence "confirmed", by "jev"
+# (fpg_merge), which ncl_confirmed_oracle_errors reads. Nothing reaches Supabase, and no
+# record, page or program changes. Every other row stays as it was.
+#
+# THE PAGE TEXT comes from the runner (kb/_found_gate_evidence.py): the sandbox cannot
+# reach college hosts, and the five probable rows are probable because their found pages
+# (eLumen, CurriQunet) print no program text to a plain fetch. The runner captures each
+# college (free) to learn today's found page, loads both pages in a browser, and writes
+# the evidence file this reads. The lookup's title ties can use the same gate: a verdict
+# row that carries its two pages as `found` and `read_from` addresses needs no capture.
+FPG = "fpg"
+FPG_RULING = "r-jev-oracle-verdict-counts-confirmed-sam-2026-11-28"
+FPG_VERDICTS = os.path.join(HERE, "found_pages_wrong_verdicts_2026-11-28.json")
+FPG_EVIDENCE = os.path.join(OUT, "fpg_evidence.json")
+FPG_CONFIRM = GATE
+FPG_TEXT_CHARS = 5000
+
+FPG_OWN = {
+    "ask": ("Is this catalog page the program's own page: the page for a program with "
+            "this title and this award? A page for a different award (an A.S.-T for "
+            "Transfer where the program is an A.S., an A.A. where it is a certificate), "
+            "a different option or emphasis, or a different program is not its own page."),
+    "true": "Yes. The page is for this program, under this title and this award.",
+    "false": "No. The page is for another award, option or program, or for no single program.",
+}
+
+
+def fpg_select(rows, select=None):
+    """The verdict rows a sitting takes. `probable` (the default): every oracle_error row
+    whose confidence is probable. Otherwise a comma list of control numbers. A confirmed
+    row is never sat again: a person's or Jev's confirmation is terminal."""
+    sel = (select or "probable").strip()
+    if sel == "probable":
+        return [r for r in rows if r.get("verdict") == "oracle_error"
+                and r.get("confidence") == "probable"]
+    want = {c.strip() for c in sel.split(",") if c.strip()}
+    return [r for r in rows if str(r.get("control_number")) in want
+            and r.get("confidence") != "confirmed"]
+
+
+def fpg_state(ev, page):
+    """What one look sees: the state's program and ONE page, with no word of which page
+    it is. The share of listed codes the page prints is measured on the runner."""
+    listed = ev.get("listed") or []
+    printed = page.get("codes_printed")
+    return {
+        "program_title": ev.get("title") or "",
+        "program_award": ev.get("award") or "",
+        "listed_courses": ", ".join(listed) if listed else "(the state lists no course)",
+        "listed_courses_printed": (f"{len(printed)} of {len(listed)}"
+                                   if listed and printed is not None else "not measured"),
+        "page_address": page.get("url") or "",
+        "page_heading": page.get("h1") or "",
+        "page_title": page.get("title") or "",
+        "page_text": (page.get("text") or "")[:FPG_TEXT_CHARS],
+    }
+
+
+def fpg_look(ev, page, key):
+    """One look: is this page the program's own? A noul probability, or None."""
+    answers = system_one(fpg_state(ev, page), {
+        "own": noul(FPG_OWN["ask"], {"true": FPG_OWN["true"], "false": FPG_OWN["false"]}),
+    }, key).get("answers") or {}
+    return (answers.get("own") or {}).get("noul")
+
+
+def fpg_verdict(p_found, p_oracle, gate=FPG_CONFIRM):
+    """The gate. `oracle_error` only where the found page is the program's own AND the
+    oracle page is not, each at the bar. ⚠️ A probability is a float: never test `is True`."""
+    if not isinstance(p_found, (int, float)) or not isinstance(p_oracle, (int, float)):
+        return "unscored"
+    found_own, found_not = p_found >= gate, p_found <= 1 - gate
+    oracle_own, oracle_not = p_oracle >= gate, p_oracle <= 1 - gate
+    if found_own and oracle_not:
+        return "oracle_error"
+    if found_own and oracle_own:
+        return "both_own"       # two addresses or two versions: the wrong stays
+    if found_not and oracle_own:
+        return "wrong_stands"   # the finder took another program's page
+    return "curator"
+
+
+def fpg_loaded(page):
+    return bool(page and page.get("url") and (page.get("text") or "").strip())
+
+
+def fpg_run(evidence, key, gate=FPG_CONFIRM, look=None):
+    """One sitting over the evidence rows. Two calls per row, the found page and then the
+    oracle page, each blind to the other and to its role. A row with either page unread
+    spends no call and keeps its verdict."""
+    look = look or fpg_look
+    out = []
+    for ev in evidence:
+        base = {"college": ev.get("college"), "control_number": str(ev.get("control_number")),
+                "found": (ev.get("found") or {}).get("url"),
+                "read_from": (ev.get("oracle") or {}).get("url")}
+        if ev.get("skip"):
+            out.append({**base, "verdict": "not_sat", "why": ev["skip"]})
+            continue
+        if not (fpg_loaded(ev.get("found")) and fpg_loaded(ev.get("oracle"))):
+            out.append({**base, "verdict": "not_loaded",
+                        "why": "a page printed no text on the runner; nothing was asked"})
+            continue
+        p_found = look(ev, ev["found"], key)
+        p_oracle = look(ev, ev["oracle"], key)
+        v = fpg_verdict(p_found, p_oracle, gate)
+        out.append({**base, "p_found_own": p_found, "p_oracle_own": p_oracle,
+                    "gate": gate, "verdict": v})
+        pf = f"{p_found:.2f}" if isinstance(p_found, (int, float)) else " -- "
+        po = f"{p_oracle:.2f}" if isinstance(p_oracle, (int, float)) else " -- "
+        print(f"  {v:<13} found own p={pf} oracle own p={po}  {base['college']} {base['control_number']}")
+    return out
+
+
+def fpg_merge(results, verdicts_path=FPG_VERDICTS, run_id=None, now=None):
+    """Write the sitting back. ONLY a row the sitting rules `oracle_error` changes: its
+    confidence becomes "confirmed", by "jev", with the two probabilities and the ruling.
+    Every other row, and every row the sitting did not take, stays exactly as it was.
+    Returns the control numbers confirmed."""
+    import datetime as dt
+    with open(verdicts_path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    rows = doc.get("verdicts") or []
+    hits = {(r.get("college"), str(r.get("control_number"))): r for r in results
+            if r.get("verdict") == "oracle_error"}
+    stamp = now or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    confirmed = []
+    for row in rows:
+        hit = hits.get((row.get("college"), str(row.get("control_number"))))
+        if not hit or row.get("verdict") != "oracle_error" or row.get("confidence") == "confirmed":
+            continue
+        row["confidence"] = "confirmed"
+        row["by"] = "jev"
+        row["jev"] = {"ruling": FPG_RULING, "question": FPG_OWN["ask"],
+                      "p_found_own": hit.get("p_found_own"), "p_oracle_own": hit.get("p_oracle_own"),
+                      "gate": hit.get("gate"), "found": hit.get("found"),
+                      "read_from": hit.get("read_from"), "run": run_id, "written": stamp}
+        confirmed.append(str(row.get("control_number")))
+    tally = doc.get("tally")
+    if isinstance(tally, dict) and confirmed:
+        tally["oracle_error_confirmed"] = sum(1 for r in rows if r.get("verdict") == "oracle_error"
+                                              and r.get("confidence") == "confirmed")
+        tally["oracle_error_probable"] = sum(1 for r in rows if r.get("verdict") == "oracle_error"
+                                             and r.get("confidence") == "probable")
+    if confirmed:
+        with open(verdicts_path, "w", encoding="utf-8") as fh:
+            json.dump(doc, fh, indent=1, ensure_ascii=False)
+            fh.write("\n")
+    return confirmed
+
+
+def fpg_main(a):
+    verdicts = a.verdicts or FPG_VERDICTS
+    if a.merge:
+        with open(a.merge, encoding="utf-8") as fh:
+            sitting = json.load(fh)
+        got = fpg_merge(sitting.get("results") or [], verdicts, run_id=sitting.get("run"))
+        print(f"confirmed by Jev under {FPG_RULING}: {', '.join(got) or 'none'}")
+        return 0
+    with open(verdicts, encoding="utf-8") as fh:
+        rows = fpg_select(json.load(fh).get("verdicts") or [], a.rows)
+    print(f"Found-page gate (fpg): {len(rows)} row(s) "
+          f"({', '.join(str(r.get('control_number')) for r in rows)})")
+    print(f"  bar {FPG_CONFIRM}: found page own at p >= {FPG_CONFIRM}, oracle page own at "
+          f"p <= {round(1 - FPG_CONFIRM, 2)}; Sam's ruling {FPG_RULING}")
+    if a.dry_run:
+        return 0
+    key = (os.environ.get("TYPESAFE_API_KEY") or "").strip()
+    if not key:
+        print("❌ TYPESAFE_API_KEY is not set — dispatch typesafe-smoke.yml (input found_gate=).")
+        return 2
+    with open(a.evidence or FPG_EVIDENCE, encoding="utf-8") as fh:
+        evidence = json.load(fh).get("rows") or []
+    wanted = {(r.get("college"), str(r.get("control_number"))) for r in rows}
+    evidence = [e for e in evidence if (e.get("college"), str(e.get("control_number"))) in wanted]
+    results = fpg_run(evidence, key)
+    os.makedirs(OUT, exist_ok=True)
+    path = os.path.join(OUT, "fpg.json")
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump({"_doc": "Jev's found-page gate. An oracle_error row above the bar is "
+                           "confirmed under " + FPG_RULING + " by fpg_merge; nothing else "
+                           "is decided, and nothing is written to Supabase.",
+                   "question": FPG_OWN["ask"], "bar": FPG_CONFIRM,
+                   "run": os.environ.get("GITHUB_RUN_ID"), "results": results}, fh, indent=1)
+    tally = {}
+    for r in results:
+        tally[r["verdict"]] = tally.get(r["verdict"], 0) + 1
+    print(f"Wrote {path}: " + (", ".join(f"{k} {v}" for k, v in sorted(tally.items())) or "no row sat"))
+    return 0
+
+
+RECEIPT =os.path.join(HERE, "receipts", "cr_reference_decisions_2026-09-20_s280.json")
 
 
 def sam_verdicts():
@@ -956,7 +1183,8 @@ def report(ref_key, results):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--ref", required=True, choices=sorted(REFS), help="which reference")
+    ap.add_argument("--ref", required=True, choices=sorted(REFS) + [FPG],
+                    help="which reference; fpg is the found-page gate (S752)")
     ap.add_argument("--limit", type=int, help="cap to the N highest-weight findings")
     ap.add_argument("--held", help="JSON file of finding ids the curator has parked")
     ap.add_argument("--rung", choices=CCR_RUNGS,
@@ -966,7 +1194,18 @@ def main():
                          "only the rows it left unsettled.")
     ap.add_argument("--dry-run", action="store_true",
                     help="show what would be asked, spend no calls, need no key")
+    ap.add_argument("--rows", help="fpg only: `probable` (default) or control numbers, comma-separated")
+    ap.add_argument("--evidence", help="fpg only: the runner's page evidence (kb/_found_gate_evidence.py)")
+    ap.add_argument("--verdicts", help="fpg only: the verdicts file (default "
+                                       "kb/found_pages_wrong_verdicts_2026-11-28.json)")
+    ap.add_argument("--merge", help="fpg only: write a sitting's file (kb/jev_out/fpg.json) back into "
+                                    "the verdicts file; no call, no key")
     a = ap.parse_args()
+
+    if a.ref == FPG:
+        return fpg_main(a)
+    if a.rows or a.evidence or a.merge or a.verdicts:
+        ap.error("--rows, --evidence, --verdicts and --merge apply to --ref fpg")
 
     held = set()
     if a.held:

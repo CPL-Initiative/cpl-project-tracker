@@ -63,6 +63,10 @@ on:
         description: 'Cap the harvest sitting to the first N failing records (blank = all)'
         type: string
         default: ''
+      found_gate:
+        description: 'Found-page gate (S752): Jev asks of both pages of each page-finder wrong whether it is the program''s own page (kb/_jev_adjudicate.py --ref fpg). `probable` = the probable oracle errors in kb/found_pages_wrong_verdicts_2026-11-28.json, or control numbers comma-separated. Captures each college first (free). An oracle-error verdict above the bar is confirmed in the uploaded verdicts file (Sam''s ruling); a session commits it.'
+        type: string
+        default: ''
       agri_families:
         description: 'Common Subjects Reference: a Jev sitting over the Agriculture umbrella''s residual code AGRI, a C-ID family proposed for each identity for Sam to confirm (kb/_jev_agri_families.py; Sheet 99 card 4). Suggests, writes nothing.'
         type: boolean
@@ -174,7 +178,7 @@ jobs:
       # harvest, so every answer is uncalibrated and nothing is proposed: the artifact is
       # what a person's verdicts calibrate against. Nothing is written or committed.
       - name: Install Playwright + Chromium, pypdf, pdfminer (the capture's readers)
-        if: inputs.harvest != ''
+        if: inputs.harvest != '' || inputs.found_gate != ''
         run: |
           pip install --quiet playwright pypdf pdfminer.six
           bash scripts/install_browser.sh
@@ -198,6 +202,45 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: jev-harvest
+          path: kb/jev_out/
+
+      # The found-page gate (kb/_jev_adjudicate.py --ref fpg; Sam, 2026-11-28, S752,
+      # ruling r-jev-oracle-verdict-counts-confirmed-sam-2026-11-28). Each college is
+      # captured first (free, no model call) so the lookup names today's found page; the
+      # runner's copy of the found-pages map asks for each college so the capture measures
+      # it, and that copy is never committed (contents: read). Then both pages of each wrong
+      # load in a browser, and Jev asks of each, in its own call and blind to its role,
+      # whether it is the program's own page. An oracle-error verdict above the bar is
+      # written into the runner's verdicts file, which uploads with the sitting; a session
+      # commits it. Nothing reaches Supabase.
+      - name: Found-page gate, capture each college (free; learns today's found page)
+        if: inputs.found_gate != ''
+        env:
+          CENSUS_DELAY_MS: '4000'
+          FPG_ROWS: ${{ inputs.found_gate }}
+        run: |
+          python3 kb/_found_gate_evidence.py ask --rows "$FPG_ROWS"
+          python3 kb/_found_gate_evidence.py colleges --rows "$FPG_ROWS" > fpg_colleges.tsv
+          while IFS=$'\t' read -r slug college; do
+            python3 kb/_program_requirements_college.py capture --college "$college" --out "fpg/$slug" --limit 0 \
+              < /dev/null || echo "capture failed: $college (its rows are not sat)"
+          done < fpg_colleges.tsv
+      - name: Found-page gate, both pages read and Jev's sitting (writes the verdicts file)
+        if: inputs.found_gate != ''
+        env:
+          CENSUS_DELAY_MS: '4000'
+          FPG_ROWS: ${{ inputs.found_gate }}
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+        run: |
+          python3 kb/_found_gate_evidence.py build --rows "$FPG_ROWS" --captures fpg
+          python3 kb/_jev_adjudicate.py --ref fpg --rows "$FPG_ROWS"
+          python3 kb/_jev_adjudicate.py --ref fpg --merge kb/jev_out/fpg.json
+          cp kb/found_pages_wrong_verdicts_2026-11-28.json kb/jev_out/
+      - name: Upload the found-page sitting
+        if: inputs.found_gate != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: jev-fpg
           path: kb/jev_out/
 
       # The agriculture residual's sitting (kb/_jev_agri_families.py; Sam, Sheet 99 card 4,

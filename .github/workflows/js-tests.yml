@@ -1920,6 +1920,12 @@ jobs:
       - name: Jev adjudication (the second look never sees the first verdict)
         if: matrix.shard == 5
         run: python3 tests/jev_adjudicate_test.py
+      # The found-page gate (S752, --ref fpg): both pages own is no oracle error, a
+      # verdict below the bar never confirms, the oracle page's own call is never
+      # dropped, and the write-back changes no other row. No network.
+      - name: Jev found-page gate (same page, same program)
+        if: matrix.shard == 5
+        run: python3 tests/jev_found_page_gate_test.py
       # The exhibit re-analysis's Jev runner: only step 9's two questions, only on
       # what the code checks flagged, no gate, and a dry run makes no call.
       - name: Exhibit re-analysis Jev runner (two questions, no gate)
