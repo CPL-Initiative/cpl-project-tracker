@@ -2116,10 +2116,10 @@ def ncl_account(recs: list[dict], answers: dict[str, dict], test: dict, catalog_
     closed-list program holding it (holder, taker, the page and its heading, and catalog_year, the year the lookup
     ran under, which a later capture's filed yield must match: ncl_capture_yields); yield_unjudged and
     yield_refused_passing: the candidates whose page stayed (ncl_yield, S668).
-    found_read (S750): given only where the college asks for its found pages to be read (ncl_asks_found):
-    the recall the capture measured (ncl_found_recall) and whether it read them. The account then carries it with
-    how many found pages were filed as sources and how many stayed unfiled, by reason, and each found program says
-    which it was. A college that does not ask gets the account it always got, key for key."""
+    found_read (S750; every college since conversion 4): the recall the capture measured (ncl_found_recall), that
+    it read them and the page-finder score. The account carries it with how many found pages were filed as sources
+    and how many stayed unfiled, by reason, and each found program says which it was. Called without it (a test, an
+    older account), the account has no found_read, key for key as before S750."""
     by: dict[str, int] = {}
     for a in answers.values():
         by[a["result"]] = by.get(a["result"], 0) + 1
@@ -2175,11 +2175,9 @@ def ncl_account(recs: list[dict], answers: dict[str, dict], test: dict, catalog_
 # ── the found page as the program's source (S748, S652's slice B) ───────────
 # The lookup above only records: a program with no list in the Program Course File keeps method no_closed_list, no
 # source and no text beside its found page, so no read ever sends it (Skyline: 55 found pages, none read; 194 Active
-# programs at 14 colleges on the filed captures of 2026-11-28). Where the college asks (S750: the map
-# "read_found_pages" at the top of kb/program_requirements_reconcile.json, ncl_asking; S748 kept a key in the
-# college's entry) and its measured recall clears the floor, capture() files the found page as the program's source,
-# method catalog_lookup, with the page's text, so a paid read can name it. OFF for every college that does not ask:
-# its capture files what it filed before, byte for byte (tests/program_requirements_found_pages_s748_test.py).
+# programs at 14 colleges on the filed captures of 2026-11-28). At every college (conversion 4 of Sam's no-hard-gates
+# ruling, 2026-11-28), capture() files the found page as the program's source, method catalog_lookup, with the page's
+# text, so a paid read can name it; the recall measured below goes on the record's confidence bar.
 #
 # A found page is filed only where it is the program's own by the reader's page checks as well as by the lookup:
 # rules B, C and A (RC.site_page: never a course-descriptions or general-education page, the text read with every
@@ -2191,11 +2189,9 @@ def ncl_account(recs: list[dict], answers: dict[str, dict], test: dict, catalog_
 # the extraction's bar, a share of listed codes, does not apply: X.sendable() sends it on its method alone.
 #
 # ROUND 2 (S750), on the S748 second reader's findings.
-#   THE OPT-IN IS TIED TO A MEASURED RECALL. The key alone was a hand-edited name set (the reader: Glendale, 8 of 165
-#   right on the filed pages). The key now only asks. The capture answers by measuring, on the pages it read that
-#   day, how the lookup does on programs whose answer is already held (ncl_found_recall), and files found pages only
-#   where that recall clears the floor (ncl_reads_found). The capture's account carries the measurement
-#   (found_read), so a branch that holds only capture_preview.json says why a college's pages were or were not filed.
+#   A MEASURED RECALL. The capture measures, on the pages it read that day, how the lookup does on programs whose
+#   answer is already held (ncl_found_recall). Since conversion 4 the measurement is the found records' page_finder
+#   score on the bar, and no gate; the capture's account carries it (found_read).
 #   ONE PAGE, TWO ADDRESSES. Free capture 46126538324 (Skyline, the key on) filed 0 of its 55 found pages as a
 #   source (by_method no_closed_list 86, would_extract 1 program), and its account did not say why. The cause, read
 #   from the code and the committed files, since a run's artifact cannot be read from a session: S748 filed a found
@@ -2206,7 +2202,6 @@ def ncl_account(recs: list[dict], answers: dict[str, dict], test: dict, catalog_
 #   alone, and 26 are certificates, whose pages rule B's general-education test seldom refuses. The page filed is
 #   now the one the answer names by its whole address, the page the lookup matched, and the account names each
 #   unfiled page's reason (ncl_account, found_read), so the next capture confirms or refutes this.
-NCL_READ_KEY = "read_found_pages"
 NCL_FOUND_METHOD = "catalog_lookup"
 # The floor for reading found pages. NCL_READ_FLOOR is the lookup's own floor (NCL_FLOOR, 0.8), set in S652 for the
 # same matcher's self-test, taken here unchanged so no figure is fitted to the colleges it admits. A wrong answer is
@@ -2216,22 +2211,13 @@ NCL_READ_FLOOR = NCL_FLOOR
 NCL_READ_MIN_TESTED = 30
 
 
-def ncl_asking() -> dict[str, str]:
-    """{college: why} of the colleges that ask for their found pages to be read: the map under NCL_READ_KEY at the top
-    of kb/program_requirements_reconcile.json, beside "colleges" and never inside it. A college's entry under
-    "colleges" says it has correction rules of its own (the Commons reads the entry's presence,
-    kb/_build_commons_data_status.py correction_rule_colleges), and five of the first twelve colleges to ask have
-    none, so the ask does not live there. No map, or a college absent from it, is no ask."""
-    import _program_requirements_reconcile as R
-    with open(R.STEPS, encoding="utf-8") as fh:
-        asking = json.load(fh).get(NCL_READ_KEY)
-    return asking if isinstance(asking, dict) else {}
-
-
-def ncl_asks_found(college: str) -> bool:
-    """Whether the college asks for its found pages to be read (ncl_asking). Asking does not switch the read on:
-    ncl_reads_found() also needs the measured recall."""
-    return college in ncl_asking()
+# Sam, 2026-11-28 3:17 PM PT (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 4: the found pages are
+# filed at every college. The opt-in map ("read_found_pages" in kb/program_requirements_reconcile.json) and its
+# readers are gone, and so is the gate (0.8 of at least 30 tested, none wrong; this morning's per-college zero-wrong
+# gate, #3967): the capture measures the recall on its own pages as before, and the measurement goes on each found
+# record's confidence bar (kb/_program_confidence_bar.py page_finder, right of tested less the confirmed oracle
+# errors below; a sample under NCL_READ_MIN_TESTED is a discount). "clears" stays in the measurement as what the
+# old floor would have said, read by nothing that files.
 
 
 # Sam, 2026-11-28 11:24 AM PT: a CONFIRMED oracle error, where the finder picked the right page and the saved
@@ -2331,9 +2317,9 @@ def ncl_found_recall(programs: list[dict], pages: list[dict], filed, college: st
 
 
 def ncl_reads_found(college: str, recall: dict | None) -> bool:
-    """Whether the capture files the college's found pages as sources: the college asks (ncl_asks_found) and
-    the recall this capture measured on its own pages clears the floor (ncl_found_recall). No recall is no read."""
-    return ncl_asks_found(college) and bool((recall or {}).get("clears"))
+    """Whether the capture files the college's found pages as sources: at every college, whatever the recall
+    (conversion 4). The recall this capture measured (ncl_found_recall) rides on the bar, never on this answer."""
+    return True
 
 
 def ncl_found_page(answer: dict | None, pages: list[dict]) -> tuple[dict | None, str | None]:
@@ -2383,7 +2369,7 @@ def ncl_found_source(college: str, program: dict, reg: dict, answer: dict | None
 
 def ncl_filed(college: str, rec: dict, program: dict, reg: dict, answer: dict, pages: list[dict], on: bool) -> dict:
     """What capture() files for a looked-up program: its no_closed_list record with the lookup's answer, as before
-    S748; or, where the college opted in (on) and the answer is found, the found page as its source
+    S748; or, where on (every college since conversion 4) and the answer is found, the found page as its source
     (ncl_found_source), or the same record with why the page stays unfiled."""
     rec["catalog_lookup"] = answer
     if not on or answer.get("result") != "found":
@@ -2398,22 +2384,22 @@ def ncl_filed(college: str, rec: dict, program: dict, reg: dict, answer: dict, p
 def ncl_file_found(college: str, recs: list[dict], programs: list[dict], pages: list[dict], answers: dict[str, dict],
                    reg: dict, filed, write=None) -> dict | None:
     """capture()'s step after the lookup: each looked-up program's record in recs is replaced by what ncl_filed()
-    files for it, and written (write(rec)). A found page becomes a source only where the college asks
-    (ncl_asks_found) and the recall measured here clears the floor (ncl_found_recall on the pages this capture
-    read, against the passing records filed for the college, filed(control number)). Returns the measurement with
-    reads (whether the pages were filed), or None for a college that does not ask: nothing is measured for it, and
-    it files what it filed before S748."""
-    found_read = None
-    if ncl_asks_found(college):
-        found_read = ncl_found_recall(programs, ncl_pages(pages, college, reg.get("catalog_year")), filed, college)
-        found_read["reads"] = ncl_reads_found(college, found_read)
-        print("found pages: the lookup finds %d of %d held answers on these pages (wrong %d, not found %d; the floor "
-              "is %.0f%% of at least %d, none wrong): %s"
-              % (found_read["right"], found_read["tested"], found_read["wrong"], found_read["not_found"],
-                 NCL_READ_FLOOR * 100, NCL_READ_MIN_TESTED,
-                 "the found pages are filed as sources" if found_read["reads"] else "no found page is filed"),
-              flush=True)
-    on = bool(found_read and found_read["reads"])
+    files for it, and written (write(rec)). At every college (conversion 4, r-no-hard-gates-confidence-bars-sam-
+    2026-11-28) the recall is measured here (ncl_found_recall on the pages this capture read, against the passing
+    records filed for the college, filed(control number)) and every found page the reader's page checks keep becomes
+    a source; the measurement's page_finder score (kb/_program_confidence_bar.py) goes on each found record's bar.
+    Returns the measurement with reads (true) and bar."""
+    import _program_confidence_bar as B
+    found_read = ncl_found_recall(programs, ncl_pages(pages, college, reg.get("catalog_year")), filed, college)
+    found_read["reads"] = ncl_reads_found(college, found_read)
+    found_read["bar"] = B.page_finder_factor(found_read)
+    print("found pages: the lookup finds %d of %d held answers on these pages (wrong %d, not found %d); the found "
+          "pages are filed as sources at a page-finder score of %d (the old floor, %.0f%% of at least %d and none "
+          "wrong, would have %s)"
+          % (found_read["right"], found_read["tested"], found_read["wrong"], found_read["not_found"], found_read["bar"],
+             NCL_READ_FLOOR * 100, NCL_READ_MIN_TESTED, "cleared" if found_read["clears"] else "held them"),
+          flush=True)
+    on = True
     by_cn = {p["control_number"]: p for p in programs}
     for i, rec in enumerate(recs):
         ans = answers.get(rec["control_number"])
@@ -6657,8 +6643,8 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                 recs[i].update(lost_pages=[lost], yielded_to=taker)
                 _write(os.path.join(out_dir, "sources", rec["control_number"] + ".json"), recs[i])
                 print("%-6s page_claimed %s (yielded to %s)" % (rec["control_number"], lost, taker), flush=True)
-            # S748, S750: each looked-up program's record, a found page as its source only where the college
-            # asks and the recall this capture measures on its own pages clears the floor (ncl_file_found).
+            # S748, S750, S752: each looked-up program's record, a found page as its source at every college, the
+            # recall this capture measures on its own pages on the record's bar (ncl_file_found).
             found_read = ncl_file_found(
                 college, recs, programs, pages, answers, reg, ncl_filed_records(folder),
                 lambda rec: _write(os.path.join(out_dir, "sources", rec["control_number"] + ".json"), rec))

@@ -169,5 +169,25 @@ f0 = filed(score(cov=False, placed=0, listed=5), "C0")
 check("C0" not in collected(census_of({"C0": "sitemap_page"}, {"C0": f0})),
       "a record that places none of the list is not collected by the share (another program's page until checked)")
 
+# ── conversion 4: found pages at every college, recall and match on the bar ─
+import _program_requirements_college as C  # noqa: E402
+
+check(not hasattr(C, "ncl_asks_found") and not hasattr(C, "ncl_asking") and C.ncl_reads_found("Any College", None)
+      and C.ncl_reads_found("Any College", {"clears": False, "wrong": 3}),
+      "no opt-in: the found pages are read at every college, whatever its recall")
+check(B.page_finder_factor({"tested": 30, "right": 23}) == 77
+      and B.page_finder_factor({"tested": 55, "right": 47, "oracle_errors_dropped": ["05745", "10927", "33393"]}) == 90
+      and B.page_finder_factor({"tested": 0, "right": 0}) == B.UNMEASURED,
+      "the page-finder score is right of tested, the confirmed oracle errors out of tested; unmeasured is 50")
+found_rec = dict(nl, control_number="N2")
+lk = {"found_read": {"tested": 20, "right": 18, "min_tested": 30}, "self_test": {"tested": 40, "hits": 36, "searches": True}}
+r4 = B.assess(found_rec, {"method": "catalog_lookup"}, lk)
+codes = [f["code"] for f in r4[B.FLAGS]]
+check(r4[B.BAR]["factors"]["page_finder"] == 90 and r4[B.BAR]["factors"]["lookup_self_test"] == 90
+      and r4[B.BAR]["discounts"].get("found_pages_sample") == round(0.5 + 0.5 * 20 / 30, 3)
+      and "found_page" in codes and "small_sample" in codes and r4[B.BAR]["value"] < 90,
+      "a found page's record carries found_page, the page finder's scores, and a discount for 20 of 30 tested: %r"
+      % r4[B.BAR])
+
 print("\n%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)
