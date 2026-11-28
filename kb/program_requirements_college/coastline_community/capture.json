@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 175,
  "with_closed_list": 159,
- "started": "2026-11-27T13:39:58Z",
+ "started": "2026-11-28T23:30:06Z",
  "scope": "/coastline/",
  "sitemap": {
   "url": "https://catalog.cccd.edu/sitemap.xml",
@@ -71,7 +71,8 @@
     "page_title": "Economics, Associate of Arts Degree < Coastline College",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "18221",
@@ -83,7 +84,8 @@
     "page_title": "Mathematics, Associate of Arts Degree < Coastline College",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "18719",
@@ -95,7 +97,8 @@
     "page_title": "Process Technology, Associate of Arts Degree < Coastline College",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "20364",
@@ -107,7 +110,8 @@
     "page_title": "Process Technology, Certificate of Achievement < Coastline College",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "20386",
@@ -119,7 +123,8 @@
     "page_title": "Accounting: General Accounting, Associate of Science Degree < Coastline College",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "20387",
@@ -131,7 +136,8 @@
     "page_title": "Accounting: General Accounting, Certificate of Achievement < Coastline College",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "20390",
@@ -143,7 +149,8 @@
     "page_title": "Accounting: Taxation, Associate of Science Degree < Coastline College",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "46330",
@@ -155,7 +162,8 @@
     "page_title": "Cybersecurity Specialist (Applied), Certificate of Achievement < Coastline College",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    }
   ],
   "other_programs": [
@@ -226,13 +234,32 @@
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 125,
+   "right": 121,
+   "wrong": 0,
+   "not_found": 4,
+   "recall": 0.968,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "filed": 8,
+   "unfiled": {}
+  }
  },
  "loads": 259,
- "seconds": 1255.8,
- "found": 144,
+ "seconds": 1230.1,
+ "found": 152,
  "by_method": {
-  "no_closed_list": 16,
+  "catalog_lookup": 8,
+  "no_closed_list": 8,
   "not_found": 9,
   "page_claimed": 6,
   "sitemap_page": 144
@@ -504,19 +531,89 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/coastline_community",
-  "kept": 121,
+  "kept": 122,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 8,
   "list": [
    {
-    "control_number": "43057",
-    "title": "Communications Studies 2.0",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/communication-studies-2-aat/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/",
-    "was_coverage": 0.667,
-    "was_method": "sitemap_page"
+    "control_number": "18214",
+    "title": "Economics",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/economics/economics-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18221",
+    "title": "Mathematics",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/mathematics/mathematics-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18719",
+    "title": "Process Technology",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-associate-arts-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "20364",
+    "title": "Process Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-certificate-achievement/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "20386",
+    "title": "Accounting: General Accounting",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "20387",
+    "title": "General Accounting",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-coa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "20390",
+    "title": "Accounting: Taxation",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-taxation-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "46330",
+    "title": "Cybersecurity Specialist (Applied)",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-specialist-applied-coa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
   ],
   "held_worse_window": [
@@ -637,7 +734,14 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "43057"
+   "18214",
+   "18221",
+   "18719",
+   "20364",
+   "20386",
+   "20387",
+   "20390",
+   "46330"
   ],
   "not_named": [
    {
@@ -765,6 +869,10 @@
    "sha256": "0d516aa2b6070e89b727db277c42d179235d05b2afb7c457c4a4e1b86794ae55",
    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/sociology/social-behavioral-sciences-aa/"
   },
+  "18214": {
+   "sha256": "37271b82c00f33d907df387d7ebbeb17f87693b136cdc01f3aa032ee37f836a3",
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/economics/economics-aa/"
+  },
   "18215": {
    "sha256": "d6f0070d393d7a870d6741c1db0139dda233adab6a5243c2d702f86c587737da",
    "url": "https://catalog.cccd.edu/coastline/pathways/language-literature/english/english-aa/"
@@ -781,6 +889,10 @@
    "sha256": "b8ceb7d2332b272eb4de51d401b5e863f1dfc37653cd48a729395bcb83b46550",
    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/human-services/human-services-aa/"
   },
+  "18221": {
+   "sha256": "c4194e2a57ce3586a04091216a25c6965db9739734695c2648589475c55adde3",
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/mathematics/mathematics-aa/"
+  },
   "18222": {
    "sha256": "012c9fe432be1ce5595453c14342e097f9b5cf65fcf60bb7dcec5ee7cd65f20e",
    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/psychology/psychology-aa/"
@@ -792,6 +904,10 @@
   "18224": {
    "sha256": "be68ff7ece84d93a7be62d15b1f6938cd445e6fb56479f6c7bd2e67dd4639054",
    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/sociology/sociology-aa/"
+  },
+  "18719": {
+   "sha256": "0080356cf1c24cc5e553537495895e1f0881f9591fb80cd3f609bb76030a07ea",
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-associate-arts-degree/"
   },
   "19423": {
    "sha256": "966390018126b34836fb80c56c67dad9dcaf77d548731c76a25fc31122a3fefd",
@@ -816,6 +932,10 @@
   "20357": {
    "sha256": "566a7494b8118ce0c1b8296144f3a7a36cfd654949868a9276f55010d5bff72a",
    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/"
+  },
+  "20364": {
+   "sha256": "c8fdc0175f9e9d5b62121ceba4524d2d8bc248951bcef5052ae0f057f68495fc",
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-certificate-achievement/"
   },
   "20365": {
    "sha256": "e15fa543ff64c944a60024227e88344fec85826757aa2e0e3e5730c485cb0163",
@@ -849,6 +969,14 @@
    "sha256": "6fba29db0d4f8b467831247526e4382cfb7d49d539266c7e40e5ac59c6c12ac7",
    "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-coa/"
   },
+  "20386": {
+   "sha256": "4a2617f2209c54a68cf5e65bccb6f82ad3c98b27fa2a4e641e8445f7caaab2d4",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-as/"
+  },
+  "20387": {
+   "sha256": "08dbe6a4dce1b2853240a8033d319d081bc867b8d3262b0e909ea55968af5ea5",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-coa/"
+  },
   "20388": {
    "sha256": "011e34d6c9502cf549a89fa6b23b713a9dfd0341662df7aa7a4eac925c4c279f",
    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-bookkeeping-as/"
@@ -856,6 +984,10 @@
   "20389": {
    "sha256": "c7a15eaa7daa49d31f2daad9a1dab12ea26c986416a677eb156bf6914dc79bd7",
    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-bookkeeping-coa/"
+  },
+  "20390": {
+   "sha256": "7cd08b657d59b25d7d7c121f0989910ad42e3f808ff742344d42e1f299adb794",
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-taxation-as/"
   },
   "22939": {
    "sha256": "98527963b99cf76d29f83e109105c2db646b8d5b3f4ed5b95ab486a91105a7f0",
@@ -1293,6 +1425,10 @@
    "sha256": "d398c47aeec6179818f90dd43584a8288ce3bdff617a9b4144e8302b84c75d6b",
    "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/public-health-ast/"
   },
+  "46330": {
+   "sha256": "47f5caeb7c11a246cc967532d601f08bf513f38535a437e6dab864cb799ab1e8",
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-specialist-applied-coa/"
+  },
   "46538": {
    "sha256": "7e6ae369915c4a73aab8e74a03a53ea905e582b645dec8a786eed928164bb193",
    "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/mathematics/calculus-coa/"
@@ -1302,10 +1438,5 @@
    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/emergency-management/emergency-management-foundations-cos/"
   }
  },
- "staged_from": {
-  "run": "46008933093",
-  "proof": "text sha256 of 144 programs",
-  "pages_loaded": 0
- },
- "run": "46119872022"
+ "run": "46201815034"
 }
