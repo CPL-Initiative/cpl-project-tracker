@@ -210,11 +210,14 @@ def bar_collected(checks: dict | None, whole: dict | None, src: dict | None) -> 
     """The bar and flags of a program collected under Sam's no-hard-gates ruling (2026-11-28,
     r-no-hard-gates-confidence-bars-sam-2026-11-28), or None where it stays in the gap. A row that does not pass on
     the tab and names no gap: conversion 1 collects it where coverage and invented pass and the units alone fail (the
-    generic units gap, kb/_program_confidence_bar.py). A row the bar refuses (known wrong, or no record) stays out."""
+    generic units gap, kb/_program_confidence_bar.py); conversion 2 where coverage fails only because the state lists
+    no course (no_state_course_list, NG.collected_no_list on the live row, NG.no_list_sole_reason on the filed score).
+    A row the bar refuses (known wrong, or no record) stays out."""
     c = checks or {}
     if not c or S.counts_passing_on_tab(c):
         return None
-    if not (c.get("coverage") is True and c.get("invented") is True):
+    no_list = NG.collected_no_list(c) or bool(whole is not None and NG.no_list_sole_reason(whole.get("score") or {}))
+    if not ((c.get("coverage") is True or no_list) and c.get("invented") is True):
         return None
     if whole is not None and S.places_none(whole.get("score")):
         return None

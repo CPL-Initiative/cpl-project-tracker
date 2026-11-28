@@ -536,14 +536,15 @@ check(b.shown_title("Media & Information Literacy (Honors)", "Media & Informatio
       and b.shown_title("", "Live title") == "Live title",
       "an identity drops an Honors marker only where the curated title is the minted one without it")
 
-# S668 #3414: a record filed for a program the state lists no courses for (coverage basis "no_state_list") is
-# left out of the display entirely, so none reaches cpl_pathways_roep_data.js; every other record stays.
+# S668 #3414: a record filed for a program the state lists no courses for (coverage basis "no_state_list"). S752
+# (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28, conversion 2) changed this from a hold-back to a
+# flag: the display build shows the record with its no_state_course_list flag and its bar; no_state_list() reads it.
 _kept = {"score": {"coverage": {"basis": "closed_list"}}}
 _gone = {"score": {"coverage": {"basis": "no_state_list"}}}
 _work = [("k1", "college", "p1", _kept, {}, {}), ("k2", "college", "p2", _gone, {}, {}), ("k3", "records", "p3", {}, {}, {})]
-check([w[0] for w in b.displayed(_work)] == ["k1", "k3"] and b.no_state_list(_gone["score"])
+check([w[0] for w in b.displayed(_work)] == ["k1", "k2", "k3"] and b.no_state_list(_gone["score"])
       and not b.no_state_list(None) and not b.no_state_list(_kept["score"]),
-      "the display build leaves out a record whose coverage basis is no_state_list, and keeps the rest")
+      "the display build shows a record whose coverage basis is no_state_list (flagged), and every other")
 # S750: the scorer marks a record scored against zero listed courses with coverage.no_list (a found page's read,
 # NO_LIST_GAP), a different key from the basis above. Scored for real here, so the case follows the scorer: such a
 # record is left out too, where it would have reached the page as "0 of 0 placed". Red when no_state_list() reads
@@ -559,13 +560,13 @@ _work750 = [("k1", "college", "p1", _listed, {}, {}), ("k2", "college", "p2", _f
 check(_found["score"]["coverage"]["listed"] == 0 and (_found["score"]["coverage"].get("no_list") or {}).get("gap")
       == _S750.NO_LIST_GAP and "basis" not in _found["score"]["coverage"]
       and b.no_state_list(_found["score"]) and not b.no_state_list(_listed["score"])
-      and [w[0] for w in b.displayed(_work750)] == ["k1"],
-      "the display build leaves out a record the scorer scored against zero listed courses (coverage.no_list), "
-      "and keeps the same record scored against its list")
+      and [w[0] for w in b.displayed(_work750)] == ["k1", "k2"],
+      "the display build shows a record the scorer scored against zero listed courses (coverage.no_list), flagged, "
+      "beside the same record scored against its list")
 check("in displayed(work):" in open(os.path.join(ROOT, "kb", "_build_roep_display.py")).read(),
-      "the build's program loop reads displayed(work), so the skip is where it chooses what to display")
+      "the build's program loop reads displayed(work), the one place it chooses what to display")
 check(not [p["key"] for p in progs if b.no_state_list(p.get("score"))],
-      "no program on the page carries a no_state_list basis")
+      "no program on the committed page carries a no_state_list basis yet (none is filed on 2026-11-28)")
 
 # #3412 item 4: the display keeps every Could-adopt credential, so the course card's panel can list each one.
 check('"credentials": adopt[:4]' not in open(os.path.join(ROOT, "kb", "_build_roep_display.py")).read(),

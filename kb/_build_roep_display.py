@@ -964,18 +964,18 @@ def map_status(college: str, reg: dict) -> dict:
 
 
 def no_state_list(score) -> bool:
-    """A record filed for a program the state lists no courses for. Two marks say so, and either holds it back:
-    its score's coverage basis is "no_state_list" (S668's #3414, behind NCL_EXTRACT), or its coverage carries
-    no_list (S750: the scorer's mark on a record scored against zero listed courses, a found page's read,
-    kb/_program_requirements_score.py NO_LIST_GAP). The display build leaves every such record out, so none
-    reaches cpl_pathways_roep_data.js or program_requirement_records.display as "0 of 0 placed"."""
+    """A record filed for a program the state lists no courses for. Two marks say so: its score's coverage basis is
+    "no_state_list" (S668's #3414, behind NCL_EXTRACT), or its coverage carries no_list (S750: the scorer's mark on a
+    record scored against zero listed courses, a found page's read, kb/_program_requirements_score.py NO_LIST_GAP).
+    Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 2: such a record is displayed with
+    its flag (no_state_course_list) and its bar, never held back; this reads the mark."""
     cov = (score or {}).get("coverage") or {}
     return cov.get("basis") == "no_state_list" or bool(cov.get("no_list"))
 
 
 def displayed(work: list) -> list:
-    """The records the build displays: every filed one but a no_state_list record."""
-    return [w for w in work if not no_state_list(w[3].get("score"))]
+    """The records the build displays: every filed one (conversion 2: a no_state_list record shows, flagged)."""
+    return list(work)
 
 
 _SOURCES_CACHE: dict = {}

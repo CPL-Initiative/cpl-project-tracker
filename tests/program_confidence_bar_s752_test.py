@@ -125,5 +125,33 @@ live = {"U1": {"checks": {"coverage": True, "invented": True, "arithmetic": "une
 check(collected(census_of({"U1": "sitemap_page"}, {}, live))["U1"]["bar"] == 37,
       "a live row the load wrote with its bar is read as written")
 
+# ── conversion 2: a found page with no state course list ───────────────────
+import _build_roep_display as RD  # noqa: E402
+
+NL_REC = {"program": {"measure": "units", "total_units": {"min": 6, "max": 6}}, "blocks": [
+    {"name": "Required", "rule": "all", "courses": [{"code": "VIT 101", "units": 3, "catalog_addition": True,
+                                                     "alternatives": []},
+                                                    {"code": "VIT 102", "units": 3, "catalog_addition": True,
+                                                     "alternatives": []}]}]}
+NL_TEXT = "Viticulture A.S.\nVIT 101 Vines 3\nVIT 102 Vineyard 3\nTotal Required Units 6\n"
+nl = {"college": "Alpha College", "control_number": "N1", "source_url": "https://c.edu/v.php", "record": NL_REC,
+      "score": S.score(NL_REC, [], NL_TEXT, "A.S. Degree")}
+check(nl["score"]["coverage"]["pass"] is False and NG.no_list_sole_reason(nl["score"]),
+      "the scorer fails a no-list record's coverage for the empty list alone")
+r = census_of({"N1": {"method": "catalog_lookup", "listed": 0}}, {"N1": nl})
+c = collected(r)
+check("N1" in c and "no_state_course_list" in c["N1"]["flags"] and isinstance(c["N1"]["bar"], int) and r["gap"] == 0,
+      "the census collects a found page with no state course list, flagged no_state_course_list: %r" % c.get("N1"))
+live = {"N1": {"checks": {"coverage": False, "invented": True, "arithmetic": "equal", "gaps": ["no_state_course_list"]}}}
+check("N1" in collected(census_of({"N1": {"method": "catalog_lookup"}}, {}, live)),
+      "a live row carrying the gap, coverage false for it alone, is collected")
+nl_bad = dict(nl, score=dict(nl["score"], invented={"pass": False, "invented": ["VIT 102"], "flagged": []}))
+check("N1" not in collected(census_of({"N1": {"method": "catalog_lookup"}}, {"N1": nl_bad})),
+      "a no-list record whose courses are not marked as the page's own (invented fails) is not collected here")
+work = [("k1", "college", "p1", {"score": {"coverage": {"basis": "no_state_list"}}}, {}, {}),
+        ("k2", "college", "p2", nl, {}, {})]
+check([w[0] for w in RD.displayed(work)] == ["k1", "k2"] and RD.no_state_list(nl["score"]),
+      "the display build shows a no_state_list record, flagged, and holds none back")
+
 print("\n%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)
