@@ -211,15 +211,18 @@ def bar_collected(checks: dict | None, whole: dict | None, src: dict | None) -> 
     r-no-hard-gates-confidence-bars-sam-2026-11-28), or None where it stays in the gap. A row that does not pass on
     the tab and names no gap: conversion 1 collects it where coverage and invented pass and the units alone fail (the
     generic units gap, kb/_program_confidence_bar.py); conversion 2 where coverage fails only because the state lists
-    no course (no_state_course_list, NG.collected_no_list on the live row, NG.no_list_sole_reason on the filed score).
-    A row the bar refuses (known wrong, or no record) stays out."""
+    no course (no_state_course_list, NG.collected_no_list on the live row, NG.no_list_sole_reason on the filed score);
+    conversion 3 where coverage fails on a share of the listed courses (flag list_incomplete, the share its
+    course_list_match). A row the bar refuses (known wrong, or no record) stays out."""
     c = checks or {}
     if not c or S.counts_passing_on_tab(c):
         return None
     no_list = NG.collected_no_list(c) or bool(whole is not None and NG.no_list_sole_reason(whole.get("score") or {}))
-    if not ((c.get("coverage") is True or no_list) and c.get("invented") is True):
+    # Conversion 3: coverage that fails on a share of the listed courses is collected, the share its bar.
+    cov_read = c.get("coverage") is True or no_list or c.get("coverage") is False
+    if not (cov_read and c.get("invented") is True):
         return None
-    if whole is not None and S.places_none(whole.get("score")):
+    if (whole is not None and S.places_none(whole.get("score"))) or (c.get("listed") and c.get("placed") == 0):
         return None
     res = B.from_checks(c, whole, src)
     return None if res is None or res.get("refused") else res

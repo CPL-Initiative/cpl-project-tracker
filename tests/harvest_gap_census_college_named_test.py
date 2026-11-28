@@ -126,9 +126,11 @@ check(counts(r) == (1, 0, 0, 0, 1) and r["college_named_gaps"]["programs"] == 0,
 failing = {CN: {"college": NAPA, "control_number": CN,
                 "checks": {"coverage": False, "invented": True, "arithmetic": "equal"}}}
 r = G.census(one, committed, failing, {}, college_named=named)
-check(counts(r) == (1, 0, 1, 0, 0) and "college_named" not in r["programs"][0] and r["programs"][0]["cause"] == "coverage_fails"
+# S752 (r-no-hard-gates-confidence-bars-sam-2026-11-28, conversion 3): the failing live row is collected with its bar.
+check(counts(r) == (1, 0, 0, 1, 0) and r["collected_with_gaps"]["members"][0]["cause"] == "coverage_fails"
+      and "list_incomplete" in r["collected_with_gaps"]["members"][0]["flags"]
       and r["college_named_gaps"]["programs"] == 0 and all("college_named" not in x for x in r["levers"]),
-      "a failing live row a file names takes no label: its own checks decide it")
+      "a failing live row a file names takes no label: its own checks decide it (collected, list incomplete)")
 key = {(NAPA, CN): REASON}
 check(G.college_named_reason(key, (NAPA,), CN, None, "found_not_extracted", None) == REASON
       and G.college_named_reason(key, ("Another", NAPA), CN, None, "places_none", None) == REASON

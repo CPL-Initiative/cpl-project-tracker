@@ -153,5 +153,21 @@ work = [("k1", "college", "p1", {"score": {"coverage": {"basis": "no_state_list"
 check([w[0] for w in RD.displayed(work)] == ["k1", "k2"] and RD.no_state_list(nl["score"]),
       "the display build shows a no_state_list record, flagged, and holds none back")
 
+# ── conversion 3: coverage fails on a share of the list ────────────────────
+f3 = filed(score(cov=False, placed=3, listed=5), "C3")
+r3 = B.assess(f3, {"method": "sitemap_page"})
+check(r3[B.BAR]["factors"]["course_list_match"] == 60 and r3[B.BAR]["value"] == 60
+      and [f["code"] for f in r3[B.FLAGS]] == ["list_incomplete"] and "3 of the 5" in r3[B.FLAGS][0]["words"],
+      "a record that places 3 of 5 listed courses carries list_incomplete, its share the bar: %r" % r3[B.BAR])
+r = census_of({"C3": "sitemap_page"}, {"C3": f3})
+check(collected(r).get("C3", {}).get("bar") == 60 and collected(r)["C3"]["flags"] == ["list_incomplete"],
+      "the census collects it, out of the gap")
+live = {"C3": {"checks": {"coverage": False, "invented": True, "arithmetic": "equal", "placed": 4, "listed": 5}}}
+check(collected(census_of({"C3": "sitemap_page"}, {}, live)).get("C3", {}).get("bar") == 80,
+      "a live row's placed and listed counts give the share where no filed record agrees")
+f0 = filed(score(cov=False, placed=0, listed=5), "C0")
+check("C0" not in collected(census_of({"C0": "sitemap_page"}, {"C0": f0})),
+      "a record that places none of the list is not collected by the share (another program's page until checked)")
+
 print("\n%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)
