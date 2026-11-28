@@ -217,5 +217,20 @@ check(r5[B.BAR]["factors"]["lookup_self_test"] == 25 and "lookup_below_floor" in
 check(B.sample_discount(10, 10) == 1.0 and B.sample_discount(0, 10) == B.SAMPLE_FLOOR
       and B.sample_discount(15, 30) == 0.75, "a sample discount runs from 1.0 at the old minimum to 0.5 at none")
 
+# ── conversion 6: written catalog gaps are collected, the gap noted ────────
+r = census_of({"G1": {"method": "no_closed_list", "title": "CSU General Education Breadth"},
+               "G2": {"method": "no_closed_list", "title": "Viticulture"}}, {})
+c = collected(r)
+check("G1" in c and c["G1"]["record"] is False and c["G1"]["flags"] == ["ge_pattern_certificate"]
+      and c["G1"]["bar"] == B.NO_RECORD_BAR["ge_pattern_certificate"] and c["G1"]["cause"] == "no_closed_list"
+      and r["named_gaps"]["ge_pattern_certificate"]["programs"] == 1
+      and [p["control_number"] for p in r["programs"]] == ["G2"],
+      "a GE-pattern certificate is collected with its written gap and bar, its cause kept; a plain no-list program "
+      "stays in the gap: %r" % c.get("G1"))
+nr = B.no_record("listed_twice")
+check(nr[B.BAR]["value"] == 60 and nr[B.FLAGS][0]["code"] == "listed_twice" and nr["refused"] is None
+      and B.no_record("college_named", "its own words")[B.FLAGS][0]["words"] == "its own words",
+      "a program the state lists twice scores 60; a college-named gap keeps its file's words")
+
 print("\n%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)

@@ -43,12 +43,14 @@ COLLEGE-NAMED GAPS (S748's change, redone in S750 with its reader's three fixes;
 gaps-s727). A program a college's own named-gap file lists (kb/program_requirements_college/<slug>/
 named_gaps_*.json: collected as a named gap with no record, its reason and note filed there) has no live row to carry
 checks.gaps, so each fresh census relisted it for a read already made. The census reads those files and labels the
-program ("college_named": its reason). (1) It STAYS IN THE GAP under its own cause, sub-cause and lever: none of these
-programs has a live row or checks.gaps, so none counts as collected or passing, and the Commons' counts do not move.
-(2) The label is given only where NO LIVE ROW exists: a live row is decided by its own checks, and on the committed
-files alone a failing filed record whose live state is unknown takes no label. (3) Only main() hands the files in
-(college_named_gaps()); a caller that passes none (the Commons data build) reads exactly as before. A labeled program
-is left out of the next wave's count, and each lever says how many of its members a file names.
+program ("college_named": its reason), only where NO LIVE ROW exists (a live row is decided by its own checks, and on
+the committed files alone a failing filed record whose live state is unknown takes no label). Only main() hands the
+files in (college_named_gaps()); a caller that passes none (the Commons data build) reads no college's file.
+
+WRITTEN CATALOG GAPS, COLLECTED (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28, conversion 6). A
+GE-pattern certificate, a program the state lists twice, and a program its college's file names are collected with
+the gap noted (record false, flags, a bar from kb/_program_confidence_bar.py no_record) and leave the gap; each keeps
+its cause, sub-cause and lever, and the named_gaps and college_named_gaps summaries count them where they now sit.
 
 Writes no table. Workflow: .github/workflows/harvest-gap-census.yml (dispatch only, anon only).
 Guard: tests/harvest_gap_census_test.py.
@@ -546,12 +548,22 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         ng = named_gap(col, cn, cause, prog.get("title"))
         if ng:
             row["named_gap"], row["other_listing"] = ng
-        # A college's own named-gap file: the program stays in the gap under the cause and lever above, labeled.
+        # A college's own named-gap file labels the program with its reason.
         reason = college_named_reason(college_named, (college, prog["college"]), cn, rec, cause, sub)
         if reason:
             row["college_named"] = reason
+        if ng or reason:
+            # Conversion 6 (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28): a written catalog gap
+            # (a GE-pattern certificate, a program the state lists twice, a gap its college's file names) is
+            # collected with the gap noted and its bar (kb/_program_confidence_bar.py no_record), out of the gap.
+            code = ng[0] if ng else "college_named"
+            words = NAMED_GAPS.get(code) if ng else "%s (the college's own file)" % reason
+            collected.append(dict(collected_entry(college, cn, [], B.no_record(code, words)), record=False,
+                                  **{k: v for k, v in row.items() if k not in ("college", "control_number")}))
+            continue
         gap.append(row)
 
+    labeled_all = gap + [c for c in collected if c.get("named_gap") or c.get("college_named")]
     by_cause = collections.Counter(g["cause"] for g in gap)
     by_sub = collections.Counter((g["cause"], g["sub"]) for g in gap if g["sub"])
     per_college = {}
@@ -628,10 +640,11 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         "triage": [dict(c) for c in sorted(collected, key=lambda x: (
             x["bar"] if isinstance(x.get("bar"), (int, float)) else 101, x["college"], x["control_number"]))],
         "gap_labels": gap_labels(),
-        "named_gaps": {k: {"words": w, "programs": sum(1 for g in gap if g.get("named_gap") == k),
-                           "by_cause": dict(collections.Counter(g["cause"] for g in gap if g.get("named_gap") == k)),
+        # Since conversion 6 every labeled program is collected (record false); the labels are counted there.
+        "named_gaps": {k: {"words": w, "programs": sum(1 for g in labeled_all if g.get("named_gap") == k),
+                           "by_cause": dict(collections.Counter(g["cause"] for g in labeled_all if g.get("named_gap") == k)),
                            "members": sorted(([g["college"], g["control_number"]] + ([g["other_listing"]] if g.get("other_listing") else []))
-                                             for g in gap if g.get("named_gap") == k)}
+                                             for g in labeled_all if g.get("named_gap") == k)}
                        for k, w in NAMED_GAPS.items()},
         "discontinued": {"cause": DISCONTINUED[0], "what": DISCONTINUED[1], "programs": len(flagged),
                          "members": sorted(flagged, key=lambda x: (x["college"], x["control_number"]))},
@@ -646,10 +659,10 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         "programs": gap,
     }
     if college_named is not None:
-        named = [g for g in gap if g.get("college_named")]
+        named = [g for g in labeled_all if g.get("college_named")]
         out["college_named_gaps"] = {
-            "what": "named as a gap in the college's own file (named_gaps_*.json), with no live row: still without a "
-                    "passing record, under its own cause; no further read is owed",
+            "what": "named as a gap in the college's own file (named_gaps_*.json), with no live row: collected with the "
+                    "gap noted (Sam, 2026-11-28: no hard gates), its cause kept; no further read is owed",
             "programs": len(named),
             "by_reason": dict(sorted(collections.Counter(g["college_named"] for g in named).items())),
             "by_cause": dict(sorted(collections.Counter(g["cause"] for g in named).items())),
