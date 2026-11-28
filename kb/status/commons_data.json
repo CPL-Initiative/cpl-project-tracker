@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-28T23:00:45Z",
+ "written_at": "2026-11-28T23:53:38Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -171,7 +171,7 @@
   "passing": 17710,
   "gap": 4625,
   "with_gap": 118,
-  "cost_usd": 1341.49,
+  "cost_usd": 1342.23,
   "passed_at_read": 16589,
   "cost_receipts": 118,
   "spent_usd": 1248.28,
@@ -2078,10 +2078,10 @@
    "passing": 127,
    "gap": 48,
    "causes": {
-    "no_closed_list": 16,
+    "no_closed_list": 8,
     "page_not_found": 5,
     "places_none": 12,
-    "unknown_without_live": 15
+    "unknown_without_live": 23
    },
    "census_causes": {
     "no_closed_list": 11,
@@ -2107,9 +2107,9 @@
     "courseleaf"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-27T13:39:58Z",
+   "read_at": "2026-11-28T23:30:06Z",
    "read_kind": "capture",
-   "cost_usd": 8.52,
+   "cost_usd": 8.93,
    "passed_at_read": 127,
    "slo_queue": null,
    "scout": null,
@@ -2119,13 +2119,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 159,
-   "found": 144,
-   "extracted": 154,
+   "found": 152,
+   "extracted": 162,
    "errors": 0,
    "failed_checks": {
-    "coverage": 12,
+    "coverage": 20,
     "invented": 0,
-    "arithmetic": 27,
+    "arithmetic": 32,
     "repeated": 1,
     "outcomes": 0
    },
@@ -2135,24 +2135,25 @@
    "capture_root": "https://catalog.cccd.edu/coastline/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1255.8,
-   "run": "46119872022",
+   "read_seconds": 1230.1,
+   "run": "46201815034",
    "levers": {
-    "program_course_file_check": 16,
+    "reconcile_steps": 13,
     "reader_page_assignment": 12,
-    "reconcile_steps": 10,
+    "program_course_file_check": 8,
+    "ge_units_steps": 5,
     "reader_page_search": 5,
     "scorer_noncredit_hours": 5
    },
    "collection": {
     "program_reader": {
-     "records": 154,
+     "records": 162,
      "models": {
-      "claude-opus-5-5": 154
+      "claude-opus-5-5": 162
      },
-     "run": "46119872022",
-     "at": "2026-11-27T13:39:58Z",
-     "cost_usd": 8.52,
+     "run": "46201815034",
+     "at": "2026-11-28T23:30:06Z",
+     "cost_usd": 8.93,
      "platform": "courseleaf"
     },
     "slo_read": {
@@ -2162,7 +2163,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/cccd/read_43984094171_p2of2.json"
     },
-    "plo_programs": 142,
+    "plo_programs": 150,
     "ppm_member": {
      "host": "programmap.coastline.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -2402,9 +2403,9 @@
    "passing": 55,
    "gap": 43,
    "causes": {
-    "no_closed_list": 34,
+    "no_closed_list": 32,
     "page_not_found": 6,
-    "unknown_without_live": 3
+    "unknown_without_live": 5
    },
    "census_causes": {
     "no_closed_list": 34,
@@ -2424,9 +2425,9 @@
    "outcomes_file": "kb/status/commons_data_programs/college_of_san_mateo.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-20T06:30:17Z",
+   "read_at": "2026-11-28T22:30:38Z",
    "read_kind": "capture",
-   "cost_usd": 4.87,
+   "cost_usd": 5.07,
    "passed_at_read": 55,
    "slo_queue": null,
    "scout": null,
@@ -2436,13 +2437,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 64,
-   "found": 58,
-   "extracted": 58,
+   "found": 60,
+   "extracted": 60,
    "errors": 0,
    "failed_checks": {
-    "coverage": 0,
+    "coverage": 2,
     "invented": 0,
-    "arithmetic": 3,
+    "arithmetic": 4,
     "repeated": 0,
     "outcomes": 0
    },
@@ -2452,26 +2453,26 @@
    "capture_root": "https://catalog.collegeofsanmateo.edu/current/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1397.0,
-   "run": "44687781989",
+   "read_seconds": 1414.0,
+   "run": "46196919850",
    "levers": {
-    "program_course_file_check": 34,
+    "program_course_file_check": 32,
     "reader_page_search": 6,
-    "reconcile_steps": 3
+    "reconcile_steps": 5
    },
    "collection": {
     "program_reader": {
-     "records": 58,
+     "records": 60,
      "models": {
-      "claude-opus-5-5": 58
+      "claude-opus-5-5": 60
      },
-     "run": "44687781989",
-     "at": "2026-11-20T06:30:17Z",
-     "cost_usd": 4.87,
+     "run": "46196919850",
+     "at": "2026-11-28T22:30:38Z",
+     "cost_usd": 5.07,
      "platform": "custom_html"
     },
     "slo_read": null,
-    "plo_programs": 58,
+    "plo_programs": 60,
     "ppm_member": {
      "host": "programmap.collegeofsanmateo.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -8420,9 +8421,9 @@
    "gap": 36,
    "causes": {
     "found_not_extracted": 3,
-    "no_closed_list": 16,
+    "no_closed_list": 11,
     "page_not_found": 8,
-    "unknown_without_live": 9
+    "unknown_without_live": 14
    },
    "census_causes": {
     "found_not_extracted": 3,
@@ -8445,9 +8446,9 @@
    "outcomes_file": "kb/status/commons_data_programs/napa_valley.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-20T12:57:27Z",
+   "read_at": "2026-11-28T21:26:18Z",
    "read_kind": "capture",
-   "cost_usd": 6.62,
+   "cost_usd": 6.75,
    "passed_at_read": 91,
    "slo_queue": null,
    "scout": null,
@@ -8457,11 +8458,11 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 111,
-   "found": 103,
-   "extracted": 103,
+   "found": 108,
+   "extracted": 105,
    "errors": 0,
    "failed_checks": {
-    "coverage": 3,
+    "coverage": 5,
     "invented": 0,
     "arithmetic": 12,
     "repeated": 0,
@@ -8473,27 +8474,27 @@
    "capture_root": "https://catalog.napavalley.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 958.3,
-   "run": "44739981651",
+   "read_seconds": 943.6,
+   "run": "46191503576",
    "levers": {
-    "program_course_file_check": 16,
-    "reconcile_steps": 9,
+    "reconcile_steps": 14,
+    "program_course_file_check": 11,
     "reader_page_search": 8,
     "paid_read": 3
    },
    "collection": {
     "program_reader": {
-     "records": 100,
+     "records": 105,
      "models": {
-      "claude-opus-5-5": 100
+      "claude-opus-5-5": 105
      },
-     "run": "44739981651",
-     "at": "2026-11-20T12:57:27Z",
-     "cost_usd": 6.62,
+     "run": "46191503576",
+     "at": "2026-11-28T21:26:18Z",
+     "cost_usd": 6.75,
      "platform": "courseleaf"
     },
     "slo_read": null,
-    "plo_programs": 100,
+    "plo_programs": 105,
     "ppm_member": null,
     "maps": {
      "held": 0,
