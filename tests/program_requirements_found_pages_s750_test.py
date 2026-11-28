@@ -312,6 +312,80 @@ check(one_wrong["tested"] == 38 and one_wrong["right"] == 37 and one_wrong["wron
       "THE RECALL REPORTS A WRONG: a certificate whose passing record was read from its degree's page is given its "
       "own titled page; 37 of 38 right is over the floor, and the one wrong answer keeps the read off (%s)"
       % one_wrong["wrongs"])
+
+# Sam, 2026-11-28 11:24 AM PT: a confirmed oracle error no longer counts against the gate; probable and
+# unconfirmed still do. The fixture below is the same "one wrong" college (80002), judged three ways.
+print("3b. Sam's ruling: a confirmed oracle error does not count; probable or unconfirmed does")
+_real_verdicts = C.NCL_ORACLE_VERDICTS
+
+
+def _recall_with_verdicts(rows, college_name=None):
+    import tempfile
+    fd, path = tempfile.mkstemp(suffix=".json")
+    os.close(fd)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump({"verdicts": rows}, fh)
+    C.NCL_ORACLE_VERDICTS = path
+    try:
+        programs, pages, filed = college(wrong=True)
+        return C.ncl_found_recall(programs, C.ncl_pages(pages, FIX, REG["catalog_year"]), filed.get, college_name)
+    finally:
+        C.NCL_ORACLE_VERDICTS = _real_verdicts
+        os.remove(path)
+
+
+def _row(verdict, confidence, college_="College of San Mateo", cn="80002"):
+    return {"college": college_, "control_number": cn, "verdict": verdict, "confidence": confidence}
+
+
+confirmed = _recall_with_verdicts([_row("oracle_error", "confirmed")], "College of San Mateo")
+check(confirmed["raw_wrong"] == 1 and confirmed["wrong"] == 0 and confirmed["clears"]
+      and confirmed["oracle_errors_dropped"] == ["80002"]
+      and confirmed["wrongs"] == []
+      and confirmed["right"] == 37 and confirmed["tested"] == 38,
+      "a confirmed oracle error is dropped from the counted wrongs and the college clears (raw_wrong stays 1): %s"
+      % {k: confirmed[k] for k in ("raw_wrong", "wrong", "clears", "oracle_errors_dropped")})
+
+probable = _recall_with_verdicts([_row("oracle_error", "probable")], "College of San Mateo")
+check(probable["raw_wrong"] == 1 and probable["wrong"] == 1 and not probable["clears"]
+      and probable["oracle_errors_dropped"] == []
+      and probable["wrongs"][0]["control_number"] == "80002",
+      "a probable oracle error still counts, and the college does not clear")
+
+unconfirmed = _recall_with_verdicts([_row("unconfirmed", "unconfirmed")], "College of San Mateo")
+check(unconfirmed["raw_wrong"] == 1 and unconfirmed["wrong"] == 1 and not unconfirmed["clears"]
+      and unconfirmed["oracle_errors_dropped"] == [],
+      "an unconfirmed wrong still counts, and the college does not clear")
+
+wrong_stands = _recall_with_verdicts([_row("wrong_stands", "confirmed")], "College of San Mateo")
+check(wrong_stands["wrong"] == 1 and not wrong_stands["clears"],
+      "a confirmed real wrong (wrong_stands) still counts")
+
+other_college = _recall_with_verdicts([_row("oracle_error", "confirmed", "College of San Mateo")], "Skyline College")
+check(other_college["wrong"] == 1 and not other_college["clears"]
+      and other_college["oracle_errors_dropped"] == [],
+      "a confirmed oracle error at another college is not dropped here")
+
+# The live San Mateo file: its three confirmed oracle errors are the only ones the ruling drops.
+sm = C.ncl_confirmed_oracle_errors("College of San Mateo")
+all_confirmed = C.ncl_confirmed_oracle_errors()
+check(sm == {"05745", "10927", "33393"} and sm == all_confirmed,
+      "the live verdicts file names exactly San Mateo's three confirmed oracle errors: %s" % sorted(sm))
+live = C.ncl_gate_after_oracle_verdicts(
+    {"tested": 55, "right": 47, "wrong": 3, "recall": 0.855,
+     "wrongs": [{"control_number": n, "found": "x", "read_from": "y"} for n in ("05745", "10927", "33393")]},
+    "College of San Mateo")
+check(live["wrong"] == 0 and live["raw_wrong"] == 3 and live["clears"]
+      and set(live["oracle_errors_dropped"]) == sm,
+      "San Mateo's live capture (55 tested, 47 right, 3 confirmed oracle errors) clears under the ruling: %s" % live)
+
+# A college with a confirmed real wrong and probable/unconfirmed rows still does not clear.
+sky = C.ncl_gate_after_oracle_verdicts(
+    {"tested": 42, "right": 35, "wrong": 1, "recall": 0.833,
+     "wrongs": [{"control_number": "39394", "found": "x", "read_from": "y"}]},
+    "Skyline College")
+check(sky["wrong"] == 1 and not sky["clears"] and sky["oracle_errors_dropped"] == [],
+      "Skyline 39394 is a confirmed real wrong and still keeps the college off")
 programs_w, pages_w, filed_w = college(wrong=True)
 feats_w = C.ncl_pages(pages_w, FIX, REG["catalog_year"])
 own_w = {cn: C.page_stem(r["source_url"]) for cn, r in filed_w.items()}

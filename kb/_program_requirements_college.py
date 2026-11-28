@@ -2234,7 +2234,58 @@ def ncl_asks_found(college: str) -> bool:
     return college in ncl_asking()
 
 
-def ncl_found_recall(programs: list[dict], pages: list[dict], filed) -> dict:
+# Sam, 2026-11-28 11:24 AM PT: a CONFIRMED oracle error, where the finder picked the right page and the saved
+# record was read from the wrong page, no longer counts against the college at this gate. Probable and
+# unconfirmed cases still count. The file names each judged wrong (control number and college); ncl_found_recall
+# still reports every raw mismatch, and ncl_gate_after_oracle_verdicts drops only the confirmed ones before
+# "clears" is decided. Nothing else about the floor (0.8 of at least 30 tested, none remaining wrong) changes.
+NCL_ORACLE_VERDICTS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                   "found_pages_wrong_verdicts_2026-11-28.json")
+
+
+def ncl_confirmed_oracle_errors(college: str | None = None) -> set[str]:
+    """Control numbers whose wrong is a confirmed oracle error (Sam's Nov 28 ruling). college, when given,
+    limits the set to that college's confirmed rows. A missing or unreadable file is an empty set: no wrong
+    is dropped without a recorded verdict."""
+    try:
+        with open(NCL_ORACLE_VERDICTS, encoding="utf-8") as fh:
+            rows = json.load(fh).get("verdicts") or []
+    except (OSError, ValueError):
+        return set()
+    out = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        if row.get("verdict") != "oracle_error" or row.get("confidence") != "confirmed":
+            continue
+        if college is not None and row.get("college") != college:
+            continue
+        cn = str(row.get("control_number") or "")
+        if cn:
+            out.add(cn)
+    return out
+
+
+def ncl_gate_after_oracle_verdicts(found_read: dict, college: str | None = None) -> dict:
+    """Apply Sam's Nov 28 ruling to a found_read measurement: drop confirmed oracle errors from the wrongs
+    that the gate counts, leave probable and unconfirmed in, and recompute wrong and clears. Raw wrongs stay
+    on the measurement as raw_wrongs / raw_wrong so a capture still reports what the lookup returned.
+    Recall stays right / tested (confirmed oracle errors were never 'right')."""
+    raw = list(found_read.get("wrongs") or [])
+    confirmed = ncl_confirmed_oracle_errors(college)
+    counted = [w for w in raw if str(w.get("control_number") or "") not in confirmed]
+    dropped = [w for w in raw if str(w.get("control_number") or "") in confirmed]
+    tested = found_read.get("tested") or 0
+    right = found_read.get("right") or 0
+    recall = found_read.get("recall")
+    clears = bool(tested >= NCL_READ_MIN_TESTED and tested and right / tested >= NCL_READ_FLOOR and not counted)
+    return {"wrongs": counted[:20], "wrong": len(counted), "raw_wrongs": raw[:20], "raw_wrong": len(raw),
+            "oracle_errors_dropped": [w.get("control_number") for w in dropped],
+            "clears": clears}
+
+
+def ncl_found_recall(programs: list[dict], pages: list[dict], filed, college: str | None = None) -> dict:
+
     """The lookup's recall in the open setting, against answers already held (S750).
 
     SUBJECTS: every closed-list program whose filed record passes as the live table counts it (_passing_filed_rec)
@@ -2273,9 +2324,10 @@ def ncl_found_recall(programs: list[dict], pages: list[dict], filed) -> dict:
             wrongs.append({"control_number": prog["control_number"], "title": prog.get("title"),
                            "award": prog.get("award"), "found": ans["page"]["url"], "read_from": rec.get("source_url")})
     recall = round(right / tested, 3) if tested else None
-    return {"tested": tested, "right": right, "wrong": len(wrongs), "not_found": not_found, "recall": recall,
-            "wrongs": wrongs[:20], "not_read": not_read, "floor": NCL_READ_FLOOR, "min_tested": NCL_READ_MIN_TESTED,
-            "clears": bool(tested >= NCL_READ_MIN_TESTED and right / tested >= NCL_READ_FLOOR and not wrongs)}
+    out = {"tested": tested, "right": right, "wrong": len(wrongs), "not_found": not_found, "recall": recall,
+           "wrongs": wrongs[:20], "not_read": not_read, "floor": NCL_READ_FLOOR, "min_tested": NCL_READ_MIN_TESTED}
+    out.update(ncl_gate_after_oracle_verdicts(out, college))
+    return out
 
 
 def ncl_reads_found(college: str, recall: dict | None) -> bool:
@@ -2353,7 +2405,7 @@ def ncl_file_found(college: str, recs: list[dict], programs: list[dict], pages: 
     it files what it filed before S748."""
     found_read = None
     if ncl_asks_found(college):
-        found_read = ncl_found_recall(programs, ncl_pages(pages, college, reg.get("catalog_year")), filed)
+        found_read = ncl_found_recall(programs, ncl_pages(pages, college, reg.get("catalog_year")), filed, college)
         found_read["reads"] = ncl_reads_found(college, found_read)
         print("found pages: the lookup finds %d of %d held answers on these pages (wrong %d, not found %d; the floor "
               "is %.0f%% of at least %d, none wrong): %s"
