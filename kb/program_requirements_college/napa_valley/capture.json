@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 127,
  "with_closed_list": 111,
- "started": "2026-11-20T12:57:27Z",
+ "started": "2026-11-28T21:26:18Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.napavalley.edu/sitemap.xml",
@@ -57,7 +57,8 @@
     "page_title": "Administration of Justice: AS Degree | Napa Valley College",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "11495",
@@ -69,7 +70,9 @@
     "page_title": "University Preparation for a Specific Major: Associate of Arts Degree | Napa Valley College",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "18047",
@@ -81,7 +84,8 @@
     "page_title": "EMT-P Paramedic: AS Degree | Napa Valley College",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "18048",
@@ -93,7 +97,8 @@
     "page_title": "EMT-P Paramedic: Certificate of Achievement | Napa Valley College",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "19120",
@@ -105,7 +110,8 @@
     "page_title": "Psychology: AA Degree | Napa Valley College",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "32306",
@@ -117,7 +123,8 @@
     "page_title": "Political Science: AA-T Degree | Napa Valley College",
     "awards": [
      "adt"
-    ]
+    ],
+    "filed": true
    }
   ],
   "other_programs": [
@@ -204,13 +211,34 @@
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 88,
+   "right": 82,
+   "wrong": 0,
+   "not_found": 6,
+   "recall": 0.932,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "filed": 5,
+   "unfiled": {
+    "rule B": 1
+   }
+  }
  },
  "loads": 201,
- "seconds": 958.3,
- "found": 103,
+ "seconds": 943.6,
+ "found": 108,
  "by_method": {
-  "no_closed_list": 16,
+  "catalog_lookup": 5,
+  "no_closed_list": 11,
   "not_found": 7,
   "page_claimed": 1,
   "sitemap_page": 103
@@ -426,58 +454,89 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/napa_valley",
-  "kept": 67,
+  "kept": 99,
   "kept_moved": 0,
-  "programs": 36,
+  "programs": 5,
   "list": [
    {
-    "control_number": "03670",
-    "title": "Accounting",
+    "control_number": "03707",
+    "title": "Administration of Justice",
     "award": "A.S. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/accounting/accounting-as/",
-    "coverage": 0.769,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/accounting/accounting-as/",
-    "was_coverage": 0.615,
-    "was_method": "sitemap_page"
+    "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/administration-of-justice-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
+   {
+    "control_number": "18047",
+    "title": "EMT-P: Paramedic",
+    "award": "A.S. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/emergency-medical-services/emt-p-paramedic-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18048",
+    "title": "EMT-P: Paramedic",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.napavalley.edu//areas-of-study/emergency-medical-services/emt-p-paramedic-certificate-of-achievement/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19120",
+    "title": "Psychology",
+    "award": "A.A. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/psychology/psychology-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "32306",
+    "title": "Political Science",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/political-science/political-science-aa-t/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [
+   {
+    "control_number": "42609",
+    "title": "Business Administration 2.0",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/business-administration-as-t-2.0/",
+    "coverage": 0.818,
+    "was_coverage": 0.818
+   }
+  ],
+  "held_opens_on_list": [],
+  "only": [
+   "03707",
+   "18047",
+   "18048",
+   "19120",
+   "32306"
+  ],
+  "not_named": [
    {
     "control_number": "19126",
     "title": "Studio Arts-Painting and Drawing Emphasis",
     "award": "A.A. Degree",
     "url": "https://catalog.napavalley.edu//getting-your-degree/c-id/",
     "coverage": 0.846,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "19127",
-    "title": "Studio Arts-Ceramics Emphasis",
-    "award": "A.A. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/arts/studio-arts-aa/",
-    "coverage": 0.933,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/arts/studio-arts-aa/",
-    "was_coverage": 0.8,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "22827",
-    "title": "Art History",
-    "award": "A.A. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/art-history/art-history-aa/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/art-history/art-history-aa/",
-    "was_coverage": 0.818,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30819",
-    "title": "Mathematics",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/mathematics/mathematics-2.0-as-t/",
-    "coverage": 0.875,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/mathematics/mathematics-2.0-as-t/",
-    "was_coverage": 0.625,
+    "was_url": "https://catalog.napavalley.edu//getting-your-degree/c-id/",
+    "was_coverage": 0.846,
     "was_method": "sitemap_page"
    },
    {
@@ -486,128 +545,8 @@
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/law-enforcement-administration-of-justice-certificate-of-achievement/",
     "coverage": 0.8,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "31467",
-    "title": "Communication Studies",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/communication-studies/communication-studies-2.0-aa-t/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/communication-studies/communication-studies-2.0-aa-t/",
-    "was_coverage": 0.917,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31468",
-    "title": "Sociology",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/sociology/sociology-aa-t/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/sociology/sociology-aa-t/",
-    "was_coverage": 0.93,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31676",
-    "title": "Art History",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/art-history/art-history-aa-t/",
-    "coverage": 0.95,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/art-history/art-history-aa-t/",
-    "was_coverage": 0.85,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31686",
-    "title": "Studio Arts",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/arts/studio-arts-aa-t/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/arts/studio-arts-aa-t/",
-    "was_coverage": 0.867,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "32313",
-    "title": "Administration of Justice",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/administration-of-justice-as-t/",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "32351",
-    "title": "Anthropology",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/anthropology/anthropology-aa-t/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/anthropology/anthropology-aa-t/",
-    "was_coverage": 0.964,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "32822",
-    "title": "Business Administration",
-    "award": "A.S. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/business-administration-as/",
-    "coverage": 0.846,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/business-administration-as/",
-    "was_coverage": 0.692,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "33722",
-    "title": "History",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/history/history-aa-t/",
-    "coverage": 0.963,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/history/history-aa-t/",
-    "was_coverage": 0.926,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "35795",
-    "title": "Physics",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/physics/physics-2.0-as-t/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/physics/physics-2.0-as-t/",
-    "was_coverage": 0.667,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "36251",
-    "title": "Natural Science",
-    "award": "A.S. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/biology/natural-science-as/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/biology/natural-science-as/",
-    "was_coverage": 0.944,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "36312",
-    "title": "Digital Art and Graphic Design",
-    "award": "A.A. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/digital-art-and-design/graphic-design-aa/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/digital-art-and-design/graphic-design-aa/",
-    "was_coverage": 0.867,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "36313",
-    "title": "Entrepreneurship",
-    "award": "A.S. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/entrepreneurship-as/",
-    "coverage": 0.857,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/entrepreneurship-as/",
-    "was_coverage": 0.714,
+    "was_url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/law-enforcement-administration-of-justice-certificate-of-achievement/",
+    "was_coverage": 0.8,
     "was_method": "sitemap_page"
    },
    {
@@ -616,184 +555,11 @@
     "award": "A.A. Degree",
     "url": "https://catalog.napavalley.edu//getting-your-degree/",
     "coverage": 0.867,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "40867",
-    "title": "Film, Television and Electronic Media",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/film-studies/film-television-and-electronic-media-as-t/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/film-studies/film-television-and-electronic-media-as-t/",
-    "was_coverage": 0.9,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "40869",
-    "title": "Social Work and Human Services",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/human-services/social-work-and-human-services-aa-t/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/human-services/social-work-and-human-services-aa-t/",
-    "was_coverage": 0.769,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41498",
-    "title": "Computer Science",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/computer-science/computer-science-as-t/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/computer-science/computer-science-as-t/",
-    "was_coverage": 0.8,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "42590",
-    "title": "Law Enforcement-Community Policing",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/law-enforcement-community-policing-coa/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/ethnic-studies/ethnic-studies-aa/",
-    "was_coverage": 0.5,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "42591",
-    "title": "Law Enforcement-Juvenile Justice",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/law-enforcement-juvenile-justice-coa/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//getting-your-degree/c-id/",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "42592",
-    "title": "Law Enforcement-Mental Health and Addiction",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/law-enforcement-mental-health-addiction-coa/",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "42609",
-    "title": "Business Administration 2.0",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/business-administration-as-t-2.0/",
-    "coverage": 0.818,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/business-administration-as-t-2.0/",
-    "was_coverage": 0.545,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43353",
-    "title": "Law Enforcement-Crime Scene Investigation",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/law-enforcement-crime-scene-investigation-coa/",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "43354",
-    "title": "Law Enforcement-Career Preparation",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/law-enforcement-career-preparation-coa/",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "43712",
-    "title": "Environmental Science",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/environmental-sciences/environmental-science-as-t/",
-    "coverage": 0.923,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/environmental-sciences/environmental-science-as-t/",
-    "was_coverage": 0.769,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43889",
-    "title": "Social Justice Studies-Gender Studies",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/sociology/sjs-gender-studies-aa-t/",
-    "coverage": 0.96,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/sociology/sjs-gender-studies-aa-t/",
-    "was_coverage": 0.92,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44506",
-    "title": "Graphic Design",
-    "award": "A.A. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/digital-art-and-design/graphic-design-aa/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/digital-art-and-design/graphic-design-aa/",
-    "was_coverage": 0.9,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44507",
-    "title": "Digital Art",
-    "award": "A.A. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/digital-art-and-design/digital-art-aa/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/digital-art-and-design/digital-art-aa/",
-    "was_coverage": 0.909,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44508",
-    "title": "Communication Studies 2.0",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/communication-studies/communication-studies-2.0-aa-t/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/communication-studies/communication-studies-2.0-aa-t/",
-    "was_coverage": 0.923,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44535",
-    "title": "Economics",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/economics/economics-aa-t/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/economics/economics-aa-t/",
-    "was_coverage": 0.792,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44536",
-    "title": "Social Justice Studies-LGBTQ Studies",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/sociology/sjs-lgbtq-studies-aa-t/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/sociology/sjs-lgbtq-studies-aa-t/",
-    "was_coverage": 0.966,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46488",
-    "title": "Mathematics 2.0",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/mathematics/mathematics-2.0-as-t/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.napavalley.edu//areas-of-study/mathematics/mathematics-2.0-as-t/",
-    "was_coverage": 0.778,
+    "was_url": "https://catalog.napavalley.edu//getting-your-degree/",
+    "was_coverage": 0.867,
     "was_method": "sitemap_page"
    }
   ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -818,6 +584,10 @@
    "sha256": "5bd119f14936fe8331b686088224d9f6a728da865b2b8b6f77863a2caf51f329",
    "url": "https://catalog.napavalley.edu//areas-of-study/respiratory-care/respiratory-care-as/"
   },
+  "03707": {
+   "sha256": "feb8fa5145daa6b3b87352251dcf0b42e7f1d852a88cf66a6bec1ac9c50b5b09",
+   "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/administration-of-justice-as/"
+  },
   "03708": {
    "sha256": "2ac26edf5b81e273e8db9f066f1dc3f6932b6d7e167623b73e0d79850ece9556",
    "url": "https://catalog.napavalley.edu//areas-of-study/child-and-family-studies-and-education/child-and-family-studies-as/"
@@ -834,6 +604,14 @@
    "sha256": "8c9a479d7eb8f3c6250f39de7574262198f71026d044b549f507815659da7ce6",
    "url": "https://catalog.napavalley.edu//areas-of-study/human-services/human-services-as/"
   },
+  "18047": {
+   "sha256": "84e35bb733c7e5b1ab0689f8a976eb47b6e021eaf51cfdc986da3fe61c398b72",
+   "url": "https://catalog.napavalley.edu//areas-of-study/emergency-medical-services/emt-p-paramedic-as/"
+  },
+  "18048": {
+   "sha256": "c39c66422515cb19944692a45493b05b95ca065ae12a80823284892c2cf3d05b",
+   "url": "https://catalog.napavalley.edu//areas-of-study/emergency-medical-services/emt-p-paramedic-certificate-of-achievement/"
+  },
   "19036": {
    "sha256": "3ffe52839485aa9731665fbb22fb792f352e693cdb4845914b957a937b6b03da",
    "url": "https://catalog.napavalley.edu//areas-of-study/hospitality-culinary-and-tourism-management/hospitality-management-certificate-of-achievement/"
@@ -849,6 +627,10 @@
   "19117": {
    "sha256": "4b9e83d63c02a487ab5ce266201eb6fa29961e4ca9712328bf8682c89347f984",
    "url": "https://catalog.napavalley.edu//areas-of-study/music/musical-theater-aa/"
+  },
+  "19120": {
+   "sha256": "8d14804316a244f59c92b19039c400367aa5e190d423ffacb26fc3c2427da2bd",
+   "url": "https://catalog.napavalley.edu//areas-of-study/psychology/psychology-aa/"
   },
   "19123": {
    "sha256": "696cada86a622ddb1d99efd12fa218a2c64e1369b8abd681647e09bacb8b38cf",
@@ -933,6 +715,10 @@
   "31745": {
    "sha256": "c550996f485e5a39ca2e5cddcf756f616c3446e621ea8279852481f622b35dab",
    "url": "https://catalog.napavalley.edu//areas-of-study/kinesiology/kinesiology-aa-t/"
+  },
+  "32306": {
+   "sha256": "09de3014b4a1fa486efc1f0e48701241c8df78261935af0ae93b01e765884bba",
+   "url": "https://catalog.napavalley.edu//areas-of-study/political-science/political-science-aa-t/"
   },
   "32313": {
    "sha256": "b7cc8c8c26731df3f31393cdd3750e5b4b98f6dfbce89031b261403a95c40837",
@@ -1107,7 +893,7 @@
    "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/law-enforcement-mental-health-addiction-coa/"
   },
   "42609": {
-   "sha256": "716594cca3847c38b48312c80ae9f577907501b9045737194fbe1ea539de531f",
+   "sha256": "e956f4f226a3e092d63df0401b0aac8e8c7df9dca9ef0852c64ee00cbaa564b7",
    "url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/business-administration-as-t-2.0/"
   },
   "43353": {
@@ -1211,5 +997,5 @@
    "url": "https://catalog.napavalley.edu//areas-of-study/respiratory-care/respiratory-care-bs/"
   }
  },
- "run": "44739981651"
+ "run": "46191503576"
 }
