@@ -274,5 +274,29 @@ desc = "https://c.edu/course-descriptions/vit.php"
 check(C.low_coverage_source("Fixture College", VIT_PROG, REG7, dict(NM, url=desc), [vit_page(desc)], set()) is None,
       "KEEP HARD, rule B: a course-descriptions page is never filed, whatever its label")
 
+# ── conversion 8: places_none converts only after a title-and-award check ──
+PN = filed(score(cov=True, placed=0, listed=6), "P1")
+OWN = {"method": "sitemap_page", "source": {"url": "https://c.edu/p1.php", "label": {"award": 1, "title": 1.0}}}
+OTHER = {"method": "sitemap_page", "source": {"url": "https://c.edu/p1.php", "label": {"award": 0, "title": 1.0}}}
+r8 = B.assess(PN, OWN)
+check(r8["refused"] is None and "places_none_of_list" in [f["code"] for f in r8[B.FLAGS]]
+      and r8[B.BAR]["factors"]["course_list_match"] == B.PLACES_NONE_LIST and r8[B.BAR]["value"] == 10,
+      "a record placing none of the list on a page that names the title and award is kept, bar 10, flagged")
+r8x = B.assess(PN, OTHER)
+check(r8x["refused"] and r8x[B.BAR]["value"] == 0 and r8x[B.FLAGS] == [] and B.assess(PN)["refused"],
+      "KEEP HARD, known wrong: the same record on a page whose heading misses the award scores 0 and is refused")
+check(B.title_award_match({"method": "pdf_pages", "source": {"heading_named": True}})
+      and not B.title_award_match({"method": "pdf_pages", "source": {"heading_named": False}}),
+      "a PDF block passes the check when its heading names the program")
+r = census_of({"P1": dict(OWN, title="P1"), "P2": dict(OTHER, title="P2")},
+              {"P1": filed(score(cov=True, placed=0, listed=6, arith="unequal"), "P1"),
+               "P2": filed(score(cov=True, placed=0, listed=6, arith="unequal"), "P2")})
+check(collected(r).get("P1", {}).get("bar") == 10 and "P2" not in collected(r)
+      and {p["control_number"]: p["cause"] for p in r["programs"]} == {"P2": "places_none"},
+      "the census collects the title-and-award one and keeps the other in the gap as places_none")
+check(B.refusal({"error": "timeout"}) and B.refusal({"record": {"program": {}}})
+      and B.refusal(filed(score()), None) is None,
+      "KEEP HARD, no record: an extraction error or a record with no blocks is refused; a real record is not")
+
 print("\n%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)

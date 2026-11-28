@@ -614,8 +614,10 @@ def college_records(pilot_keys: set) -> list[tuple]:
             if filed.get("error") or not filed.get("record") or \
                     (filed["college"], filed["control_number"]) in pilot_keys:
                 continue
-            if places_none(filed.get("score")):
-                continue   # another program's page: Sam, Open Asks Sheet 62 card 1 ("remove them")
+            if places_none(filed.get("score")) and B.refusal(filed, source_of(path, filed)):
+                # another program's page: Sam, Open Asks Sheet 62 card 1 ("remove them"). Since S752 (conversion 8)
+                # one whose page names the program's title and award shows, flagged places_none_of_list.
+                continue
             out.append(("%s_%s" % (os.path.basename(folder), filed["control_number"]), path, filed, cap))
     return out
 

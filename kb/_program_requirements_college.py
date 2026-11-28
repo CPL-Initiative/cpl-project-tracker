@@ -9086,7 +9086,9 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
             why = "a total that is not a number"
         elif not run.isdigit():
             why = "no extraction run"
-        elif places_none(rec.get("score")):
+        elif places_none(rec.get("score")) and B.refusal(rec, srcs_by_cn.get(str(key))):
+            # Conversion 8 (S752): only where the page does not name the program's title and award; one that does is
+            # loaded with its bar (places_none_of_list, course_list_match 10).
             why = "places none of its listed courses (another program's page)"
         if why:
             skipped.append({"control_number": key, "why": why})
