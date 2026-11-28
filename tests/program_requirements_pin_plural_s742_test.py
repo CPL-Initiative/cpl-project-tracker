@@ -301,6 +301,9 @@ import _program_requirements_reconcile as R  # noqa: E402
 
 STEPS = R.load_steps()
 STAGE_CASE = ("coastline_community", "43057")   # the one page the rule before S742 held wrongly (preview 46008933093)
+# A refused program a pin stages before a read through the pin files it: College of the Canyons 37868, pinned in S752
+# (free capture 46181985419; d-canyons-37868-needs-pin-s750), the same case as Coastline's until its paid read files it.
+PINNED_UNREAD = {("college_of_the_canyons", "37868")}
 st = collections.Counter()
 wrong_before, wrong_after, pin_not_entry = [], [], []
 for folder in sorted(glob.glob(os.path.join(ROOT, "kb", "program_requirements_college", "*", ""))):
@@ -360,8 +363,8 @@ check(st["colleges"] >= 100 and st["pinned"] >= 100 and st["refused"] >= 50,
       % (st["colleges"], st["pinned"], st["refused"]))
 check(not pin_not_entry, "every pinned page filed is one the college's reconcile entry pins for its program (%s)"
       % pin_not_entry[:5])
-check(set(wrong_before) <= {STAGE_CASE} and (ON_ITS_PAGE or wrong_before == [STAGE_CASE]),
-      "the rule before S742 held one pinned page, Coastline 43057's in preview 46008933093, until a read through the "
+check(set(wrong_before) <= {STAGE_CASE} | PINNED_UNREAD and (ON_ITS_PAGE or STAGE_CASE in wrong_before),
+      "the rule before S742 held only the named pinned pages (Coastline 43057, preview 46008933093; Canyons 37868, S752), until a read through the "
       "pin files it (%s)" % wrong_before)
 check(not wrong_after and st["held_after"] == st["held_before"] - len(wrong_before),
       "as it stands the rule stages every pinned page and holds every other page of a refused program: no wrong "
