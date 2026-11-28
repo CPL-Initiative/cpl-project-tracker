@@ -1670,7 +1670,11 @@ try:
     check([r["extracted_run"] for r in rows] == ["37961137169", "37966828676"],
           "each row keeps the extraction run that read it, so a record kept from an earlier run says so")
     check(set(rows[0]["record"]) == {"program", "blocks"} and rows[0]["catalog_year"] == "2026-2027"
-          and rows[0]["checks"] == {"coverage": True, "invented": True, "arithmetic": "equal", "placed": 11, "listed": 12},
+          # S752 (r-no-hard-gates-confidence-bars-sam-2026-11-28): the checks also carry the bar and its flags.
+          and {k: v for k, v in rows[0]["checks"].items() if k not in ("confidence_bar", "flags")}
+          == {"coverage": True, "invented": True, "arithmetic": "equal", "placed": 11, "listed": 12}
+          and isinstance(rows[0]["checks"]["confidence_bar"]["value"], int)
+          and 0 <= rows[0]["checks"]["confidence_bar"]["value"] <= 100 and isinstance(rows[0]["checks"]["flags"], list),
           "a row carries the record as a reader renders it (no working notes), the year, the three checks, "
           "and the scorer's placed and listed counts for the Records view")
 

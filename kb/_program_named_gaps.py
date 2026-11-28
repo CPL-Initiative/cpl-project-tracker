@@ -152,6 +152,12 @@ ARITH_SCORE = {"major_total_differs": 30, "no_units_printed": 40, "no_units_read
                "lists_past_their_figure": 60, "section_cut_off": 20,
                "noted_figures_differ": 40, "noted_unit_floor": 70, "lists_not_closed": 30, "no_own_page_total": 20,
                "pool_figure_not_read": 40}
+# Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 1: the generic units gap. A record whose
+# coverage and invented pass and whose units do not add up, with no named gap's rule matching, is collected with this
+# flag; its unit_arithmetic runs 20-50 (kb/_program_confidence_bar.py units_factor), so it has no fixed ARITH_SCORE.
+UNITS_GAP = "units_dont_add_up"
+GAPS[UNITS_GAP] = ("The program's units as read do not add up to the total the catalog prints, and no catalog wording "
+                   "explains the difference yet.")
 MAJOR_NOT_EXACT = "the major does not match the catalog's major total exactly"
 NO_UNITS_WHY = re.compile(r"^a required course in '.*' has no units$")
 PRINTED_NO_UNITS = re.compile(r"\b(?:no|without)\s+units\b|\bunits?\s+(?:are\s+|is\s+)?not\s+(?:printed|listed|given)\b"
@@ -314,7 +320,16 @@ def confidence(filed: dict, gap: str | None, method: str | None = None, year_ok:
                             or gap in ("section_cut_off", "noted_section_cut_off", "heading_not_in_text")):
         # A record whose section runs past the read (S713) places the courses it read, not the program's list.
         clm = min(clm, MAY_CONTINUE_CAP)
-    return {"unit_arithmetic": 100 if a.get("pass") else ARITH_SCORE.get(gap, 0),
+    if a.get("pass"):
+        arith = 100
+    elif gap == UNITS_GAP or (gap is None and collectable(sc)):
+        # Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 1: a failing units check that no
+        # named gap explains is the generic units gap, 20-50 by how far the sum misses (kb/_program_confidence_bar.py).
+        import _program_confidence_bar as B
+        arith = B.units_factor(a)
+    else:
+        arith = ARITH_SCORE.get(gap, 0)
+    return {"unit_arithmetic": arith,
             "course_list_match": clm,
             "ge_pattern": ge, "catalog_year": 100 if year_ok in (True, None) else 60,
             "source": min(FOUND_SOURCE.get(method or "", UNKNOWN_SOURCE), OTHER_PAGE_SOURCE)

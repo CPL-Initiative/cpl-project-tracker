@@ -32,6 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _program_requirements_units_rules as U  # noqa: E402
 import _harvest_gap_census as G  # noqa: E402
+import _program_confidence_bar as B  # noqa: E402  (S752: receipts compare checks less the bar)
 import collection_lane as CL  # noqa: E402
 
 checks, failures = [0], []
@@ -396,7 +397,7 @@ if os.path.isfile(RECEIPT):
     images = {}
     for college in sorted({r["college"] for r in full}):
         for row in C.load_rows(college)[0]:
-            images[(college, str(row["control_number"]))] = row
+            images[(college, str(row["control_number"]))] = dict(row, checks=B.without_bar(row["checks"]))  # S752
     # Two later plans touch S680's rows, never the same row. S681's named gaps (kb/_program_named_gaps.py) give the
     # five A5 rows a unit-arithmetic score and its note: the load posts that plan's checks. A row S681's units rules
     # correct (its paired alternatives) carries that receipt's after-image; its before-image is S680's.
@@ -547,7 +548,8 @@ if os.path.isfile(RECEIPT_681):
     imgs = {}
     for college in sorted({r["college"] for r in full681}):
         for row in C.load_rows(college)[0]:
-            imgs[(college, str(row["control_number"]))] = row
+            # S752: the load's checks carry the confidence bar; a receipt written before it compares without it.
+            imgs[(college, str(row["control_number"]))] = dict(row, checks=B.without_bar(row["checks"]))
     check(all((imgs.get((r["college"], str(r["control_number"]))) or {}).get("record") == r["after_image"]["record"]
               and imgs[(r["college"], str(r["control_number"]))]["checks"] == r["after_image"]["checks"]
               for r in full681), "the load posts the S681 after-image for every full-row record")

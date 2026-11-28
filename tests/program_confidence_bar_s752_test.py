@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""No hard gates: every pass/fail gate in the harvest becomes a 0-100 confidence bar plus a public flag.
+
+WHY. Sam, 2026-11-28 3:17 PM PT (relayed in S752; r-no-hard-gates-confidence-bars-sam-2026-11-28): "no hard gates
+keep data out of collection. Convert every pass/fail gate in the harvest into a 0-100 confidence bar plus a public
+flag ... Nothing is hidden. Give me a worst-first triage view." kb/_program_confidence_bar.py names the two fields
+(confidence_bar, flags) and computes them; the census collects what a gate once held, worst first. Each section
+below pins one conversion: the case a gate once held is now collected with its bar and its flag, and each case that
+stays hard (a known-wrong page scores 0; rule B still refuses) is still refused. Fixtures live in a scratch
+directory, never the committed or live files.
+
+Run from repo root: python3 tests/program_confidence_bar_s752_test.py
+"""
+import json
+import os
+import shutil
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import _program_confidence_bar as B  # noqa: E402
+import _program_named_gaps as NG  # noqa: E402
+import _program_requirements_score as S  # noqa: E402
+import _harvest_gap_census as G  # noqa: E402
+
+checks, failures = [0], []
+
+
+def check(cond, msg):
+    checks[0] += 1
+    print(("ok   " if cond else "FAIL ") + msg)
+    if not cond:
+        failures.append(msg)
+
+
+def score(cov=True, inv=True, arith="equal", placed=3, listed=3, computed=None, stated=None, apass=None, **kw):
+    a = {"status": arith, "pass": arith == "equal" if apass is None else apass, "why": []}
+    if computed is not None:
+        a["computed"] = computed
+    if stated is not None:
+        a["stated"] = stated
+    out = {"measure": "units", "coverage": {"pass": cov, "placed": placed, "listed": listed,
+                                            "share": (placed / listed) if listed else None},
+           "invented": {"pass": inv}, "arithmetic": a}
+    out.update(kw)
+    return out
+
+
+def filed(sc, cn="00001", college="Alpha College", blocks=None):
+    return {"college": college, "control_number": cn, "score": sc,
+            "record": {"program": {"measure": "units", "total_units": {"min": 30, "max": 30}},
+                       "blocks": [{"rule": "all", "courses": []}] if blocks is None else blocks}}
+
+
+def write(base, slug, college, sources, records):
+    d = os.path.join(base, slug)
+    os.makedirs(os.path.join(d, "records"))
+    json.dump({"college": college, "cost_per_program": 0.1}, open(os.path.join(d, "summary.json"), "w"))
+    json.dump({"college": college, "catalog_url": "https://catalog.%s.edu/" % slug},
+              open(os.path.join(d, "capture.json"), "w"))
+    json.dump([dict({"control_number": cn, "title": cn}, **(s if isinstance(s, dict) else {"method": s}))
+               for cn, s in sources.items()], open(os.path.join(d, "sources.json"), "w"))
+    for cn, f in records.items():
+        json.dump(f, open(os.path.join(d, "records", cn + ".json"), "w"))
+
+
+def census_of(sources, records, live=None):
+    tmp = tempfile.mkdtemp()
+    try:
+        write(tmp, "alpha", "Alpha College", sources, records)
+        committed = G.read_committed(tmp)
+        universe = [{"college": "Alpha College", "control_number": cn} for cn in sources]
+        return G.census(universe, committed, live, {}, None, parked={})
+    finally:
+        shutil.rmtree(tmp)
+
+
+def collected(r):
+    return {m["control_number"]: m for m in r["collected_with_gaps"]["members"]}
+
+
+# ── the fields, named in one place ─────────────────────────────────────────
+check(B.BAR == "confidence_bar" and B.FLAGS == "flags" and B.RULING == "r-no-hard-gates-confidence-bars-sam-2026-11-28",
+      "the two fields are named once, in kb/_program_confidence_bar.py, with the ruling's slug")
+r = B.assess(filed(score()), {"method": "sitemap_page"})
+check(set(r) == {B.BAR, B.FLAGS, "refused"} and set(r[B.BAR]) == {"value", "factors", "discounts", "formula"}
+      and r[B.BAR]["value"] == 100 and r[B.FLAGS] == [] and r["refused"] is None,
+      "a passing record's bar is 100, with no flag: %r" % r)
+check(B.bar_of({"a": 80, "b": 40}, {"d": 0.5})["value"] == 20 and B.bar_of({})["value"] is None,
+      "the bar is the weakest factor times every discount")
+
+# ── conversion 1: units do not add up and no named gap explains it ─────────
+check(B.units_factor({"status": "unequal", "computed": [29, 29], "stated": [29, 30]}) == 50
+      and B.units_factor({"status": "unequal", "computed": [45, 45], "stated": [30, 30]}) == 20
+      and B.units_factor({"status": "unequal", "computed": [33, 33], "stated": [30, 30]}) == 44
+      and B.units_factor({"status": "incomplete", "computed": [0, 0], "stated": [30, 30]}) == 20
+      and B.units_factor({"status": "unstated"}) == 30,
+      "the generic units gap scores 50 at the printed range, falling to 20 at half the figure off")
+f1 = filed(score(arith="unequal", computed=[33, 33], stated=[30, 30]))
+r1 = B.assess(f1, {"method": "sitemap_page"})
+check(r1["refused"] is None and [f["code"] for f in r1[B.FLAGS]] == ["units_dont_add_up"]
+      and r1[B.BAR]["factors"]["unit_arithmetic"] == 44 and 20 <= r1[B.BAR]["value"] <= 50,
+      "a record whose units alone fail carries the generic units flag and a 20-50 bar: %r" % r1[B.BAR])
+check(NG.confidence(f1, None)["unit_arithmetic"] == 44 and NG.confidence(f1, NG.UNITS_GAP)["unit_arithmetic"] == 44
+      and NG.GAPS[NG.UNITS_GAP] == B.FLAG_WORDS[B.UNITS_GAP],
+      "the named gaps' confidence() reads the same generic score, and the flag's words are the gap's sentence")
+check(NG.confidence(filed(score(cov=False, arith="unequal")), None)["unit_arithmetic"] == 0,
+      "confidence() keeps its old 0 for a record that is not collectable on coverage (piles' committed scores hold)")
+r = census_of({"U1": "sitemap_page", "U2": "sitemap_page"},
+              {"U1": filed(score(arith="unequal", computed=[33, 33], stated=[30, 30]), "U1"),
+               "U2": filed(score(), "U2")})
+c = collected(r)
+check("U1" in c and c["U1"]["flags"] == ["units_dont_add_up"] and c["U1"]["bar"] == 44 and r["gap"] == 0
+      and r["passing"] == 1, "the census collects the units-only failure, out of the gap: %r" % c)
+check(r["triage"][0]["control_number"] == "U1" and "## Worst first" in G.render_md(r, "now"),
+      "the triage list sorts the collected worst first, and the report shows it")
+live = {"U1": {"checks": {"coverage": True, "invented": True, "arithmetic": "unequal"}}}
+r = census_of({"U1": "sitemap_page"}, {}, live)
+check(collected(r).get("U1", {}).get("flags") == ["units_dont_add_up"] and collected(r)["U1"]["bar"] == 20,
+      "a live row loaded before the bar existed is collected from its flat checks alone (bar 20)")
+live = {"U1": {"checks": {"coverage": True, "invented": True, "arithmetic": "unequal",
+                          "confidence_bar": {"value": 37, "factors": {}, "discounts": {}, "formula": B.FORMULA},
+                          "flags": [B.flag(B.UNITS_GAP)]}}}
+check(collected(census_of({"U1": "sitemap_page"}, {}, live))["U1"]["bar"] == 37,
+      "a live row the load wrote with its bar is read as written")
+
+print("\n%d checks, %d failures" % (checks[0], len(failures)))
+sys.exit(1 if failures else 0)

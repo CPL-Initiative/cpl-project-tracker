@@ -9008,6 +9008,15 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
     owners_path = os.path.join(dest, "tab_owners.json")
     owners = tab_owners_file(owners_path, college) if os.path.isfile(owners_path) else {}
     refused = {e["control_number"]: e for e in wrong_tabs(dest, cap, owners)}
+    # The confidence bar and its flags ride in checks (Sam, 2026-11-28; r-no-hard-gates-confidence-bars-sam-2026-11-28):
+    # assess() reads the record, its sources.json entry and, for a found page, the capture's page-finder measures.
+    import _program_confidence_bar as B
+    try:
+        with open(os.path.join(dest, "sources.json")) as fh:
+            srcs_by_cn = {str(e.get("control_number")): e for e in json.load(fh) if isinstance(e, dict)}
+    except (OSError, ValueError):
+        srcs_by_cn = {}
+    lookup = {k: v for k, v in ((cap.get("catalog_lookup") or {}).items()) if k in ("self_test", "found_read")}
     failing_held = set(summ.get("held_failing_on_main") or []) | set(
         (held_summary(dest, summ).get("held_failing_on_main") or []))
     rows, skipped = [], []
@@ -9045,6 +9054,8 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
             skipped.append({"control_number": key, "why": why})
             continue
         score = rec.get("score") or {}
+        src = srcs_by_cn.get(str(key))
+        bar = B.assess(rec, src, lookup if (src or {}).get("method") == NCL_FOUND_METHOD else None)
         rows.append({
             "college": college, "control_number": key,
             # A record carried from an earlier capture keeps that capture's year (carry_refused).
@@ -9066,7 +9077,9 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
                           if score.get("gaps") else {}),
                        **({"confidence": score.get("confidence")} if score.get("gaps") or score.get("confidence")
                           else {}),
-                       **({"confidence_notes": score["confidence_notes"]} if score.get("confidence_notes") else {})},
+                       **({"confidence_notes": score["confidence_notes"]} if score.get("confidence_notes") else {}),
+                       # One 0-100 bar and its public flags (kb/_program_confidence_bar.py names both fields).
+                       **B.checks_fields(bar)},
             "extracted_run": run})
     return rows, skipped
 

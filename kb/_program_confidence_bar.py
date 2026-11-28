@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""One confidence bar and its public flags for every harvested program (Sam, 2026-11-28; r-no-hard-gates-confidence-bars-sam-2026-11-28).
+
+Sam's ruling, 2026-11-28 3:17 PM PT, relayed in S752: "no hard gates keep data out of collection. Convert every
+pass/fail gate in the harvest into a 0-100 confidence bar plus a public flag (the same style as the CPL Pathways
+sidebar gap/error flags). Nothing is hidden. Give me a worst-first triage view. This finishes my Nov 17 'collect
+with gaps' ruling." Confidence is one 0-100 bar (Sam, 2026-11-24; CPL_COMMONS.confBar in commons.js).
+
+THE FIELDS, named here and nowhere else (BAR and FLAGS):
+  confidence_bar  {"value": 0-100, "factors": {name: 0-100}, "discounts": {name: multiplier}, "formula": FORMULA}
+  flags           [{"code": a key of FLAG_WORDS or of GAPS in kb/_program_named_gaps.py, "words": a plain sentence}]
+They ride where a record is read: the load writes both into program_requirement_records.checks
+(kb/_program_requirements_college.py load_rows), the display build into display.checks (kb/_build_roep_display.py),
+and the census lists each collected program with both, worst first (kb/_harvest_gap_census.py, "triage"). A filed
+record file is not rewritten for them: assess() is a pure function of the filed record, its sources.json entry and
+its capture's lookup account, so every reader computes the same bar from the same files.
+
+THE BAR. value = round(min(factors) x product(discounts)), clipped to 0-100. The factors are the five scores
+kb/_program_named_gaps.py confidence() already files (unit_arithmetic, course_list_match, ge_pattern, catalog_year,
+source), with two read from the page finder where a record came from a found page (page_finder, lookup_self_test).
+A factor that does not apply is left out. The weakest factor sets the bar, so the triage view sorts on it; a
+discount lowers it for a thin measure (a truncated read, a small tested sample), never below what a factor says.
+
+WHAT STAYS HARD (refusal(): the record scores 0 and is never filed or counted): a record that is no record (an
+extraction error, no blocks); a page known to be another program's (places none of the listed courses and its
+heading does not name the program's title and award); and, outside this module and unchanged, rule B (a
+course-descriptions or GE page is the wrong document type: kb/_reader_page_checks.py site_page), the
+universe of Active programs, privacy and legal holds, and the spend caps (MAX_PAGES, MAX_FALLBACKS, $1.55 a call,
+$40 a college), which limit spend and hold nothing out of a count.
+
+Guard: tests/program_confidence_bar_s752_test.py.
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import _program_requirements_score as S  # noqa: E402
+import _program_named_gaps as NG  # noqa: E402
+
+RULING = "r-no-hard-gates-confidence-bars-sam-2026-11-28"
+BAR = "confidence_bar"
+FLAGS = "flags"
+FORMULA = "min(factors) x product(discounts), 0-100"
+
+# The generic units gap (conversion 1): coverage and invented pass, the units do not add up, and no named gap's rule
+# matches. Its unit_arithmetic factor runs from 50 (the sum meets the printed figure's range at either end) down to 20
+# (the sum misses by half the printed figure or more); a sum that cannot be made (a course with no units) is 20.
+UNITS_GAP = NG.UNITS_GAP    # "units_dont_add_up", its sentence in NG.GAPS
+UNITS_HIGH, UNITS_LOW, UNITS_SPAN = 50, 20, 0.5
+UNITS_UNSTATED = 30          # the record states no figure though the page prints one
+PLACES_NONE_LIST = 10        # conversion 8: the page is the program's by title and award, none of its list placed
+TEXT_TRUNCATED = 0.9         # conversion 10: the read's text reached the reader's cap
+TEXT_CAP = 16000             # kb/_program_requirements_pilot.py TEXT_CAP (tests pin the two together)
+SAMPLE_FLOOR = 0.5           # conversion 13: a measure on fewer programs than its old minimum keeps at least half
+UNMEASURED = 50              # a measure the capture could not take (none tested): half confidence, never a skip
+
+FLAG_WORDS = {
+    UNITS_GAP: NG.GAPS[UNITS_GAP],
+    "list_incomplete": "The page prints only some of the courses the state lists for this program, so its course "
+                       "list may be incomplete.",
+    "found_page": "The page was found by the program's title and award in the catalog, since the state lists no "
+                  "course for it; the page finder's own test at this college sets how far that match is trusted.",
+    "lookup_below_floor": "The page finder's self-test at this college came back below the 80% it once required "
+                          "before it would look a program up.",
+    "small_sample": "A measure behind this record was taken on fewer programs than it once required, so it counts "
+                    "for less.",
+    "low_page_coverage": "The page names the program's title and award but prints under half of the courses the "
+                         "state lists for it.",
+    "places_none_of_list": "The page is the program's own by its title and award, and it prints none of the courses "
+                           "the state lists for this program.",
+    "kept_failing_record": "The latest catalog read reached no page for this program, so the earlier read stands; "
+                           "that record fails a check.",
+    "text_truncated": "The page's text ran past the reader's limit, so the end of the program's section may be "
+                      "missing from the record.",
+    "course_added": "The record names a course the state does not list for this program and the page does not mark "
+                    "as an addition.",
+    "ge_pattern_certificate": "General-education pattern certificate. It has no fixed course list by design.",
+    "listed_twice": "The state lists this program twice. The other listing has the course list.",
+    "college_named": "The college's own catalog read names this program as a gap; no further read is owed.",
+}
+# A program collected with no record (conversion 6): its bar is how well the written gap describes it.
+NO_RECORD_BAR = {"ge_pattern_certificate": 70, "listed_twice": 60, "college_named": 30}
+
+
+def flag(code: str, words: str | None = None) -> dict:
+    """One public flag: its code and its plain sentence (FLAG_WORDS, else the named gap's own GAPS sentence)."""
+    return {"code": code, "words": words or FLAG_WORDS.get(code) or NG.GAPS.get(code) or code}
+
+
+def sample_discount(tested, minimum) -> float:
+    """Conversion 13: a measure on fewer programs than its old minimum (10 for the lookup's self-test, 30 for the
+    found pages' recall) is a discount, 1.0 at the minimum down to SAMPLE_FLOOR at none tested."""
+    try:
+        t, m = float(tested or 0), float(minimum or 0)
+    except (TypeError, ValueError):
+        return SAMPLE_FLOOR
+    if m <= 0 or t >= m:
+        return 1.0
+    return round(SAMPLE_FLOOR + (1 - SAMPLE_FLOOR) * max(t, 0) / m, 3)
+
+
+def units_factor(arith: dict | None) -> int:
+    """Conversion 1's unit_arithmetic for a failing units check with no named gap: 50 where the sum meets the
+    printed range, falling to 20 where it misses by UNITS_SPAN of the printed figure or more; 20 for a sum that cannot
+    be made, 30 for a record that states no figure the page prints."""
+    a = arith or {}
+    if a.get("pass"):
+        return 100
+    if a.get("status") == "unstated":
+        return UNITS_UNSTATED
+    comp, st = NG._pair(a.get("computed")), NG._pair(a.get("stated"))
+    if a.get("status") != "unequal" or comp is None or st is None:
+        return UNITS_LOW
+    gap = max(0.0, st[0] - comp[1], comp[0] - st[1])
+    rel = gap / max(st[1], 1.0)
+    return int(round(UNITS_HIGH - (UNITS_HIGH - UNITS_LOW) * min(1.0, rel / UNITS_SPAN)))
+
+
+def title_award_match(src: dict | None) -> bool:
+    """Whether the record's page names the program's title and award (conversions 7 and 8): the capture's own label
+    (award 1, every title word) on a site page, or a PDF block whose heading names the program."""
+    so = (src or {}).get("source") if isinstance((src or {}).get("source"), dict) else {}
+    lab = so.get("label") if isinstance(so.get("label"), dict) else {}
+    if lab.get("award") == 1 and float(lab.get("title") or 0) >= 0.99:
+        return True
+    return (src or {}).get("method") == "pdf_pages" and so.get("heading_named") is True
+
+
+def refusal(filed: dict | None, src: dict | None = None) -> str | None:
+    """Why a filed record stays hard (scores 0, never filed or counted), or None. Only what is known wrong or is no
+    record: an extraction error or a record with no blocks, and a page that places none of the state's listed courses
+    whose heading does not name the program's title and award (another program's page)."""
+    f = filed or {}
+    rec = f.get("record")
+    if f.get("error") or not isinstance(rec, dict) or not isinstance(rec.get("blocks"), list):
+        return "no record: %s" % (str(f.get("error"))[:80] if f.get("error") else "the read gave no blocks")
+    if S.places_none(f.get("score")) and not title_award_match(src):
+        return "another program's page: it places none of the listed courses and its heading does not name the " \
+               "program's title and award"
+    return None
+
+
+def _gap_names(score: dict) -> list[str]:
+    return [g.get("gap") if isinstance(g, dict) else g for g in score.get("gaps") or [] if g]
+
+
+def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = None, kept_failing: bool = False,
+           method: str | None = None, year_ok: bool | None = True) -> dict:
+    """The bar and the flags of one filed record. src: its sources.json entry (labels, text length, method); lookup:
+    its capture's page-finder measures, {"self_test": ncl_self_test(), "found_read": ncl_found_recall()}, for a
+    record read from a found page; kept_failing: the latest read reached no page and this earlier record stands
+    (conversion 9). Returns {BAR: ..., FLAGS: [...], "refused": why or None}; a refused record's value is 0."""
+    filed = filed or {}
+    sc = filed.get("score") or {}
+    why = refusal(filed, src)
+    if why:
+        return {BAR: {"value": 0, "factors": {}, "discounts": {}, "formula": FORMULA}, FLAGS: [], "refused": why}
+    gaps = _gap_names(sc)
+    first = gaps[0] if gaps else None
+    method = method or (src or {}).get("method")
+    factors = {k: v for k, v in NG.confidence(filed, first, method, year_ok).items() if v is not None}
+    flags = [flag(g) for g in gaps]
+    a = sc.get("arithmetic") or {}
+    cov = sc.get("coverage") or {}
+    inv = sc.get("invented") or {}
+    if not a.get("pass") and not gaps:
+        factors["unit_arithmetic"] = units_factor(a)
+        flags.append(flag(UNITS_GAP))
+    if cov.get("no_list") and S.NO_LIST_GAP not in gaps:
+        flags.append(flag(S.NO_LIST_GAP, NG.GAPS.get(S.NO_LIST_GAP) or S.NO_LIST_WORDS))
+    if S.places_none(sc):
+        factors["course_list_match"] = PLACES_NONE_LIST
+        flags.append(flag("places_none_of_list"))
+    elif cov.get("pass") is False and cov.get("listed"):
+        flags.append(flag("list_incomplete", "The page prints %s of the %s courses the state lists for this program, "
+                                             "so its course list may be incomplete."
+                          % (cov.get("placed"), cov.get("listed"))))
+    if inv.get("pass") is False:
+        # Conversion 12: the list score falls by the share of courses no list or mark accounts for.
+        unflagged = len([k for k in inv.get("invented") or [] if k not in set(inv.get("flagged") or [])]) or 1
+        placed = int(cov.get("placed") or 0)
+        factors["course_list_match"] = min(factors.get("course_list_match", 100),
+                                           int(round(100 * placed / (placed + unflagged))))
+        flags.append(flag("course_added"))
+    src_cov = (src or {}).get("coverage")
+    if (src or {}).get("low_coverage") or (isinstance(src_cov, (int, float)) and 0 < src_cov < 0.5
+                                           and title_award_match(src)):
+        flags.append(flag("low_page_coverage"))
+    discounts = {}
+    chars = (src or {}).get("text_chars")
+    if isinstance(chars, (int, float)) and chars >= TEXT_CAP:
+        discounts["text_truncated"] = TEXT_TRUNCATED
+        flags.append(flag("text_truncated"))
+    if kept_failing:
+        flags.append(flag("kept_failing_record"))
+    if lookup:
+        st, fr = lookup.get("self_test") or {}, lookup.get("found_read") or {}
+        flags.append(flag("found_page"))
+        if fr:
+            factors["page_finder"] = page_finder_factor(fr)
+            d = sample_discount(fr.get("tested"), fr.get("min_tested") or 30)
+            if d < 1:
+                discounts["found_pages_sample"] = d
+        if st:
+            factors["lookup_self_test"] = self_test_factor(st)
+            if not st.get("searches", True):
+                flags.append(flag("lookup_below_floor"))
+            d = sample_discount(st.get("tested"), 10)
+            if d < 1:
+                discounts["self_test_sample"] = d
+        if any(k.endswith("_sample") for k in discounts):
+            flags.append(flag("small_sample"))
+    return {BAR: bar_of(factors, discounts), FLAGS: flags, "refused": None}
+
+
+def bar_of(factors: dict, discounts: dict | None = None) -> dict:
+    """{"value", "factors", "discounts", "formula"}: the weakest factor times every discount (FORMULA)."""
+    vals = [v for v in factors.values() if isinstance(v, (int, float))]
+    mult = 1.0
+    for d in (discounts or {}).values():
+        mult *= float(d)
+    value = None if not vals else max(0, min(100, int(round(min(vals) * mult))))
+    return {"value": value, "factors": dict(sorted(factors.items())), "discounts": dict(sorted((discounts or {}).items())),
+            "formula": FORMULA}
+
+
+def page_finder_factor(found_read: dict) -> int:
+    """Conversion 4: the found pages' recall at the college, right of tested, after Sam's Nov 28 ruling takes the
+    confirmed oracle errors out of what counts against it (kb/found_pages_wrong_verdicts_2026-11-28.json); a college
+    the capture could not measure (none tested) scores UNMEASURED."""
+    tested = int(found_read.get("tested") or 0) - len(found_read.get("oracle_errors_dropped") or [])
+    if tested <= 0:
+        return UNMEASURED
+    return int(round(100 * min(1.0, float(found_read.get("right") or 0) / tested)))
+
+
+def self_test_factor(test: dict) -> int:
+    """Conversion 5: the lookup's self-test at the college, its programs that came back to their own page less
+    those that landed on another's, of those tested; none tested scores UNMEASURED."""
+    n = int(test.get("tested") or 0)
+    if n <= 0:
+        return UNMEASURED
+    good = int(test.get("hits") or 0) - int(test.get("false") or 0) - int(test.get("false_off_own") or 0)
+    return int(round(100 * max(0, good) / n))
+
+
+def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None = None) -> dict | None:
+    """The census's reading of a live row that does not pass on the tab (conversions 1, 3 and 12): the row is
+    collected, with the bar and flags the load wrote (checks.confidence_bar, checks.flags) or, for a row loaded before
+    they existed, those assess() gives its filed record where the row's checks still agree with it, else those its
+    flat checks give alone. None for a row with no checks."""
+    c = checks or {}
+    if not c:
+        return None
+    if isinstance(c.get(BAR), dict) and isinstance(c.get(FLAGS), list):
+        return {BAR: c[BAR], FLAGS: c[FLAGS], "refused": None}
+    if filed and isinstance(filed.get("record"), dict) and _agrees(c, filed.get("score") or {}):
+        return assess(filed, src)
+    factors, flags = {}, [flag(g) for g in c.get("gaps") or []]
+    conf = c.get("confidence") if isinstance(c.get("confidence"), dict) else {}
+    factors.update({k: v for k, v in conf.items() if isinstance(v, (int, float))})
+    if c.get("arithmetic") not in S.TAB_PASSING and not c.get("gaps"):
+        factors["unit_arithmetic"] = UNITS_LOW if c.get("arithmetic") != "unstated" else UNITS_UNSTATED
+        flags.append(flag(UNITS_GAP))
+    if c.get("coverage") is False:
+        placed, listed = c.get("placed"), c.get("listed")
+        if isinstance(placed, (int, float)) and listed:
+            factors["course_list_match"] = int(round(100 * placed / listed))
+        flags.append(flag("list_incomplete"))
+    if c.get("invented") is False:
+        flags.append(flag("course_added"))
+    return {BAR: bar_of(factors), FLAGS: flags, "refused": None}
+
+
+def _agrees(checks: dict, score: dict) -> bool:
+    """Whether a live row's flat checks are the filed score's (the same read, loaded before the bar existed)."""
+    return (checks.get("coverage") == (score.get("coverage") or {}).get("pass")
+            and checks.get("invented") == (score.get("invented") or {}).get("pass")
+            and checks.get("arithmetic") == (score.get("arithmetic") or {}).get("status"))
+
+
+def no_record(code: str, words: str | None = None) -> dict:
+    """Conversion 6: a program collected with a written gap and no record (a GE-pattern certificate, a program the
+    state lists twice, a gap the college's own file names), its bar NO_RECORD_BAR."""
+    return {BAR: bar_of({"written_gap": NO_RECORD_BAR.get(code, NO_RECORD_BAR["college_named"])}),
+            FLAGS: [flag(code, words)], "refused": None}
+
+
+def checks_fields(result: dict) -> dict:
+    """The two keys the load writes into a live row's checks: the bar and the flags' codes and words."""
+    return {BAR: result[BAR], FLAGS: result[FLAGS]}
+
+
+def without_bar(checks: dict | None) -> dict:
+    """A live row's checks less the two bar fields: what a receipt written before the bar compares against."""
+    return {k: v for k, v in (checks or {}).items() if k not in (BAR, FLAGS)}

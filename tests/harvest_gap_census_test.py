@@ -109,10 +109,12 @@ try:
     r = G.census(universe, committed, live, registry, closed_now, parked={"Beta College": "fixture"})
     by = {p["control_number"]: p for p in r["programs"]}
 
-    want = {"A2": "coverage_fails", "A3": "course_added", "A4": "units_unequal", "A5": "not_loaded",
+    # S752 (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28): a live row whose units alone fail is
+    # collected with the generic units gap and its bar (conversion 1), A4, A11 and B1 among them; it leaves the gap.
+    want = {"A2": "coverage_fails", "A3": "course_added", "A5": "not_loaded",
             "A6": "places_none", "A7": "no_closed_list", "A8": "page_not_found", "A9": "page_not_found",
-            "A10": "found_not_extracted", "A11": "units_incomplete", "A12": "extraction_error",
-            "A13": "not_in_capture", "A14": "no_closed_list", "A16": "coverage_fails", "B1": "parked_college",
+            "A10": "found_not_extracted", "A12": "extraction_error",
+            "A13": "not_in_capture", "A14": "no_closed_list", "A16": "coverage_fails",
             "G1": "college_never_read", "D1": "college_never_read"}
     for cn, cause in want.items():
         check(by.get(cn, {}).get("cause") == cause, "%s takes %s, got %s" % (cn, cause, by.get(cn, {}).get("cause")))
@@ -127,8 +129,8 @@ try:
           "'live, no figure stated' holds no row the tab counts passing")
     check(len(by) == len(r["programs"]), "no program appears twice in the gap")
     check(all(p["cause"] in G.CAUSE_IDS for p in r["programs"]), "every cause is on the closed list")
-    check(r["passing"] + sum(r["statewide_by_cause"].values()) == r["universe"] == len(universe),
-          "passing and the causes sum to the universe")
+    check(r["passing"] + sum(r["statewide_by_cause"].values()) + r["collected_with_gaps"]["programs"]
+          == r["universe"] == len(universe), "passing, the collected and the causes sum to the universe")
     check(sum(sum(v.values()) for v in r["per_college"].values()) == r["gap"],
           "the per-college counts sum to the gap")
     for lv in r["levers"]:
@@ -139,6 +141,13 @@ try:
           "levers rank by programs moved")
 
     lev = {cn: p["lever"] for cn, p in by.items()}
+    col = {m["control_number"]: m for m in r["collected_with_gaps"]["members"]}
+    lev.update({cn: m.get("lever") for cn, m in col.items()})
+    by.update({cn: m for cn, m in col.items() if cn in ("A4", "A11", "B1")})
+    check(all(cn in col and "units_dont_add_up" in col[cn]["flags"] and 20 <= col[cn]["bar"] <= 50
+              for cn in ("A4", "A11", "B1")),
+          "a live row whose units alone fail is collected with the generic units gap, its bar 20-50: %r"
+          % {cn: col.get(cn) for cn in ("A4", "A11", "B1")})
     check(lev["A4"] == "reread" and by["A4"]["sub"].startswith("filed record passes"),
           "a live failure whose filed record passes is a free reread")
     check(lev["A5"] == "load", "a filed pass never loaded is a free load")
@@ -180,7 +189,8 @@ try:
     check(by2["A2"]["cause"] == "unknown_without_live" and by2["A2"]["sub"] == "coverage_fails",
           "without live a failing filed record is unknown, its failing check its sub-cause")
     check(by2["A7"]["lever"] == "program_course_file_check", "without the file's rows the closed list is a check")
-    check(r2["passing"] + r2["gap"] == r2["universe"], "the committed-only view sums too")
+    check(r2["passing"] + r2["gap"] + r2["collected_with_gaps"]["programs"] == r2["universe"],
+          "the committed-only view sums too (S752: the collected leave the gap)")
     back = json.loads(G.dumps(r))
     check("programs" not in back and sum(len(v) for v in back["programs_by_college"].values()) == r["gap"],
           "the committed JSON keeps every gap program, by college")

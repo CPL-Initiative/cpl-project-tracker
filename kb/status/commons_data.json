@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-28T23:00:45Z",
+ "written_at": "2026-11-28T23:35:56Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -168,8 +168,8 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 17710,
-  "gap": 4625,
+  "passing": 18615,
+  "gap": 3720,
   "with_gap": 118,
   "cost_usd": 1341.49,
   "passed_at_read": 16589,
@@ -190,8 +190,8 @@
  "census_check": {
   "universe": 22335,
   "passing": 17012,
-  "gap": 4625,
-  "collected_with_gaps": 698,
+  "gap": 3720,
+  "collected_with_gaps": 1603,
   "discontinued": 0
  },
  "census_live": {
@@ -212,13 +212,12 @@
    "harvested": true,
    "slug": "allan_hancock",
    "programs": 226,
-   "passing": 146,
-   "gap": 80,
+   "passing": 154,
+   "gap": 72,
    "causes": {
     "no_closed_list": 47,
     "page_not_found": 23,
-    "places_none": 2,
-    "unknown_without_live": 8
+    "places_none": 2
    },
    "census_causes": {
     "no_closed_list": 47,
@@ -275,7 +274,6 @@
    "levers": {
     "program_course_file_check": 47,
     "reader_page_search": 23,
-    "reconcile_steps": 8,
     "reader_page_assignment": 2
    },
    "collection": {
@@ -319,12 +317,11 @@
    "harvested": true,
    "slug": "american_river",
    "programs": 371,
-   "passing": 357,
-   "gap": 14,
+   "passing": 358,
+   "gap": 13,
    "causes": {
     "no_closed_list": 3,
-    "page_not_found": 10,
-    "unknown_without_live": 1
+    "page_not_found": 10
    },
    "census_causes": {
     "no_closed_list": 2,
@@ -382,8 +379,7 @@
    "run": "45970104024",
    "levers": {
     "reader_page_search": 10,
-    "program_course_file_check": 3,
-    "reconcile_steps": 1
+    "program_course_file_check": 3
    },
    "collection": {
     "program_reader": {
@@ -420,13 +416,12 @@
    "harvested": true,
    "slug": "antelope_valley",
    "programs": 199,
-   "passing": 181,
-   "gap": 18,
+   "passing": 194,
+   "gap": 5,
    "causes": {
     "no_closed_list": 2,
     "page_not_found": 2,
-    "places_none": 1,
-    "unknown_without_live": 13
+    "places_none": 1
    },
    "census_causes": {
     "no_closed_list": 1,
@@ -484,12 +479,9 @@
    "read_seconds": 1168.5,
    "run": "45612549421",
    "levers": {
-    "reconcile_steps": 10,
-    "ge_units_steps": 2,
     "program_course_file_check": 2,
     "reader_page_search": 2,
-    "reader_page_assignment": 1,
-    "scorer_noncredit_hours": 1
+    "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
@@ -526,13 +518,12 @@
    "harvested": true,
    "slug": "bakersfield",
    "programs": 249,
-   "passing": 213,
-   "gap": 36,
+   "passing": 230,
+   "gap": 19,
    "causes": {
     "no_closed_list": 8,
     "page_not_found": 10,
-    "places_none": 1,
-    "unknown_without_live": 17
+    "places_none": 1
    },
    "census_causes": {
     "no_closed_list": 8,
@@ -591,11 +582,9 @@
    "read_seconds": 1162.1,
    "run": "45802578239",
    "levers": {
-    "reconcile_steps": 16,
     "reader_page_search": 10,
     "program_course_file_check": 8,
-    "reader_page_assignment": 1,
-    "scorer_noncredit_hours": 1
+    "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
@@ -635,11 +624,10 @@
    "harvested": true,
    "slug": "barstow_community",
    "programs": 76,
-   "passing": 67,
-   "gap": 9,
+   "passing": 68,
+   "gap": 8,
    "causes": {
-    "page_not_found": 8,
-    "unknown_without_live": 1
+    "page_not_found": 8
    },
    "census_causes": {
     "page_not_found": 7
@@ -686,8 +674,7 @@
    "read_seconds": 47.7,
    "run": "44687777798",
    "levers": {
-    "reader_page_search": 8,
-    "reconcile_steps": 1
+    "reader_page_search": 8
    },
    "collection": {
     "program_reader": {
@@ -724,13 +711,12 @@
    "harvested": true,
    "slug": "berkeley_city",
    "programs": 99,
-   "passing": 66,
-   "gap": 33,
+   "passing": 89,
+   "gap": 10,
    "causes": {
     "no_closed_list": 2,
     "page_not_found": 7,
-    "places_none": 1,
-    "unknown_without_live": 23
+    "places_none": 1
    },
    "census_causes": {
     "no_closed_list": 1,
@@ -787,8 +773,6 @@
    "read_seconds": 2013.2,
    "run": "43141644775",
    "levers": {
-    "reconcile_steps": 16,
-    "ge_units_steps": 7,
     "reader_page_search": 7,
     "program_course_file_check": 2,
     "reader_page_assignment": 1
@@ -928,12 +912,11 @@
    "harvested": true,
    "slug": "cabrillo",
    "programs": 291,
-   "passing": 267,
-   "gap": 24,
+   "passing": 269,
+   "gap": 22,
    "causes": {
     "no_closed_list": 10,
-    "page_not_found": 12,
-    "unknown_without_live": 2
+    "page_not_found": 12
    },
    "census_causes": {
     "no_closed_list": 9,
@@ -988,9 +971,7 @@
    "run": "46015798176",
    "levers": {
     "reader_page_search": 12,
-    "program_course_file_check": 10,
-    "reconcile_steps": 1,
-    "scorer_noncredit_hours": 1
+    "program_course_file_check": 10
    },
    "collection": {
     "program_reader": {
@@ -1126,12 +1107,11 @@
    "harvested": true,
    "slug": "ca_ada",
    "programs": 127,
-   "passing": 63,
-   "gap": 64,
+   "passing": 70,
+   "gap": 57,
    "causes": {
     "no_closed_list": 52,
-    "page_not_found": 5,
-    "unknown_without_live": 7
+    "page_not_found": 5
    },
    "census_causes": {
     "no_closed_list": 52,
@@ -1184,7 +1164,6 @@
    "run": "44511395665",
    "levers": {
     "program_course_file_check": 52,
-    "reconcile_steps": 7,
     "reader_page_search": 5
    },
    "collection": {
@@ -1225,13 +1204,13 @@
    "harvested": true,
    "slug": "cerritos",
    "programs": 325,
-   "passing": 284,
-   "gap": 41,
+   "passing": 299,
+   "gap": 26,
    "causes": {
     "no_closed_list": 4,
     "page_not_found": 18,
     "places_none": 1,
-    "unknown_without_live": 18
+    "unknown_without_live": 3
    },
    "census_causes": {
     "coverage_fails": 3,
@@ -1290,8 +1269,8 @@
    "run": "44540824017",
    "levers": {
     "reader_page_search": 18,
-    "reconcile_steps": 18,
     "program_course_file_check": 4,
+    "reconcile_steps": 3,
     "reader_page_assignment": 1
    },
    "collection": {
@@ -1332,12 +1311,12 @@
    "harvested": true,
    "slug": "cerro_coso_community",
    "programs": 80,
-   "passing": 46,
-   "gap": 34,
+   "passing": 52,
+   "gap": 28,
    "causes": {
     "no_closed_list": 6,
     "page_not_found": 18,
-    "unknown_without_live": 10
+    "unknown_without_live": 4
    },
    "census_causes": {
     "coverage_fails": 4,
@@ -1391,8 +1370,8 @@
    "run": "44737711062",
    "levers": {
     "reader_page_search": 18,
-    "reconcile_steps": 9,
     "program_course_file_check": 6,
+    "reconcile_steps": 3,
     "ge_units_steps": 1
    },
    "collection": {
@@ -1430,13 +1409,12 @@
    "harvested": true,
    "slug": "chabot",
    "programs": 248,
-   "passing": 210,
-   "gap": 38,
+   "passing": 231,
+   "gap": 17,
    "causes": {
     "no_closed_list": 4,
     "page_not_found": 11,
-    "places_none": 2,
-    "unknown_without_live": 21
+    "places_none": 2
    },
    "census_causes": {
     "no_closed_list": 4,
@@ -1490,11 +1468,9 @@
    "read_seconds": 5559.5,
    "run": "38843479215",
    "levers": {
-    "reconcile_steps": 20,
     "reader_page_search": 11,
     "program_course_file_check": 4,
-    "reader_page_assignment": 2,
-    "ge_units_steps": 1
+    "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
@@ -1540,13 +1516,13 @@
    "harvested": true,
    "slug": "chaffey",
    "programs": 202,
-   "passing": 185,
-   "gap": 17,
+   "passing": 190,
+   "gap": 12,
    "causes": {
     "no_closed_list": 3,
     "page_not_found": 7,
     "places_none": 1,
-    "unknown_without_live": 6
+    "unknown_without_live": 1
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -1605,9 +1581,9 @@
    "run": "44090894573",
    "levers": {
     "reader_page_search": 7,
-    "reconcile_steps": 6,
     "program_course_file_check": 3,
-    "reader_page_assignment": 1
+    "reader_page_assignment": 1,
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -1647,13 +1623,12 @@
    "harvested": true,
    "slug": "citrus",
    "programs": 193,
-   "passing": 167,
-   "gap": 26,
+   "passing": 175,
+   "gap": 18,
    "causes": {
     "no_closed_list": 8,
     "page_not_found": 8,
-    "places_none": 2,
-    "unknown_without_live": 8
+    "places_none": 2
    },
    "census_causes": {
     "no_closed_list": 8,
@@ -1708,7 +1683,6 @@
    "levers": {
     "program_course_file_check": 8,
     "reader_page_search": 8,
-    "reconcile_steps": 8,
     "reader_page_assignment": 2
    },
    "collection": {
@@ -1746,12 +1720,12 @@
    "harvested": true,
    "slug": "city_of_san_francisco",
    "programs": 417,
-   "passing": 309,
-   "gap": 108,
+   "passing": 315,
+   "gap": 102,
    "causes": {
     "no_closed_list": 46,
     "page_not_found": 54,
-    "unknown_without_live": 8
+    "unknown_without_live": 2
    },
    "census_causes": {
     "coverage_fails": 2,
@@ -1820,9 +1794,7 @@
    "levers": {
     "reader_page_search": 54,
     "program_course_file_check": 46,
-    "reconcile_steps": 4,
-    "ge_units_steps": 3,
-    "scorer_noncredit_hours": 1
+    "reconcile_steps": 2
    },
    "collection": {
     "program_reader": {
@@ -1865,13 +1837,13 @@
    "harvested": true,
    "slug": "clovis_community",
    "programs": 129,
-   "passing": 102,
-   "gap": 27,
+   "passing": 106,
+   "gap": 23,
    "causes": {
     "no_closed_list": 8,
     "page_not_found": 12,
     "places_none": 2,
-    "unknown_without_live": 5
+    "unknown_without_live": 1
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -1928,8 +1900,8 @@
    "levers": {
     "reader_page_search": 12,
     "program_course_file_check": 8,
-    "reconcile_steps": 5,
-    "reader_page_assignment": 2
+    "reader_page_assignment": 2,
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -2075,13 +2047,12 @@
    "harvested": true,
    "slug": "coastline_community",
    "programs": 175,
-   "passing": 127,
-   "gap": 48,
+   "passing": 142,
+   "gap": 33,
    "causes": {
     "no_closed_list": 16,
     "page_not_found": 5,
-    "places_none": 12,
-    "unknown_without_live": 15
+    "places_none": 12
    },
    "census_causes": {
     "no_closed_list": 11,
@@ -2140,9 +2111,7 @@
    "levers": {
     "program_course_file_check": 16,
     "reader_page_assignment": 12,
-    "reconcile_steps": 10,
-    "reader_page_search": 5,
-    "scorer_noncredit_hours": 5
+    "reader_page_search": 5
    },
    "collection": {
     "program_reader": {
@@ -2188,12 +2157,12 @@
    "harvested": true,
    "slug": "college_of_alameda",
    "programs": 85,
-   "passing": 37,
-   "gap": 48,
+   "passing": 56,
+   "gap": 29,
    "causes": {
     "no_closed_list": 17,
     "page_not_found": 9,
-    "unknown_without_live": 22
+    "unknown_without_live": 3
    },
    "census_causes": {
     "coverage_fails": 2,
@@ -2251,10 +2220,8 @@
    "run": "46122729926",
    "levers": {
     "program_course_file_check": 17,
-    "reconcile_steps": 12,
     "reader_page_search": 9,
-    "ge_units_steps": 5,
-    "scorer_noncredit_hours": 5
+    "reconcile_steps": 3
    },
    "collection": {
     "program_reader": {
@@ -2297,12 +2264,11 @@
    "harvested": true,
    "slug": "college_of_marin",
    "programs": 155,
-   "passing": 83,
-   "gap": 72,
+   "passing": 89,
+   "gap": 66,
    "causes": {
     "no_closed_list": 61,
-    "page_not_found": 5,
-    "unknown_without_live": 6
+    "page_not_found": 5
    },
    "census_causes": {
     "no_closed_list": 61,
@@ -2360,9 +2326,7 @@
    "run": "45135695869",
    "levers": {
     "program_course_file_check": 61,
-    "reader_page_search": 5,
-    "reconcile_steps": 4,
-    "ge_units_steps": 2
+    "reader_page_search": 5
    },
    "collection": {
     "program_reader": {
@@ -2399,12 +2363,11 @@
    "harvested": true,
    "slug": "college_of_san_mateo",
    "programs": 98,
-   "passing": 55,
-   "gap": 43,
+   "passing": 58,
+   "gap": 40,
    "causes": {
     "no_closed_list": 34,
-    "page_not_found": 6,
-    "unknown_without_live": 3
+    "page_not_found": 6
    },
    "census_causes": {
     "no_closed_list": 34,
@@ -2456,8 +2419,7 @@
    "run": "44687781989",
    "levers": {
     "program_course_file_check": 34,
-    "reader_page_search": 6,
-    "reconcile_steps": 3
+    "reader_page_search": 6
    },
    "collection": {
     "program_reader": {
@@ -2497,14 +2459,13 @@
    "harvested": true,
    "slug": "college_of_the_canyons",
    "programs": 283,
-   "passing": 246,
-   "gap": 37,
+   "passing": 247,
+   "gap": 36,
    "causes": {
     "found_not_extracted": 1,
     "no_closed_list": 19,
     "page_not_found": 15,
-    "places_none": 1,
-    "unknown_without_live": 1
+    "places_none": 1
    },
    "census_causes": {
     "found_not_extracted": 1,
@@ -2570,8 +2531,7 @@
     "program_course_file_check": 19,
     "reader_page_search": 15,
     "paid_read": 1,
-    "reader_page_assignment": 1,
-    "scorer_noncredit_hours": 1
+    "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
@@ -2611,13 +2571,13 @@
    "harvested": true,
    "slug": "college_of_the_desert",
    "programs": 374,
-   "passing": 298,
-   "gap": 76,
+   "passing": 324,
+   "gap": 50,
    "causes": {
     "no_closed_list": 9,
     "page_not_found": 7,
     "places_none": 28,
-    "unknown_without_live": 32
+    "unknown_without_live": 6
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -2681,11 +2641,10 @@
    "read_seconds": 494.7,
    "run": "43421133593",
    "levers": {
-    "reconcile_steps": 31,
     "reader_page_assignment": 28,
     "program_course_file_check": 9,
     "reader_page_search": 7,
-    "ge_units_steps": 1
+    "reconcile_steps": 6
    },
    "collection": {
     "program_reader": {
@@ -2722,13 +2681,13 @@
    "harvested": true,
    "slug": "college_of_the_redwoods",
    "programs": 79,
-   "passing": 64,
-   "gap": 15,
+   "passing": 69,
+   "gap": 10,
    "causes": {
     "no_closed_list": 3,
     "page_not_found": 3,
     "places_none": 2,
-    "unknown_without_live": 7
+    "unknown_without_live": 2
    },
    "census_causes": {
     "coverage_fails": 2,
@@ -2786,11 +2745,10 @@
    "read_seconds": 639.8,
    "run": "45609110977",
    "levers": {
-    "reconcile_steps": 5,
     "program_course_file_check": 3,
     "reader_page_search": 3,
-    "ge_units_steps": 2,
-    "reader_page_assignment": 2
+    "reader_page_assignment": 2,
+    "reconcile_steps": 2
    },
    "collection": {
     "program_reader": {
@@ -2833,11 +2791,10 @@
    "harvested": true,
    "slug": "college_of_the_sequoias",
    "programs": 137,
-   "passing": 124,
-   "gap": 13,
+   "passing": 126,
+   "gap": 11,
    "causes": {
-    "page_not_found": 11,
-    "unknown_without_live": 2
+    "page_not_found": 11
    },
    "census_causes": {
     "page_not_found": 11,
@@ -2886,8 +2843,7 @@
    "read_seconds": 893.4,
    "run": "45194676517",
    "levers": {
-    "reader_page_search": 11,
-    "reconcile_steps": 2
+    "reader_page_search": 11
    },
    "collection": {
     "program_reader": {
@@ -2924,12 +2880,11 @@
    "harvested": true,
    "slug": "college_of_the_siskiyous",
    "programs": 80,
-   "passing": 71,
-   "gap": 9,
+   "passing": 73,
+   "gap": 7,
    "causes": {
     "no_closed_list": 3,
-    "page_not_found": 4,
-    "unknown_without_live": 2
+    "page_not_found": 4
    },
    "census_causes": {
     "no_closed_list": 3,
@@ -2983,8 +2938,7 @@
    "run": "42354853403",
    "levers": {
     "reader_page_search": 4,
-    "program_course_file_check": 3,
-    "reconcile_steps": 2
+    "program_course_file_check": 3
    },
    "collection": {
     "program_reader": {
@@ -3027,11 +2981,10 @@
    "harvested": true,
    "slug": "columbia",
    "programs": 83,
-   "passing": 79,
-   "gap": 4,
+   "passing": 82,
+   "gap": 1,
    "causes": {
-    "no_closed_list": 1,
-    "unknown_without_live": 3
+    "no_closed_list": 1
    },
    "census_causes": {
     "no_closed_list": 1,
@@ -3082,7 +3035,6 @@
    "read_seconds": 433.5,
    "run": "42471133430",
    "levers": {
-    "reconcile_steps": 3,
     "program_course_file_check": 1
    },
    "collection": {
@@ -3126,12 +3078,11 @@
    "harvested": true,
    "slug": "compton",
    "programs": 87,
-   "passing": 76,
-   "gap": 11,
+   "passing": 83,
+   "gap": 4,
    "causes": {
     "no_closed_list": 1,
-    "page_not_found": 3,
-    "unknown_without_live": 7
+    "page_not_found": 3
    },
    "census_causes": {
     "no_closed_list": 1,
@@ -3183,7 +3134,6 @@
    "read_seconds": 50.8,
    "run": "44477684527",
    "levers": {
-    "reconcile_steps": 7,
     "reader_page_search": 3,
     "program_course_file_check": 1
    },
@@ -3225,13 +3175,12 @@
    "harvested": true,
    "slug": "contra_costa",
    "programs": 131,
-   "passing": 90,
-   "gap": 41,
+   "passing": 96,
+   "gap": 35,
    "causes": {
     "no_closed_list": 26,
     "page_not_found": 8,
-    "places_none": 1,
-    "unknown_without_live": 6
+    "places_none": 1
    },
    "census_causes": {
     "no_closed_list": 23,
@@ -3286,7 +3235,6 @@
    "levers": {
     "program_course_file_check": 26,
     "reader_page_search": 8,
-    "reconcile_steps": 6,
     "reader_page_assignment": 1
    },
    "collection": {
@@ -3420,13 +3368,13 @@
    "harvested": true,
    "slug": "cosumnes_river",
    "programs": 226,
-   "passing": 190,
-   "gap": 36,
+   "passing": 204,
+   "gap": 22,
    "causes": {
     "no_closed_list": 7,
     "page_not_found": 2,
     "places_none": 9,
-    "unknown_without_live": 18
+    "unknown_without_live": 4
    },
    "census_causes": {
     "coverage_fails": 4,
@@ -3490,11 +3438,11 @@
    "read_seconds": 264.3,
    "run": "45972311864",
    "levers": {
-    "ge_units_steps": 14,
     "reader_page_assignment": 9,
     "program_course_file_check": 7,
-    "reconcile_steps": 4,
-    "reader_page_search": 2
+    "reconcile_steps": 3,
+    "reader_page_search": 2,
+    "ge_units_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -3531,12 +3479,12 @@
    "harvested": true,
    "slug": "crafton_hills",
    "programs": 118,
-   "passing": 63,
-   "gap": 55,
+   "passing": 70,
+   "gap": 48,
    "causes": {
     "no_closed_list": 39,
     "page_not_found": 3,
-    "unknown_without_live": 13
+    "unknown_without_live": 6
    },
    "census_causes": {
     "coverage_fails": 6,
@@ -3591,7 +3539,7 @@
    "run": "44090908924",
    "levers": {
     "program_course_file_check": 39,
-    "reconcile_steps": 13,
+    "reconcile_steps": 6,
     "reader_page_search": 3
    },
    "collection": {
@@ -3635,12 +3583,11 @@
    "harvested": true,
    "slug": "cuesta",
    "programs": 206,
-   "passing": 172,
-   "gap": 34,
+   "passing": 183,
+   "gap": 23,
    "causes": {
     "no_closed_list": 8,
-    "page_not_found": 15,
-    "unknown_without_live": 11
+    "page_not_found": 15
    },
    "census_causes": {
     "no_closed_list": 6,
@@ -3694,7 +3641,6 @@
    "run": "45787691549",
    "levers": {
     "reader_page_search": 15,
-    "reconcile_steps": 11,
     "program_course_file_check": 8
    },
    "collection": {
@@ -3741,12 +3687,11 @@
    "harvested": true,
    "slug": "cuyamaca",
    "programs": 186,
-   "passing": 173,
-   "gap": 13,
+   "passing": 179,
+   "gap": 7,
    "causes": {
     "page_not_found": 6,
-    "places_none": 1,
-    "unknown_without_live": 6
+    "places_none": 1
    },
    "census_causes": {
     "page_not_found": 3,
@@ -3798,7 +3743,6 @@
    "run": "46017556328",
    "levers": {
     "reader_page_search": 6,
-    "reconcile_steps": 6,
     "reader_page_assignment": 1
    },
    "collection": {
@@ -3836,12 +3780,11 @@
    "harvested": true,
    "slug": "cypress",
    "programs": 282,
-   "passing": 256,
-   "gap": 26,
+   "passing": 268,
+   "gap": 14,
    "causes": {
     "page_not_found": 8,
-    "places_none": 6,
-    "unknown_without_live": 12
+    "places_none": 6
    },
    "census_causes": {
     "page_not_found": 2,
@@ -3892,10 +3835,8 @@
    "read_seconds": 1911.6,
    "run": "39853370754",
    "levers": {
-    "reconcile_steps": 11,
     "reader_page_search": 8,
-    "reader_page_assignment": 6,
-    "ge_units_steps": 1
+    "reader_page_assignment": 6
    },
    "collection": {
     "program_reader": {
@@ -3935,13 +3876,13 @@
    "harvested": true,
    "slug": "de_anza",
    "programs": 248,
-   "passing": 207,
-   "gap": 41,
+   "passing": 221,
+   "gap": 27,
    "causes": {
     "found_not_extracted": 19,
     "no_closed_list": 5,
     "page_not_found": 1,
-    "unknown_without_live": 16
+    "unknown_without_live": 2
    },
    "census_causes": {
     "no_closed_list": 4,
@@ -3999,9 +3940,8 @@
    "run": "45781602148",
    "levers": {
     "paid_read": 19,
-    "reconcile_steps": 14,
     "program_course_file_check": 5,
-    "scorer_noncredit_hours": 2,
+    "reconcile_steps": 2,
     "reader_page_search": 1
    },
    "collection": {
@@ -4042,12 +3982,12 @@
    "harvested": true,
    "slug": "diablo_valley",
    "programs": 267,
-   "passing": 205,
-   "gap": 62,
+   "passing": 211,
+   "gap": 56,
    "causes": {
     "no_closed_list": 23,
     "page_not_found": 30,
-    "unknown_without_live": 9
+    "unknown_without_live": 3
    },
    "census_causes": {
     "coverage_fails": 3,
@@ -4114,8 +4054,7 @@
    "levers": {
     "reader_page_search": 30,
     "program_course_file_check": 23,
-    "reconcile_steps": 8,
-    "scorer_noncredit_hours": 1
+    "reconcile_steps": 3
    },
    "collection": {
     "program_reader": {
@@ -4158,13 +4097,12 @@
    "harvested": true,
    "slug": "east_los_angeles",
    "programs": 234,
-   "passing": 129,
-   "gap": 105,
+   "passing": 134,
+   "gap": 100,
    "causes": {
     "no_closed_list": 87,
     "page_not_found": 11,
-    "places_none": 2,
-    "unknown_without_live": 5
+    "places_none": 2
    },
    "census_causes": {
     "no_closed_list": 87,
@@ -4233,9 +4171,7 @@
    "levers": {
     "program_course_file_check": 87,
     "reader_page_search": 11,
-    "ge_units_steps": 3,
-    "reader_page_assignment": 2,
-    "reconcile_steps": 2
+    "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
@@ -4369,12 +4305,11 @@
    "harvested": true,
    "slug": "evergreen_valley",
    "programs": 93,
-   "passing": 82,
-   "gap": 11,
+   "passing": 89,
+   "gap": 4,
    "causes": {
     "no_closed_list": 1,
-    "page_not_found": 3,
-    "unknown_without_live": 7
+    "page_not_found": 3
    },
    "census_causes": {
     "units_incomplete": 2,
@@ -4422,7 +4357,6 @@
    "read_seconds": 777.9,
    "run": "45787017784",
    "levers": {
-    "reconcile_steps": 7,
     "reader_page_search": 3,
     "program_course_file_check": 1
    },
@@ -4464,12 +4398,12 @@
    "harvested": true,
    "slug": "feather_river",
    "programs": 62,
-   "passing": 39,
-   "gap": 23,
+   "passing": 42,
+   "gap": 20,
    "causes": {
     "no_closed_list": 13,
     "page_not_found": 5,
-    "unknown_without_live": 5
+    "unknown_without_live": 2
    },
    "census_causes": {
     "no_closed_list": 12,
@@ -4524,7 +4458,7 @@
    "levers": {
     "program_course_file_check": 13,
     "reader_page_search": 5,
-    "reconcile_steps": 5
+    "reconcile_steps": 2
    },
    "collection": {
     "program_reader": {
@@ -4567,11 +4501,10 @@
    "harvested": true,
    "slug": "folsom_lake",
    "programs": 108,
-   "passing": 100,
-   "gap": 8,
+   "passing": 107,
+   "gap": 1,
    "causes": {
-    "page_not_found": 1,
-    "unknown_without_live": 7
+    "page_not_found": 1
    },
    "census_causes": {
     "page_not_found": 1,
@@ -4621,7 +4554,6 @@
    "read_seconds": 155.2,
    "run": "45768555107",
    "levers": {
-    "reconcile_steps": 7,
     "reader_page_search": 1
    },
    "collection": {
@@ -4659,12 +4591,12 @@
    "harvested": true,
    "slug": "foothill",
    "programs": 209,
-   "passing": 155,
-   "gap": 54,
+   "passing": 167,
+   "gap": 42,
    "causes": {
     "no_closed_list": 19,
     "page_not_found": 21,
-    "unknown_without_live": 14
+    "unknown_without_live": 2
    },
    "census_causes": {
     "coverage_fails": 2,
@@ -4718,7 +4650,7 @@
    "levers": {
     "reader_page_search": 21,
     "program_course_file_check": 19,
-    "reconcile_steps": 14
+    "reconcile_steps": 2
    },
    "collection": {
     "program_reader": {
@@ -4758,12 +4690,11 @@
    "harvested": true,
    "slug": "fresno_city",
    "programs": 266,
-   "passing": 220,
-   "gap": 46,
+   "passing": 225,
+   "gap": 41,
    "causes": {
     "no_closed_list": 15,
-    "page_not_found": 26,
-    "unknown_without_live": 5
+    "page_not_found": 26
    },
    "census_causes": {
     "no_closed_list": 15,
@@ -4823,8 +4754,7 @@
    "run": "44692355661",
    "levers": {
     "reader_page_search": 26,
-    "program_course_file_check": 15,
-    "reconcile_steps": 5
+    "program_course_file_check": 15
    },
    "collection": {
     "program_reader": {
@@ -4963,13 +4893,12 @@
    "harvested": true,
    "slug": "gavilan",
    "programs": 135,
-   "passing": 101,
-   "gap": 34,
+   "passing": 102,
+   "gap": 33,
    "causes": {
     "no_closed_list": 15,
     "page_not_found": 17,
-    "places_none": 1,
-    "unknown_without_live": 1
+    "places_none": 1
    },
    "census_causes": {
     "no_closed_list": 15,
@@ -5024,8 +4953,7 @@
    "levers": {
     "reader_page_search": 17,
     "program_course_file_check": 15,
-    "reader_page_assignment": 1,
-    "reconcile_steps": 1
+    "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
@@ -5065,12 +4993,12 @@
    "harvested": true,
    "slug": "glendale_community",
    "programs": 317,
-   "passing": 239,
-   "gap": 78,
+   "passing": 241,
+   "gap": 76,
    "causes": {
     "no_closed_list": 50,
     "page_not_found": 25,
-    "unknown_without_live": 3
+    "unknown_without_live": 1
    },
    "census_causes": {
     "course_added": 1,
@@ -5135,8 +5063,7 @@
    "levers": {
     "program_course_file_check": 50,
     "reader_page_search": 25,
-    "reconcile_steps": 2,
-    "scorer_noncredit_hours": 1
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -5176,13 +5103,12 @@
    "harvested": true,
    "slug": "golden_west",
    "programs": 181,
-   "passing": 114,
-   "gap": 67,
+   "passing": 129,
+   "gap": 52,
    "causes": {
     "no_closed_list": 29,
     "page_not_found": 17,
-    "places_none": 6,
-    "unknown_without_live": 15
+    "places_none": 6
    },
    "census_causes": {
     "no_closed_list": 29,
@@ -5240,7 +5166,6 @@
    "levers": {
     "program_course_file_check": 29,
     "reader_page_search": 17,
-    "reconcile_steps": 15,
     "reader_page_assignment": 6
    },
    "collection": {
@@ -5287,13 +5212,13 @@
    "harvested": true,
    "slug": "grossmont",
    "programs": 187,
-   "passing": 129,
-   "gap": 58,
+   "passing": 137,
+   "gap": 50,
    "causes": {
     "no_closed_list": 33,
     "page_not_found": 10,
     "places_none": 2,
-    "unknown_without_live": 13
+    "unknown_without_live": 5
    },
    "census_causes": {
     "coverage_fails": 5,
@@ -5361,8 +5286,8 @@
    "run": "45799536686",
    "levers": {
     "program_course_file_check": 33,
-    "reconcile_steps": 13,
     "reader_page_search": 10,
+    "reconcile_steps": 5,
     "reader_page_assignment": 2
    },
    "collection": {
@@ -5400,12 +5325,12 @@
    "harvested": true,
    "slug": "hartnell",
    "programs": 112,
-   "passing": 87,
-   "gap": 25,
+   "passing": 93,
+   "gap": 19,
    "causes": {
     "no_closed_list": 7,
     "page_not_found": 11,
-    "unknown_without_live": 7
+    "unknown_without_live": 1
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -5461,8 +5386,7 @@
    "levers": {
     "reader_page_search": 11,
     "program_course_file_check": 7,
-    "reconcile_steps": 5,
-    "ge_units_steps": 2
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -5502,12 +5426,11 @@
    "harvested": true,
    "slug": "imperial_valley",
    "programs": 149,
-   "passing": 117,
-   "gap": 32,
+   "passing": 125,
+   "gap": 24,
    "causes": {
     "no_closed_list": 7,
-    "page_not_found": 17,
-    "unknown_without_live": 8
+    "page_not_found": 17
    },
    "census_causes": {
     "no_closed_list": 7,
@@ -5560,7 +5483,6 @@
    "run": "44545048735",
    "levers": {
     "reader_page_search": 17,
-    "reconcile_steps": 8,
     "program_course_file_check": 7
    },
    "collection": {
@@ -5601,12 +5523,12 @@
    "harvested": true,
    "slug": "irvine_valley",
    "programs": 171,
-   "passing": 134,
-   "gap": 37,
+   "passing": 142,
+   "gap": 29,
    "causes": {
     "no_closed_list": 25,
     "page_not_found": 2,
-    "unknown_without_live": 10
+    "unknown_without_live": 2
    },
    "census_causes": {
     "coverage_fails": 2,
@@ -5662,8 +5584,8 @@
    "run": "39539599944",
    "levers": {
     "program_course_file_check": 25,
-    "reconcile_steps": 10,
-    "reader_page_search": 2
+    "reader_page_search": 2,
+    "reconcile_steps": 2
    },
    "collection": {
     "program_reader": {
@@ -5708,12 +5630,11 @@
    "harvested": true,
    "slug": "lake_tahoe_community",
    "programs": 87,
-   "passing": 71,
-   "gap": 16,
+   "passing": 78,
+   "gap": 9,
    "causes": {
     "no_closed_list": 4,
-    "page_not_found": 5,
-    "unknown_without_live": 7
+    "page_not_found": 5
    },
    "census_causes": {
     "no_closed_list": 4,
@@ -5766,7 +5687,6 @@
    "read_seconds": 770.2,
    "run": "38984692790",
    "levers": {
-    "reconcile_steps": 7,
     "reader_page_search": 5,
     "program_course_file_check": 4
    },
@@ -5814,11 +5734,10 @@
    "harvested": true,
    "slug": "laney",
    "programs": 175,
-   "passing": 140,
-   "gap": 35,
+   "passing": 156,
+   "gap": 19,
    "causes": {
-    "page_not_found": 19,
-    "unknown_without_live": 16
+    "page_not_found": 19
    },
    "census_causes": {
     "page_not_found": 19,
@@ -5870,9 +5789,7 @@
    "read_seconds": 1475.1,
    "run": "44744386009",
    "levers": {
-    "reader_page_search": 19,
-    "reconcile_steps": 11,
-    "scorer_noncredit_hours": 5
+    "reader_page_search": 19
    },
    "collection": {
     "program_reader": {
@@ -5918,12 +5835,11 @@
    "harvested": true,
    "slug": "las_positas",
    "programs": 204,
-   "passing": 187,
-   "gap": 17,
+   "passing": 195,
+   "gap": 9,
    "causes": {
     "no_closed_list": 3,
-    "page_not_found": 6,
-    "unknown_without_live": 8
+    "page_not_found": 6
    },
    "census_causes": {
     "no_closed_list": 3,
@@ -5978,8 +5894,6 @@
    "run": "45787030902",
    "levers": {
     "reader_page_search": 6,
-    "reconcile_steps": 5,
-    "ge_units_steps": 3,
     "program_course_file_check": 3
    },
    "collection": {
@@ -6026,14 +5940,13 @@
    "harvested": true,
    "slug": "lassen",
    "programs": 78,
-   "passing": 44,
-   "gap": 34,
+   "passing": 59,
+   "gap": 19,
    "causes": {
     "found_not_extracted": 2,
     "no_closed_list": 5,
     "page_not_found": 7,
-    "places_none": 5,
-    "unknown_without_live": 15
+    "places_none": 5
    },
    "census_causes": {
     "no_closed_list": 4,
@@ -6088,8 +6001,6 @@
    "read_seconds": 65.6,
    "run": "46122727267",
    "levers": {
-    "reconcile_steps": 8,
-    "ge_units_steps": 7,
     "reader_page_search": 7,
     "program_course_file_check": 5,
     "reader_page_assignment": 5,
@@ -6130,12 +6041,11 @@
    "harvested": true,
    "slug": "lemoore",
    "programs": 90,
-   "passing": 65,
-   "gap": 25,
+   "passing": 68,
+   "gap": 22,
    "causes": {
     "no_closed_list": 8,
-    "page_not_found": 14,
-    "unknown_without_live": 3
+    "page_not_found": 14
    },
    "census_causes": {
     "no_closed_list": 7,
@@ -6191,8 +6101,7 @@
    "run": "44090929578",
    "levers": {
     "reader_page_search": 14,
-    "program_course_file_check": 8,
-    "reconcile_steps": 3
+    "program_course_file_check": 8
    },
    "collection": {
     "program_reader": {
@@ -6232,13 +6141,12 @@
    "harvested": true,
    "slug": "long_beach_city",
    "programs": 391,
-   "passing": 339,
-   "gap": 52,
+   "passing": 349,
+   "gap": 42,
    "causes": {
     "no_closed_list": 6,
     "page_not_found": 17,
-    "places_none": 19,
-    "unknown_without_live": 10
+    "places_none": 19
    },
    "census_causes": {
     "no_closed_list": 3,
@@ -6298,7 +6206,6 @@
    "levers": {
     "reader_page_assignment": 19,
     "reader_page_search": 17,
-    "reconcile_steps": 10,
     "program_course_file_check": 6
    },
    "collection": {
@@ -6339,12 +6246,12 @@
    "harvested": true,
    "slug": "los_angeles_city",
    "programs": 260,
-   "passing": 230,
-   "gap": 30,
+   "passing": 237,
+   "gap": 23,
    "causes": {
     "no_closed_list": 2,
     "page_not_found": 14,
-    "unknown_without_live": 14
+    "unknown_without_live": 7
    },
    "census_causes": {
     "coverage_fails": 6,
@@ -6399,9 +6306,8 @@
    "run": "44511401763",
    "levers": {
     "reader_page_search": 14,
-    "reconcile_steps": 13,
-    "program_course_file_check": 2,
-    "scorer_noncredit_hours": 1
+    "reconcile_steps": 7,
+    "program_course_file_check": 2
    },
    "collection": {
     "program_reader": {
@@ -6441,14 +6347,14 @@
    "harvested": true,
    "slug": "los_angeles_harbor",
    "programs": 124,
-   "passing": 98,
-   "gap": 26,
+   "passing": 105,
+   "gap": 19,
    "causes": {
     "found_not_extracted": 1,
     "no_closed_list": 3,
     "page_not_found": 10,
     "places_none": 1,
-    "unknown_without_live": 11
+    "unknown_without_live": 4
    },
    "census_causes": {
     "coverage_fails": 4,
@@ -6504,8 +6410,8 @@
    "read_seconds": 113.3,
    "run": "44687664966",
    "levers": {
-    "reconcile_steps": 11,
     "reader_page_search": 10,
+    "reconcile_steps": 4,
     "program_course_file_check": 3,
     "paid_read": 1,
     "reader_page_assignment": 1
@@ -6548,13 +6454,13 @@
    "harvested": true,
    "slug": "los_angeles_mission",
    "programs": 160,
-   "passing": 117,
-   "gap": 43,
+   "passing": 123,
+   "gap": 37,
    "causes": {
     "no_closed_list": 20,
     "page_not_found": 13,
     "places_none": 2,
-    "unknown_without_live": 8
+    "unknown_without_live": 2
    },
    "census_causes": {
     "coverage_fails": 2,
@@ -6611,8 +6517,8 @@
    "levers": {
     "program_course_file_check": 20,
     "reader_page_search": 13,
-    "reconcile_steps": 8,
-    "reader_page_assignment": 2
+    "reader_page_assignment": 2,
+    "reconcile_steps": 2
    },
    "collection": {
     "program_reader": {
@@ -6652,14 +6558,13 @@
    "harvested": true,
    "slug": "los_angeles_pierce",
    "programs": 208,
-   "passing": 176,
-   "gap": 32,
+   "passing": 186,
+   "gap": 22,
    "causes": {
     "extraction_error": 1,
     "no_closed_list": 12,
     "page_not_found": 8,
-    "places_none": 1,
-    "unknown_without_live": 10
+    "places_none": 1
    },
    "census_causes": {
     "extraction_error": 1,
@@ -6716,9 +6621,7 @@
    "run": "44475498778",
    "levers": {
     "program_course_file_check": 12,
-    "reconcile_steps": 9,
     "reader_page_search": 8,
-    "ge_units_steps": 1,
     "paid_read": 1,
     "reader_page_assignment": 1
    },
@@ -6760,13 +6663,13 @@
    "harvested": true,
    "slug": "los_angeles_southwest",
    "programs": 136,
-   "passing": 81,
-   "gap": 55,
+   "passing": 83,
+   "gap": 53,
    "causes": {
     "no_closed_list": 40,
     "page_not_found": 2,
     "places_none": 5,
-    "unknown_without_live": 8
+    "unknown_without_live": 6
    },
    "census_causes": {
     "coverage_fails": 6,
@@ -6822,7 +6725,7 @@
    "run": "45349617908",
    "levers": {
     "program_course_file_check": 40,
-    "reconcile_steps": 8,
+    "reconcile_steps": 6,
     "reader_page_assignment": 5,
     "reader_page_search": 2
    },
@@ -6966,13 +6869,12 @@
    "harvested": true,
    "slug": "los_angeles_valley",
    "programs": 237,
-   "passing": 207,
-   "gap": 30,
+   "passing": 215,
+   "gap": 22,
    "causes": {
     "no_closed_list": 5,
     "page_not_found": 9,
-    "places_none": 8,
-    "unknown_without_live": 8
+    "places_none": 8
    },
    "census_causes": {
     "no_closed_list": 5,
@@ -7028,7 +6930,6 @@
    "levers": {
     "reader_page_search": 9,
     "reader_page_assignment": 8,
-    "reconcile_steps": 8,
     "program_course_file_check": 5
    },
    "collection": {
@@ -7069,12 +6970,12 @@
    "harvested": true,
    "slug": "los_medanos",
    "programs": 103,
-   "passing": 44,
-   "gap": 59,
+   "passing": 75,
+   "gap": 28,
    "causes": {
     "no_closed_list": 6,
     "page_not_found": 14,
-    "unknown_without_live": 39
+    "unknown_without_live": 8
    },
    "census_causes": {
     "coverage_fails": 8,
@@ -7131,11 +7032,9 @@
    "read_seconds": 836.2,
    "run": "42376691800",
    "levers": {
-    "reconcile_steps": 27,
     "reader_page_search": 14,
-    "ge_units_steps": 10,
-    "program_course_file_check": 6,
-    "scorer_noncredit_hours": 2
+    "reconcile_steps": 8,
+    "program_course_file_check": 6
    },
    "collection": {
     "program_reader": {
@@ -7178,11 +7077,11 @@
    "harvested": true,
    "slug": "madera",
    "programs": 111,
-   "passing": 94,
-   "gap": 17,
+   "passing": 101,
+   "gap": 10,
    "causes": {
     "page_not_found": 5,
-    "unknown_without_live": 12
+    "unknown_without_live": 5
    },
    "census_causes": {
     "coverage_fails": 5,
@@ -7232,8 +7131,8 @@
    "read_seconds": 911.6,
    "run": "44692816081",
    "levers": {
-    "reconcile_steps": 12,
-    "reader_page_search": 5
+    "reader_page_search": 5,
+    "reconcile_steps": 5
    },
    "collection": {
     "program_reader": {
@@ -7273,13 +7172,13 @@
    "harvested": true,
    "slug": "mendocino",
    "programs": 125,
-   "passing": 93,
-   "gap": 32,
+   "passing": 105,
+   "gap": 20,
    "causes": {
     "no_closed_list": 2,
     "page_not_found": 16,
     "places_none": 1,
-    "unknown_without_live": 13
+    "unknown_without_live": 1
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -7334,11 +7233,9 @@
    "run": "45348021173",
    "levers": {
     "reader_page_search": 16,
-    "reconcile_steps": 11,
     "program_course_file_check": 2,
-    "ge_units_steps": 1,
     "reader_page_assignment": 1,
-    "scorer_noncredit_hours": 1
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -7375,13 +7272,13 @@
    "harvested": true,
    "slug": "merced",
    "programs": 182,
-   "passing": 145,
-   "gap": 37,
+   "passing": 161,
+   "gap": 21,
    "causes": {
     "no_closed_list": 10,
     "page_not_found": 9,
     "places_none": 1,
-    "unknown_without_live": 17
+    "unknown_without_live": 1
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -7436,10 +7333,10 @@
    "read_seconds": 1700.6,
    "run": "43609965348",
    "levers": {
-    "reconcile_steps": 17,
     "program_course_file_check": 10,
     "reader_page_search": 9,
-    "reader_page_assignment": 1
+    "reader_page_assignment": 1,
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -7479,11 +7376,10 @@
    "harvested": true,
    "slug": "merritt",
    "programs": 83,
-   "passing": 73,
-   "gap": 10,
+   "passing": 81,
+   "gap": 2,
    "causes": {
-    "no_closed_list": 2,
-    "unknown_without_live": 8
+    "no_closed_list": 2
    },
    "census_causes": {
     "no_closed_list": 2,
@@ -7534,7 +7430,6 @@
    "read_seconds": 3791.3,
    "run": "38935152199",
    "levers": {
-    "reconcile_steps": 8,
     "program_course_file_check": 2
    },
    "collection": {
@@ -7578,13 +7473,12 @@
    "harvested": true,
    "slug": "miracosta",
    "programs": 187,
-   "passing": 113,
-   "gap": 74,
+   "passing": 129,
+   "gap": 58,
    "causes": {
     "no_closed_list": 26,
     "page_not_found": 24,
-    "places_none": 8,
-    "unknown_without_live": 16
+    "places_none": 8
    },
    "census_causes": {
     "no_closed_list": 26,
@@ -7640,7 +7534,6 @@
    "levers": {
     "program_course_file_check": 26,
     "reader_page_search": 24,
-    "reconcile_steps": 16,
     "reader_page_assignment": 8
    },
    "collection": {
@@ -7678,13 +7571,13 @@
    "harvested": true,
    "slug": "mission",
    "programs": 124,
-   "passing": 97,
-   "gap": 27,
+   "passing": 103,
+   "gap": 21,
    "causes": {
     "no_closed_list": 11,
     "page_not_found": 5,
     "places_none": 3,
-    "unknown_without_live": 8
+    "unknown_without_live": 2
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -7742,10 +7635,10 @@
    "run": "39000023893",
    "levers": {
     "program_course_file_check": 11,
-    "reconcile_steps": 7,
     "reader_page_search": 5,
     "reader_page_assignment": 3,
-    "ge_units_steps": 1
+    "ge_units_steps": 1,
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -7791,13 +7684,12 @@
    "harvested": true,
    "slug": "modesto_junior",
    "programs": 199,
-   "passing": 186,
-   "gap": 13,
+   "passing": 187,
+   "gap": 12,
    "causes": {
     "no_closed_list": 3,
     "page_not_found": 8,
-    "places_none": 1,
-    "unknown_without_live": 1
+    "places_none": 1
    },
    "census_causes": {
     "no_closed_list": 3,
@@ -7852,8 +7744,7 @@
    "levers": {
     "reader_page_search": 8,
     "program_course_file_check": 3,
-    "reader_page_assignment": 1,
-    "reconcile_steps": 1
+    "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
@@ -7899,13 +7790,13 @@
    "harvested": true,
    "slug": "monterey_peninsula",
    "programs": 206,
-   "passing": 187,
-   "gap": 19,
+   "passing": 197,
+   "gap": 9,
    "causes": {
     "extraction_error": 3,
     "no_closed_list": 1,
     "places_none": 2,
-    "unknown_without_live": 13
+    "unknown_without_live": 3
    },
    "census_causes": {
     "coverage_fails": 3,
@@ -7961,9 +7852,8 @@
    "read_seconds": 1588.3,
    "run": "42195216637",
    "levers": {
-    "reconcile_steps": 10,
     "paid_read": 3,
-    "scorer_noncredit_hours": 3,
+    "reconcile_steps": 3,
     "reader_page_assignment": 2,
     "program_course_file_check": 1
    },
@@ -8002,13 +7892,13 @@
    "harvested": true,
    "slug": "moorpark",
    "programs": 151,
-   "passing": 125,
-   "gap": 26,
+   "passing": 136,
+   "gap": 15,
    "causes": {
     "no_closed_list": 6,
     "page_not_found": 6,
     "places_none": 2,
-    "unknown_without_live": 12
+    "unknown_without_live": 1
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -8063,10 +7953,10 @@
    "read_seconds": 1385.3,
    "run": "45575123718",
    "levers": {
-    "reconcile_steps": 12,
     "program_course_file_check": 6,
     "reader_page_search": 6,
-    "reader_page_assignment": 2
+    "reader_page_assignment": 2,
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -8106,12 +7996,11 @@
    "harvested": true,
    "slug": "moreno_valley",
    "programs": 149,
-   "passing": 135,
-   "gap": 14,
+   "passing": 139,
+   "gap": 10,
    "causes": {
     "no_closed_list": 5,
-    "page_not_found": 5,
-    "unknown_without_live": 4
+    "page_not_found": 5
    },
    "census_causes": {
     "no_closed_list": 5,
@@ -8166,8 +8055,7 @@
    "run": "44763594152",
    "levers": {
     "program_course_file_check": 5,
-    "reader_page_search": 5,
-    "reconcile_steps": 4
+    "reader_page_search": 5
    },
    "collection": {
     "program_reader": {
@@ -8210,13 +8098,12 @@
    "harvested": true,
    "slug": "mt_san_antonio",
    "programs": 469,
-   "passing": 377,
-   "gap": 92,
+   "passing": 384,
+   "gap": 85,
    "causes": {
     "no_closed_list": 41,
     "page_not_found": 42,
-    "places_none": 2,
-    "unknown_without_live": 7
+    "places_none": 2
    },
    "census_causes": {
     "no_closed_list": 41,
@@ -8271,7 +8158,6 @@
    "levers": {
     "reader_page_search": 42,
     "program_course_file_check": 41,
-    "reconcile_steps": 7,
     "reader_page_assignment": 2
    },
    "collection": {
@@ -8318,13 +8204,12 @@
    "harvested": true,
    "slug": "mt_san_jacinto",
    "programs": 174,
-   "passing": 99,
-   "gap": 75,
+   "passing": 113,
+   "gap": 61,
    "causes": {
     "no_closed_list": 22,
     "page_not_found": 36,
-    "places_none": 3,
-    "unknown_without_live": 14
+    "places_none": 3
    },
    "census_causes": {
     "no_closed_list": 1,
@@ -8378,7 +8263,6 @@
    "levers": {
     "reader_page_search": 36,
     "program_course_file_check": 22,
-    "reconcile_steps": 14,
     "reader_page_assignment": 3
    },
    "collection": {
@@ -8416,13 +8300,12 @@
    "harvested": true,
    "slug": "napa_valley",
    "programs": 127,
-   "passing": 91,
-   "gap": 36,
+   "passing": 100,
+   "gap": 27,
    "causes": {
     "found_not_extracted": 3,
     "no_closed_list": 16,
-    "page_not_found": 8,
-    "unknown_without_live": 9
+    "page_not_found": 8
    },
    "census_causes": {
     "found_not_extracted": 3,
@@ -8477,7 +8360,6 @@
    "run": "44739981651",
    "levers": {
     "program_course_file_check": 16,
-    "reconcile_steps": 9,
     "reader_page_search": 8,
     "paid_read": 3
    },
@@ -8615,13 +8497,12 @@
    "harvested": true,
    "slug": "north_orange_continuing_education",
    "programs": 109,
-   "passing": 77,
-   "gap": 32,
+   "passing": 78,
+   "gap": 31,
    "causes": {
     "no_closed_list": 8,
     "page_not_found": 19,
-    "places_none": 4,
-    "unknown_without_live": 1
+    "places_none": 4
    },
    "census_causes": {
     "no_closed_list": 8,
@@ -8676,8 +8557,7 @@
    "levers": {
     "reader_page_search": 19,
     "program_course_file_check": 8,
-    "reader_page_assignment": 4,
-    "reconcile_steps": 1
+    "reader_page_assignment": 4
    },
    "collection": {
     "program_reader": {
@@ -8714,13 +8594,13 @@
    "harvested": true,
    "slug": "ohlone",
    "programs": 204,
-   "passing": 137,
-   "gap": 67,
+   "passing": 142,
+   "gap": 62,
    "causes": {
     "no_closed_list": 25,
     "page_not_found": 34,
     "places_none": 2,
-    "unknown_without_live": 6
+    "unknown_without_live": 1
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -8776,8 +8656,8 @@
    "levers": {
     "reader_page_search": 34,
     "program_course_file_check": 25,
-    "reconcile_steps": 6,
-    "reader_page_assignment": 2
+    "reader_page_assignment": 2,
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -8814,13 +8694,12 @@
    "harvested": true,
    "slug": "orange_coast",
    "programs": 328,
-   "passing": 259,
-   "gap": 69,
+   "passing": 266,
+   "gap": 62,
    "causes": {
     "no_closed_list": 27,
     "page_not_found": 30,
-    "places_none": 5,
-    "unknown_without_live": 7
+    "places_none": 5
    },
    "census_causes": {
     "no_closed_list": 25,
@@ -8879,9 +8758,7 @@
    "levers": {
     "reader_page_search": 30,
     "program_course_file_check": 27,
-    "reconcile_steps": 6,
-    "reader_page_assignment": 5,
-    "ge_units_steps": 1
+    "reader_page_assignment": 5
    },
    "collection": {
     "program_reader": {
@@ -8927,13 +8804,13 @@
    "harvested": true,
    "slug": "oxnard",
    "programs": 133,
-   "passing": 102,
-   "gap": 31,
+   "passing": 115,
+   "gap": 18,
    "causes": {
     "no_closed_list": 1,
     "page_not_found": 12,
     "places_none": 2,
-    "unknown_without_live": 16
+    "unknown_without_live": 3
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -8984,8 +8861,8 @@
    "read_seconds": 1299.0,
    "run": "39612119359",
    "levers": {
-    "reconcile_steps": 16,
     "reader_page_search": 12,
+    "reconcile_steps": 3,
     "reader_page_assignment": 2,
     "program_course_file_check": 1
    },
@@ -9027,12 +8904,11 @@
    "harvested": true,
    "slug": "palo_verde",
    "programs": 69,
-   "passing": 64,
-   "gap": 5,
+   "passing": 66,
+   "gap": 3,
    "causes": {
     "no_closed_list": 1,
-    "page_not_found": 2,
-    "unknown_without_live": 2
+    "page_not_found": 2
    },
    "census_causes": {
     "no_closed_list": 1,
@@ -9086,7 +8962,6 @@
    "run": "39852997888",
    "levers": {
     "reader_page_search": 2,
-    "reconcile_steps": 2,
     "program_course_file_check": 1
    },
    "collection": {
@@ -9124,13 +8999,13 @@
    "harvested": true,
    "slug": "palomar",
    "programs": 342,
-   "passing": 273,
-   "gap": 69,
+   "passing": 280,
+   "gap": 62,
    "causes": {
     "no_closed_list": 11,
     "page_not_found": 49,
     "places_none": 1,
-    "unknown_without_live": 8
+    "unknown_without_live": 1
    },
    "census_causes": {
     "course_added": 1,
@@ -9186,8 +9061,8 @@
    "levers": {
     "reader_page_search": 49,
     "program_course_file_check": 11,
-    "reconcile_steps": 8,
-    "reader_page_assignment": 1
+    "reader_page_assignment": 1,
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -9233,13 +9108,12 @@
    "harvested": true,
    "slug": "pasadena_city",
    "programs": 367,
-   "passing": 278,
-   "gap": 89,
+   "passing": 298,
+   "gap": 69,
    "causes": {
     "no_closed_list": 49,
     "page_not_found": 19,
-    "places_none": 1,
-    "unknown_without_live": 20
+    "places_none": 1
    },
    "census_causes": {
     "no_closed_list": 48,
@@ -9296,8 +9170,6 @@
    "levers": {
     "program_course_file_check": 49,
     "reader_page_search": 19,
-    "reconcile_steps": 15,
-    "scorer_noncredit_hours": 5,
     "reader_page_assignment": 1
    },
    "collection": {
@@ -9338,12 +9210,12 @@
    "harvested": true,
    "slug": "porterville",
    "programs": 91,
-   "passing": 69,
-   "gap": 22,
+   "passing": 74,
+   "gap": 17,
    "causes": {
     "no_closed_list": 6,
     "page_not_found": 6,
-    "unknown_without_live": 10
+    "unknown_without_live": 5
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -9396,10 +9268,9 @@
    "read_seconds": 44.4,
    "run": "44477695238",
    "levers": {
-    "reconcile_steps": 9,
     "program_course_file_check": 6,
     "reader_page_search": 6,
-    "scorer_noncredit_hours": 1
+    "reconcile_steps": 5
    },
    "collection": {
     "program_reader": {
@@ -9439,13 +9310,13 @@
    "harvested": true,
    "slug": "reedley",
    "programs": 213,
-   "passing": 181,
-   "gap": 32,
+   "passing": 190,
+   "gap": 23,
    "causes": {
     "no_closed_list": 13,
     "page_not_found": 4,
     "places_none": 1,
-    "unknown_without_live": 14
+    "unknown_without_live": 5
    },
    "census_causes": {
     "coverage_fails": 5,
@@ -9501,10 +9372,9 @@
    "run": "39616074283",
    "levers": {
     "program_course_file_check": 13,
-    "reconcile_steps": 13,
+    "reconcile_steps": 5,
     "reader_page_search": 4,
-    "reader_page_assignment": 1,
-    "scorer_noncredit_hours": 1
+    "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
@@ -9544,12 +9414,12 @@
    "harvested": true,
    "slug": "rio_hondo",
    "programs": 321,
-   "passing": 282,
-   "gap": 39,
+   "passing": 287,
+   "gap": 34,
    "causes": {
     "no_closed_list": 20,
     "page_not_found": 13,
-    "unknown_without_live": 6
+    "unknown_without_live": 1
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -9605,7 +9475,7 @@
    "levers": {
     "program_course_file_check": 20,
     "reader_page_search": 13,
-    "reconcile_steps": 6
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -9648,12 +9518,11 @@
    "harvested": true,
    "slug": "riverside_city",
    "programs": 268,
-   "passing": 234,
-   "gap": 34,
+   "passing": 245,
+   "gap": 23,
    "causes": {
     "no_closed_list": 6,
-    "page_not_found": 17,
-    "unknown_without_live": 11
+    "page_not_found": 17
    },
    "census_causes": {
     "no_closed_list": 4,
@@ -9708,7 +9577,6 @@
    "run": "45781875995",
    "levers": {
     "reader_page_search": 17,
-    "reconcile_steps": 11,
     "program_course_file_check": 6
    },
    "collection": {
@@ -9752,13 +9620,13 @@
    "harvested": true,
    "slug": "sacramento_city",
    "programs": 227,
-   "passing": 182,
-   "gap": 45,
+   "passing": 197,
+   "gap": 30,
    "causes": {
     "no_closed_list": 20,
     "page_not_found": 3,
     "places_none": 4,
-    "unknown_without_live": 18
+    "unknown_without_live": 3
    },
    "census_causes": {
     "coverage_fails": 3,
@@ -9815,10 +9683,9 @@
    "run": "45771862247",
    "levers": {
     "program_course_file_check": 20,
-    "reconcile_steps": 14,
-    "ge_units_steps": 4,
     "reader_page_assignment": 4,
-    "reader_page_search": 3
+    "reader_page_search": 3,
+    "reconcile_steps": 3
    },
    "collection": {
     "program_reader": {
@@ -9855,13 +9722,12 @@
    "harvested": true,
    "slug": "saddleback",
    "programs": 367,
-   "passing": 293,
-   "gap": 74,
+   "passing": 311,
+   "gap": 56,
    "causes": {
     "no_closed_list": 14,
     "page_not_found": 32,
-    "places_none": 10,
-    "unknown_without_live": 18
+    "places_none": 10
    },
    "census_causes": {
     "no_closed_list": 6,
@@ -9915,7 +9781,6 @@
    "run": "45606980427",
    "levers": {
     "reader_page_search": 32,
-    "reconcile_steps": 18,
     "program_course_file_check": 14,
     "reader_page_assignment": 10
    },
@@ -9963,13 +9828,12 @@
    "harvested": true,
    "slug": "san_bernardino_valley",
    "programs": 236,
-   "passing": 217,
-   "gap": 19,
+   "passing": 222,
+   "gap": 14,
    "causes": {
     "found_not_extracted": 5,
     "no_closed_list": 4,
-    "page_not_found": 5,
-    "unknown_without_live": 5
+    "page_not_found": 5
    },
    "census_causes": {
     "no_closed_list": 4,
@@ -10030,9 +9894,7 @@
    "levers": {
     "paid_read": 5,
     "reader_page_search": 5,
-    "program_course_file_check": 4,
-    "reconcile_steps": 3,
-    "ge_units_steps": 2
+    "program_course_file_check": 4
    },
    "collection": {
     "program_reader": {
@@ -10069,13 +9931,12 @@
    "harvested": true,
    "slug": "san_diego_city",
    "programs": 203,
-   "passing": 165,
-   "gap": 38,
+   "passing": 168,
+   "gap": 35,
    "causes": {
     "no_closed_list": 12,
     "page_not_found": 20,
-    "places_none": 3,
-    "unknown_without_live": 3
+    "places_none": 3
    },
    "census_causes": {
     "no_closed_list": 10,
@@ -10132,8 +9993,7 @@
    "levers": {
     "reader_page_search": 20,
     "program_course_file_check": 12,
-    "reader_page_assignment": 3,
-    "reconcile_steps": 3
+    "reader_page_assignment": 3
    },
    "collection": {
     "program_reader": {
@@ -10279,13 +10139,12 @@
    "harvested": true,
    "slug": "san_diego_mesa",
    "programs": 202,
-   "passing": 173,
-   "gap": 29,
+   "passing": 175,
+   "gap": 27,
    "causes": {
     "no_closed_list": 18,
     "page_not_found": 7,
-    "places_none": 2,
-    "unknown_without_live": 2
+    "places_none": 2
    },
    "census_causes": {
     "no_closed_list": 12,
@@ -10342,8 +10201,7 @@
    "levers": {
     "program_course_file_check": 18,
     "reader_page_search": 7,
-    "reader_page_assignment": 2,
-    "reconcile_steps": 2
+    "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
@@ -10386,12 +10244,11 @@
    "harvested": true,
    "slug": "san_diego_miramar",
    "programs": 146,
-   "passing": 118,
-   "gap": 28,
+   "passing": 120,
+   "gap": 26,
    "causes": {
     "no_closed_list": 22,
-    "page_not_found": 4,
-    "unknown_without_live": 2
+    "page_not_found": 4
    },
    "census_causes": {
     "no_closed_list": 21,
@@ -10445,8 +10302,7 @@
    "run": "38355780721",
    "levers": {
     "program_course_file_check": 22,
-    "reader_page_search": 4,
-    "reconcile_steps": 2
+    "reader_page_search": 4
    },
    "collection": {
     "program_reader": {
@@ -10492,12 +10348,11 @@
    "harvested": true,
    "slug": "san_joaquin_delta",
    "programs": 251,
-   "passing": 207,
-   "gap": 44,
+   "passing": 209,
+   "gap": 42,
    "causes": {
     "no_closed_list": 18,
-    "page_not_found": 24,
-    "unknown_without_live": 2
+    "page_not_found": 24
    },
    "census_causes": {
     "no_closed_list": 17,
@@ -10550,8 +10405,7 @@
    "run": "45029248913",
    "levers": {
     "reader_page_search": 24,
-    "program_course_file_check": 18,
-    "reconcile_steps": 2
+    "program_course_file_check": 18
    },
    "collection": {
     "program_reader": {
@@ -10591,14 +10445,14 @@
    "harvested": true,
    "slug": "san_jose_city",
    "programs": 125,
-   "passing": 73,
-   "gap": 52,
+   "passing": 75,
+   "gap": 50,
    "causes": {
     "found_not_extracted": 1,
     "no_closed_list": 35,
     "page_not_found": 6,
     "places_none": 4,
-    "unknown_without_live": 6
+    "unknown_without_live": 4
    },
    "census_causes": {
     "found_not_extracted": 1,
@@ -10663,10 +10517,9 @@
    "levers": {
     "program_course_file_check": 35,
     "reader_page_search": 6,
-    "reconcile_steps": 5,
     "reader_page_assignment": 4,
-    "paid_read": 1,
-    "scorer_noncredit_hours": 1
+    "reconcile_steps": 4,
+    "paid_read": 1
    },
    "collection": {
     "program_reader": {
@@ -10706,12 +10559,11 @@
    "harvested": true,
    "slug": "santa_ana",
    "programs": 370,
-   "passing": 344,
-   "gap": 26,
+   "passing": 347,
+   "gap": 23,
    "causes": {
     "no_closed_list": 11,
-    "page_not_found": 12,
-    "unknown_without_live": 3
+    "page_not_found": 12
    },
    "census_causes": {
     "no_closed_list": 10,
@@ -10767,9 +10619,7 @@
    "run": "45842667274",
    "levers": {
     "reader_page_search": 12,
-    "program_course_file_check": 11,
-    "reconcile_steps": 2,
-    "ge_units_steps": 1
+    "program_course_file_check": 11
    },
    "collection": {
     "program_reader": {
@@ -10812,12 +10662,12 @@
    "harvested": true,
    "slug": "santa_barbara_city",
    "programs": 319,
-   "passing": 248,
-   "gap": 71,
+   "passing": 250,
+   "gap": 69,
    "causes": {
     "no_closed_list": 32,
     "page_not_found": 36,
-    "unknown_without_live": 3
+    "unknown_without_live": 1
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -10871,7 +10721,7 @@
    "levers": {
     "reader_page_search": 36,
     "program_course_file_check": 32,
-    "reconcile_steps": 3
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -10911,13 +10761,13 @@
    "harvested": true,
    "slug": "santa_monica",
    "programs": 256,
-   "passing": 228,
-   "gap": 28,
+   "passing": 229,
+   "gap": 27,
    "causes": {
     "no_closed_list": 16,
     "page_not_found": 9,
     "places_none": 1,
-    "unknown_without_live": 2
+    "unknown_without_live": 1
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -10973,8 +10823,8 @@
    "levers": {
     "program_course_file_check": 16,
     "reader_page_search": 9,
-    "reconcile_steps": 2,
-    "reader_page_assignment": 1
+    "reader_page_assignment": 1,
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -11013,14 +10863,14 @@
    "harvested": true,
    "slug": "santa_rosa_junior",
    "programs": 283,
-   "passing": 244,
-   "gap": 39,
+   "passing": 255,
+   "gap": 28,
    "causes": {
     "extraction_error": 1,
     "found_not_extracted": 1,
     "no_closed_list": 4,
     "page_not_found": 20,
-    "unknown_without_live": 13
+    "unknown_without_live": 2
    },
    "census_causes": {
     "coverage_fails": 2,
@@ -11085,9 +10935,9 @@
    "run": "44701011374",
    "levers": {
     "reader_page_search": 20,
-    "reconcile_steps": 13,
     "program_course_file_check": 4,
-    "paid_read": 2
+    "paid_read": 2,
+    "reconcile_steps": 2
    },
    "collection": {
     "program_reader": {
@@ -11127,13 +10977,13 @@
    "harvested": true,
    "slug": "santiago_canyon",
    "programs": 260,
-   "passing": 195,
-   "gap": 65,
+   "passing": 215,
+   "gap": 45,
    "causes": {
     "no_closed_list": 30,
     "page_not_found": 8,
     "places_none": 3,
-    "unknown_without_live": 24
+    "unknown_without_live": 4
    },
    "census_causes": {
     "coverage_fails": 4,
@@ -11202,9 +11052,8 @@
    "run": "45362372486",
    "levers": {
     "program_course_file_check": 30,
-    "reconcile_steps": 16,
     "reader_page_search": 8,
-    "scorer_noncredit_hours": 8,
+    "reconcile_steps": 4,
     "reader_page_assignment": 3
    },
    "collection": {
@@ -11248,14 +11097,13 @@
    "harvested": true,
    "slug": "shasta",
    "programs": 150,
-   "passing": 107,
-   "gap": 43,
+   "passing": 111,
+   "gap": 39,
    "causes": {
     "found_not_extracted": 1,
     "no_closed_list": 13,
     "page_not_found": 21,
-    "places_none": 4,
-    "unknown_without_live": 4
+    "places_none": 4
    },
    "census_causes": {
     "found_not_extracted": 1,
@@ -11315,7 +11163,6 @@
     "reader_page_search": 21,
     "program_course_file_check": 13,
     "reader_page_assignment": 4,
-    "reconcile_steps": 4,
     "paid_read": 1
    },
    "collection": {
@@ -11359,13 +11206,13 @@
    "harvested": true,
    "slug": "sierra",
    "programs": 190,
-   "passing": 95,
-   "gap": 95,
+   "passing": 101,
+   "gap": 89,
    "causes": {
     "no_closed_list": 65,
     "page_not_found": 20,
     "places_none": 2,
-    "unknown_without_live": 8
+    "unknown_without_live": 2
    },
    "census_causes": {
     "coverage_fails": 2,
@@ -11430,8 +11277,8 @@
    "levers": {
     "program_course_file_check": 65,
     "reader_page_search": 20,
-    "reconcile_steps": 8,
-    "reader_page_assignment": 2
+    "reader_page_assignment": 2,
+    "reconcile_steps": 2
    },
    "collection": {
     "program_reader": {
@@ -11471,13 +11318,12 @@
    "harvested": true,
    "slug": "skyline",
    "programs": 144,
-   "passing": 42,
-   "gap": 102,
+   "passing": 43,
+   "gap": 101,
    "causes": {
     "no_closed_list": 86,
     "page_not_found": 10,
-    "places_none": 5,
-    "unknown_without_live": 1
+    "places_none": 5
    },
    "census_causes": {
     "no_closed_list": 86,
@@ -11540,8 +11386,7 @@
    "levers": {
     "program_course_file_check": 86,
     "reader_page_search": 10,
-    "reader_page_assignment": 5,
-    "reconcile_steps": 1
+    "reader_page_assignment": 5
    },
    "collection": {
     "program_reader": {
@@ -11581,13 +11426,13 @@
    "harvested": true,
    "slug": "solano_community",
    "programs": 171,
-   "passing": 149,
-   "gap": 22,
+   "passing": 153,
+   "gap": 18,
    "causes": {
     "no_closed_list": 8,
     "page_not_found": 7,
     "places_none": 2,
-    "unknown_without_live": 5
+    "unknown_without_live": 1
    },
    "census_causes": {
     "no_closed_list": 6,
@@ -11650,9 +11495,8 @@
    "levers": {
     "program_course_file_check": 8,
     "reader_page_search": 7,
-    "reconcile_steps": 3,
-    "ge_units_steps": 2,
-    "reader_page_assignment": 2
+    "reader_page_assignment": 2,
+    "ge_units_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -11689,13 +11533,13 @@
    "harvested": true,
    "slug": "southwestern",
    "programs": 272,
-   "passing": 193,
-   "gap": 79,
+   "passing": 204,
+   "gap": 68,
    "causes": {
     "no_closed_list": 39,
     "page_not_found": 24,
     "places_none": 2,
-    "unknown_without_live": 14
+    "unknown_without_live": 3
    },
    "census_causes": {
     "no_closed_list": 37,
@@ -11759,7 +11603,7 @@
    "levers": {
     "program_course_file_check": 39,
     "reader_page_search": 24,
-    "reconcile_steps": 14,
+    "reconcile_steps": 3,
     "reader_page_assignment": 2
    },
    "collection": {
@@ -11797,14 +11641,13 @@
    "harvested": true,
    "slug": "taft",
    "programs": 80,
-   "passing": 42,
-   "gap": 38,
+   "passing": 55,
+   "gap": 25,
    "causes": {
     "found_not_extracted": 1,
     "no_closed_list": 17,
     "page_not_found": 5,
-    "places_none": 2,
-    "unknown_without_live": 13
+    "places_none": 2
    },
    "census_causes": {
     "found_not_extracted": 1,
@@ -11862,10 +11705,8 @@
    "run": "39259699774",
    "levers": {
     "program_course_file_check": 17,
-    "reconcile_steps": 12,
     "reader_page_search": 5,
     "reader_page_assignment": 2,
-    "ge_units_steps": 1,
     "paid_read": 1
    },
    "collection": {
@@ -11903,14 +11744,13 @@
    "harvested": true,
    "slug": "ventura",
    "programs": 184,
-   "passing": 162,
-   "gap": 22,
+   "passing": 172,
+   "gap": 12,
    "causes": {
     "found_not_extracted": 1,
     "no_closed_list": 6,
     "page_not_found": 4,
-    "places_none": 1,
-    "unknown_without_live": 10
+    "places_none": 1
    },
    "census_causes": {
     "found_not_extracted": 1,
@@ -11966,8 +11806,6 @@
    "run": "45964322406",
    "levers": {
     "program_course_file_check": 6,
-    "ge_units_steps": 5,
-    "reconcile_steps": 5,
     "reader_page_search": 4,
     "paid_read": 1,
     "reader_page_assignment": 1
@@ -12010,13 +11848,13 @@
    "harvested": true,
    "slug": "victor_valley",
    "programs": 219,
-   "passing": 155,
-   "gap": 64,
+   "passing": 167,
+   "gap": 52,
    "causes": {
     "no_closed_list": 18,
     "page_not_found": 32,
     "places_none": 1,
-    "unknown_without_live": 13
+    "unknown_without_live": 1
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -12074,9 +11912,8 @@
    "levers": {
     "reader_page_search": 32,
     "program_course_file_check": 18,
-    "reconcile_steps": 11,
-    "ge_units_steps": 2,
-    "reader_page_assignment": 1
+    "reader_page_assignment": 1,
+    "reconcile_steps": 1
    },
    "collection": {
     "program_reader": {
@@ -12113,14 +11950,14 @@
    "harvested": true,
    "slug": "west_los_angeles",
    "programs": 245,
-   "passing": 180,
-   "gap": 65,
+   "passing": 197,
+   "gap": 48,
    "causes": {
     "found_not_extracted": 1,
     "no_closed_list": 17,
     "page_not_found": 24,
     "places_none": 1,
-    "unknown_without_live": 22
+    "unknown_without_live": 5
    },
    "census_causes": {
     "coverage_fails": 5,
@@ -12180,8 +12017,7 @@
    "levers": {
     "reader_page_search": 24,
     "program_course_file_check": 17,
-    "reconcile_steps": 17,
-    "scorer_noncredit_hours": 5,
+    "reconcile_steps": 5,
     "paid_read": 1,
     "reader_page_assignment": 1
    },
@@ -12223,13 +12059,12 @@
    "harvested": true,
    "slug": "west_valley",
    "programs": 145,
-   "passing": 126,
-   "gap": 19,
+   "passing": 135,
+   "gap": 10,
    "causes": {
     "extraction_error": 1,
     "no_closed_list": 3,
-    "page_not_found": 6,
-    "unknown_without_live": 9
+    "page_not_found": 6
    },
    "census_causes": {
     "extraction_error": 1,
@@ -12283,7 +12118,6 @@
    "read_seconds": 801.9,
    "run": "45602612349",
    "levers": {
-    "reconcile_steps": 9,
     "reader_page_search": 6,
     "program_course_file_check": 3,
     "paid_read": 1
@@ -12326,11 +12160,10 @@
    "harvested": true,
    "slug": "woodland_community",
    "programs": 69,
-   "passing": 63,
-   "gap": 6,
+   "passing": 65,
+   "gap": 4,
    "causes": {
-    "no_closed_list": 4,
-    "unknown_without_live": 2
+    "no_closed_list": 4
    },
    "census_causes": {
     "no_closed_list": 4,
@@ -12379,8 +12212,7 @@
    "read_seconds": 29.2,
    "run": "44529735880",
    "levers": {
-    "program_course_file_check": 4,
-    "reconcile_steps": 2
+    "program_course_file_check": 4
    },
    "collection": {
     "program_reader": {
@@ -12417,11 +12249,11 @@
    "harvested": true,
    "slug": "yuba",
    "programs": 104,
-   "passing": 87,
-   "gap": 17,
+   "passing": 92,
+   "gap": 12,
    "causes": {
     "no_closed_list": 10,
-    "unknown_without_live": 7
+    "unknown_without_live": 2
    },
    "census_causes": {
     "coverage_fails": 2,
@@ -12472,7 +12304,7 @@
    "run": "45785923678",
    "levers": {
     "program_course_file_check": 10,
-    "reconcile_steps": 7
+    "reconcile_steps": 2
    },
    "collection": {
     "program_reader": {

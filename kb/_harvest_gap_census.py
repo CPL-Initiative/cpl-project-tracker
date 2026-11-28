@@ -73,6 +73,7 @@ import _program_requirements_score as S  # noqa: E402
 import collection_lane as CL  # noqa: E402
 import _program_discontinued as D  # noqa: E402
 import _program_named_gaps as NG  # noqa: E402
+import _program_confidence_bar as B  # noqa: E402
 
 COLLEGE_DIR = os.path.join(HERE, "program_requirements_college")
 OUT_JSON = os.path.join(HERE, "status", "harvest_gap_census.json")
@@ -205,6 +206,30 @@ def collected_with_gaps(checks: dict | None) -> list[str]:
     return list(gaps) if gaps and c.get("coverage") is True and c.get("invented") is True else []
 
 
+def bar_collected(checks: dict | None, whole: dict | None, src: dict | None) -> dict | None:
+    """The bar and flags of a program collected under Sam's no-hard-gates ruling (2026-11-28,
+    r-no-hard-gates-confidence-bars-sam-2026-11-28), or None where it stays in the gap. A row that does not pass on
+    the tab and names no gap: conversion 1 collects it where coverage and invented pass and the units alone fail (the
+    generic units gap, kb/_program_confidence_bar.py). A row the bar refuses (known wrong, or no record) stays out."""
+    c = checks or {}
+    if not c or S.counts_passing_on_tab(c):
+        return None
+    if not (c.get("coverage") is True and c.get("invented") is True):
+        return None
+    if whole is not None and S.places_none(whole.get("score")):
+        return None
+    res = B.from_checks(c, whole, src)
+    return None if res is None or res.get("refused") else res
+
+
+def collected_entry(college: str, cn: str, gaps: list, res: dict | None) -> dict:
+    """One collected program as the census lists it: its named gaps, its bar's value and its flags' codes."""
+    res = res or {}
+    return {"college": college, "control_number": cn, "gaps": gaps,
+            "bar": (res.get(B.BAR) or {}).get("value"),
+            "flags": [f["code"] for f in res.get(B.FLAGS) or []]}
+
+
 def college_named_gaps(base: str = COLLEGE_DIR) -> dict:
     """{(college, control number): reason} from each college's own named-gap files (named_gaps_*.json: a program
     collected as a named gap with no record). A file names its college and lists its programs, each with its
@@ -295,7 +320,7 @@ def read_college_dir(path: str) -> dict:
     capture = load("capture.json")
     preview = load("capture_preview.json")
     sources = load("sources.json") or []
-    records = {}
+    records, filed = {}, {}
     rd = os.path.join(path, "records")
     if os.path.isdir(rd):
         for f in sorted(os.listdir(rd)):
@@ -303,6 +328,7 @@ def read_college_dir(path: str) -> dict:
                 with open(os.path.join(rd, f), encoding="utf-8") as fh:
                     r = json.load(fh)
                 records[norm_cn(r.get("control_number") or f[:-5])] = r.get("score")
+                filed[norm_cn(r.get("control_number") or f[:-5])] = r
     kept = load("kept_passing.json") or {}
     acct = capture or preview or {}
     return {
@@ -316,6 +342,11 @@ def read_college_dir(path: str) -> dict:
         "awards": {norm_cn(s.get("control_number")): s.get("award") for s in sources},
         "listed": {norm_cn(s.get("control_number")): s.get("listed") or 0 for s in sources},
         "records": records,
+        # The whole filed record and its sources.json entry, for the confidence bar (kb/_program_confidence_bar.py).
+        "filed": filed,
+        "sources": {norm_cn(s.get("control_number")): s for s in sources},
+        "lookup": {k: v for k, v in (((capture or {}).get("catalog_lookup") or {}).items())
+                   if k in ("self_test", "found_read")},
         "kept": {norm_cn(k.get("control_number")) for k in kept.get("programs") or []},
     }
 
@@ -490,8 +521,18 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
             flagged.append({"college": college, "control_number": cn, "how": flag.get("how"),
                             "source_line": flag.get("source_line")})
             continue
+        whole = ((col or {}).get("filed") or {}).get(cn)
+        src = ((col or {}).get("sources") or {}).get(cn)
         if checks is not None and collected_with_gaps(checks):
-            collected.append({"college": college, "control_number": cn, "gaps": collected_with_gaps(checks)})
+            collected.append(collected_entry(college, cn, collected_with_gaps(checks),
+                                             B.from_checks(checks, whole, src)))
+            continue
+        res = bar_collected(checks, whole, src)
+        if res is not None:
+            # The cause and lever it would carry in the gap stay with it: what would raise its bar.
+            cause, sub = assign({"control_number": cn, "college": prog["college"]}, col, rec, live, parked)
+            lever, _ = lever_of(cause, sub, college, (closed_now or {}).get(cn) if closed_now is not None else None)
+            collected.append(dict(collected_entry(college, cn, [], res), cause=cause, sub=sub, lever=lever))
             continue
         cause, sub = assign({"control_number": cn, "college": prog["college"]}, col, rec, live, parked)
         lever, scope = lever_of(cause, sub, college, (closed_now or {}).get(cn) if closed_now is not None else None)
@@ -570,10 +611,16 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         "outside_universe": outside or {},
         "tab_only": {"cause": TAB_ONLY[0], "what": TAB_ONLY[1], "programs": len(tab_only),
                      "members": sorted(tab_only, key=lambda x: (x["college"], x["control_number"]))},
-        "collected_with_gaps": {"what": "collected with its gaps named (checks.gaps), counted as collected",
+        "collected_with_gaps": {"what": "collected with its gaps named (checks.gaps) or with a confidence bar and its "
+                                        "flags (Sam, 2026-11-28: no hard gates), counted as collected",
                                 "programs": len(collected),
                                 "by_gap": dict(collections.Counter(g for c in collected for g in c["gaps"])),
+                                "by_flag": dict(sorted(collections.Counter(
+                                    f for c in collected for f in c.get("flags") or []).items())),
                                 "members": sorted(collected, key=lambda x: (x["college"], x["control_number"]))},
+        # Worst first (Sam, 2026-11-28: "Give me a worst-first triage view"): every collected program by its bar.
+        "triage": [dict(c) for c in sorted(collected, key=lambda x: (
+            x["bar"] if isinstance(x.get("bar"), (int, float)) else 101, x["college"], x["control_number"]))],
         "gap_labels": gap_labels(),
         "named_gaps": {k: {"words": w, "programs": sum(1 for g in gap if g.get("named_gap") == k),
                            "by_cause": dict(collections.Counter(g["cause"] for g in gap if g.get("named_gap") == k)),
@@ -656,6 +703,9 @@ def render_md(r: dict, when: str) -> str:
     if (r.get("collected_with_gaps") or {}).get("programs"):
         L += ["Collected with a named gap, out of the gap: %d (%s)." % (r["collected_with_gaps"]["programs"], ", ".join(
             "%s %d" % kv for kv in sorted(r["collected_with_gaps"]["by_gap"].items()))), ""]
+        if r["collected_with_gaps"].get("by_flag"):
+            L += ["Their public flags (Sam, 2026-11-28: no hard gates; one record may carry several): %s." % ", ".join(
+                "%s %d" % kv for kv in sorted(r["collected_with_gaps"]["by_flag"].items())), ""]
     if r["outside_universe"]:
         L += ["Read by the harvest but outside the universe: " + ", ".join(
             "%s %d" % (k, v) for k, v in sorted(r["outside_universe"].items())) + ".", ""]
@@ -677,6 +727,12 @@ def render_md(r: dict, when: str) -> str:
         if lv["over_college_limit"]:
             est += " (over the $40 limit)"
         L.append("| %d | %s | %s | %d | %s | %s |" % (i, lv["what"], lv["scope"], lv["programs"], lv["kind"], est))
+    if r.get("triage"):
+        L += ["", "## Worst first: the collected programs by their confidence bar", "",
+              "| Bar | College | Program | Flags |", "|---:|---|---|---|"]
+        for t in r["triage"][:25]:
+            L.append("| %s | %s | %s | %s |" % ("" if t.get("bar") is None else t["bar"], t["college"],
+                                               t["control_number"], ", ".join(t.get("flags") or [])))
     L += ["", "## Next wave: one college per catalog host", "",
           "| College | Host | Programs a read would gain | Estimate | Read before |", "|---|---|---:|---:|---|"]
     for w in r["next_wave"][:20]:

@@ -114,7 +114,10 @@ check(counts(r) == (1, 1, 0, 0, 0) and r["college_named_gaps"]["programs"] == 0,
 gapped = {CN: {"college": NAPA, "control_number": CN,
                "checks": {"coverage": True, "invented": True, "arithmetic": "unequal", "gaps": ["total_differs"]}}}
 r = G.census(one, committed, gapped, {}, college_named=named)
-check(r["collected_with_gaps"]["members"] == [{"college": NAPA, "control_number": CN, "gaps": ["total_differs"]}]
+# S752: a collected member also carries its confidence bar's value and its flags' codes.
+check([{k: m[k] for k in ("college", "control_number", "gaps")} for m in r["collected_with_gaps"]["members"]]
+      == [{"college": NAPA, "control_number": CN, "gaps": ["total_differs"]}]
+      and r["collected_with_gaps"]["members"][0]["flags"] == ["total_differs"]
       and r["college_named_gaps"]["programs"] == 0, "a row collected by its own checks.gaps keeps those gaps")
 r = G.census(one, committed, {}, {}, discontinued={(NAPA, CN): {"how": "test", "source_line": "x"}}, college_named=named)
 check(counts(r) == (1, 0, 0, 0, 1) and r["college_named_gaps"]["programs"] == 0, "a discontinued flag stays a flag")
