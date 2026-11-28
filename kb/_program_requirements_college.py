@@ -954,6 +954,42 @@ def near_miss(program: dict, pages: list[dict]) -> dict | None:
                            for t in (got.get("tabPanels") or [])][:8]}
 
 
+def low_coverage_source(college: str, program: dict, reg: dict, nm: dict | None, pages: list[dict],
+                        taken: set) -> dict | None:
+    """Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 7: the source record of a program
+    no page was accepted for, from its near miss, where the page names the program's title and award (the capture's
+    label: award 1, every title word) and the only reason it lost was the share of the listed courses it prints
+    (near_miss why "coverage ..." or "coarse net ..."); else None. A page another program was given, or one rules B, C
+    and A refuse (RC.site_page: a course-descriptions or GE page stays hard), is never filed. The record is a
+    sitemap_page source with low_coverage true and its near miss beside it, so X.sendable() sends it and its bar
+    carries the flag low_page_coverage."""
+    if not nm or not nm.get("url") or nm["url"] in taken:
+        return None
+    lab = nm.get("label") or {}
+    why = nm.get("why") or ""
+    if lab.get("award") != 1 or float(lab.get("title") or 0) < 0.99 or not why.startswith(("coverage ", "coarse net")):
+        return None
+    pg = next((p for p in pages if p.get("url") == nm["url"]), None)
+    if pg is None:
+        return None
+    courses = program.get("closed_list") or []
+    got = pg.get("got") or {}
+    fb = P.find_codes(pg.get("body") or got.get("body") or "", courses)
+    fc = P.find_codes(pg.get("content") or got.get("content") or "", courses)
+    text, found, field = P.best_text(got, fb, fc, courses)
+    kept, _ = RC.site_page(pg, program, text, found, field)
+    if kept is None or not (kept[0] or "").strip():
+        return None
+    text, found, field = kept
+    rec = source_record(college, program, reg, {"url": pg["url"], "got": got, "field": field, "text": text,
+                                                "found": found, "coverage": P.coverage(found, courses),
+                                                "label": {"award": lab.get("award"), "title": lab.get("title")}},
+                        "sitemap_page")
+    rec["low_coverage"] = True
+    rec["near_miss"] = nm
+    return rec
+
+
 def choose_page(program: dict, pages: list[dict]) -> dict | None:
     """The program's best page, ignoring the other programs (assign() decides
     between them)."""
@@ -6563,6 +6599,7 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                     print("::warning::%s %s: the reconcile entry's site_pages pin is refused (%s); no page is read "
                           "for it" % (college, cn, got["why"]), flush=True)
         refused = {}
+        taken = {((g or {}).get("best") or {}).get("url") for g in given.values()} - {None}
         if platform == "coursedog":
             own_codes, shared_codes = cd_read_codes(os.path.join(COLLEGE_DIR, slug_of(college)),
                                                     (report.get("coursedog") or {}).get("root") or start)
@@ -6624,7 +6661,13 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                 if best and best.get("pinned"):
                     rec["source"]["pinned"] = True
                 if not best:
-                    rec["near_miss"] = near_miss(prog, pages)
+                    nm = near_miss(prog, pages)
+                    # Conversion 7: a page that names the title and award, short only on the listed share, is filed.
+                    low = low_coverage_source(college, prog, reg, nm, pages, taken)
+                    if low is not None:
+                        rec = low
+                    else:
+                        rec["near_miss"] = nm
             recs.append(rec)
             _write(os.path.join(out_dir, "sources", prog["control_number"] + ".json"), rec)
             print("%-6s %-12s cov %-5s %s" % (prog["control_number"], rec["method"][:12], rec["coverage"],

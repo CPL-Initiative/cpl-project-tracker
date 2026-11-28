@@ -232,5 +232,47 @@ check(nr[B.BAR]["value"] == 60 and nr[B.FLAGS][0]["code"] == "listed_twice" and 
       and B.no_record("college_named", "its own words")[B.FLAGS][0]["words"] == "its own words",
       "a program the state lists twice scores 60; a college-named gap keeps its file's words")
 
+# ── conversion 7: MIN_COVERAGE converts where the title and award match ────
+import _program_requirements_extract as X  # noqa: E402
+
+LOW = {"method": "sitemap_page", "coverage": 0.33, "text": "Viticulture A.S.\nVIT 101 3",
+       "source": {"url": "https://c.edu/programs/viticulture-as.php", "label": {"award": 1, "title": 1.0}}}
+check(X.sendable(LOW) and not X.sendable(dict(LOW, source=dict(LOW["source"], label={"award": 0, "title": 1.0})))
+      and not X.sendable(dict(LOW, source=dict(LOW["source"], label={"award": 1, "title": 0.75})))
+      and not X.sendable(dict(LOW, text="")) and X.sendable(dict(LOW, coverage=0.6, source={}))
+      and X.MIN_COVERAGE == 0.5,
+      "below 0.5 a page is sent only where it names the title and award (and has text); at 0.5 or more, as before")
+check("low_page_coverage" in [f["code"] for f in B.assess(filed(score(placed=1, listed=3, cov=True)), LOW)[B.FLAGS]],
+      "its record carries the flag low_page_coverage")
+VIT_URL = "https://c.edu/programs/viticulture-as.php"
+VIT_BODY = "Viticulture Associate in Science Degree\nRequired courses\nVIT 101 Introduction to Vines 3\n"
+VIT_PROG = {"control_number": "70001", "title": "Viticulture", "award": "A.S. Degree", "shape": "local",
+            "status": "Active", "load_id": None, "closed_list": [{"code": "VIT 101", "units": 3},
+                                                                 {"code": "VIT 102", "units": 3},
+                                                                 {"code": "VIT 103", "units": 3}]}
+
+
+def vit_page(url=VIT_URL, body=VIT_BODY):
+    got = {"body": body, "h1": "Viticulture Associate in Science", "title": "Viticulture"}
+    return {"url": url, "h1": got["h1"], "title": got["title"], "body": body, "got": got}
+
+
+NM = {"url": VIT_URL, "label": {"award": 1, "title": 1.0}, "why": "coverage 0.33 in innerText, below 0.50"}
+REG7 = {"catalog_url": "https://c.edu/", "catalog_year": "2026-2027"}
+low = C.low_coverage_source("Fixture College", VIT_PROG, REG7, NM, [vit_page()], set())
+check(low is not None and low["method"] == "sitemap_page" and low["low_coverage"] is True
+      and low["source"]["url"] == VIT_URL and X.sendable(dict(low, source=dict(low["source"], label=NM["label"]))),
+      "a near miss that names the title and award, short only on the listed share, is filed as a flagged source")
+check(C.low_coverage_source("Fixture College", VIT_PROG, REG7, NM, [vit_page()], {VIT_URL}) is None
+      and C.low_coverage_source("Fixture College", VIT_PROG, REG7, dict(NM, label={"award": 0, "title": 1.0}),
+                                [vit_page()], set()) is None
+      and C.low_coverage_source("Fixture College", VIT_PROG, REG7,
+                                dict(NM, why="a candidate, lost to a program the page names more fully"),
+                                [vit_page()], set()) is None,
+      "a page another program holds, a label that misses the award, or a page lost to a better-named program: none")
+desc = "https://c.edu/course-descriptions/vit.php"
+check(C.low_coverage_source("Fixture College", VIT_PROG, REG7, dict(NM, url=desc), [vit_page(desc)], set()) is None,
+      "KEEP HARD, rule B: a course-descriptions page is never filed, whatever its label")
+
 print("\n%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)
