@@ -298,5 +298,30 @@ check(B.refusal({"error": "timeout"}) and B.refusal({"record": {"program": {}}})
       and B.refusal(filed(score()), None) is None,
       "KEEP HARD, no record: an extraction error or a record with no blocks is refused; a real record is not")
 
+# ── conversion 9: keep_no_read keeps a failing record, flagged ─────────────
+with tempfile.TemporaryDirectory() as td9:
+    keep9, out9 = os.path.join(td9, "keep"), os.path.join(td9, "out")
+    os.makedirs(os.path.join(keep9, "records"))
+    os.makedirs(os.path.join(out9, "records"))
+    failing = dict(filed(score(arith="unequal", computed=[33, 33], stated=[30, 30]), "K1"),
+                   source_url="https://c.edu/own.php")
+    lost = dict(filed(score(arith="unequal"), "K2"), source_url="https://c.edu/other.php")
+    wrong = dict(filed(score(cov=True, placed=0, listed=4, arith="unequal"), "K3"), source_url="https://c.edu/x.php")
+    for cn, f in (("K1", failing), ("K2", lost), ("K3", wrong)):
+        json.dump(f, open(os.path.join(keep9, "records", cn + ".json"), "w"))
+    srcs9 = [{"control_number": "K1", "method": "not_found", "status": "Active", "near_miss": {"why": "rule B"}},
+             {"control_number": "K2", "method": "page_claimed", "status": "Active",
+              "lost_pages": ["https://c.edu/other.php"]},
+             {"control_number": "K3", "method": "not_found", "status": "Active"}]
+    kept9 = C.keep_no_read(keep9, out9, srcs9)
+    got9 = sorted(os.listdir(os.path.join(out9, "records")))
+    k1 = json.load(open(os.path.join(out9, "records", "K1.json"))) if "K1.json" in got9 else {}
+check([e["control_number"] for e in kept9] == ["K1"] and kept9[0]["passing"] is False and got9 == ["K1.json"]
+      and k1.get("kept_failing") is True and "kept_failing_record" in [f["code"] for f in B.assess(k1)[B.FLAGS]],
+      "a failing record a read reached no page for is kept with its bar, flagged kept_failing_record: %r" % kept9)
+check("K2.json" not in got9 and "K3.json" not in got9,
+      "KEEP HARD: a failing record read from a page the capture gave another program, and a known-wrong record "
+      "(no listed course placed, no title-and-award page), are never kept")
+
 print("\n%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)

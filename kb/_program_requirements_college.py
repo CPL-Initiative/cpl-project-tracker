@@ -1999,7 +1999,7 @@ def ncl_list_test(programs: list[dict], pages: list[dict], own: dict[str, str], 
 # that page keeps it (yield_unjudged), and so does one whose record passes (yield_refused_passing): Lemoore's 43533
 # passes every check on the "Networking Fundamentals (COA)" page, so that page is functionally its own. The holder
 # files page_claimed, with the page in lost_pages and the taker in yielded_to, so it stays in Still to pass, and
-# keep_no_read carries only a passing record, so its failing record is not carried. A college under the self-test's
+# keep_no_read never carries a failing record read from a page it lost (S752), so its failing record is not carried. A college under the self-test's
 # floor, a re-read and a prior-year read look nothing up, so none of them yields a page.
 # A yield stands on the next capture (the #3408 review): the filing drops the holder's failing record, so the next
 # capture finds none, and the page would go back to the holder, be extracted again and refile the failing record. A
@@ -7470,10 +7470,17 @@ def kept_year(rec, year: str | None):
 
 
 def keep_no_read(keep_from: str, out_dir: str, srcs: list[dict], year: str | None = None) -> list[dict]:
-    """Copy each passing filed record (passes_live) of a program read as not_found or page_claimed, whose
-    source names a state status in CURRENT_STATUS, into out_dir's records as filed (kept_year: with the year
-    it was read from), and return one entry per record kept: its method and the reason the read gave (the near
-    miss's why, or the pages it lost), its status, and the filed record's source and run."""
+    """Copy each filed record of a program read as not_found or page_claimed, whose source names a state status in
+    CURRENT_STATUS, into out_dir's records as filed (kept_year: with the year it was read from), and return one entry
+    per record kept: its method and the reason the read gave (the near miss's why, or the pages it lost), its status,
+    the filed record's source and run, and whether it passes.
+    Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 9: a failing record is kept too,
+    marked kept_failing so its bar carries the flag kept_failing_record; a page the latest read refused (rule B's
+    course-descriptions page at City College of San Francisco, Santa Rosa and Ohlone) reaches no page, so it never
+    replaces the record. What stays hard: a record kept_no_read never carries is one the bar refuses (no record, a
+    known-wrong page: kb/_program_confidence_bar.py refusal), and one read from a page the latest capture gave to
+    another program (a page_claimed source's lost_pages), since that page is the other program's."""
+    import _program_confidence_bar as B
     out = []
     for src in srcs:
         cn = src.get("control_number")
@@ -7482,15 +7489,24 @@ def keep_no_read(keep_from: str, out_dir: str, srcs: list[dict], year: str | Non
         status = src.get("status")
         if str(status) not in CURRENT_STATUS:
             continue
-        filed = _passing_filed(os.path.join(keep_from, "records", cn + ".json"))
-        if not filed:
+        filed = _filed(os.path.join(keep_from, "records", cn + ".json"))
+        if not filed or B.refusal(filed, src):
             continue
-        _write(os.path.join(out_dir, "records", cn + ".json"), kept_year(filed, year))
+        lost = src.get("lost_pages") or src.get("pages") or []
+        passing = _passing_filed_rec(filed)
+        if not passing and src["method"] == "page_claimed" and any(
+                same_address(filed.get("source_url") or "", u) or page_stem(filed.get("source_url") or "") == page_stem(u)
+                for u in lost if isinstance(u, str)):
+            continue
+        kept = kept_year(filed, year)
+        if not passing:
+            kept = dict(kept, kept_failing=True)
+        _write(os.path.join(out_dir, "records", cn + ".json"), kept)
         near = src.get("near_miss") or {}
         out.append({"control_number": cn, "title": src.get("title"), "award": src.get("award"),
                     "method": src["method"], "status": status,
                     "why": near.get("why") if src["method"] == "not_found" else "its pages went to other programs",
-                    "lost_pages": src.get("lost_pages") or src.get("pages") or [],
+                    "lost_pages": lost, "passing": passing,
                     "filed_source_url": filed.get("source_url"), "filed_run": filed.get("extracted_run")})
     return out
 
@@ -7834,8 +7850,9 @@ def extract(out_dir: str, shard: int, shards: int, run_id: str | None, workers: 
                     no_srcs.append(src)
             no_read = keep_no_read(keep_from, out_dir, no_srcs, keep_year)
             for e in no_read:
-                print("%-6s kept: %s (%s); the passing filed record stays" % (e["control_number"], e["method"],
-                                                                             e["why"]), flush=True)
+                print("%-6s kept: %s (%s); the %s filed record stays" % (
+                    e["control_number"], e["method"], e["why"], "passing" if e["passing"] else "failing (flagged)"),
+                    flush=True)
         if unbound_kept or forced_unbound or no_read:
             acct = {"programs": unbound_kept + [e["control_number"] for e in no_read], "forced_unbound": forced_unbound}
             if no_read:

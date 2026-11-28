@@ -4653,19 +4653,22 @@ with tempfile.TemporaryDirectory() as td:
         else:
             os.environ["SUPABASE_SERVICE_KEY"] = old_key
     carried_files = sorted(os.listdir(os.path.join(out_dir, "records")))
-    check(carried_files == ["02599.json", "02600.json", "02601.json"],
-          "extract carries the page_challenged program's record, keeps the passing not_found and page_claimed ones, "
-          "and drops the failing, the teach-out, the unstated and the read one: %r" % carried_files)
+    # S752 (r-no-hard-gates-confidence-bars-sam-2026-11-28, conversion 9): the failing not_found record is kept too.
+    check(carried_files == ["02599.json", "02600.json", "02601.json", "02602.json"]
+          and json.load(open(os.path.join(out_dir, "records", "02602.json"))).get("kept_failing") is True,
+          "extract carries the page_challenged program's record, keeps the not_found and page_claimed ones (the "
+          "failing one marked kept_failing), and drops the teach-out, the unstated and the read one: %r" % carried_files)
     check(all(json.load(open(os.path.join(out_dir, "records", cn + ".json")))
               == dict(filed_rec(cn), catalog_year="2025-2026") for cn in ("02600", "02601")),
           "a record kept for no read is the filed record with the catalog year of the filing it was read in "
           "(no carried_in)")
     with open(os.path.join(out_dir, "kept_unbound_0.json")) as fh:
         no_read_acct = json.load(fh)
-    check(no_read_acct["programs"] == ["02600", "02601"]
-          and [(e["control_number"], e["method"], e["status"], e["why"]) for e in no_read_acct["no_read"]]
+    check(no_read_acct["programs"] == ["02600", "02601", "02602"]
+          and [(e["control_number"], e["method"], e["status"], e["why"]) for e in no_read_acct["no_read"]][:2]
           == [("02600", "page_claimed", "Active", "its pages went to other programs"),
               ("02601", "not_found", "Approved", "coarse net: the page's code tokens name 3 of 21 listed courses")]
+          and no_read_acct["no_read"][2]["control_number"] == "02602" and no_read_acct["no_read"][2]["passing"] is False
           and no_read_acct["no_read"][0]["lost_pages"] == [tab("CDMT-AS")]
           and no_read_acct["no_read"][1]["filed_run"] == "41055650373",
           "the run lists each kept record with its method, status and reason: %r" % no_read_acct)
@@ -4681,7 +4684,8 @@ with tempfile.TemporaryDirectory() as td:
     open(os.path.join(out_dir, "records", "11191.json"), "w").write(json.dumps(filed_rec("11191")))
     cy_rows, _ = C.load_rows("Glendale Community College", folder=out_dir)
     check({r["control_number"]: r["catalog_year"] for r in cy_rows}
-          == {"02599": "2025-2026", "02600": "2025-2026", "02601": "2025-2026", "11191": "2026-2027"},
+          == {"02599": "2025-2026", "02600": "2025-2026", "02601": "2025-2026", "02602": "2025-2026",
+              "11191": "2026-2027"},
           "a carried or kept record loads under its own catalog year, a read one under the capture's: %r"
           % {r["control_number"]: r["catalog_year"] for r in cy_rows})
 
@@ -4696,7 +4700,7 @@ with tempfile.TemporaryDirectory() as td:
           and sorted(os.listdir(os.path.join(out, "records"))) == ["11143.json"],
           "a refused program keeps its filed record; one with none is skipped; no other record is carried")
 check(C.REFUSED_METHODS == ("page_challenged",) and C.NO_PAGE_METHODS == ("not_found", "page_claimed"),
-      "carry_refused carries a refusal alone; not_found and page_claimed keep a passing record by keep_no_read")
+      "carry_refused carries a refusal alone; not_found and page_claimed keep their filed record by keep_no_read")
 
 # refile-kept (S647): the free local step over committed files, from the filing the kept records were read in
 # (main's 2025-2026 PDF filing for Glendale). (1) The no-read programs keep a passing record only with a state
@@ -5751,13 +5755,14 @@ check(yacct["yields"] == [{"holder": "91001", "holder_title": "Musical Theater",
 check(next(e for e in y_filed if e["control_number"] == "91001")["method"] == "page_claimed"
       and next(e for e in y_filed if e["control_number"] == "91002")["catalog_lookup"]["took_from"] == "91001",
       "the filed sources.json carries the move on both programs")
-# keep_no_read carries only a passing record: the holder's failing one is not carried.
+# keep_no_read never carries a failing record read from a page the capture gave another program (S752, conversion 9
+# keeps every other failing record): the holder's failing one is not carried.
 with tempfile.TemporaryDirectory() as ytd:
     os.makedirs(os.path.join(ytd, "keep", "records"))
     with open(os.path.join(ytd, "keep", "records", "91001.json"), "w") as fh:
         json.dump(Y_FILED["91001"], fh)
     check(C.keep_no_read(os.path.join(ytd, "keep"), os.path.join(ytd, "out"), [ys["91001"]]) == [],
-          "the holder's failing record is not carried by keep_no_read")
+          "the holder's failing record, read from the page it lost, is not carried by keep_no_read")
 # The page's own test, directly: the holder named on the page keeps it whatever its record (ncl_yield's gate (a)),
 # and a holder's passing record read from another page leaves the move unjudged.
 y_feats = C.ncl_pages([{"url": SK + p, "title": h, "h1": h} for p, (h, _) in YIELD_PAGES.items()], "Skyline College")

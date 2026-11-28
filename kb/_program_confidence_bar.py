@@ -194,7 +194,7 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
     if isinstance(chars, (int, float)) and chars >= TEXT_CAP:
         discounts["text_truncated"] = TEXT_TRUNCATED
         flags.append(flag("text_truncated"))
-    if kept_failing:
+    if kept_failing or filed.get("kept_failing"):
         flags.append(flag("kept_failing_record"))
     if lookup:
         st, fr = lookup.get("self_test") or {}, lookup.get("found_read") or {}
