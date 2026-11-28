@@ -279,12 +279,22 @@
   "title": "Music",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.collegeofsanmateo.edu/current/programs/music-aa.php",
+   "title": "Music Associate in Arts Degree Program",
+   "h1": " Music Associate in Arts Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7771,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1079,12 +1089,22 @@
   "title": "Electronic Music",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.collegeofsanmateo.edu/current/programs/electronic-music-ca.php",
+   "title": "Electronic Music Certificate of Achievement",
+   "h1": " Electronic Music Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5189,
   "catalog_lookup": {
    "result": "found",
    "page": {
