@@ -71,7 +71,7 @@
     var body = el("tbody", null, L.map(function (x) {
       return el("tr", { "data-integration": x.id, "data-status": x.status, "data-scope": x.scope }, [
         el("th", { scope: "row", "data-label": "Integration" }, [x.name,
-          el("span", { cls: "cdd-of", text: (x.scope === "per_college" ? "Per college. " : "Statewide. ") + (x.cadence ? x.cadence + ". " : "") + (x.note || "") }),
+          el("span", { cls: "cdd-of", text: (x.scope === "per_college" ? "Per college. " : x.scope === "district" ? (x.district ? x.district + ", " + x.colleges + " colleges. " : "District. ") : "Statewide. ") + (x.cadence ? x.cadence + ". " : "") + (x.note || "") }),
           el("span", { cls: "cdd-of cdc-in-ev", text: x.evidence && x.evidence.length ? "In the repo: " + x.evidence.join(", ") : "No record in the repo yet." })]),
         el("td", { "data-label": "Status", text: cap(x.status) }),
         el("td", { "data-label": "Would replace", text: x.replaces }),

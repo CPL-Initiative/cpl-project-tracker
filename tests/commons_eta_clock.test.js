@@ -73,6 +73,9 @@ const FILES = { "kb/status/commons_data.json": M0, "kb/status/program-requiremen
   "kb/reference/cre_weights.json": JSON.parse(fs.readFileSync("kb/reference/cre_weights.json", "utf8")) };
 /* The live read's load counts by day (S678): 6,000 outline rows and 100 program records over Nov 9 to 15 = 7,500 CRE. */
 M0.live.by_day = { outline_rows: { "2026-11-09": 1000, "2026-11-14": 5000, "2026-11-01": 999 }, program_records: { "2026-11-13": 100 } };
+/* The worked example's census gap (Nov 13: 5,751 Active programs without a passing record). The page reads the census's
+   own figure from commons_data.json's census_live (S755); section (6) checks the committed files agree. */
+M0.census_live = Object.assign({}, M0.census_live, { gap: 5751 });
 
 (async function () {
   const V = dom("#collect/eta", FILES);
@@ -265,6 +268,30 @@ M0.live.by_day = { outline_rows: { "2026-11-09": 1000, "2026-11-14": 5000, "2026
   check("(5) no glyph stands in for a word", !/[←-⇿☀-➿\u{1F300}-\u{1FAFF}]/u.test(ETA));
   check("(5) no person's name in what the page draws", !/\b(Sam|Craig|Jory|Malone|Ashley|Jessica)\b/.test(txt(V.root)));
   check("(5) the module is on the Pages allowlist", /^publish commons_eta_clock\.js$/m.test(fs.readFileSync(".github/pages_allowlist.txt", "utf8")));
+
+  // (6) S755: the figures follow the committed files, never a constant in the module.
+  const CENSUS = JSON.parse(fs.readFileSync("kb/status/harvest_gap_census.json", "utf8"));
+  const HIST = JSON.parse(fs.readFileSync("kb/status/commons_history.json", "utf8"));
+  check("(6) ⭐ no hand-typed census gap or SLO rate drives the date: the census gap comes from the census file", !/CATALOG_GAP_CENSUS|=\s*5751|F\(1\.14/.test(ETA) &&
+    REAL.census_live && REAL.census_live.gap === CENSUS.gap);
+  const V6 = dom("#collect/eta", Object.assign({}, FILES, { "kb/status/commons_data.json": REAL, "kb/status/commons_history.json": HIST }));
+  const E6 = V6.w.CPL_COMMONS_ETA;
+  await E6.ready(V6.w.fetch);
+  const B6 = E6.base(V6.w.CPL_COMMONS_DATA.model(REAL), PR, SKILLS);
+  check("(6) ⭐ the Unblock catalogs factor reads today's census gap", B6.catalogGap === CENSUS.gap &&
+    E6.LEVERS.filter((l) => l.id === "unblockcatalogs")[0].factor.programs === E6.stalledFactor(CENSUS.gap, 705));
+  /* The SLO and objective pace, worked here from the committed series by the same 7-day rule. */
+  const O = HIST.outcomes || {}, ds = Object.keys(O).sort(), dn = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 86400000;
+  const byN = {}; ds.forEach((d) => { byN[dn(d)] = O[d]; });
+  const lastN = dn(ds[ds.length - 1]), back = (n) => { for (let k = n; k >= n - 7; k--) if (byN[k]) return k; return null; };
+  const d7 = back(lastN - 7), d14 = d7 == null ? null : back(d7 - 7);
+  const want = d7 == null ? null : (byN[lastN][0] - byN[d7][0]) / (lastN - d7), wantPrev = d14 == null ? null : (byN[d7][1] - byN[d14][1]) / (d7 - d14);
+  check("(6) ⭐ the SLO and objective rates are measured from the daily count in kb/status/commons_history.json", ds.length >= 8 && want != null &&
+    B6.outMeasured.soonest && B6.outRate.slo.soonest === want && B6.outRate.objectives.latest === wantPrev);
+  const P6 = E6.phase1(B6, E6.freshState(), null);
+  check("(6) a measured SLO date is not labeled an estimate", P6.parts.filter((x) => x.id === "slo")[0].est === false);
+  check("(6) without the series the clock falls back to the fixed estimate and says so", !B.outMeasured.soonest && B.outRate.slo.soonest === 2530 &&
+    E.phase1(B, E.freshState(), null).parts.filter((x) => x.id === "slo")[0].est === true);
 
   const fails = results.filter((r) => !r[1]);
   results.forEach((r) => console.log((r[1] ? "  ok   " : "  FAIL ") + r[0]));

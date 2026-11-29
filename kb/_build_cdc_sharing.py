@@ -58,7 +58,8 @@ OUT_MD = "docs/reference/cdc_data_dictionary.md"
 REGISTRY = "kb/cdc_integrations.json"
 OUT_INTEGRATIONS = "kb/status/cdc_integrations.json"
 INTEGRATION_STATUS = ("live", "in progress", "proposed", "not started")
-SCOPES = ("statewide", "per_college")
+SCOPES = ("statewide", "district", "per_college")   # district (S755): one district's colleges, named in `district`
+SCOPE_WORDS = {"statewide": "statewide", "district": "district", "per_college": "per college"}
 
 CLASSES = ("public", "aggregate", "agreement", "held", "restricted")
 PUBLIC_SITE = ("may serve", "does not serve")
@@ -394,7 +395,9 @@ def registry_problems(r: dict, d: dict, root: str) -> list[str]:
         if x.get("status") not in INTEGRATION_STATUS:
             out.append("integration %s has status %r; use one of %s" % (i, x.get("status"), ", ".join(INTEGRATION_STATUS)))
         if x.get("scope") not in SCOPES:
-            out.append("integration %s has scope %r; use statewide or per_college" % (i, x.get("scope")))
+            out.append("integration %s has scope %r; use statewide, district or per_college" % (i, x.get("scope")))
+        if x.get("scope") == "district" and not (x.get("district") and isinstance(x.get("colleges"), int) and x["colleges"] > 0):
+            out.append("integration %s is district-wide; name its district and how many colleges it covers" % i)
         if x.get("owner") not in roles:
             out.append("integration %s names owner %r, which roles does not define" % (i, x.get("owner")))
         if x.get("agreement") and x["agreement"] not in agreements:
@@ -575,7 +578,7 @@ def integrations_markdown(g: dict) -> str:
          "| Integration | Scope | Status | Would replace | Owner | Agreement | Evidence | Note |", "|---|---|---|---|---|---|---|---|"]
     for x in g["integrations"]:
         L.append("| %s | %s | %s | %s | %s | %s | %s | %s |" % (
-            cell(x["name"]), "per college" if x["scope"] == "per_college" else "statewide", x["status"], cell(x["replaces"]),
+            cell(x["name"]), SCOPE_WORDS[x["scope"]], x["status"], cell(x["replaces"]),
             cell(x["owner_role"]), cell(x["agreement_name"] + " (" + x["agreement_status"] + ")") if x["agreement_name"] else "none",
             ", ".join("`%s`" % cell(e) for e in x["evidence"]) or "none in the repo", cell(x.get("note"))))
     names = {x["id"]: x["name"] for x in g["integrations"]}

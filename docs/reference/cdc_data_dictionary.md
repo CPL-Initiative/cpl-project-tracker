@@ -168,7 +168,7 @@ Status only, never an agreement's text. A status the repo does not record reads 
 ## Integrations
 
 From `kb/cdc_integrations.json` (#3310 item 5): each integration CDC uses or would use, its status, what it would replace, its owner by
-role and the agreement it needs. The view is `#commons/data/integrations`. 3 live; 1 in progress; 4 proposed; 1 not started.
+role and the agreement it needs. The view is `#commons/data/integrations`. 3 live; 2 in progress; 4 proposed; 1 not started.
 
 | Integration | Scope | Status | Would replace | Owner | Agreement | Evidence | Note |
 |---|---|---|---|---|---|---|---|
@@ -181,5 +181,6 @@ role and the agreement it needs. The view is `#commons/data/integrations`. 3 liv
 | CCCStart JST authorizations | statewide | proposed | JST parsing, the Credit for Being You import, manual entry and batch upload into MAP. | Chancellor's Office General Counsel and the CCC Technology Center | JST authorizations through CCCStart (pending) | `docs/reference/data_dictionary.md::### JST authorizations` | Student records land in MAP, never COBI; COBI would show connection status and counts. |
 | Student information system (SIS) APIs | per college | not started | Not recorded per college. The district profiles (#3198) name each college's SIS first. | The college or its district | College and district system access (might be needed) | none in the repo | Banner, Colleague and PeopleSoft districts would connect through the Common Cloud lakes or their own APIs. |
 | Curriculum system APIs | per college | proposed | Reading course outlines page by page, and the sign-in walls in front of outlines, SLOs and objectives. | MAP (RCCD / InfoTech) | College and district system access (might be needed) | `docs/reference/data_dictionary.md::Curriculum system APIs` | MAP may already connect some colleges' curriculum systems (eLumen, CurricUNET, Courseleaf CIM and others); the repo records none, so each college reads none known until MAP confirms which. |
+| Los Angeles district public course outline library (eLumen) | district | in progress | Course outlines at the district's 9 colleges, which COBI has not read. | The CPL Initiative's MAP team | none | `docs/reference/lanes/commons.md::portalapi-laccd.elumenapp.com` | Ruled 2026-11-28 (the commons lane records it): the district's public eLumen outline library answers plain reads with no sign-in. It is a different door from eLumen guest sign-in, which COBI does not use. The CPL Commons renders its line from this entry's page words, so the line changes here when the reader lands. |
 
 Each college's rows default to: Student information system (SIS) APIs, none known; Curriculum system APIs, none known.

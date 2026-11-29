@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-29T11:44:30Z",
+ "written_at": "2026-11-29T13:53:54Z",
  "rows": [
   {
    "key": "requirements",
@@ -561,7 +561,8 @@
     "in_map": 208,
     "articulated": 160,
     "with_issuer_skills": 221,
-    "tech_giant": 568
+    "tech_giant": 568,
+    "with_ctid": 51
    },
    "machine": {
     "what": "the credential watch's catalog",
@@ -1074,5 +1075,25 @@
    }
   ],
   "at": "2026-11-28T19:03:14Z"
+ },
+ "credential_list": {
+  "of": 2950,
+  "credit": 1603,
+  "one": 1261,
+  "two5": 247,
+  "six10": 58,
+  "eleven": 37,
+  "max": 32,
+  "lines": 4239,
+  "at": "2026-11-29T06:21:11+00:00",
+  "source": "credential_reference_data.js"
+ },
+ "membership": {
+  "cards": 19564,
+  "missing": 4044,
+  "sources": [
+   "kb/coci_minted_courses.json",
+   "kb/coci_minted_memberships.json"
+  ]
  }
 }

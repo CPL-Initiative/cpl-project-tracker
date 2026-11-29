@@ -41,6 +41,20 @@
       .sort(function (a, b) { return a.n - b.n; });
   }
 
+  /* The pace rule, once, for any daily count (the program headline here; the course SLO and objective counts in
+     kb/status/commons_history.json's `outcomes` for the ETA clock and the front page, S755): by maps a day number to
+     its count. The last 7 days' net rise, each window ending on the closest earlier day that has a count within 7
+     days, divided by the days it really spans; the 7 days before give the earlier pace. */
+  function windows(by, lastN) {
+    function at(n) { return by[n] != null ? by[n] : null; }
+    function back(n) { for (var k = n; k >= n - 7; k--) if (at(k) != null) return k; return null; }
+    var d7 = back(lastN - 7), d14 = d7 == null ? null : back(d7 - 7);
+    var gain = d7 == null ? null : at(lastN) - at(d7), span = d7 == null ? null : lastN - d7;
+    var prevGain = d14 == null ? null : at(d7) - at(d14), prevSpan = d14 == null ? null : d7 - d14;
+    return { lastN: lastN, fromN: d7, prevFromN: d14, gain: gain, span: span, prevGain: prevGain, prevSpan: prevSpan,
+      pace: gain == null || !span ? null : gain / span, prevPace: prevGain == null || !prevSpan ? null : prevGain / prevSpan };
+  }
+
   /* null when the file holds no headline of complete programs. */
   function compute(PR) {
     var H = series(PR);
@@ -48,15 +62,11 @@
     var by = {};
     H.forEach(function (r) { by[r.n] = r.complete; });
     var last = H[H.length - 1], lastN = last.n;
-    function at(n) { return by[n] != null ? by[n] : null; }
-    function back(n) { for (var k = n; k >= n - 7; k--) if (at(k) != null) return k; return null; }
-    var d7 = back(lastN - 7), d14 = d7 == null ? null : back(d7 - 7);
+    var W = windows(by, lastN), d7 = W.fromN, d14 = W.prevFromN;
     var complete = last.complete, active = last.active;
     var gapsNoted = last.gapsNoted, collected = complete + gapsNoted;
     var target = active - COCI_ONLY, left = Math.max(0, target - collected);
-    var gain = d7 == null ? null : complete - at(d7), span = d7 == null ? null : lastN - d7;
-    var prevGain = d14 == null ? null : at(d7) - at(d14), prevSpan = d14 == null ? null : d7 - d14;
-    var pace = gain == null || !span ? null : gain / span, prevPace = prevGain == null || !prevSpan ? null : prevGain / prevSpan;
+    var gain = W.gain, span = W.span, prevGain = W.prevGain, prevSpan = W.prevSpan, pace = W.pace, prevPace = W.prevPace;
     var exact = left <= 0 ? 0 : pace > 0 ? left / pace : null;
     return {
       lastN: lastN, day: last.day, written: (PR && PR.written_at) || "",
@@ -70,5 +80,20 @@
     };
   }
 
-  window.CPL_PROGRAM_RECORDS = { URL: URL, COCI_ONLY: COCI_ONLY, compute: compute, series: series };
+  /* The course SLO and objective counts by day (kb/status/commons_history.json `outcomes`: {day: [slo, objectives,
+     active courses]}, one entry a live-read day, recorded by kb/_build_commons_status.py, S755), each with its pace by
+     the rule above. null when the history holds no such series. */
+  function outcomes(HIST) {
+    var O = (HIST && HIST.outcomes) || null;
+    if (!O) return null;
+    var days = Object.keys(O).filter(function (d) { return Array.isArray(O[d]) && typeof O[d][0] === "number" && typeof O[d][1] === "number"; }).sort();
+    if (!days.length) return null;
+    var slo = {}, obj = {};
+    days.forEach(function (d) { slo[dnum(d)] = O[d][0]; obj[dnum(d)] = O[d][1]; });
+    var lastDay = days[days.length - 1], last = O[lastDay];
+    return { lastN: dnum(lastDay), days: days.length, slo: last[0], obj: last[1], courses: last[2],
+      sloPace: windows(slo, dnum(lastDay)), objPace: windows(obj, dnum(lastDay)) };
+  }
+
+  window.CPL_PROGRAM_RECORDS = { URL: URL, COCI_ONLY: COCI_ONLY, compute: compute, series: series, windows: windows, outcomes: outcomes };
 })();

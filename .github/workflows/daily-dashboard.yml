@@ -295,6 +295,8 @@ jobs:
             # The Commons tab's figures (the step before the copy): rebuilt every run.
             git add kb/status/commons.json 2>/dev/null || true
             git add kb/status/commons_history.json 2>/dev/null || true
+            # College Data Collection's integrations and sharing files (kb/_build_cdc_sharing.py, S755).
+            git add kb/status/cdc_integrations.json kb/status/cdc_sharing.json docs/reference/cdc_data_dictionary.md 2>/dev/null || true
             git add kb/ccr_doubt.json 2>/dev/null || true
             git add kb/status/program-requirements-checked.json 2>/dev/null || true
             # The Common Subjects Reference's daily scan (the step before the Commons build).
