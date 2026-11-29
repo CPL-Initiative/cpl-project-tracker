@@ -5890,6 +5890,21 @@ check(lt_test2["catalog_list"]["files_not_listed"] and not lt_test2["catalog_lis
       and not any(a.get("result") == "not_listed" for a in list(lt_ans.values()) + list(lt_ans2.values())),
       "a list under the old floor (Merced's 45 missed) gives absent_from_catalog_list with its recall as the "
       "confidence (70), and no answer is ever not_listed: %r" % lt_test2["catalog_list"])
+# S753 (the second reader's finding 4 on S752's conversion 11): a list tested on fewer programs than NCL_MIN_TESTED
+# still gives its reason, its recall discounted by the sample (conversion 13); a list no program tested gives none.
+import _program_confidence_bar as _B  # noqa: E402
+lt_ans5, lt_test5 = C.ncl_lookup(lt_progs, lt_pages[:5], lt_own, lt_list(LT[:4] + ["Accounting"]),
+                                 {"L%d" % i for i in range(5)})
+cl5 = lt_test5["catalog_list"]
+check(cl5["files_not_listed"] and not cl5["above_floor"] and cl5["recall"] == 0.8
+      and cl5["score"] == int(round(100 * 0.8 * _B.sample_discount(5, C.NCL_MIN_TESTED))) and cl5["score"] < 80
+      and lt_ans5["N2"].get("list_confidence") == cl5["score"],
+      "a list tested on 5 programs (under the 10 minimum) gives absent_from_catalog_list, its recall 0.8 discounted "
+      "by the small sample: %r" % cl5)
+lt_ans6, lt_test6 = C.ncl_lookup(lt_progs, lt_pages[:5], {}, lt_list(LT[:4] + ["Accounting"]), set())
+check(not lt_test6["catalog_list"]["files_not_listed"] and lt_test6["catalog_list"]["score"] is None
+      and lt_ans6["N2"].get("why") != "absent_from_catalog_list",
+      "a list no program tested gives no reason and no score: %r" % lt_test6["catalog_list"])
 lt_ans3, lt_test3 = C.ncl_lookup(lt_progs, lt_pages[:9], lt_own, lt_list(LT + ["Accounting"]),
                                  {"L%d" % i for i in range(9)})
 check(lt_test3["tested"] == 9 and lt_test3["hits"] == 9 and not lt_test3["searches"]

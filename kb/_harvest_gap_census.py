@@ -209,7 +209,7 @@ def collected_with_gaps(checks: dict | None) -> list[str]:
     return list(gaps) if gaps and c.get("coverage") is True and c.get("invented") is True else []
 
 
-def bar_collected(checks: dict | None, whole: dict | None, src: dict | None) -> dict | None:
+def bar_collected(checks: dict | None, whole: dict | None, src: dict | None, holders: dict | None = None) -> dict | None:
     """The bar and flags of a program collected under Sam's no-hard-gates ruling (2026-11-28,
     r-no-hard-gates-confidence-bars-sam-2026-11-28), or None where it stays in the gap. A row that does not pass on
     the tab and names no gap: conversion 1 collects it where coverage and invented pass and the units alone fail (the
@@ -231,11 +231,11 @@ def bar_collected(checks: dict | None, whole: dict | None, src: dict | None) -> 
     if whole is not None and S.places_none(whole.get("score")):
         # Conversion 8: a record that places none of the list is collected only where its page names the program's
         # title and award; another program's page scores 0 and stays out (B.refusal).
-        res = B.assess(whole, src)
+        res = B.assess(whole, src, holders=holders)
         return None if res.get("refused") else res
     if c.get("listed") and c.get("placed") == 0:
         return None
-    res = B.from_checks(c, whole, src)
+    res = B.from_checks(c, whole, src, holders)
     return None if res is None or res.get("refused") else res
 
 
@@ -362,6 +362,7 @@ def read_college_dir(path: str) -> dict:
         # The whole filed record and its sources.json entry, for the confidence bar (kb/_program_confidence_bar.py).
         "filed": filed,
         "sources": {norm_cn(s.get("control_number")): s for s in sources},
+        "holders": B.url_holders(sources),
         "lookup": {k: v for k, v in (((capture or {}).get("catalog_lookup") or {}).items())
                    if k in ("self_test", "found_read")},
         "kept": {norm_cn(k.get("control_number")) for k in kept.get("programs") or []},
@@ -542,9 +543,9 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         src = ((col or {}).get("sources") or {}).get(cn)
         if checks is not None and collected_with_gaps(checks):
             collected.append(collected_entry(college, cn, collected_with_gaps(checks),
-                                             B.from_checks(checks, whole, src)))
+                                             B.from_checks(checks, whole, src, (col or {}).get("holders"))))
             continue
-        res = bar_collected(checks, whole, src)
+        res = bar_collected(checks, whole, src, (col or {}).get("holders"))
         if res is not None:
             # The cause and lever it would carry in the gap stay with it: what would raise its bar.
             cause, sub = assign({"control_number": cn, "college": prog["college"]}, col, rec, live, parked)

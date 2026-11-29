@@ -954,6 +954,17 @@ def near_miss(program: dict, pages: list[dict]) -> dict | None:
                            for t in (got.get("tabPanels") or [])][:8]}
 
 
+def file_low_coverage(college: str, program: dict, reg: dict, nm: dict | None, pages: list[dict],
+                      taken: set) -> dict | None:
+    """low_coverage_source, and the page it files joins `taken` at once (S753, the second reader's finding 2): the set
+    was built once from the pages given before the loop, so two programs near-missing the same page were both filed
+    on it. The first one filed holds it; the next is refused, as a page another program was given always is."""
+    rec = low_coverage_source(college, program, reg, nm, pages, taken)
+    if rec is not None:
+        taken.add(rec["source"]["url"])
+    return rec
+
+
 def low_coverage_source(college: str, program: dict, reg: dict, nm: dict | None, pages: list[dict],
                         taken: set) -> dict | None:
     """Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 7: the source record of a program
@@ -972,8 +983,12 @@ def low_coverage_source(college: str, program: dict, reg: dict, nm: dict | None,
     pg = next((p for p in pages if p.get("url") == nm["url"]), None)
     if pg is None:
         return None
-    courses = program.get("closed_list") or []
     got = pg.get("got") or {}
+    import _program_confidence_bar as B
+    if not any(B.exact_label(program.get("title"), h) for h in (got.get("h1") or pg.get("h1"),
+                                                                 got.get("title") or pg.get("title")) if h):
+        return None   # S753, finding 1: the heading must carry the program's exact title, not only its words
+    courses = program.get("closed_list") or []
     fb = P.find_codes(pg.get("body") or got.get("body") or "", courses)
     fc = P.find_codes(pg.get("content") or got.get("content") or "", courses)
     text, found, field = P.best_text(got, fb, fc, courses)
@@ -6670,11 +6685,13 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                 if not best:
                     nm = near_miss(prog, pages)
                     # Conversion 7: a page that names the title and award, short only on the listed share, is filed.
-                    low = low_coverage_source(college, prog, reg, nm, pages, taken)
+                    low = file_low_coverage(college, prog, reg, nm, pages, taken)
                     if low is not None:
                         rec = low
                     else:
                         rec["near_miss"] = nm
+            if (rec.get("source") or {}).get("url") and rec.get("method") != "not_found":
+                taken.add(rec["source"]["url"])   # S753, finding 2: a page filed here is held from the next program
             recs.append(rec)
             _write(os.path.join(out_dir, "sources", prog["control_number"] + ".json"), rec)
             print("%-6s %-12s cov %-5s %s" % (prog["control_number"], rec["method"][:12], rec["coverage"],
@@ -7489,6 +7506,7 @@ def keep_no_read(keep_from: str, out_dir: str, srcs: list[dict], year: str | Non
     another program (a page_claimed source's lost_pages), since that page is the other program's."""
     import _program_confidence_bar as B
     out = []
+    holders = B.url_holders(srcs)
     for src in srcs:
         cn = src.get("control_number")
         if not cn or src.get("method") not in NO_PAGE_METHODS or unbound_of(src):
@@ -7497,7 +7515,7 @@ def keep_no_read(keep_from: str, out_dir: str, srcs: list[dict], year: str | Non
         if str(status) not in CURRENT_STATUS:
             continue
         filed = _filed(os.path.join(keep_from, "records", cn + ".json"))
-        if not filed or B.refusal(filed, src):
+        if not filed or B.refusal(filed, src, holders):
             continue
         lost = src.get("lost_pages") or src.get("pages") or []
         passing = _passing_filed_rec(filed)
@@ -9081,6 +9099,7 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
             srcs_by_cn = {str(e.get("control_number")): e for e in json.load(fh) if isinstance(e, dict)}
     except (OSError, ValueError):
         srcs_by_cn = {}
+    holders = B.url_holders(list(srcs_by_cn.values()))   # S753, finding 1: a page another program was read from
     lookup = {k: v for k, v in ((cap.get("catalog_lookup") or {}).items()) if k in ("self_test", "found_read")}
     failing_held = set(summ.get("held_failing_on_main") or []) | set(
         (held_summary(dest, summ).get("held_failing_on_main") or []))
@@ -9113,7 +9132,7 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
             why = "a total that is not a number"
         elif not run.isdigit():
             why = "no extraction run"
-        elif places_none(rec.get("score")) and B.refusal(rec, srcs_by_cn.get(str(key))):
+        elif places_none(rec.get("score")) and B.refusal(rec, srcs_by_cn.get(str(key)), holders):
             # Conversion 8 (S752): only where the page does not name the program's title and award; one that does is
             # loaded with its bar (places_none_of_list, course_list_match 10).
             why = "places none of its listed courses (another program's page)"
@@ -9122,7 +9141,7 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
             continue
         score = rec.get("score") or {}
         src = srcs_by_cn.get(str(key))
-        bar = B.assess(rec, src, lookup if (src or {}).get("method") == NCL_FOUND_METHOD else None)
+        bar = B.assess(rec, src, lookup if (src or {}).get("method") == NCL_FOUND_METHOD else None, holders=holders)
         rows.append({
             "college": college, "control_number": key,
             # A record carried from an earlier capture keeps that capture's year (carry_refused).

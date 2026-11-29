@@ -33,6 +33,7 @@ Guard: tests/program_confidence_bar_s752_test.py.
 from __future__ import annotations
 
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -119,17 +120,77 @@ def units_factor(arith: dict | None) -> int:
     return int(round(UNITS_HIGH - (UNITS_HIGH - UNITS_LOW) * min(1.0, rel / UNITS_SPAN)))
 
 
+# The exact label (S753, the second reader's finding 1 on conversion 8). The capture's label scores title WORDS, so
+# "Viticulture Level 2" scored 1.0 on the "Viticulture Level 1" page and "Technical Theatre" on "Advanced Technical
+# Theatre Certificate". The page's heading must now BEGIN with the program's whole title, followed by nothing or by an
+# award word: folding case, punctuation, "&", a parenthetical, dotted awards (A.S.-T), roman numerals and a plural s.
+# A heading may also name it after a colon ("Business Administration: Logistics Management Concentration").
+# Self-recall (tests/program_confidence_bar_s752_test.py, on a committed sample of filed pages that place their whole
+# list, so are the program's own): 74.8% of 13,386 site pages pass. The rule is meant strict: it decides only whether
+# a record that places none of its list, or a below-coverage page, is collected rather than refused.
+AWARD_WORDS = frozenset((
+    "certificate certification aa as aat ast aas aast associate degree coa ca cp cc cert ba bs bsn adn bachelor award "
+    "program skills competency completion achievement accomplishment proficiency concentration option emphasis track "
+    "pathway specialization with for in low adt t 0 2").split())
+_ROMAN = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5"}
+
+
+def _label_words(s: str | None) -> str:
+    s = re.sub(r"\([^)]*\)", " ", (s or "").lower()).replace("&", " and ").replace(".", "")
+    w = [_ROMAN.get(x, x) for x in re.findall(r"[a-z0-9]+", s)]
+    w = [x for x in w if x not in ("non", "credit", "noncredit")]
+    return " ".join(x[:-1] if len(x) > 3 and x.endswith("s") else x for x in w)
+
+
+def exact_label(title: str | None, heading: str | None) -> bool:
+    """Whether a page heading names the program's exact title: the heading (or a part after a colon) is the title,
+    or the title followed by an award word."""
+    t = _label_words(title)
+    if not t or not heading:
+        return False
+    for part in [heading] + str(heading).split(":")[1:]:
+        h = _label_words(part)
+        if h == t or (h.startswith(t + " ") and h[len(t):].split()[0] in AWARD_WORDS):
+            return True
+    return False
+
+
+def url_holders(entries) -> dict:
+    """{url: set of control numbers} for a college's sources.json entries read from a site page (never a PDF block,
+    whose catalog url every program shares). A url two programs hold is one program's page at most."""
+    out: dict = {}
+    for e in entries or []:
+        if not isinstance(e, dict) or e.get("method") == "pdf_pages":
+            continue
+        u = ((e.get("source") or {}) if isinstance(e.get("source"), dict) else {}).get("url")
+        if u and e.get("control_number"):
+            out.setdefault(u, set()).add(str(e.get("control_number")))
+    return out
+
+
+def held_by_other(src: dict | None, holders: dict | None) -> list[str]:
+    """The other programs whose record was read from this record's page (site pages only)."""
+    if not src or not holders or src.get("method") == "pdf_pages":
+        return []
+    u = ((src.get("source") or {}) if isinstance(src.get("source"), dict) else {}).get("url")
+    return sorted((holders.get(u) or set()) - {str(src.get("control_number"))})
+
+
 def title_award_match(src: dict | None) -> bool:
-    """Whether the record's page names the program's title and award (conversions 7 and 8): the capture's own label
-    (award 1, every title word) on a site page, or a PDF block whose heading names the program."""
+    """Whether the record's page names the program's title and award (conversions 7 and 8): on a site page, the
+    capture's own label (award 1, every title word) AND a heading with the exact title (exact_label); on a PDF, a
+    block whose heading names the program and whose heading text, where filed, has the exact title."""
     so = (src or {}).get("source") if isinstance((src or {}).get("source"), dict) else {}
     lab = so.get("label") if isinstance(so.get("label"), dict) else {}
+    title = (src or {}).get("title")
+    heads = [so.get("h1"), so.get("title")]
+    exact = any(exact_label(title, h) for h in heads if h)
     if lab.get("award") == 1 and float(lab.get("title") or 0) >= 0.99:
-        return True
-    return (src or {}).get("method") == "pdf_pages" and so.get("heading_named") is True
+        return exact
+    return (src or {}).get("method") == "pdf_pages" and so.get("heading_named") is True and exact
 
 
-def refusal(filed: dict | None, src: dict | None = None) -> str | None:
+def refusal(filed: dict | None, src: dict | None = None, holders: dict | None = None) -> str | None:
     """Why a filed record stays hard (scores 0, never filed or counted), or None. Only what is known wrong or is no
     record: an extraction error or a record with no blocks, and a page that places none of the state's listed courses
     whose heading does not name the program's title and award (another program's page)."""
@@ -137,9 +198,14 @@ def refusal(filed: dict | None, src: dict | None = None) -> str | None:
     rec = f.get("record")
     if f.get("error") or not isinstance(rec, dict) or not isinstance(rec.get("blocks"), list):
         return "no record: %s" % (str(f.get("error"))[:80] if f.get("error") else "the read gave no blocks")
-    if S.places_none(f.get("score")) and not title_award_match(src):
-        return "another program's page: it places none of the listed courses and its heading does not name the " \
-               "program's title and award"
+    if S.places_none(f.get("score")):
+        if not title_award_match(src):
+            return "another program's page: it places none of the listed courses and its heading does not name the " \
+                   "program's exact title and award"
+        others = held_by_other(src, holders)
+        if others:
+            return "another program's page: it places none of the listed courses and program %s was read from the " \
+                   "same page" % ", ".join(others[:3])
     return None
 
 
@@ -148,14 +214,14 @@ def _gap_names(score: dict) -> list[str]:
 
 
 def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = None, kept_failing: bool = False,
-           method: str | None = None, year_ok: bool | None = True) -> dict:
+           method: str | None = None, year_ok: bool | None = True, holders: dict | None = None) -> dict:
     """The bar and the flags of one filed record. src: its sources.json entry (labels, text length, method); lookup:
     its capture's page-finder measures, {"self_test": ncl_self_test(), "found_read": ncl_found_recall()}, for a
     record read from a found page; kept_failing: the latest read reached no page and this earlier record stands
     (conversion 9). Returns {BAR: ..., FLAGS: [...], "refused": why or None}; a refused record's value is 0."""
     filed = filed or {}
     sc = filed.get("score") or {}
-    why = refusal(filed, src)
+    why = refusal(filed, src, holders)
     if why:
         return {BAR: {"value": 0, "factors": {}, "discounts": {}, "formula": FORMULA}, FLAGS: [], "refused": why}
     gaps = _gap_names(sc)
@@ -249,7 +315,8 @@ def self_test_factor(test: dict) -> int:
     return int(round(100 * max(0, good) / n))
 
 
-def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None = None) -> dict | None:
+def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None = None,
+                holders: dict | None = None) -> dict | None:
     """The census's reading of a live row that does not pass on the tab (conversions 1, 3 and 12): the row is
     collected, with the bar and flags the load wrote (checks.confidence_bar, checks.flags) or, for a row loaded before
     they existed, those assess() gives its filed record where the row's checks still agree with it, else those its
@@ -260,7 +327,7 @@ def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None
     if isinstance(c.get(BAR), dict) and isinstance(c.get(FLAGS), list):
         return {BAR: c[BAR], FLAGS: c[FLAGS], "refused": None}
     if filed and isinstance(filed.get("record"), dict) and _agrees(c, filed.get("score") or {}):
-        return assess(filed, src)
+        return assess(filed, src, holders=holders)
     factors, flags = {}, [flag(g) for g in c.get("gaps") or []]
     conf = c.get("confidence") if isinstance(c.get("confidence"), dict) else {}
     factors.update({k: v for k, v in conf.items() if isinstance(v, (int, float))})

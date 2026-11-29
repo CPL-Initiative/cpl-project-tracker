@@ -1,0 +1,1799 @@
+{
+"_what": "S753 finding 1 on conversion 8: a committed sample of 300 site pages that place their program's whole state list (so are the program's own page), for the exact-label rule's self-recall, and the 27 records conversion 8 kept on the word-score label, each with whether the exact label and the held-url rule keep it now. Drawn from kb/program_requirements_college at the branch's head, seed 753.",
+"recall_sample": [
+{
+"title": "Sustainable Agriculture",
+"h1": " Agriculture",
+"page_title": "Agriculture | Sierra College Catalog"
+},
+{
+"title": "Music",
+"h1": "Music Certificate of Achievement",
+"page_title": "Music Certificate of Achievement"
+},
+{
+"title": "Human Resource Management",
+"h1": "Academic Catalog",
+"page_title": "Cerritos College Academic Catalog"
+},
+{
+"title": "Public Health",
+"h1": "Glendale Community College",
+"page_title": "PH-AST Program | Glendale Community College Catalog"
+},
+{
+"title": "Jazz Studies",
+"h1": "JAZZ STUDIES - Certificate of Achievement",
+"page_title": "JAZZ STUDIES - Certificate of Achievement"
+},
+{
+"title": "Business Administration",
+"h1": "Business Administration - AA",
+"page_title": "Business Administration - AA"
+},
+{
+"title": "Fire Technology",
+"h1": "Certificate of Achievement in Fire Technology",
+"page_title": "Certificate of Achievement in Fire Technology"
+},
+{
+"title": "Biomedical Electronic Equipment Repair",
+"h1": "Biomedical Electronic Equipment Repair - Certificate of Achievement - NCE1104",
+"page_title": "Biomedical Electronic Equipment Repair - Certificate of Achievement - NCE1104"
+},
+{
+"title": "Child Development - Infant and Toddler",
+"h1": "Child Development - Infant and Toddler Certificate of Achievement",
+"page_title": "Child Development - Infant and Toddler Certificate of Achievement | Academic Catalog"
+},
+{
+"title": "Food Service",
+"h1": "Hospitality/Culinary Arts Certificate of Achievement",
+"page_title": "Hospitality/Culinary Arts Certificate of Achievement | Academic Catalog"
+},
+{
+"title": "Geology",
+"h1": "2026-2027\nAcademic Catalog",
+"page_title": "Geology, Associate in Science for Transfer < Ventura College"
+},
+{
+"title": "Psychology",
+"h1": "Psychology - Associate in Arts (A.A.)",
+"page_title": "Psychology - Associate in Arts (A.A.)"
+},
+{
+"title": "Administration of Justice - Level I Policing",
+"h1": "2026-2027\nCollege Catalog",
+"page_title": "Administration of Justice - Level I Policing, Certificate of Achievement < Monterey Peninsula College"
+},
+{
+"title": "Yoga Teacher Training",
+"h1": "Yoga Teacher Training - Certificate of Achievement",
+"page_title": "Yoga Teacher Training - Certificate of Achievement | LBCC"
+},
+{
+"title": "Biological Sciences",
+"h1": "Biological Sciences",
+"page_title": "Biological Sciences"
+},
+{
+"title": "Welding Technology, Welding Design & Fabrication",
+"h1": "Welding Design & Fabrication, Certificate of Achievement - Major #8374",
+"page_title": "Welding Design & Fabrication, Certificate of Achievement - Major #8374"
+},
+{
+"title": "Fashion and Costume Design",
+"h1": "Fashion and Costume Design - Certificate of Achievement: Mesa",
+"page_title": "Fashion and Costume Design - Certificate of Achievement: Mesa"
+},
+{
+"title": "ADVANCED MANUFACTURING",
+"h1": "ADVANCED MANUFACTURING - Certificate of Achievement",
+"page_title": "ADVANCED MANUFACTURING - Certificate of Achievement"
+},
+{
+"title": "Research Fundamentals Skills",
+"h1": "Research Fundamentals Skills Certificate (Noncredit)",
+"page_title": "Research Fundamentals Skills Certificate (Noncredit)"
+},
+{
+"title": "ESL Conversation Skills Development",
+"h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+"page_title": "ESL Conversation Skills Development | Southwestern College Catalog"
+},
+{
+"title": "Paraprofessional Preparation",
+"h1": "Paraprofessional Preparation Certificate of Achievement",
+"page_title": "Program: Paraprofessional Preparation Certificate of Achievement - San Joaquin Delta College"
+},
+{
+"title": "Virtual Production",
+"h1": null,
+"page_title": null
+},
+{
+"title": "Economics",
+"h1": "Academic Catalog",
+"page_title": "Economics, AA-T < Foothill College"
+},
+{
+"title": "STUDIO ARTS",
+"h1": "STUDIO ARTS - Associate in Arts for Transfer",
+"page_title": "STUDIO ARTS - Associate in Arts for Transfer"
+},
+{
+"title": "Glassblowing",
+"h1": "Glassblowing - Certificate of Achievement (12-17 units)",
+"page_title": "Glassblowing - Certificate of Achievement (12-17 units)"
+},
+{
+"title": "Automatic Transmission",
+"h1": "Automatic Transmission Certificate",
+"page_title": "Automatic Transmission Certificate < Fullerton College"
+},
+{
+"title": "Agriculture Plant Science",
+"h1": "Agriculture Plant Science Associate in Science for Transfer",
+"page_title": "Agriculture Plant Science Associate in Science for Transfer"
+},
+{
+"title": "Dance",
+"h1": "Academic Catalog",
+"page_title": "Cerritos College Academic Catalog"
+},
+{
+"title": "History",
+"h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+"page_title": "History | Southwestern College Catalog"
+},
+{
+"title": "Cyber Security",
+"h1": "Computer Studies & Information Technology",
+"page_title": "Computer Studies & Information Technology | MiraCosta College Catalog"
+},
+{
+"title": "Cake Decorating Techniques",
+"h1": "Cake Decorating Techniques - Certificate of Completion",
+"page_title": "Cake Decorating Techniques - Certificate of Completion | LBCC"
+},
+{
+"title": "Digital Photography Level 1",
+"h1": "Santa Barbara City College",
+"page_title": "Digital Photography Level 1, Certificate of Completion < CourseLeaf"
+},
+{
+"title": "Clinical Lab Assistant and Phlebotomy Program",
+"h1": "CLINICAL LAB ASSISTANT AND PHLEBOTOMY PROGRAM - Certificate of Completion (Noncredit)",
+"page_title": "CLINICAL LAB ASSISTANT AND PHLEBOTOMY PROGRAM - Certificate of Completion (Noncredit)"
+},
+{
+"title": "Communication Studies 2.0",
+"h1": "Associate in Arts for Transfer (A.A.-T.) Degree Communication Studies 2.0 for Transfer",
+"page_title": "Associate in Arts for Transfer (A.A.-T.) Degree Communication Studies 2.0 for Transfer"
+},
+{
+"title": "Human Services",
+"h1": "Human Services - Associate in Science",
+"page_title": "Human Services - Associate in Science"
+},
+{
+"title": "Foundations of Fashion Merchandising",
+"h1": "Foundations of Fashion Merchandising - Certificate of Achievement: Mesa",
+"page_title": "Foundations of Fashion Merchandising - Certificate of Achievement: Mesa"
+},
+{
+"title": "Entrepreneurship-Small Business Growth",
+"h1": "Academic Catalog",
+"page_title": "Cerritos College Academic Catalog"
+},
+{
+"title": "Photography",
+"h1": "Photography, Certificate of Achievement",
+"page_title": "Photography, Certificate of Achievement"
+},
+{
+"title": "Wildland Fire Technology",
+"h1": "Wildland Fire Technology AS",
+"page_title": "Wildland Fire Technology AS"
+},
+{
+"title": "Culinary Fundamentals",
+"h1": "Culinary Fundamentals Certificate",
+"page_title": "Culinary Fundamentals Certificate < Cypress College"
+},
+{
+"title": "Retail Management",
+"h1": "Certificate of Achievement in Retail Management",
+"page_title": "Certificate of Achievement in Retail Management"
+},
+{
+"title": "Fire Technology",
+"h1": " Fire Technology",
+"page_title": "Fire Technology | Sierra College Catalog"
+},
+{
+"title": "Social Work and Human Services",
+"h1": "Social Work and Human Services for Transfer Degree",
+"page_title": "Social Work and Human Services for Transfer Degree"
+},
+{
+"title": "Geography",
+"h1": "Geography - Associate in Arts for Transfer (ADT) - MAA759 (Cal-GETC)",
+"page_title": "Geography - Associate in Arts for Transfer (ADT) - MAA759 (Cal-GETC)"
+},
+{
+"title": "English for Speakers of Other Languages: Advanced",
+"h1": "English for Speakers of Other Languages: Advanced - Certificate of Achievement",
+"page_title": "English for Speakers of Other Languages: Advanced - Certificate of Achievement"
+},
+{
+"title": "Urban Planning",
+"h1": "Urban Planning Certificate of Achievement",
+"page_title": "Urban Planning Certificate of Achievement | Academic Catalog"
+},
+{
+"title": "Studio Arts",
+"h1": " Studio Art Associate in Arts Degree for Transfer",
+"page_title": "Studio Art Associate in Arts Degree for Transfer"
+},
+{
+"title": "Wildfire Resources Supervisors",
+"h1": "Wildfire Resources Supervisors, Certificate of Completion",
+"page_title": "Wildfire Resources Supervisors, Certificate of Completion"
+},
+{
+"title": "Mass Communications - Print Media Specialization",
+"h1": "MASS COMMUNICATIONS/PRINT MEDIA SPECIALIZATION - Certificate of Achievement",
+"page_title": "MASS COMMUNICATIONS/PRINT MEDIA SPECIALIZATION - Certificate of Achievement"
+},
+{
+"title": "ESL Low Intermediate B",
+"h1": "4. Certificate of Competency, ESL Low Intermediate B",
+"page_title": "4. Certificate of Competency, ESL Low Intermediate B"
+},
+{
+"title": "German",
+"h1": "Merced College",
+"page_title": "11400.AA Program | Merced College Catalog"
+},
+{
+"title": "Geographic Information Systems Technology I",
+"h1": "Academic Catalog",
+"page_title": "Geographic Information Systems Technology < Foothill College"
+},
+{
+"title": "Studio Arts",
+"h1": "Studio Arts - Associate of Arts Degree: Miramar",
+"page_title": "Studio Arts - Associate of Arts Degree: Miramar"
+},
+{
+"title": "Athletic Trainer Aide I",
+"h1": "Athletic Trainer Aide I Certificate of Achievement",
+"page_title": "Athletic Trainer Aide I Certificate of Achievement | Victor Valley College"
+},
+{
+"title": "Workforce Preparedness",
+"h1": "Academic Catalog",
+"page_title": "Cerritos College Academic Catalog"
+},
+{
+"title": "Industrial Manufacturing Technician Apprentice",
+"h1": "Industrial Manufacturing Technician Apprentice Cert",
+"page_title": "Industrial Manufacturing Technician Apprentice Cert"
+},
+{
+"title": "Welding Technology: Welding Fabrication and Layout",
+"h1": "Academic Catalog",
+"page_title": "Cerritos College Academic Catalog"
+},
+{
+"title": "Infant Toddler Teacher",
+"h1": "Infant Toddler Teacher Low-Unit Certificate",
+"page_title": "Infant Toddler Teacher Low-Unit Certificate | Mt. San Jacinto College Catalog"
+},
+{
+"title": "Armenian Language",
+"h1": "Glendale Community College",
+"page_title": "ARMNL - C Program | Glendale Community College Catalog"
+},
+{
+"title": "CAD Drafting Technician: Architectural",
+"h1": "CAD Drafting Technician: Architectural - Certificate of Achievement",
+"page_title": "CAD Drafting Technician: Architectural - Certificate of Achievement"
+},
+{
+"title": "Physical Science - Chemistry",
+"h1": "Glendale Community College",
+"page_title": "PSCHM -AS Program | Glendale Community College Catalog"
+},
+{
+"title": "Spanish for Non-Heritage Speakers",
+"h1": "Santa Barbara City College",
+"page_title": "Spanish for Non-Heritage Speakers, Certificate of Achievement (C) < CourseLeaf"
+},
+{
+"title": "ESL Milestone Pathway: Childhood Development/Early Childhood Education/Elementary Education",
+"h1": "ESL MILESTONE CERTIFICATE - PATHWAY TO TRANSFER: CHILDHOOD DEVELOPMENT, EARLY CHILDHOOD EDUCATION, ELEMENTARY EDUCATION",
+"page_title": "ESL MILESTONE CERTIFICATE - PATHWAY TO TRANSFER: CHILDHOOD DEVELOPMENT, EARLY CHILDHOOD EDUCATION, ELEMENTARY EDUCATION"
+},
+{
+"title": "Art: Two Dimensional",
+"h1": "Art: Two-Dimensional, Associate in Arts - Major #M.520A.AA",
+"page_title": "Art: Two-Dimensional, Associate in Arts - Major #M.520A.AA"
+},
+{
+"title": "Global Studies",
+"h1": "Global Studies -  Certificate of Achievement - MCE1119",
+"page_title": "Global Studies -  Certificate of Achievement - MCE1119"
+},
+{
+"title": "Antiracism in Teaching",
+"h1": "2026-2027\nAcademic Catalog",
+"page_title": "Antiracism in Teaching, Certificate of Achievement < Ventura College"
+},
+{
+"title": "Geographic Information Systems Technology III",
+"h1": "Academic Catalog",
+"page_title": "Geographic Information Systems Technology < Foothill College"
+},
+{
+"title": "Computer Aided Design - Mechanical",
+"h1": "Certificate of Achievement (COA) Computer Aided Design - Mechanical",
+"page_title": "Certificate of Achievement (COA) Computer Aided Design - Mechanical"
+},
+{
+"title": "Anthropology",
+"h1": "Anthropology - Associate in Arts for Transfer Degree",
+"page_title": "Anthropology - Associate in Arts for Transfer Degree"
+},
+{
+"title": "Sociology",
+"h1": "Sociology Associate in Arts for Transfer Degree",
+"page_title": "Sociology Associate in Arts for Transfer Degree | Academic Catalog"
+},
+{
+"title": "Introductory Culinary Arts",
+"h1": "Introductory Culinary Arts - Noncredit Certificate of Completion",
+"page_title": "Introductory Culinary Arts - Noncredit Certificate of Completion"
+},
+{
+"title": "Adult Basic Education",
+"h1": "Adult Basic Education - Certificate of Completion (Noncredit-Hours only; no units)",
+"page_title": "Adult Basic Education - Certificate of Completion (Noncredit-Hours only; no units)"
+},
+{
+"title": "Theater Arts",
+"h1": "Academic Catalogs",
+"page_title": "Theater Arts, Associate in Arts Degree < Golden West College"
+},
+{
+"title": "Teacher",
+"h1": "Teacher",
+"page_title": "Teacher"
+},
+{
+"title": "BLACKSMITHING",
+"h1": "BLACKSMITHING - Certificate of Completion",
+"page_title": "BLACKSMITHING - Certificate of Completion"
+},
+{
+"title": "Electrocardiography Technician",
+"h1": "Academic Catalogs",
+"page_title": "Electrocardiography Technician, Certificate of Achievement < Orange Coast College"
+},
+{
+"title": "Emergency Medical Services",
+"h1": "EMERGENCY MEDICAL SERVICES - Certificate of Achievement",
+"page_title": "EMERGENCY MEDICAL SERVICES - Certificate of Achievement"
+},
+{
+"title": "Engineering with Emphasis in Electrical Engineering Applications AS",
+"h1": "Engineering with Emphasis in Electrical Engineering Applications (AS Degree S0835)",
+"page_title": "Engineering with Emphasis in Electrical Engineering Applications (AS Degree S0835) < Mt. San Antonio College"
+},
+{
+"title": "Radiologic Technology",
+"h1": "2026-2027 ACADEMIC CATALOG",
+"page_title": "Radiologic Technology \u2013 Associate in Science Degree, Certificate of Achievement | Pasadena City College Academic Catalog"
+},
+{
+"title": "Under Vehicle Service",
+"h1": "Under Vehicle Service COA",
+"page_title": "Under Vehicle Service COA"
+},
+{
+"title": "Metrology",
+"h1": "Metrology Certificate",
+"page_title": "Metrology Certificate < Fullerton College"
+},
+{
+"title": "ESL Milestone for Multilingual Speakers: Pathway to Health Careers",
+"h1": "ESL Milestone for Multilingual Speakers: Pathway to Health Careers Certificate of Achievement",
+"page_title": "Program: ESL Milestone for Multilingual Speakers: Pathway to Health Careers Certificate of Achievement - San Joaquin Delta College"
+},
+{
+"title": "Administration of Justice",
+"h1": "Administration of Justice - Associate in Science Transfer Degree",
+"page_title": "Administration of Justice - Associate in Science Transfer Degree | LBCC"
+},
+{
+"title": "Respiratory Care",
+"h1": "Academic Catalog",
+"page_title": "Respiratory Care < Foothill College"
+},
+{
+"title": "Nursing Assistant",
+"h1": "Nursing Assistant  - Noncredit Certificate of Completion",
+"page_title": "Nursing Assistant  - Noncredit Certificate of Completion"
+},
+{
+"title": "Dance",
+"h1": "2026-2027 Academic Catalog",
+"page_title": "Associate of Arts in Dance (AA) | College of the Sequoias Academic Catalog"
+},
+{
+"title": "Automated Welding Systems",
+"h1": "Automated Welding Systems, Certificate of Achievement - Major #8377",
+"page_title": "Automated Welding Systems, Certificate of Achievement - Major #8377"
+},
+{
+"title": "Chicanx and Latinx Studies",
+"h1": "Chicanx and Latinx Studies - Certificate of Achievement",
+"page_title": "Chicanx and Latinx Studies - Certificate of Achievement"
+},
+{
+"title": "Nutrition and Dietetics",
+"h1": "NUTRITION and DIETETICS - Associate in Science for Transfer",
+"page_title": "NUTRITION and DIETETICS - Associate in Science for Transfer"
+},
+{
+"title": "Art",
+"h1": "Academic Catalog",
+"page_title": "Art < Foothill College"
+},
+{
+"title": "ESL Integrated Skills, Beginning Low",
+"h1": "ESL Integrated Skills, Beginning Low",
+"page_title": "ESL Integrated Skills, Beginning Low < North Orange Continuing Education"
+},
+{
+"title": "Photography",
+"h1": "Photography Certificate",
+"page_title": "Photography Certificate | Mt. San Jacinto College Catalog"
+},
+{
+"title": "Education Studies: Special Education",
+"h1": "Academic Catalog",
+"page_title": "Cerritos College Academic Catalog"
+},
+{
+"title": "Business - Entrepreneurship",
+"h1": "2026-2027\nCollege Catalog",
+"page_title": "Business - Entrepreneurship, Certificate of Completion < Monterey Peninsula College"
+},
+{
+"title": "Building Construction Technology",
+"h1": "BUILDING CONSTRUCTION TECHNOLOGY (CERTIFICATE)",
+"page_title": "BUILDING CONSTRUCTION TECHNOLOGY (CERTIFICATE)"
+},
+{
+"title": "Culinary Arts: Professional Cooking",
+"h1": "Academic Catalog",
+"page_title": "Cerritos College Academic Catalog"
+},
+{
+"title": "Support for Students with Disabilities or Delays",
+"h1": "Support for Students with Disabilities or Delays: Certificate of Achievement (Transcripted)",
+"page_title": "Support for Students with Disabilities or Delays: Certificate of Achievement (Transcripted)"
+},
+{
+"title": "Registered Nurse",
+"h1": "REGISTERED NURSE - A.S. Degree",
+"page_title": "REGISTERED NURSE - A.S. Degree"
+},
+{
+"title": "Pharmacy Technician",
+"h1": "Pharmacy Technician CC",
+"page_title": "Pharmacy Technician CC"
+},
+{
+"title": "ESL Specialized Workplace Communication Skills",
+"h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+"page_title": "ESL Specialized Workplace Communication Skills | Southwestern College Catalog"
+},
+{
+"title": "Nursing, Vocational",
+"h1": "Merced College",
+"page_title": "12550.CT Program | Merced College Catalog"
+},
+{
+"title": "Character Design for Games",
+"h1": "ANIMATION/CHARACTER DESIGN FOR GAMES - Certificate of Achievement",
+"page_title": "ANIMATION/CHARACTER DESIGN FOR GAMES - Certificate of Achievement"
+},
+{
+"title": "Tax Preparer",
+"h1": "Tax Preparer - Certificate of Achievemenet",
+"page_title": "Tax Preparer - Certificate of Achievemenet"
+},
+{
+"title": "Anthropology",
+"h1": "Anthropology Transfer Degree AA-T",
+"page_title": "Anthropology Transfer Degree AA-T"
+},
+{
+"title": "Child Development Teacher Level",
+"h1": "Child Development Teacher Level Certificate",
+"page_title": "Child Development Teacher Level Certificate"
+},
+{
+"title": "Precalculus Bridge",
+"h1": "Certificate of Competency Precalculus Bridge",
+"page_title": "Certificate of Competency Precalculus Bridge"
+},
+{
+"title": "Animal Care",
+"h1": "ACADEMIC CATALOGS",
+"page_title": "Animal Care, Certificate of Completion < Coastline College"
+},
+{
+"title": "Advanced Mastery in Ceramics Fundamentals",
+"h1": "CERAMICS/ADVANCED MASTERY IN CERAMICS FUNDAMENTALS - Certificate of Achievement",
+"page_title": "CERAMICS/ADVANCED MASTERY IN CERAMICS FUNDAMENTALS - Certificate of Achievement"
+},
+{
+"title": "Anthropology",
+"h1": "Anthropology, AA-T",
+"page_title": "Program: Anthropology, AA-T - San Joaquin Delta College"
+},
+{
+"title": "Public Safety Management",
+"h1": "Public Safety Management - Bachelor of Science: Miramar",
+"page_title": "Public Safety Management - Bachelor of Science: Miramar"
+},
+{
+"title": "Art",
+"h1": "Art - Associate in Arts",
+"page_title": "Art - Associate in Arts | LBCC"
+},
+{
+"title": "Biology Laboratory and Research Skills",
+"h1": "Biology Laboratory and Research Skills Certificate of Completion",
+"page_title": "Biology Laboratory and Research Skills Certificate of Completion"
+},
+{
+"title": "Literature",
+"h1": "Certificate in Literature",
+"page_title": "Certificate in Literature | Citrus College Academic Catalog"
+},
+{
+"title": "Equine Science",
+"h1": "Equine Science",
+"page_title": "Equine Science"
+},
+{
+"title": "Computer and Workplace Fundamentals",
+"h1": "Computer and Workplace Fundamentals Certificate (Noncredit)",
+"page_title": "Computer and Workplace Fundamentals Certificate (Noncredit)"
+},
+{
+"title": "Advanced Learning Design and Technology",
+"h1": "Advanced Learning Design, Certificate of Completion",
+"page_title": "Advanced Learning Design, Certificate of Completion"
+},
+{
+"title": "Spanish",
+"h1": "Spanish - Associate of Arts Degree: City",
+"page_title": "Spanish - Associate of Arts Degree: City"
+},
+{
+"title": "Tax Preparation",
+"h1": "Santa Barbara City College",
+"page_title": "Tax Preparation, Certificate of Completion < CourseLeaf"
+},
+{
+"title": "Elementary Teacher Education",
+"h1": "Associate in Art in Elementary Teacher Education: Integrated Programs for Transfer",
+"page_title": "Associate in Art in Elementary Teacher Education: Integrated Programs for Transfer"
+},
+{
+"title": "Video Arts Level II: Editing and Post-Production",
+"h1": null,
+"page_title": null
+},
+{
+"title": "Biology",
+"h1": "Catalog 2026-2027",
+"page_title": "Biology | West Valley College"
+},
+{
+"title": "Agribusiness: Wine Business",
+"h1": "Agribusiness: Wine Business - Certificate of Achievement",
+"page_title": "Agribusiness: Wine Business - Certificate of Achievement"
+},
+{
+"title": "Basic Law Enforcement Academy",
+"h1": "2026-2027\nAcademic Catalog",
+"page_title": "Basic Law Enforcement Academy, Associate in Science < Ventura College"
+},
+{
+"title": "UNIX Administrator",
+"h1": "Unix Administrator Certificate of Achievement",
+"page_title": "Unix Administrator Certificate of Achievement | Victor Valley College"
+},
+{
+"title": "Liberal Studies: Elementary Education Preparation",
+"h1": "Liberal Studies: Elementary Education Preparation - Associate of Arts Degree: Mesa",
+"page_title": "Liberal Studies: Elementary Education Preparation - Associate of Arts Degree: Mesa"
+},
+{
+"title": "Basic Law Enforcement Academy",
+"h1": "Basic Law Enforcement Academy",
+"page_title": "Basic Law Enforcement Academy"
+},
+{
+"title": "Automotive Service Technician",
+"h1": "Automotive Service Technician",
+"page_title": "Automotive Service Technician"
+},
+{
+"title": "English for Citizenship",
+"h1": "Academic Catalogs",
+"page_title": "English for Citizenship, Certificate of Competency < Golden West College"
+},
+{
+"title": "Adult Education English as a Second Language - Advanced Level",
+"h1": "ADULT EDUCATION ENGLISH AS A SECOND LANGUAGE - ADVANCED LEVEL - Certificate of Competency (Noncredit)",
+"page_title": "ADULT EDUCATION ENGLISH AS A SECOND LANGUAGE - ADVANCED LEVEL - Certificate of Competency (Noncredit)"
+},
+{
+"title": "Environmental Health & Safety",
+"h1": "Environmental Health & Safety - Associate in Science",
+"page_title": "Environmental Health & Safety - Associate in Science"
+},
+{
+"title": "Three-Dimensional Arts: Glass",
+"h1": "Three-Dimensional Arts: Glass - A.A. Degree Major (18 units or more)",
+"page_title": "Three-Dimensional Arts: Glass - A.A. Degree Major (18 units or more)"
+},
+{
+"title": "Business Administration - Human Resource Management",
+"h1": "2026-2027 ACADEMIC CATALOG",
+"page_title": "Business Administration \u2013 Human Resource Management \u2013 Associate in Science Degree, Certificate of Achievement | Pasadena City College Academic Catalog"
+},
+{
+"title": "Architectural CADD Technician I",
+"h1": "Architectural CADD Technician I Certificate of Achievement",
+"page_title": "Architectural CADD Technician I Certificate of Achievement | Victor Valley College"
+},
+{
+"title": "Law Enforcement-Career Preparation",
+"h1": "LAW ENFORCEMENT-CAREER PREPARATION: CERTIFICATE OF ACHIEVEMENT",
+"page_title": "Law Enforcement-Career Preparation: Certificate of Achievement | Napa Valley College"
+},
+{
+"title": "Environmental Science",
+"h1": "2026-2027\nCollege Catalog",
+"page_title": "Environmental Science, Associate in Science for Transfer < Monterey Peninsula College"
+},
+{
+"title": "Business Administration",
+"h1": "AS Degree in Business Administration",
+"page_title": "AS Degree in Business Administration"
+},
+{
+"title": "Working with Culturally Diverse Families",
+"h1": "Working with Culturally Diverse Families Certificate of Achievement",
+"page_title": "Working with Culturally Diverse Families Certificate of Achievement"
+},
+{
+"title": "Architectural Technology",
+"h1": "Academic Catalog",
+"page_title": "Cerritos College Academic Catalog"
+},
+{
+"title": "Electricity Fundamentals 1",
+"h1": "Electricity Fundamentals 1, Certificate of Achievement - Major #8191",
+"page_title": "Electricity Fundamentals 1, Certificate of Achievement - Major #8191"
+},
+{
+"title": "Liberal Arts - Pathway to Social Behavioral Science",
+"h1": "2026-2027 Academic Catalog",
+"page_title": "Associate of Arts in Liberal Arts - Pathway to Social Behavioral Science (AA) | College of the Sequoias Academic Catalog"
+},
+{
+"title": "Sociology",
+"h1": "Sociology, AA-T",
+"page_title": "Sociology, AA-T | Victor Valley College"
+},
+{
+"title": "Chemistry",
+"h1": "2026-2027\nAcademic Catalog",
+"page_title": "Chemistry, Associate in Science < Ventura College"
+},
+{
+"title": "Cabinetmaking and Millwork",
+"h1": "Cabinetmaking and Millwork - A.S. Degree Major/Cert. Achievement (18 units or more)",
+"page_title": "Cabinetmaking and Millwork - A.S. Degree Major/Cert. Achievement (18 units or more)"
+},
+{
+"title": "Automotive Technology \u2013 General Motors ASEP",
+"h1": "Academic Catalog",
+"page_title": "Automotive Technology \u2013 General Motors ASEP Associate in Science and Certificate of Achievement | Grossmont-Cuyamaca Community College District Academic Catalog"
+},
+{
+"title": "HOSPITALITY MANAGEMENT NONCREDIT",
+"h1": "HOSPITALITY MANAGEMENT NONCREDIT - Certificate of Completion",
+"page_title": "HOSPITALITY MANAGEMENT NONCREDIT - Certificate of Completion"
+},
+{
+"title": "Marketing",
+"h1": "2026-2027 Catalog",
+"page_title": "Crafton Hills College\u00a0-\u00a0Marketing - Associate of Arts Degree"
+},
+{
+"title": "Electrician Trainee",
+"h1": "Electrician Trainee, CA",
+"page_title": "Electrician Trainee, CA"
+},
+{
+"title": "Early Childhood Education",
+"h1": "Early Childhood Education for Transfer Degree",
+"page_title": "Early Childhood Education for Transfer Degree"
+},
+{
+"title": "Liberal Arts and Sciences: Language Arts and Humanities - Italian",
+"h1": "Liberal Arts and Sciences: Language Arts and Humanities-Italian - Associate of Arts Degree: Mesa",
+"page_title": "Liberal Arts and Sciences: Language Arts and Humanities-Italian - Associate of Arts Degree: Mesa"
+},
+{
+"title": "Aircraft General Maintenance",
+"h1": "Aircraft General Maintenance, Certificate of Achievement",
+"page_title": "Aircraft General Maintenance, Certificate of Achievement"
+},
+{
+"title": "Medical Laboratory Technician",
+"h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+"page_title": "Medical Laboratory Technician | Southwestern College Catalog"
+},
+{
+"title": "ECONOMICS",
+"h1": "ECONOMICS - AA-T Degree",
+"page_title": "ECONOMICS - AA-T Degree"
+},
+{
+"title": "Logistics Operations Specialist",
+"h1": "Logistics Operation Specialist",
+"page_title": "Logistics Operation Specialist < Mt. San Antonio College"
+},
+{
+"title": "American Language Foundational English for English Language Learners",
+"h1": "American Language Foundational English for English Language Learners (Certificate N0945)",
+"page_title": "American Language Foundational English for English Language Learners (Certificate N0945) < Mt. San Antonio College"
+},
+{
+"title": "Automotive Technology - Engine Performance Technician",
+"h1": "2026-2027 ACADEMIC CATALOG",
+"page_title": "Automotive Technology \u2013 Engine Performance Technician \u2013 Associate in Science Degree, Certificate of Achievement | Pasadena City College Academic Catalog"
+},
+{
+"title": "Production Scheduling Assistant",
+"h1": "Production Scheduling Assistant",
+"page_title": "Production Scheduling Assistant"
+},
+{
+"title": "Job Coaching",
+"h1": "Job Coaching - Noncredit Certificate of Completion",
+"page_title": "Job Coaching - Noncredit Certificate of Completion"
+},
+{
+"title": "Customer Service for the Retail Industry",
+"h1": "Academic Catalogs",
+"page_title": "Customer Service for the Retail Industry, Certificate of Completion < Orange Coast College"
+},
+{
+"title": "Hospitality Foundation",
+"h1": "Hospitality Foundation: Certificate of Achievement (Transcripted)",
+"page_title": "Hospitality Foundation: Certificate of Achievement (Transcripted)"
+},
+{
+"title": "Cybersecurity",
+"h1": "Cybersecurity - Certificate of Achievement: City",
+"page_title": "Cybersecurity - Certificate of Achievement: City"
+},
+{
+"title": "Preschool Teacher",
+"h1": "CHILD DEVELOPMENT/PRESCHOOL TEACHER - Certificate of Achievement",
+"page_title": "CHILD DEVELOPMENT/PRESCHOOL TEACHER - Certificate of Achievement"
+},
+{
+"title": "Social Justice Studies: General",
+"h1": "Social Justice Studies: General (AA-T Degree A0978)",
+"page_title": "Social Justice Studies: General (AA-T Degree A0978) < Mt. San Antonio College"
+},
+{
+"title": "Fire Officer",
+"h1": "Fire Officer - Certificate of Achievement - FISCI",
+"page_title": "Fire Officer - Certificate of Achievement - FISCI"
+},
+{
+"title": "Skills for College Success",
+"h1": "Certificate of Competency in Skills for College Success",
+"page_title": "Certificate of Competency in Skills for College Success"
+},
+{
+"title": "Art History",
+"h1": "Academic Catalog",
+"page_title": "Cerritos College Academic Catalog"
+},
+{
+"title": "Social Media for Business",
+"h1": "Social Media for Business - Certificate of Completion - CC8011",
+"page_title": "Social Media for Business - Certificate of Completion - CC8011"
+},
+{
+"title": "Accounting",
+"h1": "Academic Catalog",
+"page_title": "Accounting Associate in Science and Certificate of Achievement | Grossmont-Cuyamaca Community College District Academic Catalog"
+},
+{
+"title": "Theatre Arts",
+"h1": "Academic Catalogs",
+"page_title": "Theatre Arts, Associate in Arts Degree for Transfer (AA-T) < Orange Coast College"
+},
+{
+"title": "Supply Chain Management (SCM)",
+"h1": "Business Administration",
+"page_title": "Business Administration | MiraCosta College Catalog"
+},
+{
+"title": "Agriculture Business",
+"h1": "AGRICULTURE BUSINESS FOR TRANSFER (MAJOR - A.S.-T)",
+"page_title": "AGRICULTURE BUSINESS FOR TRANSFER (MAJOR - A.S.-T)"
+},
+{
+"title": "Automotive Technology",
+"h1": "Automotive Technology Certificate",
+"page_title": "Automotive Technology Certificate < Fullerton College"
+},
+{
+"title": "Allied Health Care Careers",
+"h1": "ACADEMIC CATALOGS",
+"page_title": "Allied Health Care Careers, Certificate of Achievement < Coastline College"
+},
+{
+"title": "Nursing",
+"h1": "Nursing, AS",
+"page_title": "Degree & Certificate: Nursing, AS - El Camino College"
+},
+{
+"title": "Management",
+"h1": "Academic Catalog",
+"page_title": "Management Associate in Science and Certificate of Achievement | Grossmont-Cuyamaca Community College District Academic Catalog"
+},
+{
+"title": "Coaching",
+"h1": "Coaching - Certificate of Achievement (12-17 units)",
+"page_title": "Coaching - Certificate of Achievement (12-17 units)"
+},
+{
+"title": "Early Childhood Education",
+"h1": "Early Childhood Education - A.S.-T",
+"page_title": "Early Childhood Education - A.S.-T"
+},
+{
+"title": "Ornamental Horticulture",
+"h1": "2026-2027 Academic Catalog",
+"page_title": "Associate of Science in Ornamental Horticulture (AS) | College of the Sequoias Academic Catalog"
+},
+{
+"title": "Air Conditioning and Refrigeration Technology",
+"h1": "Academic Catalog",
+"page_title": "Apprenticeship - Air Conditioning and Refrigeration Technology < Foothill College"
+},
+{
+"title": "Information Technology Technical Support",
+"h1": "Certificate of Achievement (COA) Information Technology Technical Support",
+"page_title": "Certificate of Achievement (COA) Information Technology Technical Support"
+},
+{
+"title": "Automotive Technology: General Service Technician",
+"h1": "AUTOMOTIVE/GENERAL SERVICE TECHNICIAN - Certificate of Achievement",
+"page_title": "AUTOMOTIVE/GENERAL SERVICE TECHNICIAN - Certificate of Achievement"
+},
+{
+"title": "Advanced Culinary Arts",
+"h1": "ADVANCED CULINARY ARTS - Certificate of Achievement",
+"page_title": "ADVANCED CULINARY ARTS - Certificate of Achievement"
+},
+{
+"title": "Psychology",
+"h1": "Psychology - AA-T Degree",
+"page_title": "Psychology - AA-T Degree"
+},
+{
+"title": "Public Health",
+"h1": "Public Health for Transfer - AS-T",
+"page_title": "Public Health for Transfer - AS-T"
+},
+{
+"title": "General Business",
+"h1": "General Business - Associate in Arts (A.A.)",
+"page_title": "General Business - Associate in Arts (A.A.)"
+},
+{
+"title": "Magnetic Resonance Imaging",
+"h1": "Magnetic Resonance Imaging Certificate of Achievement",
+"page_title": "Magnetic Resonance Imaging Certificate of Achievement"
+},
+{
+"title": "Mathematics",
+"h1": "MATHEMATICS 2.0: AS-T DEGREE",
+"page_title": "Mathematics 2.0: AS-T Degree | Napa Valley College"
+},
+{
+"title": "Biotechnology",
+"h1": "Biotechnology - A.S. Degree",
+"page_title": "Biotechnology - A.S. Degree"
+},
+{
+"title": "Construction Management",
+"h1": "Construction Management - Certificate of Achievement",
+"page_title": "Construction Management - Certificate of Achievement"
+},
+{
+"title": "Two-Dimensional Art",
+"h1": "Two-Dimensional Art - Associate of Arts Degree: City",
+"page_title": "Two-Dimensional Art - Associate of Arts Degree: City"
+},
+{
+"title": "Recording Arts Technician",
+"h1": "Recording Arts Technician - Certificate of Achievement",
+"page_title": "Recording Arts Technician - Certificate of Achievement"
+},
+{
+"title": "Business Administration: Management Concentration",
+"h1": "Business Administration: Management Concentration - Associate of Science Degree and Certificate of Achievement - MAS521/C/MCE521",
+"page_title": "Business Administration: Management Concentration - Associate of Science Degree and Certificate of Achievement - MAS521/C/MCE521"
+},
+{
+"title": "Business Administration",
+"h1": "Business Administration, Associate of Arts (AA)",
+"page_title": "Business Administration, Associate of Arts (AA)"
+},
+{
+"title": "Electric Vehicle Services for Light-Duty Zero-Emission Vehicles",
+"h1": null,
+"page_title": null
+},
+{
+"title": "Medical Laboratory Technology",
+"h1": "Certificate of Achievement-Advanced (COA-A) Medical Laboratory Technology",
+"page_title": "Certificate of Achievement-Advanced (COA-A) Medical Laboratory Technology"
+},
+{
+"title": "QuickBooks Basics for Small Business",
+"h1": "QuickBooks Basics for Small Business Certificate of Completion",
+"page_title": "QuickBooks Basics for Small Business Certificate of Completion"
+},
+{
+"title": "Microsoft Operating Systems Skills",
+"h1": "2026-2027\nCollege Catalog",
+"page_title": "Microsoft Operating Systems Skills, Certificate of Completion < Monterey Peninsula College"
+},
+{
+"title": "WELDING TECHNOLOGY",
+"h1": "WELDING TECHNOLOGY - Certificate of Achievement",
+"page_title": "WELDING TECHNOLOGY - Certificate of Achievement"
+},
+{
+"title": "Diagnostic Medical Sonography",
+"h1": "Diagnostic Medical Sonography, A.S.",
+"page_title": "Diagnostic Medical Sonography, A.S. | Mt. San Jacinto College Catalog"
+},
+{
+"title": "Computer Numerical Control (CNC)",
+"h1": "Computer Numerical Control (CNC) Certificate",
+"page_title": "Computer Numerical Control (CNC) Certificate < Fullerton College"
+},
+{
+"title": "Computer Engineering",
+"h1": "Computer Engineering - Certificate of Achievement",
+"page_title": "Computer Engineering - Certificate of Achievement | Evergreen Valley College Catalog"
+},
+{
+"title": "Child Development: Administration",
+"h1": "Child Development: Administration - Certificate Achievement (12-17 units)",
+"page_title": "Child Development: Administration - Certificate Achievement (12-17 units)"
+},
+{
+"title": "Administration of Justice - Courts",
+"h1": " Administration of Justice",
+"page_title": "Administration of Justice | Sierra College Catalog"
+},
+{
+"title": "Psychology",
+"h1": "Psychology for Transfer, Associate in Arts - Major #M.7550.AA-T",
+"page_title": "Psychology for Transfer, Associate in Arts - Major #M.7550.AA-T"
+},
+{
+"title": "ESL College Reading and Writing Pathway",
+"h1": "ESL College Reading and Writing Pathway, Certificate of Competency (NCY)",
+"page_title": "ESL College Reading and Writing Pathway, Certificate of Competency (NCY)"
+},
+{
+"title": "Communication Studies 2.0",
+"h1": "COMMUNICATION STUDIES 2.0 - AA-T Degree",
+"page_title": "COMMUNICATION STUDIES 2.0 - AA-T Degree"
+},
+{
+"title": "Restaurant Management",
+"h1": "2026-2027\nAcademic Catalog",
+"page_title": "Restaurant Management, Certificate of Achievement < Oxnard College"
+},
+{
+"title": "Bookkeeping",
+"h1": "Bookkeeping - Certificate of Achievement",
+"page_title": "Bookkeeping - Certificate of Achievement"
+},
+{
+"title": "Administration of Justice: Law Enforcement",
+"h1": "ADMINISTRATION OF JUSTICE: LAW ENFORCEMENT (MAJOR - A.S.)",
+"page_title": "ADMINISTRATION OF JUSTICE: LAW ENFORCEMENT (MAJOR - A.S.)"
+},
+{
+"title": "Elementary Teacher Education",
+"h1": "Academic Catalog",
+"page_title": "Cerritos College Academic Catalog"
+},
+{
+"title": "Nursing, Vocational",
+"h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+"page_title": "Nursing, Vocational | Southwestern College Catalog"
+},
+{
+"title": "Automotive Emission Control",
+"h1": "Automotive Emission Control Certificate",
+"page_title": "Automotive Emission Control Certificate < Fullerton College"
+},
+{
+"title": "Administrative Assistant and Office Aide",
+"h1": "Administrative Assistant and Office Aide - Non-Credit COC",
+"page_title": "Administrative Assistant and Office Aide - Non-Credit COC"
+},
+{
+"title": "FTMA: Audio",
+"h1": "2026-2027\nAcademic Catalog",
+"page_title": "FTMA: Audio, Certificate of Achievement < Moorpark College"
+},
+{
+"title": "Spanish",
+"h1": "Academic Catalogs",
+"page_title": "Spanish, Associate in Arts Degree < Golden West College"
+},
+{
+"title": "PRE-NURSING",
+"h1": "PRE-NURSING - Associate in Science",
+"page_title": "PRE-NURSING - Associate in Science"
+},
+{
+"title": "Advanced Virtual Production",
+"h1": "Advanced Virtual Production - Certificate of Achievement",
+"page_title": "Advanced Virtual Production - Certificate of Achievement"
+},
+{
+"title": "Dietary Manager",
+"h1": "2026-2027\nCollege Catalog",
+"page_title": "Dietary Manager, Certificate of Achievement < Monterey Peninsula College"
+},
+{
+"title": "Automotive Engine Performance Specialist",
+"h1": "Automotive Engine Performance Specialist - Associate of Science Degree and Certificate of Achievement - AS974/AS974C/CE974",
+"page_title": "Automotive Engine Performance Specialist - Associate of Science Degree and Certificate of Achievement - AS974/AS974C/CE974"
+},
+{
+"title": "Apparel Construction",
+"h1": "Academic Catalogs",
+"page_title": "Apparel Construction, Associate in Science Degree < Orange Coast College"
+},
+{
+"title": "Automotive Management",
+"h1": "Automotive Management Certificate of Achievement",
+"page_title": "Automotive Management Certificate of Achievement"
+},
+{
+"title": "Administration of Justice: Criminology Emphasis",
+"h1": "Santa Barbara City College",
+"page_title": "Administration of Justice, Associate of Science (AS): Criminology Emphasis < CourseLeaf"
+},
+{
+"title": "Practicum in Beginning Machine Shorthand",
+"h1": "Practicum in Beginning Machine Shorthand Certificate of Completion (Non-Credit)",
+"page_title": "Practicum in Beginning Machine Shorthand Certificate of Completion (Non-Credit) < Cypress College"
+},
+{
+"title": "Music",
+"h1": "2026-2027\nCollege Catalog",
+"page_title": "Music, Associate in Arts for Transfer < Monterey Peninsula College"
+},
+{
+"title": "Mathematics",
+"h1": "Mathematics - A.S. Degree Major (18 units or more)",
+"page_title": "Mathematics - A.S. Degree Major (18 units or more)"
+},
+{
+"title": "Residential Construction I",
+"h1": "Residential Construction I, CA",
+"page_title": "Residential Construction I, CA"
+},
+{
+"title": "Economics",
+"h1": "Economics for Transfer, Associate in Arts - Major #M.7200.AA-T",
+"page_title": "Economics for Transfer, Associate in Arts - Major #M.7200.AA-T"
+},
+{
+"title": "Payroll Clerk",
+"h1": "Payroll Clerk COA",
+"page_title": "Payroll Clerk COA"
+},
+{
+"title": "Art History",
+"h1": "AA-T Degree in Art History",
+"page_title": "AA-T Degree in Art History"
+},
+{
+"title": "Apprenticeship: Meter Technician",
+"h1": "METER TECHNICIAN (CERTIFICATE)",
+"page_title": "METER TECHNICIAN (CERTIFICATE)"
+},
+{
+"title": "Noncredit ESL Milestone for Multilingual Speakers - Pathway to Digital Media",
+"h1": "Noncredit ESL Milestone for Multilingual Speakers - Pathway to Digital Media Certificate of Completion",
+"page_title": "Program: Noncredit ESL Milestone for Multilingual Speakers - Pathway to Digital Media Certificate of Completion - San Joaquin Delta College"
+},
+{
+"title": "Medical Assisting",
+"h1": "Medical Assisting - Associate in Science",
+"page_title": "Medical Assisting - Associate in Science"
+},
+{
+"title": "American Indian Studies",
+"h1": "American Indian Studies - Certificate of Achievement (18 units or more)",
+"page_title": "American Indian Studies - Certificate of Achievement (18 units or more)"
+},
+{
+"title": "LGBTQ+ Studies",
+"h1": "LGBTQ+ Studies - Certificate of Achievement",
+"page_title": "LGBTQ+ Studies - Certificate of Achievement | Evergreen Valley College Catalog"
+},
+{
+"title": "Administration of Justice",
+"h1": "Administration of Justice - Associate of Science Degree and Certificate of Achievement - NAS504/C/NCE504",
+"page_title": "Administration of Justice - Associate of Science Degree and Certificate of Achievement - NAS504/C/NCE504"
+},
+{
+"title": "Political Science",
+"h1": "2026-2027\nCollege Catalog",
+"page_title": "Political Science, Associate in Arts for Transfer < Monterey Peninsula College"
+},
+{
+"title": "Photography",
+"h1": "Photography - Associate of Science Degree and Certificate of Achievement - AS592/AS592C/CE592",
+"page_title": "Photography - Associate of Science Degree and Certificate of Achievement - AS592/AS592C/CE592"
+},
+{
+"title": "Liberal Studies: Education Emphasis",
+"h1": "Santa Barbara City College",
+"page_title": "Liberal Studies, Associate in Arts (AA): Education Emphasis < CourseLeaf"
+},
+{
+"title": "Psychology",
+"h1": "Psychology: A.A. Degree",
+"page_title": "Psychology: A.A. Degree"
+},
+{
+"title": "ART",
+"h1": "Merced College",
+"page_title": "10110.AA Program | Merced College Catalog"
+},
+{
+"title": "Fashion Skills",
+"h1": "Fashion Skills Certificate",
+"page_title": "Fashion Skills Certificate < Fullerton College"
+},
+{
+"title": "Law Enforcement",
+"h1": "Law Enforcement, AS",
+"page_title": "Program: Law Enforcement, AS - San Joaquin Delta College"
+},
+{
+"title": "Drone Technology",
+"h1": "Drone Technology: A.S. Degree",
+"page_title": "Drone Technology: A.S. Degree"
+},
+{
+"title": "Computer Technology",
+"h1": "Computer Technology - Certificate of Achievement",
+"page_title": "Computer Technology - Certificate of Achievement | LBCC"
+},
+{
+"title": "Spanish",
+"h1": "Spanish",
+"page_title": "Spanish | MiraCosta College Catalog"
+},
+{
+"title": "Early Childhood Education",
+"h1": "Early Childhood Education, AS-T",
+"page_title": "Program: Early Childhood Education, AS-T - Palo Verde College"
+},
+{
+"title": "Mandarin Translation and Interpretation",
+"h1": "Certificate of Achievement (COA) Mandarin Translation and Interpretation",
+"page_title": "Certificate of Achievement (COA) Mandarin Translation and Interpretation"
+},
+{
+"title": "Global Business",
+"h1": "ACADEMIC CATALOGS",
+"page_title": "Global Business, Certificate of Achievement < Coastline College"
+},
+{
+"title": "Film Studies",
+"h1": "Glendale Community College",
+"page_title": "FS-C Program | Glendale Community College Catalog"
+},
+{
+"title": "Facilities Management",
+"h1": "Facilities Management Certificate",
+"page_title": "Facilities Management Certificate | Mt. San Jacinto College Catalog"
+},
+{
+"title": "English",
+"h1": "English, A.A.-T",
+"page_title": "English, A.A.-T | Mt. San Jacinto College Catalog"
+},
+{
+"title": "Apprenticeship-Carpentry",
+"h1": "Apprenticeship-Carpentry - A.S. Degree Major/Cert. Achievement (18 units or more)",
+"page_title": "Apprenticeship-Carpentry - A.S. Degree Major/Cert. Achievement (18 units or more)"
+},
+{
+"title": "Financial Services",
+"h1": "Financial Services - Associate of Science Degree: Miramar",
+"page_title": "Financial Services - Associate of Science Degree: Miramar"
+},
+{
+"title": "Basic Landscape Design",
+"h1": "Academic Catalogs",
+"page_title": "Basic Landscape Design, Certificate of Achievement < Orange Coast College"
+},
+{
+"title": "Film, Television, and Electronic Media",
+"h1": "FILM, TELEVISION, AND ELECTRONIC MEDIA - AS-T Degree",
+"page_title": "FILM, TELEVISION, AND ELECTRONIC MEDIA - AS-T Degree"
+},
+{
+"title": "Paramedic",
+"h1": "Paramedic Certificate of Achievement",
+"page_title": "Paramedic Certificate of Achievement"
+},
+{
+"title": "Interior Architecture & Design",
+"h1": "Glendale Community College",
+"page_title": "INTAD-C Program | Glendale Community College Catalog"
+},
+{
+"title": "Machine Tool Technology",
+"h1": "Machine Tool Technology, Associate in Science Degree",
+"page_title": "Machine Tool Technology, Associate in Science Degree"
+},
+{
+"title": "Information Technology (IT) Institute Pre-apprentice",
+"h1": "Information Technology (IT) Institute Pre-apprentice Certificate of Achievement",
+"page_title": "Information Technology (IT) Institute Pre-apprentice Certificate of Achievement"
+},
+{
+"title": "Diagnostic Medical Imaging (Radiologic Technology)",
+"h1": "Diagnostic Medical Imaging (Radiologic Technology) - Certificate of Achievement",
+"page_title": "Diagnostic Medical Imaging (Radiologic Technology) - Certificate of Achievement | LBCC"
+},
+{
+"title": "Biology",
+"h1": "Biology Associate of Science Degree",
+"page_title": "Biology Associate of Science Degree | Academic Catalog"
+},
+{
+"title": "Firefighter I Basic Training Academy",
+"h1": "2026-2027 Catalog",
+"page_title": "Crafton Hills College\u00a0-\u00a0Firefighter I Basic Training Academy Certificate of Achievement"
+},
+{
+"title": "Alternative Fuels & Advanced Transportation Technology",
+"h1": "AUTOMOTIVE/ALTERNATIVE FUELS & ADVANCED TRANSPORTATION TECHNOLOGY - Associate of Science Degree",
+"page_title": "AUTOMOTIVE/ALTERNATIVE FUELS & ADVANCED TRANSPORTATION TECHNOLOGY - Associate of Science Degree"
+},
+{
+"title": "Three-Dimensional Art",
+"h1": "Three-Dimensional Art - Associate of Arts Degree: City",
+"page_title": "Three-Dimensional Art - Associate of Arts Degree: City"
+},
+{
+"title": "Criminal Justice",
+"h1": "2026-2027\nAcademic Catalog",
+"page_title": "Criminal Justice, Associate in Science < Moorpark College"
+},
+{
+"title": "ESL Pathway Visual and Performing Arts",
+"h1": "Academic Catalog",
+"page_title": "ESL Pathway Visual and Performing Arts Certificate of Achievement | Grossmont-Cuyamaca Community College District Academic Catalog"
+},
+{
+"title": "Engineering with Emphasis in Software Engineering Applications Level 1",
+"h1": "Engineering with Emphasis in Software Engineering Applications Level - 1 (Certificate T0842)",
+"page_title": "Engineering with Emphasis in Software Engineering Applications Level - 1 (Certificate T0842) < Mt. San Antonio College"
+},
+{
+"title": "Law, Public Policy, and Society",
+"h1": "Law, Public Policy, and Society for Transfer, Associate in Arts - Major #8770",
+"page_title": "Law, Public Policy, and Society for Transfer, Associate in Arts - Major #8770"
+},
+{
+"title": "Geology",
+"h1": "Geology : A.S. Degree",
+"page_title": "Geology : A.S. Degree"
+},
+{
+"title": "Kinesiology",
+"h1": "Kinesiology : A.A. Degree",
+"page_title": "Kinesiology : A.A. Degree"
+},
+{
+"title": "Geographic Information Science",
+"h1": "Geographic Information Science Certificate",
+"page_title": "Geographic Information Science Certificate | Mt. San Jacinto College Catalog"
+},
+{
+"title": "Music",
+"h1": " Music",
+"page_title": "Music | Sierra College Catalog"
+},
+{
+"title": "THEATRE ARTS TECHNICAL THEATRE",
+"h1": "THEATRE ARTS TECHNICAL THEATRE - A.A. Degree",
+"page_title": "THEATRE ARTS TECHNICAL THEATRE - A.A. Degree"
+},
+{
+"title": "OIS: Office Information Systems Professional",
+"h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+"page_title": "OIS: Office Information Systems Professional | Southwestern College Catalog"
+},
+{
+"title": "Social Justice: LGBTQ Studies",
+"h1": "Social Justice: LGBTQ Studies - Associate in Arts for Transfer (ADT) - AA1080 (CalGETC)",
+"page_title": "Social Justice: LGBTQ Studies - Associate in Arts for Transfer (ADT) - AA1080 (CalGETC)"
+},
+{
+"title": "CADD Technology: Building Design Industry",
+"h1": "Academic Catalog",
+"page_title": "CADD Technology: Building Design Industry Associate in Science and Certificate of Achievement | Grossmont-Cuyamaca Community College District Academic Catalog"
+},
+{
+"title": "Coaching of Sports",
+"h1": "KINESIOLOGY/COACHING OF SPORTS - Certificate of Achievement",
+"page_title": "KINESIOLOGY/COACHING OF SPORTS - Certificate of Achievement"
+},
+{
+"title": "Correctional Science",
+"h1": "Correctional Science - A.S. Degree",
+"page_title": "Correctional Science - A.S. Degree"
+},
+{
+"title": "International Business Management",
+"h1": "International Business Management Certificate",
+"page_title": "International Business Management Certificate < Fullerton College"
+},
+{
+"title": "Geography",
+"h1": "Geography - Associate in Arts for Transfer (ADT) - AA759 (CalGETC)",
+"page_title": "Geography - Associate in Arts for Transfer (ADT) - AA759 (CalGETC)"
+},
+{
+"title": "Biology for Allied Health",
+"h1": "Biology for Allied Health - Associate of Science Degree: Miramar",
+"page_title": "Biology for Allied Health - Associate of Science Degree: Miramar"
+},
+{
+"title": "English for Work",
+"h1": "English for Work: Certificate of Competency (Noncredit)",
+"page_title": "English for Work: Certificate of Competency (Noncredit)"
+},
+{
+"title": "American Sign Language (ASL)",
+"h1": "American Sign Language (ASL) (Certificate N0987)",
+"page_title": "American Sign Language (ASL) (Certificate N0987) < Mt. San Antonio College"
+},
+{
+"title": "Biology",
+"h1": "Biology - Associate in Science for Transfer",
+"page_title": "Biology - Associate in Science for Transfer"
+},
+{
+"title": "Basic Music Skills",
+"h1": "BASIC MUSIC SKILLS - Certificate of Achievement",
+"page_title": "BASIC MUSIC SKILLS - Certificate of Achievement"
+},
+{
+"title": "Elementary Teacher Education: Integrated Programs",
+"h1": "Elementary Teacher Education: Integrated Programs, Associate in Arts for Transfer (AA-T)",
+"page_title": "Elementary Teacher Education: Integrated Programs, Associate in Arts for Transfer (AA-T)"
+},
+{
+"title": "Child Development Early Childhood Education",
+"h1": "Child Development: Early Childhood Education - Certificate of Achievement",
+"page_title": "Child Development: Early Childhood Education - Certificate of Achievement | LBCC"
+},
+{
+"title": "Computer Science",
+"h1": "Computer Science, Associate of Science - Major #2790",
+"page_title": "Computer Science, Associate of Science - Major #2790"
+},
+{
+"title": "Apprenticeship-Sound Technician",
+"h1": "Apprenticeship-Sound Technician - A.S. Degree Major/Cert. Achievement (18 units or more)",
+"page_title": "Apprenticeship-Sound Technician - A.S. Degree Major/Cert. Achievement (18 units or more)"
+},
+{
+"title": "Multicultural and Gender Studies",
+"h1": "AA Degree in Multicultural and Gender Studies",
+"page_title": "AA Degree in Multicultural and Gender Studies"
+},
+{
+"title": "Physics",
+"h1": "Physics",
+"page_title": "Physics"
+},
+{
+"title": "History",
+"h1": "History - AA",
+"page_title": "History - AA"
+},
+{
+"title": "Criminal Justice",
+"h1": "Criminal Justice , AS",
+"page_title": "Program: Criminal Justice , AS - Palo Verde College"
+},
+{
+"title": "Culinary Arts",
+"h1": "Associate in Science in Culinary Arts",
+"page_title": "Associate in Science in Culinary Arts"
+},
+{
+"title": "English",
+"h1": "English - A.A.-T Degree",
+"page_title": "English - A.A.-T Degree"
+},
+{
+"title": "Production Welder",
+"h1": "Production Welder, Certificate of Achievement (CA)",
+"page_title": "Production Welder, Certificate of Achievement (CA)"
+},
+{
+"title": "Fire and Fuels Technician",
+"h1": "Fire and Fuels Technician - Certificate of Achievement",
+"page_title": "Fire and Fuels Technician - Certificate of Achievement"
+},
+{
+"title": "ADN",
+"h1": "Associate Degree in Nursing, AS",
+"page_title": "Program: Associate Degree in Nursing, AS - Palo Verde College"
+},
+{
+"title": "Management/Supervisory Training",
+"h1": "Merced College",
+"page_title": "05450.AA Program | Merced College Catalog"
+},
+{
+"title": "Administration of Justice: Legal Studies",
+"h1": "Santa Barbara City College",
+"page_title": "Administration of Justice, Associate of Science (AS): Legal Studies Emphasis < CourseLeaf"
+},
+{
+"title": "General Studies: Business and Technology",
+"h1": "Academic Catalog",
+"page_title": "General Studies: Business and Technology | Grossmont-Cuyamaca Community College District Academic Catalog"
+}
+],
+"conversion8_kept": [
+{
+"college": "allan_hancock",
+"cn": "42208",
+"title": "Viticulture Level 2",
+"h1": "Viticulture Level 1 - Certificate of Achievement",
+"page_title": "Viticulture Level 1 - Certificate of Achievement",
+"method": "sitemap_page",
+"shared": [
+"19896"
+],
+"kept_now": false
+},
+{
+"college": "allan_hancock",
+"cn": "42210",
+"title": "Viticulture Level 3",
+"h1": "Viticulture and Enology - Winemaking - Certificate of Achievement",
+"page_title": "Viticulture and Enology - Winemaking - Certificate of Achievement",
+"method": "sitemap_page",
+"shared": [
+"46134"
+],
+"kept_now": false
+},
+{
+"college": "college_of_the_desert",
+"cn": "36139",
+"title": "Agriculture Technician",
+"h1": "Agriculture Food Safety Certi\ufb01cate of Achievement",
+"page_title": "Agriculture Food Safety Certi\ufb01cate of Achievement",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": false
+},
+{
+"college": "cypress",
+"cn": "07845",
+"title": "Addiction Studies",
+"h1": "Addiction Studies Certificate",
+"page_title": "Addiction Studies Certificate < Cypress College",
+"method": "sitemap_page",
+"shared": [],
+"kept_now": true
+},
+{
+"college": "east_los_angeles",
+"cn": "45540",
+"title": "Respiratory Therapy",
+"h1": "In addition, the department now offers a Bachelor of Sci-",
+"page_title": "In addition, the department now offers a Bachelor of Sci-",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": false
+},
+{
+"college": "fullerton",
+"cn": "18750",
+"title": "Technical Theatre",
+"h1": "Advanced Technical Theatre Certificate",
+"page_title": "Advanced Technical Theatre Certificate < Fullerton College",
+"method": "sitemap_page",
+"shared": [
+"42491"
+],
+"kept_now": false
+},
+{
+"college": "gavilan",
+"cn": "21290",
+"title": "Spanish Native Speakers 4",
+"h1": "Spanish Non-Native Speakers Option 2 - Certificate of Achievement",
+"page_title": "Spanish Non-Native Speakers Option 2 - Certificate of Achievement",
+"method": "sitemap_page",
+"shared": [
+"21291",
+"21292"
+],
+"kept_now": false
+},
+{
+"college": "grossmont",
+"cn": "21402",
+"title": "English",
+"h1": "Academic Catalog",
+"page_title": "English Associate in Arts and Certificate of Achievement | Grossmont-Cuyamaca Community College District Academic Catalog",
+"method": "sitemap_page",
+"shared": [
+"05016"
+],
+"kept_now": false
+},
+{
+"college": "long_beach_city",
+"cn": "11314",
+"title": "Medical Assisting: Administrative Option",
+"h1": "Medical Assisting: Combined Administrative/Clinical - Certificate of Achievement",
+"page_title": "Medical Assisting: Combined Administrative/Clinical - Certificate of Achievement | LBCC",
+"method": "sitemap_page",
+"shared": [
+"11315",
+"20936"
+],
+"kept_now": false
+},
+{
+"college": "los_angeles_mission",
+"cn": "41447",
+"title": "Academic Readiness, Bilingual GED Preparation",
+"h1": "Enroll now at www.lamission.edu",
+"page_title": "Enroll now at www.lamission.edu",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": false
+},
+{
+"college": "los_angeles_mission",
+"cn": "44849",
+"title": "Cal-GETC",
+"h1": "coursework is required to earn the degree, certificate,",
+"page_title": "coursework is required to earn the degree, certificate,",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": false
+},
+{
+"college": "los_angeles_trade_technical",
+"cn": "36231",
+"title": "IGETC",
+"h1": "or IGETC (UC or CSU version) certified or who have been awarded a Certificate",
+"page_title": "or IGETC (UC or CSU version) certified or who have been awarded a Certificate",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": false
+},
+{
+"college": "los_angeles_valley",
+"cn": "02967",
+"title": "Spanish",
+"h1": "Students completing the Associate in Arts in Spanish for Transfer",
+"page_title": "Students completing the Associate in Arts in Spanish for Transfer",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": false
+},
+{
+"college": "mission",
+"cn": "30680",
+"title": "Communication Studies",
+"h1": "Communication Studies 2.0 AA-T",
+"page_title": "Communication Studies 2.0 AA-T",
+"method": "sitemap_page",
+"shared": [
+"44504"
+],
+"kept_now": false
+},
+{
+"college": "modesto_junior",
+"cn": "06678",
+"title": "Nursing: ADN Program (RN)",
+"h1": "Nursing: ADN Program (RN)",
+"page_title": "Nursing: ADN Program (RN)",
+"method": "sitemap_page",
+"shared": [],
+"kept_now": true
+},
+{
+"college": "monterey_peninsula",
+"cn": "39294",
+"title": "Glass",
+"h1": "2026-2027\nCollege Catalog",
+"page_title": "Ceramics and Glass, Certificate of Achievement < Monterey Peninsula College",
+"method": "sitemap_page",
+"shared": [
+"22072"
+],
+"kept_now": false
+},
+{
+"college": "mt_san_antonio",
+"cn": "38084",
+"title": "Baking and Pastry - Level I",
+"h1": "Baking and Pastry - Advanced (Certificate T0934)",
+"page_title": "Baking and Pastry - Advanced (Certificate T0934) < Mt. San Antonio College",
+"method": "sitemap_page",
+"shared": [
+"43275"
+],
+"kept_now": false
+},
+{
+"college": "mt_san_antonio",
+"cn": "39517",
+"title": "Child Development - Level I",
+"h1": "Child Development - Program Administration (Certificate T0863)",
+"page_title": "Child Development - Program Administration (Certificate T0863) < Mt. San Antonio College",
+"method": "sitemap_page",
+"shared": [
+"08098"
+],
+"kept_now": false
+},
+{
+"college": "ohlone",
+"cn": "22195",
+"title": "Journalism",
+"h1": "JOURNALISM",
+"page_title": "JOURNALISM",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": true
+},
+{
+"college": "ohlone",
+"cn": "37693",
+"title": "Kinesiology: Sports Medicine",
+"h1": "KINESIOLOGY: SPORTS MEDICINE",
+"page_title": "KINESIOLOGY: SPORTS MEDICINE",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": true
+},
+{
+"college": "pasadena_city",
+"cn": "31599",
+"title": "Adult High School Diploma",
+"h1": "2026-2027 ACADEMIC CATALOG",
+"page_title": "ADULT HIGH SCHOOL DIPLOMA | Pasadena City College Academic Catalog",
+"method": "sitemap_page",
+"shared": [],
+"kept_now": false
+},
+{
+"college": "sacramento_city",
+"cn": "30620",
+"title": "Mathematics",
+"h1": "The Associate in Science in Mathematics 2.0 for Transfer (AS-T) degree may",
+"page_title": "The Associate in Science in Mathematics 2.0 for Transfer (AS-T) degree may",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": false
+},
+{
+"college": "san_diego_of_continuing_education",
+"cn": "40532",
+"title": "Intermediate Low Prevocational ESL",
+"h1": "Healthcare Careers",
+"page_title": "Healthcare Careers",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": false
+},
+{
+"college": "santa_monica",
+"cn": "45012",
+"title": "Biotechnology",
+"h1": "dynamic sector. The stackable Biotechnology Certificate and AS Degree",
+"page_title": "dynamic sector. The stackable Biotechnology Certificate and AS Degree",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": false
+},
+{
+"college": "solano_community",
+"cn": "06541",
+"title": "Spanish",
+"h1": "Spanish (AA-T)",
+"page_title": "Spanish (AA-T)",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": true
+},
+{
+"college": "solano_community",
+"cn": "20992",
+"title": "Fire Technology",
+"h1": "Fire Technology",
+"page_title": "Fire Technology",
+"method": "pdf_pages",
+"shared": [],
+"kept_now": true
+},
+{
+"college": "ventura",
+"cn": "06947",
+"title": "Accounting",
+"h1": "2026-2027\nAcademic Catalog",
+"page_title": "Accounting, Associate in Science < Ventura College",
+"method": "sitemap_page",
+"shared": [],
+"kept_now": true
+}
+]
+}

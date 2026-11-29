@@ -614,7 +614,7 @@ def college_records(pilot_keys: set) -> list[tuple]:
             if filed.get("error") or not filed.get("record") or \
                     (filed["college"], filed["control_number"]) in pilot_keys:
                 continue
-            if places_none(filed.get("score")) and B.refusal(filed, source_of(path, filed)):
+            if places_none(filed.get("score")) and B.refusal(filed, source_of(path, filed), holders_of(path)):
                 # another program's page: Sam, Open Asks Sheet 62 card 1 ("remove them"). Since S752 (conversion 8)
                 # one whose page names the program's title and award shows, flagged places_none_of_list.
                 continue
@@ -981,6 +981,7 @@ def displayed(work: list) -> list:
 
 
 _SOURCES_CACHE: dict = {}
+_HOLDERS_CACHE: dict = {}
 
 
 def source_of(path: str, filed: dict) -> dict | None:
@@ -995,9 +996,19 @@ def source_of(path: str, filed: dict) -> dict | None:
     return _SOURCES_CACHE[folder].get(str(filed.get("control_number")))
 
 
+def holders_of(path: str) -> dict:
+    """{url: control numbers} of the record's college (kb/_program_confidence_bar.py url_holders), from the same
+    cached sources.json: a page another program was read from is that program's page (S753, finding 1)."""
+    folder = os.path.dirname(os.path.dirname(path))
+    if folder not in _HOLDERS_CACHE:
+        source_of(path, {})
+        _HOLDERS_CACHE[folder] = B.url_holders(list(_SOURCES_CACHE.get(folder, {}).values()))
+    return _HOLDERS_CACHE[folder]
+
+
 def bar_of_filed(path: str, filed: dict) -> dict:
     """The record's confidence bar and flags (kb/_program_confidence_bar.py assess), from its sources.json entry."""
-    return B.assess(filed, source_of(path, filed))
+    return B.assess(filed, source_of(path, filed), holders=holders_of(path))
 
 
 # ── assemble ─────────────────────────────────────────────────────────────────────

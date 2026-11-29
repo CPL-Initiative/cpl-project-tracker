@@ -235,8 +235,9 @@ check(nr[B.BAR]["value"] == 60 and nr[B.FLAGS][0]["code"] == "listed_twice" and 
 # ── conversion 7: MIN_COVERAGE converts where the title and award match ────
 import _program_requirements_extract as X  # noqa: E402
 
-LOW = {"method": "sitemap_page", "coverage": 0.33, "text": "Viticulture A.S.\nVIT 101 3",
-       "source": {"url": "https://c.edu/programs/viticulture-as.php", "label": {"award": 1, "title": 1.0}}}
+LOW = {"method": "sitemap_page", "coverage": 0.33, "text": "Viticulture A.S.\nVIT 101 3", "title": "Viticulture",
+       "source": {"url": "https://c.edu/programs/viticulture-as.php", "label": {"award": 1, "title": 1.0},
+                  "h1": "Viticulture, A.S."}}
 check(X.sendable(LOW) and not X.sendable(dict(LOW, source=dict(LOW["source"], label={"award": 0, "title": 1.0})))
       and not X.sendable(dict(LOW, source=dict(LOW["source"], label={"award": 1, "title": 0.75})))
       and not X.sendable(dict(LOW, text="")) and X.sendable(dict(LOW, coverage=0.6, source={}))
@@ -270,14 +271,20 @@ check(C.low_coverage_source("Fixture College", VIT_PROG, REG7, NM, [vit_page()],
                                 dict(NM, why="a candidate, lost to a program the page names more fully"),
                                 [vit_page()], set()) is None,
       "a page another program holds, a label that misses the award, or a page lost to a better-named program: none")
+held = set()
+first = C.file_low_coverage("Fixture College", VIT_PROG, REG7, NM, [vit_page()], held)
+second = C.file_low_coverage("Fixture College", dict(VIT_PROG, control_number="70002"), REG7, NM, [vit_page()], held)
+check(first is not None and second is None and held == {VIT_URL},
+      "S753 finding 2: the first program filed on a near-miss page holds it, and the next program is refused")
 desc = "https://c.edu/course-descriptions/vit.php"
 check(C.low_coverage_source("Fixture College", VIT_PROG, REG7, dict(NM, url=desc), [vit_page(desc)], set()) is None,
       "KEEP HARD, rule B: a course-descriptions page is never filed, whatever its label")
 
 # ── conversion 8: places_none converts only after a title-and-award check ──
 PN = filed(score(cov=True, placed=0, listed=6), "P1")
-OWN = {"method": "sitemap_page", "source": {"url": "https://c.edu/p1.php", "label": {"award": 1, "title": 1.0}}}
-OTHER = {"method": "sitemap_page", "source": {"url": "https://c.edu/p1.php", "label": {"award": 0, "title": 1.0}}}
+OWN = {"method": "sitemap_page", "control_number": "P1", "title": "P1",
+       "source": {"url": "https://c.edu/p1.php", "label": {"award": 1, "title": 1.0}, "h1": "P1 Certificate of Achievement"}}
+OTHER = {"method": "sitemap_page", "source": {"url": "https://c.edu/p2.php", "label": {"award": 0, "title": 1.0}}}
 r8 = B.assess(PN, OWN)
 check(r8["refused"] is None and "places_none_of_list" in [f["code"] for f in r8[B.FLAGS]]
       and r8[B.BAR]["factors"]["course_list_match"] == B.PLACES_NONE_LIST and r8[B.BAR]["value"] == 10,
@@ -285,9 +292,40 @@ check(r8["refused"] is None and "places_none_of_list" in [f["code"] for f in r8[
 r8x = B.assess(PN, OTHER)
 check(r8x["refused"] and r8x[B.BAR]["value"] == 0 and r8x[B.FLAGS] == [] and B.assess(PN)["refused"],
       "KEEP HARD, known wrong: the same record on a page whose heading misses the award scores 0 and is refused")
-check(B.title_award_match({"method": "pdf_pages", "source": {"heading_named": True}})
-      and not B.title_award_match({"method": "pdf_pages", "source": {"heading_named": False}}),
-      "a PDF block passes the check when its heading names the program")
+check(B.title_award_match({"method": "pdf_pages", "title": "Fire Technology",
+                            "source": {"heading_named": True, "h1": "FIRE TECHNOLOGY"}})
+      and not B.title_award_match({"method": "pdf_pages", "title": "Fire Technology",
+                                   "source": {"heading_named": False, "h1": "FIRE TECHNOLOGY"}})
+      and not B.title_award_match({"method": "pdf_pages", "title": "Fire Technology", "source": {"heading_named": True}}),
+      "a PDF block passes the check when its heading names the program and its filed heading has the exact title")
+
+# ── S753, the second reader's finding 1: conversion 8 leaked known-wrong records ──
+# The capture's label scores title WORDS: "Viticulture Level 2" scored 1.0 on the "Viticulture Level 1" page.
+LEVEL = {"method": "sitemap_page", "control_number": "42208", "title": "Viticulture Level 2",
+         "source": {"url": "https://c.edu/vit1", "label": {"award": 1, "title": 1.0},
+                    "h1": "Viticulture Level 1 - Certificate of Achievement"}}
+check(B.assess(PN, LEVEL)["refused"] and not B.title_award_match(LEVEL)
+      and not B.exact_label("Technical Theatre", "Advanced Technical Theatre Certificate")
+      and B.exact_label("Biology", "Biology, A.S.-T") and B.exact_label("Spanish", "Spanish (AA-T)")
+      and B.exact_label("Logistics Management", "Business Administration: Logistics Management Concentration - AS"),
+      "KEEP HARD: the label must be exact, so a word-for-word neighbor (Level 2 on Level 1's page) is refused")
+H = B.url_holders([OWN, {"method": "sitemap_page", "control_number": "P9", "source": {"url": "https://c.edu/p1.php"}},
+                   {"method": "pdf_pages", "control_number": "P7", "source": {"url": "https://c.edu/p1.php"}}])
+check(B.assess(PN, OWN, holders=H)["refused"] and "P9" in B.assess(PN, OWN, holders=H)["refused"]
+      and B.assess(PN, OWN, holders=B.url_holders([OWN]))["refused"] is None
+      and B.held_by_other(dict(OWN, method="pdf_pages"), H) == [],
+      "KEEP HARD: a page another program was read from is refused for a record placing none of its list; a PDF "
+      "catalog url every program shares is not a hold")
+FX = json.load(open(os.path.join(ROOT, "tests", "fixtures", "exact_label_s753.json")))
+samp = FX["recall_sample"]
+recall = sum(1 for x in samp if B.exact_label(x["title"], x["h1"]) or B.exact_label(x["title"], x["page_title"])) / len(samp)
+check(recall >= 0.70, "SELF-RECALL: the exact label passes %.1f%% of %d committed pages that place their whole list "
+      "(the program's own page), at least 70%%" % (100 * recall, len(samp)))
+kept = [x for x in FX["conversion8_kept"] if x["kept_now"]]
+check(len(FX["conversion8_kept"]) == 27 and len(kept) == 7 and not any(x["shared"] for x in kept)
+      and all(B.exact_label(x["title"], x["h1"]) or B.exact_label(x["title"], x["page_title"]) for x in kept),
+      "of the 27 records conversion 8 kept on the word-score label, 7 stand: each on a page with its exact title "
+      "that no other program was read from")
 r = census_of({"P1": dict(OWN, title="P1"), "P2": dict(OTHER, title="P2")},
               {"P1": filed(score(cov=True, placed=0, listed=6, arith="unequal"), "P1"),
                "P2": filed(score(cov=True, placed=0, listed=6, arith="unequal"), "P2")})
