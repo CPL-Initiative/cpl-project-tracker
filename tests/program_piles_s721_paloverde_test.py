@@ -112,7 +112,7 @@ check(W.plan(write=False, census_path=CENSUS_AT_PLAN)["rows"] == [], "a second r
 images = NG._load_images({COLLEGE})
 for r in rec["records"]:
     img = images[(COLLEGE, r["control_number"])]
-    check(img["checks"] == r["after_image"]["checks"], "%s: the load posts the receipt's after-image" % r["control_number"])
+    check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s: the load posts the receipt's after-image" % r["control_number"])
     check(img["checks"].get("gaps") == [r["moves_to"]], "%s: the image carries its one gap" % r["control_number"])
     check(img["record"] == r["before_image"]["record"], "%s: the record is unchanged" % r["control_number"])
 

@@ -182,17 +182,17 @@ def run(W, *, rows: dict, held: dict, scores: dict, day: str, boundaries: int, p
                 # A later plan files another kind on the rolled-back row: that kind alone, over this receipt's
                 # before-image, and never the kind the rollback took back.
                 check(img["checks"]["gaps"] == [later] and later != r["moves_to"]
-                      and {k: v for k, v in img["checks"].items() if k not in ("gaps", "confidence")}
-                      == r["before_image"]["checks"] and img["record"] == r["before_image"]["record"],
+                      and {k: v for k, v in __import__("_receipt_fields").receipt_view(img["checks"]).items() if k not in ("gaps", "confidence")}
+                      == __import__("_receipt_fields").receipt_view(r["before_image"]["checks"]) and img["record"] == r["before_image"]["record"],
                       "%s: rolled back, then refiled as %s over the receipt's before-image"
                       % (r["control_number"], later))
                 continue
-            check(img["checks"] == r["before_image"]["checks"] and not img["checks"].get("gaps")
+            check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["before_image"]["checks"]) and not img["checks"].get("gaps")
                   and img["record"] == r["before_image"]["record"],
                   "%s: rolled back, the load posts the receipt's before-image, with no gap" % r["control_number"])
             continue
         want = [] if r["moves_to"] == B.PASSES else [r["moves_to"]]
-        check(img["checks"] == r["after_image"]["checks"],
+        check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]),
               "%s: the load posts the receipt's after-image" % r["control_number"])
         check((img["checks"].get("gaps") or []) == want, "%s: the image carries its gap, or none" % r["control_number"])
         flags = (later_flags or {}).get(r["control_number"]) or {}

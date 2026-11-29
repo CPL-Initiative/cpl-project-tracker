@@ -238,7 +238,7 @@ for i, (college, cn, code, own, run, q) in enumerate(ROWS, 1):
           "%s: the row passes as the live table counts it once applied, and did not before" % cn)
     f = w.load(cn)
     img = images[(college, cn)]
-    check(img["checks"] == ac and img["record"] == r["before_image"]["record"]
+    check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(ac) and img["record"] == r["before_image"]["record"]
           and str(img["extracted_run"]) == str(r["extracted_run"]) == str(r["before_image"]["extracted_run"]),
           "%s: the load's image of the committed record is the receipt's after-image, the record and run unchanged" % cn)
     cov = f["score"]["coverage"]

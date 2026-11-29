@@ -49,7 +49,7 @@ check(len(done) == 1, "the rollback's apply left its receipt")
 with open(W.receipt_path("2026-11-26"), encoding="utf-8") as fh:
     rec = json.load(fh)
 row = rec["records"][0]
-check(row["before_image"]["checks"] == was["before_image"]["checks"]
+check(__import__("_receipt_fields").receipt_view(row["before_image"]["checks"]) == __import__("_receipt_fields").receipt_view(was["before_image"]["checks"])
       and row["before_image"]["record"] == was["before_image"]["record"]
       and str(row["extracted_run"]) == str(was["extracted_run"]),
       "its before-image is s739j's before-image: the row the rollback restored")

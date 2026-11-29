@@ -46,7 +46,7 @@ from _program_requirements_pilot import code_pattern, find_codes, norm_code  # n
 SOURCES = os.path.join(HERE, "program_requirements_pilot", "sources")
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
 FUNCTION = "program-requirements-extract"
-MIN_COVERAGE = 0.5      # a fixture whose page named fewer listed codes was not the program's page
+MIN_COVERAGE = 0.5      # below it, a page is sent only where it names the program's title and award (S752)
 NO_LIST_METHOD = "catalog_lookup"   # kb/_program_requirements_college.py NCL_FOUND_METHOD (S748)
 
 
@@ -55,10 +55,16 @@ def sendable(src: dict) -> bool:
     codes. One source has no share to measure (S748): a program the Program Course File lists no course for, filed
     from its own page by a capture whose college opted in (method catalog_lookup, an empty closed list, the page's
     text). It is sent on its method. Every other source reads as before, so a capture that files no such source
-    sends exactly what it sent (tests/program_requirements_found_pages_s748_test.py reads every filed source)."""
+    sends exactly what it sent (tests/program_requirements_found_pages_s748_test.py reads every filed source).
+    Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 7: below MIN_COVERAGE a page that names
+    the program's title and award (kb/_program_confidence_bar.py title_award_match) is sent with its text, and its
+    record carries the flag low_page_coverage on its bar; a page that does not stays hard, never sent."""
     if src.get("method") == NO_LIST_METHOD:
         return not src.get("closed_list") and bool(src.get("text"))
-    return (src.get("coverage") or 0) >= MIN_COVERAGE
+    if (src.get("coverage") or 0) >= MIN_COVERAGE:
+        return True
+    import _program_confidence_bar as B
+    return bool(src.get("text")) and B.title_award_match(src)
 
 
 def declares_no_list(src: dict) -> bool:

@@ -152,6 +152,12 @@ ARITH_SCORE = {"major_total_differs": 30, "no_units_printed": 40, "no_units_read
                "lists_past_their_figure": 60, "section_cut_off": 20,
                "noted_figures_differ": 40, "noted_unit_floor": 70, "lists_not_closed": 30, "no_own_page_total": 20,
                "pool_figure_not_read": 40}
+# Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 1: the generic units gap. A record whose
+# coverage and invented pass and whose units do not add up, with no named gap's rule matching, is collected with this
+# flag; its unit_arithmetic runs 20-50 (kb/_program_confidence_bar.py units_factor), so it has no fixed ARITH_SCORE.
+UNITS_GAP = "units_dont_add_up"
+GAPS[UNITS_GAP] = ("The program's units as read do not add up to the total the catalog prints, and no catalog wording "
+                   "explains the difference yet.")
 MAJOR_NOT_EXACT = "the major does not match the catalog's major total exactly"
 NO_UNITS_WHY = re.compile(r"^a required course in '.*' has no units$")
 PRINTED_NO_UNITS = re.compile(r"\b(?:no|without)\s+units\b|\bunits?\s+(?:are\s+|is\s+)?not\s+(?:printed|listed|given)\b"
@@ -314,7 +320,16 @@ def confidence(filed: dict, gap: str | None, method: str | None = None, year_ok:
                             or gap in ("section_cut_off", "noted_section_cut_off", "heading_not_in_text")):
         # A record whose section runs past the read (S713) places the courses it read, not the program's list.
         clm = min(clm, MAY_CONTINUE_CAP)
-    return {"unit_arithmetic": 100 if a.get("pass") else ARITH_SCORE.get(gap, 0),
+    if a.get("pass"):
+        arith = 100
+    elif gap == UNITS_GAP or (gap is None and collectable(sc)):
+        # Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 1: a failing units check that no
+        # named gap explains is the generic units gap, 20-50 by how far the sum misses (kb/_program_confidence_bar.py).
+        import _program_confidence_bar as B
+        arith = B.units_factor(a)
+    else:
+        arith = ARITH_SCORE.get(gap, 0)
+    return {"unit_arithmetic": arith,
             "course_list_match": clm,
             "ge_pattern": ge, "catalog_year": 100 if year_ok in (True, None) else 60,
             "source": min(FOUND_SOURCE.get(method or "", UNKNOWN_SOURCE), OTHER_PAGE_SOURCE)
@@ -1969,9 +1984,10 @@ def run(write: bool, skip: tuple = (), gaps: tuple = (), census_causes: tuple = 
     # collected and would move the test).
     in_census = census_keys(census_causes, census_path) if census_causes else None
     moved, files, hits, every = [], [], [], []
-    # A college the harvest parks (the census's PARKED) takes no gap from this lane either.
-    import _harvest_gap_census as G
-    parked = set(G.PARKED)
+    # A park is a spend hold only, never a counting hold (S752, conversion 14,
+    # r-no-hard-gates-confidence-bars-sam-2026-11-28): a parked college's record takes its gap like any other.
+    import _harvest_gap_census as G  # noqa: F401  (the census's lists, read below)
+    parked = set()
     for path in sorted(glob.glob(os.path.join(COLLEGE_DIR, "*", "records", "*.json"))):
         with open(path, encoding="utf-8") as fh:
             filed = json.load(fh)
@@ -2134,8 +2150,7 @@ def plan_s681(write: bool, skip: tuple = (), plan_path: str = REREAD_PLAN) -> di
     """The three parts as one list of rows, each with its part, its gap (or none) and scores, and the load's image
     before and after the record file is rewritten. Part A takes every row the S680 apply wrote. A part B or C row at a
     held college (HELD_S681 and skip, never the moving kb/collection_lane.py) or a parked one is left out and listed."""
-    import _harvest_gap_census as G
-    parked = set(G.PARKED)
+    parked = set()   # S752, conversion 14: a park holds spend, never a count (the census's PARKED is not read here)
     held = set(HELD_S681) | set(skip)
     plan = planned(plan_path)
     rows, left_out, unchanged, held_out, seen_plan, seen_a5 = [], [], [], [], set(), set()
@@ -3008,6 +3023,102 @@ def state_course_recall(every: list[dict], sources: dict, closed_of) -> dict:
     out = dict(out)
     out["wrong_by_college"] = dict(wrong_by_college.most_common())
     return out
+
+
+# ── no_state_course_list (S752) ─────────────────────────────────────────────
+# A program the state's Program Course File lists no course for, read from the page the catalog lookup found as its
+# own (kb/_program_requirements_college.py ncl_found_source, method catalog_lookup, S748). The scorer fails its
+# coverage with this gap named (S.NO_LIST_GAP in coverage.no_list, S750), since there was no list to check it
+# against. Sam, 2026-11-17: collect it with the gap named and a lower score. The lane's words (NEXT (3),
+# docs/reference/lanes/program-requirements-harvest.md): the rule files the gap where
+#   1. coverage.no_list is the sole reason: coverage fails, nothing is listed, no listed course is unexplained, and
+#      invented passes (every course is a flagged catalog addition), the other half of collectable();
+#   2. the record is from its own page: its source in the college's sources.json is the lookup's (method
+#      catalog_lookup, no_closed_list), at the record's own address, and the lookup's answer found that page;
+#   3. it places at least one course;
+#   4. it adds to a printed total: the units check passes against a figure the page prints (not "unstated", which
+#      passes a page that prints none, and not an hours total read with no course's hours added).
+# Its scores: unit arithmetic 100 (the check passes), course-list match none (no list), source UNKNOWN_SOURCE's 60
+# (catalog_lookup is not in FOUND_SOURCE), so the record is collected with a lower score than a listed one.
+# The census (kb/_harvest_gap_census.py collected_with_gaps) asks coverage to pass, so it admits such a row only
+# once it reads collected_no_list() below: the live row carries checks.gaps and the booleans, and the gap's name
+# there stands for the four conditions, since no other rule files it. No filed record is scored against an empty
+# list on 2026-11-28, so the rule moves none today. Guard: tests/program_named_gaps_no_list_s752_test.py.
+# Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 2: the census collects such a row
+# with its bar (kb/_harvest_gap_census.py bar_collected), and the display build shows it, flagged.
+NO_LIST = S.NO_LIST_GAP
+GAPS.setdefault(NO_LIST, "The state lists no course for this program, so its courses were read from the program's "
+                         "own catalog page alone and checked against no list.")
+
+
+def no_list_sole_reason(sc: dict) -> bool:
+    """Condition 1: coverage fails for the empty list alone, and invented passes."""
+    cov = sc.get("coverage") or {}
+    return bool(cov.get("pass") is False and (cov.get("no_list") or {}).get("gap") == NO_LIST
+                and cov.get("listed") == 0 and not cov.get("unexplained") and not cov.get("none_placed")
+                and (sc.get("invented") or {}).get("pass") is True)
+
+
+def no_list_own_page(filed: dict, src: dict | None) -> bool:
+    """Condition 2: the record was read from the page the catalog lookup found as the program's own."""
+    import _program_requirements_college as C
+    src = src or {}
+    source = src.get("source") if isinstance(src.get("source"), dict) else {}
+    url = filed.get("source_url")
+    ans = src.get("catalog_lookup") or {}
+    return bool(url and src.get("method") == C.NCL_FOUND_METHOD and source.get("no_closed_list") is True
+                and source.get("url") == url and ans.get("result") == "found"
+                and (ans.get("page") or {}).get("url") == url)
+
+
+def no_list_placed(filed: dict) -> int:
+    """Condition 3: the courses the record places."""
+    return len({k for k, _, _ in S.placed_codes(filed.get("record") or {}) if k})
+
+
+def no_list_printed_total(sc: dict) -> bool:
+    """Condition 4: the units check passes against a total the page prints."""
+    a = sc.get("arithmetic") or {}
+    return bool(a.get("pass") is True and a.get("status") not in (None, "unstated") and a.get("stated") is not None
+                and a.get("computed") is not None and not a.get("total_only"))
+
+
+def _no_list_source(filed: dict) -> dict | None:
+    """The record's entry in its college's committed sources.json."""
+    import _program_requirements_college as C
+    college = filed.get("college")
+    if not college:
+        return None
+    src, _ = _sources(os.path.join(COLLEGE_DIR, C.slug_of(college), "records", "x.json"))
+    return src.get(str(filed.get("control_number")))
+
+
+def no_state_course_list(filed: dict, src: dict | None = None) -> str | None:
+    """The gap's words, or None. src: the record's sources.json entry (read from its college's folder when None)."""
+    sc = filed.get("score") or {}
+    if not no_list_sole_reason(sc) or not no_list_printed_total(sc):
+        return None
+    if not no_list_own_page(filed, _no_list_source(filed) if src is None else src):
+        return None
+    n = no_list_placed(filed)
+    if n < 1:
+        return None
+    return ("the state lists no course for this program; the record was read from the page the catalog lookup found "
+            "as its own (%s), places %d course%s and adds to the printed total %s"
+            % (filed["source_url"], n, "" if n == 1 else "s", R._fig(sc["arithmetic"].get("stated"))))
+
+
+def collected_no_list(checks: dict | None) -> bool:
+    """For the census: a live row collected with no_state_course_list, whose coverage fails for the empty list alone
+    (checks.gaps names the gap, invented passes, the units check reads equal)."""
+    c = checks or {}
+    return bool(NO_LIST in (c.get("gaps") or []) and c.get("coverage") is False and c.get("invented") is True
+                and c.get("arithmetic") == "equal")
+
+
+RECORD_RULES = RECORD_RULES + ((NO_LIST, no_state_course_list),)
+
+
 
 
 if __name__ == "__main__":

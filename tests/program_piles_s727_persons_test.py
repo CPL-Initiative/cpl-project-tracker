@@ -109,7 +109,7 @@ for r in rec["records"]:
     key = (r["college"], r["control_number"])
     img = images[key]
     check((img["checks"].get("gaps") or []) == [r["moves_to"]], "%s %s: the image carries its gap" % key)
-    check(img["checks"] == r["after_image"]["checks"], "%s %s: the load posts the after-image" % key)
+    check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s %s: the load posts the after-image" % key)
     check(img["record"] == r["before_image"]["record"], "%s %s: the record is unchanged" % key)
     if r["control_number"] in CONF:
         check(r["confidence"] == CONF[r["control_number"]], "%s %s confidence: %s" % (key + (r["confidence"],)))

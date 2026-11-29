@@ -16,11 +16,10 @@ probe. This file pins what round 2 changed:
      live-passing filed record at the twelve colleges, read as the function is told to read a no-list program
      (each course a catalog addition) and scored against an empty list: none passes coverage, though most would
      pass on their arithmetic alone. No filed record is scored against an empty list, so no filed score moves.
-  3. THE OPT-IN. A college asks in the map "read_found_pages" at the top of kb/program_requirements_reconcile.json
-     (C.ncl_asking; beside "colleges", never inside it, since an entry there tells the Commons the college has
-     correction rules of its own), and asking switches nothing on. The capture measures the lookup's recall on its own pages
-     against answers already held (C.ncl_found_recall, the open setting) and files found pages only where it
-     clears the floor (C.ncl_reads_found, C.ncl_file_found).
+  3. THE MEASURED RECALL. The capture measures the lookup's recall on its own pages against answers already held
+     (C.ncl_found_recall, the open setting). Since S752 (r-no-hard-gates-confidence-bars-sam-2026-11-28,
+     conversion 4) it files the found pages at every college and the measurement is their page-finder score on the
+     confidence bar (C.ncl_file_found); "clears" stays as what the old floor would have said.
      HOW THE ORACLE DIFFERS FROM THE RULE. The rule (C.ncl_match) reads a page's heading, title and address
      against the program's title and award. The oracle is the page each passing record was read from: the
      closed-list search took it on the share of the state's listed course codes it prints, and the extraction then
@@ -408,14 +407,9 @@ check(mixed["tested"] == 30 and mixed["right"] == 30 and mixed["not_read"] == 4 
       "only held answers are tested: a failing record is no answer, and a passing record whose page was not read is "
       "counted apart (not_read %d)" % mixed["not_read"])
 
-real_asking = C.ncl_asking
-
-
-def with_key(on):
-    C.ncl_asking = (lambda: {FIX: "the fixture asks"}) if on else (lambda: {})
-
-
-def file_found(on, **kw):
+# S752 (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 4: the found pages are filed
+# at every college; the opt-in map and its gate are gone, and the measured recall goes on the bar.
+def file_found(on=True, **kw):
     """ncl_file_found on the fixture college: (recs, the measurement, the lookup's answers)."""
     programs, pages, filed = college(**kw)
     feats = C.ncl_pages(pages, FIX, REG["catalog_year"])
@@ -430,12 +424,8 @@ def file_found(on, **kw):
         else:
             recs.append(C.source_record(FIX, p, REG, None, "no_closed_list"))
             answers[p["control_number"]] = C.ncl_answer(p, feats, claims, programs)
-    with_key(on)
-    try:
-        written = []
-        got = quiet(C.ncl_file_found, FIX, recs, programs, pages, answers, REG, filed.get, written.append)
-    finally:
-        C.ncl_asking = real_asking
+    written = []
+    got = quiet(C.ncl_file_found, FIX, recs, programs, pages, answers, REG, filed.get, written.append)
     return recs, got, answers, written
 
 
@@ -443,38 +433,25 @@ def methods(recs):
     return [r["method"] for r in recs if r["control_number"] in ("10001", "10002")]
 
 
-try:
-    with_key(True)
-    check(C.ncl_asks_found(FIX) and C.ncl_reads_found(FIX, clean) and not C.ncl_reads_found(FIX, None)
-          and not C.ncl_reads_found(FIX, low) and not C.ncl_reads_found(FIX, one_wrong)
-          and not C.ncl_reads_found(FIX, few),
-          "the key on: read only with a recall that clears (none measured, under the floor, one wrong, too few: off)")
-    with_key(False)
-    check(not C.ncl_asks_found(FIX) and not C.ncl_reads_found(FIX, clean),
-          "the key off: a recall that clears switches nothing on")
-finally:
-    C.ncl_asking = real_asking
+check(all(C.ncl_reads_found(FIX, x) for x in (clean, None, low, one_wrong, few)),
+      "S752: read at every college whatever the recall (none measured, under the floor, one wrong, too few: on)")
 
 recs, got, answers, written = file_found(True)
 check(all(a["result"] == "found" for a in answers.values()) and methods(recs) == [C.NCL_FOUND_METHOD] * 2
       and got["reads"] is True and got["clears"] and len(written) == 2
       and all(X.sendable(r) and X.declares_no_list(r) for r in recs if r["control_number"] in ("10001", "10002")),
-      "the key on and the recall cleared: both found pages are filed as sources, written, sendable, and their "
-      "requests declare no list")
+      "the recall cleared: both found pages are filed as sources, written, sendable, and their requests declare "
+      "no list; the page-finder score is 100 (%s)" % got.get("bar"))
+check(got.get("bar") == 100, "a clean recall scores the page finder 100")
 for name, kw in (("under the floor", {"right": 23, "not_found": 7}), ("one wrong answer", {"wrong": True}),
                  ("too few tested", {"right": 29})):
     recs, got, answers, written = file_found(True, **kw)
-    check(all(a["result"] == "found" for a in answers.values()) and methods(recs) == ["no_closed_list"] * 2
-          and got["reads"] is False and not any(X.sendable(r) for r in recs if r["method"] == "no_closed_list")
-          and all(r["source"] is None for r in recs if r["method"] == "no_closed_list"),
-          "the key on, %s: the lookup still finds both pages and neither is filed (right %d of %d, wrong %d)"
-          % (name, got["right"], got["tested"], got["wrong"]))
-recs_off, got_off, answers_off, _ = file_found(False)
-programs_o, _, _ = college()
-bare = [dict(C.source_record(FIX, p, REG, None, "no_closed_list"), catalog_lookup=answers_off[p["control_number"]])
-        for p in programs_o if not p["closed_list"]]
-check(got_off is None and [r for r in recs_off if r["control_number"] in ("10001", "10002")] == bare,
-      "the key off: nothing is measured, and each record is the one S652 filed, the answer beside no_closed_list")
+    check(all(a["result"] == "found" for a in answers.values()) and methods(recs) == [C.NCL_FOUND_METHOD] * 2
+          and got["reads"] is True and got["clears"] is False and len(written) == 2
+          and all(X.sendable(r) for r in recs if r["control_number"] in ("10001", "10002"))
+          and isinstance(got["bar"], int) and got["bar"] <= 100,
+          "S752, %s: both found pages are filed all the same, the old floor's verdict kept as data (right %d of %d, "
+          "wrong %d, page-finder score %d)" % (name, got["right"], got["tested"], got["wrong"], got["bar"]))
 
 # ── 4. one page, two addresses; and the account says why ───────────────────────────────────────────
 print("4. one page under two addresses, and the account's reasons")
@@ -517,20 +494,17 @@ check(same is not None and why_same is None and differ is None and "read 2 times
       "one address read twice is one page where both reads gave one text, and unfiled where they differ")
 
 recs, got, answers, _ = file_found(True)
-with_key(True)
-try:
-    acct = C.ncl_account(recs, answers, {"searches": True}, REG["catalog_year"], got)
-finally:
-    C.ncl_asking = real_asking
+acct = C.ncl_account(recs, answers, {"searches": True}, REG["catalog_year"], got)
 fr = acct.get("found_read") or {}
 check(fr.get("filed") == 2 and fr.get("unfiled") == {} and fr.get("reads") is True and fr.get("tested") == 36
       and all(f.get("filed") is True and "unfiled" not in f for f in acct["found_programs"]),
       "the account of a college that reads its found pages: the recall, 2 filed, none unfiled")
 recs, got, answers, _ = file_found(True, right=23, not_found=7)
 acct_low = C.ncl_account(recs, answers, {"searches": True}, REG["catalog_year"], got)
-check(acct_low["found_read"]["filed"] == 0 and acct_low["found_read"]["unfiled"] == {"the recall did not clear the floor": 2}
-      and all(f.get("filed") is False and f.get("unfiled") for f in acct_low["found_programs"]),
-      "under the floor the account says so for each found page: %s" % acct_low["found_read"]["unfiled"])
+check(acct_low["found_read"]["filed"] == 2 and acct_low["found_read"]["unfiled"] == {}
+      and acct_low["found_read"]["clears"] is False and acct_low["found_read"]["bar"] == 77,
+      "S752: under the old floor the pages are filed and the account carries the score (23 of 30, 77): %s"
+      % {k: acct_low["found_read"][k] for k in ("filed", "clears", "bar")})
 # A page the rules refuse and a page not read at its address, in a college that reads: each reason is counted.
 programs, pages, filed = college()
 pages = [dict(p, body="Viticulture\n", h1="Viticulture", title="Viticulture",
@@ -542,23 +516,19 @@ claims = C.ncl_claims({p["control_number"]: C.page_stem(filed[p["control_number"
 recs = [C.source_record(FIX, p, REG, None, "no_closed_list") for p in programs if not p["closed_list"]]
 answers = {"10001": {"result": "found", "page": {"url": "https://c.edu/programs/viticulture-as.php"}},
            "10002": {"result": "found", "page": {"url": "https://c.edu/programs/enology-ca.xml"}}}
-with_key(True)
-try:
-    got = quiet(C.ncl_file_found, FIX, recs, programs, pages, answers, REG, filed.get)
-    acct_why = C.ncl_account(recs, answers, {"searches": True}, REG["catalog_year"], got)
-finally:
-    C.ncl_asking = real_asking
+got = quiet(C.ncl_file_found, FIX, recs, programs, pages, answers, REG, filed.get)
+acct_why = C.ncl_account(recs, answers, {"searches": True}, REG["catalog_year"], got)
 whys = {f["control_number"]: f.get("unfiled") for f in acct_why["found_programs"]}
 check(got["reads"] is True and acct_why["found_read"]["filed"] == 0
       and "rule A" in (whys["10001"] or "") and "read 0 times" in (whys["10002"] or "")
       and sum(acct_why["found_read"]["unfiled"].values()) == 2 and len(acct_why["found_read"]["unfiled"]) == 2,
       "a college that reads: a page rule A refuses and a page not read at its address each name their reason (%s)"
       % acct_why["found_read"]["unfiled"])
-recs_off, got_off, answers_off, _ = file_found(False)
-acct_off = C.ncl_account(recs_off, answers_off, {"searches": True}, REG["catalog_year"], got_off)
-check("found_read" not in acct_off and all("filed" not in f and "unfiled" not in f for f in acct_off["found_programs"])
-      and acct_off == C.ncl_account(recs_off, answers_off, {"searches": True}, REG["catalog_year"]),
-      "a college that does not ask gets the account it always got, key for key")
+recs_b, got_b, answers_b, _ = file_found()
+acct_bare = C.ncl_account(recs_b, answers_b, {"searches": True}, REG["catalog_year"])
+check("found_read" not in acct_bare and got_b is not None and "found_read" in C.ncl_account(
+          recs_b, answers_b, {"searches": True}, REG["catalog_year"], got_b),
+      "the account carries found_read wherever a measurement is handed in (every capture since S752), none without")
 
 # ── 5. each college's recall on the filed pages ────────────────────────────────────────────────────
 print("5. each college's open-setting recall, on its filed pages and its passing filed records")
@@ -657,44 +627,17 @@ check(len(g_cat) > 200 and all((e.get("name") or "").strip() and e.get("code") f
 check(len(clearing) >= 9 and all(RECALLS[s][1]["wrong"] == 0 for s in TWELVE),
       "%d of the twelve clear it, and none of the twelve has a wrong answer" % len(clearing))
 
-# ── 6. no entry asks without a measurement behind it ─────────────────────────────────────────────────
-print("6. the committed opt-ins")
-STEPS = R.load_steps()
-asking = sorted(C.ncl_asking())
+# ── 6. no opt-in remains ──────────────────────────────────────────────────────────────────────────
+# S752 (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 4: the found pages are filed
+# at every college; the opt-in map and its gate are gone, and the measured recall goes on the bar.
+print("6. no opt-in remains (S752)")
 with open(R.STEPS, encoding="utf-8") as fh:
     WHOLE = json.load(fh)
-by_name = {name: (s, got) for s, (name, got, _) in RECALLS.items()}
-
-
-def measured(college_):
-    """Whether a college that asks has a recall behind it: its filed pages clear the floor here, or a capture filed
-    for it (capture.json, or a capture-only run's capture_preview.json) measured one that cleared on its own pages."""
-    s, got = by_name.get(college_, (None, None))
-    if got and got["clears"]:
-        return True
-    for name in ("capture.json", "capture_preview.json"):
-        try:
-            fr = (load(s or C.slug_of(college_), name).get("catalog_lookup") or {}).get("found_read") or {}
-        except (OSError, ValueError):
-            continue
-        if (fr.get("clears") is True and fr.get("wrong") == 0 and (fr.get("tested") or 0) >= C.NCL_READ_MIN_TESTED
-                and fr.get("floor") == C.NCL_READ_FLOOR and fr["right"] / fr["tested"] >= C.NCL_READ_FLOOR):
-            return True
-    return False
-
-
-check(all(isinstance(C.ncl_asking()[c], str) and len(C.ncl_asking()[c]) > 40 for c in asking)
-      and all(measured(c) for c in asking),
-      "every college that asks (%s) says why and has a recall that clears the floor behind it" % (asking or "none today"))
-check(asking == sorted(WHOLE.get(C.NCL_READ_KEY) or {}) and C.NCL_READ_KEY == "read_found_pages"
-      and not any(isinstance(e, dict) and C.NCL_READ_KEY in e for e in STEPS.values())
-      and set(asking) <= set(by_name),
-      "the ask lives in the map at the top of the reconcile file, names filed colleges, and no college's entry "
-      "under \"colleges\" carries it (an entry there reads as correction rules on the Commons)")
-check(not measured("Glendale Community College") and measured("Skyline College")
-      and not measured("San Bernardino Valley College"),
-      "the rule itself: Skyline may ask on its filed pages; Glendale and San Bernardino Valley may not, until a "
-      "capture's own measurement clears")
+STEPS = R.load_steps()
+check("read_found_pages" not in WHOLE and not any(isinstance(e, dict) and "read_found_pages" in e
+                                                  for e in STEPS.values())
+      and not hasattr(C, "ncl_asking") and not hasattr(C, "ncl_asks_found"),
+      "the reconcile file carries no read_found_pages map and the capture reads none")
 
 # ── 7. capture() runs the step ────────────────────────────────────────────────────────────────
 print("7. capture() files found pages through the measured step alone")
@@ -706,9 +649,10 @@ check(cap_body.count("ncl_file_found(") == 1 and "ncl_filed(" not in cap_body an
       "capture() calls ncl_file_found once, files no found page any other way, and hands its measurement to the "
       "account")
 step = CODE.split("\ndef ncl_file_found(", 1)[1].split("\ndef ", 1)[0]
-check("ncl_asks_found(college)" in step and "ncl_found_recall(" in step and "ncl_reads_found(college, found_read)" in step
+check("ncl_asks_found" not in step and "ncl_found_recall(" in step and "ncl_reads_found(college, found_read)" in step
+      and "page_finder_factor(found_read)" in step
       and step.index("found_read = ncl_found_recall(") < step.index("= ncl_filed(college"),
-      "ncl_file_found asks, measures, then files")
+      "ncl_file_found measures at every college, scores the page finder, then files (S752: it asks no one)")
 
 print("\n%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)
