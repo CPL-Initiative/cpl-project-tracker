@@ -25,6 +25,14 @@ t("every program row carries its segment, and the side list is gone", () => {
   }
 });
 
+t("a credential holds one certification: CompTIA's are split, each with its own exhibits", () => {
+  const names = core.fams.map((f) => f.name);
+  for (const n of ["CompTIA A+", "CompTIA Network+", "CompTIA Security+"]) assert.ok(names.includes(n), n + " is not its own credential");
+  assert.ok(!names.some((n) => /A\+, Network\+/.test(n)), "the combined CompTIA row is back");
+  for (const f of core.fams.filter((x) => /^CompTIA /.test(x.name)))
+    for (const b of f.builders) assert.ok(b[3].includes(f.name.replace("CompTIA ", "")), f.name + " holds " + b[3]);
+});
+
 t("noncredit rows are full program rows, and ROPs are marked", () => {
   const nc = core.fams.flatMap((f) => f.progs.filter((p) => p[15] === "nc"));
   assert.ok(nc.length >= 400, "only " + nc.length + " noncredit rows");
@@ -53,7 +61,7 @@ t("noncredit rows are full program rows, and ROPs are marked", () => {
   assert.ok(seg, "no who-teaches-it picker");
   assert.deepStrictEqual([...seg.options].map((o) => o.value), ["", "ae", "rop", "nc"]);
   seg.value = "nc"; seg.dispatchEvent(new w.Event("change"));
-  assert.match(d.getElementById("rnote").textContent, /of 58 credentials match/);
+  assert.match(d.getElementById("rnote").textContent, new RegExp("of " + core.fams.length + " credentials match"));
   const fig = d.querySelector('.card button.fig[data-list="cc"]');
   assert.ok(fig && /teaching it in noncredit/.test(fig.textContent), "card has no noncredit figure");
   // a college that already gives credit for the credential says so on its noncredit program's own page
@@ -73,6 +81,14 @@ t("noncredit rows are full program rows, and ROPs are marked", () => {
   assert.ok([...d.querySelectorAll(".bbar .bar-list")].some((x) => /Colleges to ask/.test(x.textContent)), "the chip opened no colleges list");
   chip.click();
   assert.strictEqual(chip.getAttribute("aria-expanded"), "false", "a second click does not close it");
+  // a row whose region has no college giving credit still carries the chip, opening the statewide list
+  seg.value = ""; seg.dispatchEvent(new w.Event("change"));
+  w.location.hash = "#adopt"; w.dispatchEvent(new w.HashChangeEvent("hashchange"));
+  const rowNoLocal = [...d.querySelectorAll(".qt tbody tr")].find((tr) => /None yet/.test(tr.textContent));
+  if (rowNoLocal) {
+    const c2 = rowNoLocal.querySelector(".cplchip");
+    assert.ok(c2 && c2.dataset.creg === "", "a row with no college giving credit in its region has no statewide chip");
+  }
   console.log("ok  the page filters to college noncredit and names the own college's credit (" + f.name + ")");
   pass++;
   console.log(pass + " passed");
