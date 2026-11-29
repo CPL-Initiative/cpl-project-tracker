@@ -1,6 +1,4 @@
-{"schema":1,"college":"Foothill College","slug":"foothill","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":false,"programs":[
-{"cn":"36328","title":"Social Justice Studies","award":"A.A- T Degree","cause":"coverage_fails","lever":"reconcile_steps","url":"https://catalog.foothill.edu/degrees-certificates/social-justice-studies-aat/"},
-{"cn":"43189","title":"Social Work and Human Services","award":"A.A- T Degree","cause":"coverage_fails","lever":"reconcile_steps","url":"https://catalog.foothill.edu/degrees-certificates/social-work-and-human-services-aat/"},
+{"schema":1,"college":"Foothill College","slug":"foothill","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":false,"programs":[
 {"cn":"06044","title":"Art History","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"06011","title":"Biological Sciences","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"06087","title":"Chemistry","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -18,7 +16,6 @@
 {"cn":"06099","title":"Political Science","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"06100","title":"Sociology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"06057","title":"Spanish","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"45361","title":"Transfer Studies: Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"09293","title":"Women's Studies","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"39889","title":"Advanced Software Development","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"19484","title":"Art History","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
@@ -40,14 +37,5 @@
 {"cn":"39891","title":"Software Development in Java","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"44253","title":"Spanish-Advanced","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"45656","title":"Vacuum Technology","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"43676","title":"Web Applications Development","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"37567","title":"Elementary Teacher Education","award":"A.A- T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.foothill.edu/degrees-certificates/elementary-teacher-education-integrated-programs-aat/","units":{"sum":[53.0,68.0],"printed":[58.0,73.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"06074","title":"English","award":"A.A. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.foothill.edu/degrees-certificates/english/","units":{"sum":[8.0,15.0],"printed":[27.0,30.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"32281","title":"English","award":"A.A- T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.foothill.edu/degrees-certificates/english-aat/","units":{"sum":[23.0,29.0],"printed":[27.0,30.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"32152","title":"History","award":"A.A- T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.foothill.edu/degrees-certificates/history-aat/","units":{"sum":[36.0,38.0],"printed":[32.0,34.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"38476","title":"Nutrition and Dietetics","award":"A.S. T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.foothill.edu/degrees-certificates/nutrition-dietetics-ast/","units":{"sum":[84.0,96.0],"printed":[90.0,90.0],"status":"unequal","measure":"units","against":"degree"}},
-{"cn":"32422","title":"Philosophy","award":"A.A- T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.foothill.edu/degrees-certificates/philosophy-aat/","units":{"sum":[29.0,33.0],"printed":[30.0,36.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"06050","title":"Photography","award":"A.A. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.foothill.edu/degrees-certificates/photography/","units":{"sum":[38.0,40.0],"printed":[40.0,40.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"33033","title":"Political Science","award":"A.A- T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.foothill.edu/degrees-certificates/political-science-aat/","units":{"sum":[26.0,29.0],"printed":[27.0,29.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"30912","title":"Sociology","award":"A.A- T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.foothill.edu/degrees-certificates/sociology-aat/","units":{"sum":[26.0,28.0],"printed":[27.0,28.0],"status":"unequal","measure":"units","against":"program"}}
+{"cn":"43676","title":"Web Applications Development","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

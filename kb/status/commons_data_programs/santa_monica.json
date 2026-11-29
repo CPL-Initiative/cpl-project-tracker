@@ -1,14 +1,10 @@
-{"schema":1,"college":"Santa Monica College","slug":"santa_monica","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":true,"programs":[
-{"cn":"03281","title":"Registered Nursing","award":"A.S. Degree","cause":"coverage_fails","lever":"reconcile_steps","url":"https://catalog.smc.edu/current/catalog.pdf#page=175"},
+{"schema":1,"college":"Santa Monica College","slug":"santa_monica","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
 {"cn":"08967","title":"Administrative Assistant","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"20996","title":"Administrative Assistant","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"03264","title":"Broadcast Programming & Production","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"45094","title":"Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"22828","title":"CSU General Education","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"13752","title":"Early Childhood Intervention Teacher","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21023","title":"Early Childhood Intervention Teacher","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24388","title":"Idioms, Parts of Speech and Vocabulary","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"22829","title":"IGETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30294","title":"Medical Administrative Assistant","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"20350","title":"Medical Coding & Billing Specialist","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"20351","title":"Medical Coding & Billing Specialist","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -25,6 +21,5 @@
 {"cn":"43986","title":"Introduction to Logistics and Supply Chain Management","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"19604","title":"Logistics and Supply Chain Management","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"38913","title":"System Administrator","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"45012","title":"Biotechnology","award":"A.S. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.smc.edu/current/catalog.pdf#page=99"},
-{"cn":"43767","title":"Barbering","award":"A.S. Degree","cause":"units_incomplete","lever":"reconcile_steps","url":"https://catalog.smc.edu/current/catalog.pdf#page=121","units":{"sum":[25.5,25.5],"printed":[26.5,26.5],"status":"incomplete","measure":"units","against":"program"}}
+{"cn":"45012","title":"Biotechnology","award":"A.S. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.smc.edu/current/catalog.pdf#page=99"}
 ]}

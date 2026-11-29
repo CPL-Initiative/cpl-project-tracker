@@ -1,11 +1,8 @@
-{"schema":1,"college":"Santa Ana College","slug":"santa_ana","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Santa Ana College","slug":"santa_ana","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
 {"cn":"04254","title":"Anthropology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"43223","title":"Bus Operator/Driver","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"10565","title":"Business Administration","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"44846","title":"California General Education Transfer Curriculum (Cal-GETC)","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24362","title":"Childcare Workers","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"18115","title":"CSU General Education","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"18116","title":"IGETC","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"04264","title":"Science","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"32272","title":"Studio Arts","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35217","title":"Transition to College Certificate of Competency","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -19,8 +16,5 @@
 {"cn":"32396","title":"Computer Science","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"04195","title":"Digital Media","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"46057","title":"Early Childhood Education Apprenticeship Program","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"21759","title":"School Age Teacher","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"04238","title":"English","award":"A.A. Degree","cause":"units_incomplete","lever":"reconcile_steps","url":"https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35925","units":{"sum":[19.0,25.0],"printed":null,"status":"incomplete","measure":"units","against":"program"}},
-{"cn":"04226","title":"Nursing-Registered Nursing","award":"A.S. Degree","cause":"units_incomplete","lever":"ge_units_steps","url":"https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36141/35877","units":{"sum":[79.0,80.0],"printed":[67.0,70.0],"status":"incomplete","measure":"units","against":"degree"}},
-{"cn":"32533","title":"Spanish","award":"A.A- T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36175/36270","units":{"sum":[33.0,34.0],"printed":[23.0,24.0],"status":"unequal","measure":"units","against":"program"}}
+{"cn":"21759","title":"School Age Teacher","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

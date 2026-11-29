@@ -1,5 +1,4 @@
-{"schema":1,"college":"Saddleback College","slug":"saddleback","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":true,"programs":[
-{"cn":"38809","title":"Certified Nurse Assistant","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"Saddleback College","slug":"saddleback","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
 {"cn":"09836","title":"Geographic Information Systems","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"38813","title":"Home Health Aide","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"04091","title":"Human Development","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -29,12 +28,5 @@
 {"cn":"09851","title":"Seamanship","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"22878","title":"Seamanship","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"09782","title":"Tax Preparation","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"30205","title":"Tax Preparation","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"36224","title":"Business Information Worker I","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_banking_AS"},
-{"cn":"36225","title":"Business Information Worker II","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/Pgrm_Admin_Asst_AS"},
-{"cn":"22896","title":"Early Childhood Master Teacher","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-calgetc-ca"},
-{"cn":"04054","title":"Retailing and Selling","award":"A.S. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_bus_comm_skills_ca"},
-{"cn":"22844","title":"Retailing and Selling","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm_new_media_ca"},
-{"cn":"22895","title":"SCHOOL AGE CARE AND RECREATION","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"places_none","lever":"reader_page_assignment","url":"https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-calgetc-ca"},
-{"cn":"22897","title":"Site Supervisor","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://saddleback.curriqunet.com/catalog/iq/catalog_programs_credit_AtoZ/pgrm-calgetc-ca"}
+{"cn":"30205","title":"Tax Preparation","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}
