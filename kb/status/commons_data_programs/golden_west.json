@@ -1,4 +1,4 @@
-{"schema":1,"college":"Golden West College","slug":"golden_west","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Golden West College","slug":"golden_west","basis":"live","census_at":"2026-11-29 14:51Z","correction_rules":false,"programs":[
 {"cn":"03890","title":"","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11414","title":"Architectural Technology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21328","title":"Architecture Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -9,14 +9,10 @@
 {"cn":"21356","title":"Career Ladder for LVN's","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"38285","title":"College and Math Readiness","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"39505","title":"College English Readiness","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"03947","title":"Cosmetology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-aa/"},
-{"cn":"21357","title":"Cosmetology","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-cert-achieve/"},
 {"cn":"18420","title":"Criminal Justice: Forensics, Evidence, and Investigation","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21348","title":"Electronics Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"36188","title":"English as a Second Language Level 1","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21332","title":"Entrepreneurship and Small Business Management","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"11440","title":"Esthetician","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-aa/"},
-{"cn":"19676","title":"Esthetician","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-cert-achieve/"},
 {"cn":"18429","title":"Global Logistics and Supply Chain Management (SCM)","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11444","title":"Health Science","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11417","title":"Human Resources Management","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -28,11 +24,9 @@
 {"cn":"30878","title":"Recycling and Resource Managment","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11419","title":"Small Business Management","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11447","title":"Technology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"33206","title":"Administration of Justice","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":"https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-ast/"},
 {"cn":"11424","title":"Administrative Assistant","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"21336","title":"Administrative Assistant","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"33957","title":"Barbering","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"18419","title":"Criminal Justice: Corrections","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":"https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/"},
 {"cn":"19384","title":"Criminal Justice: Law Enforcement","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"35156","title":"Global Studies","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"35525","title":"Global Studies","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
@@ -42,10 +36,6 @@
 {"cn":"40296","title":"Social Justice Studies","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"16713","title":"Video Game Development","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"19324","title":"Video Game Development","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"42940","title":"Academic Writing for Multilingual Students","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.cccd.edu/golden-west/pathways/business/business-administration/"},
 {"cn":"18418","title":"Criminal Justice: Administration of Justice","award":"A.A. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/"},
-{"cn":"21355","title":"Graphic Design and Production Option","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.cccd.edu/golden-west/pathways/career-education/digital-arts/"},
-{"cn":"03941","title":"Police Academy","award":"A.A. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/"},
-{"cn":"18416","title":"Psychology","award":"A.A. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/psychology/"},
-{"cn":"19381","title":"Staff Accountant","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.cccd.edu/golden-west/pathways/business/accounting/"}
+{"cn":"18419","title":"Criminal Justice: Corrections","award":"A.A. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/"}
 ]}

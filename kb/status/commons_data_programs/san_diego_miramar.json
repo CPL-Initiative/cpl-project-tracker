@@ -1,5 +1,4 @@
-{"schema":1,"college":"San Diego Miramar College","slug":"san_diego_miramar","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":false,"programs":[
-{"cn":"22281","title":"Aviation Maintenance Technology-Powerplant","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19995"},
+{"schema":1,"college":"San Diego Miramar College","slug":"san_diego_miramar","basis":"live","census_at":"2026-11-29 14:51Z","correction_rules":false,"programs":[
 {"cn":"16732","title":"Aviation Maintenance Technology: Airframe & Powerplant","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"09726","title":"Aviation Maintenance Technology: Powerplant","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18174","title":"Chemistry Studies","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -17,7 +16,6 @@
 {"cn":"31691","title":"Mathematics","award":"A.S. T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"31616","title":"Physics","award":"A.S. T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18186","title":"Pre-Engineering Studies","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"22273","title":"Professional Piloting","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20104"},
 {"cn":"30512","title":"Graphics","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"30532","title":"Graphics","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}
