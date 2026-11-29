@@ -1321,6 +1321,11 @@ jobs:
       - name: Round pins bind at low coverage (S755)
         if: matrix.shard == 5
         run: python3 tests/round_pin_low_bind_s755_test.py
+      # S755 (Sam, 2026-11-29, r-delta-unlock-sendable-joins-sam-2026-11-29): a page a round pin bound is sent on the
+      # pin, flagged low_page_coverage below half; a hand pin reads as before; no Acalog heading rule changes.
+      - name: Round pins are sendable (S755)
+        if: matrix.shard == 5
+        run: python3 tests/round_pin_sendable_s755_test.py
       # S742: a compact live read (live_runs grouped by run, a count and an md5 a college) expands to keep-better's
       # shape only when it checks out against itself.
       - name: Live read, the compact form expanded and checked (S742)

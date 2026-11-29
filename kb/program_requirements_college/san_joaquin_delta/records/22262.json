@@ -45,33 +45,29 @@
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 21,
+   "placed": 22,
    "listed": 22,
-   "share": 0.955,
-   "missing": [
-    "PSYCH7"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 6,
+   "count": 5,
    "codes": [
     "AJ40",
     "AJ54",
     "AJ70SS",
     "AJ92V",
-    "CS11",
-    "PSYC7"
+    "CS11"
    ],
    "flagged": [
     "AJ40",
     "AJ54",
     "AJ70SS",
     "AJ92V",
-    "CS11",
-    "PSYC7"
+    "CS11"
    ],
    "pass": true
   },
@@ -385,8 +381,8 @@
    "Careers are taken from the program description, which lists jailer, correctional officer, probation officer or parole agent."
   ]
  },
- "extracted_run": 39217405432,
- "read_run": 39116289105,
+ "extracted_run": 46313940813,
+ "read_run": 39217405432,
  "reconciled": [
   {
    "field": "total_units_minimum",
