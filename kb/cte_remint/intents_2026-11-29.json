@@ -1,0 +1,43 @@
+{
+ "_what": "Intents for the CTE M-ID remint, as Sam gave them in session S756 (2026-11-29). Recorded only: nothing here is applied. No M-ID, membership or forwarding map is written from this file; a remint dry run reads it and proposes.",
+ "_source": "Sam, in session S756, 2026-11-29",
+ "_standing": [
+  "r-cte-remint-both-needs-vocational-top-sam-2026-11-29: a CIP taxonomy of Both counts as CTE only when the TOP Manual marks the TOP vocational (kb/reference/top_categories.json); the September 2026 taxonomy on the CO program CIP; credit M-IDs only; rank by colleges, then member courses.",
+  "r-cte-remint-nc-leaves-credit-mid-sam-2026-11-29: N and E courses leave the credit M-ID for their own noncredit identity; a known pair stays a link through kb/crnc_mirrors.json (kb/_rekey_crnc_mirrors.py in the post-apply chain); no pair is invented; a shared local code is not a reason to split the credit M-ID."
+ ],
+ "intents": [
+  {
+   "mid": "FCSH M1020",
+   "title_now": "Development of Infants and Toddlers",
+   "subject_now": "FCSH, Family and Consumer Studies / Home Economics",
+   "move_to": "CDEV, Child Development / Early Childhood Education",
+   "retitle": "Care and Education for Infants and Toddlers",
+   "facts_given": "33 colleges, 35 courses, all credit. Every local code is an ECE, CD, CHLD, CHDV or CDEV variant. The new title is on 25 of 35 courses (19 exactly, 4 with 'of', 2 in capitals). Nov 23 compare: Confirmed, strong.",
+   "do_not": "Do not merge with CDEV M1185 Infant and Toddler Development (54 colleges, flagged over-merged, a limited split; 23 colleges offer both).",
+   "checked_s756": "unified_courses_members.js (2026-11-29 06:20): 35 members at 33 colleges; 19 'Care and Education for Infants and Toddlers', 4 'Care and Education of Infants and Toddlers'."
+  },
+  {
+   "mid": "BIOL M1022",
+   "given_as": "First given as 'BIOL M102 ind'; Sam corrected it to BIOL M1022 in the same session (S756, 2026-11-29).",
+   "title_now": "Anatomy of the Head and Neck",
+   "subject_now": "BIOL, Biological Sciences",
+   "move_to": "DENT",
+   "retitle": null,
+   "keep_title": true,
+   "facts_given": "15 colleges, 19 courses, all credit. 17 of 19 local codes are dental hygiene (DH 11, DHYG 2, DNTL 2, DEN 1, DENHY 1). TOP 1240.20 Dental Hygienist on 17 of 19. Nov 23 compare: Confirmed, partial.",
+   "keep_and_flag": ["ANAT 115", "BMS 119A"],
+   "checked_s756": "unified_courses_members.js: 19 members at 15 colleges; DH 11, DHYG 2, DNTL 2, DEN 1, DENHY 1, ANAT 1, BMS 1; TOP 1240.20 on 17."
+  },
+  {
+   "mid": "HLTH M1157",
+   "title_now": "Intravenous Therapy Blood Withdrawal Techniques",
+   "subject_now": "HLTH, Health",
+   "move_to": "NRSR, Nursing (the credit courses only)",
+   "retitle": null,
+   "keep_title": true,
+   "facts_given": "16 colleges, 18 courses. Local codes almost all NURS, VN, NVN, LVN or VOCN; 14 of 18 on TOP 1230.20 LVN. Compare: Not enough text (1 of 18 prints enough outcomes), so the move rests on the code alone.",
+   "order": "The noncredit-leaves rule takes its one noncredit course out first; that course never goes under NRSR.",
+   "checked_s756": "unified_courses_members.js: 18 members at 16 colleges; NURS 5, VN 4, NVN 2, LVN 1, VOCN 1, HEOC 1, AH 1, MEDS 1; TOP 1230.20 on 14."
+  }
+ ]
+}
