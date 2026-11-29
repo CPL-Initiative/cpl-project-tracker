@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 95 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 114 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 77 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 704 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1605** | |
+| Session handoffs | 705 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1606** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-11-29 (S754 SkyGannet, the CPL Queue routine's 06:12Z collection run, conductor, light checkpoint): #3969 (`f9a97815`; 15 records, display build `ec5874a88566` carrying bars and flags to every displayed program) merged; 71 new records live from pins, stale rereads and the first found-page wave for about $5.69. Handoff 755, the harvest lane (compacted under 20 KB; S750's posts moved), its lessons (*S754*), 10 memory rows drafted. Skipped: `kb/status/**`, the vault note.
 - 2026-11-29 (S753 SkyAuk, Sam's plain session, light checkpoint): #3970 (Adult Education CPL Starting Points gains 422 college noncredit rows, a who-teaches-it filter, the CPL chip and 68 split credentials; its check passed, the listing waits on Sam's press); #3971 open (the confidence bars). Lanes `nc-learning-partners`, `library`; handoff 754.
 - 2026-11-28 (S749 SkyGannet, Sam's plain session, full checkpoint): #3947 (COBIx's titles, Sam's 103 folds, untitled 1,032 to 137), #3948 (the September 2026 CIP Taxonomy: 5 codes change category), #3949 (COBI's common-picks filer), #3952 (Sam's Nov 28 alignment: 56 codes, 1,662 of 1,663 picks), #3955 (the re-mint dry run, 346 M-IDs; the apply is #3958); 12 kb_curation rows filed; handoff 752, the subjects, commons and harvest lanes, the subjects lessons (S749), KB note `methodology-a-person-named-value-can-live-in-a-memory-ruling`, the status files, one memory row drafted.
 
@@ -132,4 +133,3 @@ Authoritative external sources we've cached:
 - 2026-11-28 (S747 SkyShearwater, Sam's plain session, full checkpoint): #3936 (the featured Field Ironworker B.S. counts 38 units; panels beside the view), #3938 (Commons Clarity 3 and 4: Exhibits' way back, empty tiles in words), #3939 (the adopt panel's stylesheet on directory cards), #3941 (the click-through's nosubj equality; 13 of 15), #3942 (COCI descriptions cleaned at build); #3943 open (the one repair module). KB note updated: `methodology-a-double-decoded-string-needs-the-codec-that-decoded-it`. Handoff `docs/session_748_handoff.md` (SkyGannet).
 - 2026-11-28 (S746 SkyPetrel, Sam's plain session, full checkpoint): #3925 (Trained by on CPL Pathways cards, training committees only), #3927 (the display reads MAP's live view; 2,395 programs gain CPL here; build `229a759101f7` applied to 18,751 records), #3928 (the Commons click-through, #3555), #3929 (COBIx's #3917 on main, folds to the college's own codes; lightning round 494 to 416), #3932 (22 titles filed); #3930 open. Lanes `common-subjects-reference` and `commons` compacted; handoff `docs/session_747_handoff.md` (SkyShearwater).
 - 2026-11-27 (S745 SkyTattler, Sam's plain session, full checkpoint): #3916 (Pages deploy wait and retry), #3918 (the Chabot glue fold: statewide subject codes 2,896 to 2,871), #3919 (CPL Pathways credentials bar), #3920 (Industry certs chip), #3921 (frame check; PPM, CVC and ASSIST as priority connections). KB note `reference-outside-tools-framing-and-reading`. Handoff 746.
-- 2026-11-27 (S744 SkyCurlew, Sam's plain session, full checkpoint): #3908 (the campus letter fold, `kb/coci_campus_letter.py`; statewide subject codes 2,924 to 2,896), #3909 (Library buttons open the landing page on the exhibit, `?Exhibit=`), #3910 (CPL Pathways Get credit), #3911 (Stackable programs, `kb/_build_program_ladders.py`); the compact course cards in flight; handoff 745; lanes common-subjects-reference, library (compacted under 20 KB) and program-requirements-harvest; KB notes `reference-map-landing-page-exhibit-parameter`, `methodology-stackable-programs-by-course-containment`; 9 memory rows.

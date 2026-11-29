@@ -17699,8 +17699,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 704,
+   "count": 705,
    "docs": [
+    {
+     "created": "2026-11-29",
+     "governs": [],
+     "n": 755,
+     "path": "docs/session_755_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 755 handoff (from SkyGannet, S754, the CPL Queue routine's 06:12Z run of 2026-11-29: #3969 landed, 71 records live)",
+     "type": null,
+     "updated": "2026-11-29"
+    },
     {
      "created": "2026-11-29",
      "governs": [],
@@ -29329,5 +29343,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1605
+ "total": 1606
 }
