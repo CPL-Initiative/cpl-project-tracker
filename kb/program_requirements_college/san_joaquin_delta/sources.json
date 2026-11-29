@@ -167,7 +167,8 @@
     "section_fit": 0.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 10,
   "text_chars": 3870,
@@ -3203,7 +3204,8 @@
     "section_fit": 0.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 11,
   "text_chars": 3561,
@@ -3465,11 +3467,18 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.25,
+  "coverage": 0.833,
   "codes_found": [
    "PSYC3",
    "PSYC4",
-   "PSYCC1000"
+   "PSYCC1000",
+   "PSYCH11",
+   "PSYCH13",
+   "PSYCH40",
+   "PSYCH52",
+   "PSYCH53",
+   "PSYCH6",
+   "PSYCH7"
   ],
   "source": {
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3207&print",
@@ -3484,7 +3493,8 @@
     "section_fit": 0.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 12,
   "text_chars": 2188,
@@ -3701,7 +3711,8 @@
     "section_fit": 0.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 5,
   "text_chars": 2815,
@@ -5052,7 +5063,8 @@
     "section_fit": 0.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 6,
   "text_chars": 3677,
