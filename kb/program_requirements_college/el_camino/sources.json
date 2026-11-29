@@ -169,12 +169,31 @@
   "title": "Business Office Administration",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.154,
+  "codes_found": [
+   "CIS13",
+   "CIS2"
+  ],
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3553&print",
+   "title": "Degree & Certificate: Business Office Administration, AS - El Camino College",
+   "h1": "Business Office Administration, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 13,
-  "text_chars": 0
+  "text_chars": 1789,
+  "text_truncated": false
  },
  {
   "control_number": "02490",
@@ -2052,12 +2071,28 @@
   "title": "Retail Management (WAFC)",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3550&print",
+   "title": "Degree & Certificate: Retail Management Certificate of Achievement - El Camino College",
+   "h1": "Retail Management Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 0.667,
+    "section": "coa",
+    "section_line": "retail management certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 9,
-  "text_chars": 0
+  "text_chars": 1366,
+  "text_truncated": false
  },
  {
   "control_number": "15566",
@@ -2345,24 +2380,59 @@
   "title": "Accounting - CPA Track",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.25,
+  "codes_found": [
+   "BUS159",
+   "BUS161"
+  ],
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3547&print",
+   "title": "Degree & Certificate: Accounting - CPA Certificate of Achievement - El Camino College",
+   "h1": "Accounting - CPA Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "accounting - cpa certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 8,
-  "text_chars": 0
+  "text_chars": 1371,
+  "text_truncated": false
  },
  {
   "control_number": "19860",
   "title": "Business Management",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3549&print",
+   "title": "Degree & Certificate: Business Management Certificate of Achievement - El Camino College",
+   "h1": "Business Management Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "business management certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 6,
-  "text_chars": 0
+  "text_chars": 1289,
+  "text_truncated": false
  },
  {
   "control_number": "19861",
@@ -4108,12 +4178,32 @@
   "title": "Business Information Worker",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.429,
+  "codes_found": [
+   "CIS13",
+   "CIS2",
+   "CIS26"
+  ],
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3686&print",
+   "title": "Degree & Certificate: Business Information Worker Certificate of Achievement - El Camino College",
+   "h1": "Business Information Worker Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "business information worker certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 7,
-  "text_chars": 0
+  "text_chars": 1324,
+  "text_truncated": false
  },
  {
   "control_number": "37904",
@@ -4338,12 +4428,28 @@
   "title": "ESL Listening and Speaking",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3703&print",
+   "title": "Degree & Certificate: ESL Listening and Speaking Certificate of Competency - El Camino College",
+   "h1": "ESL Listening and Speaking Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "esl listening and speaking certificate of competency",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 928,
+  "text_truncated": false
  },
  {
   "control_number": "39005",
@@ -4444,36 +4550,89 @@
   "title": "Accounting - Tax Preparation",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.4,
+  "codes_found": [
+   "BUS161",
+   "BUS169"
+  ],
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3708&print",
+   "title": "Degree & Certificate: Accounting - Tax Preparation Certificate of Achievement - El Camino College",
+   "h1": "Accounting - Tax Preparation Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "accounting - tax preparation certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 5,
-  "text_chars": 0
+  "text_chars": 1267,
+  "text_truncated": false
  },
  {
   "control_number": "40201",
   "title": "Accounting Clerical",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.333,
+  "codes_found": [
+   "CIS13"
+  ],
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3707&print",
+   "title": "Degree & Certificate: Accounting Clerical Certificate of Achievement - El Camino College",
+   "h1": "Accounting Clerical Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "accounting clerical certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 907,
+  "text_truncated": false
  },
  {
   "control_number": "40635",
   "title": "Fundamentals of Construction",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3706&print",
+   "title": "Degree & Certificate: Fundamentals of Construction Certificate of Completion - El Camino College",
+   "h1": "Fundamentals of Construction Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "fundamentals of construction certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 993,
+  "text_truncated": false
  },
  {
   "control_number": "40650",
