@@ -317,15 +317,40 @@ check(B.assess(PN, OWN, holders=H)["refused"] and "P9" in B.assess(PN, OWN, hold
       "KEEP HARD: a page another program was read from is refused for a record placing none of its list; a PDF "
       "catalog url every program shares is not a hold")
 FX = json.load(open(os.path.join(ROOT, "tests", "fixtures", "exact_label_s753.json")))
-samp = FX["recall_sample"]
-recall = sum(1 for x in samp if B.exact_label(x["title"], x["h1"]) or B.exact_label(x["title"], x["page_title"])) / len(samp)
-check(recall >= 0.70, "SELF-RECALL: the exact label passes %.1f%% of %d committed pages that place their whole list "
-      "(the program's own page), at least 70%%" % (100 * recall, len(samp)))
-kept = [x for x in FX["conversion8_kept"] if x["kept_now"]]
-check(len(FX["conversion8_kept"]) == 27 and len(kept) == 7 and not any(x["shared"] for x in kept)
-      and all(B.exact_label(x["title"], x["h1"]) or B.exact_label(x["title"], x["page_title"]) for x in kept),
-      "of the 27 records conversion 8 kept on the word-score label, 7 stand: each on a page with its exact title "
-      "that no other program was read from")
+
+
+def _exact(x):
+    return B.exact_label(x["title"], x["h1"], x["award"]) or B.exact_label(x["title"], x["page_title"], x["award"])
+
+
+recall = sum(map(_exact, FX["own"])) / len(FX["own"])
+false_pass = sum(map(_exact, FX["wrong"])) / len(FX["wrong"])
+check(recall >= 0.75, "SELF-RECALL: the exact label passes %.1f%% of %d committed own pages (pages that place their "
+      "program's whole list), at least 75%%" % (100 * recall, len(FX["own"])))
+check(false_pass <= 0.01, "FALSE PASSES: the exact label passes %.1f%% of %d committed wrong pages (another program's "
+      "own page at the same college), at most 1%%" % (100 * false_pass, len(FX["wrong"])))
+PN0 = {"record": {"blocks": []}, "score": {"coverage": {"pass": True, "placed": 0, "listed": 6}}}
+kept = [x for x in FX["conversion8_kept"]
+        if B.refusal(PN0, x, {x["source"]["url"]: x["holders"]} if x["source"]["url"] else None) is None]
+check(len(FX["conversion8_kept"]) == 27 and len(kept) == 7,
+      "of the 27 records conversion 8 kept on the word-score label, refusal() recomputed keeps 7: %r"
+      % [x["title"] for x in kept])
+check(not B.exact_label("Accounting", "Accounting II") and not B.exact_label("English", "English as a Second Language")
+      and not B.exact_label("Child Development", "Child Development, Associate Teacher Certificate")
+      and not B.exact_label("Computer Science", "Computer Science with Emphasis in Video Gaming")
+      and not B.exact_label("Spanish", "Spanish (AA-T)", "A.A. Degree")
+      and B.exact_label("Spanish", "Spanish (AA-T)", "Associate in Arts for Transfer")
+      and B.exact_label("Real Estate", "AS Degree in Real Estate", "A.S. Degree")
+      and B.exact_label("Accounting", "Accounting - Associate of Science Degree: City", "A.S. Degree")
+      and B.exact_label("Economics", "Economics - Associate in Arts for Transfer (ADT) - MAA757 (Cal-GETC)", "A.A- T Degree")
+      and B.exact_label("Accounting", "Accounting | Ventura College"),
+      "the second read's cases: only award words may follow the title, a transfer award must agree; a leading award, "
+      "a campus tail, a catalog code and a site tail are cut")
+SAME = B.url_holders([dict(OWN, control_number="P1", title="English"),
+                      {"method": "sitemap_page", "control_number": "P3", "title": "English",
+                       "source": {"url": "https://c.edu/p1.php"}}])
+check(B.held_by_other(dict(OWN, title="English"), SAME) == [],
+      "a page two programs of the same title hold (an A.A. and its certificate) is no other program's page")
 r = census_of({"P1": dict(OWN, title="P1"), "P2": dict(OTHER, title="P2")},
               {"P1": filed(score(cov=True, placed=0, listed=6, arith="unequal"), "P1"),
                "P2": filed(score(cov=True, placed=0, listed=6, arith="unequal"), "P2")})

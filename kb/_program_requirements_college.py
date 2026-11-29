@@ -985,7 +985,7 @@ def low_coverage_source(college: str, program: dict, reg: dict, nm: dict | None,
         return None
     got = pg.get("got") or {}
     import _program_confidence_bar as B
-    if not any(B.exact_label(program.get("title"), h) for h in (got.get("h1") or pg.get("h1"),
+    if not any(B.exact_label(program.get("title"), h, program.get("award")) for h in (got.get("h1") or pg.get("h1"),
                                                                  got.get("title") or pg.get("title")) if h):
         return None   # S753, finding 1: the heading must carry the program's exact title, not only its words
     courses = program.get("closed_list") or []
@@ -7506,7 +7506,6 @@ def keep_no_read(keep_from: str, out_dir: str, srcs: list[dict], year: str | Non
     another program (a page_claimed source's lost_pages), since that page is the other program's."""
     import _program_confidence_bar as B
     out = []
-    holders = B.url_holders(srcs)
     for src in srcs:
         cn = src.get("control_number")
         if not cn or src.get("method") not in NO_PAGE_METHODS or unbound_of(src):
@@ -7515,7 +7514,7 @@ def keep_no_read(keep_from: str, out_dir: str, srcs: list[dict], year: str | Non
         if str(status) not in CURRENT_STATUS:
             continue
         filed = _filed(os.path.join(keep_from, "records", cn + ".json"))
-        if not filed or B.refusal(filed, src, holders):
+        if not filed or B.refusal(filed, src):
             continue
         lost = src.get("lost_pages") or src.get("pages") or []
         passing = _passing_filed_rec(filed)

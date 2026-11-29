@@ -120,60 +120,90 @@ def units_factor(arith: dict | None) -> int:
     return int(round(UNITS_HIGH - (UNITS_HIGH - UNITS_LOW) * min(1.0, rel / UNITS_SPAN)))
 
 
-# The exact label (S753, the second reader's finding 1 on conversion 8). The capture's label scores title WORDS, so
-# "Viticulture Level 2" scored 1.0 on the "Viticulture Level 1" page and "Technical Theatre" on "Advanced Technical
-# Theatre Certificate". The page's heading must now BEGIN with the program's whole title, followed by nothing or by an
-# award word: folding case, punctuation, "&", a parenthetical, dotted awards (A.S.-T), roman numerals and a plural s.
-# A heading may also name it after a colon ("Business Administration: Logistics Management Concentration").
-# Self-recall (tests/program_confidence_bar_s752_test.py, on a committed sample of filed pages that place their whole
-# list, so are the program's own): 74.8% of 13,386 site pages pass. The rule is meant strict: it decides only whether
-# a record that places none of its list, or a below-coverage page, is collected rather than refused.
+# The exact label (S753, the second reader's finding 1 on conversion 8, tightened on its second read). The capture's
+# label scores title WORDS, so "Viticulture Level 2" scored 1.0 on the "Viticulture Level 1" page. The page's heading
+# must now BEGIN with the program's whole title and hold NOTHING after it but award words ("Biology, A.S.-T",
+# "Spanish - Associate in Arts for Transfer"): so "English" never passes on "English as a Second Language", nor
+# "Accounting" on "Accounting II", nor "Child Development" on "..., Associate Teacher Certificate". Case,
+# punctuation, "&", a parenthetical with no award word in it, dotted awards, roman numerals and a plural s fold; a
+# part after a colon counts ("Business Administration: Logistics Management Concentration"), and a " | College" or
+# " < Catalog" tail is cut. A transfer award on one side and not the other fails (Spanish A.A. on "Spanish (AA-T)").
+# Self-recall and false passes: tests/program_confidence_bar_s752_test.py, on committed own and wrong pages.
 AWARD_WORDS = frozenset((
     "certificate certification aa as aat ast aas aast associate degree coa ca cp cc cert ba bs bsn adn bachelor award "
     "program skills competency completion achievement accomplishment proficiency concentration option emphasis track "
-    "pathway specialization with for in low adt t 0 2").split())
+    "pathway specialization low unit adt t transfer of in for arts art science sciences applied").split())
+TRANSFER_WORDS = frozenset(("aat", "ast", "adt", "transfer", "t"))
+# a catalog or state code after the award ("MAA757", "S0906", "Major #2105"), never a word of a title
+_CODE = re.compile(r"^(?=[a-z0-9]*[a-z])(?=[a-z0-9]*\d)[a-z0-9]+$|^\d{3,}$|^major$|^cal$|^getc$")
 _ROMAN = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "v": "5"}
 
 
 def _label_words(s: str | None) -> str:
-    s = re.sub(r"\([^)]*\)", " ", (s or "").lower()).replace("&", " and ").replace(".", "")
+    s = (s or "").lower()
+    # a parenthetical goes unless it carries an award ("(AA-T)" stays: it says which award the page is)
+    s = re.sub(r"\(([^)]*)\)", lambda m: " %s " % m.group(1) if set(re.findall(r"[a-z0-9]+", m.group(1).replace(".", "")))
+               & {"aa", "as", "aat", "ast", "adt", "t"} else " ", s)
+    s = s.replace("&", " and ").replace(".", "")
     w = [_ROMAN.get(x, x) for x in re.findall(r"[a-z0-9]+", s)]
     w = [x for x in w if x not in ("non", "credit", "noncredit")]
-    return " ".join(x[:-1] if len(x) > 3 and x.endswith("s") else x for x in w)
+    return " ".join(x[:-1] if len(x) > 3 and x.endswith("s") and x not in AWARD_WORDS else x for x in w)
 
 
-def exact_label(title: str | None, heading: str | None) -> bool:
-    """Whether a page heading names the program's exact title: the heading (or a part after a colon) is the title,
-    or the title followed by an award word."""
+def _is_transfer(words) -> bool:
+    w = list(words)
+    return bool(set(w) & {"aat", "ast", "adt", "transfer"}) or any(
+        a in ("aa", "as") and b == "t" for a, b in zip(w, w[1:]))
+
+
+def exact_label(title: str | None, heading: str | None, award: str | None = None) -> bool:
+    """Whether a page heading names the program's exact title: the heading (or a part after a colon), its site
+    tail cut, is the title followed by award words only. With the program's award, a transfer award on one side
+    and not the other fails."""
     t = _label_words(title)
     if not t or not heading:
         return False
-    for part in [heading] + str(heading).split(":")[1:]:
-        h = _label_words(part)
-        if h == t or (h.startswith(t + " ") and h[len(t):].split()[0] in AWARD_WORDS):
-            return True
+    head = re.split(r"\s[|<]\s", str(heading))[0]
+    parts = [head] + head.split(":")[1:]
+    if ":" in head and len(head.rsplit(":", 1)[1].split()) <= 2:
+        parts.append(head.rsplit(":", 1)[0])          # a campus tail ("...Associate of Science Degree: Mesa")
+    for part in parts:
+        h = _label_words(part).split()
+        while h and (h[0] in AWARD_WORDS or h[0].isdigit()):
+            h = h[1:]                                  # a leading award ("Certificate of Achievement in Real Estate")
+        h = " ".join(h)
+        if h != t and not h.startswith(t + " "):
+            continue
+        rest = [x for x in h[len(t):].split() if not _CODE.match(x)]
+        if any(x not in AWARD_WORDS for x in rest):
+            continue
+        if award is not None and rest and _is_transfer(rest) != _is_transfer(_label_words(award).split()):
+            continue
+        return True
     return False
 
 
 def url_holders(entries) -> dict:
-    """{url: set of control numbers} for a college's sources.json entries read from a site page (never a PDF block,
-    whose catalog url every program shares). A url two programs hold is one program's page at most."""
+    """{url: {control number: title}} for a college's sources.json entries read from a site page (never a PDF
+    block, whose catalog url every program shares)."""
     out: dict = {}
     for e in entries or []:
         if not isinstance(e, dict) or e.get("method") == "pdf_pages":
             continue
         u = ((e.get("source") or {}) if isinstance(e.get("source"), dict) else {}).get("url")
         if u and e.get("control_number"):
-            out.setdefault(u, set()).add(str(e.get("control_number")))
+            out.setdefault(u, {})[str(e.get("control_number"))] = e.get("title")
     return out
 
 
 def held_by_other(src: dict | None, holders: dict | None) -> list[str]:
-    """The other programs whose record was read from this record's page (site pages only)."""
+    """The other programs read from this record's site page, leaving out a program of the same title: one page often
+    carries a program's A.S. and its certificate (the second reader's finding 3: Grossmont 21402 and 05016)."""
     if not src or not holders or src.get("method") == "pdf_pages":
         return []
     u = ((src.get("source") or {}) if isinstance(src.get("source"), dict) else {}).get("url")
-    return sorted((holders.get(u) or set()) - {str(src.get("control_number"))})
+    me, own = str(src.get("control_number")), _label_words(src.get("title"))
+    return sorted(cn for cn, t in (holders.get(u) or {}).items() if cn != me and _label_words(t) != own)
 
 
 def title_award_match(src: dict | None) -> bool:
@@ -184,7 +214,7 @@ def title_award_match(src: dict | None) -> bool:
     lab = so.get("label") if isinstance(so.get("label"), dict) else {}
     title = (src or {}).get("title")
     heads = [so.get("h1"), so.get("title")]
-    exact = any(exact_label(title, h) for h in heads if h)
+    exact = any(exact_label(title, h, (src or {}).get("award")) for h in heads if h)
     if lab.get("award") == 1 and float(lab.get("title") or 0) >= 0.99:
         return exact
     return (src or {}).get("method") == "pdf_pages" and so.get("heading_named") is True and exact

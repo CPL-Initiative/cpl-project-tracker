@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-29T01:11:16Z",
+ "written_at": "2026-11-29T01:25:43Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -9023,12 +9023,11 @@
    "harvested": true,
    "slug": "pasadena_city",
    "programs": 367,
-   "passing": 300,
-   "gap": 67,
+   "passing": 301,
+   "gap": 66,
    "causes": {
     "no_closed_list": 49,
-    "page_not_found": 17,
-    "places_none": 1
+    "page_not_found": 17
    },
    "census_causes": {
     "no_closed_list": 48,
@@ -9084,8 +9083,7 @@
    "run": "45575677400",
    "levers": {
     "program_course_file_check": 49,
-    "reader_page_search": 17,
-    "reader_page_assignment": 1
+    "reader_page_search": 17
    },
    "collection": {
     "program_reader": {
@@ -11321,11 +11319,12 @@
    "harvested": true,
    "slug": "solano_community",
    "programs": 171,
-   "passing": 159,
-   "gap": 12,
+   "passing": 158,
+   "gap": 13,
    "causes": {
     "no_closed_list": 5,
-    "page_not_found": 7
+    "page_not_found": 7,
+    "places_none": 1
    },
    "census_causes": {
     "no_closed_list": 6,
@@ -11387,7 +11386,8 @@
    "run": "45840125172",
    "levers": {
     "reader_page_search": 7,
-    "program_course_file_check": 5
+    "program_course_file_check": 5,
+    "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
