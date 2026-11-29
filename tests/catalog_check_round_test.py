@@ -73,12 +73,12 @@ check({(e["slug"], e["cn"]) for e in built["programs"] if e["verdict"] == "RETIR
 # ── 2. which rows pin ──
 P = [e for e in built["programs"] if e["action"] == "pin"]
 by_action = built["actions"]
-check(by_action == {"already_read": 9, "ge_pattern_collected": 2, "listed_twice": 19, "not_in_catalog": 28,
-                    "pin": 55, "retire": 7},
-      "55 pins (48 EXACT, 7 CLOSE); 9 already read from their page, 19 on a page another program holds, 2 GE "
+check(by_action == {"already_read": 9, "ge_pattern_collected": 2, "listed_twice": 18, "not_in_catalog": 28,
+                    "pin": 56, "retire": 7},
+      "56 pins (49 EXACT, 7 CLOSE); 9 already read from their page, 18 on a page another program holds, 2 GE "
       "patterns, 7 retired, 28 not listed: %r"
       % by_action)
-check(sum(1 for e in P if e["verdict"] == "EXACT") == 48 and sum(1 for e in P if e["verdict"] == "CLOSE") == 7,
+check(sum(1 for e in P if e["verdict"] == "EXACT") == 49 and sum(1 for e in P if e["verdict"] == "CLOSE") == 7,
       "the pins are EXACT and CLOSE rows alone")
 check(all(e["url"] and e["url"].startswith(("http://", "https://")) for e in P)
       and all(e["pin"]["round"] == CR.ROUND_ID and e["pin"]["url"] == e["url"] for e in P),
@@ -121,9 +121,20 @@ def holders(e):
     tab = "/programs/" in k and "coursedog" in k or k.startswith(("https://catalog.mccd.edu/", "https://catalog.glendale.edu/"))
     return set().union(*[v for u, v in HELDP[e["slug"]].items() if u == k or (tab and u.startswith(k + "/"))]
                        or [set()])
+import _program_requirements_reconcile as R  # noqa: E402
+
+
+def repointed(e):
+    """The holders a person's site_pages pin in the college's reconcile entry moves to another page (Citrus 11242,
+    Sam 2026-11-29): the next capture reads them there, so the row's page is theirs no longer."""
+    entry = (R.load_steps().get(e["college"]) or {}).get("site_pages") or {}
+    k = C._page_key(e["url"].split("&print")[0])
+    return {cn for cn, pin in entry.items() if C._page_key((pin.get("url") or "").split("&print")[0]) != k}
+
+
 clash = []
 for e in P:
-    who = holders(e)
+    who = holders(e) - repointed(e)
     if who - {e["cn"]}:
         clash.append((e["slug"], e["cn"], sorted(who)))
 check(not clash, "no round pin names a page another program's filed source holds at its college: %r" % clash)
@@ -131,9 +142,9 @@ twice = {(e["slug"], e["cn"]): e for e in built["programs"] if e["action"] == "l
 named = {k: e["holder"] for k, e in twice.items()}
 check(named == CR.HELD and all(
     e["holder"] in holders(e) for e in twice.values()),
-      "the 19 on a held page are filed listed_twice, each naming the program whose filed source the page is: %r"
+      "the 18 on a held page are filed listed_twice, each naming the program whose filed source the page is: %r"
       % sorted(named.items()))
-check(all("pin" not in e for e in twice.values()), "none of the 19 is pinned")
+check(all("pin" not in e for e in twice.values()), "none of the 18 is pinned")
 
 # ── 3. the heading test, and its self-recall on the pinned headings ──
 def page(e, heading=None):

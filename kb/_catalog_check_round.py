@@ -140,7 +140,10 @@ HELD = {
     ("hartnell", "30621"): "36694",
     ("west_valley", "40773"): "39654",
     ("west_valley", "41133"): "32435",
-    ("citrus", "11240"): "11242",
+    # Citrus 11240 is no longer here (Sam, 2026-11-29, r-round-pins-bind-low-coverage-sam-2026-11-29): the Early
+    # Intervention page is its own (coverage 1.0, 15 of 15, in the capture's near miss), and 11242 was filed from it
+    # wrongly (coverage 0.65, CHLD168 and CHLD169 read as invented). A site_pages pin in Citrus's reconcile entry
+    # re-points 11242 to the general Master Teacher page, and 11240 takes the round's EXACT pin.
     # Six more on Acalog pages, once an address is compared without its &print (S755's held-page test)
     ("san_joaquin_delta", "10139"): "10258",
     ("san_joaquin_delta", "18025"): "22249",

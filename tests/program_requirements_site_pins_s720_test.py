@@ -124,7 +124,7 @@ check(all("best" in shared[cn] for cn in ("22732", "22733")), "3 two programs pi
 src = inspect.getsource(C.capture)
 check("site_pins = site_pin_entries(college)" in src and 'urls += [pin["url"]' in src,
       "4 the capture reads each pin's page whether or not the listing named it")
-check("site_pinned(programs, pages, site_pins)" in src and "with_site_pins(given, pinned_site, site_pins)" in src,
+check("site_pinned(programs, pages, site_pins, held)" in src and "with_site_pins(given, pinned_site, site_pins)" in src,
       "4 the capture applies the pins through with_site_pins, after assign()")
 check("site_pages pin is refused" in src and 'rec["source"]["pinned"] = True' in src,
       "4 a refused pin reads the program from no page, and a bound one's source says pinned")

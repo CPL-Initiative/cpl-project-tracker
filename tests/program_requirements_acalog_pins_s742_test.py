@@ -187,7 +187,7 @@ check("site_pins = ac_site_pins(site_pin_entries(college)" in branch,
       "the Acalog branch reads the college's site_pages pins")
 check("urls = ac_queue_pins(urls, site_pins," in branch,
       "it queues the pinned pages through ac_queue_pins (its behavior is pinned in section 1)")
-check("site_pinned(programs, pages, site_pins) if site_pins else {}" in src
+check("site_pinned(programs, pages, site_pins, held) if site_pins else {}" in src
       and "with_site_pins(given, pinned_site, site_pins)" in src,
       "the pins bind through site_pinned() and with_site_pins(), as on every other road")
 
