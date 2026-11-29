@@ -1,0 +1,17 @@
+{
+ "name": "program_requirement_records_display_2026-11-13_099dafa7f650.applied_46259962203_golden-west-college.json",
+ "kind": "display_applied",
+ "bucket": "cpl-receipts",
+ "object": "display/applied/program_requirement_records_display_2026-11-13_099dafa7f650.applied_46259962203_golden-west-college.json.gz",
+ "build": "099dafa7f650",
+ "built": "2026-11-13",
+ "bytes": 1565,
+ "sha256": "f15e98225019fef59c051306064c5acfbfbfe583b851f88873a0190719cbb79a",
+ "rows": 139,
+ "stored_at": "2026-11-29T12:03:03Z",
+ "run": "46259962203",
+ "gzip": true,
+ "repo_sha256": "68683035f1fdac31198bd8b57ae77c799879ee50d275f63998045a7de858feca",
+ "repo_bytes": 12170,
+ "repo_blob": "5bf8dcfc1977a3034588a69d078a9844229d3e5f"
+}
