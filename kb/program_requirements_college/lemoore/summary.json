@@ -2,21 +2,21 @@
  "college": "Lemoore College",
  "programs": 90,
  "with_closed_list": 82,
- "found": 68,
- "extracted": 68,
+ "found": 71,
+ "extracted": 71,
  "errors": 0,
  "passed_machine_checks": 65,
  "failed": {
-  "coverage": 0,
+  "coverage": 3,
   "invented": 0,
   "arithmetic": 3,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.44,
- "cost_usd_filed": 4.97,
- "cost_per_program": 0.0731,
- "extract_calls": 5,
+ "cost_usd_run": 0.14,
+ "cost_usd_filed": 5.12,
+ "cost_per_program": 0.0721,
+ "extract_calls": 3,
  "extract_failed": [],
  "not_found": [
   {
@@ -110,5 +110,5 @@
    "status": "Active"
   }
  ],
- "run": "44090929578"
+ "run": "46234207511"
 }

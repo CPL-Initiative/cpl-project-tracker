@@ -49,12 +49,23 @@
   "title": "General Horticulture and Crop Production",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/general-horticulture-and-crop-production-associate-in-science-a-s-fall-2026",
+   "title": "General Horticulture and Crop Production - Associate in Science (A.S.)",
+   "h1": "General Horticulture and Crop Production - Associate in Science (A.S.)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3718,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -67,7 +78,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 100
   }
  },
  {
@@ -2113,12 +2125,23 @@
   "title": "Liberal Arts and Sciences: Emphasis in Interdisciplinary Studies",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/liberal-arts-and-sciences-emphasis-in-interdisciplinary-studies-associate-in-arts-a-a-fall-2026",
+   "title": "Liberal Arts and Sciences: Emphasis in Interdisciplinary Studies - Associate in Arts (A.A.)",
+   "h1": "Liberal Arts and Sciences: Emphasis in Interdisciplinary Studies - Associate in Arts (A.A.)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 14313,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -2131,7 +2154,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 100
   }
  },
  {
@@ -4885,12 +4909,23 @@
   "title": "Sustainable Agriculture Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/sustainable-agriculture-technology-associate-in-science-a-s-fall-2026",
+   "title": "Sustainable Agriculture Technology - Associate in Science (A.S.)",
+   "h1": "Sustainable Agriculture Technology - Associate in Science (A.S.)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3174,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -4903,7 +4938,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 100
   }
  },
  {
@@ -5216,12 +5252,23 @@
   "title": "Sustainable Agriculture Technology",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/sustainable-agriculture-technology-certificate-of-achievement-fall-2024",
+   "title": "Sustainable Agriculture Technology Certificate of Achievement",
+   "h1": "Sustainable Agriculture Technology Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6285,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -5234,7 +5281,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 100
   }
  },
  {
@@ -6724,12 +6772,23 @@
   "title": "Graphic Design",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/graphic-design-associate-in-science-a-s-fall-2026",
+   "title": "Graphic Design - Associate in Science (A.S.)",
+   "h1": "Graphic Design - Associate in Science (A.S.)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5838,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -6743,7 +6802,8 @@
     "title_share": 1.0,
     "heading_share": 1.0
    },
-   "took_from": "20410"
+   "took_from": "20410",
+   "self_test_score": 100
   }
  },
  {
@@ -7113,12 +7173,23 @@
   "title": "Berry Production",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/berry-production-certificate-of-completion-summer-2023",
+   "title": "Berry Production Certificate of Completion",
+   "h1": "Berry Production Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1465,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -7131,7 +7202,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 100
   }
  },
  {
@@ -7844,12 +7916,23 @@
   "title": "Creative Careers",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/creative-careers-certificate-of-achievement-fall-2026",
+   "title": "Creative Careers Certificate of Achievement",
+   "h1": "Creative Careers Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3365,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -7862,7 +7945,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 100
   }
  },
  {
@@ -7870,12 +7954,23 @@
   "title": "Sustainable and Organic Food Production",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/sustainable-and-organic-food-production-certificate-of-achievement-fall-2026",
+   "title": "Sustainable and Organic Food Production Certificate of Achievement",
+   "h1": "Sustainable and Organic Food Production Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5097,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -7888,7 +7983,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 100
   }
  },
  {
@@ -9142,12 +9238,23 @@
   "title": "Digital Fabrication and Art Making",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/digital-fabrication-and-art-making-certificate-of-achievement-fall-2026",
+   "title": "Digital Fabrication and Art Making Certificate of Achievement",
+   "h1": "Digital Fabrication and Art Making Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3353,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -9160,7 +9267,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 100
   }
  },
  {
