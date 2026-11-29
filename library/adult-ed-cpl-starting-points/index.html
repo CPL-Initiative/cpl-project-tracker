@@ -76,7 +76,7 @@ a.fact b{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 .cplchip[aria-expanded="true"] svg{transform:translate(.1em,.02em) rotate(150deg)}
 @media (prefers-reduced-motion:reduce){.cplchip svg{transition:none}}
 /* the chip follows the title's last word */
-.credcell{display:inline-grid;grid-template-columns:minmax(0,auto) auto;align-items:start;column-gap:.4em;min-width:0;max-width:100%}.credcell .cplchip{margin-left:0}.credcell .rowbtn{min-width:0}
+.credcell{display:inline-grid;grid-template-columns:minmax(min-content,auto) auto;align-items:start;column-gap:.4em;max-width:100%}.credcell .cplchip{margin-left:0}@media (max-width:900px){.qt .credcell{grid-template-columns:minmax(0,1fr)}.qt .credcell .cplchip{justify-self:start}}.credcell .rowbtn{min-width:0}
 /* body */
 main{padding-block:16px 28px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:grid;gap:14px;min-width:0}
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px}
