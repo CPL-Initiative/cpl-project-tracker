@@ -954,6 +954,53 @@ def near_miss(program: dict, pages: list[dict]) -> dict | None:
                            for t in (got.get("tabPanels") or [])][:8]}
 
 
+def file_low_coverage(college: str, program: dict, reg: dict, nm: dict | None, pages: list[dict],
+                      taken: set) -> dict | None:
+    """low_coverage_source, and the page it files joins `taken` at once (S753, the second reader's finding 2): the set
+    was built once from the pages given before the loop, so two programs near-missing the same page were both filed
+    on it. The first one filed holds it; the next is refused, as a page another program was given always is."""
+    rec = low_coverage_source(college, program, reg, nm, pages, taken)
+    if rec is not None:
+        taken.add(rec["source"]["url"])
+    return rec
+
+
+def low_coverage_source(college: str, program: dict, reg: dict, nm: dict | None, pages: list[dict],
+                        taken: set) -> dict | None:
+    """Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 7: the source record of a program
+    no page was accepted for, from its near miss, where the page names the program's title and award (the capture's
+    label: award 1, every title word) and the only reason it lost was the share of the listed courses it prints
+    (near_miss why "coverage ..." or "coarse net ..."); else None. A page another program was given, or one rules B, C
+    and A refuse (RC.site_page: a course-descriptions or GE page stays hard), is never filed. The record is a
+    sitemap_page source with low_coverage true and its near miss beside it, so X.sendable() sends it and its bar
+    carries the flag low_page_coverage."""
+    if not nm or not nm.get("url") or nm["url"] in taken:
+        return None
+    lab = nm.get("label") or {}
+    why = nm.get("why") or ""
+    if lab.get("award") != 1 or float(lab.get("title") or 0) < 0.99 or not why.startswith(("coverage ", "coarse net")):
+        return None
+    pg = next((p for p in pages if p.get("url") == nm["url"]), None)
+    if pg is None:
+        return None
+    got = pg.get("got") or {}
+    courses = program.get("closed_list") or []
+    fb = P.find_codes(pg.get("body") or got.get("body") or "", courses)
+    fc = P.find_codes(pg.get("content") or got.get("content") or "", courses)
+    text, found, field = P.best_text(got, fb, fc, courses)
+    kept, _ = RC.site_page(pg, program, text, found, field)
+    if kept is None or not (kept[0] or "").strip():
+        return None
+    text, found, field = kept
+    rec = source_record(college, program, reg, {"url": pg["url"], "got": got, "field": field, "text": text,
+                                                "found": found, "coverage": P.coverage(found, courses),
+                                                "label": {"award": lab.get("award"), "title": lab.get("title")}},
+                        "sitemap_page")
+    rec["low_coverage"] = True
+    rec["near_miss"] = nm
+    return rec
+
+
 def choose_page(program: dict, pages: list[dict]) -> dict | None:
     """The program's best page, ignoring the other programs (assign() decides
     between them)."""
@@ -1380,9 +1427,9 @@ def _compete(ranked: dict[str, list[dict]]) -> dict[str, dict]:
 # found 63% of the closed-list programs statewide and none at Cerritos or Riverside City (S652).
 NCL_LOOKUP_ENV = "NCL_CATALOG_LOOKUP"   # "0" (or off, false, no) runs a capture as before S652
 NCL_OWN = 1.0                           # a reading's words and the title's words are one set (round three)
-NCL_FLOOR = 0.8                         # the self-test's recall below which a college is not looked up
-NCL_MIN_TESTED = 10                     # fewer closed-list programs on read pages than this: no test, no lookup
-NCL_LIST_FLOOR = 0.95                   # the catalog list's own recall below which nothing is filed not_listed
+NCL_FLOOR = 0.8                         # the self-test's old floor: since S752 a measure on the bar, never a skip
+NCL_MIN_TESTED = 10                     # fewer tested than this: a discount on the bar (S752), never a skip
+NCL_LIST_FLOOR = 0.95                   # the catalog list's old floor: since S752 its recall is the confidence
 PAGE_EXT = re.compile(r"\.(?:php|xml|s?html?|aspx?)$", re.I)
 # A query parameter that names no program: Acalog's print view (El Camino's preview_program.php?catoid=13&
 # poid=3523&print, every filed address) and tracking tags. catoid and poid name the program and stay.
@@ -1947,8 +1994,14 @@ def ncl_list_test(programs: list[dict], pages: list[dict], own: dict[str, str], 
     missed = [p["control_number"] for p in tested if not any(ncl_match(e, p) for e in lists)]
     n = len(tested)
     recall = round((n - len(missed)) / n, 3) if n else None
+    # Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 11: the list's recall is the
+    # confidence of what it says (score, with conversion 13's sample discount under NCL_MIN_TESTED), never a floor:
+    # any list with a tested program gives its reason. above_floor keeps what NCL_LIST_FLOOR would have said.
+    import _program_confidence_bar as B
+    score_ = int(round(100 * recall * B.sample_discount(n, NCL_MIN_TESTED))) if n else None
     return {"tested": n, "on_list": n - len(missed), "recall": recall, "missed": missed[:20],
-            "files_not_listed": bool(n >= NCL_MIN_TESTED and recall >= NCL_LIST_FLOOR)}
+            "files_not_listed": bool(n), "score": score_,
+            "above_floor": bool(n >= NCL_MIN_TESTED and recall >= NCL_LIST_FLOOR)}
 
 
 # ── a page a closed-list program holds wrongly, given back (S668) ───────────────────────────────────────
@@ -1963,7 +2016,7 @@ def ncl_list_test(programs: list[dict], pages: list[dict], own: dict[str, str], 
 # that page keeps it (yield_unjudged), and so does one whose record passes (yield_refused_passing): Lemoore's 43533
 # passes every check on the "Networking Fundamentals (COA)" page, so that page is functionally its own. The holder
 # files page_claimed, with the page in lost_pages and the taker in yielded_to, so it stays in Still to pass, and
-# keep_no_read carries only a passing record, so its failing record is not carried. A college under the self-test's
+# keep_no_read never carries a failing record read from a page it lost (S752), so its failing record is not carried. A college under the self-test's
 # floor, a re-read and a prior-year read look nothing up, so none of them yields a page.
 # A yield stands on the next capture (the #3408 review): the filing drops the holder's failing record, so the next
 # capture finds none, and the page would go back to the holder, be extracted again and refile the failing record. A
@@ -2058,16 +2111,23 @@ def ncl_lookup(programs: list[dict], pages: list[dict], own: dict[str, str], lis
     """({control number: answer} for each no-closed-list program, the self-test). An answer is found (with
     the page); not_matched with the reason (title_has_no_words for a title of decorations alone;
     absent_from_catalog_list where no page read names the program, the capture holds the catalog's own list,
-    `listed`, that list passes its own test, and it lacks the program); or not_searched when the page self-test
-    fails. This slice files no not_listed (round three): the claim "not
+    `listed`, that list passes its own test, and it lacks the program). Since S752 (Sam, 2026-11-28,
+    r-no-hard-gates-confidence-bars-sam-2026-11-28, conversions 5 and 13) a self-test under the floor, or on fewer
+    than NCL_MIN_TESTED programs, no longer skips the lookup: every answer carries the college's self-test score
+    (self_test_score, kb/_program_confidence_bar.py self_test_factor) and, where the old floor would have skipped it,
+    below_floor; a page yield (ncl_yield) still runs only where the self-test clears, since it takes a page and its
+    record away from another program. This slice files no not_listed (round three): the claim "not
     listed in the catalog" waits for slice B, with its own gate; ncl_list_test is measured, not applied. own: {control number: page_stem()} of each closed-list program's page, which it claims
     first; named: the ones whose page names them by the search's own label (ncl_self_test). filed(control
     number): a closed-list program's filed record, or None; given, a found answer may take its page from the
     closed-list program holding it (ncl_yield, S668), naming it as took_from, and one that may not names why
     (yield_held: the holder, unjudged or refused_passing, and why); not given, no page moves. yielded: the filed
     capture's yields (ncl_filed_yields), which stand without the holder's record."""
+    import _program_confidence_bar as B
     feats = ncl_pages(pages, college, catalog_year)
     test = ncl_self_test(programs, feats, own, named)
+    test["score"] = B.self_test_factor(test)
+    test["sample"] = B.sample_discount(test.get("tested"), NCL_MIN_TESTED)
     claimed = ncl_claims(own, feats)
     lists = [ncl_page(e) for e in listed] if listed is not None else None
     test["catalog_list"] = ncl_list_test(programs, feats, own, lists) if lists is not None else None
@@ -2079,11 +2139,6 @@ def ncl_lookup(programs: list[dict], pages: list[dict], own: dict[str, str], lis
         cn = prog["control_number"]
         if not ncl_title_forms(prog.get("title")):
             out[cn] = {"result": "not_matched", "why": "title_has_no_words"}
-        elif not test["searches"]:
-            out[cn] = {"result": "not_searched", "why": "the matcher found %s of %s closed-list programs on their own "
-                       "page, %d on another program's and %d off their own page (floor %.0f%% of at least %d, none false)"
-                       % (test["hits"], test["tested"], test["false"], test["false_off_own"], NCL_FLOOR * 100,
-                          NCL_MIN_TESTED)}
         else:
             # The pages read are the catalog; the list is only its index (COBIx on #3300). The page search runs
             # first, and absent_from_catalog_list replaces its reason only when it found no page at all and the
@@ -2092,16 +2147,24 @@ def ncl_lookup(programs: list[dict], pages: list[dict], own: dict[str, str], lis
             ans = ncl_answer(prog, feats, claimed, programs)
             if (ans["result"] == "not_matched" and ans["why"] == NCL_NO_PAGE and list_ok
                     and not any(ncl_match(e, prog) for e in lists)):
-                ans = {"result": "not_matched", "why": "absent_from_catalog_list"}
+                ans = {"result": "not_matched", "why": "absent_from_catalog_list",
+                       "list_confidence": test["catalog_list"]["score"]}
             # A page a closed-list program holds wrongly, given back (ncl_yield, S668): only where the capture
             # passes the read filed now (filed), and only a page the answer says went to closed-list.
             y = (ncl_yield(prog, feats, claimed, programs, filed, catalog_year, yielded)
-                 if filed is not None and ans["result"] == "not_matched" and ans["why"].startswith(NCL_WENT_TO)
-                 else None)
+                 if filed is not None and test["searches"] and ans["result"] == "not_matched"
+                 and ans["why"].startswith(NCL_WENT_TO) else None)
             if y and y["held"]:
                 ans = dict(ans, yield_held={"holder": y["holder"], "held": y["held"], "why": y["why"]})
             elif y:
                 ans = dict(y["answer"], took_from=y["holder"])
+            ans = dict(ans, self_test_score=test["score"])
+            if not test["searches"]:
+                # What the old floor would have said (it skipped the lookup); the score is on the bar instead.
+                ans["below_floor"] = ("the matcher found %s of %s closed-list programs on their own page, %d on another "
+                                      "program's and %d off their own page (the old floor: %.0f%% of at least %d, none "
+                                      "false)" % (test["hits"], test["tested"], test["false"], test["false_off_own"],
+                                                  NCL_FLOOR * 100, NCL_MIN_TESTED))
             out[cn] = ans
     return out, test
 
@@ -2116,10 +2179,10 @@ def ncl_account(recs: list[dict], answers: dict[str, dict], test: dict, catalog_
     closed-list program holding it (holder, taker, the page and its heading, and catalog_year, the year the lookup
     ran under, which a later capture's filed yield must match: ncl_capture_yields); yield_unjudged and
     yield_refused_passing: the candidates whose page stayed (ncl_yield, S668).
-    found_read (S750): given only where the college asks for its found pages to be read (ncl_asks_found):
-    the recall the capture measured (ncl_found_recall) and whether it read them. The account then carries it with
-    how many found pages were filed as sources and how many stayed unfiled, by reason, and each found program says
-    which it was. A college that does not ask gets the account it always got, key for key."""
+    found_read (S750; every college since conversion 4): the recall the capture measured (ncl_found_recall), that
+    it read them and the page-finder score. The account carries it with how many found pages were filed as sources
+    and how many stayed unfiled, by reason, and each found program says which it was. Called without it (a test, an
+    older account), the account has no found_read, key for key as before S750."""
     by: dict[str, int] = {}
     for a in answers.values():
         by[a["result"]] = by.get(a["result"], 0) + 1
@@ -2175,11 +2238,9 @@ def ncl_account(recs: list[dict], answers: dict[str, dict], test: dict, catalog_
 # ── the found page as the program's source (S748, S652's slice B) ───────────
 # The lookup above only records: a program with no list in the Program Course File keeps method no_closed_list, no
 # source and no text beside its found page, so no read ever sends it (Skyline: 55 found pages, none read; 194 Active
-# programs at 14 colleges on the filed captures of 2026-11-28). Where the college asks (S750: the map
-# "read_found_pages" at the top of kb/program_requirements_reconcile.json, ncl_asking; S748 kept a key in the
-# college's entry) and its measured recall clears the floor, capture() files the found page as the program's source,
-# method catalog_lookup, with the page's text, so a paid read can name it. OFF for every college that does not ask:
-# its capture files what it filed before, byte for byte (tests/program_requirements_found_pages_s748_test.py).
+# programs at 14 colleges on the filed captures of 2026-11-28). At every college (conversion 4 of Sam's no-hard-gates
+# ruling, 2026-11-28), capture() files the found page as the program's source, method catalog_lookup, with the page's
+# text, so a paid read can name it; the recall measured below goes on the record's confidence bar.
 #
 # A found page is filed only where it is the program's own by the reader's page checks as well as by the lookup:
 # rules B, C and A (RC.site_page: never a course-descriptions or general-education page, the text read with every
@@ -2191,11 +2252,9 @@ def ncl_account(recs: list[dict], answers: dict[str, dict], test: dict, catalog_
 # the extraction's bar, a share of listed codes, does not apply: X.sendable() sends it on its method alone.
 #
 # ROUND 2 (S750), on the S748 second reader's findings.
-#   THE OPT-IN IS TIED TO A MEASURED RECALL. The key alone was a hand-edited name set (the reader: Glendale, 8 of 165
-#   right on the filed pages). The key now only asks. The capture answers by measuring, on the pages it read that
-#   day, how the lookup does on programs whose answer is already held (ncl_found_recall), and files found pages only
-#   where that recall clears the floor (ncl_reads_found). The capture's account carries the measurement
-#   (found_read), so a branch that holds only capture_preview.json says why a college's pages were or were not filed.
+#   A MEASURED RECALL. The capture measures, on the pages it read that day, how the lookup does on programs whose
+#   answer is already held (ncl_found_recall). Since conversion 4 the measurement is the found records' page_finder
+#   score on the bar, and no gate; the capture's account carries it (found_read).
 #   ONE PAGE, TWO ADDRESSES. Free capture 46126538324 (Skyline, the key on) filed 0 of its 55 found pages as a
 #   source (by_method no_closed_list 86, would_extract 1 program), and its account did not say why. The cause, read
 #   from the code and the committed files, since a run's artifact cannot be read from a session: S748 filed a found
@@ -2206,7 +2265,6 @@ def ncl_account(recs: list[dict], answers: dict[str, dict], test: dict, catalog_
 #   alone, and 26 are certificates, whose pages rule B's general-education test seldom refuses. The page filed is
 #   now the one the answer names by its whole address, the page the lookup matched, and the account names each
 #   unfiled page's reason (ncl_account, found_read), so the next capture confirms or refutes this.
-NCL_READ_KEY = "read_found_pages"
 NCL_FOUND_METHOD = "catalog_lookup"
 # The floor for reading found pages. NCL_READ_FLOOR is the lookup's own floor (NCL_FLOOR, 0.8), set in S652 for the
 # same matcher's self-test, taken here unchanged so no figure is fitted to the colleges it admits. A wrong answer is
@@ -2216,22 +2274,13 @@ NCL_READ_FLOOR = NCL_FLOOR
 NCL_READ_MIN_TESTED = 30
 
 
-def ncl_asking() -> dict[str, str]:
-    """{college: why} of the colleges that ask for their found pages to be read: the map under NCL_READ_KEY at the top
-    of kb/program_requirements_reconcile.json, beside "colleges" and never inside it. A college's entry under
-    "colleges" says it has correction rules of its own (the Commons reads the entry's presence,
-    kb/_build_commons_data_status.py correction_rule_colleges), and five of the first twelve colleges to ask have
-    none, so the ask does not live there. No map, or a college absent from it, is no ask."""
-    import _program_requirements_reconcile as R
-    with open(R.STEPS, encoding="utf-8") as fh:
-        asking = json.load(fh).get(NCL_READ_KEY)
-    return asking if isinstance(asking, dict) else {}
-
-
-def ncl_asks_found(college: str) -> bool:
-    """Whether the college asks for its found pages to be read (ncl_asking). Asking does not switch the read on:
-    ncl_reads_found() also needs the measured recall."""
-    return college in ncl_asking()
+# Sam, 2026-11-28 3:17 PM PT (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 4: the found pages are
+# filed at every college. The opt-in map ("read_found_pages" in kb/program_requirements_reconcile.json) and its
+# readers are gone, and so is the gate (0.8 of at least 30 tested, none wrong; this morning's per-college zero-wrong
+# gate, #3967): the capture measures the recall on its own pages as before, and the measurement goes on each found
+# record's confidence bar (kb/_program_confidence_bar.py page_finder, right of tested less the confirmed oracle
+# errors below; a sample under NCL_READ_MIN_TESTED is a discount). "clears" stays in the measurement as what the
+# old floor would have said, read by nothing that files.
 
 
 # Sam, 2026-11-28 11:24 AM PT: a CONFIRMED oracle error, where the finder picked the right page and the saved
@@ -2331,9 +2380,9 @@ def ncl_found_recall(programs: list[dict], pages: list[dict], filed, college: st
 
 
 def ncl_reads_found(college: str, recall: dict | None) -> bool:
-    """Whether the capture files the college's found pages as sources: the college asks (ncl_asks_found) and
-    the recall this capture measured on its own pages clears the floor (ncl_found_recall). No recall is no read."""
-    return ncl_asks_found(college) and bool((recall or {}).get("clears"))
+    """Whether the capture files the college's found pages as sources: at every college, whatever the recall
+    (conversion 4). The recall this capture measured (ncl_found_recall) rides on the bar, never on this answer."""
+    return True
 
 
 def ncl_found_page(answer: dict | None, pages: list[dict]) -> tuple[dict | None, str | None]:
@@ -2383,7 +2432,7 @@ def ncl_found_source(college: str, program: dict, reg: dict, answer: dict | None
 
 def ncl_filed(college: str, rec: dict, program: dict, reg: dict, answer: dict, pages: list[dict], on: bool) -> dict:
     """What capture() files for a looked-up program: its no_closed_list record with the lookup's answer, as before
-    S748; or, where the college opted in (on) and the answer is found, the found page as its source
+    S748; or, where on (every college since conversion 4) and the answer is found, the found page as its source
     (ncl_found_source), or the same record with why the page stays unfiled."""
     rec["catalog_lookup"] = answer
     if not on or answer.get("result") != "found":
@@ -2398,22 +2447,22 @@ def ncl_filed(college: str, rec: dict, program: dict, reg: dict, answer: dict, p
 def ncl_file_found(college: str, recs: list[dict], programs: list[dict], pages: list[dict], answers: dict[str, dict],
                    reg: dict, filed, write=None) -> dict | None:
     """capture()'s step after the lookup: each looked-up program's record in recs is replaced by what ncl_filed()
-    files for it, and written (write(rec)). A found page becomes a source only where the college asks
-    (ncl_asks_found) and the recall measured here clears the floor (ncl_found_recall on the pages this capture
-    read, against the passing records filed for the college, filed(control number)). Returns the measurement with
-    reads (whether the pages were filed), or None for a college that does not ask: nothing is measured for it, and
-    it files what it filed before S748."""
-    found_read = None
-    if ncl_asks_found(college):
-        found_read = ncl_found_recall(programs, ncl_pages(pages, college, reg.get("catalog_year")), filed, college)
-        found_read["reads"] = ncl_reads_found(college, found_read)
-        print("found pages: the lookup finds %d of %d held answers on these pages (wrong %d, not found %d; the floor "
-              "is %.0f%% of at least %d, none wrong): %s"
-              % (found_read["right"], found_read["tested"], found_read["wrong"], found_read["not_found"],
-                 NCL_READ_FLOOR * 100, NCL_READ_MIN_TESTED,
-                 "the found pages are filed as sources" if found_read["reads"] else "no found page is filed"),
-              flush=True)
-    on = bool(found_read and found_read["reads"])
+    files for it, and written (write(rec)). At every college (conversion 4, r-no-hard-gates-confidence-bars-sam-
+    2026-11-28) the recall is measured here (ncl_found_recall on the pages this capture read, against the passing
+    records filed for the college, filed(control number)) and every found page the reader's page checks keep becomes
+    a source; the measurement's page_finder score (kb/_program_confidence_bar.py) goes on each found record's bar.
+    Returns the measurement with reads (true) and bar."""
+    import _program_confidence_bar as B
+    found_read = ncl_found_recall(programs, ncl_pages(pages, college, reg.get("catalog_year")), filed, college)
+    found_read["reads"] = ncl_reads_found(college, found_read)
+    found_read["bar"] = B.page_finder_factor(found_read)
+    print("found pages: the lookup finds %d of %d held answers on these pages (wrong %d, not found %d); the found "
+          "pages are filed as sources at a page-finder score of %d (the old floor, %.0f%% of at least %d and none "
+          "wrong, would have %s)"
+          % (found_read["right"], found_read["tested"], found_read["wrong"], found_read["not_found"], found_read["bar"],
+             NCL_READ_FLOOR * 100, NCL_READ_MIN_TESTED, "cleared" if found_read["clears"] else "held them"),
+          flush=True)
+    on = True
     by_cn = {p["control_number"]: p for p in programs}
     for i, rec in enumerate(recs):
         ans = answers.get(rec["control_number"])
@@ -6568,6 +6617,7 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                     print("::warning::%s %s: the reconcile entry's site_pages pin is refused (%s); no page is read "
                           "for it" % (college, cn, got["why"]), flush=True)
         refused = {}
+        taken = {((g or {}).get("best") or {}).get("url") for g in given.values()} - {None}
         if platform == "coursedog":
             own_codes, shared_codes = cd_read_codes(os.path.join(COLLEGE_DIR, slug_of(college)),
                                                     (report.get("coursedog") or {}).get("root") or start)
@@ -6629,7 +6679,15 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                 if best and best.get("pinned"):
                     rec["source"]["pinned"] = True
                 if not best:
-                    rec["near_miss"] = near_miss(prog, pages)
+                    nm = near_miss(prog, pages)
+                    # Conversion 7: a page that names the title and award, short only on the listed share, is filed.
+                    low = file_low_coverage(college, prog, reg, nm, pages, taken)
+                    if low is not None:
+                        rec = low
+                    else:
+                        rec["near_miss"] = nm
+            if (rec.get("source") or {}).get("url") and rec.get("method") != "not_found":
+                taken.add(rec["source"]["url"])   # S753, finding 2: a page filed here is held from the next program
             recs.append(rec)
             _write(os.path.join(out_dir, "sources", prog["control_number"] + ".json"), rec)
             print("%-6s %-12s cov %-5s %s" % (prog["control_number"], rec["method"][:12], rec["coverage"],
@@ -6657,8 +6715,8 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                 recs[i].update(lost_pages=[lost], yielded_to=taker)
                 _write(os.path.join(out_dir, "sources", rec["control_number"] + ".json"), recs[i])
                 print("%-6s page_claimed %s (yielded to %s)" % (rec["control_number"], lost, taker), flush=True)
-            # S748, S750: each looked-up program's record, a found page as its source only where the college
-            # asks and the recall this capture measures on its own pages clears the floor (ncl_file_found).
+            # S748, S750, S752: each looked-up program's record, a found page as its source at every college, the
+            # recall this capture measures on its own pages on the record's bar (ncl_file_found).
             found_read = ncl_file_found(
                 college, recs, programs, pages, answers, reg, ncl_filed_records(folder),
                 lambda rec: _write(os.path.join(out_dir, "sources", rec["control_number"] + ".json"), rec))
@@ -7432,10 +7490,17 @@ def kept_year(rec, year: str | None):
 
 
 def keep_no_read(keep_from: str, out_dir: str, srcs: list[dict], year: str | None = None) -> list[dict]:
-    """Copy each passing filed record (passes_live) of a program read as not_found or page_claimed, whose
-    source names a state status in CURRENT_STATUS, into out_dir's records as filed (kept_year: with the year
-    it was read from), and return one entry per record kept: its method and the reason the read gave (the near
-    miss's why, or the pages it lost), its status, and the filed record's source and run."""
+    """Copy each filed record of a program read as not_found or page_claimed, whose source names a state status in
+    CURRENT_STATUS, into out_dir's records as filed (kept_year: with the year it was read from), and return one entry
+    per record kept: its method and the reason the read gave (the near miss's why, or the pages it lost), its status,
+    the filed record's source and run, and whether it passes.
+    Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 9: a failing record is kept too,
+    marked kept_failing so its bar carries the flag kept_failing_record; a page the latest read refused (rule B's
+    course-descriptions page at City College of San Francisco, Santa Rosa and Ohlone) reaches no page, so it never
+    replaces the record. What stays hard: a record kept_no_read never carries is one the bar refuses (no record, a
+    known-wrong page: kb/_program_confidence_bar.py refusal), and one read from a page the latest capture gave to
+    another program (a page_claimed source's lost_pages), since that page is the other program's."""
+    import _program_confidence_bar as B
     out = []
     for src in srcs:
         cn = src.get("control_number")
@@ -7444,15 +7509,24 @@ def keep_no_read(keep_from: str, out_dir: str, srcs: list[dict], year: str | Non
         status = src.get("status")
         if str(status) not in CURRENT_STATUS:
             continue
-        filed = _passing_filed(os.path.join(keep_from, "records", cn + ".json"))
-        if not filed:
+        filed = _filed(os.path.join(keep_from, "records", cn + ".json"))
+        if not filed or B.refusal(filed, src):
             continue
-        _write(os.path.join(out_dir, "records", cn + ".json"), kept_year(filed, year))
+        lost = src.get("lost_pages") or src.get("pages") or []
+        passing = _passing_filed_rec(filed)
+        if not passing and src["method"] == "page_claimed" and any(
+                same_address(filed.get("source_url") or "", u) or page_stem(filed.get("source_url") or "") == page_stem(u)
+                for u in lost if isinstance(u, str)):
+            continue
+        kept = kept_year(filed, year)
+        if not passing:
+            kept = dict(kept, kept_failing=True)
+        _write(os.path.join(out_dir, "records", cn + ".json"), kept)
         near = src.get("near_miss") or {}
         out.append({"control_number": cn, "title": src.get("title"), "award": src.get("award"),
                     "method": src["method"], "status": status,
                     "why": near.get("why") if src["method"] == "not_found" else "its pages went to other programs",
-                    "lost_pages": src.get("lost_pages") or src.get("pages") or [],
+                    "lost_pages": lost, "passing": passing,
                     "filed_source_url": filed.get("source_url"), "filed_run": filed.get("extracted_run")})
     return out
 
@@ -7796,8 +7870,9 @@ def extract(out_dir: str, shard: int, shards: int, run_id: str | None, workers: 
                     no_srcs.append(src)
             no_read = keep_no_read(keep_from, out_dir, no_srcs, keep_year)
             for e in no_read:
-                print("%-6s kept: %s (%s); the passing filed record stays" % (e["control_number"], e["method"],
-                                                                             e["why"]), flush=True)
+                print("%-6s kept: %s (%s); the %s filed record stays" % (
+                    e["control_number"], e["method"], e["why"], "passing" if e["passing"] else "failing (flagged)"),
+                    flush=True)
         if unbound_kept or forced_unbound or no_read:
             acct = {"programs": unbound_kept + [e["control_number"] for e in no_read], "forced_unbound": forced_unbound}
             if no_read:
@@ -8705,7 +8780,9 @@ def file_prior(dest: str, out_dir: str, report: dict) -> int:
             srcs[src["control_number"]] = dict(
                 {k: src.get(k) for k in ("control_number", "title", "award", "shape", "method", "coverage",
                                          "codes_found", "source")},
-                listed=len(src.get("closed_list") or []), text_chars=len(src.get("text") or ""), catalog_year=year)
+                listed=len(src.get("closed_list") or []), text_chars=len(src.get("text") or ""), catalog_year=year,
+                # S752, conversion 10: a read whose text reached TEXT_CAP is flagged on its bar (text_truncated).
+                text_truncated=len(src.get("text") or "") >= P.TEXT_CAP)
     index_path = os.path.join(dest, "sources.json")
     index = []
     if os.path.isfile(index_path):
@@ -8904,7 +8981,8 @@ def file_run(college: str, out_dir: str, run_id: str | None) -> int:
             continue
         entry = dict({k: src.get(k) for k in ("control_number", "title", "award", "shape", "method",
                                               "coverage", "codes_found", "source")},
-                     listed=len(src.get("closed_list") or []), text_chars=len(src.get("text") or ""))
+                     listed=len(src.get("closed_list") or []), text_chars=len(src.get("text") or ""),
+                     text_truncated=len(src.get("text") or "") >= P.TEXT_CAP)
         if src.get("catalog_lookup"):
             entry["catalog_lookup"] = src["catalog_lookup"]   # a no-closed-list program's answer (S652)
         index.append(entry)
@@ -9008,6 +9086,16 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
     owners_path = os.path.join(dest, "tab_owners.json")
     owners = tab_owners_file(owners_path, college) if os.path.isfile(owners_path) else {}
     refused = {e["control_number"]: e for e in wrong_tabs(dest, cap, owners)}
+    # The confidence bar and its flags ride in checks (Sam, 2026-11-28; r-no-hard-gates-confidence-bars-sam-2026-11-28):
+    # assess() reads the record, its sources.json entry and, for a found page, the capture's page-finder measures.
+    import _program_confidence_bar as B
+    try:
+        with open(os.path.join(dest, "sources.json")) as fh:
+            srcs_by_cn = {str(e.get("control_number")): e for e in json.load(fh) if isinstance(e, dict)}
+    except (OSError, ValueError):
+        srcs_by_cn = {}
+    holders = B.url_holders(list(srcs_by_cn.values()))   # S753, finding 1: a page another program was read from
+    lookup = {k: v for k, v in ((cap.get("catalog_lookup") or {}).items()) if k in ("self_test", "found_read")}
     failing_held = set(summ.get("held_failing_on_main") or []) | set(
         (held_summary(dest, summ).get("held_failing_on_main") or []))
     rows, skipped = [], []
@@ -9039,12 +9127,16 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
             why = "a total that is not a number"
         elif not run.isdigit():
             why = "no extraction run"
-        elif places_none(rec.get("score")):
+        elif places_none(rec.get("score")) and B.refusal(rec, srcs_by_cn.get(str(key)), holders):
+            # Conversion 8 (S752): only where the page does not name the program's title and award; one that does is
+            # loaded with its bar (places_none_of_list, course_list_match 10).
             why = "places none of its listed courses (another program's page)"
         if why:
             skipped.append({"control_number": key, "why": why})
             continue
         score = rec.get("score") or {}
+        src = srcs_by_cn.get(str(key))
+        bar = B.assess(rec, src, lookup if (src or {}).get("method") == NCL_FOUND_METHOD else None, holders=holders)
         rows.append({
             "college": college, "control_number": key,
             # A record carried from an earlier capture keeps that capture's year (carry_refused).
@@ -9066,7 +9158,9 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
                           if score.get("gaps") else {}),
                        **({"confidence": score.get("confidence")} if score.get("gaps") or score.get("confidence")
                           else {}),
-                       **({"confidence_notes": score["confidence_notes"]} if score.get("confidence_notes") else {})},
+                       **({"confidence_notes": score["confidence_notes"]} if score.get("confidence_notes") else {}),
+                       # One 0-100 bar and its public flags (kb/_program_confidence_bar.py names both fields).
+                       **B.checks_fields(bar)},
             "extracted_run": run})
     return rows, skipped
 

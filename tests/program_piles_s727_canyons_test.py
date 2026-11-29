@@ -170,12 +170,15 @@ for r in rec["records"]:
     img = images[(COLLEGE, r["control_number"])]
     check((img["checks"].get("gaps") or []) == [r["moves_to"]], "%s: the image carries its gap" % r["control_number"])
     if r["write"] == "update":
-        check(img["checks"] == r["after_image"]["checks"], "%s: the load posts the after-image" % r["control_number"])
+        check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s: the load posts the after-image" % r["control_number"])
         check(img["record"] == r["before_image"]["record"], "%s: the record is unchanged" % r["control_number"])
         check(str(r["before_image"]["extracted_run"]) == str(r["extracted_run"]),
               "%s: the plan keeps its run" % r["control_number"])
     else:
-        check({k: img[k] for k in r["after_image"]} == r["after_image"], "43388: the load posts the inserted image")
+        _wb = __import__("_receipt_fields").receipt_view   # the receipt predates the bar (S752): compare without it
+        check({k: (_wb(img[k]) if k == "checks" else img[k]) for k in r["after_image"]}
+              == {k: (_wb(v) if k == "checks" else v) for k, v in r["after_image"].items()},
+              "43388: the load posts the inserted image")
 check(os.path.isfile(W._path("43388")) and not os.path.exists(W._held_path("43388")),
       "43388 moved from held_for_person/ to records/")
 c43388 = W._load("43388")["score"]["confidence"]

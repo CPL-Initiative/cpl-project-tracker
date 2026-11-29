@@ -1659,18 +1659,29 @@ try:
     rec("00008", score={"coverage": {"pass": True, "placed": 0, "listed": 6}, "invented": {"pass": True},
                         "arithmetic": {"status": "unstated"}, "pass": True})
     rows, skipped = C.load_rows("Cerritos College", folder=tmp)
-    check([r["control_number"] for r in rows] == ["00001", "00002"]
-          and [s["control_number"] for s in skipped] == ["00003", "00004", "00005", "00006", "00007", "00008"],
+    check([r["control_number"] for r in rows] == ["00001", "00002", "00008"]
+          and [s["control_number"] for s in skipped] == ["00003", "00004", "00005", "00006", "00007"],
           "the load leaves out an errored record, another college's, an unknown measure, a total that is "
-          "not a number, a record with no run and one placing none of its courses, each with its reason: %r" % skipped)
-    check("another program's page" in skipped[-1]["why"],
-          "a record placing none of its listed courses is never loaded, even one that passed as scored")
+          "not a number and a record with no run, each with its reason: %r" % skipped)
+    # S753 (COBIx on #3971, under Sam's 3:17 no-hard-gates ruling, which replaces Sheet 62 card 1's "remove them"):
+    # a record placing none of its courses loads with a low bar and its flags unless another program of a different
+    # title was read from its page (kb/_program_confidence_bar.py HARD_RULES held_by_other_program).
+    r8 = next((r for r in rows if r["control_number"] == "00008"), {})
+    f8 = [f["code"] for f in (r8.get("checks") or {}).get("flags") or []]
+    check("places_none_of_list" in f8 and "label_not_title_award" in f8
+          and (r8["checks"].get("confidence_bar") or {}).get("value", 99) <= 20,
+          "a record placing none of its listed courses, on no page another program holds, loads low and flagged: %r"
+          % f8)
     check(all(not {"checked", "checked_by", "checked_at"} & set(r) for r in rows),
           "a load row never carries checked: the function writes every row unchecked")
-    check([r["extracted_run"] for r in rows] == ["37961137169", "37966828676"],
+    check([r["extracted_run"] for r in rows] == ["37961137169", "37966828676", "37961137169"],
           "each row keeps the extraction run that read it, so a record kept from an earlier run says so")
     check(set(rows[0]["record"]) == {"program", "blocks"} and rows[0]["catalog_year"] == "2026-2027"
-          and rows[0]["checks"] == {"coverage": True, "invented": True, "arithmetic": "equal", "placed": 11, "listed": 12},
+          # S752 (r-no-hard-gates-confidence-bars-sam-2026-11-28): the checks also carry the bar and its flags.
+          and {k: v for k, v in rows[0]["checks"].items() if k not in ("confidence_bar", "flags")}
+          == {"coverage": True, "invented": True, "arithmetic": "equal", "placed": 11, "listed": 12}
+          and isinstance(rows[0]["checks"]["confidence_bar"]["value"], int)
+          and 0 <= rows[0]["checks"]["confidence_bar"]["value"] <= 100 and isinstance(rows[0]["checks"]["flags"], list),
           "a row carries the record as a reader renders it (no working notes), the year, the three checks, "
           "and the scorer's placed and listed counts for the Records view")
 
@@ -1691,7 +1702,7 @@ try:
     finally:
         C.COLLEGE_DIR, C.RECEIPTS = real
     check(code == 1 and receipt["inserted_keys"] == ["00001"] and receipt["error"].startswith("batch 2")
-          and receipt["posted"] == 2 and len(receipt["skipped"]) == 6,
+          and receipt["posted"] == 3 and len(receipt["skipped"]) == 5,
           "a load that stops mid-way still files a receipt naming what it inserted and where it stopped")
     check(receipt["rollback"] and "checked = false" in receipt["rollback"] and "'00001'" in receipt["rollback"]
           and "'00002'" not in receipt["rollback"],
@@ -4649,19 +4660,22 @@ with tempfile.TemporaryDirectory() as td:
         else:
             os.environ["SUPABASE_SERVICE_KEY"] = old_key
     carried_files = sorted(os.listdir(os.path.join(out_dir, "records")))
-    check(carried_files == ["02599.json", "02600.json", "02601.json"],
-          "extract carries the page_challenged program's record, keeps the passing not_found and page_claimed ones, "
-          "and drops the failing, the teach-out, the unstated and the read one: %r" % carried_files)
+    # S752 (r-no-hard-gates-confidence-bars-sam-2026-11-28, conversion 9): the failing not_found record is kept too.
+    check(carried_files == ["02599.json", "02600.json", "02601.json", "02602.json"]
+          and json.load(open(os.path.join(out_dir, "records", "02602.json"))).get("kept_failing") is True,
+          "extract carries the page_challenged program's record, keeps the not_found and page_claimed ones (the "
+          "failing one marked kept_failing), and drops the teach-out, the unstated and the read one: %r" % carried_files)
     check(all(json.load(open(os.path.join(out_dir, "records", cn + ".json")))
               == dict(filed_rec(cn), catalog_year="2025-2026") for cn in ("02600", "02601")),
           "a record kept for no read is the filed record with the catalog year of the filing it was read in "
           "(no carried_in)")
     with open(os.path.join(out_dir, "kept_unbound_0.json")) as fh:
         no_read_acct = json.load(fh)
-    check(no_read_acct["programs"] == ["02600", "02601"]
-          and [(e["control_number"], e["method"], e["status"], e["why"]) for e in no_read_acct["no_read"]]
+    check(no_read_acct["programs"] == ["02600", "02601", "02602"]
+          and [(e["control_number"], e["method"], e["status"], e["why"]) for e in no_read_acct["no_read"]][:2]
           == [("02600", "page_claimed", "Active", "its pages went to other programs"),
               ("02601", "not_found", "Approved", "coarse net: the page's code tokens name 3 of 21 listed courses")]
+          and no_read_acct["no_read"][2]["control_number"] == "02602" and no_read_acct["no_read"][2]["passing"] is False
           and no_read_acct["no_read"][0]["lost_pages"] == [tab("CDMT-AS")]
           and no_read_acct["no_read"][1]["filed_run"] == "41055650373",
           "the run lists each kept record with its method, status and reason: %r" % no_read_acct)
@@ -4677,7 +4691,8 @@ with tempfile.TemporaryDirectory() as td:
     open(os.path.join(out_dir, "records", "11191.json"), "w").write(json.dumps(filed_rec("11191")))
     cy_rows, _ = C.load_rows("Glendale Community College", folder=out_dir)
     check({r["control_number"]: r["catalog_year"] for r in cy_rows}
-          == {"02599": "2025-2026", "02600": "2025-2026", "02601": "2025-2026", "11191": "2026-2027"},
+          == {"02599": "2025-2026", "02600": "2025-2026", "02601": "2025-2026", "02602": "2025-2026",
+              "11191": "2026-2027"},
           "a carried or kept record loads under its own catalog year, a read one under the capture's: %r"
           % {r["control_number"]: r["catalog_year"] for r in cy_rows})
 
@@ -4692,7 +4707,7 @@ with tempfile.TemporaryDirectory() as td:
           and sorted(os.listdir(os.path.join(out, "records"))) == ["11143.json"],
           "a refused program keeps its filed record; one with none is skipped; no other record is carried")
 check(C.REFUSED_METHODS == ("page_challenged",) and C.NO_PAGE_METHODS == ("not_found", "page_claimed"),
-      "carry_refused carries a refusal alone; not_found and page_claimed keep a passing record by keep_no_read")
+      "carry_refused carries a refusal alone; not_found and page_claimed keep their filed record by keep_no_read")
 
 # refile-kept (S647): the free local step over committed files, from the filing the kept records were read in
 # (main's 2025-2026 PDF filing for Glendale). (1) The no-read programs keep a passing record only with a state
@@ -5603,7 +5618,9 @@ check(all(sk[cn]["method"] == "no_closed_list" and sk[cn]["source"] is None and 
       "a looked-up program keeps method no_closed_list, no source and no text: nothing extracts it, the census counts it as before")
 check(sk["90001"]["source"]["url"] == SK + "programs/accounting-ca.php" and sk["90003"]["method"] == "sitemap_page",
       "the closed-list programs take their pages first")
-check(lk["90002"] == {"result": "not_matched", "why": "no page read names it by title and award"},
+# S752: an answer also carries the college's self-test score (and below_floor where the old floor would skip).
+_bare = lambda a: {k: v for k, v in (a or {}).items() if k not in ("self_test_score", "below_floor")}  # noqa: E731
+check(_bare(lk["90002"]) == {"result": "not_matched", "why": "no page read names it by title and award"},
       "a search that finds nothing files not_matched, never not_listed: %r" % lk["90002"])
 check(not any(a.get("result") == "not_listed" for a in lk.values()),
       "not_listed needs the catalog's own list behind it; a site search files none")
@@ -5658,16 +5675,19 @@ check(all(off_src[p["control_number"]] == sk_src[p["control_number"]] for p in S
       and {k: v for k, v in sk_rep.items() if k not in ("catalog_lookup", "seconds", "started")}
       == {k: v for k, v in off_rep.items() if k not in ("seconds", "started")},
       "the lookup leaves every closed-list program's source and the rest of the account byte for byte as before")
-# A college whose own closed-list programs the matcher does not find (their pages print another heading) is not
-# looked up: its programs file not_searched with the reason, never not_listed or not_matched.
+# A college whose own closed-list programs the matcher does not find (their pages print another heading). Since S752
+# (r-no-hard-gates-confidence-bars-sam-2026-11-28, conversion 5) it is looked up all the same: each answer carries the
+# self-test's score and the old floor's words (below_floor), and none files not_searched.
 gate_pages = {("programs/p%d.php" % i if v[1] else k): ((v[0] + " Overview Studies Extra") if v[1] else v[0], v[1])
               for i, (k, v) in enumerate(sorted(SK_PAGES.items()))}
 g_code, g_src, g_rep, _ = run_sk_capture("1", pages=gate_pages)
 g = {cn: (json.loads(t).get("catalog_lookup") or {}) for cn, t in g_src.items()}
 check(g_code == 0 and not g_rep["catalog_lookup"]["self_test"]["searches"]
       and g_rep["catalog_lookup"]["self_test"]["tested"] >= C.NCL_MIN_TESTED
-      and all(g[cn].get("result") == "not_searched" for cn in NCL_CNS),
-      "under the self-test's floor every no-closed-list program files not_searched: %r" % g_rep["catalog_lookup"]["self_test"])
+      and all(g[cn].get("result") != "not_searched" and g[cn].get("below_floor")
+              and isinstance(g[cn].get("self_test_score"), int) for cn in NCL_CNS),
+      "under the self-test's old floor every no-closed-list program is looked up, its answer marked below_floor with "
+      "the score: %r" % g_rep["catalog_lookup"]["self_test"])
 check(_rwf.get("on", _rwf.get(True))["workflow_dispatch"]["inputs"]["ncl_lookup"]["default"] == "1"
       and _rsteps["Capture"]["env"]["NCL_CATALOG_LOOKUP"] == "${{ github.event.inputs.ncl_lookup || '1' }}",
       "the college workflow's ncl_lookup input (default 1) sets the capture's NCL_CATALOG_LOOKUP")
@@ -5742,13 +5762,14 @@ check(yacct["yields"] == [{"holder": "91001", "holder_title": "Musical Theater",
 check(next(e for e in y_filed if e["control_number"] == "91001")["method"] == "page_claimed"
       and next(e for e in y_filed if e["control_number"] == "91002")["catalog_lookup"]["took_from"] == "91001",
       "the filed sources.json carries the move on both programs")
-# keep_no_read carries only a passing record: the holder's failing one is not carried.
+# keep_no_read never carries a failing record read from a page the capture gave another program (S752, conversion 9
+# keeps every other failing record): the holder's failing one is not carried.
 with tempfile.TemporaryDirectory() as ytd:
     os.makedirs(os.path.join(ytd, "keep", "records"))
     with open(os.path.join(ytd, "keep", "records", "91001.json"), "w") as fh:
         json.dump(Y_FILED["91001"], fh)
     check(C.keep_no_read(os.path.join(ytd, "keep"), os.path.join(ytd, "out"), [ys["91001"]]) == [],
-          "the holder's failing record is not carried by keep_no_read")
+          "the holder's failing record, read from the page it lost, is not carried by keep_no_read")
 # The page's own test, directly: the holder named on the page keeps it whatever its record (ncl_yield's gate (a)),
 # and a holder's passing record read from another page leaves the move unjudged.
 y_feats = C.ncl_pages([{"url": SK + p, "title": h, "h1": h} for p, (h, _) in YIELD_PAGES.items()], "Skyline College")
@@ -5774,9 +5795,11 @@ check(y_test["searches"] and y_with["91002"].get("took_from") == "91001" and "to
       and not any("yield_held" in a for a in y_without.values()),
       "the lookup moves a page only when it is given the filed records (filed); without them, none moves")
 y_under, y_under_test = C.ncl_lookup(YIELD_PROGS, y_raw, y_own, filed=lambda cn: Y_FILED.get(cn))
-check(not y_under_test["searches"] and y_under["91002"]["result"] == "not_searched"
+check(not y_under_test["searches"] and y_under["91002"].get("below_floor")
+      and y_under["91002"]["result"] != "not_searched"
       and not any("took_from" in a or "yield_held" in a for a in y_under.values()),
-      "a college under the self-test's floor yields nothing: %r" % y_under["91002"])
+      "a college under the self-test's old floor is looked up (S752) and still yields nothing, since a yield takes a "
+      "page and its record from another program: %r" % y_under["91002"])
 # A failing record moves a page only from the capture's catalog year (the #3408 review): a 2024-2025 record at the same
 # address judges no 2026-2027 page. A record naming no year reads its filing's (kept_year); both empty is one year.
 y_old, _ = C.ncl_lookup(*y_args, filed=lambda cn: dict(Y_FILED[cn], catalog_year="2024-2025") if cn in Y_FILED else None)
@@ -5859,24 +5882,42 @@ def lt_list(names):
 lt_ans, lt_test = C.ncl_lookup(lt_progs, lt_pages, lt_own, lt_list(LT + ["Accounting"]),
                                {"L%d" % i for i in range(10)})
 check(lt_test["searches"] and lt_test["catalog_list"]["files_not_listed"]
-      and lt_ans["N2"] == {"result": "not_matched", "why": "absent_from_catalog_list"}
-      and lt_ans["N1"]["result"] == "not_matched" and lt_ans["N3"] == {"result": "not_matched", "why": "title_has_no_words"},
+      and {k: v for k, v in _bare(lt_ans["N2"]).items() if k != "list_confidence"}
+      == {"result": "not_matched", "why": "absent_from_catalog_list"} and lt_ans["N2"]["list_confidence"] == 100
+      and lt_ans["N1"]["result"] == "not_matched" and _bare(lt_ans["N3"]) == {"result": "not_matched", "why": "title_has_no_words"},
       "a program absent from the catalog's own list files not_matched, absent_from_catalog_list (this slice files no "
       "not_listed, round three); a listed one with no page is not_matched; Cal-GETC, a title of decorations alone, "
       "is never looked up: %r" % lt_ans)
 lt_ans2, lt_test2 = C.ncl_lookup(lt_progs, lt_pages, lt_own, lt_list(LT[:7] + ["Accounting"]),
                                  {"L%d" % i for i in range(10)})
-check(not lt_test2["catalog_list"]["files_not_listed"] and lt_test2["catalog_list"]["recall"] == 0.7
-      and lt_ans2["N2"] == {"result": "not_matched", "why": "no page read names it by title and award"}
+# S752 (conversion 11): a list under the old 0.95 floor gives its reason all the same, its recall the confidence.
+check(lt_test2["catalog_list"]["files_not_listed"] and not lt_test2["catalog_list"]["above_floor"]
+      and lt_test2["catalog_list"]["recall"] == 0.7 and lt_test2["catalog_list"]["score"] == 70
+      and _bare(lt_ans2["N2"]) == {"result": "not_matched", "why": "absent_from_catalog_list", "list_confidence": 70}
       and not any(a.get("result") == "not_listed" for a in list(lt_ans.values()) + list(lt_ans2.values())),
-      "a list that fails its own test (Merced's 45 missed) gives no reason: the page search's own stands, and no "
-      "answer is ever not_listed: %r"
-      % lt_test2["catalog_list"])
+      "a list under the old floor (Merced's 45 missed) gives absent_from_catalog_list with its recall as the "
+      "confidence (70), and no answer is ever not_listed: %r" % lt_test2["catalog_list"])
+# S753 (the second reader's finding 4 on S752's conversion 11): a list tested on fewer programs than NCL_MIN_TESTED
+# still gives its reason, its recall discounted by the sample (conversion 13); a list no program tested gives none.
+import _program_confidence_bar as _B  # noqa: E402
+lt_ans5, lt_test5 = C.ncl_lookup(lt_progs, lt_pages[:5], lt_own, lt_list(LT[:4] + ["Accounting"]),
+                                 {"L%d" % i for i in range(5)})
+cl5 = lt_test5["catalog_list"]
+check(cl5["files_not_listed"] and not cl5["above_floor"] and cl5["recall"] == 0.8
+      and cl5["score"] == int(round(100 * 0.8 * _B.sample_discount(5, C.NCL_MIN_TESTED))) and cl5["score"] < 80
+      and lt_ans5["N2"].get("list_confidence") == cl5["score"],
+      "a list tested on 5 programs (under the 10 minimum) gives absent_from_catalog_list, its recall 0.8 discounted "
+      "by the small sample: %r" % cl5)
+lt_ans6, lt_test6 = C.ncl_lookup(lt_progs, lt_pages[:5], {}, lt_list(LT[:4] + ["Accounting"]), set())
+check(not lt_test6["catalog_list"]["files_not_listed"] and lt_test6["catalog_list"]["score"] is None
+      and lt_ans6["N2"].get("why") != "absent_from_catalog_list",
+      "a list no program tested gives no reason and no score: %r" % lt_test6["catalog_list"])
 lt_ans3, lt_test3 = C.ncl_lookup(lt_progs, lt_pages[:9], lt_own, lt_list(LT + ["Accounting"]),
                                  {"L%d" % i for i in range(9)})
 check(lt_test3["tested"] == 9 and lt_test3["hits"] == 9 and not lt_test3["searches"]
-      and lt_ans3["N2"]["result"] == "not_searched",
-      "fewer than NCL_MIN_TESTED (10) closed-list programs tested is no test: 9 of 9 does not open the lookup")
+      and lt_ans3["N2"]["result"] != "not_searched" and lt_ans3["N2"].get("below_floor")
+      and lt_test3["sample"] == 0.95,
+      "fewer than NCL_MIN_TESTED (10) tested is a discount (S752, conversion 13): 9 of 9 is looked up, sample 0.95")
 # The pages read are the catalog; the list is only its index (COBIx on #3300): a program the list lacks but a
 # read page names is found, even where the list passes its own test.
 lt_ans4, lt_test4 = C.ncl_lookup(lt_progs, lt_pages + [{"url": "https://c.edu/programs/welding/req",
@@ -5888,8 +5929,9 @@ check(lt_test4["catalog_list"]["files_not_listed"] and lt_ans4["N2"]["result"] =
       % lt_ans4["N2"])
 cd_ans, _ = C.ncl_lookup([_sk_prog("1", "Accounting", "A.S. Degree"), _sk_prog("2", "Welding", "A.S. Degree")],
                          [], {}, lt_list(["Accounting"]))
-check(cd_ans["1"]["result"] == "not_searched" and cd_ans["2"]["result"] == "not_searched",
-      "a college whose page self-test cannot run files not_searched, never not_listed: %r" % cd_ans)
+check(all(cd_ans[k]["result"] not in ("not_searched", "not_listed") and cd_ans[k].get("below_floor")
+          and cd_ans[k].get("self_test_score") == 50 for k in ("1", "2")),
+      "a college whose page self-test cannot run is looked up, unmeasured (50), never not_listed: %r" % cd_ans)
 # A transfer degree's page names no A.S. beside it (Diablo Valley's 01512 and 30218, the #3300 review).
 ece = C.ncl_page({"url": "https://dvc.example.edu/programs/ece/", "h1": "A.S. in Early Childhood Education for Transfer"})
 check(ece["kinds"] == {"adt"} and C.ncl_match(ece, _sk_prog("1", "Early Childhood Education", "A.S. Degree")) is None

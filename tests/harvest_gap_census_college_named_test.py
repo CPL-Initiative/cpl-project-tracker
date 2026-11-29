@@ -77,28 +77,31 @@ def counts(r):
     return (r["universe"], r["passing"], r["gap"], r["collected_with_gaps"]["programs"], r["discontinued"]["programs"])
 
 
-# ── fix 1: a named program stays in the gap under its own cause ───────────
+# ── fix 1: a named program keeps its own cause; since S752 it is collected with the gap noted ─────────
+# S752 (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28, conversion 6): a program its college's own
+# file names leaves the gap, collected with the gap noted (record false) and its bar; it keeps its cause and lever.
 committed = G.read_committed()
 one = [{"college": NAPA, "control_number": CN}]
 before = G.census(one, committed, {}, {})
 after = G.census(one, committed, {}, {}, college_named=named)
-b, a = before["programs"][0], (after["programs"] or [{}])[0]
-check(counts(before) == counts(after) == (1, 0, 1, 0, 0),
-      "Napa Valley 19126 is a program with no passing record with the files and without: %s, %s" % (counts(before), counts(after)))
-check(a == dict(b, college_named=REASON) and "college_named" not in b and b["cause"] in G.CAUSE_IDS,
-      "with the files it keeps its cause (%s), sub-cause and lever (%s), and gains the label alone" % (b["cause"], b["lever"]))
-check(after["statewide_by_cause"] == before["statewide_by_cause"] and after["per_college"] == before["per_college"]
-      and json.loads(G.dumps(after))["programs_by_college"] == json.loads(G.dumps(before))["programs_by_college"],
-      "the causes by college, and the committed file's list of programs, are the same")
-check(after["collected_with_gaps"] == before["collected_with_gaps"] and after["collected_with_gaps"]["members"] == [],
-      "it is not counted as collected with a gap")
+b = before["programs"][0]
+a = (after["collected_with_gaps"]["members"] or [{}])[0]
+check(counts(before) == (1, 0, 1, 0, 0) and counts(after) == (1, 0, 0, 1, 0),
+      "Napa Valley 19126 has no passing record; with the files it is collected with the gap noted: %s, %s"
+      % (counts(before), counts(after)))
+check(a.get("college_named") == REASON and a.get("record") is False and "college_named" in a.get("flags", [])
+      and (a.get("cause"), a.get("sub"), a.get("lever")) == (b["cause"], b["sub"], b["lever"])
+      and isinstance(a.get("bar"), int) and b["cause"] in G.CAUSE_IDS,
+      "with the files it keeps its cause (%s), sub-cause and lever (%s), with the label, its flag and its bar"
+      % (b["cause"], b["lever"]))
+check(after["statewide_by_cause"].get(b["cause"]) == before["statewide_by_cause"][b["cause"]] - 1
+      and json.loads(G.dumps(after))["programs_by_college"] == {},
+      "it leaves the causes and the committed file's list of programs without a passing record")
 check(after["college_named_gaps"]["programs"] == 1 and after["college_named_gaps"]["members"] == [[NAPA, CN, REASON]]
       and after["college_named_gaps"]["by_reason"] == {REASON: 1} and after["college_named_gaps"]["by_cause"] == {b["cause"]: 1},
       "the census lists it by name, reason and cause")
-lev_b = next(x for x in before["levers"] if CN in x["members"])
-lev_a = next(x for x in after["levers"] if CN in x["members"])
-check({k: v for k, v in lev_a.items() if k != "college_named"} == lev_b and lev_a.get("college_named") == 1
-      and "college_named" not in lev_b, "its lever keeps its members and estimate, and says one of them is a named gap")
+check(not any(CN in x["members"] for x in after["levers"]) and any(CN in x["members"] for x in before["levers"]),
+      "it leaves the levers, which rank the gap; its own lever rides on the collected entry")
 if b["lever"] in ("first_read", "paid_read", "capture_and_read", "reader_page_assignment", "capture_rerun_closed_list_now_filed"):
     check(sum(w["programs"] for w in before["next_wave"]) == 1 and after["next_wave"] == [],
           "the next wave counts it without the files and leaves it out with them: a read already made")
@@ -114,7 +117,10 @@ check(counts(r) == (1, 1, 0, 0, 0) and r["college_named_gaps"]["programs"] == 0,
 gapped = {CN: {"college": NAPA, "control_number": CN,
                "checks": {"coverage": True, "invented": True, "arithmetic": "unequal", "gaps": ["total_differs"]}}}
 r = G.census(one, committed, gapped, {}, college_named=named)
-check(r["collected_with_gaps"]["members"] == [{"college": NAPA, "control_number": CN, "gaps": ["total_differs"]}]
+# S752: a collected member also carries its confidence bar's value and its flags' codes.
+check([{k: m[k] for k in ("college", "control_number", "gaps")} for m in r["collected_with_gaps"]["members"]]
+      == [{"college": NAPA, "control_number": CN, "gaps": ["total_differs"]}]
+      and r["collected_with_gaps"]["members"][0]["flags"] == ["total_differs"]
       and r["college_named_gaps"]["programs"] == 0, "a row collected by its own checks.gaps keeps those gaps")
 r = G.census(one, committed, {}, {}, discontinued={(NAPA, CN): {"how": "test", "source_line": "x"}}, college_named=named)
 check(counts(r) == (1, 0, 0, 0, 1) and r["college_named_gaps"]["programs"] == 0, "a discontinued flag stays a flag")
@@ -123,9 +129,11 @@ check(counts(r) == (1, 0, 0, 0, 1) and r["college_named_gaps"]["programs"] == 0,
 failing = {CN: {"college": NAPA, "control_number": CN,
                 "checks": {"coverage": False, "invented": True, "arithmetic": "equal"}}}
 r = G.census(one, committed, failing, {}, college_named=named)
-check(counts(r) == (1, 0, 1, 0, 0) and "college_named" not in r["programs"][0] and r["programs"][0]["cause"] == "coverage_fails"
+# S752 (r-no-hard-gates-confidence-bars-sam-2026-11-28, conversion 3): the failing live row is collected with its bar.
+check(counts(r) == (1, 0, 0, 1, 0) and r["collected_with_gaps"]["members"][0]["cause"] == "coverage_fails"
+      and "list_incomplete" in r["collected_with_gaps"]["members"][0]["flags"]
       and r["college_named_gaps"]["programs"] == 0 and all("college_named" not in x for x in r["levers"]),
-      "a failing live row a file names takes no label: its own checks decide it")
+      "a failing live row a file names takes no label: its own checks decide it (collected, list incomplete)")
 key = {(NAPA, CN): REASON}
 check(G.college_named_reason(key, (NAPA,), CN, None, "found_not_extracted", None) == REASON
       and G.college_named_reason(key, ("Another", NAPA), CN, None, "places_none", None) == REASON
@@ -155,16 +163,20 @@ check(len(universe) == filed["gap"], "the committed census lists %d programs wit
 relisted = sorted(k for k in named if (filed["programs_by_college"].get(k[0]) or {}).get(k[1]))
 state_before = G.census(universe, committed, {}, {})
 state_after = G.census(universe, committed, {}, {}, college_named=named)
-check(counts(state_before) == counts(state_after) == (len(universe), 0, len(universe), 0, 0),
-      "with the files and without, every one of them stays in the gap: %s, %s" % (counts(state_before), counts(state_after)))
-check(state_after["statewide_by_cause"] == state_before["statewide_by_cause"]
-      and [dict(g, college_named=None) for g in state_after["programs"]] == [dict(g, college_named=None) for g in state_before["programs"]],
-      "each keeps its cause, sub-cause and lever")
+col_b = {(m["college"], m["control_number"]) for m in state_before["collected_with_gaps"]["members"]}
+col_a = {(m["college"], m["control_number"]) for m in state_after["collected_with_gaps"]["members"]}
+check(state_after["gap"] + state_after["collected_with_gaps"]["programs"] == len(universe)
+      and col_a == col_b | set(relisted),
+      "with the files, the programs a file names join those collected (S752), the rest as without: %s, %s"
+      % (counts(state_before), counts(state_after)))
+rows_b = {(g["college"], g["control_number"]): (g["cause"], g["sub"], g["lever"])
+          for g in state_before["programs"] + state_before["collected_with_gaps"]["members"] if g.get("cause")}
+rows_a = {(g["college"], g["control_number"]): (g["cause"], g["sub"], g["lever"])
+          for g in state_after["programs"] + state_after["collected_with_gaps"]["members"] if g.get("cause")}
+check(rows_a == rows_b, "each keeps its cause, sub-cause and lever, in the gap or collected")
 check(sorted((m[0], m[1]) for m in state_after["college_named_gaps"]["members"]) == relisted and len(relisted) >= 70
-      and sum(x.get("college_named", 0) for x in state_after["levers"]) == len(relisted)
       and sum(state_after["college_named_gaps"]["by_cause"].values()) == len(relisted),
-      "the labeled programs are exactly those a file names (%d), counted once on their levers and once by cause"
-      % len(relisted))
+      "the labeled programs are exactly those a file names (%d), counted once by cause" % len(relisted))
 check(sum(w["programs"] for w in state_before["next_wave"]) >= sum(w["programs"] for w in state_after["next_wave"]),
       "the next wave counts no more programs with the files than without")
 
@@ -184,11 +196,13 @@ check(rc == 0 and written.get("college_named_gaps") == want["college_named_gaps"
       and written["college_named_gaps"]["programs"] >= 1 and "named as a gap in their college's own file" in page,
       "a run of main() on the committed files writes the labels (%d) to the census's JSON and page"
       % (written.get("college_named_gaps") or {}).get("programs", -1))
-check((written["passing"], written["gap"], written["collected_with_gaps"]["programs"])
-      == (bare["passing"], bare["gap"], bare["collected_with_gaps"]["programs"]),
-      "and its passing, gap and collected counts are those of a run with no files")
+check(written["passing"] == bare["passing"]
+      and written["gap"] + written["collected_with_gaps"]["programs"] == bare["gap"] + bare["collected_with_gaps"]["programs"]
+      and written["collected_with_gaps"]["programs"] >= bare["collected_with_gaps"]["programs"],
+      "and its passing count is a run's with no files; the named move from the gap to the collected (S752)")
 
-print("statewide, on the committed census's own list: %d with no passing record with the files and without; "
-      "%d of them labeled (%s)" % (len(universe), len(relisted), state_after["college_named_gaps"]["by_cause"]))
+print("statewide, on the committed census's own list: %d with no passing record without the files; "
+      "%d of them labeled and collected with the files (%s)" % (len(universe), len(relisted),
+                                                               state_after["college_named_gaps"]["by_cause"]))
 print("%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)

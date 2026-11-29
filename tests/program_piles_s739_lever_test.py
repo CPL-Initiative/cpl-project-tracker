@@ -190,7 +190,7 @@ for r in rcpt["records"]:
               and img["checks"].get("coverage") is True and str(img["extracted_run"]) == REFILED_RUN,
               "%s %s: re-filed, the load posts a passing image with no gap at the reconcile's run" % k)
         continue
-    check(img["checks"] == r["after_image"]["checks"], "%s %s: the load posts the receipt's after-image" % k)
+    check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s %s: the load posts the receipt's after-image" % k)
     check(img["checks"]["gaps"] == [r["moves_to"]] and img["checks"]["arithmetic"] != "equal",
           "%s %s: collected with its one gap, not passing" % k)
     check(img["checks"]["confidence"]["unit_arithmetic"] == 40 and r["confidence"] == img["checks"]["confidence"],

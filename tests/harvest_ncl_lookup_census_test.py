@@ -70,8 +70,10 @@ check(sw["false"] == 0 and sw["false_off_own"] == 0,
 check(sw["conversion"]["found_wrong"] == 0 and sw["conversion"]["converted"] > 1000,
       "a third of the closed-list programs, turned into programs with no list and their pages unclaimed, are never "
       "found on a wrong page (the second reader's real-use test): %r" % sw["conversion"])
-check(full["colleges"]["merced"]["catalog_list"]["files_not_listed"] is False,
-      "Merced's catalog list misses closed-list programs whose pages were read, so it files no not_listed")
+# S752 (r-no-hard-gates-confidence-bars-sam-2026-11-28, conversion 11): its recall is the confidence, never a floor.
+check(full["colleges"]["merced"]["catalog_list"]["above_floor"] is False
+      and full["colleges"]["merced"]["catalog_list"]["score"] < 95,
+      "Merced's catalog list misses closed-list programs whose pages were read: under the old floor, its score lower")
 check(sw["tested"] > 5000 and sw["recall"] is not None and sw["colleges_searched"] + sw["colleges_under_floor"]
       == sw["site_route"], "the census reads the committed captures whole: %r" % sw)
 

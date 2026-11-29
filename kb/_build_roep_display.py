@@ -91,6 +91,7 @@ sys.path.insert(0, HERE)
 
 import _program_requirements_load as loader  # noqa: E402  (checked logic, one place)
 from _program_requirements_score import degree_reading, places_none  # noqa: E402
+import _program_confidence_bar as B  # noqa: E402
 from _program_requirements_college import file_code  # noqa: E402  (the one rewrite of a stored code)
 
 PILOT = os.path.join(HERE, "program_requirements_pilot")
@@ -613,8 +614,10 @@ def college_records(pilot_keys: set) -> list[tuple]:
             if filed.get("error") or not filed.get("record") or \
                     (filed["college"], filed["control_number"]) in pilot_keys:
                 continue
-            if places_none(filed.get("score")):
-                continue   # another program's page: Sam, Open Asks Sheet 62 card 1 ("remove them")
+            if places_none(filed.get("score")) and B.refusal(filed, source_of(path, filed), holders_of(path)):
+                # another program's page: Sam, Open Asks Sheet 62 card 1 ("remove them"). Since S752 (conversion 8)
+                # one whose page names the program's title and award shows, flagged places_none_of_list.
+                continue
             out.append(("%s_%s" % (os.path.basename(folder), filed["control_number"]), path, filed, cap))
     return out
 
@@ -963,18 +966,49 @@ def map_status(college: str, reg: dict) -> dict:
 
 
 def no_state_list(score) -> bool:
-    """A record filed for a program the state lists no courses for. Two marks say so, and either holds it back:
-    its score's coverage basis is "no_state_list" (S668's #3414, behind NCL_EXTRACT), or its coverage carries
-    no_list (S750: the scorer's mark on a record scored against zero listed courses, a found page's read,
-    kb/_program_requirements_score.py NO_LIST_GAP). The display build leaves every such record out, so none
-    reaches cpl_pathways_roep_data.js or program_requirement_records.display as "0 of 0 placed"."""
+    """A record filed for a program the state lists no courses for. Two marks say so: its score's coverage basis is
+    "no_state_list" (S668's #3414, behind NCL_EXTRACT), or its coverage carries no_list (S750: the scorer's mark on a
+    record scored against zero listed courses, a found page's read, kb/_program_requirements_score.py NO_LIST_GAP).
+    Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 2: such a record is displayed with
+    its flag (no_state_course_list) and its bar, never held back; this reads the mark."""
     cov = (score or {}).get("coverage") or {}
     return cov.get("basis") == "no_state_list" or bool(cov.get("no_list"))
 
 
 def displayed(work: list) -> list:
-    """The records the build displays: every filed one but a no_state_list record."""
-    return [w for w in work if not no_state_list(w[3].get("score"))]
+    """The records the build displays: every filed one (conversion 2: a no_state_list record shows, flagged)."""
+    return list(work)
+
+
+_SOURCES_CACHE: dict = {}
+_HOLDERS_CACHE: dict = {}
+
+
+def source_of(path: str, filed: dict) -> dict | None:
+    """The record's entry in its college's sources.json (records/<cn>.json sits one folder below it), or None."""
+    folder = os.path.dirname(os.path.dirname(path))
+    if folder not in _SOURCES_CACHE:
+        try:
+            with open(os.path.join(folder, "sources.json")) as fh:
+                _SOURCES_CACHE[folder] = {str(e.get("control_number")): e for e in json.load(fh) if isinstance(e, dict)}
+        except (OSError, ValueError):
+            _SOURCES_CACHE[folder] = {}
+    return _SOURCES_CACHE[folder].get(str(filed.get("control_number")))
+
+
+def holders_of(path: str) -> dict:
+    """{url: control numbers} of the record's college (kb/_program_confidence_bar.py url_holders), from the same
+    cached sources.json: a page another program was read from is that program's page (S753, finding 1)."""
+    folder = os.path.dirname(os.path.dirname(path))
+    if folder not in _HOLDERS_CACHE:
+        source_of(path, {})
+        _HOLDERS_CACHE[folder] = B.url_holders(list(_SOURCES_CACHE.get(folder, {}).values()))
+    return _HOLDERS_CACHE[folder]
+
+
+def bar_of_filed(path: str, filed: dict) -> dict:
+    """The record's confidence bar and flags (kb/_program_confidence_bar.py assess), from its sources.json entry."""
+    return B.assess(filed, source_of(path, filed), holders=holders_of(path))
 
 
 # ── assemble ─────────────────────────────────────────────────────────────────────
@@ -1205,6 +1239,9 @@ def build() -> dict:
         display["checks"] = {"checked": row["checked"], "coverage": {"placed": placed_n, "listed": listed_n},
                              "additions": adds, "arithmetic": (score.get("arithmetic") or {}).get("status"),
                              "reviewer": verdict}
+        # One 0-100 bar and its public flags (Sam, 2026-11-28; r-no-hard-gates-confidence-bars-sam-2026-11-28):
+        # kb/_program_confidence_bar.py names both fields; the Commons and CPL Pathways read them here.
+        display["checks"].update(B.checks_fields(bar_of_filed(path, filed)))
         # The degree total a page prints with general education, where it prints no major total
         # (record shape 5, Sam's Open Asks Sheet 78 card 2): the page names it and adds nothing.
         deg = program.get("degree_total") or {}
