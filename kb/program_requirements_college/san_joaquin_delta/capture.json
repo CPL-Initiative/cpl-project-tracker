@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 251,
  "with_closed_list": 233,
- "started": "2026-11-29T21:10:11Z",
+ "started": "2026-11-29T21:46:38Z",
  "acalog": {
   "base": "https://catalog.deltacollege.edu",
   "start_status": 200,
@@ -830,8 +830,8 @@
   "yield_unjudged": 0,
   "yield_refused_passing": 1,
   "found_read": {
-   "tested": 209,
-   "right": 202,
+   "tested": 213,
+   "right": 206,
    "wrong": 1,
    "not_found": 6,
    "recall": 0.967,
@@ -868,7 +868,7 @@
   }
  },
  "loads": 249,
- "seconds": 1393.4,
+ "seconds": 1393.9,
  "found": 229,
  "by_method": {
   "catalog_lookup": 3,
@@ -974,90 +974,10 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/san_joaquin_delta",
-  "kept": 208,
+  "kept": 213,
   "kept_moved": 0,
-  "programs": 5,
+  "programs": 14,
   "list": [
-   {
-    "control_number": "05584",
-    "title": "Accounting",
-    "award": "A.S. Degree",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3253&print",
-    "coverage": 0.3,
-    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3253&print",
-    "was_coverage": 0.3,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19694",
-    "title": "Real Estate",
-    "award": "A.S. Degree",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3305&print",
-    "coverage": 0.364,
-    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3305&print",
-    "was_coverage": 0.364,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19742",
-    "title": "Psychology",
-    "award": "A.A. Degree",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3207&print",
-    "coverage": 0.833,
-    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3207&print",
-    "was_coverage": 0.25,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19752",
-    "title": "Spanish Language",
-    "award": "A.A. Degree",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3221&print",
-    "coverage": 0.4,
-    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3221&print",
-    "was_coverage": 0.4,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "32820",
-    "title": "Psychiatric Technology",
-    "award": "A.S. Degree",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3192&print",
-    "coverage": 0.0,
-    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3192&print",
-    "was_coverage": 0.0,
-    "was_method": "sitemap_page"
-   }
-  ],
-  "held_worse_window": [
-   {
-    "control_number": "31651",
-    "title": "Physics",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3165&print",
-    "coverage": 0.667,
-    "was_coverage": 1.0
-   }
-  ],
-  "held_no_gain": [
-   {
-    "control_number": "31655",
-    "title": "Mathematics",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3168&print",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   }
-  ],
-  "held_opens_on_list": [],
-  "only": [
-   "05584",
-   "19694",
-   "19742",
-   "19752",
-   "32820"
-  ],
-  "not_named": [
    {
     "control_number": "07445",
     "title": "Substance Abuse Counselor",
@@ -1199,6 +1119,27 @@
     "was_method": "sitemap_page"
    }
   ],
+  "held_worse_window": [
+   {
+    "control_number": "31651",
+    "title": "Physics",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3165&print",
+    "coverage": 0.667,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_no_gain": [
+   {
+    "control_number": "31655",
+    "title": "Mathematics",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3168&print",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_opens_on_list": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -2120,5 +2061,5 @@
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3427&print"
   }
  },
- "run": "46310511808"
+ "run": "46313940813"
 }

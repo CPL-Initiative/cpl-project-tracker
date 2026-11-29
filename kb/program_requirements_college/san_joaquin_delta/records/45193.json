@@ -46,42 +46,18 @@
  "score": {
   "measure": "hours",
   "coverage": {
-   "placed": 0,
+   "placed": 7,
    "listed": 7,
-   "share": 0.0,
-   "missing": [
-    "ELECT111",
-    "ELECT112",
-    "ELECT113A",
-    "ELECT114B",
-    "ELECT117",
-    "ELECT118",
-    "ETECH147"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 7,
-   "codes": [
-    "ELECT9011",
-    "ELECT9012",
-    "ELECT9013A",
-    "ELECT9014B",
-    "ELECT9017",
-    "ELECT9018",
-    "ETECH9047"
-   ],
-   "flagged": [
-    "ELECT9011",
-    "ELECT9012",
-    "ELECT9013A",
-    "ELECT9014B",
-    "ELECT9017",
-    "ELECT9018",
-    "ETECH9047"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -118,7 +94,7 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
@@ -256,7 +232,7 @@
    "Career taken from description: 'serve as technicians working with engineers on automated systems used in industry'."
   ]
  },
- "extracted_run": "46297780396",
+ "extracted_run": 46313940813,
  "catalog_year": "2026-2027",
  "reconciled": [
   {
@@ -265,5 +241,6 @@
    "now": true,
    "words": "Minimum Units Required: 0"
   }
- ]
+ ],
+ "read_run": "46297780396"
 }

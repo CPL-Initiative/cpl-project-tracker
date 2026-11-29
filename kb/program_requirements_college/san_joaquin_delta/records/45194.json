@@ -46,30 +46,18 @@
  "score": {
   "measure": "hours",
   "coverage": {
-   "placed": 0,
+   "placed": 3,
    "listed": 3,
-   "share": 0.0,
-   "missing": [
-    "ELECT111",
-    "ELECT112",
-    "ELECT113A"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 3,
-   "codes": [
-    "ELECT9011",
-    "ELECT9012",
-    "ELECT9013A"
-   ],
-   "flagged": [
-    "ELECT9011",
-    "ELECT9012",
-    "ELECT9013A"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -106,7 +94,7 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
@@ -197,7 +185,7 @@
    "All courses must be completed with a grade of 'P'."
   ]
  },
- "extracted_run": "46297780396",
+ "extracted_run": 46313940813,
  "catalog_year": "2026-2027",
  "reconciled": [
   {
@@ -206,5 +194,6 @@
    "now": true,
    "words": "Minimum Units Required: 0"
   }
- ]
+ ],
+ "read_run": "46297780396"
 }

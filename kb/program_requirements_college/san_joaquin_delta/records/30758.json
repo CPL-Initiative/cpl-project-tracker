@@ -45,28 +45,21 @@
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 6,
+   "placed": 8,
    "listed": 8,
-   "share": 0.75,
-   "missing": [
-    "PSYCH6",
-    "PSYCH7"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 3,
+   "count": 1,
    "codes": [
-    "PSYC2",
-    "PSYC6",
-    "PSYC7"
+    "PSYC2"
    ],
    "flagged": [
-    "PSYC2",
-    "PSYC6",
-    "PSYC7"
+    "PSYC2"
    ],
    "pass": true
   },
@@ -265,8 +258,8 @@
    "No careers named; the description mentions 'working with clients in a supervised therapy setting' but names no job title or career field."
   ]
  },
- "extracted_run": 39217405432,
- "read_run": 39128562020,
+ "extracted_run": 46313940813,
+ "read_run": 39217405432,
  "reconciled": [
   {
    "field": "total_units_minimum",

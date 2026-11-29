@@ -46,31 +46,21 @@
  "score": {
   "measure": "hours",
   "coverage": {
-   "placed": 0,
+   "placed": 3,
    "listed": 3,
-   "share": 0.0,
-   "missing": [
-    "BUS194E",
-    "DMEDIA111",
-    "DMEDIA131"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
-   "none_placed": true,
-   "pass": false
+   "none_placed": false,
+   "pass": true
   },
   "invented": {
-   "count": 4,
+   "count": 1,
    "codes": [
-    "BUS9094E",
-    "DMEDIA9011",
-    "DMEDIA9021",
-    "DMEDIA9031"
+    "DMEDIA9021"
    ],
    "flagged": [
-    "BUS9094E",
-    "DMEDIA9011",
-    "DMEDIA9021",
-    "DMEDIA9031"
+    "DMEDIA9021"
    ],
    "pass": true
   },
@@ -108,7 +98,7 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
@@ -207,7 +197,7 @@
    "No careers are named in the text."
   ]
  },
- "extracted_run": "46297780396",
+ "extracted_run": 46313940813,
  "catalog_year": "2026-2027",
  "reconciled": [
   {
@@ -216,5 +206,6 @@
    "now": true,
    "words": "Minimum Units Required: 0"
   }
- ]
+ ],
+ "read_run": "46297780396"
 }

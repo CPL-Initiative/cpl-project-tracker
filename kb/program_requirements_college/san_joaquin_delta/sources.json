@@ -332,7 +332,8 @@
   "codes_found": [],
   "source": null,
   "listed": 5,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "05594",
@@ -464,6 +465,7 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -476,7 +478,9 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97,
+   "unfiled": "rule B: a course-descriptions or general-education page"
   }
  },
  {
@@ -1278,6 +1282,7 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1290,7 +1295,9 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97,
+   "unfiled": "rule B: a course-descriptions or general-education page"
   }
  },
  {
@@ -1478,9 +1485,18 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.083,
+  "coverage": 0.833,
   "codes_found": [
-   "PSYCC1000"
+   "PSYCC1000",
+   "PSYCH11",
+   "PSYCH13",
+   "PSYCH16",
+   "PSYCH17",
+   "PSYCH26",
+   "PSYCH40",
+   "PSYCH52",
+   "PSYCH53",
+   "PSYCH7"
   ],
   "source": {
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3218&print",
@@ -1495,7 +1511,8 @@
     "section_fit": 1.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 12,
   "text_chars": 2958,
@@ -1543,7 +1560,8 @@
   "codes_found": [],
   "source": null,
   "listed": 6,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "10140",
@@ -2253,6 +2271,7 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -2265,7 +2284,9 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97,
+   "unfiled": "rule B: a course-descriptions or general-education page"
   }
  },
  {
@@ -2593,7 +2614,7 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.444,
+  "coverage": 0.889,
   "codes_found": [
    "COMMC1000",
    "ENGLC1000",
@@ -2602,7 +2623,15 @@
    "PSYC2",
    "PSYC3",
    "PSYC30",
-   "PSYCC1000"
+   "PSYCC1000",
+   "PSYCH11",
+   "PSYCH13",
+   "PSYCH16",
+   "PSYCH17",
+   "PSYCH26",
+   "PSYCH40",
+   "PSYCH6",
+   "PSYCH7"
   ],
   "source": {
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3217&print",
@@ -2617,7 +2646,8 @@
     "section_fit": 1.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 18,
   "text_chars": 2626,
@@ -2774,9 +2804,11 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "not_matched",
-   "why": "no page read names it by title and award"
+   "why": "no page read names it by title and award",
+   "self_test_score": 97
   }
  },
  {
@@ -2790,9 +2822,11 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "not_matched",
-   "why": "no page read names it by title and award"
+   "why": "no page read names it by title and award",
+   "self_test_score": 97
   }
  },
  {
@@ -2805,7 +2839,8 @@
   "codes_found": [],
   "source": null,
   "listed": 7,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "18026",
@@ -2817,7 +2852,8 @@
   "codes_found": [],
   "source": null,
   "listed": 10,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "18336",
@@ -2829,7 +2865,8 @@
   "codes_found": [],
   "source": null,
   "listed": 7,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "18586",
@@ -2837,7 +2874,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.848,
+  "coverage": 0.862,
   "codes_found": [
    "AJ21",
    "ANTH1",
@@ -2947,6 +2984,8 @@
    "PSYC30",
    "PSYC4",
    "PSYCC1000",
+   "PSYCH6",
+   "PSYCH7",
    "RELGN14A",
    "RELGN14B",
    "SOCIO1A",
@@ -2967,11 +3006,13 @@
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 138,
-  "text_chars": 12671
+  "text_chars": 12671,
+  "text_truncated": false
  },
  {
   "control_number": "18815",
@@ -3059,6 +3100,7 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3071,7 +3113,9 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97,
+   "unfiled": "rule B: a course-descriptions or general-education page"
   }
  },
  {
@@ -3121,6 +3165,7 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3133,7 +3178,9 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97,
+   "unfiled": "rule B: a course-descriptions or general-education page"
   }
  },
  {
@@ -3147,6 +3194,7 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3159,7 +3207,9 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97,
+   "unfiled": "rule B: a course-descriptions or general-education page"
   }
  },
  {
@@ -3173,9 +3223,11 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "not_matched",
-   "why": "no page read names it by title and award"
+   "why": "no page read names it by title and award",
+   "self_test_score": 97
   }
  },
  {
@@ -3368,6 +3420,7 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3380,7 +3433,9 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97,
+   "unfiled": "rule B: a course-descriptions or general-education page"
   }
  },
  {
@@ -3394,6 +3449,7 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3406,7 +3462,9 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97,
+   "unfiled": "rule B: a course-descriptions or general-education page"
   }
  },
  {
@@ -3420,6 +3478,7 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3432,7 +3491,9 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97,
+   "unfiled": "rule B: a course-descriptions or general-education page"
   }
  },
  {
@@ -3446,6 +3507,7 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3458,7 +3520,9 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97,
+   "unfiled": "rule B: a course-descriptions or general-education page"
   }
  },
  {
@@ -4509,7 +4573,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.955,
+  "coverage": 1.0,
   "codes_found": [
    "AJ21",
    "AJ22",
@@ -4529,6 +4593,7 @@
    "HIST34",
    "LAW16",
    "LAW8",
+   "PSYCH7",
    "SOCIO1A",
    "SOCIO1B",
    "SOCIO33"
@@ -4543,11 +4608,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "correctional science certificate of achievement",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 22,
-  "text_chars": 2843
+  "text_chars": 2843,
+  "text_truncated": false
  },
  {
   "control_number": "30723",
@@ -4594,13 +4661,15 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.625,
+  "coverage": 0.875,
   "codes_found": [
    "BIOL11",
    "BIOL30",
    "PSYC3",
    "PSYC4",
-   "PSYCC1000"
+   "PSYCC1000",
+   "PSYCH6",
+   "PSYCH7"
   ],
   "source": {
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3208&print",
@@ -4612,11 +4681,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "psychology, aa-t",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 8,
-  "text_chars": 2575
+  "text_chars": 2575,
+  "text_truncated": false
  },
  {
   "control_number": "31651",
@@ -4988,6 +5059,7 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -5000,7 +5072,9 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97,
+   "unfiled": "rule B: a course-descriptions or general-education page"
   }
  },
  {
@@ -5225,8 +5299,10 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "found",
+   "result": "not_matched",
+   "why": "its page went to closed-list 31651 (Physics)",
    "page": {
     "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3165&print",
     "title": "Program: Computer Science, AS-T - San Joaquin Delta College",
@@ -5237,7 +5313,13 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "yield_held": {
+    "holder": "31651",
+    "held": "refused_passing",
+    "why": "its filed record passes live"
+   },
+   "self_test_score": 97
   }
  },
  {
@@ -5245,12 +5327,23 @@
   "title": "Art History",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3226&print",
+   "title": "Program: Art History, AA-T - San Joaquin Delta College",
+   "h1": "Art History, AA-T",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3681,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -5263,7 +5356,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97
   }
  },
  {
@@ -5337,12 +5431,23 @@
   "title": "Music",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3237&print",
+   "title": "Program: Music, AA-T - San Joaquin Delta College",
+   "h1": "Music, AA-T",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2749,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -5355,7 +5460,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97
   }
  },
  {
@@ -5664,12 +5770,23 @@
   "title": "Electrical Technology - General Electrician Trainee",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3328&print",
+   "title": "Program: Electrical Technology - General Electrician Trainee Certificate of Achievement - San Joaquin Delta College",
+   "h1": "Electrical Technology - General Electrician Trainee Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2299,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -5682,7 +5799,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 97
   }
  },
  {
@@ -7435,8 +7553,12 @@
   "award": "Noncredit program",
   "shape": "noncredit",
   "method": "sitemap_page",
-  "coverage": 0.0,
-  "codes_found": [],
+  "coverage": 1.0,
+  "codes_found": [
+   "BUS194E",
+   "DMEDIA111",
+   "DMEDIA131"
+  ],
   "source": {
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3377&print",
    "title": "Program: Digital Media Content Entrepreneurship Certificate of Completion - San Joaquin Delta College",
@@ -7450,7 +7572,8 @@
     "section_fit": 1.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 3,
   "text_chars": 2160,
@@ -7462,8 +7585,13 @@
   "award": "Noncredit program",
   "shape": "noncredit",
   "method": "sitemap_page",
-  "coverage": 0.0,
-  "codes_found": [],
+  "coverage": 1.0,
+  "codes_found": [
+   "BUS194E",
+   "MCOM105",
+   "MCOM108",
+   "MCOM109"
+  ],
   "source": {
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3378&print",
    "title": "Program: Social Media Strategy Certificate of Completion - San Joaquin Delta College",
@@ -7477,7 +7605,8 @@
     "section_fit": 1.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 4,
   "text_chars": 2076,
@@ -7489,8 +7618,11 @@
   "award": "Noncredit program",
   "shape": "noncredit",
   "method": "sitemap_page",
-  "coverage": 0.0,
-  "codes_found": [],
+  "coverage": 1.0,
+  "codes_found": [
+   "GRART101A",
+   "GRART101B"
+  ],
   "source": {
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3376&print",
    "title": "Program: Digital Imaging Certificate of Completion - San Joaquin Delta College",
@@ -7504,7 +7636,8 @@
     "section_fit": 1.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 2,
   "text_chars": 1596,
@@ -8194,8 +8327,16 @@
   "award": "Noncredit program",
   "shape": "noncredit",
   "method": "sitemap_page",
-  "coverage": 0.0,
-  "codes_found": [],
+  "coverage": 1.0,
+  "codes_found": [
+   "ELECT111",
+   "ELECT112",
+   "ELECT113A",
+   "ELECT114B",
+   "ELECT117",
+   "ELECT118",
+   "ETECH147"
+  ],
   "source": {
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3396&print",
    "title": "Program: Control Systems Technician Certificate of Completion - San Joaquin Delta College",
@@ -8209,7 +8350,8 @@
     "section_fit": 1.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 7,
   "text_chars": 1821,
@@ -8221,8 +8363,12 @@
   "award": "Noncredit program",
   "shape": "noncredit",
   "method": "sitemap_page",
-  "coverage": 0.0,
-  "codes_found": [],
+  "coverage": 1.0,
+  "codes_found": [
+   "ELECT111",
+   "ELECT112",
+   "ELECT113A"
+  ],
   "source": {
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3395&print",
    "title": "Program: Basic Electronics Technician Certificate of Completion - San Joaquin Delta College",
@@ -8236,7 +8382,8 @@
     "section_fit": 1.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 3,
   "text_chars": 1295,
@@ -8248,8 +8395,11 @@
   "award": "Noncredit program",
   "shape": "noncredit",
   "method": "sitemap_page",
-  "coverage": 0.0,
-  "codes_found": [],
+  "coverage": 1.0,
+  "codes_found": [
+   "HS170",
+   "HS171"
+  ],
   "source": {
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3398&print",
    "title": "Program: Nurse Assistant and Home Health Aide Certificate of Completion - San Joaquin Delta College",
@@ -8263,7 +8413,8 @@
     "section_fit": 1.0,
     "exact": 0
    },
-   "pinned": true
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
   },
   "listed": 2,
   "text_chars": 1585,

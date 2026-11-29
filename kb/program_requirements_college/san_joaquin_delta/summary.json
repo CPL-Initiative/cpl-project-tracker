@@ -5,49 +5,19 @@
  "found": 229,
  "extracted": 228,
  "errors": 0,
- "passed_machine_checks": 216,
+ "passed_machine_checks": 224,
  "failed": {
-  "coverage": 10,
-  "invented": 2,
+  "coverage": 2,
+  "invented": 0,
   "arithmetic": 2,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.37,
+ "cost_usd_run": 0.0,
  "cost_usd_filed": 14.97,
  "cost_per_program": 0.0657,
- "extract_calls": 5,
+ "extract_calls": null,
  "extract_failed": [],
  "not_found": [],
- "run": "46310511808",
- "kept_no_read": [
-  {
-   "control_number": "18815",
-   "title": "Interdisciplinary Studies - Mathematics and Science Option",
-   "award": "A.S. Degree",
-   "method": "page_claimed",
-   "status": "Active",
-   "why": "its pages went to other programs",
-   "lost_pages": [
-    "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3168&print"
-   ],
-   "passing": true,
-   "filed_source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3168&print",
-   "filed_run": "44883860902"
-  },
-  {
-   "control_number": "32942",
-   "title": "Elementary Teacher Education",
-   "award": "A.A- T Degree",
-   "method": "page_claimed",
-   "status": "Active",
-   "why": "its pages went to other programs",
-   "lost_pages": [
-    "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3346&print"
-   ],
-   "passing": true,
-   "filed_source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3199&print",
-   "filed_run": 39217405432
-  }
- ]
+ "run": "46313940813"
 }

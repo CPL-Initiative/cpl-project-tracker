@@ -46,53 +46,18 @@
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 1,
+   "placed": 12,
    "listed": 12,
-   "share": 0.083,
-   "missing": [
-    "PSYCH11",
-    "PSYCH13",
-    "PSYCH16",
-    "PSYCH17",
-    "PSYCH26",
-    "PSYCH40",
-    "PSYCH45A",
-    "PSYCH45B",
-    "PSYCH52",
-    "PSYCH53",
-    "PSYCH7"
-   ],
-   "unexplained": [
-    "PSYCH11",
-    "PSYCH13",
-    "PSYCH16",
-    "PSYCH17",
-    "PSYCH26",
-    "PSYCH40",
-    "PSYCH45A",
-    "PSYCH45B",
-    "PSYCH52",
-    "PSYCH53",
-    "PSYCH7"
-   ],
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
    "none_placed": false,
-   "pass": false
+   "pass": true
   },
   "invented": {
-   "count": 14,
+   "count": 3,
    "codes": [
-    "PSYC11",
-    "PSYC13",
-    "PSYC16",
-    "PSYC17",
     "PSYC2",
-    "PSYC26",
-    "PSYC40",
-    "PSYC45A",
-    "PSYC45B",
-    "PSYC52",
-    "PSYC53",
-    "PSYC7",
     "SOCIO45A",
     "SOCIO45B"
    ],
@@ -101,7 +66,7 @@
     "SOCIO45A",
     "SOCIO45B"
    ],
-   "pass": false
+   "pass": true
   },
   "arithmetic": {
    "pass": true,
@@ -139,7 +104,7 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
@@ -302,7 +267,7 @@
    "Catalog header reads Summer 2026 - Summer 2027, consistent with the 2026-2027 catalog year."
   ]
  },
- "extracted_run": "46297780396",
+ "extracted_run": 46313940813,
  "catalog_year": "2026-2027",
  "reconciled": [
   {
@@ -311,5 +276,6 @@
    "now": true,
    "words": "Minimum Units Required: 39"
   }
- ]
+ ],
+ "read_run": "46297780396"
 }

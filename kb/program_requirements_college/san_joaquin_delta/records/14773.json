@@ -46,49 +46,17 @@
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 8,
+   "placed": 18,
    "listed": 18,
-   "share": 0.444,
-   "missing": [
-    "PSYCH11",
-    "PSYCH13",
-    "PSYCH16",
-    "PSYCH17",
-    "PSYCH26",
-    "PSYCH40",
-    "PSYCH45A",
-    "PSYCH45B",
-    "PSYCH6",
-    "PSYCH7"
-   ],
-   "unexplained": [
-    "PSYCH11",
-    "PSYCH13",
-    "PSYCH16",
-    "PSYCH17",
-    "PSYCH26",
-    "PSYCH40",
-    "PSYCH45A",
-    "PSYCH45B",
-    "PSYCH6",
-    "PSYCH7"
-   ],
+   "share": 1.0,
+   "missing": [],
+   "unexplained": [],
    "none_placed": false,
-   "pass": false
+   "pass": true
   },
   "invented": {
-   "count": 12,
+   "count": 2,
    "codes": [
-    "PSYC11",
-    "PSYC13",
-    "PSYC16",
-    "PSYC17",
-    "PSYC26",
-    "PSYC40",
-    "PSYC45A",
-    "PSYC45B",
-    "PSYC6",
-    "PSYC7",
     "SOCIO45A",
     "SOCIO45B"
    ],
@@ -96,7 +64,7 @@
     "SOCIO45A",
     "SOCIO45B"
    ],
-   "pass": false
+   "pass": true
   },
   "arithmetic": {
    "pass": true,
@@ -134,7 +102,7 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
@@ -340,7 +308,7 @@
    "All courses must be completed with a grade of 'C' or better."
   ]
  },
- "extracted_run": "46297780396",
+ "extracted_run": 46313940813,
  "catalog_year": "2026-2027",
  "reconciled": [
   {
@@ -349,5 +317,6 @@
    "now": true,
    "words": "Minimum Units Required: 51"
   }
- ]
+ ],
+ "read_run": "46297780396"
 }
