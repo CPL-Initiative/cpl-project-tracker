@@ -521,6 +521,39 @@ with tempfile.TemporaryDirectory() as td:
     check("an error stub counts as unread, never as a failing record",
           (facts["complete"], facts["failing"], facts["unread"], facts["records"]) == (1, 1, 1, 2), facts)
 
+# ── S755: the Commons front page's figures follow their files, never a constant ──
+CL = data.get("credential_list") or {}
+_crd = B.js_object(ROOT, "credential_reference_data.js")
+_sizes = []
+for _t in _crd["unified_titles"]:
+    if _t.get("n_articulation_lines"):
+        _sizes.append(len({c for a in _t.get("articulations") or [] for l in a.get("local") or [] for c in l.get("colleges") or []}))
+check("the credential list is counted from credential_reference_data.js: titles, with credit, by college count, lines",
+      CL.get("of") == _crd["_stats"]["unified_titles"] and CL.get("credit") == len(_sizes) == _crd["_stats"]["articulated_titles"]
+      and CL.get("one") == _sizes.count(1) and CL.get("eleven") == sum(1 for n in _sizes if n >= 11) and CL.get("max") == max(_sizes)
+      and CL.get("one") + CL.get("two5") + CL.get("six10") + CL.get("eleven") == CL.get("credit")
+      and CL.get("lines") == _crd["_stats"]["total_articulation_lines"], CL)
+MB = data.get("membership") or {}
+_courses = B.load_json(ROOT, "kb/coci_minted_courses.json")["courses"]
+_mem = B.load_json(ROOT, "kb/coci_minted_memberships.json")
+_mem = _mem.get("memberships", _mem)
+check("the membership gap is the minted cards with no published membership",
+      MB.get("missing") == sum(1 for k in _courses if not k.startswith("_") and not _mem.get(k)), MB)
+_cat = B.load_json(ROOT, "kb/it_ai_credential_catalog.json")["_stats"]
+check("the CTID count is the credential catalog's own", [b for b in data["building"] if b["key"] == "credentials"][0]["facts"].get("with_ctid") == _cat.get("with_ctid"))
+_r = B.outcomes_reading(ROOT)
+_cd = B.load_json(ROOT, B.COMMONS_DATA)["live"]
+check("the day's SLO and objective reading is the live read's, keyed by its read day",
+      _r and _r[0] == _cd["read_at"][:10] and _r[1] == [_cd["statewide"]["outcomes"]["slo_courses_on_active"],
+                                                       _cd["statewide"]["outcomes"]["objective_courses_on_active"], _cd["statewide"]["program_courses"]["active_courses"]], _r)
+_h = B.record_history({"days": {}, "outcomes": {"2026-11-01": [1, 2, 3]}}, "2026-11-02", {})
+_h = B.record_outcomes(_h, ("2026-11-02", [4, 5, 6]))
+check("the outcomes series survives the day's history and gains one entry a read day",
+      _h["outcomes"] == {"2026-11-01": [1, 2, 3], "2026-11-02": [4, 5, 6]} and B.record_outcomes(_h, None)["outcomes"] == _h["outcomes"], _h)
+check("the committed history carries the outcomes series, whole numbers by day",
+      hist_file and isinstance(hist_file.get("outcomes"), dict) and len(hist_file["outcomes"]) >= 8
+      and all(re.match(r"^\d{4}-\d{2}-\d{2}$", d) and len(v) == 3 and all(isinstance(x, int) for x in v) for d, v in hist_file["outcomes"].items()))
+
 failed = [n for n, ok in results if not ok]
 print("\n%d/%d checks passed" % (len(results) - len(failed), len(results)))
 sys.exit(1 if failed else 0)

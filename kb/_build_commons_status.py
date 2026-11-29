@@ -22,6 +22,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import traceback
 
 SCHEMA = 1
@@ -744,8 +745,48 @@ def building_credentials(root):
             "pair": [{"n": n, "of": None, "words": "credentials from %s issuers" % fmt_int(issuers), "open": "#exhibits"}],
             "tests": ["issuer-published"],
             "facts": {"credentials": n, "issuers": issuers, "in_map": st.get("in_map"), "articulated": st.get("articulated"),
-                      "with_issuer_skills": st.get("with_issuer_skills"), "tech_giant": st.get("tech_giant_credentials")},
+                      "with_issuer_skills": st.get("with_issuer_skills"), "tech_giant": st.get("tech_giant_credentials"),
+                      "with_ctid": st.get("with_ctid")},
             "machine": {"what": "the credential watch's catalog", "at": at, "every_hours": None}, "sources": [rel]}
+
+
+CREDENTIAL_LIST = "credential_reference_data.js"
+
+
+def credential_list(root):
+    """The Commons front page's Credentials card (S755, replacing its hand-typed figures): every credential filed under
+    one name (credential_reference_data.js, which the daily build regenerates), how many have a college giving credit,
+    and how many colleges give it, counted once per credential across its articulation lines."""
+    d = js_object(root, CREDENTIAL_LIST)
+    ut = d.get("unified_titles") or []
+    st = d.get("_stats") or {}
+    sizes = []
+    for t in ut:
+        if not (t.get("n_articulation_lines") or 0):
+            continue
+        cols = set()
+        for a in t.get("articulations") or []:
+            for loc in a.get("local") or []:
+                cols.update(loc.get("colleges") or [])
+        sizes.append(len(cols))
+    return {"of": st.get("unified_titles", len(ut)), "credit": len(sizes),
+            "one": sum(1 for n in sizes if n == 1), "two5": sum(1 for n in sizes if 2 <= n <= 5),
+            "six10": sum(1 for n in sizes if 6 <= n <= 10), "eleven": sum(1 for n in sizes if n >= 11),
+            "max": max(sizes) if sizes else 0,
+            "lines": st.get("total_articulation_lines", sum(t.get("n_articulation_lines") or 0 for t in ut)),
+            "at": d.get("_generated_at"), "source": CREDENTIAL_LIST}
+
+
+def membership_gap(root):
+    """The Courses and M-IDs card's membership fix (S755, replacing a hand-typed figure): the minted cards
+    (kb/coci_minted_courses.json) that have no entry in the published list of which local courses belong to each
+    (kb/coci_minted_memberships.json)."""
+    courses = load_json(root, "kb/coci_minted_courses.json")["courses"]
+    mem = load_json(root, "kb/coci_minted_memberships.json")
+    mem = mem.get("memberships", mem)
+    ids = [k for k in courses if not k.startswith("_")]
+    return {"cards": len(ids), "missing": sum(1 for k in ids if not mem.get(k)),
+            "sources": ["kb/coci_minted_courses.json", "kb/coci_minted_memberships.json"]}
 
 
 def building_outcomes(root):
@@ -933,6 +974,64 @@ def record_history(history, day, readings, pairs=None):
         P[day] = pairs
     if P:
         out["pairs"] = {d: P[d] for d in sorted(P)[-HISTORY_KEEP_DAYS:]}
+    if history.get("outcomes"):   # the course SLO and objective series rides along (record_outcomes adds to it)
+        out["outcomes"] = dict(history["outcomes"])
+    return out
+
+
+COMMONS_DATA = "kb/status/commons_data.json"
+
+
+def outcomes_reading(root):
+    """The day's statewide course SLO and objective counts (S755): (read day, [slo, objectives, active courses]) from
+    the live read kb/status/commons_data.json carries, keyed by the day the live read ran, so a build that finds no new
+    read records nothing new. None when the file or its live read cannot be read."""
+    try:
+        d = load_json(root, COMMONS_DATA)
+    except Exception:  # noqa: BLE001
+        return None
+    live = d.get("live") or {}
+    st = live.get("statewide") or {}
+    oc, pc = st.get("outcomes") or {}, st.get("program_courses") or {}
+    day = str(live.get("read_at") or "")[:10]
+    vals = [oc.get("slo_courses_on_active"), oc.get("objective_courses_on_active"), pc.get("active_courses")]
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", day) or not all(isinstance(v, int) and not isinstance(v, bool) for v in vals):
+        return None
+    return day, vals
+
+
+def record_outcomes(history, reading):
+    """history["outcomes"]: {day: [slo, objectives, active courses]}, one entry a read day, the last read of the day
+    wins, HISTORY_KEEP_DAYS kept. The College Collections ETA reads its SLO and objective pace from it."""
+    out = dict(history)
+    O = dict(history.get("outcomes") or {})
+    if reading is not None:
+        O[reading[0]] = reading[1]
+    if O:
+        out["outcomes"] = {d: O[d] for d in sorted(O)[-HISTORY_KEEP_DAYS:]}
+    return out
+
+
+def backfill_outcomes(root):
+    """The outcomes series as the committed kb/status/commons_data.json held it on each commit of origin/main or HEAD
+    (S755: the series starts with the live reads already on main, so the ETA's SLO pace is measured from the first
+    run). {day: [slo, objectives, active courses]}; a commit whose file cannot be read is skipped."""
+    import subprocess
+    out = {}
+    revs = subprocess.run(["git", "-C", root, "log", "--format=%H", "--reverse", "HEAD", "--", COMMONS_DATA],
+                          capture_output=True, text=True, check=True).stdout.split()
+    for h in revs:
+        try:
+            body = subprocess.run(["git", "-C", root, "show", h + ":" + COMMONS_DATA], capture_output=True, text=True, check=True).stdout
+            with tempfile.TemporaryDirectory() as td:
+                os.makedirs(os.path.join(td, os.path.dirname(COMMONS_DATA)))
+                with open(os.path.join(td, COMMONS_DATA), "w", encoding="utf-8") as f:
+                    f.write(body)
+                r = outcomes_reading(td)
+        except Exception:  # noqa: BLE001
+            continue
+        if r is not None:
+            out[r[0]] = r[1]
     return out
 
 
@@ -1259,8 +1358,10 @@ def build_with_history(root, now=None):
     dk = _safe(docket, root)
     bl = _safe(lambda r: batches(r, queue, dk if isinstance(dk, list) else []), root)
     nb = (next((b for b in bl if not b.get("error")), None) if isinstance(bl, list) else bl)
+    history = record_outcomes(history, outcomes_reading(root))
     return {"schema": SCHEMA, "written_at": now, "rows": rows, "building": building, "queue": queue,
-            "confidence": build_confidence(root), "docket": dk, "batches": bl, "next_batch": nb}, history
+            "confidence": build_confidence(root), "docket": dk, "batches": bl, "next_batch": nb,
+            "credential_list": _safe(credential_list, root), "membership": _safe(membership_gap, root)}, history
 
 
 def build(root, now=None):
@@ -1279,7 +1380,15 @@ def main(argv=None):
     ap.add_argument("--root", default=".", help="the repo root (default: the working directory)")
     ap.add_argument("--out", default=None, help="where to write (default: kb/status/commons.json under --root)")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--backfill-outcomes", action="store_true",
+                    help="first fill the history's outcomes series from the commits of kb/status/commons_data.json")
     a = ap.parse_args(argv)
+    if a.backfill_outcomes and not a.out:
+        h = load_history(a.root)
+        h = dict(h, outcomes=dict(backfill_outcomes(a.root), **(h.get("outcomes") or {})))
+        with open(os.path.join(a.root, HISTORY), "w", encoding="utf-8") as f:
+            json.dump(h, f, indent=1, ensure_ascii=False, sort_keys=True)
+            f.write("\n")
     data, history = build_with_history(a.root)
     out = a.out or os.path.join(a.root, OUT)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)

@@ -22,9 +22,12 @@
 //   kb/status/commons.json                the references' own counts, for the datasets table.
 //   kb/status/cdc_integrations.json       the integrations by status.
 //   kb/reference/industry_credential_skills.json   each credential's harvest day: the skills bars.
-// Kept as the mock states them, each with its source (no committed series supplies them yet): the SLO and objectives
-// estimate rates (one host's outlines a night), the stalled shares behind the two Unblock chips (the Nov 13 gap
-// census), each connection's factor and start date (assumptions, shown in Assumptions), and the daily spend Sam pasted
+//   kb/status/commons_history.json        `outcomes`: the course SLO and objective counts by live-read day, whose
+//                                         7-day paces date SLOs and objectives (S755); the fixed estimate stands
+//                                         only for a window that series cannot measure yet, and says so.
+// The census gap behind Unblock catalogs is the census's own (commons_data.json census_live, S755).
+// Kept as the mock states them, each with its source (no committed series supplies them yet): the stalled shares
+// behind the two Unblock chips (counted Nov 13), each connection's factor and start date (assumptions, shown in Assumptions), and the daily spend Sam pasted
 // from billing (COBIx: a cost feed without billing credentials in the repo comes later).
 //
 // Every moved date is a projection, not a partner commitment, and says so. Picks last the view's visit; nothing is
@@ -40,8 +43,9 @@
   var PANE_KEY = "clock";
   var FILES = { pr: "kb/status/program-requirements.json", refs: "kb/status/commons.json", integ: "kb/status/cdc_integrations.json",
     skills: "kb/reference/industry_credential_skills.json",
-    billing: "kb/reference/model_spend_daily.json", sessions: "kb/status/session_spend.json", cre: "kb/reference/cre_weights.json" };
-  var ST = { pr: null, refs: null, integ: null, skills: null, billing: null, sessions: null, cre: null };
+    billing: "kb/reference/model_spend_daily.json", sessions: "kb/status/session_spend.json", cre: "kb/reference/cre_weights.json",
+    history: "kb/status/commons_history.json" };
+  var ST = { pr: null, refs: null, integ: null, skills: null, billing: null, sessions: null, cre: null, history: null };
   var PLAN_URL = "https://github.com/CPL-Initiative/cpl-project-tracker/issues/3111#issuecomment-6808952144";
   /* The College Collections Plan, the plan drawn as one page in the CPL Library (Sam, S661). It opens in a new tab:
      it is a page of its own, wider than the side panel. */
@@ -49,10 +53,17 @@
   var BRIEF_URL = "https://github.com/CPL-Initiative/cpl-project-tracker/issues/3360";
 
   /* ── constants the mock states, each with its source ── */
-  var EST_DAILY = { soonest: 2530, latest: 550 };   // courses a night, from the RCCD, SDCCD and SAC outline receipts (Nov 13-15)
+  /* The SLO and objective rate is measured from the daily count of course SLOs and objectives
+     (kb/status/commons_history.json `outcomes`, one entry a live-read day, S755), by the program clock's own pace rule
+     (CPL_PROGRAM_RECORDS.windows). Only a window that count cannot measure yet falls back to this fixed estimate
+     (courses a night, from the RCCD, SDCCD and SAC outline receipts of Nov 13-15), and the page says so there. */
+  var EST_DAILY = { soonest: 2530, latest: 550 };
   var PACE_CAP = 8;
   var DAYS = 30;
-  var CATALOG_GAP_CENSUS = 5751;                    // the harvest gap census, 10:04 AM PT Nov 13
+  /* The Active programs still without a passing record: the harvest gap census's own `gap`
+     (kb/status/harvest_gap_census.json), as commons_data.json carries it in `census_live` (S755). base() reads it. */
+  var CATALOG_GAP = null;
+  function catalogFactor() { return CATALOG_GAP > 0 ? stalledFactor(CATALOG_GAP, CATALOG_BLOCK_PARTS.reduce(function (a, x) { return a + x.share; }, 0)) : 1; }
   var CATALOG_BLOCK_PARTS = [
     { id: "site", label: "Site or firewall block (2 colleges, 250 programs)", share: 250 },
     { id: "robots", label: "robots.txt rule (2 colleges, 116 programs)", share: 116 },
@@ -100,9 +111,10 @@
   function F(p, s, o) { return { programs: p, slo: s, objectives: o == null ? s : o, skills: 1 }; }
   var TWO_READS = { start: "now", factor: F(1, 2), why: "Reading each college's outlines twice a day, instead of once, would collect SLOs and objectives about twice as fast." };
   var LEVERS = [
-    { id: "unblockcatalogs", name: "Unblock catalogs", short: "Unblock catalogs", phase: "1", start: "now", factor: F(1.14, 1), moves: true, status: "Assumption, start now", effects: ["speed"],
-      why: "The 705 programs behind those access holds (12% of the November 13 remaining gap) are treated as stalled. Unblocking lets them move at the same pace as the rest, about 1.14 times faster overall.",
-      source: "program_source_registry catalog access, database count November 15, 2026 (census checked November 8); harvest gap census written 10:04 AM PT November 13, 2026 (5,751 Active programs without a passing record); the Southwestern College scout of November 12, 2026 (firewall); the harvest lane's NEXT for Los Medanos, Monterey Peninsula, and Los Angeles Valley (rules first, with a person).",
+    { id: "unblockcatalogs", name: "Unblock catalogs", short: "Unblock catalogs", phase: "1", start: "now", moves: true, status: "Assumption, start now", effects: ["speed"],
+      get factor() { return F(catalogFactor(), 1); },
+      get why() { return "The 705 programs behind those access holds (counted November 13) are treated as stalled" + (CATALOG_GAP > 0 ? ", " + Math.round(705 / CATALOG_GAP * 100) + "% of the " + fmt(CATALOG_GAP) + " Active programs the latest gap census counts without a passing record" : "") + ". Unblocking lets them move at the same pace as the rest, about " + catalogFactor() + " times faster overall."; },
+      get source() { return "program_source_registry catalog access, database count November 15, 2026 (census checked November 8); the latest harvest gap census (" + (CATALOG_GAP > 0 ? fmt(CATALOG_GAP) : "TBA") + " Active programs without a passing record); the Southwestern College scout of November 12, 2026 (firewall); the harvest lane's NEXT for Los Medanos, Monterey Peninsula, and Los Angeles Valley (rules first, with a person)."; },
       replaces: "Reading around site blocks, robots.txt rules, user-agent refusals, and colleges waiting on a person.",
       note: "This is an access assumption, not a partner feed. It moves the program-requirements date if the stalled share starts moving at the unblocked pace." },
     { id: "unblockoutlines", name: "Unblock course outlines", short: "Unblock course outlines", phase: "1", start: "now", factor: F(1, 1.09, 1.08), moves: true, status: "Assumption, start now", effects: ["speed"],
@@ -262,6 +274,18 @@
     var d7 = R.fromN, d14 = R.prevFromN;
     var live = (M && M.live) || {}, st = live.statewide || {}, oc = st.outcomes || {}, pc = st.program_courses || {};
     var universe = pc.active_courses || 0;
+    CATALOG_GAP = M && M.census_live && typeof M.census_live.gap === "number" ? M.census_live.gap : null;
+    /* Course SLOs and objectives: each window's measured rate a night where the daily count can date it, else the
+       fixed estimate for that window alone. */
+    var OC = PRG.outcomes ? PRG.outcomes(ST.history) : null, rate = { slo: {}, objectives: {} }, measured = {}, owin = {};
+    ["soonest", "latest"].forEach(function (m) {
+      var ws = OC && OC.sloPace, wo = OC && OC.objPace;
+      var rs = ws ? (m === "soonest" ? ws.pace : ws.prevPace) : null, ro = wo ? (m === "soonest" ? wo.pace : wo.prevPace) : null;
+      measured[m] = rs != null && ro != null;
+      rate.slo[m] = measured[m] ? rs : EST_DAILY[m];
+      rate.objectives[m] = measured[m] ? ro : EST_DAILY[m];
+      owin[m] = !measured[m] ? null : m === "soonest" ? [ws.fromN, ws.lastN] : [ws.prevFromN, ws.fromN];
+    });
     var bySkill = skillsByDay(sk), bars = [];
     for (var n = asOf - DAYS + 1; n <= asOf; n++) {
       var t = at(n), y = at(n - 1), s = bySkill[dstr(n)] || { skills: 0, creds: 0 };
@@ -274,7 +298,8 @@
       /* The days each window averages, so the page can say them (COBIx's S678 list, item 1c). */
       window: { soonest: d7 == null ? null : [d7, asOf], latest: d14 == null ? null : [d14, d7] },
       slo: { have: oc.slo_courses_on_active || 0, universe: universe }, obj: { have: oc.objective_courses_on_active || 0, universe: universe },
-      liveAt: live.read_at || "", bars: bars, colleges: collegeRows(M)
+      liveAt: live.read_at || "", bars: bars, colleges: collegeRows(M),
+      outRate: rate, outMeasured: measured, outWindow: owin, outDays: OC ? OC.days : 0, catalogGap: CATALOG_GAP
     };
   }
   function collegeRows(M) {
@@ -303,8 +328,24 @@
     var a = shortDate(w[0]), b = shortDate(w[1]), same = a.split(" ")[0] === b.split(" ")[0];
     return "the pace of " + a + " to " + (same ? b.split(" ")[1] : b);
   }
-  /* The SLO and objective rate, said as what it is: a fixed estimate, never a measured pace. */
-  function rateWords(m) { return "a fixed estimate of about " + fmt(EST_DAILY[m]) + " courses a night for course student learning outcomes (SLOs) and objectives, not a measured rate"; }
+  /* The SLO and objective rate, said as what it is: the measured pace of its days, or, where the daily count cannot
+     date that window yet, a fixed estimate (S755). */
+  function outDays(B, m) {
+    var w = B.outWindow && B.outWindow[m];
+    if (!w) return null;
+    var a = shortDate(w[0]), b = shortDate(w[1]), same = a.split(" ")[0] === b.split(" ")[0];
+    return a + " to " + (same ? b.split(" ")[1] : b);
+  }
+  function rateWords(B, m) {
+    if (B.outMeasured && B.outMeasured[m])
+      return "course student learning outcomes (SLOs) and objectives at their measured pace of " + outDays(B, m) + " (about " + fmt(Math.round(B.outRate.slo[m])) + " SLOs and " + fmt(Math.round(B.outRate.objectives[m])) + " objectives a night)";
+    return "a fixed estimate of about " + fmt(EST_DAILY[m]) + " courses a night for course student learning outcomes (SLOs) and objectives, not a measured rate, until their daily count holds a measured week";
+  }
+  function outSentence(B) {
+    if (B.outMeasured.soonest && B.outMeasured.latest)
+      return "Course SLOs and objectives are dated from their daily count the same way: Soonest uses " + rateWords(B, "soonest") + ", Latest " + rateWords(B, "latest") + ".";
+    return "Course SLOs and objectives are dated from their daily count where it holds a measured week; elsewhere their rates are fixed estimates (about " + fmt(EST_DAILY.soonest) + " or " + fmt(EST_DAILY.latest) + " courses a night), not measured, and those dates are estimates.";
+  }
   function nearComplete(c) { if (c.a <= 0) return c.r <= 0; var f = c.p / c.a; return f >= NEAR_COMPLETE || (c.r <= 8 && f >= 0.85); }
 
   /* The pace model, ported from the mock: each connection on applies its factor from its start day; factors multiply,
@@ -353,8 +394,9 @@
     if (!college) {
       ["slo", "objectives"].forEach(function (k) {
         var have = k === "slo" ? B.slo : B.obj, fx = effects(S, k, asOf, true), rem = Math.max(0, have.universe - have.have);
-        parts.push({ id: k, name: k === "slo" ? "course SLOs" : "course objectives", est: true,
-          now: finish(rem, EST_DAILY[mode], fx, asOf), was: finish(rem, EST_DAILY[mode], [], asOf), fx: fx });
+        var r = B.outRate[k][mode];
+        parts.push({ id: k, name: k === "slo" ? "course SLOs" : "course objectives", est: !B.outMeasured[mode],
+          now: finish(rem, r, fx, asOf), was: finish(rem, r, [], asOf), fx: fx });
       });
     }
     function latest(key) {
@@ -397,7 +439,7 @@
     var who = joinNames(P.setters.map(function (s) { return s.name; }));
     if (P.est) {
       lines.push("The date you see is set by " + who + ", estimated to finish on " + longDate(P.day) + ", which is later than the other collections we can date.");
-      lines.push("That date is an estimate because it comes from course SLOs or course objectives, which we don't yet count day by day.");
+      lines.push("That date is an estimate because it comes from course SLOs or course objectives, whose daily count does not yet hold a measured week.");
     } else lines.push("The date you see is set by " + who + ", projected to finish on " + longDate(P.day) + ", which is later than the other collections we can date.");
     var det = P.parts.filter(function (p) { return p.now.day != null; }).map(function (p) { return p.name + ": " + longDate(p.now.day) + (p.est ? " (estimate)" : ""); }).join(". ");
     if (det) lines.push(det + ".");
@@ -584,14 +626,14 @@
         pop.appendChild(el("label", { cls: "eta-check" }, [cb, el("span", { text: p.label })]));
       });
     }
-    if (l.id === "unblockcatalogs") parts(CATALOG_BLOCK_PARTS, S.catalogParts, function (share) { f.programs = stalledFactor(CATALOG_GAP_CENSUS, share); });
+    if (l.id === "unblockcatalogs") parts(CATALOG_BLOCK_PARTS, S.catalogParts, function (share) { f.programs = stalledFactor(CATALOG_GAP, share); });
     if (l.id === "unblockoutlines") parts(OUTLINE_BLOCK_PARTS, S.outlineParts, function (share) {
       f.slo = stalledFactor(Math.max(0, B.slo.universe - B.slo.have), share); f.objectives = stalledFactor(Math.max(0, B.obj.universe - B.obj.have), share);
     });
     var fine = l.id === "unblockcatalogs" || l.id === "unblockoutlines";
     /* An Unblock chip's factor cannot pass what unblocking every stalled part would give (COBIx on #3371). */
     var all = function (list) { return list.reduce(function (a, x) { return a + x.share; }, 0); };
-    var cap = { programs: l.id === "unblockcatalogs" ? stalledFactor(CATALOG_GAP_CENSUS, all(CATALOG_BLOCK_PARTS)) : l.id === "unblockoutlines" ? 1 : PACE_CAP,
+    var cap = { programs: l.id === "unblockcatalogs" ? catalogFactor() : l.id === "unblockoutlines" ? 1 : PACE_CAP,
       slo: l.id === "unblockoutlines" ? stalledFactor(Math.max(0, B.slo.universe - B.slo.have), all(OUTLINE_BLOCK_PARTS)) : l.id === "unblockcatalogs" ? 1 : PACE_CAP,
       objectives: l.id === "unblockoutlines" ? stalledFactor(Math.max(0, B.obj.universe - B.obj.have), all(OUTLINE_BLOCK_PARTS)) : l.id === "unblockcatalogs" ? 1 : PACE_CAP };
     function slider(label, key, keys) {
@@ -745,7 +787,7 @@
     sec.appendChild(sw);
     var pr = function (m) { return paceWords(B, m); };
     sec.appendChild(el("p", { cls: "eta-callout" }, [el("strong", { text: "Projections, not partner commitments. " }), S.phase === "1"
-      ? "The Phase 1 date is the latest of programs and requirements, course SLOs, and course objectives. Programs are dated from the daily count of Active programs complete (" + fmt(B.complete) + " of " + fmt(B.active) + " complete), toward every Active program in its college's current catalog (about " + fmt(B.target) + ", leaving out the " + fmt(B.cociOnly) + " found only in the Chancellor's Office curriculum inventory, the same target the CPL Commons page uses): Soonest uses " + paceDays(B, "soonest") + " (" + pr("soonest") + "), Latest " + paceDays(B, "latest") + " (" + pr("latest") + "). Course SLOs and objectives have no day-by-day count, so their rates are fixed estimates (about " + fmt(EST_DAILY.soonest) + " or " + fmt(EST_DAILY.latest) + " courses a night), not measured, and their dates are estimates. Colleges and partners should not read a lever as a promise."
+      ? "The Phase 1 date is the latest of programs and requirements, course SLOs, and course objectives. Programs are dated from the daily count of Active programs complete (" + fmt(B.complete) + " of " + fmt(B.active) + " complete), toward every Active program in its college's current catalog (about " + fmt(B.target) + ", leaving out the " + fmt(B.cociOnly) + " found only in the Chancellor's Office curriculum inventory, the same target the CPL Commons page uses): Soonest uses " + paceDays(B, "soonest") + " (" + pr("soonest") + "), Latest " + paceDays(B, "latest") + " (" + pr("latest") + "). " + outSentence(B) + " Colleges and partners should not read a lever as a promise."
       : "Phase 2 and Phase 3 are dated only when a partner or college feed has a start date in the registry. None of those feeds is dated today, so this phase's completion is not dated."]));
     var grid = el("div", { cls: "eta-grid" });
     function cell(h, v, d, key) { grid.appendChild(el("div", { cls: "eta-cell", "data-cell": key }, [el("h4", { text: h }), el("p", { cls: "eta-v", text: v }), d ? el("p", { cls: "eta-note", text: d }) : null])); }
@@ -753,8 +795,8 @@
       var other = freshState(); other.mode = S.mode === "soonest" ? "latest" : "soonest"; other.on = S.on; other.factors = S.factors; other.start = S.start; other.twoReads = S.twoReads;
       var Q = phase1(B, other, null), soon = S.mode === "soonest" ? P : Q, late = S.mode === "soonest" ? Q : P;
       var lbl = function (X) { return X.day == null ? "pace not measured yet" : longDate(X.day) + (X.est ? " est." : ""); };
-      cell(soon.moved ? "Soonest date (projected)" : "Soonest date", lbl(soon), "Soonest: " + paceDays(B, "soonest") + " for programs, and " + rateWords("soonest") + ".", "soonest");
-      cell(late.moved ? "Latest date (projected)" : "Latest date", lbl(late), "Latest: " + paceDays(B, "latest") + " for programs, and " + rateWords("latest") + ".", "latest");
+      cell(soon.moved ? "Soonest date (projected)" : "Soonest date", lbl(soon), "Soonest: " + paceDays(B, "soonest") + " for programs, and " + rateWords(B, "soonest") + ".", "soonest");
+      cell(late.moved ? "Latest date (projected)" : "Latest date", lbl(late), "Latest: " + paceDays(B, "latest") + " for programs, and " + rateWords(B, "latest") + ".", "latest");
       cell("Cost per collected record equivalent (CRE)", (function () { var X = creWindow(M, B.asOf); return X.per == null ? "TBA" : "$" + X.per.toFixed(2); })(), creWords(creWindow(M, B.asOf))
         + " The weights are fixed for Phase 1.", "cre");
       cell("As of", longDate(B.asOf), "The daily count of Active programs complete, written " + (B.written ? pacific(B.written) : "on a date the file does not give") + ".", "asof");
@@ -771,7 +813,7 @@
         el("li", null, [el("a", { href: BRIEF_URL, target: "_blank", rel: "noopener", text: "The ETA clock brief (November 15, 2026)" })])])]));
     sec.appendChild(el("section", { cls: "eta-sub", "aria-labelledby": "eta-real-h" }, [el("h4", { id: "eta-real-h", text: "What is real, and what is not dated" }),
       el("p", { cls: "eta-p", text: "Real, from committed files: the Active programs complete and their daily series, the database count's SLO, objective and course counts, each college's counts, the references' counts, the integrations by status, and the credential skills by harvest day. The Soonest and Latest program dates are computed from that daily series." }),
-      el("p", { cls: "eta-p", text: "Estimates and assumptions, labeled where they appear: the SLO and objectives rates (about " + fmt(EST_DAILY.soonest) + " or " + fmt(EST_DAILY.latest) + " courses a night, from reading one host's outlines a night), the stalled shares behind the two Unblock chips (the November 13 gap census), and every connection's factor and start date. Any date that moves when a connection is on is a projection, not a partner commitment." }),
+      el("p", { cls: "eta-p", text: "Estimates and assumptions, labeled where they appear: " + (B.outMeasured.soonest && B.outMeasured.latest ? "" : "the SLO and objectives rates where their daily count does not yet hold a measured week (about " + fmt(EST_DAILY.soonest) + " or " + fmt(EST_DAILY.latest) + " courses a night, from reading one host's outlines a night), ") + "the stalled shares behind the two Unblock chips (counted November 13, set against the latest gap census), and every connection's factor and start date. Any date that moves when a connection is on is a projection, not a partner commitment." }),
       el("p", { cls: "eta-p", text: "Data gaps: course SLOs and objectives have no day-by-day counts, and some public pages print neither, so those dates may never reach every course. No committed file has day-by-day counts by college, so the bars stay statewide when a college is selected, and a college's date uses its share of statewide progress. Credential skills have no remaining count, so they do not set the date. The account totals for AI time are pasted by hand (October 17 to November 15, 2026 so far); the reading jobs' own cost and the sessions' own figures are measured every day from the committed files, from November 17, 2026 on, and shown beside those totals, never added to them." })]));
     return sec;
   }
@@ -805,11 +847,12 @@
     var rows;
     if (S.phase === "1") {
       var part = function (id) { return P.parts.filter(function (p) { return p.id === id; })[0]; };
-      var est = function (id) { var p = part(id); return p && p.now.day != null ? "Est. " + longDate(p.now.day) + ". Not a measured pace." : "Pace not measured yet"; };
+      var est = function (id) { var p = part(id); return p && p.now.day != null ? (p.est ? "Est. " + longDate(p.now.day) + ". Not a measured pace." : longDate(p.now.day)) : "Pace not measured yet"; };
+      var outPace = function (k) { return B.outMeasured[S.mode] ? "Measured: " + outDays(B, S.mode) + ", about " + fmt(Math.round(B.outRate[k][S.mode])) + " a night." : "No measured week yet. A fixed estimate of about " + fmt(EST_DAILY[S.mode]) + " courses a night at the " + (S.mode === "soonest" ? "sooner" : "later") + " rate, not measured."; };
       var pp = ST.pr && ST.pr.harvest && ST.pr.harvest.parts || {}, plo = (pp.outcomes || {}).plo, cat = (pp.links || {}).catalog;
       rows = [["Program requirements, Active", fmt(B.complete) + " of " + fmt(B.active), "Soonest: " + paceDays(B, "soonest") + " (" + paceWords(B, "soonest") + "); Latest: " + paceDays(B, "latest") + " (" + paceWords(B, "latest") + ")", part("programs").now.day != null ? longDate(part("programs").now.day) + (part("programs").now.moved ? " (projected)" : "") : "Pace not measured yet"],
-        ["Course SLOs on Active programs", fmt(B.slo.have) + " of " + fmt(B.slo.universe), "No day-by-day count. A fixed estimate of about " + fmt(EST_DAILY[S.mode]) + " courses a night at the " + (S.mode === "soonest" ? "sooner" : "later") + " rate, not measured.", est("slo")],
-        ["Course objectives on Active programs", fmt(B.obj.have) + " of " + fmt(B.obj.universe), "No day-by-day count; read in the same pass as SLOs, at the same fixed estimate, not measured.", est("objectives")],
+        ["Course SLOs on Active programs", fmt(B.slo.have) + " of " + fmt(B.slo.universe), outPace("slo"), est("slo")],
+        ["Course objectives on Active programs", fmt(B.obj.have) + " of " + fmt(B.obj.universe), outPace("objectives"), est("objectives")],
         ["Program PLOs", plo ? fmt(plo[0]) + " of " + fmt(plo[1]) : "TBA", "Pace not measured yet", "Pace not measured yet"],
         ["Catalog source", cat ? fmt(cat[0]) + " of " + fmt(cat[1]) : "TBA", cat && cat[0] >= cat[1] ? "Already complete" : "Pace not measured yet", cat && cat[0] >= cat[1] ? "Complete" : "Pace not measured yet"]];
       ((ST.refs && ST.refs.rows) || []).forEach(function (r) {

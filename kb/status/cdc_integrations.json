@@ -3,7 +3,7 @@
  "source": "kb/cdc_integrations.json",
  "builder": "kb/_build_cdc_sharing.py",
  "doc": "docs/reference/cdc_data_dictionary.md",
- "updated": "2026-11-15",
+ "updated": "2026-11-29",
  "statuses": {
   "live": "In use today, by the path named in its evidence.",
   "in progress": "Being built or connected now.",
@@ -178,6 +178,27 @@
    "owner_role": "MAP (RCCD / InfoTech)",
    "agreement_name": "College and district system access",
    "agreement_status": "might be needed"
+  },
+  {
+   "id": "laccd_outline_library",
+   "name": "Los Angeles district public course outline library (eLumen)",
+   "scope": "district",
+   "district": "Los Angeles Community College District",
+   "colleges": 9,
+   "status": "in progress",
+   "cadence": "",
+   "url": "https://portalapi-laccd.elumenapp.com/public/courses",
+   "replaces": "Course outlines at the district's 9 colleges, which COBI has not read.",
+   "owner": "cpl_initiative",
+   "agreement": "",
+   "evidence": [
+    "docs/reference/lanes/commons.md::portalapi-laccd.elumenapp.com"
+   ],
+   "page": "The Los Angeles district's 9 colleges have a public course outline library; its reader is not loaded yet.",
+   "note": "Ruled 2026-11-28 (the commons lane records it): the district's public eLumen outline library answers plain reads with no sign-in. It is a different door from eLumen guest sign-in, which COBI does not use. The CPL Commons renders its line from this entry's page words, so the line changes here when the reader lands.",
+   "owner_role": "The CPL Initiative's MAP team",
+   "agreement_name": "",
+   "agreement_status": ""
   }
  ],
  "per_college": {
@@ -197,7 +218,7 @@
  },
  "counts": {
   "live": 3,
-  "in progress": 1,
+  "in progress": 2,
   "proposed": 4,
   "not started": 1
  }
