@@ -204,9 +204,11 @@ for folder in FOLDERS:
             differs.append((slug, s["control_number"]))
         if s.get("method") == X.NO_LIST_METHOD:
             new_method.append((slug, s["control_number"]))
-check(sources > 20000 and not differs and not new_method,
-      "sendable() is the bar as it was on each of %d filed sources, and none carries the new method (%s, %s)"
-      % (sources, differs[:3], new_method[:3]))
+# Since S752 the found page is read at every college (#3971, conversion 4: no college asks), so a filed source may
+# carry the found-page method anywhere; the bar on every other filed source stays as it was.
+check(sources > 20000 and not differs,
+      "sendable() is the bar as it was on each of %d filed sources (%s); %d carry the found-page method"
+      % (sources, differs[:3], len(new_method)))
 
 # ── 4. the self-recall ────────────────────────────────────────────────────────────────────────────
 print("4. the self-recall: the lookup against the page each passing record was read from")

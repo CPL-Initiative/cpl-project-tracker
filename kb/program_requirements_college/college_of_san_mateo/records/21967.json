@@ -1,0 +1,452 @@
+{
+ "college": "College of San Mateo",
+ "control_number": "21967",
+ "shape": "certificate",
+ "title": "Electronic Music",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "http://catalog.collegeofsanmateo.edu/current/programs/electronic-music-ca.php",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7591,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7591,
+    "output_tokens": 2779,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2779,
+  "output_tokens_details": {
+   "thinking_tokens": 624
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.08594,
+ "ms": 22060,
+ "seconds": 23.0,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 22,
+   "codes": [
+    "MUS111",
+    "MUS112",
+    "MUS113",
+    "MUS114",
+    "MUS131",
+    "MUS132",
+    "MUS133",
+    "MUS134",
+    "MUS202",
+    "MUS210",
+    "MUS250",
+    "MUS275",
+    "MUS280",
+    "MUS290",
+    "MUS291",
+    "MUS292",
+    "MUS293",
+    "MUS296",
+    "MUS301",
+    "MUS302",
+    "MUS303",
+    "MUS304"
+   ],
+   "flagged": [
+    "MUS111",
+    "MUS112",
+    "MUS113",
+    "MUS114",
+    "MUS131",
+    "MUS132",
+    "MUS133",
+    "MUS134",
+    "MUS202",
+    "MUS210",
+    "MUS250",
+    "MUS275",
+    "MUS280",
+    "MUS290",
+    "MUS291",
+    "MUS292",
+    "MUS293",
+    "MUS296",
+    "MUS301",
+    "MUS302",
+    "MUS303",
+    "MUS304"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    21.0,
+    21.0
+   ],
+   "stated": [
+    21.0,
+    21.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 5,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Electronic Music Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 21,
+    "max": 21
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Compose, produce, record and mix original electronic music pieces using various electronic music technologies and techniques.",
+    "Design original sounds using analog synthesis, digital synthesis and sampling.",
+    "Create and synchronize original sound effects, Foley, music and dialogue to visuals.",
+    "Analyze the compositional elements, production qualities and musical aesthetics of their own works and the works of other electronic musicians, producers and composers."
+   ],
+   "careers": [
+    "performer",
+    "producer",
+    "recording engineer",
+    "sound designer",
+    "sound engineer"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "MUS. 290",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 291",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 292",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 293",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Selective Courses: 4 units (MUS. 111 and MUS. 131)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Musicianship and Harmony pair",
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "MUS. 111",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 131",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Selective Courses: 4 units (MUS. 112 and MUS. 132)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Musicianship and Harmony pair",
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "MUS. 112",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 132",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Selective Courses: 4 units (MUS. 113 and MUS. 133)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Musicianship and Harmony pair",
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "MUS. 113",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 133",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Selective Courses: 4 units (MUS. 114 and MUS. 134)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Musicianship and Harmony pair",
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "MUS. 114",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 134",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Selective Courses: 2 units from the following courses",
+    "rule": "choose_units",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 2,
+     "max": 2
+    },
+    "courses": [
+     {
+      "code": "MUS. 301",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 302",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 303",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 304",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Selective Courses: 3 units from the following courses",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "MUS. 202",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 210",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 250",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 275",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS. 280",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Recommended Additional Courses",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MUS. 296",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The 'Required Selective Courses: 4 units' list prints four Musicianship + Harmony pairs joined by OR (MUS. 111 & 131, 112 & 132, 113 & 133, 114 & 134); recorded as four option blocks in one option_group, each pair totaling the stated 4 units.",
+   "Footnote: 'Recommended preparation for students who do not read music: MUS 100 Fundamentals of Music' (attached to MUS. 111 and MUS. 131); MUS 100 is preparation, not a requirement, so it is not placed in a block.",
+   "Careers taken from the program's Career Opportunities heading and Program Overview. The 'About the Program' section prints a broader Music Department career list (accompanist, arranger, composer, conductor, critic, etc.) which appears to describe the music department generally; not recorded—reviewer may wish to check.",
+   "The '60 – 70 transferable units' figure under University Transfer Program is generic transfer information, not a total for this certificate.",
+   "Closed list is empty; all courses recorded with catalog_addition true."
+  ]
+ },
+ "extracted_run": "46196919850",
+ "catalog_year": "2026-2027"
+}

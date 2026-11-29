@@ -1,4 +1,4 @@
-{"schema":1,"college":"Skyline College","slug":"skyline","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Skyline College","slug":"skyline","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
 {"cn":"05809","title":"Accounting","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21484","title":"Accounting","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05832","title":"Administration of Justice","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -81,15 +81,9 @@
 {"cn":"07652","title":"Surgical Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05816","title":"Telecommunications & Wireless Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21499","title":"Telecommunications & Wireless Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"39214","title":"University Transfer - Option 1: California State University General Education","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"39215","title":"University Transfer - Option 2 Intersegmental General Education Transfer Curriculum for CSU (IGETC.CSU)","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"39972","title":"University Transfer - Option 3: Intersegmental General Education Transfer Curriculum for UC (IGETC/UC)","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"39243","title":"University Transfer - Option 4: IGETC for STEM (CSU)","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"36255","title":"Anesthesia Technology","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"32337","title":"Asian Engine Performance Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"33044","title":"Entrepreneurship and Small Business Management in Energy Systems Technology","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"31587","title":"Physics","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"32962","title":"Residential Energy Efficiency","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"32964","title":"Solar Technology and Business","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.skylinecollege.edu/current/programs/business-management-as.php"},
-{"cn":"45573","title":"Whole Foods & Medicinal Plants","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"units_incomplete","lever":"reconcile_steps","url":"https://catalog.skylinecollege.edu/current/programs/integrative-health-and-wellness-ca.xml","units":{"sum":[11.0,14.0],"printed":null,"status":"incomplete","measure":"units","against":"program"}}
+{"cn":"32962","title":"Residential Energy Efficiency","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

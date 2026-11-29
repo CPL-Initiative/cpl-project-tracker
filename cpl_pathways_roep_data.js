@@ -1,16 +1,16 @@
 window.CPL_PATHWAYS_ROEP = {
  "_generated_by": "kb/_build_roep_display.py",
  "_note": "Each harvested program's catalog record and its display facts: CPL in three kinds per course, the up-to figure, the gaps and the map's status. The same facts sit in program_requirement_records.display, where Sierra reads them; both carry this build stamp. Do not edit; rerun the builder.",
- "build": "366c5bbc7b2d",
+ "build": "ec5874a88566",
  "built": "2026-11-13",
  "inputs": {
-  "records": 18754,
+  "records": 18943,
   "map_read_at": "2026-11-13",
   "registry_read_at": "2026-11-13",
   "articulations": "2026-09-03T20:19:16Z",
-  "adoption": "2026-11-28T06:25:04Z",
-  "memberships": "2026-11-28 06:20",
-  "cer": "2026-11-28T06:20:40+00:00"
+  "adoption": "2026-11-28T19:03:10Z",
+  "memberships": "2026-11-28 18:58",
+  "cer": "2026-11-28T18:58:42+00:00"
  },
  "definitions": {
   "here": "Articulated here: the college has articulated CPL to this course. MAP holds a credit recommendation for it at this college (military, industry or exam credit), or MAP's articulated-exhibit feed names the course at this college.",
@@ -261,9 +261,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 67,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -834,9 +846,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 80,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -2345,9 +2369,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -3238,9 +3274,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -4327,9 +4375,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 6,
      "arithmetic": "equal",
-     "reviewer": null
+     "reviewer": null,
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 91,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -5229,9 +5289,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -6131,9 +6203,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -7685,9 +7769,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -8215,9 +8311,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 2,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 80,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -9642,9 +9750,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "fix"
+     "reviewer": "fix",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -10912,9 +11032,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 1,
      "arithmetic": "equal",
-     "reviewer": "fix"
+     "reviewer": "fix",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 96,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -11633,9 +11765,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -11986,9 +12130,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "unstated",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 82,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -12309,9 +12465,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -14232,9 +14400,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 2,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -14583,9 +14763,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -15342,9 +15534,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -16985,9 +17189,26 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "incomplete",
-     "reviewer": null
+     "reviewer": null,
+     "confidence_bar": {
+      "value": 20,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 92,
+       "source": 60,
+       "unit_arithmetic": 20
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": [
+      {
+       "code": "units_dont_add_up",
+       "words": "The program's units as read do not add up to the total the catalog prints, and no catalog wording explains the difference yet."
+      }
+     ]
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -17800,9 +18021,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 4,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 75,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -18844,9 +19077,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 1,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 79,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -19622,9 +19867,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 92,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   },
@@ -19790,9 +20047,21 @@ window.CPL_PATHWAYS_ROEP = {
      },
      "additions": 0,
      "arithmetic": "equal",
-     "reviewer": "ok"
+     "reviewer": "ok",
+     "confidence_bar": {
+      "value": 60,
+      "factors": {
+       "catalog_year": 100,
+       "course_list_match": 100,
+       "source": 60,
+       "unit_arithmetic": 100
+      },
+      "discounts": {},
+      "formula": "min(factors) x product(discounts), 0-100"
+     },
+     "flags": []
     },
-    "build": "366c5bbc7b2d",
+    "build": "ec5874a88566",
     "built": "2026-11-13"
    }
   }

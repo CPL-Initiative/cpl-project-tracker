@@ -1,4 +1,4 @@
-{"schema":1,"college":"East Los Angeles College","slug":"east_los_angeles","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":true,"programs":[
+{"schema":1,"college":"East Los Angeles College","slug":"east_los_angeles","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
 {"cn":"21158","title":"Accounting","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"02470","title":"Administration of Justice","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21184","title":"Administration of Justice","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -26,7 +26,6 @@
 {"cn":"21173","title":"Computer-Aided Drafting (CAD)","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"17493","title":"Cooling System and Climate Control Specialist","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"15920","title":"CSI Technology--Microcomputers","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"17962","title":"CSU General Education Breadth","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"19347","title":"Customer Service Representative","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"02452","title":"Desktop Publishing","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21169","title":"Desktop Publishing","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -48,7 +47,6 @@
 {"cn":"08270","title":"Health Information Coding Specialist","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"02459","title":"Health Information Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21179","title":"Health Information Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"17963","title":"IGETC","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"19029","title":"Infant: Toddler","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"02436","title":"International Trade","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24133","title":"Job Readiness","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -94,11 +92,5 @@
 {"cn":"44374","title":"Data Science","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"38090","title":"Fitness Specialist Certification","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"40898","title":"Global Business Relations","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"38317","title":"Introduction to Patient Transporting","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"45028","title":"Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=64"},
-{"cn":"45540","title":"Respiratory Therapy","award":"Baccalaureate of Science (B.S.) Degree.","cause":"places_none","lever":"reader_page_assignment","url":"https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=343"},
-{"cn":"43039","title":"Central American Studies","award":"A.A. Degree","cause":"units_incomplete","lever":"ge_units_steps","url":"https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=146","units":{"sum":[18.0,18.0],"printed":[60.0,60.0],"status":"incomplete","measure":"units","against":"degree"}},
-{"cn":"45051","title":"Japanese","award":"A.A. Degree","cause":"units_incomplete","lever":"ge_units_steps","url":"https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=219","units":{"sum":[23.0,23.0],"printed":[60.0,60.0],"status":"incomplete","measure":"units","against":"degree"}},
-{"cn":"35720","title":"Nutrition and Dietetics","award":"A.S. T Degree","cause":"units_incomplete","lever":"ge_units_steps","url":"https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=161","units":{"sum":[26.0,31.0],"printed":[60.0,60.0],"status":"incomplete","measure":"units","against":"degree"}},
-{"cn":"31017","title":"Kinesiology","award":"A.A- T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://www.elac.edu/sites/elac.edu/files/2026-08/ELAC%20General%20Catalog%202026%202027.pdf#page=240","units":{"sum":[54.0,67.0],"printed":[60.0,60.0],"status":"unequal","measure":"units","against":"degree"}}
+{"cn":"38317","title":"Introduction to Patient Transporting","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

@@ -1,11 +1,9 @@
-{"schema":1,"college":"Rio Hondo College","slug":"rio_hondo","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":true,"programs":[
-{"cn":"46066","title":"Innovation, Invention, and Entrepreneurship","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"coverage_fails","lever":"reconcile_steps","url":"https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/25563"},
+{"schema":1,"college":"Rio Hondo College","slug":"rio_hondo","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
 {"cn":"37723","title":"American Sign Language","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24090","title":"California Conditional Real Estate License Certificate of Completion","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"36673","title":"Career Exploration: Graphic Design","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"03200","title":"Carpenter Apprenticeship Program","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"09144","title":"Computer Information Technology: Microcomputer Specialist","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"45099","title":"General Education/Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35820","title":"Heavy Equipment Diesel Engines Technician","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35824","title":"Heavy Equipment Electronics Technician","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35823","title":"Heavy Equipment Hydraulics Technician","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -25,17 +23,10 @@
 {"cn":"33717","title":"Civil Design Technology","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"22709","title":"Computer Information Technology: Office Technologies","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"36955","title":"Computer Information Technology: Office Technologies","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"35257","title":"CSU General Education (CSU-GE-Breadth)","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"30863","title":"Diesel Fuel and Emission Systems","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"45631","title":"Electronic Digital Instrument","award":"Baccalaureate of Science (B.S.) Degree.","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"31408","title":"Fuel Injection Systems","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"35825","title":"Heavy Equipment General Service Technician","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"35297","title":"Intersegmental General Education Transfer Curriculum (IGETC)","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"42032","title":"Secondary Education Social Science II","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"41785","title":"UCTP - Physics","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"45795","title":"Electronic Digital Instrument","award":"A.S. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/25502","units":{"sum":[30.0,30.0],"printed":[32.0,32.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"36175","title":"Hospitality Management","award":"A.S. T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24280","units":{"sum":[19.0,19.0],"printed":[18.0,19.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"30917","title":"Mathematics","award":"A.S. T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24294","units":{"sum":[16.0,20.0],"printed":[20.0,21.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"37727","title":"Music","award":"A.A- T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24156","units":{"sum":[18.0,18.0],"printed":[21.0,21.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"39566","title":"Spanish","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"units_unequal","lever":"reconcile_steps","url":"https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22178/24035/24193","units":{"sum":[21.0,22.5],"printed":[16.5,18.0],"status":"unequal","measure":"units","against":"program"}}
+{"cn":"41785","title":"UCTP - Physics","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

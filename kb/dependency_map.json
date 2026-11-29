@@ -4,7 +4,7 @@
   "supabase_tables": 119,
   "rpcs": 68,
   "edge_functions": 16,
-  "file_datasets": 1448,
+  "file_datasets": 1451,
   "external_services": 203,
   "consumers": 759,
   "workflows": 77,
@@ -483,7 +483,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 3262
+     "line": 3311
     }
    ],
    "main_committers": []
@@ -542,7 +542,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 3218
+     "line": 3267
     }
    ],
    "main_committers": []
@@ -757,7 +757,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 3155
+     "line": 3204
     }
    ],
    "main_committers": []
@@ -3232,7 +3232,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 2656
+     "line": 2705
     },
     {
      "id": "workflow:program-requirements-college.yml",
@@ -5755,7 +5755,7 @@
      "kind": "page",
      "direction": "read",
      "how": "inline",
-     "line": 370
+     "line": 385
     }
    ],
    "served": false,
@@ -8090,14 +8090,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 115
+     "line": 116
     },
     {
      "id": "script:kb/_build_roep_display.py",
      "kind": "script",
      "direction": "write",
      "how": "literal",
-     "line": 115
+     "line": 116
     },
     {
      "id": "script:kb/_program_requirements_display_apply.py",
@@ -8461,7 +8461,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 114
+     "line": 115
     },
     {
      "id": "script:kb/_exhibit_reanalysis_checks.py",
@@ -9365,7 +9365,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8051
+     "line": 8126
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -9385,7 +9385,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8127
+     "line": 8202
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -9816,7 +9816,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 2243
+     "line": 2292
     }
    ],
    "served": false,
@@ -12936,7 +12936,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 109
+     "line": 110
     },
     {
      "id": "script:kb/_build_side_by_side.py",
@@ -13972,7 +13972,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 112
+     "line": 113
     },
     {
      "id": "script:kb/_build_side_by_side.py",
@@ -18550,7 +18550,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 349
+     "line": 350
     },
     {
      "id": "script:kb/_build_side_by_side.py",
@@ -19972,7 +19972,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 4106
+     "line": 4155
     }
    ],
    "served": false,
@@ -19985,7 +19985,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9008
+     "line": 9086
     }
    ],
    "served": false,
@@ -20011,7 +20011,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 97
+     "line": 98
     },
     {
      "id": "script:kb/_program_requirements_dated_reads.py",
@@ -20068,7 +20068,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 98
+     "line": 99
     },
     {
      "id": "script:kb/_program_requirements_dated_reads.py",
@@ -20253,7 +20253,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 2094
+     "line": 2110
     },
     {
      "id": "script:kb/_program_requirements_cheap_piles_s683.py",
@@ -20284,7 +20284,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 506
+     "line": 521
     }
    ],
    "served": false,
@@ -20297,7 +20297,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 474
+     "line": 489
     }
    ],
    "served": false,
@@ -23799,7 +23799,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 78
+     "line": 81
     },
     {
      "id": "script:kb/_harvest_no_closed_list_diagnosis.py",
@@ -23813,7 +23813,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1952
+     "line": 1967
     },
     {
      "id": "script:kb/_program_piles_s714_sequoias.py",
@@ -23846,7 +23846,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 79
+     "line": 82
     }
    ],
    "producers": [
@@ -25478,7 +25478,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 113
+     "line": 114
     },
     {
      "id": "script:kb/_build_sheet181_rename_plan.py",
@@ -25855,7 +25855,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8621
+     "line": 8696
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -25875,7 +25875,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 7463
+     "line": 7537
     }
    ],
    "served": false,
@@ -26100,7 +26100,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 350
+     "line": 351
     }
    ],
    "producers": [
@@ -26513,7 +26513,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 214
+     "line": 256
     }
    ],
    "served": false,
@@ -26565,7 +26565,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8876
+     "line": 8953
     }
    ],
    "served": false,
@@ -26578,7 +26578,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8089
+     "line": 8164
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -26861,7 +26861,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 2104
+     "line": 2120
     }
    ],
    "served": false,
@@ -28759,7 +28759,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 613
+     "line": 643
     },
     {
      "id": "page:library/cable-splicer-cpl-opportunities-mwmo31a1/index.html",
@@ -32068,6 +32068,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/no_hard_gates_guard_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/noncredit_catalogs_filing_test.py": {
    "consumers": [
     {
@@ -32276,6 +32289,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/program_confidence_bar_s752_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/program_course_graph_test.py": {
    "consumers": [
     {
@@ -32407,6 +32433,19 @@
    "main_committers": []
   },
   "file:tests/program_map_parse_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/program_named_gaps_no_list_s752_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -36185,7 +36224,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 111
+     "line": 112
     },
     {
      "id": "script:kb/_esl_package_actionable.py",
@@ -36461,7 +36500,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 110
+     "line": 111
     },
     {
      "id": "script:kb/_build_side_by_side.py",
@@ -37903,7 +37942,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 8982
+     "line": 9060
     }
    ],
    "main_committers": []
@@ -37915,7 +37954,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 9099
+     "line": 9193
     }
    ],
    "main_committers": []
@@ -43466,6 +43505,9 @@
     "tests/program_requirements_pin_plural_s742_test.py",
     "tests/program_requirements_found_pages_s748_test.py",
     "tests/program_requirements_found_pages_s750_test.py",
+    "tests/program_named_gaps_no_list_s752_test.py",
+    "tests/program_confidence_bar_s752_test.py",
+    "tests/no_hard_gates_guard_test.py",
     "tests/live_read_expand_test.py",
     "tests/program_piles_s742_modesto_test.py",
     "tests/program_piles_s742_elcamino_test.py",

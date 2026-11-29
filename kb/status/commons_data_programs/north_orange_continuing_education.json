@@ -1,4 +1,4 @@
-{"schema":1,"college":"North Orange Continuing Education","slug":"north_orange_continuing_education","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":false,"programs":[
+{"schema":1,"college":"North Orange Continuing Education","slug":"north_orange_continuing_education","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":false,"programs":[
 {"cn":"24404","title":"Early Childhood Education Program","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"39461","title":"ESL Civics","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"39364","title":"ESL Reading and Writing Skills, Beginning","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -25,10 +25,5 @@
 {"cn":"24208","title":"Secondary Education Certificate of Completion","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"24258","title":"Secondary Education Certificate of Completion - GED Test Preparation","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"37585","title":"Self-Advocacy","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"46260","title":"Workforce Foundations Skills","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"38320","title":"Business Information Worker I","award":"Noncredit program","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/business/"},
-{"cn":"46253","title":"ESL for Personal Care Aides","award":"Noncredit program","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/esl-for-office-assistants/"},
-{"cn":"39325","title":"ESL Specialty Courses","award":"Noncredit program","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/english-second-language/"},
-{"cn":"39625","title":"GED/HiSET Test Preparation","award":"Noncredit program","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.nocccd.edu/noce/career-development-college-preparation-cdcp-certificate-programs/basic-skills/"},
-{"cn":"31595","title":"High School Diploma Program","award":"Noncredit program","cause":"units_incomplete","lever":"reconcile_steps","url":"https://catalog.nocccd.edu/noce/high-school-diploma-program/","units":{"sum":[160.0,160.0],"printed":null,"status":"incomplete","measure":"units","against":"program"}}
+{"cn":"46260","title":"Workforce Foundations Skills","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

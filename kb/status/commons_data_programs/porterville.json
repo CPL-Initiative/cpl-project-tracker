@@ -1,14 +1,9 @@
-{"schema":1,"college":"Porterville College","slug":"porterville","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":false,"programs":[
-{"cn":"45511","title":"Kinesiology","award":"A.A- T Degree","cause":"coverage_fails","lever":"reconcile_steps","url":"https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=92"},
+{"schema":1,"college":"Porterville College","slug":"porterville","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":false,"programs":[
 {"cn":"45470","title":"Computer Science & Software Engineering (AS-T)","award":"A.S. T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"32284","title":"Philosophy","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"36022","title":"Advanced English as a Second Language","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"44014","title":"Entrepreneurship","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"36021","title":"High Beginning English as a Second Language (ESL)","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"36023","title":"High Intermediate English as a Second Language (ESL)","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"37239","title":"Social Science","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"35449","title":"Advanced Information Systems","award":"A.S. Degree","cause":"units_incomplete","lever":"reconcile_steps","url":"https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=77","units":{"sum":[22.0,23.0],"printed":null,"status":"incomplete","measure":"units","against":"program"}},
-{"cn":"09528","title":"Business","award":"A.A. Degree","cause":"units_incomplete","lever":"reconcile_steps","url":"https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=83","units":{"sum":[24.0,26.0],"printed":null,"status":"incomplete","measure":"units","against":"program"}},
-{"cn":"35229","title":"Business Management-Accounting","award":"A.S. Degree","cause":"units_incomplete","lever":"reconcile_steps","url":"https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=83","units":{"sum":[24.0,26.0],"printed":null,"status":"incomplete","measure":"units","against":"program"}},
-{"cn":"44805","title":"Tutor Training Level 1","award":"Noncredit program","cause":"units_incomplete","lever":"scorer_noncredit_hours","url":"https://www.portervillecollege.edu/_resources/assets/pdfs/Academics/Catalog/Porterville_College_2026-2027_Catalog_FINAL_JUNE_1_2026.pdf#page=122","units":{"sum":[35.0,35.0],"printed":null,"status":"incomplete","measure":"hours","against":"program"}}
+{"cn":"37239","title":"Social Science","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

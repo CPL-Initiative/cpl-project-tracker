@@ -1,7 +1,7 @@
 {
  "_what": "Daily model spend by UTC day, pasted by hand from billing (no billing credentials live in the repo). api: Claude Console API totals. topups: Claude Code auto-reload top-ups on the day credit was bought, which can lag use by a day. notes: a word on a day. partial: a day not yet over when pasted.",
  "_source": "Sam, pasted in session S661, 2026-11-15 (the Commons ETA clock mock, #3360)",
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "api": {
   "2026-10-17": 527.31,
   "2026-10-18": 68.63,
@@ -95,7 +95,7 @@
   "2026-11-25": 4.4,
   "2026-11-26": 1.93,
   "2026-11-27": 2.72,
-  "2026-11-28": 0.0
+  "2026-11-28": 0.91
  },
  "runner_runs": {
   "38322747831": {
@@ -1456,6 +1456,21 @@
   "46124747415": {
    "college": "mt_san_antonio",
    "usd": 0.0,
+   "day": "2026-11-28"
+  },
+  "46191503576": {
+   "college": "napa_valley",
+   "usd": 0.3,
+   "day": "2026-11-28"
+  },
+  "46196919850": {
+   "college": "college_of_san_mateo",
+   "usd": 0.2,
+   "day": "2026-11-28"
+  },
+  "46201815034": {
+   "college": "coastline_community",
+   "usd": 0.41,
    "day": "2026-11-28"
   }
  },

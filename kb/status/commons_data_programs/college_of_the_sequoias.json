@@ -1,4 +1,4 @@
-{"schema":1,"college":"College of the Sequoias","slug":"college_of_the_sequoias","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":true,"programs":[
+{"schema":1,"college":"College of the Sequoias","slug":"college_of_the_sequoias","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
 {"cn":"10064","title":"Administration of Justice-Corrections","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"18585","title":"Administration of Justice: Law Enforcement","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"39336","title":"Culinary Arts","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
@@ -9,7 +9,5 @@
 {"cn":"20064","title":"Graphic Design","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"37463","title":"Industrial Automation","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"42925","title":"Multimedia Design","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"44493","title":"Paramedicine","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"45030","title":"Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.cos.edu//areas-study/counseling/certificate-achievement-cal-getc/","units":{"sum":[35.0,41.0],"printed":[34.0,34.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"06770","title":"Sports Medicine/Athletic Training/Exercise Science","award":"A.S. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.cos.edu//areas-study/sports-medicine/associate-science-sports-medicine-athletic-trainer-transfer-as/","units":{"sum":[66.0,73.0],"printed":[60.0,60.0],"status":"unequal","measure":"units","against":"degree"}}
+{"cn":"44493","title":"Paramedicine","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

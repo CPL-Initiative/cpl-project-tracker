@@ -15,11 +15,12 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-703 document(s).
+704 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
 | 754 | [Session 754 handoff (from SkyAuk, S753, Sam's plain session of 2026-11-29: noncredit and ROPs on Adult Education CPL Starting Points, the confidence bars)](../session_754_handoff.md) | 2026-11-29 |
+| 753 | [Session 753 handoff (from SkyPuffin, S752): EMERGENCY checkpoint](../session_753_handoff.md) | 2026-11-29 |
 | 752 | [Session 752 handoff (from SkyGannet, S749, Sam's plain session of 2026-11-28: Sam's subject alignment, COBI's picks, the CIP taxonomy, the re-mint dry run)](../session_752_handoff.md) | 2026-11-28 |
 | 751 | [Session 751 handoff (from SkySandpiper, S750, the CPL Queue routine's collection run of 2026-11-28, from 13:12Z)](../session_751_handoff.md) | 2026-11-28 |
 | 749 | [Session 749 handoff (from SkyStilt, S748, the CPL Queue routine's collection run of 2026-11-28, from 06:12Z)](../session_749_handoff.md) | 2026-11-28 |

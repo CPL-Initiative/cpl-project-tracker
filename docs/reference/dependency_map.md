@@ -1490,6 +1490,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/mq_view_test.py` | workflows: `js-tests.yml` | — |
 | `tests/mtsac_slo_read_test.py` | workflows: `js-tests.yml` | — |
 | `tests/next_slo_colleges_test.py` | workflows: `js-tests.yml` | — |
+| `tests/no_hard_gates_guard_test.py` | workflows: `js-tests.yml` | — |
 | `tests/noncredit_catalogs_filing_test.py` | workflows: `js-tests.yml` | — |
 | `tests/noncredit_categories_test.py` | workflows: `js-tests.yml` | — |
 | `tests/noncredit_subject_titles_test.py` | workflows: `js-tests.yml` | — |
@@ -1506,6 +1507,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/prefix_fold_dryrun_test.py` | workflows: `js-tests.yml` | — |
 | `tests/probe_lifecycle_checks_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_certs_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_confidence_bar_s752_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_course_graph_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_courses_build_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_discontinued_test.py` | workflows: `js-tests.yml` | — |
@@ -1517,6 +1519,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/program_ladders_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_lists_past_figure_s703_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_map_parse_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_named_gaps_no_list_s752_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_named_gaps_s739b_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_named_gaps_s742_sdcity_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_named_gaps_s742k3_test.py` | workflows: `js-tests.yml` | — |
@@ -2012,5 +2015,5 @@ check these BY HAND before trusting an absence:
 - `kb/_row_audit_prune.py`
 - `scripts/supabase_migrate.py`
 
-Coverage: 119 Supabase tables · 68 RPCs · 16 edge functions · 1448 file
+Coverage: 119 Supabase tables · 68 RPCs · 16 edge functions · 1451 file
 datasets · 203 external services · 759 consumers · 77 workflows · 41 tabs.
