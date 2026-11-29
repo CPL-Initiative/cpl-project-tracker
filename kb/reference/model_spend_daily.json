@@ -95,7 +95,8 @@
   "2026-11-25": 4.4,
   "2026-11-26": 1.93,
   "2026-11-27": 2.72,
-  "2026-11-28": 0.91
+  "2026-11-28": 0.91,
+  "2026-11-29": 5.69
  },
  "runner_runs": {
   "38322747831": {
@@ -1472,6 +1473,51 @@
    "college": "coastline_community",
    "usd": 0.41,
    "day": "2026-11-28"
+  },
+  "46234207511": {
+   "college": "lemoore",
+   "usd": 0.14,
+   "day": "2026-11-29"
+  },
+  "46235193055": {
+   "college": "golden_west",
+   "usd": 1.33,
+   "day": "2026-11-29"
+  },
+  "46237815341": {
+   "college": "feather_river",
+   "usd": 0.43,
+   "day": "2026-11-29"
+  },
+  "46238164377": {
+   "college": "college_of_the_canyons",
+   "usd": 0.06,
+   "day": "2026-11-29"
+  },
+  "46239766511": {
+   "college": "los_medanos",
+   "usd": 0.98,
+   "day": "2026-11-29"
+  },
+  "46242043578": {
+   "college": "cabrillo",
+   "usd": 0.87,
+   "day": "2026-11-29"
+  },
+  "46242834508": {
+   "college": "san_diego_miramar",
+   "usd": 0.4,
+   "day": "2026-11-29"
+  },
+  "46253466705": {
+   "college": "taft",
+   "usd": 0.64,
+   "day": "2026-11-29"
+  },
+  "46256358412": {
+   "college": "merced",
+   "usd": 0.84,
+   "day": "2026-11-29"
   }
  },
  "runner_since": "2026-11-17",
@@ -1502,9 +1548,9 @@
    "sessions": 5,
    "not_available": 0,
    "tags": {
-    "curation": 136.0,
+    "collection": 256.0,
     "infrastructure": 109.9,
-    "collection": 256.0
+    "curation": 136.0
    },
    "untagged_usd": 0.0,
    "estimate_usd": 288.0
