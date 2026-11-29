@@ -1659,15 +1659,22 @@ try:
     rec("00008", score={"coverage": {"pass": True, "placed": 0, "listed": 6}, "invented": {"pass": True},
                         "arithmetic": {"status": "unstated"}, "pass": True})
     rows, skipped = C.load_rows("Cerritos College", folder=tmp)
-    check([r["control_number"] for r in rows] == ["00001", "00002"]
-          and [s["control_number"] for s in skipped] == ["00003", "00004", "00005", "00006", "00007", "00008"],
+    check([r["control_number"] for r in rows] == ["00001", "00002", "00008"]
+          and [s["control_number"] for s in skipped] == ["00003", "00004", "00005", "00006", "00007"],
           "the load leaves out an errored record, another college's, an unknown measure, a total that is "
-          "not a number, a record with no run and one placing none of its courses, each with its reason: %r" % skipped)
-    check("another program's page" in skipped[-1]["why"],
-          "a record placing none of its listed courses is never loaded, even one that passed as scored")
+          "not a number and a record with no run, each with its reason: %r" % skipped)
+    # S753 (COBIx on #3971, under Sam's 3:17 no-hard-gates ruling, which replaces Sheet 62 card 1's "remove them"):
+    # a record placing none of its courses loads with a low bar and its flags unless another program of a different
+    # title was read from its page (kb/_program_confidence_bar.py HARD_RULES held_by_other_program).
+    r8 = next((r for r in rows if r["control_number"] == "00008"), {})
+    f8 = [f["code"] for f in (r8.get("checks") or {}).get("flags") or []]
+    check("places_none_of_list" in f8 and "label_not_title_award" in f8
+          and (r8["checks"].get("confidence_bar") or {}).get("value", 99) <= 20,
+          "a record placing none of its listed courses, on no page another program holds, loads low and flagged: %r"
+          % f8)
     check(all(not {"checked", "checked_by", "checked_at"} & set(r) for r in rows),
           "a load row never carries checked: the function writes every row unchecked")
-    check([r["extracted_run"] for r in rows] == ["37961137169", "37966828676"],
+    check([r["extracted_run"] for r in rows] == ["37961137169", "37966828676", "37961137169"],
           "each row keeps the extraction run that read it, so a record kept from an earlier run says so")
     check(set(rows[0]["record"]) == {"program", "blocks"} and rows[0]["catalog_year"] == "2026-2027"
           # S752 (r-no-hard-gates-confidence-bars-sam-2026-11-28): the checks also carry the bar and its flags.
@@ -1695,7 +1702,7 @@ try:
     finally:
         C.COLLEGE_DIR, C.RECEIPTS = real
     check(code == 1 and receipt["inserted_keys"] == ["00001"] and receipt["error"].startswith("batch 2")
-          and receipt["posted"] == 2 and len(receipt["skipped"]) == 6,
+          and receipt["posted"] == 3 and len(receipt["skipped"]) == 5,
           "a load that stops mid-way still files a receipt naming what it inserted and where it stopped")
     check(receipt["rollback"] and "checked = false" in receipt["rollback"] and "'00001'" in receipt["rollback"]
           and "'00002'" not in receipt["rollback"],

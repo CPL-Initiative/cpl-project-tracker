@@ -14425,7 +14425,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 113,
+   "count": 114,
    "docs": [
     {
      "created": "2026-05-30",
@@ -15599,6 +15599,21 @@
      "title": "Phrase scope \u2014 the measurement, and why GR is a one-line fix",
      "type": null,
      "updated": ""
+    },
+    {
+     "created": "2026-11-29",
+     "governs": [],
+     "path": "docs/program_requirements_harvest_lessons_archive_10.md",
+     "status": "internal",
+     "tags": [
+      "lessons",
+      "archive",
+      "program-requirements",
+      "catalog-harvest"
+     ],
+     "title": "Program requirements harvest lessons \u2014 archive 10 (S747 onward)",
+     "type": null,
+     "updated": "2026-11-29"
     },
     {
      "created": "2026-10-15",
@@ -29286,5 +29301,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1602
+ "total": 1603
 }

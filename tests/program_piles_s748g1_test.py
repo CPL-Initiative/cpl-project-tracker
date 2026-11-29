@@ -99,7 +99,7 @@ for r in (x for rc in receipts for x in rc["records"]):
     rebuilt_rows.append({"i": r["i"], "college": r["college"], "control_number": r["control_number"],
                          "extracted_run": img["extracted_run"],
                          "before_image": {"record": r["before_image"]["record"], "checks": r["before_image"]["checks"]},
-                         "after_image": {"checks": img["checks"]}})
+                         "after_image": {"checks": __import__("_receipt_fields").receipt_view(img["checks"])}})
 REBUILT = P.confirm_guarded_apply(rebuilt_rows, M.TAG + " piles")
 GUARDS = ("r.extracted_run = v.extracted_run", "r.checks = v.before_checks", "r.record = v.before_record",
           "r.checked is not true", "e(expect) as (values (%d))" % N, "when s.n = e.expect - c.n",

@@ -166,8 +166,10 @@ live = {"C3": {"checks": {"coverage": False, "invented": True, "arithmetic": "eq
 check(collected(census_of({"C3": "sitemap_page"}, {}, live)).get("C3", {}).get("bar") == 80,
       "a live row's placed and listed counts give the share where no filed record agrees")
 f0 = filed(score(cov=False, placed=0, listed=5), "C0")
-check("C0" not in collected(census_of({"C0": "sitemap_page"}, {"C0": f0})),
-      "a record that places none of the list is not collected by the share (another program's page until checked)")
+c0 = collected(census_of({"C0": "sitemap_page"}, {"C0": f0})).get("C0", {})
+check(c0.get("bar") is not None and c0["bar"] <= B.LABEL_MISS and "places_none_of_list" in c0.get("flags", []),
+      "S753 (COBIx on #3971): a record that places none of the list, on a page no other program holds, is collected "
+      "with a low bar and flagged, never by the share: %r" % c0)
 
 # ── conversion 4: found pages at every college, recall and match on the bar ─
 import _program_requirements_college as C  # noqa: E402
@@ -290,25 +292,36 @@ check(r8["refused"] is None and "places_none_of_list" in [f["code"] for f in r8[
       and r8[B.BAR]["factors"]["course_list_match"] == B.PLACES_NONE_LIST and r8[B.BAR]["value"] == 10,
       "a record placing none of the list on a page that names the title and award is kept, bar 10, flagged")
 r8x = B.assess(PN, OTHER)
-check(r8x["refused"] and r8x[B.BAR]["value"] == 0 and r8x[B.FLAGS] == [] and B.assess(PN)["refused"],
-      "KEEP HARD, known wrong: the same record on a page whose heading misses the award scores 0 and is refused")
+check(r8x["refused"] is None and r8x[B.BAR]["value"] <= B.LABEL_MISS
+      and "label_not_title_award" in [f["code"] for f in r8x[B.FLAGS]] and B.assess(PN)["refused"] is None,
+      "NO 0 FOR A LABEL (COBIx on #3971): the same record on a page whose label misses the award is kept, flagged "
+      "label_not_title_award, its bar at most %d (a renamed program reads this way too)" % B.LABEL_MISS)
 check(B.title_award_match({"method": "pdf_pages", "title": "Fire Technology",
                             "source": {"heading_named": True, "h1": "FIRE TECHNOLOGY"}})
       and not B.title_award_match({"method": "pdf_pages", "title": "Fire Technology",
                                    "source": {"heading_named": False, "h1": "FIRE TECHNOLOGY"}})
-      and not B.title_award_match({"method": "pdf_pages", "title": "Fire Technology", "source": {"heading_named": True}}),
-      "a PDF block passes the check when its heading names the program and its filed heading has the exact title")
+      and B.heading_exact({"method": "pdf_pages", "title": "Fire Technology", "source": {"h1": "FIRE TECHNOLOGY"}}),
+      "a PDF block passes the check when its heading names the program")
 
-# ── S753, the second reader's finding 1: conversion 8 leaked known-wrong records ──
-# The capture's label scores title WORDS: "Viticulture Level 2" scored 1.0 on the "Viticulture Level 1" page.
+# ── S753: the second reader's findings, and COBIx on #3971 (a gate turned into a bar, Sam's 3:17 ruling) ──
+# The capture's label scores title WORDS, so "Viticulture Level 2" scored 1.0 on the "Viticulture Level 1" page. The
+# exact title is a MEASURE: a page whose heading misses it is kept with a low bar and the flag heading_not_title. Only
+# what is known wrong scores 0: a page whose label misses the title or award, or one another program with a different
+# title was read from (Level 1 holds the Level 1 page).
 LEVEL = {"method": "sitemap_page", "control_number": "42208", "title": "Viticulture Level 2",
          "source": {"url": "https://c.edu/vit1", "label": {"award": 1, "title": 1.0},
                     "h1": "Viticulture Level 1 - Certificate of Achievement"}}
-check(B.assess(PN, LEVEL)["refused"] and not B.title_award_match(LEVEL)
-      and not B.exact_label("Technical Theatre", "Advanced Technical Theatre Certificate")
-      and B.exact_label("Biology", "Biology, A.S.-T") and B.exact_label("Spanish", "Spanish (AA-T)")
-      and B.exact_label("Logistics Management", "Business Administration: Logistics Management Concentration - AS"),
-      "KEEP HARD: the label must be exact, so a word-for-word neighbor (Level 2 on Level 1's page) is refused")
+lv = B.assess(PN, LEVEL)
+check(lv["refused"] is None and "heading_not_title" in [f["code"] for f in lv[B.FLAGS]]
+      and lv[B.BAR]["factors"]["heading_match"] == B.HEADING_LOOSE and lv[B.BAR]["value"] <= B.HEADING_LOOSE,
+      "NO GATE: a heading without the exact title is kept, flagged heading_not_title, its bar low: %r" % lv[B.BAR])
+HL = B.url_holders([LEVEL, {"method": "sitemap_page", "control_number": "19896", "title": "Viticulture Level 1",
+                            "source": {"url": "https://c.edu/vit1"}}])
+check(B.assess(PN, LEVEL, holders=HL)["refused"] and B.assess(PN, LEVEL, holders=HL)[B.BAR]["value"] == 0,
+      "KEEP HARD, known wrong: the page another program (Viticulture Level 1) was read from scores 0 and is refused")
+r8own = B.assess(PN, OWN)
+check("heading_not_title" not in [f["code"] for f in r8own[B.FLAGS]] and "heading_match" not in r8own[B.BAR]["factors"],
+      "a page whose heading carries the exact title is not flagged")
 H = B.url_holders([OWN, {"method": "sitemap_page", "control_number": "P9", "source": {"url": "https://c.edu/p1.php"}},
                    {"method": "pdf_pages", "control_number": "P7", "source": {"url": "https://c.edu/p1.php"}}])
 check(B.assess(PN, OWN, holders=H)["refused"] and "P9" in B.assess(PN, OWN, holders=H)["refused"]
@@ -329,15 +342,24 @@ check(recall >= 0.75, "SELF-RECALL: the exact label passes %.1f%% of %d committe
       "program's whole list), at least 75%%" % (100 * recall, len(FX["own"])))
 check(false_pass <= 0.01, "FALSE PASSES: the exact label passes %.1f%% of %d committed wrong pages (another program's "
       "own page at the same college), at most 1%%" % (100 * false_pass, len(FX["wrong"])))
+hard = sum(map(_exact, FX["hard_wrong"])) / len(FX["hard_wrong"])
+check(hard <= 0.15, "HARD NEGATIVES: the exact label passes %.1f%% of %d committed pages whose heading begins or ends "
+      "with another program's title, at most 15%% (most that pass are the same program under a catalog name; a miss "
+      "only leaves a flag off a bar that is already low)" % (100 * hard, len(FX["hard_wrong"])))
 PN0 = {"record": {"blocks": []}, "score": {"coverage": {"pass": True, "placed": 0, "listed": 6}}}
 kept = [x for x in FX["conversion8_kept"]
         if B.refusal(PN0, x, {x["source"]["url"]: x["holders"]} if x["source"]["url"] else None) is None]
-check(len(FX["conversion8_kept"]) == 27 and len(kept) == 7,
-      "of the 27 records conversion 8 kept on the word-score label, refusal() recomputed keeps 7: %r"
-      % [x["title"] for x in kept])
+flagged = [x for x in kept if not B.heading_exact(x)]
+check(len(FX["conversion8_kept"]) == 27 and len(kept) == 18 and len(flagged) == 10,
+      "of the 27 records conversion 8 kept on the word-score label, refusal() recomputed keeps 18 (the 9 refused are "
+      "on a page another program was read from), 10 of them flagged heading_not_title")
 check(not B.exact_label("Accounting", "Accounting II") and not B.exact_label("English", "English as a Second Language")
       and not B.exact_label("Child Development", "Child Development, Associate Teacher Certificate")
       and not B.exact_label("Computer Science", "Computer Science with Emphasis in Video Gaming")
+      and not B.exact_label("History", "Art History AA-T") and B.exact_label("Art History", "Art History AA-T")
+      and not B.exact_label("Intermediate ESL", "Low-Intermediate ESL")
+      and not B.exact_label("Accounting", "Accounting: Full-Charge Bookkeeper")
+      and B.exact_label("English", "English Associate in Arts and Certificate of Achievement")
       and not B.exact_label("Spanish", "Spanish (AA-T)", "A.A. Degree")
       and B.exact_label("Spanish", "Spanish (AA-T)", "Associate in Arts for Transfer")
       and B.exact_label("Real Estate", "AS Degree in Real Estate", "A.S. Degree")
@@ -354,9 +376,9 @@ check(B.held_by_other(dict(OWN, title="English"), SAME) == [],
 r = census_of({"P1": dict(OWN, title="P1"), "P2": dict(OTHER, title="P2")},
               {"P1": filed(score(cov=True, placed=0, listed=6, arith="unequal"), "P1"),
                "P2": filed(score(cov=True, placed=0, listed=6, arith="unequal"), "P2")})
-check(collected(r).get("P1", {}).get("bar") == 10 and "P2" not in collected(r)
-      and {p["control_number"]: p["cause"] for p in r["programs"]} == {"P2": "places_none"},
-      "the census collects the title-and-award one and keeps the other in the gap as places_none")
+check(collected(r).get("P1", {}).get("bar") == 10 and collected(r).get("P2", {}).get("bar", 99) <= B.LABEL_MISS
+      and "label_not_title_award" in collected(r)["P2"]["flags"] and not r["programs"],
+      "the census collects both: the title-and-award one at 10, the other lower and flagged label_not_title_award")
 check(B.refusal({"error": "timeout"}) and B.refusal({"record": {"program": {}}})
       and B.refusal(filed(score()), None) is None,
       "KEEP HARD, no record: an extraction error or a record with no blocks is refused; a real record is not")
@@ -379,12 +401,15 @@ with tempfile.TemporaryDirectory() as td9:
     kept9 = C.keep_no_read(keep9, out9, srcs9)
     got9 = sorted(os.listdir(os.path.join(out9, "records")))
     k1 = json.load(open(os.path.join(out9, "records", "K1.json"))) if "K1.json" in got9 else {}
-check([e["control_number"] for e in kept9] == ["K1"] and kept9[0]["passing"] is False and got9 == ["K1.json"]
+    k3 = json.load(open(os.path.join(out9, "records", "K3.json"))) if "K3.json" in got9 else {}
+check([e["control_number"] for e in kept9] == ["K1", "K3"] and kept9[0]["passing"] is False
+      and got9 == ["K1.json", "K3.json"]
       and k1.get("kept_failing") is True and "kept_failing_record" in [f["code"] for f in B.assess(k1)[B.FLAGS]],
       "a failing record a read reached no page for is kept with its bar, flagged kept_failing_record: %r" % kept9)
-check("K2.json" not in got9 and "K3.json" not in got9,
-      "KEEP HARD: a failing record read from a page the capture gave another program, and a known-wrong record "
-      "(no listed course placed, no title-and-award page), are never kept")
+check("K2.json" not in got9 and "label_not_title_award" in [f["code"] for f in B.assess(k3)[B.FLAGS]]
+      and B.assess(k3)[B.BAR]["value"] <= B.LABEL_MISS,
+      "KEEP HARD: a failing record read from a page the capture gave another program is never kept; one that places "
+      "none of its list on no named page is kept low and flagged (COBIx on #3971)")
 
 # ── conversion 10: a truncated read is flagged (the cap unchanged) ─────────
 import _program_requirements_pilot as PP  # noqa: E402

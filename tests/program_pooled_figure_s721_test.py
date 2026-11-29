@@ -205,7 +205,7 @@ pages = {(r["college"], r["control_number"]): r["page"] for r in fx["rows"]}
 for r in rcpt["records"]:
     k = (r["college"], r["control_number"])
     img = images[k]
-    check(img["checks"] == r["after_image"]["checks"], "%s %s: the load posts the receipt's after-image" % k)
+    check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s %s: the load posts the receipt's after-image" % k)
     want = r["before_image"]["record"]
     if r.get("ge_overlap"):
         # Sam's ruling 1 of 2026-11-17 passes it: the record takes ge_overlap and the statewide note, nothing else.

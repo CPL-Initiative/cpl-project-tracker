@@ -984,10 +984,6 @@ def low_coverage_source(college: str, program: dict, reg: dict, nm: dict | None,
     if pg is None:
         return None
     got = pg.get("got") or {}
-    import _program_confidence_bar as B
-    if not any(B.exact_label(program.get("title"), h, program.get("award")) for h in (got.get("h1") or pg.get("h1"),
-                                                                 got.get("title") or pg.get("title")) if h):
-        return None   # S753, finding 1: the heading must carry the program's exact title, not only its words
     courses = program.get("closed_list") or []
     fb = P.find_codes(pg.get("body") or got.get("body") or "", courses)
     fc = P.find_codes(pg.get("content") or got.get("content") or "", courses)

@@ -22,8 +22,9 @@ A factor that does not apply is left out. The weakest factor sets the bar, so th
 discount lowers it for a thin measure (a truncated read, a small tested sample), never below what a factor says.
 
 WHAT STAYS HARD (refusal(): the record scores 0 and is never filed or counted): a record that is no record (an
-extraction error, no blocks); a page known to be another program's (places none of the listed courses and its
-heading does not name the program's title and award); and, outside this module and unchanged, rule B (a
+extraction error, no blocks); a page known to be another program's (it places none of the listed courses and a
+program of a different title was read from it; a label or heading that misses the title is a low bar and a flag,
+S753); and, outside this module and unchanged, rule B (a
 course-descriptions or GE page is the wrong document type: kb/_reader_page_checks.py site_page), the
 universe of Active programs, privacy and legal holds, and the spend caps (MAX_PAGES, MAX_FALLBACKS, $1.55 a call,
 $40 a college), which limit spend and hold nothing out of a count.
@@ -42,6 +43,41 @@ import _program_requirements_score as S  # noqa: E402
 import _program_named_gaps as NG  # noqa: E402
 
 RULING = "r-no-hard-gates-confidence-bars-sam-2026-11-28"
+
+# THE HARD RULES (S753, COBIx's procedure note relayed by Sam, 2026-11-29). The one list of what may keep a record out
+# of collection; everything else is a bar and a flag. refusal() and the college load's skips name a rule from it, and
+# tests/no_hard_gates_guard_test.py fails when collection or harvest code drops a record any other way. A new check
+# comes in as a flag (FLAG_WORDS); a new hard rule means changing this list, which is Sam's ruling to change.
+HARD_RULES = {
+    "no_record": "an extraction error, or a read that gave no record or no blocks",
+    "malformed_record": "a record the load cannot post: its total is not a number, or it names no extraction run",
+    "held_by_other_program": "a page that places none of the listed courses and a program of a different title was "
+                             "read from, or a tab held for another program whose record fails there",
+    "wrong_document_type": "rule B: a course-descriptions or GE page, or a tab the rule refuses",
+    "outside_universe": "not one of the college's Active programs in the state's measure, or another college's record",
+    "privacy_or_legal_hold": "a privacy or legal hold",
+}
+# The college load's skip reasons (load_rows in kb/_program_requirements_college.py), each by the start of its words,
+# and the hard rule each one is. The guard test reads load_rows and fails on a skip this map does not name.
+LOAD_SKIPS = {
+    "a record of ": "outside_universe",
+    "read from a tab the rule refuses": "wrong_document_type",
+    "held from another program's tab": "held_by_other_program",
+    "extraction error": "no_record",
+    "no record": "no_record",
+    "measure ": "outside_universe",
+    "a total that is not a number": "malformed_record",
+    "no extraction run": "malformed_record",
+    "places none of its listed courses": "held_by_other_program",
+}
+
+
+def hard(code: str, words: str) -> str:
+    """A refusal's reason, named by its hard rule: "<code>: <words>". A code outside HARD_RULES is a programming
+    error, never a new rule (S753)."""
+    if code not in HARD_RULES:
+        raise ValueError("%r is not a hard rule (kb/_program_confidence_bar.py HARD_RULES)" % code)
+    return "%s: %s" % (code, words)
 BAR = "confidence_bar"
 FLAGS = "flags"
 FORMULA = "min(factors) x product(discounts), 0-100"
@@ -53,6 +89,8 @@ UNITS_GAP = NG.UNITS_GAP    # "units_dont_add_up", its sentence in NG.GAPS
 UNITS_HIGH, UNITS_LOW, UNITS_SPAN = 50, 20, 0.5
 UNITS_UNSTATED = 30          # the record states no figure though the page prints one
 PLACES_NONE_LIST = 10        # conversion 8: the page is the program's by title and award, none of its list placed
+HEADING_LOOSE = 30           # the page's heading names the title's words, not the exact title (S753; a bar, no gate)
+LABEL_MISS = 20              # the page's label misses the title or award: renamed, or a neighbor's page (a bar, no 0)
 TEXT_TRUNCATED = 0.9         # conversion 10: the read's text reached the reader's cap
 TEXT_CAP = 16000             # kb/_program_requirements_pilot.py TEXT_CAP (tests pin the two together)
 SAMPLE_FLOOR = 0.5           # conversion 13: a measure on fewer programs than its old minimum keeps at least half
@@ -72,6 +110,10 @@ FLAG_WORDS = {
                          "state lists for it.",
     "places_none_of_list": "The page is the program's own by its title and award, and it prints none of the courses "
                            "the state lists for this program.",
+    "heading_not_title": "The page's heading names the program's title words but not its exact title, so it may be a "
+                         "neighboring program's page.",
+    "label_not_title_award": "The page does not name the program's title and award as the state lists them: it may "
+                             "be the program under another name, or another program's page.",
     "kept_failing_record": "The latest catalog read reached no page for this program, so the earlier read stands; "
                            "that record fails a check.",
     "text_truncated": "The page's text ran past the reader's limit, so the end of the program's section may be "
@@ -132,7 +174,8 @@ def units_factor(arith: dict | None) -> int:
 AWARD_WORDS = frozenset((
     "certificate certification aa as aat ast aas aast associate degree coa ca cp cc cert ba bs bsn adn bachelor award "
     "program skills competency completion achievement accomplishment proficiency concentration option emphasis track "
-    "pathway specialization low unit adt t transfer of in for arts art science sciences applied").split())
+    "pathway specialization low unit adt t transfer of in for arts art science sciences applied and").split())
+CAMPUS_TAILS = frozenset(("mesa", "city", "miramar", "online"))   # San Diego's "...Degree: Mesa"; a tail, never a title
 TRANSFER_WORDS = frozenset(("aat", "ast", "adt", "transfer", "t"))
 # a catalog or state code after the award ("MAA757", "S0906", "Major #2105"), never a word of a title
 _CODE = re.compile(r"^(?=[a-z0-9]*[a-z])(?=[a-z0-9]*\d)[a-z0-9]+$|^\d{3,}$|^major$|^cal$|^getc$")
@@ -165,12 +208,20 @@ def exact_label(title: str | None, heading: str | None, award: str | None = None
         return False
     head = re.split(r"\s[|<]\s", str(heading))[0]
     parts = [head] + head.split(":")[1:]
-    if ":" in head and len(head.rsplit(":", 1)[1].split()) <= 2:
+    if ":" in head and _label_words(head.rsplit(":", 1)[1]) in CAMPUS_TAILS:
         parts.append(head.rsplit(":", 1)[0])          # a campus tail ("...Associate of Science Degree: Mesa")
+    cands = []
     for part in parts:
-        h = _label_words(part).split()
-        while h and (h[0] in AWARD_WORDS or h[0].isdigit()):
-            h = h[1:]                                  # a leading award ("Certificate of Achievement in Real Estate")
+        w = _label_words(part).split()
+        cands.append(w)                                # the heading as printed, first ("Art History" stays whole)
+        w2 = w[1:] if w and w[0].isdigit() else w      # a list number ("2. Certificate of Competency, ...")
+        lead = re.match(r"\s*(?:\d+\.\s*)?([^,]*),", part)
+        if lead and _label_words(lead.group(1)) and all(x in AWARD_WORDS for x in _label_words(lead.group(1)).split()):
+            cands.append(_label_words(part[lead.end():]).split())          # "Certificate of Competency, High ..."
+        ins = [k for k, x in enumerate(w2) if x == "in" and k and all(y in AWARD_WORDS for y in w2[:k])]
+        if ins:
+            cands.append(w2[ins[-1] + 1:])            # "Associate in Arts in Real Estate", "AS Degree in Real Estate"
+    for h in cands:
         h = " ".join(h)
         if h != t and not h.startswith(t + " "):
             continue
@@ -207,35 +258,37 @@ def held_by_other(src: dict | None, holders: dict | None) -> list[str]:
 
 
 def title_award_match(src: dict | None) -> bool:
-    """Whether the record's page names the program's title and award (conversions 7 and 8): on a site page, the
-    capture's own label (award 1, every title word) AND a heading with the exact title (exact_label); on a PDF, a
-    block whose heading names the program and whose heading text, where filed, has the exact title."""
+    """Whether the record's page names the program's title and award (conversions 7 and 8): the capture's own label
+    (award 1, every title word) on a site page, or a PDF block whose heading names the program."""
     so = (src or {}).get("source") if isinstance((src or {}).get("source"), dict) else {}
     lab = so.get("label") if isinstance(so.get("label"), dict) else {}
-    title = (src or {}).get("title")
-    heads = [so.get("h1"), so.get("title")]
-    exact = any(exact_label(title, h, (src or {}).get("award")) for h in heads if h)
     if lab.get("award") == 1 and float(lab.get("title") or 0) >= 0.99:
-        return exact
-    return (src or {}).get("method") == "pdf_pages" and so.get("heading_named") is True and exact
+        return True
+    return (src or {}).get("method") == "pdf_pages" and so.get("heading_named") is True
+
+
+def heading_exact(src: dict | None) -> bool:
+    """Whether the page's heading carries the program's exact title (exact_label). A measure, never a gate (COBIx
+    on #3971, 2026-11-29, under Sam's 3:17 ruling): a page whose heading misses it scores low and is flagged."""
+    so = (src or {}).get("source") if isinstance((src or {}).get("source"), dict) else {}
+    return any(exact_label((src or {}).get("title"), h, (src or {}).get("award"))
+               for h in (so.get("h1"), so.get("title")) if h)
 
 
 def refusal(filed: dict | None, src: dict | None = None, holders: dict | None = None) -> str | None:
     """Why a filed record stays hard (scores 0, never filed or counted), or None. Only what is known wrong or is no
     record: an extraction error or a record with no blocks, and a page that places none of the state's listed courses
-    whose heading does not name the program's title and award (another program's page)."""
+    that another program, of a different title, was read from (S753; COBIx on #3971: a label that misses the title or
+    award is a renamed program as often as a wrong page, so it is a low bar and a flag, never a 0)."""
     f = filed or {}
     rec = f.get("record")
     if f.get("error") or not isinstance(rec, dict) or not isinstance(rec.get("blocks"), list):
-        return "no record: %s" % (str(f.get("error"))[:80] if f.get("error") else "the read gave no blocks")
+        return hard("no_record", str(f.get("error"))[:80] if f.get("error") else "the read gave no blocks")
     if S.places_none(f.get("score")):
-        if not title_award_match(src):
-            return "another program's page: it places none of the listed courses and its heading does not name the " \
-                   "program's exact title and award"
         others = held_by_other(src, holders)
         if others:
-            return "another program's page: it places none of the listed courses and program %s was read from the " \
-                   "same page" % ", ".join(others[:3])
+            return hard("held_by_other_program", "it places none of the listed courses and program %s was read from "
+                        "the same page" % ", ".join(others[:3]))
     return None
 
 
@@ -270,6 +323,12 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
     if S.places_none(sc):
         factors["course_list_match"] = PLACES_NONE_LIST
         flags.append(flag("places_none_of_list"))
+    if S.places_none(sc) and not title_award_match(src):
+        factors["heading_match"] = LABEL_MISS
+        flags.append(flag("label_not_title_award"))
+    elif (S.places_none(sc) or (src or {}).get("low_coverage")) and src and not heading_exact(src):
+        factors["heading_match"] = HEADING_LOOSE
+        flags.append(flag("heading_not_title"))
     elif cov.get("pass") is False and cov.get("listed"):
         flags.append(flag("list_incomplete", "The page prints %s of the %s courses the state lists for this program, "
                                              "so its course list may be incomplete."

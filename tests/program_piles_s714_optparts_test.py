@@ -80,7 +80,7 @@ images = NG._load_images({r["college"] for r in rows})
 for r in rows:
     key = (r["college"], r["control_number"])
     img = images.get(key)
-    check(img is not None and img["checks"] == r["after_image"]["checks"] and img["record"] == r["before_image"]["record"]
+    check(img is not None and __import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]) and img["record"] == r["before_image"]["record"]
           and str(img["extracted_run"]) == str(r["extracted_run"]),
           "%s %s: the load's image of the committed record is the receipt's after-image" % key)
 
