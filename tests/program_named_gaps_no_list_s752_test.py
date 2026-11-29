@@ -152,22 +152,39 @@ total_only["score"]["arithmetic"] = dict(F["score"]["arithmetic"], computed=None
 check(NG.no_state_course_list(total_only, SRC) is None,
       "PRINTED TOTAL: an hours total read with no course's hours added is no sum")
 
-# ── 3. no other rule, and no filed record today ─────────────────────────────────────────────────
+# ── 3. no other rule; a filed record with no list was read from its found page ─────────────────────────────────────────────────
 print("3. the rule beside the others, and on the filed records")
 others = [n for n, fn in NG.RECORD_RULES if n != NG.NO_LIST and fn(F)]
 check(not others, "no other record rule fires on the record (%s)" % others)
-fired, no_list, n = [], 0, 0
+fired, no_list, stray, n = [], [], [], 0
+_methods = {}
+def _method(folder, cn):
+    if folder not in _methods:
+        try:
+            with open(os.path.join(folder, "sources.json"), encoding="utf-8") as fh:
+                src = json.load(fh)
+        except (OSError, ValueError):
+            src = []
+        rows = src if isinstance(src, list) else (src.get("sources") or list(src.values()))
+        _methods[folder] = {r.get("control_number"): r.get("method") for r in rows if isinstance(r, dict)}
+    return _methods[folder].get(cn)
 for path in sorted(glob.glob(os.path.join(NG.COLLEGE_DIR, "*", "records", "*.json"))):
     with open(path, encoding="utf-8") as fh:
         f = json.load(fh)
     s = f.get("score") or {}
     n += 1
-    no_list += bool((s.get("coverage") or {}).get("no_list"))
+    key = (f.get("college"), f.get("control_number"))
+    if (s.get("coverage") or {}).get("no_list"):
+        no_list.append(key)
+        if _method(os.path.dirname(os.path.dirname(path)), f.get("control_number")) != "catalog_lookup":
+            stray.append(key)
     if NG.no_list_sole_reason(s) and NG.no_list_printed_total(s) and NG.no_state_course_list(f):
-        fired.append((f.get("college"), f.get("control_number")))
-check(n > 15000 and no_list == 0 and not fired,
-      "of %d filed records, %d are scored against an empty list and the rule fires on %d: it moves nothing today"
-      % (n, no_list, len(fired)))
+        fired.append(key)
+# Since #3969 (S752's first found-page reads, landed by S754) records are scored against an empty list, each read from
+# the page the finder found for it. One whose source is anything else fails, and the rule fires only among them.
+check(n > 15000 and not stray and set(fired) <= set(no_list),
+      "of %d filed records, %d are scored against an empty list, each from its found page (%s), and the rule fires "
+      "on %d of them" % (n, len(no_list), stray[:3], len(fired)))
 
 # ── 4. the census's half ─────────────────────────────────────────────────────────────────────────
 print("4. collected_no_list, for the census")

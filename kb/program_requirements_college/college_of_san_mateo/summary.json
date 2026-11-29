@@ -2,21 +2,21 @@
  "college": "College of San Mateo",
  "programs": 98,
  "with_closed_list": 64,
- "found": 58,
- "extracted": 58,
+ "found": 60,
+ "extracted": 60,
  "errors": 0,
  "passed_machine_checks": 55,
  "failed": {
-  "coverage": 0,
+  "coverage": 2,
   "invented": 0,
-  "arithmetic": 3,
+  "arithmetic": 4,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.0,
- "cost_usd_filed": 4.87,
- "cost_per_program": 0.084,
- "extract_calls": 0,
+ "cost_usd_run": 0.2,
+ "cost_usd_filed": 5.07,
+ "cost_per_program": 0.0846,
+ "extract_calls": 2,
  "extract_failed": [],
  "not_found": [
   {
@@ -42,7 +42,8 @@
      "content": 2348,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -123,10 +124,11 @@
      "content": 11508,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   }
  ],
- "run": "44687781989"
+ "run": "46196919850"
 }
