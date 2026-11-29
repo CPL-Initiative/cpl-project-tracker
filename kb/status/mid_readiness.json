@@ -15,8 +15,8 @@
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-11-23.json.gz",
   "outcomes_compare_rows": 49407,
-  "outcomes_reads_rows": 49407,
-  "outcomes_current": true
+  "outcomes_reads_rows": 68594,
+  "outcomes_current": false
  },
  "scopes": {
   "aed": {
@@ -24,8 +24,8 @@
    "code": "AED",
    "why": "AED (Adult Education) gave 45 shared M-IDs an ELEC prefix through the subject map (f-aed-electricity-gave-elec-m90-s707); AED is unmapped since #3693.",
    "mids": 127,
-   "ready": 75,
-   "held": 52,
+   "ready": 0,
+   "held": 127,
    "members": 3084,
    "member_status": {
     "settled": 2805,
@@ -607,7 +607,7 @@
    ],
    "by_mid": {
     "ELEC M1018": {
-     "ready": true,
+     "ready": false,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -617,7 +617,9 @@
      },
      "shape": "splits along code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M1045": {
@@ -633,7 +635,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "2 call below Confident"
+      "2 call below Confident",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -664,7 +667,8 @@
      "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -687,12 +691,10 @@
       "VOCE": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
+     "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -703,7 +705,7 @@
      ]
     },
     "ELEC M9001": {
-     "ready": true,
+     "ready": false,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -712,7 +714,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9002": {
@@ -728,7 +732,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -739,7 +744,7 @@
      ]
     },
     "ELEC M9003": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -748,7 +753,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9004": {
@@ -764,7 +771,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -775,7 +783,7 @@
      ]
     },
     "ELEC M9005": {
-     "ready": true,
+     "ready": false,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -784,7 +792,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9006": {
@@ -800,7 +810,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -811,7 +822,7 @@
      ]
     },
     "ELEC M9007": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -820,11 +831,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9008": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -833,11 +846,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9009": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -846,11 +861,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9010": {
-     "ready": true,
+     "ready": false,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -859,7 +876,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9011": {
@@ -877,7 +896,8 @@
      "outcomes": null,
      "reasons": [
       "1 call below Confident",
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -893,7 +913,7 @@
      ]
     },
     "ELEC M9012": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -903,7 +923,9 @@
      },
      "shape": "splits along code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9013": {
@@ -920,7 +942,8 @@
      "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -931,7 +954,7 @@
      ]
     },
     "ELEC M9015": {
-     "ready": true,
+     "ready": false,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -940,11 +963,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9017": {
-     "ready": true,
+     "ready": false,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -953,7 +978,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9019": {
@@ -967,12 +994,10 @@
       "OLAD": 2
      },
      "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
+     "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -983,7 +1008,7 @@
      ]
     },
     "ELEC M9020": {
-     "ready": true,
+     "ready": false,
      "members": 4,
      "settled": 4,
      "held_members": {},
@@ -992,7 +1017,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9023": {
@@ -1008,7 +1035,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1031,7 +1059,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 call below Confident"
+      "1 call below Confident",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1054,7 +1083,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1079,7 +1109,8 @@
      "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1090,7 +1121,7 @@
      ]
     },
     "ELEC M9030": {
-     "ready": true,
+     "ready": false,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -1099,7 +1130,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9031": {
@@ -1113,7 +1146,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "2 no noncredit category"
+      "2 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1141,7 +1175,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1164,7 +1199,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1189,7 +1225,8 @@
      "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "2 category has no common code"
+      "2 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1218,7 +1255,8 @@
      "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1229,7 +1267,7 @@
      ]
     },
     "ELEC M9044": {
-     "ready": true,
+     "ready": false,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -1239,11 +1277,13 @@
      },
      "shape": "splits along code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9045": {
-     "ready": true,
+     "ready": false,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -1252,7 +1292,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9046": {
@@ -1268,7 +1310,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 call below Confident"
+      "1 call below Confident",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1291,7 +1334,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1314,7 +1358,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "2 category has no common code"
+      "2 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1344,7 +1389,8 @@
      "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1355,7 +1401,7 @@
      ]
     },
     "ELEC M9050": {
-     "ready": true,
+     "ready": false,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -1364,11 +1410,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9051": {
-     "ready": true,
+     "ready": false,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -1378,7 +1426,9 @@
      },
      "shape": "splits along code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9052": {
@@ -1395,7 +1445,8 @@
      "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1418,7 +1469,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1429,7 +1481,7 @@
      ]
     },
     "ELEC M9054": {
-     "ready": true,
+     "ready": false,
      "members": 6,
      "settled": 6,
      "held_members": {},
@@ -1438,15 +1490,14 @@
       "ESLN": 2
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
-     "reasons": [],
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9055": {
-     "ready": true,
+     "ready": false,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -1455,11 +1506,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9057": {
-     "ready": true,
+     "ready": false,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -1469,11 +1522,13 @@
      },
      "shape": "splits along code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9058": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -1482,7 +1537,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9059": {
@@ -1498,7 +1555,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1509,7 +1567,7 @@
      ]
     },
     "ELEC M9060": {
-     "ready": true,
+     "ready": false,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -1518,7 +1576,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9061": {
@@ -1534,7 +1594,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1545,7 +1606,7 @@
      ]
     },
     "ELEC M9062": {
-     "ready": true,
+     "ready": false,
      "members": 2,
      "settled": 2,
      "held_members": {},
@@ -1553,15 +1614,14 @@
       "ESLN": 2
      },
      "shape": "one code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
-     "reasons": [],
+     "outcomes": null,
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M9063": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -1570,7 +1630,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90AA": {
@@ -1584,7 +1646,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1605,7 +1668,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1616,7 +1680,7 @@
      ]
     },
     "ELEC M90AD": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1625,11 +1689,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90AL": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1638,11 +1704,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90AM": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1651,7 +1719,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90AO": {
@@ -1665,7 +1735,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1676,7 +1747,7 @@
      ]
     },
     "ELEC M90AP": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1685,11 +1756,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90AQ": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1698,11 +1771,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90AR": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1711,11 +1786,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90AS": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1724,11 +1801,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90AT": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1737,11 +1816,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90AU": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1750,7 +1831,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90AV": {
@@ -1764,7 +1847,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1775,7 +1859,7 @@
      ]
     },
     "ELEC M90AW": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1784,7 +1868,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90AX": {
@@ -1798,7 +1884,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1819,7 +1906,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1840,7 +1928,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1851,7 +1940,7 @@
      ]
     },
     "ELEC M90BF": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1860,11 +1949,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90BI": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1873,11 +1964,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90BJ": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1886,7 +1979,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90BK": {
@@ -1900,7 +1995,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1911,7 +2007,7 @@
      ]
     },
     "ELEC M90BL": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1920,11 +2016,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90BM": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1933,7 +2031,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90BO": {
@@ -1947,7 +2047,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1968,7 +2069,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -1979,7 +2081,7 @@
      ]
     },
     "ELEC M90BT": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -1988,11 +2090,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90BU": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2001,11 +2105,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90BV": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2014,11 +2120,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90BW": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2027,11 +2135,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90BX": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2040,11 +2150,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90BY": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2053,11 +2165,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90CA": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2066,11 +2180,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90CB": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2079,11 +2195,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90CE": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2092,7 +2210,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90CF": {
@@ -2106,7 +2226,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2127,7 +2248,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2148,7 +2270,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2159,7 +2282,7 @@
      ]
     },
     "ELEC M90CM": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2168,11 +2291,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90CP": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2181,11 +2306,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90CQ": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2194,7 +2321,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90CR": {
@@ -2206,12 +2335,10 @@
      },
      "codes": {},
      "shape": null,
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
+     "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2222,7 +2349,7 @@
      ]
     },
     "ELEC M90CS": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2231,11 +2358,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90CV": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2244,11 +2373,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90CY": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2257,7 +2388,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90DE": {
@@ -2271,7 +2404,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2282,7 +2416,7 @@
      ]
     },
     "ELEC M90DF": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2291,11 +2425,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90DI": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2304,7 +2440,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90DJ": {
@@ -2318,7 +2456,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2329,7 +2468,7 @@
      ]
     },
     "ELEC M90DL": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2338,11 +2477,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90DM": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2351,11 +2492,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90DO": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2364,11 +2507,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90DP": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2377,7 +2522,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90DR": {
@@ -2391,7 +2538,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2412,7 +2560,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2433,7 +2582,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2444,7 +2594,7 @@
      ]
     },
     "ELEC M90DY": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2453,7 +2603,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90EC": {
@@ -2467,7 +2619,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2478,7 +2631,7 @@
      ]
     },
     "ELEC M90ED": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2487,11 +2640,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90EG": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2500,11 +2655,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90EJ": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2513,11 +2670,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90EK": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2526,11 +2685,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90EL": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2539,11 +2700,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90EM": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2552,11 +2715,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90EN": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2565,11 +2730,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90EO": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2578,11 +2745,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90EQ": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2591,11 +2760,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90ER": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2604,7 +2775,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ELEC M90ES": {
@@ -2618,7 +2791,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2639,7 +2813,8 @@
      "shape": null,
      "outcomes": null,
      "reasons": [
-      "1 category has no common code"
+      "1 category has no common code",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2650,7 +2825,7 @@
      ]
     },
     "ELEC M90EV": {
-     "ready": true,
+     "ready": false,
      "members": 1,
      "settled": 1,
      "held_members": {},
@@ -2659,7 +2834,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "ESOL M9168": {
@@ -2687,15 +2864,13 @@
       "COUN": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
       "19 college not read",
       "17 call below Confident",
       "2 category has no common code",
-      "110 no noncredit category"
+      "110 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -2916,13 +3091,11 @@
       "BSKL": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
       "14 college not read",
-      "54 no noncredit category"
+      "54 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -3128,7 +3301,7 @@
      ]
     },
     "HIST M9004": {
-     "ready": true,
+     "ready": false,
      "members": 7,
      "settled": 7,
      "held_members": {},
@@ -3137,11 +3310,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "IDST M9053": {
-     "ready": true,
+     "ready": false,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -3150,11 +3325,13 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "IDST M90SF": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -3163,7 +3340,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads"
+     ],
      "held": []
     },
     "LSKL M9004": {
@@ -3180,13 +3359,11 @@
       "ESLN": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Not enough text",
-      "level": null
-     },
+     "outcomes": null,
      "reasons": [
       "2 college not read",
-      "7 no noncredit category"
+      "7 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
@@ -3249,7 +3426,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads"
      ],
      "held": [
       [
