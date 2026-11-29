@@ -625,12 +625,23 @@
   "title": "Business: Bookkeeping",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/business-bookkeeping-coa-spring-2021",
+   "title": "Business Bookkeeping (COA)",
+   "h1": "Business Bookkeeping (COA)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2046,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -644,7 +655,8 @@
     "title_share": 1.0,
     "heading_share": 1.0
    },
-   "took_from": "10954"
+   "took_from": "10954",
+   "self_test_score": 89
   }
  },
  {
@@ -1231,15 +1243,25 @@
   "title": "Networking Fundamentals",
   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/networking-fundamentals-coa-spring-2021",
+   "title": "Networking Fundamentals (COA)",
+   "h1": "Networking Fundamentals (COA)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2558,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_matched",
-   "why": "its page went to closed-list 43533 (Information Technology Specialist)",
+   "result": "found",
    "page": {
     "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/networking-fundamentals-coa-spring-2021",
     "title": "Networking Fundamentals (COA)",
@@ -1251,11 +1273,7 @@
     "title_share": 1.0,
     "heading_share": 1.0
    },
-   "yield_held": {
-    "holder": "43533",
-    "held": "refused_passing",
-    "why": "its filed record passes live"
-   }
+   "self_test_score": 89
   }
  },
  {
@@ -2512,12 +2530,23 @@
   "title": "Agriculture Systems Fundamentals",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/agriculture-systems-fundamentals-coa-fall-2025",
+   "title": "Agriculture Systems Fundamentals (COA)",
+   "h1": "Agriculture Systems Fundamentals (COA)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1978,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -2530,7 +2559,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 89
   }
  },
  {

@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 291,
  "with_closed_list": 281,
- "started": "2026-11-27T14:26:20Z",
+ "started": "2026-11-29T08:20:22Z",
  "elumen": {
   "catalog": "2026-2027",
   "read": "publish/content",
@@ -29,9 +29,9 @@
  "banner_h1": null,
  "catalog_lookup": {
   "self_test": {
-   "tested": 259,
-   "hits": 259,
-   "recall": 1.0,
+   "tested": 265,
+   "hits": 264,
+   "recall": 0.996,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
@@ -39,15 +39,18 @@
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
+   "score": 100,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 10,
   "by_result": {
-   "found": 10
+   "found": 9,
+   "not_matched": 1
   },
-  "found": 10,
+  "found": 9,
   "found_active": 9,
-  "found_pages": 10,
+  "found_pages": 9,
   "found_programs": [
    {
     "control_number": "06327",
@@ -59,7 +62,8 @@
     "page_title": "General Horticulture and Crop Production - Associate in Science (A.S.)",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "10017",
@@ -71,7 +75,8 @@
     "page_title": "Liberal Arts and Sciences: Emphasis in Interdisciplinary Studies - Associate in Arts (A.A.)",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "37012",
@@ -83,7 +88,8 @@
     "page_title": "Sustainable Agriculture Technology - Associate in Science (A.S.)",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "38307",
@@ -95,7 +101,8 @@
     "page_title": "Sustainable Agriculture Technology Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "41948",
@@ -107,7 +114,8 @@
     "page_title": "Graphic Design - Associate in Science (A.S.)",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "42429",
@@ -119,7 +127,8 @@
     "page_title": "Berry Production Certificate of Completion",
     "awards": [
      "noncredit"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "42538",
@@ -131,7 +140,8 @@
     "page_title": "Creative Careers Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "42539",
@@ -143,7 +153,8 @@
     "page_title": "Sustainable and Organic Food Production Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "43552",
@@ -155,22 +166,30 @@
     "page_title": "Digital Fabrication and Art Making Certificate of Achievement",
     "awards": [
      "coa"
-    ]
-   },
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
    {
     "control_number": "46464",
     "title": "Nursing 2.0",
     "award": "A.S. Degree",
     "status": "Approved",
+    "result": "not_matched",
+    "why": "its page went to closed-list 06362 (Nursing)",
+    "yield_held": {
+     "holder": "06362",
+     "held": "unjudged",
+     "why": "no filed record"
+    },
     "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/nursing-2-0-associate-of-science-a-s-fall-2027",
     "h1": "Nursing 2.0 - Associate of Science (A.S.)",
-    "page_title": "Nursing 2.0 - Associate of Science (A.S.)",
     "awards": [
      "as"
     ]
    }
   ],
-  "other_programs": [],
   "yields": [
    {
     "holder": "20410",
@@ -182,17 +201,53 @@
     "catalog_year": "2026-2027"
    }
   ],
-  "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_unjudged": 1,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 248,
+   "right": 241,
+   "wrong": 1,
+   "not_found": 6,
+   "recall": 0.972,
+   "wrongs": [
+    {
+     "control_number": "06396",
+     "title": "Political Science",
+     "award": "A.A. Degree",
+     "found": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/political-science-associate-in-arts-a-a-fall-2026",
+     "read_from": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/political-science-associate-in-arts-for-transfer-a-a-t-fall-2026"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "06396",
+     "title": "Political Science",
+     "award": "A.A. Degree",
+     "found": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/political-science-associate-in-arts-a-a-fall-2026",
+     "read_from": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/political-science-associate-in-arts-for-transfer-a-a-t-fall-2026"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 97,
+   "filed": 9,
+   "unfiled": {}
+  }
  },
  "loads": 364,
- "seconds": 1569.8,
- "found": 269,
+ "seconds": 1594.2,
+ "found": 284,
  "by_method": {
-  "no_closed_list": 10,
-  "not_found": 7,
+  "catalog_lookup": 9,
+  "no_closed_list": 1,
+  "not_found": 1,
   "page_claimed": 5,
-  "sitemap_page": 269
+  "sitemap_page": 275
  },
  "shared_pages": {
   "https://cabrillo.elumenapp.com/catalog/2026-2027/program/political-science-associate-in-arts-for-transfer-a-a-t-fall-2026": [
@@ -217,168 +272,6 @@
   ]
  },
  "not_found": [
-  {
-   "control_number": "06362",
-   "title": "Nursing",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/nursing-2-0-associate-of-science-a-s-fall-2027",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 10,
-    "why": "coarse net: the page's code tokens name 0 of 10 listed courses",
-    "error": null,
-    "chars": {
-     "body": 10974,
-     "content": 10974,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36677",
-   "title": "Math PLUS: Preparation for Precalculus and Calculus",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-precalculus-and-calculus-certificate-of-competency-summer-2022",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1436,
-     "content": 1436,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36680",
-   "title": "Math PLUS: Preparation for Algebra and Business Calculus",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-algebra-and-business-calculus-certificate-of-competency-summer-2022",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1490,
-     "content": 1490,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36837",
-   "title": "Math PLUS: Preparation for Statistics",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-statistics-certificate-of-competency-summer-2022",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1350,
-     "content": 1350,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "37545",
-   "title": "Fundamentals of Teaching with Migrant Student Populations",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/fundamentals-of-teaching-with-migrant-student-populations-certificate-of-completion-spring-2019",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1487,
-     "content": 1487,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "42748",
-   "title": "EMT-B National and State Preparation",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/emt-b-national-and-state-preparation-certificate-of-completion-fall-2023",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1437,
-     "content": 1437,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
   {
    "control_number": "42764",
    "title": "Cybersecurity Basics",
@@ -483,17 +376,181 @@
  "coverage_bands": {
   "0.5-0.8": 5,
   "0.8-1.0": 24,
-  "1.0": 240
+  "1.0": 245
  },
  "would_extract": {
   "against": "kb/program_requirements_college/cabrillo",
   "kept": 269,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 9,
+  "list": [
+   {
+    "control_number": "06327",
+    "title": "General Horticulture and Crop Production",
+    "award": "A.S. Degree",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/general-horticulture-and-crop-production-associate-in-science-a-s-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "10017",
+    "title": "Liberal Arts and Sciences: Emphasis in Interdisciplinary Studies",
+    "award": "A.A. Degree",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/liberal-arts-and-sciences-emphasis-in-interdisciplinary-studies-associate-in-arts-a-a-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "37012",
+    "title": "Sustainable Agriculture Technology",
+    "award": "A.S. Degree",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/sustainable-agriculture-technology-associate-in-science-a-s-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "38307",
+    "title": "Sustainable Agriculture Technology",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/sustainable-agriculture-technology-certificate-of-achievement-fall-2024",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "41948",
+    "title": "Graphic Design",
+    "award": "A.S. Degree",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/graphic-design-associate-in-science-a-s-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "42429",
+    "title": "Berry Production",
+    "award": "Noncredit program",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/berry-production-certificate-of-completion-summer-2023",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "42538",
+    "title": "Creative Careers",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/creative-careers-certificate-of-achievement-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "42539",
+    "title": "Sustainable and Organic Food Production",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/sustainable-and-organic-food-production-certificate-of-achievement-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "43552",
+    "title": "Digital Fabrication and Art Making",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/digital-fabrication-and-art-making-certificate-of-achievement-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "06327",
+   "10017",
+   "37012",
+   "38307",
+   "41948",
+   "42429",
+   "42538",
+   "42539",
+   "43552"
+  ],
+  "not_named": [
+   {
+    "control_number": "06362",
+    "title": "Nursing",
+    "award": "A.S. Degree",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/nursing-2-0-associate-of-science-a-s-fall-2027",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "36677",
+    "title": "Math PLUS: Preparation for Precalculus and Calculus",
+    "award": "Noncredit program",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-precalculus-and-calculus-certificate-of-competency-summer-2022",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "36680",
+    "title": "Math PLUS: Preparation for Algebra and Business Calculus",
+    "award": "Noncredit program",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-algebra-and-business-calculus-certificate-of-competency-summer-2022",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "36837",
+    "title": "Math PLUS: Preparation for Statistics",
+    "award": "Noncredit program",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-statistics-certificate-of-competency-summer-2022",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "37545",
+    "title": "Fundamentals of Teaching with Migrant Student Populations",
+    "award": "Noncredit program",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/fundamentals-of-teaching-with-migrant-student-populations-certificate-of-completion-spring-2019",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "42748",
+    "title": "EMT-B National and State Preparation",
+    "award": "Noncredit program",
+    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/emt-b-national-and-state-preparation-certificate-of-completion-fall-2023",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   }
+  ],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -501,6 +558,10 @@
   "06326": {
    "sha256": "61102a9e259172d75a34e2f6e337c0279debe5e32b403140ae4945132a9aa7db",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/astronomy-associate-in-science-a-s-fall-2025"
+  },
+  "06327": {
+   "sha256": "307ca1df528b739430603d45a3c17c41623e47d5fbbbd67c445f0b1bd858cde3",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/general-horticulture-and-crop-production-associate-in-science-a-s-fall-2026"
   },
   "06328": {
    "sha256": "83d2fbfa460ee2a2071e40e791df082777a5052d5e1efefbd8024a55514fc009",
@@ -553,6 +614,10 @@
   "06358": {
    "sha256": "301f4451377c18eba3093b14adddf6136b1c4fd096293589788a26adae297037",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/spanish-associate-in-arts-a-a-fall-2026"
+  },
+  "06362": {
+   "sha256": "22468fa7d4aa69074138afd765dca63b41eca237183eb5b5ce77f19d6b2f5bb6",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/nursing-2-0-associate-of-science-a-s-fall-2027"
   },
   "06366": {
    "sha256": "a14392bf14f4981015d0ac14bfe409e9511db1095730236d67809cd332863ec5",
@@ -673,6 +738,10 @@
   "10011": {
    "sha256": "111d010acc41fc244dc7b91a207ccc82e60e8edff3f529045f657896ce14cbd8",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/journalism-associate-in-arts-a-a-fall-2026"
+  },
+  "10017": {
+   "sha256": "d669c5588a87ef8d50977d512936ed6170d5bc95332062a4cc4327bf73e3e260",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/liberal-arts-and-sciences-emphasis-in-interdisciplinary-studies-associate-in-arts-a-a-fall-2026"
   },
   "11293": {
    "sha256": "ceeaf115da8172663bc0b6a826e8f8d89d476db870f5cb64b8396a54c170cf16",
@@ -902,9 +971,25 @@
    "sha256": "7c13d941dc59ceb32de2c6f622947454cf3d5aa9972cd6b522d2ba4467669d7c",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/beginning-technology-skills-certificate-of-completion-fall-2023"
   },
+  "36677": {
+   "sha256": "ad7921e0ff8efeddcf1bf82d89dbce20000c74fbf39f3df1cf474f51ac574e7e",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-precalculus-and-calculus-certificate-of-competency-summer-2022"
+  },
+  "36680": {
+   "sha256": "41ee68fdd65364ef161cdaf23f387acea287c90bf56300012a46298a31dcf450",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-algebra-and-business-calculus-certificate-of-competency-summer-2022"
+  },
   "36833": {
    "sha256": "3a870d53f43bcc917c1fa48bcb5d2384abd76f684ed83378174cb5c9bf5de35d",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/basic-kitchen-skills-certificate-of-completion-fall-2026"
+  },
+  "36837": {
+   "sha256": "6424fe25adfbe1fc726ebde66c0d144b3570d7361e6b9c50e436efe963be3960",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-statistics-certificate-of-competency-summer-2022"
+  },
+  "37012": {
+   "sha256": "3d1b05ce9eec9cfd2c0c06f378bc165c3c15443317ed8f72a38abf206d7f6f26",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/sustainable-agriculture-technology-associate-in-science-a-s-fall-2026"
   },
   "37493": {
    "sha256": "293fb4fda308c9ac1b2843d0e441947166be5a8c6139d30d0f041f6549c55621",
@@ -913,6 +998,10 @@
   "37494": {
    "sha256": "1f3a0fb6fcd664cfadb7ef14cc3bb6413810a73ab8494cf06304dad223ca9b3e",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/intermediate-academic-english-language-skills-certificate-of-competency-fall-2019"
+  },
+  "37545": {
+   "sha256": "014232f368265f1e67d29db493b13465b6909a01f90bf8d2bb2224ea1fcf9bf3",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/fundamentals-of-teaching-with-migrant-student-populations-certificate-of-completion-spring-2019"
   },
   "37905": {
    "sha256": "80ec7524e19dbff2bfde0c2b99e84d6f8bb0c4f8b7904beeae2fa87e16bb5767",
@@ -933,6 +1022,10 @@
   "37984": {
    "sha256": "67c05a772f4163de5bee8943197fbb7c893bcc3d71a4c2304378944e2cb59e4a",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/honors-scholar-certificate-of-achievement-fall-2026"
+  },
+  "38307": {
+   "sha256": "63f0c808e6d5afd1e08c22b06238c478715253cb5c4f4a411f8f509a68ac2fc2",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/sustainable-agriculture-technology-certificate-of-achievement-fall-2024"
   },
   "38360": {
    "sha256": "cd2b1d5cf1c812d9c1b2332d5da55ef7cd339d71a3d55e0af1c2764fa251ed4b",
@@ -1098,6 +1191,10 @@
    "sha256": "07730f2c75bed64c4df6016842e509cece81a2d6e1f10f79b4ee898e951bf3d4",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/drug-and-alcohol-studies-certificate-of-achievement-fall-2025"
   },
+  "41948": {
+   "sha256": "acbd118926bdda9eee70b97b54707d9755ede51b34c98a9459bdd49092458acd",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/graphic-design-associate-in-science-a-s-fall-2026"
+  },
   "41958": {
    "sha256": "7711d9b53b139acf05a9d76909a45a54d0679c1ab8218a82b75b7780879ab6d3",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/a-certification-preparation-certificate-of-completion-fall-2022"
@@ -1141,6 +1238,10 @@
   "42365": {
    "sha256": "d9bbbb35a7deeeadc0bc770956683135d09501a59b204c48d256a18d41696ce0",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/user-interface-and-user-experience-ui-ux-certificate-of-achievement-fall-2023"
+  },
+  "42429": {
+   "sha256": "fb128b5522d88b525d87435e2176c341f6725949e83f2dfba615c220d01d9fa5",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/berry-production-certificate-of-completion-summer-2023"
   },
   "42430": {
    "sha256": "89d8f2b5b1027aea406b77e5d81e2a414e9218f987a46dffbc6cca66ca6635ed",
@@ -1238,6 +1339,14 @@
    "sha256": "d10dd76ac821fc8eae12af9a206948d6fa2a1ca7c57b78822721bdd1d6c701e5",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/graphic-design-certificate-of-achievement-fall-2023"
   },
+  "42538": {
+   "sha256": "8bb5d13f7ee9399846b05c1da3393d799f0cbb322eba7baa457e6d3affabb2ee",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/creative-careers-certificate-of-achievement-fall-2026"
+  },
+  "42539": {
+   "sha256": "214c4a3b7f23b8562d146c11fe29d98aa4fe1cb7726e970793a6ae70ca513464",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/sustainable-and-organic-food-production-certificate-of-achievement-fall-2026"
+  },
   "42556": {
    "sha256": "905ec97f9dd4e907176cf6d937607bafedd665dccc166fd6ec126235634302c1",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/digital-imaging-certificate-of-achievement-fall-2026"
@@ -1273,6 +1382,10 @@
   "42747": {
    "sha256": "db17d0750bf9e233d912b2cb0f7d13b7338dab9d09991d5e24055893b9b51fd1",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/tutor-preparation-certificate-of-completion-fall-2023"
+  },
+  "42748": {
+   "sha256": "86d0b5473a34f2eb036385d7e0d35d174902fa0efc41ab7941d6bd4fc1cd012e",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/emt-b-national-and-state-preparation-certificate-of-completion-fall-2023"
   },
   "42749": {
    "sha256": "82e430e478eacbc9dbd744caaf0bdd2168b533f9580d6ebcf666a64c6ab0455d",
@@ -1381,6 +1494,10 @@
   "43395": {
    "sha256": "27cd22b4246fe9d190c8ed075cdfea4c464c9dbc99641190a0c33429f8cb4adb",
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/mexican-mariachi-and-banda-ensemble-certificate-of-completion-spring-2024"
+  },
+  "43552": {
+   "sha256": "ca373408d28fb7d2e59fd1651727d813f0ebbc08dd3e4efcf7d1d3e05b9d54da",
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/digital-fabrication-and-art-making-certificate-of-achievement-fall-2026"
   },
   "43556": {
    "sha256": "975a342178bcf43123f0cc94e1338a1a5493308cdbbe482c3e79f7e630d3630d",
@@ -1575,5 +1692,5 @@
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/python-programming-certificate-of-achievement-fall-2026"
   }
  },
- "run": "46015798176"
+ "run": "46242043578"
 }
