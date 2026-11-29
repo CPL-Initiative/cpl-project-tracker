@@ -64,6 +64,15 @@ t("noncredit rows are full program rows, and ROPs are marked", () => {
   assert.ok(row, "the noncredit list names no college that gives credit");
   row.querySelector("button.rowbtn").click();
   assert.match(d.getElementById("side-body").textContent, /already gives credit for/);
+  // the CPL chip (Sam, 2026-11-27, carried from CPL Pathways): opens the colleges that give credit below, and says so
+  const chip = d.querySelector('.card .cplchip[data-cpl="' + f.id + '"]');
+  assert.ok(chip && chip.querySelector("svg path"), "the card has no CPL chip with the MAP pointer");
+  assert.ok(!/rotate/.test(chip.querySelector("svg").getAttribute("style") || ""), "the pointer turns in its path, never a CSS rotate at rest");
+  chip.click();
+  assert.strictEqual(chip.getAttribute("aria-expanded"), "true", "the open chip does not say it is open");
+  assert.ok([...d.querySelectorAll(".bbar .bar-list")].some((x) => /Colleges to ask/.test(x.textContent)), "the chip opened no colleges list");
+  chip.click();
+  assert.strictEqual(chip.getAttribute("aria-expanded"), "false", "a second click does not close it");
   console.log("ok  the page filters to college noncredit and names the own college's credit (" + f.name + ")");
   pass++;
   console.log(pass + " passed");

@@ -22,7 +22,7 @@
   --ink:#17243B;--muted:#58677D;--heading:#082B61;--title:#072C66;--link:#0D5BC6;--accent:#1671D9;--gold:#F4B300;
   --line:#D9E4EF;--line-soft:#E8EEF5;--line-strong:#A9C8E5;--field:#6F8399;--header-line:#E8EEF5;
   --pill-bg:#EAF4FE;--pill-fg:#355A80;--row-alt:#F8FBFE;--grp-bg:#EAF2FA;--sel:#DCEBFA;--foot-bg:#082B61;--foot-fg:#DCE9F7;
-  --shadow:rgba(8,43,97,.10);
+  --shadow:rgba(8,43,97,.10);--cpl-chip:#002F6D;--map-crimson:#9E2A2B;
   --serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --gutter-l:max(16px,env(safe-area-inset-left,0px));--gutter-r:max(16px,env(safe-area-inset-right,0px));--cpl-measure:none;
   color-scheme:light}
@@ -31,7 +31,7 @@
   --ink:#E3EAF4;--muted:#A9B7CA;--heading:#D5E3F7;--title:#E8F0FB;--link:#8DBDF5;--accent:#8DBDF5;--gold:#F2B527;
   --line:#2A3E5C;--line-soft:#22344F;--line-strong:#4B6B95;--field:#7F95B3;--header-line:#22344F;
   --pill-bg:#1B3356;--pill-fg:#CFE0F6;--row-alt:#142843;--grp-bg:#162C4C;--sel:#1D3A63;--foot-bg:#06111F;--foot-fg:#C9D7EA;
-  --shadow:rgba(0,0,0,.35);color-scheme:dark}
+  --shadow:rgba(0,0,0,.35);--cpl-chip:#7DA1D4;--map-crimson:#E07A7B;color-scheme:dark}
 *{box-sizing:border-box}
 html{overflow-x:hidden}
 body{margin:0;color:var(--ink);background:var(--page);background-image:linear-gradient(180deg,var(--surface) 0,var(--page) 30rem,var(--page-end) 100%);font-family:var(--sans);font-size:clamp(.95rem,.92rem + .12vw,1.02rem);line-height:1.5}
@@ -64,6 +64,15 @@ a.fact b{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 #rnote{grid-column:1/-1}
 @media (max-width:1200px){.picker{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:900px){.picker{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.picker{grid-template-columns:1fr}}
 .note{font-size:.9rem;color:var(--muted)}
+/* The CPL chip (Sam, 2026-11-27, carried from CPL Pathways' cplControl at his "carry that ver of the chip over to the
+   other surfaces"): the word CPL and the MAP pointer on one white tile, no underline, a ruled exception to underlined
+   words. It opens the colleges that give credit in the bar below, and the pointer turns down toward it while open. */
+.cplchip{flex:0 0 auto;box-sizing:border-box;min-height:24px;min-width:24px;display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;font:inherit;font-size:16px;line-height:1;font-weight:400;letter-spacing:0;text-transform:uppercase;text-decoration:none;padding:0;margin-right:8px;border:0;background:none;color:var(--cpl-chip);cursor:pointer}
+.cplchip .ul{display:inline-flex;align-items:baseline;gap:0;line-height:1;background:var(--surface);padding:3px 6px 3px 7px;border-radius:5px;box-shadow:0 0 0 1px var(--line-strong)}
+.cplchip:hover .ul{box-shadow:0 0 0 1px var(--cpl-chip)}
+.cplchip svg{display:inline-block;height:.95em;width:auto;margin-left:-.15em;transform:translateY(.07em);transform-origin:65% 50%;transition:transform 200ms ease-out}
+.cplchip[aria-expanded="true"] svg{transform:translate(.1em,.02em) rotate(150deg)}
+@media (prefers-reduced-motion:reduce){.cplchip svg{transition:none}}
 /* body */
 main{padding-block:16px 28px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:grid;gap:14px;min-width:0}
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px}
@@ -328,6 +337,10 @@ D.regions.forEach(function(r){var o=document.createElement('option');o.value=r;o
 var tl=document.getElementById('tabs');
 TABS.forEach(function(t){var b=document.createElement('button');b.setAttribute('role','tab');b.id='tab-'+t[0];b.dataset.k=t[0];b.textContent=t[1]+(STATUS[t[0]]?" ("+F.filter(function(f){return f.status===STATUS[t[0]]}).length+")":"");b.onclick=function(){go(t[0])};tl.appendChild(b)});
 tl.addEventListener('keydown',function(e){var bs=[].slice.call(tl.children),i=bs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.focus();go(n.dataset.k)}});
+var PTR='<svg viewBox="0 0 130 144" width="14" height="15" aria-hidden="true" focusable="false"><path d="M126.0 0.0 L129.9 143.2 L84.5 71.9 L0.0 68.2 Z" fill="var(--map-crimson)"/></svg>';
+function cplOpen(id,reg){return BARS.some(function(x){return x.fam===id&&x.list==='colleges'&&(x.region||'')===(reg||'')})}
+function cplChip(f,reg){if(!f.builders.length)return '';return '<button type="button" class="cplchip" data-cpl="'+f.id+'" data-creg="'+esc(reg||'')+'" aria-controls="bars" aria-expanded="'+cplOpen(f.id,reg)+'" aria-label="CPL: colleges that give credit for '+esc(f.name)+(reg?' near '+esc(reg):'')+', in the bar below"><span class="ul"><span>CPL</span>'+PTR+'</span></button>'}
+function syncChips(){[].forEach.call(document.querySelectorAll('.cplchip'),function(b){b.setAttribute('aria-expanded',cplOpen(b.dataset.cpl,b.dataset.creg))})}
 function fig(f,list,n,word){return '<button class="fig" data-fam="'+f.id+'" data-list="'+list+'"><b>'+n+'</b> '+word+'</button>'}
 function plural(n,w){return w+(n===1?'':'s')}
 function cards(k){
@@ -335,7 +348,7 @@ function cards(k){
  var here=R()?' here':'';
  return '<div class="cards">'+fs.map(function(x){var f=x[0],l=x[1];
   var c=f.builders.length?fig(f,'colleges',l.colleges.length,plural(l.colleges.length,'college')+' to ask'+here):(f.catalog.length?fig(f,'catalog',f.catalog.length,plural(f.catalog.length,'Credential Catalog record')):'<span class="note">Add to the Credential Catalog</span>');
-  return '<article class="card'+(state.fam===f.id?' on':'')+(R()&&!l.all.length?' dim':'')+'"><div class="row"><button class="open" data-fam="'+f.id+'">'+esc(f.name)+'</button><span class="tag">'+esc(f.cluster)+'</span></div>'+recBadges(f)+
+  return '<article class="card'+(state.fam===f.id?' on':'')+(R()&&!l.all.length?' dim':'')+'"><div class="row">'+cplChip(f,R())+'<button class="open" data-fam="'+f.id+'">'+esc(f.name)+'</button><span class="tag">'+esc(f.cluster)+'</span></div>'+recBadges(f)+
   '<p class="nums">'+fig(f,'schools',l.schools.length,plural(l.schools.length,'adult school')+here)+' · '+fig(f,'cc',l.cc.length,plural(l.cc.length,'college')+' teaching it in noncredit')+' · '+fig(f,'progs',l.progs.length,plural(l.progs.length,'program'))+'</p>'+
   '<p class="nums">'+c+'</p></article>'}).join('')+'</div>';
 }
@@ -369,7 +382,7 @@ function queue(){
  h+='<div class="qwrap" role="region" aria-label="Quick Adopt queue" tabindex="0"><table class="qt"><colgroup><col style="width:16%"><col style="width:10%"><col style="width:10%"><col style="width:11%"><col style="width:16%"><col style="width:17%"><col></colgroup><thead><tr><th scope="col">Credential</th><th scope="col">Region</th><th scope="col">Schools nearby</th><th scope="col">Noncredit nearby</th><th scope="col">Get credit at</th><th scope="col">Could adopt</th><th scope="col">Exhibit to adopt</th></tr></thead><tbody>'+
  shown.map(function(r){var b=r.f.builders[r.bi];
   return '<tr><td><button class="rowbtn" data-qfam="'+r.f.id+'">'+esc(r.f.name)+'</button></td><td>'+esc(r.region)+'</td><td>'+(r.near?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'"><b>'+r.near+'</b></button>':'0')+'</td><td>'+(r.nc?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'" data-qlist="cc"><b>'+r.nc+'</b></button>':'0')+'</td>'+
-  '<td>'+(r.gives.length?r.gives.map(function(x){return '<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+x[1]+'">'+esc(x[0])+'</button>'}).join(', '):'<span class="sub">None yet</span>')+'</td>'+
+  '<td>'+(r.gives.length?cplChip(r.f,r.region)+r.gives.map(function(x){return '<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+x[1]+'">'+esc(x[0])+'</button>'}).join(', '):'<span class="sub">None yet</span>')+'</td>'+
   '<td>'+(r.could.length?esc(r.could.join(', ')):'<span class="sub">None listed</span>')+'</td>'+
   '<td>'+(r.could.length&&b?'<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+r.bi+'">'+esc(b[3])+'</button><span class="sub"> '+esc(short(b[0]))+(r.same?', same region':'')+'</span>':'<span class="sub">Not needed</span>')+'</td></tr>'}).join('')+'</tbody></table></div>';
  if(n>QSHOW)h+='<button class="close" data-qmore="1">Show all '+n+'</button>';
@@ -423,6 +436,10 @@ function render(){
  renderBars();if(state.fam&&state.side)showSide()
 }
 document.getElementById('panels').addEventListener('click',function(e){
+ var cp=e.target.closest('[data-cpl]');if(cp){var id=cp.dataset.cpl,rg=cp.dataset.creg;
+  if(cplOpen(id,rg)){BARS=BARS.filter(function(x){return !(x.fam===id&&x.list==='colleges'&&(x.region||'')===rg)});renderBars();if(!BARS.length&&document.getElementById('side').hidden)closeAll()}
+  else{state.fam=id;addBar(id,'colleges',rg)}
+  return}
  var m=e.target.closest('[data-qmore]');if(m){QSHOW=100000;render();return}
  var q=e.target.closest('[data-qfam]');
  if(q){state.fam=q.dataset.qfam;state.hist=[];state.barRegion=q.dataset.qreg;
@@ -570,10 +587,10 @@ function fitBar(el){var body=el.querySelector('.body'),head=el.querySelector('.h
  if(t){h+=t.tHead.offsetHeight;var rs=t.tBodies[0].rows;for(var i=0;i<Math.min(MAXROWS,rs.length);i++)h+=rs[i].offsetHeight;if(rs.length>MAXROWS)h+=8}else h+=body.scrollHeight;
  el.style.height=h+'px'}
 function renderBars(){
- if(!BARS.length){BAREL.hidden=true;BAREL.innerHTML='';sizeView();return}
+ if(!BARS.length){BAREL.hidden=true;BAREL.innerHTML='';sizeView();syncChips();return}
  BAREL.innerHTML=BARS.map(barHtml).join('');BAREL.hidden=false;
  [].forEach.call(BAREL.querySelectorAll('.bbar'),function(el,k){enhance(el.querySelector('table'),'bar-'+BARS[k].fam+'-'+BARS[k].list);if(!BARS[k].h)fitBar(el)});
- markRow();sizeView();
+ markRow();sizeView();syncChips();
 }
 function showBar(){renderBars()}
 function markRow(){var s=state.rowSel||{};[].forEach.call(document.querySelectorAll('#bars tr[data-kind]'),function(tr){tr.classList.toggle('cur',tr.dataset.fam===s.fam&&tr.dataset.kind===s.k&&tr.dataset.key===String(s.key))})}
