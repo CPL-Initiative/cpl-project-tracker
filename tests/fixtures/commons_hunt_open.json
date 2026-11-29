@@ -1,6 +1,6 @@
 {
  "_what": "The blocked-catalog hunt with every still-taught course open and none answered: kb/status/commons_data.json's blocked_hunt as it stood on 2026-11-20 before a person answered a course. The page tests read this in place of the live block, so they hold whatever a person has answered since (S693: Sam answered all 12 the same day, which emptied the live to-do).",
- "title": "Course Outline and Catalog Fixes Needed",
+ "title": "The November 20 outline hand-hunt (closed)",
  "hunt": "Hunt only the courses still taught (in the Fall 2025 state course list); Sam, 2026-11-17: \"Why do we need the retired courses\".",
  "source": "COBIx's ask on #3464 (comment 6962137371), from the courses bot's step3_fetch_plan.csv route E and step1_targets.json. The 12 still-taught courses: COBIx on #3584 (comment 7039460536, 2026-11-20), route E, taught in Fall 2025. Local titles are the state course list's (kb/reference/coci_course_list.xlsx), and the one control number cut off in his read (Ohlone BRDC 127A) is from the same list. All 12 control numbers are in kb/reference/cb_course_basic_fall2025.csv.",
  "colleges": [

@@ -57,7 +57,7 @@
     cr: { name: "Common Credit Recommendations", what: "One wording for each credit recommendation, so the same credit reads the same everywhere." },
     course: { name: "Common Courses", what: "Local courses grouped into shared common courses, worked on the Courses List or in SkyView." },
     credentials: { name: "Common Credentials", what: "Certifications and badges as their issuers publish them, with the skills each names, linked to exhibits." },
-    outcomes: { name: "Common Outcomes", what: "Each course’s learning outcomes and objectives, read from its public outline." },
+    outcomes: { name: "Common Outcomes", what: "Each course’s learning outcomes and objectives, read from its course outline of record (COR)." },
     skills: { name: "Common Skills", status: "Starting",
       what: "Skills and competencies tied to certifications and courses, validated by faculty as they articulate, and shown on each Career Passport." }
   };
