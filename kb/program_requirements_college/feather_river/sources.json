@@ -77,12 +77,23 @@
   "title": "Biology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1824",
+   "title": "Biology - A.S.",
+   "h1": "Biology - A.S.",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5596,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -95,7 +106,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 88
   }
  },
  {
@@ -139,12 +151,23 @@
   "title": "Physical Science",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1828",
+   "title": "Physical Science - A.S.",
+   "h1": "Physical Science - A.S.",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5431,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -157,7 +180,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 88
   }
  },
  {
@@ -200,12 +224,23 @@
   "title": "Early Childhood Education",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1798",
+   "title": "Early Childhood Education - A.A.",
+   "h1": "Early Childhood Education - A.A.",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6657,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -218,7 +253,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 88
   }
  },
  {
@@ -740,12 +776,23 @@
   "title": "Health & Exercise Studies",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1846",
+   "title": "Health and Exercise Studies - Certificate of Achievement",
+   "h1": "Health and Exercise Studies - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5379,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -758,7 +805,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 88
   }
  },
  {
@@ -806,12 +854,23 @@
   "title": "Early Childhood Education",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1799",
+   "title": "Early Childhood Education - Certificate of Achievement",
+   "h1": "Early Childhood Education - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4922,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -824,7 +883,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 88
   }
  },
  {
@@ -927,12 +987,23 @@
   "title": "History",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://frc.curriqunet.com/Catalog/iq/1464/1816",
+   "title": "History - A.A.-T",
+   "h1": "History - A.A.-T",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6095,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -945,7 +1016,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 88
   }
  },
  {
