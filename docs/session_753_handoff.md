@@ -69,6 +69,23 @@ counts gaps-noted programs as collected; LA Valley, Monterey and Los Medanos unp
 - San Mateo: rule B refused 19 of its 21 found pages, on SMCCD `.php` pages. Rule B stays hard; read some of those
   pages before changing anything.
 
+## Late addendum: two writers on the confidence-bar branch
+Another session (`session_01Ukj1epRNScMLSQ6hj`) pushed `37d5b0fe` to `claude/s752-confidence-bars`, fixing findings 1
+and 2 with a different exact-label design. S752's worker did not merge or force-push. Its fix sits on the sibling
+branch `claude/s752-confidence-bars-reader-fix` at head `f53f60af`.
+
+What `f53f60af` does:
+- Finding 1: refuses a page another program holds, and a heading that does not print the title exactly. Self-recall
+  is 8,538 right of 11,863 on own pages, 0 wrong of 2,440 on another program's page, and 6 places_none records load
+  (was 27).
+- Finding 2: `taken` grows as pages are filed, and a shared page goes to neither program.
+- Finding 3: a test that fails when either floor is restored.
+- The not-in-catalog fold, with a test (A 27, bar 10; B 49, bar 25; C 309, bar 15).
+- Census gap 3,284 to 3,298. Four piles tests fail the same way on `ead3236`, so they are not this fix.
+
+**First step for you:** ask that session (`/coord`, or `list_sessions`), agree one writer, and pick one design. Then
+have a second reader check the chosen branch before any merge.
+
 ## Let go
 At sign-off, drop the watch on #3969, the only live one. Every scheduled task has fired.
 
