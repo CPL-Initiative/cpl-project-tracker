@@ -49,6 +49,15 @@ Spend: not available; 2026-11-29T13:09Z to 2026-11-29T20:00Z.
 
 ## Open work, in order (from the lanes' NEXT lines)
 
+0. **First, Sam's Delta unlock (about 20:00Z, `r-delta-unlock-sendable-joins-sam-2026-11-29`; his note is in the
+   harvest lessons, S755):** #3987's "five degrees kept as good or better" is wrong. `sendable()` dropped 05584, 19694,
+   19742, 19752 and 32820 because `label.award` was 0. A bound catalog-check pin is sendable (no award gate; under 0.50
+   it files `low_page_coverage`), and there is no `heading_award_tail` on Acalog. At Delta, census PSYC to PSYCH
+   (rescore 07445, 14773) and file the noncredit 90-infix `course_renumbers` cited by title (rescore 43462, 43463,
+   43492, 45193, 45194, 45195), with no re-extract. Never map NURSPT 10-41L to 50-54 (10257, 32820). Then extract only
+   the five degrees (about $0.40) after a second reader. Correct #3987's body, and recapture Citrus (11240, 11242).
+   **No paid extract at the other pin colleges until both fixes are in the college path.** A worker was on
+   `claude/s755-pins-delta2` at sign-off; read its last push before you take the branch.
 1. **Pins, one college at a time, a free capture before any paid read:** land #3987; El Camino (capture on
    `claude/s755-pins-elcamino2`, started 19:39Z: read its `site_pins`, paid read of bound pins, load, PR); Diablo
    Valley 8 (`ncl_lookup=0`), Los Medanos 7, Citrus 7 (11240/11242 reread), Mission 2, Taft 2, Hartnell 1. **Split:**
@@ -71,6 +80,7 @@ Spend: not available; 2026-11-29T13:09Z to 2026-11-29T20:00Z.
 
 ## Decisions this run (Sam's rulings, in `cpl_memory`)
 
+- `r-delta-unlock-sendable-joins-sam-2026-11-29`: a bound catalog-check pin is sendable; Delta joins by alias and renumber, never a guessed map.
 - `r-laccd-outlines-public-elumen-library-sam-2026-11-28`: the LA district's outlines, public eLumen library.
 - `r-cor-lightning-calls-sam-2026-11-28`; `r-slo-gates-to-bars-restart-nightly-sam-2026-11-28` (call 10).
 - `r-elumen-guest-access-as-delegate-sam-2026-11-29`: Sky may use eLumen's guest sign-in as his delegate; other bots
