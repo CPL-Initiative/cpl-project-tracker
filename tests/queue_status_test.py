@@ -185,6 +185,22 @@ with tempfile.TemporaryDirectory() as d:
           rc == 0 and s["written_at"] == "2000-01-01T00:00:00Z" and s["harvest"]["parts"]["coci"] == [2568, 20282]
           and isinstance(s["harvest"]["gaps"], int), (rc, s.get("written_at"), s.get("harvest")))
 
+# S755: the nightly census writes the headline's day, so the Commons clock moves between checkpoints.
+with tempfile.TemporaryDirectory() as d:
+    cp = os.path.join(d, "census.json")
+    hist = [{"day": "2026-11-28", "active": 20282, "complete": 15704, "colleges": 118, "gaps_noted": 696}]
+    with open(cp, "w", encoding="utf-8") as f:
+        json.dump({"basis": "live", "universe": 20282, "passing": 15710, "written_at": "2026-11-29 07:44Z",
+                   "collected_with_gaps": {"programs": 1801}}, f)
+    h = M.census_headline(hist, cp)
+    check("the census adds its own day: universe, passing, gaps noted, the last day's colleges carried forward",
+          h and h[-1] == {"day": "2026-11-29", "active": 20282, "complete": 15710, "colleges": 118, "gaps_noted": 1801}
+          and h[0]["day"] == "2026-11-28", h)
+    check("a rerun the same night replaces its day, never adds a second", len(M.census_headline(h, cp)) == 2)
+    with open(cp, "w", encoding="utf-8") as f:
+        json.dump({"basis": "committed", "universe": 20282, "passing": 15710, "written_at": "2026-11-29 07:44Z"}, f)
+    check("a census without a live count leaves the headline alone", M.census_headline(hist, cp) is None)
+
 pass_n = sum(1 for r in results if r[1])
 for name, ok, why in results:
     print(("  ok  " if ok else "FAIL  ") + name + ("" if ok or not why else "\n        > " + str(why)))
