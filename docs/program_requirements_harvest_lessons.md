@@ -738,3 +738,25 @@ Totals: committed passing 17,012, collected 698 → 2,039, gap 4,625 → 3,284. 
 - `sources_from` staging from a capture-only preview drops the found pages that preview filed (run 46196111389 sent nothing): use a fresh read with `only=`.
 - An `only=` that names a program with no capture text refuses the run at $0 (Napa Valley 11495).
 - San Mateo: rule B refused 19 of its 21 found pages, on SMCCD `.php` pages. Rule B stays hard; read some of those pages before changing anything.
+
+## S754 (SkyGannet, the CPL Queue routine's 06:12Z run of 2026-11-29): #3969 landed, 71 records from pins, stale rereads and the first found-page wave
+
+**What ran.** #3969 merged at `f9a97815` with display build `ec5874a88566` (18,943 statements; live count 18,779), which carries the bar and its flags to every displayed program. 71 new records went live for about $5.69 in paid reads. Per program:
+- **Canyons 37868:** pinned pp. 78-79; read 46238164377, $0.06, passes 10 of 11, bar 80.
+- **Los Medanos** (unparked, read again): capture 46238546705 (2026-27, 119 of 119 pages), read 46239766511, 13 programs, $0.98: 30468, 30476 at 100; 32188 93; 42574 87; 38510 67; 31903, 32222 60; 01553 28; 30467 23; 01531, 30466, 32029, 32030 at 20 (units gaps); eleven not found.
+- **Golden West** (gap 66): read 46235193055, 11 sent, $1.33: 33206 passes; 03947, 11440, 19676, 21357 found pages at 60; 03893, 03928, 11439 units unequal (38-50); 17960, 19439 units incomplete (18-20); 18419 refused (places none; 18418 holds the page). 55 still missing: 25 with no closed list and no page matched, 14 not found or page claimed, 16 unchanged pages (no blind force).
+- **San Diego Miramar** (gap 25): read 46242834508, 4 sent, $0.40: 22273, 22281 found pages at 25; 18184, 18232 units unequal at the 16,000-character cap (45 and 18). **San Diego Mesa** (gap 17): capture 46243273174 would send 0.
+- **Taft** (gap 35): read 46253466705, 10 sent, $0.64: 32456 passes; nine found pages at 20 to 60. **Merced** (gap 33): read 46256358412, 15 sent, $0.84: 40266 at 86, seven found pages at 60, the rest 10 to 50.
+- **Found pages, the clean cohort:** Lemoore 3 (20341, 35112, 45651; 46234207511; bar 60), Feather River 6 (46237815341; five at 60, 20881 at 20), Cabrillo 9 (46242043578; eight at 60, 10017 at 41). West Valley's one page (45363) is refused by rule B. Allan Hancock's read 46254428490 (10 programs) was still running at sign-off.
+
+**Lessons.**
+- **A found page's `source` factor caps its bar at 60.** No found-page record reaches 80, so the worst-first triage view will show every one of them as low. Read that as the cap, not as 71 doubtful reads.
+- **Rule B (`wrong_document_type`) is now the main thing keeping found pages out:** Miramar 10 of 14, Mesa 8 of 8, Allan Hancock 17 of 27, San Mateo 19 of 21, Lemoore 1, West Valley 1. Rule B stays hard; a person reads a sample of those pages before any change.
+- **`sources_from` staging kept the found pages** at Miramar, Taft, Merced and Los Medanos. S752's lesson (run 46196111389 sent nothing) is narrower than written: it holds for that capture-only preview, not for `sources_from` in general. Correct the S753 section's first carried line by this one.
+- **A handoff that orders a display build says whether its records are loaded.** Handoff 753 ordered only the build; the 15 records were not live, and the load came first (46234328205 and two followers, 26 rows).
+- **Pin the property, not "none today."** `tests/program_named_gaps_no_list_s752_test.py` pinned zero records scored against an empty list and broke CI's `lints (5)` at the first legitimate one; it now fails any such record whose source is not its found page.
+- **Order a stale reread by capture length when the night is short.** Three colleges took 3.7 hours of wall time for 14 records: each capture runs 15 to 75 minutes, one dispatch at a time.
+
+**Decisions (the conductor's, reversible):** the wave was not held for conversion 7's label gate (it files nothing wrong and kept out 10 programs, none a found page; still NEXT before the next wave); the page finder ran only on the confirmed-clean cohort (the 14-college wave waits on the nine wrong pages being judged); the whole display build went out knowing it carries the bars to every displayed program, as #3971 and `r-no-hard-gates-confidence-bars-sam-2026-11-28` intend.
+
+**S752's three carried lessons** are filed in the S753 section above: the `sources_from` one with the correction here; `only=` with no capture text refusing at $0 (Napa Valley 11495); rule B on San Mateo's SMCCD `.php` pages, now part of the rule B line above.
