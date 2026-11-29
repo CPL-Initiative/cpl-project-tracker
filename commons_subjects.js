@@ -1973,11 +1973,15 @@
   function courseName(code, c) { return (code ? code + " " : "") + c.number; }
   function courseTable(rows, label, ctx) {
     var can = !!(ctx && ctx.can);
+    /* Units, TOP and control number beside each course (S756, Sam, 2026-11-29); CIP only where a course carries one
+       ("include CIP if available"): the state list carries none today, so an empty column is never painted. */
+    var cip = rows.some(function (c) { return !!c.cip; });
     var all = can ? el("input", { type: "checkbox", cls: "csb-move-all", id: "csb-move-all-" + ctx.n, "aria-label": "Check every course in " + label }) : null;
     var tbl = el("table", { cls: "csb-table csb-courses" + (can ? " csb-movable" : "") }, [
-      el("colgroup", null, (can ? [el("col", { cls: "csb-c-box" })] : []).concat([el("col", { cls: "csb-c-num" }), el("col"), el("col", { cls: "csb-c-code" }), el("col", { cls: "csb-c-mid" })])),
+      el("colgroup", null, (can ? [el("col", { cls: "csb-c-box" })] : []).concat([el("col", { cls: "csb-c-num" }), el("col"), el("col", { cls: "csb-c-units" }),
+        el("col", { cls: "csb-c-top" }), el("col", { cls: "csb-c-ctl" })], cip ? [el("col", { cls: "csb-c-cip" })] : [], [el("col", { cls: "csb-c-code" }), el("col", { cls: "csb-c-mid" })])),
       el("thead", null, [el("tr", null, (can ? [el("th", { scope: "col" }, [el("label", { cls: "csb-vh", "for": all.id, text: "Move" }), all])] : [])
-        .concat(["Number", "Title", "Listed in", "C-ID, CCN, M-ID"].map(function (t) { return el("th", { scope: "col", text: t }); })))]),
+        .concat(["Number", "Title", "Units", "TOP", "Control number"].concat(cip ? ["CIP"] : [], ["Listed in", "C-ID, CCN, M-ID"]).map(function (t) { return el("th", { scope: "col", text: t }); })))]),
       el("tbody", null, rows.map(function (c) {
         var ids = [c.cid ? "C-ID " + c.cid : "", c.ccn ? "CCN " + c.ccn : "", c.mid ? "M-ID " + c.mid + (ctx && ctx.common && String(c.mid).split(" ")[0] !== ctx.common ? " (minted under " + String(c.mid).split(" ")[0] + ")" : "") : ""].filter(Boolean).join("; ");
         var mv = ctx ? MOVES[moveKey(ctx.slug, ctx.code, c.number)] : null, theirs = mv && !mine(mv);
@@ -1985,7 +1989,9 @@
           "data-move-band": c.band || "", "aria-label": "Move " + courseName(ctx && ctx.code, c) + " " + (c.title || ""), disabled: theirs ? true : null }) : null;
         var idCell = el("td", null, [ids].concat(ctx ? (moveCell(ctx, c) ? [" "].concat(moveCell(ctx, c)) : []) : []));
         return el("tr", { "data-number": c.number, "data-band": c.band || "", "data-moved": mv ? mv.common : null }, (can ? [el("td", { "data-sort": mv ? "1" : "0" }, [box])] : []).concat([
-          el("th", { scope: "row", "data-sort": c.number, text: courseName(ctx && ctx.code, c) }), el("td", { text: c.title || "" }), el("td", { text: (c.listed || "") + (c.band === "E" ? ", enhanced" : "") }), idCell]));
+          el("th", { scope: "row", "data-sort": c.number, text: courseName(ctx && ctx.code, c) }), el("td", { text: c.title || "" }),
+          el("td", { text: c.units == null ? "" : String(c.units) }), el("td", { text: c.top || "" }), el("td", { cls: "csb-ctl", text: c.control || "" })].concat(cip ? [el("td", { text: c.cip || "" })] : [], [
+          el("td", { text: (c.listed || "") + (c.band === "E" ? ", enhanced" : "") }), idCell])));
       }))]);
     if (all) all.addEventListener("change", function () {
       Array.prototype.forEach.call(tbl.querySelectorAll("input.csb-move:not([disabled])"), function (b) { b.checked = all.checked; });
@@ -3185,7 +3191,8 @@
     ".csb-move-row label { font-weight:600; color:var(--cmn-heading); }",
     ".csb-move-pick { max-width:100%; min-height:32px; }",
     ".csb-wrap-in { max-height:none; }",
-    ".csb-courses { font-size:.88rem; } .csb-courses .csb-c-num { width:16%; } .csb-courses .csb-c-code { width:16%; } .csb-courses .csb-c-mid { width:30%; }",
+    ".csb-courses { font-size:.88rem; } .csb-courses .csb-c-num { width:13%; } .csb-courses .csb-c-code { width:10%; } .csb-courses .csb-c-mid { width:20%; }",
+    ".csb-courses .csb-c-units { width:7%; } .csb-courses .csb-c-top { width:9%; } .csb-courses .csb-c-ctl { width:14%; } .csb-courses .csb-c-cip { width:9%; } .csb-courses td.csb-ctl { overflow-wrap:anywhere; }",
     ".csb-nc-cat th { background:var(--cmn-surface-2, var(--cmn-surface)); color:var(--cmn-heading); font-weight:700; }",
     ".csb-foot { margin:0; color:var(--cmn-muted); font-size:.85rem; max-width:var(--cpl-measure,none); }",
     ".csb-saved { margin-top:4px; color:var(--cmn-ink-2); }",

@@ -43,8 +43,8 @@ const FILES = {
         category: "Parenting", category_share: 0.9, categories: [["Parenting", 9], ["Workforce Preparation", 1]], state: "several categories", common_code: "PARN" },
       { title: "Citizenship", printed_as: ["Citizenship"], programs: 1, members: [{ college: "p2", code: "CTZN" }], catalog_courses: 1, category: "Citizenship for Immigrants", category_share: 1, categories: [["Citizenship for Immigrants", 1]], state: "one category", common_code: null },
       { title: "Kids College", printed_as: ["Kids College"], programs: 1, members: [{ college: "p1", code: "KIDS" }], catalog_courses: 278, category: null, category_share: null, categories: [], state: "no noncredit course in COCI", common_code: null }] },
-  "kb/status/subject_courses/alpha.json": { college: "Alpha College", slug: "alpha", columns: ["number", "title", "band", "listed", "units", "cid", "ccn", "mid"],
-    codes: { MATH: [["1", "Algebra", "C", "Both", 4, "MATH 151", "", "MATH M1001"], ["2", "Statistics", "C", "COCI", 4, "", "STAT C1000", ""],
+  "kb/status/subject_courses/alpha.json": { college: "Alpha College", slug: "alpha", columns: ["number", "title", "band", "listed", "units", "cid", "ccn", "mid", "category", "control", "top"],
+    codes: { MATH: [["1", "Algebra", "C", "Both", 4, "MATH 151", "", "MATH M1001", "", "CCC000425258", "1701.00"], ["2", "Statistics", "C", "COCI", 4, "", "STAT C1000", ""],
       ["300", "Math Lab", "N", "COCI", 0, "", "", ""], ["9", "Topics", "", "Catalog", "1", "", "", ""]], "ES/A": [["5", "Yoga", "C", "Both", 1, "", "", ""]] } },
   "kb/status/local_subject_recommendations.json": { colleges: [{ slug: "alpha", rows: [{ code: "MATH",
     title: { title: "Mathematics", confidence: 70, from: "other_colleges", why: "other colleges: 3 of 3 other colleges (all agree).", also: [{ title: "Math Lab", from: "program_titles" }] },
@@ -181,8 +181,12 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   check("(9) ⭐ credit and noncredit courses are listed apart, each counted; a catalog-only course says its band is not known",
     bandsSeen.length === 3 && bandsSeen[0] === "Credit courses (2)" && bandsSeen[1] === "Noncredit, no category in COCI’s export (1)" && /^In the catalog only .* \(1\)$/.test(bandsSeen[2]), bandsSeen.join(" | "));
   const crs1 = panel.querySelector('.csb-courses tr[data-number="1"]');
-  check("(9) a course shows its number, title, where it is listed and its C-ID, CCN and M-ID", crs1 && txt(crs1.children[1]) === "Algebra" && txt(crs1.children[2]) === "Both"
-    && txt(crs1.children[3]) === "C-ID MATH 151; M-ID MATH M1001" && /CCN STAT C1000/.test(txt(panel.querySelector('.csb-courses tr[data-number="2"]'))));
+  check("(9) a course shows its number, title, units, TOP, control number, where it is listed and its C-ID, CCN and M-ID", crs1 && txt(crs1.children[1]) === "Algebra"
+    && txt(crs1.children[2]) === "4" && txt(crs1.children[3]) === "1701.00" && txt(crs1.children[4]) === "CCC000425258" && txt(crs1.children[5]) === "Both"
+    && txt(crs1.children[6]) === "C-ID MATH 151; M-ID MATH M1001" && /CCN STAT C1000/.test(txt(panel.querySelector('.csb-courses tr[data-number="2"]'))));
+  const crsHeads = Array.from(panel.querySelector(".csb-courses thead tr").children).map(txt);
+  check("(9) S756: the course table heads Units, TOP and Control number, and no CIP column where no course carries a CIP (Sam, 2026-11-29)",
+    crsHeads.join("|") === "Number|Title|Units|TOP|Control number|Listed in|C-ID, CCN, M-ID", crsHeads.join("|"));
   check("(9) the panel counts the courses by where they are listed", /4 courses: 1 in both the catalog and COCI, 1 in the catalog only, 2 in COCI only\./.test(txt(panel.querySelector("#csb-panel-count"))));
   check("(9) every header cell in the panel carries a scope and each table sits in a labeled region",
     Array.from(panel.querySelectorAll("th")).every((th) => th.getAttribute("scope")) && Array.from(panel.querySelectorAll(".csb-courses")).every((t) => t.parentNode.getAttribute("aria-label")));
@@ -289,6 +293,13 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   check("(8) ⭐ a code's credit and noncredit courses are counted apart, with its category's MQ discipline and code", /\(1 credit, 1 noncredit\)/.test(txt(x.d.querySelector('.csb-codes tr[data-code="ENGL"]').children[4]))
     && /COCI noncredit category: Parenting \(1\)\. Noncredit MQ discipline: Parent Education: Noncredit, common subject code PARN\./.test(txt(x.d.querySelector('.csb-codes tr[data-code="ENGL"]').children[4]))
     && !/noncredit\)|category/.test(txt(x.d.querySelector('.csb-codes tr[data-code="WELD"]').children[4])));
+  const CI = JSON.parse(JSON.stringify(FILES["kb/status/subject_courses/alpha.json"]));
+  CI.columns.push("cip"); CI.codes.MATH[0].push("27.0101");
+  x = load("#commons/subjects/alpha/MATH", { "kb/status/subject_courses/alpha.json": CI });
+  await x.M.boot(); await settle();
+  const ch = Array.from(x.d.querySelector("#csb-panel .csb-courses thead tr").children).map(txt);
+  check("(9) S756: a CIP column appears where a course carries one, and shows it (Sam, 2026-11-29: \"include CIP if available\")",
+    ch.indexOf("CIP") === 5 && txt(x.d.querySelector('#csb-panel .csb-courses tr[data-number="1"]').children[5]) === "27.0101", ch.join("|"));
   const E = JSON.parse(JSON.stringify(FILES["kb/status/subject_courses/alpha.json"]));
   E.codes.MATH.push(["301", "Math Lab II", "E", "COCI", 0, "", "", ""], ["302", "Math Lab III", "E", "COCI", 0, "", "", ""]);
   x = load("#commons/subjects/alpha/MATH", { "kb/status/subject_courses/alpha.json": E });
