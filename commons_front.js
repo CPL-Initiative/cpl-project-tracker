@@ -2466,6 +2466,8 @@
     ".cmf-note-how { font-size:.85rem; color:var(--cmn-muted); } .cmf-note-how p { margin:6px 0 0; }",
     ".cmf-top-acts { display:inline-flex; gap:16px; align-items:baseline; }",
     "button.cmn-word.cmf-jobs-open[hidden] { display:none; }",
+    /* The term hand-over's summary sits between two lines of text: a full 24px row with room around it (axe target-size). */
+    "#cmf-term > summary { display:list-item; min-height:24px; line-height:24px; padding:2px 0; margin:4px 0; }",
     "@media (max-width: 899px) { .cmf-withjobs { grid-template-columns:minmax(0, 1fr); } .cmf-jobs { grid-column:1; grid-row:auto; position:static; max-height:none; } .cmf-withjobs > .cmf-main { grid-row:auto; } .cmf-jobs-col { max-height:none; } .cmf-jobs-in { overflow:visible; } .cmf-jobs-grip { display:none; } .cmf-jobs-head, .cmf-jobs-in { padding-left:16px; } }",
     ".cmf-need { display:grid; gap:4px; align-content:start; min-width:0; }",
     ".cmf-need h4 { margin:0; font-size:.98rem; color:var(--cmn-heading); }",
