@@ -800,3 +800,28 @@ record" (`coverage_fails`) until a `no_state_course_list` rule in `kb/_program_n
 the inference that Skyline filed 0 of 55 because it serves each page as `.php` and `.xml` is untested.
 
 **For a person:** Cerritos 02235; Madera 39810.
+
+## S752: no hard gates, the confidence bar and its flags (2026-11-29)
+
+Sam's ruling, 2026-11-28 3:17 PM PT, relayed in S752 (`r-no-hard-gates-confidence-bars-sam-2026-11-28`): every pass/fail gate in the harvest becomes a 0–100 confidence bar plus a public flag, nothing hidden, worst first. It finishes `sam-collect-with-gaps-2026-11-17`. The holds below describe the harvest before it; the lane states the current truth. Superseded: `d-found-pages-gate-held-s750`, `f-display-no-list-holdback-s750`, the per-college zero-wrong found-page gate (#3967), and the lookup's 0.8 skip (`NCL_FLOOR`).
+
+Counts, per conversion, on the committed files (`--committed-only`, universe 22,335) and on the live census of 2026-11-28 22:59Z (universe 20,282: passing 15,704, collected 696, gap 3,882) run through the new code with each live row's flat checks rebuilt from its cause. Neither basis writes a table; the census on `main` gives the live figures after its next run.
+
+| # | Gate | Committed: gap → | Live projection, moved to collected |
+|---:|---|---|---:|
+| 1 | units do not add up, no named gap (`units_dont_add_up`, bar 20–50) | 4,625 → 3,720 | 753 (unequal 527, incomplete 226) |
+| 2 | found page, no state list (`no_state_course_list`; displayed) | 0 today (no record scored against an empty list) | 0 |
+| 3 | coverage fails on a share (`list_incomplete`) | 3,720 → 3,697 | 21 |
+| 4 | found pages at every college, recall as `page_finder` | 209 found answers (206 Active) at 15 colleges, none filed before; each files at its next capture | 0 until those captures |
+| 5 | the lookup's 0.8 self-test floor (`below_floor`, `self_test_score`) | 695 Active programs at 37 colleges filed `not_searched`; each is looked up at its next capture | 0 until then |
+| 6 | GE-pattern certificates, listed twice, college-named | 3,697 → 3,419 (190, 8, 80) | 224 (146 and 78) |
+| 7 | `MIN_COVERAGE` 0.5 where the title and award match (`low_page_coverage`) | 109 not-found programs gain a source at the next capture (12 stay out: another program holds the page) | 0 until then |
+| 8 | places_none after a title-and-award check (`places_none_of_list`, bar 10) | 3,419 → 3,400 | 0 (68 places_none moved under 6) |
+| 9 | `keep_no_read` keeps a failing record (`kept_failing_record`) | 0 (a dropped record is gone) | 0 |
+| 10 | a read at `TEXT_CAP` is flagged (`text_truncated`) | 1,555 reads at the cap; 164 among the collected | flag only |
+| 11 | the catalog list's recall is its confidence (`list_confidence`) | the lane's Merced and Hartnell 17, at their next capture | 0 until then |
+| 12 | a course added (`course_added`, a lower list score) | 3,400 → 3,284 | 93 (course_added 2, coverage_fails 91) |
+| 13 | minimum tested 10 and 30 become discounts (`small_sample`) | with 4, 5 and 11 | |
+| 14 | parking holds spend only | `PARKED` empty; nothing counted by park | 0 |
+
+Totals: committed passing 17,012, collected 698 → 2,039, gap 4,625 → 3,284. Live projection: collected 696 → 1,787, gap 3,882 → 2,791 (passing unchanged, 15,704). Kept hard: a known-wrong record (score 0), rule B, a failing record read from a page another program now holds, a page yield under the self-test floor, the Active universe, empty text, privacy and legal holds, the spend caps. Conversion 15, the PDF-route matcher with no floor, is a separate build (the lane names what it needs).
