@@ -127,6 +127,33 @@ ALREADY_READ = {
 # GE patterns the census already collects with no course list (ge_pattern_certificate): a pin binds only a program
 # with a course list, so the row's address is recorded here and nothing else moves.
 GE_PATTERN = {("diablo_valley", "45039"), ("los_medanos", "45253")}
+# Rows whose page another state program at the college already holds as its filed source, usually the catalog's
+# program itself under its own control number (the second reader of 1b2a0221, S755). A pin there would read one page
+# for two programs, so these take no pin: each is filed listed_twice, the holder named, kept and never dropped.
+# tests/catalog_check_round_test.py compares every pin against every filed source at its college.
+HELD = {
+    ("diablo_valley", "21147"): "42416",     # Fitness Coach
+    ("diablo_valley", "31526"): "43967",
+    ("diablo_valley", "33891"): "35114",
+    ("hartnell", "12331"): "11803",
+    ("hartnell", "18353"): "32037",
+    ("hartnell", "30621"): "36694",
+    ("west_valley", "40773"): "39654",
+    ("west_valley", "41133"): "32435",
+    ("citrus", "11240"): "11242",
+    # Six more on Acalog pages, once an address is compared without its &print (S755's held-page test)
+    ("san_joaquin_delta", "10139"): "10258",
+    ("san_joaquin_delta", "18025"): "22249",
+    ("san_joaquin_delta", "18026"): "05594",
+    ("san_joaquin_delta", "18336"): "12666",
+    ("palo_verde", "04436"): "22479",
+    ("palo_verde", "09816"): "43202",
+    # Four more on Coursedog, where the holder's filed source is its Requisites tab under the same program address
+    ("merced", "03469"): "35569",
+    ("merced", "44160"): "44165",
+    ("glendale_community", "24432"): "31597",
+    ("glendale_community", "30561"): "16972",
+}
 
 # The heading each pinned page prints, where COBIx's catalog_title carries a note beside it.
 HEADINGS = {
@@ -148,6 +175,7 @@ HEADINGS = {
     "46319": "Liberal Arts with an Area of Emphasis, AA",
     "04436": "Business Management, Certificate of Achievement",
     "09816": "Fast Track Vocational Nursing, Certificate of Achievement",
+    "19505": "HVAC Technician (CN)",
 }
 # (printed_title, printed_award) a pin names where the heading does not print the state's title, or award, as the
 # state's file writes them. printed_award None keeps the state's award.
@@ -218,6 +246,9 @@ def action_of(verdict: str, key: tuple) -> tuple[str, str | None]:
         return "ge_pattern_collected", "a GE pattern with no course list, collected as ge_pattern_certificate"
     if key in ALREADY_READ:
         return "already_read", ALREADY_READ[key]
+    if key in HELD:
+        return "listed_twice", ("the page is program %s's filed source at the college: filed listed_twice, the "
+                                "holder named, never pinned or dropped" % HELD[key])
     return "pin", None
 
 
@@ -254,6 +285,8 @@ def build(rows: list[dict] | None = None) -> dict:
             e["bar"] = b
         if verdict == "NOT LISTED":
             e["recommendation"] = NOT_LISTED_LETTER
+        if action == "listed_twice":
+            e["holder"] = HELD[key]
         if action == "pin":
             e["pin"] = pin_of(e)
         out.append(e)

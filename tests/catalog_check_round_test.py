@@ -73,17 +73,19 @@ check({(e["slug"], e["cn"]) for e in built["programs"] if e["verdict"] == "RETIR
 # ── 2. which rows pin ──
 P = [e for e in built["programs"] if e["action"] == "pin"]
 by_action = built["actions"]
-check(by_action == {"already_read": 9, "ge_pattern_collected": 2, "not_in_catalog": 28, "pin": 74, "retire": 7},
-      "74 pins (49 EXACT, 25 CLOSE); 9 already read from their page, 2 GE patterns, 7 retired, 28 not listed: %r"
+check(by_action == {"already_read": 9, "ge_pattern_collected": 2, "listed_twice": 19, "not_in_catalog": 28,
+                    "pin": 55, "retire": 7},
+      "55 pins (48 EXACT, 7 CLOSE); 9 already read from their page, 19 on a page another program holds, 2 GE "
+      "patterns, 7 retired, 28 not listed: %r"
       % by_action)
-check(sum(1 for e in P if e["verdict"] == "EXACT") == 49 and sum(1 for e in P if e["verdict"] == "CLOSE") == 25,
+check(sum(1 for e in P if e["verdict"] == "EXACT") == 48 and sum(1 for e in P if e["verdict"] == "CLOSE") == 7,
       "the pins are EXACT and CLOSE rows alone")
 check(all(e["url"] and e["url"].startswith(("http://", "https://")) for e in P)
       and all(e["pin"]["round"] == CR.ROUND_ID and e["pin"]["url"] == e["url"] for e in P),
       "each pin names its row's catalog address and the round")
 check(all(e["url"].startswith("http://catalog.elcamino.edu/") for e in P if e["slug"] == "el_camino"),
       "El Camino's pins are http (its https certificate is invalid; catoid 13 is 2026-27)")
-for slug in ("san_joaquin_delta", "el_camino", "palo_verde"):
+for slug in ("san_joaquin_delta", "el_camino"):
     cap = json.load(open(os.path.join(ROOT, "kb", "program_requirements_college", slug, "capture.json")))
     base, cat = (cap.get("acalog") or {}).get("base"), (cap.get("acalog") or {}).get("catoid")
     mine = [e for e in P if e["slug"] == slug]
@@ -98,6 +100,40 @@ for e in built["programs"]:
     u = ((s.get("source") or {}) if isinstance(s.get("source"), dict) else {}).get("url") or ""
     check(u and (e["slug"] == "taft" or u.split("&print")[0].rstrip("/").startswith(e["url"].rstrip("/"))),
           "%s %s is already read from a page (%s): no pin, no blind reread" % (e["slug"], e["cn"], u[:70]))
+
+# ── 2b. a pin never names a page another program at the college holds (the second reader of 1b2a0221) ──
+def held_pages(slug):
+    out = {}
+    for s_ in json.load(open(os.path.join(ROOT, "kb", "program_requirements_college", slug, "sources.json"))):
+        u = ((s_.get("source") or {}) if isinstance(s_.get("source"), dict) else {}).get("url")
+        if u:
+            out.setdefault(C._page_key(u.split("&print")[0]), set()).add(str(s_.get("control_number")))
+    return out
+
+
+HELDP = {slug: held_pages(slug) for slug in {e["slug"] for e in built["programs"]}}
+
+
+def holders(e):
+    """The programs whose filed source is the row's page: the same address (an Acalog page without its &print), or a
+    Coursedog program's Requisites tab under it."""
+    k = C._page_key(e["url"].split("&print")[0])
+    tab = "/programs/" in k and "coursedog" in k or k.startswith(("https://catalog.mccd.edu/", "https://catalog.glendale.edu/"))
+    return set().union(*[v for u, v in HELDP[e["slug"]].items() if u == k or (tab and u.startswith(k + "/"))]
+                       or [set()])
+clash = []
+for e in P:
+    who = holders(e)
+    if who - {e["cn"]}:
+        clash.append((e["slug"], e["cn"], sorted(who)))
+check(not clash, "no round pin names a page another program's filed source holds at its college: %r" % clash)
+twice = {(e["slug"], e["cn"]): e for e in built["programs"] if e["action"] == "listed_twice"}
+named = {k: e["holder"] for k, e in twice.items()}
+check(named == CR.HELD and all(
+    e["holder"] in holders(e) for e in twice.values()),
+      "the 19 on a held page are filed listed_twice, each naming the program whose filed source the page is: %r"
+      % sorted(named.items()))
+check(all("pin" not in e for e in twice.values()), "none of the 19 is pinned")
 
 # ── 3. the heading test, and its self-recall on the pinned headings ──
 def page(e, heading=None):
@@ -126,39 +162,64 @@ check(all(e.get("printed_title") for e in P if e["verdict"] == "CLOSE" and not b
       "a CLOSE pin whose heading misses our title names the catalog's own (printed_title)")
 
 # ── 4. printed_title is the round's alone ──
-fit = next(e for e in P if e["cn"] == "21147")
+fit = next(e for e in P if e["cn"] == "12143")
 hand = dict(fit["pin"])
 hand.pop("round")
-check(C.pin_printed(fit["pin"]) and not C.pin_printed(hand),
+check(fit["pin"].get("printed_title") == "Animation" and C.pin_printed(fit["pin"]) and not C.pin_printed(hand),
       "only a pin naming the round reads its printed_title")
-CODES = ["KIN 120", "KIN 121", "KIN 130"]
-body = "Certificate of Achievement in Fitness Coach\nRequired Courses\n" + "".join(
+CODES = ["ARTDM 120", "ARTDM 121", "ARTDM 130"]
+body = "Certificate of Achievement in Animation\nRequired Courses\n" + "".join(
     "%s Course %d 3\n" % (c, k) for k, c in enumerate(CODES)) + "Total 9\n"
 got = {"url": fit["url"], "final_url": fit["url"], "title": "", "h1": fit["catalog_heading"], "body": body,
        "content": body, "links": []}
 pg = {"url": fit["url"], "title": "", "h1": fit["catalog_heading"], "body": body, "content": body, "got": got,
       "codes": C.page_net(got)}
-prog = {"control_number": "21147", "title": "Coaching", "award": fit["our_award"], "shape": "certificate",
+prog = {"control_number": "12143", "title": fit["our_title"], "award": fit["our_award"], "shape": "certificate",
         "status": "Active", "closed_list": [{"code": c} for c in CODES], "load_id": "1"}
-bound = C.site_pinned([prog], [pg], {"21147": fit["pin"]})
-check("best" in bound.get("21147", {}) and bound["21147"]["best"].get("pinned") is True,
-      "the round's CLOSE pin binds Coaching 21147 on the Fitness Coach page it names: %r"
-      % {k: v for k, v in bound.get("21147", {}).items() if k != "best"})
-refused = C.site_pinned([prog], [pg], {"21147": hand})
-check("why" in refused.get("21147", {}) and "heading" in refused["21147"]["why"],
+bound = C.site_pinned([prog], [pg], {"12143": fit["pin"]})
+check("best" in bound.get("12143", {}) and bound["12143"]["best"].get("pinned") is True,
+      "the round's CLOSE pin binds 12143 on the Animation page it names: %r"
+      % {k: v for k, v in bound.get("12143", {}).items() if k != "best"})
+refused = C.site_pinned([prog], [pg], {"12143": hand})
+check("why" in refused.get("12143", {}) and "heading" in refused["12143"]["why"],
       "the same pin without the round is refused on its heading, as every hand pin is")
-given, account = C.with_site_pins({}, bound, {"21147": fit["pin"]})
-check(account["21147"]["bound"] is True and given["21147"]["best"]["url"] == fit["url"],
+given, account = C.with_site_pins({}, bound, {"12143": fit["pin"]})
+check(account["12143"]["bound"] is True and given["12143"]["best"]["url"] == fit["url"],
       "the capture's site_pins account names the bound page")
+# A refused round pin files the page it names with low_page_coverage (Sam: "file, low bar"), never not_found; a hand
+# pin refused on the same page reads no page, as before.
+bare = dict(pg, h1="Program Requirements", body=body.replace("Certificate of Achievement in Animation\n", ""))
+bare["got"] = dict(got, h1="Program Requirements", body=bare["body"], content=bare["body"])
+REG = {"catalog_url": "https://dvc.elumenapp.com/", "catalog_year": "2026-2027"}
+low = C.round_pin_low_source("Diablo Valley College", prog, REG, fit["pin"], [bare], set())
+check("why" in C.site_pinned([prog], [bare], {"12143": fit["pin"]}).get("12143", {})
+      and low and low.get("low_coverage") is True and low["source"]["url"] == fit["url"]
+      and low.get("method") != "not_found",
+      "a refused round pin is filed from its page with low_coverage: %r" % {k: (low or {}).get(k) for k in
+                                                                           ("method", "low_coverage")})
+check(C.round_pin_low_source("Diablo Valley College", prog, REG, hand, [bare], set()) is None
+      and C.round_pin_low_source("Diablo Valley College", prog, REG, fit["pin"], [bare], {fit["url"]}) is None
+      and C.round_pin_low_source("Diablo Valley College", prog, REG, fit["pin"], [], set()) is None,
+      "never for a hand pin, a page another program was given, or a page not read")
+bsrc = B.assess({"control_number": "12143", "record": {"blocks": [], "program": {}},
+                 "score": {"coverage": {"pass": False, "placed": 1, "listed": 3}, "invented": {"pass": True},
+                           "arithmetic": {"pass": True, "status": "equal"}}}, low, college="diablo_valley")
+check("low_page_coverage" in [f["code"] for f in bsrc[B.FLAGS]] and bsrc["refused"] is None,
+      "its record's bar carries low_page_coverage and the close-match flag: %r" % [f["code"] for f in bsrc[B.FLAGS]])
+src7 = open(os.path.join(ROOT, "kb", "_program_requirements_college.py"), encoding="utf-8").read()
+check("low := round_pin_low_source(" in src7, "the capture files a refused round pin through round_pin_low_source")
 
 # ── 5. the Coursedog road ──
-hart = {e["cn"]: e for e in P if e["slug"] == "hartnell"}
+hart = {"12331": {"pin": {"url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI", "round": CR.ROUND_ID}},
+        "19518": next(e for e in P if e["cn"] == "19518"),
+        "18353": {"url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.PSY",
+                  "pin": {"url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.PSY", "round": CR.ROUND_ID}}}
 tabs = [{"url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI/requirements-ipyf8", "code": "AS.AGRI"},
         {"url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.SPA/requirements-ipyf8", "code": "AA.SPA"},
         {"url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI2/requirements-ipyf8", "code": "AS.AGRI2"}]
 cd = C.cd_site_pins({cn: e["pin"] for cn, e in hart.items()}, tabs)
 check(cd["12331"]["url"] == tabs[0]["url"] and cd["19518"]["url"] == tabs[1]["url"]
-      and cd["18353"]["url"] == hart["18353"]["url"],
+      and cd["18353"]["url"] == hart["18353"]["pin"]["url"],
       "a Coursedog pin takes its own program's Requisites tab; a program no tab was read for keeps its address "
       "(refused as not read)")
 src = open(os.path.join(ROOT, "kb", "_program_requirements_college.py"), encoding="utf-8").read()
@@ -208,6 +269,10 @@ check(len(r385) == 385 and not (set(r385) & set(nl)), "the 385 round reads alone
 
 
 # ── 7. the census ──
+lt = B.listed_twice_record(B.catalog_checks()[("diablo_valley", "21147")])
+check(lt[B.BAR]["value"] == 30 and [f["code"] for f in lt[B.FLAGS]] == ["listed_twice", B.CLOSE_MATCH]
+      and "42416" in lt[B.FLAGS][0]["words"] and lt["refused"] is None,
+      "a held-page program is collected listed_twice at its CLOSE bar, the holder named: %r" % lt[B.FLAGS][0]["words"])
 def write(base, slug, college, sources):
     d = os.path.join(base, slug)
     os.makedirs(os.path.join(d, "records"))
@@ -223,10 +288,12 @@ try:
           [{"control_number": "32882", "title": "Intersegmental General Education Transfer Curriculum (IGETC)",
             "method": "no_closed_list", "source": None}])
     write(tmp, "diablo_valley", "Diablo Valley College",
-          [{"control_number": "31489", "title": "Steamfitting", "method": "not_found", "source": None}])
+          [{"control_number": "31489", "title": "Steamfitting", "method": "not_found", "source": None},
+           {"control_number": "21147", "title": "Coaching", "method": "page_claimed", "source": None}])
     universe = [{"college": "Los Medanos College", "control_number": "32882",
                  "title": "Intersegmental General Education Transfer Curriculum (IGETC)"},
-                {"college": "Diablo Valley College", "control_number": "31489", "title": "Steamfitting"}]
+                {"college": "Diablo Valley College", "control_number": "31489", "title": "Steamfitting"},
+                {"college": "Diablo Valley College", "control_number": "21147", "title": "Coaching"}]
     r = G.census(universe, G.read_committed(tmp), None, {}, None, parked={})
     gap = {g["control_number"]: g for g in r["programs"]}
     mem = {m["control_number"]: m for m in r["collected_with_gaps"]["members"]}
@@ -236,6 +303,9 @@ try:
     check("32882" in mem and mem["32882"]["bar"] == 0 and B.RETIRED_CAL_GETC in mem["32882"]["flags"]
           and r["catalog_check"]["retired_collected"] == 1,
           "a retired IGETC certificate is collected at 0 with its flag, never renamed: %r" % mem.get("32882"))
+    check("21147" in mem and "21147" not in gap and mem["21147"]["bar"] == 30
+          and "listed_twice" in mem["21147"]["flags"],
+          "the census keeps a held-page program, collected listed_twice, never dropped: %r" % mem.get("21147"))
     r0 = G.census(universe, G.read_committed(tmp), None, {}, None, parked={}, not_in_catalog={})
     check([{k: v for k, v in g.items() if k not in ("not_in_catalog", "bar", "flags")} for g in r["programs"]]
           == r0["programs"], "the round changes nothing on a gap row beyond its flag, bar and letter")

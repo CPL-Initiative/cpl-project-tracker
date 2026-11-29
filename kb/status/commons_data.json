@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-29T15:24:56Z",
+ "written_at": "2026-11-29T15:56:53Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -168,8 +168,8 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 19193,
-  "gap": 3142,
+  "passing": 19212,
+  "gap": 3123,
   "with_gap": 117,
   "cost_usd": 1345.58,
   "passed_at_read": 16625,
@@ -190,8 +190,8 @@
  "census_check": {
   "universe": 22335,
   "passing": 17020,
-  "gap": 3142,
-  "collected_with_gaps": 2173,
+  "gap": 3123,
+  "collected_with_gaps": 2192,
   "discontinued": 0
  },
  "census_live": {
@@ -1558,11 +1558,11 @@
    "harvested": true,
    "slug": "citrus",
    "programs": 193,
-   "passing": 177,
-   "gap": 16,
+   "passing": 178,
+   "gap": 15,
    "causes": {
     "no_closed_list": 8,
-    "page_not_found": 8
+    "page_not_found": 7
    },
    "census_causes": {
     "no_closed_list": 8,
@@ -1612,7 +1612,7 @@
    "run": "44481520157",
    "levers": {
     "program_course_file_check": 8,
-    "reader_page_search": 8
+    "reader_page_search": 7
    },
    "collection": {
     "program_reader": {
@@ -3785,11 +3785,11 @@
    "harvested": true,
    "slug": "diablo_valley",
    "programs": 267,
-   "passing": 217,
-   "gap": 50,
+   "passing": 220,
+   "gap": 47,
    "causes": {
     "no_closed_list": 22,
-    "page_not_found": 28
+    "page_not_found": 25
    },
    "census_causes": {
     "no_closed_list": 22,
@@ -3850,7 +3850,7 @@
    "read_seconds": 1552.6,
    "run": "44745889555",
    "levers": {
-    "reader_page_search": 28,
+    "reader_page_search": 25,
     "program_course_file_check": 22
    },
    "collection": {
@@ -4763,11 +4763,11 @@
    "harvested": true,
    "slug": "glendale_community",
    "programs": 317,
-   "passing": 243,
-   "gap": 74,
+   "passing": 245,
+   "gap": 72,
    "causes": {
     "no_closed_list": 49,
-    "page_not_found": 25
+    "page_not_found": 23
    },
    "census_causes": {
     "no_closed_list": 48,
@@ -4825,7 +4825,7 @@
    "run": "44915445658",
    "levers": {
     "program_course_file_check": 49,
-    "reader_page_search": 25
+    "reader_page_search": 23
    },
    "collection": {
     "program_reader": {
@@ -5074,11 +5074,11 @@
    "harvested": true,
    "slug": "hartnell",
    "programs": 112,
-   "passing": 96,
-   "gap": 16,
+   "passing": 99,
+   "gap": 13,
    "causes": {
     "no_closed_list": 7,
-    "page_not_found": 9
+    "page_not_found": 6
    },
    "census_causes": {
     "no_closed_list": 7,
@@ -5127,8 +5127,8 @@
    "read_seconds": 920.3,
    "run": "40314109801",
    "levers": {
-    "reader_page_search": 9,
-    "program_course_file_check": 7
+    "program_course_file_check": 7,
+    "reader_page_search": 6
    },
    "collection": {
     "program_reader": {
@@ -6906,10 +6906,10 @@
    "harvested": true,
    "slug": "merced",
    "programs": 182,
-   "passing": 177,
-   "gap": 5,
+   "passing": 179,
+   "gap": 3,
    "causes": {
-    "page_not_found": 4,
+    "page_not_found": 2,
     "places_none": 1
    },
    "census_causes": {
@@ -6957,7 +6957,7 @@
    "read_seconds": 1688.4,
    "run": "46256358412",
    "levers": {
-    "reader_page_search": 4,
+    "reader_page_search": 2,
     "reader_page_assignment": 1
    },
    "collection": {
@@ -8447,11 +8447,10 @@
    "harvested": true,
    "slug": "palo_verde",
    "programs": 69,
-   "passing": 66,
-   "gap": 3,
+   "passing": 68,
+   "gap": 1,
    "causes": {
-    "no_closed_list": 1,
-    "page_not_found": 2
+    "no_closed_list": 1
    },
    "census_causes": {
     "no_closed_list": 1,
@@ -8504,7 +8503,6 @@
    "read_seconds": 527.3,
    "run": "39852997888",
    "levers": {
-    "reader_page_search": 2,
     "program_course_file_check": 1
    },
    "collection": {
@@ -9825,11 +9823,11 @@
    "harvested": true,
    "slug": "san_joaquin_delta",
    "programs": 251,
-   "passing": 209,
-   "gap": 42,
+   "passing": 213,
+   "gap": 38,
    "causes": {
     "no_closed_list": 18,
-    "page_not_found": 24
+    "page_not_found": 20
    },
    "census_causes": {
     "no_closed_list": 17,
@@ -9878,7 +9876,7 @@
    "read_seconds": 1422.3,
    "run": "45029248913",
    "levers": {
-    "reader_page_search": 24,
+    "reader_page_search": 20,
     "program_course_file_check": 18
    },
    "collection": {
@@ -11422,11 +11420,11 @@
    "harvested": true,
    "slug": "west_valley",
    "programs": 145,
-   "passing": 138,
-   "gap": 7,
+   "passing": 140,
+   "gap": 5,
    "causes": {
     "extraction_error": 1,
-    "page_not_found": 6
+    "page_not_found": 4
    },
    "census_causes": {
     "extraction_error": 1,
@@ -11475,7 +11473,7 @@
    "read_seconds": 801.9,
    "run": "45602612349",
    "levers": {
-    "reader_page_search": 6,
+    "reader_page_search": 4,
     "paid_read": 1
    },
    "collection": {

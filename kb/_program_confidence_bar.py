@@ -213,7 +213,7 @@ def catalog_checks(path: str = CATALOG_CHECK_ROUND) -> dict:
             if p.get("verdict") in ("EXACT", "CLOSE", "RETIRED") and p.get("slug") and p.get("cn"):
                 out[(p["slug"], str(p["cn"]).strip())] = {k: p.get(k) for k in
                                                           ("verdict", "bar", "catalog_title", "catalog_heading",
-                                                           "our_title", "url")}
+                                                           "our_title", "url", "action", "holder")}
         _CHECKS_CACHE[path] = out
     return _CHECKS_CACHE[path]
 
@@ -239,6 +239,21 @@ def apply_catalog_check(factors: dict, flags: list, check: dict | None) -> None:
     elif check["verdict"] == "RETIRED":
         factors["catalog_check"] = 0
         flags.append(flag(RETIRED_CAL_GETC))
+
+
+def listed_twice_record(check: dict) -> dict:
+    """A round program whose page another state program at the college holds as its filed source (the second reader
+    of 1b2a0221, S755): collected with no record under the listed_twice gap, the holder named, its bar the written
+    gap's (NO_RECORD_BAR) and no higher than the round's CLOSE bar."""
+    factors = {"written_gap": NO_RECORD_BAR["listed_twice"]}
+    if check.get("verdict") == "CLOSE" and check.get("bar") is not None:
+        factors["catalog_check"] = int(check["bar"])
+    words = ("Listed twice: the catalog page COBIx's check names for this program is program %s's filed source at "
+             "the college, so the state lists the program again under that number." % check.get("holder"))
+    flags = [flag("listed_twice", words)]
+    if check.get("verdict") == "CLOSE":
+        flags.append(flag(CLOSE_MATCH, close_words(check)))
+    return {BAR: bar_of(factors), FLAGS: flags, "refused": None}
 
 
 def retired_record(check: dict) -> dict:

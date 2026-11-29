@@ -46,8 +46,9 @@
  "actions": {
   "already_read": 9,
   "ge_pattern_collected": 2,
+  "listed_twice": 19,
   "not_in_catalog": 28,
-  "pin": 74,
+  "pin": 55,
   "retire": 7
  },
  "programs": [
@@ -157,17 +158,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Computer Support Certificate of Achievement",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3182",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 10258's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Computer Support Certificate of Achievement",
-   "printed_title": "Computer Support",
    "bar": 40,
-   "pin": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3182",
-    "evidence": "Computer Support - Technician Certificate of Achievement 10139: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Computer Support Certificate of Achievement'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Computer Support"
-   }
+   "holder": "10258"
   },
   {
    "college": "San Joaquin Delta College",
@@ -220,17 +215,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Computer Network Technician Certificate of Achievement (alt: Computer Networking Software, poid 3176)",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3322",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 22249's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Computer Network Technician Certificate of Achievement",
-   "printed_title": "Computer Network Technician",
    "bar": 40,
-   "pin": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3322",
-    "evidence": "Computer Networking-Competence Certificate of Achievement 18025: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Computer Network Technician Certificate of Achievement'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Computer Network Technician"
-   }
+   "holder": "22249"
   },
   {
    "college": "San Joaquin Delta College",
@@ -243,17 +232,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Computer Programming Certificate of Achievement",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3178",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 05594's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Computer Programming Certificate of Achievement",
-   "printed_title": "Computer Programming",
    "bar": 40,
-   "pin": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3178",
-    "evidence": "Computer Programming-Competence Certificate of Achievement 18026: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Computer Programming Certificate of Achievement'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Computer Programming"
-   }
+   "holder": "05594"
   },
   {
    "college": "San Joaquin Delta College",
@@ -266,17 +249,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Computer Web Developer Certificate of Achievement",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3185",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 12666's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Computer Web Developer Certificate of Achievement",
-   "printed_title": "Computer Web Developer",
    "bar": 40,
-   "pin": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3185",
-    "evidence": "Computer Web Developer Technician Certificate of Achievement 18336: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Computer Web Developer Certificate of Achievement'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Computer Web Developer"
-   }
+   "holder": "12666"
   },
   {
    "college": "San Joaquin Delta College",
@@ -719,17 +696,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Certificate of Achievement in Fitness Coach (weak match: no Coaching program; Kinesiology: Coaching A.S. also absent)",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-fitness-coach-fall-2025",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 42416's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Certificate of Achievement in Fitness Coach",
-   "printed_title": "Fitness Coach",
    "bar": 30,
-   "pin": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-fitness-coach-fall-2025",
-    "evidence": "Coaching Certificate of Achievement 21147: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Certificate of Achievement in Fitness Coach'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Fitness Coach"
-   }
+   "holder": "42416"
   },
   {
    "college": "Diablo Valley College",
@@ -792,19 +763,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Certificate of Achievement in Dance Performance Skills (no Dance A.A. listed; also Social and Urban Dance Skills cert)",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-dance-performance-skills-fall-2024",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 43967's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Certificate of Achievement in Dance Performance Skills",
-   "printed_title": "Dance Performance Skills",
-   "printed_award": "Certificate of Achievement",
    "bar": 40,
-   "pin": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-dance-performance-skills-fall-2024",
-    "evidence": "Dance A.A. Degree 31526: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Certificate of Achievement in Dance Performance Skills'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Dance Performance Skills",
-    "printed_award": "Certificate of Achievement"
-   }
+   "holder": "43967"
   },
   {
    "college": "Diablo Valley College",
@@ -817,19 +780,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Certificate of Achievement in Pre-Apprenticeship (no A.S.; also Cert of Accomplishment)",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-pre-apprenticeship-fall-2025",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 35114's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Certificate of Achievement in Pre-Apprenticeship",
-   "printed_title": "Pre-Apprenticeship",
-   "printed_award": "Certificate of Achievement",
    "bar": 40,
-   "pin": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-pre-apprenticeship-fall-2025",
-    "evidence": "PreApprenticeship A.S. Degree 33891: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Certificate of Achievement in Pre-Apprenticeship'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Pre-Apprenticeship",
-    "printed_award": "Certificate of Achievement"
-   }
+   "holder": "35114"
   },
   {
    "college": "Diablo Valley College",
@@ -1363,17 +1318,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Agriculture With an Area of Emphasis - AS (also Agriculture-Production - CT)",
    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 11803's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Agriculture With an Area of Emphasis - AS",
-   "printed_title": "Agriculture With an Area of Emphasis",
    "bar": 40,
-   "pin": {
-    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI",
-    "evidence": "Agriculture Production A.S. Degree 12331: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Agriculture With an Area of Emphasis - AS'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Agriculture With an Area of Emphasis"
-   }
+   "holder": "11803"
   },
   {
    "college": "Hartnell College",
@@ -1416,19 +1365,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Psychology for Transfer (AA-T)",
    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.PSY",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 32037's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Psychology for Transfer (AA-T)",
-   "printed_title": "Psychology for Transfer",
-   "printed_award": "A.A.-T Degree",
    "bar": 40,
-   "pin": {
-    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.PSY",
-    "evidence": "Psychology A.A. Degree 18353: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Psychology for Transfer (AA-T)'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Psychology for Transfer",
-    "printed_award": "A.A.-T Degree"
-   }
+   "holder": "32037"
   },
   {
    "college": "Hartnell College",
@@ -1491,19 +1432,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Construction Management and Architecture - AS (no Sustainable Construction certificate)",
    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CMA",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 36694's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Construction Management and Architecture - AS",
-   "printed_title": "Construction Management and Architecture",
-   "printed_award": "A.S. Degree",
    "bar": 25,
-   "pin": {
-    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CMA",
-    "evidence": "Construction - Sustainable Construction: Construction Management Certificate of Achievement 30621: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Construction Management and Architecture - AS'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Construction Management and Architecture",
-    "printed_award": "A.S. Degree"
-   }
+   "holder": "36694"
   },
   {
    "college": "Hartnell College",
@@ -1546,19 +1479,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Biology (AST) (no Biological Science A.S.)",
    "url": "https://catalog.mccd.edu/programs/04100.AST",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 35569's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Biology - AST",
-   "printed_title": "Biology",
-   "printed_award": "A.S.-T Degree",
    "bar": 40,
-   "pin": {
-    "url": "https://catalog.mccd.edu/programs/04100.AST",
-    "evidence": "Biological Science A.S. Degree 03469: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Biology - AST'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Biology",
-    "printed_award": "A.S.-T Degree"
-   }
+   "holder": "35569"
   },
   {
    "college": "Merced College",
@@ -1633,7 +1558,7 @@
    "url": "https://catalog.mccd.edu/programs/09400.CN",
    "action": "already_read",
    "why_no_pin": "read from this program's Requisites tab; passes",
-   "catalog_heading": "HVAC Technician (CN) (shorter-unit certificate; also HVAC Technician AS)",
+   "catalog_heading": "HVAC Technician (CN)",
    "bar": 40
   },
   {
@@ -1647,19 +1572,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Agriculture Systems (NC) noncredit",
    "url": "https://catalog.mccd.edu/programs/NC.CBE.AGT.CP",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 44165's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Agriculture Systems - Certificate of Completion",
-   "printed_title": "Agriculture Systems",
-   "printed_award": "Noncredit program",
    "bar": 40,
-   "pin": {
-    "url": "https://catalog.mccd.edu/programs/NC.CBE.AGT.CP",
-    "evidence": "Agriculture Systems – Agriculture Foundation Certificate of Achievement 44160: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Agriculture Systems - Certificate of Completion'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Agriculture Systems",
-    "printed_award": "Noncredit program"
-   }
+   "holder": "44165"
   },
   {
    "college": "Merced College",
@@ -1732,17 +1649,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "High School Diploma (noncredit)",
    "url": "https://catalog.glendale.edu/programs/NCHSD",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 31597's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "High School Diploma",
-   "printed_title": "High School Diploma",
    "bar": 40,
-   "pin": {
-    "url": "https://catalog.glendale.edu/programs/NCHSD",
-    "evidence": "Certificate of Secondary Education Completion None 24432: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'High School Diploma'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "High School Diploma"
-   }
+   "holder": "31597"
   },
   {
    "college": "Glendale Community College",
@@ -1755,17 +1666,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Insurance Specialist:Property and Casualty - Associate of Science (no Life and Health)",
    "url": "https://catalog.glendale.edu/programs/IS-AS",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 16972's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Insurance Specialist:Property and Casualty - Associate of Science",
-   "printed_title": "Insurance Specialist:Property and Casualty",
    "bar": 40,
-   "pin": {
-    "url": "https://catalog.glendale.edu/programs/IS-AS",
-    "evidence": "Insurance Specialist: Life and Health Associate's Degree Major A.S. Degree 30561: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Insurance Specialist:Property and Casualty - Associate of Science'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Insurance Specialist:Property and Casualty"
-   }
+   "holder": "16972"
   },
   {
    "college": "El Camino College",
@@ -1983,16 +1888,10 @@
    "call": "file, high bar",
    "catalog_title": "Certificate in Child Development Master Teacher - Early Intervention",
    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-early-intervention-certificate-achievement/",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 11242's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Certificate in Child Development Master Teacher - Early Intervention",
-   "printed_title": "Child Development Master Teacher - Early Intervention",
-   "pin": {
-    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-early-intervention-certificate-achievement/",
-    "evidence": "Child Develop. Master Teacher: Early Intervention Specialty Certificate of Achievement 11240: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, high bar). The heading prints 'Certificate in Child Development Master Teacher - Early Intervention'.",
-    "catalog_check": "exact",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Child Development Master Teacher - Early Intervention"
-   }
+   "holder": "11242"
   },
   {
    "college": "Citrus College",
@@ -2152,19 +2051,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Professional and Workplace Communication Certificate of Achievement (not noncredit; weak match)",
    "url": "https://www.westvalley.edu/catalog/programs/professional-and-workplace-communication-certificate-of-achievement.html",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 39654's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Professional and Workplace Communication Certificate of Achievement",
-   "printed_title": "Professional and Workplace Communication",
-   "printed_award": "Certificate of Achievement",
    "bar": 15,
-   "pin": {
-    "url": "https://www.westvalley.edu/catalog/programs/professional-and-workplace-communication-certificate-of-achievement.html",
-    "evidence": "Communication, Digital Skills and Leadership for the Workplace Noncredit program 40773: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Professional and Workplace Communication Certificate of Achievement'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Professional and Workplace Communication",
-    "printed_award": "Certificate of Achievement"
-   }
+   "holder": "39654"
   },
   {
    "college": "West Valley College",
@@ -2177,17 +2068,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Physics 2.0 Associate in Science Degree for Transfer (no UCTP-labelled Physics)",
    "url": "https://www.westvalley.edu/catalog/programs/physics-2-0-associate-in-science-degree-for-transfer.html",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 32435's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Physics 2.0 Associate in Science Degree for Transfer",
-   "printed_title": "Physics 2.0",
    "bar": 40,
-   "pin": {
-    "url": "https://www.westvalley.edu/catalog/programs/physics-2-0-associate-in-science-degree-for-transfer.html",
-    "evidence": "UCTP Physics A.S. T Degree 41133: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Physics 2.0 Associate in Science Degree for Transfer'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Physics 2.0"
-   }
+   "holder": "32435"
   },
   {
    "college": "West Valley College",
@@ -2291,19 +2176,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Business Management, Certificate of Achievement (no A.S.)",
    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=134",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 22479's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Business Management, Certificate of Achievement",
-   "printed_title": "Business Management",
-   "printed_award": "Certificate of Achievement",
    "bar": 40,
-   "pin": {
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=134",
-    "evidence": "Business Management A.S. Degree 04436: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Business Management, Certificate of Achievement'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Business Management",
-    "printed_award": "Certificate of Achievement"
-   }
+   "holder": "22479"
   },
   {
    "college": "Palo Verde College",
@@ -2316,17 +2193,11 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Fast Track Vocational Nursing, Certificate of Achievement",
    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=138",
-   "action": "pin",
+   "action": "listed_twice",
+   "why_no_pin": "the page is program 43202's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
    "catalog_heading": "Fast Track Vocational Nursing, Certificate of Achievement",
-   "printed_title": "Fast Track Vocational Nursing",
    "bar": 40,
-   "pin": {
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=138",
-    "evidence": "Vocational Nursing Certificate of Achievement 09816: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Fast Track Vocational Nursing, Certificate of Achievement'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Fast Track Vocational Nursing"
-   }
+   "holder": "43202"
   },
   {
    "college": "Crafton Hills College",

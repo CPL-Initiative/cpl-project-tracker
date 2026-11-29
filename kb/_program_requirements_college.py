@@ -1001,6 +1001,55 @@ def low_coverage_source(college: str, program: dict, reg: dict, nm: dict | None,
     return rec
 
 
+def round_pin_low_source(college: str, program: dict, reg: dict, pin: dict | None, pages: list[dict],
+                         taken: set) -> dict | None:
+    """The source record of a program whose catalog-check round pin (kb/_catalog_check_round.py) site_pinned()
+    refused, from the pinned page, flagged low_coverage (low_page_coverage on its bar), or None. Sam's calls on the
+    round are "file, low bar", so a heading or coverage miss on the page COBIx named files it low rather than reading
+    no page (the second reader of 1b2a0221, S755). Never where the pin is no round's, the page was not read, another
+    program was given the page, or rule B refuses it (a course-descriptions or GE page stays hard). A heading that
+    misses the program under both its titles is a bar (heading_missed), never a hold."""
+    if not pin_printed(pin) and not ((pin or {}).get("round") and pin.get("url")):
+        return None
+    pg = next((p for p in pages if _page_key(p.get("url")) == _page_key(pin.get("url"))), None)
+    if pg is None or pg.get("url") in taken:
+        return None
+    got = pg.get("got") or {}
+    courses = program.get("closed_list") or []
+    fb = P.find_codes(pg.get("body") or got.get("body") or "", courses)
+    fc = P.find_codes(pg.get("content") or got.get("content") or "", courses)
+    text, found, field = P.best_text(got, fb, fc, courses)
+    kept, why = RC.site_page(pg, program, text, found, field)
+    if kept is None and (why or "").startswith("rule A") and (pin or {}).get("printed_title"):
+        # The heading may print the catalog's own title and award (the pin's printed_title, printed_award).
+        kept, why = RC.site_page(pg, dict(program, title=pin["printed_title"],
+                                          award=pin.get("printed_award", program.get("award")) or program.get("award")),
+                                 text, found, field)
+    heading_missed = False
+    if kept is None and (why or "").startswith("rule A"):
+        # Rule A (the heading names the program) is a bar here, never a hold: COBIx read the page and called it the
+        # program's (no hard gates, r-no-hard-gates-confidence-bars-sam-2026-11-28; rule B stays hard). The text is
+        # read with every tab, as rule C reads it.
+        tabs = P.hidden_tabs_text(got)
+        if tabs and field == "innerText":
+            both = (got.get("body") or pg.get("body") or "") + "\n\n" + tabs
+            fb2 = P.find_codes(both, courses)
+            if len(fb2) >= len(found):
+                text, found, field = both, fb2, "innerText+tabs"
+        kept, heading_missed = (text, found, field), True
+    if kept is None or not (kept[0] or "").strip():
+        return None
+    text, found, field = kept
+    rec = source_record(college, program, reg, {"url": pg["url"], "got": got, "field": field, "text": text,
+                                                "found": found, "coverage": P.coverage(found, courses),
+                                                "label": {"award": None, "title": None}}, "sitemap_page")
+    rec["low_coverage"] = True
+    rec["near_miss"] = {"url": pg["url"], "why": "the round's pin is refused"}
+    if heading_missed:
+        rec["heading_missed"] = True
+    return rec
+
+
 def choose_page(program: dict, pages: list[dict]) -> dict | None:
     """The program's best page, ignoring the other programs (assign() decides
     between them)."""
@@ -6676,6 +6725,13 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                 # Its own page answered a bot check: no other page stands in for it (S646).
                 rec = source_record(college, prog, reg, None, "page_challenged")
                 rec["challenged_code"] = refused[prog["control_number"]]
+            elif ("why" in (pinned_site.get(prog["control_number"]) or {})
+                  and (low := round_pin_low_source(college, prog, reg, site_pins.get(prog["control_number"]),
+                                                   pages, taken))):
+                # A refused catalog-check round pin (S755): Sam's call is "file, low bar", so the page COBIx named is
+                # filed with low_page_coverage, as conversion 7 files a near miss; rule B stays hard.
+                rec = low
+                rec["near_miss"]["why"] = "the round's pin is refused: %s" % pinned_site[prog["control_number"]]["why"]
             elif "why" in (pinned_site.get(prog["control_number"]) or {}):
                 # A refused site_pages pin (S720): no other page stands in for the one a person named.
                 rec = source_record(college, prog, reg, None, "not_found")

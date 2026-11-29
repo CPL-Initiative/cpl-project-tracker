@@ -584,6 +584,14 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
             collected.append(dict(collected_entry(college, cn, [], got), record=False,
                                   **{k: v for k, v in row.items() if k not in ("college", "control_number")}))
             continue
+        chk = B.catalog_check_of(slug, cn)
+        if chk and chk.get("holder") and not (checks is not None or filed is not None):
+            # The blocked-120 check names a page another program holds (S755): collected listed_twice, the holder
+            # named, kept and never dropped (kb/_program_confidence_bar.py listed_twice_record).
+            collected.append(dict(collected_entry(college, cn, [], B.listed_twice_record(chk)), record=False,
+                                  named_gap="listed_twice", other_listing=chk["holder"],
+                                  **{k: v for k, v in row.items() if k not in ("college", "control_number")}))
+            continue
         nic = nic_round.get((slug, cn))
         if nic:
             # Sam, 2026-11-28 (r-not-in-catalog-abc-sam-2026-11-28): absent from its live 2026-27 catalog, the
