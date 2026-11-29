@@ -178,6 +178,19 @@ def _():
     assert R.join_key("ITALIAN 001") == "ITALIAN|1" and R.join_key("ESL NC 016CE") == "ESLNC|16CE"
 
 
+@check("a control number absent or unknown to COCI caps a code and title join at 70, flagged; the summary counts")
+def _():
+    gone = R.confidence_of("A S L 001", "American Sign Language I", None, "los_angeles_pierce", ACTIVE, COCI)
+    assert gone["confidence"] == 70 and "control_number_absent" in gone["flags"], gone
+    odd = R.confidence_of("A S L 001", "American Sign Language I", "CCC999999999", "los_angeles_pierce", ACTIVE, COCI)
+    assert odd["confidence"] == 70 and "control_number_unknown" in odd["flags"], odd
+    known = R.confidence_of("A S L 001", "American Sign Language I", "CCC000000002", "los_angeles_pierce", ACTIVE, COCI)
+    assert known["confidence"] == 90 and not any(f.startswith("control_number_") for f in known["flags"]), known
+    summ = R.summarize([{"college": "C", "flags": ["control_number_absent"]},
+                        {"college": "C", "flags": ["control_number_unknown"]}, {"college": "C", "flags": []}])
+    assert summ["control_number_absent_unknown"] == {"C": {"absent": 1, "unknown": 1}}, summ
+
+
 @check("a control number COCI files under another district college routes the row there, flagged, tenant kept")
 def _():
     rs = by_id(rows())
@@ -313,6 +326,11 @@ def _():
         worst = max(R.confidence_of(code, t, cn, "los_angeles_city", act, ref)["confidence"]
                     for cn, (code, t) in feed[src].items())
         assert worst <= 30, (src, worst)
+        # With the control number blanked, a shared district code and title never reach 90 at City (the reviewer
+        # measured 258 of WLAC's and 282 of ELAC's rows at 90 before the cap).
+        blank = [R.confidence_of(code, t, None, "los_angeles_city", act, ref) for cn, (code, t) in feed[src].items()]
+        assert max(m["confidence"] for m in blank) <= 70, (src, max(m["confidence"] for m in blank))
+        assert all("control_number_absent" in m["flags"] for m in blank), src
     # The control number the May 20 course list lacked (City's ASL 001) is in the program file.
     assert ref["ctrl_college"].get("CCC000602851") == "741"
     assert ref["slugs"]["los_angeles_city"]["controls"].get("CCC000602851") == "ASL|1"

@@ -342,6 +342,8 @@ CONF_NORM_TITLE = 60     # only norm_code matches (one word of the subject), and
 CONF_NORM = 45           # only norm_code matches
 CONF_NONE = 30           # no active-program course at that college carries the code: kept, flagged no_code_match
 CONF_OTHER_COLLEGE = 30  # the code joins here, but COCI files the control number under another college
+CONF_NO_CONTROL = 70     # the code and title join, but the control number is absent or unknown to COCI: district
+                         # colleges share codes, so code and title alone never reach 90 (#3979's reviewer)
 
 
 def confidence_of(code: str | None, title: str | None, control: str | None, slug: str, active: dict,
@@ -359,6 +361,11 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
         return {"match": "control_number", "confidence": CONF_CONTROL, "flags": [], "record_code": act["by_key"][ck],
                 "coci_title": sref["titles"].get(ck)}
     flags = ["control_other_college"] if other else []
+    if not ctrl:
+        flags.append("control_number_absent")
+    elif not c_mis:
+        flags.append("control_number_unknown")
+    no_control = not ctrl or not c_mis
     k, n = join_key(code), norm_code(code or "")
     if k and k in act["by_key"]:
         matched, how = act["by_key"][k], "code"
@@ -379,6 +386,8 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
     conf = (CONF_CODE_TITLE if agree else CONF_CODE) if how == "code" else (CONF_NORM_TITLE if agree else CONF_NORM)
     if other:
         conf = min(conf, CONF_OTHER_COLLEGE)
+    elif no_control:
+        conf = min(conf, CONF_NO_CONTROL)
     return {"match": how + ("_title" if agree else ""), "confidence": conf, "flags": flags, "record_code": matched,
             "coci_title": coci_title}
 
@@ -599,7 +608,14 @@ def summarize(rows: list[dict]) -> dict:
         for f in r.get("flags") or []:
             flags[f] = flags.get(f, 0) + 1
         colleges[r.get("college") or "none"] = colleges.get(r.get("college") or "none", 0) + 1
+    control = {}
+    for r in rows:
+        for f in ("control_number_absent", "control_number_unknown"):
+            if f in (r.get("flags") or []):
+                c = control.setdefault(r.get("college") or "none", {"absent": 0, "unknown": 0})
+                c[f.rsplit("_", 1)[1]] += 1
     return {"read": len(rows), "with_slos": sum(1 for r in rows if r.get("outcomes")),
+            "control_number_absent_unknown": control,
             "with_objectives": sum(1 for r in rows if r.get("objectives")),
             "hard_stops": sum(1 for r in rows if r.get("why_none")), "confidence": conf, "flags": flags,
             "colleges": colleges}
