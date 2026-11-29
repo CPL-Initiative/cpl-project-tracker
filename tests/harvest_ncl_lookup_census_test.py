@@ -220,6 +220,19 @@ for slug, holder, taker in RESOLVED_BY_CLAIM_S676:
     found = {p.get("control_number") for p in (capj.get("catalog_lookup") or {}).get("found_programs") or []}
     check(holder in claimed and taker in found,
           "%s %s stays page_claimed and %s stays found by the lookup (S676)" % (slug, holder, taker))
+# Judged in S754 (the routine's found-page reads at Cabrillo and Lemoore, 2026-11-29): two more leave the yield the
+# same way. The fresh captures file each holder under page_claimed (Cabrillo 20410 Digital Publishing; Lemoore 10954
+# Computer Information Systems), and the lookup finds the taker's own page, which was read and filed that night
+# (Cabrillo 41948 Graphic Design, run 46242043578; Lemoore 20341 Business: Bookkeeping, run 46234207511).
+RESOLVED_BY_CLAIM_S754 = [("cabrillo", "20410", "41948"), ("lemoore", "10954", "20341")]
+for slug, holder, taker in RESOLVED_BY_CLAIM_S754:
+    capj = json.load(open(os.path.join(ROOT, "kb", "program_requirements_college", slug, "capture.json")))
+    claimed = {p.get("control_number") for p in capj.get("page_claimed") or []}
+    found = {p.get("control_number") for p in (capj.get("catalog_lookup") or {}).get("found_programs") or []}
+    rec = os.path.join(ROOT, "kb", "program_requirements_college", slug, "records", taker + ".json")
+    check(holder in claimed and taker in found and os.path.exists(rec),
+          "%s %s stays page_claimed and %s stays found by the lookup, with its record filed (S754)"
+          % (slug, holder, taker))
 # Judged in S677: Chaffey 18435 (Physical Science), the suspect yield of S668, no longer holds the Cal-GETC page.
 # The fresh capture files it under not_found, so the holder is unread and no taker's page is moved. The yield's
 # premise is gone, which is the end the suspicion asked for. It must stay unread on that page.
@@ -240,10 +253,11 @@ for slug, holder, taker in RESOLVED_BY_NOT_FOUND_S677:
 # (Math & Pre-Engineering) the Science Studies-Chemistry page for 18272. They stay pinned until a filing moves them.
 YIELDS_S753 = [("college_of_marin", "46068", "03364"), ("san_diego_city", "22333", "05238"),
                ("san_diego_mesa", "31695", "18271"), ("san_diego_mesa", "18270", "18272")]
-expected = sorted((set(YIELDS_S668) | set(YIELDS_S753)) - set(RESOLVED_BY_CLAIM_S676) - set(RESOLVED_BY_NOT_FOUND_S677))
+expected = sorted((set(YIELDS_S668) | set(YIELDS_S753)) - set(RESOLVED_BY_CLAIM_S676) - set(RESOLVED_BY_NOT_FOUND_S677)
+                  - set(RESOLVED_BY_CLAIM_S754))
 moved = sorted((y["college"], y["holder"], y["taker"]) for y in sw["yield_list"])
 check(moved == expected and sw["yields"] == len(expected) and sw["yields_passing_moved"] == 0,
-      "the census yields exactly the 13 judged in S668 less the 3 resolved by a page claim in S676 and Chaffey 18435 (S677), plus the 4 judged in S753, Skyline's Dance "
+      "the census yields exactly the 13 judged in S668 less the 3 resolved by a page claim in S676, Chaffey 18435 (S677) and the 2 resolved by a page claim in S754, plus the 4 judged in S753, Skyline's Dance "
       "A.A. and Automotive Advanced Engine Performance Technology among them, whether a filing has applied them yet "
       "or not: %r" % moved)
 
