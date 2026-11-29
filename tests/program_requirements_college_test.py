@@ -5788,6 +5788,10 @@ y_off = {cn: json.loads(t) for cn, t in y_off_src.items()}
 check(y_off_code == 0 and y_off["91001"]["method"] == "sitemap_page", "NCL_CATALOG_LOOKUP=0 moves no page")
 y_raw = [_sk_got(p, YIELD_PAGES) for p in sorted(YIELD_PAGES)]
 y_all_own = {cn: C.page_stem(s["source"]["url"]) for cn, s in y_off.items() if s.get("source")}
+# S755: El Camino's capture (run 46289011954) crashed on a filed label whose title share is null.
+check(C.ncl_named([{"control_number": "1", "source": {"label": {"title": None, "award": 1}}},
+                   {"control_number": "2", "source": {"label": {"title": 0.9, "award": 1}}}], award=True) == {"2"},
+      "ncl_named reads a null title share as no share and names only the program whose label clears it")
 y_args = (YIELD_PROGS, y_raw, y_all_own, None, C.ncl_named(list(y_off.values())), "Skyline College", "2026-2027")
 y_with, y_test = C.ncl_lookup(*y_args, filed=lambda cn: Y_FILED.get(cn))
 y_without, _ = C.ncl_lookup(*y_args)

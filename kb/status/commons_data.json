@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-29T17:52:52Z",
+ "written_at": "2026-11-29T18:42:03Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -158,8 +158,8 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 27 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-  "objectives": "Course objectives are committed for 17 hosts (ccc, cccd, chabot, craftonhills, cuesta, hancockcollege, lan, laspositas, palomar, rccd, redwoods, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
+  "slo": "Course SLO reads are committed for 28 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "objectives": "Course objectives are committed for 18 hosts (ccc, cccd, chabot, craftonhills, cuesta, hancockcollege, laccd, lan, laspositas, palomar, rccd, redwoods, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
   "colleges": 118,
@@ -1193,7 +1193,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/cerritos.json",
    "outcomes_file": "kb/status/commons_data_programs/cerritos.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-19T13:39:12Z",
    "read_kind": "capture",
@@ -1244,7 +1246,13 @@
      "cost_usd": 16.86,
      "platform": "courseleaf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46277024152",
+     "at": "2026-11-29T17:37:56Z",
+     "system": "elumen",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/laccd/read_46277024152_p1of9.json"
+    },
     "plo_programs": 287,
     "ppm_member": {
      "host": "programmap.cerritos.edu",
@@ -3914,7 +3922,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/east_los_angeles.json",
    "outcomes_file": "kb/status/commons_data_programs/east_los_angeles.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-26T07:12:50Z",
    "read_kind": "capture",
@@ -3973,7 +3983,13 @@
      "cost_usd": 10.65,
      "platform": "custom_html"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46277024152",
+     "at": "2026-11-29T17:37:57Z",
+     "system": "elumen",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
+    },
     "plo_programs": 134,
     "ppm_member": {
      "host": "programmap.elac.edu",
@@ -5978,7 +5994,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_city.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_city.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-19T11:06:52Z",
    "read_kind": "capture",
@@ -6025,7 +6043,13 @@
      "cost_usd": 19.54,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46277024152",
+     "at": "2026-11-29T17:37:57Z",
+     "system": "elumen",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
+    },
     "plo_programs": 241,
     "ppm_member": {
      "host": "programmap.lacitycollege.edu",
@@ -6073,7 +6097,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_harbor.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_harbor.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-20T06:26:12Z",
    "read_kind": "capture",
@@ -6121,7 +6147,13 @@
      "cost_usd": 8.87,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46277024152",
+     "at": "2026-11-29T17:37:57Z",
+     "system": "elumen",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
+    },
     "plo_programs": 108,
     "ppm_member": {
      "host": "programmapper.lahc.edu",
@@ -6170,7 +6202,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_mission.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_mission.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-19T07:36:19Z",
    "read_kind": "capture",
@@ -6217,7 +6251,13 @@
      "cost_usd": 9.03,
      "platform": "custom_html"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46277024152",
+     "at": "2026-11-29T17:37:57Z",
+     "system": "elumen",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
+    },
     "plo_programs": 124,
     "ppm_member": {
      "host": "programmap.lamission.edu",
@@ -6265,7 +6305,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_pierce.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_pierce.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-19T07:21:49Z",
    "read_kind": "capture",
@@ -6313,7 +6355,13 @@
      "cost_usd": 14.76,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46277024152",
+     "at": "2026-11-29T17:37:57Z",
+     "system": "elumen",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
+    },
     "plo_programs": 167,
     "ppm_member": {
      "host": "programmapper.piercecollege.edu",
@@ -6360,7 +6408,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_southwest.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_southwest.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-24T07:40:02Z",
    "read_kind": "capture",
@@ -6407,7 +6457,13 @@
      "cost_usd": 6.01,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46277024152",
+     "at": "2026-11-29T17:37:57Z",
+     "system": "elumen",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
+    },
     "plo_programs": 88,
     "ppm_member": {
      "host": "programmap.lasc.edu",
@@ -6456,7 +6512,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_trade_technical.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_trade_technical.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-19T06:56:27Z",
    "read_kind": "capture",
@@ -6503,7 +6561,13 @@
      "cost_usd": 13.67,
      "platform": "custom_html"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46277024152",
+     "at": "2026-11-29T17:37:57Z",
+     "system": "elumen",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
+    },
     "plo_programs": 154,
     "ppm_member": {
      "host": "programmap.lattc.edu",
@@ -6552,7 +6616,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/los_angeles_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/los_angeles_valley.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen"
+   ],
    "objectives_printed": null,
    "read_at": "2026-10-31T09:28:39Z",
    "read_kind": "capture",
@@ -6599,7 +6665,13 @@
      "cost_usd": 15.45,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46277024152",
+     "at": "2026-11-29T17:37:57Z",
+     "system": "elumen",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
+    },
     "plo_programs": 212,
     "ppm_member": {
      "host": "programmap.lavc.edu",
@@ -7896,7 +7968,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/napa_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/napa_valley.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-28T21:26:18Z",
    "read_kind": "capture",
@@ -7944,7 +8018,13 @@
      "cost_usd": 6.75,
      "platform": "courseleaf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46277024152",
+     "at": "2026-11-29T17:37:57Z",
+     "system": "elumen",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/laccd/read_46277024152_p6of9.json"
+    },
     "plo_programs": 105,
     "ppm_member": null,
     "maps": {
@@ -11345,7 +11425,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/west_los_angeles.json",
    "outcomes_file": "kb/status/commons_data_programs/west_los_angeles.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-21T07:32:27Z",
    "read_kind": "capture",
@@ -11393,7 +11475,13 @@
      "cost_usd": 14.44,
      "platform": "pdf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46277024152",
+     "at": "2026-11-29T17:37:57Z",
+     "system": "elumen",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/laccd/read_46277024152_p3of9.json"
+    },
     "plo_programs": 199,
     "ppm_member": {
      "host": "programmap.wlac.edu",
@@ -18874,8 +18962,8 @@
    "slo_on_active": 23947,
    "obj_on_active": 17127,
    "active": 88736,
-   "slo_colleges": 39,
-   "obj_colleges": 29,
+   "slo_colleges": 50,
+   "obj_colleges": 40,
    "colleges": 118
   },
   "groups": [
@@ -18948,8 +19036,8 @@
       "id": 74,
       "slug": "los_angeles_trade_technical",
       "courses": 1037,
-      "slo": 0,
-      "obj": 0,
+      "slo": 1302,
+      "obj": 1240,
       "link": false,
       "system": null
      },
@@ -18958,8 +19046,8 @@
       "id": 69,
       "slug": "los_angeles_city",
       "courses": 955,
-      "slo": 0,
-      "obj": 0,
+      "slo": 1010,
+      "obj": 1029,
       "link": false,
       "system": null
      },
@@ -18968,8 +19056,8 @@
       "id": 72,
       "slug": "los_angeles_pierce",
       "courses": 935,
-      "slo": 0,
-      "obj": 0,
+      "slo": 1220,
+      "obj": 1246,
       "link": false,
       "system": null
      },
@@ -18978,8 +19066,8 @@
       "id": 49,
       "slug": "east_los_angeles",
       "courses": 816,
-      "slo": 0,
-      "obj": 0,
+      "slo": 1581,
+      "obj": 1599,
       "link": false,
       "system": null
      },
@@ -18988,8 +19076,8 @@
       "id": 115,
       "slug": "west_los_angeles",
       "courses": 667,
-      "slo": 0,
-      "obj": 0,
+      "slo": 863,
+      "obj": 870,
       "link": false,
       "system": null
      },
@@ -18998,8 +19086,8 @@
       "id": 75,
       "slug": "los_angeles_valley",
       "courses": 665,
-      "slo": 0,
-      "obj": 0,
+      "slo": 1116,
+      "obj": 1120,
       "link": false,
       "system": null
      },
@@ -19008,8 +19096,8 @@
       "id": 70,
       "slug": "los_angeles_harbor",
       "courses": 626,
-      "slo": 0,
-      "obj": 0,
+      "slo": 728,
+      "obj": 747,
       "link": false,
       "system": null
      },
@@ -19018,8 +19106,8 @@
       "id": 71,
       "slug": "los_angeles_mission",
       "courses": 543,
-      "slo": 0,
-      "obj": 0,
+      "slo": 797,
+      "obj": 798,
       "link": false,
       "system": null
      },
@@ -19028,8 +19116,8 @@
       "id": 73,
       "slug": "los_angeles_southwest",
       "courses": 314,
-      "slo": 0,
-      "obj": 0,
+      "slo": 544,
+      "obj": 739,
       "link": false,
       "system": null
      }
@@ -19211,8 +19299,8 @@
       "id": 26,
       "slug": "cerritos",
       "courses": 1345,
-      "slo": 0,
-      "obj": 0,
+      "slo": 1,
+      "obj": 1,
       "link": false,
       "system": null
      },
@@ -19529,8 +19617,8 @@
       "id": 87,
       "slug": "napa_valley",
       "courses": 445,
-      "slo": 0,
-      "obj": 0,
+      "slo": 1,
+      "obj": 1,
       "link": false,
       "system": "CourseLeaf CIM",
       "note": "Its CourseLeaf CIM refused automated reading.",

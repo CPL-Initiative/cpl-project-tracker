@@ -19,6 +19,8 @@ THE FAILURE MODES GUARDED.
   3. A round pin binds on a page assign() gave another program, on a course-descriptions page, or on a failed load.
   4. A round pin binds low where the page passes the share (the low flag on a good page).
   5. Citrus: 11242 stays on the Early Intervention page, or 11240 stays listed_twice.
+  6. Two pins bind one page (the second reader of #3983): a round pin on a page an earlier pin bound, round or hand
+     (case E2), binds too; or a holder its own pin moves elsewhere still holds its old page.
 Pure stdlib, no network.
 """
 import json
@@ -186,6 +188,37 @@ check(bound["11240"].get("best", {}).get("url") == EI and bound["11242"].get("be
       % {cn: (g.get("best") or {}).get("url") or g.get("why") for cn, g in bound.items()})
 swap = C.site_pinned([p42], [ei], {"11242": dict(pins["11242"], url=EI)})["11242"]
 check("best" not in swap, "11242's pin never binds the Early Intervention page's heading: %r" % swap)
+
+# ── 7. a page a pin binds holds it from the pins read after it (the second reader of #3983) ──
+PT2 = program("10258", "Psychiatric Technician", CERT, ["PSYT 30", "PSYT 31", "PSYT 32"])
+two = C.site_pinned([PT, PT2], [PT_PAGE], {"10257": pin["10257"], "10258": dict(pin["10257"])})
+check("best" in two["10257"] and "best" not in two["10258"] and two["10258"].get("listed_twice") == "10257"
+      and "10257" in two["10258"]["why"],
+      "two round pins on one page: the first binds low, the second is refused listed_twice, the holder named: %r"
+      % two["10258"])
+two_r = C.site_pinned([PT, PT2], [PT_PAGE], {"10258": dict(pin["10257"]), "10257": pin["10257"]})
+check(two_r == two, "the order is stable: the dict's order never decides which pin holds the page")
+e2 = C.site_pinned([PT, PT2], [OK_PAGE], {"10257": {"url": OK_PAGE["url"], "evidence": "a person's pin"},
+                                         "10258": dict(pin["10257"])})
+check("best" in e2["10257"] and "best" not in e2["10258"] and e2["10258"].get("listed_twice") == "10257",
+      "a round pin on a page a hand pin binds (case E2) is refused listed_twice; the hand pin binds: %r" % e2["10258"])
+PT0 = dict(PT2, control_number="10250")
+e2b = C.site_pinned([PT0, PT], [OK_PAGE], {"10250": dict(pin["10257"]), "10257": {"url": OK_PAGE["url"],
+                                                                                   "evidence": "a person's pin"}})
+check("best" in e2b["10257"] and e2b["10250"].get("listed_twice") == "10257",
+      "the hand pin is read first whatever its control number, and keeps its page: %r" % e2b["10250"])
+
+# A holder that its own pin moves elsewhere no longer holds its old page (Citrus 11242 off 11240's page).
+low40 = program("11240", "Child Develop. Master Teacher: Early Intervention Specialty", CERT,
+                EI_CODES[:3] + ["CHLD %d" % n for n in range(300, 310)])
+ei_key = C._page_key(EI)
+moved = C.site_pinned([low40, p42], [gen, ei], C.cd_site_pins(pins, [gen, ei]), {ei_key: "11242"})
+check(moved["11240"].get("best", {}).get("low_coverage") is True and moved["11242"]["best"]["url"] == GEN,
+      "11242's reconcile pin moves it off the Early Intervention page, so 11240 binds there low: %r"
+      % {cn: g.get("why") for cn, g in moved.items()})
+stays = C.site_pinned([low40, p42], [gen, ei], {"11240": pins["11240"]}, {ei_key: "11242"})
+check("best" not in stays["11240"] and stays["11240"].get("listed_twice") == "11242",
+      "without the repin, assign()'s holder keeps the page and 11240 is refused listed_twice: %r" % stays["11240"])
 
 print("\n%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)
