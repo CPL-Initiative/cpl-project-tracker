@@ -2046,17 +2046,22 @@
    "REAL115"
   ],
   "source": {
-   "url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20089",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20089",
    "title": "Occupational/Technical Studies - Associate of Science Degree: Miramar",
    "h1": "Occupational/Technical Studies - Associate of Science Degree: Miramar",
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "occupational/technical studies - associate of science degree: miramar",
+    "section_fit": 0.75,
+    "exact": 0
    }
   },
   "listed": 97,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "18186",
@@ -2290,17 +2295,22 @@
    "TAGA201"
   ],
   "source": {
-   "url": "https://sdccd.curriqunet.com/catalog/iq/20879/20988/20129",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20129",
    "title": "World Language Studies - Associate of Arts Degree: Miramar",
    "h1": "World Language Studies - Associate of Arts Degree: Miramar",
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "world language studies - associate of arts degree: miramar",
+    "section_fit": 0.75,
+    "exact": 0
    }
   },
   "listed": 25,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "19252",
@@ -2545,12 +2555,38 @@
   "title": "Professional Piloting",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20104",
+   "title": "Professional Piloting - Certificate of Achievement: Miramar",
+   "h1": "Professional Piloting - Certificate of Achievement: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2906,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/20104",
+    "title": "Professional Piloting - Certificate of Achievement: Miramar",
+    "h1": "Professional Piloting - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "22274",
@@ -2791,12 +2827,38 @@
   "title": "Aviation Maintenance Technology-Powerplant",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19995",
+   "title": "Aviation Maintenance Technology - Powerplant - Certificate of Achievement: Miramar",
+   "h1": "Aviation Maintenance Technology - Powerplant - Certificate of Achievement: Miramar",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2643,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://sdccd.curriqunet.com/catalog/alias/miramar26-27/iq/20879/20988/19995",
+    "title": "Aviation Maintenance Technology - Powerplant - Certificate of Achievement: Miramar",
+    "h1": "Aviation Maintenance Technology - Powerplant - Certificate of Achievement: Miramar",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "22282",

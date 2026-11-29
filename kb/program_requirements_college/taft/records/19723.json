@@ -1,0 +1,330 @@
+{
+ "college": "Taft College",
+ "control_number": "19723",
+ "shape": "degree",
+ "title": "Management",
+ "award": "A.S. Degree",
+ "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/management/management-associate-in-science",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 9024,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 9024,
+    "output_tokens": 2169,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2169,
+  "output_tokens_details": {
+   "thinking_tokens": 635
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.07948,
+ "ms": 17216,
+ "seconds": 17.4,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 17,
+   "codes": [
+    "BUSN1051",
+    "BUSN1500",
+    "BUSN1510",
+    "MGMT1500",
+    "MGMT1505",
+    "MGMT1510",
+    "MGMT1515",
+    "MGMT1520",
+    "MGMT1525",
+    "MGMT1530",
+    "MGMT1535",
+    "MGMT1540",
+    "MGMT1545",
+    "MGMT1550",
+    "MGMT1555",
+    "MGMT2900",
+    "PSYC2033"
+   ],
+   "flagged": [
+    "BUSN1051",
+    "BUSN1500",
+    "BUSN1510",
+    "MGMT1500",
+    "MGMT1505",
+    "MGMT1510",
+    "MGMT1515",
+    "MGMT1520",
+    "MGMT1525",
+    "MGMT1530",
+    "MGMT1535",
+    "MGMT1540",
+    "MGMT1545",
+    "MGMT1550",
+    "MGMT1555",
+    "MGMT2900",
+    "PSYC2033"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    24.0,
+    26.0
+   ],
+   "stated": [
+    21.0,
+    23.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 24.0-26.0; the catalog states 21.0-23.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": true,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Management: Associate of Science",
+   "measure": "units",
+   "total_units": {
+    "min": 21,
+    "max": 23
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "General Education Graduation Requirements",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Courses: Select 21-23 units from the following courses",
+    "rule": "choose_units",
+    "minimum": 21,
+    "option_group": null,
+    "stated": {
+     "min": 21,
+     "max": 23
+    },
+    "courses": [
+     {
+      "code": "BUSN 1500",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUSN 1510",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUSN 1051",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MGMT 1500",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 1505",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 1510",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 1515",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 1520",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 1525",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 1530",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 1535",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 1540",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 1545",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 1550",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 1555",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MGMT 2900",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Elective* (Electives to be selected from the following)",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "PSYC 2033",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The heading says 'Select 21-23 units from the following courses', recorded as choose_units 21 with stated 21-23, but the list reads like a fully required list (it includes an 'OR' pairing BUSN 1051 / MGMT 1500 and an Elective row). Reviewer should check whether the rule is really 'all'.",
+   "The printed rows sum to 23 (with MGMT 1500) or 24 (with BUSN 1051), not 21-23: BUSN 1500 3 + BUSN 1510 3 + BUSN 1051 4/MGMT 1500 3 + MGMT 1505 3 + ten 0.5-unit MGMT courses 5 + Elective 3 + MGMT 2900 3. Total printed as 21-23 and 'Total Credit Hours: 21-23'.",
+   "The 'Elective*' row (3 units) sits inside the main 21-23 list; it is recorded as its own block with PSYC 2033, the only elective listed. Its 3 units are part of the main block's printed total, not additional.",
+   "Note says 'BUSN 1051: This course is currently offered at 4 units.'",
+   "A note names COSC 1603, COSC 1703, COSC 1812 (previous versions of computer courses accepted within four years of certificate completion), but these courses are not listed in the requirements; the note appears carried over from a certificate page and they are not placed.",
+   "General Education Graduation Requirements are required but no GE units or degree total are printed.",
+   "No program learning outcomes or careers are printed in the section; career links (Career Coach, Indeed, etc.) are generic resources."
+  ]
+ },
+ "extracted_run": "46253466705",
+ "catalog_year": "2026-2027"
+}

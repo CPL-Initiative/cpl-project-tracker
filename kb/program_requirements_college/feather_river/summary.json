@@ -2,21 +2,21 @@
  "college": "Feather River College",
  "programs": 62,
  "with_closed_list": 49,
- "found": 44,
- "extracted": 44,
+ "found": 50,
+ "extracted": 50,
  "errors": 0,
- "passed_machine_checks": 37,
+ "passed_machine_checks": 38,
  "failed": {
-  "coverage": 1,
+  "coverage": 7,
   "invented": 2,
   "arithmetic": 5,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.0,
- "cost_usd_filed": 3.1,
- "cost_per_program": 0.0705,
- "extract_calls": 0,
+ "cost_usd_run": 0.43,
+ "cost_usd_filed": 3.53,
+ "cost_per_program": 0.0706,
+ "extract_calls": 6,
  "extract_failed": [],
  "not_found": [
   {
@@ -38,5 +38,5 @@
    "status": "Active"
   }
  ],
- "run": "44090915912"
+ "run": "46237815341"
 }

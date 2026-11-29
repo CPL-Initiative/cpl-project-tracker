@@ -1,0 +1,481 @@
+{
+ "college": "Feather River College",
+ "control_number": "04332",
+ "shape": "degree",
+ "title": "Early Childhood Education",
+ "award": "A.A. Degree",
+ "source_url": "https://frc.curriqunet.com/Catalog/iq/1464/1798",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8382,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 8382,
+    "output_tokens": 2923,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2923,
+  "output_tokens_details": {
+   "thinking_tokens": 649
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.09199,
+ "ms": 22087,
+ "seconds": 23.6,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 30,
+   "codes": [
+    "CWEE120",
+    "ECE140",
+    "ECE150",
+    "ECE152",
+    "ECE153",
+    "ECE154",
+    "ECE156",
+    "ECE157",
+    "ECE158",
+    "ECE159",
+    "ECE160",
+    "ECE162",
+    "ECE166",
+    "ECE291",
+    "ECE299",
+    "ECE40",
+    "ECE51",
+    "ECE55",
+    "ECE60",
+    "ECE61",
+    "ECE63",
+    "ECE72",
+    "ECE75",
+    "ECE80",
+    "ECE82",
+    "ECE83",
+    "ECE85",
+    "ECE87",
+    "ECE88",
+    "ECE98"
+   ],
+   "flagged": [
+    "CWEE120",
+    "ECE140",
+    "ECE150",
+    "ECE152",
+    "ECE153",
+    "ECE154",
+    "ECE156",
+    "ECE157",
+    "ECE158",
+    "ECE159",
+    "ECE160",
+    "ECE162",
+    "ECE166",
+    "ECE291",
+    "ECE299",
+    "ECE40",
+    "ECE51",
+    "ECE55",
+    "ECE60",
+    "ECE61",
+    "ECE63",
+    "ECE72",
+    "ECE75",
+    "ECE80",
+    "ECE82",
+    "ECE83",
+    "ECE85",
+    "ECE87",
+    "ECE88",
+    "ECE98"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    36.0,
+    36.0
+   ],
+   "stated": [
+    36.0,
+    36.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 8,
+   "courses": 0,
+   "count": 8,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Early Childhood Education - A.A.",
+   "measure": "units",
+   "total_units": {
+    "min": 36,
+    "max": 36
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Integrate understanding of the needs, the characteristics and multiple influences on the development of children birth to age eight as related to high quality care and education of young children.",
+    "Design, implement and evaluate environments and activities that support positive developmental play and learning outcomes for young children.",
+    "Establish and maintain safe and healthy learning environments for young children.",
+    "Assess the development of young children using authentic assessment tools and use the data to plan appropriate environments and activities based on the developmental needs of children.",
+    "Apply effective guidance, problem solving and interaction strategies that support children’s social learning, identity and self-confidence.",
+    "Demonstrate linguistically and culturally relevant, inclusive and anti-bias practices in working with children and families.",
+    "Demonstrate ethical standards and professional behaviors that deepen understanding, knowledge and commitment regarding the ECE profession.",
+    "Students seeking a baccalaureate in a similar discipline will successfully complete the transfer process to a four year institution (AS-T degree only)."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Major Core Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 24,
+     "max": 24
+    },
+    "courses": [
+     {
+      "code": "ECE 150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 152",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 153",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 157",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 158",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 159",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 160",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 162",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Additional Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 8,
+     "max": 8
+    },
+    "courses": [
+     {
+      "code": "ECE 051",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ECE 055",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 080",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 098",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 154",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Maor Electives ~ Select 4 units from below:",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "ECE 040",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 051",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 055",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 060",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 061",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 063",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 072",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 075",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 082",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 083",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 085",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 087",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 088",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 140",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 156",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 166",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 291",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE 299",
+      "units": 0.5,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CWEE 120",
+      "units": 1,
+      "units_max": 4,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; every course is recorded with catalog_addition true.",
+   "Total : 36.0 is the major total (24 + 8 + 4); the page prints no GE pattern and no degree total.",
+   "In Additional Requirements, ECE 051 OR ECE 055 (3.0) is recorded as one entry with an alternative; the page marks that the group ends there and ECE 080, ECE 098 and ECE 154 are required.",
+   "ECE 051 and ECE 055 also appear in the elective list; presumably the one not used in Additional Requirements may count as an elective — reviewer should check.",
+   "Elective block name is printed with the misspelling 'Maor Electives'.",
+   "ECE 082, ECE 088, ECE 166 and ECE 291 are marked '( Historical )' in the elective list.",
+   "The outcomes list is printed in the program summary shared across ECE awards; the last outcome is labeled '(AS-T degree only)' and may not apply to this A.A. — recorded verbatim for reviewer check.",
+   "CSS styling text embedded in the catalog text was ignored."
+  ]
+ },
+ "extracted_run": "46237815341",
+ "catalog_year": "2026-2027"
+}

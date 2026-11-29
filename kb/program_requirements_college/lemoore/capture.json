@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 90,
  "with_closed_list": 82,
- "started": "2026-11-17T13:17:10Z",
+ "started": "2026-11-29T06:37:05Z",
  "elumen": {
   "catalog": "26-27",
   "read": "publish/content",
@@ -30,9 +30,9 @@
  "banner_h1": null,
  "catalog_lookup": {
   "self_test": {
-   "tested": 61,
-   "hits": 54,
-   "recall": 0.885,
+   "tested": 62,
+   "hits": 55,
+   "recall": 0.887,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
@@ -40,16 +40,18 @@
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
+   "score": 89,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 8,
   "by_result": {
-   "not_matched": 5,
-   "found": 3
+   "not_matched": 4,
+   "found": 4
   },
-  "found": 3,
-  "found_active": 3,
-  "found_pages": 3,
+  "found": 4,
+  "found_active": 4,
+  "found_pages": 4,
   "found_programs": [
    {
     "control_number": "20341",
@@ -61,7 +63,8 @@
     "page_title": "Business Bookkeeping (COA)",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "33017",
@@ -73,7 +76,22 @@
     "page_title": "Studio Arts (AAT)",
     "awards": [
      "adt"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   },
+   {
+    "control_number": "35112",
+    "title": "Networking Fundamentals",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "status": "Active",
+    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/networking-fundamentals-coa-spring-2021",
+    "h1": "Networking Fundamentals (COA)",
+    "page_title": "Networking Fundamentals (COA)",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "45651",
@@ -85,7 +103,8 @@
     "page_title": "Agriculture Systems Fundamentals (COA)",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    }
   ],
   "other_programs": [
@@ -114,24 +133,6 @@
     "why": "no page read names it by title and award"
    },
    {
-    "control_number": "35112",
-    "title": "Networking Fundamentals",
-    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-    "status": "Active",
-    "result": "not_matched",
-    "why": "its page went to closed-list 43533 (Information Technology Specialist)",
-    "yield_held": {
-     "holder": "43533",
-     "held": "refused_passing",
-     "why": "its filed record passes live"
-    },
-    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/networking-fundamentals-coa-spring-2021",
-    "h1": "Networking Fundamentals (COA)",
-    "awards": [
-     "coa"
-    ]
-   },
-   {
     "control_number": "35663",
     "title": "Introduction to Programming",
     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
@@ -152,13 +153,51 @@
    }
   ],
   "yield_unjudged": 0,
-  "yield_refused_passing": 1
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 65,
+   "right": 53,
+   "wrong": 1,
+   "not_found": 11,
+   "recall": 0.815,
+   "wrongs": [
+    {
+     "control_number": "43533",
+     "title": "Information Technology Specialist",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/information-technology-specialist-fall-2023",
+     "read_from": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/networking-fundamentals-coa-spring-2021"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "43533",
+     "title": "Information Technology Specialist",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/information-technology-specialist-fall-2023",
+     "read_from": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/networking-fundamentals-coa-spring-2021"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 82,
+   "filed": 3,
+   "unfiled": {
+    "rule B": 1
+   }
+  }
  },
  "loads": 81,
- "seconds": 345.1,
- "found": 68,
+ "seconds": 338.6,
+ "found": 71,
  "by_method": {
-  "no_closed_list": 8,
+  "catalog_lookup": 3,
+  "no_closed_list": 5,
   "not_found": 4,
   "page_claimed": 10,
   "sitemap_page": 68
@@ -418,70 +457,67 @@
  ],
  "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 4,
+  "0.5-0.8": 3,
   "0.8-1.0": 10,
-  "1.0": 54
+  "1.0": 55
  },
  "would_extract": {
   "against": "kb/program_requirements_college/lemoore",
-  "kept": 63,
+  "kept": 67,
   "kept_moved": 0,
-  "programs": 5,
+  "programs": 3,
   "list": [
    {
-    "control_number": "32899",
-    "title": "Communication Studies",
-    "award": "A.A- T Degree",
-    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/communication-studies-2-0-aat-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/communication-studies-2-0-aat-fall-2026",
-    "was_coverage": 0.75,
-    "was_method": "sitemap_page"
+    "control_number": "20341",
+    "title": "Business: Bookkeeping",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/business-bookkeeping-coa-spring-2021",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "32933",
-    "title": "Elementary Teacher Education",
-    "award": "A.A- T Degree",
-    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/elementary-teacher-education-integrated-programs-aat-fall-2026",
-    "coverage": 0.789,
-    "was_url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/elementary-teacher-education-integrated-programs-aat-fall-2026",
-    "was_coverage": 0.737,
-    "was_method": "sitemap_page"
+    "control_number": "35112",
+    "title": "Networking Fundamentals",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/networking-fundamentals-coa-spring-2021",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "37134",
-    "title": "English",
-    "award": "A.A- T Degree",
-    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/english-aat-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/english-aat-fall-2026",
-    "was_coverage": 0.909,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44247",
-    "title": "Communication Studies 2.0",
-    "award": "A.A- T Degree",
-    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/communication-studies-2-0-aat-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/communication-studies-2-0-aat-fall-2026",
-    "was_coverage": 0.75,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "45975",
-    "title": "Elementary Teacher Education: Integrated Programs",
-    "award": "A.A- T Degree",
-    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/elementary-teacher-education-integrated-programs-aat-fall-2026",
-    "coverage": 0.882,
-    "was_url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/elementary-teacher-education-integrated-programs-aat-fall-2026",
-    "was_coverage": 0.824,
-    "was_method": "sitemap_page"
+    "control_number": "45651",
+    "title": "Agriculture Systems Fundamentals",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/agriculture-systems-fundamentals-coa-fall-2025",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "20341",
+   "35112",
+   "45651"
+  ],
+  "not_named": [
+   {
+    "control_number": "43533",
+    "title": "Information Technology Specialist",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/information-technology-specialist-fall-2023",
+    "coverage": 1.0,
+    "was_url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/networking-fundamentals-coa-spring-2021",
+    "was_coverage": 0.667,
+    "was_method": "sitemap_page"
+   }
+  ],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -537,6 +573,10 @@
   "19307": {
    "sha256": "28fcd5d7c406173bc32764497157e3a0e7934339d3cbd3f492f960e10550bfe4",
    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/liberal-arts-social-science-aa-fall-2025"
+  },
+  "20341": {
+   "sha256": "4d289fc3eb6eb7f37cae1730613cdc95b7028c16cd3b170024c00068290e3632",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/business-bookkeeping-coa-spring-2021"
   },
   "20343": {
    "sha256": "a91516af9b811aa0336e4649c4d3543cff7db2e81f450676b39a1e2d51e98a4b",
@@ -601,6 +641,10 @@
   "33656": {
    "sha256": "2468cbde564c0ef2df61ab229a223d06f241b8d659aa14686c3a01c071579763",
    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/psychology-aat-fall-2025"
+  },
+  "35112": {
+   "sha256": "d336a023f07b5d3c4448088d31ea409c3b83ee453cae1123d59ad84b46e2a250",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/networking-fundamentals-coa-spring-2021"
   },
   "35960": {
    "sha256": "74da6c0f3efa5e47a736950b91845b377af6614133e0384dd75488e46e9c2989",
@@ -715,8 +759,8 @@
    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/business-information-systems-aa-fall-2025"
   },
   "43533": {
-   "sha256": "d336a023f07b5d3c4448088d31ea409c3b83ee453cae1123d59ad84b46e2a250",
-   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/networking-fundamentals-coa-spring-2021"
+   "sha256": "c8611d30a3e490d3e6cd483aca08e5aa5df57edd2f32e789fd66c77c807d956b",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/information-technology-specialist-fall-2023"
   },
   "44247": {
    "sha256": "3f3eca638e040d639e505c004ded0973c4c6c7a8b9516b16e86ccade859dfc03",
@@ -733,6 +777,10 @@
   "45632": {
    "sha256": "77be1fa3b90a2719d74aaf59f8723778ee055a6cd9c14708d26a208b9f4e3d6e",
    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/maintenance-electrical-systems-technician-1-coc-spring-2026"
+  },
+  "45651": {
+   "sha256": "20bab4d34efe08de2177b637a609c1b8ed0502040278c9d2c1ad347d7f3b4445",
+   "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/agriculture-systems-fundamentals-coa-fall-2025"
   },
   "45802": {
    "sha256": "0255bcb6241d66a8fdbc734eafc6f87e7eec2a8443cb79eeb0180877fe847b47",
@@ -759,5 +807,5 @@
    "url": "https://westhillslemoore.elumenapp.com/catalog/26-27/program/mathematics-2-0-as-t-fall-2026"
   }
  },
- "run": "44090929578"
+ "run": "46234207511"
 }

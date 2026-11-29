@@ -17,7 +17,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.95,
+  "coverage": 1.0,
   "codes_found": [
    "ACCTG100",
    "ACCTG101",
@@ -35,6 +35,7 @@
    "MGMTG111",
    "MGMTG115",
    "MGMTG130",
+   "MGMTG152",
    "MGMTG155",
    "MGMTG162",
    "MKTGG135"
@@ -47,11 +48,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "aa"
+    "section": "aa",
+    "section_line": "business &​ management business &​ management, associate in arts degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 20,
-  "text_chars": 3390
+  "text_chars": 3390,
+  "text_truncated": false
  },
  {
   "control_number": "03903",
@@ -132,7 +137,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.966,
+  "coverage": 1.0,
   "codes_found": [
    "BIOLG210",
    "BIOLG220",
@@ -140,6 +145,7 @@
    "COMMC1000",
    "ECONG160",
    "ENGLC1000",
+   "ENGLG110",
    "NURSG131",
    "NURSG160",
    "NURSG160C",
@@ -171,11 +177,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "as"
+    "section": "as",
+    "section_line": "registered nurse, associate in science degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 29,
-  "text_chars": 4184
+  "text_chars": 4184,
+  "text_truncated": false
  },
  {
   "control_number": "03941",
@@ -207,12 +217,38 @@
   "title": "Cosmetology",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-aa/",
+   "title": "Cosmetology, Associate in Arts Degree < Golden West College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4389,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-aa/",
+    "title": "Cosmetology, Associate in Arts Degree < Golden West College",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95
+  }
  },
  {
   "control_number": "11414",
@@ -432,7 +468,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.952,
+  "coverage": 1.0,
   "codes_found": [
    "BIOLG210",
    "BIOLG220",
@@ -440,6 +476,7 @@
    "COMMC1000",
    "ENGLC1000",
    "ENGLC1000E",
+   "ENGLG110",
    "NURSG175",
    "NURSG175C",
    "NURSG190",
@@ -463,23 +500,53 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": "as"
+    "section": "as",
+    "section_line": "lvn to rn, associate in science degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 21,
-  "text_chars": 4236
+  "text_chars": 4236,
+  "text_truncated": false
  },
  {
   "control_number": "11440",
   "title": "Esthetician",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-aa/",
+   "title": "Esthetician, Associate in Arts Degree < Golden West College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4010,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-aa/",
+    "title": "Esthetician, Associate in Arts Degree < Golden West College",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95
+  }
  },
  {
   "control_number": "11444",
@@ -523,7 +590,7 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.752,
+  "coverage": 0.779,
   "codes_found": [
    "ANTHG100",
    "ANTHG130",
@@ -536,6 +603,8 @@
    "ARTG100",
    "ARTG103",
    "ARTG104",
+   "ARTG105",
+   "ARTG106",
    "ARTG107",
    "ARTG116",
    "ARTG121",
@@ -601,9 +670,13 @@
    "ECONG130",
    "ECONG135",
    "ECONG160",
+   "ECONG170",
+   "ECONG175",
    "EDUCG180",
    "ENGLC1000",
    "ENGLC1000E",
+   "ENGLG110",
+   "ENGLG112",
    "ENGLG114",
    "ENGLG143",
    "ENGLG147",
@@ -644,6 +717,8 @@
    "HISTG155",
    "HISTG161",
    "HISTG162",
+   "HISTG170",
+   "HISTG175",
    "HISTG180",
    "HISTG185",
    "HLEDG100",
@@ -752,11 +827,15 @@
    "label": {
     "award": 0,
     "title": 0.5,
-    "section": null
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 290,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "17961",
@@ -929,12 +1008,32 @@
   "title": "Criminal Justice: Corrections",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "page_claimed",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.625,
+  "codes_found": [
+   "CJG123",
+   "CJG128",
+   "CJG137",
+   "CJG141",
+   "CJG150"
+  ],
+  "source": {
+   "url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
+   "title": "Criminal Justice < Golden West College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 0,
+    "title": 0.667,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
+   }
+  },
   "listed": 8,
-  "text_chars": 0
+  "text_chars": 10692,
+  "text_truncated": false
  },
  {
   "control_number": "18420",
@@ -1827,7 +1926,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.821,
+  "coverage": 0.869,
   "codes_found": [
    "ANTHG100",
    "ANTHG130",
@@ -1847,6 +1946,8 @@
    "CMSTG265",
    "ECONG110",
    "ECONG130",
+   "ECONG170",
+   "ECONG175",
    "EDUCG180",
    "ETHSG103",
    "ETHSG120",
@@ -1868,6 +1969,8 @@
    "HISTG155",
    "HISTG161",
    "HISTG162",
+   "HISTG170",
+   "HISTG175",
    "HISTG180",
    "HISTG185",
    "PHILG150",
@@ -1907,11 +2010,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": null
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 84,
-  "text_chars": 5788
+  "text_chars": 5788,
+  "text_truncated": false
  },
  {
   "control_number": "19461",
@@ -2036,12 +2143,38 @@
   "title": "Esthetician",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-cert-achieve/",
+   "title": "Esthetician, Certificate of Achievement < Golden West College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3898,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/esthetician-cert-achieve/",
+    "title": "Esthetician, Certificate of Achievement < Golden West College",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95
+  }
  },
  {
   "control_number": "19851",
@@ -2275,12 +2408,38 @@
   "title": "Cosmetology",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-cert-achieve/",
+   "title": "Cosmetology, Certificate of Achievement < Golden West College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4223,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/cosmetology/cosmetology-cert-achieve/",
+    "title": "Cosmetology, Certificate of Achievement < Golden West College",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95
+  }
  },
  {
   "control_number": "30582",
@@ -3102,12 +3261,42 @@
   "title": "Administration of Justice",
   "award": "A.S. T Degree",
   "shape": "adt",
-  "method": "page_claimed",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "CJG110",
+   "CJG123",
+   "CJG128",
+   "CJG137",
+   "CJG140",
+   "CJG141",
+   "CJG150",
+   "ECONG160",
+   "POLSC1000",
+   "PSYCC1000",
+   "PSYCG140",
+   "SOCG100",
+   "SOCG125",
+   "STATC1000",
+   "STATC1000E"
+  ],
+  "source": {
+   "url": "https://catalog.cccd.edu/golden-west/pathways/career-education/criminal-justice-police-academy/administration-justice-ast/",
+   "title": "Administration of Justice, Associate in Science Degree for Transfer < Golden West College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "administration of justice, associate in arts degree administration of justice, associate in science degree for transfer",
+    "section_fit": 0.667,
+    "exact": 0
+   }
+  },
   "listed": 15,
-  "text_chars": 0
+  "text_chars": 3373,
+  "text_truncated": false
  },
  {
   "control_number": "33676",

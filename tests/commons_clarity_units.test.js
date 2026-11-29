@@ -16,7 +16,8 @@
 //       state's band in words, never as the program's units.
 // The sidecar is Chaffey's committed one with the builder's units entry and correction_rules flag laid over it (the
 // shape tests/commons_data_status_build_test.py (14b) pins), so the checks run before the nightly rebuild carries
-// them; once the committed sidecar carries them, (7) reads it as committed.
+// them; once the committed sidecar carries them, (7) reads it as committed. Since S754 the fixture also lays in each
+// gap program the committed census no longer lists (GAP_ROWS), so the wording checks run on any census.
 //
 // Run from repo root: `node tests/commons_clarity_units.test.js`.
 const fs = require("fs");
@@ -50,19 +51,55 @@ const UNITS = {
   "31891": { sum: [78, 78], printed: [18, 18], status: "unequal", measure: "units", against: "program" },
 };
 const CHAFFEY = JSON.parse(JSON.stringify(COMMITTED));
-/* The range case, Business 20677 (a Certificate of Achievement in the 16S/24Q band), passed in the census of
-   2026-11-18 23:45Z (run 44421998189) and left the committed sidecar. Its row as of 2026-11-17 stands in for the page's
-   rendering checks; every other row still comes from the committed file. */
-if (!CHAFFEY.programs.some((r) => r.cn === "20677")) {
-  const at = CHAFFEY.programs.findIndex((r) => r.cn === "31891");
-  CHAFFEY.programs.splice(at < 0 ? CHAFFEY.programs.length : at, 0, { cn: "20677", title: "Business",
-    award: "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units", cause: "units_unequal", lever: "reconcile_steps",
-    url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/20351" });
-}
+const M2 = JSON.parse(JSON.stringify(DATA));
+/* S754: the fixture holds its own gap. The first census under the no-hard-gates rules (run 46239078438, 2026-11-29
+   07:45Z) collects a program with unequal units with its gap noted, so Chaffey's committed row and sidecar list page
+   not found alone and the panel says, correctly, that the census does not list 42987 as still to pass. The page's
+   wording for a units cause still has to be right wherever a census lists one, so each program below that the
+   committed sidecar lacks is laid in as the census of 2026-11-28 22:59Z listed it (Chaffey's gap of 17 less its seven
+   page-not-found programs, which are still committed), and the college's row counts each one laid in: its cause, its
+   lever, the gap, and one fewer passing. A program the sidecar already holds is left as committed, except that the
+   three in UNITS are held to the units cause the checks read. On a census that lists them all, nothing is laid in. */
+const GAP_ROWS = [
+  { cn: "20736", title: "Gerontology", award: "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units", cause: "coverage_fails", lever: "reconcile_steps", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/19056" },
+  { cn: "45032", title: "California General Education Transfer Curriculum (Cal-GETC)", award: "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units", cause: "no_closed_list", lever: "program_course_file_refresh", url: null },
+  { cn: "30503", title: "CSU-GE", award: "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units", cause: "no_closed_list", lever: "program_course_file_refresh", url: null },
+  { cn: "30502", title: "IGETC: UC or CSU", award: "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units", cause: "no_closed_list", lever: "program_course_file_refresh", url: null },
+  { cn: "04779", title: "Commercial Music", award: "A.S. Degree", cause: "places_none", lever: "reader_page_assignment", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/musind" },
+  /* The range case, Business 20677 (a Certificate of Achievement in the 16S/24Q band), passed in the census of
+     2026-11-18 23:45Z (run 44421998189) and left the committed sidecar. Its row as of 2026-11-17 stands in for the
+     page's rendering checks. */
+  { cn: "20677", title: "Business", award: "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units", cause: "units_unequal", lever: "reconcile_steps",
+    url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/20351" },
+  { cn: "31891", title: "History", award: "A.A- T Degree", cause: "units_unequal", lever: "reconcile_steps", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/18892" },
+  { cn: "33233", title: "Music", award: "A.A- T Degree", cause: "units_unequal", lever: "reconcile_steps", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/music",
+    units: { sum: [19.5, 21.5], printed: [21, 23], status: "unequal", measure: "units", against: "program" } },
+  { cn: "07384", title: "Nursing VN to RN", award: "A.S. Degree", cause: "units_unequal", lever: "reconcile_steps", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/19122",
+    units: { sum: [45, 45], printed: [54, 55], status: "unequal", measure: "units", against: "program" } },
+  { cn: "04788", title: "Nursing: ADN", award: "A.S. Degree", cause: "units_unequal", lever: "reconcile_steps", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/19126",
+    units: { sum: [63.5, 63.5], printed: [72.5, 73.5], status: "unequal", measure: "units", against: "program" } },
+  { cn: "42987", title: "Physical Therapist Assistant", award: "A.S. Degree", cause: "units_unequal", lever: "reconcile_steps", url: "https://chaffey.curriqunet.com/catalog/iq/19210/program_index/pta" },
+];
+const ROW = (M2.colleges || []).find((c) => c && c.name === "Chaffey College") || {};
+const LAID = [];
+function count(key, name, by) { ROW[key] = ROW[key] || {}; ROW[key][name] = (ROW[key][name] || 0) + by; if (ROW[key][name] <= 0) delete ROW[key][name]; }
+GAP_ROWS.forEach((want) => {
+  const held = CHAFFEY.programs.find((r) => r.cn === want.cn);
+  if (!held) {
+    CHAFFEY.programs.push(JSON.parse(JSON.stringify(want)));
+    count("census_causes", want.cause, 1); count("census_levers", want.lever, 1);
+    ROW.census_gap = (ROW.census_gap || 0) + 1; ROW.census_passing = Math.max(0, (ROW.census_passing || 0) - 1);
+    LAID.push(want.cn);
+  } else if (UNITS[want.cn] && held.cause !== want.cause) {
+    count("census_causes", held.cause, -1); count("census_levers", held.lever, -1);
+    count("census_causes", want.cause, 1); count("census_levers", want.lever, 1);
+    held.cause = want.cause; held.lever = want.lever;
+    LAID.push(want.cn);
+  }
+});
 CHAFFEY.correction_rules = false;
 CHAFFEY.programs.forEach((r) => { if (UNITS[r.cn]) r.units = UNITS[r.cn]; });
 /* The census's new lever words, so the page draws what the rebuilt file will hold. */
-const M2 = JSON.parse(JSON.stringify(DATA));
 const lw = /"reconcile_steps": \("free", "([^"]+)"\s*"([^"]+)"\)/.exec(CENSUS);
 if (lw) M2.rule.levers.reconcile_steps = { kind: "free", what: lw[1] + lw[2] };
 
@@ -86,9 +123,15 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
 async function settle() { for (let i = 0; i < 30; i++) await tick(); }
 
 (async () => {
-  const chaffey = DATA.colleges.find((c) => c.name === "Chaffey College");
+  /* The row the page is given: the committed one, with each program the fixture laid in counted (S754). */
+  const chaffey = ROW;
   check("fixture: Chaffey's row holds units causes and a live census basis",
     chaffey && (chaffey.census_causes || {}).units_unequal > 0 && (chaffey.census_basis || {}).basis === "live" && chaffey.programs_file === SIDE, chaffey && chaffey.census_causes);
+  check("fixture: the sidecar lists the three units programs under the units cause, and the row counts them (" + LAID.length + " laid in)",
+    Object.keys(UNITS).every((cn) => CHAFFEY.programs.some((r) => r.cn === cn && r.cause === "units_unequal" && r.units))
+      && (chaffey.census_causes || {}).units_unequal >= Object.keys(UNITS).length
+      && chaffey.census_gap >= CHAFFEY.programs.filter((r) => LAID.indexOf(r.cn) >= 0).length,
+    [chaffey.census_causes, chaffey.census_gap, LAID]);
 
   // ── the panel at the units cause ──
   const a = load("#collect/college/chaffey-college/cause/units_unequal", M2, CHAFFEY);

@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 283,
  "with_closed_list": 264,
- "started": "2026-11-21T09:05:44Z",
+ "started": "2026-11-29T07:29:38Z",
  "pdf": {
   "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf",
   "access": "ok",
@@ -13,7 +13,7 @@
   "bytes": 9177448,
   "pages_total": 432,
   "error": null,
-  "chars_total": 1898533,
+  "chars_total": 1898163,
   "pypdf_accepted": 253,
   "sample": [
    "p130: 'Santa Clarita Community College District128\\nCREDIT PROGRAMS / COURSE DESCRIPTIONS\\nEARLY CHILDHOOD EDUCATION\\nof early care  and education in the United \\nStates, ethical standards, NAEYC professional \\npreparation standards, and the California'",
@@ -26,6 +26,14 @@
    "after_mode": false,
    "gated": false,
    "read": "heading"
+  },
+  "pinned": {
+   "37868": {
+    "page": 78,
+    "bound": true,
+    "through": 79,
+    "until_page": 79
+   }
   },
   "picks": [
    {
@@ -584,7 +592,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 206] Santa Clarita Community College District204 CREDIT PROGRAMS / COURSE DESCRIPTIONS MEDIA ENTERTAINMENT ARTS OR MEA-112 Exploring V ideo Studio Production .......................................2.0 MUSIC-114 D"
+    "opens": "[page 206] Santa Clarita Community College District204 CREDIT PROGRAMS / COURSE DESCRIPTIONS MEDIA ENTERTAINMENT ARTS OR MEA-112 Exploring Video Studio Production .......................................2.0 MUSIC-114 Di"
    },
    {
     "control_number": "16656",
@@ -1263,7 +1271,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 0.911,
-    "opens": "[page 179] College of the Canyons 177 CREDIT PROGRAMS / COURSE DESCRIPTIONS KINESIOLOGY - PHYSICAL EDUCATION KPEA-175B Intermediate Softball........................1.0 KPEA-195A Beginning V olleyball ...................."
+    "opens": "[page 179] College of the Canyons 177 CREDIT PROGRAMS / COURSE DESCRIPTIONS KINESIOLOGY - PHYSICAL EDUCATION KPEA-175B Intermediate Softball........................1.0 KPEA-195A Beginning Volleyball ....................."
    },
    {
     "control_number": "32727",
@@ -1382,7 +1390,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 0.96,
-    "opens": "[page 73] College of the Canyons 71 CREDIT PROGRAMS / COURSE DESCRIPTIONS ARCHITECTURAL DRAFTING ARCHT-260 3-D CAD for Modeling/Animation.....3.0 ID-102 Applied Color for Designers.............3.0 ID-104 Rapid V isualiz"
+    "opens": "[page 73] College of the Canyons 71 CREDIT PROGRAMS / COURSE DESCRIPTIONS ARCHITECTURAL DRAFTING ARCHT-260 3-D CAD for Modeling/Animation.....3.0 ID-102 Applied Color for Designers.............3.0 ID-104 Rapid Visualiza"
    },
    {
     "control_number": "35146",
@@ -1735,16 +1743,15 @@
     "control_number": "37868",
     "pages": [
      78,
-     79,
-     80,
-     81
+     79
     ],
     "named": true,
     "code": null,
     "cn_printed": false,
     "titled": true,
-    "coverage": 1.0,
-    "opens": "[page 78] Associate in Arts for Transfer Degree: Art History The Student Transfer Achievement Reform Act (Senate Bill 1440, now codified in California Education Code sections 66746-66749) guarantees admission to a C"
+    "coverage": 0.909,
+    "opens": "[page 78] Associate in Arts for Transfer Degree: Art History The Student Transfer Achievement Reform Act (Senate Bill 1440, now codified in California Education Code sections 66746-66749) guarantees admission to a C",
+    "pinned": true
    },
    {
     "control_number": "37953",
@@ -2037,7 +2044,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 0.926,
-    "opens": "[page 245] College of the Canyons 243 CREDIT PROGRAMS / COURSE DESCRIPTIONS PARALEGAL HIST-120H The Role of W omen in the History of the United States - Honors ..............3.0 HIST-130 Social and Cultural History of "
+    "opens": "[page 245] College of the Canyons 243 CREDIT PROGRAMS / COURSE DESCRIPTIONS PARALEGAL HIST-120H The Role of Women in the History of the United States - Honors ..............3.0 HIST-130 Social and Cultural History of "
    },
    {
     "control_number": "40090",
@@ -2142,7 +2149,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 306] Santa Clarita Community College District 304 CREDIT PROGRAMS / COURSE DESCRIPTIONS WELD-131 Non-Destructive Testing ..................3.0 WELD-132 Print Reading for W elders and Fabricators ..............."
+    "opens": "[page 306] Santa Clarita Community College District 304 CREDIT PROGRAMS / COURSE DESCRIPTIONS WELD-131 Non-Destructive Testing ..................3.0 WELD-132 Print Reading for Welders and Fabricators ................"
    },
    {
     "control_number": "40383",
@@ -2300,7 +2307,7 @@
     "cn_printed": false,
     "titled": true,
     "coverage": 1.0,
-    "opens": "[page 306] Santa Clarita Community College District 304 CREDIT PROGRAMS / COURSE DESCRIPTIONS WELD-131 Non-Destructive Testing ..................3.0 WELD-132 Print Reading for W elders and Fabricators ..............."
+    "opens": "[page 306] Santa Clarita Community College District 304 CREDIT PROGRAMS / COURSE DESCRIPTIONS WELD-131 Non-Destructive Testing ..................3.0 WELD-132 Print Reading for Welders and Fabricators ................"
    },
    {
     "control_number": "40486",
@@ -3449,7 +3456,7 @@
  "loads": 1,
  "pages_listed": 1,
  "pages_answered": 1,
- "seconds": 187.9,
+ "seconds": 144.0,
  "found": 249,
  "by_method": {
   "no_closed_list": 19,
@@ -3906,22 +3913,1244 @@
  "page_challenged": [],
  "coverage_bands": {
   "0.5-0.8": 7,
-  "0.8-1.0": 26,
-  "1.0": 216
+  "0.8-1.0": 27,
+  "1.0": 215
  },
  "would_extract": {
   "against": "kb/program_requirements_college/college_of_the_canyons",
-  "kept": 217,
+  "kept": 48,
   "kept_moved": 0,
-  "programs": 30,
+  "programs": 1,
   "list": [
    {
-    "control_number": "10298",
-    "title": "Computer Applications",
+    "control_number": "37868",
+    "title": "Art History",
+    "award": "A.A- T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=78",
+    "coverage": 0.909,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=78",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   }
+  ],
+  "held_worse_window": [
+   {
+    "control_number": "32723",
+    "title": "Kinesiology",
+    "award": "A.A- T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=179",
+    "coverage": 0.911,
+    "was_coverage": 0.933
+   }
+  ],
+  "held_no_gain": [
+   {
+    "control_number": "02275",
+    "title": "Administrative Assistant",
     "award": "A.S. Degree",
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=107",
     "coverage": 1.0,
-    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=107",
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "02276",
+    "title": "New Media Journalism",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=205",
+    "coverage": 0.919,
+    "was_coverage": 0.919
+   },
+   {
+    "control_number": "02279",
+    "title": "Engineering",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=138",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "02284",
+    "title": "Architectural Drafting",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=73",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "02285",
+    "title": "Welding Technology",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=305",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "02286",
+    "title": "Art",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=78",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "02290",
+    "title": "Spanish",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=216",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "02291",
+    "title": "Nursing: Registered Nurse",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=233",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "02294",
+    "title": "English",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=141",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "02297",
+    "title": "Mathematics",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=199",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "02302",
+    "title": "Administration of Justice",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=65",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "02305",
+    "title": "History",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=167",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "02309",
+    "title": "Hospitality Management",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=170",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "07287",
+    "title": "Biological Sciences",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=88",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "10297",
+    "title": "Human Resources Management",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "10302",
+    "title": "Interior Design",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=173",
+    "coverage": 0.969,
+    "was_coverage": 0.969
+   },
+   {
+    "control_number": "10307",
+    "title": "Early Childhood Education - Preschool",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=130",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "10308",
+    "title": "Early Childhood Education – Supervision & Administration of Children's Programs",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=131",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "10309",
+    "title": "Early Childhood Education - Infant/Toddler",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=130",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "10310",
+    "title": "Early Childhood Education - School-Age",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=130",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "10311",
+    "title": "Early Childhood Education - Special Education",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=130",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "10924",
+    "title": "Water Systems Technology",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=303",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "12409",
+    "title": "Accounting",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=92",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "14647",
+    "title": "Animation Production",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=203",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "14648",
+    "title": "Computer Animation",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=203",
+    "coverage": 0.941,
+    "was_coverage": 0.941
+   },
+   {
+    "control_number": "14705",
+    "title": "Photography",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=252",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "14706",
+    "title": "Commercial Photography",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=252",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "15316",
+    "title": "Interior Decorating – Home Staging and Visual Merchandising",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=175",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "15476",
+    "title": "Sound Arts",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=205",
+    "coverage": 0.914,
+    "was_coverage": 0.914
+   },
+   {
+    "control_number": "16623",
+    "title": "Video Game Animation",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=206",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16656",
+    "title": "Graphic and Multimedia Design",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=162",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16690",
+    "title": "Paralegal Studies",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=242",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16834",
+    "title": "American Sign Language Interpreting",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=288",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "16961",
+    "title": "Culinary Arts",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=120",
+    "coverage": 0.938,
+    "was_coverage": 0.938
+   },
+   {
+    "control_number": "17030",
+    "title": "Construction Management",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=116",
+    "coverage": 0.722,
+    "was_coverage": 0.722
+   },
+   {
+    "control_number": "17031",
+    "title": "Land Surveying",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=189",
+    "coverage": 0.917,
+    "was_coverage": 0.917
+   },
+   {
+    "control_number": "17747",
+    "title": "Theatre",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=298",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "17748",
+    "title": "Theatre - Performance",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=298",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "17967",
+    "title": "Architectural Drafting & Technology",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=72",
+    "coverage": 0.952,
+    "was_coverage": 0.952
+   },
+   {
+    "control_number": "17973",
+    "title": "Liberal Arts and Sciences: Mathematics and Science Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=194",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "17975",
+    "title": "Liberal Arts and Sciences: Humanities Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=193",
+    "coverage": 0.967,
+    "was_coverage": 0.967
+   },
+   {
+    "control_number": "18919",
+    "title": "Automotive Technology",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=83",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18947",
+    "title": "Accounting",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=92",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18948",
+    "title": "Animation Production",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=203",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18949",
+    "title": "Computer Animation",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=204",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18950",
+    "title": "Construction Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=116",
+    "coverage": 0.722,
+    "was_coverage": 0.722
+   },
+   {
+    "control_number": "18951",
+    "title": "Land Surveying",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=189",
+    "coverage": 0.917,
+    "was_coverage": 0.917
+   },
+   {
+    "control_number": "18993",
+    "title": "Water Systems Technology",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=303",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "19386",
+    "title": "Interior Design",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=174",
+    "coverage": 0.957,
+    "was_coverage": 0.957
+   },
+   {
+    "control_number": "20447",
+    "title": "Human Resources Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "20451",
+    "title": "Administrative Assistant",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=107",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "20452",
+    "title": "Computer Applications",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=106",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "20460",
+    "title": "Welding Technology",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=305",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "20463",
+    "title": "Graphic and Multimedia Design",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=162",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "20465",
+    "title": "Administration of Justice",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=66",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "30500",
+    "title": "General Education Development Preparation",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=326",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31354",
+    "title": "Theatre Arts",
+    "award": "A.A- T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=297",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31357",
+    "title": "Philosophy",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=249",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31733",
+    "title": "Geography",
+    "award": "A.A- T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=155",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32704",
+    "title": "Computer Science",
+    "award": "A.S. T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=113",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32727",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=79",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32817",
+    "title": "Administration of Justice",
+    "award": "A.S. T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=65",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32829",
+    "title": "History",
+    "award": "A.A- T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=166",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32895",
+    "title": "Philosophy",
+    "award": "A.A- T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=249",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "33814",
+    "title": "Sustainable Design and Development",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=73",
+    "coverage": 0.96,
+    "was_coverage": 0.96
+   },
+   {
+    "control_number": "35653",
+    "title": "Biology",
+    "award": "A.S. T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=87",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36092",
+    "title": "Culinary Arts",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=120",
+    "coverage": 0.938,
+    "was_coverage": 0.938
+   },
+   {
+    "control_number": "36124",
+    "title": "Web Development",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=107",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36125",
+    "title": "Web Development",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=108",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36156",
+    "title": "Web Publishing and Design",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=108",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36163",
+    "title": "Web Publishing and Design",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=109",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36648",
+    "title": "Environmental Science",
+    "award": "A.S. T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=148",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36794",
+    "title": "Music",
+    "award": "A.A- T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=219",
+    "coverage": 0.875,
+    "was_coverage": 0.875
+   },
+   {
+    "control_number": "36888",
+    "title": "Management Tool Box",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=321",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36890",
+    "title": "Workplace Essentials",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=321",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36984",
+    "title": "Technical Theatre",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=299",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36993",
+    "title": "Technical Theatre",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=299",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36998",
+    "title": "Construction Technology",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=116",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "37004",
+    "title": "Construction Technology",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=116",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "37584",
+    "title": "Master Gardener",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=378",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "37867",
+    "title": "Economics",
+    "award": "A.A- T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=134",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "37994",
+    "title": "Career Strategist",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=322",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "38342",
+    "title": "Supervisor’s Roadmap",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=320",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "38346",
+    "title": "Mindful Co-worker",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=323",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "38347",
+    "title": "Navigating Mental Health Issues in the Workplace",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=323",
+    "coverage": 0.5,
+    "was_coverage": 0.5
+   },
+   {
+    "control_number": "38348",
+    "title": "Survive and Thrive in the Workplace",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=323",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "38688",
+    "title": "English as a Second Language (ESL) for College Preparation I",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=339",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "39046",
+    "title": "College Success Toolkit",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=326",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "39188",
+    "title": "Instructional Aide Training",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=334",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "39755",
+    "title": "Essential Arithmetic Skills",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=348",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "39756",
+    "title": "Essential Pre-Algebra Skills",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=348",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "39757",
+    "title": "Essential Beginning Algebra Skills",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=348",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40224",
+    "title": "English as a Second Language (ESL) for College Preparation II",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=340",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40362",
+    "title": "Metal Fabrication",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=306",
+    "coverage": 0.857,
+    "was_coverage": 0.857
+   },
+   {
+    "control_number": "40364",
+    "title": "Semi-Automatic Welding",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=306",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40387",
+    "title": "Paralegal Studies",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=242",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40388",
+    "title": "Architectural Computer Aided Drafting",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=73",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40415",
+    "title": "Transmission Service Technician",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40417",
+    "title": "Wine and Beer Studies",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=310",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40418",
+    "title": "Gas Tungsten Arc Welding",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=305",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40419",
+    "title": "Robotic Welding Automation",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=306",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40420",
+    "title": "Structural Steel Welding",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=306",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40486",
+    "title": "Interior Design – Set Decorator for TV and Film",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=175",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40494",
+    "title": "Medical Office Administrative Assistant",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=109",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40631",
+    "title": "Law Enforcement Technology",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=191",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40666",
+    "title": "Law Enforcement Technology",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=191",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "40912",
+    "title": "Yoga Teacher Training",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=380",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "41610",
+    "title": "Project Management for Non-Project Managers",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=320",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "41615",
+    "title": "Baking Fundamentals",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=332",
+    "coverage": 0.667,
+    "was_coverage": 0.667
+   },
+   {
+    "control_number": "42067",
+    "title": "Emerging Leaders",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=322",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "42191",
+    "title": "Electronic Music",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=221",
+    "coverage": 0.9,
+    "was_coverage": 0.9
+   },
+   {
+    "control_number": "42193",
+    "title": "Music Composition",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=221",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "42217",
+    "title": "English for the Workplace",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=340",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "42218",
+    "title": "Understanding Trauma in Children and Youth Training",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=378",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "42349",
+    "title": "Therapeutic Rehabilitation Technician",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=375",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "42547",
+    "title": "Essential Intermediate Algebra Skills: Polynomials",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=348",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "42550",
+    "title": "Essential Intermediate Algebra Skills: Functions and Rational Exponents",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=348",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "42737",
+    "title": "Tooling and Milling",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=196",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "42843",
+    "title": "Clinical Laboratory Scientist Program",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=101",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "42937",
+    "title": "Physical Fitness Preparation for Public Safety",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=378",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43312",
+    "title": "Supporting and Empowering Veterans",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=378",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43389",
+    "title": "Intermediate Conversational English",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=339",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43390",
+    "title": "Beginning Conversational English",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=338",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43392",
+    "title": "Commercial Photography",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=252",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43730",
+    "title": "Fundamental Teaching Skills for Higher Education",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=334",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43783",
+    "title": "21st Century Teaching Practices",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=334",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "43916",
+    "title": "American Sign Language – Deaf Studies",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=288",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44100",
+    "title": "Intermediate American Language and Culture",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=339",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44101",
+    "title": "Advanced American Language and Culture",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=339",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44236",
+    "title": "Essential Workforce Skills for Health Professions",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=322",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44237",
+    "title": "Executive Functioning Skills",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=377",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44238",
+    "title": "Keyboarding and Document Processing",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=329",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44260",
+    "title": "Building Performance",
+    "award": "Baccalaureate of Science (B.S.) Degree.",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=71",
+    "coverage": 0.976,
+    "was_coverage": 0.976
+   },
+   {
+    "control_number": "44285",
+    "title": "Dance",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=124",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44382",
+    "title": "Baking and Pastry",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=121",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44447",
+    "title": "Physical Therapist Assistant",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=255",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44479",
+    "title": "Drafting for the Entertainment Industry (AutoCAD)",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=376",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44480",
+    "title": "Basic Computer Drafting for the Entertainment Industry",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=376",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44635",
+    "title": "Physical Therapist Assistant Essential Lab Skills",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=360",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44636",
+    "title": "Math and Professional Skills for Healthcare Careers",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=343",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44804",
+    "title": "Fundamental Skills in Diagnostic Medical Sonography",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=333",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44811",
+    "title": "Career Preparation for Occupational Therapy Assistants",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=354",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44813",
+    "title": "Public Speaking for Interviews and the Workplace",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=328",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "44814",
+    "title": "Public Speaking for Social Meida and the Workplace",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=328",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "45077",
+    "title": "Occupational Therapy Assistant",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=237",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "45180",
+    "title": "Diagnostic Medical Sonography",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=126",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "45756",
+    "title": "UCTP Chemistry",
+    "award": "A.S. T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=97",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "45876",
+    "title": "Mock Trial",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=357",
+    "coverage": 0.5,
+    "was_coverage": 0.5
+   }
+  ],
+  "held_opens_on_list": [],
+  "only": [
+   "37868"
+  ],
+  "not_named": [
+   {
+    "control_number": "02277",
+    "title": "Computer Science",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=113",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=113",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "10312",
+    "title": "Restaurant Management",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=171",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=171",
     "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
@@ -3932,7 +5161,27 @@
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=291",
     "coverage": 1.0,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=291",
-    "was_coverage": 0.778,
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "15477",
+    "title": "Filmmaking",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=204",
+    "coverage": 0.914,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=204",
+    "was_coverage": 0.914,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "16962",
+    "title": "Automotive Technology",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -3942,7 +5191,7 @@
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=286",
     "coverage": 1.0,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=286",
-    "was_coverage": 0.875,
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -3952,27 +5201,7 @@
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=195",
     "coverage": 0.949,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=195",
-    "was_coverage": 0.661,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "18021",
-    "title": "Psychology",
-    "award": "A.A. Degree",
-    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=264",
-    "coverage": 1.0,
-    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=264",
-    "was_coverage": 0.95,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "18979",
-    "title": "Sociology",
-    "award": "A.A. Degree",
-    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=292",
-    "coverage": 1.0,
-    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=292",
-    "was_coverage": 0.96,
+    "was_coverage": 0.949,
     "was_method": "pdf_pages"
    },
    {
@@ -3981,18 +5210,8 @@
     "award": "A.A. Degree",
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=103",
     "coverage": 1.0,
-    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=104",
-    "was_coverage": 0.923,
-    "was_method": "pdf_pages"
-   },
-   {
-    "control_number": "30836",
-    "title": "Sociology",
-    "award": "A.A- T Degree",
-    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=292",
-    "coverage": 1.0,
-    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=292",
-    "was_coverage": 0.923,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=103",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -4002,7 +5221,7 @@
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=263",
     "coverage": 1.0,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=263",
-    "was_coverage": 0.95,
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -4016,13 +5235,13 @@
     "was_method": "pdf_pages"
    },
    {
-    "control_number": "32723",
-    "title": "Kinesiology",
+    "control_number": "32896",
+    "title": "English",
     "award": "A.A- T Degree",
-    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=179",
-    "coverage": 0.911,
-    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=178",
-    "was_coverage": 0.933,
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=141",
+    "coverage": 0.963,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=141",
+    "was_coverage": 0.963,
     "was_method": "pdf_pages"
    },
    {
@@ -4032,17 +5251,27 @@
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=202",
     "coverage": 1.0,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=202",
-    "was_coverage": 0.929,
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
-    "control_number": "36117",
-    "title": "Social Justice Studies",
-    "award": "A.A- T Degree",
-    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=293",
+    "control_number": "35146",
+    "title": "Digital Office",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=328",
     "coverage": 1.0,
-    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=293",
-    "was_coverage": 0.778,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=328",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "36218",
+    "title": "Residential Repair Technician",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=331",
+    "coverage": 0.5,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=331",
+    "was_coverage": 0.5,
     "was_method": "pdf_pages"
    },
    {
@@ -4052,7 +5281,27 @@
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=149",
     "coverage": 1.0,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=149",
-    "was_coverage": 0.929,
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "36619",
+    "title": "Spanish for Healthcare Workers",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=374",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=374",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "36793",
+    "title": "Hospitality Management",
+    "award": "A.S. T Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=170",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=170",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -4062,7 +5311,7 @@
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=160",
     "coverage": 1.0,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=160",
-    "was_coverage": 0.889,
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -4072,27 +5321,17 @@
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=161",
     "coverage": 1.0,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=161",
-    "was_coverage": 0.912,
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
-    "control_number": "37868",
-    "title": "Art History",
-    "award": "A.A- T Degree",
-    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=78",
+    "control_number": "38345",
+    "title": "Fundamentals of Communication",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=322",
     "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "37953",
-    "title": "Anthropology",
-    "award": "A.A- T Degree",
-    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=69",
-    "coverage": 1.0,
-    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=69",
-    "was_coverage": 0.895,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=322",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -4102,7 +5341,17 @@
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=193",
     "coverage": 1.0,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=193",
-    "was_coverage": 0.895,
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "38685",
+    "title": "Digital Publishing for the Office",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=328",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=328",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -4112,7 +5361,7 @@
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=245",
     "coverage": 0.926,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=245",
-    "was_coverage": 0.815,
+    "was_coverage": 0.926,
     "was_method": "pdf_pages"
    },
    {
@@ -4122,7 +5371,57 @@
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=156",
     "coverage": 0.967,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=156",
-    "was_coverage": 0.951,
+    "was_coverage": 0.967,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "40227",
+    "title": "Business of Acting",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=376",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=376",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "40248",
+    "title": "Occupational Safety Health Administration (OSHA) Construction Certification",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=331",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=331",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "40383",
+    "title": "Advanced Diagnosis and Performance",
+    "award": "A.S. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "40384",
+    "title": "Advanced Diagnosis and Performance",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "41576",
+    "title": "Music",
+    "award": "A.A. Degree",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=219",
+    "coverage": 0.733,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=219",
+    "was_coverage": 0.733,
     "was_method": "pdf_pages"
    },
    {
@@ -4132,7 +5431,17 @@
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=92",
     "coverage": 1.0,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=92",
-    "was_coverage": 0.929,
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "42674",
+    "title": "Certified Paralegal Exam Test Preparation",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=356",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=356",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -4146,13 +5455,73 @@
     "was_method": "pdf_pages"
    },
    {
+    "control_number": "42930",
+    "title": "Medical Scribe",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=352",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=352",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "42935",
+    "title": "Entrepreneurship",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=320",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=320",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "42936",
+    "title": "Personal Care Aide Training",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=357",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=357",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
     "control_number": "43271",
     "title": "Law, Public Policy, and Society",
     "award": "A.A- T Degree",
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=242",
     "coverage": 0.83,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=242",
-    "was_coverage": 0.7,
+    "was_coverage": 0.83,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "43310",
+    "title": "Crime and Intelligence Analysis",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=316",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=316",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "43311",
+    "title": "Welding Safety – Welding Lab Skills Enhancement",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=380",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=380",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "43386",
+    "title": "Library and Internet Research Skills",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=326",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=326",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
@@ -4166,6 +5535,16 @@
     "was_method": "pdf_pages"
    },
    {
+    "control_number": "43549",
+    "title": "Commercial Music",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=220",
+    "coverage": 0.818,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=220",
+    "was_coverage": 0.818,
+    "was_method": "pdf_pages"
+   },
+   {
     "control_number": "43782",
     "title": "Nursing Skills Lab",
     "award": "Noncredit program",
@@ -4176,22 +5555,42 @@
     "was_method": "pdf_pages"
    },
    {
+    "control_number": "44478",
+    "title": "Drafting for the Entertainment Industry (Vectorworks)",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=376",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=376",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "44637",
+    "title": "QuickBooks Online",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=329",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=329",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
     "control_number": "44657",
     "title": "Public Health",
     "award": "A.S. T Degree",
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=163",
     "coverage": 1.0,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=163",
-    "was_coverage": 0.967,
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
    {
-    "control_number": "45268",
-    "title": "Sustainable Resources, Energy Management, and Environmental Ethics",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=150",
+    "control_number": "44812",
+    "title": "Police Defensive Tactics and Arrest & Control",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=317",
     "coverage": 1.0,
-    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=150",
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=317",
     "was_coverage": 1.0,
     "was_method": "pdf_pages"
    },
@@ -4206,66 +5605,76 @@
     "was_method": "pdf_pages"
    },
    {
+    "control_number": "45340",
+    "title": "eSports and Interactive Media",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=342",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=342",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "45341",
+    "title": "Written Exam and Interview Workshop for Public Safety Entry & Promotion",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=317",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=317",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
     "control_number": "45528",
     "title": "Modern Policing",
     "award": "A.S. Degree",
     "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=66",
     "coverage": 0.951,
     "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=66",
-    "was_coverage": 0.878,
+    "was_coverage": 0.951,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "45610",
+    "title": "Essential Skills for Microsoft Windows and Keyboarding",
+    "award": "Noncredit program",
+    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=329",
+    "coverage": 1.0,
+    "was_url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=329",
+    "was_coverage": 1.0,
     "was_method": "pdf_pages"
    }
   ],
-  "held_worse_window": [],
-  "held_no_gain": [
-   {
-    "control_number": "31354",
-    "title": "Theatre Arts",
-    "award": "A.A- T Degree",
-    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=297",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
-    "control_number": "32829",
-    "title": "History",
-    "award": "A.A- T Degree",
-    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=166",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   }
-  ],
-  "held_opens_on_list": [],
   "refused_passing": [],
   "forced_unbound": []
  },
  "fingerprints": {
   "02275": {
-   "sha256": "dfa835af19f40e31ac3287fb06ad23bbf227a36e183ad128177ba3668baac5e2",
+   "sha256": "fb7eec0fbb488195b2b16d586deabcb667b0b11f26136032ce2e130d3e7f7df3",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=107"
   },
   "02276": {
-   "sha256": "45352be5ef829e20bebf0c3076348932836488b8d4c95865cd92e79063d86515",
+   "sha256": "1c300bb080bc7b2df3e2ad8bbf3d1ee6cd785fc9fc26e1e2e822fc7ab7ae4703",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=205"
   },
   "02277": {
-   "sha256": "318bf6ae1f1829519d7507117c01652ca173d403c509b3f123e6988f1c519a50",
+   "sha256": "456c1659d6e52682fb7efe9e6d68aac388172695ae591445f7cb759af42a23d1",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=113"
   },
   "02279": {
-   "sha256": "da6d3d0dbc102b7d60e7d5a0e138d1c9d151fc4f42f1c3486d1629499ff61bc8",
+   "sha256": "a386d98f3a0de12f19c15e209d62629b379f92488bbbe5143bcc8833ea902d1e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=138"
   },
   "02284": {
-   "sha256": "55f9da24e5323bc4741ec7f45b6acf825cf172457dd826cf7c11636d3a3abe80",
+   "sha256": "be9ce98ba0c31b280d7bb5a851483be243e428a2aa581c30cd672c95648519c5",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=73"
   },
   "02285": {
-   "sha256": "204991cdde21f3f147ec2798b884091fcad4c35ef561ee56aa750d1332ce39f2",
+   "sha256": "6968e1b88116c338151977197737ffbabdb1367a2f53544979fe1e44c0fd3171",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=305"
   },
   "02286": {
-   "sha256": "f49920b6f9407ffb4027c39ef1c6714f5bb23c8691b6eea1a26375c78607bfcc",
+   "sha256": "e71f56734d51ac79ec0e7e155cb5d4ecd24c2d88e6708f4c1b838bf1d0223084",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=78"
   },
   "02288": {
@@ -4273,75 +5682,75 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=214"
   },
   "02290": {
-   "sha256": "55902481b9b37e9d5e4d0e72d99c32f40b256c0c477ff46dccc14901eddb323c",
+   "sha256": "f3984e7c3eb11ecab02f97a0a2874f7c69475696ecf73e1767790020afd36cc4",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=216"
   },
   "02291": {
-   "sha256": "1c647a1d69657c47917529288c21a1d8fdea2f6ad27aa6985690edcd4559d590",
+   "sha256": "70cacd663a18f35b4086310bb9ea2c0fd8b8d41efaaa574a48b4d7be434a1c8e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=233"
   },
   "02294": {
-   "sha256": "3e3769fea0733944ad53fc8a575b1be399474c563fb4d47bb426729b4731c36c",
+   "sha256": "8cc8bb94906a800c45ae6c7346c39b7b24852ec640bf9518e58d488769c9695b",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=141"
   },
   "02297": {
-   "sha256": "71520bf38cfbd239968c39ccabaa5ce23cc7ff65d7379cb7ccc7a44119731cb4",
+   "sha256": "1c33352a065e4382f0457a0ce84c9075f3710aa7c5c62295d3453dda91c0b740",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=199"
   },
   "02302": {
-   "sha256": "c377fd06104b21e81b45581aa5f6ce2af0b3f3976f77bb1c948170524e3c30ec",
+   "sha256": "280bb5796d7a78eb387d8d614c8fc84e2cd05375bdbd70cc7ff4b717f56ca524",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=65"
   },
   "02305": {
-   "sha256": "f48dfee7c3369fe0e9f58fd6c1a944011c6d37ac7f66434af50641b570560677",
+   "sha256": "149ade6d766581ca229d2753eac464442a5d552d63db4de0dd699f8533c333f8",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=167"
   },
   "02309": {
-   "sha256": "32f6ea070b475924a0c3e35fa11e202fc9b607724f87616f1a440a30ca296807",
+   "sha256": "d817e71d1df31a682d739d11071fb122642c67108b801b0037fdffa3c5698728",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=170"
   },
   "07287": {
-   "sha256": "de1ea39a2c13448bbd4e312e3fb59a736858b8bb632e11447a406a34bcf1e57d",
+   "sha256": "8f0122e72dc8067aecad4c8b16770e6449ababa2f2d5f476ded0e04f4fdc8371",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=88"
   },
   "10297": {
-   "sha256": "f24552223328e86e6da8fcf1a8731a24b1ae3ca4445fb5330d9ede5c5721130d",
+   "sha256": "2d04685733b3dfbfaee734ca677f130a58a520a8d75e2e2c8cba5082a4dbd072",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93"
   },
   "10298": {
-   "sha256": "dfa835af19f40e31ac3287fb06ad23bbf227a36e183ad128177ba3668baac5e2",
+   "sha256": "fb7eec0fbb488195b2b16d586deabcb667b0b11f26136032ce2e130d3e7f7df3",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=107"
   },
   "10302": {
-   "sha256": "b270ae4cd45b95cb16cd8b5423dfd4bd549d9854b93cc519883ab06248db3274",
+   "sha256": "42c6d0263e7d92c963517615beab4de160a46498ed12d7c52c1d119a1c2b2f22",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=173"
   },
   "10307": {
-   "sha256": "da8ed7f7234410b56af89f8811108a18088e570eff34b94e0bc8147665307712",
+   "sha256": "2216539059b87b6e4dbb1195572639206408f8687b62354cf007f48eba49174b",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=130"
   },
   "10308": {
-   "sha256": "f5d855d003b8d090d14fda947a05d797359f817d1f5418b793388f6b54c0a97d",
+   "sha256": "fc75e5d8c0ec7ac3056b6229d881df8ec9f4fd6c49fb9ec20d8b5a22858016aa",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=131"
   },
   "10309": {
-   "sha256": "e68ec40f7ec03aec8e65e49b7f0a3ed89a70d6eacf43c695bdce355b9fce2ac3",
+   "sha256": "9e6e1e9c81e798eac81ebc33fc691fadfb1387813555fc217ddef1f5f87aceeb",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=130"
   },
   "10310": {
-   "sha256": "2549e3a51e8c290d5cda10569aa0cf940df2c3f16351914ff9a20cd1695b560d",
+   "sha256": "f622dec142df0f49bde15d6ae60389f8ebaec8ad20ee76189ee4cb5fcb000f19",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=130"
   },
   "10311": {
-   "sha256": "f5cf4d51abacbb0414f61b81d68d48ab1c83b291494976893c9d00664f70f6e1",
+   "sha256": "566f6f5535093f525339a9c4bdf9159a2fe445d52e795d07dbd6a4da3afcf08e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=130"
   },
   "10312": {
-   "sha256": "b3e9602e05db417ca7f14d6427f25b7e84484112394a5ee5b36fe8d2d704f2a3",
+   "sha256": "cb2a06e4e31651e3fa1c77b6b67ed17053ba9c1b8f16a25369d0bcdfc5031b10",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=171"
   },
   "10318": {
-   "sha256": "d2b834b47444bd72d37311c808dbb46816ec3f9308d2457f7179ad6f79525143",
+   "sha256": "90a93dc809b61b42682af287d3b546c5979634644c73d71c58f1f6c9dc9e1271",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=291"
   },
   "10564": {
@@ -4349,79 +5758,79 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=152"
   },
   "10924": {
-   "sha256": "769a727e85b4681253e10de79bd45816c5a7582975a770a241742d623e1b590a",
+   "sha256": "88c12ee15c880c712e7b05616d0d588b0ab3e18e505d2bb8ef6e447f7ddb10d7",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=303"
   },
   "12120": {
-   "sha256": "0a3ec33d5813ef4bb5e6f3a9a8e3cbdea28ca16a3309819232aa29eb6794dd8a",
+   "sha256": "9df17d5c8e4193c6adec835eca5c46965831f6cb5fd9458cd4c085578ffa61a8",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=229"
   },
   "12409": {
-   "sha256": "f07610572829ac4de311eb051992983ebe12ddc4c3d4352f4d42fb5170fccc9b",
+   "sha256": "ea0438134275adc3d37efbd5e6381b1910c16c390a26673d098a402c8171befb",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=92"
   },
   "14647": {
-   "sha256": "d1924365514db675cdaa0a49fd01d880098496d86d86653b6b94082d36b6343f",
+   "sha256": "9fa90750bdc530830d73ac523721f8962a79202dbca12ee69ed69f4c4ce33b06",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=203"
   },
   "14648": {
-   "sha256": "0178c1d4d9e99b719c12a122762811942d8e0a5469d18e75c805c3ba79c41569",
+   "sha256": "feff758b7caff09ac2975794231a89641d6c00043f072269a838626b500425a3",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=203"
   },
   "14705": {
-   "sha256": "6e56169b15ac735dc31296544d1fcdb7a8a8cb219a87e00a9466c30d1d468156",
+   "sha256": "0d08d35997f4488f448244b7d1cb3f4104b8e73f1513ba12b95a5b86b7401b1f",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=252"
   },
   "14706": {
-   "sha256": "b4d532e547942c8c427e1efba2872a1df92484ac3dd30cf3bc39a0b88bd7c16e",
+   "sha256": "658beffa1f286cbc286869f3586bde724d42aadb6a8e44a3fb66f6b5cc5015d7",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=252"
   },
   "15316": {
-   "sha256": "ca3a5c1caa45fc664302ce619934af6e146236c2d9d958c7ba8534f5021788ff",
+   "sha256": "f08b6be5312c0caf5e10f5b63bea8f54f6503f5b166b6c9bfe4ea9abd07ea50d",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=175"
   },
   "15476": {
-   "sha256": "5211015fcb3eaec1f0bc09ffdc3ab87e0da0b066c1ca757de6aadefd2aff6a3a",
+   "sha256": "9f3be7a9f935c24052f5d949adb94e03b9e045192bad3ec02a4601d58138c4a3",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=205"
   },
   "15477": {
-   "sha256": "ed82fbf2d2fe3f6ce5fb577d56c6fe9c1fce34ef13a6f5fc40784453a7d80e83",
+   "sha256": "23f7098aa9a762a06a7ed975e346352868956f9d69568396fc19614aadb42c21",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=204"
   },
   "16623": {
-   "sha256": "89b2353b3fe9f1d9b8f1608f1ca1fd5d26826ef37819e85e888919a703d6a552",
+   "sha256": "a1769ff8ff8e7d45852e754a59becf08350226d11c5db1ed6dbce352769bb527",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=206"
   },
   "16656": {
-   "sha256": "bae4717d45f05bf5f47885d76d2d1692b470f30957ea48e8270101a3eed1a37a",
+   "sha256": "81aeb7124e3c6dc65c262f60f8c63599439c5a3ed61e95704aba54b49c7ee437",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=162"
   },
   "16690": {
-   "sha256": "ae06d9f56bf380e783ada05392ed233c56cb22ed91b2336beabc5782a469678d",
+   "sha256": "4df629069c1d5d3ce820a4570f456288c2f9deb60dc7bba4152fe96519d88569",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=242"
   },
   "16834": {
-   "sha256": "a45d7d0bb075d4336936164e458029d52bcee7728a65cef124e1ed0f0193cfea",
+   "sha256": "19f7d6b1928302b8811db10ae1f4dd4aadb7bb28a459a54c105705c6802ec2de",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=288"
   },
   "16961": {
-   "sha256": "41bf07cc454d1b18d9c21bfc3ea1c54cd68ae15bb8543040fbf11be1d093d981",
+   "sha256": "face0ccab26db9ace4b87678f04704bf383305635c1aec124e59118ae406b942",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=120"
   },
   "16962": {
-   "sha256": "56862830ab9bc870c5afdccd4330bc48b1718cd11298584d6aaf1c3516ef709c",
+   "sha256": "68207dc451aee5f06b8434cf3149d3f848d120df045ee7b70523d17e36dc878c",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84"
   },
   "16978": {
-   "sha256": "89d47878854ca3583ef8895f0edac14569fed8369321881df1411f41e0bd5317",
+   "sha256": "91a4771d34de1ba566167794b7716963a4698b3c34dbb0387930609c7e0d6983",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=286"
   },
   "17030": {
-   "sha256": "4a3e9e782756ec8d66629d27ee4bc4dbddf638577f25e948f54e6e23bf8c0f15",
+   "sha256": "2ebc4d3a46ca1c7baa59416273bce6e585d61e0d6121bcded46e6cc80ddac795",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=116"
   },
   "17031": {
-   "sha256": "7287196f3a6ecfed4985d59eef4f5cd49aa3c5f0cb79efa02faf944f455bd1cc",
+   "sha256": "f45a579051ef01de5abdde36676a0e9d3320a3dc2d3310b35124dc3ee4079d31",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=189"
   },
   "17569": {
@@ -4429,27 +5838,27 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=116"
   },
   "17747": {
-   "sha256": "ddfbca513500c8d3aac75a1904a022dc91e0713d822639be34f73caaf30fc9af",
+   "sha256": "71fb80a5e1ed136474df77bd552314aeeffbadf103368d62b492026ec59b9045",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=298"
   },
   "17748": {
-   "sha256": "78de3131bb89b3d2d05f5a3b720d0bc02bb31584038fc721fce2c036b8a99669",
+   "sha256": "ef7062524948e7102b00e84702426f71aa7514206a6b56a8f216ef56dbe86a55",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=298"
   },
   "17967": {
-   "sha256": "2510cae1643ad9a58c648e16a07a29ffff55c047789b2a2e6b585f6fb111b84b",
+   "sha256": "16b6b3098736526aba2ea1213d7e45617bd6c26ed37ae2f22b0e72b832ce5c97",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=72"
   },
   "17973": {
-   "sha256": "3a7b2a0add71a9285388baae2b7c630ba77b17bba4ccbb5b597db36436486d0e",
+   "sha256": "a478e6637ff63a6007855d4f38bc4d32e52d88bacbc43b533547f8c2c9cf0f5f",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=194"
   },
   "17974": {
-   "sha256": "fe914523e46cb4bdc69f236702482bdb2c8837fe8090d674ea504d9c92f1aeb5",
+   "sha256": "12efe1e66fadeaaac8a7f8de801ec426fc8a300f4ecac8f33383fbee04ca8f3e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=195"
   },
   "17975": {
-   "sha256": "551762f7664d773c867ce2763c3f77a998239cf4df07ca0af5ff913c9cd5207d",
+   "sha256": "e0bb68ab9edf22850fa1ce7f42676b7021f5b7c4ef191eded5822c5dc281cc44",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=193"
   },
   "18021": {
@@ -4457,27 +5866,27 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=264"
   },
   "18919": {
-   "sha256": "895178f70fc9044f791158596ae516bed51320b5fd282be74589055b666428b8",
+   "sha256": "e23687baa26398f7d3a2265b79749c414355333b2f245aaaddb2a5c2380819ad",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=83"
   },
   "18947": {
-   "sha256": "f07610572829ac4de311eb051992983ebe12ddc4c3d4352f4d42fb5170fccc9b",
+   "sha256": "ea0438134275adc3d37efbd5e6381b1910c16c390a26673d098a402c8171befb",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=92"
   },
   "18948": {
-   "sha256": "c182484b83cb87235319f14344bb9dcb7763c78f0c8f291d63fff0491e8acdf8",
+   "sha256": "fb83ad1cf0a2ff12c8538ccb001abfe6d18acd8416242123be417eac5916e8e6",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=203"
   },
   "18949": {
-   "sha256": "3e782ac2435c8a7e8d65d3152c0f9b1b780cd937e116f797fc000ee6c45a2050",
+   "sha256": "349fe910efe3796f16cf940042f6ae0ab484d0278fb1d79b40b8cf38042ed222",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=204"
   },
   "18950": {
-   "sha256": "4a3e9e782756ec8d66629d27ee4bc4dbddf638577f25e948f54e6e23bf8c0f15",
+   "sha256": "2ebc4d3a46ca1c7baa59416273bce6e585d61e0d6121bcded46e6cc80ddac795",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=116"
   },
   "18951": {
-   "sha256": "7c5176a50f0920287ad2804184efa7e41115257f53de9086051db0c45e0b9d07",
+   "sha256": "ccdb5c717e2b900f1213694453f6bfcec95aa1629cc8f8eb14d54912207b042a",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=189"
   },
   "18979": {
@@ -4485,39 +5894,39 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=292"
   },
   "18993": {
-   "sha256": "c9084a09e32c2f923f130b701db522e19512185175f2f536da36bd01866042f8",
+   "sha256": "bc197694548320171f14cbc299019fe9bac63950cf41e75f9356742a7b6d9f66",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=303"
   },
   "19386": {
-   "sha256": "1794345bb6da42cc685e04edbbb3207652e371b253e4568f1840f54680897401",
+   "sha256": "9358ac21226e5f9b9c16a3f6fdfa899cf525312a99a73ee59e08e5401c6b6e15",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=174"
   },
   "20447": {
-   "sha256": "1e6938464c9d5d693cafdcc4233bde0874f23f9ffafd4baba4fbad60dc91bea4",
+   "sha256": "a07999585f2eb15c2b0ce53706acbe6c037a751bfe111a75588fe47ad2fe472e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=93"
   },
   "20451": {
-   "sha256": "ae51a2c97b83bd8acaf94a06219921b563358756a5db3676ec63d0ae8a26e72c",
+   "sha256": "c6735c166194a113a8de6c38e35b8b19e23a7ff8e2484e0c5a56d7085ff92c4b",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=107"
   },
   "20452": {
-   "sha256": "b10f116dc290da5995e7a7747f61176401ad21cd453747bff2b83d919acbd905",
+   "sha256": "ba8020832dccf14088087cdb68e8e9e1d02059d26961a3e21a952b8a8bc605a4",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=106"
   },
   "20458": {
-   "sha256": "b7f8d3f5c3f952d3b5483af9c761d4da6444def79f38ae1ee68fa816961ecea7",
+   "sha256": "53a532d9710bd25baecd522b26c0199ab2508716b6751ec03e49e37e9e41a4d1",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=228"
   },
   "20460": {
-   "sha256": "20f55d991b1929ba6f62c6572550b09da9b867b04a27d2a6e4a3ee1e03ce59a3",
+   "sha256": "bb45194668145e4a67d10e90eb90f4a492e528b9430069cd920aa49708aaada9",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=305"
   },
   "20463": {
-   "sha256": "86d2cca02dc8226f6a1228e10a9c912d65d88813349463121a4964db14c1847d",
+   "sha256": "274a156e44e3c2a23b46dd70dd05dd6e793fc3085d38164e7c3ccb76487fca41",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=162"
   },
   "20465": {
-   "sha256": "938d952e1f6fb40c1c79d711f06787c46ca623eb00103d144e11996088eb77fc",
+   "sha256": "c6b66de2192225008f653ac79a476662e2dbee2394cd1938afd99f3cdbf9c9ae",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=66"
   },
   "20466": {
@@ -4529,7 +5938,7 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=210"
   },
   "30297": {
-   "sha256": "6c3b531bff771641e89cb017d3a0be053acfc480312c011b530dce741b2339cd",
+   "sha256": "cb13c7408236f1bd9d553f5cdd46a68316892686553cc9c329d8c12babb270a0",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=103"
   },
   "30366": {
@@ -4541,7 +5950,7 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=338"
   },
   "30500": {
-   "sha256": "23e963e05e0d59af2f7520d9346532b3e1478d58d38764268e226540ca321e73",
+   "sha256": "8035bca327148f95829b6d8fb7877b58ee280129e62d754dbfd868096ebd44ed",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=326"
   },
   "30836": {
@@ -4553,15 +5962,15 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=263"
   },
   "31354": {
-   "sha256": "d58dee64c7b190859b716d0d8a4a61031173593fece6666e31b95acb6583acc4",
+   "sha256": "6a9e7a2e91ea7820232ce55295a5bfcab76f96d33a9b42a54883bc3c95fe2ca7",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=297"
   },
   "31357": {
-   "sha256": "1c12bc58db298fe336c6896b6e075fabbdd31f916d9052b2af630b45c233d7fa",
+   "sha256": "3d490b5c1c8d6621837ea95a8c4954934c3f0cab93411139bd50551a0b4bf7d1",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=249"
   },
   "31733": {
-   "sha256": "bbe21a9732a8d91bb3c12c3a02addb02eb294725b4c27081e56985e6c29903c9",
+   "sha256": "8fcaf60f0c08370b7389e28f975aa5ab626de34b8af03a428bf46256d07e6b94",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=155"
   },
   "32389": {
@@ -4569,7 +5978,7 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=261"
   },
   "32656": {
-   "sha256": "6926de3a7645732fa4d6eac8be565a7065fe179681c22a83ba29b66834c75a2d",
+   "sha256": "befbe47c65f50696868ffb621e2c3bd4ddefef53f96eb0600d82c88881cf422c",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=129"
   },
   "32696": {
@@ -4577,15 +5986,15 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=159"
   },
   "32704": {
-   "sha256": "318bf6ae1f1829519d7507117c01652ca173d403c509b3f123e6988f1c519a50",
+   "sha256": "456c1659d6e52682fb7efe9e6d68aac388172695ae591445f7cb759af42a23d1",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=113"
   },
   "32723": {
-   "sha256": "2f8e06f221e95a26bc12eb36176a1e8789d9fa16f52423907d216c636293ed45",
+   "sha256": "ec8b9b9fb9ca1831845bb51e6ea9829d866579da3b061d7855848e641ae2f839",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=179"
   },
   "32727": {
-   "sha256": "afd078b05dfdeff6b7437bcb15ae79b7105266861a07ed3d885ae7311e0ba296",
+   "sha256": "d26ddb692423898bfec9ed4609f75a45a5ad758a472f0b531a8b2040d494f886",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=79"
   },
   "32815": {
@@ -4593,39 +6002,39 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=216"
   },
   "32817": {
-   "sha256": "c377fd06104b21e81b45581aa5f6ce2af0b3f3976f77bb1c948170524e3c30ec",
+   "sha256": "280bb5796d7a78eb387d8d614c8fc84e2cd05375bdbd70cc7ff4b717f56ca524",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=65"
   },
   "32829": {
-   "sha256": "e52bd994440ea75fa6297c9842b707b75b6fe2f1c650d87945a37b86831df2db",
+   "sha256": "e1e70a8936974a659aa88cc7edcd57c6193ac18f326ccb38ce6344ecfcd85be9",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=166"
   },
   "32895": {
-   "sha256": "1c12bc58db298fe336c6896b6e075fabbdd31f916d9052b2af630b45c233d7fa",
+   "sha256": "3d490b5c1c8d6621837ea95a8c4954934c3f0cab93411139bd50551a0b4bf7d1",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=249"
   },
   "32896": {
-   "sha256": "3e3769fea0733944ad53fc8a575b1be399474c563fb4d47bb426729b4731c36c",
+   "sha256": "8cc8bb94906a800c45ae6c7346c39b7b24852ec640bf9518e58d488769c9695b",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=141"
   },
   "33581": {
-   "sha256": "ae61da457fbfdae4b722ca57f35c790caab3b8818f1302d288e9c026a13d20c2",
+   "sha256": "786db7deeb51efed8cf85421d182c5be2e6688fa30340ee7ebf5e574d0ab86b6",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=202"
   },
   "33814": {
-   "sha256": "71afa43f01cc0f77dc25a14d267c458dd88622fd18edbcebf7f6a9fb2586b0b3",
+   "sha256": "a289bf1bd7a2614d8d774cf88df159a7179738069ee186dfc4c8d65500dade9d",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=73"
   },
   "35146": {
-   "sha256": "b6443a21df95860b0e3e6128ac01b781237a46916ea95f2cf740dc048d4edc0b",
+   "sha256": "0abfe96640de873b92cd5a040d045d2403dbd7bb7fdf6dc9efc99f301b90f9aa",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=328"
   },
   "35653": {
-   "sha256": "f0339a0d15f125f9b2fb8ab5e5e63bacdb626eac987af77af086af895680a2fa",
+   "sha256": "60fe7bffeb91f8b1f394daf8854aa72e6b2c190625ece97bcc7036be55a03425",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=87"
   },
   "36092": {
-   "sha256": "41bf07cc454d1b18d9c21bfc3ea1c54cd68ae15bb8543040fbf11be1d093d981",
+   "sha256": "face0ccab26db9ace4b87678f04704bf383305635c1aec124e59118ae406b942",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=120"
   },
   "36117": {
@@ -4633,47 +6042,47 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=293"
   },
   "36124": {
-   "sha256": "dfa835af19f40e31ac3287fb06ad23bbf227a36e183ad128177ba3668baac5e2",
+   "sha256": "fb7eec0fbb488195b2b16d586deabcb667b0b11f26136032ce2e130d3e7f7df3",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=107"
   },
   "36125": {
-   "sha256": "5ee4a6a58c372722e76e40ec8d396d04924cfe56527d39206f76f1d1984b0957",
+   "sha256": "71af63aee135dcafe439d159b212ad685a5d05f7a3260e04af4debc9b906c144",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=108"
   },
   "36156": {
-   "sha256": "d337510d1d01bb9a97cddc0567766c8e8542df19e4491881301b326c61de4028",
+   "sha256": "260efbc57c67dafa7cec37bb63d5783fe2b4e38c6f3ed2b31b3e50bd20c4a580",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=108"
   },
   "36163": {
-   "sha256": "2e1234c6c737dd4e9f482131c817875f5655024c639b3d6ca2e1d6f97302c6a4",
+   "sha256": "6cdf08bdf6f094cf64497559230ecb61538b4093ad4486b56087921c989c69c5",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=109"
   },
   "36218": {
-   "sha256": "5445b29aabf4fed6e99036c4179814ef550e3000a96ff7dbd604312ee2b69d10",
+   "sha256": "7698378853a35253d718914ff9ab628a547cbcdb8a43c3de4c002d5906992d94",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=331"
   },
   "36570": {
-   "sha256": "7a23ab75da515dc50af598cf2279de43e2f2e0a52bf30cbca47b9d307061c43e",
+   "sha256": "1edbe156e5c46121d6b93dd38f549400ff832ef9d8b942e2cf66186fe7da9129",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=149"
   },
   "36619": {
-   "sha256": "5d21bae942205fa290f3d6415fd650e2c2221cac83d103837de0b91c0ea68cf8",
+   "sha256": "3ba7da10024c60f3d80ca65b8f39a1d374a42f4dbd8d05a66bbb7e89241fee08",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=374"
   },
   "36648": {
-   "sha256": "c0e0b90c9e3c7783d688538eb1bf14c6d4c0812ab0730ca034235b7677638b76",
+   "sha256": "068655b29c6ae6c939260b2625c1f7eb9f3fdff6028b66640e48d603ce5ef2a2",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=148"
   },
   "36793": {
-   "sha256": "32f6ea070b475924a0c3e35fa11e202fc9b607724f87616f1a440a30ca296807",
+   "sha256": "d817e71d1df31a682d739d11071fb122642c67108b801b0037fdffa3c5698728",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=170"
   },
   "36794": {
-   "sha256": "6cfe5dc44ff7258af0e38ad7f9df92acd79595deef8b3712193fc876be0c3619",
+   "sha256": "a7d6c6f14a29f0ce98d4a96f14cc23bfc01816b404db43203e649c756108307c",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=219"
   },
   "36888": {
-   "sha256": "06e9b5b857183365b006fc0bd5ace694b806ac0887282eb7d99af1729963ff19",
+   "sha256": "2ccd069f807a638b4c8826593bb2b09ca002a73767888698abc70a6d7c32234f",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=321"
   },
   "36889": {
@@ -4681,43 +6090,43 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=321"
   },
   "36890": {
-   "sha256": "6db5ea6de6d53a7ec0e3a12e75a4925844deed7ac0d42da177f3e7245d5e6fe6",
+   "sha256": "e4c49f518df2340a35032e410e967cbd36119ef871efe11583341b8871c8b431",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=321"
   },
   "36984": {
-   "sha256": "d93502d6a4950fc421062bc8a6fbe7671d64314f03d7744299678e3cdf9418ce",
+   "sha256": "f9f811635100155291e69257bdf7b9834393269f35982a02de33e427fe66d6cf",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=299"
   },
   "36993": {
-   "sha256": "d93502d6a4950fc421062bc8a6fbe7671d64314f03d7744299678e3cdf9418ce",
+   "sha256": "f9f811635100155291e69257bdf7b9834393269f35982a02de33e427fe66d6cf",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=299"
   },
   "36998": {
-   "sha256": "5d03b7dd0bef38050ed07a6078b2653bf517242e10795452cfa3724af010b77f",
+   "sha256": "b54d09fbaf1c91c1ced1a287fc244859764e7def77d9ac59c11345b40d27fd4e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=116"
   },
   "37004": {
-   "sha256": "5d03b7dd0bef38050ed07a6078b2653bf517242e10795452cfa3724af010b77f",
+   "sha256": "b54d09fbaf1c91c1ced1a287fc244859764e7def77d9ac59c11345b40d27fd4e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=116"
   },
   "37448": {
-   "sha256": "8ba4aeef3e2a03d56dbb00375963cb109852166505db08af43992066acec13b0",
+   "sha256": "098a002e891ad3663d48adf11b15704037f3c1947c306b549b5644ae274506ac",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=160"
   },
   "37584": {
-   "sha256": "a4d96f78031ed77baab6bc771fd5dc04d299f4a2872f19b3261a792ac53e9336",
+   "sha256": "7a3c662517268c5e86bcea5c1d60cc8221c55777598e53165c366fd95628e887",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=378"
   },
   "37648": {
-   "sha256": "c42b17a9e5360e9f91fd57a31e3182d0d6c8dcfa370c568206e214534cdf80da",
+   "sha256": "94d5037cfefb6bccc190df553813de15cc715b36c494a8ba30b964c8573a6a88",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=161"
   },
   "37867": {
-   "sha256": "5627fc07a8a2b02254e1eac120db0e1cc4d4e5232caf60da35ca085bc4309f33",
+   "sha256": "3d25379eb7452ea1e0f038d3761c62d08de5bbfa4dbd0afddfffad967e2c28b7",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=134"
   },
   "37868": {
-   "sha256": "f49920b6f9407ffb4027c39ef1c6714f5bb23c8691b6eea1a26375c78607bfcc",
+   "sha256": "ef5feaff7aba9f76d558465a031dc0086906d90c85e372850d28774ff7a419e3",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=78"
   },
   "37953": {
@@ -4725,7 +6134,7 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=69"
   },
   "37994": {
-   "sha256": "d6985e8fc0dfcae86dede4c9365e7eb039915c2cd0a8d5d693059044ce626c81",
+   "sha256": "2ec26bc243186ab72a36acda358d484a4b0cb487c0c9f4ecb1da76e1766062ac",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=322"
   },
   "38001": {
@@ -4741,7 +6150,7 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=320"
   },
   "38342": {
-   "sha256": "30af12c44a0af7bef548db84c681f03126d8bdaeb9fee46bd88f63b7a487a9ce",
+   "sha256": "a599f61160aeaedbfbf8d0270632e5893a26201d16fb6f3107f62fa22013e212",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=320"
   },
   "38343": {
@@ -4749,27 +6158,27 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=320"
   },
   "38345": {
-   "sha256": "5ba3031798782a45cb1a4ee391711b830279ad7de635530928466db6148e4b7d",
+   "sha256": "1fde827cbaea2a8ee5d508c219dda7d78f45bc7c44461b16b1b7f858d950338c",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=322"
   },
   "38346": {
-   "sha256": "59701c770f1d97d54e6ccd118b584caf289d17f5418e94885b488a446db48867",
+   "sha256": "402fb55916b599f4530c0b1fd50ec64d87a250383a92229ea6c89b1bf806c757",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=323"
   },
   "38347": {
-   "sha256": "95d9f4550531fb27c134d12b54386222608aa053d222782c5163dc73cee8e9c2",
+   "sha256": "afb98a76ce285dd3c09bfedb1fe17bb221c09e260c098add4f06d6146204f3f1",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=323"
   },
   "38348": {
-   "sha256": "ff45bc8f762fb7b42529a34b96489d4587019974d2ce4beee579e8f73a4b72c7",
+   "sha256": "d2f3a3b43804e9dc7953943b095ac9eac83d46eb5aa3778db0d563f577dc0c96",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=323"
   },
   "38552": {
-   "sha256": "d22de945f6c72011ce7f9448f4b4364cbc0fe0e9a72c32e7b062638f4093d8a0",
+   "sha256": "0cd4bd18c145d991cd70c5915744762bae1e3f5a26229143c56b10bf70f16a49",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=193"
   },
   "38685": {
-   "sha256": "3587bac5997be2996e69b2cac724b38bd251f7980577015543c96791ac6cff00",
+   "sha256": "d87ee49f3876cf8aa1dd5b8f96d27a8a370cecff94b78ba52bb5d59315862bba",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=328"
   },
   "38686": {
@@ -4777,7 +6186,7 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=359"
   },
   "38688": {
-   "sha256": "dc35d62571965024166fa4d2543858c26d4ea78cadddbfd616b9aae69653859f",
+   "sha256": "37ecc0142b059abaf958824e7f718f3bbd31dfaf5d4def7e840b568b2972918e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=339"
   },
   "38769": {
@@ -4789,35 +6198,35 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=359"
   },
   "39046": {
-   "sha256": "931b420e36d5ff0f01e03a0cbe5305893b842149d02eaec8371b956b2259c27b",
+   "sha256": "e5fe4ef5b4bd1000c639ea076886eed2a99743f214eb2e561fbf4669d70f487a",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=326"
   },
   "39188": {
-   "sha256": "93d7f61250f7fa9757b63e16f1d4edc9ef08633ed53cbc91cfb834806e65f901",
+   "sha256": "a23db53acb524c82b66b2acdefd5b091beb98541139b6c71bdf2a80e7b96868e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=334"
   },
   "39755": {
-   "sha256": "725556d18d16dcb37e4c5e62d0314c05c2a9df57d9bbab9157ab201b8a534196",
+   "sha256": "92721193a00381d033c6608c4d9901e4e8f35ee0972328ef75038c9d853be437",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=348"
   },
   "39756": {
-   "sha256": "e6bad8e531687007009b97b28daaa4d9f793304706eec9501216858dcc7ee8cf",
+   "sha256": "c87e90a3290b62f78f8ce782cb9ed6f482b74549d37bd119fa4ee3bd0eefc8d3",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=348"
   },
   "39757": {
-   "sha256": "58f41dd25a58438a67fdb5fff819fceaf47289ce03b11a43711bf056924260c1",
+   "sha256": "c4b0e25787d8f4adabd37f4a11946c501fcc28e2813f3544ecb8c49cd24198e9",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=348"
   },
   "40041": {
-   "sha256": "2b25390fdcad4ffd7987bf875b857ae3f9d172a2e98ad7ab5098e424e2efee4d",
+   "sha256": "759b6bdfd72b989b604b0f58756a351170abda372b31d6fa266cde3e28757245",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=245"
   },
   "40090": {
-   "sha256": "421e0245e9b706b98de6bcdf4375764d372e0f4dd106de010b55dc28301f4a5a",
+   "sha256": "2a610718e58928d7e870bf34044dcff152c60226d6076bdd6b492c3e652003c9",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=156"
   },
   "40224": {
-   "sha256": "6db2bf5d013d54ed7d1f5148bc7bb79dd9b5b4ff85ddd75837362a0fce519490",
+   "sha256": "3faa24e9eb4654e2529ee8675d41350140aa8c38d3aa1ea3b7178c4d02e20c65",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=340"
   },
   "40226": {
@@ -4825,7 +6234,7 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=319"
   },
   "40227": {
-   "sha256": "816cd45c516d8c4c9f6933e96490c0558503231933837966a9fdab07832ecab9",
+   "sha256": "d2c5edc9ca31671cc08720aedae0583e69e038892eec1bd1f168a4696443f52e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=376"
   },
   "40247": {
@@ -4833,31 +6242,31 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=323"
   },
   "40248": {
-   "sha256": "360fba4b56fb3cc2f134b707f69bf8986822be95ce177d631d28eac55e7af97e",
+   "sha256": "03b9bd29cf20b2d7e32de45ef729288b62b9db1fa8d253ac723faf47218b58b1",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=331"
   },
   "40362": {
-   "sha256": "2e8dec4b454f4b515d4c9804d46acdb58a8ec997db0476d87e80f42e535bda35",
+   "sha256": "867bc21d265521844aa310a1ba860b86a8cd03d2802d1352145da556c3656b72",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=306"
   },
   "40364": {
-   "sha256": "1c7dda5abc16c1f10fddd55c10c62f0a6fe19cbea02a4fdaa3a86f625de54236",
+   "sha256": "1b0bbfdced1b627be685ce357048b835e8f208936359d85b17306463ee5de4a0",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=306"
   },
   "40383": {
-   "sha256": "56862830ab9bc870c5afdccd4330bc48b1718cd11298584d6aaf1c3516ef709c",
+   "sha256": "68207dc451aee5f06b8434cf3149d3f848d120df045ee7b70523d17e36dc878c",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84"
   },
   "40384": {
-   "sha256": "9b8f888c282b4265849781bfbe9f30aac6d7e39ca44d29fa77211d948ed27b1d",
+   "sha256": "b8e83e88cc7f28e37dbc4a2867572ae6b1695aecf47bf69b054b36d50bb04fa7",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84"
   },
   "40387": {
-   "sha256": "ae06d9f56bf380e783ada05392ed233c56cb22ed91b2336beabc5782a469678d",
+   "sha256": "4df629069c1d5d3ce820a4570f456288c2f9deb60dc7bba4152fe96519d88569",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=242"
   },
   "40388": {
-   "sha256": "dfde6511530b6f881291cd1fe26741a4be86f2fd97a4a2dde6ff3d46c42a4c81",
+   "sha256": "372f96743cb6b0b0fcc6e5e5505c509447240779d80f4dcb70f1cdf4c0ed7202",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=73"
   },
   "40389": {
@@ -4869,39 +6278,39 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84"
   },
   "40415": {
-   "sha256": "56862830ab9bc870c5afdccd4330bc48b1718cd11298584d6aaf1c3516ef709c",
+   "sha256": "68207dc451aee5f06b8434cf3149d3f848d120df045ee7b70523d17e36dc878c",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=84"
   },
   "40417": {
-   "sha256": "96ca6e97dae9ee18879c5a5b87aa47777aac549ae9182934f016dc301b56b058",
+   "sha256": "a8b712dffb6b9da719430cde8da47e362f2351d7363f1c8556b7176b8b959772",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=310"
   },
   "40418": {
-   "sha256": "204991cdde21f3f147ec2798b884091fcad4c35ef561ee56aa750d1332ce39f2",
+   "sha256": "6968e1b88116c338151977197737ffbabdb1367a2f53544979fe1e44c0fd3171",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=305"
   },
   "40419": {
-   "sha256": "15e8dfc437f1b690d4e4ba4199b75d5b05633f15ec8b3f4414053684352e235d",
+   "sha256": "927a3c9b03f7fc5141b08a100d79afc302b5f5aec9144d94264312207400c62a",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=306"
   },
   "40420": {
-   "sha256": "1c7dda5abc16c1f10fddd55c10c62f0a6fe19cbea02a4fdaa3a86f625de54236",
+   "sha256": "1b0bbfdced1b627be685ce357048b835e8f208936359d85b17306463ee5de4a0",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=306"
   },
   "40486": {
-   "sha256": "3262d035c39cb828eb7658e301c5234c88a2a8101972b2f4047b9da7b087dc74",
+   "sha256": "b7999e5c601dd0df73338f69c3327686c944ad293ede15522b559e2198469d34",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=175"
   },
   "40494": {
-   "sha256": "ec6539e530cc61c6c4b2b0d5f8222ca1f15d83a9fdabb77d8baa2551408f658c",
+   "sha256": "a387c9e1a369087c4fe36a78b7aeb59aed2e82cd81b2fb6352a2a39b27c6aeed",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=109"
   },
   "40631": {
-   "sha256": "ce57f7c06ec8fbe49201cdc1148b5aa01c2710282a0e59b8e275c19c46baead2",
+   "sha256": "98693a9ed646999ae7af1248599d58373e4dd3c93a9291a0d93dd15377147167",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=191"
   },
   "40666": {
-   "sha256": "790f4b4d546e0593b8f7459df8778070d1431eb4e7a5d216035e509acc940690",
+   "sha256": "49b2cde1c34d170a10fba79184a995f050ff4de639db9af8d1c102fc8fd2a02a",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=191"
   },
   "40826": {
@@ -4913,11 +6322,11 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=332"
   },
   "40912": {
-   "sha256": "caa7cc09b2a2e2f4f791481cf70f262be6603a8e922f0c939afa7b8280de7535",
+   "sha256": "8a38687d388c685b9534f2b613e60690608743704a5d251ee266467d6b47fa46",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=380"
   },
   "41576": {
-   "sha256": "6cfe5dc44ff7258af0e38ad7f9df92acd79595deef8b3712193fc876be0c3619",
+   "sha256": "a7d6c6f14a29f0ce98d4a96f14cc23bfc01816b404db43203e649c756108307c",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=219"
   },
   "41598": {
@@ -4925,43 +6334,43 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=372"
   },
   "41610": {
-   "sha256": "f6b18e2576bc34c9b2d5bb6c44190d48eb9606ea6cf30feb0b82cd92bb91ff30",
+   "sha256": "5069a794c71eb8a0bbf3e1272783ac3e0f5f110975065fbc9be75e4059609442",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=320"
   },
   "41615": {
-   "sha256": "b269dd3f26aadff5fe72abd2f0678a51a388b4ddf13827621fb6c79e8f00890f",
+   "sha256": "97957755db3428ec79476ae1b227fb94661c152b6d3241a803b39327bfb0aee9",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=332"
   },
   "41713": {
-   "sha256": "c68084f4ff7de87296cce370182c968c49bd38aa863418883fb2c8cd61b3d2cb",
+   "sha256": "bb48d4edc6a33248327aafcb71633006b9b85e6118e2abda47dec50d33f9bf35",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=92"
   },
   "42067": {
-   "sha256": "eabbd390976dfd616e30db8bc78689f717ba88323a06c3f958cfa60c6b943168",
+   "sha256": "cb69b9e5fc89a14582eccc3d79d22234bf3475f72b2fede3b19254d4d51a1c2e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=322"
   },
   "42191": {
-   "sha256": "263828202f203421a9f45901f38cad2e3fbe138e461abfa6e3a06537d1e60792",
+   "sha256": "81d8ed7919c995fbb04a3defe14469f71f1bc2c9e276d41f40d378e46dc0f6a2",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=221"
   },
   "42193": {
-   "sha256": "ce18b5d3b11e5cc8151889f6958f601b1d650fde2ad8ee05d9c59c3bf461d24b",
+   "sha256": "04374df92e8852bc6dbc845ba24ffa48e9d9f840bc4276339743a850a1820c93",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=221"
   },
   "42217": {
-   "sha256": "2a982032996c7bee6231be7ea6b3bd7868a30a1ab873fc1e8ac51c372dd16e48",
+   "sha256": "2f1240058b3f66c17a3d6a2b231fd37c2f92022edad1c223f0d9788c2d5eef09",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=340"
   },
   "42218": {
-   "sha256": "3878379b8aab8558fa331d928b172116164cd73d6940bc453e7e11323b4971b8",
+   "sha256": "d6061ac814b2adb7b2efc46f77ca5526a395c10814406051726dda78d34e2111",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=378"
   },
   "42349": {
-   "sha256": "91ee1590073fb83184afd1ab87e9ec2ae293de861c2f0ff36873766f67b9cdc7",
+   "sha256": "9d24175a88421e1f2b76fa9bd7642f25572b3e453d83c388c5fb6dfb0e0407ff",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=375"
   },
   "42547": {
-   "sha256": "8dbaa5dcd1eed7b6b339bafabd90bb7591486a7c78699b9a2cdc501c9ea22192",
+   "sha256": "88a27790567ad54fa3c74c465a94103e6524cde53ce81655641fa8abad0cc4af",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=348"
   },
   "42548": {
@@ -4973,59 +6382,59 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=349"
   },
   "42550": {
-   "sha256": "cb12a3d6debf305a692ecae54203018799c2bd83c85bb2221285dbab0b1d404a",
+   "sha256": "7bae3a4813aad82326b3efe3fb0ed15364d017f7c2c3e43bb057509cfa268baa",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=348"
   },
   "42670": {
-   "sha256": "b2baf2a8bd011350ba062d6727c8a93af8171127cbe8806fce34f417b4b2992c",
+   "sha256": "aefbc7bff1036760c9b4ee46f4d26e927ca8efd9e0226695d00bc8d759d415e0",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=123"
   },
   "42674": {
-   "sha256": "6386ef88d547137a8ee328c1f3ff617301451227e7c296c0baed834fb423647e",
+   "sha256": "c94e0bb214846c4486bc737483f8f869a7c11b2310859d6afe3ee6f055c3bf4b",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=356"
   },
   "42737": {
-   "sha256": "52821625163f31a29c9dc14e35172830228874392db7f62c2fc55f92b290989b",
+   "sha256": "7547ea78ce8c7498fda75d24baf0834464c37d1e4f0e0ec790a0c2ecc167050b",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=196"
   },
   "42843": {
-   "sha256": "ff0c150230f94e2596e23e632b42d2ea420ab8144304f9df1e0afec255b85b2c",
+   "sha256": "b2e9a264e2c62c392c9953ef3c51f58f416dc6816600539f53cf5c35f156888c",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=101"
   },
   "42861": {
-   "sha256": "b91401402468f3a71d1c1f2460501d42421d206f15d8011a7c97a013410d73fa",
+   "sha256": "abfd2b956875e23bdc8ed8c705913077c5b91ef54cee51f9f7a0a29e53fcbac7",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=104"
   },
   "42930": {
-   "sha256": "74bf5dd49bfaeb598660ab4fc727668992510c02751e2ec5c83e6b22985d7a2f",
+   "sha256": "c1a31abf043cb76b36041c50691b10f494324cb0ff2874844e4e6a4d5b371e09",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=352"
   },
   "42935": {
-   "sha256": "75ad28194110f586bc6bbe8bfc80a953b57b74be4531cca334c35aca42818e89",
+   "sha256": "ee67057c24ce9689d11d8d2012c390c338bab33381c8c3d4869b795335101a55",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=320"
   },
   "42936": {
-   "sha256": "d757aa5798f48d5a9c0181b760fa4b03109ec5a4f507950c40ac7fcac82b6c7e",
+   "sha256": "a5b328a9afba4f7d120632b40d92a9d701c45ee17a4c9af14325cb8ba6a05a45",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=357"
   },
   "42937": {
-   "sha256": "09c9931a5e45d3c50470841cdb6a110b94c101d4efc6c4d6ce8314d85ebd4618",
+   "sha256": "14abe7d76944de03af9328d9d258764537726d2ae5867195b4bdc17ae2304e70",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=378"
   },
   "43271": {
-   "sha256": "442837cf1c49b97af55f179797db0be199b02f9b62dc1a0b31503be09b182392",
+   "sha256": "59d322f348986cb17c933463cdbc5c13a3cd43deff4c905694505ecc02425a06",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=242"
   },
   "43310": {
-   "sha256": "071a69d86f3ad0f88137ba2210ed150624260833568fb31ba297692fbdb7c240",
+   "sha256": "2429ffe8c59b4385d844682be7d36c60016754a2e20d8846e6eb2ebbaa73db21",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=316"
   },
   "43311": {
-   "sha256": "7fa429b3b5466c0d9ea09d9fccb7d5899675ac32378180ed574c66460cbb544f",
+   "sha256": "a49a0446e42e96571aa25123084a13a4895ee586770a49793c8651371e84afcb",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=380"
   },
   "43312": {
-   "sha256": "74fc77f2e0e6e6baca818243fcae2e99fcbe59014eb691f002c3d0c2e22e69bc",
+   "sha256": "54105db3a77ba9b19b32d28bd47646d59f8e7b610627d93ec409eee0ed9cf178",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=378"
   },
   "43377": {
@@ -5033,31 +6442,31 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=353"
   },
   "43386": {
-   "sha256": "8560da2771063dfb21f74446de80a83f7b07fa40053c606a3bb8cd97d3df7aa3",
+   "sha256": "11c69023ca6f9a8f97bf5ed6d6a86501880e901a2e06f227d713eefaf9791b1b",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=326"
   },
   "43388": {
-   "sha256": "c77dd265edf21e1a6fcab3ebe76e779805b289bad4a7cfa12f9f8fe3997da624",
+   "sha256": "f1365d52c01e3c5b402f0ffe7c1780add83ca9db4c77cbc842105d6790ed89a7",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=328"
   },
   "43389": {
-   "sha256": "1fe53a79848099df8ffe68a5e35a4270a22c1fa6a1cfe2362e0db214b2e4415f",
+   "sha256": "59e5068bd2a2eb1a886ac34af7373f3631ddb873fec3ac30c20dbef4ff686945",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=339"
   },
   "43390": {
-   "sha256": "1e0843b19bc3ab1f1bfc1086ea9af9ed59b32c638727f33b4554576a79b78a00",
+   "sha256": "a2b9f8afea73aae99aa67af2f0f282928693961aaabf2a8645dff2d832226612",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=338"
   },
   "43392": {
-   "sha256": "70ebf268c289c053855034687e555149e10acda9e887410715cc77faa61e17ef",
+   "sha256": "e3c0fad40169c155a36c272058e8dcc20c04f322b5fde311b8c4dc1f2f358891",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=252"
   },
   "43549": {
-   "sha256": "57afe9ffb317c98d8398b4b8c818427a6f88a9921cd133443ad17c3cda1ac4e7",
+   "sha256": "b9bc0c1866afd7ae24ad29cf2d5016ffe2c9b5d2f4e572de0205d477d9cc0ac3",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=220"
   },
   "43730": {
-   "sha256": "a3ef4f9a6ebd704d9a56dce53d2137ece63d43e43320b62f9c6893d9f0ee8c41",
+   "sha256": "e9e135aefdc3adb2e6f9e3b6b4d7c225cc6be2fd2d137a2f1203615b857de9a0",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=334"
   },
   "43731": {
@@ -5069,11 +6478,11 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=352"
   },
   "43783": {
-   "sha256": "1f307ac6d155c927e395f5b5e0a9200707ad974d53dc3295db37cbcd7191c030",
+   "sha256": "2f08c14d4ac05f1a468295d5c04605fb8bde1cc67529562ca7bff178af26d018",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=334"
   },
   "43916": {
-   "sha256": "79fbd48480a575218811b38c2df0584b0840ad18f450e313645f9bc5b81956f6",
+   "sha256": "aad5e0c559a61a99ff48ed23ecc4fdb70d7adf059d2645a2364dbb2f5f715393",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=288"
   },
   "44078": {
@@ -5081,27 +6490,27 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=327"
   },
   "44100": {
-   "sha256": "b52500ba1978e13eab71a004934ac5646596019661624ff753f5e0c5ad416a65",
+   "sha256": "d24487d033c829b33ad0c9f62f5875f3e869ecb6e1a1f939237d3af85d1742dd",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=339"
   },
   "44101": {
-   "sha256": "6353eecaaaf889ba873d584c43808862f8eca7d025802baa67610641f5d8c34c",
+   "sha256": "0c402318f40fb5d8da232b6be9d756d4fec3eeb2421c8b0ded15201518bb3707",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=339"
   },
   "44236": {
-   "sha256": "4e3532e3171a28f6b6598bf09b62f9342bdce8c2fa1bd3f2dca2895dc01facc0",
+   "sha256": "b6b4d7e3f10a8d3d7716fb657ba18964b3fb415c7ecd282bd658daab466daa46",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=322"
   },
   "44237": {
-   "sha256": "fa2b4874bf5fd656dbe716c04b19a3c58732743b25a6366b7e1b9a773bf308db",
+   "sha256": "74fe889903364f285ee02ccf37a082d19f13430a09bc49485d1ae00207c0b768",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=377"
   },
   "44238": {
-   "sha256": "0c13b58da69c93688649d171e3f0a3e95923451953202abdd71bada0875fa581",
+   "sha256": "73410c1399ab56e99de5d8cdab7d656191aac356855ee5f18ec788c1e8bcd365",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=329"
   },
   "44260": {
-   "sha256": "9121ea4f85921e48e36c8ee03613b8ca410130e8a1851342b7e006ce2266c167",
+   "sha256": "c123be62f004a8bab918e1462d76f4f2e57be356eb180533af6e588dc871f5aa",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=71"
   },
   "44273": {
@@ -5109,7 +6518,7 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=373"
   },
   "44285": {
-   "sha256": "3218a6d32dc6b6ed1beb18263b5679c5fe2e1b8ec3fbb04004e961724a58ff04",
+   "sha256": "2b52e86d11cf992c08c369dacd775ec79829ac81c1edd8f1775156f8aaa8575c",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=124"
   },
   "44310": {
@@ -5121,7 +6530,7 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=316"
   },
   "44382": {
-   "sha256": "61a5101ed4b56e5f74e8a639fb30c24ee3a3bc7d1cb75388914d6f305923f9d3",
+   "sha256": "2de3d37f76f9e9d4d879b353e380f3ccd9b56efa8c640e7a5645806e49f4b047",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=121"
   },
   "44414": {
@@ -5129,7 +6538,7 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=247"
   },
   "44447": {
-   "sha256": "afd9a96ee486de489b2999de457a842cc41723237f2eebd73e11907463939208",
+   "sha256": "4e306206ceb004ce4739c0c808cda3da10175a5afd43ca257dcd0a9f97012aa3",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=255"
   },
   "44458": {
@@ -5137,15 +6546,15 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=247"
   },
   "44478": {
-   "sha256": "094aa4aadf80fd28da253ca5d6b9c0ebac3dfcd6cf12ef56cda51475e7cd6911",
+   "sha256": "b79d5ad0b1ab02bfc63d625a8f4bb1bb6471dc5f3a8663fa51186cffc82f8d91",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=376"
   },
   "44479": {
-   "sha256": "733b23cb17258ea2b3068ebcd384f6eb21c5179ffae015fa3b29f9e91cbcddee",
+   "sha256": "54643f2bea9e1b7311ffa5331c07a8e5c6598a441284535624df8d2423e54a8e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=376"
   },
   "44480": {
-   "sha256": "26edd7e7a4a2a5ca0565de6bf27a168a844ce469e1c10b6f2efe8f4320dc9a60",
+   "sha256": "b649ee72fca0b7a1f27ecd2fcd458d5a57fbe948523ea23adcfad3459c0ae901",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=376"
   },
   "44509": {
@@ -5153,43 +6562,43 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=377"
   },
   "44635": {
-   "sha256": "1fa451f73515fff8de1bf95dee36d246cebc708d9f06462f19c40a480f827d8b",
+   "sha256": "395171ce579a87a9f198430faa0f0d75cd682b74d674642c87793060fc0406e4",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=360"
   },
   "44636": {
-   "sha256": "c1c22bbfd2ff1a99300136f6c771d8f4d54f5ff6c960284a9e33d3ece1ccac95",
+   "sha256": "7aee896a933f2595636c1ec7451389e3f6701064a914d13733c93feed1e4dc1c",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=343"
   },
   "44637": {
-   "sha256": "5aa167877b49cc7953f651491df0a439c95be7e18ca2f349304e1a17937e198a",
+   "sha256": "1f69250b3baae0a2e28ddb0160e2f208d6c0bef0fd0bbcbee879482fb6c7720e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=329"
   },
   "44657": {
-   "sha256": "9712356006c217bfbac044b6c1b27323727ca0cf8dc4a412831fc8dd5dcbd5de",
+   "sha256": "431f52e850247b719a80110a40c1f64b62e4177bbdf1eb0e72e54c8bc644b3f3",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=163"
   },
   "44804": {
-   "sha256": "afdd715e17ddf2d550b8d4ec3dc81929eef1464192ec51686ae5c5fd210059d8",
+   "sha256": "b56cc2fa8ec45f89587dd10a0f0ab9d163142f09ad27cae54532a9f530d17751",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=333"
   },
   "44811": {
-   "sha256": "8bfcb9c46a325bae049167c980506eb59fd76b66f592140935f78c9a76b878d8",
+   "sha256": "3dcb07b1f34a1e559f67cf083e4ba7815dfa29e655fe097ec700ceb2fe4ee2a0",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=354"
   },
   "44812": {
-   "sha256": "b7511aa8f53f54d64be16ada2be0e8cc931c7d0b442865710bc22a8ca37a7764",
+   "sha256": "3f374deb3a78b7d01fa76d7327780fc1a69a0f6103fa5fd7df89aebd687e2e2b",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=317"
   },
   "44813": {
-   "sha256": "191fadaa2747768c66d424807882ab98bd9b9887b803561e4f6c1cf1b47bcd52",
+   "sha256": "daebb7f845c7b73a18bc73450caebf024ef989d4a1ad0dc1f5270fe5e4f88e25",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=328"
   },
   "44814": {
-   "sha256": "c77dd265edf21e1a6fcab3ebe76e779805b289bad4a7cfa12f9f8fe3997da624",
+   "sha256": "f1365d52c01e3c5b402f0ffe7c1780add83ca9db4c77cbc842105d6790ed89a7",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=328"
   },
   "45077": {
-   "sha256": "10a26d5984c79813338f5802b380d9cd8bb99c17f1025539ff74bce0eef994f5",
+   "sha256": "26335f53fef403be3c52bbb020d5779d921b91f52d1156c74daf43a0de81e255",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=237"
   },
   "45148": {
@@ -5197,31 +6606,31 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=345"
   },
   "45180": {
-   "sha256": "cbd132a115567a4b038704cb716ef378e023c3f3563b0c84ae9007e4962fed0f",
+   "sha256": "90c92e2bcd853fe1ccb4e8ec80b8bfd13a3d6d00acbedfcfb076180123cfcfd7",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=126"
   },
   "45268": {
-   "sha256": "4a4ed7d473e278cd7d07695de723c209fee1010d2142b8017a18aac5a56e3e0c",
+   "sha256": "c2b519f90c705532e1ff0f1e62381955798e8d68ab28f8ac8d3fa57d318ab371",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=150"
   },
   "45284": {
-   "sha256": "442837cf1c49b97af55f179797db0be199b02f9b62dc1a0b31503be09b182392",
+   "sha256": "59d322f348986cb17c933463cdbc5c13a3cd43deff4c905694505ecc02425a06",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=242"
   },
   "45340": {
-   "sha256": "55b4e5e234faa443149ed7a1d5ca14131aa8c197f2363964dae3a66ffe0b7ca9",
+   "sha256": "0f847629c2132fde72fed33464a3d9182518165750267ae010ca56ba435f057e",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=342"
   },
   "45341": {
-   "sha256": "4347d038081114d3602910f9cf9c716c6f25dbd92039a0cdca3d309db40aab12",
+   "sha256": "1752bd749c00ee66acd3bdaac8e221b9ffd8a9df2f9826e94c71abc231cef77d",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=317"
   },
   "45528": {
-   "sha256": "1dff886e52dad3d88a5eb515d8a8c9c0df7d4dec5506f82f2af517f7b7864f58",
+   "sha256": "84aa5a4d66fec8ad0f3bb8d29750d60763a1dede0d11a04d9718e2e6a3a7a9ee",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=66"
   },
   "45610": {
-   "sha256": "33a0ba150000b034a88d310169db4b1b808496ccb464d699bf96ad4eb4a32fe3",
+   "sha256": "9073a74bcbe963d27e86a2a142617d84ba4a1052327fb9219e09adbf664b7ab4",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=329"
   },
   "45704": {
@@ -5229,13 +6638,13 @@
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=332"
   },
   "45756": {
-   "sha256": "3b69bae9f47faab5e3ac34b05d8e8b23ec3605f2e83bdd2800bcaff63e7b5ef7",
+   "sha256": "0962ca1764bd5818d54c10d716142685829162b042526e51550344f4127caf4a",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=97"
   },
   "45876": {
-   "sha256": "356803d856422169bbf49f908401a63bb8a491469e6761bd846064a85e553108",
+   "sha256": "1ce31dfc5d3cb627ffbabd05a87e8735eb992000ba741f62af0638e859552ade",
    "url": "https://www.canyons.edu/_documents/administration/academicaffairs/collegecatalog/2026-27-Catalog-v3-508.pdf#page=357"
   }
  },
- "run": "44887850515"
+ "run": "46238164377"
 }

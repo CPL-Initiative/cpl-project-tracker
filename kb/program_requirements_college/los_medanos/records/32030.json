@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7859,
-    "output_tokens": 2620,
+    "output_tokens": 2755,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,34 @@
     "model": null
    }
   ],
-  "output_tokens": 2620,
+  "output_tokens": 2755,
   "output_tokens_details": {
-   "thinking_tokens": 473
+   "thinking_tokens": 595
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.08384,
- "ms": 19741,
- "seconds": 20.1,
+ "cost_usd": 0.08654,
+ "ms": 21396,
+ "seconds": 21.5,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 35,
+   "placed": 36,
    "listed": 36,
-   "share": 0.972,
-   "missing": [
-    "COMSC40"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "CNT40"
-   ],
-   "flagged": [
-    "CNT40"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -428,17 +422,18 @@
   "missing_explained": [
    {
     "code": "COMSC 40",
-    "why": "not in the text; catalog lists the same title as CNT040 (likely renumbered)"
+    "why": "not in the text under this code; the catalog lists the same title as CNT040, recorded as a catalog addition"
    }
   ],
   "notes": [
-   "Catalog prints codes without spaces and with zero padding (e.g., ANTHR001); these were matched to closed-list codes (ANTHR 1, etc.) and recorded as printed.",
-   "CNT040 'Introduction to Computer and Information Systems' (4) appears to be the renumbered COMSC 40 from the closed list; recorded as a catalog addition.",
-   "Top of page prints 'Units: 60.0' for the award; recorded as degree_total. The only requirement block is 'Required Courses (Total 18-20)', recorded as total_units 18-20 and as the block's stated total.",
-   "No general education pattern is named on the page, though the description says the major incorporates many GE requirements.",
-   "'University programs in teaching and pre-law' and 'teaching credential program' were read as transfer programs, not careers, and left out of careers.",
-   "Learning outcomes are printed for the Liberal Arts program; this award's page prints them, so they are recorded."
+   "The block is headed 'Required Courses' but states 'Complete the following number of credits: 18-20', so it is read as choose_units with minimum 18 and stated 18-20; the major total 18-20 is taken from this block total.",
+   "The page header 'Units: 60.0 units' is recorded as degree_total; no GE pattern or GE units are printed on the page.",
+   "CNT040 (Introduction to Computer and Information Systems, 4) matches the title of closed-list COMSC 40; likely a renumbered/re-prefixed course. Reviewer should confirm.",
+   "Codes recorded as printed without spaces and with leading zeros (e.g., ANTHR001 = ANTHR 1).",
+   "The program learning outcomes appear to be the general Liberal Arts outcomes shared across Liberal Arts emphases; recorded here as printed for this award.",
+   "The description mentions university programs in teaching and pre-law; only the items after 'careers such as' were recorded as careers."
   ]
  },
- "extracted_run": "39001267800"
+ "extracted_run": "46239766511",
+ "catalog_year": "2026-2027"
 }

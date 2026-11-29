@@ -1,0 +1,250 @@
+{
+ "college": "Taft College",
+ "control_number": "20602",
+ "shape": "certificate",
+ "title": "Administrative Services",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-certificate-of-achievement",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8161,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 8161,
+    "output_tokens": 1580,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1580,
+  "output_tokens_details": {
+   "thinking_tokens": 614
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.06424,
+ "ms": 13338,
+ "seconds": 13.4,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 10,
+   "codes": [
+    "BUSN1050",
+    "BUSN1054",
+    "BUSN1055",
+    "BUSN1059",
+    "BUSN1510",
+    "BUSN2001",
+    "BUSN2002",
+    "BUSN2003",
+    "ENGL1000",
+    "ENGLC1000"
+   ],
+   "flagged": [
+    "BUSN1050",
+    "BUSN1054",
+    "BUSN1055",
+    "BUSN1059",
+    "BUSN1510",
+    "BUSN2001",
+    "BUSN2002",
+    "BUSN2003",
+    "ENGL1000",
+    "ENGLC1000"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    0.0,
+    0.0
+   ],
+   "stated": [
+    20.5,
+    20.5
+   ],
+   "against": "program",
+   "why": [
+    "a required course in 'Required courses' has no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": true,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Administrative Services: Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 20.5,
+    "max": 20.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUSN 2001",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUSN 2002",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUSN 2003",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUSN 1054",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUSN 1055",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUSN 1059",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUSN 1510",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL 1000",
+        "units": 4,
+        "catalog_addition": true
+       },
+       {
+        "code": "ENGLC1000",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUSN 1050",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; every course recorded with catalog_addition true.",
+   "BUSN 1054 is printed with no title or units and footnoted 'currently inactivated'; it is listed directly above BUSN 1055 with no 'OR' between them. It may be an older alternative to BUSN 1055 rather than a separate requirement; reviewer should check.",
+   "BUSN 1050 Business Mathematics (3) may be replaced by 'any degree applicable Math' (4 units printed); this alternative has no course code and is not recorded as an alternative entry.",
+   "Footnote mentions required computer courses COSC 1603 and COSC 1703, but they do not appear in the printed requirements list; not placed. The list may be incomplete.",
+   "Printed courses (taking the lowest option for each choice and excluding BUSN 1054) sum to about 13 units, well short of the stated 'Total Credit Hours: 20.5', which suggests courses (possibly COSC 1603/1703) are missing from the extracted table.",
+   "Total is labeled 'Credit Hours' but this is a credit program; recorded as units.",
+   "No program outcomes or careers printed in this section."
+  ]
+ },
+ "extracted_run": "46253466705",
+ "catalog_year": "2026-2027"
+}

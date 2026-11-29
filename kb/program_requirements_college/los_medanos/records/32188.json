@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7835,
-    "output_tokens": 3767,
+    "output_tokens": 3709,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,28 +30,26 @@
     "model": null
    }
   ],
-  "output_tokens": 3767,
+  "output_tokens": 3709,
   "output_tokens_details": {
-   "thinking_tokens": 1134
+   "thinking_tokens": 1148
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.10668,
- "ms": 28598,
- "seconds": 29.1,
+ "cost_usd": 0.10552,
+ "ms": 28515,
+ "seconds": 28.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 25,
+   "placed": 27,
    "listed": 29,
-   "share": 0.862,
+   "share": 0.931,
    "missing": [
-    "HIST29",
-    "HIST30",
     "POLSC43",
     "PSYCH10"
    ],
@@ -60,21 +58,29 @@
     "PSYCH10"
    ],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "HISTC1001",
+     "listed": "HIST29",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1002",
+     "listed": "HIST30",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": false
   },
   "invented": {
-   "count": 5,
+   "count": 3,
    "codes": [
     "ETHN45",
-    "HISTC1001",
-    "HISTC1002",
     "POLS43",
     "PSYC10"
    ],
    "flagged": [
-    "ETHN45",
-    "HISTC1001",
-    "HISTC1002"
+    "ETHN45"
    ],
    "pass": false
   },
@@ -483,24 +489,26 @@
   "missing_explained": [
    {
     "code": "HIST 29",
-    "why": "not in the text; catalog lists HISTC1001 United States History to 1877 instead (likely common-course-numbering replacement)"
+    "why": "not in the text; catalog prints HISTC1001 United States History to 1877 in its place"
    },
    {
     "code": "HIST 30",
-    "why": "not in the text; catalog lists HISTC1002 United States History since 1865 instead (likely common-course-numbering replacement)"
+    "why": "not in the text; catalog prints HISTC1002 United States History since 1865 in its place"
    }
   ],
   "notes": [
-   "The '(Total 18 - 20)' is printed beside the 'Required Courses for Major' heading, but that block holds only 6 units (HISTC1001, HISTC1002); it was read as the major total (total_units) rather than that block's stated total.",
-   "degree_total 60 taken from the page's 'Units: 60 units' header for this award; the page also states completion of 60 semester units as a transfer-degree requirement. No units printed for Cal-GETC.",
-   "Course codes are printed without spaces (e.g., HIST039); matched to closed-list codes (HIST 39 etc.). POLS043 matched to closed-list POLSC 43 (International Relations) and PSYC010 to PSYCH 10 (Individual and Social Processes) despite differing subject prefixes; reviewer should confirm.",
-   "ART006 and ART008 print titles different from the closed list (Survey of Western Art...), matched by code.",
-   "HISTC1001, HISTC1002 and ETHN045 are not in the closed list and are marked catalog additions.",
-   "List B heading says 'select one course from each area (6 units minimum)'; Area 1 and Area 2 recorded as separate blocks. Several courses (HIST039, HIST040, HIST034, HIST035, HIST047, HIST052, POLS043) appear in more than one list; a course presumably may count in only one list.",
-   "The opening statements ('To encourage students participation...', etc.) are program goals, not printed under the Program Learning Outcomes heading, so they were not recorded as outcomes. No careers are named."
+   "total_units 18-20 is read from '(Total 18 - 20)' printed beside the 'Required Courses for Major' heading; it matches the sum of the core (6), List A (6), Area 1 (3-5) and Area 2 (3), so it is treated as the major total rather than the core block's total (core block stated left null).",
+   "degree_total 60 is read from the page header 'Units: 60 units' for this award; Cal-GETC units are not printed.",
+   "Catalog codes are printed without spaces/with leading zeros (e.g., HIST039); these were matched to closed-list codes (HIST 39). POLS043 matched to closed-list POLSC 43 and PSYC010 to PSYCH 10 by title; reviewer should confirm.",
+   "ART006 and ART008 print different titles than the closed list (Survey of Western Art...) but codes match.",
+   "HISTC1001 and HISTC1002 (Cal-C-ID numbering) are not on the closed list and are marked catalog additions; ETHN045 also not on the closed list.",
+   "Several courses (HIST039, HIST040, HIST034, HIST035, HIST047, HIST052, POLS043) appear in more than one list; the page does not state whether a course may count in more than one list.",
+   "List B overall says 'select one course from each area. (6 units minimum)'.",
+   "The four 'To ...' statements at the top are program goals/description, not recorded as outcomes."
   ]
  },
- "extracted_run": 42376691800,
+ "extracted_run": "46239766511",
+ "catalog_year": "2026-2027",
  "reconciled": [
   {
    "field": "ge_units",
@@ -514,6 +522,5 @@
    },
    "words": "Completion of California General Education Transfer Curriculum (Cal-GETC) (https://catalog.mpc.edu/academic-information-policies/program-requirements/general-education-requirements/: Los Medanos AA-T and AS-T pages: 'To earn the Associate Degree for Transfer: Completion of 60 semester units or 90 quarter units of degree-applicable courses ... Completion of California General Education Transfer Curriculum (Cal-GETC)' (college page read 42376216539); Cal-GETC 'satisfies the 34 units of lower-division general education requirements for transfer to any CSU or UC campus as well as the general education requirements for the Associate Degree for Transfer (AA-T, AS-T)')"
   }
- ],
- "read_run": "39001267800"
+ ]
 }
