@@ -59,6 +59,9 @@ import _program_requirements_pilot as P  # noqa: E402
 checks, failures = [0], []
 MOVED = 37                  # own-page answers the fold moves (2026-11-27, S742's round 2)
 EXACT_ON_SIBLING = (1800, 1799)  # the exact reading's admissions on a sibling's page: 1800 before tonight's live records, 1799 after
+# S752: the found-page read filed Coastline 46330 "Cybersecurity Specialist (Applied)" on its own page, which the exact
+# reading would also admit for 20383 "Cybersecurity" (a title inside a title; 20383 keeps its own page): one more.
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1801,)
 WRONG = [("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
 # The 2.0 degree's page Coastline's reconcile entry pins for 43057 (site_pages), where paid read 46119872022 filed it.
 COAST_PIN = ("https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"
