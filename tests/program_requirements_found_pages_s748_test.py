@@ -43,7 +43,9 @@ Pinned here:
      that page. Wrong: it finds another page. Counted a second time with rule A's heading test on the found page's
      heading lines (what the committed files hold of RC.site_page), and a third time with no page claimed by any
      other program, the harder setting (one wrong there, San Bernardino Valley 22830, named below). Limits, said plainly: the pages are the ones some program was filed on
-     (a page no program holds is not committed), and a Coursedog capture's pages do not rebuild offline (Glendale).
+     (a page no program holds is not committed). A Coursedog tab is rebuilt as the capture read it (as_read, S754:
+     its heading is the catalog's own name for the tab's code, through C.cd_page()); until then Glendale's and
+     Merced's tabs read as nameless and counted as not found. Each Coursedog college is held to the floor by itself.
      Each capture's own self-test, run on every page it read, is filed in its capture.json.
   5. The fourteen colleges with a found page, their Active programs, and the estimator's price.
 
@@ -54,6 +56,11 @@ MUTATIONS (run in memory 2026-11-28, nothing on disk changed; each goes red):
   the award match dropped: section 4's count of right answers, 1,738 and 1,267 against 1,916. Said plainly: those
   two go red on the right count and not on a wrong answer, because the lookup's one-page, one-program rule turns
   every extra match into no answer; the wrong counts stay 0 under both.
+  S754, run in memory 2026-11-29 on the land's tree (2483 right of 2750): as_read() returning the filed page, or
+  C.cd_page() dropping the program's name from the heading: 2195 right, under the floor, 2 checks (the right count
+  and the Coursedog colleges' own). The lookup refusing every page that carries a Coursedog code: 2187 right, the
+  same 2. Merced's tabs alone left nameless: 2349 right, inside the band and over the floor, and the Coursedog
+  check alone goes red. The title match loosened (NCL_OWN 0.5): 2252 right, the right count, wrong still 0.
 Pure stdlib.
 """
 import collections
@@ -62,6 +69,7 @@ import glob
 import json
 import os
 import sys
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "kb"))
@@ -78,9 +86,13 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # (17 colleges searched: 2295 tested, 1916 right; 14 colleges with 194 found pages). Pinned again 2026-11-29 (S754)
 # after the stale rereads filed Golden West's and San Diego Miramar's fresh captures, each with its self-test: 20
 # colleges searched, and Miramar's 116 tested alone passed the band. Pin again when a land joins more captures.
-PINNED = "2026-11-29"
-TESTED, RIGHT, BAND = 2556, 2153, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 17, 224
+# Pinned once more the same day for the night's land (S754, claude/s754-land: Taft's, Merced's, Los Medanos's,
+# Lemoore's, Feather River's and Cabrillo's captures joined): 22 colleges searched, 2750 tested. Merced's 148 are
+# Coursedog tabs, which the rebuild read no name on (as_read): with them counted not found the recall stood at 2195
+# of 2750, 79.8%, under the floor; with each tab read as the capture read it, 2483 of 2750, 90.3%.
+PINNED = "2026-11-29, the S754 land"
+TESTED, RIGHT, BAND = 2750, 2483, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 20, 247
 
 
 def check(ok, what):
@@ -96,6 +108,28 @@ def load(*parts):
 
 
 FOLDERS = sorted(glob.glob(os.path.join(BASE, "*", "")))
+
+
+def as_read(cap, so):
+    """A filed source's page as the capture read it. A Coursedog tab's own title names only its code and its
+    heading is the college's name, so capture() reads the tab through C.cd_page(): its heading is the program's
+    name in the catalog's own search (capture.json coursedog.catalog, by the code the tab's address carries) with
+    its award words. sources.json keeps the tab's raw title and heading, so until S754 the recall read no name on
+    any Coursedog tab and counted every one as not found: Glendale 8 right of 165 and Merced 0 of 148, where the
+    two captures' own self-tests, on the pages as read, find 232 of 237 and 152 of 165. This rebuilds the tab
+    with C.cd_page() itself. The catalog's control number for the code is never passed: the lookup reads names.
+    Every other page is the filed address, title and heading, as before."""
+    page = {"url": so["url"], "title": so.get("title"), "h1": so.get("h1")}
+    cd = cap.get("coursedog") or {}
+    base = (cd.get("root") or "").rstrip("/") + "/programs/"
+    if not cd.get("catalog") or not so["url"].startswith(base):
+        return page
+    code = urllib.parse.unquote(so["url"][len(base):].split("?", 1)[0].split("/", 1)[0])
+    name = {e.get("code"): e.get("name") for e in cd["catalog"]}.get(code)
+    if not name:
+        return page
+    read = C.cd_page({"final_url": so["url"], "title": so.get("title")}, {"name": name, "code": code})
+    return {k: read[k] for k in ("url", "title", "h1", "code", "code_kind")}
 
 # ── 1. on at every college ────────────────────────────────────────────────────────────────────────
 # S752 (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 4: the found pages are filed
@@ -255,7 +289,7 @@ for folder in FOLDERS:
     for s in srcs:
         so = s.get("source") or {}
         if so.get("url"):
-            by_url.setdefault(C.page_stem(so["url"]), {"url": so["url"], "title": so.get("title"), "h1": so.get("h1")})
+            by_url.setdefault(C.page_stem(so["url"]), as_read(cap, so))
     feats = C.ncl_pages(list(by_url.values()), cap.get("college"), cap.get("catalog_year"))
     own_all = {s["control_number"]: C.page_stem(s["source"]["url"]) for s in srcs if (s.get("source") or {}).get("url")}
     n = collections.Counter()
@@ -311,6 +345,14 @@ check(abs(tot["right"] - RIGHT) <= BAND and tot["right"] >= 0.8 * tot["tested"],
       "the lookup finds the page the passing record was read from for %d of %d (%d on %s)"
       % (tot["right"], tot["tested"], RIGHT, PINNED))
 check(not wrong, "it finds another program's page for none: %s" % wrong[:3])
+# S754: a Coursedog college is held to the floor by itself. The totals' band is 150 records wide, so one college of
+# Merced's size could go unread (as it did, with Glendale, until as_read) and move neither check above. Goes red
+# with as_read() returning the filed page (Glendale 8 of 165, Merced 0 of 148) or with C.cd_page() dropping the name.
+tabs = sorted(s for s in by_college if (load(s, "capture.json").get("coursedog") or {}).get("catalog")
+              and by_college[s]["tested"])
+check(len(tabs) >= 2 and all(by_college[s]["right"] >= 0.8 * by_college[s]["tested"] for s in tabs),
+      "each Coursedog college's tabs, read as the capture read them, name their own programs: %s"
+      % ", ".join("%s %d of %d" % (s, by_college[s]["right"], by_college[s]["tested"]) for s in tabs))
 # The harder setting, reported: with no page claimed the lookup gives San Bernardino Valley's Hospitality/Culinary Arts
 # certificate 22830 the page titled 'Hospitality/Culinary Arts Certificate of Achievement', where its passing record
 # was read from the A.A. page's certificate section. In a capture that page is held by two closed-list programs
