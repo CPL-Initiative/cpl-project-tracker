@@ -44,6 +44,19 @@ Request Quick Adopt, and the Catalog's Statewide recommendation and CPL-AI cours
 - **Found (S735):** MAP's sandbox org CA MAP INITIATIVE COLLEGE (slug `CAMAP`) shows on two public exhibits
   (MAPICI-CRES1-1-001, MAPICI-DRES-1-001); Sam is telling Pedro. The page should drop it once MAP does.
 - **Thin rows:** CNA, pharmacy technician and CDL each have only 1 to 3 colleges that could adopt.
+- **Noncredit and ROPs added (S753 SkyAuk, 2026-11-29; Kathy's ask through Sam; #3970).** The inventory's 422 college
+  noncredit rows matched to a credential (419 programs at 81 colleges) are full program rows beside the adult schools;
+  each row carries who teaches it (`ae`, `rop`, `nc`, field 15) and a "Pick who teaches it" filter reads it. A noncredit
+  program's sidebar names its own college's credit: 64 sit at a college that already gives credit for the credential,
+  36 at one that could adopt. The CPL chip with the MAP pointer (CPL Pathways' `cplControl`) opens the colleges that
+  give credit. Preview: https://claude.ai/artifact/9W1XV1DR3ZbF53XTnUW6Fj.
+- **DECIDED (S753):** the published copy is the page's source; the S735 58-credential build never reached the vault,
+  so CPLBrain's `build_data.py`/`build_page.py` make the 33-credential first version (`add_noncredit.py` runs on the
+  published data; CPLBrain#884). ROP coverage is the 14 ROPs and county offices CAEP inventoried; ROP programs for high
+  school students need a second source (CDE CTE and ROP data). The noncredit subject titles
+  (`kb/status/noncredit_subject_titles.json`) are keyed by college and course subject code, and the page's noncredit
+  rows are programs (the inventory's Record ID carries the COCI program control number), so they join once a
+  noncredit program-to-course link is filed; not built.
 
 **NEXT:** (1) list Adult Education CPL Starting Points on the Public Library once its check passes (merge #3864, then
 `library-publish.yml`; the [library lane](library.md) holds the steps); (2) join the CAEP inventory into the Commons as a
