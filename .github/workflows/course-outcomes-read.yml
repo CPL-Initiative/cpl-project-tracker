@@ -7,11 +7,40 @@ name: Course outcomes read
 # does not hold (the gate job), never on a merge commit (a merge of main carries
 # that file's change too). The slices run one at a time, so one reader is on the
 # college's host at once.
+#
+# workflow_dispatch runs kb/_laccd_elumen_read.py instead (the eLumen roads, 2026-11-29): road laccd reads the LACCD
+# district's public outline library (Sam, 2026-11-28, r-laccd-outlines-public-elumen-library-sam-2026-11-28); road
+# guest reads the eLumen public view through its guest sign-in (Sam, 2026-11-29,
+# r-elumen-guest-access-as-delegate-sam-2026-11-29), one tenant per job, one job at a time. Either commits its files
+# to the branch it ran on, as the read below does. The gate runs on a dispatch too and sets go=0, so the .run read
+# never starts from one.
 on:
   push:
     branches: ['claude/**']
     paths:
       - 'kb/course_outcomes/.run'
+  workflow_dispatch:
+    inputs:
+      road:
+        description: 'laccd (the district outline library) or guest (the eLumen public view)'
+        required: true
+        default: laccd
+        type: choice
+        options: [laccd, guest]
+      mode:
+        description: 'trial (N records) or full'
+        required: true
+        default: trial
+        type: choice
+        options: [trial, full]
+      trial:
+        description: 'trial: how many outlines (laccd) or courses at the one tenant (guest)'
+        required: false
+        default: '2'
+      tenants:
+        description: 'guest: comma list of tenants (trial: exactly one; full: blank reads all seventeen)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -27,14 +56,26 @@ jobs:
     # merge commit) starts this workflow (S376: a display push on a branch that had
     # merged main re-ran the SDCCD index; here it would re-run a read of hours, or a
     # load). To run the same file again, change a line in it.
-    if: github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message, 'Merge')
+    if: github.event_name == 'workflow_dispatch' || (github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message, 'Merge'))
     runs-on: ubuntu-latest
     outputs:
       go: ${{ steps.diff.outputs.go }}
+      elumen: ${{ steps.diff.outputs.elumen }}
+      tenants: ${{ steps.diff.outputs.tenants }}
     steps:
       - uses: actions/checkout@v7
       - id: diff
+        env:
+          ROAD: ${{ inputs.road }}
+          TENANTS: ${{ inputs.tenants }}
         run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then
+            # One matrix entry per guest tenant (all seventeen in one job would pass its time limit); laccd is one.
+            echo "go=0" >> "$GITHUB_OUTPUT"; echo "elumen=1" >> "$GITHUB_OUTPUT"
+            echo "tenants=$(python3 kb/_laccd_elumen_read.py --matrix --road "$ROAD" --tenants "$TENANTS")" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "elumen=0" >> "$GITHUB_OUTPUT"
           git fetch -q --depth=1 origin main
           if git diff --quiet FETCH_HEAD -- kb/course_outcomes/.run; then
             echo "go=0" >> "$GITHUB_OUTPUT"; echo "kb/course_outcomes/.run matches main's: nothing to run."
@@ -131,6 +172,58 @@ jobs:
             tar -xzf "$RUNNER_TEMP/slice.tgz" &&
             git add kb/course_outcomes/ &&
             { git diff --cached --quiet || git commit -q -m "Course outcomes read (run ${{ github.run_id }}, part ${{ matrix.part }})"; } &&
+            git push origin HEAD:${{ github.ref_name }} && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
+
+  elumen:
+    # The eLumen roads (dispatch only). No database write: the load is kb/course_outcomes/.load, as for every read.
+    needs: gate
+    if: needs.gate.outputs.elumen == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        tenant: ${{ fromJSON(needs.gate.outputs.tenants) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install openpyxl (COCI titles and control numbers for the join)
+        run: pip install --quiet openpyxl
+
+      - name: Read
+        env:
+          ROAD: ${{ inputs.road }}
+          MODE: ${{ inputs.mode }}
+          TRIAL: ${{ inputs.trial }}
+          TENANT: ${{ matrix.tenant }}
+        run: |
+          args=(--road "$ROAD")
+          if [ "$ROAD" = guest ]; then args+=(--tenants "$TENANT"); fi
+          if [ "$MODE" = trial ]; then args+=(--trial "${TRIAL:-2}"); else args+=(--full); fi
+          python3 kb/_laccd_elumen_read.py "${args[@]}"
+
+      - name: Commit the result to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          changed=$(git ls-files --others --modified --exclude-standard kb/course_outcomes/)
+          if [ -z "$changed" ]; then echo "Nothing new."; exit 0; fi
+          tar -czf "$RUNNER_TEMP/elumen.tgz" $changed
+          for i in 1 2 3 4; do
+            git fetch -q --depth=1 origin ${{ github.ref_name }} &&
+            git checkout -q -f -B land FETCH_HEAD &&
+            tar -xzf "$RUNNER_TEMP/elumen.tgz" &&
+            git add kb/course_outcomes/ &&
+            { git diff --cached --quiet || git commit -q -m "eLumen read (${{ inputs.road }} ${{ inputs.mode }}, ${{ matrix.tenant }}, run ${{ github.run_id }})"; } &&
             git push origin HEAD:${{ github.ref_name }} && exit 0
             sleep $((i * 5))
           done

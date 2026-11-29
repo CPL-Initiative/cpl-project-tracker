@@ -1,0 +1,918 @@
+#!/usr/bin/env python3
+"""LACCD eLumen read: course SLOs and objectives for the Los Angeles district's nine colleges, from the district's
+public eLumen outline library.
+
+Sam, 2026-11-28 (cpl_memory r-laccd-outlines-public-elumen-library-sam-2026-11-28, r-cor-lightning-calls-sam-2026-
+11-28, r-slo-gates-to-bars-restart-nightly-sam-2026-11-28): the nine colleges hold no course outcome rows; the
+district's public library holds 9,867 approved outlines.
+
+  list: GET https://portalapi-laccd.elumenapp.com/public/courses?status=approved&query=&page=<1..>&pageSize=25
+
+The list answers with no token: {"_embedded": {"courses": [...]}, "pagination": {"total", "totalPages", ...}}. Each
+item names its college's tenant ("wlac.elumenapp.com") and carries the whole outline as a JSON string in
+fullCourseInfo, so paging the list reads every outline (the conductor's live read, 2026-11-29: the host caps pageSize
+at 25, 395 pages). This road needs no sign-in and sends no token (JsonReader._guard holds it to the district's
+public host).
+
+Road 2 (--road guest, below): the eLumen public view of seventeen other colleges, through its guest sign-in, which
+Sam authorized as his delegate on 2026-11-29 (r-elumen-guest-access-as-delegate-sam-2026-11-29).
+
+Outline records name curriculum staff (authors[], facultyLoad and others). The reader keeps a whitelist (KEPT):
+the course identity (college, subject, number, title, units, id, control number, status, approval date), the
+description, the SLOs, the objectives and the source URL. Nothing else is ever filed, a trial included.
+
+No hard gates (r-slo-gates-to-bars-restart-nightly-sam-2026-11-28): every outline is kept, each with a confidence
+0-100 and flags (confidence_of). The self-recall gate (rows_recall in kb/_course_outcomes_read.py) is bypassed for
+this road by the same ruling: this reader never calls it, and the read's head says so. Hard stops stay only for an
+empty record, garbage text (a line with no letter, which the load drops) and the wrong document (an item that is
+no course).
+
+Versions: a course can appear more than once (originCourseId, seq). The read keeps one row per (tenant, control
+number, else code): the newest districtApprovalDate among APPROVED, and counts the rest in `versions`.
+
+Filed as kb/course_outcomes/laccd/read_<run>_p<I>of<N>.json, the shape kb/_course_outcomes_load.py reads; N is set
+so each file stays under the repo's 5 MB file cap. Each row names its college's slug in named_by.
+
+Modes (runner, or a sandbox whose network allows the host):
+  python3 kb/_laccd_elumen_read.py --trial 2      2 outlines, whitelisted fields and the outline's key names only
+  python3 kb/_laccd_elumen_read.py --full         every page of the list, one pass
+  python3 kb/_laccd_elumen_read.py --road guest --tenants bakersfield --trial 3
+  python3 kb/_laccd_elumen_read.py --road guest --tenants bakersfield,deanza --full
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import hashlib
+import html
+import importlib.util
+import json
+import math
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(HERE, "course_outcomes")
+HOST_DIR = "laccd"
+API_HOST = "portalapi-laccd.elumenapp.com"
+API = "https://%s/public/courses" % API_HOST
+LIST_URL = API + "?status=approved&query=&page=%d&pageSize=%d"
+OUTLINE_URL = API + "/%s"
+PAGE_SIZE = 25           # the host answers limit 25 to a larger pageSize (2026-11-29)
+MAX_PAGES = 800          # 395 measured; a list that never ends stops here
+FILE_CAP = 4 * 1024 * 1024   # under scripts/repo_size_guard.py's 5 MB file cap
+
+
+def _load(name: str, file: str):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(HERE, file))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# The census holds the robots rule and the user agent; the outline index holds norm_code; the identity crosswalk
+# names each college. One copy of each.
+census = _load("program_source_census", "_program_source_census.py")
+index_mod = _load("course_outline_index", "_course_outline_index.py")
+identity = _load("college_identity_latest", "_college_identity_latest.py")
+norm_code = index_mod.norm_code
+
+# Each tenant of the district, and the college's program records folder (kb/program_requirements_college/<slug>).
+TENANTS = {"elac": "east_los_angeles", "lacc": "los_angeles_city", "lahc": "los_angeles_harbor",
+           "lamission": "los_angeles_mission", "pierce": "los_angeles_pierce", "lasc": "los_angeles_southwest",
+           "lattc": "los_angeles_trade_technical", "lavc": "los_angeles_valley", "wlac": "west_los_angeles"}
+SLUGS = ",".join(TENANTS.values())
+
+# The Courses bot found that a user agent naming "California Community Colleges CPL Initiative" got a 404 at Los Rios
+# hosts; the conductor's read of this host worked with the short one. The reader tries the census's first, falls back
+# to the short one on a 403 or 404, and files which it used.
+UA_FULL = census.UA_SUFFIX
+UA_SHORT = "CPL-Initiative/1.0"
+
+# What a filed row may hold: nothing outside this list is ever written (the conductor, 2026-11-29: whitelist).
+KEPT = ("course_id", "origin_course_id", "control_number", "tenant", "subject", "number", "code_printed", "title",
+        "short_title", "units", "units_max", "outline_status", "version_status", "approved", "description")
+# A key no filed row may carry, whatever the whitelist says (tests/laccd_elumen_read_test.py reads every key).
+STAFF_KEY = re.compile(r"name|e-?mail|user|author|contact|originator|faculty|submitter|owner", re.I)
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
+# ── Text ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+TAG = re.compile(r"<[^>]+>")
+LETTER = re.compile(r"[^\W\d_]")
+
+
+def clean(text) -> str:
+    """Rendered text: tags out, entities read, whitespace runs as one space, emails redacted."""
+    if text is None:
+        return ""
+    s = html.unescape(TAG.sub(" ", str(text))).replace("\xa0", " ")
+    return EMAIL.sub("[email]", re.sub(r"\s+", " ", s).strip())
+
+
+def slos_of(info: dict) -> list[str]:
+    """The course-level SLOs (outcomes[].name; outcomeLevel CSLO, or none printed), as printed."""
+    out = []
+    for o in info.get("outcomes") or []:
+        if not isinstance(o, dict):
+            continue
+        if o.get("outcomeLevel") not in (None, "", "CSLO"):
+            continue
+        t = clean(o.get("name"))
+        if t and LETTER.search(t):
+            out.append(t)
+    return out
+
+
+def objective_text(entry: dict) -> str:
+    """objectives[].name with eLumen's "<sequence+1> - " prefix off and the printed numbering kept: "1 - 1. Demonstrate"
+    reads "1. Demonstrate", "2 - Recognize" reads "Recognize", "1. Compare" stays. A leading number that is not the
+    entry's own place ("3-D models") stays."""
+    t = clean(entry.get("name"))
+    seq = entry.get("sequence")
+    m = re.match(r"^(\d+)\s*-\s*", t)
+    if m and isinstance(seq, int) and int(m.group(1)) == seq + 1:
+        t = t[m.end():]
+    return t
+
+
+def objectives_of(info: dict) -> list[str]:
+    ents = [e for e in info.get("objectives") or [] if isinstance(e, dict)]
+    ents.sort(key=lambda e: e.get("sequence") if isinstance(e.get("sequence"), int) else 10 ** 6)
+    return [t for t in (objective_text(e) for e in ents) if t and LETTER.search(t)]
+
+
+def units_of(info: dict) -> tuple:
+    """(minimum, maximum) credit from the selected credits-and-hours profile, else the default, else the first."""
+    profs = [p for p in info.get("creditsAndHours") or [] if isinstance(p, dict) and not p.get("deleted")]
+    pick = (next((p for p in profs if p.get("isSelected")), None) or next((p for p in profs if p.get("isDefault")), None)
+            or (profs[0] if profs else {}))
+    lo = pick.get("minimumCredit", pick.get("credit"))
+    hi = pick.get("maximumCredit", lo)
+    return lo, hi
+
+
+# ── Colleges ─────────────────────────────────────────────────────────────────────────────────────────────────────
+def record_college(slug: str) -> str:
+    for path in sorted(glob.glob(os.path.join(HERE, "program_requirements_college", slug, "records", "*.json"))):
+        name = (json.load(open(path)) or {}).get("college")
+        if name:
+            return name
+    raise SystemExit("no loaded records name the college for %s" % slug)
+
+
+def district_colleges(crosswalk_path: str | None = None) -> dict[str, dict]:
+    """tenant -> {slug, college, college_id}: the name each college's program records carry, and its MAP college_id
+    from the newest identity crosswalk."""
+    path = crosswalk_path or os.path.join(identity.DIR, identity.latest_crosswalk_date(), "crosswalk.json")
+    by_name = {c["college_name"]: c for c in json.load(open(path))["colleges"]}
+    out = {}
+    for tenant, slug in TENANTS.items():
+        name = record_college(slug)
+        out[tenant] = {"slug": slug, "college": name, "college_id": (by_name.get(name) or {}).get("college_id")}
+    return out
+
+
+def tenant_of(item: dict) -> str | None:
+    """"wlac.elumenapp.com" -> "wlac"."""
+    host = str(item.get("tenant") or "").lower().strip()
+    t = host.split(".")[0] if host.endswith(".elumenapp.com") else host
+    return t or None
+
+
+# ── The code join ────────────────────────────────────────────────────────────────────────────────────────────────
+def join_key(code: str | None) -> str | None:
+    """Subject letters with no spaces, then the number without leading zeros: "PLNT SC 710", "A S L001" and "ASL 1"
+    read PLNTSC|710, ASL|1, ASL|1. norm_code keeps one word of a subject ("SC 710"), so two subjects can share it;
+    this key is tried first, norm_code after it."""
+    up = (code or "").upper().strip()
+    # The number starts at its first digit, so a letter before it joins the subject on both sides ("A S L001" and
+    # "A S L 001" read ASL|1; RCCD's "KIN-A11" reads KINA|11).
+    m = re.match(r"^(.*?)[ \-]*(\d{1,4}(?:[A-Z]{1,3}\d{0,2})?)$", up)
+    if not m or not m.group(1):
+        return None
+    subj = re.sub(r"[^A-Z]", "", m.group(1))
+    num = re.sub(r"^0+(?=\d)", "", m.group(2))
+    return "%s|%s" % (subj, num) if subj else None
+
+
+def active_courses(slugs) -> dict[str, dict]:
+    """slug -> {"by_key": {join_key: record code}, "by_norm": {norm_code: record code}}: every course the loaded
+    program records name (the regex index_mod.record_codes reads them with)."""
+    out = {}
+    for slug in slugs:
+        raw = set()
+        for path in glob.glob(os.path.join(HERE, "program_requirements_college", slug, "records", "*.json")):
+            text = json.dumps((json.load(open(path)) or {}).get("record") or {})
+            raw |= set(re.findall(r'"(?:code|course_code|course)"\s*:\s*"([^"]+)"', text))
+        by_key, by_norm = {}, {}
+        for c in sorted(raw):
+            k, n = join_key(c), norm_code(c)
+            if k:
+                by_key.setdefault(k, c)
+            if n:
+                by_norm.setdefault(n, c)
+        out[slug] = {"by_key": by_key, "by_norm": by_norm}
+    return out
+
+
+def coci_courses(colleges: dict[str, dict], xlsx: str | None = None) -> dict[str, dict]:
+    """slug -> {"titles": {join_key: COCI title}, "controls": {control number: join_key}} from COCI's course list.
+    Empty (titles and control numbers unchecked) when the workbook or openpyxl is missing."""
+    xlsx = xlsx or os.path.join(HERE, "reference", "coci_course_list.xlsx")
+    try:
+        import openpyxl  # runner: pip install openpyxl
+    except ImportError:
+        return {}
+    if not os.path.exists(xlsx):
+        return {}
+    by_name = {c["college"]: c["slug"] for c in colleges.values()}
+    out = {c["slug"]: {"titles": {}, "controls": {}} for c in colleges.values()}
+    rows = openpyxl.load_workbook(xlsx, read_only=True).active.iter_rows(values_only=True)
+    ix = {h: i for i, h in enumerate(next(rows))}
+    for r in rows:
+        slug = by_name.get(str(r[ix["College"]] or "").strip())
+        if not slug:
+            continue
+        k = join_key("%s %s" % (r[ix["Subject"]] or "", r[ix["Course_Number"]] or ""))
+        title = clean(r[ix["CourseTitle"]])
+        ccn = str(r[ix["CourseControlNumber"]] or "").strip().upper()
+        if k and title:
+            out[slug]["titles"].setdefault(k, title)
+        if k and ccn:
+            out[slug]["controls"].setdefault(ccn, k)
+    return out
+
+
+STOPWORDS = {"and", "the", "of", "to", "in", "for", "a", "an", "with", "on"}
+
+
+def titles_agree(a: str | None, b: str | None) -> bool:
+    """Two titles name the same course: one holds the other's words, or they share at least half their words."""
+    wa = {w for w in re.findall(r"[a-z0-9]+", (a or "").lower()) if w not in STOPWORDS}
+    wb = {w for w in re.findall(r"[a-z0-9]+", (b or "").lower()) if w not in STOPWORDS}
+    if not wa or not wb:
+        return False
+    if wa <= wb or wb <= wa:
+        return True
+    return len(wa & wb) / len(wa | wb) >= 0.5
+
+
+# The confidence a row carries (Sam, 2026-11-28: no hard gates, a 0-100 bar; r-slo-gates-to-bars-restart-nightly).
+CONF_CONTROL = 95        # the outline's COCI control number is an active-program course at that college
+CONF_CODE_TITLE = 90     # the code is an active-program course at that college, and the title agrees with COCI's
+CONF_CODE = 70           # the code matches; the title disagrees or could not be checked
+CONF_NORM_TITLE = 60     # only norm_code matches (one word of the subject), and the title agrees
+CONF_NORM = 45           # only norm_code matches
+CONF_NONE = 30           # no active-program course at that college carries the code: kept, flagged no_code_match
+
+
+def confidence_of(code: str | None, title: str | None, control: str | None, slug: str, active: dict,
+                  coci: dict) -> dict:
+    """The row's match, confidence, flags, and the record code it joins to (None when none)."""
+    act = active.get(slug) or {"by_key": {}, "by_norm": {}}
+    ref = coci.get(slug) or {"titles": {}, "controls": {}}
+    ck = ref["controls"].get((control or "").strip().upper())
+    if ck and ck in act["by_key"]:
+        return {"match": "control_number", "confidence": CONF_CONTROL, "flags": [], "record_code": act["by_key"][ck],
+                "coci_title": ref["titles"].get(ck)}
+    flags = []
+    k, n = join_key(code), norm_code(code or "")
+    if k and k in act["by_key"]:
+        matched, how = act["by_key"][k], "code"
+    elif n and n in act["by_norm"]:
+        matched, how = act["by_norm"][n], "norm_code"
+        flags.append("code_norm_only")
+    else:
+        return {"match": "none", "confidence": CONF_NONE, "flags": ["no_code_match"], "record_code": None,
+                "coci_title": None}
+    coci_title = ref["titles"].get(join_key(matched) or "")
+    if not coci_title:
+        flags.append("title_unchecked")
+        agree = False
+    else:
+        agree = titles_agree(title, coci_title)
+        if not agree:
+            flags.append("title_differs")
+    conf = (CONF_CODE_TITLE if agree else CONF_CODE) if how == "code" else (CONF_NORM_TITLE if agree else CONF_NORM)
+    return {"match": how + ("_title" if agree else ""), "confidence": conf, "flags": flags, "record_code": matched,
+            "coci_title": coci_title}
+
+
+# ── One outline ──────────────────────────────────────────────────────────────────────────────────────────────────
+def fingerprint(outcomes: list[str]) -> str:
+    return hashlib.md5(json.dumps(outcomes, ensure_ascii=False).encode()).hexdigest()
+
+
+def full_info(item: dict) -> dict | None:
+    raw = item.get("fullCourseInfo")
+    if isinstance(raw, dict):
+        return raw
+    try:
+        got = json.loads(raw) if isinstance(raw, str) and raw.strip() else None
+    except ValueError:
+        return None
+    return got if isinstance(got, dict) else None
+
+
+def identity_of(item: dict, info: dict) -> dict:
+    """The whitelisted identity (KEPT) of one list item and its outline."""
+    subj = info.get("subject")
+    subject = clean(subj.get("code") if isinstance(subj, dict) else subj) or clean(item.get("subject"))
+    number = clean(info.get("number") or item.get("number"))
+    lo, hi = units_of(info)
+    return {"course_id": item.get("id"), "origin_course_id": item.get("originCourseId"),
+            "control_number": clean(info.get("controlNumber")) or None, "tenant": tenant_of(item),
+            "subject": subject or None, "number": number or None,
+            "code_printed": ("%s %s" % (subject, number)) if subject and number else (clean(item.get("code")) or None),
+            "title": clean(info.get("courseTitle")) or None, "short_title": clean(info.get("shortCourseTitle")) or None,
+            "units": lo, "units_max": hi, "outline_status": clean(item.get("status")) or None,
+            "version_status": clean(info.get("courseVersionStatus")) or None,
+            "approved": clean(item.get("districtApprovalDate")) or None,
+            "description": clean(info.get("courseDescription")) or None}
+
+
+def row_of(item: dict, colleges: dict, active: dict, coci: dict) -> dict:
+    """The one row an outline files. Every outline is kept (no hard gates); why_none names the hard stop it met."""
+    info = full_info(item) or {}
+    ident = identity_of(item, info)
+    slos, objs = slos_of(info), objectives_of(info)
+    url = OUTLINE_URL % item.get("id")
+    row = {**ident, "code": ident["code_printed"], "report": url, "status": 200, "source_kind": "course_outline",
+           "heading": "Student Learning Outcomes" if slos else None, "lead": None, "outcomes": slos,
+           "shape": ("list" if len(slos) > 1 else "paragraph") if slos else "none",
+           "fingerprint": fingerprint(slos) if slos else None, "maps_to": None,
+           "objectives": objs, "objectives_heading": "Course Objectives" if objs else None, "objectives_lead": None,
+           "objectives_fingerprint": fingerprint(objs) if objs else None}
+    flags = [f for f, gone in (("missing_slos", not slos), ("missing_objectives", not objs)) if gone]
+    why = None
+    if not info:
+        why = "empty record: no outline in fullCourseInfo"
+    elif str(item.get("objectType") or "COURSE").upper() != "COURSE" or not ident["code_printed"]:
+        why = "wrong document: no course"
+    elif not slos and not objs:
+        why = "the outline prints no SLOs and no objectives"
+    col = colleges.get(ident["tenant"] or "")
+    if not col:
+        row.update(named_by=[], college=None, college_id=None, match="none", confidence=0,
+                   flags=flags + ["college_unknown"], why_none=why or "the tenant names no district college")
+        return row
+    m = confidence_of(ident["code_printed"], ident["title"], ident["control_number"], col["slug"], active, coci)
+    row.update(code=m["record_code"] or ident["code_printed"], named_by=[col["slug"]], college=col["college"],
+               college_id=col["college_id"], match=m["match"], coci_title=m["coci_title"],
+               confidence=0 if why else m["confidence"], flags=flags + m["flags"], why_none=why)
+    return row
+
+
+def version_key(item: dict) -> tuple:
+    info = full_info(item) or {}
+    return (tenant_of(item), clean(info.get("controlNumber")).upper() or None,
+            None if info.get("controlNumber") else (join_key(item.get("code")) or clean(item.get("code"))))
+
+
+def newest_versions(items: list[dict]) -> list[tuple[dict, int]]:
+    """One item per (tenant, control number, else code): the newest districtApprovalDate among APPROVED (then seq,
+    then id), with how many versions the list held. A group with no APPROVED item keeps its newest."""
+    groups: dict[tuple, list[dict]] = {}
+    for it in items:
+        groups.setdefault(version_key(it), []).append(it)
+    out = []
+    for g in groups.values():
+        appr = [x for x in g if str(x.get("status") or "").upper() == "APPROVED"] or g
+        best = max(appr, key=lambda x: (str(x.get("districtApprovalDate") or ""), x.get("seq") or 0, x.get("id") or 0))
+        out.append((best, len(g)))
+    return out
+
+
+# ── HTTP ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+class JsonReader:
+    """The census's manners for a JSON API: robots.txt first (census.robots_allows; a robots.txt that does not answer
+    200 allows, as the census's Reader reads it; this host answers 403), a delay before every call, the census's user
+    agent with the short fallback, and no token ever. Retries a 5xx or a dropped call twice."""
+
+    def __init__(self, delay_ms: int, opener=None, sleep=time.sleep):
+        self.delay, self.open, self.sleep = delay_ms / 1000.0, opener or self._urlopen, sleep
+        self.robots: dict[str, str | None] = {}
+        self.ua, self.ua_note, self.calls = UA_FULL, None, 0
+
+    @staticmethod
+    def _urlopen(url: str, ua: str, timeout: int = 90):
+        req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.status, r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, e.read() or b""
+
+    @staticmethod
+    def _guard(url: str):
+        """Only the district's public API host; never a sign-in host, never a token."""
+        p = urllib.parse.urlparse(url)
+        if p.netloc.lower() != API_HOST or not (p.path.startswith("/public/") or p.path == "/robots.txt"):
+            raise SystemExit("refused: %s is not the district's public course API" % url)
+
+    def robots_ok(self, url: str) -> bool:
+        root = "https://%s/" % urllib.parse.urlparse(url).netloc
+        if root not in self.robots:
+            try:
+                status, body = self.open(root + "robots.txt", self.ua)
+                self.robots[root] = body.decode("utf-8", "replace") if status == 200 else None
+            except Exception:
+                self.robots[root] = None
+        return census.robots_allows(self.robots[root], url)
+
+    def get(self, url: str) -> tuple[int | None, bytes]:
+        self._guard(url)
+        if not self.robots_ok(url):
+            return None, b"robots.txt disallows"
+        status, body = None, b""
+        for attempt in range(3):
+            self.sleep(self.delay * (1 + 2 * attempt))
+            self.calls += 1
+            try:
+                status, body = self.open(url, self.ua)
+            except Exception as exc:
+                status, body = None, str(exc).encode()[:200]
+            if status in (403, 404) and self.ua == UA_FULL and self.ua_note is None:
+                s2, b2 = self.open(url, UA_SHORT)
+                self.calls += 1
+                if s2 == 200:
+                    self.ua, self.ua_note = UA_SHORT, "full agent answered %s; short agent kept" % status
+                    return s2, b2
+                self.ua_note = "full agent answered %s; short agent answered %s" % (status, s2)
+            if status is not None and status < 500:
+                return status, body
+        return status, body
+
+    def get_json(self, url: str):
+        status, body = self.get(url)
+        try:
+            return status, (json.loads(body.decode("utf-8")) if status == 200 else None)
+        except ValueError:
+            return status, None
+
+
+def list_items(payload) -> list[dict]:
+    if not isinstance(payload, dict):
+        return []
+    got = (payload.get("_embedded") or {}).get("courses")
+    return [x for x in got if isinstance(x, dict)] if isinstance(got, list) else []
+
+
+def page_list(reader: JsonReader, pages: int | None = None, log=print) -> tuple[list[dict], dict]:
+    """Every outline the list holds, in list order, deduplicated by id; and what the paging met. pages caps the
+    pages read (a trial)."""
+    seen, out = set(), []
+    meta = {"pages": 0, "total": None, "total_pages": None, "limit": None, "stopped": None}
+    last = min(pages or MAX_PAGES, MAX_PAGES)
+    page = 0
+    while page < last:
+        page += 1
+        status, payload = reader.get_json(LIST_URL % (page, PAGE_SIZE))
+        meta["pages"] = page
+        if status != 200 or payload is None:
+            meta["stopped"] = "page %d answered %s" % (page, status)
+            break
+        pg = payload.get("pagination") or {}
+        if meta["total"] is None:
+            meta.update(total=pg.get("total"), total_pages=pg.get("totalPages"), limit=pg.get("limit"))
+            if isinstance(pg.get("totalPages"), int):
+                last = min(last, pg["totalPages"])
+        for it in list_items(payload):
+            if it.get("id") not in seen:
+                seen.add(it.get("id"))
+                out.append(it)
+        if page % 25 == 0:
+            log("list page %d of %s: %d outlines" % (page, meta["total_pages"], len(out)), flush=True)
+        if pg.get("isLastPage"):
+            meta["stopped"] = "page %d is the last" % page
+            break
+    return out, meta
+
+
+# ── Filing ───────────────────────────────────────────────────────────────────────────────────────────────────────
+def summarize(rows: list[dict]) -> dict:
+    conf, flags, colleges = {}, {}, {}
+    for r in rows:
+        conf[str(r.get("confidence"))] = conf.get(str(r.get("confidence")), 0) + 1
+        for f in r.get("flags") or []:
+            flags[f] = flags.get(f, 0) + 1
+        colleges[r.get("college") or "none"] = colleges.get(r.get("college") or "none", 0) + 1
+    return {"read": len(rows), "with_slos": sum(1 for r in rows if r.get("outcomes")),
+            "with_objectives": sum(1 for r in rows if r.get("objectives")),
+            "hard_stops": sum(1 for r in rows if r.get("why_none")), "confidence": conf, "flags": flags,
+            "colleges": colleges}
+
+
+def head_of(run: str, reader: JsonReader, meta: dict, listed: int) -> dict:
+    return {"run": run, "road": "laccd_elumen_public", "host": API, "system": "elumen", "source_kind": "course_outline",
+            "slugs": SLUGS, "wanted": listed, "collects": ["slo", "objective"], "objectives_printed": True,
+            "user_agent": reader.ua, "user_agent_note": reader.ua_note, "list": meta,
+            # r-slo-gates-to-bars-restart-nightly-sam-2026-11-28: no hard gates and no self-recall gate on this road.
+            "rows_recall": "bypassed (Sam, 2026-11-28, r-slo-gates-to-bars-restart-nightly-sam-2026-11-28)",
+            "kept_fields": list(KEPT) + ["outcomes", "objectives", "report"]}
+
+
+def split_rows(rows: list[dict], cap: int = FILE_CAP) -> list[list[dict]]:
+    size = len(json.dumps(rows, ensure_ascii=False, indent=1).encode())
+    n = max(1, math.ceil(size / cap))
+    return [rows[i::n] for i in range(n)]
+
+
+def write(path: str, obj: dict):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(obj, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def file_read(run: str, rows: list[dict], head: dict, folder: str) -> list[str]:
+    parts = split_rows(rows)
+    paths = []
+    for i, part in enumerate(parts, 1):
+        path = os.path.join(folder, "read_%s_p%dof%d.json" % (run, i, len(parts)))
+        write(path, {**head, "part": i, "of": len(parts), "slice": len(part), "at": now(), "complete": True,
+                     "summary": summarize(part), "rows": part})
+        paths.append(path)
+    return paths
+
+
+def build_rows(items: list[dict], colleges: dict, active: dict, coci: dict) -> list[dict]:
+    rows = []
+    for it, versions in newest_versions(items):
+        r = row_of(it, colleges, active, coci)
+        r["versions"] = versions
+        rows.append(r)
+    rows.sort(key=lambda r: (r.get("college") or "~", r.get("code") or "", r.get("course_id") or 0))
+    return rows
+
+
+def laccd_main(a, run: str) -> int:
+    reader = JsonReader(a.delay)
+    colleges = district_colleges()
+    active = active_courses([c["slug"] for c in colleges.values()])
+    coci = coci_courses(colleges)
+    print("COCI courses: %s" % ({s: len(c["titles"]) for s, c in coci.items()} or "none (titles unchecked)"),
+          flush=True)
+    items, meta = page_list(reader, pages=math.ceil(a.trial / PAGE_SIZE) if a.trial else None)
+    print("list: %d outlines; %s; user agent %s (%s)" % (len(items), json.dumps(meta), reader.ua, reader.ua_note),
+          flush=True)
+    if not items:
+        return 1
+    if a.trial:
+        picks = items[:a.trial]
+        out_dir = os.path.join(OUT_DIR, "laccd_trial_%s" % run)
+        for it in picks:
+            info = full_info(it) or {}
+            # Key names only, never their values: the whitelist decides what is filed.
+            write(os.path.join(out_dir, "outline_%s.json" % it.get("id")),
+                  {"item_keys": sorted(it), "outline_keys": sorted(info),
+                   "row": row_of(it, colleges, active, coci)})
+        write(os.path.join(out_dir, "index.json"),
+              {"run": run, "at": now(), "user_agent": reader.ua, "user_agent_note": reader.ua_note, "list": meta,
+               "filed": [it.get("id") for it in picks]})
+        print("trial filed %d under %s" % (len(picks), os.path.relpath(out_dir, os.path.dirname(HERE))))
+        return 0
+    rows = build_rows(items, colleges, active, coci)
+    paths = file_read(run, rows, head_of(run, reader, meta, len(items)), os.path.join(OUT_DIR, HOST_DIR))
+    print(json.dumps(summarize(rows), indent=1))
+    for p in paths:
+        print("wrote", os.path.relpath(p, os.path.dirname(HERE)))
+    return 0
+
+
+# ══ Road 2: the eLumen public view, through its guest sign-in ════════════════════════════════════════════════════
+# Sam, 2026-11-29 (cpl_memory r-elumen-guest-access-as-delegate-sam-2026-11-29): "go ahead and use the guest access as
+# my delegate. this is not a random or commercial use data scraping thing." The public view of each eLumen college
+# signs in as the built-in guest; this road does the same, one tenant at a time, at least a second between calls.
+#
+#   POST /api/authenticate                         {"username": "anonymous", ...} -> {"id_token": ...}
+#   GET  /program/api/departments                  X-Elumen-Tenant, Authorization: Bearer
+#   GET  /curriculum/api/courses/v2?department=<orgEntityId>&latest=true
+#   GET  /curriculum/api/courses/v2/<uuid>         the course as plain JSON: controlNumber, code, name, description,
+#                                                  csloList[], courseObjectiveList[], profileList, ... authorList
+#
+# The token lives in memory only (GuestReader._token): never written to a file, a log or a commit, and never in a
+# filed row (tests/laccd_elumen_read_test.py). A 401 signs in again once. A tenant whose sign-in or departments call
+# fails is recorded and skipped, never retried in a loop.
+#
+# These are outline-of-record reads (source_kind course_outline, source_system elumen_public_view), distinct from
+# the catalog-printed eLumen SLOs already loaded (source_kind catalog, source_system elumen). The load is insert-only,
+# so a course read both ways keeps both rows, each with its provenance; this road's read_run is newer, and every
+# reader takes the newest read_run per college, course and kind, so the outline of record wins.
+GUEST_API_HOST = "api-prod.elumenapp.com"
+GUEST_API = "https://" + GUEST_API_HOST
+GUEST_PATHS = ("/api/authenticate", "/program/api/departments", "/curriculum/api/courses/v2", "/robots.txt")
+# The public view's built-in guest credential (the eLumen front end ships it; the conductor, 2026-11-29).
+GUEST_LOGIN = {"username": "anonymous", "password": "anonymous-enclave", "rememberMe": False, "email": "",
+               "lastname": "", "firstname": ""}
+GUEST_DELAY_MS = 1200
+SYSTEM_GUEST = "elumen_public_view"
+# Each tenant, the college's program records folder. The eight answered live on 2026-11-29 first, the rest after.
+# westvalley is the West Valley-Mission district's tenant: its courses file for West Valley College until a course
+# record shows the tenant holds Mission College's too (flag tenant_district).
+GUEST_TENANTS = {"bakersfield": "bakersfield", "westvalley": "west_valley", "deanza": "de_anza",
+                 "marin": "college_of_marin", "solano": "solano_community", "avc": "antelope_valley",
+                 "porterville": "porterville", "westhillslemoore": "lemoore", "cerritos": "cerritos",
+                 "mendocino": "mendocino", "barstow": "barstow_community", "wcc": "woodland_community",
+                 "westhillscoalinga": "coalinga", "compton": "compton", "glendale": "glendale_community",
+                 "mccd": "merced", "calbright": "calbright_credit"}
+DISTRICT_TENANTS = {"westvalley"}
+GUEST_KEPT = ("course_id", "control_number", "tenant", "code_printed", "title", "units", "units_max",
+              "credit_status", "start_term", "end_term", "description")
+
+
+class GuestReader:
+    """The guest road's manners: robots.txt first, at least GUEST_DELAY_MS between calls, the short user agent, one
+    tenant at a time, and the token in memory only."""
+
+    def __init__(self, delay_ms: int = GUEST_DELAY_MS, opener=None, sleep=time.sleep):
+        self.delay = max(delay_ms, 1000) / 1000.0
+        self.open, self.sleep = opener or self._urlopen, sleep
+        self.ua, self.tenant, self._token, self.calls, self.robots = UA_SHORT, None, None, 0, None
+
+    @staticmethod
+    def _urlopen(url: str, headers: dict, body: bytes | None = None, timeout: int = 90):
+        req = urllib.request.Request(url, data=body, headers=headers, method="POST" if body is not None else "GET")
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.status, r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, e.read() or b""
+
+    @staticmethod
+    def _guard(url: str):
+        p = urllib.parse.urlparse(url)
+        if p.netloc.lower() != GUEST_API_HOST or not p.path.startswith(GUEST_PATHS):
+            raise SystemExit("refused: %s is not one of the public view's calls" % url)
+
+    def _call(self, path: str, body: dict | None = None) -> tuple[int | None, bytes]:
+        url = GUEST_API + path
+        self._guard(url)
+        if self.robots is None:
+            try:
+                st, txt = self.open(GUEST_API + "/robots.txt", {"User-Agent": self.ua})
+                self.robots = txt.decode("utf-8", "replace") if st == 200 else ""
+            except Exception:
+                self.robots = ""
+        if not census.robots_allows(self.robots or None, url):
+            return None, b"robots.txt disallows"
+        headers = {"User-Agent": self.ua, "Accept": "application/json"}
+        if body is not None:
+            headers["Content-Type"] = "application/json"
+        if self._token and body is None:
+            headers.update({"Authorization": "Bearer " + self._token, "X-Elumen-Tenant": self.tenant})
+        self.sleep(self.delay)
+        self.calls += 1
+        try:
+            return self.open(url, headers, json.dumps(body).encode() if body is not None else None)
+        except Exception as exc:
+            return None, str(exc).encode()[:200]
+
+    def sign_in(self, tenant_host: str) -> bool:
+        self.tenant, self._token = tenant_host, None
+        status, body = self._call("/api/authenticate", {**GUEST_LOGIN, "tenantId": tenant_host})
+        try:
+            self._token = json.loads(body.decode("utf-8")).get("id_token") if status == 200 else None
+        except (ValueError, AttributeError):
+            self._token = None
+        return bool(self._token)
+
+    def get_json(self, path: str):
+        status, body = self._call(path)
+        if status == 401 and self.tenant and self.sign_in(self.tenant):
+            status, body = self._call(path)
+        try:
+            return status, (json.loads(body.decode("utf-8")) if status == 200 else None)
+        except ValueError:
+            return status, None
+
+    def forget(self):
+        self._token = None
+
+
+def _term(v) -> str | None:
+    if isinstance(v, dict):
+        v = v.get("name") or v.get("termName") or v.get("code")
+    return clean(v) or None
+
+
+def guest_units(course: dict) -> tuple:
+    profs = course.get("profileList")
+    profs = [p for p in (profs if isinstance(profs, list) else [profs] if isinstance(profs, dict) else [])
+             if isinstance(p, dict)]
+    pick = (next((p for p in profs if p.get("isSelected")), None) or next((p for p in profs if p.get("isDefault")), None)
+            or (profs[0] if profs else {}))
+    lo = next((pick[k] for k in ("minimumCredit", "minUnits", "minimumUnits", "credit", "units") if k in pick), None)
+    hi = next((pick[k] for k in ("maximumCredit", "maxUnits", "maximumUnits") if k in pick), lo)
+    return lo, hi
+
+
+def guest_slos(course: dict) -> list[str]:
+    out = []
+    for o in course.get("csloList") or []:
+        t = clean(o.get("name") if isinstance(o, dict) else o)
+        if t and LETTER.search(t):
+            out.append(t)
+    return out
+
+
+def guest_objectives(course: dict) -> list[str]:
+    ents = [e for e in course.get("courseObjectiveList") or [] if isinstance(e, dict)]
+    ents.sort(key=lambda e: e.get("seq") if isinstance(e.get("seq"), (int, float)) else 10 ** 6)
+    return [t for t in (clean(e.get("name")) for e in ents) if t and LETTER.search(t)]
+
+
+def guest_row_of(course: dict, tenant: str, college: dict, active: dict, coci: dict, url: str) -> dict:
+    """The one row a course files (whitelist GUEST_KEPT, then the outcomes). Every course is kept."""
+    code = clean(course.get("code")) or None
+    lo, hi = guest_units(course)
+    ident = {"course_id": course.get("uuid") or course.get("id"), "control_number": clean(course.get("controlNumber"))
+             or None, "tenant": tenant, "code_printed": code, "title": clean(course.get("name")) or None,
+             "units": lo, "units_max": hi, "credit_status": _term(course.get("creditStatus")),
+             "start_term": _term(course.get("startTerm")), "end_term": _term(course.get("endTerm")),
+             "description": clean(course.get("description")) or None}
+    slos, objs = guest_slos(course), guest_objectives(course)
+    row = {**ident, "code": code, "report": url, "status": 200, "source_kind": "course_outline",
+           "heading": "Student Learning Outcomes" if slos else None, "lead": None, "outcomes": slos,
+           "shape": ("list" if len(slos) > 1 else "paragraph") if slos else "none",
+           "fingerprint": fingerprint(slos) if slos else None, "maps_to": None,
+           "objectives": objs, "objectives_heading": "Course Objectives" if objs else None, "objectives_lead": None,
+           "objectives_fingerprint": fingerprint(objs) if objs else None}
+    flags = [f for f, gone in (("missing_slos", not slos), ("missing_objectives", not objs)) if gone]
+    if tenant in DISTRICT_TENANTS:
+        flags.append("tenant_district")
+    why = None
+    if not course:
+        why = "empty record"
+    elif not code:
+        why = "wrong document: no course code"
+    elif not slos and not objs:
+        why = "the outline prints no SLOs and no objectives"
+    m = confidence_of(code, ident["title"], ident["control_number"], college["slug"], active, coci)
+    row.update(code=m["record_code"] or code, named_by=[college["slug"]], college=college["college"],
+               college_id=college["college_id"], match=m["match"], coci_title=m["coci_title"],
+               confidence=0 if why else m["confidence"], flags=flags + m["flags"], why_none=why)
+    return row
+
+
+def guest_colleges(tenants, crosswalk_path: str | None = None) -> dict[str, dict]:
+    path = crosswalk_path or os.path.join(identity.DIR, identity.latest_crosswalk_date(), "crosswalk.json")
+    by_name = {c["college_name"]: c for c in json.load(open(path))["colleges"]}
+    out = {}
+    for t in tenants:
+        slug = GUEST_TENANTS[t]
+        name = record_college(slug)
+        out[t] = {"slug": slug, "college": name, "college_id": (by_name.get(name) or {}).get("college_id")}
+    return out
+
+
+def guest_tenant_courses(reader: GuestReader, tenant: str, limit: int | None = None, log=print) -> tuple[list, dict]:
+    """Each live course of one tenant, read whole: (course, url) pairs, and what the walk met."""
+    host = tenant + ".elumenapp.com"
+    meta = {"tenant": tenant, "signed_in": False, "departments": 0, "listed": 0, "deactivated": 0, "read": 0,
+            "unread": 0, "stopped": None}
+    if not reader.sign_in(host):
+        meta["stopped"] = "sign-in failed"
+        return [], meta
+    meta["signed_in"] = True
+    status, deps = reader.get_json("/program/api/departments")
+    if status != 200 or not isinstance(deps, list):
+        meta["stopped"] = "departments answered %s" % status
+        reader.forget()
+        return [], meta
+    meta["departments"] = len(deps)
+    seen, out = set(), []
+    for d in deps:
+        if limit and len(out) >= limit:
+            break
+        oid = d.get("orgEntityId") if isinstance(d, dict) else None
+        if oid is None:
+            continue
+        st, listed = reader.get_json("/curriculum/api/courses/v2?department=%s&latest=true"
+                                     % urllib.parse.quote(str(oid), safe=""))
+        for c in listed if isinstance(listed, list) else []:
+            if not isinstance(c, dict) or not c.get("uuid") or c["uuid"] in seen:
+                continue
+            seen.add(c["uuid"])
+            meta["listed"] += 1
+            if c.get("deactivated"):
+                meta["deactivated"] += 1
+                continue
+            if limit and len(out) >= limit:
+                break
+            path = "/curriculum/api/courses/v2/%s" % urllib.parse.quote(str(c["uuid"]), safe="")
+            st2, course = reader.get_json(path)
+            url = GUEST_API + path + "?tenant=" + host
+            if st2 == 200 and isinstance(course, dict):
+                out.append((course, url))
+                meta["read"] += 1
+            else:
+                meta["unread"] += 1
+            if (meta["read"] + meta["unread"]) % 100 == 0:
+                log("%s: %d read" % (tenant, meta["read"]), flush=True)
+    reader.forget()
+    return out, meta
+
+
+def guest_rows(courses: list, tenant: str, college: dict, active: dict, coci: dict) -> list[dict]:
+    """One row per (control number, else code): the first read of it, the others counted in versions."""
+    groups: dict[str, list] = {}
+    for course, url in courses:
+        key = clean(course.get("controlNumber")).upper() or join_key(course.get("code")) or str(course.get("uuid"))
+        groups.setdefault(key, []).append((course, url))
+    rows = []
+    for g in groups.values():
+        r = guest_row_of(g[0][0], tenant, college, active, coci, g[0][1])
+        r["versions"] = len(g)
+        rows.append(r)
+    rows.sort(key=lambda r: (r.get("code") or "", str(r.get("course_id"))))
+    return rows
+
+
+def guest_head(run: str, tenant: str, slug: str, meta: dict) -> dict:
+    return {"run": run, "road": "elumen_guest", "host": GUEST_API + " (tenant %s.elumenapp.com)" % tenant,
+            "system": SYSTEM_GUEST, "source_kind": "course_outline", "slugs": slug, "wanted": meta.get("listed"),
+            "collects": ["slo", "objective"], "objectives_printed": True, "user_agent": UA_SHORT, "walk": meta,
+            "ruling": "r-elumen-guest-access-as-delegate-sam-2026-11-29",
+            "rows_recall": "bypassed (Sam, 2026-11-28, r-slo-gates-to-bars-restart-nightly-sam-2026-11-28)",
+            "kept_fields": list(GUEST_KEPT) + ["outcomes", "objectives", "report"]}
+
+
+def guest_main(a, run: str) -> int:
+    tenants = [t.strip() for t in (a.tenants or ",".join(GUEST_TENANTS)).split(",") if t.strip()]
+    unknown = [t for t in tenants if t not in GUEST_TENANTS]
+    if unknown:
+        raise SystemExit("unknown tenant(s): %s" % ", ".join(unknown))
+    if a.trial and len(tenants) != 1:
+        raise SystemExit("a guest trial reads one tenant (--tenants bakersfield)")
+    colleges = guest_colleges(tenants)
+    active = active_courses([c["slug"] for c in colleges.values()])
+    coci = coci_courses(colleges)
+    reader = GuestReader(a.delay)
+    walks = []
+    for t in tenants:
+        courses, meta = guest_tenant_courses(reader, t, limit=a.trial or None)
+        walks.append(meta)
+        print(json.dumps(meta), flush=True)
+        if not courses:
+            continue
+        rows = guest_rows(courses, t, colleges[t], active, coci)
+        if a.trial:
+            out_dir = os.path.join(OUT_DIR, "elumen_trial_%s_%s" % (t, run))
+            write(os.path.join(out_dir, "read.json"),
+                  {**guest_head(run, t, colleges[t]["slug"], meta), "at": now(),
+                   "course_keys": sorted({k for c, _ in courses for k in c}), "rows": rows})
+            print("trial filed %d under %s" % (len(rows), os.path.relpath(out_dir, os.path.dirname(HERE))))
+        else:
+            paths = file_read(run, rows, guest_head(run, t, colleges[t]["slug"], meta),
+                              os.path.join(OUT_DIR, "elumen_" + t))
+            print("%s: %s" % (t, json.dumps(summarize(rows))), flush=True)
+            for p in paths:
+                print("wrote", os.path.relpath(p, os.path.dirname(HERE)))
+    write(os.path.join(OUT_DIR, "elumen_walk_%s.json" % run), {"run": run, "at": now(), "tenants": walks})
+    return 0 if any(w["read"] for w in walks) else 1
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--road", default="laccd", choices=("laccd", "guest"),
+                    help="laccd: the district's public outline library; guest: the eLumen public view")
+    ap.add_argument("--trial", type=int, default=0, help="N outlines (laccd) or N courses at one tenant (guest)")
+    ap.add_argument("--full", action="store_true", help="every outline (laccd) or every course of --tenants (guest)")
+    ap.add_argument("--tenants", default="", help="guest: comma list of tenants (default all of GUEST_TENANTS)")
+    ap.add_argument("--delay", type=int, default=0, help="ms between calls (laccd 2000, guest 1200; guest never <1000)")
+    ap.add_argument("--matrix", action="store_true", help="print the workflow's job list (JSON) and stop")
+    a = ap.parse_args(argv)
+    if a.matrix:
+        if a.road != "guest":
+            print(json.dumps(["laccd"]))
+            return 0
+        want = [t.strip() for t in a.tenants.split(",") if t.strip()] or list(GUEST_TENANTS)
+        unknown = [t for t in want if t not in GUEST_TENANTS]
+        if unknown:
+            raise SystemExit("unknown tenant(s): %s" % ", ".join(unknown))
+        print(json.dumps(want))
+        return 0
+    if not a.trial and not a.full:
+        ap.error("--trial N or --full")
+    run = os.environ.get("GITHUB_RUN_ID", "local")
+    if a.road == "guest":
+        a.delay = a.delay or GUEST_DELAY_MS
+        return guest_main(a, run)
+    a.delay = a.delay or int(os.environ.get("CENSUS_DELAY_MS", "2000"))
+    return laccd_main(a, run)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

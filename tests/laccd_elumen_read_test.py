@@ -1,0 +1,390 @@
+#!/usr/bin/env python3
+"""Guards for kb/_laccd_elumen_read.py: the LACCD public outline library road and the eLumen public view road.
+
+Sam, 2026-11-28 (r-laccd-outlines-public-elumen-library-sam-2026-11-28, r-slo-gates-to-bars-restart-nightly-sam-
+2026-11-28) and 2026-11-29 (r-elumen-guest-access-as-delegate-sam-2026-11-29). The failure modes these checks pin: a
+staff name, an email, an author list or the guest token reaching a filed row; an outline dropped instead of kept with
+its flags; a code join that reads the wrong confidence; two versions of one course filed twice; a call to any host
+but the two public APIs; and a read the load cannot take. Every record here is made up. No network. Pure-stdlib
+python.
+"""
+import importlib.util
+import json
+import os
+import re
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _mod(name, rel):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, rel))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+R = _mod("laccd_read", "kb/_laccd_elumen_read.py")
+L = _mod("co_load", "kb/_course_outcomes_load.py")
+checks = []
+
+
+def check(name):
+    def wrap(fn):
+        checks.append((name, fn))
+        return fn
+    return wrap
+
+
+TOKEN = "eyJ.fake-guest-token.sig"
+
+
+def outline(control, title, subj, num, slos, objs, extra=None):
+    info = {"controlNumber": control, "courseTitle": title, "shortCourseTitle": title[:12],
+            "subject": {"id": 1, "code": subj}, "number": num, "courseDescription": "<p>A made-up course.</p>",
+            "courseVersionStatus": "Approved",
+            "outcomes": [{"name": s, "outcomeLevel": "CSLO", "performance": "70.00"} for s in slos],
+            "objectives": [{"name": o, "sequence": i} for i, o in enumerate(objs)],
+            "creditsAndHours": [{"credit": 3, "minimumCredit": 3, "maximumCredit": 3, "isDefault": True,
+                                 "isSelected": True, "facultyLoad": 0.2, "profileName": "Default Profile"}],
+            "authors": [{"firstName": "Pat", "lastName": "Example", "email": "pat.example@college.edu"}],
+            "intendedCoordinators": [{"userName": "pexample"}],
+            "customFields": [{"customFieldID": "contactEmail", "customFieldName": "Contact",
+                              "customFieldValue": ["someone@college.edu"]}]}
+    info.update(extra or {})
+    return info
+
+
+def item(iid, tenant, subj, num, info, date="2024-01-01T00:00:00.000Z", status="APPROVED", seq=1):
+    return {"id": iid, "name": "Pat Example", "tenant": tenant + ".elumenapp.com", "objectType": "COURSE",
+            "statusId": 2, "districtApprovalDate": date, "number": num, "subject": subj, "originCourseId": iid,
+            "seq": seq, "code": subj + num, "status": status, "fullCourseInfo": json.dumps(info),
+            "notesForSubmission": "ask pat.example@college.edu"}
+
+
+COLLEGES = {"pierce": {"slug": "los_angeles_pierce", "college": "Los Angeles Pierce College", "college_id": 72},
+            "wlac": {"slug": "west_los_angeles", "college": "West Los Angeles College", "college_id": 80}}
+ACTIVE = {"los_angeles_pierce": {"by_key": {"EGDTEK|101": "EGD TEK 101", "ASL|1": "A S L 001"},
+                                 "by_norm": {"TEK 101": "EGD TEK 101", "SC 710": "ANML SC 710"}},
+          "west_los_angeles": {"by_key": {}, "by_norm": {}}}
+COCI = {"los_angeles_pierce": {"titles": {"EGDTEK|101": "Engineering Graphics I", "ASL|1": "American Sign Language I"},
+                               "controls": {"CCC000000101": "EGDTEK|101"}},
+        "west_los_angeles": {"titles": {}, "controls": {}}}
+
+ITEMS = [
+    # 95: the control number joins EGD TEK 101 at Pierce (title deliberately different).
+    item(1, "pierce", "EGD TEK", "101", outline("CCC000000101", "Drafting Basics", "EGD TEK", "101",
+                                                 ["Draw a part.", "Read a print."], ["1 - 1. Use the tools."])),
+    # 90: code and title; an older version of the same course is listed too.
+    item(2, "pierce", "A S L", "001", outline("CCC000000002", "American Sign Language I", "A S L", "001",
+                                               ["Sign a greeting."], ["1 - Recognize shapes.", "2 - Produce words."]),
+         date="2025-05-01T00:00:00.000Z", seq=3),
+    item(3, "pierce", "A S L", "001", outline("CCC000000002", "American Sign Language I", "A S L", "001",
+                                               ["An older SLO."], ["1 - Older."]), date="2020-05-01T00:00:00.000Z"),
+    # 45: only norm_code matches (one word of the subject); no objectives.
+    item(4, "pierce", "PLNT SC", "710", outline("CCC000000004", "Plant Care", "PLNT SC", "710", ["Grow a plant."], [])),
+    # 30: no active-program course carries the code; kept.
+    item(5, "wlac", "HIST", "099", outline("CCC000000005", "A History", "HIST", "099", ["Explain an era."],
+                                            ["3-D maps of an era."])),
+    # A hard stop: no SLOs and no objectives. Kept in the read, loads nothing.
+    item(6, "wlac", "MATH", "200", outline("CCC000000006", "Empty Outline", "MATH", "200", [], [])),
+]
+
+
+def rows():
+    return R.build_rows(ITEMS, COLLEGES, ACTIVE, COCI)
+
+
+def by_id(rs):
+    return {r["course_id"]: r for r in rs}
+
+
+def all_keys(obj, out=None):
+    out = set() if out is None else out
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            out.add(k)
+            all_keys(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            all_keys(v, out)
+    return out
+
+
+LOADER_KEYS = {"named_by", "user_agent", "user_agent_note"}   # a college slug and our own agent, never a person
+
+
+def assert_no_staff(filed, where):
+    text = json.dumps(filed, ensure_ascii=False)
+    assert not re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", text), (where, "an email")
+    assert "Pat" not in text and "pexample" not in text and "Example," not in text, (where, "a staff name")
+    assert TOKEN not in text and "id_token" not in text and "Bearer" not in text, (where, "the token")
+    bad = [k for k in all_keys(filed) if R.STAFF_KEY.search(k) and k not in LOADER_KEYS]
+    assert not bad, (where, bad)
+
+
+@check("a filed LACCD row holds the whitelist only: no author, email, staff name or staff key")
+def _():
+    rs = rows()
+    assert_no_staff(rs, "rows")
+    allowed = set(R.KEPT) | {"code", "report", "status", "source_kind", "heading", "lead", "outcomes", "shape",
+                             "fingerprint", "maps_to", "objectives", "objectives_heading", "objectives_lead",
+                             "objectives_fingerprint", "named_by", "college", "college_id", "match", "coci_title",
+                             "confidence", "flags", "why_none", "versions"}
+    extra = set().union(*[set(r) for r in rs]) - allowed
+    assert not extra, extra
+    assert by_id(rs)[1]["description"] == "A made-up course.", by_id(rs)[1]
+
+
+@check("the SLOs are outcomes[].name; objectives lose eLumen's place prefix and keep their printed numbers")
+def _():
+    rs = by_id(rows())
+    assert rs[1]["outcomes"] == ["Draw a part.", "Read a print."] and rs[1]["shape"] == "list"
+    assert rs[1]["objectives"] == ["1. Use the tools."], rs[1]["objectives"]
+    assert rs[2]["objectives"] == ["Recognize shapes.", "Produce words."], rs[2]["objectives"]
+    assert rs[5]["objectives"] == ["3-D maps of an era."], rs[5]["objectives"]
+    assert rs[1]["fingerprint"] == R.fingerprint(rs[1]["outcomes"])
+    assert rs[1]["units"] == 3 and rs[1]["units_max"] == 3
+
+
+@check("the join: control number 95, code and title 90, norm_code only 45, no match 30 and kept")
+def _():
+    rs = by_id(rows())
+    assert (rs[1]["confidence"], rs[1]["match"], rs[1]["code"]) == (95, "control_number", "EGD TEK 101"), rs[1]
+    assert (rs[2]["confidence"], rs[2]["match"], rs[2]["code"]) == (90, "code_title", "A S L 001"), rs[2]
+    assert rs[4]["confidence"] == 45 and "code_norm_only" in rs[4]["flags"] and "missing_objectives" in rs[4]["flags"]
+    assert rs[5]["confidence"] == 30 and "no_code_match" in rs[5]["flags"] and rs[5]["code"] == "HIST 099", rs[5]
+    got = R.confidence_of("EGD TEK 101", "Something Else", None, "los_angeles_pierce", ACTIVE, COCI)
+    assert got["confidence"] == 70 and "title_differs" in got["flags"], got
+    assert R.join_key("PLNT SC 710") == "PLNTSC|710" and R.join_key("A S L001") == R.join_key("ASL 1") == "ASL|1"
+    assert R.join_key("ITALIAN 001") == "ITALIAN|1" and R.join_key("ESL NC 016CE") == "ESLNC|16CE"
+
+
+@check("no outline is dropped: each course is one row, an older version is counted, a hard stop is kept")
+def _():
+    rs = rows()
+    assert sorted(r["course_id"] for r in rs) == [1, 2, 4, 5, 6], [r["course_id"] for r in rs]
+    asl = by_id(rs)[2]
+    assert asl["versions"] == 2 and asl["outcomes"] == ["Sign a greeting."], asl
+    stop = by_id(rs)[6]
+    assert stop["why_none"] and stop["confidence"] == 0 and "missing_slos" in stop["flags"], stop
+    assert R.row_of({"id": 9, "tenant": "pierce.elumenapp.com"}, COLLEGES, ACTIVE, COCI)["why_none"].startswith("empty")
+    unknown = R.row_of(item(10, "nowhere", "X", "1", outline("C", "T", "X", "1", ["s"], [])), COLLEGES, ACTIVE, COCI)
+    assert unknown["named_by"] == [] and "college_unknown" in unknown["flags"], unknown
+
+
+@check("the load takes the filed read: one row per kind, confidence and flags carried, a hard stop skipped")
+def _():
+    with tempfile.TemporaryDirectory() as tmp:
+        head = R.head_of("123456789", R.JsonReader(0), {"pages": 1}, len(ITEMS))
+        paths = R.file_read("123456789", rows(), head, os.path.join(tmp, "laccd"))
+        old = L.OUT_DIR
+        L.OUT_DIR = tmp
+        try:
+            files = L.read_files("laccd")
+            assert sorted(files) == sorted(paths), (files, paths)
+            loaded, skipped = L.rows_from(files, "laccd")
+        finally:
+            L.OUT_DIR = old
+    kinds = sorted((r["course_code"], r["kind"]) for r in loaded)
+    assert ("EGD TEK 101", "slo") in kinds and ("EGD TEK 101", "objective") in kinds, kinds
+    assert all(isinstance(r["confidence"], int) and isinstance(r["flags"], list) for r in loaded), loaded[0]
+    hist = [r for r in loaded if r["course_code"] == "HIST 099"]
+    assert hist and hist[0]["confidence"] == 30 and "no_code_match" in hist[0]["flags"], hist
+    assert any(s.get("course_code") == "MATH 200" for s in skipped), skipped
+    assert {r["college"] for r in loaded} == {"Los Angeles Pierce College", "West Los Angeles College"}
+    assert all(r["source_system"] == "elumen" and r["source_kind"] == "course_outline" for r in loaded)
+    assert_no_staff(loaded, "loaded rows")
+
+
+@check("the read never names the self-recall gate except to say it is bypassed")
+def _():
+    src = open(os.path.join(ROOT, "kb", "_laccd_elumen_read.py")).read()
+    assert "rows_recall(" not in src and "bypassed" in src
+
+
+@check("the LACCD reader calls only the district's public host; a 404 to the long agent tries the short one")
+def _():
+    calls = []
+
+    def opener(url, ua):
+        calls.append((url, ua))
+        if url.endswith("robots.txt"):
+            return 403, b""
+        if ua == R.UA_FULL:
+            return 404, b""
+        return 200, json.dumps({"_embedded": {"courses": ITEMS[:2]},
+                                "pagination": {"total": 2, "totalPages": 1, "limit": 25, "isLastPage": True}}).encode()
+    rd = R.JsonReader(0, opener=opener, sleep=lambda s: None)
+    got, meta = R.page_list(rd, log=lambda *a, **k: None)
+    assert len(got) == 2 and meta["total"] == 2, meta
+    assert rd.ua == R.UA_SHORT and "short agent kept" in rd.ua_note, rd.ua_note
+    for bad in ("https://auth-prod.elumenapp.com/api/authenticate", "https://api-prod.elumenapp.com/api/authenticate",
+                "https://portalapi-laccd.elumenapp.com/private/x"):
+        try:
+            rd.get(bad)
+            raise AssertionError("called " + bad)
+        except SystemExit:
+            pass
+    assert not any("auth" in u for u, _ in calls), calls
+
+
+@check("a filed read splits under the repo's file cap")
+def _():
+    big = [{"outcomes": ["x" * 1000]} for _ in range(50)]
+    parts = R.split_rows(big, cap=10000)
+    assert len(parts) > 1 and sum(len(p) for p in parts) == 50
+    assert all(len(json.dumps(p, indent=1)) < 12000 for p in parts)
+
+
+@check("the migration adds confidence and flags and the load function reads them, insert-only")
+def _():
+    sql = open(os.path.join(ROOT, "kb", "migrations", "2026-11-29_course_outcomes_confidence.sql")).read()
+    assert "add column if not exists confidence smallint" in sql and "add column if not exists flags text[]" in sql
+    assert "r->'confidence'" in sql and "r->'flags'" in sql and "on conflict" in sql
+    assert not re.search(r"^\s*(update|delete)\b", sql, re.I | re.M)
+    assert "revoke all on function public.course_outcomes_load(text, jsonb) from public, anon, authenticated" in sql
+    rb = open(os.path.join(ROOT, "kb", "migrations", "2026-11-29_course_outcomes_confidence_rollback.sql")).read()
+    assert "drop column if exists confidence" in rb
+
+
+# ── Road 2: the eLumen public view ─────────────────────────────────────────────────────────────────────────────
+GUEST_COURSES = {
+    "u1": {"uuid": "u1", "code": "BIOL B3A", "name": "General Biology", "controlNumber": "CCC000585427",
+           "description": "Cells and more.", "csloList": [{"name": "1. Upon successful completion, explain cells."}],
+           "courseObjectiveList": [{"name": "Name organelles.", "seq": 2}, {"name": "Use a microscope.", "seq": 1}],
+           "profileList": [{"minimumCredit": 4, "maximumCredit": 4, "isDefault": True, "facultyLoad": 1}],
+           "creditStatus": "Credit - Degree Applicable", "startTerm": {"name": "Fall 2024"}, "tenant": "x",
+           "authorList": [{"firstName": "Pat", "lastName": "Example", "email": "pat.example@college.edu"}]},
+    "u2": {"uuid": "u2", "code": "ART B1", "name": "Drawing", "controlNumber": "CCC000000777",
+           "csloList": [], "courseObjectiveList": [], "authorList": [{"userName": "pexample"}]},
+}
+GUEST_LIST = [{"code": "BIOL B3A", "name": "General Biology", "uuid": "u1", "deactivated": False},
+              {"code": "ART B1", "name": "Drawing", "uuid": "u2", "deactivated": False},
+              {"code": "OLD B9", "name": "Retired", "uuid": "u3", "deactivated": True}]
+
+
+class FakeGuest:
+    def __init__(self, expire_once=False):
+        self.calls, self.expire_once = [], expire_once
+
+    def __call__(self, url, headers, body=None):
+        path = url.split("elumenapp.com", 1)[1]
+        self.calls.append((path, dict(headers), body))
+        if path == "/robots.txt":
+            return 404, b""
+        if path == "/api/authenticate":
+            b = json.loads(body.decode())
+            assert b["username"] == "anonymous" and b["tenantId"] == "bakersfield.elumenapp.com", b
+            return 200, json.dumps({"id_token": TOKEN}).encode()
+        assert headers.get("Authorization") == "Bearer " + TOKEN, headers
+        assert headers.get("X-Elumen-Tenant") == "bakersfield.elumenapp.com", headers
+        if self.expire_once and path == "/program/api/departments":
+            self.expire_once = False
+            return 401, b""
+        if path == "/program/api/departments":
+            return 200, json.dumps([{"orgEntityId": 11, "name": "Biology"}]).encode()
+        if path.startswith("/curriculum/api/courses/v2?department=11"):
+            return 200, json.dumps(GUEST_LIST).encode()
+        uuid = path.rsplit("/", 1)[1]
+        return 200, json.dumps(GUEST_COURSES[uuid]).encode()
+
+
+G_COLLEGE = {"slug": "bakersfield", "college": "Bakersfield College", "college_id": 9}
+G_ACTIVE = {"bakersfield": {"by_key": {"BIOLB|3A": "BIOL B3A"}, "by_norm": {}}}
+G_COCI = {"bakersfield": {"titles": {"BIOLB|3A": "General Biology"}, "controls": {"CCC000585427": "BIOLB|3A"}}}
+
+
+def guest_walk(expire_once=False):
+    fake = FakeGuest(expire_once)
+    rd = R.GuestReader(1000, opener=fake, sleep=lambda s: None)
+    courses, meta = R.guest_tenant_courses(rd, "bakersfield", log=lambda *a, **k: None)
+    return fake, rd, courses, meta
+
+
+@check("road 2 signs in as the guest, walks departments and courses, skips and counts a deactivated course")
+def _():
+    fake, rd, courses, meta = guest_walk()
+    assert meta["signed_in"] and meta["departments"] == 1 and meta["read"] == 2 and meta["deactivated"] == 1, meta
+    assert not any(p.endswith("/u3") for p, _, _ in fake.calls), "read a deactivated course"
+    assert rd._token is None, "the token outlived its tenant"
+    assert rd.delay >= 1.0 and R.GuestReader(100).delay == 1.0
+
+
+@check("road 2 signs in again once on a 401")
+def _():
+    fake, rd, courses, meta = guest_walk(expire_once=True)
+    assert [p for p, _, _ in fake.calls].count("/api/authenticate") == 2 and meta["read"] == 2, meta
+
+
+@check("a tenant whose sign-in fails is recorded and skipped, never retried")
+def _():
+    n = []
+
+    def opener(url, headers, body=None):
+        n.append(url)
+        return (404, b"") if url.endswith("robots.txt") else (500, b"")
+    rd = R.GuestReader(1000, opener=opener, sleep=lambda s: None)
+    courses, meta = R.guest_tenant_courses(rd, "bakersfield")
+    assert courses == [] and meta["stopped"] == "sign-in failed" and len(n) == 2, (meta, n)
+
+
+@check("road 2's filed rows hold no token, no author and no staff key; the join and the no-drop rule hold")
+def _():
+    fake, rd, courses, meta = guest_walk()
+    rs = R.guest_rows(courses, "bakersfield", G_COLLEGE, G_ACTIVE, G_COCI)
+    head = R.guest_head("987654321", "bakersfield", "bakersfield", meta)
+    assert_no_staff({"head": head, "rows": rs}, "guest rows")
+    bio = [r for r in rs if r["code"] == "BIOL B3A"][0]
+    assert bio["confidence"] == 95 and bio["objectives"] == ["Use a microscope.", "Name organelles."], bio
+    assert bio["outcomes"] == ["1. Upon successful completion, explain cells."] and bio["units"] == 4
+    art = [r for r in rs if r["code_printed"] == "ART B1"][0]
+    assert art["why_none"] and "no_code_match" in art["flags"] and art["confidence"] == 0, art
+    assert head["system"] == "elumen_public_view" and head["source_kind"] == "course_outline"
+    with tempfile.TemporaryDirectory() as tmp:
+        R.file_read("987654321", rs, head, os.path.join(tmp, "elumen_bakersfield"))
+        old = L.OUT_DIR
+        L.OUT_DIR = tmp
+        try:
+            loaded, skipped = L.rows_from(L.read_files("elumen_bakersfield"), "elumen_bakersfield")
+        finally:
+            L.OUT_DIR = old
+        for root, _, files in os.walk(tmp):
+            for f in files:
+                assert TOKEN not in open(os.path.join(root, f)).read(), f
+    assert {(r["course_code"], r["kind"]) for r in loaded} == {("BIOL B3A", "slo"), ("BIOL B3A", "objective")}
+    assert all(r["source_system"] == "elumen_public_view" for r in loaded)
+    assert any(s.get("course_code") == "ART B1" for s in skipped), skipped
+
+
+@check("road 2 calls only the public view's own paths at api-prod, and every guest tenant has program records")
+def _():
+    rd = R.GuestReader(1000, opener=lambda *a, **k: (200, b"{}"), sleep=lambda s: None)
+    for bad in ("https://auth-prod.elumenapp.com/x", "https://api-prod.elumenapp.com/admin/users"):
+        try:
+            rd._call(bad.split("elumenapp.com", 1)[1]) if "api-prod" in bad else rd._guard(bad)
+            raise AssertionError("called " + bad)
+        except SystemExit:
+            pass
+    for t, slug in R.GUEST_TENANTS.items():
+        assert os.path.isdir(os.path.join(ROOT, "kb", "program_requirements_college", slug, "records")), (t, slug)
+    src = open(os.path.join(ROOT, "kb", "_laccd_elumen_read.py")).read()
+    assert not re.search(r"open\([^)]*token|print\([^)]*_token", src), "the token reaches a file or a log"
+
+
+def main():
+    failed = 0
+    for name, fn in checks:
+        try:
+            fn()
+            print("ok   " + name)
+        except Exception as exc:  # noqa: BLE001
+            failed += 1
+            print("FAIL " + name + ": " + repr(exc)[:600])
+    print("%d of %d passed" % (len(checks) - failed, len(checks)))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

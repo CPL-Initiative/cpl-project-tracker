@@ -1,0 +1,17 @@
+{
+ "run": "live20261129",
+ "at": "2026-11-29T14:05:23Z",
+ "user_agent": "CPLInitiativeCatalogCensus/1.0 (California Community Colleges CPL Initiative; +https://cpl-initiative.github.io/cpl-project-tracker/)",
+ "user_agent_note": null,
+ "list": {
+  "pages": 1,
+  "total": 9867,
+  "total_pages": 395,
+  "limit": 25,
+  "stopped": null
+ },
+ "filed": [
+  28816,
+  40738
+ ]
+}

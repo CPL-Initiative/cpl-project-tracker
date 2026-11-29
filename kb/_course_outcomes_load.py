@@ -394,6 +394,10 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                      "shape": block["shape"], "fingerprint": block["fingerprint"], "source_url": r["report"],
                      "source_kind": d.get("source_kind", "course_outline"), "source_system": d.get("system", "curriqunet"),
                      "read_run": str(d["run"])})
+        if "confidence" in r:
+            # The no-gate roads (kb/_laccd_elumen_read.py; Sam, 2026-11-28, r-slo-gates-to-bars-restart-nightly-sam-
+            # 2026-11-28): each row carries its 0-100 confidence and its flags into the table.
+            rows[-1].update(confidence=r.get("confidence"), flags=list(r.get("flags") or []))
 
     def add_objectives(colleges, r, d):
         """The course objectives a page printed (Sam, 2026-11-02), one row per college beside its SLOs; a read
@@ -412,6 +416,10 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
         d = json.load(open(path))
         for r in d["rows"]:
             why = page_college_problem(host, r, names) if r.get("status") == 200 else None
+            if "confidence" in r and (r.get("why_none") or not r.get("named_by")):
+                # A no-gate road keeps every outline in its read; one that met a hard stop (an empty record, the
+                # wrong document, no SLOs and no objectives) or names no college loads nothing and is listed here.
+                why = r.get("why_none") or "the row names no college"
             if why:
                 skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": r.get("shape"),
                                 "course_id": r.get("course_id"), "why": why})
