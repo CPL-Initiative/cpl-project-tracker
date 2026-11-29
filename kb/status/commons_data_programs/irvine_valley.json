@@ -1,4 +1,4 @@
-{"schema":1,"college":"Irvine Valley College","slug":"irvine_valley","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Irvine Valley College","slug":"irvine_valley","basis":"live","census_at":"2026-11-29 14:51Z","correction_rules":true,"programs":[
 {"cn":"10292","title":"Acting","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35145","title":"ADULT ENGLISH AS A SECOND LANGUAGE - ADVANCED","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"35143","title":"ADULT ENGLISH AS A SECOND LANGUAGE -BEGINNING","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

@@ -1,4 +1,4 @@
-{"schema":1,"college":"Moreno Valley College","slug":"moreno_valley","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Moreno Valley College","slug":"moreno_valley","basis":"live","census_at":"2026-11-29 14:51Z","correction_rules":true,"programs":[
 {"cn":"40329","title":"Beginning American College English","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30139","title":"Dental Hygiene","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"38799","title":"Social Media for Business","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},

@@ -1,4 +1,4 @@
-{"schema":1,"college":"Cerritos College","slug":"cerritos","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Cerritos College","slug":"cerritos","basis":"live","census_at":"2026-11-29 14:51Z","correction_rules":true,"programs":[
 {"cn":"32353","title":"Philosophy","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24018","title":"Courses in High School Equivalency","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"02242","title":"Dental Assisting","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},

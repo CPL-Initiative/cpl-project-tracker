@@ -1,4 +1,4 @@
-{"schema":1,"college":"Diablo Valley College","slug":"diablo_valley","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Diablo Valley College","slug":"diablo_valley","basis":"live","census_at":"2026-11-29 14:51Z","correction_rules":true,"programs":[
 {"cn":"01512","title":"Administration of Justice","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18943","title":"Administration of Justice","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30218","title":"Biology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
