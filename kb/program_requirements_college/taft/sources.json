@@ -31,24 +31,78 @@
   "title": "General Business",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/general-business/general-business-associate-in-science",
+   "title": "Taft College - General Business: Associate of Science",
+   "h1": "General Business: Associate of Science",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 7944,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/general-business/general-business-associate-in-science",
+    "title": "Taft College - General Business: Associate of Science",
+    "h1": "General Business: Associate of Science",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 74,
+   "below_floor": "the matcher found 46 of 57 closed-list programs on their own page, 2 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "02094",
   "title": "Business Administration",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/business-administration/business-administration-associate-of-arts",
+   "title": "Taft College - Business Administration: Associate of Arts",
+   "h1": "Business Administration: Associate of Arts",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 7034,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/business-administration/business-administration-associate-of-arts",
+    "title": "Taft College - Business Administration: Associate of Arts",
+    "h1": "Business Administration: Associate of Arts",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 74,
+   "below_floor": "the matcher found 46 of 57 closed-list programs on their own page, 2 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "02099",
@@ -201,24 +255,78 @@
   "title": "Early Care, Education & Family Studies",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-associate-in-science",
+   "title": "Taft College - Early Care, Education, and Family Studies: Associate of Science",
+   "h1": "Early Care, Education, and Family Studies: Associate of Science",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 8119,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-associate-in-science",
+    "title": "Taft College - Early Care, Education, and Family Studies: Associate of Science",
+    "h1": "Early Care, Education, and Family Studies: Associate of Science",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 74,
+   "below_floor": "the matcher found 46 of 57 closed-list programs on their own page, 2 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "10426",
   "title": "Administrative Services",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-associate-of-science",
+   "title": "Taft College - Administrative Services: Associate of Science",
+   "h1": "Administrative Services: Associate of Science",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 5718,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-associate-of-science",
+    "title": "Taft College - Administrative Services: Associate of Science",
+    "h1": "Administrative Services: Associate of Science",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 74,
+   "below_floor": "the matcher found 46 of 57 closed-list programs on their own page, 2 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "14669",
@@ -369,24 +477,78 @@
   "title": "Management",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/management/management-certificate-of-achievement",
+   "title": "Taft College - Management: Certificate of Achievement",
+   "h1": "Management: Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 5721,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/management/management-certificate-of-achievement",
+    "title": "Taft College - Management: Certificate of Achievement",
+    "h1": "Management: Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 74,
+   "below_floor": "the matcher found 46 of 57 closed-list programs on their own page, 2 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "19514",
   "title": "Early Care, Education & Family Studies",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-certificate-of-achievement",
+   "title": "Taft College - Early Care, Education, and Family Studies: Certificate of Achievement",
+   "h1": "Early Care, Education, and Family Studies: Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 5779,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-certificate-of-achievement",
+    "title": "Taft College - Early Care, Education, and Family Studies: Certificate of Achievement",
+    "h1": "Early Care, Education, and Family Studies: Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 74,
+   "below_floor": "the matcher found 46 of 57 closed-list programs on their own page, 2 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "19722",
@@ -420,36 +582,117 @@
   "title": "Management",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/management/management-associate-in-science",
+   "title": "Taft College - Management: Associate of Science",
+   "h1": "Management: Associate of Science",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 8155,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/management/management-associate-in-science",
+    "title": "Taft College - Management: Associate of Science",
+    "h1": "Management: Associate of Science",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 74,
+   "below_floor": "the matcher found 46 of 57 closed-list programs on their own page, 2 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "20602",
   "title": "Administrative Services",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-certificate-of-achievement",
+   "title": "Taft College - Administrative Services: Certificate of Achievement",
+   "h1": "Administrative Services: Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 5538,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-certificate-of-achievement",
+    "title": "Taft College - Administrative Services: Certificate of Achievement",
+    "h1": "Administrative Services: Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 74,
+   "below_floor": "the matcher found 46 of 57 closed-list programs on their own page, 2 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "20605",
   "title": "Direct Support Education",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/direct-support-education/direct-support-education-certificate-of-achievement",
+   "title": "Taft College - Direct Support Education: Certificate of Achievement",
+   "h1": "Direct Support Education: Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 5140,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/direct-support-education/direct-support-education-certificate-of-achievement",
+    "title": "Taft College - Direct Support Education: Certificate of Achievement",
+    "h1": "Direct Support Education: Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 74,
+   "below_floor": "the matcher found 46 of 57 closed-list programs on their own page, 2 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "30009",
@@ -856,12 +1099,42 @@
   "title": "Administration of Justice",
   "award": "A.S. T Degree",
   "shape": "adt",
-  "method": "page_claimed",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "ADMJ1501",
+   "ADMJ1502",
+   "ADMJ1503",
+   "ADMJ1504",
+   "ADMJ1505",
+   "ADMJ1506",
+   "ADMJ1507",
+   "ADMJ1508",
+   "ADMJ1509",
+   "ADMJ1510",
+   "ADMJ2134",
+   "PSYC2200",
+   "PSYCC1000",
+   "SOC1510",
+   "STATC1000"
+  ],
+  "source": {
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administration-of-justice-for-transfer/administration-of-justice-associate-in-science-degree-for-transfer",
+   "title": "Taft College - Administration of Justice: Associate in Science Degree for Transfer",
+   "h1": "Administration of Justice: Associate in Science Degree for Transfer",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "administration of justice for transfer: associate in science administration of justice: associate in science degree for transfer",
+    "section_fit": 0.667,
+    "exact": 0
+   }
+  },
   "listed": 15,
-  "text_chars": 0
+  "text_chars": 4918,
+  "text_truncated": false
  },
  {
   "control_number": "35547",
