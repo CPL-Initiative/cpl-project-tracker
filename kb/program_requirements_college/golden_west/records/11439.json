@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7925,
-    "output_tokens": 2723,
+    "output_tokens": 2947,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,42 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 2723,
+  "output_tokens": 2947,
   "output_tokens_details": {
-   "thinking_tokens": 842
+   "thinking_tokens": 945
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.08616,
- "ms": 20743,
- "seconds": 21.2,
+ "cost_usd": 0.09064,
+ "ms": 23349,
+ "seconds": 24.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 20,
+   "placed": 21,
    "listed": 21,
-   "share": 0.952,
-   "missing": [
-    "ENGLG110"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ENGLC1003",
+     "listed": "ENGLG110",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 4,
+   "count": 3,
    "codes": [
     "ECONG160",
-    "ENGLC1003",
     "SOCG125",
     "STATC1000E"
    ],
    "flagged": [
     "ECONG160",
-    "ENGLC1003",
     "SOCG125",
     "STATC1000E"
    ],
@@ -376,16 +380,18 @@
   "missing_explained": [
    {
     "code": "ENGL G110",
-    "why": "not in the text; catalog lists ENGL C1003 (Critical Thinking and Writing through Literature) instead"
+    "why": "not in the text; catalog prints ENGL C1003 (Critical Thinking and Writing through Literature) in its place"
    }
   ],
   "notes": [
-   "Major Total 43.5-45.5 equals Pre-Requisites (27-29) + Semester 1 (7.5) + Semester 2 (9); the Nursing Graduation Requirements block (11 units) is not counted in the major total. Footnote 2 says those classes count toward the General Education requirement.",
-   "Footnote 1 ('These two classes may be taken before starting the nursing program or during any semester... If the student has a Bachelor's degree they may not need to take these two classes') is attached to ENGL C1003; which two classes it covers is ambiguous.",
-   "ENGL C1000E, STAT C1000E, ECON G160, SOC G125, PSYC G140, SOC G133, SOC G134 alternatives have no units printed beside them; recorded as null.",
-   "SOC G111 carries a note: if completed Fall 2026 or later it will not fulfill Area 6 Ethnic Studies requirement.",
-   "Degree total 60 printed; electives 'as needed to reach 60 units' with no units printed."
+   "Major Total 43.5-45.5 equals Pre-Requisites (27-29) + Semester 1 (7.5) + Semester 2 (9); the Nursing Graduation Requirements block (ENGL C1003, statistics, SOC G111 or alternatives, ~11 units) is not counted in the printed major total. Footnote 2 says 'These classes count toward the General Education requirement', likely referring to these graduation-requirement courses; footnote markers are not clearly attached in the extracted text.",
+   "The '1' after ENGL C1003's title appears to be a footnote marker (footnote 1: 'These two classes may be taken before starting the nursing program... If the student has a Bachelor's degree they may not need to take these two classes'); it was not read as units.",
+   "ENGL C1000 row prints 4-6 units for the ENGL C1000 / ENGL C1000E pair; units for the alternatives in 'or' rows are not printed separately, so alternative units are left null.",
+   "SOC G111 note: if completed Fall 2026 or later, will not fulfill Area 6 Ethnic Studies requirement.",
+   "Degree total 60 with GE Pattern (Local or Cal-GETC) 24-34; electives as needed to reach 60 units (no units printed).",
+   "Outcomes are printed for the program page as a whole and recorded for this A.S. degree, the only award on the page."
   ]
  },
- "extracted_run": "38748828247"
+ "extracted_run": "46235193055",
+ "catalog_year": "2026-2027"
 }
