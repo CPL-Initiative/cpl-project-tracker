@@ -1,0 +1,176 @@
+{
+ "college": "Los Medanos College",
+ "control_number": "31903",
+ "shape": "certificate",
+ "title": "Basic Law Enforcement Academy - Intensive",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://lmc.elumenapp.com/catalog/26-27/program/basic-law-enforcement-academy-intensive-certificate-of-achievement-coa-spring-2022",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6508,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6508,
+    "output_tokens": 768,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 768,
+  "output_tokens_details": {
+   "thinking_tokens": 173
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.04139,
+ "ms": 7204,
+ "seconds": 7.4,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 1,
+   "codes": [
+    "ADJUS5"
+   ],
+   "flagged": [
+    "ADJUS5"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    25.0,
+    25.0
+   ],
+   "stated": [
+    25.0,
+    25.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 2,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Basic Law Enforcement Academy-Intensive Certificate of Achievement (COA)",
+   "measure": "units",
+   "total_units": {
+    "min": 25,
+    "max": 25
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Be academically prepared to obtain an entry-level or midlevel position within the Criminal Justice System.",
+    "Apply critical thinking to research, evaluate, analyze and synthesize criminal justice information.",
+    "Demonstrate the skills and knowledge necessary to take and pass local, state, and federal law enforcement entry level examination or career advancement examinations.",
+    "Appropriately apply the hands-on and technological skills necessary to succeed in the field of criminal justice.",
+    "Demonstrate excellent communication skills (oral and/or written) that need to be demonstrated in these carried professions.",
+    "Demonstrate professional and ethical responsibility in their decisions."
+   ],
+   "careers": [
+    "law enforcement",
+    "peace officer"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Courses for Major",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 25,
+     "max": 25
+    },
+    "courses": [
+     {
+      "code": "ADJUS005",
+      "units": 25,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The state's Program Course File lists no course for this program, so ADJUS005 is recorded as a catalog addition.",
+   "The program is described as 1,020 hours of instruction, but the catalog counts the award in units (25 units), so measure is units.",
+   "Outcome 5 is copied as printed, including the wording 'these carried professions'."
+  ]
+ },
+ "extracted_run": "46239766511",
+ "catalog_year": "2026-2027"
+}

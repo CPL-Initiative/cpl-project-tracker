@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 6828,
-    "output_tokens": 2288,
+    "output_tokens": 2148,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,27 +30,26 @@
     "model": null
    }
   ],
-  "output_tokens": 2288,
+  "output_tokens": 2148,
   "output_tokens_details": {
-   "thinking_tokens": 872
+   "thinking_tokens": 726
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07307,
- "ms": 19015,
- "seconds": 20.0,
+ "cost_usd": 0.07027,
+ "ms": 18333,
+ "seconds": 18.9,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 15,
+   "placed": 16,
    "listed": 17,
-   "share": 0.882,
+   "share": 0.941,
    "missing": [
-    "COMSC40",
     "MANGT170"
    ],
    "unexplained": [],
@@ -58,18 +57,14 @@
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "CNT40"
-   ],
-   "flagged": [
-    "CNT40"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": false,
-   "status": "incomplete",
+   "status": "unequal",
    "computed": [
     24.0,
     24.0
@@ -81,7 +76,7 @@
    "against": "degree",
    "ge": null,
    "why": [
-    "the record names the degree total and the local GE pattern, but no units for it"
+    "the blocks and general education sum to 24.0-24.0; the catalog prints 60.0-60.0 for the degree"
    ],
    "major": {
     "pass": true,
@@ -96,7 +91,8 @@
     ],
     "against": "program",
     "why": []
-   }
+   },
+   "note": "major matches; degree total short of 60, electives probably not listed"
   },
   "repeated": {
    "codes": [],
@@ -135,7 +131,7 @@
     "min": null,
     "max": null
    },
-   "ge_pattern": "local GE",
+   "ge_pattern": null,
    "degree_total": {
     "min": 60,
     "max": 60
@@ -300,7 +296,7 @@
   "missing_explained": [
    {
     "code": "COMSC 40",
-    "why": "not in the text under this code; catalog prints CNT040 with the same title (likely subject renamed)"
+    "why": "not in the text under this code; the catalog lists CNT040 with the same title (Introduction to Computer and Information Systems, 4 units), likely a renumbering"
    },
    {
     "code": "MANGT 170",
@@ -308,12 +304,13 @@
    }
   ],
   "notes": [
-   "The first block's header prints '(Total 24)' but its six courses sum to 18 units; 24 appears to be the whole major total (18 required + 6 chosen), matching the description's 'complete 24 units'. Recorded 24 as the block's stated value as printed.",
-   "Degree total of 60 taken from the page's 'Units: 60.0 units' header for this award.",
-   "GE pattern recorded as local GE based on 'A.S. Degree Local' and 'general education requirements'; the page prints no GE units.",
-   "Catalog codes are printed without spaces and with leading zeros (e.g., BUS059 = BUS 59 on the closed list).",
-   "CNT040 'Introduction to Computer and Information Systems' marked as a catalog addition because the closed list has COMSC 40 with the same title; reviewer should confirm whether it is the same course under a new subject."
+   "The first block prints '(Total 24)' but its six required courses sum to 18 units; 24 appears to be the major total (18 required + 6 from the second block), matching the description's 'complete 24 units of coursework'. Recorded as printed.",
+   "degree_total 60 taken from the page header 'Units: 60.0 units' printed for this award.",
+   "The page says to complete 'the general education requirements' and labels the award 'A.S. Degree Local' but names no specific GE pattern or GE units; ge_pattern left null.",
+   "CNT040 is not on the closed list; it appears to correspond to COMSC 40 (same title and units). Reviewer should confirm.",
+   "Catalog codes are printed without spaces (e.g., BUS059 = BUS 59, BUS018 = BUS 18); treated as the closed-list courses."
   ]
  },
- "extracted_run": "39001267800"
+ "extracted_run": "46239766511",
+ "catalog_year": "2026-2027"
 }
