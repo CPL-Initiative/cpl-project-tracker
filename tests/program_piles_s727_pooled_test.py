@@ -119,7 +119,7 @@ images = NG._load_images({c for c, _ in rows})
 for r in rcpt["records"]:
     k = (r["college"], r["control_number"])
     img = images[k]
-    check(img["checks"] == r["after_image"]["checks"], "%s %s: the load posts the receipt's after-image" % k)
+    check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s %s: the load posts the receipt's after-image" % k)
     check(img["record"] == r["before_image"]["record"] and img["source_url"] == rows[k]["page"],
           "%s %s: the record and its page are unchanged" % k)
     check(img["checks"]["arithmetic"] == "equal" and not img["checks"].get("gaps"), "%s %s: passes with no gap" % k)

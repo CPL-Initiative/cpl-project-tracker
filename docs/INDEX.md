@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -70,10 +70,10 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
 | KB notes | 609 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 95 | [`catalog/lessons.md`](catalog/lessons.md) |
-| Workstream docs | 113 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
+| Workstream docs | 114 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 77 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 702 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1602** | |
+| Session handoffs | 703 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1604** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-11-29 (S753 SkyAuk, Sam's plain session, light checkpoint): #3970 (Adult Education CPL Starting Points gains 422 college noncredit rows, a who-teaches-it filter, the CPL chip and 68 split credentials; its check passed, the listing waits on Sam's press); #3971 open (the confidence bars). Lanes `nc-learning-partners`, `library`; handoff 754.
 - 2026-11-28 (S749 SkyGannet, Sam's plain session, full checkpoint): #3947 (COBIx's titles, Sam's 103 folds, untitled 1,032 to 137), #3948 (the September 2026 CIP Taxonomy: 5 codes change category), #3949 (COBI's common-picks filer), #3952 (Sam's Nov 28 alignment: 56 codes, 1,662 of 1,663 picks), #3955 (the re-mint dry run, 346 M-IDs; the apply is #3958); 12 kb_curation rows filed; handoff 752, the subjects, commons and harvest lanes, the subjects lessons (S749), KB note `methodology-a-person-named-value-can-live-in-a-memory-ruling`, the status files, one memory row drafted.
 
 - 2026-11-28 (S750 SkySandpiper, the CPL Queue routine's collection run, conductor, full checkpoint): #3953 (display build `366c5bbc7b2d`, 18,753 records, carrying S748's 41 to the page) merged; plan s750a (`state_course_not_on_page` at seven records), the census change redone, and the found-pages code, round 2 (#3954, off for every college: the "none wrong" gate held on live recall, so no paid read ran); handoff 751, the harvest lane (compacted to 18.7 KB), its lessons (*Moved from the lane (S750 checkpoint)*, *S750*), 8 memory rows drafted, `kb/status/program-requirements.json`. The apply's result, its land and the census: handoff 751.
@@ -132,5 +133,3 @@ Authoritative external sources we've cached:
 - 2026-11-28 (S746 SkyPetrel, Sam's plain session, full checkpoint): #3925 (Trained by on CPL Pathways cards, training committees only), #3927 (the display reads MAP's live view; 2,395 programs gain CPL here; build `229a759101f7` applied to 18,751 records), #3928 (the Commons click-through, #3555), #3929 (COBIx's #3917 on main, folds to the college's own codes; lightning round 494 to 416), #3932 (22 titles filed); #3930 open. Lanes `common-subjects-reference` and `commons` compacted; handoff `docs/session_747_handoff.md` (SkyShearwater).
 - 2026-11-27 (S745 SkyTattler, Sam's plain session, full checkpoint): #3916 (Pages deploy wait and retry), #3918 (the Chabot glue fold: statewide subject codes 2,896 to 2,871), #3919 (CPL Pathways credentials bar), #3920 (Industry certs chip), #3921 (frame check; PPM, CVC and ASSIST as priority connections). KB note `reference-outside-tools-framing-and-reading`. Handoff 746.
 - 2026-11-27 (S744 SkyCurlew, Sam's plain session, full checkpoint): #3908 (the campus letter fold, `kb/coci_campus_letter.py`; statewide subject codes 2,924 to 2,896), #3909 (Library buttons open the landing page on the exhibit, `?Exhibit=`), #3910 (CPL Pathways Get credit), #3911 (Stackable programs, `kb/_build_program_ladders.py`); the compact course cards in flight; handoff 745; lanes common-subjects-reference, library (compacted under 20 KB) and program-requirements-harvest; KB notes `reference-map-landing-page-exhibit-parameter`, `methodology-stackable-programs-by-course-containment`; 9 memory rows.
-- 2026-11-27 (S742 SkyGodwit, the CPL Queue routine's collection run, conductor, full checkpoint): #3904 (display build `5b80d4de75e9`) and the land merged; keep-better's `plural_longer` and `plan_code_own`, the Acalog road reading `site_pages` pins, Coastline's pin, San Jose City's `JOURN138` renumber, Cuyamaca's and Cabrillo's reconcile steps, the compact live read; 21 records at the 14:44Z count (8 passing, 13 named gaps). Handoff 743, the harvest lane (S741 posts and NEXT moved), its lessons (*Moved from the lane (S742 checkpoint)*, *S742*), 8 memory rows drafted, `kb/status/program-requirements.json`. Land and census: handoff 743.
-- 2026-11-27 (S736 SkyBrant, Sam's plain session, full checkpoint): #3864, #3865, #3868 (Library publish fixes; Adult Ed CPL Starting Points passes its check), #3867 (the Accounting re-point dry run, apply blocked on Sam's Business filings), #3889 and #3890 (Sign in on a phone, the magic link returns to its view), #3893 (the lightning round: Not a subject, Skip, the training note), #3894 (LACCD schedule titles, 171 of 212); handoff 744 (742 and 743 are the routine's); lanes common-subjects-reference, commons and library compacted under 20 KB.

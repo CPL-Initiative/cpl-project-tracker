@@ -116,7 +116,7 @@ for r in rec["records"]:
         continue
     img = images[(COLLEGE, r["control_number"])]
     want = [] if r["moves_to"] == W.PASSES else [r["moves_to"]]
-    check(img["checks"] == r["after_image"]["checks"], "%s: the load posts the receipt's after-image" % r["control_number"])
+    check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s: the load posts the receipt's after-image" % r["control_number"])
     check((img["checks"].get("gaps") or []) == want, "%s: the image carries its gap or none" % r["control_number"])
     check(img["record"] == r["before_image"]["record"], "%s: the record is unchanged" % r["control_number"])
     check(r["before_image"]["extracted_run"] == r["extracted_run"], "%s: the plan keeps its run" % r["control_number"])

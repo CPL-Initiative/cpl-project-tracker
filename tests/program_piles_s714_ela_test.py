@@ -152,7 +152,7 @@ if receipts:
         live = E.S.passes_live(f["score"])
         check((want == "passes" and live) or (want == "gap" and not live and bool(f["score"].get("gaps"))),
               "%s's committed record reads the hand's answer (%s)" % (cn, want))
-        check(r["after_image"]["record"] == images[cn]["record"] and r["after_image"]["checks"] == images[cn]["checks"],
+        check(r["after_image"]["record"] == images[cn]["record"] and __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]) == __import__("_receipt_fields").receipt_view(images[cn]["checks"]),
               "%s's after-image is its committed record's load image" % cn)
     check(sorted(moved) == sorted(cn for cn in members if E.hand_answer(cn) in ("passes", "gap")),
           "the plan's rows are the hand's passes and gap: %s" % sorted(moved))

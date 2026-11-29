@@ -4,7 +4,7 @@
   "supabase_tables": 119,
   "rpcs": 68,
   "edge_functions": 16,
-  "file_datasets": 1446,
+  "file_datasets": 1448,
   "external_services": 203,
   "consumers": 759,
   "workflows": 77,
@@ -483,7 +483,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 3074
+     "line": 3262
     }
    ],
    "main_committers": []
@@ -542,7 +542,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 3030
+     "line": 3218
     }
    ],
    "main_committers": []
@@ -757,7 +757,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 2967
+     "line": 3155
     }
    ],
    "main_committers": []
@@ -3232,7 +3232,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 2468
+     "line": 2656
     },
     {
      "id": "workflow:program-requirements-college.yml",
@@ -9365,7 +9365,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 7863
+     "line": 8051
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -9385,7 +9385,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 7939
+     "line": 8127
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -9807,6 +9807,19 @@
     }
    ],
    "served": true,
+   "main_committers": []
+  },
+  "file:found_pages_wrong_verdicts_<date>.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_program_requirements_college.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 2243
+    }
+   ],
+   "served": false,
    "main_committers": []
   },
   "file:funding-model/index.html": {
@@ -19959,7 +19972,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 3918
+     "line": 4106
     }
    ],
    "served": false,
@@ -19972,7 +19985,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8820
+     "line": 9008
     }
    ],
    "served": false,
@@ -23808,6 +23821,13 @@
      "direction": "read",
      "how": "literal",
      "line": 51
+    },
+    {
+     "id": "script:scripts/queue_status.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 356
     }
    ],
    "producers": [
@@ -25835,7 +25855,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8433
+     "line": 8621
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -25855,7 +25875,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 7275
+     "line": 7463
     }
    ],
    "served": false,
@@ -26493,7 +26513,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 213
+     "line": 214
     }
    ],
    "served": false,
@@ -26545,7 +26565,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8688
+     "line": 8876
     }
    ],
    "served": false,
@@ -26558,7 +26578,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 7901
+     "line": 8089
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -33816,6 +33836,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/program_reconcile_s748_cosumnes_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/program_reconcile_s748_lassen_test.py": {
    "consumers": [
     {
@@ -37870,7 +37903,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 8794
+     "line": 8982
     }
    ],
    "main_committers": []
@@ -37882,7 +37915,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 8911
+     "line": 9099
     }
    ],
    "main_committers": []
@@ -43458,6 +43491,7 @@
     "tests/program_reconcile_s748_sbvc_test.py",
     "tests/program_reconcile_s748_lassen_test.py",
     "tests/program_reconcile_s748_alameda_test.py",
+    "tests/program_reconcile_s748_cosumnes_test.py",
     "tests/program_requirements_pins_s741_test.py",
     "tests/program_discontinued_test.py",
     "tests/reader_page_checks_test.py",
@@ -44609,6 +44643,7 @@
   "kb/exhibit_blocker_rules_list.json",
   "kb/exhibit_blocker_scope.json",
   "kb/exhibit_repoint_list.json",
+  "kb/found_pages_wrong_verdicts_2026-11-28.json",
   "kb/harvest_scouting",
   "kb/memory_audit",
   "kb/mid_forwarding.csv",

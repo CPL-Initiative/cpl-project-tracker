@@ -42,6 +42,7 @@ sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _program_named_gaps as NG  # noqa: E402
 import _harvest_gap_census as G  # noqa: E402
 import collection_lane as CL  # noqa: E402
+import _program_confidence_bar as B  # noqa: E402  (S752: receipts compare checks less the bar)
 
 checks, failures = [0], []
 
@@ -190,7 +191,9 @@ if os.path.isfile(RECEIPT):
     imgs = {}
     for college in sorted({r["college"] for r in rc["records"]}):
         for r in C.load_rows(college)[0]:
-            imgs[(college, str(r["control_number"]))] = r
+            # The load's checks carry the confidence bar and its flags since S752 (r-no-hard-gates-confidence-bars-sam-2026-11-28);
+            # a receipt written before them compares against the checks less those two fields (B.without_bar).
+            imgs[(college, str(r["control_number"]))] = dict(r, checks=B.without_bar(r["checks"]))
     # S681's part A rewrote most of these rows' scores: there the load posts S681's after-image, elsewhere S680's.
     R681 = os.path.join(ROOT, "kb", "receipts", "program_requirement_records_named_gaps_2026-11-18_s681.json")
     with open(R681, encoding="utf-8") as fh:
@@ -404,7 +407,7 @@ check(next(r for r in rows681 if key(r) == ("Taft College", "31290"))["confidenc
 imgs681 = {}
 for college in sorted({r["college"] for r in rows681}):
     for r in C.load_rows(college)[0]:
-        imgs681[(college, str(r["control_number"]))] = r
+        imgs681[(college, str(r["control_number"]))] = dict(r, checks=B.without_bar(r["checks"]))  # S752: less the bar
 check(all(imgs681[key(r)]["checks"] == r["after_image"]["checks"] and imgs681[key(r)]["record"]
           == r["before_image"]["record"] for r in rows681 if key(r) not in later681),
       "the load posts each plan row's after-image, record unchanged (less the %d a later reread replaced)" % len(later681))

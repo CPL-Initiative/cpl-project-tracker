@@ -14425,7 +14425,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 113,
+   "count": 114,
    "docs": [
     {
      "created": "2026-05-30",
@@ -15599,6 +15599,21 @@
      "title": "Phrase scope \u2014 the measurement, and why GR is a one-line fix",
      "type": null,
      "updated": ""
+    },
+    {
+     "created": "2026-11-29",
+     "governs": [],
+     "path": "docs/program_requirements_harvest_lessons_archive_10.md",
+     "status": "internal",
+     "tags": [
+      "lessons",
+      "archive",
+      "program-requirements",
+      "catalog-harvest"
+     ],
+     "title": "Program requirements harvest lessons \u2014 archive 10 (S747 onward)",
+     "type": null,
+     "updated": "2026-11-29"
     },
     {
      "created": "2026-10-15",
@@ -16873,7 +16888,7 @@
      ],
      "title": "Library / where decks, films and documents live \u2014 lane state",
      "type": null,
-     "updated": "2026-11-27"
+     "updated": "2026-11-29"
     },
     {
      "created": "2026-08-28",
@@ -16964,7 +16979,7 @@
      ],
      "title": "NC / Learning Partners \u2014 lane state",
      "type": null,
-     "updated": "2026-11-25"
+     "updated": "2026-11-29"
     },
     {
      "created": "2026-08-28",
@@ -17016,7 +17031,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-11-28"
+     "updated": "2026-11-29"
     },
     {
      "created": "2026-08-28",
@@ -17684,8 +17699,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 702,
+   "count": 703,
    "docs": [
+    {
+     "created": "2026-11-29",
+     "governs": [],
+     "n": 754,
+     "path": "docs/session_754_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 754 handoff (from SkyAuk, S753, Sam's plain session of 2026-11-29: noncredit and ROPs on Adult Education CPL Starting Points, the confidence bars)",
+     "type": null,
+     "updated": "2026-11-29"
+    },
     {
      "created": "2026-11-28",
      "governs": [],
@@ -29286,5 +29315,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1602
+ "total": 1604
 }

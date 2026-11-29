@@ -996,3 +996,37 @@ with `scripts/library_page.py`, and filed while its record's url still named cla
 - **The Cable Splicer flyer** (`cable-splicer-cpl-opportunities-mwmo31a1`) predates the link, so its five buttons open
   bare landing pages. The re-point is *Revise* on the card, Sam's press; a session cannot call the revise function. The
   expected buttons are in the lane. No record exists for "Foothill Sheet Metal", which Sam named.
+
+## S753 SkyAuk (2026-11-29): noncredit and ROPs on Adult Education CPL Starting Points
+
+Kathy asked, through Sam, for noncredit and ROPs on the page. #3970 (`d6e66e33`) added 422 college noncredit rows (419
+programs at 81 colleges), a segment field (`ae`, `rop`, `nc`) with a "Pick who teaches it" filter, the CPL chip with
+the MAP pointer, and split credentials (68 in all). The check passed at 01:45Z (run 46212552579, 0 findings). The
+listing waits on Sam's press for the public summary and the record title.
+
+- **The published copy can outrun its source, and when it does, say so.** The S735 build of 58 credentials was
+  published to `library/` but never reached the vault, whose `build_data.py`/`build_page.py` still make the
+  33-credential first version. S753 built on the published data and recorded that the published copy is now the
+  source (CPLBrain#884). A rebuild from the vault scripts alone would have gone back to the first version silently.
+- **A combined credential pairs the wrong exhibit.** With CompTIA or OSHA as one credential, a program for one named
+  credential pairs with an exhibit for another. Split a family by the named credential (CompTIA A+, Network+,
+  Security+, Tech+; OSHA 10 and 30; food protection manager and food handler card; water and wastewater operator; AWS
+  and LA City welding) and keep a "not named" row for programs that name only the family. ASE and Microsoft Office
+  stay whole.
+- **Hero figures are static text.** The page's top figures are written into the HTML at build time, so a data change
+  leaves them stating the old counts. Recompute them in the same build as the data, then read them against the rows.
+- **Batch label edits into one push.** Sam's label edits came as comments on the preview, one or two at a time. Each
+  push restarts about 12 minutes of CI, so collect a round of comments and push them together.
+- **Noncredit subject titles do not join yet.** `kb/status/noncredit_subject_titles.json` is keyed by college and
+  course subject, and the page lists programs; the join needs a noncredit program-to-course link. ROP coverage is
+  partial: only the 14 ROPs and county offices that report through CAEP.
+
+## Moved from the lane (S753 checkpoint)
+
+**LIVE (#3909, S744): a Library button opens the landing page on its exhibit.** MAP's landing page takes
+`?Exhibit=<MAP ID>` (Pedro, relayed by COBIx, 2026-11-27; `f-map-landing-exhibit-param-pattern-s744`): the code fills the page's search box and lists that exhibit's
+courses; Possible Qualifications stays unpicked. `reference_data.mjs` `landingButton`/`exhibitParam` pass only codes
+MAP accepts (the pattern and its limits: [`reference-map-landing-page-exhibit-parameter`](kb-notes/reference-map-landing-page-exhibit-parameter.md));
+the pick instruction is gone and the drafter is told in `cobi_data.mjs`. Four codes MAP itself refuses (Chaffey
+MAPICI-BP&C-1-001, Laney MAPICI-E&ET-1-001, Modesto Junior MAPICI-E3S--1-001, Cerritos MAPCXA-E&R-1-001) open the page
+alone; renamed, they would work, which is worth passing to Pedro. Cerritos's landing slug on file is `/www.cerritos.edu`.

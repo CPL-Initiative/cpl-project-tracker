@@ -5,6 +5,8 @@ updated: 2026-11-28
 tags: [handoff, session]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/handoffs
+superseded: true
+superseded_by: session_754_handoff.md
 ---
 
 **Conductor model: Fable 5.2 (claude-fable-5-2), as this run's header reports, matching the routine's form.

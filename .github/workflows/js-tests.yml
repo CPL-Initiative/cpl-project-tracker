@@ -1297,6 +1297,20 @@ jobs:
       - name: Found pages, round 2 (S750, the request, the scorer at zero listed, the measured opt-in)
         if: matrix.shard == 5
         run: python3 tests/program_requirements_found_pages_s750_test.py
+      # S752 (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28): every harvest gate becomes a 0-100
+      # confidence bar plus a public flag; what stays hard (a known-wrong page, rule B) is still refused.
+      # S752: the no_state_course_list rule (a found page whose state lists no course, collected with the gap named).
+      - name: The no_state_course_list named gap (S752)
+        if: matrix.shard == 5
+        run: python3 tests/program_named_gaps_no_list_s752_test.py
+      - name: No hard gates, the confidence bar and its flags (S752)
+        if: matrix.shard == 5
+        run: python3 tests/program_confidence_bar_s752_test.py
+      # S753 (COBIx's procedure note, Sam 2026-11-29): only HARD_RULES may keep a record out of collection; a
+      # refusal, a load skip or a check field outside the stated lists fails here.
+      - name: No hard gates, guarded (S753)
+        if: matrix.shard == 5
+        run: python3 tests/no_hard_gates_guard_test.py
       # S742: a compact live read (live_runs grouped by run, a count and an md5 a college) expands to keep-better's
       # shape only when it checks out against itself.
       - name: Live read, the compact form expanded and checked (S742)
