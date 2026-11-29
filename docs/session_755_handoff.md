@@ -37,7 +37,7 @@ LAND: <to be filled by the conductor>
 
 - **#3969** merged at `f9a97815` (07:40Z): the 15 records (26 rows; loads 46234328205 and two followers) and display
   build `ec5874a88566` (18,943 statements, live count 18,779), carrying bars and flags to every displayed program.
-- **71 new records live** from paid reads of about $5.69: Canyons 37868, Los Medanos 13, Golden West 11, Miramar 4,
+- **71 new records live** from paid reads of about $5.69: Canyons 37868, Los Medanos 13, Golden West 10, Miramar 4,
   Taft 10, Merced 15, Lemoore 3, Feather River 6, Cabrillo 9. Each run id and bar: the lane's *S754's posts* and the
   lessons doc, *S754*. Census 46239078438 (07:44Z, before those): 15,704 of 20,282 pass.
 - #3965 closed with a pointer (replaced by #3967 and #3971). #3917 and #3383 left open, not the routine's.
