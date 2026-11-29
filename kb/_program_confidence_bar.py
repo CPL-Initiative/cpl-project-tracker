@@ -191,7 +191,9 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
         flags.append(flag("low_page_coverage"))
     discounts = {}
     chars = (src or {}).get("text_chars")
-    if isinstance(chars, (int, float)) and chars >= TEXT_CAP:
+    # Conversion 10: the reader keeps TEXT_CAP characters and drops the rest silently; a read that reached the cap is
+    # flagged (the filing's text_truncated, or its text_chars at the cap). The cap itself does not change here.
+    if (src or {}).get("text_truncated") is True or (isinstance(chars, (int, float)) and chars >= TEXT_CAP):
         discounts["text_truncated"] = TEXT_TRUNCATED
         flags.append(flag("text_truncated"))
     if kept_failing or filed.get("kept_failing"):

@@ -8760,7 +8760,9 @@ def file_prior(dest: str, out_dir: str, report: dict) -> int:
             srcs[src["control_number"]] = dict(
                 {k: src.get(k) for k in ("control_number", "title", "award", "shape", "method", "coverage",
                                          "codes_found", "source")},
-                listed=len(src.get("closed_list") or []), text_chars=len(src.get("text") or ""), catalog_year=year)
+                listed=len(src.get("closed_list") or []), text_chars=len(src.get("text") or ""), catalog_year=year,
+                # S752, conversion 10: a read whose text reached TEXT_CAP is flagged on its bar (text_truncated).
+                text_truncated=len(src.get("text") or "") >= P.TEXT_CAP)
     index_path = os.path.join(dest, "sources.json")
     index = []
     if os.path.isfile(index_path):
@@ -8959,7 +8961,8 @@ def file_run(college: str, out_dir: str, run_id: str | None) -> int:
             continue
         entry = dict({k: src.get(k) for k in ("control_number", "title", "award", "shape", "method",
                                               "coverage", "codes_found", "source")},
-                     listed=len(src.get("closed_list") or []), text_chars=len(src.get("text") or ""))
+                     listed=len(src.get("closed_list") or []), text_chars=len(src.get("text") or ""),
+                     text_truncated=len(src.get("text") or "") >= P.TEXT_CAP)
         if src.get("catalog_lookup"):
             entry["catalog_lookup"] = src["catalog_lookup"]   # a no-closed-list program's answer (S652)
         index.append(entry)

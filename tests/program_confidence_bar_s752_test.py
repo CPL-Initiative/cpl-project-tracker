@@ -323,5 +323,18 @@ check("K2.json" not in got9 and "K3.json" not in got9,
       "KEEP HARD: a failing record read from a page the capture gave another program, and a known-wrong record "
       "(no listed course placed, no title-and-award page), are never kept")
 
+# ── conversion 10: a truncated read is flagged (the cap unchanged) ─────────
+import _program_requirements_pilot as PP  # noqa: E402
+r10 = B.assess(filed(score()), {"method": "sitemap_page", "text_chars": PP.TEXT_CAP})
+check(B.TEXT_CAP == PP.TEXT_CAP == 16000 and "text_truncated" in [f["code"] for f in r10[B.FLAGS]]
+      and r10[B.BAR]["discounts"] == {"text_truncated": B.TEXT_TRUNCATED} and r10[B.BAR]["value"] == 90
+      and "text_truncated" in [f["code"] for f in B.assess(filed(score()), {"text_truncated": True})[B.FLAGS]]
+      and not B.assess(filed(score()), {"method": "sitemap_page", "text_chars": PP.TEXT_CAP - 1})[B.FLAGS],
+      "a read whose text reached the 16,000-character cap is flagged text_truncated, the bar times 0.9; one under it "
+      "is not")
+code10 = open(os.path.join(ROOT, "kb", "_program_requirements_college.py"), encoding="utf-8").read()
+check(code10.count('text_truncated=len(src.get("text") or "") >= P.TEXT_CAP') == 2,
+      "both filings of sources.json mark text_truncated")
+
 print("\n%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)
