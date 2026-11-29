@@ -216,15 +216,16 @@ def bar_collected(checks: dict | None, whole: dict | None, src: dict | None) -> 
     no course (no_state_course_list, NG.collected_no_list on the live row, NG.no_list_sole_reason on the filed score);
     conversion 3 where coverage fails on a share of the listed courses (flag list_incomplete, the share its
     course_list_match); conversion 8 where a record places none of the list on a page that names the program's
-    title and award (places_none_of_list, course_list_match 10). A row the bar refuses (known wrong, or no record)
-    stays out."""
+    title and award (places_none_of_list, course_list_match 10); conversion 12 where a course is added (course_added).
+    A row the bar refuses (known wrong, or no record) stays out."""
     c = checks or {}
     if not c or S.counts_passing_on_tab(c):
         return None
     no_list = NG.collected_no_list(c) or bool(whole is not None and NG.no_list_sole_reason(whole.get("score") or {}))
     # Conversion 3: coverage that fails on a share of the listed courses is collected, the share its bar.
     cov_read = c.get("coverage") is True or no_list or c.get("coverage") is False
-    if not (cov_read and c.get("invented") is True):
+    # Conversion 12: a course added (invented fails) is collected too, flagged course_added, its list score lower.
+    if not (cov_read and c.get("invented") in (True, False)):
         return None
     if whole is not None and S.places_none(whole.get("score")):
         # Conversion 8: a record that places none of the list is collected only where its page names the program's

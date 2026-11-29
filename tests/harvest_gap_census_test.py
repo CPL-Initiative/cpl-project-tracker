@@ -112,7 +112,8 @@ try:
     # S752 (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28): a live row whose units alone fail is
     # collected with the generic units gap and its bar (conversion 1), A4, A11 and B1 among them; it leaves the gap.
     # Conversion 3: a live row whose coverage fails on a share of the list is collected too (A2, A16).
-    want = {"A3": "course_added", "A5": "not_loaded",
+    # Conversion 12: a live row with a course added is collected too (A3).
+    want = {"A5": "not_loaded",
             "A6": "places_none", "A7": "no_closed_list", "A8": "page_not_found", "A9": "page_not_found",
             "A10": "found_not_extracted", "A12": "extraction_error",
             "A13": "not_in_capture", "A14": "no_closed_list",
@@ -148,6 +149,8 @@ try:
     check(all(cn in col and "list_incomplete" in col[cn]["flags"] and col[cn]["cause"] == "coverage_fails"
               for cn in ("A2", "A16")),
           "a live row whose coverage fails on a share of the list is collected, flagged list_incomplete")
+    check("A3" in col and "course_added" in col["A3"]["flags"] and col["A3"]["cause"] == "course_added",
+          "a live row with a course added is collected, flagged course_added")
     check(all(cn in col and "units_dont_add_up" in col[cn]["flags"] and 20 <= col[cn]["bar"] <= 50
               for cn in ("A4", "A11", "B1")),
           "a live row whose units alone fail is collected with the generic units gap, its bar 20-50: %r"

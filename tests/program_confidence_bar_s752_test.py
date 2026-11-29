@@ -146,8 +146,8 @@ live = {"N1": {"checks": {"coverage": False, "invented": True, "arithmetic": "eq
 check("N1" in collected(census_of({"N1": {"method": "catalog_lookup"}}, {}, live)),
       "a live row carrying the gap, coverage false for it alone, is collected")
 nl_bad = dict(nl, score=dict(nl["score"], invented={"pass": False, "invented": ["VIT 102"], "flagged": []}))
-check("N1" not in collected(census_of({"N1": {"method": "catalog_lookup"}}, {"N1": nl_bad})),
-      "a no-list record whose courses are not marked as the page's own (invented fails) is not collected here")
+check("course_added" in collected(census_of({"N1": {"method": "catalog_lookup"}}, {"N1": nl_bad}))["N1"]["flags"],
+      "a no-list record whose courses are not marked as the page's own is collected, flagged course_added (conv. 12)")
 work = [("k1", "college", "p1", {"score": {"coverage": {"basis": "no_state_list"}}}, {}, {}),
         ("k2", "college", "p2", nl, {}, {})]
 check([w[0] for w in RD.displayed(work)] == ["k1", "k2"] and RD.no_state_list(nl["score"]),
@@ -335,6 +335,15 @@ check(B.TEXT_CAP == PP.TEXT_CAP == 16000 and "text_truncated" in [f["code"] for 
 code10 = open(os.path.join(ROOT, "kb", "_program_requirements_college.py"), encoding="utf-8").read()
 check(code10.count('text_truncated=len(src.get("text") or "") >= P.TEXT_CAP') == 2,
       "both filings of sources.json mark text_truncated")
+
+# ── conversion 12: a course added is a flag and a lower list score ─────────
+f12 = filed(score(inv=False, placed=4, listed=4), "A1")
+f12["score"]["invented"] = {"pass": False, "invented": ["XYZ 1"], "flagged": []}
+r12 = B.assess(f12, {"method": "sitemap_page"})
+check("course_added" in [f["code"] for f in r12[B.FLAGS]] and r12[B.BAR]["factors"]["course_list_match"] == 80,
+      "a record with one unmarked added course of five carries course_added, its list score 80: %r" % r12[B.BAR])
+check(collected(census_of({"A1": "sitemap_page"}, {"A1": f12})).get("A1", {}).get("bar") == 80,
+      "the census collects it")
 
 print("\n%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)
