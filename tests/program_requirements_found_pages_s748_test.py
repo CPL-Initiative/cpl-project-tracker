@@ -208,9 +208,20 @@ for folder in FOLDERS:
             differs.append((slug, s["control_number"]))
         if s.get("method") == X.NO_LIST_METHOD:
             new_method.append((slug, s["control_number"]))
-check(sources > 20000 and not differs and not new_method,
-      "sendable() is the bar as it was on each of %d filed sources, and none carries the new method (%s, %s)"
-      % (sources, differs[:3], new_method[:3]))
+# Since S752 the found page is read at the colleges that ask (#3967; first paid reads at Coastline, Napa Valley and
+# San Mateo), so a catalog_lookup source is filed there and only there: one at a college that does not ask fails.
+asking_slugs = set()
+for folder in FOLDERS:
+    try:
+        nm = load(os.path.basename(os.path.dirname(folder)), "capture.json").get("college")
+    except (OSError, ValueError):
+        continue
+    if C.ncl_asks_found(nm):
+        asking_slugs.add(os.path.basename(os.path.dirname(folder)))
+stray = [k for k in new_method if k[0] not in asking_slugs]
+check(sources > 20000 and not differs and not stray,
+      "sendable() is the bar as it was on each of %d filed sources, and the new method appears only at a college that "
+      "asks (%s, %s; %d at asking colleges)" % (sources, differs[:3], stray[:3], len(new_method) - len(stray)))
 
 # ── 4. the self-recall ────────────────────────────────────────────────────────────────────────────
 print("4. the self-recall: the lookup against the page each passing record was read from")
