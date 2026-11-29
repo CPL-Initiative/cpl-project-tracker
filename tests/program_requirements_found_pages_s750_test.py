@@ -193,7 +193,11 @@ for path in sorted(glob.glob(os.path.join(BASE, "*", "records", "*.json"))):
         r = json.load(fh)
     sc = r.get("score") or {}
     filed_all += 1
-    filed_zero += (sc.get("coverage") or {}).get("listed") == 0
+    cov = sc.get("coverage") or {}
+    # Since S752 the found-page reads file records scored against zero listed courses (Napa Valley, San Mateo,
+    # Coastline). Each must name the no-list gap and fail coverage; one that does not is what this check catches.
+    filed_zero += cov.get("listed") == 0 and not ((cov.get("no_list") or {}).get("gap") == S.NO_LIST_GAP
+                                                 and cov.get("pass") is False)
     if not isinstance(r.get("record"), dict) or not S.passes_live(sc):
         continue
     passing += 1
@@ -211,7 +215,7 @@ check(ARITHMETIC_ALONE >= 0.8 * passing,
       "the guard is what holds them: %d of %d would pass as the live table counts it without it"
       % (ARITHMETIC_ALONE, passing))
 check(filed_all > 1500 and filed_zero == 0,
-      "no filed record at the twelve colleges is scored against zero listed courses (%d read), so no filed score moves"
+      "no filed record at the twelve colleges is scored against zero listed courses without naming the no-list gap (%d read), so no filed score moves"
       % filed_all)
 
 # ── the fixture college for sections 3 and 4 ─────────────────────────────────────────────────────
