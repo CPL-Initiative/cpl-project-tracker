@@ -1,7 +1,7 @@
 {
  "_readme": "A dated snapshot of main at `commit` (as_of: the newest capture it reads), written by kb/_program_requirements_heading_agreement.py from the files the tree commits (git ls-files). Rewritten by a dispatch of harvest-gap-census.yml beside the gap census; nothing gates a PR on its freshness, so it can trail the records. Each record's own heading (program.section_heading) against the program it is filed under (sources.json: COCI title and award). check_would_fail_passing counts the records that pass on the committed files (passes_live) whose heading names another award type (heading_award_check, in no pass rule). award_not_program counts headings that name an award and none of the program's title words, set aside (Pasadena's one page for an A.S. and its certificate).",
  "commit": {
-  "sha": "a14f4d61eb30fe23eff45b40ee06e8a0ea10cb77",
+  "sha": "37bcf7db1b46a50c1211640151ffe1ce3f4710d3",
   "date": "2026-11-29"
  },
  "as_of": "2026-11-29",
@@ -9,8 +9,8 @@
   "main"
  ],
  "totals": {
-  "records": 19047,
-  "agree": 15621,
+  "records": 19066,
+  "agree": 15640,
   "disagree": 201,
   "cannot_tell": 3225,
   "heading_absent": 258,
@@ -6622,9 +6622,9 @@
    "college": "San Joaquin Delta College",
    "read_from": "main",
    "platform": "acalog",
-   "records": 209,
+   "records": 228,
    "pdf_records": 0,
-   "agree": 205,
+   "agree": 224,
    "disagree": 0,
    "cannot_tell": 4,
    "heading_absent": 2,
