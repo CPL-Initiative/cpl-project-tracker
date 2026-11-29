@@ -68,12 +68,12 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lane | Docs | Catalog |
 |---|---:|---|
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
-| KB notes | 609 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
+| KB notes | 610 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 95 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 114 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 77 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 705 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1606** | |
+| Session handoffs | 706 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1608** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-11-29 (S755 SkyAuk, Sam's plain session, full checkpoint): #3976 (Needs you counts the 57 held courses a decision frees; the census writes the clock's headline day), #3978 (Commons constants read committed files), #3979/#3980/#3985 (the eLumen reader, the `course_outcomes` confidence migration, the LA district's 9,833 outlines, 19,187 rows at 9 colleges), #3981 (COR still needed), #3982 to #3984 and #3986 (the blocked-120 pins, low-coverage binds); #3987 open (Delta, 14 records). Handoff 756; lanes commons and program-requirements-harvest (both compacted under 20 KB) and common-subjects-reference; lessons *S755* (commons lessons compacted); KB note `methodology-a-figure-that-promises-a-release-counts-only-what-it-releases`.
 - 2026-11-29 (S754 SkyGannet, the CPL Queue routine's 06:12Z collection run, conductor, light checkpoint): #3969 (`f9a97815`; 15 records, display build `ec5874a88566` carrying bars and flags to every displayed program) merged; 71 new records live from pins, stale rereads and the first found-page wave for about $5.69. Handoff 755, the harvest lane (compacted under 20 KB; S750's posts moved), its lessons (*S754*), 10 memory rows drafted. Skipped: `kb/status/**`, the vault note.
 - 2026-11-29 (S753 SkyAuk, Sam's plain session, light checkpoint): #3970 (Adult Education CPL Starting Points gains 422 college noncredit rows, a who-teaches-it filter, the CPL chip and 68 split credentials; its check passed, the listing waits on Sam's press); #3971 open (the confidence bars). Lanes `nc-learning-partners`, `library`; handoff 754.
 - 2026-11-28 (S749 SkyGannet, Sam's plain session, full checkpoint): #3947 (COBIx's titles, Sam's 103 folds, untitled 1,032 to 137), #3948 (the September 2026 CIP Taxonomy: 5 codes change category), #3949 (COBI's common-picks filer), #3952 (Sam's Nov 28 alignment: 56 codes, 1,662 of 1,663 picks), #3955 (the re-mint dry run, 346 M-IDs; the apply is #3958); 12 kb_curation rows filed; handoff 752, the subjects, commons and harvest lanes, the subjects lessons (S749), KB note `methodology-a-person-named-value-can-live-in-a-memory-ruling`, the status files, one memory row drafted.
