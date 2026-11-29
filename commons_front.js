@@ -2446,7 +2446,9 @@
     ".cmf-jobs-sub { margin:0; font-size:.9rem; color:var(--cmn-muted); }",
     ".cmf-jobs-cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap:18px; align-items:start; }",
     ".cmf-jobs-list { margin:0; padding-left:22px; }",
-    ".cmf-jobs-list li { padding:8px 4px; border-bottom:1px solid var(--cmn-line-soft); display:grid; gap:2px; min-width:0; overflow-wrap:anywhere; }",
+    /* list-item, not grid: a grid li drops its number, and the mock numbers the jobs (Sam, 2026-11-29). */
+    ".cmf-jobs-list li { padding:8px 4px; border-bottom:1px solid var(--cmn-line-soft); display:list-item; min-width:0; overflow-wrap:anywhere; }",
+    ".cmf-jobs-list li > * + * { margin-top:2px; } .cmf-jobs-list li::marker { color:var(--cmn-muted); }",
     ".cmf-jobs-list li.cmf-job-on { background:var(--cmn-pill-bg); outline:2px solid var(--cmn-accent); outline-offset:2px; }",
     ".cmf-job-t { font-weight:600; display:inline-block; min-height:24px; line-height:24px; }",
     ".cmf-job-m { font-size:.9rem; color:var(--cmn-ink); }",

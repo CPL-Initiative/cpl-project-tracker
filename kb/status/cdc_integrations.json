@@ -188,7 +188,7 @@
    "status": "live",
    "cadence": "",
    "url": "https://portalapi-laccd.elumenapp.com/public/courses",
-   "replaces": "Course outlines at the district's 9 colleges, which COBI read by hand before the library.",
+   "replaces": "Course outlines at the district's 9 colleges, which COBI has not read.",
    "owner": "cpl_initiative",
    "agreement": "",
    "evidence": [
