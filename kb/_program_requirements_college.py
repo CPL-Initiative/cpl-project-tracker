@@ -6464,6 +6464,12 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict],
     low_coverage, the entry its low_why), unless held, {page key: control number} of assign()'s pages, names another
     program on the page. A hand pin is read exactly as below.
 
+    The pins are read hand pins first, then the round's, each in control-number order, and every page a pin binds
+    holds it from the pins read after it (the second reader of #3983, its case E2): a round pin on a page an earlier
+    pin bound, round or hand, is refused listed_twice, the holder named, never bound twice. A pinned program's page
+    in held is not its own (its pin moves it, as a reconcile pin moved Citrus 11242 off 11240's page): it holds only
+    the page its own pin binds.
+
     A pin binds only where the page was read, its own heading (its h1, or its title where the h1 is blank or a
     banner) prints every word of the program's title with its award (the reader's rule A heading test,
     kb/_reader_page_checks.py heading_line, on the heading alone, so a department list on the page body never
@@ -6476,13 +6482,22 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict],
     for pg in pages:
         by_url.setdefault(_page_key(pg.get("url")), pg)
     out: dict[str, dict] = {}
-    for cn, pin in sorted(pins.items()):
+    # assign()'s holders, less every pinned program (its pin moves it), and the pages bound so far, pin by pin.
+    held = {k: h for k, h in (held or {}).items() if h not in pins}
+    bound: dict[str, str] = {}
+    order = sorted(pins.items(), key=lambda kv: (bool((kv[1] or {}).get("round")), kv[0]))
+    for cn, pin in order:
         prog = by_cn.get(cn)
         if not prog or not prog.get("closed_list"):
             continue
         pg = by_url.get(_page_key(pin["url"]))
         if pg is None:
             out[cn] = {"why": "the pinned page was not read"}
+            continue
+        key = _page_key(pg.get("url"))
+        if (pin or {}).get("round") and bound.get(key) not in (None, cn):
+            out[cn] = {"why": "listed_twice: program %s's pin binds the pinned page" % bound[key],
+                       "listed_twice": bound[key]}
             continue
         named, head = site_heading_names(pg, prog)
         as_printed, award_printed = None, None
@@ -6517,13 +6532,15 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict],
         if not cands and (pin or {}).get("round"):
             # A catalog-check round's pin whose heading names the program binds at low coverage where the only loss
             # is the listed share (round_low_bind; Sam, 2026-11-29). A hand pin never reaches here.
-            holder = (held or {}).get(_page_key(pg.get("url")))
+            holder = held.get(key)
             low, low_why = round_low_bind(prog, pg, programs) if holder in (None, cn) else (None, None)
             if low is not None:
                 out[cn] = {"best": dict(low, pinned=True), "low_why": low_why}
+                bound.setdefault(key, cn)
                 continue
             if holder not in (None, cn):
-                out[cn] = {"why": "the pinned page is no candidate, and program %s holds it" % holder}
+                out[cn] = {"why": "listed_twice: the pinned page is no candidate, and program %s holds it" % holder,
+                           "listed_twice": holder}
                 continue
         if not cands:
             why = None
@@ -6534,6 +6551,7 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict],
                               % (why or (near_miss(prog, [pg]) or {}).get("why") or "")}
             continue
         out[cn] = {"best": dict(cands[0], pinned=True)}
+        bound.setdefault(key, cn)
     return out
 
 
