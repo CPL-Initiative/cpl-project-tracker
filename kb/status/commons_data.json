@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-29T18:42:03Z",
+ "written_at": "2026-11-29T21:43:52Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -158,8 +158,8 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 28 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-  "objectives": "Course objectives are committed for 18 hosts (ccc, cccd, chabot, craftonhills, cuesta, hancockcollege, laccd, lan, laspositas, palomar, rccd, redwoods, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
+  "slo": "Course SLO reads are committed for 29 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "objectives": "Course objectives are committed for 19 hosts (ccc, cccd, chabot, craftonhills, cuesta, elumen_bakersfield, hancockcollege, laccd, lan, laspositas, palomar, rccd, redwoods, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
   "colleges": 118,
@@ -529,7 +529,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/bakersfield.json",
    "outcomes_file": "kb/status/commons_data_programs/bakersfield.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen_public_view"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-26T10:35:43Z",
    "read_kind": "capture",
@@ -580,7 +582,13 @@
      "cost_usd": 13.4,
      "platform": "elumen"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46306454606",
+     "at": "2026-11-29T21:14:26Z",
+     "system": "elumen_public_view",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json"
+    },
     "plo_programs": 230,
     "ppm_member": {
      "host": "programmap.bakersfieldcollege.edu",
@@ -10226,7 +10234,9 @@
    },
    "programs_file": "kb/status/commons_data_programs/santa_barbara_city.json",
    "outcomes_file": "kb/status/commons_data_programs/santa_barbara_city.outcomes.json",
-   "outline_system": null,
+   "outline_system": [
+    "elumen_public_view"
+   ],
    "objectives_printed": null,
    "read_at": "2026-11-27T13:48:26Z",
    "read_kind": "capture",
@@ -10273,7 +10283,13 @@
      "cost_usd": 18.21,
      "platform": "courseleaf"
     },
-    "slo_read": null,
+    "slo_read": {
+     "run": "46306454606",
+     "at": "2026-11-29T21:14:26Z",
+     "system": "elumen_public_view",
+     "source_kind": "course_outline",
+     "file": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json"
+    },
     "plo_programs": 251,
     "ppm_member": {
      "host": "degree-map.sbcc.edu",
@@ -18962,8 +18978,8 @@
    "slo_on_active": 23947,
    "obj_on_active": 17127,
    "active": 88736,
-   "slo_colleges": 50,
-   "obj_colleges": 40,
+   "slo_colleges": 52,
+   "obj_colleges": 42,
    "colleges": 118
   },
   "groups": [
@@ -19138,8 +19154,8 @@
       "id": 20,
       "slug": "bakersfield",
       "courses": 945,
-      "slo": 0,
-      "obj": 0,
+      "slo": 1575,
+      "obj": 1533,
       "link": true,
       "system": "eLumen",
       "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc"
@@ -19696,6 +19712,18 @@
       "url": "https://catalog.cccd.edu/orange-coast/"
      },
      {
+      "college": "Santa Barbara City College",
+      "id": 102,
+      "slug": "santa_barbara_city",
+      "courses": 1397,
+      "slo": 1,
+      "obj": 1,
+      "link": false,
+      "system": null,
+      "url": "https://api-prod.elumenapp.com (tenant bakersfield.elumenapp.com)",
+      "note": "Its SLO count is well below its course count."
+     },
+     {
       "college": "San Diego Mesa College",
       "id": 97,
       "slug": "san_diego_mesa",
@@ -19752,8 +19780,8 @@
       "url": "https://catalog.cccd.edu/coastline/"
      }
     ],
-    "count": 7,
-    "courses": 7021
+    "count": 8,
+    "courses": 8418
    },
    {
     "id": "no_slos_link",
@@ -19845,16 +19873,6 @@
       "id": 104,
       "slug": "santa_rosa_junior",
       "courses": 1540,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": null
-     },
-     {
-      "college": "Santa Barbara City College",
-      "id": 102,
-      "slug": "santa_barbara_city",
-      "courses": 1397,
       "slo": 0,
       "obj": 0,
       "link": false,
@@ -20061,8 +20079,8 @@
       "system": null
      }
     ],
-    "count": 22,
-    "courses": 18175
+    "count": 21,
+    "courses": 16778
    },
    {
     "id": "on_file",
@@ -20472,6 +20490,12 @@
     "cor_url": "https://sdccd.curriqunet.com/",
     "cor_system": "curriqunet",
     "source": "the host of its own outcomes read, kb/course_outcomes/sdccd/read_38351637385_p1of4.json"
+   },
+   {
+    "college": "Santa Barbara City College",
+    "cor_url": "https://api-prod.elumenapp.com (tenant bakersfield.elumenapp.com)",
+    "cor_system": "elumen_public_view",
+    "source": "the host of its own outcomes read, kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json"
    },
    {
     "college": "Santiago Canyon College",
