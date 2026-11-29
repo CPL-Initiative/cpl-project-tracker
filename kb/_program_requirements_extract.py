@@ -58,13 +58,27 @@ def sendable(src: dict) -> bool:
     sends exactly what it sent (tests/program_requirements_found_pages_s748_test.py reads every filed source).
     Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 7: below MIN_COVERAGE a page that names
     the program's title and award (kb/_program_confidence_bar.py title_award_match) is sent with its text, and its
-    record carries the flag low_page_coverage on its bar; a page that does not stays hard, never sent."""
+    record carries the flag low_page_coverage on its bar; a page that does not stays hard, never sent.
+    Sam, 2026-11-29 (r-delta-unlock-sendable-joins-sam-2026-11-29): a page a catalog-check round's pin bound, with
+    its text, is sent on the pin (round_pinned): the pin already chose the page, so its label's award is not asked
+    for (an Acalog heading's closing "AS" reads no award, San Joaquin Delta 05584 "Accounting, AS"). Below
+    MIN_COVERAGE its bar flags low_page_coverage. A hand pin, which carries no round, reads as before."""
     if src.get("method") == NO_LIST_METHOD:
         return not src.get("closed_list") and bool(src.get("text"))
     if (src.get("coverage") or 0) >= MIN_COVERAGE:
         return True
+    if round_pinned(src):
+        return bool(src.get("text"))
     import _program_confidence_bar as B
     return bool(src.get("text")) and B.title_award_match(src)
+
+
+def round_pinned(src: dict | None) -> bool:
+    """Whether a source's page is the one a committed catalog-check round's pin named (S755): the capture stamps the
+    round on the source it files from the pin (kb/_program_requirements_college.py site_pinned, round_pin_low_source).
+    A hand pin carries no round."""
+    so = (src or {}).get("source") if isinstance((src or {}).get("source"), dict) else {}
+    return bool(so.get("round")) and bool(so.get("url"))
 
 
 def declares_no_list(src: dict) -> bool:
