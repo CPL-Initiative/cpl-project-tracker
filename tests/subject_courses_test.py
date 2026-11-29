@@ -41,11 +41,17 @@ check("C-ID, CCN and M-ID are the state list's", M["022A"]["cid"] == "MATH 151" 
 check("a subject is matched exactly after trimming and upper-casing, nothing looser", "MATHS" in d["codes"] and len(d["codes"]["MATHS"]) == 1)
 check("a code that holds a slash keeps its number", d["codes"]["ES/A"][0][0] == "101")
 check("rows run in number order", [r[0] for r in d["codes"]["MATH"]] == ["9", "022A", "300", "301"])
+check("S756: a state-list course carries its control number and its TOP code alone", M["022A"]["control"] == "C1" and M["9"]["control"] == ""
+      and B.top_code("1701.00: Mathematics, General") == "1701.00" and "cip" in d["columns"] and M["022A"]["cip"] == "")
 check("two builds write the same bytes", B.dump(d) == B.dump(B.build_college("Alpha College", "alpha", list(CAT), list(STATE))))
 docs = B.build(ROOT)
 stale = [s for s, doc in docs.items() if not os.path.exists(os.path.join(ROOT, B.OUT_DIR, s + ".json"))
          or open(os.path.join(ROOT, B.OUT_DIR, s + ".json"), encoding="utf-8").read() != B.dump(doc)]
 check("every committed file is the one the build would write (%d colleges)" % len(docs), len(docs) >= 16 and not stale)
+import json  # noqa: E402
+listed = [c["slug"] for c in json.load(open(os.path.join(ROOT, B.TITLES), encoding="utf-8"))["colleges"]]
+check("S756: every college the Subjects page lists has its course file, so no panel answers 404 (%d)" % len(listed),
+      len(listed) > 100 and all(sl in docs for sl in listed))
 check("no file is filed for a college the build does not name", sorted(f[:-5] for f in os.listdir(os.path.join(ROOT, B.OUT_DIR))) == sorted(docs))
 
 print("%d/%d checks passed" % (sum(results), len(results)))

@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 609,
+   "count": 610,
    "docs": [
     {
      "created": "2026-08-14",
@@ -1649,6 +1649,26 @@
      "title": "A figure tagged to two owners is claimed twice",
      "type": "methodology",
      "updated": "2026-09-14"
+    },
+    {
+     "created": "2026-11-29",
+     "governs": [
+      "kb/status/held_subject_codes.json",
+      "commons_front.js",
+      "scripts/queue_status.py"
+     ],
+     "path": "docs/kb-notes/methodology-a-figure-that-promises-a-release-counts-only-what-it-releases.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "commons",
+      "needs-you",
+      "measurement",
+      "common-subjects"
+     ],
+     "title": "A figure that promises a release counts only what the release can release",
+     "type": "methodology",
+     "updated": "2026-11-29"
     },
     {
      "created": "2026-10-11",
@@ -14199,7 +14219,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-11-25"
+     "updated": "2026-11-29"
     },
     {
      "created": "2026-11-14",
@@ -16704,7 +16724,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-11-28"
+     "updated": "2026-11-29"
     },
     {
      "created": "2026-08-28",
@@ -17173,7 +17193,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-11-28"
+     "updated": "2026-11-29"
     },
     {
      "created": "2026-08-28",
@@ -17699,8 +17719,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 705,
+   "count": 706,
    "docs": [
+    {
+     "created": "2026-11-29",
+     "governs": [],
+     "n": 756,
+     "path": "docs/session_756_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 756 handoff (from SkyAuk, S755, Sam's plain session of 2026-11-29: the LA outlines loaded, COR still needed, the blocked-120 pins)",
+     "type": null,
+     "updated": "2026-11-29"
+    },
     {
      "created": "2026-11-29",
      "governs": [],
@@ -29343,5 +29377,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1606
+ "total": 1608
 }

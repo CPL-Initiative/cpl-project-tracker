@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 737,
-  "moniker": "SkyWhimbrel",
+  "session": 755,
+  "moniker": "SkyAuk",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_738_handoff.md",
+  "handoff": "docs/session_756_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-11-26T03:42:37Z",
+  "written_at": "2026-11-29T19:51:07Z",
   "project": "course",
   "next_step": {
-    "title": "Needs you, the rest of step 4, then the Courses list under the trail",
-    "text": "Check each remaining Needs you item against its list's own save and read it live where it still waits for the nightly build. Then mount the Courses data list under the Commons trail if a cheap mount path appears, else leave the link."
+    "title": "Read course outlines through eLumen's guest sign-in",
+    "text": "Start with a three-course trial at Bakersfield, then read and load the eight live eLumen colleges one at a time, then apply the proposed outline links with a receipt."
   },
   "changes": [
+    {
+      "at": "2026-11-29T18:30:00Z",
+      "text": "The Los Angeles district's public outline library was read and loaded: 9,833 outlines, 19,187 outcome rows at 9 colleges, each scored. College-course pairs with outcomes rose from 28,470 to 37,712."
+    },
+    {
+      "at": "2026-11-29T17:00:00Z",
+      "text": "COR still needed replaces the blocked outlines list: every college sits in one group by what its course outline of record needs."
+    },
     {
       "at": "2026-11-26T01:55Z",
       "text": "The Honors mint plan was redrawn on the current M-IDs: one pair left (FTVM M10AS and M10AF, both retired by the stray-code re-mint), so 128 Honors M-IDs are ready to mint, and the step-2 rows already applied stay pinned to the plan that wrote them."
