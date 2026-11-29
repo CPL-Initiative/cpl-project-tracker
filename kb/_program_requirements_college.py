@@ -1418,7 +1418,7 @@ NCL_LOOKUP_ENV = "NCL_CATALOG_LOOKUP"   # "0" (or off, false, no) runs a capture
 NCL_OWN = 1.0                           # a reading's words and the title's words are one set (round three)
 NCL_FLOOR = 0.8                         # the self-test's old floor: since S752 a measure on the bar, never a skip
 NCL_MIN_TESTED = 10                     # fewer tested than this: a discount on the bar (S752), never a skip
-NCL_LIST_FLOOR = 0.95                   # the catalog list's own recall below which nothing is filed not_listed
+NCL_LIST_FLOOR = 0.95                   # the catalog list's old floor: since S752 its recall is the confidence
 PAGE_EXT = re.compile(r"\.(?:php|xml|s?html?|aspx?)$", re.I)
 # A query parameter that names no program: Acalog's print view (El Camino's preview_program.php?catoid=13&
 # poid=3523&print, every filed address) and tracking tags. catoid and poid name the program and stay.
@@ -1983,8 +1983,14 @@ def ncl_list_test(programs: list[dict], pages: list[dict], own: dict[str, str], 
     missed = [p["control_number"] for p in tested if not any(ncl_match(e, p) for e in lists)]
     n = len(tested)
     recall = round((n - len(missed)) / n, 3) if n else None
+    # Sam, 2026-11-28 (r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 11: the list's recall is the
+    # confidence of what it says (score, with conversion 13's sample discount under NCL_MIN_TESTED), never a floor:
+    # any list with a tested program gives its reason. above_floor keeps what NCL_LIST_FLOOR would have said.
+    import _program_confidence_bar as B
+    score_ = int(round(100 * recall * B.sample_discount(n, NCL_MIN_TESTED))) if n else None
     return {"tested": n, "on_list": n - len(missed), "recall": recall, "missed": missed[:20],
-            "files_not_listed": bool(n >= NCL_MIN_TESTED and recall >= NCL_LIST_FLOOR)}
+            "files_not_listed": bool(n), "score": score_,
+            "above_floor": bool(n >= NCL_MIN_TESTED and recall >= NCL_LIST_FLOOR)}
 
 
 # ── a page a closed-list program holds wrongly, given back (S668) ───────────────────────────────────────
@@ -2130,7 +2136,8 @@ def ncl_lookup(programs: list[dict], pages: list[dict], own: dict[str, str], lis
             ans = ncl_answer(prog, feats, claimed, programs)
             if (ans["result"] == "not_matched" and ans["why"] == NCL_NO_PAGE and list_ok
                     and not any(ncl_match(e, prog) for e in lists)):
-                ans = {"result": "not_matched", "why": "absent_from_catalog_list"}
+                ans = {"result": "not_matched", "why": "absent_from_catalog_list",
+                       "list_confidence": test["catalog_list"]["score"]}
             # A page a closed-list program holds wrongly, given back (ncl_yield, S668): only where the capture
             # passes the read filed now (filed), and only a page the answer says went to closed-list.
             y = (ncl_yield(prog, feats, claimed, programs, filed, catalog_year, yielded)

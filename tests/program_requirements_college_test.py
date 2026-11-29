@@ -5875,19 +5875,21 @@ def lt_list(names):
 lt_ans, lt_test = C.ncl_lookup(lt_progs, lt_pages, lt_own, lt_list(LT + ["Accounting"]),
                                {"L%d" % i for i in range(10)})
 check(lt_test["searches"] and lt_test["catalog_list"]["files_not_listed"]
-      and _bare(lt_ans["N2"]) == {"result": "not_matched", "why": "absent_from_catalog_list"}
+      and {k: v for k, v in _bare(lt_ans["N2"]).items() if k != "list_confidence"}
+      == {"result": "not_matched", "why": "absent_from_catalog_list"} and lt_ans["N2"]["list_confidence"] == 100
       and lt_ans["N1"]["result"] == "not_matched" and _bare(lt_ans["N3"]) == {"result": "not_matched", "why": "title_has_no_words"},
       "a program absent from the catalog's own list files not_matched, absent_from_catalog_list (this slice files no "
       "not_listed, round three); a listed one with no page is not_matched; Cal-GETC, a title of decorations alone, "
       "is never looked up: %r" % lt_ans)
 lt_ans2, lt_test2 = C.ncl_lookup(lt_progs, lt_pages, lt_own, lt_list(LT[:7] + ["Accounting"]),
                                  {"L%d" % i for i in range(10)})
-check(not lt_test2["catalog_list"]["files_not_listed"] and lt_test2["catalog_list"]["recall"] == 0.7
-      and _bare(lt_ans2["N2"]) == {"result": "not_matched", "why": "no page read names it by title and award"}
+# S752 (conversion 11): a list under the old 0.95 floor gives its reason all the same, its recall the confidence.
+check(lt_test2["catalog_list"]["files_not_listed"] and not lt_test2["catalog_list"]["above_floor"]
+      and lt_test2["catalog_list"]["recall"] == 0.7 and lt_test2["catalog_list"]["score"] == 70
+      and _bare(lt_ans2["N2"]) == {"result": "not_matched", "why": "absent_from_catalog_list", "list_confidence": 70}
       and not any(a.get("result") == "not_listed" for a in list(lt_ans.values()) + list(lt_ans2.values())),
-      "a list that fails its own test (Merced's 45 missed) gives no reason: the page search's own stands, and no "
-      "answer is ever not_listed: %r"
-      % lt_test2["catalog_list"])
+      "a list under the old floor (Merced's 45 missed) gives absent_from_catalog_list with its recall as the "
+      "confidence (70), and no answer is ever not_listed: %r" % lt_test2["catalog_list"])
 lt_ans3, lt_test3 = C.ncl_lookup(lt_progs, lt_pages[:9], lt_own, lt_list(LT + ["Accounting"]),
                                  {"L%d" % i for i in range(9)})
 check(lt_test3["tested"] == 9 and lt_test3["hits"] == 9 and not lt_test3["searches"]
