@@ -1,14 +1,14 @@
 {
  "run": "46312672023",
- "at": "2026-11-29T23:29:00Z",
+ "at": "2026-11-29T23:51:27Z",
  "tenants": [
   {
-   "tenant": "marin",
+   "tenant": "solano",
    "signed_in": true,
-   "departments": 76,
-   "listed": 1480,
+   "departments": 80,
+   "listed": 907,
    "deactivated": 0,
-   "read": 1480,
+   "read": 907,
    "unread": 0,
    "stopped": null
   }
