@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 749,
-  "moniker": "SkyGannet",
+  "session": 755,
+  "moniker": "SkyAuk",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_752_handoff.md",
+  "handoff": "docs/session_756_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-11-28T17:22:58Z",
+  "written_at": "2026-11-29T19:51:07Z",
   "project": "subjects",
   "next_step": {
-    "title": "Apply the re-mint for the new joins",
-    "text": "The dry run moves 346 M-IDs to the codes Sam's Nov 28 alignment names: NUTR to FDNT 320, TOUR to TRVL 12, AERO to MILS 9, PHTC to PHOT 4, PUBR to PREL 1. The next session checks the live rows first, applies it, rebuilds the page and confirms that all 1,663 of COBI's picks apply."
+    "title": "Confirm the picks after the re-mint",
+    "text": "The re-mint merged on Nov 28. The next build should show all 1,663 of COBI's common-subject picks applying; then file COBIx's titles and the rest of his list."
   },
   "changes": [
+    {
+      "at": "2026-11-29T14:30:00Z",
+      "text": "The held subject codes item counts only the courses a decision frees: 57 courses under 23 codes. The other 1,337 held courses are practicum and seminar shell titles that no subject decision releases."
+    },
     {
       "at": "2026-11-27T20:40:00Z",
       "text": "Chabot's codes glued to a number, such as ATHL7 and PEAC11, now fold to their subject: 159 rows, Chabot's codes 131 to 106 and its untitled codes 31 to 4, statewide subject codes 2,896 to 2,871, and all 47 person decisions kept. Art, Film and Apprenticeship: Plumbing were filed from Chabot's catalog."

@@ -46,9 +46,9 @@
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 117,
+   "placed": 119,
    "listed": 138,
-   "share": 0.848,
+   "share": 0.862,
    "missing": [
     "CHIN1",
     "CHIN3",
@@ -68,9 +68,7 @@
     "PEACTIV1A",
     "PEACTIV1D",
     "PEACTIV24A",
-    "PEACTIV25A",
-    "PSYCH6",
-    "PSYCH7"
+    "PEACTIV25A"
    ],
    "unexplained": [],
    "none_placed": false,
@@ -84,7 +82,7 @@
    "pass": true
   },
   "invented": {
-   "count": 102,
+   "count": 100,
    "codes": [
     "ANTH4",
     "ART40A",
@@ -173,8 +171,6 @@
     "PHOTO1A",
     "POLSC1000H",
     "PSYC2",
-    "PSYC6",
-    "PSYC7",
     "SL1",
     "SL2",
     "SL3",
@@ -277,8 +273,6 @@
     "PHOTO1A",
     "POLSC1000H",
     "PSYC2",
-    "PSYC6",
-    "PSYC7",
     "SL1",
     "SL2",
     "SL3",
@@ -2096,7 +2090,7 @@
    "Catalog page is the Summer 2026 - Summer 2027 catalog, matching the requested year."
   ]
  },
- "extracted_run": "44883860902",
+ "extracted_run": 46313940813,
  "catalog_year": "2026-2027",
  "reconciled": [
   {
@@ -2105,5 +2099,6 @@
    "now": true,
    "words": "Minimum Degree Units Required: 60"
   }
- ]
+ ],
+ "read_run": "44883860902"
 }

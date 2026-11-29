@@ -1092,6 +1092,10 @@ def round_pin_low_source(college: str, program: dict, reg: dict, pin: dict | Non
                                                 "found": found, "coverage": P.coverage(found, courses),
                                                 "label": {"award": None, "title": None}}, "sitemap_page")
     rec["low_coverage"] = True
+    # The round that named the page (S755; Sam, r-delta-unlock-sendable-joins-sam-2026-11-29): X.sendable() sends a
+    # round pin's page on the pin, whatever its label reads.
+    if (pin or {}).get("round"):
+        rec["source"]["round"] = pin["round"]
     rec["near_miss"] = {"url": pg["url"], "why": "the round's pin is refused"}
     if heading_missed:
         rec["heading_missed"] = True
@@ -6536,7 +6540,7 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict],
             holder = held.get(key)
             low, low_why = round_low_bind(prog, pg, programs) if holder in (None, cn) else (None, None)
             if low is not None:
-                out[cn] = {"best": dict(low, pinned=True), "low_why": low_why}
+                out[cn] = {"best": dict(low, pinned=True, round=pin["round"]), "low_why": low_why}
                 bound.setdefault(key, cn)
                 continue
             if holder not in (None, cn):
@@ -6551,7 +6555,9 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict],
             out[cn] = {"why": "the pinned page is no candidate: %s"
                               % (why or (near_miss(prog, [pg]) or {}).get("why") or "")}
             continue
-        out[cn] = {"best": dict(cands[0], pinned=True)}
+        # A round's pin stamps its round on the page it binds (S755), so X.sendable() sends it on the pin; a hand pin
+        # carries none and is read as before.
+        out[cn] = {"best": dict(cands[0], pinned=True, **({"round": pin["round"]} if (pin or {}).get("round") else {}))}
         bound.setdefault(key, cn)
     return out
 
@@ -6868,6 +6874,9 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                 rec = source_record(college, prog, reg, best, method if best else "not_found")
                 if best and best.get("pinned"):
                     rec["source"]["pinned"] = True
+                    if best.get("round"):
+                        # The catalog-check round whose pin bound the page (S755): X.sendable() sends it on the pin.
+                        rec["source"]["round"] = best["round"]
                 if best and best.get("low_coverage"):
                     # A round pin bound at low coverage (round_low_bind, Sam 2026-11-29): its bar flags
                     # low_page_coverage.
