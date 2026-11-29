@@ -1,5 +1,4 @@
-{"schema":1,"college":"Hartnell College","slug":"hartnell","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":true,"programs":[
-{"cn":"41819","title":"Technical Support","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"coverage_fails","lever":"reconcile_steps","url":"https://hartnell.catalog.prod.coursedog.com/programs/CT.TS/requirements-ipyf8"},
+{"schema":1,"college":"Hartnell College","slug":"hartnell","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
 {"cn":"08880","title":"Advanced Automotive Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21435","title":"Automotive Technology--Auto Shop Management","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"36881","title":"Competency in Basic English","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -9,18 +8,10 @@
 {"cn":"24159","title":"Secondary Education Certificate of Completion","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"12331","title":"Agriculture Production","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"30621","title":"Construction - Sustainable Construction: Construction Management","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19106","title":"CSU General Education Breadth","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"17913","title":"General Studies: Ethnic Groups in the United States","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"17914","title":"General Studies: Language and Rationality","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"40742","title":"High School Equivalency Preparation","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19107","title":"IGETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"36985","title":"Manufacturing Technology","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"18353","title":"Psychology","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19518","title":"Spanish","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"03570","title":"Nursing-Registered Nursing","award":"A.S. Degree","cause":"units_incomplete","lever":"ge_units_steps","url":"https://hartnell.catalog.prod.coursedog.com/programs/AS.NRN/requirements-ipyf8","units":{"sum":[36.5,36.5],"printed":[60.0,60.0],"status":"incomplete","measure":"units","against":"degree"}},
-{"cn":"44537","title":"Respiratory Care","award":"Baccalaureate of Science (B.S.) Degree.","cause":"units_incomplete","lever":"ge_units_steps","url":"https://hartnell.catalog.prod.coursedog.com/programs/BS.RC/requirements-ipyf8","units":{"sum":[40.0,40.0],"printed":[120.0,120.0],"status":"incomplete","measure":"units","against":"degree"}},
-{"cn":"31591","title":"Agriculture Production","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"units_unequal","lever":"reconcile_steps","url":"https://hartnell.catalog.prod.coursedog.com/programs/CT.AGRP/requirements-ipyf8","units":{"sum":[24.0,35.0],"printed":[27.0,27.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"03537","title":"Biology","award":"A.S. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://hartnell.catalog.prod.coursedog.com/programs/AS.BIO/requirements-ipyf8","units":{"sum":[58.5,62.5],"printed":[60.0,60.0],"status":"unequal","measure":"units","against":"degree"}},
-{"cn":"33851","title":"Engineering","award":"A.S. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://hartnell.catalog.prod.coursedog.com/programs/AS.EGN/requirements-ipyf8","units":{"sum":[70.0,87.0],"printed":[71.0,71.0],"status":"unequal","measure":"units","against":"degree"}},
-{"cn":"43119","title":"Sustainable Crop Management","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"units_unequal","lever":"reconcile_steps","url":"https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSC/requirements-ipyf8","units":{"sum":[25.0,33.0],"printed":[27.0,27.0],"status":"unequal","measure":"units","against":"program"}}
+{"cn":"19518","title":"Spanish","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

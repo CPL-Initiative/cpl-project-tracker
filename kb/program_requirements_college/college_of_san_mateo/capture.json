@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 98,
  "with_closed_list": 64,
- "started": "2026-11-20T06:30:17Z",
+ "started": "2026-11-28T22:30:38Z",
  "scope": "/current/",
  "sitemap": {
   "url": "https://catalog.collegeofsanmateo.edu/sitemap.xml",
@@ -57,7 +57,9 @@
     "page_title": "Accounting Associate in Arts Degree Program",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05755",
@@ -69,7 +71,9 @@
     "page_title": "Computer and Information Science Associate in Science Degree Program",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05758",
@@ -81,7 +85,9 @@
     "page_title": "Engineering Associate in Science Degree Program",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05764",
@@ -93,7 +99,9 @@
     "page_title": "Apprenticeship: Electrical Technology: Inside Wireman Associate in Science Degree Program",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05771",
@@ -105,7 +113,9 @@
     "page_title": "Fine Arts: General Studio Art Associate in Arts Degree Program",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05772",
@@ -117,7 +127,8 @@
     "page_title": "Music Associate in Arts Degree Program",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "05782",
@@ -129,7 +140,9 @@
     "page_title": "Dental Assisting Associate in Science Degree Program",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05783",
@@ -141,7 +154,9 @@
     "page_title": "English Associate in Arts Degree Program",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05787",
@@ -153,7 +168,9 @@
     "page_title": "Mathematics Associate in Science Degree Program",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05788",
@@ -165,7 +182,9 @@
     "page_title": "Physical Science Associate in Science Degree Program",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05790",
@@ -177,7 +196,9 @@
     "page_title": "Chemistry Associate in Science Degree Program",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05796",
@@ -189,7 +210,9 @@
     "page_title": "Fire Technology Associate in Science Degree Program",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05799",
@@ -201,7 +224,9 @@
     "page_title": "Ethnic Studies Associate in Arts Degree Program",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "09111",
@@ -213,7 +238,9 @@
     "page_title": "Film Associate in Arts Degree Program",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "19388",
@@ -225,7 +252,9 @@
     "page_title": "Apprenticeship: Electrical Technology: Inside Wireman Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "19389",
@@ -237,7 +266,9 @@
     "page_title": "Fire Technology Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "19390",
@@ -249,7 +280,9 @@
     "page_title": "Dental Assisting Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "21837",
@@ -261,7 +294,9 @@
     "page_title": "Accounting Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "21967",
@@ -273,7 +308,8 @@
     "page_title": "Electronic Music Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "22217",
@@ -285,7 +321,9 @@
     "page_title": "Addiction Studies Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "45354",
@@ -297,7 +335,9 @@
     "page_title": "University Transfer Option A: California General Education Transfer Curriculum (Cal-GETC) Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    }
   ],
   "other_programs": [
@@ -438,14 +478,61 @@
    }
   ],
   "yield_unjudged": 0,
-  "yield_refused_passing": 2
+  "yield_refused_passing": 2,
+  "found_read": {
+   "tested": 55,
+   "right": 47,
+   "wrong": 0,
+   "not_found": 5,
+   "recall": 0.855,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "05745",
+     "title": "Biology",
+     "award": "A.S. Degree",
+     "found": "http://catalog.collegeofsanmateo.edu/current/programs/biology-as.php",
+     "read_from": "http://catalog.collegeofsanmateo.edu/current/programs/biology-as-t.php"
+    },
+    {
+     "control_number": "10927",
+     "title": "Business Administration",
+     "award": "A.S. Degree",
+     "found": "http://catalog.collegeofsanmateo.edu/current/programs/business-administration-as.php",
+     "read_from": "http://catalog.collegeofsanmateo.edu/current/programs/business-administration-2-0-as-t.php"
+    },
+    {
+     "control_number": "33393",
+     "title": "Music",
+     "award": "A.A- T Degree",
+     "found": "http://catalog.collegeofsanmateo.edu/current/programs/music-aa-t.php",
+     "read_from": "https://catalog.collegeofsanmateo.edu/current/programs/electronic-music-aa.php"
+    }
+   ],
+   "raw_wrong": 3,
+   "oracle_errors_dropped": [
+    "05745",
+    "10927",
+    "33393"
+   ],
+   "clears": true,
+   "reads": true,
+   "filed": 2,
+   "unfiled": {
+    "rule B": 19
+   }
+  }
  },
  "loads": 294,
- "seconds": 1397.0,
- "found": 58,
+ "seconds": 1414.0,
+ "found": 60,
  "by_method": {
+  "catalog_lookup": 2,
   "link_search": 3,
-  "no_closed_list": 34,
+  "no_closed_list": 32,
   "not_found": 4,
   "page_claimed": 2,
   "sitemap_page": 55
@@ -484,7 +571,8 @@
      "content": 2348,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -565,7 +653,8 @@
      "content": 11508,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   }
@@ -600,11 +689,37 @@
   "against": "kb/program_requirements_college/college_of_san_mateo",
   "kept": 58,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 2,
+  "list": [
+   {
+    "control_number": "05772",
+    "title": "Music",
+    "award": "A.A. Degree",
+    "url": "http://catalog.collegeofsanmateo.edu/current/programs/music-aa.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "21967",
+    "title": "Electronic Music",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "http://catalog.collegeofsanmateo.edu/current/programs/electronic-music-ca.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "05772",
+   "21967"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -624,6 +739,10 @@
   "05766": {
    "sha256": "757ed968abbffbd3361752cece3b46a0142e6883c8711cf45ada33e78052dff1",
    "url": "http://catalog.collegeofsanmateo.edu/current/programs/computer-aided-design-cs.php"
+  },
+  "05772": {
+   "sha256": "83413fbfea95853217ab4ce5cfc47e7370c1cc3d1b23f37839f9bd9b585bd654",
+   "url": "http://catalog.collegeofsanmateo.edu/current/programs/music-aa.php"
   },
   "05773": {
    "sha256": "5e5061c8d038f94030bbff8e9fde494ac6ea42e2229bd9e2fa665d0bcc70da88",
@@ -656,6 +775,10 @@
   "19394": {
    "sha256": "29b05a48e31c15d32e7358a69c5942dc6e2bed9ce1cc7fb154e875b300c77c14",
    "url": "http://catalog.collegeofsanmateo.edu/current/programs/cosmetology-ca.php"
+  },
+  "21967": {
+   "sha256": "1f51bd79f05fe2ffc06b141d4855b0fca47b53c1ef289f4afdde91773d7edf93",
+   "url": "http://catalog.collegeofsanmateo.edu/current/programs/electronic-music-ca.php"
   },
   "30446": {
    "sha256": "1993b27da4236872f84013974757fa6ae6f88b60e8517da41eebcc51fb52cde6",
@@ -842,5 +965,5 @@
    "url": "http://catalog.collegeofsanmateo.edu/current/programs/proficiency-in-english-for-academic-and-career-success-peacs-ca.php"
   }
  },
- "run": "44687781989"
+ "run": "46196919850"
 }

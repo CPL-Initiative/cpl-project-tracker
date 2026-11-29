@@ -1,0 +1,229 @@
+{
+ "college": "Napa Valley College",
+ "control_number": "18048",
+ "shape": "certificate",
+ "title": "EMT-P: Paramedic",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.napavalley.edu//areas-of-study/emergency-medical-services/emt-p-paramedic-certificate-of-achievement/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7297,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7297,
+    "output_tokens": 1893,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1893,
+  "output_tokens_details": {
+   "thinking_tokens": 968
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.06705,
+ "ms": 16373,
+ "seconds": 17.7,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 6,
+   "codes": [
+    "BIOL218",
+    "BIOL219",
+    "EMS95",
+    "EMS98",
+    "EMS99",
+    "HEOC100"
+   ],
+   "flagged": [
+    "BIOL218",
+    "BIOL219",
+    "EMS95",
+    "EMS98",
+    "EMS99",
+    "HEOC100"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    50.0,
+    57.0
+   ],
+   "stated": [
+    40.0,
+    40.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 50.0-57.0; the catalog states 40.0-40.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "EMT-P PARAMEDIC: CERTIFICATE OF ACHIEVEMENT",
+   "measure": "units",
+   "total_units": {
+    "min": 40,
+    "max": 40
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Sit for the paramedic National Registry of Emergency Medical Technicians (NREMT) exam and become accredited as a paramedic, enabling the paramedic to be eligible for licensure in the State.",
+    "Perform competently the roles and responsibilities outlined in the paramedic scope of practice (Title 22, §100145 (2004).",
+    "Obtain employment as an entry-level paramedic with an EMS agency in the Napa or surrounding communities."
+   ],
+   "careers": [
+    "entry level paramedic"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Prerequisite Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 10,
+     "max": 17
+    },
+    "courses": [
+     {
+      "code": "EMS-95",
+      "units": 7,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HEOC-100",
+      "units": 3,
+      "units_max": 10,
+      "alternatives": [
+       {
+        "code": "BIOL-218",
+        "units": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "BIOL-219",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 40,
+     "max": 40
+    },
+    "courses": [
+     {
+      "code": "EMS-98",
+      "units": 24,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "EMS-99",
+      "units": 16,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The page prints two separate course lists under Certificate Requirements: 'Prerequisite Courses' (Total Units 10-17) and 'Required Courses' (Total Units 40). total_units records 40, the total for the required courses; the prerequisite block is recorded with its own stated total of 10-17. Reviewer should check whether the prerequisites count toward the certificate.",
+   "The '3-10' units are printed on the HEOC-100 row but cover the choice HEOC-100 (3) or BIOL-218 & BIOL-219 together; BIOL-218 and BIOL-219 are recorded as alternatives with no units printed and must be taken together as one path.",
+   "Closed list is empty; all courses recorded with catalog_addition true.",
+   "The award title in the request is truncated ('18 or greater semester(or 27 or greater quarter) u')."
+  ]
+ },
+ "extracted_run": "46191503576",
+ "catalog_year": "2026-2027"
+}

@@ -723,12 +723,36 @@
   "title": "Economics",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/economics/economics-aa/",
+   "title": "Economics, Associate of Arts Degree < Coastline College",
+   "h1": "ACADEMIC CATALOGS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3246,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/economics/economics-aa/",
+    "title": "Economics, Associate of Arts Degree < Coastline College",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   }
+  }
  },
  {
   "control_number": "18215",
@@ -937,12 +961,36 @@
   "title": "Mathematics",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/mathematics/mathematics-aa/",
+   "title": "Mathematics, Associate of Arts Degree < Coastline College",
+   "h1": "ACADEMIC CATALOGS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3284,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/mathematics/mathematics-aa/",
+    "title": "Mathematics, Associate of Arts Degree < Coastline College",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   }
+  }
  },
  {
   "control_number": "18222",
@@ -1047,12 +1095,36 @@
   "title": "Process Technology",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-associate-arts-degree/",
+   "title": "Process Technology, Associate of Arts Degree < Coastline College",
+   "h1": "ACADEMIC CATALOGS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2602,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-associate-arts-degree/",
+    "title": "Process Technology, Associate of Arts Degree < Coastline College",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   }
+  }
  },
  {
   "control_number": "19423",
@@ -1318,12 +1390,36 @@
   "title": "Process Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-certificate-achievement/",
+   "title": "Process Technology, Certificate of Achievement < Coastline College",
+   "h1": "ACADEMIC CATALOGS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2367,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-certificate-achievement/",
+    "title": "Process Technology, Certificate of Achievement < Coastline College",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   }
+  }
  },
  {
   "control_number": "20365",
@@ -1634,24 +1730,72 @@
   "title": "Accounting: General Accounting",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-as/",
+   "title": "Accounting: General Accounting, Associate of Science Degree < Coastline College",
+   "h1": "ACADEMIC CATALOGS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3064,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-as/",
+    "title": "Accounting: General Accounting, Associate of Science Degree < Coastline College",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   }
+  }
  },
  {
   "control_number": "20387",
   "title": "General Accounting",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-coa/",
+   "title": "Accounting: General Accounting, Certificate of Achievement < Coastline College",
+   "h1": "ACADEMIC CATALOGS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2845,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-coa/",
+    "title": "Accounting: General Accounting, Certificate of Achievement < Coastline College",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   }
+  }
  },
  {
   "control_number": "20388",
@@ -1726,12 +1870,36 @@
   "title": "Accounting: Taxation",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-taxation-as/",
+   "title": "Accounting: Taxation, Associate of Science Degree < Coastline College",
+   "h1": "ACADEMIC CATALOGS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3056,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-taxation-as/",
+    "title": "Accounting: Taxation, Associate of Science Degree < Coastline College",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   }
+  }
  },
  {
   "control_number": "20391",
@@ -5496,12 +5664,36 @@
   "title": "Cybersecurity Specialist (Applied)",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-specialist-applied-coa/",
+   "title": "Cybersecurity Specialist (Applied), Certificate of Achievement < Coastline College",
+   "h1": "ACADEMIC CATALOGS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4012,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-specialist-applied-coa/",
+    "title": "Cybersecurity Specialist (Applied), Certificate of Achievement < Coastline College",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   }
+  }
  },
  {
   "control_number": "46538",

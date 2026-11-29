@@ -1,4 +1,4 @@
-{"schema":1,"college":"San Jose City College","slug":"san_jose_city","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":true,"programs":[
+{"schema":1,"college":"San Jose City College","slug":"san_jose_city","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
 {"cn":"22225","title":"Real Estate","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"found_not_extracted","lever":"paid_read","url":"https://catalog.sjcc.edu/degrees-certificates/business/real-estate-certificate-achievement-level-2/"},
 {"cn":"31087","title":"Administration of Justice","award":"A.S. T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"22989","title":"Administration of Justice : Judicial Administration","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -37,6 +37,5 @@
 {"cn":"22235","title":"Web Developer 3","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"40875","title":"Business and Data Analytics","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"06188","title":"Real Estate","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"18738","title":"Residential Carpentry Technology","award":"Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"36929","title":"ESL in Career and College - Intermediate","award":"Noncredit program","cause":"units_incomplete","lever":"scorer_noncredit_hours","url":"https://catalog.sjcc.edu/degrees-certificates/english-as-a-second-language/english-as-a-second-language-certificate-competency/","units":{"sum":[0.0,0.0],"printed":[160.0,160.0],"status":"incomplete","measure":"hours","against":"program"}}
+{"cn":"18738","title":"Residential Carpentry Technology","award":"Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

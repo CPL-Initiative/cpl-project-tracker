@@ -1,15 +1,12 @@
-{"schema":1,"college":"Ohlone College","slug":"ohlone","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":true,"programs":[
-{"cn":"18040","title":"Social Science","award":"A.A. Degree","cause":"coverage_fails","lever":"reconcile_steps","url":"https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=71"},
+{"schema":1,"college":"Ohlone College","slug":"ohlone","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
 {"cn":"01244","title":"Accounting","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"01249","title":"Administrative Assistant","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18803","title":"Biotechnology: Cell Production/Fermentation","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"01251","title":"Broadcasting","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"22196","title":"Broadcasting","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"16655","title":"Business Administration","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"45900","title":"Cal-GETC Certification","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"15177","title":"Chemistry","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"16823","title":"Computer Engineering","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"15545","title":"Computer Science","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"37262","title":"Customer Service: Problem Solving","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"15175","title":"Engineering","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"12549","title":"Entertainment Design & Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -57,11 +54,5 @@
 {"cn":"38441","title":"Math Applications","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"38497","title":"Math Foundations","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"22204","title":"Technical Support Specialist","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"22199","title":"UNIX/Linux Systems Administrator","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"37693","title":"Kinesiology: Sports Medicine","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=88"},
-{"cn":"44383","title":"Advanced Virtual Production","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"units_unequal","lever":"reconcile_steps","url":"https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=7","units":{"sum":[19.0,28.0],"printed":[25.0,31.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"08524","title":"Fine Arts","award":"A.A. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=37","units":{"sum":[12.0,20.0],"printed":[20.0,20.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"22938","title":"Human Development Studies","award":"A.A. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=45","units":{"sum":[19.0,22.0],"printed":[20.0,20.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"39343","title":"Kinesiology","award":"A.A- T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=50","units":{"sum":[8.0,12.0],"printed":[20.0,24.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"15551","title":"Music","award":"A.A. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf#page=55","units":{"sum":[30.0,35.0],"printed":[34.0,38.0],"status":"unequal","measure":"units","against":"program"}}
+{"cn":"22199","title":"UNIX/Linux Systems Administrator","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

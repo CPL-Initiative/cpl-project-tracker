@@ -17730,6 +17730,20 @@
      "updated": "2026-11-29"
     },
     {
+     "created": "2026-11-29",
+     "governs": [],
+     "n": 753,
+     "path": "docs/session_753_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 753 handoff (from SkyPuffin, S752): EMERGENCY checkpoint",
+     "type": null,
+     "updated": ""
+    },
+    {
      "created": "2026-11-28",
      "governs": [],
      "n": 752,

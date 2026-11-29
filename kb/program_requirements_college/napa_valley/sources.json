@@ -242,12 +242,22 @@
   "title": "Administration of Justice",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/administration-of-justice-as/",
+   "title": "Administration of Justice: AS Degree | Napa Valley College",
+   "h1": "ADMINISTRATION OF JUSTICE: AS DEGREE",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3274,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -468,12 +478,22 @@
   "title": "EMT-P: Paramedic",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.napavalley.edu//areas-of-study/emergency-medical-services/emt-p-paramedic-as/",
+   "title": "EMT-P Paramedic: AS Degree | Napa Valley College",
+   "h1": "EMT-P PARAMEDIC: AS DEGREE",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3554,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -494,12 +514,22 @@
   "title": "EMT-P: Paramedic",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.napavalley.edu//areas-of-study/emergency-medical-services/emt-p-paramedic-certificate-of-achievement/",
+   "title": "EMT-P Paramedic: Certificate of Achievement | Napa Valley College",
+   "h1": "EMT-P PARAMEDIC: CERTIFICATE OF ACHIEVEMENT",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3533,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -710,12 +740,22 @@
   "title": "Psychology",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.napavalley.edu//areas-of-study/psychology/psychology-aa/",
+   "title": "Psychology: AA Degree | Napa Valley College",
+   "h1": "PSYCHOLOGY: AA DEGREE",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3093,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1600,12 +1640,22 @@
   "title": "Political Science",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.napavalley.edu//areas-of-study/political-science/political-science-aa-t/",
+   "title": "Political Science: AA-T Degree | Napa Valley College",
+   "h1": "POLITICAL SCIENCE: AA-T DEGREE",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4388,
   "catalog_lookup": {
    "result": "found",
    "page": {

@@ -1,0 +1,17 @@
+{
+ "name": "program_requirement_records_display_2026-11-13_ec5874a88566.applied_46235508432_coastline-community-college.json",
+ "kind": "display_applied",
+ "bucket": "cpl-receipts",
+ "object": "display/applied/program_requirement_records_display_2026-11-13_ec5874a88566.applied_46235508432_coastline-community-college.json.gz",
+ "build": "ec5874a88566",
+ "built": "2026-11-13",
+ "bytes": 1729,
+ "sha256": "9cb68ad114d65afcdc727c9a3c8c76181f377e3af9525a09495fda1f730c9295",
+ "rows": 161,
+ "stored_at": "2026-11-29T06:56:17Z",
+ "run": "46235508432",
+ "gzip": true,
+ "repo_sha256": "8a860d8de372b1505877632723890e4b35452ccd381d68d588895a428aacdb2d",
+ "repo_bytes": 16415,
+ "repo_blob": "2f363a825d24ec0331a629774e465bdadf95571d"
+}

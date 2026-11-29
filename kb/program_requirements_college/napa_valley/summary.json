@@ -2,21 +2,21 @@
  "college": "Napa Valley College",
  "programs": 127,
  "with_closed_list": 111,
- "found": 103,
- "extracted": 103,
+ "found": 108,
+ "extracted": 105,
  "errors": 0,
  "passed_machine_checks": 91,
  "failed": {
-  "coverage": 3,
+  "coverage": 5,
   "invented": 0,
   "arithmetic": 12,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 2.66,
- "cost_usd_filed": 6.62,
- "cost_per_program": 0.0642,
- "extract_calls": 36,
+ "cost_usd_run": 0.3,
+ "cost_usd_filed": 6.75,
+ "cost_per_program": 0.0643,
+ "extract_calls": 5,
  "extract_failed": [],
  "not_found": [
   {
@@ -193,5 +193,5 @@
    "status": "Active"
   }
  ],
- "run": "44739981651"
+ "run": "46191503576"
 }

@@ -1,4 +1,4 @@
-{"schema":1,"college":"Mt. San Antonio College","slug":"mt_san_antonio","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Mt. San Antonio College","slug":"mt_san_antonio","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
 {"cn":"08079","title":"Architectural Technology Concentration","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"37314","title":"Architecture Foundational Skills","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"03003","title":"Business Management","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -7,8 +7,6 @@
 {"cn":"11896","title":"Business: International - Level II","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11596","title":"Business: Small Business Mgmt - Level II","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11595","title":"Business: Small Business Mgmt - Level III","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"45046","title":"California General Education Transfer Curriculum (Cal-GETC)","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"41412","title":"California State University General Education (CSUGE) Completion","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"03011","title":"Computer - Database Management Systems","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24402","title":"Computer Graphics Design/Photography","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"08068","title":"Computer Programmer: C++","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -21,7 +19,6 @@
 {"cn":"30862","title":"Graphic Design Level II","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"36874","title":"HSE Science","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"36873","title":"HSE Social Studies","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"41413","title":"Intersegmental General Education Transfer Curriculum (IGETC) Completion","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24180","title":"Job Readiness Skills","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"08049","title":"Landscape Irrigation","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18233","title":"Liberal Arts and Sciences: Business","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -67,9 +64,5 @@
 {"cn":"22161","title":"Radio Broadcasting: On-Air","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"43999","title":"Regenerative Communities","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"24075","title":"Sports Turf Management","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"24215","title":"Tree Care and Maintenance","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"38731","title":"Biology","award":"A.S. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.mtsac.edu/programs/programsaz/biology-as-degree/","units":{"sum":[27.0,37.0],"printed":[33.0,37.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"31865","title":"Music","award":"A.A- T Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.mtsac.edu/programs/programsaz/music/aa-music-transfer/","units":{"sum":[19.5,23.5],"printed":[21.0,25.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"18242","title":"Natural Sciences","award":"A.A. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.mtsac.edu/programs/programsaz/natural-sciences/aa-liberal-arts-sciences-emphasis-natural-sciences/","units":{"sum":[0.0,0.0],"printed":[18.0,22.0],"status":"unequal","measure":"units","against":"program"}},
-{"cn":"10180","title":"Social and Behavioral Sciences","award":"A.A. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://catalog.mtsac.edu/programs/programsaz/social-behavioral-sciences/aa-liberal-arts-sciences-emphasis-social-behavioral-sciences/","units":{"sum":[9.0,9.0],"printed":[18.0,18.0],"status":"unequal","measure":"units","against":"program"}}
+{"cn":"24215","title":"Tree Care and Maintenance","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

@@ -1,10 +1,4 @@
-{"schema":1,"college":"Los Angeles Southwest College","slug":"los_angeles_southwest","basis":"live","census_at":"2026-11-28 22:59Z","correction_rules":true,"programs":[
-{"cn":"33816","title":"Certified Nursing Assistant/Home Health Aide","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"coverage_fails","lever":"reconcile_steps","url":"https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=153"},
-{"cn":"40375","title":"Ethnic Studies: African American Studies","award":"A.A. Degree","cause":"coverage_fails","lever":"reconcile_steps","url":"https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=141"},
-{"cn":"40378","title":"Ethnic Studies: American Cultures Studies","award":"A.A. Degree","cause":"coverage_fails","lever":"reconcile_steps","url":"https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=141"},
-{"cn":"38546","title":"Global Entrepreneur II","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"coverage_fails","lever":"reconcile_steps","url":"https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=128"},
-{"cn":"41444","title":"HSE Language Arts","award":"Noncredit program","cause":"coverage_fails","lever":"reconcile_steps","url":"https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=164"},
-{"cn":"37874","title":"Personal Trainer","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"coverage_fails","lever":"reconcile_steps","url":"https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=146"},
+{"schema":1,"college":"Los Angeles Southwest College","slug":"los_angeles_southwest","basis":"live","census_at":"2026-11-29 07:44Z","correction_rules":true,"programs":[
 {"cn":"39631","title":"Advanced ESL","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"40236","title":"Beginning High ESL","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"40233","title":"Beginning Low ESL","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -44,12 +38,5 @@
 {"cn":"42619","title":"Workplace Safety II","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"42123","title":"Workplace Safety III","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"42124","title":"Workplace Safety IV","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"45576","title":"Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"18798","title":"Interdisciplinary Studies: Social And Behavioral Science","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"24277","title":"Job Training Preparation","award":null,"cause":"places_none","lever":"reader_page_assignment","url":"https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=175"},
-{"cn":"19186","title":"Liberal Studies (teaching preparation)","award":"A.A. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=194"},
-{"cn":"02877","title":"Nursing","award":"A.S. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=215"},
-{"cn":"33868","title":"Workforce Preparation","award":null,"cause":"places_none","lever":"reader_page_assignment","url":"https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=175"},
-{"cn":"08449","title":"Child Development","award":"A.A. Degree","cause":"units_incomplete","lever":"reconcile_steps","url":"https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=130","units":{"sum":[32.0,32.0],"printed":[32.0,32.0],"status":"incomplete","measure":"units","against":"program"}},
-{"cn":"02874","title":"Music","award":"A.A. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://www.lasc.edu/sites/lasc.edu/files/2026-08/2026-27%20Catalog%20Draft%2008.27.2026.pdf#page=151","units":{"sum":[20.0,20.0],"printed":[24.0,24.0],"status":"unequal","measure":"units","against":"program"}}
+{"cn":"18798","title":"Interdisciplinary Studies: Social And Behavioral Science","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}
