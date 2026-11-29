@@ -1,0 +1,215 @@
+{
+ "college": "Merced College",
+ "control_number": "19505",
+ "shape": "certificate",
+ "title": "HVAC Technician",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://catalog.mccd.edu/programs/09400.CN/requisites-ojrrt",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6403,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6403,
+    "output_tokens": 927,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 927,
+  "output_tokens_details": {
+   "thinking_tokens": 179
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.04415,
+ "ms": 7693,
+ "seconds": 7.9,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 3,
+   "listed": 7,
+   "share": 0.429,
+   "missing": [
+    "ELCT47",
+    "ELCT52",
+    "WELD6",
+    "WELD7"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "INDT53",
+    "INDT54"
+   ],
+   "flagged": [
+    "INDT53",
+    "INDT54"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    19.0,
+    19.0
+   ],
+   "stated": [
+    19.0,
+    19.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "HVAC Technician (CN) (Total Credits 19.0 - 19.0)",
+   "measure": "units",
+   "total_units": {
+    "min": 19,
+    "max": 19
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "All of the following",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "INDT50",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "INDT51",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "INDT52",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "INDT53",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INDT54",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ELCT 47",
+    "why": "not in the text"
+   },
+   {
+    "code": "ELCT 52",
+    "why": "not in the text"
+   },
+   {
+    "code": "WELD 6",
+    "why": "not in the text"
+   },
+   {
+    "code": "WELD 7",
+    "why": "not in the text"
+   }
+  ],
+  "notes": [
+   "The catalog prints a 19-credit total for HVAC Technician (CN), which is below the 30-unit floor of the award category named (Certificate of Achievement requiring 30 to fewer than 60 units); the page may describe a different or revised award. Reviewer should check.",
+   "Closed-list ELCT 47, ELCT 52, WELD 6 and WELD 7 do not appear in the requisites; the catalog instead lists INDT53 Heat Pump Systems and INDT54 Residential HVAC Installation, which are not on the closed list.",
+   "Codes are printed without a space (INDT50 etc.); recorded as printed.",
+   "Only the Requisites tab was provided; the Program Overview tab (which may hold outcomes and careers) was not in the text, so outcomes and careers are empty."
+  ]
+ },
+ "extracted_run": "46256358412",
+ "catalog_year": "2026-2027"
+}

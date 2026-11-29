@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 6919,
-    "output_tokens": 2109,
+    "output_tokens": 2259,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 2109,
+  "output_tokens": 2259,
   "output_tokens_details": {
-   "thinking_tokens": 781
+   "thinking_tokens": 824
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06986,
- "ms": 17707,
- "seconds": 18.0,
+ "cost_usd": 0.07286,
+ "ms": 18221,
+ "seconds": 18.5,
  "parts": null,
  "error": null,
  "score": {
@@ -282,15 +282,15 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "No program total is printed. The wrapper heading 'Core Courses (Total Credits 13.0 - 7.0)' appears malformed (min above max, and the listed blocks sum to 16 units: 4 + 3 + 6 + 3), so total_units is left null.",
-   "The block 'Take both of the following core courses' prints 'Total Credits 0.0 - 0.0', which looks like a placeholder; stated is left null even though the courses sum to 4 units.",
-   "The Electives block prints 'Total Credits 6.0 - 0.0' under 'The following number of Credits'. It is read as choose 6 units; stated is left null because the printed range is malformed.",
-   "The catalog prints POSC-05, but the closed list has POLS 5 with the same title. It is treated as the same course (catalog_addition false), but the subject prefix differs and should be checked.",
-   "SOC02, SOC-05, SOC06 and CRIM01 are matched to closed-list SOCI02, SOCI05, SOCI06 and CRIM 1 by title; the subject prefixes and formatting differ.",
-   "ETHN-01, ARCH-01 and ANTH-02 are listed as electives but are not in the closed list.",
-   "The page prints no program outcomes and names no careers."
+   "The umbrella heading 'Core Courses (Total Credits 13.0 - 7.0)' prints an inverted range that does not match the sum of the listed blocks (4 + 3 + 6 + 3 = 16); it is not recorded as total_units, which stays null. Reviewer should check the certificate total.",
+   "The sub-block 'Take both of the following core courses' prints 'Total Credits 0.0 - 0.0', which is clearly a data error; stated left null.",
+   "Electives prints 'Total Credits 6.0 - 0.0' and 'The following number of Credits'; read as choose 6 units, stated left null because the printed range is inconsistent.",
+   "Catalog codes differ in format from the closed list but match by title: POSC-05 = POLS 5, SOC02 = SOCI02, SOC-05 = SOCI05, SOC06 = SOCI06, CRIM01 = CRIM 1, DRON-01/02 = DRON 1/2, GEOG-12/20/25 = GEOG 12/20/25, AGRI-10 = AGRI 10. These are treated as closed-list matches (catalog_addition false). The POSC vs POLS subject prefix difference should be checked.",
+   "ETHN-01, ARCH-01 and ANTH-02 are not in the closed list and are recorded as catalog additions.",
+   "Catalog program title 'Geospatial Technology & Applications: Social Sci (CN)' differs slightly from the program title provided.",
+   "No program learning outcomes or careers are printed in the text (only the Requisites tab was captured)."
   ]
  },
- "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "extracted_run": "46256358412",
+ "catalog_year": "2026-2027"
 }

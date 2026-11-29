@@ -152,24 +152,70 @@
   "title": "Accounting",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mccd.edu/programs/05000.AA/requisites-ojrrt",
+   "title": "05000.AA Program | Merced College Catalog",
+   "h1": "Merced College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1713,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mccd.edu/programs/05000.AA/requisites-ojrrt",
+    "title": "05000.AA Program | Merced College Catalog",
+    "h1": "Accounting (AA) associate in arts",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92
+  }
  },
  {
   "control_number": "03473",
   "title": "Small Business Entrepreneurship",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "page_claimed",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.265,
+  "codes_found": [
+   "ACTG31",
+   "AOM43",
+   "BUS10",
+   "BUS35",
+   "BUS37",
+   "MGMT33",
+   "MKTG30",
+   "MKTG33",
+   "VIRT51"
+  ],
+  "source": {
+   "url": "https://catalog.mccd.edu/programs/05700.AS/requisites-ojrrt",
+   "title": "05700.AS Program | Merced College Catalog",
+   "h1": "Merced College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 34,
-  "text_chars": 0
+  "text_chars": 1272,
+  "text_truncated": false
  },
  {
   "control_number": "03474",
@@ -541,12 +587,38 @@
   "title": "Nursing, Vocational",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mccd.edu/programs/12550.AA/requisites-ojrrt",
+   "title": "12550.AA Program | Merced College Catalog",
+   "h1": "Merced College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1302,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mccd.edu/programs/12550.AA/requisites-ojrrt",
+    "title": "12550.AA Program | Merced College Catalog",
+    "h1": "Nursing, Vocational (AA) associate in arts",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92
+  }
  },
  {
   "control_number": "03505",
@@ -650,36 +722,98 @@
   "title": "Child Development",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "page_claimed",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mccd.edu/programs/13010.AA/requisites-ojrrt",
+   "title": "13010.AA Program | Merced College Catalog",
+   "h1": "Merced College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 8,
-  "text_chars": 0
+  "text_chars": 555,
+  "text_truncated": false
  },
  {
   "control_number": "03516",
   "title": "Criminal Justice",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mccd.edu/programs/21150.AA/requisites-ojrrt",
+   "title": "21150.AA Program | Merced College Catalog",
+   "h1": "Merced College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1767,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mccd.edu/programs/21150.AA/requisites-ojrrt",
+    "title": "21150.AA Program | Merced College Catalog",
+    "h1": "Criminal Justice (AA) associate in arts",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92
+  }
  },
  {
   "control_number": "03519",
   "title": "Fire Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mccd.edu/programs/21400.AS/requisites-ojrrt",
+   "title": "21400.AS Program | Merced College Catalog",
+   "h1": "Merced College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1216,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mccd.edu/programs/21400.AS/requisites-ojrrt",
+    "title": "21400.AS Program | Merced College Catalog",
+    "h1": "Fire Technology (AS) associate in science",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92
+  }
  },
  {
   "control_number": "03530",
@@ -829,12 +963,38 @@
   "title": "Management Information Systems",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mccd.edu/programs/07300.AS/requisites-ojrrt",
+   "title": "07300.AS Program | Merced College Catalog",
+   "h1": "Merced College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1457,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mccd.edu/programs/07300.AS/requisites-ojrrt",
+    "title": "07300.AS Program | Merced College Catalog",
+    "h1": "Management Information Systems (AS) associate in science",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92
+  }
  },
  {
   "control_number": "07718",
@@ -999,12 +1159,38 @@
   "title": "Health Sciences",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mccd.edu/programs/12300.AA/requisites-ojrrt",
+   "title": "12300.AA Program | Merced College Catalog",
+   "h1": "Merced College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1331,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mccd.edu/programs/12300.AA/requisites-ojrrt",
+    "title": "12300.AA Program | Merced College Catalog",
+    "h1": "Health Sciences (AA) associate in arts",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92
+  }
  },
  {
   "control_number": "10438",
@@ -1720,12 +1906,32 @@
   "title": "Small Business Entrepreneurship",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "page_claimed",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.375,
+  "codes_found": [
+   "ACTG31",
+   "AOM43",
+   "BUS10",
+   "BUS35",
+   "BUS37",
+   "MGMT33",
+   "MKTG30",
+   "MKTG33",
+   "VIRT51"
+  ],
+  "source": {
+   "url": "https://catalog.mccd.edu/programs/05700.CT/requisites-ojrrt",
+   "title": "05700.CT Program | Merced College Catalog",
+   "h1": "Merced College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 24,
-  "text_chars": 0
+  "text_chars": 1272,
+  "text_truncated": false
  },
  {
   "control_number": "19499",
@@ -1853,12 +2059,26 @@
   "title": "HVAC Technician",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "page_claimed",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.429,
+  "codes_found": [
+   "INDT50",
+   "INDT51",
+   "INDT52"
+  ],
+  "source": {
+   "url": "https://catalog.mccd.edu/programs/09400.CN/requisites-ojrrt",
+   "title": "09400.CN Program | Merced College Catalog",
+   "h1": "Merced College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 7,
-  "text_chars": 0
+  "text_chars": 977,
+  "text_truncated": false
  },
  {
   "control_number": "19506",
@@ -2840,12 +3060,38 @@
   "title": "Computer-Aided Design and 3D Modeling",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mccd.edu/programs/09104.CM/requisites-ojrrt",
+   "title": "09104.CM Program | Merced College Catalog",
+   "h1": "Merced College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 955,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mccd.edu/programs/09104.CM/requisites-ojrrt",
+    "title": "09104.CM Program | Merced College Catalog",
+    "h1": "Computer-Aided Design & 3D Modeling (CM) certificate",
+    "awards": [
+     "certificate"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92
+  }
  },
  {
   "control_number": "31644",
@@ -3186,7 +3432,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.714,
+  "coverage": 0.821,
   "codes_found": [
    "ANTH10",
    "ENGL18",
@@ -3207,7 +3453,10 @@
    "HUM15",
    "HUM1H",
    "HUM2",
-   "HUM2H"
+   "HUM2H",
+   "POLS2",
+   "POLS3",
+   "POLS4"
   ],
   "source": {
    "url": "https://catalog.mccd.edu/programs/22300.AAT/requisites-ojrrt",
@@ -3216,11 +3465,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 28,
-  "text_chars": 3351
+  "text_chars": 3351,
+  "text_truncated": false
  },
  {
   "control_number": "32886",
@@ -4046,7 +4300,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.5,
+  "coverage": 0.857,
   "codes_found": [
    "ECON1",
    "ECON2",
@@ -4054,7 +4308,12 @@
    "GEOG2",
    "HIST23",
    "PHIL2",
-   "POSC7"
+   "POLS2",
+   "POLS3",
+   "POLS4",
+   "POLS5",
+   "POSC7",
+   "SOCI4"
   ],
   "source": {
    "url": "https://catalog.mccd.edu/programs/22070.AAT/requisites-ojrrt",
@@ -4063,11 +4322,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 14,
-  "text_chars": 1962
+  "text_chars": 1962,
+  "text_truncated": false
  },
  {
   "control_number": "40737",
@@ -5165,7 +5429,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.636,
+  "coverage": 1.0,
   "codes_found": [
    "AGRI10",
    "CRIM1",
@@ -5173,7 +5437,11 @@
    "DRON2",
    "GEOG12",
    "GEOG20",
-   "GEOG25"
+   "GEOG25",
+   "POLS5",
+   "SOCI2",
+   "SOCI5",
+   "SOCI6"
   ],
   "source": {
    "url": "https://catalog.mccd.edu/programs/22063.CN/requisites-ojrrt",
@@ -5182,23 +5450,46 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 0.75
+    "title": 0.75,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 11,
-  "text_chars": 1924
+  "text_chars": 1924,
+  "text_truncated": false
  },
  {
   "control_number": "44678",
   "title": "Engineering",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "page_claimed",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.333,
+  "codes_found": [
+   "ENGR30",
+   "MATH4C",
+   "MATH6",
+   "MATH8",
+   "MATH9",
+   "PHYS4A",
+   "PHYS4B"
+  ],
+  "source": {
+   "url": "https://catalog.mccd.edu/programs/09010.CT/requisites-ojrrt",
+   "title": "09010.CT Program | Merced College Catalog",
+   "h1": "Merced College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 21,
-  "text_chars": 0
+  "text_chars": 1265,
+  "text_truncated": false
  },
  {
   "control_number": "44715",
