@@ -158,7 +158,9 @@ check(cpr.cq_view_ids("https://bcc.curriqunet.com/Catalog/_getPage?catalogId=103
 plans = sorted(glob.glob(os.path.join(ROOT, "kb", "college_reads", "*.json")))
 # A file in the folder that no page read takes, each named with its reason; any other file is a plan and checked.
 NOT_A_PLAN = {"s730_elumen_own_page.json": "the eLumen follow-up's list of forced reads (kb/_elumen_own_page_s730.py), "
-                                           "checked by tests/program_requirements_elumen_own_page_s730_test.py"}
+                                           "checked by tests/program_requirements_elumen_own_page_s730_test.py",
+              "blocked_catalog_120_2026-11-28.json": "COBIx's blocked-catalog check, filed as a round by "
+                                                     "kb/_catalog_check_round.py (S755), checked by tests/catalog_check_round_test.py"}
 check(all(os.path.exists(os.path.join(ROOT, "kb", "college_reads", n)) for n in NOT_A_PLAN),
       "every file named as no plan is committed")
 plans = [p for p in plans if os.path.basename(p) not in NOT_A_PLAN]
