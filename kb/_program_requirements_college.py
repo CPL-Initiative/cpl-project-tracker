@@ -6180,9 +6180,14 @@ def prior_read(spec: str | None, reg: dict, programs: list[dict]) -> tuple[dict 
 # degree's page or the department's landing page, which prints the title with the award in a list of the
 # department's programs and every listed code in its courses tab (gap census run 45319725062, reader_page_assignment).
 def site_pin_entries(college: str) -> dict[str, dict]:
-    """The college's site_pages pins, {control number: {url, evidence}}; empty when none."""
+    """The college's site_pages pins, {control number: {url, evidence}}; empty when none. Beside the reconcile
+    entry's own pins, the pins of a committed catalog-check round (kb/_catalog_check_round.py round_pins: COBIx's
+    live check of the blocked 120, Sam's calls of 2026-11-28) where the entry names none for the program: a pin a
+    person wrote in the entry wins."""
     import _program_requirements_reconcile as R
-    pins = (R.load_steps().get(college) or {}).get("site_pages") or {}
+    import _catalog_check_round as CR
+    pins = dict(CR.round_pins(college))
+    pins.update((R.load_steps().get(college) or {}).get("site_pages") or {})
     return {str(cn): pin for cn, pin in pins.items() if isinstance(pin, dict) and pin.get("url")}
 
 
@@ -6377,7 +6382,18 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict]) 
             out[cn] = {"why": "the pinned page was not read"}
             continue
         named, head = site_heading_names(pg, prog)
-        as_printed = None
+        as_printed, award_printed = None, None
+        if not named and pin_printed(pin):
+            # A catalog-check round's pin (kb/_catalog_check_round.py) names the title, and the award where it
+            # differs, as the page's heading prints them: a person read the page and judged it the program's
+            # (Sam's calls of 2026-11-28, EXACT and CLOSE). The heading is tested against those words alone, and the
+            # record keeps the state's title and award; the bar and the close-match flag ride on it
+            # (kb/_program_confidence_bar.py catalog_checks).
+            as_printed = pin["printed_title"]
+            award_printed = pin.get("printed_award", prog.get("award"))
+            named, head = site_heading_names(pg, dict(prog, title=as_printed, award=award_printed or None))
+            if not named:
+                as_printed = award_printed = None
         if not named:
             # A second reading (S742), only where the first shows nothing: a title word and its plural are one word.
             as_printed, plural_head = site_heading_plural(pg, prog, programs)
@@ -6392,6 +6408,8 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict]) 
             # The page is read under the title as its heading prints it, so rule A (RC.site_page) and the label read
             # the same word the heading test did; the source and the record keep the state's title.
             prog["title"] = as_printed
+        if award_printed:
+            prog["award"] = award_printed
         cands = candidates(prog, [pg], programs, {})
         if not cands:
             why = None
@@ -6402,6 +6420,31 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict]) 
                               % (why or (near_miss(prog, [pg]) or {}).get("why") or "")}
             continue
         out[cn] = {"best": dict(cands[0], pinned=True)}
+    return out
+
+
+def pin_printed(pin: dict | None) -> bool:
+    """Whether a site_pages pin names the heading's own title (printed_title): only a committed catalog-check round's
+    pin does (kb/_catalog_check_round.py, its round named), so a hand pin's heading test is unchanged."""
+    import _catalog_check_round as CR
+    p = pin or {}
+    return bool(p.get("printed_title")) and p.get("round") == CR.ROUND_ID
+
+
+def cd_site_pins(pins: dict[str, dict], pages: list[dict]) -> dict[str, dict]:
+    """A Coursedog catalog's pins as its road reads them: a pin names a program's address (.../programs/AS.AGRI) and
+    the road reads that program's Requisites tab under it (.../programs/AS.AGRI/requirements-ipyf8), so a pin takes
+    the address of the tab read for the same program code. A pin whose program no tab was read for is left as
+    written, and site_pinned() refuses it as not read."""
+    by_code = {}
+    for pg in pages:
+        if pg.get("code"):
+            by_code.setdefault(str(pg["code"]), pg.get("url"))
+    out = {}
+    for cn, pin in pins.items():
+        m = re.search(r"/programs/([^/?#]+)/?$", urllib.parse.urlparse(pin.get("url") or "").path)
+        code = urllib.parse.unquote(m.group(1)) if m else None
+        out[cn] = dict(pin, url=by_code[code]) if code in by_code and by_code[code] else pin
     return out
 
 
@@ -6527,6 +6570,9 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                      "publish/content" if pages else "rendered", delay / 1000), flush=True)
         elif platform == "coursedog":
             urls, pages = [], cd_pages(reader, start, report, cache)
+            # A site_pages pin on a Coursedog catalog (S755, the blocked-120 round): it binds on the Requisites tab
+            # the road read for the pinned program's code, and is refused as not read otherwise (cd_site_pins).
+            site_pins = cd_site_pins(site_pin_entries(college), pages)
             print("%s: %d programs (%d with a course list), %d Coursedog Requisites pages, %.1f s between loads"
                   % (college, len(programs), report["with_closed_list"], len(pages), delay / 1000), flush=True)
         elif platform == "acalog":
@@ -9136,7 +9182,8 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
             continue
         score = rec.get("score") or {}
         src = srcs_by_cn.get(str(key))
-        bar = B.assess(rec, src, lookup if (src or {}).get("method") == NCL_FOUND_METHOD else None, holders=holders)
+        bar = B.assess(rec, src, lookup if (src or {}).get("method") == NCL_FOUND_METHOD else None, holders=holders,
+                       college=slug_of(college))
         rows.append({
             "college": college, "control_number": key,
             # A record carried from an earlier capture keeps that capture's year (carry_refused).

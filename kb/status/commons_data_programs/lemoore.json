@@ -3,7 +3,7 @@
 {"cn":"35663","title":"Introduction to Programming","award":"Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"15291","title":"Psychology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"33017","title":"Studio Arts","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"45614","title":"Agriculture Systems Basics","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"46271","title":"Hydraulic and Pneumatic Systems Technician 1","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"45614","title":"Agriculture Systems Basics","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
+{"cn":"46271","title":"Hydraulic and Pneumatic Systems Technician 1","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"40164","title":"LVN to Nursing Program","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

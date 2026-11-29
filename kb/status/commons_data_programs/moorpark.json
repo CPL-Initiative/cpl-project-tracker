@@ -4,8 +4,8 @@
 {"cn":"44795","title":"English as a Second Language: Reading and Writing Skills for College","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"06865","title":"Theatre Arts: Acting","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"31900","title":"Art History","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"37450","title":"Developmental Math Bridge","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"42643","title":"Digital Public Relations","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"40636","title":"Solar Tech","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"37450","title":"Developmental Math Bridge","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
+{"cn":"42643","title":"Digital Public Relations","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
+{"cn":"40636","title":"Solar Tech","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"39413","title":"UCTP Chemistry","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

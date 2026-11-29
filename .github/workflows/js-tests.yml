@@ -1311,6 +1311,11 @@ jobs:
       - name: No hard gates, guarded (S753)
         if: matrix.shard == 5
         run: python3 tests/no_hard_gates_guard_test.py
+      # S755 (Sam's calls of 2026-11-28 on COBIx's blocked-120 catalog check): the round's pins, bars and flags, the
+      # 385 not-in-catalog round beside it, the Cal-GETC retirements, and the pins' heading self-recall.
+      - name: The blocked-120 catalog check, pins, bars and flags (S755)
+        if: matrix.shard == 5
+        run: python3 tests/catalog_check_round_test.py
       # S742: a compact live read (live_runs grouped by run, a count and an md5 a college) expands to keep-better's
       # shape only when it checks out against itself.
       - name: Live read, the compact form expanded and checked (S742)

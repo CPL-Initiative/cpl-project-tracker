@@ -335,7 +335,9 @@ check(flips in ([("02487", False, True)], []), "the step moves 02487's verdict a
 print("El Camino: four certificates pinned to their own pages")
 # S741 pinned a fifth certificate the same way (Photography 19883, poid 3640, college-page-read run 45953358884);
 # this test's page texts are S739's four, so it reads those.
-ALL_PINS = CO.site_pin_entries(ELC)
+# The blocked-120 round (S755, kb/_catalog_check_round.py) adds its own El Camino pins beside the entry's; this test
+# reads the entry's pins alone.
+ALL_PINS = {cn: p for cn, p in CO.site_pin_entries(ELC).items() if not p.get("round")}
 PINS = {cn: p for cn, p in ALL_PINS.items() if cn != "19883"}
 WANT = {"19861": ("3552", "Marketing", "Marketing, AS",
                   "Required Courses:\nBUS 108 - Written Business Communications 3 units\nBUS 110 - Marketing 3 units\n"

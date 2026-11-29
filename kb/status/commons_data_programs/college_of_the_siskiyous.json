@@ -2,5 +2,5 @@
 {"cn":"40178","title":"Law Enforcement Academy Training","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18964","title":"Music: Instrumental Performance","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18963","title":"Music: Vocal Performance","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"19812","title":"Philosophy","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
+{"cn":"19812","title":"Philosophy","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]}
 ]}

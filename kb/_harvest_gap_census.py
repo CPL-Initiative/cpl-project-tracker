@@ -209,7 +209,8 @@ def collected_with_gaps(checks: dict | None) -> list[str]:
     return list(gaps) if gaps and c.get("coverage") is True and c.get("invented") is True else []
 
 
-def bar_collected(checks: dict | None, whole: dict | None, src: dict | None, holders: dict | None = None) -> dict | None:
+def bar_collected(checks: dict | None, whole: dict | None, src: dict | None, holders: dict | None = None,
+                  college: str | None = None) -> dict | None:
     """The bar and flags of a program collected under Sam's no-hard-gates ruling (2026-11-28,
     r-no-hard-gates-confidence-bars-sam-2026-11-28), or None where it stays in the gap. A row that does not pass on
     the tab and names no gap: conversion 1 collects it where coverage and invented pass and the units alone fail (the
@@ -231,11 +232,11 @@ def bar_collected(checks: dict | None, whole: dict | None, src: dict | None, hol
     if whole is not None and S.places_none(whole.get("score")):
         # Conversion 8, S753: a record that places none of the list is collected low and flagged; only a page a
         # program of a different title was read from scores 0 and stays out (B.refusal, HARD_RULES).
-        res = B.assess(whole, src, holders=holders)
+        res = B.assess(whole, src, holders=holders, college=college)
         return None if res.get("refused") else res
     # A live row that places none, with no filed record to check, is collected low and flagged by from_checks
     # (S753, the third read: it was dropped here outside refusal()).
-    res = B.from_checks(c, whole, src, holders)
+    res = B.from_checks(c, whole, src, holders, college=college)
     return None if res is None or res.get("refused") else res
 
 
@@ -507,14 +508,17 @@ LEVER_WORDS = {
 def census(universe: list[dict], committed: dict, records: dict | None, registry: dict,
            closed_now: dict | None = None, parked: dict | None = None,
            outside: dict | None = None, discontinued: dict | None = None,
-           college_named: dict | None = None) -> dict:
+           college_named: dict | None = None, not_in_catalog: dict | None = None) -> dict:
     """universe: [{college, control_number}]; committed: read_committed(); records: {cn: live row} or
     None when there is no live read; registry: {college: catalog_url}; closed_now: {cn: bool};
     discontinued: {(college, cn): flag} (kb/_program_discontinued.py keys()), each listed apart from the gap;
     college_named: {(college, cn): reason} (college_named_gaps()), each labeled in the gap where it has no live row,
-    or None to read no college's file (the output then carries no college_named_gaps key)."""
+    or None to read no college's file (the output then carries no college_named_gaps key); not_in_catalog:
+    {(slug, cn): entry} (kb/_program_confidence_bar.py not_in_catalog_round()), or None to read the committed rounds."""
     parked = PARKED if parked is None else parked
     live = records is not None
+    nic_round = B.not_in_catalog_round() if not_in_catalog is None else not_in_catalog
+    nic_in_gap, retired_n = collections.Counter(), 0
     by_slug = committed
     gap, passing, tab_only, flagged, collected = [], 0, [], [], []
     for prog in universe:
@@ -543,9 +547,10 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         src = ((col or {}).get("sources") or {}).get(cn)
         if checks is not None and collected_with_gaps(checks):
             collected.append(collected_entry(college, cn, collected_with_gaps(checks),
-                                             B.from_checks(checks, whole, src, (col or {}).get("holders"))))
+                                             B.from_checks(checks, whole, src, (col or {}).get("holders"),
+                                                           college=slug)))
             continue
-        res = bar_collected(checks, whole, src, (col or {}).get("holders"))
+        res = bar_collected(checks, whole, src, (col or {}).get("holders"), college=slug)
         if res is not None:
             # The cause and lever it would carry in the gap stay with it: what would raise its bar.
             cause, sub = assign({"control_number": cn, "college": prog["college"]}, col, rec, live, parked)
@@ -570,9 +575,22 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
             # collected with the gap noted and its bar (kb/_program_confidence_bar.py no_record), out of the gap.
             code = ng[0] if ng else "college_named"
             words = NAMED_GAPS.get(code) if ng else "%s (the college's own file)" % reason
-            collected.append(dict(collected_entry(college, cn, [], B.no_record(code, words)), record=False,
+            chk = B.catalog_check_of(slug, cn)
+            if chk and chk["verdict"] == "RETIRED":
+                # Sam, 2026-11-28: an IGETC or CSU-GE certificate retired for Cal-GETC scores 0 on its old title.
+                got, retired_n = B.retired_record(chk), retired_n + 1
+            else:
+                got = B.no_record(code, words)
+            collected.append(dict(collected_entry(college, cn, [], got), record=False,
                                   **{k: v for k, v in row.items() if k not in ("college", "control_number")}))
             continue
+        nic = nic_round.get((slug, cn))
+        if nic:
+            # Sam, 2026-11-28 (r-not-in-catalog-abc-sam-2026-11-28): absent from its live 2026-27 catalog, the
+            # program stays in the gap and the Active universe (the ETA counts it) with the round's flag and a low
+            # bar; its COCI status is never changed and no Teachout is set (kb/_program_confidence_bar.py).
+            row.update(B.not_in_catalog_fields(nic))
+            nic_in_gap[nic["recommendation"]] += 1
         gap.append(row)
 
     labeled_all = gap + [c for c in collected if c.get("named_gap") or c.get("college_named")]
@@ -658,6 +676,20 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
                            "members": sorted(([g["college"], g["control_number"]] + ([g["other_listing"]] if g.get("other_listing") else []))
                                              for g in labeled_all if g.get("named_gap") == k)}
                        for k, w in NAMED_GAPS.items()},
+        # The rounds of programs absent from their live 2026-27 catalogs (Sam, 2026-11-28, r-not-in-catalog-abc-sam-
+        # 2026-11-28: the 385 and the blocked-120 check's NOT LISTED): a flag and a low bar on gap rows, never a status;
+        # in_gap counts the rounds' programs still here. catalog_check: the blocked-120 check's other calls.
+        "not_in_catalog_round": {"ruling": B.NOT_IN_CATALOG_RULING,
+                                 "sources": [os.path.relpath(p, ROOT) for p in B.NOT_IN_CATALOG_ROUNDS],
+                                 "programs": dict(sorted(collections.Counter(
+                                     v["recommendation"] for v in nic_round.values()).items())),
+                                 "in_gap": dict(sorted(nic_in_gap.items())),
+                                 "flags": {code: {"recommendation": k, "bar": bar, "words": B.FLAG_WORDS[code]}
+                                           for k, (code, bar) in sorted(B.NOT_IN_CATALOG.items())}},
+        "catalog_check": {"source": os.path.relpath(B.CATALOG_CHECK_ROUND, ROOT),
+                          "programs": dict(sorted(collections.Counter(
+                              v["verdict"] for v in B.catalog_checks().values()).items())),
+                          "retired_collected": retired_n},
         "discontinued": {"cause": DISCONTINUED[0], "what": DISCONTINUED[1], "programs": len(flagged),
                          "members": sorted(flagged, key=lambda x: (x["college"], x["control_number"]))},
         "statewide_by_cause": {c: by_cause.get(c, 0) for c in CAUSE_IDS},
