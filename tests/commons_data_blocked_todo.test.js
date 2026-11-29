@@ -30,7 +30,7 @@ function page(data) {
 }
 const r1 = page(REAL), b1 = r1.querySelector("#cdd-blocked");
 const H = REAL.blocked_hunt, hunted = H.colleges.filter((c) => c.hunted && !c.filed);
-check("⭐ the page draws the to-do from the committed file, named for its work", b1 && /^To do: Course Outline and Catalog Fixes Needed/.test(txt(b1.querySelector("h3"))), txt(b1));
+check("⭐ the page draws the to-do from the committed file, named for its work", b1 && /^To do: The November 20 outline hand-hunt \(closed\)/.test(txt(b1.querySelector("h3"))), txt(b1));
 check("⭐ it counts the still-taught courses and their colleges from the hunt file (Sam's work order, 2026-11-20), and says the one line a person needs",
   b1 && new RegExp("^" + H.still_taught_open + " courses still taught at " + hunted.length + " colleges need their course outline\\.").test(txt(b1.querySelector("p")))
   && /Send the PDF to COBI in your Grok Bot chat\./.test(txt(b1)), txt(b1));
@@ -86,7 +86,7 @@ everyData.blocked_hunt.colleges.forEach((c) => { if ((c.still_taught || []).leng
 everyData.blocked_hunt.open = 0; everyData.blocked_hunt.still_taught_open = 0; everyData.blocked_hunt.still_taught_answered = 12;
 const bEvery = page(everyData).querySelector("#cdd-blocked");
 check("⭐ every course answered: the block stays, says nothing waits, lists all 12, and no longer reads To do",
-  bEvery && txt(bEvery.querySelector("h3")) === "Course Outline and Catalog Fixes Needed" && txt(bEvery.querySelector("[data-todo-none]")) === "No still-taught course waits on an outline from a person."
+  bEvery && txt(bEvery.querySelector("h3")) === "The November 20 outline hand-hunt (closed)" && txt(bEvery.querySelector("[data-todo-none]")) === "No still-taught course waits on an outline from a person."
     && bEvery.querySelectorAll("[data-todo-answered] [data-todo-course]").length === 12 && !/(^|[^0-9])-\d+ course|NaN|undefined/.test(txt(bEvery)), bEvery && txt(bEvery).slice(0, 300));
 // The committed block itself, whatever it holds today.
 const bCommitted = page(COMMITTED).querySelector("#cdd-blocked"), CH = COMMITTED.blocked_hunt;

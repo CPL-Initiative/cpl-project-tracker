@@ -1291,6 +1291,8 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
     census_card = {"basis": "live" if on else None, "at": (on[0]["census_basis"] or {}).get("at") if on else None,
                    "colleges": len(on), "programs": sum(c["census_programs"] for c in on),
                    "passing": sum(c["census_passing"] for c in on), "gap": sum(c["census_gap"] for c in on)}
+    import _cor_still_needed as COR  # noqa: E402  (COR still needed, S755: every college by what its COR needs)
+    cor_needed = COR.status(root, colleges, live, outcomes)
     dictionary, apis = parse_dictionary(root)
     tba = dict(TBA if not spot else {k: v for k, v in TBA.items() if k != "confidence"}, **outcome_reasons(outcome_hosts(root)))
     if live.get("state") == "read":
@@ -1317,6 +1319,7 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
         "apis": apis,
         "collection": collection,
         "blocked_hunt": blocked_hunt,
+        "cor_needed": cor_needed,
         "_sidecars": dict([(k + ".json", v) for k, v in sidecars.items()] + [(k + ".outcomes.json", v) for k, v in outcomes.items()]),
     }
 

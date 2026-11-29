@@ -95,7 +95,7 @@ connected). Stages are the register's: Found, Assessed, Asked, Connected, Schedu
 - **Grain:** One row per college, course, source page and outcome block. A course is one college and code key, the code uppercased with its spaces and hyphens removed ("ANTH C141" and "ANTHC 141" are one course; an empty key is none), and an SLO matches a course on that key. The harvest row (`scripts/queue_status.py`) and the Commons data dashboard (`kb/_commons_data_live.py`) both count this way (`d-course-key-normalized-s648`).
 - **Refresh:** The nightly SLO and objectives read (step 11 of the scheduled sessions), colleges picked by `scripts/next_slo_colleges.py`; `kb/course_outcomes/queue.json` skips the none, held and parser colleges.
 - **How we procure or connect today:** The course-outline reader writes `kb/course_outcomes/<slug>/read_<run>_pNofM.json` with the SLOs and the objectives of each page (`collects`: `slo`, `objective`), and `course_outcomes_load()` loads it (insert-only, service role).
-- **Access and terms:** Public outline pages only; a system behind a sign-in is a college ask.
+- **Access and terms:** Public course outline of record (COR) pages only; a system behind a sign-in is a college ask, and eLumen guest sign-in is open to COBI alone as a delegate (2026-11-29).
 - **Planned improvements:** Parser fixes for the parser colleges; feed derived descriptions (#3219); spot-check outcomes against the outline.
 - **Confidence method:** Limited until a person spot-checks outcomes; a machine read with fingerprints.
 - **Evidence in the repo:** `chatbox/supabase_course_outcomes.sql`, `kb/migrations/2026-11-05_course_outcomes_kind.sql`, `kb/_course_outcomes_load.py`, `.github/workflows/course-outcomes-read.yml`, `.github/workflows/course-outcomes-load.yml`, `scripts/next_slo_colleges.py`, `kb/course_outcomes/queue.json`.
@@ -137,7 +137,7 @@ connected). Stages are the register's: Found, Assessed, Asked, Connected, Schedu
 - **Grain:** One row per college, course, source page and objectives block, as Course SLOs.
 - **Refresh:** In the same read as the college's SLOs (step 11 of the scheduled sessions). The colleges read before the reader took objectives (S584) are read once more in the order of `kb/course_outcomes/objectives_reread_plan.json`.
 - **How we procure or connect today:** The course-outline reader files them beside the SLOs on every read path (`parse_page`); `kb/_course_outcomes_load.py` adds them with kind `objective` (`--kind objective` for the reread). Which outline systems print them: `OBJECTIVES_BY_SYSTEM` in `kb/_course_outcomes_read.py` (curriQunet and the Coast district's CourseLeaf outline do; most eLumen catalog pages do not).
-- **Access and terms:** Public outline pages.
+- **Access and terms:** Public COR pages.
 - **Planned improvements:** The reread of the ten colleges read before S584; per-college parser status in `queue.json`.
 - **Confidence method:** Limited.
 - **Evidence in the repo:** `kb/_course_outcomes_read.py`, `kb/_course_outcomes_load.py`, `kb/migrations/2026-11-05_course_outcomes_kind.sql`, `kb/course_outcomes/objectives_reread_plan.json`, `tests/course_outcomes_objectives_standing_test.py`.

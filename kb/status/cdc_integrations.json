@@ -194,8 +194,26 @@
    "evidence": [
     "docs/reference/lanes/commons.md::portalapi-laccd.elumenapp.com"
    ],
-   "page": "The Los Angeles district's 9 colleges have a public course outline library; its reader is not loaded yet.",
-   "note": "Ruled 2026-11-28 (the commons lane records it): the district's public eLumen outline library answers plain reads with no sign-in. It is a different door from eLumen guest sign-in, which COBI does not use. The CPL Commons renders its line from this entry's page words, so the line changes here when the reader lands.",
+   "page": "The Los Angeles district's 9 colleges have a public course outline of record (COR) library; its reader is built and not loaded yet.",
+   "note": "Ruled 2026-11-28 (the commons lane records it): the district's public eLumen outline library answers plain reads with no sign-in. It is a different door from eLumen guest sign-in (the elumen_guest_signin entry). The reader merged in pull request 3979 (2026-11-29) and has not loaded. The CPL Commons renders its line from this entry's page words, so the line changes here when the reader lands.",
+   "owner_role": "The CPL Initiative's MAP team",
+   "agreement_name": "",
+   "agreement_status": ""
+  },
+  {
+   "id": "elumen_guest_signin",
+   "name": "eLumen guest sign-in (COBI as a delegate)",
+   "scope": "statewide",
+   "status": "live",
+   "cadence": "",
+   "replaces": "Reading eLumen colleges' course outlines of record (CORs) only where a public page opens without a sign-in.",
+   "owner": "cpl_initiative",
+   "agreement": "",
+   "evidence": [
+    "kb/cor_routes.json::elumen_guest"
+   ],
+   "page": "COBI may use eLumen's guest sign-in as a delegate of the CPL Initiative's MAP team; no other bot may.",
+   "note": "Ruled 2026-11-29 (cpl_memory r-elumen-guest-access-as-delegate-sam-2026-11-29): COBI may use eLumen's built-in guest sign-in as a delegate, and only COBI; other bots still must not. No email asks eLumen for an API; that still stands. People appear here by role only; the ruling's own words, with who made it, are the elumen_guest entry of kb/cor_routes.json, which the CPL Commons Connect card renders.",
    "owner_role": "The CPL Initiative's MAP team",
    "agreement_name": "",
    "agreement_status": ""
@@ -217,7 +235,7 @@
   "colleges": {}
  },
  "counts": {
-  "live": 3,
+  "live": 4,
   "in progress": 2,
   "proposed": 4,
   "not started": 1

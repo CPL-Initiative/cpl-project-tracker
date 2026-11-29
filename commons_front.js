@@ -82,11 +82,29 @@
     if (Co.paceFromN == null || n == null) return what + " have no measured week in the daily count yet.";
     return what + " grew by " + fmt(n) + " from " + monthDay(Co.paceFromN) + " to " + monthDay(Co.paceToN) + ".";
   }
-  /* The Los Angeles district's public outline library, from its one record in the integrations registry
+  /* The Los Angeles district's public course outline of record (COR) library, from its one record in the integrations registry
      (kb/status/cdc_integrations.json, laccd_outline_library; Sam's call of 2026-11-28): its words, status and address. */
   function laOutlines(G) {
     var x = ((G && G.integrations) || []).filter(function (i) { return i && i.id === "laccd_outline_library"; })[0];
     return x && x.page ? { page: x.page, status: x.status, url: x.url || "", colleges: x.colleges } : null;
+  }
+  /* eLumen guest sign-in (Sam, 2026-11-29: COBI may use it as his delegate, and no other bot may). The line is the
+     ruling's own words, the elumen_guest entry of kb/cor_routes.json as commons_data.json carries it (cor_needed); its
+     status is the integrations registry's record (elumen_guest_signin), which names people by role only. */
+  function elumenGuest(G, D) {
+    var x = ((G && G.integrations) || []).filter(function (i) { return i && i.id === "elumen_guest_signin"; })[0];
+    var w = D && D.cor_needed && D.cor_needed.elumen_guest;
+    return w && w.page ? { page: w.page, status: x ? x.status : "TBA" } : null;
+  }
+  /* COR still needed (S755): the groups kb/_cor_still_needed.py writes into kb/status/commons_data.json. A college with
+     no COR source is one in its "none_found" group; the rest have a source known, on file or on a route. */
+  function corCounts(D) {
+    var C = D && D.cor_needed, G = C && Array.isArray(C.groups) ? C.groups : null;
+    if (!G) return null;
+    var none = G.filter(function (g) { return g.id === "none_found"; })[0], blocked = G.filter(function (g) { return g.id === "blocked"; })[0];
+    var total = G.reduce(function (n, g) { return n + (g.count || 0); }, 0);
+    return { total: total, none: none ? none.count : 0, known: total - (none ? none.count : 0),
+      blocked: blocked ? { colleges: blocked.count, courses: blocked.courses, withSlo: blocked.colleges.filter(function (r) { return r.slo || r.obj; }).length } : null };
   }
 
   /* ── helpers ── */
@@ -330,7 +348,7 @@
       days: days,
       hunt: (D && D.blocked_hunt) || null,   /* the still-taught courses whose outline needs a person: kb/_blocked_catalogs.py, one source for this page and #collect */
       colleges: { collected: sw.harvested, total: sw.colleges, blocked: Math.max(0, (sw.colleges || 0) - (sw.harvested || 0)),
-        ce: sw.continuing_education, districts: sw.districts, outlineLinks: reg.course_outline_link, registry: reg.row || sw.colleges },
+        ce: sw.continuing_education, districts: sw.districts, outlineLinks: reg.course_outline_link, registry: reg.row || sw.colleges, cor: corCounts(D) },
       courses: { active: pc.active_courses, slo: outcomes.slo_courses_on_active, obj: outcomes.objective_courses_on_active,
         sloColleges: sloColleges, objColleges: objColleges, sloGrow: sloGrow, objGrow: objGrow, sloLeft: sloLeft, objLeft: objLeft,
         sloRate: sloRate, objRate: objRate, paceFromN: sw7 ? sw7.fromN : null, paceToN: sw7 ? sw7.lastN : null,
@@ -1435,7 +1453,7 @@
       + "; a remaining count of issuer-published skills is TBA.";
     var grid = el("div", { cls: "cmf-phases" }, [
       phase("Phase 1, now", "COBI's own collection", [
-        ["Collected", "Catalog programs, course requirements and program learning outcomes; course SLOs and objectives from public course outlines; issuer-published credential skills; MAP exhibits and aggregates."],
+        ["Collected", "Catalog programs, course requirements and program learning outcomes; course SLOs and objectives from course outlines of record (CORs); issuer-published credential skills; MAP exhibits and aggregates."],
         ["Curated", "The common references: exhibit titles, courses and their M-IDs, credit recommendations and subjects."],
         ["Connected", "MAP exhibits and aggregates, read nightly, and a saved copy of COCI."],
         ["Left", left1]]),
@@ -1483,13 +1501,14 @@
   function cards(M) {
     var P = M.programs, Cl = M.colleges, Co = M.courses, Cd = M.cards, E = exhibitsNow(M), R = crNow(M), X = ASKED.cr, K = M.credentials, B = M.building;
     var NM = needsModel(M), O = NM.outline, top = M.cdc && M.cdc.top, catLeft = NM.catalog.colleges.length;
-    var noLink = Cl.registry != null && Cl.outlineLinks != null ? Cl.registry - Cl.outlineLinks : null;
+    /* No COR source: no registry link and no course SLOs on file (S755, Sam 2026-11-29), never the link field alone. */
+    var noLink = Cl.cor ? Cl.cor.none : null, corKnown = Cl.cor ? Cl.cor.known : null, corOf = Cl.cor ? Cl.cor.total : Cl.registry;
     var collect = [
       checksCard({ key: "colleges", list: "#collect", title: "Colleges and catalogs", pill: "Catalog blocked: " + fmt(Cl.blocked), pillCls: Cl.blocked ? "cmn-pill-needs" : "cmn-pill-done",
         big: fmt(Cl.collected), rest: [" colleges with a collected catalog"],
         quick: [{ ref: "catalog", n: catLeft, one: "college with a blocked catalog", many: "colleges with a blocked catalog", to: NM.catalog.colleges[0] ? collegeTo(NM.catalog.colleges[0].college, NM.catalog.colleges[0].slug) : null },
           { ref: "catalog", n: M.oldCatalogs.length || null, one: "catalog to read again for the newest year", many: "catalogs to read again for the newest year" },
-          { ref: "outline", n: noLink, one: "college with no public outline link on file", many: "colleges with no public outline link on file" }],
+          { ref: "outline", n: noLink, one: "college with no course outline of record (COR) source found", many: "colleges with no course outline of record (COR) source found" }],
         defs: [["Why", "each college’s catalog is the source of its program records: how each course counts toward the award, the program total and the catalog year."],
           ["Finished when", "every college’s current catalog is collected and read, and none is blocked."],
           ["Scale", fmt(Cl.total) + " colleges in " + fmt(Cl.districts) + " districts (" + fmt(Cl.districts - 1) + " plus Calbright); some adoption lists add " + fmt(Cl.ce) + " continuing-education campuses."]],
@@ -1501,9 +1520,9 @@
                 : "Every saved catalog read is from the " + (M.newestYear ? M.newestYear.replace("-", "–") + " " : "newest ") + "catalog.")],
             extra: [catalogBlock(M, NM)],
             act: [[fmt(Cl.total) + "-college list", "#collect"], ["Colleges not collected yet", "#collect/unread"]] },
-          { ref: "outline", name: "A public course outline link at every college", fig: figOf(Cl.outlineLinks, " of " + fmt(Cl.registry) + " colleges"), meter: meterOf(Cl.outlineLinks, Cl.registry, "colleges"),
-            line: ["A course outline carries the course’s student learning outcomes and objectives; the ", onPage("courses-data", "Courses data"), " card counts them."],
-            act: [["Outlines blocked", "#collect/outlines-blocked"], ["Hand over a file or link", "#collect"]] }] },
+          { ref: "outline", name: "A COR source at every college", fig: figOf(corKnown, " of " + fmt(corOf) + " colleges"), meter: meterOf(corKnown, corOf, "colleges"),
+            line: ["A COR carries the course’s student learning outcomes and objectives; the ", onPage("courses-data", "Courses data"), " card counts them. A source is known when its SLOs are on file, a link is in the registry, or a route is named on COR still needed."],
+            act: [["COR still needed", "#collect/outlines-blocked"], ["Hand over a file or link", "#collect"]] }] },
         method: [p(["“Collected” means we have saved a program-requirements catalog read for the college — the catalog has been read at least once. “Not collected yet” would mean no such saved read exists; today that count is " + fmt(Cl.total - Cl.collected) + ", and catalog blocked is " + fmt(Cl.blocked) + ". Some adoption lists also include " + fmt(Cl.ce) + " continuing-education campuses, which is why ASE coverage uses " + fmt(Cl.total + Cl.ce) + " names. The statewide district count is " + fmt(Cl.districts) + ": " + fmt(Cl.districts - 1) + " districts plus Calbright. Open the ", a("#collect", fmt(Cl.total) + "-college list"), " for the college-by-college view."])],
         links: [[fmt(Cl.total) + "-college list", "#collect"]] }),
       checksCard({ key: "programs", list: "#program-requirements/list", title: "Programs", pill: "In progress",
@@ -1544,14 +1563,14 @@
           { ref: "slo", name: "SLOs on every course", fig: figOf(Co.slo, " of " + fmt(Co.active)), meter: meterOf(Co.slo, Co.active, "courses with SLOs"),
             line: fmt(Co.sloColleges) + " colleges have any SLOs in the live statewide count. " + growWords(Co, "SLOs", Co.sloGrow),
             next: "the readable-course count, so SLOs and objectives join the collection date.",
-            act: [["Outlines to find by hand", "#collect/slos"], ["Outlines blocked", "#collect/outlines-blocked"]] },
+            act: [["Outlines to find by hand", "#collect/slos"], ["COR still needed", "#collect/outlines-blocked"]] },
           { ref: "obj", name: "Course objectives on every course", fig: figOf(Co.obj, " of " + fmt(Co.active)), meter: meterOf(Co.obj, Co.active, "courses with objectives"),
             line: fmt(Co.objColleges) + " colleges have objectives in the live statewide count. " + growWords(Co, "Objectives", Co.objGrow),
             act: [["Outlines to find by hand", "#collect/slos"], ["Courses List", "#coci-lookup/courses"]] },
           { ref: "outlines", name: "Every outline a person must find", fig: O ? figOf(O.courses, " at " + plural(O.colleges.length, "college", "colleges") + "; " + fmt(O.handed) + " handed over") : ["TBA"],
-            line: huntWords(O) + " A public outline link is on file for " + fmt(Cl.outlineLinks) + " of " + fmt(Cl.registry) + " colleges. A bot test found about 43% of colleges readable (range 35–65%)." + (M.laOutlines ? " " + M.laOutlines.page : ""),
+            line: huntWords(O) + " A course outline of record (COR) source is known for " + fmt(corKnown) + " of " + fmt(corOf) + " colleges. A bot test found about 43% of colleges readable (range 35–65%)." + (M.laOutlines ? " " + M.laOutlines.page : ""),
             extra: [outlineBlock(M, NM)],
-            act: [["The courses by college", "#collect/outlines-blocked"], ["Hand over a file or link", "#collect"]] },
+            act: [["COR still needed", "#collect/outlines-blocked"], ["Hand over a file or link", "#collect"]] },
           { ref: "terms", name: "Term reports for the set-aside", fig: figOf(NM.term.handed, " handed over"),
             line: "To set aside courses a college no longer offers, the Commons compares the term course files each college reported to the Chancellor’s Office. Fall 2025 is on hand.",
             extra: [termBlock(M, NM)],
@@ -1560,7 +1579,7 @@
             : "from " + monthDay(Co.paceFromN) + " to " + monthDay(Co.paceToN) + ", SLOs grew by " + fmt(Co.sloGrow) + " and objectives by " + fmt(Co.objGrow) + ". ")
           + (Co.objDoneN != null && Co.sloDoneN != null ? "If every one of the " + fmt(Co.active) + " were already readable, objectives at about " + fmt(Math.round(Co.objRate)) + " a night would finish around " + longDate(Co.objDoneN) + " (" + fmt(Co.objLeft) + " left), and SLOs at about " + fmt(Math.round(Co.sloRate)) + " a night around " + longDate(Co.sloDoneN) + " (" + fmt(Co.sloLeft) + " left). " : "")
           + "Those dates are not shown, because a finish date should be set only for courses that can already be read automatically, and that readable-course count is not computed yet."]), p([LIVE_WORDS.coursesData])],
-        links: [["Outlines blocked", "#collect/outlines-blocked"], ["Courses List", "#coci-lookup/courses"]] }),
+        links: [["COR still needed", "#collect/outlines-blocked"], ["Courses List", "#coci-lookup/courses"]] }),
       cdcCard(M)
     ];
     var unstamped = E.titles != null && E.stamped != null ? E.titles - E.stamped : null;
@@ -1691,14 +1710,14 @@
               act: [["Wordings still open", "#cr-reference/open"]] }] },
         method: [p([fmt(X.rows) + " is " + fmt(X.pairs) + " exhibit-plus-wording pairs plus " + fmt(X.noExhibit) + " worklist wordings with no exhibit. This is the inventory that rules actually move; it is not in the tracker on main yet. Two other counts measure different things: " + fmt(X.crm) + " is the count in MAP’s Custom Reporting Module, and the Commons page today tracks a narrower set — " + fmt(R.settled) + " of " + fmt(R.wordings) + " wordings settled (" + fmt(R.rule) + " by a rule, " + fmt(R.curator) + " more by a curator). Those " + fmt(R.settled) + " have not moved since " + X.since + " because human credit-recommendation curation is paused, and rule-settled counts only grow when a new rule ships. The credit-recommendation line should later point at this " + fmt(X.rows) + "-row inventory. On the " + fmt(R.groups) + " groups: Sam said yes on November 19 to keeping the colleges’ wording, and the 36 are recorded; each course-number link is flagged for a check. In the POST Basic Academy group, " + X.post.colleges + " colleges (" + X.post.rows + " rows) wrote “3 hours in Physical Training and Health Education (CSU GE Area E),” linked to C-ID AJ 110, whose official title is “Introduction to Criminal Justice.” In cases like POST Basic Academy the course-number link itself may be wrong, so the rule flags those links for a check. ", a("#cr-reference/open", "Wordings still open"), "."]), p([LIVE_WORDS.cr])],
         links: [["Open Credit Recommendations", "#cr-reference"], ["Name-check groups", "#cr-reference/names"]] }),
-      checksCard({ key: "interconnect", title: "Interconnectivity", pill: "4 blocked", pillCls: "cmn-pill-needs",
-        big: "4 blocked", rest: [", 3 priority connections, 4 APIs that would help, and 4 datasets to integrate"],
+      checksCard({ key: "interconnect", title: "Interconnectivity", pill: "3 blocked", pillCls: "cmn-pill-needs",
+        big: "3 blocked", rest: [", 3 priority connections, 4 APIs that would help, and 4 datasets to integrate"],
         quick: [{ ref: "blocked", n: X.ace, one: "row waits on ACE’s recommendation text", many: "rows wait on ACE’s recommendation text" },
-          { ref: "outlines", n: M.laOutlines && M.laOutlines.status !== "live" ? M.laOutlines.colleges : null, one: "Los Angeles district college’s public outline library waits on its reader", many: "Los Angeles district colleges’ public outline library waits on its reader" },
+          { ref: "outlines", n: M.laOutlines && M.laOutlines.status !== "live" ? M.laOutlines.colleges : null, one: "Los Angeles district college’s course outline of record (COR) library waits on its reader", many: "Los Angeles district colleges’ course outline of record (COR) library waits on its reader" },
           { ref: "blocked", n: 1, one: "college’s curriculum system sits behind sign-ins", many: "colleges’ curriculum systems sit behind sign-ins" }],
         defs: [["Why", "each connection to another dataset or platform changes the Commons’ pace, its cost and the quality of what it holds."],
           ["Finished when", "nothing is blocked, and every dataset worth integrating is integrated."],
-          ["Scale", "4 blocked, 4 APIs that would help and 4 datasets to integrate."]],
+          ["Scale", "3 blocked, 4 APIs that would help and 4 datasets to integrate."]],
         stages: { Connect: [
           /* Sam, 2026-11-27: "keep these as priorities on our Connections card", and "when it's all connected properly,
              we should be able to have chips like the cpl chip for each on our cards". What a runner read found that day
@@ -1710,16 +1729,19 @@
               el("li", { text: "ASSIST · forbids framing (X-Frame-Options SAMEORIGIN), so it opens as a link until ASSIST names our site in its headers · its public lists of institutions and years answer; articulation agreements need an institutional API key, not yet requested" }),
               el("li", { text: "The goal · a chip beside CPL on each course and program card for each one, as each connection comes in" })])],
             act: [["The APIs", "#collect/apis"], ["Integrations", "#collect/integrations"]] },
-          { ref: "blocked", name: "Every blocked connection cleared", fig: figOf(4, " blocked"),
+          { ref: "blocked", name: "Every blocked connection cleared", fig: figOf(3, " blocked"),
             extra: [el("ul", { cls: "cmf-list" }, [
               el("li", { text: "ACE recommendation text (CreditRecommendation column) · fetched nightly, not stored · ask COBI · " + fmt(X.ace) + " rows" }),
               el("li", { text: "MAP CR ID · missing from the MAP report view we sync from · raised with Sam" }),
-              el("li", { text: "eLumen guest sign-in (eLumen, a curriculum system some colleges use) · Sam’s call; we don’t use it" }),
               el("li", { text: "CourseLeaf CIM behind sign-ins (Pasadena) · blocked" })])],
-            act: [["Outlines blocked", "#collect/outlines-blocked"], ["Open Credit Recommendations", "#cr-reference"]] },
-          M.laOutlines ? { ref: "outlines", name: "Public outline libraries being connected", fig: figOf(M.laOutlines.status === "live" ? 0 : 1, M.laOutlines.status === "live" ? " waiting" : " " + M.laOutlines.status),
+            act: [["COR still needed", "#collect/outlines-blocked"], ["Open Credit Recommendations", "#cr-reference"]] },
+          /* eLumen guest sign-in is no longer blocked (Sam, 2026-11-29): its line is the registry record's own words. */
+          { ref: "elumen", name: "eLumen guest sign-in (eLumen, a curriculum system some colleges use)", fig: M.elumenGuest ? figOf(1, " " + M.elumenGuest.status) : ["TBA"],
+            line: M.elumenGuest ? M.elumenGuest.page : "TBA: the eLumen guest sign-in ruling is not in the committed file.",
+            act: [["COR still needed", "#collect/outlines-blocked"], ["Integrations", "#collect/integrations"]] },
+          M.laOutlines ? { ref: "outlines", name: "Course outline of record (COR) libraries being connected", fig: figOf(M.laOutlines.status === "live" ? 0 : 1, M.laOutlines.status === "live" ? " waiting" : " " + M.laOutlines.status),
             line: [M.laOutlines.page + " ", a(M.laOutlines.url, "The district’s public library"), "."],
-            act: [["Integrations", "#collect/integrations"], ["Outlines blocked", "#collect/outlines-blocked"]] } : null,
+            act: [["Integrations", "#collect/integrations"], ["COR still needed", "#collect/outlines-blocked"]] } : null,
           { ref: "apis", name: "APIs that would help", fig: figOf(4, " to reach"),
             extra: [el("ul", { cls: "cmf-list" }, [
               el("li", { text: "MAP API, to port credentials and exhibits · planned" }),
@@ -1731,10 +1753,10 @@
             extra: [el("ul", { cls: "cmf-list" }, [
               el("li", { text: "JST education section · MAP stores it; COBI doesn’t use it yet" }),
               el("li", { text: "COCI · integrated" }),
-              el("li", { text: "Course outline links · " + fmt(Cl.outlineLinks) + " of " + fmt(Cl.registry) + " colleges on file" }),
+              el("li", { text: "Course outline of record (COR) sources · " + fmt(corKnown) + " of " + fmt(corOf) + " colleges known" }),
               el("li", { text: "Peer-articulation exhibit IDs · " + fmt(X.cannotNoExhibit) + " worklist wordings have no exhibit" })])],
             act: [["Integrations", "#collect/integrations"], ["The data dictionary", "#collect/dictionary"]] }] },
-        method: [p(["ACE recommendation text, from the CreditRecommendation column, is fetched nightly but not stored; ask COBI. That is the " + fmt(X.ace) + "-row wait on the Credit Recommendations card. The MAP CR ID is missing from the MAP report view we sync from; that has been raised with Sam. " + (M.laOutlines ? M.laOutlines.page + " " : "") + "We do not use eLumen guest sign-in (eLumen is a curriculum system some colleges use); that is Sam’s call. CourseLeaf CIM at Pasadena sits behind sign-ins. The MAP API would port credentials and exhibits to Malone’s new MAP exhibit module; that work is planned. Ask Malone whether COBI gets Credential Engine IDs (CTIDs) minted under its own org when it publishes, for credentials and for credit recommendations. " + fmt(M.building.ctid) + " of " + fmt(M.building.industry) + " catalog rows have a Credential Engine ID (CTID) today. Public report endpoints for curriQunet/CurricUNET would help; work on those is under way at City College of San Francisco. An eLumen catalog API would also help. The JST education section holds non-military certifications, CCC courses, and assessments; MAP stores that section, and COBI doesn’t use it yet. COCI, the Chancellor’s Office curriculum inventory, is already integrated; ask the Chancellor’s Office for an API or a full extract with SLOs and objectives. Today’s extract has descriptions only: as of " + ASKED.noDescription.at + ", " + fmt(ASKED.noDescription.n) + " active courses had none, and retired courses are marked inconsistently. A public course outline link is on file for " + fmt(Cl.outlineLinks) + " of " + fmt(Cl.registry) + " colleges. " + fmt(X.cannotNoExhibit) + " worklist wordings have no peer-articulation exhibit ID."])],
+        method: [p(["ACE recommendation text, from the CreditRecommendation column, is fetched nightly but not stored; ask COBI. That is the " + fmt(X.ace) + "-row wait on the Credit Recommendations card. The MAP CR ID is missing from the MAP report view we sync from; that has been raised with Sam. " + (M.laOutlines ? M.laOutlines.page + " " : "") + "" + (M.elumenGuest ? M.elumenGuest.page + " " : "") + "CourseLeaf CIM at Pasadena sits behind sign-ins. The MAP API would port credentials and exhibits to Malone’s new MAP exhibit module; that work is planned. Ask Malone whether COBI gets Credential Engine IDs (CTIDs) minted under its own org when it publishes, for credentials and for credit recommendations. " + fmt(M.building.ctid) + " of " + fmt(M.building.industry) + " catalog rows have a Credential Engine ID (CTID) today. Public report endpoints for curriQunet/CurricUNET would help; work on those is under way at City College of San Francisco. An eLumen catalog API would also help. The JST education section holds non-military certifications, CCC courses, and assessments; MAP stores that section, and COBI doesn’t use it yet. COCI, the Chancellor’s Office curriculum inventory, is already integrated; ask the Chancellor’s Office for an API or a full extract with SLOs and objectives. Today’s extract has descriptions only: as of " + ASKED.noDescription.at + ", " + fmt(ASKED.noDescription.n) + " active courses had none, and retired courses are marked inconsistently. A public course outline link is on file for " + fmt(Cl.outlineLinks) + " of " + fmt(Cl.registry) + " colleges. " + fmt(X.cannotNoExhibit) + " worklist wordings have no peer-articulation exhibit ID."])],
         links: [] })
     ];
     /* Item 4 (Sam, 2026-11-21: "check every card sits under the right one"): Credentials and Credit Recommendations are
@@ -1945,6 +1967,7 @@
     return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ]).then(function (r) {
       var M = model(C, r[0], r[1], r[2], r[3], r[4], r[5], r[6]);
       M.laOutlines = laOutlines(r[9]);
+      M.elumenGuest = elumenGuest(r[9], r[1]);
       /* Fixes owed reads the doubt list itself, so a carried ruling takes its card off Needs you (owedNow). */
       if (r[8] && Array.isArray(r[8].cards)) { M.doubtFile = r[8].cards.filter(function (c) { return c && c.id; }).map(function (c) { return c.id; }); setDoubt(M, M.doubtFile); M.doubtN = r[8].cards.length; }
       M.readiness = subjReadiness(r[7], r[3]);
