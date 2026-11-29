@@ -17,6 +17,14 @@ the course control number), blank for a credit course, a catalog-only course, or
 Sam, 2026-11-22, "the appearance makes it seem like I am changing all the listed courses to AED, even though I maybe be
 just moving the AED out and associating them with the common subject VOCE"; a noncredit decision touches one category's
 courses, so the panel shows each course's category).
+control and top are the state list's course control number and TOP code (S756, Sam, 2026-11-29: "add control number and
+TOP to the columns"). cip is the course's CIP code where a course-level source carries one; the COCI export carries none
+and a program's CIP never labels its courses (CLAUDE.md Rule 7), so it is blank today and the panel shows it only where
+a course has one (Sam, 2026-11-29: "include CIP if available").
+
+EVERY COLLEGE. The colleges are those kb/status/local_subject_titles.json lists (the page's own list, so each slug it
+asks for has a file); a college with no catalog on file lists its state-list courses alone (S756: 97 panels had
+answered 404).
 
 Each file: {"college", "slug", "columns", "codes": {CODE: [row, ...]}}, rows sorted by number.
 No clock is read, so the same inputs write the same bytes.
@@ -35,7 +43,10 @@ ROOT = os.path.dirname(HERE)
 CATALOGS = os.path.join("kb", "hand_filed_catalogs", "courses")
 STATE = "coci_lookup_data.js"
 OUT_DIR = os.path.join("kb", "status", "subject_courses")
-COLUMNS = ["number", "title", "band", "listed", "units", "cid", "ccn", "mid", "category"]
+COLUMNS = ["number", "title", "band", "listed", "units", "cid", "ccn", "mid", "category", "control", "top", "cip"]
+# The colleges the Subjects page lists, by slug (kb/_build_local_subject_titles.py, run before this in
+# scripts/daily_build.sh): every college gets its file, so no course panel answers 404 (S756, Sam, 2026-11-29).
+TITLES = os.path.join("kb", "status", "local_subject_titles.json")
 EXPORT = os.path.join("kb", "reference", "coci_course_list.xlsx")
 NO_CAT = "(no category in the export)"   # kb/_build_noncredit_categories.py names a blank category so
 
@@ -89,6 +100,11 @@ def read_categories(root):
     return out
 
 
+def top_code(v):
+    """The TOP code alone, from the state list's "1701.00: Mathematics, General"."""
+    return str(v or "").split(":")[0].strip()
+
+
 def build_college(college, slug, catalog_rows, state_rows, cats=None):
     """state_rows: the state list's rows for this college (index, control, subj, number, title, units, band, top,
     cid, ccn, mid)."""
@@ -104,7 +120,7 @@ def build_college(college, slug, catalog_rows, state_rows, cats=None):
                 e["band"] = "C"
             continue
         e.update({"title": str(r[4]).strip(), "band": band, "units": r[5], "cid": r[8] or "", "ccn": r[9] or "",
-                  "mid": r[10] or "", "category": (cats or {}).get(str(r[1]).strip(), "") if band in ("N", "E") else ""})
+                  "mid": r[10] or "", "control": str(r[1] or "").strip(), "top": top_code(r[7]), "category": (cats or {}).get(str(r[1]).strip(), "") if band in ("N", "E") else ""})
     for r in catalog_rows:
         subj, num = code_key(r.get("subject")), catalog_number(r)
         if not subj or not num:
@@ -131,16 +147,23 @@ def read_state(root):
 
 def build(root=ROOT):
     index = json.load(open(os.path.join(root, CATALOGS, "index.json"), encoding="utf-8"))
+    catalogs = {c["slug"]: c for c in index["colleges"]}
+    listed = json.load(open(os.path.join(root, TITLES), encoding="utf-8")).get("colleges") or []
     state = read_state(root)
     by_name = {college_key(n): i for i, n in enumerate(state["colleges"])}
     by_college = {}
     for r in state["rows"]:
         by_college.setdefault(r[0], []).append(r)
     docs, cats = {}, read_categories(root)
-    for c in sorted(index["colleges"], key=lambda x: x["slug"]):
-        with gzip.open(os.path.join(root, CATALOGS, c["file"]), "rt", encoding="utf-8") as f:
-            rows = json.load(f).get("rows") or []
-        docs[c["slug"]] = build_college(c["college"], c["slug"], rows, by_college.get(by_name.get(college_key(c["college"])), []), cats)
+    # Every college the page lists, plus any catalog it does not (a catalog is never dropped).
+    colleges = {c["slug"]: c["college"] for c in listed}
+    colleges.update({s: c["college"] for s, c in catalogs.items() if s not in colleges})
+    for slug in sorted(colleges):
+        rows = []
+        if slug in catalogs:
+            with gzip.open(os.path.join(root, CATALOGS, catalogs[slug]["file"]), "rt", encoding="utf-8") as f:
+                rows = json.load(f).get("rows") or []
+        docs[slug] = build_college(colleges[slug], slug, rows, by_college.get(by_name.get(college_key(colleges[slug])), []), cats)
     return docs
 
 
