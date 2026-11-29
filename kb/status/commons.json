@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-29T06:15:49Z",
+ "written_at": "2026-11-29T07:06:47Z",
  "rows": [
   {
    "key": "requirements",
@@ -293,7 +293,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-11-28T19:02:33+00:00",
+    "at": "2026-11-29T06:23:55+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -510,7 +510,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-11-28T18:57:17Z",
+    "at": "2026-11-29T06:19:59Z",
     "every_hours": 24
    },
    "facts": {
@@ -523,7 +523,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-11-28",
+    "scanned_at": "2026-11-29",
     "procedures_on": 6
    },
    "sources": [
