@@ -156,7 +156,7 @@ async function listed(x, pick) {
   const fm = x.d.querySelector("#cmf-subj-titles"), fh = x.d.querySelector("#cmf-subj-held");
   check("(6) ⭐ the Commons front's Subjects card shows the live counts",
     fm && /^4 local titles at 1 of 2 colleges/.test(txt(fm)) && /2 titles to check/.test(txt(fm))
-    && fh && /^7 courses the M-ID mint holds wait on 2 local subject codes/.test(txt(fh)), txt(fm) + " | " + txt(fh));
+    && fh && /^7 courses the M-ID mint holds sit under 2 local subject codes\. A common subject code decision releases 7 of them/.test(txt(fh)), txt(fm) + " | " + txt(fh));
   const card = x.d.querySelector('.cmf-card[data-key="subjects"]');
   check("(6) ⭐ the card's headline and level line read the live bands: the saved pair is at 90 or better",
     txt(card.querySelector(".cmf-big")) === "60%" && /of courses sit under a local code whose common code scores 90 or better/.test(txt(card.querySelector(".cmf-rest")))

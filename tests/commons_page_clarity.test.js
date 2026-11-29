@@ -76,7 +76,17 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   const counted = rank.filter((li) => li.getAttribute("data-wave") === "yes").map((li) => { const m = /frees ([\d,]+)/.exec(txt(li)); return m ? +m[1].replace(/,/g, "") : null; });
   check("(1) and among them the larger count first, each figure in its line", counted.every((n, i) => n != null && (i === 0 || counted[i - 1] >= n)), counted.join(","));
   const hc = BASE["kb/status/held_subject_codes.json"].totals;
-  check("(1) the subject codes the M-ID mint holds on show what they free", rank.some((li) => txt(li).indexOf("frees " + hc.held.toLocaleString("en-US") + " courses for an M-ID") >= 0));
+  /* S755 (Sam, 2026-11-29: the 432 "has been stuck there"): the ask counts only the held courses a common subject code
+     decision releases. A shell title (practicum, seminar) stays held whatever a college decides, so it is never
+     promised: with any shell hold in the file, the promise is below the whole held count. */
+  let dec = 0, decCodes = 0;
+  (BASE["kb/status/held_subject_codes.json"].codes || []).forEach((c) => { let n = 0; for (const k in (c.by_reason || {})) if (k !== "shell_title_no_convention") n += c.by_reason[k]; dec += n; if (n) decCodes++; });
+  const shellHeld = (hc.by_reason || {}).shell_title_no_convention || 0;
+  check("(1) ⭐ the subject codes the M-ID mint holds on show only what a decision frees",
+    dec > 0 && rank.some((li) => txt(li).indexOf("Common subject codes for " + decCodes.toLocaleString("en-US") + " local subject code") >= 0
+      && txt(li).indexOf("frees " + dec.toLocaleString("en-US") + " course") >= 0), dec + " in " + decCodes);
+  check("(1) ⭐ the shell-title courses a decision cannot release are never promised", shellHeld === 0
+    || !rank.some((li) => txt(li).indexOf("frees " + hc.held.toLocaleString("en-US") + " courses for an M-ID") >= 0));
   /* S723 (Sam, 2026-11-24): every link lands on the card link that holds its item, focused and highlighted; a second
      press opens the view. An item about one college lands on that college's own link in its card. */
   const one = rank.filter((li) => /: course outlines/.test(txt(li)));

@@ -378,6 +378,27 @@ def add_headline(hist, day, active, complete, colleges, gaps_noted=None):
     return sorted(hist, key=lambda e: str(e.get("day", "")))
 
 
+def census_headline(hist, path=CENSUS):
+    """hist with the census's day added (S755, 2026-11-29): the nightly harvest-gap census counts the same Active
+    universe live (universe, passing, collected_with_gaps), so it writes the headline's day itself and the Commons
+    clock moves every night, not only at a checkpoint. The day is the census's own written_at date (UTC), the same
+    key --stamp uses. The census counts no colleges for passing programs, so the row carries the last day's college
+    count forward. None when the census holds no live count."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            c = json.load(f)
+    except (OSError, ValueError):
+        return None
+    uni, ok, at = c.get("universe"), c.get("passing"), str(c.get("written_at") or "")[:10]
+    if c.get("basis") != "live" or not isinstance(uni, int) or not isinstance(ok, int) or not re.match(r"^\d{4}-\d{2}-\d{2}$", at):
+        return None
+    prior = [e for e in (hist if isinstance(hist, list) else []) if isinstance(e, dict) and str(e.get("day", "")) < at]
+    colleges = prior[-1].get("colleges") if prior else None
+    if not isinstance(colleges, int):
+        return None
+    return add_headline(hist, at, uni, ok, colleges, gaps_noted=census_gaps_noted(path))
+
+
 def now_iso():
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -391,6 +412,8 @@ def main(argv=None):
                     help="today's pair: COCI's active programs, the complete ones, their colleges (--headline-sql)")
     ap.add_argument("--gaps-noted", type=int, help="programs collected with gaps noted (default: the committed census's count)")
     ap.add_argument("--headline-sql", action="store_true", help="print the headline's query and exit")
+    ap.add_argument("--headline-from-census", action="store_true",
+                    help="add the census's day to the headline from kb/status/harvest_gap_census.json (the nightly census job)")
     ap.add_argument("--harvest", metavar="ROW_JSON",
                     help="the whole-harvest query's row (--harvest-sql prints the query), as JSON")
     ap.add_argument("--harvest-sql", action="store_true", help="print the whole-harvest query and exit")
@@ -416,13 +439,19 @@ def main(argv=None):
         if a.headline:
             g = a.gaps_noted if a.gaps_noted is not None else census_gaps_noted()
             q["headline"] = add_headline(q.get("headline"), q["written_at"][:10], *a.headline, gaps_noted=g)
+    if a.headline_from_census:
+        h = census_headline(q.get("headline"))
+        if h is None:
+            print("[queue_status] the census holds no live count; the headline is unchanged")
+        else:
+            q["headline"] = h
     if a.harvest:
         # The harvest's own day; it never moves written_at, which names the last checkpoint.
         row = json.loads(a.harvest)
         if isinstance(row, list):
             row = row[0]
         q["harvest"] = harvest_block(row, now_iso()[:10], filed_gaps())
-    if a.stamp or a.harvest:
+    if a.stamp or a.harvest or a.headline_from_census:
         with open(a.path, "w", encoding="utf-8") as f:
             json.dump(q, f, indent=2, ensure_ascii=False)
             f.write("\n")

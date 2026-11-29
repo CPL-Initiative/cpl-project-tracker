@@ -600,7 +600,7 @@
   }
   function heldNow(H, M) {
     M = M || VIEW.M;
-    var fresh = commonSaves(M, true), out = { held: 0, codes: 0, released: 0, releasedCodes: 0, by: {} };
+    var fresh = commonSaves(M, true), out = { held: 0, codes: 0, released: 0, releasedCodes: 0, decidable: 0, decidableCodes: 0, shell: 0, by: {} };
     ((H && H.codes) || []).forEach(function (c) {
       var rel = heldReleased(c, fresh, M);
       out.by[c.key] = rel;
@@ -608,6 +608,9 @@
       var left = (c.held || 0) - rel.n;
       out.held += left;
       if (left > 0) out.codes++; else out.releasedCodes++;
+      /* what a decision can still release here: the held courses with ordinary titles, less those a save released */
+      var r = c.by_reason || {}, sh = r[SHELL_HOLD] || 0, dl = Math.max(0, left - sh);
+      out.shell += sh; out.decidable += dl; if (dl > 0) out.decidableCodes++;
     });
     return out;
   }
@@ -3050,7 +3053,7 @@
     cache = cache || load();
     return cache.then(function (M) {
       var F = figures(M);
-      var held = loadHeld().then(function (H) { var N = heldNow(H, M); F.held = N.held; F.heldCodes = N.codes; F.released = N.released; },
+      var held = loadHeld().then(function (H) { var N = heldNow(H, M); F.held = N.held; F.heldCodes = N.codes; F.released = N.released; F.heldDecidable = N.decidable; F.heldDecidableCodes = N.decidableCodes; F.heldShell = N.shell; },
         function () { F.held = null; });
       /* The statewide list is the larger read (every code at every college), so only a caller that shows its levels asks. */
       var sw = !opts.statewide ? null : (VIEW.W ? Promise.resolve(VIEW.W) : loadStatewide().then(function (W) { VIEW.W = W; return W; }))

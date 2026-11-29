@@ -319,7 +319,7 @@
         untitled: LS.totals.not_in_catalog == null ? (LS.totals.codes || 0) - (LS.totals.named || 0)
           : (LS.totals.not_in_catalog || 0) + (LS.totals.not_read || 0) + (LS.totals.blocked || 0) } : null,
       /* Step a's queue (S695): the local subject codes the pile mint holds on, and the held courses they release. */
-      heldCodes: HS && HS.totals ? { held: HS.totals.held, codes: HS.totals.codes, pairs: HS.totals.pairs } : null,
+      heldCodes: HS && HS.totals ? heldSplit(HS) : null,
       building: { skillsCreds: (facts("skills").with_issuer_skills != null ? facts("skills").with_issuer_skills : cred.with_issuer_skills),
         industry: cred.credentials, issuers: cred.issuers, outcomes: out.outcomes, outcomeCourses: out.courses,
         outcomeColleges: Array.isArray(out.colleges) ? out.colleges.length : out.colleges }
@@ -637,6 +637,21 @@
      module loaded, else the college's row on College Data Collection. */
   function collegeTo(name, slug) { var H = HO(); return H ? H.collegeHref(name) : "#collect/college/" + slug; }
 
+  /* The held courses split by what can release them (S755, Sam 2026-11-29: "the 432 ... has been stuck there"). A
+     common subject code saved at a college releases only its held courses with ordinary titles (kb/_pile_mint_dryrun.py
+     route p); a shell title (practicum, seminar, apprenticeship) stays held whatever a person decides (S701,
+     p-decision-never-routes-shell-title-s701). So the ask counts only the courses a decision frees, and the codes
+     that hold one. */
+  var SHELL_HOLD = "shell_title_no_convention";
+  function heldSplit(HS) {
+    var t = HS.totals, d = 0, dc = 0;
+    (HS.codes || []).forEach(function (c) {
+      var n = 0, r = c.by_reason || {};
+      for (var k in r) if (k !== SHELL_HOLD) n += r[k] || 0;
+      d += n; if (n > 0) dc++;
+    });
+    return { held: t.held, codes: t.codes, pairs: t.pairs, decidable: d, decidableCodes: dc, shell: (t.by_reason || {})[SHELL_HOLD] || 0 };
+  }
   /* The ranked links (item 1): only what waits on you now; an item a person finished leaves at once (Sam, S723,
      2026-11-24: "need you section should only show prioritized links to things that need me (which are also on the
      cards below). it should not show things I have already acted on"). Wave blockers first, then by the count each
@@ -655,8 +670,9 @@
       items.push({ wave: true, n: null, label: c.college + ": catalog", unlock: "", land: { id: "cmf-card-colleges", ref: "catalog", to: collegeTo(c.college, c.slug) } });
     });
     var HC = M.heldCodes;
-    if (HC && HC.held > 0) items.push({ wave: true, n: HC.held, label: "Common subject codes for " + plural(HC.codes, "local subject code", "local subject codes"),
-      unlock: "frees " + plural(HC.held, "course", "courses") + " for an M-ID", land: { id: "cmf-subj-check-3", to: "#commons/subjects/held" } });
+    var dn = HC ? (HC.decidable != null ? HC.decidable : HC.held) : 0, dk = HC ? (HC.decidableCodes != null ? HC.decidableCodes : HC.codes) : 0;
+    if (dn > 0) items.push({ wave: true, n: dn, label: "Common subject codes for " + plural(dk, "local subject code", "local subject codes"),
+      unlock: "frees " + plural(dn, "course", "courses") + " for an M-ID", land: { id: "cmf-subj-check-3", to: "#commons/subjects/held" } });
     var L = M.heldLive, open = L ? L.open : (M.held && M.held.n) || 0;
     if (open > 0) items.push({ wave: false, n: open, label: "Exhibit titles to name", unlock: "frees " + plural(open, "exhibit title", "exhibit titles"),
       land: { id: "cmf-card-exhibit", ref: "held", to: "#exhibits/held" } });
@@ -1167,6 +1183,10 @@
       : ["Local subject titles: TBA."];
   }
   function subjHeldKids(HC) {
+    if (HC && HC.decidable != null) return [a("#commons/subjects/held", fmt(HC.held) + " courses the M-ID mint holds"), " sit under " + fmt(HC.codes) + " local subject codes. "
+      + "A common subject code decision releases " + fmt(HC.decidable) + " of them, under " + fmt(HC.decidableCodes) + (HC.decidableCodes === 1 ? " code. " : " codes. ")
+      + (HC.shell ? "The other " + fmt(HC.shell) + " carry practicum, seminar, apprenticeship and like titles, which stay held whatever code a college has; their release waits on a mint rule for those titles. " : "")
+      + (HC.released ? fmt(HC.released) + " more are released by decisions saved since the build." : "")];
     return HC ? [a("#commons/subjects/held", fmt(HC.held) + " courses the M-ID mint holds"), " wait on " + fmt(HC.codes) + " local subject codes with no common subject code. "
       + (HC.released ? fmt(HC.released) + " more are released by decisions saved since the build. " : "")
       + "A common subject code saved at a college releases its held courses with ordinary titles; a shell title stays held."]
@@ -1246,7 +1266,9 @@
           ["named", "collegesNamed", "colleges", "untitled", "notInCatalog", "notRead", "blocked"].forEach(function (k) { LT[k] = F[k]; });
           M.localTitles = LT;
         }
-        if (M.heldCodes && F.held != null) M.heldCodes = { held: F.held, codes: F.heldCodes, pairs: M.heldCodes.pairs, released: F.released };
+        if (M.heldCodes && F.held != null) M.heldCodes = { held: F.held, codes: F.heldCodes, pairs: M.heldCodes.pairs, released: F.released,
+          decidable: F.heldDecidable != null ? F.heldDecidable : M.heldCodes.decidable, decidableCodes: F.heldDecidableCodes != null ? F.heldDecidableCodes : M.heldCodes.decidableCodes,
+          shell: F.heldShell != null ? F.heldShell : M.heldCodes.shell };
         if (F.levels) { M.subjLevels = F.levels; M.subjStatewide = F.statewide; } else M.subjLevelsError = "the statewide list could not be read";
         redrawSubjects(M);
         redrawNeeds(M);   /* the ranked links take the live count of codes the mint holds */
