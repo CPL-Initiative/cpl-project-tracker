@@ -2751,6 +2751,12 @@ jobs:
       - name: Course outcomes load (rows, fingerprint, receipt, insert-only)
         if: matrix.shard == 4
         run: python3 tests/course_outcomes_load_test.py
+      # The eLumen roads (Sam, 2026-11-28 and 2026-11-29): LACCD's public outline library and the eLumen public
+      # view. No staff field, email or guest token is filed, no outline is dropped, the join reads its confidence,
+      # and the load takes the read. Made-up records, no network. Pure-stdlib python.
+      - name: eLumen outline reads (LACCD library, public view, whitelist, no-drop, load)
+        if: matrix.shard == 3
+        run: python3 tests/laccd_elumen_read_test.py
       # Objectives with every SLO read (S649; Sam, 2026-11-13): each outline system's
       # trial pages file objectives where they print them, a read with SLOs and no
       # objectives is named by the reread plan, and the objectives load posts only

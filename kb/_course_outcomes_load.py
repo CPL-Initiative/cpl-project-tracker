@@ -30,6 +30,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -394,6 +395,10 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                      "shape": block["shape"], "fingerprint": block["fingerprint"], "source_url": r["report"],
                      "source_kind": d.get("source_kind", "course_outline"), "source_system": d.get("system", "curriqunet"),
                      "read_run": str(d["run"])})
+        if "confidence" in r:
+            # The no-gate roads (kb/_laccd_elumen_read.py; Sam, 2026-11-28, r-slo-gates-to-bars-restart-nightly-sam-
+            # 2026-11-28): each row carries its 0-100 confidence and its flags into the table.
+            rows[-1].update(confidence=r.get("confidence"), flags=list(r.get("flags") or []))
 
     def add_objectives(colleges, r, d):
         """The course objectives a page printed (Sam, 2026-11-02), one row per college beside its SLOs; a read
@@ -412,6 +417,10 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
         d = json.load(open(path))
         for r in d["rows"]:
             why = page_college_problem(host, r, names) if r.get("status") == 200 else None
+            if "confidence" in r and (r.get("why_none") or not r.get("named_by")):
+                # A no-gate road keeps every outline in its read; one that met a hard stop (an empty record, the
+                # wrong document, no SLOs and no objectives) or names no college loads nothing and is listed here.
+                why = r.get("why_none") or "the row names no college"
             if why:
                 skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": r.get("shape"),
                                 "course_id": r.get("course_id"), "why": why})
@@ -463,6 +472,37 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             for college in colleges_for(host, r, names):
                 add(college, r, r, d)
     return rows, skipped
+
+
+SCORED_COLUMNS = "course_outcomes?select=confidence,flags&limit=1"
+SCORED_MIGRATION = "kb/migrations/2026-11-29_course_outcomes_confidence.sql"
+
+
+def _probe(path: str, key: str) -> int:
+    """The HTTP status of one PostgREST read (a read of a column the table lacks answers 400)."""
+    req = urllib.request.Request(SUPABASE_URL + "/rest/v1/" + path,
+                                 headers={"apikey": key, "Authorization": "Bearer " + key})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return resp.status
+    except urllib.error.HTTPError as exc:
+        return exc.code
+
+
+def scored_columns_problem(rows: list[dict], key: str, probe=None) -> str | None:
+    """Why a load of rows that carry confidence or flags (the no-gate roads) must not post: the table lacks the
+    columns, and the load function from before the migration would drop both keys without a word (#3979's
+    reviewer). None when no row carries them or the columns answer."""
+    if not any("confidence" in r or "flags" in r for r in rows):
+        return None
+    try:
+        status = (probe or _probe)(SCORED_COLUMNS, key)
+    except Exception as exc:  # unreachable: refuse rather than guess
+        status = "unreachable (%s)" % (str(exc).splitlines() or [type(exc).__name__])[0][:120]
+    if status == 200:
+        return None
+    return ("load refused: these rows carry confidence and flags, and course_outcomes.confidence/flags answered %s. "
+            "Apply %s first (kb/migrations/.apply), then load again; nothing was posted." % (status, SCORED_MIGRATION))
 
 
 def _rpc(body: dict, key: str) -> dict:
@@ -574,6 +614,10 @@ def main(argv=None) -> int:
         return 2
     if not a.run.isdigit():
         print("a numeric run id is required (--run, or GITHUB_RUN_ID)")
+        return 2
+    problem = scored_columns_problem(rows, key)
+    if problem:
+        print(problem)
         return 2
     results, error, sent = [], None, []
     for i in range(0, len(rows), BATCH):
