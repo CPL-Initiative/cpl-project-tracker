@@ -74,9 +74,13 @@ import _reader_page_checks as RC  # noqa: E402
 
 FAILS, N = [], [0]
 BASE = os.path.join(ROOT, "kb", "program_requirements_college")
-# The recall's figures on 2026-11-28 (17 colleges searched). A later capture moves them a little; wrong stays 0.
-TESTED, RIGHT, BAND = 2295, 1916, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 14, 194
+# The recall's figures at the last pin. A later capture moves them a little; wrong stays 0. First pinned 2026-11-28
+# (17 colleges searched: 2295 tested, 1916 right; 14 colleges with 194 found pages). Pinned again 2026-11-29 (S754)
+# after the stale rereads filed Golden West's and San Diego Miramar's fresh captures, each with its self-test: 20
+# colleges searched, and Miramar's 116 tested alone passed the band. Pin again when a land joins more captures.
+PINNED = "2026-11-29"
+TESTED, RIGHT, BAND = 2556, 2153, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 17, 224
 
 
 def check(ok, what):
@@ -300,10 +304,10 @@ print("   %d colleges searched; tested %d; right %d (rule A keeps %d), wrong %d,
       % (len(by_college), tot["tested"], tot["right"], tot["right_rule_a"], tot["wrong"], tot["not_found"],
          tot["open_right"], tot["open_wrong"], tot["open_not_found"], tot["page_not_filed"]))
 check(len(by_college) >= 15 and abs(tot["tested"] - TESTED) <= BAND,
-      "the recall read %d colleges' passing records (%d tested; %d on 2026-11-28)" % (len(by_college), tot["tested"], TESTED))
+      "the recall read %d colleges' passing records (%d tested; %d on %s)" % (len(by_college), tot["tested"], TESTED, PINNED))
 check(abs(tot["right"] - RIGHT) <= BAND and tot["right"] >= 0.8 * tot["tested"],
-      "the lookup finds the page the passing record was read from for %d of %d (%d on 2026-11-28)"
-      % (tot["right"], tot["tested"], RIGHT))
+      "the lookup finds the page the passing record was read from for %d of %d (%d on %s)"
+      % (tot["right"], tot["tested"], RIGHT, PINNED))
 check(not wrong, "it finds another program's page for none: %s" % wrong[:3])
 # The harder setting, reported: with no page claimed the lookup gives San Bernardino Valley's Hospitality/Culinary Arts
 # certificate 22830 the page titled 'Hospitality/Culinary Arts Certificate of Achievement', where its passing record
@@ -324,8 +328,8 @@ for slug, n in sorted(found_at.items(), key=lambda kv: (-kv[1], kv[0])):
     total += n
     print("   %-24s %3d programs, estimate $%.2f (%s)" % (slug, n, price["price_usd"], "go" if price["go"] else "over"))
 check(abs(len(found_at) - FOUND_COLLEGES) <= 3 and abs(total - FOUND_ACTIVE) <= 30,
-      "%d colleges hold %d Active no-closed-list programs with a found page (%d and %d on 2026-11-28)"
-      % (len(found_at), total, FOUND_COLLEGES, FOUND_ACTIVE))
+      "%d colleges hold %d Active no-closed-list programs with a found page (%d and %d on %s)"
+      % (len(found_at), total, FOUND_COLLEGES, FOUND_ACTIVE, PINNED))
 
 print("\n%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)
