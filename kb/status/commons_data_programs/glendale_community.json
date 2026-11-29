@@ -48,8 +48,8 @@
 {"cn":"02573","title":"Theatre Arts","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21316","title":"Theatre Arts","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"24432","title":"Certificate of Secondary Education Completion","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"12571","title":"Computerized Accounting Specialist","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"12571","title":"Computerized Accounting Specialist","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"30561","title":"Insurance Specialist: Life and Health Associate's Degree Major","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"24297","title":"Introduction to Hospitality and Tourism","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"24322","title":"Medical Front Office Clerk","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null}
+{"cn":"24297","title":"Introduction to Hospitality and Tourism","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
+{"cn":"24322","title":"Medical Front Office Clerk","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]}
 ]}

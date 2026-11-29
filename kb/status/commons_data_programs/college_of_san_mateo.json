@@ -30,10 +30,10 @@
 {"cn":"05788","title":"Physical Science","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05789","title":"Physics","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05797","title":"Social Science","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"42137","title":"Business Analytics","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"42137","title":"Business Analytics","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"32203","title":"English","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"31435","title":"History","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"41970","title":"International Business","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"42023","title":"International Business","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"41970","title":"International Business","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
+{"cn":"42023","title":"International Business","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"30818","title":"Mathematics","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

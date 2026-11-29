@@ -97,7 +97,8 @@ to something"). Beside the file, one small file per harvested college, PROGRAMS_
 college's row opens the programs it counts. The page fetches a college's file only when its row or panel opens.
                   {"schema", "college", "slug", "basis": "committed files only",
                    "correction_rules": true | false,
-                   "programs": [{"cn", "title", "award", "cause", "lever", "url"[, "units"]}]}
+                   "programs": [{"cn", "title", "award", "cause", "lever", "url"[, "units"][, "not_in_catalog",
+                                  "bar", "flags"[, "college_can_correct"]]}]}
 One entry per program the gap census counts as still to pass at that college: its live read (CENSUS,
 programs_by_college, the cause before "|", the lever from its levers' members) where it holds the college, else the
 committed-files census, and the file and the row's census_basis say which (review of #3261: the lists had come from
@@ -110,6 +111,11 @@ A college the run no longer holds loses its file. --check compares every sidecar
 A units cause (units_unequal, units_incomplete, units_unstated) carries "units", the filed record's own sum beside the
 figure the catalog prints, from its score (S678, #3461 page finding 3, "our lists add up to A; the catalog prints B"):
 {"sum": [lo, hi], "printed": [lo, hi], "status", "measure", "against"}, each figure null where the score holds none.
+A program in a round of programs absent from their live 2026-27 catalogs (Sam, 2026-11-28, r-not-in-catalog-abc-sam-
+2026-11-28: the 385 and the blocked-120 check's NOT LISTED; kb/_program_confidence_bar.py not_in_catalog_round, by slug
+and control number) carries the round's letter, its low bar and its flag (likely_discontinued, with
+college_can_correct; not_in_current_catalog; not_in_current_catalog_verify), whichever census the row came from.
+Never a status.
 correction_rules says whether the college has correction rules of its own on file (a "colleges" entry in
 kb/program_requirements_reconcile.json), so the page can say who acts and whether anything is there yet (page finding 4).
 
@@ -422,6 +428,8 @@ def cause_programs(root: str, census: dict, harvested: dict, basis: dict | None 
         if slug:
             by_slug.setdefault(slug, []).append(g)
     out, rules = {}, correction_rule_colleges(root)
+    import _program_confidence_bar as B  # noqa: E402
+    nic = B.not_in_catalog_round()
     for slug, gs in sorted(by_slug.items()):
         d = os.path.join(root, COLLEGE_DIR, slug)
         src = {G.norm_cn(s.get("control_number")): s for s in (_maybe(os.path.join(d, "sources.json")) or [])}
@@ -441,6 +449,8 @@ def cause_programs(root: str, census: dict, harvested: dict, basis: dict | None 
             u = units_figures(filed) if str(g["cause"]).startswith("units_") else None
             if u:
                 row["units"] = u
+            if (slug, cn) in nic:
+                row.update(B.not_in_catalog_fields(nic[(slug, cn)]))
             rows.append(row)
         rows.sort(key=lambda x: (x["cause"], (x["title"] or "").lower(), x["cn"]))
         b = (basis or {}).get(slug) or {"basis": "committed files only", "at": None}

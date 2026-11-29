@@ -128,7 +128,8 @@ def program(cn):
             "status": "Active", "closed_list": PC.closed_list(ELC, cn), "load_id": "1"}
 
 
-PINS = C.site_pin_entries(ELC)
+# The blocked-120 round (S755, kb/_catalog_check_round.py) adds its own El Camino pins; the entry's pins are read here.
+PINS = {cn: p for cn, p in C.site_pin_entries(ELC).items() if not p.get("round")}
 FIVE = ["19861", "19866", "19883", "38948", "43993"]
 # The sister degree's page the capture had handed each certificate (the filed capture 45773663927; paid read
 # 46007782666 has since filed each on its own page, so the degree pages are named here, never read from sources.json).
