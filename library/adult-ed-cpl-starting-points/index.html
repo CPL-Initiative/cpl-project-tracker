@@ -64,15 +64,19 @@ a.fact b{color:var(--link);text-decoration:underline;text-underline-offset:3px}
 #rnote{grid-column:1/-1}
 @media (max-width:1200px){.picker{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:900px){.picker{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.picker{grid-template-columns:1fr}}
 .note{font-size:.9rem;color:var(--muted)}
-/* The CPL chip (Sam, 2026-11-27, carried from CPL Pathways' cplControl at his "carry that ver of the chip over to the
+/* Sized in em, so the chip and pointer scale with the credential name beside it (Sam, 2026-11-29: "shrink the CPL
+   link and pointer proportionally to the font size of the credential"); the button keeps its 24px target.
+   The CPL chip (Sam, 2026-11-27, carried from CPL Pathways' cplControl at his "carry that ver of the chip over to the
    other surfaces"): the word CPL and the MAP pointer on one white tile, no underline, a ruled exception to underlined
    words. It opens the colleges that give credit in the bar below, and the pointer turns down toward it while open. */
-.cplchip{flex:0 0 auto;box-sizing:border-box;min-height:24px;min-width:24px;display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;font:inherit;font-size:16px;line-height:1;font-weight:400;letter-spacing:0;text-transform:uppercase;text-decoration:none;padding:0;margin-right:8px;border:0;background:none;color:var(--cpl-chip);cursor:pointer}
-.cplchip .ul{display:inline-flex;align-items:baseline;gap:0;line-height:1;background:var(--surface);padding:3px 6px 3px 7px;border-radius:5px;box-shadow:0 0 0 1px var(--line-strong)}
+.cplchip{flex:0 0 auto;box-sizing:border-box;min-height:24px;min-width:24px;display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;font:inherit;font-size:1em;line-height:1;font-weight:400;letter-spacing:0;text-transform:uppercase;text-decoration:none;padding:0;margin-left:.5em;border:0;background:none;color:var(--cpl-chip);cursor:pointer}
+.cplchip .ul{display:inline-flex;align-items:baseline;gap:0;line-height:1;background:var(--surface);padding:.19em .38em .19em .44em;border-radius:.31em;box-shadow:0 0 0 1px var(--line-strong)}
 .cplchip:hover .ul{box-shadow:0 0 0 1px var(--cpl-chip)}
 .cplchip svg{display:inline-block;height:.95em;width:auto;margin-left:-.15em;transform:translateY(.07em);transform-origin:65% 50%;transition:transform 200ms ease-out}
 .cplchip[aria-expanded="true"] svg{transform:translate(.1em,.02em) rotate(150deg)}
 @media (prefers-reduced-motion:reduce){.cplchip svg{transition:none}}
+/* the chip follows the title's last word */
+.credcell{display:inline-grid;grid-template-columns:minmax(0,auto) auto;align-items:start;column-gap:.4em;min-width:0;max-width:100%}.credcell .cplchip{margin-left:0}.credcell .rowbtn{min-width:0}
 /* body */
 main{padding-block:16px 28px;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:grid;gap:14px;min-width:0}
 [role=tablist]{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px}
@@ -348,7 +352,7 @@ function cards(k){
  var here=R()?' here':'';
  return '<div class="cards">'+fs.map(function(x){var f=x[0],l=x[1];
   var c=f.builders.length?fig(f,'colleges',l.colleges.length,plural(l.colleges.length,'college')+' to ask'+here):(f.catalog.length?fig(f,'catalog',f.catalog.length,plural(f.catalog.length,'Credential Catalog record')):'<span class="note">Add to the Credential Catalog</span>');
-  return '<article class="card'+(state.fam===f.id?' on':'')+(R()&&!l.all.length?' dim':'')+'"><div class="row">'+cplChip(f,R())+'<button class="open" data-fam="'+f.id+'">'+esc(f.name)+'</button><span class="tag">'+esc(f.cluster)+'</span></div>'+recBadges(f)+
+  return '<article class="card'+(state.fam===f.id?' on':'')+(R()&&!l.all.length?' dim':'')+'"><div class="row"><span class="credcell"><button class="open" data-fam="'+f.id+'">'+esc(f.name)+'</button>'+cplChip(f,R())+'</span><span class="tag">'+esc(f.cluster)+'</span></div>'+recBadges(f)+
   '<p class="nums">'+fig(f,'schools',l.schools.length,plural(l.schools.length,'adult school')+here)+' · '+fig(f,'cc',l.cc.length,plural(l.cc.length,'college')+' teaching it in noncredit')+' · '+fig(f,'progs',l.progs.length,plural(l.progs.length,'program'))+'</p>'+
   '<p class="nums">'+c+'</p></article>'}).join('')+'</div>';
 }
@@ -379,9 +383,9 @@ function queue(){
  var h='<p>One row per credential and region. Get credit at names the colleges there where a completer can bring the credential for credit now; click one to see its exhibit. Could adopt names the colleges that teach a course under the same common course identity (M-ID) as a course the exhibit is articulated to; the exhibit to adopt opens the card to request with Quick Adopt. Schools nearby are adult schools, ROPs and county offices in the region; noncredit nearby counts the colleges there that teach toward the credential in noncredit.</p>';
  var nf=Object.keys(fams).length;h+='<p class="nums"><b>'+n+'</b> '+plural(n,'row')+' across <b>'+nf+'</b> '+plural(nf,'credential')+filt()+': '+ng+' '+plural(ng,'college')+(ng===1?' gives':' give')+' credit, '+nc+' could adopt. Most schools and noncredit colleges nearby first.</p>';
  if(!n)return h+'<p class="note">No pairings match the filters.</p>';
- h+='<div class="qwrap" role="region" aria-label="Quick Adopt queue" tabindex="0"><table class="qt"><colgroup><col style="width:19%"><col style="width:10%"><col style="width:9%"><col style="width:10%"><col style="width:15%"><col style="width:17%"><col></colgroup><thead><tr><th scope="col">Credential</th><th scope="col">Region</th><th scope="col">Schools nearby</th><th scope="col">Noncredit nearby</th><th scope="col">Get credit at</th><th scope="col">Could adopt</th><th scope="col">Exhibit to adopt</th></tr></thead><tbody>'+
+ h+='<div class="qwrap" role="region" aria-label="Quick Adopt queue" tabindex="0"><table class="qt"><colgroup><col style="width:22%"><col style="width:10%"><col style="width:8%"><col style="width:9%"><col style="width:15%"><col style="width:16%"><col></colgroup><thead><tr><th scope="col">Credential</th><th scope="col">Region</th><th scope="col">Schools nearby</th><th scope="col">Noncredit nearby</th><th scope="col">Get credit at</th><th scope="col">Could adopt</th><th scope="col">Exhibit to adopt</th></tr></thead><tbody>'+
  shown.map(function(r){var b=r.f.builders[r.bi];
-  return '<tr><td>'+(r.gives.length?cplChip(r.f,r.region):'')+'<button class="rowbtn" data-qfam="'+r.f.id+'">'+esc(r.f.name)+'</button></td><td>'+esc(r.region)+'</td><td>'+(r.near?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'"><b>'+r.near+'</b></button>':'0')+'</td><td>'+(r.nc?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'" data-qlist="cc"><b>'+r.nc+'</b></button>':'0')+'</td>'+
+  return '<tr><td><span class="credcell"><button class="rowbtn" data-qfam="'+r.f.id+'">'+esc(r.f.name)+'</button>'+(r.gives.length?cplChip(r.f,r.region):'')+'</span></td><td>'+esc(r.region)+'</td><td>'+(r.near?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'"><b>'+r.near+'</b></button>':'0')+'</td><td>'+(r.nc?'<button class="fig" data-qfam="'+r.f.id+'" data-qreg="'+esc(r.region)+'" data-qlist="cc"><b>'+r.nc+'</b></button>':'0')+'</td>'+
   '<td>'+(r.gives.length?r.gives.map(function(x){return '<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+x[1]+'">'+esc(x[0])+'</button>'}).join(', '):'<span class="sub">None yet</span>')+'</td>'+
   '<td>'+(r.could.length?esc(r.could.join(', ')):'<span class="sub">None listed</span>')+'</td>'+
   '<td>'+(r.could.length&&b?'<button class="rowbtn" data-qfam="'+r.f.id+'" data-qb="'+r.bi+'">'+esc(b[3])+'</button><span class="sub"> '+esc(short(b[0]))+(r.same?', same region':'')+'</span>':'<span class="sub">Not needed</span>')+'</td></tr>'}).join('')+'</tbody></table></div>';
