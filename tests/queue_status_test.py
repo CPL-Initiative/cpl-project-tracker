@@ -201,6 +201,20 @@ with tempfile.TemporaryDirectory() as d:
         json.dump({"basis": "committed", "universe": 20282, "passing": 15710, "written_at": "2026-11-29 07:44Z"}, f)
     check("a census without a live count leaves the headline alone", M.census_headline(hist, cp) is None)
 
+# S755 (COBIx's note, 2026-11-29): the committed headline keeps up with the committed census. A census newer than the
+# headline's last day, or a last day whose gaps_noted or complete differs from it, is the stale clock of Nov 29.
+with open(os.path.join(ROOT, "kb", "status", "harvest_gap_census.json"), encoding="utf-8") as f:
+    _C = json.load(f)
+with open(os.path.join(ROOT, "kb", "status", "program-requirements.json"), encoding="utf-8") as f:
+    _H = (json.load(f).get("headline") or [])[-1]
+if _C.get("basis") == "live":
+    check("the headline's last day is no older than the committed census",
+          str(_H.get("day")) >= str(_C.get("written_at", ""))[:10], (_H.get("day"), _C.get("written_at")))
+    if str(_H.get("day")) == str(_C.get("written_at", ""))[:10]:
+        check("that day's gaps_noted and complete match the census",
+              _H.get("gaps_noted") == (_C.get("collected_with_gaps") or {}).get("programs")
+              and _H.get("complete") == _C.get("passing") and _H.get("active") == _C.get("universe"), (_H, _C.get("passing")))
+
 pass_n = sum(1 for r in results if r[1])
 for name, ok, why in results:
     print(("  ok  " if ok else "FAIL  ") + name + ("" if ok or not why else "\n        > " + str(why)))
