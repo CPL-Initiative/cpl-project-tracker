@@ -1,7 +1,7 @@
 ---
 title: "NC / Learning Partners — lane state"
 created: 2026-08-28
-updated: 2026-11-25
+updated: 2026-11-29
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -30,10 +30,11 @@ to adopt; 441 pairings), Browse by credential, Adopt from one college, Build fir
 Join the Commons, Ask partners, Read the method; filters for region, SOC major group, training site and what the program
 prepares for (a certification or license: 667 programs at 140 schools), and a keyword search. The sidebar draws MAP's
 exhibit card from its public collaborative-exhibits API, a Send a student link to each college's MAP landing page,
-Request Quick Adopt, and the Catalog's Statewide recommendation and CPL-AI course match badges. 58 credentials; 1,118 of
-1,733 programs matched. Private original https://claude.ai/artifact/8WrsvrvViQtxJWPfeVzdfP; public copy
-`library/adult-ed-cpl-starting-points/` (#3861 merged; #3864 open); source in CPLBrain
-`04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/` (samueltlee/CPLBrain#870, draft).
+Request Quick Adopt, and the Catalog's Statewide recommendation and CPL-AI course match badges. 1,118 of 1,733 adult
+school programs matched. Private original https://claude.ai/artifact/8WrsvrvViQtxJWPfeVzdfP; public copy
+`library/adult-ed-cpl-starting-points/` (#3861, #3864, #3868, #3970 merged); source in CPLBrain
+`04-projects/cpl-initiative/20261125_Adult_Ed_CPL_Starting_Points/` (samueltlee/CPLBrain#870 and #884, drafts; #884
+stacks on #870).
 - **DECIDED (S735):** a program joins a credential by its own name or its stated credential, never by its CIP title; a
   Quick Adopt exhibit must credit the credential itself (22 exhibits dropped, each with its reason); *could adopt*
   reads `statewide_prescriptive.js` (the held M-ID list), never the CER's `potential_colleges` (478 pairs to 261);
@@ -44,22 +45,34 @@ Request Quick Adopt, and the Catalog's Statewide recommendation and CPL-AI cours
 - **Found (S735):** MAP's sandbox org CA MAP INITIATIVE COLLEGE (slug `CAMAP`) shows on two public exhibits
   (MAPICI-CRES1-1-001, MAPICI-DRES-1-001); Sam is telling Pedro. The page should drop it once MAP does.
 - **Thin rows:** CNA, pharmacy technician and CDL each have only 1 to 3 colleges that could adopt.
-- **Noncredit and ROPs added (S753 SkyAuk, 2026-11-29; Kathy's ask through Sam; #3970).** The inventory's 422 college
-  noncredit rows matched to a credential (419 programs at 81 colleges) are full program rows beside the adult schools;
-  each row carries who teaches it (`ae`, `rop`, `nc`, field 15) and a "Pick who teaches it" filter reads it. A noncredit
-  program's sidebar names its own college's credit: 64 sit at a college that already gives credit for the credential,
-  36 at one that could adopt. The CPL chip with the MAP pointer (CPL Pathways' `cplControl`) opens the colleges that
-  give credit. Preview: https://claude.ai/artifact/9W1XV1DR3ZbF53XTnUW6Fj.
+- **Noncredit and ROPs added (S753 SkyAuk, 2026-11-29; Kathy's ask through Sam; #3970 merged `d6e66e33`).** The
+  inventory's 422 college noncredit rows matched to a credential (419 programs at 81 colleges) are full program rows
+  beside the adult schools; each row carries who teaches it (`ae`, `rop`, `nc`, field 15) and a "Pick who teaches it"
+  filter reads it. A noncredit program's sidebar names its own college's credit: 64 sit at a college that already gives
+  credit for the credential, 36 at one that could adopt. The CPL chip with the MAP pointer (CPL Pathways' `cplControl`)
+  follows the credential title, is sized in em, opens the colleges that give credit, shows wherever credit exists and
+  falls back to the statewide list when the row's region has none. Preview:
+  https://claude.ai/artifact/9W1XV1DR3ZbF53XTnUW6Fj. The library check (run 46212552579) passed with 0 findings at
+  01:45Z 2026-11-29.
+- **68 credentials (S753).** Combined families split by named credential, each with a "not named" row: CompTIA into
+  A+, Network+, Security+ and Tech+; OSHA 10 and OSHA 30; food protection manager and food handler card; water and
+  wastewater operator; AWS and LA City welding. ASE and Microsoft Office stay whole.
+- **RULED (Sam, 2026-11-29, comments on the preview):** the labels read *"1,733 adult school programs"*, *"1,550
+  noncredit programs"*, *"64 noncredit programs with CPL"* and *"27 credentials with CPL at colleges"*; the tabs are in
+  regular weight.
 - **DECIDED (S753):** the published copy is the page's source; the S735 58-credential build never reached the vault,
-  so CPLBrain's `build_data.py`/`build_page.py` make the 33-credential first version (`add_noncredit.py` runs on the
-  published data; CPLBrain#884). ROP coverage is the 14 ROPs and county offices CAEP inventoried; ROP programs for high
+  so CPLBrain's `build_data.py`/`build_page.py` make the 33-credential first version (`add_noncredit.py` and
+  `split_families.py` run on the published data; CPLBrain#884). ROP coverage is the 14 ROPs and county offices CAEP inventoried; ROP programs for high
   school students need a second source (CDE CTE and ROP data). The noncredit subject titles
   (`kb/status/noncredit_subject_titles.json`) are keyed by college and course subject code, and the page's noncredit
   rows are programs (the inventory's Record ID carries the COCI program control number), so they join once a
   noncredit program-to-course link is filed; not built.
 
-**NEXT:** (1) list Adult Education CPL Starting Points on the Public Library once its check passes (merge #3864, then
-`library-publish.yml`; the [library lane](library.md) holds the steps); (2) join the CAEP inventory into the Commons as a
+**The listing waits on Sam's press.** The check passed; Sam sets the public summary and the record title (*Adult Education and
+Noncredit CPL Starting Points*) with *Publish to Public Library* on the piece's card, since a session cannot write a
+public field; the next `library-publish.yml` run lists it ([library lane](library.md)).
+
+**NEXT:** (1) the listing above, on Sam's press; (2) join the CAEP inventory into the Commons as a
 learning partner offerings collection; (3) widen the thin credentials (CNA, pharmacy tech, CDL) where an exhibit could
 be built; (4) item ① of the value÷effort list above, the four standalone noncredit institutions at zero in MAP,
 re-measured before acting (S602, 2026-11-07, COBIx #2891).

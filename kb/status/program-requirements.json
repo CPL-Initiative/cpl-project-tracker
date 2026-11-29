@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-11-28T16:04:47Z",
-  "session": 750,
-  "moniker": "SkySandpiper",
-  "run": "the CPL Queue routine",
+  "written_at": "2026-11-29T03:29:55Z",
+  "session": 753,
+  "moniker": "SkyAuk",
+  "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_751_handoff.md",
+  "handoff": "docs/session_754_handoff.md",
   "next_step": {
-    "title": "Read the nine wrong answers, then decide the gate for a program's own page",
-    "text": "The change that reads a program's own catalog page where the state lists no courses for it is built and switched off at every college. On Nov 28 its check found one to three wrong pages at each of five colleges, so no page was read for a fee. The next collection run reads those nine, decides whether the check or the pages were wrong, and then tries one program at Skyline before the other 193."
+    "title": "Merge the confidence bars, then land the found reads",
+    "text": "The change that turns the harvest's 14 pass or fail gates into one 0 to 100 confidence bar with flags is open and waits on its test check. Once it merges, the 15 records read from found pages at Napa Valley, San Mateo and Coastline land next, then the label gate for found pages becomes a flag before the next capture run."
   },
   "calls": [
     {
@@ -337,6 +337,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-11-29T01:26:00Z",
+      "text": "Opened the change that replaces 14 hard gates with a confidence bar and flags. A record scores 0 only when a program of a different title was read from the same page; 167 records move from the gap to collected with gaps, 1,967 to 2,114."
+    },
     {
       "at": "2026-11-27T21:30:00Z",
       "text": "CPL Pathways: a program card shows an Industry certs chip, for 1,326 programs at 76 colleges that earn CPL on an industry certification and 634 that prepare for one. The Credentials list opens a bottom bar on the college's own exhibits or the Credential Catalog."
