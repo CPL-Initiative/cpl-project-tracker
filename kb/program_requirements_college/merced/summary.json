@@ -2,23 +2,50 @@
  "college": "Merced College",
  "programs": 182,
  "with_closed_list": 172,
- "found": 163,
- "extracted": 163,
+ "found": 172,
+ "extracted": 175,
  "errors": 0,
- "passed_machine_checks": 144,
+ "passed_machine_checks": 148,
  "failed": {
-  "coverage": 2,
+  "coverage": 10,
   "invented": 1,
-  "arithmetic": 18,
+  "arithmetic": 19,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.0,
- "cost_usd_filed": 9.69,
- "cost_per_program": 0.0594,
- "extract_calls": null,
+ "cost_usd_run": 0.84,
+ "cost_usd_filed": 10.27,
+ "cost_per_program": 0.0587,
+ "extract_calls": 15,
  "extract_failed": [],
  "not_found": [
+  {
+   "control_number": "03469",
+   "title": "Biological Science",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://catalog.mccd.edu/programs/21075.AST/requisites-ojrrt",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 2,
+    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
+    "error": null,
+    "chars": {
+     "body": 1904,
+     "content": 325201,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
   {
    "control_number": "17943",
    "title": "International Studies",
@@ -39,11 +66,12 @@
     "error": null,
     "chars": {
      "body": 1494,
-     "content": 480234,
+     "content": 324803,
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "30638",
@@ -58,18 +86,101 @@
     "field": "innerText",
     "coverage": 0.4,
     "body": 0.4,
-    "content": 0.4,
+    "content": 0.2,
     "net": 6,
     "listed": 15,
     "why": "coverage 0.40 in innerText, below 0.50",
     "error": null,
     "chars": {
      "body": 1494,
-     "content": 480234,
+     "content": 324803,
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "33174",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "near_miss": {
+    "url": "https://catalog.mccd.edu/programs/49811.AAT/requisites-ojrrt",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.784,
+    "body": 0.784,
+    "content": 0.73,
+    "net": 29,
+    "listed": 37,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 3430,
+     "content": 326680,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "40072",
+   "title": "Agriculture Animal Science",
+   "award": "A.S. T Degree",
+   "near_miss": {
+    "url": "https://catalog.mccd.edu/programs/01100.AST/requisites-ojrrt",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.933,
+    "body": 0.933,
+    "content": 0.6,
+    "net": 14,
+    "listed": 15,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 2249,
+     "content": 325528,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "40858",
+   "title": "UCTP: Physics",
+   "award": "A.S. T Degree",
+   "near_miss": {
+    "url": "https://catalog.mccd.edu/programs/19800.AST/requisites-ojrrt",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.8,
+    "body": 0.8,
+    "content": 0.7,
+    "net": 8,
+    "listed": 10,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 1604,
+     "content": 324907,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active"
   },
   {
    "control_number": "44160",
@@ -91,12 +202,51 @@
     "error": null,
     "chars": {
      "body": 952,
-     "content": 494945,
+     "content": 324292,
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   }
  ],
- "run": "43609965348"
+ "run": "46256358412",
+ "kept_no_read": [
+  {
+   "control_number": "33174",
+   "title": "Elementary Teacher Education",
+   "award": "A.A- T Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://catalog.mccd.edu/programs/49811.AAT/requisites-ojrrt",
+   "filed_run": "39117489616"
+  },
+  {
+   "control_number": "40072",
+   "title": "Agriculture Animal Science",
+   "award": "A.S. T Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://catalog.mccd.edu/programs/01100.AST/requisites-ojrrt",
+   "filed_run": "39117489616"
+  },
+  {
+   "control_number": "40858",
+   "title": "UCTP: Physics",
+   "award": "A.S. T Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://catalog.mccd.edu/programs/09010.CT/requisites-ojrrt",
+   "filed_run": "39117489616"
+  }
+ ]
 }

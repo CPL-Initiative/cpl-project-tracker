@@ -32,7 +32,8 @@ Pinned here:
      without the award and a page that prints another title (rule A), a page with no text. A refused page leaves the
      no_closed_list record, with why, and is not sent.
   3. The bar: over every filed source in the repo sendable() equals the bar as it was (a share of at least
-     MIN_COVERAGE), and none carries the new method, so no filed capture sends anything else.
+     MIN_COVERAGE). Until S754 none carried the new method; since Golden West's four (run 46235193055) each filed
+     source that carries it lists no course, names the page the lookup found, and its record carries the no-list gap.
   4. THE SELF-RECALL (the S652 review rule). Subjects: every closed-list program whose filed record passes as the
      live table counts it, at every college whose capture searched. Each is looked up as if it had no list, the
      other programs keeping their pages. THE ORACLE IS INDEPENDENT OF THE RULE: the page the passing record was
@@ -73,9 +74,13 @@ import _reader_page_checks as RC  # noqa: E402
 
 FAILS, N = [], [0]
 BASE = os.path.join(ROOT, "kb", "program_requirements_college")
-# The recall's figures on 2026-11-28 (17 colleges searched). A later capture moves them a little; wrong stays 0.
-TESTED, RIGHT, BAND = 2295, 1916, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 14, 194
+# The recall's figures at the last pin. A later capture moves them a little; wrong stays 0. First pinned 2026-11-28
+# (17 colleges searched: 2295 tested, 1916 right; 14 colleges with 194 found pages). Pinned again 2026-11-29 (S754)
+# after the stale rereads filed Golden West's and San Diego Miramar's fresh captures, each with its self-test: 20
+# colleges searched, and Miramar's 116 tested alone passed the band. Pin again when a land joins more captures.
+PINNED = "2026-11-29"
+TESTED, RIGHT, BAND = 2556, 2153, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 17, 224
 
 
 def check(ok, what):
@@ -191,7 +196,7 @@ check(C.ncl_filed(SKY, copy.deepcopy(before), PROG, REG, miss, [page()], True) =
 
 # ── 3. the bar ────────────────────────────────────────────────────────────────────────────────────
 print("3. the extraction's bar over every filed source")
-sources, differs, new_method = 0, [], []
+sources, differs, new_method, not_own = 0, [], [], []
 for folder in FOLDERS:
     slug = os.path.basename(os.path.dirname(folder))
     try:
@@ -203,12 +208,31 @@ for folder in FOLDERS:
         if X.sendable(s) != ((s.get("coverage") or 0) >= X.MIN_COVERAGE):
             differs.append((slug, s["control_number"]))
         if s.get("method") == X.NO_LIST_METHOD:
+            # S754: the first found pages read and filed (Golden West's Cosmetology and Esthetician, four programs,
+            # run 46235193055). Until then no filed source carried the method and this check pinned that. A filed
+            # one is held to what made it sendable: the state lists no course for it, and its page is the one the
+            # lookup found; its record, where one is filed, was read from that page and names the no-list gap.
+            # Since S752 the found page is read at every college (#3971, conversion 4: no college asks), so a filed
+            # source may carry the method anywhere; the bar on every other filed source stays as it was.
             new_method.append((slug, s["control_number"]))
-# Since S752 the found page is read at every college (#3971, conversion 4: no college asks), so a filed source may
-# carry the found-page method anywhere; the bar on every other filed source stays as it was.
-check(sources > 20000 and not differs,
-      "sendable() is the bar as it was on each of %d filed sources (%s); %d carry the found-page method"
-      % (sources, differs[:3], len(new_method)))
+            url = (s.get("source") or {}).get("url")
+            look = s.get("catalog_lookup") or {}
+            ok = (s.get("listed") == 0 and not s.get("codes_found") and not s.get("coverage")
+                  and look.get("result") == "found" and url and (look.get("page") or {}).get("url") == url)
+            try:
+                rec = load(slug, "records", s["control_number"] + ".json")
+            except (OSError, ValueError):
+                rec = None
+            if rec is not None:
+                cov = (rec.get("score") or {}).get("coverage") or {}
+                ok = (ok and rec.get("source_url") == url and cov.get("pass") is False
+                      and (cov.get("no_list") or {}).get("gap") == S.NO_LIST_GAP)
+            if not ok:
+                not_own.append((slug, s["control_number"]))
+check(sources > 20000 and not differs and not not_own,
+      "sendable() is the bar as it was on each of %d filed sources; the %d that carry the new method list no course, "
+      "name the page the lookup found, and their records carry the no-list gap (%s, %s)"
+      % (sources, len(new_method), differs[:3], not_own[:3]))
 
 # ── 4. the self-recall ────────────────────────────────────────────────────────────────────────────
 print("4. the self-recall: the lookup against the page each passing record was read from")
@@ -282,10 +306,10 @@ print("   %d colleges searched; tested %d; right %d (rule A keeps %d), wrong %d,
       % (len(by_college), tot["tested"], tot["right"], tot["right_rule_a"], tot["wrong"], tot["not_found"],
          tot["open_right"], tot["open_wrong"], tot["open_not_found"], tot["page_not_filed"]))
 check(len(by_college) >= 15 and abs(tot["tested"] - TESTED) <= BAND,
-      "the recall read %d colleges' passing records (%d tested; %d on 2026-11-28)" % (len(by_college), tot["tested"], TESTED))
+      "the recall read %d colleges' passing records (%d tested; %d on %s)" % (len(by_college), tot["tested"], TESTED, PINNED))
 check(abs(tot["right"] - RIGHT) <= BAND and tot["right"] >= 0.8 * tot["tested"],
-      "the lookup finds the page the passing record was read from for %d of %d (%d on 2026-11-28)"
-      % (tot["right"], tot["tested"], RIGHT))
+      "the lookup finds the page the passing record was read from for %d of %d (%d on %s)"
+      % (tot["right"], tot["tested"], RIGHT, PINNED))
 check(not wrong, "it finds another program's page for none: %s" % wrong[:3])
 # The harder setting, reported: with no page claimed the lookup gives San Bernardino Valley's Hospitality/Culinary Arts
 # certificate 22830 the page titled 'Hospitality/Culinary Arts Certificate of Achievement', where its passing record
@@ -306,8 +330,8 @@ for slug, n in sorted(found_at.items(), key=lambda kv: (-kv[1], kv[0])):
     total += n
     print("   %-24s %3d programs, estimate $%.2f (%s)" % (slug, n, price["price_usd"], "go" if price["go"] else "over"))
 check(abs(len(found_at) - FOUND_COLLEGES) <= 3 and abs(total - FOUND_ACTIVE) <= 30,
-      "%d colleges hold %d Active no-closed-list programs with a found page (%d and %d on 2026-11-28)"
-      % (len(found_at), total, FOUND_COLLEGES, FOUND_ACTIVE))
+      "%d colleges hold %d Active no-closed-list programs with a found page (%d and %d on %s)"
+      % (len(found_at), total, FOUND_COLLEGES, FOUND_ACTIVE, PINNED))
 
 print("\n%d checks, %d failed" % (N[0], len(FAILS)))
 sys.exit(1 if FAILS else 0)

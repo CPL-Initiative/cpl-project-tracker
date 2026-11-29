@@ -1,0 +1,182 @@
+{
+ "college": "Golden West College",
+ "control_number": "18419",
+ "shape": "degree",
+ "title": "Criminal Justice: Corrections",
+ "award": "A.A. Degree",
+ "source_url": "https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 9812,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 9812,
+    "output_tokens": 719,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 719,
+  "output_tokens_details": {
+   "thinking_tokens": 176
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05363,
+ "ms": 6749,
+ "seconds": 11.1,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 8,
+   "share": 0.0,
+   "missing": [
+    "CJG123",
+    "CJG128",
+    "CJG137",
+    "CJG141",
+    "CJG146",
+    "CJG150",
+    "CJG151",
+    "CJG152"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    0.0,
+    0.0
+   ],
+   "stated": null,
+   "against": null,
+   "why": [
+    "the record names no total"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Criminal Justice (CJ)",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "CJ G123",
+    "why": "appears only as a course description; no program requirements in text"
+   },
+   {
+    "code": "CJ G128",
+    "why": "appears only as a course description; no program requirements in text"
+   },
+   {
+    "code": "CJ G137",
+    "why": "appears only as a course description; no program requirements in text"
+   },
+   {
+    "code": "CJ G141",
+    "why": "appears only as a course description; no program requirements in text"
+   },
+   {
+    "code": "CJ G146",
+    "why": "not in the text"
+   },
+   {
+    "code": "CJ G150",
+    "why": "appears only as a course description; no program requirements in text"
+   },
+   {
+    "code": "CJ G151",
+    "why": "not in the text"
+   },
+   {
+    "code": "CJ G152",
+    "why": "not in the text"
+   }
+  ],
+  "notes": [
+   "The supplied text is an excerpt of the Criminal Justice (CJ) course descriptions list, not the Criminal Justice: Corrections A.A. Degree program section; no requirements, totals, outcomes or careers for the award are printed.",
+   "The 'Catalog Program Pages Referencing' lists do not name a Corrections A.A. Degree; reviewer should check whether the award still exists in the 2026-2027 catalog or whether the program page was not captured.",
+   "The text is cut off at the start and end (mid-description of CJ G095 and CJ G220)."
+  ]
+ },
+ "extracted_run": "46235193055",
+ "catalog_year": "2026-2027"
+}

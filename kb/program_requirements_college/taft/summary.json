@@ -2,20 +2,33 @@
  "college": "Taft College",
  "programs": 80,
  "with_closed_list": 63,
- "found": 58,
- "extracted": 58,
+ "found": 67,
+ "extracted": 67,
  "errors": 0,
- "passed_machine_checks": 34,
+ "passed_machine_checks": 40,
  "failed": {
-  "coverage": 2,
+  "coverage": 11,
   "invented": 0,
-  "arithmetic": 24,
+  "arithmetic": 22,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 4.15,
- "cost_per_program": 0.0716,
+ "cost_usd_run": 0.64,
+ "cost_usd_filed": 4.57,
+ "cost_per_program": 0.0681,
+ "extract_calls": 10,
+ "extract_failed": [],
  "not_found": [
+  {
+   "control_number": "46186",
+   "title": "Speech Language Pathology Aide",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Approved"
+  },
   {
    "control_number": "46197",
    "title": "Environmental Health and Safety",
@@ -35,12 +48,13 @@
     "why": "coarse net: the page's code tokens name 3 of 8 listed courses",
     "error": null,
     "chars": {
-     "body": 9805,
-     "content": 16684,
+     "body": 9832,
+     "content": 16710,
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "46198",
@@ -48,7 +62,8 @@
    "award": "A.S. Degree",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Approved"
   },
   {
    "control_number": "46318",
@@ -69,13 +84,28 @@
     "why": "coarse net: the page's code tokens name 0 of 13 listed courses",
     "error": null,
     "chars": {
-     "body": 5862,
-     "content": 12561,
+     "body": 5889,
+     "content": 12587,
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Approved"
   }
  ],
- "run": "39259699774"
+ "run": "46253466705",
+ "kept_no_read": [
+  {
+   "control_number": "46186",
+   "title": "Speech Language Pathology Aide",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "not_found",
+   "status": "Approved",
+   "why": "no page read names the program",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/master-teacher-certificate-of-achievement",
+   "filed_run": "39100858309"
+  }
+ ]
 }
