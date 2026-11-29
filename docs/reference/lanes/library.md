@@ -1,7 +1,7 @@
 ---
 title: "Library / where decks, films and documents live — lane state"
 created: 2026-10-05
-updated: 2026-11-27
+updated: 2026-11-29
 tags: [reference, roadmap-lane, library, drive, deliverables]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -42,11 +42,13 @@ needs the team phrase or a reviewer sign-in"*). The S735 summary migration was w
 `adult-ed-cpl-starting-points` holds `public_summary` NULL; a person signed in adds it from the card's *Publish to
 Public Library* form, which #3865 prefills from the internal summary.
 
-**Adult Ed CPL Starting Points failed its first check** (19 findings: target size, the eyebrow's contrast, the column
-grip's aria); #3868 fixed them and the re-check passed at 01:13Z 2026-11-26 with 0 findings. A card must say a failed
-first check plainly, since the piece looks finished. **NEXT:** Sam adds its public summary with *Publish to Public
-Library* on the card (`public_summary` is still NULL), then the next library-publish run lists it; CPLBrain#870 (the
-page's vault source) needs #3868's edits.
+**Adult Ed CPL Starting Points, with noncredit and ROPs (#3970, S753), passed its check** (run 46212552579, 0
+findings, 01:45Z 2026-11-29); its first check had failed with 19 findings, fixed in #3868, so a card must say a failed
+first check plainly. 68 credentials, 1,733 adult school and 1,550 noncredit programs; the page's state is in the
+[NC lane](nc-learning-partners.md). The published copy is now its source (the S735 build never reached the vault);
+CPLBrain#884, stacked on #870, carries `add_noncredit.py` and `split_families.py`. **The listing waits on Sam's
+press:** the public summary (`public_summary` is still NULL) and the record title *Adult Education and Noncredit CPL
+Starting Points*, both set with *Publish to Public Library* on the card; then the next library-publish run lists it.
 
 **LIVE: Publish now shows one status line (#3562, `0159aacb`; Sam's test of Nov 19, COBIx on #3560).** Publishing,
 Deploying, Live (only once the page's own address answers), or Failed with the function's reason (`not_configured`,
@@ -82,13 +84,7 @@ under 10 reads `<10`; buttons open the college's MAP landing page (`reference_da
 107, 108). The full record: [`library_lessons.md`](../../library_lessons.md), *Moved from the lane (S683 Library side
 job)*.
 
-**LIVE (#3909, S744): a Library button opens the landing page on its exhibit.** MAP's landing page takes
-`?Exhibit=<MAP ID>` (Pedro, relayed by COBIx, 2026-11-27; `f-map-landing-exhibit-param-pattern-s744`): the code fills the page's search box and lists that exhibit's
-courses; Possible Qualifications stays unpicked. `reference_data.mjs` `landingButton`/`exhibitParam` pass only codes
-MAP accepts (the pattern and its limits: [`reference-map-landing-page-exhibit-parameter`](../../kb-notes/reference-map-landing-page-exhibit-parameter.md));
-the pick instruction is gone and the drafter is told in `cobi_data.mjs`. Four codes MAP itself refuses (Chaffey
-MAPICI-BP&C-1-001, Laney MAPICI-E&ET-1-001, Modesto Junior MAPICI-E3S--1-001, Cerritos MAPCXA-E&R-1-001) open the page
-alone; renamed, they would work, which is worth passing to Pedro. Cerritos's landing slug on file is `/www.cerritos.edu`.
+**LIVE (#3909, S744): a Library button opens the landing page on its exhibit** (`?Exhibit=<MAP ID>`): moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S753 checkpoint)*.
 
 **The Cable Splicer flyer waits on Sam's press** (`cable-splicer-cpl-opportunities-mwmo31a1`, Apprenticeship Sprint, for
 San Joaquin Adult School; draft, not publicly listed, has a Pages copy). Its five college buttons go to bare landing
