@@ -33,7 +33,13 @@ rows are drafted in `kb/receipts/cpl_memory_s754_rows_2026-11-29.sql` for the co
 
 ## What shipped
 
-LAND: <to be filled by the conductor>
+- **#3975** merged at `979915db` (13:22Z): the night's one land. The 71 records below at nine colleges, display build
+  `099dafa7f650` (18,995 statements; gate Golden West 139; live 18,841, the 32 on older builds unchanged), and three
+  tests made to stand on their own fixture after census 5b2d9ef6 (the first under #3971's rules) turned `main` red
+  from 07:45Z to the merge: the census-label test, `commons_clarity_units`, and the found-pages recall (Coursedog
+  tabs rebuilt with `cd_page()`, 90.3%). The lookup census test now holds Cabrillo 20410 and Lemoore 10954 resolved
+  by a page claim. Allan Hancock's read 46254428490 filed on `claude/s754-finder-paid` (`8fe19c9d`, by 13:12Z) and is
+  not loaded or landed: the next run's first item.
 
 - **#3969** merged at `f9a97815` (07:40Z): the 15 records (26 rows; loads 46234328205 and two followers) and display
   build `ec5874a88566` (18,943 statements, live count 18,779), carrying bars and flags to every displayed program.
@@ -94,6 +100,6 @@ Monterey Peninsula, Southwestern, Canyons, Cosumnes River.
 The checkpoint brief named no PR subscription, check-in or artifact watch; the conductor names any it holds here and
 drops each at sign-off. No COBIx watcher, no scheduled tasks.
 
-SPEND-LINE: <to be filled by the conductor>
-
 Opening line: *Greetings, you are SkyPetrel (Session 755), see SkyGannet's handoff — `docs/session_755_handoff.md` — let's keep rolling with our queue.*
+
+Spend line: conductor model Fable 5.2 as configured (`get_session` not available, serving model unconfirmed); session cost not available (`get_session` absent), paid reads about $5.69 (collection); records collected 71 new, plus #3969's 15 landed; outline rows added 0; substantive PRs merged 2 (#3969, #3975), checkpoints not counted.

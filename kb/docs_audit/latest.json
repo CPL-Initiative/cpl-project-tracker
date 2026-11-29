@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1620,
-    "bytes": 18318423,
+    "bytes": 18319495,
     "over_budget": 6,
     "handoff_max": 755,
     "always_loaded_files": 1,
@@ -26,7 +26,7 @@
       },
       "other": {
         "files": 171,
-        "bytes": 6212233,
+        "bytes": 6212248,
         "over": 2
       },
       "index": {
@@ -51,7 +51,7 @@
       },
       "handoff": {
         "files": 705,
-        "bytes": 5601276,
+        "bytes": 5602333,
         "over": 0
       }
     },
@@ -61,9 +61,9 @@
       "vault_heavy_path": 81
     },
     "vault": {
-      "files": 31703,
-      "bytes": 1662252906,
-      "heavy_bytes": 1250790199,
+      "files": 31775,
+      "bytes": 1663007935,
+      "heavy_bytes": 1251315746,
       "heavy_share": 0.752,
       "ignore_filters": [
         "agent-a23d35255f03f84d0/kb/program_requirements_college",
@@ -245,10 +245,10 @@
       "fixable": false,
       "path": "kb/program_requirements_college",
       "detail": {
-        "bytes": 159634717,
+        "bytes": 160148068,
         "kind": "dir"
       },
-      "message": "directory totals 159,634,717 B inside the vault"
+      "message": "directory totals 160,148,068 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -325,10 +325,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 19603447,
+        "bytes": 19615643,
         "kind": "dir"
       },
-      "message": "directory totals 19,603,447 B inside the vault"
+      "message": "directory totals 19,615,643 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
