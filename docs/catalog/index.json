@@ -17699,7 +17699,7 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 703,
+   "count": 704,
    "docs": [
     {
      "created": "2026-11-29",
@@ -17714,6 +17714,20 @@
      "title": "Session 754 handoff (from SkyAuk, S753, Sam's plain session of 2026-11-29: noncredit and ROPs on Adult Education CPL Starting Points, the confidence bars)",
      "type": null,
      "updated": "2026-11-29"
+    },
+    {
+     "created": "2026-11-29",
+     "governs": [],
+     "n": 753,
+     "path": "docs/session_753_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 753 handoff (from SkyPuffin, S752): EMERGENCY checkpoint",
+     "type": null,
+     "updated": ""
     },
     {
      "created": "2026-11-28",
@@ -29315,5 +29329,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1604
+ "total": 1605
 }
