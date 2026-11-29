@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 6898,
-    "output_tokens": 2668,
+    "output_tokens": 2570,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 2668,
+  "output_tokens": 2570,
   "output_tokens_details": {
-   "thinking_tokens": 1270
+   "thinking_tokens": 1176
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.08095,
- "ms": 22883,
- "seconds": 23.2,
+ "cost_usd": 0.07899,
+ "ms": 21911,
+ "seconds": 22.3,
  "parts": null,
  "error": null,
  "score": {
@@ -274,14 +274,15 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "Catalog codes are printed in a different format from the closed list; matched by number and title: POSC-01/POSC-01H = POLS C1000/POLS C1000H (catalog title 'Essentials of American Political System' differs from the closed-list title 'American Government and Politics' - reviewer should confirm), POSC02/03/04/05 = POLS 2/3/4/5 (subject prefix POSC vs POLS), POSC-07 = POSC 7, ECON-01/02 = ECON 1/2, GEOG02 = GEOG 2, GEOG-12 = GEOG 12, HIST-23 = HIST 23, PHIL02 = PHIL 2, SOC04 = SOCI04 (Introduction to Gender).",
-   "POSC-01H (honors) and POSC-01 are printed as separate rows in Core; recorded as one entry with the honors twin as alternative.",
-   "List A includes a row 'Any course not selected from Core (Total Credits 3.0 - 3.0)': any unused Core course may count toward List A; not recorded as a separate course.",
-   "List B includes a row 'Any course not already used in List A (Total Credits 3.0 - 3.0)': unused List A (or Core) courses may count toward List B.",
-   "List B heading says '3 units' and 'At least one of the following', but prints 'Total Credits 3.0 - 24.0'; recorded stated as 3-24 and minimum 3 units.",
-   "Program total printed as 'Total Credits 18.0 - 39.0' recorded as total_units; no GE pattern, degree total, outcomes or careers are printed on this requisites page."
+   "Catalog codes differ in form from the closed list; matched by title/number: POSC02/03/04/-05 = POLS 2/3/4/5, POSC-07 = POSC 7, ECON-01/02 = ECON 1/2, GEOG02 = GEOG 2, GEOG-12 = GEOG 12, HIST-23 = HIST 23, PHIL02 = PHIL 2, SOC04 = SOCI04.",
+   "POSC-01 'Essentials of American Political System' and POSC-01H (Honors) were matched to POLS C1000 / POLS C1000H 'American Government and Politics' (likely the common-course-numbered replacement); titles differ, so a reviewer should confirm.",
+   "The program total printed is 'Total Credits 18.0 - 39.0', recorded as total_units as printed; the upper bound appears to reflect List B's printed 3.0-24.0 range rather than a typical 18-unit AA-T major.",
+   "List A includes 'Any course not selected from Core' (3 units), i.e., an unused Core course may count toward List A; not recorded as a course entry.",
+   "List B includes 'Any course not already used in List A' (3 units) and is headed 'At least one of the following' with a printed range of 3.0-24.0; recorded as choose_units 3.",
+   "Core is printed as 'The following number of Credits' under 'Core: 9 Units'; read as choose 9 units (three courses) from the listed courses, with POSC-01H as the honors alternative to POSC-01.",
+   "No general education pattern, degree total, outcomes, or careers are printed on this Requisites page."
   ]
  },
- "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "extracted_run": "46256358412",
+ "catalog_year": "2026-2027"
 }

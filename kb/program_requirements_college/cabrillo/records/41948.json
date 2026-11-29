@@ -1,0 +1,605 @@
+{
+ "college": "Cabrillo College",
+ "control_number": "41948",
+ "shape": "degree",
+ "title": "Graphic Design",
+ "award": "A.S. Degree",
+ "source_url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/graphic-design-associate-in-science-a-s-fall-2026",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7804,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7804,
+    "output_tokens": 5381,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 5381,
+  "output_tokens_details": {
+   "thinking_tokens": 2286
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.13884,
+ "ms": 44365,
+ "seconds": 45.3,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 26,
+   "codes": [
+    "AP14A",
+    "AP1A",
+    "AP35",
+    "AP35H",
+    "AP46A",
+    "AP6",
+    "ART27",
+    "ART28",
+    "ART2A",
+    "ART4",
+    "DM1",
+    "DM10",
+    "DM11",
+    "DM12",
+    "DM20",
+    "DM21",
+    "DM22",
+    "DM34",
+    "DM36",
+    "DM4",
+    "DM5",
+    "DM56",
+    "DM57",
+    "DM72",
+    "DM99",
+    "MUS79"
+   ],
+   "flagged": [
+    "AP14A",
+    "AP1A",
+    "AP35",
+    "AP35H",
+    "AP46A",
+    "AP6",
+    "ART27",
+    "ART28",
+    "ART2A",
+    "ART4",
+    "DM1",
+    "DM10",
+    "DM11",
+    "DM12",
+    "DM20",
+    "DM21",
+    "DM22",
+    "DM34",
+    "DM36",
+    "DM4",
+    "DM5",
+    "DM56",
+    "DM57",
+    "DM72",
+    "DM99",
+    "MUS79"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    60.0,
+    68.0
+   ],
+   "stated": [
+    60.0,
+    60.0
+   ],
+   "against": "degree",
+   "ge": [
+    24.0,
+    24.0
+   ],
+   "why": [],
+   "within": true
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 14,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Graphic Design - Associate in Science (A.S.)",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": 5,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cabrillo College General Education",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 24,
+    "max": 24
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Explore typographic design and design principles using industry-standard software to create effective visual design solutions for print, interactive media, digital art, screen media, and website design.",
+    "Apply the graphic design process, utilize creative problem solving, critically evaluate design work, and explore graphic design within different contextual situations in order to develop successful visual communication solutions with a wide range of digital media."
+   ],
+   "careers": [
+    "graphic design",
+    "visual branding",
+    "logo development",
+    "advertising",
+    "promotional design",
+    "digital publishing",
+    "interactive media",
+    "motion media",
+    "digital art",
+    "illustration",
+    "digital image editing",
+    "UI/UX design",
+    "web design",
+    "emerging occupations"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Major Requirements - Core",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 16,
+     "max": 16
+    },
+    "courses": [
+     {
+      "code": "DM1",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM4",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM5",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM36",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Web and User Interface Focus",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Focus Area",
+    "stated": {
+     "min": 15,
+     "max": 19
+    },
+    "courses": [
+     {
+      "code": "DM20",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM22",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM56",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM57",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM72",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Graphic Arts Focus",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Focus Area",
+    "stated": {
+     "min": 19,
+     "max": 20
+    },
+    "courses": [
+     {
+      "code": "ART2A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART4",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART27",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART28",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM11",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AP46A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "DM12",
+        "units": 4,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Digital Imaging and Video Art Focus",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Focus Area",
+    "stated": {
+     "min": 20,
+     "max": 20
+    },
+    "courses": [
+     {
+      "code": "AP1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AP6",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AP14A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AP35",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AP35H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM12",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM34",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AP46A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Student Selected Focus",
+    "rule": "choose_units",
+    "minimum": 19,
+    "option_group": "Focus Area",
+    "stated": {
+     "min": 19,
+     "max": 23
+    },
+    "courses": [
+     {
+      "code": "AP1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AP6",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AP14A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AP35",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AP35H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AP46A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART2A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART4",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART27",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART28",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM10",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM11",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM12",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM20",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM21",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM22",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM34",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM56",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM57",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM72",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DM99",
+      "units": 0.5,
+      "units_max": 12,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUS79",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "No major total is printed; the page prints 'Complete the following number of credits: 60' for the whole degree (recorded as degree_total) with Cabrillo College General Education 24 (ge_units). The sentence 'at least 30 units in the major' is a generic degree rule and not recorded as total_units.",
+   "General electives ('any transferable or degree applicable course') are printed as 0 - 5 units; open_elective_units records the high end, 5, which with GE 24 + core 16 + minimum focus 15 reaches the 60-unit degree total. Reviewer should check.",
+   "The heading 'Major Requirements - Chose One Focus Area' (15-23 credits) is not a block itself; its four focus blocks are recorded in option_group 'Focus Area'.",
+   "Web and User Interface Focus prints 15-19 credits, but its five listed courses total exactly 15 units; recorded as rule 'all'. The 19 upper bound is unexplained.",
+   "Graphic Arts Focus includes a nested sub-block printed as 'Required - Complete the following number of credits: 3-4' with AP46A (3) or DM12 (4); recorded as one entry AP46A with alternative DM12 inside the Graphic Arts block so the option grouping stays intact.",
+   "Digital Imaging and Video Art Focus: the note 'students can take AP1A or AP6' is recorded as AP1A with alternative AP6; AP35H recorded as honors alternative to AP35. With these choices the remaining courses total 20, matching the stated 20.",
+   "Student Selected Focus describes its list as 'recommended electives' to build a focus with a counselor; it is recorded as choose_units 19 (stated 19-23) because completing a focus is required. AP35H recorded as honors alternative to AP35.",
+   "Note on page: students who took DM8 for 1.5 units may use it to meet the major requirement and substitute 2.5 units from another approved elective course. DM8 is not otherwise listed and is not placed in a block.",
+   "Program Outcomes are printed once for this A.S. program and recorded as printed.",
+   "Careers are taken from the sentence 'This degree prepares students in the diverse field of graphic design, including: ...'."
+  ]
+ },
+ "extracted_run": "46242043578",
+ "catalog_year": "2026-2027"
+}

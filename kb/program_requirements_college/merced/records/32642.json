@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7811,
-    "output_tokens": 3775,
+    "output_tokens": 3653,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 3775,
+  "output_tokens": 3653,
   "output_tokens_details": {
-   "thinking_tokens": 1494
+   "thinking_tokens": 1491
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.10674,
- "ms": 30716,
- "seconds": 31.0,
+ "cost_usd": 0.1043,
+ "ms": 29759,
+ "seconds": 29.9,
  "parts": null,
  "error": null,
  "score": {
@@ -83,7 +83,7 @@
    "status": "unequal",
    "computed": [
     18.0,
-    18.0
+    30.0
    ],
    "stated": [
     24.0,
@@ -91,7 +91,7 @@
    ],
    "against": "program",
    "why": [
-    "the blocks sum to 18.0-18.0; the catalog states 24.0-24.0"
+    "the blocks sum to 18.0-30.0; the catalog states 24.0-24.0"
    ]
   },
   "repeated": {
@@ -149,13 +149,13 @@
   },
   "blocks": [
    {
-    "name": "Required Core: 12 units",
-    "rule": "all",
-    "minimum": null,
+    "name": "Required Core: 12 units - Rule Group",
+    "rule": "choose_courses",
+    "minimum": 1,
     "option_group": null,
     "stated": {
-     "min": 12,
-     "max": 12
+     "min": 3,
+     "max": 6
     },
     "courses": [
      {
@@ -170,7 +170,19 @@
        }
       ],
       "catalog_addition": true
-     },
+     }
+    ]
+   },
+   {
+    "name": "Required Core: 12 units - Rule Group",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 6
+    },
+    "courses": [
      {
       "code": "HIST17B",
       "units": 3,
@@ -316,7 +328,7 @@
       "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
+      "catalog_addition": false
      },
      {
       "code": "HIST05",
@@ -337,24 +349,24 @@
       "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
+      "catalog_addition": false
      },
      {
       "code": "POSC04",
       "units": 3,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
+      "catalog_addition": false
      }
     ]
    },
    {
-    "name": "List A",
-    "rule": "all",
-    "minimum": null,
+    "name": "List A - Rule Group",
+    "rule": "choose_courses",
+    "minimum": 1,
     "option_group": null,
     "stated": {
-     "min": 6,
+     "min": 3,
      "max": 6
     },
     "courses": [
@@ -370,7 +382,19 @@
        }
       ],
       "catalog_addition": false
-     },
+     }
+    ]
+   },
+   {
+    "name": "List A - Rule Group",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 6
+    },
+    "courses": [
      {
       "code": "HIST03B",
       "units": 3,
@@ -391,47 +415,34 @@
   "missing_explained": [
    {
     "code": "HIST C1001",
-    "why": "not in the text; catalog prints HIST17A (United States History and United States Constitution) instead"
+    "why": "not in the text; catalog prints HIST17A (United States History and United States Constitution) in its place"
    },
    {
     "code": "HIST C1001H",
-    "why": "not in the text; catalog prints HIST17AH instead"
+    "why": "not in the text; catalog prints HIST17AH in its place"
    },
    {
     "code": "HIST C1002",
-    "why": "not in the text; catalog prints HIST17B (United States History and California State and Local Government) instead"
+    "why": "not in the text; catalog prints HIST17B (United States History and California State and Local Government) in its place"
    },
    {
     "code": "HIST C1002H",
-    "why": "not in the text; catalog prints HIST17BH instead"
+    "why": "not in the text; catalog prints HIST17BH in its place"
    },
    {
     "code": "POLS C1000",
-    "why": "not in the text; catalog prints POSC01 Essentials of American Political System"
-   },
-   {
-    "code": "POLS 2",
-    "why": "not in the text under this code; catalog prints POSC02 with the same title"
-   },
-   {
-    "code": "POLS 3",
-    "why": "not in the text under this code; catalog prints POSC03 with the same title"
-   },
-   {
-    "code": "POLS 4",
-    "why": "not in the text under this code; catalog prints POSC04 with the same title"
+    "why": "not in the text; catalog prints POSC01 Essentials of American Political System in the Elective list"
    }
   ],
   "notes": [
-   "Required Core is printed as '12 units (Total Credits 12.0 - 12.0)' but the only courses printed under it are two rule groups (HIST17A/HIST17AH and HIST17B/HIST17BH, 6 units). List A (6 units) is printed after the Elective block; it may belong to the Required Core. Core 6 + Diversity 3 + Elective 3 + List A 6 = 18, not the stated 24; reviewer should check whether the page is missing a block or misprints the core.",
-   "Each core and List A rule group is printed as 'At least one of the following' with Total Credits 3.0 - 6.0; recorded as one required course with its 'or' alternative.",
-   "HUM01H and HUM02H recorded as honors alternatives of HUM01 and HUM02 in the Diversity block.",
-   "Elective block also allows any HIST or HUM course from the Diversity list not used above.",
-   "Catalog codes HIST17A/AH/B/BH and POSC01-04 do not match closed-list codes (HIST C1001/C1001H/C1002/C1002H, POLS C1000/2/3/4); POSC02-04 share titles with POLS 2-4 and may be the same courses under a different subject prefix. Recorded as catalog additions.",
-   "Catalog codes printed without spaces (e.g., HIST03A, HUM01) were matched to closed-list codes (HIST 03A, HUM 1); some catalog titles differ from the closed list (e.g., ENGL18, HIST22, HIST23, HUM15).",
-   "No program learning outcomes, careers, degree total or GE pattern printed on this Requisites page."
+   "Printed block totals (Required Core 12 = 3+3+3+3, List A 6) sum to 18 units, but the program heading states Total Credits 24.0; a further list (e.g., List B) may be missing from the scraped text.",
+   "Required Core: 12 units (Total Credits 12.0) appears to contain the two US history rule groups, Diversity and Elective; recorded as separate blocks.",
+   "The US history rule groups say 'At least one of the following' with stated 3.0-6.0; the honors versions (HIST17AH, HIST17BH) recorded as alternatives.",
+   "Elective block also accepts any HIST or HUM course from the Diversity list not used to satisfy Diversity; only the printed courses are recorded in the block.",
+   "POSC02, POSC03, POSC04 match closed-list POLS 2, POLS 3, POLS 4 by number and title (subject prefix differs), so marked as not catalog additions; POSC01 and HIST17A/17AH/17B/17BH have codes not on the closed list and are marked catalog additions.",
+   "No general education pattern, degree total, outcomes, or careers are printed in this requisites page."
   ]
  },
- "extracted_run": 43609965348,
- "read_run": "39117489616"
+ "extracted_run": "46256358412",
+ "catalog_year": "2026-2027"
 }

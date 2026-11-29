@@ -12,22 +12,27 @@
   "input_tokens": 40112,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
-  "output_tokens": 23723
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 23244,
+  "output_tokens_details": {
+   "thinking_tokens": 6570
+  }
  },
- "cost_usd": 0.63491,
- "ms": 100422,
- "seconds": 101.8,
+ "cost_usd": 0.62533,
+ "ms": 108777,
+ "seconds": 110.2,
  "parts": 2,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 203,
+   "placed": 211,
    "listed": 290,
-   "share": 0.7,
+   "share": 0.728,
    "missing": [
-    "ARTG105",
-    "ARTG106",
     "ATHLG235",
     "ATHLG236",
     "ATHLG239",
@@ -70,10 +75,6 @@
     "DANCG201",
     "DANCG215",
     "DANCG230",
-    "ECONG170",
-    "ECONG175",
-    "ENGLG110",
-    "ENGLG112",
     "ENGLG281",
     "ETHSG101",
     "ETHSG111",
@@ -81,8 +82,6 @@
     "ETHSG150",
     "ETHSG255",
     "GLSTG230",
-    "HISTG170",
-    "HISTG175",
     "HLEDG100",
     "HLEDG107",
     "HLEDG135",
@@ -116,10 +115,52 @@
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ARTHC1100",
+     "listed": "ARTG105",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ARTHC1200",
+     "listed": "ARTG106",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2001",
+     "listed": "ECONG170",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ECONC2002",
+     "listed": "ECONG175",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ENGLC1002",
+     "listed": "ENGLG112",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ENGLC1003",
+     "listed": "ENGLG110",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1001",
+     "listed": "HISTG170",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "HISTC1002",
+     "listed": "HISTG175",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 63,
+   "count": 55,
    "codes": [
     "ACCTG100",
     "AFSG100",
@@ -130,29 +171,21 @@
     "ARTG138",
     "ARTG145",
     "ARTG160",
-    "ARTHC1100",
-    "ARTHC1200",
     "ASAMG100",
     "BIOLG221",
     "BUSG139",
     "CJG150",
     "DANCG232",
-    "ECONC2001",
-    "ECONC2002",
     "ECONG100",
     "ECONG120",
     "EDUCG210",
     "EDUCG220",
-    "ENGLC1002",
-    "ENGLC1003",
     "ENGLG127",
     "ENGLG204",
     "ENGLG205",
     "ENGLG206",
     "GLSTG100",
     "GLSTG110",
-    "HISTC1001",
-    "HISTC1002",
     "HISTG145",
     "MATHG287",
     "MUSG105",
@@ -195,29 +228,21 @@
     "ARTG138",
     "ARTG145",
     "ARTG160",
-    "ARTHC1100",
-    "ARTHC1200",
     "ASAMG100",
     "BIOLG221",
     "BUSG139",
     "CJG150",
     "DANCG232",
-    "ECONC2001",
-    "ECONC2002",
     "ECONG100",
     "ECONG120",
     "EDUCG210",
     "EDUCG220",
-    "ENGLC1002",
-    "ENGLC1003",
     "ENGLG127",
     "ENGLG204",
     "ENGLG205",
     "ENGLG206",
     "GLSTG100",
     "GLSTG110",
-    "HISTC1001",
-    "HISTC1002",
     "HISTG145",
     "MATHG287",
     "MUSG105",
@@ -291,7 +316,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "2026-2027 Local General Education",
+   "section_heading": "2026-2027 Local General Education — Associate Degree Graduation Requirements",
    "measure": "units",
    "total_units": {
     "min": null,
@@ -2478,11 +2503,11 @@
   "missing_explained": [
    {
     "code": "ART G105",
-    "why": "not in the text; page prints ARTH C1100 instead"
+    "why": "not in the text (Area 3 prints ARTH C1100)"
    },
    {
     "code": "ART G106",
-    "why": "not in the text; page prints ARTH C1200 instead"
+    "why": "not in the text (Area 3 prints ARTH C1200)"
    },
    {
     "code": "ATHL G235",
@@ -2654,19 +2679,19 @@
    },
    {
     "code": "ECON G170",
-    "why": "not in the text; page prints ECON C2001 instead"
+    "why": "not in the text (Area 4 prints ECON C2001)"
    },
    {
     "code": "ECON G175",
-    "why": "not in the text; page prints ECON C2002 instead"
+    "why": "not in the text (Area 4 prints ECON C2002)"
    },
    {
     "code": "ENGL G110",
-    "why": "not in the text; page prints ENGL C1003 instead"
+    "why": "not in the text (Area 1B/3 print ENGL C1003)"
    },
    {
     "code": "ENGL G112",
-    "why": "not in the text; page prints ENGL C1002 instead"
+    "why": "not in the text (Area 3 prints ENGL C1002)"
    },
    {
     "code": "ENGL G281",
@@ -2698,11 +2723,11 @@
    },
    {
     "code": "HIST G170",
-    "why": "not in the text; page prints HIST C1001 instead"
+    "why": "not in the text (HIST C1001 printed)"
    },
    {
     "code": "HIST G175",
-    "why": "not in the text; page prints HIST C1002 instead"
+    "why": "not in the text (HIST C1002 printed)"
    },
    {
     "code": "HLED G100",
@@ -2814,7 +2839,7 @@
    },
    {
     "code": "PSYC G167",
-    "why": "not in the text; page prints ETHS G167 only"
+    "why": "not in the text (only ETHS G167 printed)"
    },
    {
     "code": "SOC G101",
@@ -2826,26 +2851,29 @@
    }
   ],
   "notes": [
-   "The catalog text is the 2026-2027 Local General Education (Associate Degree Graduation Requirements) page, not a page for a CSU General Education Breadth certificate; the areas (1-7E) were read as this award's requirements, but a reviewer should confirm whether a separate CSU GE Breadth page exists.",
-   "The page says 'Completion of a minimum of 24 units as listed under Areas 1 through 7E' and 'additional elective units to total 60 units' as general associate degree requirements; neither was recorded as this certificate's total_units or degree_total.",
-   "The text is cut off in AREA 7E after 'ACCT G100 Introduct'; the rest of Area 7E and any later sections (Notes) are missing, and ACCT G100's units are not printed.",
-   "AREA 7E rule reads 'Select a minimum of 3 semester units, or an additional 3 units from Areas 1-6'.",
-   "AREA 6 also allows 'a course from any Area with an *'; no asterisks appear in the text as captured.",
-   "Area 1A states '(3 units)' though ENGL C1000/C1000E prints 4-6 units.",
-   "Rows printed twice as mirrored 'or' pairs within one area (e.g., ECON G120 or HIST G110 / HIST G110 or ECON G120; PHIL G150 or PSCI G150 / PSCI G150 or PHIL G150; ETHS/GEOG G120, ETHS/PSCI G103, ETHS/SOC G133, ETHS/SOC G134, ETHS/PSCI G181) were recorded once at their first occurrence.",
-   "ART G139 as printed was matched to closed-list code ARTG139.",
-   "THEA G115, G125 and G135 print units '1,2'; recorded as units 1, units_max 2.",
-   "No program learning outcomes or careers are printed in the text.",
-   "Part 2: The text is the 2026-2027 Local General Education page (Associate Degree Graduation Requirements, Areas 1-7E), not a section for the CSU General Education Breadth Certificate of Achievement; the blocks record the GE areas this page prints. A reviewer should confirm the source matches this award.",
-   "Part 2: No certificate total is printed; 'a minimum of 24 units as listed under Areas 1 through 7E' and 'additional elective units to total 60 units' describe the associate degree, so total_units and degree_total stay null.",
-   "Part 2: The Area 7E list is cut off after 'ACCT G100 Introduct'; its courses (likely ATHL, COUN, HLED, KIN, PE and others) are missing from the text.",
-   "Part 2: Area 6 also allows 'a course from any Area with an *'; no asterisks appear in the extracted text.",
-   "Part 2: BIOL G221 (Area 5) is printed but is not in the closed list and not among this part's courses; it is a catalog addition not recorded here.",
-   "Part 2: PSYC G250 is listed in both Area 4 and Area 5 and is recorded in each.",
-   "Part 2: Page also lists Cal-GETC (34 units) as an alternative method; that pattern is not part of this record.",
+   "The award is the CSU General Education Breadth certificate, but the source page is Golden West College's 2026-2027 Local General Education (Associate Degree Graduation Requirements) pattern, Areas 1 through 7E; the closed list matches this local pattern. A reviewer should confirm this is the right page for the award.",
+   "The page states 'Completion of a minimum of 24 units as listed under Areas 1 through 7E' as the local GE option for the associate degree. It gives no total for this certificate, so total_units is left null. The 60-unit and 18-unit major figures are general associate degree rules, not totals for this award.",
+   "1A and 1B each print '(3 units)' in the heading, recorded as stated, although ENGL C1000 prints 4-6 units and ENGL C1003 prints 4.",
+   "The catalog prints ART G139; the closed list stores it as ARTG139 with no space. It is treated as the same closed-list course (catalog_addition false).",
+   "In Area 3 the catalog prints the pairs 'ECON G120 or HIST G110' and 'HIST G110 or ECON G120' as two rows, and likewise 'PHIL G150 or PSCI G150' and 'PSCI G150 or PHIL G150'. Each pair is recorded once, under the first printed row.",
+   "In Area 4 the cross-listed pairs are printed twice: ECON G120/HIST G110, ETHS G103/PSCI G103, ETHS G120/GEOG G120, ETHS G133/SOC G133, ETHS G134/SOC G134 and ETHS G181/PSCI G181. Each is recorded once, under the first printed row.",
+   "Units for 'or' alternatives are printed only on the first row, so alternatives have units null.",
+   "THEA G115, G125 and G135 print '1,2' units, recorded as units 1 and units_max 2.",
+   "Area 6 reads 'Select a course from any Area with an * or complete a minimum of 3 units from below'. No asterisks appear in the extracted text, so the starred courses in other areas cannot be identified.",
+   "Area 7E reads 'Select a minimum of 3 semester units, or an additional 3 units from Areas 1-6'. The text is cut off after 'ACCT G100 Introduct', so the Area 7E list is incomplete. ACCT G100 is recorded with units null.",
+   "Area minimums are recorded as choose_units with stated null, because only 'Select a minimum of 3 semester units' is printed.",
+   "The page navigation also shows 2025-2026 Local General Education and Cal-GETC links. The section read is headed 2026-2027.",
+   "No program outcomes or careers are printed.",
+   "Part 2: The source page is the 2026-2027 Local General Education / Associate Degree Graduation Requirements page, not a section for the CSU General Education Breadth Certificate of Achievement; blocks record the local GE Areas 1-7E printed there. A reviewer should confirm the correct page for this award.",
+   "Part 2: No total for the certificate is printed; the 24-unit local GE minimum, 18-unit major minimum and 60-unit degree sentence are generic associate degree rules and are not recorded as this award's totals.",
+   "Part 2: The Area 7E course list is cut off after 'ACCT G100 Introduct'; many closed-list courses (PE, ATHL, COUN, KIN, HLED, etc.) likely belong there but are not in the text.",
+   "Part 2: PSYC G250 is printed in both Area 4 and Area 5 and is recorded in each block.",
+   "Part 2: Area 6 rule: 'Select a course from any Area with an * or complete a minimum of 3 units from below'; no asterisks appear in the extracted text.",
+   "Part 2: Menu shows 2025-2026 Local General Education while heading shows 2026-2027; check catalog year.",
    "Part 2: No program outcomes or careers are printed.",
    "Read in 2 parts, because one reply could not hold the whole record."
   ]
  },
- "extracted_run": "39688079435"
+ "extracted_run": "46235193055",
+ "catalog_year": "2026-2027"
 }

@@ -154,13 +154,20 @@ check(G.census(one, committed, {}, {}) == G.census(one, committed, {}, {}, colle
 check(G.census(one, committed, {}, {}, college_named={})["college_named_gaps"]["programs"] == 0,
       "an empty hand-in labels none")
 
-# ── the statewide count, on the committed census's own list ───────────────
+# ── the statewide count: the committed census's own list, with every program a file names ─────────────
+# S754: until the first census under S752's rules (run 46239078438) the committed gap list still held the programs a
+# file names, so this section took its subjects from that list alone, and that census left it none (the named are
+# collected now, as fix 1 says). The subjects no longer depend on which census is committed: the committed list, plus
+# each program a file names that it lacks. With no live row handed in, every named program must take its label, so
+# the floor is on the files themselves and the label path runs on their real keys.
 with open(os.path.join(ROOT, "kb", "status", "harvest_gap_census.json"), encoding="utf-8") as fh:
     filed = json.load(fh)
-universe = [{"college": c, "control_number": cn} for c, progs in sorted(filed["programs_by_college"].items())
-            for cn in sorted(progs)]
-check(len(universe) == filed["gap"], "the committed census lists %d programs with no passing record" % filed["gap"])
-relisted = sorted(k for k in named if (filed["programs_by_college"].get(k[0]) or {}).get(k[1]))
+listed = [{"college": c, "control_number": cn} for c, progs in sorted(filed["programs_by_college"].items())
+          for cn in sorted(progs)]
+check(len(listed) == filed["gap"], "the committed census lists %d programs with no passing record" % filed["gap"])
+in_list = {(u["college"], u["control_number"]) for u in listed}
+universe = listed + [{"college": c, "control_number": cn} for c, cn in sorted(named) if (c, cn) not in in_list]
+relisted = sorted(named)
 state_before = G.census(universe, committed, {}, {})
 state_after = G.census(universe, committed, {}, {}, college_named=named)
 col_b = {(m["college"], m["control_number"]) for m in state_before["collected_with_gaps"]["members"]}
@@ -201,8 +208,8 @@ check(written["passing"] == bare["passing"]
       and written["collected_with_gaps"]["programs"] >= bare["collected_with_gaps"]["programs"],
       "and its passing count is a run's with no files; the named move from the gap to the collected (S752)")
 
-print("statewide, on the committed census's own list: %d with no passing record without the files; "
-      "%d of them labeled and collected with the files (%s)" % (len(universe), len(relisted),
+print("statewide, on the committed census's list and the programs a file names: %d with no passing record without "
+      "the files; %d of them labeled and collected with the files (%s)" % (len(universe), len(relisted),
                                                                state_after["college_named_gaps"]["by_cause"]))
 print("%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)

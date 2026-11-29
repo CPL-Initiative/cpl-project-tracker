@@ -2,35 +2,50 @@
  "college": "San Diego Miramar College",
  "programs": 146,
  "with_closed_list": 124,
- "found": 120,
- "extracted": 120,
+ "found": 122,
+ "extracted": 122,
  "errors": 0,
- "passed_machine_checks": 114,
+ "passed_machine_checks": 117,
  "failed": {
-  "coverage": 1,
+  "coverage": 2,
   "invented": 0,
-  "arithmetic": 6,
+  "arithmetic": 3,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 9.65,
- "cost_per_program": 0.0804,
+ "cost_usd_run": 0.4,
+ "cost_usd_filed": 9.8,
+ "cost_per_program": 0.0803,
+ "extract_calls": 4,
+ "extract_failed": [],
  "not_found": [
   {
    "control_number": "30512",
    "title": "Graphics",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u"
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
   },
   {
    "control_number": "30532",
    "title": "Graphics",
-   "award": "A.A. Degree"
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
   },
   {
    "control_number": "36254",
    "title": "Accountancy for Enrolled Agents",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units"
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active - Teachout Only"
   }
  ],
- "run": "38355780721"
+ "run": "46242834508"
 }

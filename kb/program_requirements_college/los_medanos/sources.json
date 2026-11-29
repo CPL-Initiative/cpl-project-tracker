@@ -86,7 +86,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.882,
+  "coverage": 0.941,
   "codes_found": [
    "BUS109",
    "BUS18",
@@ -98,6 +98,7 @@
    "BUS35C",
    "BUS58",
    "BUS59",
+   "COMSC40",
    "MANGT50",
    "MANGT60",
    "MANGT65",
@@ -114,11 +115,13 @@
     "title": 0.667,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 17,
-  "text_chars": 2156
+  "text_chars": 2156,
+  "text_truncated": false
  },
  {
   "control_number": "01536",
@@ -346,12 +349,38 @@
   "title": "Registered Nursing",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/registered-nursing-associate-of-science-as-summer-2022",
+   "title": "Registered Nursing Associate of Science (AS)",
+   "h1": "Registered Nursing Associate of Science (AS)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2983,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/registered-nursing-associate-of-science-as-summer-2022",
+    "title": "Registered Nursing Associate of Science (AS)",
+    "h1": "Registered Nursing Associate of Science (AS)",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88
+  }
  },
  {
   "control_number": "01554",
@@ -1132,13 +1161,18 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.5,
+  "coverage": 1.0,
   "codes_found": [
    "CNT30",
    "CNT31",
    "CNT32",
    "CNT37",
-   "CNT61"
+   "CNT61",
+   "COMSC10",
+   "COMSC11",
+   "COMSC12",
+   "COMSC40",
+   "COMSC91"
   ],
   "source": {
    "url": "https://lmc.elumenapp.com/catalog/26-27/program/computer-applications-support-specialist-associate-of-science-degree-as-fall-2026",
@@ -1150,35 +1184,89 @@
     "title": 1.0,
     "section": "as",
     "section_line": "computer applications support specialist associate of science degree (as)",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 10,
-  "text_chars": 1659
+  "text_chars": 1659,
+  "text_truncated": false
  },
  {
   "control_number": "30467",
   "title": "Information Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "BUS59",
+   "COMSC10",
+   "COMSC11",
+   "COMSC12",
+   "COMSC120",
+   "COMSC121",
+   "COMSC122",
+   "COMSC40",
+   "COMSC44",
+   "COMSC51",
+   "COMSC91",
+   "STATC1000"
+  ],
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/information-technology-associate-of-science-degree-as-fall-2026",
+   "title": "Information Technology Associate of Science Degree (AS)",
+   "h1": "Information Technology Associate of Science Degree (AS)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "as",
+    "section_line": "information technology associate of science degree (as)",
+    "section_fit": 1.0,
+    "exact": 0
+   }
+  },
   "listed": 12,
-  "text_chars": 0
+  "text_chars": 1715,
+  "text_truncated": false
  },
  {
   "control_number": "30468",
   "title": "Information Technology (Advanced)",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "COMSC10",
+   "COMSC11",
+   "COMSC12",
+   "COMSC120",
+   "COMSC121",
+   "COMSC122",
+   "COMSC40",
+   "COMSC44",
+   "COMSC51",
+   "COMSC91"
+  ],
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/information-technology-advanced-certificate-of-achievement-coa-fall-2026",
+   "title": "Information Technology (Advanced) Certificate of Achievement (COA)",
+   "h1": "Information Technology (Advanced) Certificate of Achievement (COA)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "information technology (advanced) certificate of achievement (coa)",
+    "section_fit": 0.5,
+    "exact": 0
+   }
+  },
   "listed": 10,
-  "text_chars": 0
+  "text_chars": 1722,
+  "text_truncated": false
  },
  {
   "control_number": "30469",
@@ -1243,12 +1331,31 @@
   "title": "Computer Applications Support Specialist (Basic)",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "CNT37",
+   "COMSC10",
+   "COMSC40",
+   "COMSC91"
+  ],
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/computer-applications-support-specialist-basic-certificate-of-achievement-fall-2026",
+   "title": "Computer Applications Support Specialist (Basic) Certificate of Achievement",
+   "h1": "Computer Applications Support Specialist (Basic) Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "computer applications support specialist (basic) certificate of achievement",
+    "section_fit": 0.8,
+    "exact": 1
+   }
+  },
   "listed": 4,
-  "text_chars": 0
+  "text_chars": 1182,
+  "text_truncated": false
  },
  {
   "control_number": "30835",
@@ -1516,12 +1623,38 @@
   "title": "Basic Law Enforcement Academy - Intensive",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/basic-law-enforcement-academy-intensive-certificate-of-achievement-coa-spring-2022",
+   "title": "Basic Law Enforcement Academy-Intensive Certificate of Achievement (COA)",
+   "h1": "Basic Law Enforcement Academy-Intensive Certificate of Achievement (COA)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2010,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/basic-law-enforcement-academy-intensive-certificate-of-achievement-coa-spring-2022",
+    "title": "Basic Law Enforcement Academy-Intensive Certificate of Achievement (COA)",
+    "h1": "Basic Law Enforcement Academy-Intensive Certificate of Achievement (COA)",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88
+  }
  },
  {
   "control_number": "32029",
@@ -1529,7 +1662,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.864,
+  "coverage": 0.898,
   "codes_found": [
    "ACS10",
    "ADJUS110",
@@ -1555,6 +1688,8 @@
    "ETHN110",
    "ETHN120",
    "ETHN45",
+   "HIST29",
+   "HIST30",
    "HIST31",
    "HIST34",
    "HIST35",
@@ -1593,11 +1728,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "liberal arts: behavioral science and social science, associate of arts",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 59,
-  "text_chars": 4837
+  "text_chars": 4837,
+  "text_truncated": false
  },
  {
   "control_number": "32030",
@@ -1605,7 +1742,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.972,
+  "coverage": 1.0,
   "codes_found": [
    "ANTHR1",
    "ASTRO10",
@@ -1626,6 +1763,7 @@
    "CHEM29",
    "CHEM6",
    "CHEM7",
+   "COMSC40",
    "ENGIN10",
    "MATH155",
    "MATH210",
@@ -1653,11 +1791,13 @@
     "title": 1.0,
     "section": "aa",
     "section_line": "liberal arts: math and science, associate of arts",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 36,
-  "text_chars": 3548
+  "text_chars": 3548,
+  "text_truncated": false
  },
  {
   "control_number": "32031",
@@ -1772,7 +1912,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.862,
+  "coverage": 0.931,
   "codes_found": [
    "ANTHR5",
    "ANTHR6",
@@ -1782,6 +1922,8 @@
    "ECON5",
    "FRNCH60",
    "FRNCH61",
+   "HIST29",
+   "HIST30",
    "HIST31",
    "HIST34",
    "HIST35",
@@ -1810,11 +1952,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "history associate of arts degree for transfer (aat)",
-    "section_fit": 0.333
+    "section_fit": 0.333,
+    "exact": 0
    }
   },
   "listed": 29,
-  "text_chars": 4079
+  "text_chars": 4079,
+  "text_truncated": false
  },
  {
   "control_number": "32221",
@@ -1852,12 +1996,38 @@
   "title": "Criminal Investigations",
   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://lmc.elumenapp.com/catalog/26-27/program/criminal-investigations-certificate-of-achievement-coa-summer-2022",
+   "title": "Criminal Investigations Certificate of Achievement (COA)",
+   "h1": "Criminal Investigations Certificate of Achievement (COA)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2144,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://lmc.elumenapp.com/catalog/26-27/program/criminal-investigations-certificate-of-achievement-coa-summer-2022",
+    "title": "Criminal Investigations Certificate of Achievement (COA)",
+    "h1": "Criminal Investigations Certificate of Achievement (COA)",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88
+  }
  },
  {
   "control_number": "32228",
@@ -2881,11 +3051,13 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.5,
+  "coverage": 0.667,
   "codes_found": [
    "ECON5",
    "ECONC2001",
    "ECONC2002",
+   "HIST29",
+   "HIST30",
    "HIST40",
    "POLSC1000",
    "STATC1000"
@@ -2900,11 +3072,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "political science associate of arts degree for transfer (aa-t)",
-    "section_fit": 0.667
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 12,
-  "text_chars": 3302
+  "text_chars": 3302,
+  "text_truncated": false
  },
  {
   "control_number": "38619",
@@ -3079,7 +3253,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.8,
+  "coverage": 0.867,
   "codes_found": [
    "ACS10",
    "ADJUS110",
@@ -3099,6 +3273,8 @@
    "ECONC2002",
    "ENGLC1000",
    "ENGLC1001",
+   "HIST29",
+   "HIST30",
    "PHIL120",
    "POLSC1000",
    "SJS136",
@@ -3116,11 +3292,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "law, public policy and society, associate in arts for transfer",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 30,
-  "text_chars": 5037
+  "text_chars": 5037,
+  "text_truncated": false
  },
  {
   "control_number": "42679",

@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 80,
  "with_closed_list": 63,
- "started": "2026-10-19T13:24:33Z",
+ "started": "2026-11-29T10:24:03Z",
  "scope": null,
  "sitemap": {
   "url": "https://taftcollege.smartcatalogiq.com/sitemap.xml",
@@ -14,23 +14,353 @@
   "nested": 0,
   "program_pages": 0,
   "refused": null,
-  "errors": null
+  "errors": null,
+  "failed": null,
+  "challenged": null
  },
- "index_fallback": 65,
- "pages_read": 168,
- "child_pages": 103,
+ "index_fallback": 66,
+ "index_failed": [],
+ "listing_failed": 0,
+ "pages_read": 170,
+ "pages_listed": 170,
+ "pages_answered": 170,
+ "child_pages": 104,
  "banner_h1": null,
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 57,
+   "hits": 46,
+   "recall": 0.807,
+   "false": 2,
+   "false_off_own": 2,
+   "false_no_claims": 2,
+   "shared": 0,
+   "false_matches": [
+    {
+     "control_number": "02099",
+     "title": "Physical Education",
+     "page": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/physical-education/physical-education-associate-in-arts"
+    },
+    {
+     "control_number": "31290",
+     "title": "Art History",
+     "page": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/art-history-for-transfer/art-history-associate-in-arts-degree-for-transfer"
+    },
+    {
+     "control_number": "02099",
+     "title": "Physical Education",
+     "award": "A.A. Degree",
+     "page": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/physical-education/physical-education-associate-in-arts",
+     "h1": "Physical Education: Associate of Arts"
+    },
+    {
+     "control_number": "31290",
+     "title": "Art History",
+     "award": "A.A- T Degree",
+     "page": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/art-history-for-transfer/art-history-associate-in-arts-degree-for-transfer",
+     "h1": "Art History: Associate in Arts Degree for Transfer"
+    }
+   ],
+   "no_claims_matches": [
+    {
+     "control_number": "02099",
+     "title": "Physical Education",
+     "award": "A.A. Degree",
+     "page": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/physical-education/physical-education-associate-in-arts",
+     "h1": "Physical Education: Associate of Arts"
+    },
+    {
+     "control_number": "31290",
+     "title": "Art History",
+     "award": "A.A- T Degree",
+     "page": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/art-history-for-transfer/art-history-associate-in-arts-degree-for-transfer",
+     "h1": "Art History: Associate in Arts Degree for Transfer"
+    }
+   ],
+   "searches": false,
+   "score": 74,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 17,
+  "by_result": {
+   "found": 12,
+   "not_matched": 5
+  },
+  "found": 12,
+  "found_active": 12,
+  "found_pages": 12,
+  "found_programs": [
+   {
+    "control_number": "02092",
+    "title": "General Business",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/general-business/general-business-associate-in-science",
+    "h1": "General Business: Associate of Science",
+    "page_title": "Taft College - General Business: Associate of Science",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "02094",
+    "title": "Business Administration",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/business-administration/business-administration-associate-of-arts",
+    "h1": "Business Administration: Associate of Arts",
+    "page_title": "Taft College - Business Administration: Associate of Arts",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "02115",
+    "title": "Early Care, Education & Family Studies",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-associate-in-science",
+    "h1": "Early Care, Education, and Family Studies: Associate of Science",
+    "page_title": "Taft College - Early Care, Education, and Family Studies: Associate of Science",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "10426",
+    "title": "Administrative Services",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-associate-of-science",
+    "h1": "Administrative Services: Associate of Science",
+    "page_title": "Taft College - Administrative Services: Associate of Science",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "18009",
+    "title": "Management",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/management/management-certificate-of-achievement",
+    "h1": "Management: Certificate of Achievement",
+    "page_title": "Taft College - Management: Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "19514",
+    "title": "Early Care, Education & Family Studies",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-certificate-of-achievement",
+    "h1": "Early Care, Education, and Family Studies: Certificate of Achievement",
+    "page_title": "Taft College - Early Care, Education, and Family Studies: Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "19723",
+    "title": "Management",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/management/management-associate-in-science",
+    "h1": "Management: Associate of Science",
+    "page_title": "Taft College - Management: Associate of Science",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "20602",
+    "title": "Administrative Services",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-certificate-of-achievement",
+    "h1": "Administrative Services: Certificate of Achievement",
+    "page_title": "Taft College - Administrative Services: Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "20605",
+    "title": "Direct Support Education",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/direct-support-education/direct-support-education-certificate-of-achievement",
+    "h1": "Direct Support Education: Certificate of Achievement",
+    "page_title": "Taft College - Direct Support Education: Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "30010",
+    "title": "Liberal Arts Arts and Humanities",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-arts-and-humanities-associate-in-arts",
+    "h1": "Liberal Arts Area of Emphasis: Arts and Humanities: Associate of Arts",
+    "page_title": "Taft College - Liberal Arts Area of Emphasis: Arts and Humanities: Associate of Arts",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
+   },
+   {
+    "control_number": "30011",
+    "title": "Liberal Arts: Business and Technology",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-business-and-technology-associate-in-arts",
+    "h1": "Liberal Arts Area of Emphasis: Business and Technology: Associate of Arts",
+    "page_title": "Taft College - Liberal Arts Area of Emphasis: Business and Technology: Associate of Arts",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
+   },
+   {
+    "control_number": "30012",
+    "title": "Liberal Arts: Communication",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-communication-associate-in-arts",
+    "h1": "Liberal Arts Area of Emphasis: Communication: Associate of Arts",
+    "page_title": "Taft College - Liberal Arts Area of Emphasis: Communication: Associate of Arts",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "17861",
+    "title": "Direct Support Education",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/direct-support-education/disability-services-education-associate-in-science, https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/disability-services/direct-support-education-associate-in-science"
+   },
+   {
+    "control_number": "30013",
+    "title": "Liberal Arts Health and Physical Education",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "its page went to closed-list 02099 (Physical Education)",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-health-and-physical-education-associate-in-arts",
+    "h1": "Liberal Arts Area of Emphasis: Health and Physical Education: Associate of Arts",
+    "awards": [
+     "aa"
+    ]
+   },
+   {
+    "control_number": "30281",
+    "title": "Master Teacher in Early Care Education & Family Studies",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "30282",
+    "title": "Associate Teacher in Early Care, Education, and Family Studies",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "30283",
+    "title": "Teacher in Early Care, Education, and Family Studies",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 34,
+   "right": 30,
+   "wrong": 1,
+   "not_found": 3,
+   "recall": 0.882,
+   "wrongs": [
+    {
+     "control_number": "02099",
+     "title": "Physical Education",
+     "award": "A.A. Degree",
+     "found": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/physical-education/physical-education-associate-in-arts",
+     "read_from": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-health-and-physical-education-associate-in-arts"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "02099",
+     "title": "Physical Education",
+     "award": "A.A. Degree",
+     "found": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/physical-education/physical-education-associate-in-arts",
+     "read_from": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-health-and-physical-education-associate-in-arts"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 88,
+   "filed": 9,
+   "unfiled": {
+    "rule A": 3
+   }
+  }
+ },
  "loads": 172,
- "seconds": 904.2,
- "found": 58,
+ "seconds": 876.5,
+ "found": 67,
  "by_method": {
-  "no_closed_list": 17,
-  "not_found": 3,
-  "page_claimed": 2,
+  "catalog_lookup": 9,
+  "no_closed_list": 8,
+  "not_found": 4,
+  "page_claimed": 1,
   "sitemap_page": 58
  },
  "shared_pages": {},
  "not_found": [
+  {
+   "control_number": "46186",
+   "title": "Speech Language Pathology Aide",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Approved"
+  },
   {
    "control_number": "46197",
    "title": "Environmental Health and Safety",
@@ -50,12 +380,13 @@
     "why": "coarse net: the page's code tokens name 3 of 8 listed courses",
     "error": null,
     "chars": {
-     "body": 9805,
-     "content": 16684,
+     "body": 9832,
+     "content": 16710,
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "46198",
@@ -63,7 +394,8 @@
    "award": "A.S. Degree",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Approved"
   },
   {
    "control_number": "46318",
@@ -84,24 +416,16 @@
     "why": "coarse net: the page's code tokens name 0 of 13 listed courses",
     "error": null,
     "chars": {
-     "body": 5862,
-     "content": 12561,
+     "body": 5889,
+     "content": 12587,
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Approved"
   }
  ],
  "page_claimed": [
-  {
-   "control_number": "32456",
-   "title": "Administration of Justice",
-   "award": "A.S. T Degree",
-   "pages": [
-    "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/associate-in-arts-in-law-public-policy-and-society-for-transfer-for-transfer/law-public-policy-and-society-associate-in-arts-degree-for-transfer",
-    "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/criminal-justice-administration/criminal-justice-administration-associate-in-science"
-   ]
-  },
   {
    "control_number": "46319",
    "title": "Liberal Arts Pre-Nursing / Pre-Dental Hygiene",
@@ -110,33 +434,428 @@
     "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-allied-health-associate-in-arts",
     "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-math-and-science-associate-in-arts",
     "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/kinesiology-for-transfer/kinesiology-associate-in-arts-degree-for-transfer",
-    "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/requirements-for-degrees-and-certificates/associate-degree-and-general-education-philosophy",
-    "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/transfer-studies-cal-getc/csu-ge-breadth-certificate-of-achievement",
-    "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/transfer-planning-guide/general-education-certification-process/taft-college-cal-getc"
-   ]
+    "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/requirements-for-degrees-and-certificates/associate-degree-and-general-education-philosophy"
+   ],
+   "status": "Active"
   }
  ],
+ "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 7,
+  "0.5-0.8": 6,
   "0.8-1.0": 11,
-  "1.0": 40
+  "1.0": 41
  },
  "would_extract": {
   "against": "kb/program_requirements_college/taft",
-  "kept": 57,
-  "programs": 1,
+  "kept": 56,
+  "kept_moved": 0,
+  "programs": 10,
   "list": [
    {
-    "control_number": "30284",
-    "title": "Administrative Services II",
-    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-ii-certificate-of-achievement",
-    "coverage": 0.75,
-    "was_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/general-business/general-business-associate-in-science",
-    "was_coverage": 0.75,
+    "control_number": "02092",
+    "title": "General Business",
+    "award": "A.S. Degree",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/general-business/general-business-associate-in-science",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "02094",
+    "title": "Business Administration",
+    "award": "A.A. Degree",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/business-administration/business-administration-associate-of-arts",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "02115",
+    "title": "Early Care, Education & Family Studies",
+    "award": "A.S. Degree",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-associate-in-science",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "10426",
+    "title": "Administrative Services",
+    "award": "A.S. Degree",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-associate-of-science",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18009",
+    "title": "Management",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/management/management-certificate-of-achievement",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19514",
+    "title": "Early Care, Education & Family Studies",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-certificate-of-achievement",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19723",
+    "title": "Management",
+    "award": "A.S. Degree",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/management/management-associate-in-science",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "20602",
+    "title": "Administrative Services",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-certificate-of-achievement",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "20605",
+    "title": "Direct Support Education",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/direct-support-education/direct-support-education-certificate-of-achievement",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "32456",
+    "title": "Administration of Justice",
+    "award": "A.S. T Degree",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administration-of-justice-for-transfer/administration-of-justice-associate-in-science-degree-for-transfer",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "page_claimed"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "02092",
+   "02094",
+   "02115",
+   "10426",
+   "18009",
+   "19514",
+   "19723",
+   "20602",
+   "20605",
+   "32456"
+  ],
+  "not_named": [
+   {
+    "control_number": "38661",
+    "title": "CSU GE-Breadth",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/transfer-studies-cal-getc/csu-ge-breadth-certificate-of-achievement",
+    "coverage": 0.81,
+    "was_url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/transfer-studies-cal-getc/csu-ge-breadth-certificate-of-achievement",
+    "was_coverage": 0.81,
     "was_method": "sitemap_page"
    }
-  ]
+  ],
+  "refused_passing": [],
+  "forced_unbound": []
  },
- "run": "39259699774"
+ "fingerprints": {
+  "02091": {
+   "sha256": "e8d65faeefbca5f460a27ec3480bccf0b03bc195c68bd021f573cc83103037c8",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/biology/biology-associate-of-science"
+  },
+  "02092": {
+   "sha256": "5534eaf55934621176750af425b5afa154e2cbfeec42d6595e815a25494761b4",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/general-business/general-business-associate-in-science"
+  },
+  "02094": {
+   "sha256": "837425bdfc5f80bc739e16bf42df6b96b05fef5734c4be5ab9941495a6015369",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/business-administration/business-administration-associate-of-arts"
+  },
+  "02099": {
+   "sha256": "a2daf11da350892bc416896c6c8b290684d3130ff3891f62ec90f46eea9e9d19",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-health-and-physical-education-associate-in-arts"
+  },
+  "02107": {
+   "sha256": "dff148eae2177b61f90f2345b1730d0b3d032bd2d3f6e4f5057b256b7aede7a7",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/art/art-associate-of-arts"
+  },
+  "02112": {
+   "sha256": "484832e59095d074812a703d31ffd1d4d1c919c4fca0bb29d033c31b5070729f",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/mathematics/mathematics-associate-in-arts"
+  },
+  "02113": {
+   "sha256": "ff12c898c182862d9b0b48320246cc31abc9c3517bdd37c151714fe8a4cf0fa6",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/physical-science/physical-science-associate-in-science"
+  },
+  "02115": {
+   "sha256": "527c75dfaa298d49f1a4d359f9059bfb6e8818b228f4174eaebb1e4878c788fc",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-associate-in-science"
+  },
+  "10426": {
+   "sha256": "e1e0b0408c8304afc323a560ac856e1f13db29c38ff8d7eb67120f963d88017d",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-associate-of-science"
+  },
+  "14669": {
+   "sha256": "6ee0ed1549eb0a0c3809462742ea3778d9b77335ddbb0edf60b9c056c1a58818",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/graphic-arts/certificate"
+  },
+  "15508": {
+   "sha256": "adff686b115c8a464b706418e738474ea4893dfd01a7903d5ec16bedb75dd4ea",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-intervention-assistant-ii-certificate-of-achievement"
+  },
+  "15509": {
+   "sha256": "cd699930f5ba29a3377dd9a959a3462e7785d313e8690859065a961240eaa06e",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-intervention-assistant-i-certificate-of-achievement"
+  },
+  "16725": {
+   "sha256": "3697c326c6dcf0e056fbfe5df493f1858a48efe42104e733b65a7cbf5d04d099",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/occupational-safety-and-health/occupational-safety-and-health-associate-in-science"
+  },
+  "18009": {
+   "sha256": "92b1943d996b1ddc332a6c7b575d8d27d1383e1e7d78fc40df946a0739fac0f4",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/management/management-certificate-of-achievement"
+  },
+  "19514": {
+   "sha256": "523dc4cb87c24600dcf175d8bf0e665207d64c2f00d61939460f1e5357d3b593",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-care-education-and-family-studies/early-care-education-and-family-studies-certificate-of-achievement"
+  },
+  "19722": {
+   "sha256": "0832857f3c49a22c0c03a5c981c9df3abd236ff1a3a5f65efdc9ed83a9e0d492",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/welding-technology/welding-technology-associate-in-science"
+  },
+  "19723": {
+   "sha256": "f8ae459afe2a16e5e274b45df51f45a855a5b3a9c2bdb5a8398d6b1966485149",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/management/management-associate-in-science"
+  },
+  "20602": {
+   "sha256": "ccf394f60993f87a9a693f5978ae97745c3285834373559ccf213c414fdd8677",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-certificate-of-achievement"
+  },
+  "20605": {
+   "sha256": "2f8bba7979df403ea7508ee4c7d5f72ae0ecf9256ae60abd10143273a98a7557",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/direct-support-education/direct-support-education-certificate-of-achievement"
+  },
+  "30009": {
+   "sha256": "03169450160d6ec117cd0e0f2dcc69d11b120c15775ed76c598c6c4dc91333fe",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-allied-health-associate-in-arts"
+  },
+  "30014": {
+   "sha256": "0c3102647cd6e8af483318b55ab9cab0698c460c05903e4419eab04637a743f2",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-math-and-science-associate-in-arts"
+  },
+  "30015": {
+   "sha256": "7f97cc8572b750ea28dd706e64f7856a3eecf24c911a04b8b581bd89b0304213",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-natural-science-life-science-associate-in-arts"
+  },
+  "30016": {
+   "sha256": "646a7de106d7b70f11ed51a99f5eaef98d00fd38291acb078b530cdf474bd6de",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-natural-science-physical-science-associate-in-arts"
+  },
+  "30284": {
+   "sha256": "beb4f17e951ad57a69ce3ad28ac39b18b857629e2aa9ca9e2c9a176a9237184e",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administrative-services/administrative-services-ii-certificate-of-achievement"
+  },
+  "31290": {
+   "sha256": "9fb9460a281f5bffd496138428d09819b8de1ab5872adeb7ef43bbc1c0ea6647",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/art-history-for-transfer"
+  },
+  "31443": {
+   "sha256": "eedad1ff9895a684c8fe9d4511aeb03d0b9aca973597969045a55e739bfe1915",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/early-childhood-education-for-transfer/early-childhood-education-associate-in-science-degree-for-transfer"
+  },
+  "31460": {
+   "sha256": "0ec4208b2dd52d8b36ae062aeb9f6a57b79520ef21bed0ba5bcc71bb9d517be9",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/studio-arts-for-transfer/studio-arts-associate-in-arts-degree-for-transfer"
+  },
+  "32259": {
+   "sha256": "4d0b9568d45997384e2780202e373f5f0db462785bdfece21701620bd1b1f471",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/english-for-transfer/english-associate-in-arts-degree-for-transfer"
+  },
+  "32456": {
+   "sha256": "2a46def655c9d22a7f7488de7c5986aeffd712537d717776c9b224d5680caa76",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/administration-of-justice-for-transfer/administration-of-justice-associate-in-science-degree-for-transfer"
+  },
+  "35547": {
+   "sha256": "d743c20f36ca07f61eebb65f9acdcf5bd227bb77f0a958709b0dabd7b01a99b7",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/biology-for-transfer/biology-associate-in-science-degree-for-transfer"
+  },
+  "36178": {
+   "sha256": "a8e01bb759d2750317ae7961e408227e9d3d531c7d0a3c3bbc9ac0456bc4d836",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/court-reporting/court-reporting-certificate-of-achievement"
+  },
+  "36460": {
+   "sha256": "47d3985014d6daf86ad87829c8524972ccc72014719ffc0951cafb1a506dd413",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/welding-technology/pipe-code-welding-certificate-of-achievement"
+  },
+  "36461": {
+   "sha256": "0286fc634b65393f0105a3c591ae91fd372f778ae1aab8f9558e8303de5faa45",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/welding-technology/structural-code-welding-certificate-of-achievement"
+  },
+  "36763": {
+   "sha256": "693fd8865bab003ef0b18718c9e1717a4c33f1debe88774f6c9b81d8b8f5c77c",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/spanish-for-transfer/spanish-associate-in-arts-degree-for-transfer"
+  },
+  "36928": {
+   "sha256": "a132d93c324cf46128f976280c885e713d10eec9648d3cc14eaa2e9cfad69a23",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/energy-technology/energy-technology-associate-in-science"
+  },
+  "37366": {
+   "sha256": "bcc725bfc08b0090a5088bfa9a2425c80e893f160783747f67d529351305a2c7",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/economics-for-transfer/economics-degree-for-transfer"
+  },
+  "38661": {
+   "sha256": "dcb60a76cb49a94f59a46576f060bed924bae62c89dd15df9f9f2cd401fae7fb",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/transfer-studies-cal-getc/csu-ge-breadth-certificate-of-achievement"
+  },
+  "38662": {
+   "sha256": "88c22e9d3a6f185b2276606e0428fb7fa30ba246df3480038c9a4742faa1e8af",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/requirements-for-degrees-and-certificates/associate-degree-and-general-education-philosophy"
+  },
+  "40076": {
+   "sha256": "abfb5f36abb54938487d68452c1e74f4268113794d22612fb3cf21146a1cb985",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/disability-services/direct-support-education-associate-in-science"
+  },
+  "40272": {
+   "sha256": "7a49bc3fe2c573eb1ac054acfba48b3c48951b9a25f71163eacf43e2212bfb16",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/elementary-teacher-education-for-transfer/economics-degree-for-transfer"
+  },
+  "40806": {
+   "sha256": "309e3b5018b371e5e26c354bee879dd6f7d1172c3cf4180655edfdf8cbd4ded3",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/dental-hygiene/dental-hygiene-associate-in-science"
+  },
+  "41722": {
+   "sha256": "ed71a6cd5fa8a094eb0206821c6dd083e69993e93059967c091056118f4aab23",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/industrial-electronics/industrial-electronics-associate-in-science"
+  },
+  "41771": {
+   "sha256": "ca1fce81da0fce029cc62402c98e376e8c1f49686550c97511b514be915c27b0",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/business-administration-for-transfer/business-administration-for-transfer-associate-in-science"
+  },
+  "43025": {
+   "sha256": "7e1331e5cc855db58d82d066a4b55d436a3183ab6dc56dcba7f843b5ecc2d31f",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/associate-in-arts-in-law-public-policy-and-society-for-transfer-for-transfer/law-public-policy-and-society-associate-in-arts-degree-for-transfer"
+  },
+  "43511": {
+   "sha256": "995707c36c4c4ba8898f4eab2fb41a704ac5469c4fdf707f00e878451592e8b4",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/engineering/engineering-associate-in-science"
+  },
+  "43601": {
+   "sha256": "021b347514ac7e844a05aa534bfb3828b91cba6cad91957a0cbd14c2fb722ea7",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/dental-hygiene-bachelor-of-science/bachelor-of-science-dental-hygiene-administration"
+  },
+  "44006": {
+   "sha256": "1005732cee6bea69c266809edb3a54ae7a3f2ca663fcb9fd6529ba28ed74e49c",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/kinesiology-sport-management-associate-in-arts/kinesiology-sport-management-associate-in-arts"
+  },
+  "44343": {
+   "sha256": "682f6fcb162ea54fb3f91fecf175b611f6e9396adce7d96a8100499e3f6c4f85",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/kinesiology-associate-in-arts/kinesiology-associate-in-arts"
+  },
+  "44521": {
+   "sha256": "c3df7b01e081747b76ab91548b9891027b8f984975824ee5860a7c7291903b0f",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/court-reporting/court-reporting-associate-in-science"
+  },
+  "44582": {
+   "sha256": "92ddde108925456dadfc8d02ea0ef0ad790dd44d74c99515082cec9a01fb28f6",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/paramedic/paramedic-certificate-of-achievement"
+  },
+  "44611": {
+   "sha256": "7bc782b663cf95f569725837ccecabe84655f2bd4f47943c43bef93ce6cf7e20",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/communication-studies/business-administration-associate-in-science-degree-for-transfer"
+  },
+  "44612": {
+   "sha256": "c0abe48fbfba582341472adeadad62f09019052f9cf1676ba0ab523216b9abc5",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/history-for-transfer/history-associate-in-arts-degree-for-transfer"
+  },
+  "44615": {
+   "sha256": "62748d338b539e1a2d68876eee507e65bc27d4af0c0447dacf84e22bbffc632a",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/medical-assisting-administrative/certificate"
+  },
+  "44621": {
+   "sha256": "68a8c0ed94a44c4e7d79928950d532b7a8e44ce5aa1abeec3c6f670ef3465540",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/medical-assisting-clinical/certificate"
+  },
+  "44656": {
+   "sha256": "f0298d6be50c8f3e7b5b9b3b279d0b17c1ba4a0d604857c203b5432ab8cd498c",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/computer-science-for-transfer/associate-in-science"
+  },
+  "44749": {
+   "sha256": "0bf3a294f44b4c1d89a098be20b9bfb19994b77b0fca6dd1c3125c5d7071aa88",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/sociology-for-transfer/sociology-associate-in-arts-degree-for-transfer"
+  },
+  "45145": {
+   "sha256": "d8b1562a0a8d9427091a189ec1c3aee9077eacc387e2816d2fd26e2807d0f678",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/kinesiology-for-transfer/kinesiology-associate-in-arts-degree-for-transfer"
+  },
+  "45358": {
+   "sha256": "0fe2afc05a49c034ae545036921833250c34668dbc03b8e5f234cbe3084aeb04",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/transfer-planning-guide/general-education-certification-process/taft-college-cal-getc"
+  },
+  "45469": {
+   "sha256": "6bf12870b43b587b3342a5c88b14d6e4f8715f9528bed94b63d7750169c74c2a",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/political-science-for-transfer/associate-in-arts-degree-for-transfer"
+  },
+  "45767": {
+   "sha256": "8285521def99323d3da760c47d6c2dd6c02db613a7109dbcdd6d743f740087df",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/mathematics-for-transfer-2/mathematics-associate-in-science-degree-for-transfer"
+  },
+  "45903": {
+   "sha256": "e9b8b53e5021d0481bad9cd05f18ee4ecd4263c571393b1ade19de824343cccd",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/psychology-for-transfer/copy-of-psychology-associate-in-arts-degree-for-transfer"
+  },
+  "46021": {
+   "sha256": "00c79e43a26a2f9f5147623ff1aec181d400e3736ab30a1e57da425e6a39b7c0",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/english-as-a-second-language/copy-of-copy-of-certificate-of-competency-advanced-academic-preparation"
+  },
+  "46023": {
+   "sha256": "4e4c8583ae4e3479d07856c96f744c7271d583a91d7d225d77c0fff22b6c3298",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/english-as-a-second-language/copy-of-certificate-of-competency-advanced-academic-preparation"
+  },
+  "46024": {
+   "sha256": "1454c3b22988d016597b5e5fc8e49c7e6c347b5d609c37b66866f5d565eedb41",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/english-as-a-second-language/certificate-of-competency-intermediate-academic-preparation"
+  },
+  "46028": {
+   "sha256": "d62870712f176bdb15a0580b3e42f0861eebcda2f034408152cad28dbdfc86a3",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/self-determination-program/independent-facilitator"
+  },
+  "46031": {
+   "sha256": "b363ff76e5df6735e94abc0674e374fc362ec3b524eb16a847ab7760440e7030",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/self-determination-program/person-centered-planning"
+  },
+  "46515": {
+   "sha256": "4f30d82a0e070c4e0ba397ae65a067c2121c7e7f9362754f7bc77c3392e745d9",
+   "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/criminal-justice-administration/criminal-justice-administration-associate-in-science"
+  }
+ },
+ "staged_from": {
+  "run": "46252063794",
+  "proof": "text sha256 of 67 programs",
+  "pages_loaded": 0
+ },
+ "run": "46253466705"
 }
