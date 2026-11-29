@@ -147,12 +147,31 @@
   "title": "Accounting",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.3,
+  "codes_found": [
+   "BUS18A",
+   "BUS20",
+   "CSA20"
+  ],
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3253&print",
+   "title": "Program: Accounting, AS - San Joaquin Delta College",
+   "h1": "Accounting, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 10,
-  "text_chars": 0
+  "text_chars": 3870,
+  "text_truncated": false
  },
  {
   "control_number": "05586",
@@ -917,24 +936,63 @@
   "title": "Accounting Clerk",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.455,
+  "codes_found": [
+   "BIM38",
+   "BIM39",
+   "BUS15",
+   "BUS18A",
+   "CSA20"
+  ],
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3320&print",
+   "title": "Program: Accounting Clerk Certificate of Achievement - San Joaquin Delta College",
+   "h1": "Accounting Clerk Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "accounting clerk certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 11,
-  "text_chars": 0
+  "text_chars": 2229,
+  "text_truncated": false
  },
  {
   "control_number": "07303",
   "title": "Tax Preparation",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.222,
+  "codes_found": [
+   "BUS18A",
+   "BUS19"
+  ],
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3268&print",
+   "title": "Program: Tax Preparation Certificate of Achievement - San Joaquin Delta College",
+   "h1": "Tax Preparation Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "tax preparation certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 9,
-  "text_chars": 0
+  "text_chars": 1793,
+  "text_truncated": false
  },
  {
   "control_number": "07304",
@@ -1418,12 +1476,29 @@
   "title": "Substance Abuse Counselor",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.083,
+  "codes_found": [
+   "PSYCC1000"
+  ],
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3218&print",
+   "title": "Program: Substance Abuse Counselor Certificate of Achievement - San Joaquin Delta College",
+   "h1": "Substance Abuse Counselor Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "substance abuse counselor certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 12,
-  "text_chars": 0
+  "text_chars": 2958,
+  "text_truncated": false
  },
  {
   "control_number": "07446",
@@ -1594,12 +1669,27 @@
   "title": "Psychiatric Technician",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3194&print",
+   "title": "Program: Psychiatric Technician Certificate of Achievement - San Joaquin Delta College",
+   "h1": "Psychiatric Technician Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "psychiatric technician certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 6,
-  "text_chars": 0
+  "text_chars": 3447,
+  "text_truncated": false
  },
  {
   "control_number": "10258",
@@ -2501,12 +2591,36 @@
   "title": "Mental Health Specialist",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.444,
+  "codes_found": [
+   "COMMC1000",
+   "ENGLC1000",
+   "ENGLC1000E",
+   "HS36",
+   "PSYC2",
+   "PSYC3",
+   "PSYC30",
+   "PSYCC1000"
+  ],
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3217&print",
+   "title": "Program: Mental Health Specialist Certificate of Achievement - San Joaquin Delta College",
+   "h1": "Mental Health Specialist Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "mental health specialist certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 18,
-  "text_chars": 0
+  "text_chars": 2626,
+  "text_truncated": false
  },
  {
   "control_number": "14777",
@@ -3068,12 +3182,32 @@
   "title": "Real Estate",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.364,
+  "codes_found": [
+   "BUS18A",
+   "BUS18B",
+   "BUS19",
+   "CSA20"
+  ],
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3305&print",
+   "title": "Program: Real Estate, AS - San Joaquin Delta College",
+   "h1": "Real Estate, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 11,
-  "text_chars": 0
+  "text_chars": 3561,
+  "text_truncated": false
  },
  {
   "control_number": "19728",
@@ -3330,12 +3464,31 @@
   "title": "Psychology",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.25,
+  "codes_found": [
+   "PSYC3",
+   "PSYC4",
+   "PSYCC1000"
+  ],
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3207&print",
+   "title": "Program: Psychology, AA - San Joaquin Delta College",
+   "h1": "Psychology, AA",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 12,
-  "text_chars": 0
+  "text_chars": 2188,
+  "text_truncated": false
  },
  {
   "control_number": "19744",
@@ -3529,12 +3682,30 @@
   "title": "Spanish Language",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.4,
+  "codes_found": [
+   "HIST31",
+   "SPAN4A"
+  ],
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3221&print",
+   "title": "Program: Spanish Language, AA - San Joaquin Delta College",
+   "h1": "Spanish Language, AA",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 5,
-  "text_chars": 0
+  "text_chars": 2815,
+  "text_truncated": false
  },
  {
   "control_number": "19799",
@@ -3880,12 +4051,30 @@
   "title": "Accounting",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.333,
+  "codes_found": [
+   "BUS15",
+   "BUS18A"
+  ],
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3307&print",
+   "title": "Program: Accounting Certificate of Achievement - San Joaquin Delta College",
+   "h1": "Accounting Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "accounting certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 6,
-  "text_chars": 0
+  "text_chars": 2180,
+  "text_truncated": false
  },
  {
   "control_number": "22246",
@@ -4847,12 +5036,27 @@
   "title": "Psychiatric Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3192&print",
+   "title": "Program: Psychiatric Technology, AS - San Joaquin Delta College",
+   "h1": "Psychiatric Technology, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 6,
-  "text_chars": 0
+  "text_chars": 3677,
+  "text_truncated": false
  },
  {
   "control_number": "32913",
@@ -5091,12 +5295,30 @@
   "title": "Spanish",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "page_claimed",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.4,
+  "codes_found": [
+   "HIST31",
+   "SPAN4A"
+  ],
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3222&print",
+   "title": "Program: Spanish, AA-T - San Joaquin Delta College",
+   "h1": "Spanish, AA-T",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "spanish, aa-t",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 5,
-  "text_chars": 0
+  "text_chars": 2956,
+  "text_truncated": false
  },
  {
   "control_number": "33197",
@@ -7042,12 +7264,30 @@
   "title": "Real Estate Broker",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.222,
+  "codes_found": [
+   "BUS18A",
+   "BUS18B"
+  ],
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3375&print",
+   "title": "Program: Real Estate Broker Certificate of Achievement - San Joaquin Delta College",
+   "h1": "Real Estate Broker Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "real estate broker certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 9,
-  "text_chars": 0
+  "text_chars": 2763,
+  "text_truncated": false
  },
  {
   "control_number": "42565",
@@ -7182,36 +7422,81 @@
   "title": "Digital Media Content Entrepreneurship",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3377&print",
+   "title": "Program: Digital Media Content Entrepreneurship Certificate of Completion - San Joaquin Delta College",
+   "h1": "Digital Media Content Entrepreneurship Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "digital media content entrepreneurship certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 2160,
+  "text_truncated": false
  },
  {
   "control_number": "43463",
   "title": "Social Media Strategy",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3378&print",
+   "title": "Program: Social Media Strategy Certificate of Completion - San Joaquin Delta College",
+   "h1": "Social Media Strategy Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "social media strategy certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 4,
-  "text_chars": 0
+  "text_chars": 2076,
+  "text_truncated": false
  },
  {
   "control_number": "43492",
   "title": "Digital Imaging",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3376&print",
+   "title": "Program: Digital Imaging Certificate of Completion - San Joaquin Delta College",
+   "h1": "Digital Imaging Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "digital imaging certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 1596,
+  "text_truncated": false
  },
  {
   "control_number": "43785",
@@ -7896,36 +8181,81 @@
   "title": "Control Systems Technician",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3396&print",
+   "title": "Program: Control Systems Technician Certificate of Completion - San Joaquin Delta College",
+   "h1": "Control Systems Technician Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "control systems technician certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 7,
-  "text_chars": 0
+  "text_chars": 1821,
+  "text_truncated": false
  },
  {
   "control_number": "45194",
   "title": "Basic Electronics Technician",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3395&print",
+   "title": "Program: Basic Electronics Technician Certificate of Completion - San Joaquin Delta College",
+   "h1": "Basic Electronics Technician Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "basic electronics technician certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 1295,
+  "text_truncated": false
  },
  {
   "control_number": "45195",
   "title": "Nurse Assistant and Home Health Aide",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3398&print",
+   "title": "Program: Nurse Assistant and Home Health Aide Certificate of Completion - San Joaquin Delta College",
+   "h1": "Nurse Assistant and Home Health Aide Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "nurse assistant and home health aide certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 1585,
+  "text_truncated": false
  },
  {
   "control_number": "45583",

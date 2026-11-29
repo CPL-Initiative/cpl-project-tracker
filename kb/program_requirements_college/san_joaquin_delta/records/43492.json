@@ -1,0 +1,196 @@
+{
+ "college": "San Joaquin Delta College",
+ "control_number": "43492",
+ "shape": "noncredit",
+ "title": "Digital Imaging",
+ "award": "Noncredit program",
+ "source_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3376&print",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6283,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6283,
+    "output_tokens": 1023,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1023,
+  "output_tokens_details": {
+   "thinking_tokens": 306
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.04559,
+ "ms": 8622,
+ "seconds": 8.8,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 2,
+   "share": 0.0,
+   "missing": [
+    "GRART101A",
+    "GRART101B"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "GRART9001A",
+    "GRART9001B"
+   ],
+   "flagged": [
+    "GRART9001A",
+    "GRART9001B"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "total_only": true,
+   "computed": null,
+   "stated": [
+    180.0,
+    180.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Digital Imaging Certificate of Completion",
+   "measure": "hours",
+   "total_units": {
+    "min": 180,
+    "max": 180
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate and apply processes related to the creation and manipulation of images.",
+    "Demonstrate knowledge of various basic photo editing techniques and effects as they relate to good design application.",
+    "Demonstrate industry-specific employability skills related to digital imaging."
+   ],
+   "careers": [],
+   "total_units_minimum": true
+  },
+  "blocks": [
+   {
+    "name": "Core Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "GRART 9001A",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GRART 9001B",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "GRART 101A",
+    "why": "not in the text; catalog lists GRART 9001A Noncredit Digital Imaging I, likely a renumbering"
+   },
+   {
+    "code": "GRART 101B",
+    "why": "not in the text; catalog lists GRART 9001B Noncredit Digital Imaging II, likely a renumbering"
+   }
+  ],
+  "notes": [
+   "Noncredit certificate counted in hours: 'Total Contact Hours: 180' recorded as total_units with measure 'hours'.",
+   "The catalog prints 'Units: 0' beside each course and 'Minimum Units Required: 0' for the block; these are units, not hours, so course units and block stated are left null. No per-course hours are printed.",
+   "Closed-list codes GRART 101A/101B do not appear; the catalog prints GRART 9001A/9001B with matching titles. Reviewer should check whether the state file uses outdated numbers.",
+   "The description names only 'fields where image creation, editing, and retouching are standard practice' rather than specific careers, so careers is left empty.",
+   "All courses must be completed with a grade of 'P'."
+  ]
+ },
+ "extracted_run": "46297780396",
+ "catalog_year": "2026-2027",
+ "reconciled": [
+  {
+   "field": "total_units_minimum",
+   "was": null,
+   "now": true,
+   "words": "Minimum Units Required: 0"
+  }
+ ]
+}
