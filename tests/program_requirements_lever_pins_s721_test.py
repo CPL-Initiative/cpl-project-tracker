@@ -90,7 +90,7 @@ el = cq[1].split('elif platform == "coursedog":', 1)[0]
 check("site_pins = site_pin_entries(college)" in cq[0] and "site_pins = site_pin_entries(college)" in el,
       "1 the curriQunet and eLumen roads load the college's site_pages pins")
 check('urls += [pin["url"]' in el, "1 the rendered eLumen road queues each pin's page, as the sitemap road does")
-check("site_pinned(programs, pages, site_pins)" in src, "1 the pins bind through site_pinned() after assign()")
+check("site_pinned(programs, pages, site_pins, held)" in src, "1 the pins bind through site_pinned() after assign()")
 
 # ── 2 and 3. each college's pins on its pages ───────────────────────────────────────────────────
 for college, want_sub in (("Antelope Valley College", set()), ("College of the Redwoods", {"01816", "42928"})):

@@ -46,9 +46,9 @@
  "actions": {
   "already_read": 9,
   "ge_pattern_collected": 2,
-  "listed_twice": 19,
+  "listed_twice": 18,
   "not_in_catalog": 28,
-  "pin": 55,
+  "pin": 56,
   "retire": 7
  },
  "programs": [
@@ -1888,10 +1888,16 @@
    "call": "file, high bar",
    "catalog_title": "Certificate in Child Development Master Teacher - Early Intervention",
    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-early-intervention-certificate-achievement/",
-   "action": "listed_twice",
-   "why_no_pin": "the page is program 11242's filed source at the college: filed listed_twice, the holder named, never pinned or dropped",
+   "action": "pin",
    "catalog_heading": "Certificate in Child Development Master Teacher - Early Intervention",
-   "holder": "11242"
+   "printed_title": "Child Development Master Teacher - Early Intervention",
+   "pin": {
+    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-early-intervention-certificate-achievement/",
+    "evidence": "Child Develop. Master Teacher: Early Intervention Specialty Certificate of Achievement 11240: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, high bar). The heading prints 'Certificate in Child Development Master Teacher - Early Intervention'.",
+    "catalog_check": "exact",
+    "round": "blocked-catalog-120-2026-11-28",
+    "printed_title": "Child Development Master Teacher - Early Intervention"
+   }
   },
   {
    "college": "Citrus College",
