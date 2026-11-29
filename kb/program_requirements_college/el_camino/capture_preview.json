@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 189,
  "with_closed_list": 135,
- "started": "2026-11-29T19:40:54Z",
+ "started": "2026-11-29T22:39:57Z",
  "acalog": {
   "base": "http://catalog.elcamino.edu",
   "start_status": 200,
@@ -1601,7 +1601,7 @@
   }
  },
  "loads": 271,
- "seconds": 1455.6,
+ "seconds": 1437.9,
  "found": 159,
  "by_method": {
   "catalog_lookup": 24,
@@ -1654,7 +1654,7 @@
   "against": "kb/program_requirements_college/el_camino",
   "kept": 122,
   "kept_moved": 0,
-  "programs": 34,
+  "programs": 35,
   "list": [
    {
     "control_number": "02488",
@@ -1805,6 +1805,16 @@
     "was_url": null,
     "was_coverage": 0.0,
     "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "15492",
+    "title": "Retail Management (WAFC)",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3550&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
    },
    {
     "control_number": "19529",
@@ -2658,5 +2668,5 @@
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4034&print"
   }
  },
- "run": "46302145674"
+ "run": "46318964087"
 }
