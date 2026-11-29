@@ -1984,9 +1984,10 @@ def run(write: bool, skip: tuple = (), gaps: tuple = (), census_causes: tuple = 
     # collected and would move the test).
     in_census = census_keys(census_causes, census_path) if census_causes else None
     moved, files, hits, every = [], [], [], []
-    # A college the harvest parks (the census's PARKED) takes no gap from this lane either.
-    import _harvest_gap_census as G
-    parked = set(G.PARKED)
+    # A park is a spend hold only, never a counting hold (S752, conversion 14,
+    # r-no-hard-gates-confidence-bars-sam-2026-11-28): a parked college's record takes its gap like any other.
+    import _harvest_gap_census as G  # noqa: F401  (the census's lists, read below)
+    parked = set()
     for path in sorted(glob.glob(os.path.join(COLLEGE_DIR, "*", "records", "*.json"))):
         with open(path, encoding="utf-8") as fh:
             filed = json.load(fh)
@@ -2149,8 +2150,7 @@ def plan_s681(write: bool, skip: tuple = (), plan_path: str = REREAD_PLAN) -> di
     """The three parts as one list of rows, each with its part, its gap (or none) and scores, and the load's image
     before and after the record file is rewritten. Part A takes every row the S680 apply wrote. A part B or C row at a
     held college (HELD_S681 and skip, never the moving kb/collection_lane.py) or a parked one is left out and listed."""
-    import _harvest_gap_census as G
-    parked = set(G.PARKED)
+    parked = set()   # S752, conversion 14: a park holds spend, never a count (the census's PARKED is not read here)
     held = set(HELD_S681) | set(skip)
     plan = planned(plan_path)
     rows, left_out, unchanged, held_out, seen_plan, seen_a5 = [], [], [], [], set(), set()

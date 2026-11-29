@@ -87,8 +87,9 @@ COLLEGE_LIMIT_USD = 40.0
 # The capture's methods that hand a program a page (sources.json "method").
 FOUND_METHODS = {"sitemap_page", "pdf_pages", "link_search"}
 
-# Colleges the lane parks (each a cpl_memory decision or the queue's stopping rule). A program there
-# takes the cause parked_college, with the cause it would otherwise carry as its sub-cause.
+# Colleges the lane parks (each a cpl_memory decision or the queue's stopping rule). Since S752 (conversion 14) a
+# park holds spend alone: a parked college's programs keep their own causes and count as any other's, and the
+# census marks each gap program there parked and leaves it out of the next paid wave.
 # Glendale left the list on Sam's ruling (relayed by COBIx on #3111, 2026-11-12;
 # sam-glendale-unpark-2026-11-12): its 2026-27 Coursedog catalog is read, so its programs take their own causes.
 # Los Angeles Valley and Monterey Peninsula left it on Sam's word (S752, 2026-11-28, relayed from COBIx:
@@ -439,9 +440,9 @@ def assign(prog: dict, col: dict | None, live_rec: dict | None, live: bool, park
             cause = "found_not_extracted"
         else:
             cause, sub = "page_not_found", method
-    name = (col or {}).get("college") or prog.get("college")
-    if name in parked:
-        return "parked_college", cause + ((":" + sub) if sub else "")
+    # Conversion 14 (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28): parking is a spend hold only,
+    # never a counting hold. A parked college's program keeps its own cause; census() marks it parked and leaves it
+    # out of the next paid wave. `parked` stays in the signature for callers; parked_college is never assigned.
     return cause, sub
 
 
@@ -553,6 +554,8 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         cause, sub = assign({"control_number": cn, "college": prog["college"]}, col, rec, live, parked)
         lever, scope = lever_of(cause, sub, college, (closed_now or {}).get(cn) if closed_now is not None else None)
         row = {"college": college, "control_number": cn, "cause": cause, "sub": sub, "lever": lever, "scope": scope}
+        if college in parked or prog["college"] in parked:
+            row["parked"] = parked.get(college) or parked.get(prog["college"])   # a spend hold: no paid wave
         ng = named_gap(col, cn, cause, prog.get("title"))
         if ng:
             row["named_gap"], row["other_listing"] = ng
@@ -611,7 +614,7 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
     paid_gain = collections.Counter()
     for g in gap:
         if g["lever"] in ("first_read", "paid_read", "capture_and_read", "reader_page_assignment",
-                          "capture_rerun_closed_list_now_filed") and not g.get("college_named"):
+                          "capture_rerun_closed_list_now_filed") and not g.get("college_named") and not g.get("parked"):
             paid_gain[g["college"]] += 1
     hosts = {}
     for college, n in paid_gain.items():

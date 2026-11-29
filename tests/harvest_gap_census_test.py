@@ -12,7 +12,7 @@ the committed or live files:
   * a lever's count equals its members, and the levers' members partition the gap;
   * passing and places-none are the scorer's own (passes_live, places_none), read through the live
     row's flat checks;
-  * a live row decides before the filed record, a parked college wins over every other cause, and
+  * a live row decides before the filed record, a parked college keeps its own cause (S752: a spend hold), and
     a paid lever's estimate is its count times the college's cost per program.
 
 Run from repo root: python3 tests/harvest_gap_census_test.py
@@ -162,7 +162,9 @@ try:
           "the scorer's GE-pattern reason names the statewide lever")
     check(lev["A7"] == "program_course_file_refresh" and lev["A14"] == "capture_rerun_closed_list_now_filed",
           "a closed list missing from the file is a refresh; one now filed is a capture")
-    check(by["B1"]["sub"] == "units_unequal", "a parked college keeps the cause it would carry as its sub-cause")
+    # S752, conversion 14: parking is a spend hold only; a parked college's row is counted (collected) like any.
+    check(by["B1"]["cause"] == "units_unequal" and "units_dont_add_up" in by["B1"]["flags"],
+          "a parked college's live row keeps its own cause and is collected, never held by the park")
     check(by["G1"]["sub"] == "capture found no pages", "a preview-only college is never read, its capture named")
     paid = [lv for lv in r["levers"] if lv["lever"] == "paid_read" and lv["scope"] == "Alpha College"][0]
     check(paid["estimate_usd"] == round(paid["programs"] * 0.2, 2) and paid["kind"] == "paid",
