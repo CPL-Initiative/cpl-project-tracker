@@ -61,7 +61,7 @@
       "district": "Los Angeles Community College District", "colleges": 9, "status": "live", "cadence": "",
       "url": "https://portalapi-laccd.elumenapp.com/public/courses",
       "replaces": "Course outlines at the district's 9 colleges, which COBI read by hand before the library.", "owner": "cpl_initiative", "agreement": "",
-      "evidence": ["docs/reference/lanes/commons.md::portalapi-laccd.elumenapp.com", "kb/receipts/course_outcomes_laccd_46294292032.json"],
+      "evidence": ["docs/reference/lanes/commons.md::portalapi-laccd.elumenapp.com", "kb/status/commons_data_programs/los_angeles_city.outcomes.json::kb/course_outcomes/laccd/read_46277024152"],
       "page": "The Los Angeles district's public course outline of record (COR) library is read and loaded: 9,833 outlines at its 9 colleges (pull request 3985, November 29, 2026).",
       "note": "Ruled 2026-11-28 (the commons lane records it): the district's public eLumen outline library answers plain reads with no sign-in. It is a different door from eLumen guest sign-in (the elumen_guest_signin entry). The reader merged in pull request 3979 (2026-11-29); pull request 3985 read and loaded it the same day (run 46277024152, receipt kb/receipts/course_outcomes_laccd_46294292032.json). The CPL Commons renders its line from this entry's page words, so the line changed here when the load landed." },
     { "id": "elumen_guest_signin", "name": "eLumen guest sign-in (COBI as a delegate)", "scope": "statewide", "status": "live", "cadence": "",
