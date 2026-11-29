@@ -531,6 +531,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `fetch_veteran_jst.py` | workflows: `daily-dashboard.yml` | — |
 | `first_light.js` | pages: `CPL_Dashboard.html` | committed by: `first-light-apply.yml` |
 | `first_light_tab.js` | pages: `CPL_Dashboard.html` | — |
+| `found_pages_wrong_verdicts_<date>.json` | scripts: `kb/_program_requirements_college.py` | — |
 | `funding-model/index.html` | scripts: `scripts/ui_pass.py` | — |
 | `funding/_build_funding_ess.py` | workflows: `daily-dashboard.yml` | — |
 | `funding/_build_funding_performance.py` | workflows: `daily-dashboard.yml` | — |
@@ -1052,7 +1053,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/status/cr.json` | scripts: `kb/_build_commons_status.py` | — |
 | `kb/status/csr_proposed_codes.json` | scripts: `kb/_csr_propose_codes.py` | committed by: `daily-dashboard.yml` |
 | `kb/status/exhibit.json` | scripts: `kb/_build_commons_status.py` | — |
-| `kb/status/harvest_gap_census.json` | scripts: `kb/_build_commons_data_status.py`, `kb/_harvest_gap_census.py`, `kb/_harvest_no_closed_list_diagnosis.py`, `kb/_program_named_gaps.py`, `kb/_program_piles_s714_sequoias.py` | committed by: `harvest-gap-census.yml` |
+| `kb/status/harvest_gap_census.json` | scripts: `kb/_build_commons_data_status.py`, `kb/_harvest_gap_census.py`, `kb/_harvest_no_closed_list_diagnosis.py`, `kb/_program_named_gaps.py`, `kb/_program_piles_s714_sequoias.py`, `scripts/queue_status.py` | committed by: `harvest-gap-census.yml` |
 | `kb/status/harvest_gap_census.md` | scripts: `kb/_harvest_gap_census.py` | committed by: `harvest-gap-census.yml` |
 | `kb/status/harvest_heading_agreement.json` | scripts: `kb/_program_requirements_heading_agreement.py` | — |
 | `kb/status/harvest_heading_agreement.md` | scripts: `kb/_program_requirements_heading_agreement.py` | — |
@@ -1625,6 +1626,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/program_reconcile_s741_cuyamaca_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_reconcile_s742_cabrillo_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_reconcile_s748_alameda_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_reconcile_s748_cosumnes_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_reconcile_s748_lassen_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_reconcile_s748_sbvc_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_record_verdicts_sql_test.py` | workflows: `js-tests.yml` | — |
@@ -2010,5 +2012,5 @@ check these BY HAND before trusting an absence:
 - `kb/_row_audit_prune.py`
 - `scripts/supabase_migrate.py`
 
-Coverage: 119 Supabase tables · 68 RPCs · 16 edge functions · 1446 file
+Coverage: 119 Supabase tables · 68 RPCs · 16 edge functions · 1448 file
 datasets · 203 external services · 759 consumers · 77 workflows · 41 tabs.
