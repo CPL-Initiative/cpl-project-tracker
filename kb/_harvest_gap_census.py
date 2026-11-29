@@ -229,12 +229,12 @@ def bar_collected(checks: dict | None, whole: dict | None, src: dict | None, hol
     if not (cov_read and c.get("invented") in (True, False)):
         return None
     if whole is not None and S.places_none(whole.get("score")):
-        # Conversion 8: a record that places none of the list is collected only where its page names the program's
-        # title and award; another program's page scores 0 and stays out (B.refusal).
+        # Conversion 8, S753: a record that places none of the list is collected low and flagged; only a page a
+        # program of a different title was read from scores 0 and stays out (B.refusal, HARD_RULES).
         res = B.assess(whole, src, holders=holders)
         return None if res.get("refused") else res
-    if c.get("listed") and c.get("placed") == 0:
-        return None
+    # A live row that places none, with no filed record to check, is collected low and flagged by from_checks
+    # (S753, the third read: it was dropped here outside refusal()).
     res = B.from_checks(c, whole, src, holders)
     return None if res is None or res.get("refused") else res
 

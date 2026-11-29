@@ -425,9 +425,15 @@ def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None
         flags.append(flag(UNITS_GAP))
     if c.get("coverage") is False:
         placed, listed = c.get("placed"), c.get("listed")
-        if isinstance(placed, (int, float)) and listed:
-            factors["course_list_match"] = int(round(100 * placed / listed))
-        flags.append(flag("list_incomplete"))
+        if placed == 0 and listed:
+            # S753: a live row that places none of its list, with no filed record to check, is collected low and
+            # flagged, as assess() treats a filed one; never dropped outside refusal().
+            factors["course_list_match"] = PLACES_NONE_LIST
+            flags.append(flag("places_none_of_list"))
+        else:
+            if isinstance(placed, (int, float)) and listed:
+                factors["course_list_match"] = int(round(100 * placed / listed))
+            flags.append(flag("list_incomplete"))
     if c.get("invented") is False:
         flags.append(flag("course_added"))
     return {BAR: bar_of(factors), FLAGS: flags, "refused": None}

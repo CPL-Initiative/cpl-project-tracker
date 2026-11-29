@@ -70,24 +70,101 @@ check(len(whys) >= 8 and not unmapped,
 check(set(B.LOAD_SKIPS.values()) <= set(B.HARD_RULES), "LOAD_SKIPS names only hard rules")
 
 # 3. "places none of the list" drops a record only through refusal()
-ALLOWED = {  # tests of places_none that drop nothing, with why
+ALLOWED = {  # tests of places_none that drop nothing from collection, with why
     ("kb/_harvest_gap_census.py", "cause = "): "names the gap cause of a program the census did not collect",
     ("kb/_harvest_gap_census.py", "B.assess("): "the census collects through assess(), which refuses by refusal()",
     ("kb/_program_requirements_college.py", "incomplete"): "a condition on the arithmetic gap, not a drop",
+    ("kb/_build_program_ladders.py", "def usable"): "the ladders draw only from records that place their list: a "
+                                                    "display of course sequences, never a collection count",
 }
 leaks = []
 for path in ("kb/_program_requirements_college.py", "kb/_harvest_gap_census.py", "kb/_build_roep_display.py",
-             "kb/_program_requirements_extract.py", "kb/_program_named_gaps.py", "kb/_build_commons_data_status.py"):
+             "kb/_program_requirements_extract.py", "kb/_program_named_gaps.py", "kb/_build_commons_data_status.py",
+             "kb/_build_program_ladders.py"):   # kb/_program_confidence_bar.py is the helper: refusal() lives there
     if not os.path.exists(path):
         continue
     lines = open(path, encoding="utf-8").read().split("\n")
-    for i, line in enumerate(lines):
-        if re.search(r"\bplaces_none\(", line) and not line.lstrip().startswith(("def ", "#")):
-            near = "\n".join(lines[i:i + 4])
-            if "refusal(" in line or any(p == path and k in near for (p, k) in ALLOWED):
-                continue
-            leaks.append("%s:%d %s" % (path, i + 1, line.strip()[:100]))
+    for i, raw in enumerate(lines):
+        line = raw.split("#", 1)[0]                     # a comment never excuses a drop (the third read)
+        if not (re.search(r"\bplaces_none\(", line) or re.search(r"""placed["']?\]?\)?\s*==\s*0\b""", line)):
+            continue
+        if line.lstrip().startswith("def places_none"):
+            continue
+        near = "\n".join(l.split("#", 1)[0] for l in lines[max(0, i - 2):i + 4])
+        if re.search(r"\brefusal\(", line) or any(p == path and k in near for (p, k) in ALLOWED):
+            continue
+        leaks.append("%s:%d %s" % (path, i + 1, raw.strip()[:100]))
 check(not leaks, "no collection code drops a places-none record outside refusal(): %r" % leaks)
+
+# 3b. what the load DOES (the third read: reading load_rows' code is easy to fool). One record per case that must
+# load (a doubt is a bar and a flag) and one per hard rule; every skip must name a hard rule, and its record must
+# meet that rule's condition.
+import json  # noqa: E402
+import shutil  # noqa: E402
+import tempfile  # noqa: E402
+import _program_requirements_college as C  # noqa: E402
+parent = tempfile.mkdtemp()
+tmp = os.path.join(parent, C.slug_of("Cerritos College"))
+try:
+    os.makedirs(os.path.join(tmp, "records"))
+    json.dump({"college": "Cerritos College", "catalog_year": "2026-2027"}, open(os.path.join(tmp, "capture.json"), "w"))
+    PASS = {"coverage": {"pass": True, "placed": 11, "listed": 12}, "invented": {"pass": True},
+            "arithmetic": {"status": "equal"}, "pass": True}
+    NONE = {"coverage": {"pass": True, "placed": 0, "listed": 6}, "invented": {"pass": True},
+            "arithmetic": {"status": "unstated"}, "pass": True}
+    UNITS = dict(PASS, arithmetic={"status": "unequal", "computed": [33, 33], "stated": [30, 30]}, **{"pass": False})
+    srcs = []
+
+    def rec(key, score=PASS, src=None, **kw):
+        base = {"college": "Cerritos College", "control_number": key, "title": "T" + key, "award": "A.S. Degree",
+                "source_url": "https://example.edu/" + key, "extracted_run": "37961137169", "error": None,
+                "score": score,
+                "record": {"program": {"measure": "units", "total_units": {"min": 18, "max": 18.5}},
+                           "blocks": [{"rule": "all", "courses": []}], "notes": "", "missing_explained": []}}
+        base.update(kw)
+        json.dump(base, open(os.path.join(tmp, "records", key + ".json"), "w"))
+        if src is not None:
+            srcs.append(dict(src, control_number=key))
+
+    page = lambda url, h1, award=1, title=1.0: {"method": "sitemap_page", "title": None, "award": "A.S. Degree",
+                                                 "source": {"url": url, "h1": h1,
+                                                            "label": {"award": award, "title": title}}}
+    MUST_LOAD = {
+        "10001": "units that do not add up",
+        "10002": "places none, no source entry",
+        "10003": "places none, a label that misses the award",
+        "10004": "places none, a heading without the exact title",
+        "10005": "places none, a page a program of the SAME title holds",
+    }
+    rec("10001", UNITS)
+    rec("10002", NONE)
+    rec("10003", NONE, dict(page("https://e.edu/3", "T10003 Certificate", award=0), title="T10003"))
+    rec("10004", NONE, dict(page("https://e.edu/4", "Advanced T10004 Certificate"), title="T10004"))
+    rec("10005", NONE, dict(page("https://e.edu/5", "T10005 A.S. and Certificate"), title="T10005"))
+    rec("10006", PASS, dict(page("https://e.edu/5", "T10005 A.S. and Certificate"), title="T10005"))
+    # the hard rules
+    rec("20001", NONE, dict(page("https://e.edu/x", "T20002 Certificate"), title="T20001"))
+    rec("20002", PASS, dict(page("https://e.edu/x", "T20002 Certificate"), title="T20002"))
+    rec("20003", error="timeout", record=None)
+    rec("20004", college="Mt. San Antonio College")
+    rec("20005", extracted_run=None)
+    json.dump(srcs, open(os.path.join(tmp, "sources.json"), "w"))
+    rows, skipped = C.load_rows("Cerritos College", folder=tmp)
+finally:
+    shutil.rmtree(parent, ignore_errors=True)
+loaded = {r["control_number"] for r in rows}
+check(set(MUST_LOAD) <= loaded, "a doubt loads with its bar and flags: missing %r"
+      % {k: v for k, v in MUST_LOAD.items() if k not in loaded})
+low = {r["control_number"]: (r.get("checks") or {}).get(B.BAR, {}).get("value") for r in rows}
+check(all(low[k] is not None and low[k] <= 30 for k in ("10002", "10003", "10004", "10005")),
+      "each places-none record loads with a low bar: %r" % {k: low.get(k) for k in ("10002", "10003", "10004", "10005")})
+why = {s["control_number"]: s["why"] for s in skipped}
+rule = {k: next((c for p, c in B.LOAD_SKIPS.items() if v.startswith(p)), None) for k, v in why.items()}
+check(set(why) == {"20001", "20003", "20004", "20005"} and all(rule.values()),
+      "the load skips only the hard-rule records, each by a mapped reason: %r" % why)
+check(rule.get("20001") == "held_by_other_program" and rule.get("20003") == "no_record"
+      and rule.get("20004") == "outside_universe" and rule.get("20005") == "malformed_record",
+      "each skip's record meets its rule: a page another program holds, an error, another college, no run: %r" % rule)
 
 # 4. the load writes no check field the receipts neither pin nor state as pending
 import _program_named_gaps as NG  # noqa: E402
