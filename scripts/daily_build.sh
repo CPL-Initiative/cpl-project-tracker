@@ -702,14 +702,6 @@ python3 kb/_ccr_seed_recheck_dryrun.py --doubt || echo "::warning title=Discipli
 git checkout -- kb/ccr_seed_recheck_dryrun/ 2>/dev/null || true
 STEP
 
-# College Data Collection's integrations and sharing files (S755: every Commons surface follows the data without a
-# checkpoint): kb/status/cdc_integrations.json, kb/status/cdc_sharing.json and docs/reference/cdc_data_dictionary.md,
-# from the hand-kept kb/cdc_integrations.json and kb/cdc_data_dictionary.json, checked against the repo's evidence.
-# The same inputs write the same bytes. Display only, so a failure warns and yesterday's files stand.
-step "Build the CDC integrations and sharing files" <<'STEP'
-python3 kb/_build_cdc_sharing.py || { git checkout -- kb/status/cdc_integrations.json kb/status/cdc_sharing.json docs/reference/cdc_data_dictionary.md 2>/dev/null || true; echo "::warning title=CDC integrations not rebuilt::kb/_build_cdc_sharing.py failed; College Data Collection reads yesterday's kb/status/cdc_integrations.json."; }
-STEP
-
 step "Build the Commons status" <<'STEP'
 python3 kb/_build_commons_status.py --quiet || echo "::warning title=Commons status not rebuilt::kb/_build_commons_status.py failed; the Commons tab reads the previous file until the next run. Check the step log."
 STEP
