@@ -1390,8 +1390,8 @@
      ],
      "printed": "PSYC",
      "file": "PSYCH",
-     "evidence": "same number and title; no number names two courses; the codes the file lists as PSYC stay as printed",
-     "source": "S755 (Sam, r-delta-unlock-sendable-joins-sam-2026-11-29, 2a), census at San Joaquin Delta alone (not copied from College of the Canyons' pair). The 2026-2027 catalog's pages, read 46297780396, print PSYC 6, 7, 11, 13, 16, 17, 26, 40, 45A, 45B, 52 and 53 where the state's Program Course File lists PSYCH with the same numbers (Substance Abuse Counselor 07445, Mental Health Specialist 14773, and PSYCH 6 and 7 in 18586, 22262 and 30758). The college's own course record (kb/reference/cb_course_basic_fall2025.csv) carries no PSYCH course and names each number once under PSYC with its title: 6 Lifespan Psychology (CCC000365795), 7 Abnormal Psychology (CCC000366205), 11 Assement for Treatment Plan (CCC000512074), 13 Law, Ethics, Com Disease Coun (CCC000588143), 16 Intro to Counseling Skills (CCC000535233), 17 Intro to Counseling Theories (CCC000535234), 26 Co-Occurring Disorders: Treatm (CCC000639581), 40 Case Manag/Treatment Plan (CCC000379129), 45A Beginning Field Practicum (CCC000643042), 45B Intermed Field Practicum (CCC000643043), 52 Intro to Substance Abuse Couns (CCC000588414), 53 Drugs and Society (CCC000375509). The numbers the file lists under PSYC (2, 3, 4, 30, C1000) and those it lists under PSYCH (the twelve above) do not meet, so no number names two courses, and the scorer never renames a code the file lists as printed (PSYC C1000 and PSYC 2 stay; kb/_program_requirements_score.py with_prefix_aliases). The file's own PSYCH titles are confirmed by the conductor's read of coci_program_courses (the SELECT in #3987's body). Reversible by deleting the pair."
+     "evidence": "same number and title for the twelve numbers; the file also keeps an inactive PSYCH 2 (CCC000451665) beside PSYC 2, and the codes the file lists as PSYC stay as printed, so PSYC 2 never joins it",
+     "source": "S755 (Sam, r-delta-unlock-sendable-joins-sam-2026-11-29, 2a), census at San Joaquin Delta alone (not copied from College of the Canyons' pair). The 2026-2027 catalog's pages, read 46297780396, print PSYC 6, 7, 11, 13, 16, 17, 26, 40, 45A, 45B, 52 and 53 where the state's Program Course File lists PSYCH with the same numbers (Substance Abuse Counselor 07445, Mental Health Specialist 14773, and PSYCH 6 and 7 in 18586, 22262 and 30758). The college's own course record (kb/reference/cb_course_basic_fall2025.csv) carries no PSYCH course and names each number once under PSYC with its title: 6 Lifespan Psychology (CCC000365795), 7 Abnormal Psychology (CCC000366205), 11 Assement for Treatment Plan (CCC000512074), 13 Law, Ethics, Com Disease Coun (CCC000588143), 16 Intro to Counseling Skills (CCC000535233), 17 Intro to Counseling Theories (CCC000535234), 26 Co-Occurring Disorders: Treatm (CCC000639581), 40 Case Manag/Treatment Plan (CCC000379129), 45A Beginning Field Practicum (CCC000643042), 45B Intermed Field Practicum (CCC000643043), 52 Intro to Substance Abuse Couns (CCC000588414), 53 Drugs and Society (CCC000375509). The file lists PSYC 2, 3, 4, 30 and C1000 as printed; of those, only 2 also appears under PSYCH, as PSYCH 2 (CCC000451665, inactive), beside the active PSYC 2. The scorer never renames a code the file lists as printed (PSYC C1000 and PSYC 2 stay; kb/_program_requirements_score.py with_prefix_aliases), so the alias reaches only the twelve numbers above and never joins PSYC 2 to the inactive PSYCH 2. The file's own PSYCH titles are confirmed by the conductor's read of coci_program_courses (the SELECT in #3987's body). Reversible by deleting the pair."
     }
    ],
    "course_renumbers": {
@@ -1521,7 +1521,7 @@
       "college_page_read",
       "college_course_record"
      ],
-     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193 and 45194's own page (the reading's note on the missing course): the reading reports the page prints ELECT 9011 under the same title where the state's file lists ELECT 111; the college's course record (kb/reference/cb_course_basic_fall2025.csv) names ELECT 111 'AC/DC Network Analysis' at CCC000648063, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
+     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193 and 45194's own page (the reading's note on the missing course): the reading's note says the page prints ELECT 9011 under the same title where the state's file lists ELECT 111 (the note's words, not a quoted page title: the page's text is not kept in a committed file; quote it when a read keeps the text); the college's course record (kb/reference/cb_course_basic_fall2025.csv) names ELECT 111 'AC/DC Network Analysis' at CCC000648063, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
     },
     {
      "printed": "ELECT 9012",
@@ -1533,7 +1533,7 @@
       "college_page_read",
       "college_course_record"
      ],
-     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193 and 45194's own page (the reading's note on the missing course): the reading reports the page prints ELECT 9012 under the same title where the state's file lists ELECT 112; the college's course record (kb/reference/cb_course_basic_fall2025.csv) names ELECT 112 'Solid State Device' at CCC000648064, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
+     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193 and 45194's own page (the reading's note on the missing course): the reading's note says the page prints ELECT 9012 under the same title where the state's file lists ELECT 112 (the note's words, not a quoted page title: the page's text is not kept in a committed file; quote it when a read keeps the text); the college's course record (kb/reference/cb_course_basic_fall2025.csv) names ELECT 112 'Solid State Device' at CCC000648064, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
     },
     {
      "printed": "ELECT 9013A",
@@ -1545,7 +1545,7 @@
       "college_page_read",
       "college_course_record"
      ],
-     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193 and 45194's own page (the reading's note on the missing course): the reading reports the page prints ELECT 9013A under the same title where the state's file lists ELECT 113A; the college's course record (kb/reference/cb_course_basic_fall2025.csv) names ELECT 113A 'Digital Circuits' at CCC000648065, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
+     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193 and 45194's own page (the reading's note on the missing course): the reading's note says the page prints ELECT 9013A under the same title where the state's file lists ELECT 113A (the note's words, not a quoted page title: the page's text is not kept in a committed file; quote it when a read keeps the text); the college's course record (kb/reference/cb_course_basic_fall2025.csv) names ELECT 113A 'Digital Circuits' at CCC000648065, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
     },
     {
      "printed": "ELECT 9014B",
@@ -1557,7 +1557,7 @@
       "college_page_read",
       "college_course_record"
      ],
-     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193's own page (the reading's note on the missing course): the reading reports the page prints ELECT 9014B under the same title where the state's file lists ELECT 114B; the college's course record (kb/reference/cb_course_basic_fall2025.csv) names ELECT 114B 'Adv Electronic Troubleshooting' at CCC000648066, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
+     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193's own page (the reading's note on the missing course): the reading's note says the page prints ELECT 9014B under the same title where the state's file lists ELECT 114B (the note's words, not a quoted page title: the page's text is not kept in a committed file; quote it when a read keeps the text); the college's course record (kb/reference/cb_course_basic_fall2025.csv) names ELECT 114B 'Adv Electronic Troubleshooting' at CCC000648066, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
     },
     {
      "printed": "ELECT 9017",
@@ -1569,7 +1569,7 @@
       "college_page_read",
       "college_course_record"
      ],
-     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193's own page (the reading's note on the missing course): the reading reports the page prints ELECT 9017 under the same title where the state's file lists ELECT 117; the college's course record (kb/reference/cb_course_basic_fall2025.csv) names ELECT 117 'Robotics /Automation Intro' at CCC000648067, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
+     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193's own page (the reading's note on the missing course): the reading's note says the page prints ELECT 9017 under the same title where the state's file lists ELECT 117 (the note's words, not a quoted page title: the page's text is not kept in a committed file; quote it when a read keeps the text); the college's course record (kb/reference/cb_course_basic_fall2025.csv) names ELECT 117 'Robotics /Automation Intro' at CCC000648067, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
     },
     {
      "printed": "ELECT 9018",
@@ -1581,7 +1581,7 @@
       "college_page_read",
       "college_course_record"
      ],
-     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193's own page (the reading's note on the missing course): the reading reports the page prints ELECT 9018 under the same title where the state's file lists ELECT 118; the college's course record (kb/reference/cb_course_basic_fall2025.csv) names ELECT 118 'Robotics/Automation Systems' at CCC000648068, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
+     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193's own page (the reading's note on the missing course): the reading's note says the page prints ELECT 9018 under the same title where the state's file lists ELECT 118 (the note's words, not a quoted page title: the page's text is not kept in a committed file; quote it when a read keeps the text); the college's course record (kb/reference/cb_course_basic_fall2025.csv) names ELECT 118 'Robotics/Automation Systems' at CCC000648068, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
     },
     {
      "printed": "E TECH 9047",
@@ -1593,7 +1593,7 @@
       "college_page_read",
       "college_course_record"
      ],
-     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193's own page (the reading's note on the missing course): the reading reports the page prints E TECH 9047 under the same title where the state's file lists E TECH 147; the college's course record (kb/reference/cb_course_basic_fall2025.csv) names E TECH 147 'Intro Industrl Control Systems' at CCC000648080, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
+     "evidence": "Read 46297780396 of the 2026-2027 catalog, 45193's own page (the reading's note on the missing course): the reading's note says the page prints E TECH 9047 under the same title where the state's file lists E TECH 147 (the note's words, not a quoted page title: the page's text is not kept in a committed file; quote it when a read keeps the text); the college's course record (kb/reference/cb_course_basic_fall2025.csv) names E TECH 147 'Intro Industrl Control Systems' at CCC000648080, noncredit, the same title. Delta moved its noncredit courses to the 90-infix numbering in 2026-2027; each pair is filed from its own title, never by a rule that inserts 9."
     },
     {
      "printed": "H S 9070",
