@@ -1306,6 +1306,11 @@ jobs:
       - name: No hard gates, the confidence bar and its flags (S752)
         if: matrix.shard == 5
         run: python3 tests/program_confidence_bar_s752_test.py
+      # S753 (COBIx's procedure note, Sam 2026-11-29): only HARD_RULES may keep a record out of collection; a
+      # refusal, a load skip or a check field outside the stated lists fails here.
+      - name: No hard gates, guarded (S753)
+        if: matrix.shard == 5
+        run: python3 tests/no_hard_gates_guard_test.py
       # S742: a compact live read (live_runs grouped by run, a count and an md5 a college) expands to keep-better's
       # shape only when it checks out against itself.
       - name: Live read, the compact form expanded and checked (S742)

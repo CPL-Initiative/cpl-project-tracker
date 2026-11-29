@@ -53,6 +53,8 @@ UNRUN = {
         "run by tests/sierra_statewide_catalog.test.js",
     "pile_mint_fixture.py":
         "run by tests/pile_mint_dryrun_test.py",
+    "_receipt_fields.py":
+        "a helper, not a test: the stated receipt fields the pile tests import (tests/no_hard_gates_guard_test.py runs it)",
     "program_piles_s739_common.py":
         "run by tests/program_piles_s739_arc_test.py",
 }
