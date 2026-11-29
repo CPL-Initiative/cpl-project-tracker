@@ -2,105 +2,31 @@
  "college": "Los Medanos College",
  "programs": 103,
  "with_closed_list": 97,
- "found": 83,
- "extracted": 83,
+ "found": 89,
+ "extracted": 89,
  "errors": 0,
- "passed_machine_checks": 44,
+ "passed_machine_checks": 46,
  "failed": {
-  "coverage": 8,
+  "coverage": 11,
   "invented": 8,
-  "arithmetic": 34,
+  "arithmetic": 36,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 6.01,
- "cost_per_program": 0.0724,
+ "cost_usd_run": 0.98,
+ "cost_usd_filed": 6.33,
+ "cost_per_program": 0.0711,
+ "extract_calls": 13,
+ "extract_failed": [],
  "not_found": [
-  {
-   "control_number": "30467",
-   "title": "Information Technology",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/information-technology-associate-of-science-degree-as-fall-2026",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.417,
-    "body": 0.417,
-    "content": 0.417,
-    "net": 5,
-    "listed": 12,
-    "why": "coverage 0.42 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 1715,
-     "content": 1715,
-     "tabs": 0
-    },
-    "tab_panels": []
-   }
-  },
-  {
-   "control_number": "30468",
-   "title": "Information Technology (Advanced)",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/information-technology-advanced-certificate-of-achievement-coa-fall-2026",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.3,
-    "body": 0.3,
-    "content": 0.3,
-    "net": 3,
-    "listed": 10,
-    "why": "coarse net: the page's code tokens name 3 of 10 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1722,
-     "content": 1722,
-     "tabs": 0
-    },
-    "tab_panels": []
-   }
-  },
-  {
-   "control_number": "30476",
-   "title": "Computer Applications Support Specialist (Basic)",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "near_miss": {
-    "url": "https://lmc.elumenapp.com/catalog/26-27/program/computer-applications-support-specialist-basic-certificate-of-achievement-fall-2026",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.25,
-    "body": 0.25,
-    "content": 0.25,
-    "net": 1,
-    "listed": 4,
-    "why": "coarse net: the page's code tokens name 1 of 4 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1182,
-     "content": 1182,
-     "tabs": 0
-    },
-    "tab_panels": []
-   }
-  },
   {
    "control_number": "32882",
    "title": "Intersegmental General Education Transfer Curriculum (IGETC)",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "32883",
@@ -108,7 +34,8 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "36611",
@@ -134,7 +61,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "36616",
@@ -160,7 +88,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "38619",
@@ -186,7 +115,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "39636",
@@ -212,7 +142,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "39637",
@@ -238,7 +169,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "42909",
@@ -264,7 +196,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "45141",
@@ -272,7 +205,8 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "45253",
@@ -280,7 +214,8 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "45774",
@@ -306,8 +241,9 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   }
  ],
- "run": "42376691800"
+ "run": "46239766511"
 }
