@@ -2022,7 +2022,8 @@ def ncl_named(sources: list[dict], award: bool = False) -> set[str]:
     out = set()
     for s in sources:
         label = (s.get("source") or {}).get("label") or {}
-        if label.get("title", 0) >= 0.5 and (not award or label.get("award") == 1):
+        # A label filed with a null title share (El Camino's capture, run 46289011954) reads as no share, never a crash.
+        if (label.get("title") or 0) >= 0.5 and (not award or label.get("award") == 1):
             out.add(s["control_number"])
     return out
 
