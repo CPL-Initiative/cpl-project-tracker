@@ -5280,7 +5280,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "pdf_pages",
-  "coverage": 1.0,
+  "coverage": 0.909,
   "codes_found": [
    "ART110",
    "ART111",
@@ -5290,7 +5290,6 @@
    "ART125A",
    "ART140",
    "ART141",
-   "ART225A",
    "ART235",
    "PHOTO155"
   ],
@@ -5302,16 +5301,16 @@
    "label": null,
    "pages": [
     78,
-    79,
-    80,
-    81
+    79
    ],
    "extractor": "pypdf",
    "heading_named": true,
-   "text_sha": "db98dee8daa4bf57"
+   "pinned": true,
+   "text_sha": "dfb464a18fd5d22a"
   },
   "listed": 11,
-  "text_chars": 14387
+  "text_chars": 2903,
+  "text_truncated": false
  },
  {
   "control_number": "37953",
