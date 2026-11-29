@@ -108,9 +108,12 @@ const monthDay = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { mon
 
   // (5) the daily build and the checkpoint-only run log
   const BUILD = fs.readFileSync("scripts/daily_build.sh", "utf8"), WF = fs.readFileSync(".github/workflows/daily-dashboard.yml", "utf8");
-  check("(5) the daily build rebuilds the CDC integrations file and the workflow stages it",
-    /python3 kb\/_build_cdc_sharing\.py/.test(BUILD) && /git add kb\/status\/cdc_integrations\.json/.test(WF) &&
-    BUILD.indexOf("_build_cdc_sharing.py") < BUILD.indexOf("kb/_build_commons_status.py --quiet"));
+  /* The CDC integrations file is built from kb/cdc_integrations.json, which changes only by commit; check_generated
+     (the last step before every push) fails a PR that leaves it behind, so no daily rebuild is needed. The builder
+     also writes under docs/, which the daily build must never write (tests/apply_concurrency_test.py). */
+  const CG = fs.readFileSync("scripts/check_generated.sh", "utf8");
+  check("(5) every PR keeps the CDC integrations file current, and the daily build leaves it alone",
+    /_build_cdc_sharing\.py[^\n]*--check/.test(CG) && !/_build_cdc_sharing\.py/.test(BUILD));
   check("(5) no Commons front file reads the checkpoint-only kb/status/subjects.json",
     ["commons_front.js", "commons_subjects.js", "commons_eta_clock.js"].every((f) => !/status\/subjects\.json/.test(fs.readFileSync(f, "utf8"))));
 
