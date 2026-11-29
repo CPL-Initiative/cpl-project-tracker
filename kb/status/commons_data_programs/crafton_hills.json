@@ -36,5 +36,5 @@
 {"cn":"04855","title":"Sociology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"04840","title":"Speech","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"04833","title":"Theatre Arts","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"41365","title":"Computer Information Systems: Programming","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
+{"cn":"41365","title":"Computer Information Systems: Programming","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]}
 ]}

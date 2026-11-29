@@ -887,17 +887,7 @@ def candidates(program: dict, pages: list[dict], programs: list | None = None,
         award_hit, title = label_score(pg, program)
         if len(want) < SMALL_LIST and title < 0.5:
             continue   # a list this short names its courses on many pages; the page must name the program too
-        section, heading, fit = section_match(text, program, title)
-        exact = heading_exact(pg, program) if award_hit else 0
-        out.append({"url": pg["url"], "group": pg.get("group") or pg["url"], "coverage": cov, "found": found,
-                    "text": text, "field": field,
-                    "got": pg["got"], "label": {"award": award_hit, "title": title, "section": section,
-                                                "section_line": heading, "section_fit": fit, "exact": exact},
-                    "heading": pg.get("h1") or "", "one_program": bool(pg.get("code")),
-                    "names_control_number": pg.get("control_number"),
-                    "program": {"title": program.get("title") or "",
-                                                                "status": program.get("status")},
-                    "key": (award_hit, title, exact, round(cov, 3))})
+        out.append(candidate_entry(pg, program, text, found, field, cov))
         if RC.applies(program):
             tabs_out = RC.descriptions_tabs(pg, program)
             if tabs_out:
@@ -906,6 +896,64 @@ def candidates(program: dict, pages: list[dict], programs: list | None = None,
                 out[-1]["label"]["descriptions_tabs"] = tabs_out
     out.sort(key=lambda c: c["key"], reverse=True)
     return out
+
+
+def candidate_entry(pg: dict, program: dict, text: str, found: dict, field: str, cov: float) -> dict:
+    """One page's candidate entry for a program, as candidates() files it and site_pinned()'s low bind does."""
+    award_hit, title = label_score(pg, program)
+    section, heading, fit = section_match(text, program, title)
+    exact = heading_exact(pg, program) if award_hit else 0
+    return {"url": pg["url"], "group": pg.get("group") or pg["url"], "coverage": cov, "found": found,
+            "text": text, "field": field,
+            "got": pg["got"], "label": {"award": award_hit, "title": title, "section": section,
+                                        "section_line": heading, "section_fit": fit, "exact": exact},
+            "heading": pg.get("h1") or "", "one_program": bool(pg.get("code")),
+            "names_control_number": pg.get("control_number"),
+            "program": {"title": program.get("title") or "", "status": program.get("status")},
+            "key": (award_hit, title, exact, round(cov, 3))}
+
+
+def round_low_bind(program: dict, pg: dict, programs: list | None = None) -> tuple[dict | None, str | None]:
+    """(the candidate entry a round pin binds on its page at low coverage, why it binds low), or (None, None) where
+    the page's refusal is not the listed share alone (Sam, 2026-11-29, r-round-pins-bind-low-coverage-sam-2026-11-29).
+
+    site_pinned() calls it only for a catalog-check round's pin (the pin carries `round`) whose page's heading names
+    the program and which candidates() refused. San Joaquin Delta's free capture (run 46286476338) refused all 19 of
+    its round pins this way: the &print pages' codes are read (NURSPT 10 ... on Psychiatric Technician's page, DMEDIA
+    9011 ... on Digital Media Content Entrepreneurship's, the S703 page read 45026053479 printed them), and the
+    state's lists name other codes, so the coarse net read 0 of 6 or the coverage 0.40. The page binds when the only
+    loss is the coarse net or ACCEPT_SHARE coverage. The refusals that stay hard: the wrong document (rule B, a
+    Coursedog tab of another award, a GE pattern's page), garbage text (a failed load, or no text read), and a page
+    another program holds (site_pinned's held). The record carries low_coverage, so its bar flags low_page_coverage
+    and its coverage sets the list score."""
+    courses = program.get("closed_list") or []
+    want = {P.norm_code(c.get("code") or "") for c in courses}
+    got = pg.get("got") or {}
+    if not want or got.get("error"):
+        return None, None
+    kind = P.award_kind(program.get("award"))
+    if pg.get("code_kind") and kind != "other" and pg["code_kind"] != kind:
+        return None, None
+    if ge_pattern_page(pg) and not ge_pattern(program.get("title")) \
+            and not ge_page_names_program(pg, program, programs, {}):
+        return None, None
+    fb = P.find_codes(pg.get("body") or got.get("body") or "", courses)
+    fc = P.find_codes(pg.get("content") or got.get("content") or "", courses)
+    text, found, field = P.best_text(got, fb, fc, courses, bool(program.get("tabs_with_prose")))
+    net, cov = net_hits(courses, pg.get("codes") or set()), P.coverage(found, courses)
+    if net >= P.ACCEPT_SHARE * len(want) * 0.8 and cov >= P.ACCEPT_SHARE:
+        return None, None      # refused for another reason: the low bind is the listed share's alone
+    kept, refused = RC.site_page(pg, program, text, found, field)
+    if kept is None and (refused or "").startswith("rule A"):
+        kept = (text, found, field)    # site_pinned() already read the heading as the program's; rule A is no hold
+    if kept is None or not (kept[0] or "").strip():
+        return None, None      # rule B (the wrong document), or no text read
+    text, found, field = kept
+    cov = P.coverage(found, courses)
+    why = ("coarse net: the page's code tokens name %d of %d listed courses" % (net, len(want))
+           if net < P.ACCEPT_SHARE * len(want) * 0.8 else
+           "coverage %.2f in %s, below %.2f" % (cov, field, P.ACCEPT_SHARE))
+    return dict(candidate_entry(pg, program, text, found, field, cov), low_coverage=True), why
 
 
 def near_miss(program: dict, pages: list[dict]) -> dict | None:
@@ -998,6 +1046,55 @@ def low_coverage_source(college: str, program: dict, reg: dict, nm: dict | None,
                         "sitemap_page")
     rec["low_coverage"] = True
     rec["near_miss"] = nm
+    return rec
+
+
+def round_pin_low_source(college: str, program: dict, reg: dict, pin: dict | None, pages: list[dict],
+                         taken: set) -> dict | None:
+    """The source record of a program whose catalog-check round pin (kb/_catalog_check_round.py) site_pinned()
+    refused, from the pinned page, flagged low_coverage (low_page_coverage on its bar), or None. Sam's calls on the
+    round are "file, low bar", so a heading or coverage miss on the page COBIx named files it low rather than reading
+    no page (the second reader of 1b2a0221, S755). Never where the pin is no round's, the page was not read, another
+    program was given the page, or rule B refuses it (a course-descriptions or GE page stays hard). A heading that
+    misses the program under both its titles is a bar (heading_missed), never a hold."""
+    if not pin_printed(pin) and not ((pin or {}).get("round") and pin.get("url")):
+        return None
+    pg = next((p for p in pages if _page_key(p.get("url")) == _page_key(pin.get("url"))), None)
+    if pg is None or pg.get("url") in taken:
+        return None
+    got = pg.get("got") or {}
+    courses = program.get("closed_list") or []
+    fb = P.find_codes(pg.get("body") or got.get("body") or "", courses)
+    fc = P.find_codes(pg.get("content") or got.get("content") or "", courses)
+    text, found, field = P.best_text(got, fb, fc, courses)
+    kept, why = RC.site_page(pg, program, text, found, field)
+    if kept is None and (why or "").startswith("rule A") and (pin or {}).get("printed_title"):
+        # The heading may print the catalog's own title and award (the pin's printed_title, printed_award).
+        kept, why = RC.site_page(pg, dict(program, title=pin["printed_title"],
+                                          award=pin.get("printed_award", program.get("award")) or program.get("award")),
+                                 text, found, field)
+    heading_missed = False
+    if kept is None and (why or "").startswith("rule A"):
+        # Rule A (the heading names the program) is a bar here, never a hold: COBIx read the page and called it the
+        # program's (no hard gates, r-no-hard-gates-confidence-bars-sam-2026-11-28; rule B stays hard). The text is
+        # read with every tab, as rule C reads it.
+        tabs = P.hidden_tabs_text(got)
+        if tabs and field == "innerText":
+            both = (got.get("body") or pg.get("body") or "") + "\n\n" + tabs
+            fb2 = P.find_codes(both, courses)
+            if len(fb2) >= len(found):
+                text, found, field = both, fb2, "innerText+tabs"
+        kept, heading_missed = (text, found, field), True
+    if kept is None or not (kept[0] or "").strip():
+        return None
+    text, found, field = kept
+    rec = source_record(college, program, reg, {"url": pg["url"], "got": got, "field": field, "text": text,
+                                                "found": found, "coverage": P.coverage(found, courses),
+                                                "label": {"award": None, "title": None}}, "sitemap_page")
+    rec["low_coverage"] = True
+    rec["near_miss"] = {"url": pg["url"], "why": "the round's pin is refused"}
+    if heading_missed:
+        rec["heading_missed"] = True
     return rec
 
 
@@ -6180,9 +6277,14 @@ def prior_read(spec: str | None, reg: dict, programs: list[dict]) -> tuple[dict 
 # degree's page or the department's landing page, which prints the title with the award in a list of the
 # department's programs and every listed code in its courses tab (gap census run 45319725062, reader_page_assignment).
 def site_pin_entries(college: str) -> dict[str, dict]:
-    """The college's site_pages pins, {control number: {url, evidence}}; empty when none."""
+    """The college's site_pages pins, {control number: {url, evidence}}; empty when none. Beside the reconcile
+    entry's own pins, the pins of a committed catalog-check round (kb/_catalog_check_round.py round_pins: COBIx's
+    live check of the blocked 120, Sam's calls of 2026-11-28) where the entry names none for the program: a pin a
+    person wrote in the entry wins."""
     import _program_requirements_reconcile as R
-    pins = (R.load_steps().get(college) or {}).get("site_pages") or {}
+    import _catalog_check_round as CR
+    pins = dict(CR.round_pins(college))
+    pins.update((R.load_steps().get(college) or {}).get("site_pages") or {})
     return {str(cn): pin for cn, pin in pins.items() if isinstance(pin, dict) and pin.get("url")}
 
 
@@ -6353,8 +6455,20 @@ def _as_cased(word: str, to: str | None) -> str:
     return to.capitalize() if word[:1].isupper() else to
 
 
-def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict]) -> dict[str, dict]:
+def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict],
+                held: dict[str, str] | None = None) -> dict[str, dict]:
     """Each pinned program's page: {control number: {"best": candidate} or {"why": refusal}}.
+
+    A catalog-check round's pin (it carries `round`) whose heading names the program and which candidates() refuses
+    only on the listed share (the coarse net, ACCEPT_SHARE coverage) binds low (round_low_bind: the candidate carries
+    low_coverage, the entry its low_why), unless held, {page key: control number} of assign()'s pages, names another
+    program on the page. A hand pin is read exactly as below.
+
+    The pins are read hand pins first, then the round's, each in control-number order, and every page a pin binds
+    holds it from the pins read after it (the second reader of #3983, its case E2): a round pin on a page an earlier
+    pin bound, round or hand, is refused listed_twice, the holder named, never bound twice. A pinned program's page
+    in held is not its own (its pin moves it, as a reconcile pin moved Citrus 11242 off 11240's page): it holds only
+    the page its own pin binds.
 
     A pin binds only where the page was read, its own heading (its h1, or its title where the h1 is blank or a
     banner) prints every word of the program's title with its award (the reader's rule A heading test,
@@ -6368,7 +6482,11 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict]) 
     for pg in pages:
         by_url.setdefault(_page_key(pg.get("url")), pg)
     out: dict[str, dict] = {}
-    for cn, pin in sorted(pins.items()):
+    # assign()'s holders, less every pinned program (its pin moves it), and the pages bound so far, pin by pin.
+    held = {k: h for k, h in (held or {}).items() if h not in pins}
+    bound: dict[str, str] = {}
+    order = sorted(pins.items(), key=lambda kv: (bool((kv[1] or {}).get("round")), kv[0]))
+    for cn, pin in order:
         prog = by_cn.get(cn)
         if not prog or not prog.get("closed_list"):
             continue
@@ -6376,8 +6494,24 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict]) 
         if pg is None:
             out[cn] = {"why": "the pinned page was not read"}
             continue
+        key = _page_key(pg.get("url"))
+        if (pin or {}).get("round") and bound.get(key) not in (None, cn):
+            out[cn] = {"why": "listed_twice: program %s's pin binds the pinned page" % bound[key],
+                       "listed_twice": bound[key]}
+            continue
         named, head = site_heading_names(pg, prog)
-        as_printed = None
+        as_printed, award_printed = None, None
+        if not named and pin_printed(pin):
+            # A catalog-check round's pin (kb/_catalog_check_round.py) names the title, and the award where it
+            # differs, as the page's heading prints them: a person read the page and judged it the program's
+            # (Sam's calls of 2026-11-28, EXACT and CLOSE). The heading is tested against those words alone, and the
+            # record keeps the state's title and award; the bar and the close-match flag ride on it
+            # (kb/_program_confidence_bar.py catalog_checks).
+            as_printed = pin["printed_title"]
+            award_printed = pin.get("printed_award", prog.get("award"))
+            named, head = site_heading_names(pg, dict(prog, title=as_printed, award=award_printed or None))
+            if not named:
+                as_printed = award_printed = None
         if not named:
             # A second reading (S742), only where the first shows nothing: a title word and its plural are one word.
             as_printed, plural_head = site_heading_plural(pg, prog, programs)
@@ -6392,7 +6526,22 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict]) 
             # The page is read under the title as its heading prints it, so rule A (RC.site_page) and the label read
             # the same word the heading test did; the source and the record keep the state's title.
             prog["title"] = as_printed
+        if award_printed:
+            prog["award"] = award_printed
         cands = candidates(prog, [pg], programs, {})
+        if not cands and (pin or {}).get("round"):
+            # A catalog-check round's pin whose heading names the program binds at low coverage where the only loss
+            # is the listed share (round_low_bind; Sam, 2026-11-29). A hand pin never reaches here.
+            holder = held.get(key)
+            low, low_why = round_low_bind(prog, pg, programs) if holder in (None, cn) else (None, None)
+            if low is not None:
+                out[cn] = {"best": dict(low, pinned=True), "low_why": low_why}
+                bound.setdefault(key, cn)
+                continue
+            if holder not in (None, cn):
+                out[cn] = {"why": "listed_twice: the pinned page is no candidate, and program %s holds it" % holder,
+                           "listed_twice": holder}
+                continue
         if not cands:
             why = None
             if RC.applies(prog):
@@ -6402,6 +6551,32 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict]) 
                               % (why or (near_miss(prog, [pg]) or {}).get("why") or "")}
             continue
         out[cn] = {"best": dict(cands[0], pinned=True)}
+        bound.setdefault(key, cn)
+    return out
+
+
+def pin_printed(pin: dict | None) -> bool:
+    """Whether a site_pages pin names the heading's own title (printed_title): only a committed catalog-check round's
+    pin does (kb/_catalog_check_round.py, its round named), so a hand pin's heading test is unchanged."""
+    import _catalog_check_round as CR
+    p = pin or {}
+    return bool(p.get("printed_title")) and p.get("round") == CR.ROUND_ID
+
+
+def cd_site_pins(pins: dict[str, dict], pages: list[dict]) -> dict[str, dict]:
+    """A Coursedog catalog's pins as its road reads them: a pin names a program's address (.../programs/AS.AGRI) and
+    the road reads that program's Requisites tab under it (.../programs/AS.AGRI/requirements-ipyf8), so a pin takes
+    the address of the tab read for the same program code. A pin whose program no tab was read for is left as
+    written, and site_pinned() refuses it as not read."""
+    by_code = {}
+    for pg in pages:
+        if pg.get("code"):
+            by_code.setdefault(str(pg["code"]), pg.get("url"))
+    out = {}
+    for cn, pin in pins.items():
+        m = re.search(r"/programs/([^/?#]+)/?$", urllib.parse.urlparse(pin.get("url") or "").path)
+        code = urllib.parse.unquote(m.group(1)) if m else None
+        out[cn] = dict(pin, url=by_code[code]) if code in by_code and by_code[code] else pin
     return out
 
 
@@ -6413,7 +6588,9 @@ def with_site_pins(given: dict[str, dict], pinned: dict[str, dict], pins: dict[s
     for cn, got in pinned.items():
         if "best" in got:
             out[cn] = {"best": got["best"]}
-    account = {cn: ({"url": pins[cn]["url"], "bound": True} if "best" in got else
+    account = {cn: (dict({"url": pins[cn]["url"], "bound": True},
+                         **({"low_page_coverage": True, "why": got["low_why"]} if got.get("low_why") else {}))
+                    if "best" in got else
                     {"url": pins[cn]["url"], "bound": False, "why": got["why"]}) for cn, got in pinned.items()}
     return out, account
 
@@ -6527,6 +6704,9 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                      "publish/content" if pages else "rendered", delay / 1000), flush=True)
         elif platform == "coursedog":
             urls, pages = [], cd_pages(reader, start, report, cache)
+            # A site_pages pin on a Coursedog catalog (S755, the blocked-120 round): it binds on the Requisites tab
+            # the road read for the pinned program's code, and is refused as not read otherwise (cd_site_pins).
+            site_pins = cd_site_pins(site_pin_entries(college), pages)
             print("%s: %d programs (%d with a course list), %d Coursedog Requisites pages, %.1f s between loads"
                   % (college, len(programs), report["with_closed_list"], len(pages), delay / 1000), flush=True)
         elif platform == "acalog":
@@ -6609,7 +6789,9 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
         recs, fallback = [], 0
         P.MAX_LOADS = FALLBACK_LOADS      # the link search, shorter here: most programs already have a page
         given = assign(programs, pages)
-        pinned_site = site_pinned(programs, pages, site_pins) if site_pins else {}
+        held = {_page_key(((g or {}).get("best") or {}).get("url")): cn for cn, g in given.items()
+                if ((g or {}).get("best") or {}).get("url")}
+        pinned_site = site_pinned(programs, pages, site_pins, held) if site_pins else {}
         if pinned_site:
             given, report["site_pins"] = with_site_pins(given, pinned_site, site_pins)
             for cn, got in pinned_site.items():
@@ -6630,6 +6812,13 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                 # Its own page answered a bot check: no other page stands in for it (S646).
                 rec = source_record(college, prog, reg, None, "page_challenged")
                 rec["challenged_code"] = refused[prog["control_number"]]
+            elif ("why" in (pinned_site.get(prog["control_number"]) or {})
+                  and (low := round_pin_low_source(college, prog, reg, site_pins.get(prog["control_number"]),
+                                                   pages, taken))):
+                # A refused catalog-check round pin (S755): Sam's call is "file, low bar", so the page COBIx named is
+                # filed with low_page_coverage, as conversion 7 files a near miss; rule B stays hard.
+                rec = low
+                rec["near_miss"]["why"] = "the round's pin is refused: %s" % pinned_site[prog["control_number"]]["why"]
             elif "why" in (pinned_site.get(prog["control_number"]) or {}):
                 # A refused site_pages pin (S720): no other page stands in for the one a person named.
                 rec = source_record(college, prog, reg, None, "not_found")
@@ -6678,6 +6867,12 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
                 rec = source_record(college, prog, reg, best, method if best else "not_found")
                 if best and best.get("pinned"):
                     rec["source"]["pinned"] = True
+                if best and best.get("low_coverage"):
+                    # A round pin bound at low coverage (round_low_bind, Sam 2026-11-29): its bar flags
+                    # low_page_coverage.
+                    rec["low_coverage"] = True
+                    rec["near_miss"] = {"url": best["url"], "why": "the round's pin binds low: %s"
+                                        % (pinned_site.get(prog["control_number"]) or {}).get("low_why")}
                 if not best:
                     nm = near_miss(prog, pages)
                     # Conversion 7: a page that names the title and award, short only on the listed share, is filed.
@@ -9136,7 +9331,8 @@ def load_rows(college: str, folder: str | None = None) -> tuple[list[dict], list
             continue
         score = rec.get("score") or {}
         src = srcs_by_cn.get(str(key))
-        bar = B.assess(rec, src, lookup if (src or {}).get("method") == NCL_FOUND_METHOD else None, holders=holders)
+        bar = B.assess(rec, src, lookup if (src or {}).get("method") == NCL_FOUND_METHOD else None, holders=holders,
+                       college=slug_of(college))
         rows.append({
             "college": college, "control_number": key,
             # A record carried from an earlier capture keeps that capture's year (carry_refused).

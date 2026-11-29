@@ -1311,6 +1311,16 @@ jobs:
       - name: No hard gates, guarded (S753)
         if: matrix.shard == 5
         run: python3 tests/no_hard_gates_guard_test.py
+      # S755 (Sam's calls of 2026-11-28 on COBIx's blocked-120 catalog check): the round's pins, bars and flags, the
+      # 385 not-in-catalog round beside it, the Cal-GETC retirements, and the pins' heading self-recall.
+      - name: The blocked-120 catalog check, pins, bars and flags (S755)
+        if: matrix.shard == 5
+        run: python3 tests/catalog_check_round_test.py
+      # S755 (Sam, 2026-11-29): a round pin refused only by the coarse net or the share binds low, flagged
+      # low_page_coverage; a hand pin, a held page, the wrong document and a failed load stay refused; Citrus's pair.
+      - name: Round pins bind at low coverage (S755)
+        if: matrix.shard == 5
+        run: python3 tests/round_pin_low_bind_s755_test.py
       # S742: a compact live read (live_runs grouped by run, a count and an md5 a college) expands to keep-better's
       # shape only when it checks out against itself.
       - name: Live read, the compact form expanded and checked (S742)
@@ -2808,6 +2818,10 @@ jobs:
       - name: Blocked-catalog to-do (kb/_blocked_catalogs.py)
         if: matrix.shard == 5
         run: python3 tests/blocked_catalogs_test.py
+      # COR still needed: every college in exactly one group (S755; Sam, 2026-11-29; kb/cor_routes.json).
+      - name: COR still needed groups (kb/_cor_still_needed.py)
+        if: matrix.shard == 5
+        run: python3 tests/cor_still_needed_test.py
       # The leftover-title decisions' file and the link-only apply (S678, COBIx's item 2 on #3464).
       - name: Leftover-title decisions (kb/_build_left_map.py, kb/_apply_left_map.py)
         if: matrix.shard == 3

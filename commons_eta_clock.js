@@ -69,10 +69,30 @@
     { id: "robots", label: "robots.txt rule (2 colleges, 116 programs)", share: 116 },
     { id: "ua", label: "Los Rios catalog address (4 colleges, 238 programs)", share: 238 },
     { id: "held", label: "Held for a person (3 colleges, 101 programs)", share: 101 }];
-  var OUTLINE_BLOCK_PARTS = [
-    { id: "signin", label: "Curriculum system asks for a sign-in (6 colleges, 4,535 courses)", share: 4535 },
-    { id: "refused", label: "Curriculum system refused the reader (3 colleges, 1,376 courses)", share: 1376 },
-    { id: "unreached", label: "Curriculum system did not answer (1 college, 355 courses)", share: 355 }];
+  /* The courses behind a blocked COR (S755): the "blocked" group of commons_data.json cor_needed, which
+     kb/_cor_still_needed.py computes from the registry's census fields. base() fills both from M; until then the parts
+     are empty and the figures read TBA. */
+  var OUTLINE_BLOCK = null;
+  var OUTLINE_BLOCK_PARTS = [];
+  var BLOCK_WORDS = { sign_in: ["signin", "Curriculum system asks for a sign-in"], refused: ["refused", "Curriculum system refused the reader"],
+    unreached: ["unreached", "Curriculum system did not answer"] };
+  function outlineBlock(M) {
+    var C = M && (M.cor || M.cor_needed), G = C && Array.isArray(C.groups) ? C.groups : null;
+    var g = G ? G.filter(function (x) { return x.id === "blocked"; })[0] : null, none = G ? G.filter(function (x) { return x.id === "none_found"; })[0] : null;
+    if (!g) { OUTLINE_BLOCK = null; OUTLINE_BLOCK_PARTS = []; return; }
+    OUTLINE_BLOCK = { colleges: g.count, courses: g.courses, active: (C.headline || {}).active, none: none ? none.count : null,
+      withOutcomes: g.colleges.filter(function (r) { return r.slo || r.obj; }).length };
+    OUTLINE_BLOCK_PARTS = ["sign_in", "refused", "unreached"].map(function (k) {
+      var rows = g.colleges.filter(function (r) { return r.access === k; }), n = rows.reduce(function (a, r) { return a + (r.courses || 0); }, 0);
+      return rows.length ? { id: BLOCK_WORDS[k][0], label: BLOCK_WORDS[k][1] + " (" + (rows.length === 1 ? "1 college" : fmt(rows.length) + " colleges") + ", " + fmt(n) + " courses)", share: n } : null;
+    }).filter(Boolean);
+  }
+  function blockWords() {
+    var O = OUTLINE_BLOCK;
+    if (!O) return "The courses behind a blocked course outline of record (COR) are TBA until the COR groups are read.";
+    return "Course outlines of record (CORs) sit behind a sign-in, a refused page, or an unanswered curriculum-system host at " + fmt(O.colleges) + " colleges, covering "
+      + fmt(O.courses) + " of the " + fmt(O.active) + " courses in Active programs; " + (O.withOutcomes ? fmt(O.withOutcomes) + (O.withOutcomes === 1 ? " of those colleges has" : " of those colleges have") + " SLOs or objectives in our file." : "none of those colleges has an SLO or objective in our file yet.");
+  }
   var NEAR_COMPLETE = 0.9;
 
   var CHIP_TIPS = {
@@ -91,7 +111,8 @@
     cccstart: "The goal is to get major data and aggregate student population and demographic data from CCCStart (totals only, not individual students). It can also help colleges know which military students gave permission for a Joint Services Transcript request. Not connected yet.",
     sis: "The goal is a college student-system connection that eliminates double work by letting records update both ways. Not connected yet.",
     unblockcatalogs: "Some college catalogs still cannot be read automatically: a site or firewall block at 2 colleges, a robots.txt rule at 2, a user-agent block on the 4 Los Rios PDF catalogs, and 3 colleges whose program rules are waiting on a person. Together that is 11 colleges and 705 of the 5,751 Active programs that still lacked a passing record on November 13. Unblocking would mean a path the named reader can use, or a person to set the waiting colleges' rules, so that stalled share can be read at the same pace as the rest.",
-    unblockoutlines: "Course outlines sit behind a sign-in, a refused page, or an unanswered curriculum-system host at 10 colleges, covering 6,266 of the 88,736 courses in active programs, and none of those courses has an SLO or objective in our file yet. Unblocking would mean a public outline view, or a college-granted login, so that stalled share can be read at the same pace as the rest. Fifty-nine other colleges have no public outline link in the registry; most have not been read yet, but that is not the same as a measured login or block.",
+    get unblockoutlines() { return blockWords() + " Unblocking would mean a public COR view, or a college-granted login, so that stalled share can be read at the same pace as the rest."
+      + (OUTLINE_BLOCK && OUTLINE_BLOCK.none != null ? " " + fmt(OUTLINE_BLOCK.none) + " other colleges have no COR source found yet; that is not the same as a measured login or block." : ""); },
     tworeads: "Right now COBI reads each college's course outlines once a day. Reading twice a day would collect SLOs and objectives about twice as fast. It costs very little because it doesn't use AI time.",
     assumptions: "Opens a short table of the pace and start-date assumptions used when you turn a connection on. These are projections, not partner commitments.",
     college: "Choose a college to see its own counts and an estimated finish date. All colleges (statewide) is the default.",
@@ -118,9 +139,9 @@
       replaces: "Reading around site blocks, robots.txt rules, user-agent refusals, and colleges waiting on a person.",
       note: "This is an access assumption, not a partner feed. It moves the program-requirements date if the stalled share starts moving at the unblocked pace." },
     { id: "unblockoutlines", name: "Unblock course outlines", short: "Unblock course outlines", phase: "1", start: "now", factor: F(1, 1.09, 1.08), moves: true, status: "Assumption, start now", effects: ["speed"],
-      why: "The 6,266 courses behind a sign-in or a refused or unanswered outline system are treated as stalled. Unblocking lets them move at the same pace as the rest, about 1.09 times faster for SLOs and 1.08 times faster for objectives.",
-      source: "program_source_registry course-outline fields, database count November 15, 2026; the live course counts of November 13, 2026 (88,736 courses on Active programs). The outline system asks for a sign-in, refused, or did not answer at 10 colleges, 6,266 courses, none yet with an SLO or objective in the live file.",
-      replaces: "Collecting SLOs and objectives only where a public outline or catalog page already opens.",
+      get why() { return "The " + (OUTLINE_BLOCK ? fmt(OUTLINE_BLOCK.courses) : "TBA") + " courses behind a sign-in or a refused or unanswered outline system are treated as stalled. Unblocking lets them move at the same pace as the rest, about 1.09 times faster for SLOs and 1.08 times faster for objectives."; },
+      get source() { return "The COR still needed groups in kb/status/commons_data.json, from the program_source_registry course-outline fields as the course outline census filled them, and the live course counts (" + (OUTLINE_BLOCK ? fmt(OUTLINE_BLOCK.active) : "TBA") + " courses on Active programs). " + blockWords(); },
+      replaces: "Collecting SLOs and objectives only where a public course outline of record (COR) or catalog page already opens.",
       note: "This moves the SLO and objectives dates. Phase 1 moves only if one of those collections is the last to finish." },
     { id: "comis", name: "COMIS Data Mart (public)", short: "COMIS", phase: "2", start: "2027-03-01", factor: F(1.1, 1), moves: true, status: "In progress", effects: ["speed", "cost", "integrity"],
       why: "An aggregate check against the Chancellor's Office file, not a replacement for the list itself.",
@@ -275,6 +296,7 @@
     var live = (M && M.live) || {}, st = live.statewide || {}, oc = st.outcomes || {}, pc = st.program_courses || {};
     var universe = pc.active_courses || 0;
     CATALOG_GAP = M && M.census_live && typeof M.census_live.gap === "number" ? M.census_live.gap : null;
+    outlineBlock(M);
     /* Course SLOs and objectives: each window's measured rate a night where the daily count can date it, else the
        fixed estimate for that window alone. */
     var OC = PRG.outcomes ? PRG.outcomes(ST.history) : null, rate = { slo: {}, objectives: {} }, measured = {}, owin = {};
@@ -460,7 +482,7 @@
       if (id === "skills") return "Credential skills are collected statewide from issuer pages, not college by college. There is no count for this college. The bars stay statewide.";
       var have = id === "slo" ? c.sl : c.o, label = id === "slo" ? "course SLOs" : "course objectives", counts = fmt(have) + " of " + fmt(c.c) + " courses in active programs";
       if (id === "slo" && c.sn) return "At " + c.name + ", the public pages are recorded as not printing SLOs, or the read is on hold. " + counts + " have an SLO in our file. " + COLLEGE_AS_OF;
-      if (id === "objectives" && c.on) return "At " + c.name + ", the public course outlines are recorded as not printing objectives. " + counts + " have objectives in our file. " + COLLEGE_AS_OF;
+      if (id === "objectives" && c.on) return "At " + c.name + ", the course outlines of record (CORs) are recorded as not printing objectives. " + counts + " have objectives in our file. " + COLLEGE_AS_OF;
       if (c.c > 0 && have >= c.c) return "At " + c.name + ", " + label + " are complete: " + counts + ". " + COLLEGE_AS_OF;
       if (!have) return "At " + c.name + ", " + label + " have not been read yet (0 of " + fmt(c.c) + " courses). We don't have an estimated date just for this college. " + COLLEGE_AS_OF;
       return "At " + c.name + ", " + counts + " have " + (id === "slo" ? "an SLO" : "objectives") + ". We don't have an estimated date just for this college. " + COLLEGE_AS_OF;
@@ -468,12 +490,12 @@
     if (id === "programs") return "These are the programs in each college catalog, the courses required for each program, and the learning outcomes for those programs. " + fmt(B.complete) + " of " + fmt(B.active) + " active programs are done. The bars in this color show how many were finished each day.";
     if (id === "skills") return "These are the skills that certificate and exam issuers publish for their own credentials. The bars in this color show skills newly collected each day from those issuer pages.";
     var part = P.parts.filter(function (p) { return p.id === id; })[0], h = id === "slo" ? B.slo : B.obj;
-    return (id === "slo" ? "Course SLOs are the student learning outcomes" : "Course objectives are the course objectives") + " printed on public course outlines. We have them for " +
+    return (id === "slo" ? "Course SLOs are the student learning outcomes" : "Course objectives are the course objectives") + " printed on course outlines of record (CORs). We have them for " +
       fmt(h.have) + " of " + fmt(h.universe) + " courses in active programs. We don't have a day-by-day count yet. " +
       (S.mode === "soonest" ? "This uses a faster pace, like a day when we read a large college's outlines." : "This uses a slower pace, like a day when we read a smaller college's outlines.") +
       (S.twoReads ? " The 2 reads/day option is on, so this assumes we read twice a day, and the date is sooner." : " Right now we read one college's outlines a day.") +
       " Estimated finish: " + (part && part.now.day != null ? longDate(part.now.day) : "pace not measured yet") + "." +
-      (id === "slo" ? " Some colleges' public pages don't print SLOs" : " Some colleges' public outlines don't print objectives") + ", so we may never reach every course. This is an estimate, not a promise.";
+      (id === "slo" ? " Some colleges' public pages don't print SLOs" : " Some colleges' CORs don't print objectives") + ", so we may never reach every course. This is an estimate, not a promise.";
   }
 
   /* ── drawing ── */

@@ -2,13 +2,13 @@
 {"cn":"36908","title":"College Readiness: Math Skills","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"38718","title":"ESL Civics","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"36972","title":"ESL I - Beginning","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"46494","title":"Banking and Finance","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"46494","title":"Banking and Finance","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"46353","title":"Business Management","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"08305","title":"Child Development","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"41253","title":"COLLEGE READINESS:  READING SKILLS","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"41254","title":"COLLEGE READINESS:  WRITING SKILLS","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"46354","title":"Entrepreneurial Management","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"46354","title":"Entrepreneurial Management","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"46276","title":"Library Technical Services","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"32810","title":"Physics","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"41102","title":"UCTP Physics","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
+{"cn":"41102","title":"UCTP Physics","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]}
 ]}

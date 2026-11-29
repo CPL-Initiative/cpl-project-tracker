@@ -6,7 +6,7 @@
 {"cn":"17753","title":"Nutrition, Foods & Culinary Arts","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"04334","title":"Social Science","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"44714","title":"Allied Health","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"46533","title":"Ecosystem Restoration and Applied Fire Management","award":"Baccalaureate of Science (B.S.) Degree.","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"34001","title":"Equine and Ranch Management","award":"Baccalaureate of Science (B.S.) Degree.","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"46533","title":"Ecosystem Restoration and Applied Fire Management","award":"Baccalaureate of Science (B.S.) Degree.","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
+{"cn":"34001","title":"Equine and Ranch Management","award":"Baccalaureate of Science (B.S.) Degree.","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"36176","title":"MATHEMATICS","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

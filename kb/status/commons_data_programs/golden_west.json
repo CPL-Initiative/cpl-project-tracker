@@ -24,9 +24,9 @@
 {"cn":"30878","title":"Recycling and Resource Managment","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11419","title":"Small Business Management","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11447","title":"Technology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"11424","title":"Administrative Assistant","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"21336","title":"Administrative Assistant","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"33957","title":"Barbering","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"11424","title":"Administrative Assistant","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
+{"cn":"21336","title":"Administrative Assistant","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
+{"cn":"33957","title":"Barbering","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"19384","title":"Criminal Justice: Law Enforcement","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"35156","title":"Global Studies","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"35525","title":"Global Studies","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
@@ -34,8 +34,8 @@
 {"cn":"38946","title":"Medical Coding Specialist","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"18415","title":"Political Science","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"40296","title":"Social Justice Studies","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"16713","title":"Video Game Development","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19324","title":"Video Game Development","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"16713","title":"Video Game Development","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
+{"cn":"19324","title":"Video Game Development","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"18418","title":"Criminal Justice: Administration of Justice","award":"A.A. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/"},
 {"cn":"18419","title":"Criminal Justice: Corrections","award":"A.A. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.cccd.edu/golden-west/pathways/social-behavioral-sciences/criminal-justice/"}
 ]}

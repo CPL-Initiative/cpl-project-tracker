@@ -29,10 +29,18 @@ course-descriptions or GE page is the wrong document type: kb/_reader_page_check
 universe of Active programs, privacy and legal holds, and the spend caps (MAX_PAGES, MAX_FALLBACKS, $1.55 a call,
 $40 a college), which limit spend and hold nothing out of a count.
 
-Guard: tests/program_confidence_bar_s752_test.py.
+NOT IN THE CURRENT CATALOG, AND THE CATALOG CHECK (Sam, 2026-11-28; r-not-in-catalog-abc-sam-2026-11-28 and his calls
+on COBIx's blocked-120 check): not_in_catalog_round() reads the 385 round and the blocked-120 NOT LISTED rows by slug
+and control number, and not_in_catalog_fields() gives a census gap row its flag and low bar (no status, no Teachout).
+catalog_checks() reads the blocked-120 round's EXACT, CLOSE and RETIRED rows; assess(..., college=slug) adds no factor
+for EXACT, a low catalog_check factor and the close-match flag for CLOSE, and 0 with the retirement flag for an IGETC
+or CSU-GE certificate replaced by Cal-GETC. A bar and a flag, never a refusal: HARD_RULES is unchanged.
+
+Guard: tests/program_confidence_bar_s752_test.py; the rounds: tests/catalog_check_round_test.py.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -126,6 +134,132 @@ FLAG_WORDS = {
 }
 # A program collected with no record (conversion 6): its bar is how well the written gap describes it.
 NO_RECORD_BAR = {"ge_pattern_certificate": 70, "listed_twice": 60, "college_named": 30}
+
+# NOT IN THE CURRENT CATALOG (Sam, 2026-11-28 4:17-4:18 PM PT, r-not-in-catalog-abc-sam-2026-11-28). COBIx's round of
+# 385 programs absent from their live 2026-27 catalogs (kb/reference/not_in_catalog_round_2026-11-28.json, carried
+# from claude/s752-confidence-bars-reader-fix f53f60af, where it was built and never merged), and the 28 NOT LISTED
+# rows of the blocked-120 check (kb/college_reads/blocked_catalog_120_2026-11-28.json, Sam: "treat like the 385
+# not-in-catalog round"), one entry per program by slug and control number with its letter. Each keeps its COCI status
+# (Active; none is Teachout) and stays in the Active universe and the gap, so the ETA still counts it: the round adds a
+# flag and a low bar, never a status. A: likely discontinued, and the college can correct it. B: a real program the
+# current catalog does not print. C: not in the current catalog, to verify, with no college ask.
+NOT_IN_CATALOG_RULING = "r-not-in-catalog-abc-sam-2026-11-28"
+NOT_IN_CATALOG_ROUND = os.path.join(HERE, "reference", "not_in_catalog_round_2026-11-28.json")
+CATALOG_CHECK_ROUND = os.path.join(HERE, "college_reads", "blocked_catalog_120_2026-11-28.json")
+NOT_IN_CATALOG_ROUNDS = (NOT_IN_CATALOG_ROUND, CATALOG_CHECK_ROUND)
+NOT_IN_CATALOG = {"A": ("likely_discontinued", 10), "B": ("not_in_current_catalog", 25),
+                  "C": ("not_in_current_catalog_verify", 15)}
+# THE CATALOG CHECK (Sam's calls of 2026-11-28 about 4:50 PM PT on COBIx's blocked-120 check, kb/_catalog_check_round.py):
+# EXACT adds no factor, so the record's own scores set a high bar; CLOSE is a catalog_check factor (40, and the four
+# COBIx named weakest lower) with the close-match flag, the catalog's title beside ours; an IGETC or CSU-GE
+# certificate retired for Cal-GETC scores 0 on its old title and is flagged, never renamed.
+CLOSE_MATCH = "close_match_verify"
+RETIRED_CAL_GETC = "retired_replaced_by_cal_getc"
+FLAG_WORDS.update({
+    "likely_discontinued": "Likely discontinued: the college's 2026-27 catalog does not print this program, and the "
+                           "college marks it deleted or no longer advertises it. The college can correct this.",
+    "not_in_current_catalog": "Not in the current catalog: the college's 2026-27 catalog does not print this program, "
+                              "though the college still advertises it or the state approved it in 2025-26.",
+    "not_in_current_catalog_verify": "Not in the current catalog, to verify: the college's 2026-27 catalog does not "
+                                     "print this program, and nothing yet shows whether it still runs.",
+    CLOSE_MATCH: "Close match, verify: the catalog prints a program close to this one under another title.",
+    RETIRED_CAL_GETC: "Retired and replaced by Cal-GETC: the college's 2026-27 catalog prints the Cal-GETC "
+                      "certificate in place of this one, so this title scores 0. It is not renamed.",
+})
+
+
+def _read_json(path: str):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def not_in_catalog_round(paths=NOT_IN_CATALOG_ROUNDS) -> dict:
+    """{(slug, control number): {"recommendation", "code", "bar", "college_can_correct"}} from the rounds' files; a
+    file that is absent adds nothing. The control number is read as the census reads it (stripped)."""
+    out = {}
+    for path in ([paths] if isinstance(paths, str) else paths):
+        for p in (_read_json(path) or {}).get("programs") or []:
+            rec = str(p.get("recommendation") or "")
+            if rec not in NOT_IN_CATALOG or not p.get("slug") or not p.get("cn"):
+                continue
+            code, bar = NOT_IN_CATALOG[rec]
+            out.setdefault((p["slug"], str(p["cn"]).strip()), {"recommendation": rec, "code": code, "bar": bar,
+                                                               "college_can_correct": rec == "A"})
+    return out
+
+
+def not_in_catalog_fields(entry: dict) -> dict:
+    """The fields a census gap row carries for a program in a round, in a collected entry's shape (bar, flags: codes;
+    FLAG_WORDS holds each sentence): the round's letter, and, for A alone, that the college can correct it. Never a
+    status."""
+    out = {"not_in_catalog": entry["recommendation"], "bar": entry["bar"], "flags": [entry["code"]]}
+    if entry.get("college_can_correct"):
+        out["college_can_correct"] = True
+    return out
+
+
+_CHECKS_CACHE: dict = {}
+
+
+def catalog_checks(path: str = CATALOG_CHECK_ROUND) -> dict:
+    """{(slug, control number): {"verdict", "bar", "catalog_title", "our_title", "url"}} for the blocked-120 round's
+    EXACT, CLOSE and RETIRED rows; {} where the file is absent."""
+    if path not in _CHECKS_CACHE:
+        out = {}
+        for p in (_read_json(path) or {}).get("programs") or []:
+            if p.get("verdict") in ("EXACT", "CLOSE", "RETIRED") and p.get("slug") and p.get("cn"):
+                out[(p["slug"], str(p["cn"]).strip())] = {k: p.get(k) for k in
+                                                          ("verdict", "bar", "catalog_title", "catalog_heading",
+                                                           "our_title", "url", "action", "holder")}
+        _CHECKS_CACHE[path] = out
+    return _CHECKS_CACHE[path]
+
+
+def close_words(check: dict) -> str:
+    """The close-match flag's sentence, with the catalog's title beside ours."""
+    return ("Close match, verify: the catalog prints %r, and our record is %r."
+            % (check.get("catalog_heading") or check.get("catalog_title") or "", check.get("our_title") or ""))
+
+
+def catalog_check_of(college: str | None, cn) -> dict | None:
+    return catalog_checks().get((college, str(cn).strip())) if college and cn is not None else None
+
+
+def apply_catalog_check(factors: dict, flags: list, check: dict | None) -> None:
+    """The check's factor and flag on a bar being built (assess, from_checks): none for EXACT, the CLOSE bar and the
+    close-match flag, 0 and the retirement flag for an IGETC or CSU-GE certificate."""
+    if not check or check.get("verdict") == "EXACT":
+        return
+    if check["verdict"] == "CLOSE":
+        factors["catalog_check"] = int(check.get("bar") or 0)
+        flags.append(flag(CLOSE_MATCH, close_words(check)))
+    elif check["verdict"] == "RETIRED":
+        factors["catalog_check"] = 0
+        flags.append(flag(RETIRED_CAL_GETC))
+
+
+def listed_twice_record(check: dict) -> dict:
+    """A round program whose page another state program at the college holds as its filed source (the second reader
+    of 1b2a0221, S755): collected with no record under the listed_twice gap, the holder named, its bar the written
+    gap's (NO_RECORD_BAR) and no higher than the round's CLOSE bar."""
+    factors = {"written_gap": NO_RECORD_BAR["listed_twice"]}
+    if check.get("verdict") == "CLOSE" and check.get("bar") is not None:
+        factors["catalog_check"] = int(check["bar"])
+    words = ("Listed twice: the catalog page COBIx's check names for this program is program %s's filed source at "
+             "the college, so the state lists the program again under that number." % check.get("holder"))
+    flags = [flag("listed_twice", words)]
+    if check.get("verdict") == "CLOSE":
+        flags.append(flag(CLOSE_MATCH, close_words(check)))
+    return {BAR: bar_of(factors), FLAGS: flags, "refused": None}
+
+
+def retired_record(check: dict) -> dict:
+    """A retired certificate collected with no record (it had been collected as a GE-pattern certificate): bar 0 and
+    its flag."""
+    return {BAR: bar_of({"catalog_check": 0}), FLAGS: [flag(RETIRED_CAL_GETC)], "refused": None}
 
 
 def flag(code: str, words: str | None = None) -> dict:
@@ -297,7 +431,8 @@ def _gap_names(score: dict) -> list[str]:
 
 
 def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = None, kept_failing: bool = False,
-           method: str | None = None, year_ok: bool | None = True, holders: dict | None = None) -> dict:
+           method: str | None = None, year_ok: bool | None = True, holders: dict | None = None,
+           college: str | None = None) -> dict:
     """The bar and the flags of one filed record. src: its sources.json entry (labels, text length, method); lookup:
     its capture's page-finder measures, {"self_test": ncl_self_test(), "found_read": ncl_found_recall()}, for a
     record read from a found page; kept_failing: the latest read reached no page and this earlier record stands
@@ -370,6 +505,9 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
                 discounts["self_test_sample"] = d
         if any(k.endswith("_sample") for k in discounts):
             flags.append(flag("small_sample"))
+    # The blocked-120 catalog check (Sam, 2026-11-28; kb/_catalog_check_round.py): college is the slug.
+    apply_catalog_check(factors, flags, catalog_check_of(college, filed.get("control_number")
+                                                          or (src or {}).get("control_number")))
     return {BAR: bar_of(factors, discounts), FLAGS: flags, "refused": None}
 
 
@@ -405,7 +543,7 @@ def self_test_factor(test: dict) -> int:
 
 
 def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None = None,
-                holders: dict | None = None) -> dict | None:
+                holders: dict | None = None, college: str | None = None) -> dict | None:
     """The census's reading of a live row that does not pass on the tab (conversions 1, 3 and 12): the row is
     collected, with the bar and flags the load wrote (checks.confidence_bar, checks.flags) or, for a row loaded before
     they existed, those assess() gives its filed record where the row's checks still agree with it, else those its
@@ -416,7 +554,7 @@ def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None
     if isinstance(c.get(BAR), dict) and isinstance(c.get(FLAGS), list):
         return {BAR: c[BAR], FLAGS: c[FLAGS], "refused": None}
     if filed and isinstance(filed.get("record"), dict) and _agrees(c, filed.get("score") or {}):
-        return assess(filed, src, holders=holders)
+        return assess(filed, src, holders=holders, college=college)
     factors, flags = {}, [flag(g) for g in c.get("gaps") or []]
     conf = c.get("confidence") if isinstance(c.get("confidence"), dict) else {}
     factors.update({k: v for k, v in conf.items() if isinstance(v, (int, float))})
@@ -436,6 +574,8 @@ def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None
             flags.append(flag("list_incomplete"))
     if c.get("invented") is False:
         flags.append(flag("course_added"))
+    apply_catalog_check(factors, flags, catalog_check_of(college, (filed or {}).get("control_number")
+                                                          or (src or {}).get("control_number")))
     return {BAR: bar_of(factors), FLAGS: flags, "refused": None}
 
 

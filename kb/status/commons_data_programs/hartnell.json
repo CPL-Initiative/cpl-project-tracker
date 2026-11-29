@@ -8,10 +8,10 @@
 {"cn":"24159","title":"Secondary Education Certificate of Completion","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"12331","title":"Agriculture Production","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"30621","title":"Construction - Sustainable Construction: Construction Management","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"17913","title":"General Studies: Ethnic Groups in the United States","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"17914","title":"General Studies: Language and Rationality","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"40742","title":"High School Equivalency Preparation","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"36985","title":"Manufacturing Technology","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"17913","title":"General Studies: Ethnic Groups in the United States","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
+{"cn":"17914","title":"General Studies: Language and Rationality","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
+{"cn":"40742","title":"High School Equivalency Preparation","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
+{"cn":"36985","title":"Manufacturing Technology","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"18353","title":"Psychology","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"19518","title":"Spanish","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

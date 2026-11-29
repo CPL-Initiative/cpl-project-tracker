@@ -17,10 +17,10 @@
 {"cn":"09020","title":"Mexican/Latin-American Studies","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"37799","title":"Research Skills","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"41485","title":"Anthropology","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"01109","title":"Apparel Design & Merchandising","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"19838","title":"Apparel Design & Merchandising","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"41837","title":"Business Information Worker- Quick Start","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"01109","title":"Apparel Design & Merchandising","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
+{"cn":"19838","title":"Apparel Design & Merchandising","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
+{"cn":"41837","title":"Business Information Worker- Quick Start","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"40310","title":"ESOL High Intermediate","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"46531","title":"Liberal Arts Emphasis in Science, Technology, Engineering and Mathematics (STEM)","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"43962","title":"Making with the Laser Cutter","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null}
+{"cn":"43962","title":"Making with the Laser Cutter","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]}
 ]}

@@ -1008,7 +1008,8 @@ def holders_of(path: str) -> dict:
 
 def bar_of_filed(path: str, filed: dict) -> dict:
     """The record's confidence bar and flags (kb/_program_confidence_bar.py assess), from its sources.json entry."""
-    return B.assess(filed, source_of(path, filed), holders=holders_of(path))
+    return B.assess(filed, source_of(path, filed), holders=holders_of(path),
+                    college=os.path.basename(os.path.dirname(os.path.dirname(path))))
 
 
 # ── assemble ─────────────────────────────────────────────────────────────────────

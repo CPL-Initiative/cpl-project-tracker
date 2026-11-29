@@ -349,7 +349,7 @@ one batched fetch (#3543), so the size check needs nothing more.
    colleges read before the reader took objectives are read once more, in the order of
    [`objectives_reread_plan.json`](../../kb/course_outcomes/objectives_reread_plan.json), counted as this step's full read
    for the day, loaded with `kind=objective`. Each course's student learning outcomes and course objectives, as its
-   public outline or catalog page prints them, go into `course_outcomes`,
+   course outline of record (COR) or catalog page prints them, go into `course_outcomes`,
    the colleges that articulate the most exhibits first. The step drives the existing push-started workflows
    (`course-outline-index.yml`, `course-outcomes-read.yml`, `course-outcomes-load.yml`); none gains a schedule.
    **It costs runner minutes only:** the read loads pages and calls no model, so the $40 extraction go (the program

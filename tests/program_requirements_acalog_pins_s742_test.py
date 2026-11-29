@@ -128,7 +128,8 @@ def program(cn):
             "status": "Active", "closed_list": PC.closed_list(ELC, cn), "load_id": "1"}
 
 
-PINS = C.site_pin_entries(ELC)
+# The blocked-120 round (S755, kb/_catalog_check_round.py) adds its own El Camino pins; the entry's pins are read here.
+PINS = {cn: p for cn, p in C.site_pin_entries(ELC).items() if not p.get("round")}
 FIVE = ["19861", "19866", "19883", "38948", "43993"]
 # The sister degree's page the capture had handed each certificate (the filed capture 45773663927; paid read
 # 46007782666 has since filed each on its own page, so the degree pages are named here, never read from sources.json).
@@ -186,7 +187,7 @@ check("site_pins = ac_site_pins(site_pin_entries(college)" in branch,
       "the Acalog branch reads the college's site_pages pins")
 check("urls = ac_queue_pins(urls, site_pins," in branch,
       "it queues the pinned pages through ac_queue_pins (its behavior is pinned in section 1)")
-check("site_pinned(programs, pages, site_pins) if site_pins else {}" in src
+check("site_pinned(programs, pages, site_pins, held) if site_pins else {}" in src
       and "with_site_pins(given, pinned_site, site_pins)" in src,
       "the pins bind through site_pinned() and with_site_pins(), as on every other road")
 

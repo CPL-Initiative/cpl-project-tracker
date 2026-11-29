@@ -216,7 +216,8 @@
       sources: data.sources || {}, written: data.written_at || "", fields: data.fields || {},
       live: obj(data.live), overall: obj(data.overall), dictionary: obj(data.dictionary), apis: obj(data.apis), census_live: obj(data.census_live),
       collection: obj(data.collection),   // the college cards' statewide facts (#3310)
-      blocked: data.blocked_hunt && typeof data.blocked_hunt === "object" ? data.blocked_hunt : null };
+      blocked: data.blocked_hunt && typeof data.blocked_hunt === "object" ? data.blocked_hunt : null,
+      cor: data.cor_needed && typeof data.cor_needed === "object" && Array.isArray(data.cor_needed.groups) ? data.cor_needed : null };
   }
   function listFor(M, filter) {
     var f = filterOf(filter) || FILTERS.all;
@@ -425,10 +426,10 @@
   }
   function defaultSort(M) { return liveRead(M) ? { k: "overall", d: -1, auto: true } : { k: "pr", d: -1, auto: true }; }
   /* The three views beside the college list (slice 3; the districts S648), each at its own address. */
-  /* "outlines-blocked" (#3533): the colleges whose catalogs or course outlines sit behind a block, the list the CPL
-     Commons front page's Needs you and Courses data card open at #collect/outlines-blocked. */
+  /* "outlines-blocked" (#3533; rebuilt S755, Sam 2026-11-29): COR still needed, every college by what its course outline
+     of record (COR) still needs, from the "cor_needed" key kb/_cor_still_needed.py writes. The address stays. */
   var VIEWS = { districts: "Colleges by district", slos: "Colleges with collected SLOs", dictionary: "The data dictionary", apis: "The API checklist",
-    "outlines-blocked": "Course outlines blocked" };
+    "outlines-blocked": "COR still needed" };
   /* Modules beside this file (#3310): each registers on window.CPL_CDC_EXT with its views (added to VIEWS, so each has
      its own address), ledes, ready (it reads its own file), view, panel (sections on a college's panel) and statewide
      (a card on the list's page). A module that fails to load leaves the page as it was. */
@@ -1439,7 +1440,13 @@
       el("colgroup", null, [el("col", { cls: "cdd-c-sname" }), el("col", { cls: "cdd-c-sn" }), el("col", { cls: "cdd-c-sact" }), el("col", { cls: "cdd-c-sn" }), el("col", { cls: "cdd-c-sat" })]),
       el("thead", null, [el("tr", null, ["College", "Courses with student learning outcomes (SLOs)", "On Active programs", "Courses with objectives", "Loaded"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
     sec.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": VIEWS.slos, tabindex: "0" }, [table]));
-    sec.appendChild(huntSection());
+    /* Closed (Sam, 2026-11-29, S755): the COR routes at #collect/outlines-blocked replace the hand-hunt. Collapsed and
+       still reachable; an address naming one of its courses opens it. */
+    var hd = el("details", { cls: "cdd-closed", "data-closed-note": "outline-hunt" }, [
+      el("summary", { text: "Course outlines to find by hand (November 23): closed" }),
+      el("p", { cls: "cdd-src", text: "Closed on November 29, 2026: the COR routes on COR still needed replace this list." }), huntSection()]);
+    if (S.pane && S.pane.k === "outline") hd.open = true;
+    sec.appendChild(hd);
     loadHunt();
     return sec;
   }
@@ -1637,7 +1644,7 @@
     var open = b.colleges.filter(function (c) { return !c.filed && (!listed || c.hunted); });
     var aside = listed ? b.colleges.filter(function (c) { return !c.hunted && !(c.answered || []).length; }) : [];
     var sec = el("section", { cls: "cdd-psec cdd-todo", id: "cdd-blocked", "aria-labelledby": "cdd-blocked-h", "data-todo": "blocked-catalogs" });
-    sec.appendChild(el("h3", { id: "cdd-blocked-h", cls: "cdd-h3", text: (b.open ? "To do: " : "") + (b.title || "Course Outline and Catalog Fixes Needed") }));
+    sec.appendChild(el("h3", { id: "cdd-blocked-h", cls: "cdd-h3", text: (b.open ? "To do: " : "") + (b.title || "The November 20 outline hand-hunt (closed)") }));
     if (!b.open) {
       sec.appendChild(el("p", { cls: "cdd-src", "data-todo-none": "", text: "No still-taught course waits on an outline from a person." }));
     } else if (listed) {
@@ -1689,6 +1696,65 @@
   }
 
   function section(h, kids) { return el("section", { cls: "cdd-psec" }, [el("h3", { text: h })].concat(kids)); }
+  /* ── COR still needed (Sam, 2026-11-29, S755) ── kb/_cor_still_needed.py computes the groups and their colleges from
+     kb/cor_routes.json (who chose each curated route, and when) and the committed facts; the page only draws them.
+     Every college sits in exactly one group. The November 20 hand-hunt follows, closed. */
+  function corView(M) {
+    var C = M.cor, sec = el("section", { cls: "cdd-view cdd-cor", id: "cdd-cor", "aria-labelledby": "cdd-h" });
+    if (!C) { sec.appendChild(tba("The COR groups are not in the committed file yet.")); return sec; }
+    var H = C.headline || {};
+    sec.appendChild(el("p", { cls: "cdd-sortline", id: "cdd-cor-sum", text: "SLOs are on file for " + fmt(H.slo_on_active) + " and objectives for " + fmt(H.obj_on_active) + " of the " + fmt(H.active) + " courses in Active programs, "
+      + liveWords(M) + ". Course SLOs are on file at " + fmt(H.slo_colleges) + " of " + fmt(H.colleges) + " colleges, and objectives at " + fmt(H.obj_colleges) + ". "
+      + "A college's SLO count can include courses outside Active programs, so the rows do not add up to those figures. Hand over a COR file or link on a college's row." }));
+    var nav = el("ul", { cls: "cdd-cor-nav", "aria-label": "The groups" });
+    C.groups.forEach(function (g) {
+      if (!g.count) return;
+      var a = el("a", { href: "#cdd-cor-" + g.id, "data-cor-jump": g.id, text: g.title + " (" + fmt(g.count) + ")" });
+      a.addEventListener("click", function (e) {
+        var t = VIEW.root && VIEW.root.querySelector("#cdd-cor-h-" + g.id);
+        e.preventDefault();   // the page's own address stays #collect/outlines-blocked
+        if (t) { if (t.scrollIntoView) t.scrollIntoView(); if (t.focus) t.focus(); }
+      });
+      nav.appendChild(el("li", null, [a]));
+    });
+    sec.appendChild(nav);
+    C.groups.forEach(function (g) {
+      if (!g.count) return;
+      var gs = el("section", { cls: "cdd-psec cdd-cor-g", id: "cdd-cor-" + g.id, "data-cor-group": g.id, "aria-labelledby": "cdd-cor-h-" + g.id });
+      gs.appendChild(el("h3", { id: "cdd-cor-h-" + g.id, cls: "cdd-h3", tabindex: "-1", text: g.title }));
+      gs.appendChild(el("p", { cls: "cdd-src", "data-cor-figures": g.id, text: plural(g.count, "college", "colleges") + ", " + plural(g.courses, "course", "courses") + " in Active programs." }));
+      gs.appendChild(el("p", { cls: "cdd-src", "data-cor-next": g.id }, [el("strong", { text: "Next step: " }), g.next || "TBA"]));
+      var body = el("tbody", null, g.colleges.map(function (r) {
+        var c = byId(M, r.id), w = c ? el("button", { type: "button", cls: "cmn-word cdd-name", "data-cor-college": r.slug || String(r.id), text: r.college }) : el("span", { text: r.college });
+        if (c) w.addEventListener("click", function () { openPanel(c.id, null); });
+        var what = [r.note || "", r.route ? "Route: " + r.route + (r.confidence != null ? " (confidence " + r.confidence + " of 100)." : ".") : ""].filter(Boolean).join(" ");
+        var hw = c ? handoverWord(M, r.college, "Hand over a COR") : null;
+        return el("tr", { "data-cor-row": r.college }, [
+          el("th", { scope: "row", "data-label": "College" }, [w, r.system ? el("span", { cls: "cdd-dist", text: r.system }) : null]),
+          el("td", { "data-label": "Courses in Active programs", cls: "cdd-num", text: r.courses == null ? "TBA" : fmt(r.courses) }),
+          el("td", { "data-label": "Courses with SLOs", cls: "cdd-num", text: fmt(r.slo) }),
+          el("td", { "data-label": "Courses with objectives", cls: "cdd-num", text: fmt(r.obj) }),
+          el("td", { "data-label": "What is known", cls: "cdd-of" }, [what, r.url && isHttp(r.url) ? el("span", { cls: "cdd-dist", text: r.url }) : null,
+            hw ? el("span", { cls: "cdd-dsword" }, [hw]) : null])]);
+      }));
+      var table = el("table", { cls: "cdd-table cdd-cor-table" }, [
+        el("caption", { cls: "cdd-sr", text: g.title + ": each college, its courses in Active programs, its courses with SLOs and with objectives, and what is known" }),
+        el("colgroup", null, [el("col", { cls: "cdd-c-cc" }), el("col", { cls: "cdd-c-cn" }), el("col", { cls: "cdd-c-cn" }), el("col", { cls: "cdd-c-cn" }), el("col", { cls: "cdd-c-cw" })]),
+        el("thead", null, [el("tr", null, ["College", "Courses in Active programs", "Courses with SLOs", "Courses with objectives", "What is known"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
+      gs.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": g.title, tabindex: "0" }, [table]));
+      sec.appendChild(gs);
+    });
+    var props = C.proposed_registry || [];
+    if (props.length) sec.appendChild(teamFiles("Registry values proposed", fmt(props.length) + " COR links or routes wait to be written to the source registry with a receipt: "
+      + props.map(function (r) { return r.college + " (" + (r.cor_url || r.cor_route || "") + ")"; }).join("; ") + ". The curated groups live in kb/cor_routes.json."));
+    /* The November 20 hand-hunt, closed (Sam, 2026-11-29): one line, collapsed, still reachable. */
+    var todo = blockedTodo(M);
+    sec.appendChild(el("details", { cls: "cdd-closed", "data-closed-note": "hand-hunt" }, [
+      el("summary", { text: "The November 20 outline hand-hunt: closed" }),
+      el("p", { cls: "cdd-src", text: "Closed on November 29, 2026: the COR routes above replace it." })].concat(todo ? [todo] : [])));
+    return sec;
+  }
+
   /* The panel's further cards, each module its own file (#3310: How it's collected, Program pathway maps, Data
      sources in commons_data_cards.js). A module loads the first time a panel draws, then the panel draws again; it
      gets this module's helpers, so the look, the dates and the words stay one. Add a module with one row here. */
@@ -1947,7 +2013,7 @@
         : S.view === "slos" ? "The colleges whose course SLOs or objectives the database count holds: how many courses, how many sit on Active programs, and when each was loaded."
         : S.view === "dictionary" ? "Every dataset College Data Collection tracks: who holds it, how we get it today, what would improve it, how far it has come, and the evidence for each claim."
         : S.view === "apis" ? "Each API the datasets would connect through: who holds it, whether a connection is needed, its status and the evidence for that status."
-        : S.view === "outlines-blocked" ? "The courses still taught whose outline needs a person, by college. Send the PDF to COBI in your Grok Bot chat."
+        : S.view === "outlines-blocked" ? "Every college by what its course outline of record (COR) still needs. A COR is a college's approved outline for a course, and it carries the course's student learning outcomes (SLOs) and objectives. Each group names its colleges, their courses in Active programs and the next step."
         : S.view ? exts().map(function (x) { return (x.ledes || {})[S.view]; }).filter(Boolean)[0] || ""
         : "Every college and continuing-education campus: what we have collected for it, how complete it is, how confident we are in it, and what is in the way." })
     ]));
@@ -1969,7 +2035,7 @@
     }
     if (S.view) {
       wrap.appendChild(S.view === "districts" ? districtsView(M) : S.view === "slos" ? slosView(M) : S.view === "dictionary" ? dictionaryView(M) : S.view === "apis" ? apisView(M)
-        : S.view === "outlines-blocked" ? blockedTodo(M) || tba("No college is on the blocked list in the committed file.")
+        : S.view === "outlines-blocked" ? corView(M)
         : extCall("view", [S.view, M, extHost()])[0] || tba("This view could not be drawn."));
       var vpage = el("div", { cls: "cmn-page" }, [wrap, panelShell()]);
       root.appendChild(vpage);
@@ -2495,6 +2561,9 @@
     ".cdd-c-sname { width:30%; } .cdd-c-sn { width:15%; } .cdd-c-sact { width:24%; } .cdd-c-sat { width:16%; }",
     ".cdd-c-hr { width:7%; } .cdd-c-hc { width:30%; } .cdd-c-hm { width:24%; } .cdd-c-hd { width:12%; } .cdd-c-hw { width:27%; }",
     ".cdd-hunt { margin-top:24px; }",
+    ".cdd-c-cc { width:24%; } .cdd-c-cn { width:12%; } .cdd-c-cw { width:40%; }",
+    ".cdd-cor-nav { display:flex; flex-wrap:wrap; gap:4px 16px; list-style:none; padding:0; margin:8px 0 16px; }",
+    ".cdd-cor-g { margin-top:20px; } .cdd-closed { margin-top:24px; } .cdd-closed > summary { cursor:pointer; }",
     ".cdd-paneacts { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin:0; }",
     ".cdd-paneacts a.cdd-newtab { color:var(--cmn-link); text-decoration:underline; text-underline-offset:3px; min-height:24px; display:inline-flex; align-items:center; }",
     ".cdd-panel h3 { margin:12px 0 4px; font-size:1rem; color:var(--cmn-heading); }",

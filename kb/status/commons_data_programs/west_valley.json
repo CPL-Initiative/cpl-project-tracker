@@ -1,8 +1,8 @@
 {"schema":1,"college":"West Valley College","slug":"west_valley","basis":"live","census_at":"2026-11-29 14:51Z","correction_rules":true,"programs":[
 {"cn":"35588","title":"Liberal Arts","award":"A.A. Degree","cause":"extraction_error","lever":"paid_read","url":"https://www.westvalley.edu/catalog/programs/liberal-arts-associate-in-arts-degree.html"},
 {"cn":"40773","title":"Communication, Digital Skills and Leadership for the Workplace","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"44070","title":"iOS App Development with Swift","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"40699","title":"Theater Arts: Stage Technology","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"44070","title":"iOS App Development with Swift","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
+{"cn":"40699","title":"Theater Arts: Stage Technology","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"41133","title":"UCTP Physics","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"44126","title":"Web Programming","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null}
+{"cn":"44126","title":"Web Programming","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]}
 ]}

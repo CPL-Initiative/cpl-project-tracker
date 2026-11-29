@@ -40,6 +40,18 @@
     }
    ]
   },
+  "Citrus College": {
+   "site_pages": {
+    "11242": {
+     "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-certificate-achievement/",
+     "evidence": "Child Development Master Teacher Certificate of Achievement 11242: its own page, the h1 'Certificate in Child Development Master Teacher', the page the capture's own title-and-award self-test names for 11242 (kb/program_requirements_college/citrus/capture.json, catalog_lookup.self_test). The filed record was read from the Early Intervention page (child-development-master-teacher-early-intervention-certificate-achievement), at coverage 0.65 with CHLD168 and CHLD169 read as invented: that page is 11240's (Child Develop. Master Teacher: Early Intervention Specialty, 15 of 15 listed courses in the capture's near miss). Sam's call, 2026-11-29 (r-round-pins-bind-low-coverage-sam-2026-11-29): move 11242 to this page and re-read it; the next capture reads it here, and its record is re-extracted.",
+     "reread": true
+    }
+   },
+   "site_pages_why": "S755 (Sam, 2026-11-29, r-round-pins-bind-low-coverage-sam-2026-11-29): Citrus's Master Teacher certificate 11242 was filed from the Early Intervention certificate's page, which the blocked-120 catalog check found is 11240's own (kb/college_reads/blocked_catalog_120_2026-11-28.json pins 11240 there, EXACT). This pin moves 11242 to the general Master Teacher page; it moves no other program.",
+   "steps": [],
+   "why": "S755: a site_pages pin only (no reconcile steps)."
+  },
   "Fullerton College": {
    "site_pages": {
     "36798": {
