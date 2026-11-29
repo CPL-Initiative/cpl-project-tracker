@@ -2,185 +2,23 @@
  "college": "Cabrillo College",
  "programs": 291,
  "with_closed_list": 281,
- "found": 269,
- "extracted": 269,
+ "found": 284,
+ "extracted": 278,
  "errors": 0,
  "passed_machine_checks": 248,
  "failed": {
-  "coverage": 0,
+  "coverage": 9,
   "invented": 0,
-  "arithmetic": 21,
+  "arithmetic": 22,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.0,
- "cost_usd_filed": 18.22,
- "cost_per_program": 0.0677,
- "extract_calls": null,
+ "cost_usd_run": 0.87,
+ "cost_usd_filed": 19.09,
+ "cost_per_program": 0.0687,
+ "extract_calls": 9,
  "extract_failed": [],
  "not_found": [
-  {
-   "control_number": "06362",
-   "title": "Nursing",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/nursing-2-0-associate-of-science-a-s-fall-2027",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 10,
-    "why": "coarse net: the page's code tokens name 0 of 10 listed courses",
-    "error": null,
-    "chars": {
-     "body": 10974,
-     "content": 10974,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36677",
-   "title": "Math PLUS: Preparation for Precalculus and Calculus",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-precalculus-and-calculus-certificate-of-competency-summer-2022",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1436,
-     "content": 1436,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36680",
-   "title": "Math PLUS: Preparation for Algebra and Business Calculus",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-algebra-and-business-calculus-certificate-of-competency-summer-2022",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1490,
-     "content": 1490,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36837",
-   "title": "Math PLUS: Preparation for Statistics",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-statistics-certificate-of-competency-summer-2022",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1350,
-     "content": 1350,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "37545",
-   "title": "Fundamentals of Teaching with Migrant Student Populations",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/fundamentals-of-teaching-with-migrant-student-populations-certificate-of-completion-spring-2019",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1487,
-     "content": 1487,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "42748",
-   "title": "EMT-B National and State Preparation",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/emt-b-national-and-state-preparation-certificate-of-completion-fall-2023",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1437,
-     "content": 1437,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
   {
    "control_number": "42764",
    "title": "Cybersecurity Basics",
@@ -209,5 +47,5 @@
    "status": "Active - Teachout Only"
   }
  ],
- "run": "46015798176"
+ "run": "46242043578"
 }
