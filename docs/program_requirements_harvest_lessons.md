@@ -760,3 +760,21 @@ Totals: committed passing 17,012, collected 698 → 2,039, gap 4,625 → 3,284. 
 **Decisions (the conductor's, reversible):** the wave was not held for conversion 7's label gate (it files nothing wrong and kept out 10 programs, none a found page; still NEXT before the next wave); the page finder ran only on the confirmed-clean cohort (the 14-college wave waits on the nine wrong pages being judged); the whole display build went out knowing it carries the bars to every displayed program, as #3971 and `r-no-hard-gates-confidence-bars-sam-2026-11-28` intend.
 
 **S752's three carried lessons** are filed in the S753 section above: the `sources_from` one with the correction here; `only=` with no capture text refusing at $0 (Napa Valley 11495); rule B on San Mateo's SMCCD `.php` pages, now part of the rule B line above.
+
+## S755 (SkyAuk, Sam's plain session, 2026-11-29): the blocked-120 pins, low-coverage binds, San Joaquin Delta
+
+**What shipped.** #3982 filed COBIx's blocked-120 catalog check (55 pins, 48 EXACT and 7 CLOSE; 19 listed twice; 7
+IGETC and CSU-GE retired at 0; 28 not in the catalog at 25). #3983: round pins bind low (`low_page_coverage`) when only
+the coarse net or the 0.50 share refuses (Sam's ruling); Citrus 11242 re-pointed, 11240 pinned EXACT. #3984: a bound
+page holds it from later round pins. #3986: `ncl_named` reads a null title share as none. #3987 (open at the
+checkpoint): San Joaquin Delta, 19 of 19 bound, 14 extracted for $0.82, 14 inserted and 209 kept. Live complete 15,717
+of 20,282.
+
+**Lessons.**
+- An EXACT title match is not a course match: Delta's pages print course codes the state lists do not hold, so a pin
+  binds the page and the record still carries a gap.
+- A bot's own receipt commit (`GITHUB_TOKEN`) starts no CI; merge `main` into the branch so the head has a real change.
+- One college at a time, a free capture before any paid read: El Camino's capture crashed on a null title share before
+  a dollar was spent, and #3986 fixed the reader first.
+- A plain session and the routine split by college: the session holds the pin colleges (Delta, El Camino, Diablo
+  Valley, Los Medanos, Citrus, Mission, Taft, Hartnell) until its handoff releases them.

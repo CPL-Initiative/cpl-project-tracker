@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-11-29T03:29:55Z",
-  "session": 753,
+  "written_at": "2026-11-29T19:51:07Z",
+  "session": 755,
   "moniker": "SkyAuk",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_754_handoff.md",
+  "handoff": "docs/session_756_handoff.md",
   "next_step": {
-    "title": "Merge the confidence bars, then land the found reads",
-    "text": "The change that turns the harvest's 14 pass or fail gates into one 0 to 100 confidence bar with flags is open and waits on its test check. Once it merges, the 15 records read from found pages at Napa Valley, San Mateo and Coastline land next, then the label gate for found pages becomes a flag before the next capture run."
+    "title": "Land San Joaquin Delta, then El Camino's pins",
+    "text": "San Joaquin Delta's 14 new records wait on their change's checks. El Camino's free capture is running; its bound pins get a paid read and a load next, then Diablo Valley, Los Medanos, Citrus, Mission, Taft and Hartnell, one college at a time."
   },
   "calls": [
     {
@@ -337,6 +337,14 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-11-29T19:00:00Z",
+      "text": "San Joaquin Delta: 19 of 19 catalog pins bound, 14 programs read for $0.82 and loaded, 209 records kept. The change waits on its checks."
+    },
+    {
+      "at": "2026-11-29T16:00:00Z",
+      "text": "Filed a catalog check of 120 blocked records: 55 pinned to their pages, 7 general education records retired, 28 not in the catalog. A pin now binds at low coverage when only the coarse checks refuse it, and a page one pin binds is held from later pins."
+    },
     {
       "at": "2026-11-29T01:26:00Z",
       "text": "Opened the change that replaces 14 hard gates with a confidence bar and flags. A record scores 0 only when a program of a different title was read from the same page; 167 records move from the gap to collected with gaps, 1,967 to 2,114."
@@ -1307,7 +1315,7 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-11-28T08:12:00Z"
+    "at": "2026-11-30T06:12:00Z"
   },
   "harvest": {
     "day": "2026-11-28",
