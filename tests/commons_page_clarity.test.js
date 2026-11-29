@@ -1,9 +1,8 @@
 // Commons page clarity: Sam's eight asks of 2026-11-21 (in session) on the CPL Commons front page, #commons.
 //
 // WHAT THIS GUARDS (each a way the page would mislead or lose him again):
-//   (1) ⭐ Needs you is a ranked list of at most 12 links, wave blockers first, then by the count each frees, each
-//       line showing its figure; a link about one college opens that college's row on College Data Collection, every
-//       other link jumps to a card on this page (and opens it when folded), never leaving the page.
+//   (1) ⭐ the Jobs sidebar (S756, in Needs you's place) is the one ranked list, wave blockers first, one row a job
+//       (never one a college), each with the count a person's action moves, each opening its view in one click.
 //   (2) ⭐ an item he finished leaves Course Outline Fixes, Catalog Fixes and Term Reports Needed on the live read, with
 //       no nightly build between, and each list head counts it in a green "Handed over: N" chip; a hand-over our reader
 //       could not read still waits.
@@ -65,16 +64,14 @@ function withData(change) { const d = JSON.parse(JSON.stringify(BASE["kb/status/
 function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true })); }
 
 (async function () {
-  // ── (1) the ranked links, with every still-taught course open (a fixture) ──
+  // ── (1) the Jobs list (S756, in Needs you's place), with every still-taught course open (a fixture) ──
   let x = load({ files: { "kb/status/commons_data.json": withData((d) => { d.blocked_hunt = OPEN_HUNT; }) } });
   await x.M.boot(); await settle();
-  let rank = Array.from(x.d.querySelectorAll("#cmf-rank > li"));
+  let rank = Array.from(x.d.querySelectorAll("#cmf-jobs-list > li"));
   const hunted = OPEN_HUNT.colleges.filter((c) => c.hunted && !c.filed);
-  check("(1) ⭐ Needs you leads with its ranked links, at most 12", rank.length > 0 && rank.length <= 12 && x.d.querySelector("#cmf-needs > #cmf-rank-box"), rank.length);
+  check("(1) ⭐ the Jobs sidebar holds the one ranked list, and Needs you is gone", rank.length > 0 && !!x.d.querySelector("#cmf-jobs #cmf-jobs-box") && !x.d.getElementById("cmf-needs"), rank.length);
   const waves = rank.map((li) => li.getAttribute("data-wave"));
   check("(1) ⭐ wave blockers first", waves.indexOf("no") < 0 || waves.slice(waves.indexOf("no")).every((v) => v === "no"), waves.join(","));
-  const counted = rank.filter((li) => li.getAttribute("data-wave") === "yes").map((li) => { const m = /frees ([\d,]+)/.exec(txt(li)); return m ? +m[1].replace(/,/g, "") : null; });
-  check("(1) and among them the larger count first, each figure in its line", counted.every((n, i) => n != null && (i === 0 || counted[i - 1] >= n)), counted.join(","));
   const hc = BASE["kb/status/held_subject_codes.json"].totals;
   /* S755 (Sam, 2026-11-29: the 432 "has been stuck there"): the ask counts only the held courses a common subject code
      decision releases. A shell title (practicum, seminar) stays held whatever a college decides, so it is never
@@ -82,44 +79,27 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   let dec = 0, decCodes = 0;
   (BASE["kb/status/held_subject_codes.json"].codes || []).forEach((c) => { let n = 0; for (const k in (c.by_reason || {})) if (k !== "shell_title_no_convention") n += c.by_reason[k]; dec += n; if (n) decCodes++; });
   const shellHeld = (hc.by_reason || {}).shell_title_no_convention || 0;
-  check("(1) ⭐ the subject codes the M-ID mint holds on show only what a decision frees",
-    dec > 0 && rank.some((li) => txt(li).indexOf("Common subject codes for " + decCodes.toLocaleString("en-US") + " local subject code") >= 0
-      && txt(li).indexOf("frees " + dec.toLocaleString("en-US") + " course") >= 0), dec + " in " + decCodes);
-  check("(1) ⭐ the shell-title courses a decision cannot release are never promised", shellHeld === 0
-    || !rank.some((li) => txt(li).indexOf("frees " + hc.held.toLocaleString("en-US") + " courses for an M-ID") >= 0));
-  /* S723 (Sam, 2026-11-24): every link lands on the card link that holds its item, focused and highlighted; a second
-     press opens the view. An item about one college lands on that college's own link in its card. */
-  const one = rank.filter((li) => /: course outlines/.test(txt(li)));
-  const OUTL = x.d.querySelector('.cmf-card[data-key="courses-data"] .cmf-check[data-ref="outlines"]');
-  check("(1) ⭐ an item about one college lands on that college's own link in the Courses data card",
-    one.length === hunted.length && one.every((li) => { const l = li.querySelector("a"); return l.getAttribute("data-onpage") === "courses-data" && l.getAttribute("data-onpage-ref") === "outlines"
-      && OUTL.querySelector('.cmf-land a[href="' + l.getAttribute("data-onpage-to") + '"]'); }), one.map((li) => li.querySelector("a").outerHTML).join(" "));
-  const onPage = rank.map((li) => li.querySelector("a")).filter((l) => l.hasAttribute("data-onpage"));
-  check("(1) ⭐ every link but a decision's jumps to a place on this page that exists", onPage.length > 0 && onPage.length === rank.filter((li) => !li.hasAttribute("data-todo")).length
-    && onPage.every((l) => l.getAttribute("href") === "#" + l.getAttribute("data-onpage") && x.d.getElementById(l.getAttribute("data-onpage"))),
-    onPage.map((l) => l.getAttribute("href")).join(" "));
-  check("(1) no link in the list leaves the site", rank.every((li) => /^#/.test(li.querySelector("a").getAttribute("href"))));
-  // a jump into a folded card opens it and its stage, and lands on the check's link, highlighted, with no route change
-  const subj = x.d.querySelector('.cmf-card[data-key="subjects"]');
-  click(x.w, subj.querySelector(".cmf-fold"));
-  const toSubj = onPage.find((l) => l.getAttribute("data-onpage") === "cmf-subj-check-3");
-  const before = x.w.location.hash;
-  click(x.w, toSubj); await settle();
-  const A = x.d.activeElement;
-  check("(1) ⭐ a jump unfolds the card and its stage, and lands on the check's link, highlighted, and the address is that card's fold on this page (S730, step 4: a Needs you link folds to its card)", !subj.classList.contains("cmf-folded")
-    && !x.d.getElementById("cmf-subj-check-3").closest("[hidden]") && A && A.tagName === "A" && A.getAttribute("href") === "#commons/subjects/held"
-    && A.classList.contains("cmf-hl") && x.d.getElementById("cmf-subj-check-3").contains(A) && before === "#commons" && x.w.location.hash === "#commons/card/subjects", x.w.location.hash + " " + (A && A.outerHTML));
-  // the same for a college's outline item: its card's college link takes the focus
-  click(x.w, one[0].querySelector("a")); await settle();
-  check("(1) ⭐ an outline item lands on its college's link in the card, highlighted", x.d.activeElement && x.d.activeElement.getAttribute("href") === one[0].querySelector("a").getAttribute("data-onpage-to")
-    && x.d.activeElement.classList.contains("cmf-hl") && OUTL.contains(x.d.activeElement));
-  // more than 12 items: 12 links and a plain count of the rest
+  const heldLi = x.d.querySelector('#cmf-jobs-list > li[data-job="held"]');
+  check("(1) ⭐ the codes the M-ID mint holds on show only what a decision frees",
+    dec > 0 && heldLi && txt(heldLi.querySelector(".cmf-job-m")) === decCodes.toLocaleString("en-US") + " local code" + (decCodes === 1 ? "" : "s") + "; a decision frees " + dec.toLocaleString("en-US") + " course" + (dec === 1 ? "" : "s") + " for an M-ID",
+    dec + " in " + decCodes + " | " + txt(heldLi));
+  check("(1) ⭐ the shell-title courses a decision cannot release are never promised", shellHeld === 0 || !rank.some((li) => txt(li).indexOf("frees " + hc.held.toLocaleString("en-US") + " course") >= 0));
+  const open = hunted.reduce((n, c) => n + c.still_taught.length, 0);
+  const hunt = x.d.querySelector('#cmf-jobs-list > li[data-job="hunt"]'), huntA = hunt && hunt.querySelector("a.cmf-job-t");
+  check("(1) ⭐ the outlines a person must find are one job, counted, opening their view in one click", hunt && txt(huntA) === "Outlines to find by hand" && huntA.getAttribute("href") === "#collect/slos"
+    && !huntA.hasAttribute("data-onpage") && txt(hunt.querySelector(".cmf-job-m")) === open + " course" + (open === 1 ? "" : "s") + " at " + hunted.length + " college" + (hunted.length === 1 ? "" : "s"), hunt && txt(hunt));
+  check("(1) ⭐ no job is one college's row: the list holds one row a job", !rank.some((li) => /: (course outlines|catalog)$/.test(txt(li.querySelector("a.cmf-job-t")))));
+  check("(1) ⭐ every job opens a view by its address, or lands on the hand-over itself on this page", rank.every((li) => { const l = li.querySelector("a.cmf-job-t");
+    return l.hasAttribute("data-onpage") ? l.hasAttribute("data-onpage-direct") && x.d.getElementById(l.getAttribute("data-onpage")) : /^#[a-z]/.test(l.getAttribute("href")) || li.getAttribute("data-job") === "owed"; }),
+    rank.map((li) => li.querySelector("a").getAttribute("href")).join(" "));
+  // more colleges to hunt add courses to the one job, never rows
   const many = JSON.parse(JSON.stringify(OPEN_HUNT));
   for (let i = 0; i < 12; i++) many.colleges.push({ slug: "fixture_" + i, college: "Fixture College " + i, hunted: true, filed: false, catalog_url: "", still_taught: [{ course: "FIX " + i, control_number: "CCC9" + i, title: "Fixture" }], answered: [] });
   x = load({ files: { "kb/status/commons_data.json": withData((d) => { d.blocked_hunt = many; }) } });
   await x.M.boot(); await settle();
-  rank = Array.from(x.d.querySelectorAll("#cmf-rank > li"));
-  check("(1) ⭐ never more than 12 links, and the rest counted in words", rank.length === 12 && /^\d+ more items? waits? in the cards below\.$/.test(txt(x.d.querySelector(".cmf-rank-rest"))), rank.length + " / " + txt(x.d.querySelector(".cmf-rank-rest")));
+  const rank2 = Array.from(x.d.querySelectorAll("#cmf-jobs-list > li"));
+  check("(1) ⭐ twelve more colleges to hunt move the job's count, and add no row", rank2.length === rank.length
+    && txt(x.d.querySelector('#cmf-jobs-list > li[data-job="hunt"] .cmf-job-m')) === (open + 12) + " courses at " + (hunted.length + 12) + " colleges", rank2.length + " / " + rank.length);
 
   // ── (2) a finished item leaves at once ──
   const C0 = hunted[0], C1 = hunted[1];
@@ -136,18 +116,16 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   check("(2) ⭐ a course handed over leaves the outline list on the live read",
     !Array.from(outline.querySelectorAll("a[data-course]")).some((l) => txt(l) === C0.still_taught[0].course && l.closest("li").getAttribute("data-hunt-college") === C0.slug));
   check("(2) a hand-over our reader could not read still waits", Array.from(outline.querySelectorAll('li[data-hunt-college="' + C1.slug + '"] a[data-course]')).some((l) => txt(l) === C1.still_taught[0].course));
-  check("(2) ⭐ Needs you holds only what waits: no Handed over chip, no list of its own", !x.d.querySelector("#cmf-needs .cmf-handed, #cmf-needs [data-hunt-college], #cmf-needs [data-catalog-college]"));
+  check("(2) ⭐ the Jobs list holds only what waits: no Handed over chip, no list of its own", !x.d.querySelector("#cmf-jobs .cmf-handed, #cmf-jobs [data-hunt-college], #cmf-jobs [data-catalog-college]"));
   const colCard = x.d.querySelector('.cmf-card[data-key="colleges"]');
-  check("(2) ⭐ the catalog list lives in its card: a college with no catalog stays, a college handed one leaves, in Needs you too",
-    !!colCard.querySelector('[data-catalog-college="' + (noCatalog.colleges[1].slug) + '"]') && !colCard.querySelector('[data-catalog-college="' + noCatalog.colleges[0].slug + '"]')
-    && rank.length >= 0 && !Array.from(x.d.querySelectorAll("#cmf-rank li")).some((li) => txt(li) === noCatalog.colleges[0].name + ": catalog")
-    && Array.from(x.d.querySelectorAll("#cmf-rank li")).some((li) => txt(li).indexOf(noCatalog.colleges[1].name + ": catalog") === 0), txt(colCard));
-  check("(2) ⭐ the card's quick link counts the same colleges the list holds", /^1 college with a blocked catalog$/.test(txt(colCard.querySelector('.cmf-quick a'))), txt(colCard.querySelector(".cmf-quick")));
+  check("(2) ⭐ the catalog list lives in its card: a college with no catalog stays, a college handed one leaves",
+    !!colCard.querySelector('[data-catalog-college="' + (noCatalog.colleges[1].slug) + '"]') && !colCard.querySelector('[data-catalog-college="' + noCatalog.colleges[0].slug + '"]'), txt(colCard));
+  check("(2) ⭐ the card holds no quick list (S756: a card summarizes where it stands)", !colCard.querySelector(".cmf-quick"));
   const termFig = (d) => txt(d.querySelector('.cmf-card[data-key="courses-data"] .cmf-check[data-ref="terms"] .cmf-check-fig'));
   check("(2) ⭐ with as many term reports handed over as are wanted, the wanted terms leave", !/Spring 2026/.test(txt(x.d.getElementById("cmf-term-wanted"))) && termFig(x.d) === "7 handed over"
-    && !Array.from(x.d.querySelectorAll("#cmf-rank li")).some((li) => /Term reports/.test(txt(li))), txt(x.d.getElementById("cmf-term-wanted")));
-  check("(2) the answered list is gone from Needs you", !x.d.querySelector(".cmf-answered, [data-hunt-answered]"));
-  check("(2) the source no longer only appends a line: the lists redraw from the live counts", /function redrawNeeds\(M\)/.test(SRC) && /M\.handed = rows/.test(SRC));
+    && !Array.from(x.d.querySelectorAll("#cmf-jobs-list > li")).some((li) => /Term reports/.test(txt(li))), txt(x.d.getElementById("cmf-term-wanted")));
+  check("(2) the answered list is gone from the Jobs list", !x.d.querySelector(".cmf-answered, [data-hunt-answered]"));
+  check("(2) the source no longer only appends a line: the lists redraw from the live counts", /function redrawJobs\(M\)/.test(SRC) && /M\.handed = rows/.test(SRC));
 
   // ── COBIx's follow-ups on #3646 ──
   // A term a hand-over names leaves the list; three copies of one term never clear the other two.
@@ -250,30 +228,26 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   check("(7) the table holds every day's figures, with scoped headers", trows.length === 30 && Array.from(x.d.querySelectorAll(".cmf-chart .cmf-table th")).every((t) => t.hasAttribute("scope")));
   check("(7) the plots scale to the width, with no fixed pixel width", /\.cmf-plot \{ width:100%/.test(SRC) && !/\.cmf-plot \{[^}]*width:\d+px/.test(SRC));
 
-  // ── Rulings to find and the doubt list (Sam, S723, 2026-11-24: "I don't remember anything about those rulings...",
-  //    "maybe cobix can find them...") ──
+  // ── the rulings job and the doubt list (Sam, S723, 2026-11-24: "I don't remember anything about those rulings...",
+  //    "maybe cobix can find them..."; S756: each is one job on the Jobs list) ──
   const doubtWith = (ids) => ({ cards: ids.map((id) => ({ id: id, why: ["description"] })) });
   x = load({ files: { "kb/ccr_doubt.json": doubtWith(["KINE M1524", "KINE M1762", "KINE M1142"]) } });
   await x.M.boot(); await settle();
-  const owed = x.d.getElementById("cmf-need-owed"), ask = owed && Array.from(owed.querySelectorAll(".cmf-act a")).find((l) => /^Ask COBI/.test(txt(l)));
-  check("⭐ Rulings to find never claims a ruling: it names the cards still listed and asks COBI to look",
-    owed && txt(owed.querySelector("h4")) === "Rulings to find" && /named 2 common-course cards \(shared course IDs M1524 and M1762\) as already ruled on, but no ruling is on file/.test(txt(owed))
-    && !/you already ruled|COBI owes|M1553|M1142/.test(txt(owed)) && ask && txt(ask) === "Ask COBI to find the rulings" && ask.getAttribute("target") === "_blank" && /noopener/.test(ask.getAttribute("rel"))
-    && /^https:\/\/github\.com\/CPL-Initiative\/cpl-project-tracker\/issues\/new\?title=Find%20the%20Discipline%20in%20doubt%20rulings/.test(ask.getAttribute("href")) && /M1524%20and%20M1762/.test(ask.getAttribute("href")), owed && txt(owed));
-  const rk = Array.from(x.d.querySelectorAll("#cmf-rank > li")), owedLi = rk[rk.length - 1];
-  check("⭐ Needs you ranks it last, and its link lands on Ask COBI, highlighted", owedLi && /^Rulings to find: ask COBI about 2 cards$/.test(txt(owedLi))
-    && owedLi.querySelector("a").getAttribute("data-onpage-to") === ask.getAttribute("href"));
-  click(x.w, owedLi.querySelector("a")); await settle();
-  check("and the press lands there", x.d.activeElement === ask && ask.classList.contains("cmf-hl"));
-  const doubtLi = rk.find((l) => /^Common subject in doubt: cards to rule on/.test(txt(l)));
-  check("⭐ the doubt list is a Needs you item with its count, landing on its check in Courses and M-IDs", doubtLi && /3 cards to rule on/.test(txt(doubtLi))
-    && doubtLi.querySelector("a").getAttribute("data-onpage") === "cmf-card-courses" && doubtLi.querySelector("a").getAttribute("data-onpage-ref") === "doubt"
+  const rk = Array.from(x.d.querySelectorAll("#cmf-jobs-list > li"));
+  const owedLi = x.d.querySelector('#cmf-jobs-list > li[data-job="owed"]'), ask = owedLi && owedLi.querySelector("a.cmf-job-t");
+  check("⭐ the rulings job never claims a ruling: it counts the cards still listed and asks COBI to look",
+    owedLi && txt(ask) === "Ask COBI to find the rulings" && txt(owedLi.querySelector(".cmf-job-m")) === "2 cards named as ruled on, with no ruling on file"
+    && !/you already ruled|COBI owes|M1553|M1142/.test(txt(owedLi)) && ask.getAttribute("target") === "_blank" && /noopener/.test(ask.getAttribute("rel"))
+    && /^https:\/\/github\.com\/CPL-Initiative\/cpl-project-tracker\/issues\/new\?title=Find%20the%20Discipline%20in%20doubt%20rulings/.test(ask.getAttribute("href")) && /M1524%20and%20M1762/.test(ask.getAttribute("href")), owedLi && txt(owedLi));
+  const curate = rk.filter((li) => li.getAttribute("data-pillar") === "Curate" && li.getAttribute("data-wave") === "no");
+  check("⭐ it is the last Curate job", curate[curate.length - 1] === owedLi, curate.map((li) => li.getAttribute("data-job")).join(","));
+  const doubtLi = x.d.querySelector('#cmf-jobs-list > li[data-job="doubt"]');
+  check("⭐ the doubt list is one job with its count, opening the Courses List's doubt filter in one click", doubtLi && txt(doubtLi.querySelector(".cmf-job-m")) === "3 cards to rule on"
+    && doubtLi.querySelector("a").getAttribute("href") === "#coci-lookup/list/doubt" && txt(doubtLi.querySelector("a")) === "Common subject in doubt" && !doubtLi.querySelector("a").hasAttribute("data-onpage")
     && /^3 to rule on/.test(txt(x.d.querySelector('.cmf-card[data-key="courses"] .cmf-check[data-ref="doubt"] .cmf-check-fig'))));
-  click(x.w, doubtLi.querySelector("a")); await settle();
-  check("and the press lands on Common subject in doubt, highlighted", x.d.activeElement && x.d.activeElement.getAttribute("href") === "#coci-lookup/list/doubt" && x.d.activeElement.classList.contains("cmf-hl"));
   x = load({ files: { "kb/ccr_doubt.json": doubtWith([]) } });
   await x.M.boot(); await settle();
-  check("⭐ an empty doubt list takes both off Needs you", !x.d.getElementById("cmf-need-owed") && !Array.from(x.d.querySelectorAll("#cmf-rank li")).some((l) => /^(Rulings to find|Common subject in doubt)/.test(txt(l))));
+  check("⭐ an empty doubt list takes both jobs off the list", !x.d.querySelector('#cmf-jobs-list > li[data-job="owed"], #cmf-jobs-list > li[data-job="doubt"]'));
 
   /* Sam, 2026-11-24: "don't refer to cobix as, like sky, it is an internal tool". The page names COBI. */
   x = load({ files: { "kb/ccr_doubt.json": doubtWith(["KINE M1524"]) } });
@@ -322,7 +296,7 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   check("⭐ no label opens on What, When, How or Why", labels.every((l) => !/^(what|when|how|why)\b/i.test(l)), labels.filter((l) => /^(what|when|how|why)\b/i.test(l)).join(" | "));
   check("⭐ no Z time and no UTC in the rendered text", !/\d\d:\d\dZ\b|\bUTC\b/.test(page));
   check("⭐ no coder words: fold or queue", !/\bfold(s|ed)?\b|\bqueue\b/i.test(page), (page.match(/.{40}\b(fold|queue)\b.{40}/i) || [""])[0]);
-  check("no glyph in Needs you's ranked links", !/[\u2190-\u21FF\u2600-\u27BF\u{1F300}-\u{1FAFF}]/u.test(txt(x.d.getElementById("cmf-rank-box"))));
+  check("no glyph in the Jobs list", !/[\u2190-\u21FF\u2600-\u27BF\u{1F300}-\u{1FAFF}]/u.test(txt(x.d.getElementById("cmf-jobs"))));
   check("tokens only: a raw hex only in the token block", SRC.split("\n").filter((l) => /#[0-9A-Fa-f]{6}\b/.test(l) && !/^\s*\/\//.test(l)).every((l) => /--cmf-[a-z-]+:#/.test(l)));
   check("American spelling", !/\b(colour|behaviour|organisation|analyse|centre|catalogue|whilst|amongst)\b/i.test(SRC));
 

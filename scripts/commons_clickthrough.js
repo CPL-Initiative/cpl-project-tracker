@@ -56,7 +56,7 @@ const num = (s) => { const m = /(\d[\d,]*)/.exec(String(s || "")); return m ? Nu
 
 /* The two Commons views with List links (#3533): the CPL Commons front page at the bare #commons, and the earlier
    first view, with its "Waiting on a person" fold, at #commons/details. Each view's links are walked from that view. */
-const VIEWS = [{ hash: "#commons", ready: "#cmf-needs-h" }, { hash: "#commons/details", ready: "#cmn-queue-h" }];
+const VIEWS = [{ hash: "#commons", ready: "#cmf-jobs-h" }, { hash: "#commons/details", ready: "#cmn-queue-h" }];
 async function openCommons(ctx, base, view) {
   view = view || VIEWS[0];
   const page = await ctx.newPage();

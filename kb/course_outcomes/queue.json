@@ -3,8 +3,6 @@
  "colleges": {
   "antelope_valley": {"state": "held", "on": "2026-11-18", "by": "S680", "source": "#3493, trial 44253513949",
                       "why": "the eLumen 2026-27 catalog prints none: 11 of 12 trial pages answered with the description and units only, no SLO or objective heading in the page source, and PSY 101 came back empty. As at College of Marin, the course outline reports on avc.elumenapp.com/public are untried; waits on the same reader for eLumen's public Course Outline Report, then a 12-page trial"},
-  "bakersfield": {"state": "none", "on": "2026-10-13", "by": "S380", "source": "reads 38392014238, 38413232841, 38413852584",
-                  "why": "its eLumen course pages print no SLOs"},
   "cerritos": {"state": "none", "on": "2026-10-14", "by": "S387", "source": "#2101",
                "why": "its CourseLeaf course entries print no SLOs"},
   "chaffey": {"state": "none", "on": "2026-10-13", "by": "S380", "source": "#2073, discovery 38392162605, read 38394075773",

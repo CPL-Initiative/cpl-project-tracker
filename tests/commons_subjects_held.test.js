@@ -53,7 +53,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   let x = load("#commons/subjects/held");
   await x.M.boot(); await settle();
   let d = x.d;
-  check("(1) ⭐ #commons/subjects/held opens the held codes", txt(d.getElementById("csb-h")) === "Local subject codes the M-ID mint holds on" && d.querySelector(".cmf-card") === null);
+  check("(1) ⭐ #commons/subjects/held opens the held codes", txt(d.getElementById("csb-h")) === "Codes the M-ID mint holds on" && d.querySelector(".cmf-card") === null);
   check("(1) ⭐ the view reports its address", x.w.CPL_COMMONS_SUBJECTS.address() === "commons/subjects/held" && x.w.location.hash === "#commons/subjects/held");
   const rows = Array.from(d.querySelectorAll(".csb-held tbody tr"));
   const order = rows.map((r) => r.getAttribute("data-code"));
@@ -89,8 +89,10 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   x = load("#commons");
   await x.M.boot(); await settle();
   const card = x.d.querySelector('.cmf-card[data-key="subjects"]');
-  const fig = card && Array.from(card.querySelectorAll(".cmf-body a")).find((a) => /courses the M-ID mint holds/.test(txt(a)) && !a.hasAttribute("data-onpage"));   /* a quick link (S718) jumps within the card */
-  check("(3) ⭐ the card's figure opens what it counts", fig && fig.getAttribute("href") === "#commons/subjects/held" && /^9 courses/.test(txt(fig)));
+  /* S756: the link reads the job's name, the view's own title, with the held count beside it. */
+  const fig = card && card.querySelector("#cmf-subj-held a");
+  check("(3) ⭐ the card's line opens what it counts, under the job's name", fig && fig.getAttribute("href") === "#commons/subjects/held" && txt(fig) === "Codes the M-ID mint holds on"
+    && /^Codes the M-ID mint holds on: 9 held courses sit under 3 local subject codes\./.test(txt(card.querySelector("#cmf-subj-held"))), fig && txt(card.querySelector("#cmf-subj-held")));
   check("(3) the card names the codes and what a decision releases", /sit under 3 local subject codes\. A common subject code decision releases \d+ of them/.test(txt(card)), txt(card).slice(0, 600));
   check("(3) the card's link row opens the held codes", Array.from(card.querySelectorAll(".cmf-links a")).some((a) => a.getAttribute("href") === "#commons/subjects/held"));
 

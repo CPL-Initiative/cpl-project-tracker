@@ -975,7 +975,7 @@
     if (DATA.on) return "commons/" + (window.CPL_COMMONS_DATA ? CPL_COMMONS_DATA.address() : "collect");
     /* A card the page is folded to (#commons/card/<key>), unless a course's panel is open over it. */
     if (FRONT.on && FRONT.card && !FRONT.course) return "commons/card/" + FRONT.card;
-    if (FRONT.on) return FRONT.course ? "commons/course/" + FRONT.course : FRONT.focus ? "commons/needs-you" : "commons";
+    if (FRONT.on) return FRONT.course ? "commons/course/" + FRONT.course : FRONT.focus ? (window.CPL_COMMONS_FRONT && CPL_COMMONS_FRONT.jobsAddress ? CPL_COMMONS_FRONT.jobsAddress() : "commons/jobs") : "commons";
     if (RECORD.on) return "commons/details/decisions";
     if (BATCH.pin) return "commons/case/" + BATCH.pin;
     return show === "all" ? "commons/details" : "commons/" + show;
@@ -1028,12 +1028,13 @@
      already reads and three committed files of its own. The earlier first view (the docket, the batches, the decision
      record) stays one address away at #commons/details, and its filter words (#commons/needs, #commons/build) and
      cases (#commons/case/<id>) open it as before. */
-  /* #commons/needs-you (#3566) opens the front page scrolled to Needs you (FRONT.focus). The front page reads the same
+  /* #commons/jobs (S756; #commons/jobs/<n> holds the job the note column shows, and the older #commons/needs-you still
+     arrives there) opens the front page with the Jobs sidebar open and focused (FRONT.focus). The front page reads the same
      run logs and done marks as the decision record (load()), so its Decisions waiting is decisions()'s open list. */
   /* #commons/course/<control number> opens the front page with that course's hand-over panel beside it
      (commons_handover.js; Sam, 2026-11-20: a course opens in place, at an address of its own). */
   /* #commons/card/<key> opens the front page folded to that card under its trail (the anchor page, step 3, S729). */
-  var FRONT = { on: true, focus: "", course: "", card: "" };
+  var FRONT = { on: true, focus: "", job: 0, course: "", card: "" };
   /* The decision record (#3566, design decision 2): #commons/details/decisions. */
   var RECORD = { on: false };
   function need(src, name) {
@@ -1045,7 +1046,7 @@
       if (!window.CPL_COMMONS_FRONT || !window.CPL_PROGRAM_RECORDS) { notice(root, "The CPL Commons page (commons_front.js) could not be loaded. Reload the tab to try again."); return null; }
       return load().then(function (r) {
         var D = decisions(r.data, r.S, r.S.__marksRead);
-        return CPL_COMMONS_FRONT.boot(root, r.data, { decisions: D, marksNote: function () { return marksNote(D, "cmf-marks"); }, focus: FRONT.focus,
+        return CPL_COMMONS_FRONT.boot(root, r.data, { decisions: D, marksNote: function () { return marksNote(D, "cmf-marks"); }, focus: FRONT.focus, job: FRONT.job,
           /* The panel reports each course it opens and its close, so the address a sign-in link returns to follows it. */
           course: FRONT.course, onCourse: function (k) { FRONT.course = k || ""; seenHash = String(location.hash || ""); },
           card: FRONT.card, onCard: function (k) { FRONT.card = k || ""; seenHash = String(location.hash || ""); } });
@@ -1077,8 +1078,9 @@
     ASE.on = !!(a && a[0] === "ase");
     DATA.on = !!cm || !!(a && a[0] === "data");
     SUBJ.on = !cm && !!(a && a[0] === "subjects");
-    FRONT.on = !ASE.on && !DATA.on && !SUBJ.on && (!a || a[0] === "needs-you" || a[0] === "course" || a[0] === "card");
-    FRONT.focus = FRONT.on && a && a[0] === "needs-you" ? "needs" : "";
+    FRONT.on = !ASE.on && !DATA.on && !SUBJ.on && (!a || a[0] === "jobs" || a[0] === "needs-you" || a[0] === "course" || a[0] === "card");
+    FRONT.focus = FRONT.on && a && (a[0] === "jobs" || a[0] === "needs-you") ? "jobs" : "";
+    FRONT.job = FRONT.focus && a[0] === "jobs" && /^\d+$/.test(a[1] || "") ? +a[1] : 0;
     FRONT.course = FRONT.on && a && a[0] === "course" ? String(a[1] || "") : "";
     FRONT.card = FRONT.on && a && a[0] === "card" ? String(a[1] || "") : "";
     RECORD.on = !!(a && a[0] === "details" && a[1] === "decisions");
@@ -1109,7 +1111,7 @@
     if (DATA.on) { if (named) showData(root); return; }
     if (SUBJ.on) { if (named) showSubjects(root); return; }
     if (wasAse || FRONT.on !== wasFront || RECORD.on !== wasRecord) { boot(); return; }
-    /* #commons/needs-you on the front page already drawn: scroll to Needs you, no redraw. */
+    /* #commons/jobs on the front page already drawn: open and focus the Jobs sidebar, no redraw. */
     /* A course's address on the front page already drawn opens its panel, and leaving that address (browser Back)
        closes it; neither redraws the page. */
     if (FRONT.on) {
@@ -1119,7 +1121,7 @@
       /* A card's address folds the page to it; leaving that address (browser Back, a link home) unfolds every card. */
       if (F && named && FRONT.card && F.foldCard) F.foldCard(FRONT.card);
       else if (F && hadCard && !FRONT.card && F.unfoldCards) F.unfoldCards();
-      if (F && named && FRONT.focus) F.focusNeeds();
+      if (F && named && FRONT.focus) { if (FRONT.job && F.pickJob) F.pickJob(FRONT.job); F.focusJobs(); }
       return;
     }
     if (RECORD.on) return;

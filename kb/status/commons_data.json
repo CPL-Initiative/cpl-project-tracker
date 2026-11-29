@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-29T22:14:52Z",
+ "written_at": "2026-11-29T22:48:41Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -177,7 +177,7 @@
   "spent_usd": 1254.88,
   "spent_runs": 284,
   "spent_since": "2026-11-17",
-  "slo_waiting": 9,
+  "slo_waiting": 8,
   "scouted": 11,
   "scout_barrier": 0,
   "spot_checked": 8,
@@ -537,11 +537,7 @@
    "read_kind": "capture",
    "cost_usd": 13.4,
    "passed_at_read": 210,
-   "slo_queue": {
-    "state": "none",
-    "why": "its eLumen course pages print no SLOs",
-    "on": "2026-10-13"
-   },
+   "slo_queue": null,
    "scout": null,
    "spot_check": null,
    "confidence": {

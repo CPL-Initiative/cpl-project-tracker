@@ -4056,9 +4056,9 @@ module.exports = {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.waitForTimeout(150);
       /* The page beside the panel stays live: a real click on another course's name replaces the panel's course. */
-      /* A course a person finished leaves Needs you at once (Sam, 2026-11-21, item 2), so with every course answered no
+      /* A course a person finished leaves its card's list at once (Sam, 2026-11-21, item 2), so with every course answered no
          other name is on the page: the panel's own Next then stands in for it. */
-      const none = await page.evaluate(() => !Array.from(document.querySelectorAll(".cmf-needs a[data-course]")).some((l) => l.getAttribute("data-course") !== "CCC000400628"));
+      const none = await page.evaluate(() => !Array.from(document.querySelectorAll(".cmf-hunt a[data-course]")).some((l) => l.getAttribute("data-course") !== "CCC000400628"));
       if (none) {
         await page.click("#cho-next");
         await page.waitForTimeout(200);
@@ -4070,7 +4070,7 @@ module.exports = {
         return out;
       }
       const other = await page.evaluate(() => {
-        const a = Array.from(document.querySelectorAll(".cmf-needs a[data-course]")).find((l) => l.getAttribute("data-course") !== "CCC000400628");
+        const a = Array.from(document.querySelectorAll(".cmf-hunt a[data-course]")).find((l) => l.getAttribute("data-course") !== "CCC000400628");
         a.scrollIntoView({ block: "center" });
         const r = a.getBoundingClientRect(), x = r.left + 3, y = r.top + r.height / 2, hit = document.elementFromPoint(x, y);
         return { x: x, y: y, key: a.getAttribute("data-course"), code: a.textContent, lands: !!hit && (hit === a || a.contains(hit)) };
@@ -4082,7 +4082,7 @@ module.exports = {
         detail: JSON.stringify({ lands: other.lands, course: other.code, now: swapped }) });
       await page.keyboard.press("Escape");
       const closed = await page.evaluate(() => ({ hidden: document.getElementById("cho-panel").hasAttribute("hidden"), hash: location.hash,
-        back: !!(document.activeElement && document.activeElement.matches && document.activeElement.matches(".cmf-needs a[data-course]")) }));
+        back: !!(document.activeElement && document.activeElement.matches && document.activeElement.matches(".cmf-hunt a[data-course]")) }));
       out.push({ name: "Escape closes the course's panel, puts the address back and returns the focus to the course's name", ok: closed.hidden && closed.back && closed.hash === "#commons", detail: JSON.stringify(closed) });
       return out;
     },

@@ -1,18 +1,20 @@
 // The Commons front page's cards carry the Subjects card's design (S719; Sam, 2026-11-24: "In this session, let's
 // finish the subjects work and apply the design from the subject card to the other commons cards"; his ask of
 // 2026-11-23: "Then I will want to apply the same process and principles to the other commons cards"). Each card but
-// the Plan: its headline, Needs action first, the short Why list, then Collect, Curate and Connect, folded, each
+// the Plan: its headline, the short Why list, then Collect, Curate and Connect, folded, each
 // holding numbered checks with a Where to act line (commons_front.js checksCard, over the Subjects card's helpers
 // keyed by card).
 //
 // WHAT THIS GUARDS (each a way the design could look right and read wrong):
 //   (1) ⭐ every converted card opens on its top section: Collect, Curate and Connect start folded (aria-expanded
 //       false, the box hidden), and no stage is drawn empty;
-//   (2) ⭐ every check has a Where to act line with a link, and every quick link opens its check's stage, scrolls to a
-//       check that exists in its own card and focuses it;
+//   (2) ⭐ every check has a Where to act line with a link; no card carries a list of what to do (S756, Sam 2026-11-29:
+//       "the cards can summarize where we are with them"; the Jobs sidebar holds the one ranked list), and a Where to act
+//       link to a job's own view reads the job's name;
 //   (3) ⭐ every id on the page is unique, so the helpers are keyed by card and never collide;
-//   (4) ⭐ a quick link whose figure is zero is left out (an injected zero), and the same figure above zero shows;
-//   (5) ⭐ the Subjects card keeps its ids: cmf-subj-check-1 to 4, cmf-subj-quick, cmf-subj-stage-collect;
+//   (4) ⭐ a figure at zero takes its job off the Jobs list (an injected zero), the same figure above zero puts it on,
+//       and the check itself still shows its figure;
+//   (5) ⭐ the Subjects card keeps its ids: cmf-subj-check-1 to 4, cmf-subj-stage-collect;
 //   (6) ⭐ a card's title is the fold control for that card, and a card with no list of its own has none;
 //   (7) ⭐ the fold in place (the anchor page, step 3, S729; Sam on the mock, S725: "looks great, let's go with it"):
 //       a title press folds the page to the trail and that one card at #commons/card/<key>, every other card and
@@ -74,7 +76,7 @@ function load(over, hash) {
 const tick = () => new Promise((r) => setTimeout(r, 0));
 async function settle() { for (let i = 0; i < 40; i++) await tick(); }
 const cardOf = (d, k) => d.querySelector('.cmf-card[data-key="' + k + '"]');
-const quickTexts = (d, k) => Array.from(cardOf(d, k).querySelectorAll(".cmf-quick a[data-onpage]")).map(txt);
+const jobRow = (d, key) => d.querySelector('#cmf-jobs-list > li[data-job="' + key + '"]');
 
 (async function () {
   let x = load();
@@ -93,7 +95,6 @@ const quickTexts = (d, k) => Array.from(cardOf(d, k).querySelectorAll(".cmf-quic
       if (!box || !box.querySelector(".cmf-check")) bad1.push(k + " " + txt(b) + ": empty");
       if (["Collect", "Curate", "Connect"].indexOf(txt(b)) < 0) bad1.push(k + ": a stage named " + txt(b));
     });
-    if (c.querySelector(".cmf-quick") && c.querySelector(".cmf-quick").closest("[hidden]")) bad1.push(k + ": the quick links sit inside a fold");
   });
   check("(1) ⭐ on every converted card Collect, Curate and Connect start folded, and no stage is empty", !bad1.length, bad1.join(" | "));
   check("(1) the Plan keeps its own shape, with no stage", !cardOf(d, "plan").querySelector(".cmf-stage-b") && cardOf(d, "plan").querySelectorAll(".cmf-phase").length === 3);
@@ -103,7 +104,7 @@ const quickTexts = (d, k) => Array.from(cardOf(d, k).querySelectorAll(".cmf-quic
     const ok = l >= 0 && s > l && (q < 0 || q < l) && /^Why:/.test(txt(kids[l].querySelector("li")));
     return ok;
   });
-  check("(1) each card reads top down: Needs action first, then Why, then the stages", order);
+  check("(1) each card reads top down: Why, then the stages", order);
 
   /* (2) every check acts somewhere; every quick link lands on its check */
   const bad2 = [];
@@ -113,31 +114,11 @@ const quickTexts = (d, k) => Array.from(cardOf(d, k).querySelectorAll(".cmf-quic
     if (acts.length !== 1 || !/^Where to act:/.test(txt(acts[0])) || !links.length) bad2.push(c.id);
   });
   check("(2) ⭐ every check has one Where to act line with at least one link", d.querySelectorAll(".cmf-card .cmf-check").length >= 25 && !bad2.length, bad2.join(", "));
-  const quick = Array.from(d.querySelectorAll(".cmf-card .cmf-quick a[data-onpage]"));
-  const missing = CONVERTED.filter((k) => k !== "cdc" && !cardOf(d, k).querySelector(".cmf-quick a"));   /* cdc's figures are the live file's */
-  check("(2) every converted card carries its quick links, at most five, each with its count", !missing.length && quick.length >= 15
-    && Array.from(d.querySelectorAll(".cmf-quick")).every((q) => q.querySelectorAll("a").length <= 5) && quick.every((l) => /^[\d,]+ \S/.test(txt(l))), missing.join(","));
-  const bad3 = [];
-  quick.forEach((l) => {
-    const id = l.getAttribute("data-onpage"), t = d.getElementById(id), own = l.closest(".cmf-card");
-    if (!t || !t.classList.contains("cmf-check") || t.closest(".cmf-card") !== own) { bad3.push(txt(l) + " -> " + id + ": no check in its card"); return; }
-    const box = t.closest(".cmf-stage-x"), b = own.querySelector('button.cmf-stage-b[aria-controls="' + box.id + '"]');
-    if (b.getAttribute("aria-expanded") === "true") b.click();   /* start folded, as a reader finds it */
-    x.w.scrolled = [];
-    l.dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }));
-    if (b.getAttribute("aria-expanded") !== "true" || box.hasAttribute("hidden")) bad3.push(txt(l) + ": its stage stayed folded");
-    /* S722 (Sam, 2026-11-24): "it should drop you on a lower link and highlight the link ... Do not just drop the user on
-       text that has no link": the focus lands on a Where to act link inside the check, highlighted; the one the quick
-       link names where it names one. */
-    const to = l.getAttribute("data-onpage-to"), A = d.activeElement;
-    /* S723: a list the check holds (.cmf-land: a college's own link, or a hand-over's summary) is a landing place too. */
-    if (!A || (A.tagName !== "A" && A.tagName !== "SUMMARY") || !t.contains(A) || !A.closest(".cmf-act, .cmf-land")) bad3.push(txt(l) + ": focus on " + (A && (A.id || A.tagName)) + ", not a link in its check");
-    else if (!A.classList.contains("cmf-hl")) bad3.push(txt(l) + ": its link is not highlighted");
-    else if (to && A.getAttribute("href") !== to) bad3.push(txt(l) + ": landed on " + A.getAttribute("href") + ", not " + to);
-    if (A && A.dispatchEvent) A.dispatchEvent(new x.w.FocusEvent("blur"));
-    if (/#commons\//.test(x.w.location.hash)) bad3.push(txt(l) + ": it routed");
-  });
-  check("(2) ⭐ every quick link opens its stage and lands on a highlighted link in its check, in its own card", quick.length && !bad3.length, bad3.join(" | "));
+  check("(2) ⭐ no card carries a list of what to do: no quick links, no Needs action first",
+    !d.querySelector(".cmf-card .cmf-quick") && !Array.from(d.querySelectorAll(".cmf-card")).some((c) => /Needs action first/.test(txt(c))));
+  const NAMES = x.w.CPL_COMMONS_FRONT.JOB_NAMES, bad3 = [];
+  Array.from(d.querySelectorAll(".cmf-card .cmf-act a")).forEach((l) => { const n = NAMES[l.getAttribute("href")]; if (n && txt(l) !== n) bad3.push(txt(l) + " -> " + l.getAttribute("href")); });
+  check("(2) ⭐ every Where to act link to a job's own view reads the job's name", Object.keys(NAMES).length >= 5 && !bad3.length, bad3.join(" | "));
 
   /* (3) one id, one element */
   const seen = {}, dup = [];
@@ -147,19 +128,17 @@ const quickTexts = (d, k) => Array.from(cardOf(d, k).querySelectorAll(".cmf-quic
 
   /* (5) the Subjects card's ids */
   const sc = cardOf(d, "subjects");
-  const subjIds = ["cmf-subj-check-1", "cmf-subj-check-2", "cmf-subj-check-3", "cmf-subj-check-4", "cmf-subj-quick", "cmf-subj-stage-collect", "cmf-subj-stage-curate", "cmf-subj-stage-connect"];
-  check("(5) ⭐ the Subjects card keeps cmf-subj-check-1 to 4, cmf-subj-quick and its stage ids", subjIds.every((id) => { const n = d.getElementById(id); return n && sc.contains(n); })
+  const subjIds = ["cmf-subj-check-1", "cmf-subj-check-2", "cmf-subj-check-3", "cmf-subj-check-4", "cmf-subj-stage-collect", "cmf-subj-stage-curate", "cmf-subj-stage-connect"];
+  check("(5) ⭐ the Subjects card keeps cmf-subj-check-1 to 4 and its stage ids", subjIds.every((id) => { const n = d.getElementById(id); return n && sc.contains(n); })
     && !sc.querySelector("[id^='cmf-subjects-']"), subjIds.filter((id) => !d.getElementById(id)).join(","));
   check("(5) the Subjects card's Curate check opens the MQ disciplines", !!d.querySelector('#cmf-subj-check-2 .cmf-act a[href="#commons/subjects/mq"]'));
 
   /* (4) a figure at zero is left out */
-  check("(4) the injected figures above zero show as quick links", quickTexts(d, "courses").indexOf("7 cards that need repair") >= 0
-    && quickTexts(d, "exhibit").indexOf("5 credentials with no common subject code") >= 0, quickTexts(d, "courses").concat(quickTexts(d, "exhibit")).join(" | "));
+  check("(4) the injected figure above zero puts its job on the Jobs list", jobRow(d, "nosubj") && /^5 credentials$/.test(txt(jobRow(d, "nosubj").querySelector(".cmf-job-m"))), txt(jobRow(d, "nosubj")));
   x = load({ course: { needs_repair: 0 }, exhibit: { no_subject: 0 } });
   await x.M.boot(); await settle();
   d = x.d;
-  check("(4) ⭐ a quick link whose figure is zero is left out", !quickTexts(d, "courses").some((t) => /need repair/.test(t)) && !quickTexts(d, "exhibit").some((t) => /common subject code/.test(t))
-    && quickTexts(d, "courses").length >= 1, quickTexts(d, "courses").concat(quickTexts(d, "exhibit")).join(" | "));
+  check("(4) ⭐ a figure at zero takes its job off the Jobs list", !jobRow(d, "nosubj") && d.querySelectorAll("#cmf-jobs-list > li").length >= 1);
   check("(4) the check itself still shows its zero", /0 with none/.test(txt(d.querySelector('.cmf-card[data-key="exhibit"] .cmf-check:last-of-type .cmf-check-fig'))) || Array.from(cardOf(d, "exhibit").querySelectorAll(".cmf-check-fig")).some((f) => txt(f) === "0 with none"));
 
   // (6) the Commons is home base (the anchor page, step 3): a card's title is its fold control.
@@ -226,11 +205,11 @@ const quickTexts = (d, k) => Array.from(cardOf(d, k).querySelectorAll(".cmf-quic
   x.w.dispatchEvent(new x.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
   await settle();
   check("(7) ⭐ the address leaving a card's unfolds every card", JSON.stringify(shownCards(d)) === JSON.stringify(before), shownCards(d).join(","));
-  /* A quick link to a check behind the fold unfolds first. */
+  /* A link to a card behind the fold unfolds first. */
   click(x.w, cardOf(d, "programs").querySelector("a.cmf-card-tl"));
-  const far = cardOf(d, "exhibit").querySelector(".cmf-quick a[data-onpage]");
+  const far = cardOf(d, "colleges").querySelector('a[data-onpage="courses-data"]');
   click(x.w, far);
-  check("(7) a link to a card behind the fold unfolds first", !x.w.CPL_COMMONS_FRONT.foldedTo() && !cardOf(d, "exhibit").closest("[hidden]"));
+  check("(7) a link to a card behind the fold unfolds first", !!far && !x.w.CPL_COMMONS_FRONT.foldedTo() && !cardOf(d, "courses-data").closest("[hidden]"));
 
   /* The address round-trips: a reload on it lands folded. */
   x = load({}, "#commons/card/courses-data"); await x.M.boot(); await settle(); d = x.d;

@@ -1,22 +1,31 @@
-// Needs you as the one ranked queue (the anchor page, step 4, S730; Sam's approved mock
-// https://claude.ai/artifact/35uJsJ2ahLQ6XcrvfMS8YE, its Needs you opening each item's list from the front page, and his
-// rule of 2026-11-23: "when I make edits or decisions, they are immediately reflected in the numbers").
+// The Jobs sidebar, the one ranked list on the CPL Commons (S756; Sam, 2026-11-29: "take Needs you off the page. The
+// ranked Jobs sidebar replaces it. One name, one click, land on the work. Don't redesign the cards."; his mock of the
+// same day gives the look, the order and the note column). This file guarded Needs you as the one ranked queue (S730);
+// it keeps its name and its live doubt checks, and now guards the Jobs list in Needs you's place.
 //
-// WHAT THIS GUARDS (each a way the queue would send a person somewhere stale, or the long way round):
+// WHAT THIS GUARDS (each a way the list would send a person somewhere stale, or the long way round):
+//   (J1) ⭐ Needs you is off the page, and no card holds a ranked list of its own (no "Needs action first" links);
+//   (J2) ⭐ the order is what blocks the next wave, then Collect, then Curate, then Connect;
+//   (J3) ⭐ the worked case: the job's name, the Subjects card's Where to act link and the held codes view's title are
+//        the same words, "Codes the M-ID mint holds on", and the job's metric is the count a decision frees (4 of
+//        the fixture's 10 held courses), never the total that includes shell titles;
+//   (J4) ⭐ one click lands on the view: a job link is a plain link to the view's address, the click is not taken over,
+//        and nothing on the page is highlighted for a second press;
+//   (J5) ⭐ the November 19 constants (859 rule rows, 25,984 ACE rows) never appear on the Jobs list;
+//   (J6) ⭐ Note writes the job's note for COBI (the job, the metric, how it was counted, where to start, what Sam can
+//        rule on, what holds) and names the actor COBI, never an internal name;
+//   (J7) the sidebar resizes from its inner edge by keyboard, its top row (Close included) sits outside its one
+//        scroller, Close hides it and one underlined word, Jobs, opens it again;
+//   (J8) #commons/jobs, #commons/jobs/<n> and the older #commons/needs-you open the page with the sidebar focused.
 //   The Common subject in doubt count, read live (commons_front.js doubtLive):
-//     (Q1) with no ruling on file, Needs you's link, the Courses and M-IDs card's check and its quick link all read the
-//          doubt file's cards;
-//     (Q2) ⭐ a ruling saved in the Courses List moves all three at once, on the return to the tab;
+//     (Q1) with no ruling on file, the job's metric and the Courses and M-IDs card's check read the doubt file's cards;
+//     (Q2) ⭐ a ruling saved in the Courses List moves both at once, on the return to the tab;
 //     (Q3) ⭐ a "not sure" ruling leaves its card in doubt, as the List's own filter does (coci_lookup.js ruledCard);
 //     (Q4) ⭐ a ruling on a card the build already took off the file is not subtracted a second time;
-//     (Q5) ⭐ a ruling on a card Rulings to find names takes it off that box too;
+//     (Q5) ⭐ a ruling on a card Ask COBI to find the rulings names takes it off that job too;
 //     (Q6) a read that fails keeps the file's count;
 //     (Q7) the read is read-only and Range-paged (Rule 10 b), on the rulings' own field.
-//   The fold on landing:
-//     (F1) ⭐ a Needs you link folds the page to the card that holds its item, at #commons/card/<key>, and the item's
-//          link takes the focus and the highlight (Sam, S723: "go directly to the card link");
-//     (F2) the trail's first link returns every card and Needs you.
-// Fixtures: the doubt file and the rulings are injected; the committed files only give the page its shape.
+// Fixtures: the doubt file, the held codes and the rulings are injected; the committed files give the page its shape.
 // Run from repo root: `npm test` (or `node tests/commons_needs_you_queue.test.js`).
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -32,8 +41,12 @@ const BASE = {};
 ["kb/status/commons.json", "kb/status/program-requirements.json", "kb/status/commons_data.json", "kb/reference/industry_credential_skills.json"]
   .forEach((f) => { BASE[f] = J(f); });
 BASE["kb/status/local_subject_titles.json"] = J("tests/fixtures/local_subject_titles_fixture.json");
-BASE["kb/status/held_subject_codes.json"] = { totals: { held: 0, codes: 0, pairs: 0 }, codes: [] };
-/* Three cards in doubt; KINE M1524 is one Rulings to find names (ASKED.doubt in commons_front.js). */
+/* Ten held courses under three codes: six held for a shell title, so a decision frees four, under two codes. */
+BASE["kb/status/held_subject_codes.json"] = { totals: { held: 10, codes: 3, pairs: 3, by_reason: { shell_title_no_convention: 6 } }, codes: [
+  { code: "OTA", by_reason: { shell_title_no_convention: 6 }, colleges: [{ college: "Sacramento City College" }] },
+  { code: "RT", by_reason: { no_route_gives_a_subj4: 3 }, colleges: [{ college: "Ohlone College" }] },
+  { code: "AED", by_reason: { route_i_below_its_floor: 1 }, colleges: [{ college: "Cerritos College" }] }] };
+/* Three cards in doubt; KINE M1524 is one the rulings job names (ASKED.doubt in commons_front.js). */
 BASE["kb/ccr_doubt.json"] = { discipline: "Kinesiology", cards: [{ id: "KINE M1524" }, { id: "KINE M1553" }, { id: "KINE M1900" }] };
 const ruling = (mid, r, at) => ({ course_id: "_CCR_PROCEDURE_REQUEST::" + (at || "2026-11-25T10:00:00Z") + "-" + mid.replace(/\s+/g, "_"),
   field: "ccr_procedure_request", value: JSON.stringify({ mid: mid, ruling: r }), reviewed_at: at || "2026-11-25T10:00:00Z" });
@@ -60,72 +73,135 @@ function load(hash, live) {
     return ok(hit);
   };
   SCRIPTS.forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
-  return { w, d: w.document, M: w.CPL_COMMONS, calls };
+  return { w, d: w.document, M: w.CPL_COMMONS, calls, store };
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
 async function settle() { for (let i = 0; i < 40; i++) await tick(); }
 async function comeBack(x) { x.w.dispatchEvent(new x.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } })); await settle(); }
 const num = (s) => { const m = /([\d,]+)/.exec(s || ""); return m ? Number(m[1].replace(/,/g, "")) : null; };
-function needsLink(x) { return Array.from(x.d.querySelectorAll("#cmf-rank li a")).filter((a) => /^Common subject in doubt/.test(txt(a)))[0] || null; }
+const rows = (x) => Array.from(x.d.querySelectorAll("#cmf-jobs-list > li"));
+const row = (x, key) => x.d.querySelector('#cmf-jobs-list > li[data-job="' + key + '"]');
 function doubt(x) {
-  const li = needsLink(x) && needsLink(x).closest("li");
+  const li = row(x, "doubt");
   const card = x.d.querySelector('.cmf-card[data-key="courses"]');
   const chk = card && card.querySelector('.cmf-check[data-ref="doubt"] .cmf-check-fig');
-  const q = card && Array.from(card.querySelectorAll(".cmf-quick a")).map(txt).filter((t) => /common subject is in doubt/.test(t))[0];
-  return { needs: li ? num(txt(li.querySelector(".cmf-rank-n"))) : 0, fig: chk ? num(txt(chk)) : null, quick: q ? num(q) : 0 };
+  return { job: li ? num(txt(li.querySelector(".cmf-job-m"))) : 0, fig: chk ? num(txt(chk)) : null };
 }
-const owed = (x) => txt(x.d.getElementById("cmf-need-owed"));
+const owed = (x) => { const r = row(x, "owed"); return r ? txt(r) + " " + r.querySelector("a").getAttribute("href") : ""; };
+const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }); el.dispatchEvent(e); return e; };
 
 (async function () {
   const live = { rulings: [] };
   let x = load("#commons", live);
   await x.M.boot(); await settle();
-  let d0 = doubt(x);
-  check("(Q1) with no ruling, Needs you, the card's check and its quick link read the file's 3 cards", d0.needs === 3 && d0.fig === 3 && d0.quick === 3, JSON.stringify(d0));
-  check("(Q1) Rulings to find names KINE M1524 while it is in doubt", /M1524/.test(owed(x)), owed(x));
 
+  /* ── the list ── */
+  const page = x.d.querySelector(".cmf-page");
+  check("(J1) ⭐ Needs you is off the page", !x.d.getElementById("cmf-needs") && !x.d.getElementById("cmf-rank") && !/Needs you/.test(txt(page)), txt(page).match(/.{40}Needs you.{40}/));
+  check("(J1) ⭐ no card holds a ranked list of its own", !x.d.querySelector(".cmf-card .cmf-quick") && !/Needs action first/.test(txt(page)));
+  check("(J1) the Jobs sidebar is on the page, beside the cards", !!x.d.querySelector(".cmf-page > aside#cmf-jobs") && !!x.d.querySelector(".cmf-page > .cmf-main .cmf-groups"));
+  const R = rows(x), band = (li) => li.getAttribute("data-wave") === "yes" ? 0 : 1 + ["Collect", "Curate", "Connect"].indexOf(li.getAttribute("data-pillar"));
+  check("(J2) ⭐ the order is wave, then Collect, then Curate, then Connect", R.length > 3 && R.every((li, i) => i === 0 || band(R[i - 1]) <= band(li)) && R.every((li) => band(li) >= 0),
+    R.map((li) => band(li) + ":" + li.getAttribute("data-job")).join(" "));
+  check("(J2) each pillar the list holds shows up: a wave job, Collect, Curate and Connect", [0, 1, 2, 3].every((b) => R.some((li) => band(li) === b)), R.map(band).join(""));
+  check("(J2) each row names its pillar in a word", R.every((li) => txt(li.querySelector(".cmf-pill")) === li.getAttribute("data-pillar")));
+
+  /* ── the worked case: one name, one click ── */
+  const held = row(x, "held"), hl = held && held.querySelector("a.cmf-job-t");
+  const NAME = "Codes the M-ID mint holds on";
+  check("(J3) ⭐ the held codes job is first, a wave blocker", R[0] === held && held.getAttribute("data-wave") === "yes");
+  check("(J3) ⭐ its name is the view's name, and it opens the view", hl && txt(hl) === NAME && hl.getAttribute("href") === "#commons/subjects/held", hl && hl.outerHTML);
+  check("(J3) ⭐ its metric is what a decision frees (4 courses under 2 codes), never the 10 held in all",
+    /^2 local codes; a decision frees 4 courses for an M-ID$/.test(txt(held.querySelector(".cmf-job-m"))) && !/\b10\b/.test(txt(held.querySelector(".cmf-job-m"))), txt(held));
+  const subj = x.d.querySelector('.cmf-card[data-key="subjects"]');
+  const subjAct = subj && Array.from(subj.querySelectorAll('#cmf-subj-check-3 .cmf-act a')).filter((a) => a.getAttribute("href") === "#commons/subjects/held");
+  check("(J3) ⭐ the Subjects card's Where to act link reads the job's name and opens the same view", subjAct && subjAct.length === 1 && txt(subjAct[0]) === NAME, subjAct && subjAct.map(txt).join(" | "));
+  check("(J3) ⭐ every link on the Subjects card to that view reads the job's name", Array.from(subj.querySelectorAll('a[href="#commons/subjects/held"]')).every((a) => txt(a) === NAME),
+    Array.from(subj.querySelectorAll('a[href="#commons/subjects/held"]')).map(txt).join(" | "));
+  const SUBJ = fs.readFileSync("commons_subjects.js", "utf8");
+  check("(J3) ⭐ the held codes view's trail and title read the job's name",
+    /S\.view === HELD \? "Codes the M-ID mint holds on" : S\.view === NC/.test(SUBJ) && /id: "csb-h", text: c \? "Subjects at " \+ c\.college : S\.view === DISAGREE \? "Subject titles to check" : S\.view === HELD \? "Codes the M-ID mint holds on"/.test(SUBJ));
+  check("(J4) ⭐ a job link is a plain link: no on-page jump, no landing to press again", R.every((li) => { const a = li.querySelector("a.cmf-job-t"); return !a.hasAttribute("data-onpage") || a.hasAttribute("data-onpage-direct"); })
+    && !hl.hasAttribute("data-onpage") && !hl.hasAttribute("data-onpage-to"));
+  check("(J4) ⭐ every other job named for its view matches the card's Where to act link to that view", R.every((li) => {
+    const a = li.querySelector("a.cmf-job-t"), to = a.getAttribute("href");
+    return Array.from(x.d.querySelectorAll('.cmf-main .cmf-act a[href="' + to + '"]')).every((c) => !x.w.CPL_COMMONS_FRONT.JOB_NAMES[to] || txt(c) === txt(a));
+  }));
+
+  /* ── the constants ── */
+  const list = txt(x.d.getElementById("cmf-jobs-box"));
+  check("(J5) ⭐ the November 19 constants never appear on the Jobs list", !/\b859\b/.test(list) && !/25,?984/.test(list) && !/ACE recommendation text/.test(list), list.slice(0, 300));
+  check("(J5) the constants still stand on their cards as dated figures", /25,984/.test(txt(x.d.querySelector('.cmf-card[data-key="cr"]'))));
+
+  /* ── the note for COBI ── */
+  click(x, held.querySelector(".cmf-job-pick"));
+  const note = txt(x.d.getElementById("cmf-note")), nh = txt(x.d.getElementById("cmf-note-h"));
+  check("(J6) ⭐ Note writes the job's note: job, metric, view, count, start, ruling, holds", nh === "Note for COBI: " + NAME
+    && /^COBI, lightning round: job 1 of \d+ on CPL Commons \(Curate\)\./.test(note) && note.indexOf("Job: " + NAME + ".") > 0
+    && /Metric: 2 local codes; a decision frees 4 courses for an M-ID\./.test(note) && /View: https:\/\/cpl-initiative\.github\.io\/cpl-project-tracker\/#commons\/subjects\/held/.test(note)
+    && /How it was counted: kb\/status\/held_subject_codes\.json/.test(note) && /Start with: First row a decision frees: RT at Ohlone College\./.test(note)
+    && /I can rule on: /.test(note) && /Holds: The 6 courses with practicum/.test(note), note);
+  check("(J6) ⭐ the note and the sidebar name the actor COBI, never an internal name", !/COBIx|\bSky\b/.test(txt(x.d.getElementById("cmf-jobs"))), txt(x.d.getElementById("cmf-jobs")).match(/.{30}(COBIx|Sky).{30}/));
+  check("(J6) the note column's Open the view opens the job's view", x.d.getElementById("cmf-note-open").getAttribute("href") === "#commons/subjects/held");
+  click(x, x.d.getElementById("cmf-note-next"));
+  check("(J6) Next job moves the note to the second job", /job 2 of/.test(txt(x.d.getElementById("cmf-note"))) && rows(x)[1].classList.contains("cmf-job-on"));
+
+  /* ── the sidebar ── */
+  const aside = x.d.getElementById("cmf-jobs"), grip = x.d.getElementById("cmf-jobs-grip");
+  check("(J7) the grip is a vertical separator on the sidebar's inner edge", grip && grip.getAttribute("role") === "separator" && aside.firstElementChild === grip);
+  grip.dispatchEvent(new x.w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true, cancelable: true }));
+  check("(J7) Left on the grip widens the sidebar, and the width is kept", /^\d+px$/.test(x.d.querySelector(".cmf-page").style.getPropertyValue("--cmf-jobs-w")) && x.store["cplCommons.jobsW.v1"]);
+  const head = aside.querySelector(".cmf-jobs-head"), scroller = aside.querySelector(".cmf-jobs-in");
+  check("(J7) the top row, Close included, sits outside the one scroller", head && scroller && !scroller.contains(head) && head.contains(x.d.getElementById("cmf-jobs-close")) && scroller.contains(x.d.getElementById("cmf-jobs-list")));
+  const opener = x.d.getElementById("cmf-jobs-open");
+  check("(J7) while the sidebar is open, its opener is hidden", opener && opener.hasAttribute("hidden"));
+  click(x, x.d.getElementById("cmf-jobs-close"));
+  check("(J7) Close hides the sidebar and gives the page its width back", aside.hasAttribute("hidden") && x.d.querySelector(".cmf-page").classList.contains("cmf-jobs-off") && !opener.hasAttribute("hidden"));
+  check("(J7) the opener is one underlined word", txt(opener) === "Jobs" && opener.classList.contains("cmn-word"));
+  click(x, opener);
+  check("(J7) Jobs opens it again, its heading focused", !aside.hasAttribute("hidden") && x.d.activeElement === x.d.getElementById("cmf-jobs-h"));
+
+  /* ── the doubt count, read live ── */
+  let d0 = doubt(x);
+  check("(Q1) with no ruling, the job and the card's check read the file's 3 cards", d0.job === 3 && d0.fig === 3, JSON.stringify(d0));
+  check("(Q1) the rulings job names KINE M1524 while it is in doubt", /M1524/.test(decodeURIComponent(owed(x))), owed(x).slice(0, 200));
   live.rulings = [ruling("KINE M1553", "keep")];
   await comeBack(x);
   let d1 = doubt(x);
-  check("(Q2) ⭐ a ruling saved in the Courses List moves all three at once (2)", d1.needs === 2 && d1.fig === 2 && d1.quick === 2, JSON.stringify(d1));
-
+  check("(Q2) ⭐ a ruling saved in the Courses List moves both at once (2)", d1.job === 2 && d1.fig === 2, JSON.stringify(d1));
   live.rulings = [ruling("KINE M1553", "keep"), ruling("KINE M1900", "unsure")];
   await comeBack(x);
   let d2 = doubt(x);
-  check("(Q3) ⭐ a not-sure ruling leaves its card in doubt (still 2)", d2.needs === 2 && d2.fig === 2, JSON.stringify(d2));
-
+  check("(Q3) ⭐ a not-sure ruling leaves its card in doubt (still 2)", d2.job === 2 && d2.fig === 2, JSON.stringify(d2));
   live.rulings = [ruling("KINE M1553", "keep"), ruling("KINE M1142", "move")];
   await comeBack(x);
   let d3 = doubt(x);
-  check("(Q4) ⭐ a ruling on a card the file no longer lists is not subtracted (still 2)", d3.needs === 2 && d3.fig === 2, JSON.stringify(d3));
-
+  check("(Q4) ⭐ a ruling on a card the file no longer lists is not subtracted (still 2)", d3.job === 2 && d3.fig === 2, JSON.stringify(d3));
   live.rulings = [ruling("KINE M1553", "keep"), ruling("KINE M1524", "keep")];
   await comeBack(x);
   let d4 = doubt(x);
-  check("(Q5) ⭐ a ruling on KINE M1524 moves the count (1) and takes it off Rulings to find", d4.needs === 1 && d4.fig === 1 && !/M1524/.test(owed(x)), JSON.stringify(d4) + " | " + owed(x));
+  check("(Q5) ⭐ a ruling on KINE M1524 moves the count (1) and takes it off the rulings job", d4.job === 1 && d4.fig === 1 && !/M1524/.test(decodeURIComponent(owed(x))), JSON.stringify(d4));
   const reads = x.calls.filter((c) => /field=eq\.ccr_procedure_request/.test(c.url));
   check("(Q7) the rulings read is a GET, Range-paged, on its own field and prefix", reads.length >= 1 && reads.every((c) => c.method === "GET" && c.headers.Range === "0-999"
     && c.headers["Range-Unit"] === "items" && /course_id=like\._CCR_PROCEDURE_REQUEST/.test(decodeURIComponent(c.url))), JSON.stringify(reads[0]));
-
   const failing = load("#commons", { fail: true });
   await failing.M.boot(); await settle();
   let d5 = doubt(failing);
-  check("(Q6) a failed read keeps the file's count (3)", d5.needs === 3 && d5.fig === 3, JSON.stringify(d5));
+  check("(Q6) a failed read keeps the file's count (3)", d5.job === 3 && d5.fig === 3, JSON.stringify(d5));
 
-  /* ── the fold on landing ── */
-  const link = needsLink(x);
-  link.dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }));
+  /* ── one click (last on this page: the click leaves it for the view) ── */
+  const ev = click(x, row(x, "held").querySelector("a.cmf-job-t"));
   await settle();
-  const view = x.d.getElementById("cmf-foldview"), act = x.d.activeElement;
-  check("(F1) ⭐ the Needs you link folds the page to the Courses and M-IDs card at #commons/card/courses",
-    x.w.location.hash === "#commons/card/courses" && view && !view.hidden && !!view.querySelector('.cmf-card[data-key="courses"]'), x.w.location.hash);
-  check("(F1) ⭐ the item's own link takes the focus and the highlight", act && act.getAttribute("href") === "#coci-lookup/list/doubt" && act.classList.contains("cmf-hl") && view.contains(act),
-    act && act.outerHTML.slice(0, 120));
-  const home = x.d.querySelector("#cmf-foldview a[data-fold-home]");
-  if (home) home.dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }));
-  await settle();
-  check("(F2) the trail's first link returns every card and Needs you", !!home && x.w.location.hash === "#commons" && view.hidden && !!x.d.getElementById("cmf-rank") && !x.d.getElementById("cmf-needs").closest("[hidden]"),
-    x.w.location.hash);
+  check("(J4) ⭐ one click is the link's own: the page never takes it over to highlight a second link, and the address is the view's",
+    !ev.defaultPrevented && !x.d.querySelector(".cmf-hl") && x.w.location.hash === "#commons/subjects/held", x.w.location.hash);
+
+  /* ── the addresses ── */
+  for (const h of ["#commons/jobs", "#commons/jobs/2", "#commons/needs-you"]) {
+    const y = load(h, { rulings: [] });
+    await y.M.boot(); await settle();
+    check("(J8) " + h + " opens the page with the Jobs sidebar focused", y.d.activeElement === y.d.getElementById("cmf-jobs-h") && !y.d.getElementById("cmf-jobs").hasAttribute("hidden"));
+    if (h === "#commons/jobs/2") check("(J8) #commons/jobs/2 opens the note on the second job", /job 2 of/.test(txt(y.d.getElementById("cmf-note"))));
+  }
 
   let fail = 0;
   results.forEach(([n, ok, why]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "\n     " + why)); if (!ok) fail++; });
