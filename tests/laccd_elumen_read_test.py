@@ -68,9 +68,21 @@ COLLEGES = {"pierce": {"slug": "los_angeles_pierce", "college": "Los Angeles Pie
 ACTIVE = {"los_angeles_pierce": {"by_key": {"EGDTEK|101": "EGD TEK 101", "ASL|1": "A S L 001"},
                                  "by_norm": {"TEK 101": "EGD TEK 101", "SC 710": "ANML SC 710"}},
           "west_los_angeles": {"by_key": {}, "by_norm": {}}}
-COCI = {"los_angeles_pierce": {"titles": {"EGDTEK|101": "Engineering Graphics I", "ASL|1": "American Sign Language I"},
-                               "controls": {"CCC000000101": "EGDTEK|101"}},
-        "west_los_angeles": {"titles": {}, "controls": {}}}
+INFO = {"los_angeles_pierce": COLLEGES["pierce"], "west_los_angeles": COLLEGES["wlac"],
+        "los_angeles_city": {"slug": "los_angeles_city", "college": "Los Angeles City College", "college_id": 70}}
+COCI = {"slugs": {"los_angeles_pierce": {"titles": {"EGDTEK|101": "Engineering Graphics I",
+                                                    "ASL|1": "American Sign Language I"},
+                                         "controls": {"CCC000000101": "EGDTEK|101"}},
+                  "west_los_angeles": {"titles": {}, "controls": {}},
+                  "los_angeles_city": {"titles": {"HIST|99": "A History"}, "controls": {"CCC000000007": "HIST|99"}}},
+        # CCC000000007 is City's in COCI though WLAC's tenant prints it; CCC000000008 is Valley's, which has no
+        # records folder in this fixture, so it cannot route and caps at Pierce.
+        "ctrl_college": {"CCC000000101": "744", "CCC000000002": "744", "CCC000000004": "744", "CCC000000005": "749",
+                         "CCC000000006": "749", "CCC000000007": "741", "CCC000000008": "747"},
+        "slug_of_mis": {"744": "los_angeles_pierce", "749": "west_los_angeles", "741": "los_angeles_city"},
+        "mis_of_slug": {"los_angeles_pierce": "744", "west_los_angeles": "749", "los_angeles_city": "741"},
+        "info": INFO}
+ACTIVE["los_angeles_city"] = {"by_key": {"HIST|99": "HIST 099"}, "by_norm": {}}
 
 ITEMS = [
     # 95: the control number joins EGD TEK 101 at Pierce (title deliberately different).
@@ -89,6 +101,11 @@ ITEMS = [
                                             ["3-D maps of an era."])),
     # A hard stop: no SLOs and no objectives. Kept in the read, loads nothing.
     item(6, "wlac", "MATH", "200", outline("CCC000000006", "Empty Outline", "MATH", "200", [], [])),
+    # WLAC's tenant, City's control number: filed at City, flagged, the tenant kept (Sam, 2026-11-29).
+    item(7, "wlac", "HIST", "099", outline("CCC000000007", "A History", "HIST", "099", ["Explain an era."], [])),
+    # The code and title join at Pierce, but COCI files the control number under Valley: capped at 30.
+    item(8, "pierce", "A S L", "001", outline("CCC000000008", "American Sign Language I", "A S L", "001",
+                                               ["Sign a word."], [])),
 ]
 
 
@@ -161,10 +178,24 @@ def _():
     assert R.join_key("ITALIAN 001") == "ITALIAN|1" and R.join_key("ESL NC 016CE") == "ESLNC|16CE"
 
 
+@check("a control number COCI files under another district college routes the row there, flagged, tenant kept")
+def _():
+    rs = by_id(rows())
+    hist = rs[7]
+    assert (hist["college"], hist["tenant"], hist["confidence"], hist["match"]) == (
+        "Los Angeles City College", "wlac", 95, "control_number"), hist
+    assert "tenant_college_differs" in hist["flags"], hist["flags"]
+    asl = rs[8]
+    assert asl["college"] == "Los Angeles Pierce College" and asl["confidence"] == 30, asl
+    assert "control_other_college" in asl["flags"] and "tenant_college_differs" not in asl["flags"], asl["flags"]
+    # The same code and title with Pierce's own control number scores 90.
+    assert rs[2]["confidence"] == 90 and "control_other_college" not in rs[2]["flags"]
+
+
 @check("no outline is dropped: each course is one row, an older version is counted, a hard stop is kept")
 def _():
     rs = rows()
-    assert sorted(r["course_id"] for r in rs) == [1, 2, 4, 5, 6], [r["course_id"] for r in rs]
+    assert sorted(r["course_id"] for r in rs) == [1, 2, 4, 5, 6, 7, 8], [r["course_id"] for r in rs]
     asl = by_id(rs)[2]
     assert asl["versions"] == 2 and asl["outcomes"] == ["Sign a greeting."], asl
     stop = by_id(rs)[6]
@@ -190,10 +221,11 @@ def _():
     kinds = sorted((r["course_code"], r["kind"]) for r in loaded)
     assert ("EGD TEK 101", "slo") in kinds and ("EGD TEK 101", "objective") in kinds, kinds
     assert all(isinstance(r["confidence"], int) and isinstance(r["flags"], list) for r in loaded), loaded[0]
-    hist = [r for r in loaded if r["course_code"] == "HIST 099"]
+    hist = [r for r in loaded if r["course_code"] == "HIST 099" and r["college"] == "West Los Angeles College"]
     assert hist and hist[0]["confidence"] == 30 and "no_code_match" in hist[0]["flags"], hist
     assert any(s.get("course_code") == "MATH 200" for s in skipped), skipped
-    assert {r["college"] for r in loaded} == {"Los Angeles Pierce College", "West Los Angeles College"}
+    assert {r["college"] for r in loaded} == {"Los Angeles Pierce College", "West Los Angeles College",
+                                              "Los Angeles City College"}
     assert all(r["source_system"] == "elumen" and r["source_kind"] == "course_outline" for r in loaded)
     assert_no_staff(loaded, "loaded rows")
 
@@ -249,6 +281,72 @@ def _():
     assert "drop column if exists confidence" in rb
 
 
+# The self-recall (#3979's reviewer): COCI's own active-program rows for the nine LACCD colleges, fed back through
+# the matcher at their own college, reach 95; fed in at another district college, none scores above 30. Measured
+# on the committed program course file and records, 2026-11-29: 6,015 of 6,567 at 95 (0.916); per college 0.899
+# (Southwest) to 0.947 (Valley); WLAC's 661 and ELAC's 828 at City all 30. The floors sit just under the measure.
+RECALL_FLOOR_ALL = 0.91
+RECALL_FLOOR_EACH = 0.89
+
+
+@check("self-recall: COCI's LACCD rows reach 95 at their own college at the floor, and never pass 30 at City")
+def _():
+    import csv
+    import gzip
+    ref = R.coci_reference(xlsx=None)
+    act = R.active_courses()
+    slugs = list(R.TENANTS.values())
+    feed = {s: {} for s in slugs}
+    with gzip.open(R.PROGRAM_FILE, "rt", encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):
+            s = ref["slug_of_mis"].get(r["CollegeCode"])
+            if s in feed and r["ProgramStatus"] == "Active" and r["CourseStatus"] == "Active":
+                feed[s].setdefault(r["CourseControlNumber"].upper(), (r["CrsId"], R.clean(r["Title"])))
+    hit = n = 0
+    for s in slugs:
+        got = [R.confidence_of(code, t, cn, s, act, ref)["confidence"] for cn, (code, t) in feed[s].items()]
+        assert got and sum(1 for c in got if c == 95) / len(got) >= RECALL_FLOOR_EACH, (s, len(got))
+        hit += sum(1 for c in got if c == 95)
+        n += len(got)
+    assert hit / n >= RECALL_FLOOR_ALL, (hit, n)
+    for src in ("west_los_angeles", "east_los_angeles"):
+        worst = max(R.confidence_of(code, t, cn, "los_angeles_city", act, ref)["confidence"]
+                    for cn, (code, t) in feed[src].items())
+        assert worst <= 30, (src, worst)
+    # The control number the May 20 course list lacked (City's ASL 001) is in the program file.
+    assert ref["ctrl_college"].get("CCC000602851") == "741"
+    assert ref["slugs"]["los_angeles_city"]["controls"].get("CCC000602851") == "ASL|1"
+
+
+@check("the load refuses rows with confidence and flags until the columns exist, and posts nothing")
+def _():
+    scored = [{"college": "X", "confidence": 90, "flags": []}]
+    plain = [{"college": "X"}]
+    assert L.scored_columns_problem(plain, "k", probe=lambda p, k: 400) is None
+    assert L.scored_columns_problem(scored, "k", probe=lambda p, k: 200) is None
+    why = L.scored_columns_problem(scored, "k", probe=lambda p, k: 400)
+    assert why and "2026-11-29_course_outcomes_confidence.sql" in why and "nothing was posted" in why, why
+
+    def boom(p, k):
+        raise OSError("no route")
+    assert "unreachable" in L.scored_columns_problem(scored, "k", probe=boom)
+    src = open(os.path.join(ROOT, "kb", "_course_outcomes_load.py")).read()
+    main_src = src.split("def main(", 1)[1]
+    assert main_src.index("scored_columns_problem(rows, key)") < main_src.index("_rpc("), "probe after the post"
+
+
+@check("road 2 keeps the newest version of a course, not the first read")
+def _():
+    old = {**GUEST_COURSES["u1"], "uuid": "old", "publishDate": "2019-01-01", "csloList": [{"name": "Old SLO."}]}
+    new = {**GUEST_COURSES["u1"], "uuid": "new", "publishDate": "2024-06-01"}
+    rs = R.guest_rows([(new, "https://x/new"), (old, "https://x/old")][::-1], "bakersfield", G_COLLEGE, G_ACTIVE,
+                      G_COCI)
+    assert len(rs) == 1 and rs[0]["course_id"] == "new" and rs[0]["versions"] == 2, rs
+    a = {"startTerm": {"name": "Summer 2024"}}
+    b = {"startTerm": {"name": "Fall 2024"}}
+    assert R.guest_version_order(b) > R.guest_version_order(a)
+
+
 # ── Road 2: the eLumen public view ─────────────────────────────────────────────────────────────────────────────
 GUEST_COURSES = {
     "u1": {"uuid": "u1", "code": "BIOL B3A", "name": "General Biology", "controlNumber": "CCC000585427",
@@ -293,7 +391,10 @@ class FakeGuest:
 
 G_COLLEGE = {"slug": "bakersfield", "college": "Bakersfield College", "college_id": 9}
 G_ACTIVE = {"bakersfield": {"by_key": {"BIOLB|3A": "BIOL B3A"}, "by_norm": {}}}
-G_COCI = {"bakersfield": {"titles": {"BIOLB|3A": "General Biology"}, "controls": {"CCC000585427": "BIOLB|3A"}}}
+G_COCI = {"slugs": {"bakersfield": {"titles": {"BIOLB|3A": "General Biology"},
+                                     "controls": {"CCC000585427": "BIOLB|3A"}}},
+          "ctrl_college": {"CCC000585427": "521"}, "slug_of_mis": {"521": "bakersfield"},
+          "mis_of_slug": {"bakersfield": "521"}, "info": {"bakersfield": G_COLLEGE}}
 
 
 def guest_walk(expire_once=False):

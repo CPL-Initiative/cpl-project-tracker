@@ -42,7 +42,9 @@ Modes (runner, or a sandbox whose network allows the host):
 from __future__ import annotations
 
 import argparse
+import csv
 import glob
+import gzip
 import hashlib
 import html
 import importlib.util
@@ -202,11 +204,12 @@ def join_key(code: str | None) -> str | None:
     return "%s|%s" % (subj, num) if subj else None
 
 
-def active_courses(slugs) -> dict[str, dict]:
+class Active(dict):
     """slug -> {"by_key": {join_key: record code}, "by_norm": {norm_code: record code}}: every course the loaded
-    program records name (the regex index_mod.record_codes reads them with)."""
-    out = {}
-    for slug in slugs:
+    program records name (the regex index_mod.record_codes reads them with). A slug is read the first time it is
+    asked for, so a row routed to another college by its control number finds that college's courses too."""
+
+    def __missing__(self, slug):
         raw = set()
         for path in glob.glob(os.path.join(HERE, "program_requirements_college", slug, "records", "*.json")):
             text = json.dumps((json.load(open(path)) or {}).get("record") or {})
@@ -218,36 +221,103 @@ def active_courses(slugs) -> dict[str, dict]:
                 by_key.setdefault(k, c)
             if n:
                 by_norm.setdefault(n, c)
-        out[slug] = {"by_key": by_key, "by_norm": by_norm}
+        self[slug] = {"by_key": by_key, "by_norm": by_norm}
+        return self[slug]
+
+
+def active_courses(slugs=()) -> Active:
+    act = Active()
+    for s in slugs:
+        act[s]
+    return act
+
+
+PROGRAM_FILE = os.path.join(HERE, "reference", "coci_program_course_file.csv.gz")
+COURSE_LIST = os.path.join(HERE, "reference", "coci_course_list.xlsx")
+
+
+def _crosswalk(path: str | None = None) -> list[dict]:
+    path = path or os.path.join(identity.DIR, identity.latest_crosswalk_date(), "crosswalk.json")
+    return json.load(open(path))["colleges"]
+
+
+def record_names() -> dict[str, str]:
+    """slug -> the college name its program records carry, for every college with loaded records."""
+    out = {}
+    for d in sorted(glob.glob(os.path.join(HERE, "program_requirements_college", "*", "records"))):
+        slug = os.path.basename(os.path.dirname(d))
+        for path in sorted(glob.glob(os.path.join(d, "*.json")))[:3]:
+            name = (json.load(open(path)) or {}).get("college")
+            if name:
+                out[slug] = name
+                break
     return out
 
 
-def coci_courses(colleges: dict[str, dict], xlsx: str | None = None) -> dict[str, dict]:
-    """slug -> {"titles": {join_key: COCI title}, "controls": {control number: join_key}} from COCI's course list.
-    Empty (titles and control numbers unchecked) when the workbook or openpyxl is missing."""
-    xlsx = xlsx or os.path.join(HERE, "reference", "coci_course_list.xlsx")
-    try:
-        import openpyxl  # runner: pip install openpyxl
-    except ImportError:
-        return {}
-    if not os.path.exists(xlsx):
-        return {}
-    by_name = {c["college"]: c["slug"] for c in colleges.values()}
-    out = {c["slug"]: {"titles": {}, "controls": {}} for c in colleges.values()}
-    rows = openpyxl.load_workbook(xlsx, read_only=True).active.iter_rows(values_only=True)
-    ix = {h: i for i, h in enumerate(next(rows))}
-    for r in rows:
-        slug = by_name.get(str(r[ix["College"]] or "").strip())
-        if not slug:
-            continue
-        k = join_key("%s %s" % (r[ix["Subject"]] or "", r[ix["Course_Number"]] or ""))
-        title = clean(r[ix["CourseTitle"]])
-        ccn = str(r[ix["CourseControlNumber"]] or "").strip().upper()
-        if k and title:
-            out[slug]["titles"].setdefault(k, title)
-        if k and ccn:
-            out[slug]["controls"].setdefault(ccn, k)
-    return out
+def coci_reference(program_file: str = PROGRAM_FILE, xlsx: str | None = COURSE_LIST,
+                   crosswalk_path: str | None = None) -> dict:
+    """What the join reads from COCI (the reviewer of #3979: the program course file, not MAP's May 20 course list,
+    which misses 395 active control numbers at the nine LACCD colleges, CCC000602851 at City among them):
+
+      slugs:        slug -> {"titles": {join_key: title}, "controls": {control number: join_key}}, from the program
+                    file's rows whose program and course are both Active
+      ctrl_college: control number -> the MIS college code COCI files it under (any row), to route an outline
+      slug_of_mis, mis_of_slug, info (slug -> {slug, college, college_id})
+
+    The xlsx course list stands in only for a control number the program file lacks (None skips it: the tests)."""
+    xw = _crosswalk(crosswalk_path)
+    by_name = {}
+    for c in xw:
+        for n in [c["college_name"]] + list(c.get("variants") or []):
+            by_name.setdefault(n, c)
+    names = record_names()
+    slug_of_mis, mis_of_slug, info = {}, {}, {}
+    for slug, name in names.items():
+        c = by_name.get(name) or by_name.get(re.sub(r"\s+Credit$", "", name)) or {}
+        mis = c.get("mis_college_code")
+        info[slug] = {"slug": slug, "college": name, "college_id": c.get("college_id")}
+        if mis:
+            mis_of_slug[slug] = mis
+            slug_of_mis.setdefault(mis, slug)
+    ref = {"slugs": {}, "ctrl_college": {}, "slug_of_mis": slug_of_mis, "mis_of_slug": mis_of_slug, "info": info}
+
+    def put(slug, ctrl, key, title):
+        s = ref["slugs"].setdefault(slug, {"titles": {}, "controls": {}})
+        if key and title:
+            s["titles"].setdefault(key, title)
+        if key and ctrl:
+            s["controls"].setdefault(ctrl, key)
+
+    if os.path.exists(program_file):
+        with gzip.open(program_file, "rt", encoding="utf-8-sig") as fh:
+            for r in csv.DictReader(fh):
+                ctrl = (r.get("CourseControlNumber") or "").strip().upper()
+                mis = (r.get("CollegeCode") or "").strip()
+                if not ctrl or not mis:
+                    continue
+                ref["ctrl_college"].setdefault(ctrl, mis)
+                slug = slug_of_mis.get(mis)
+                if slug and r.get("ProgramStatus") == "Active" and r.get("CourseStatus") == "Active":
+                    put(slug, ctrl, join_key(r.get("CrsId")), clean(r.get("Title")))
+    if xlsx and os.path.exists(xlsx):
+        try:
+            import openpyxl  # runner: pip install openpyxl
+        except ImportError:
+            return ref
+        rows = openpyxl.load_workbook(xlsx, read_only=True).active.iter_rows(values_only=True)
+        ix = {h: i for i, h in enumerate(next(rows))}
+        name_mis = {n: c.get("mis_college_code") for n, c in by_name.items()}
+        for r in rows:
+            ctrl = str(r[ix["CourseControlNumber"]] or "").strip().upper()
+            mis = name_mis.get(str(r[ix["College"]] or "").strip())
+            if not ctrl or not mis or ctrl in ref["ctrl_college"]:
+                continue
+            ref["ctrl_college"][ctrl] = mis
+            slug = slug_of_mis.get(mis)
+            if slug:
+                put(slug, ctrl, join_key("%s %s" % (r[ix["Subject"]] or "", r[ix["Course_Number"]] or "")),
+                    clean(r[ix["CourseTitle"]]))
+    return ref
 
 
 STOPWORDS = {"and", "the", "of", "to", "in", "for", "a", "an", "with", "on"}
@@ -271,18 +341,24 @@ CONF_CODE = 70           # the code matches; the title disagrees or could not be
 CONF_NORM_TITLE = 60     # only norm_code matches (one word of the subject), and the title agrees
 CONF_NORM = 45           # only norm_code matches
 CONF_NONE = 30           # no active-program course at that college carries the code: kept, flagged no_code_match
+CONF_OTHER_COLLEGE = 30  # the code joins here, but COCI files the control number under another college
 
 
 def confidence_of(code: str | None, title: str | None, control: str | None, slug: str, active: dict,
-                  coci: dict) -> dict:
-    """The row's match, confidence, flags, and the record code it joins to (None when none)."""
-    act = active.get(slug) or {"by_key": {}, "by_norm": {}}
-    ref = coci.get(slug) or {"titles": {}, "controls": {}}
-    ck = ref["controls"].get((control or "").strip().upper())
+                  ref: dict) -> dict:
+    """The row's match, confidence, flags, and the record code it joins to (None when none). A control number COCI
+    files under another college never scores here above CONF_OTHER_COLLEGE (flag control_other_college): the
+    LACCD colleges print the same codes, so a code join alone cannot tell them apart (#3979's reviewer)."""
+    act = active[slug] if isinstance(active, Active) else (active.get(slug) or {"by_key": {}, "by_norm": {}})
+    sref = (ref.get("slugs") or {}).get(slug) or {"titles": {}, "controls": {}}
+    ctrl = (control or "").strip().upper()
+    c_mis, s_mis = (ref.get("ctrl_college") or {}).get(ctrl), (ref.get("mis_of_slug") or {}).get(slug)
+    other = bool(c_mis and s_mis and c_mis != s_mis)
+    ck = None if other else sref["controls"].get(ctrl)
     if ck and ck in act["by_key"]:
         return {"match": "control_number", "confidence": CONF_CONTROL, "flags": [], "record_code": act["by_key"][ck],
-                "coci_title": ref["titles"].get(ck)}
-    flags = []
+                "coci_title": sref["titles"].get(ck)}
+    flags = ["control_other_college"] if other else []
     k, n = join_key(code), norm_code(code or "")
     if k and k in act["by_key"]:
         matched, how = act["by_key"][k], "code"
@@ -290,9 +366,9 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
         matched, how = act["by_norm"][n], "norm_code"
         flags.append("code_norm_only")
     else:
-        return {"match": "none", "confidence": CONF_NONE, "flags": ["no_code_match"], "record_code": None,
+        return {"match": "none", "confidence": CONF_NONE, "flags": flags + ["no_code_match"], "record_code": None,
                 "coci_title": None}
-    coci_title = ref["titles"].get(join_key(matched) or "")
+    coci_title = sref["titles"].get(join_key(matched) or "")
     if not coci_title:
         flags.append("title_unchecked")
         agree = False
@@ -301,8 +377,27 @@ def confidence_of(code: str | None, title: str | None, control: str | None, slug
         if not agree:
             flags.append("title_differs")
     conf = (CONF_CODE_TITLE if agree else CONF_CODE) if how == "code" else (CONF_NORM_TITLE if agree else CONF_NORM)
+    if other:
+        conf = min(conf, CONF_OTHER_COLLEGE)
     return {"match": how + ("_title" if agree else ""), "confidence": conf, "flags": flags, "record_code": matched,
             "coci_title": coci_title}
+
+
+def route(control: str | None, home: dict, ref: dict) -> tuple[dict, list[str]]:
+    """The college a row files under: the one COCI files its control number under when that is a college with loaded
+    records and differs from the tenant's (flag tenant_college_differs; the tenant stays on the row), else the
+    tenant's own. Sam, 2026-11-29: an LACCD mismatch is an exception to save and flag, never to drop."""
+    c_mis = (ref.get("ctrl_college") or {}).get((control or "").strip().upper())
+    h_mis = (ref.get("mis_of_slug") or {}).get(home["slug"])
+    target = (ref.get("slug_of_mis") or {}).get(c_mis) if c_mis and c_mis != h_mis else None
+    if target and target in (ref.get("info") or {}):
+        return ref["info"][target], ["tenant_college_differs"]
+    return home, []
+
+
+def scored(code, title, control, home: dict, active: dict, ref: dict) -> tuple[dict, dict, list[str]]:
+    col, flags = route(control, home, ref)
+    return col, confidence_of(code, title, control, col["slug"], active, ref), flags
 
 
 # ── One outline ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -363,10 +458,10 @@ def row_of(item: dict, colleges: dict, active: dict, coci: dict) -> dict:
         row.update(named_by=[], college=None, college_id=None, match="none", confidence=0,
                    flags=flags + ["college_unknown"], why_none=why or "the tenant names no district college")
         return row
-    m = confidence_of(ident["code_printed"], ident["title"], ident["control_number"], col["slug"], active, coci)
+    col, m, routed = scored(ident["code_printed"], ident["title"], ident["control_number"], col, active, coci)
     row.update(code=m["record_code"] or ident["code_printed"], named_by=[col["slug"]], college=col["college"],
                college_id=col["college_id"], match=m["match"], coci_title=m["coci_title"],
-               confidence=0 if why else m["confidence"], flags=flags + m["flags"], why_none=why)
+               confidence=0 if why else m["confidence"], flags=flags + routed + m["flags"], why_none=why)
     return row
 
 
@@ -561,8 +656,9 @@ def laccd_main(a, run: str) -> int:
     reader = JsonReader(a.delay)
     colleges = district_colleges()
     active = active_courses([c["slug"] for c in colleges.values()])
-    coci = coci_courses(colleges)
-    print("COCI courses: %s" % ({s: len(c["titles"]) for s, c in coci.items()} or "none (titles unchecked)"),
+    coci = coci_reference()
+    print("COCI: %d control numbers; active-program courses %s" % (len(coci["ctrl_college"]), {
+        c["slug"]: len((coci["slugs"].get(c["slug"]) or {}).get("controls") or {}) for c in colleges.values()}),
           flush=True)
     items, meta = page_list(reader, pages=math.ceil(a.trial / PAGE_SIZE) if a.trial else None)
     print("list: %d outlines; %s; user agent %s (%s)" % (len(items), json.dumps(meta), reader.ua, reader.ua_note),
@@ -619,15 +715,14 @@ GUEST_LOGIN = {"username": "anonymous", "password": "anonymous-enclave", "rememb
 GUEST_DELAY_MS = 1200
 SYSTEM_GUEST = "elumen_public_view"
 # Each tenant, the college's program records folder. The eight answered live on 2026-11-29 first, the rest after.
-# westvalley is the West Valley-Mission district's tenant: its courses file for West Valley College until a course
-# record shows the tenant holds Mission College's too (flag tenant_district).
+# westvalley is the West Valley-Mission district's tenant: a course whose control number COCI files under Mission
+# College files there (route(), flag tenant_college_differs), the rest under West Valley College.
 GUEST_TENANTS = {"bakersfield": "bakersfield", "westvalley": "west_valley", "deanza": "de_anza",
                  "marin": "college_of_marin", "solano": "solano_community", "avc": "antelope_valley",
                  "porterville": "porterville", "westhillslemoore": "lemoore", "cerritos": "cerritos",
                  "mendocino": "mendocino", "barstow": "barstow_community", "wcc": "woodland_community",
                  "westhillscoalinga": "coalinga", "compton": "compton", "glendale": "glendale_community",
                  "mccd": "merced", "calbright": "calbright_credit"}
-DISTRICT_TENANTS = {"westvalley"}
 GUEST_KEPT = ("course_id", "control_number", "tenant", "code_printed", "title", "units", "units_max",
               "credit_status", "start_term", "end_term", "description")
 
@@ -750,8 +845,6 @@ def guest_row_of(course: dict, tenant: str, college: dict, active: dict, coci: d
            "objectives": objs, "objectives_heading": "Course Objectives" if objs else None, "objectives_lead": None,
            "objectives_fingerprint": fingerprint(objs) if objs else None}
     flags = [f for f, gone in (("missing_slos", not slos), ("missing_objectives", not objs)) if gone]
-    if tenant in DISTRICT_TENANTS:
-        flags.append("tenant_district")
     why = None
     if not course:
         why = "empty record"
@@ -759,10 +852,10 @@ def guest_row_of(course: dict, tenant: str, college: dict, active: dict, coci: d
         why = "wrong document: no course code"
     elif not slos and not objs:
         why = "the outline prints no SLOs and no objectives"
-    m = confidence_of(code, ident["title"], ident["control_number"], college["slug"], active, coci)
+    college, m, routed = scored(code, ident["title"], ident["control_number"], college, active, coci)
     row.update(code=m["record_code"] or code, named_by=[college["slug"]], college=college["college"],
                college_id=college["college_id"], match=m["match"], coci_title=m["coci_title"],
-               confidence=0 if why else m["confidence"], flags=flags + m["flags"], why_none=why)
+               confidence=0 if why else m["confidence"], flags=flags + routed + m["flags"], why_none=why)
     return row
 
 
@@ -825,15 +918,30 @@ def guest_tenant_courses(reader: GuestReader, tenant: str, limit: int | None = N
     return out, meta
 
 
+TERM_ORDER = {"winter": 0, "spring": 1, "summer": 2, "fall": 3}
+
+
+def guest_version_order(course: dict) -> tuple:
+    """The newer of two versions sorts later: publishDate, then the committee and review approval dates, then the
+    start term ("Fall 2024" after "Summer 2024")."""
+    term = _term(course.get("startTerm")) or ""
+    m = re.search(r"(winter|spring|summer|fall)\D*(\d{4})", term.lower())
+    t = (int(m.group(2)), TERM_ORDER[m.group(1)]) if m else (0, 0)
+    return (str(course.get("publishDate") or ""), str(course.get("committeeApprovalDate") or ""),
+            str(course.get("reviewApprovalDate") or ""), t)
+
+
 def guest_rows(courses: list, tenant: str, college: dict, active: dict, coci: dict) -> list[dict]:
-    """One row per (control number, else code): the first read of it, the others counted in versions."""
+    """One row per (control number, else code): the newest version (guest_version_order), the others counted in
+    versions."""
     groups: dict[str, list] = {}
     for course, url in courses:
         key = clean(course.get("controlNumber")).upper() or join_key(course.get("code")) or str(course.get("uuid"))
         groups.setdefault(key, []).append((course, url))
     rows = []
     for g in groups.values():
-        r = guest_row_of(g[0][0], tenant, college, active, coci, g[0][1])
+        course, url = max(g, key=lambda cu: guest_version_order(cu[0]))
+        r = guest_row_of(course, tenant, college, active, coci, url)
         r["versions"] = len(g)
         rows.append(r)
     rows.sort(key=lambda r: (r.get("code") or "", str(r.get("course_id"))))
@@ -858,7 +966,7 @@ def guest_main(a, run: str) -> int:
         raise SystemExit("a guest trial reads one tenant (--tenants bakersfield)")
     colleges = guest_colleges(tenants)
     active = active_courses([c["slug"] for c in colleges.values()])
-    coci = coci_courses(colleges)
+    coci = coci_reference()
     reader = GuestReader(a.delay)
     walks = []
     for t in tenants:

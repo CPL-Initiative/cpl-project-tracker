@@ -30,6 +30,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -473,6 +474,37 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     return rows, skipped
 
 
+SCORED_COLUMNS = "course_outcomes?select=confidence,flags&limit=1"
+SCORED_MIGRATION = "kb/migrations/2026-11-29_course_outcomes_confidence.sql"
+
+
+def _probe(path: str, key: str) -> int:
+    """The HTTP status of one PostgREST read (a read of a column the table lacks answers 400)."""
+    req = urllib.request.Request(SUPABASE_URL + "/rest/v1/" + path,
+                                 headers={"apikey": key, "Authorization": "Bearer " + key})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return resp.status
+    except urllib.error.HTTPError as exc:
+        return exc.code
+
+
+def scored_columns_problem(rows: list[dict], key: str, probe=None) -> str | None:
+    """Why a load of rows that carry confidence or flags (the no-gate roads) must not post: the table lacks the
+    columns, and the load function from before the migration would drop both keys without a word (#3979's
+    reviewer). None when no row carries them or the columns answer."""
+    if not any("confidence" in r or "flags" in r for r in rows):
+        return None
+    try:
+        status = (probe or _probe)(SCORED_COLUMNS, key)
+    except Exception as exc:  # unreachable: refuse rather than guess
+        status = "unreachable (%s)" % (str(exc).splitlines() or [type(exc).__name__])[0][:120]
+    if status == 200:
+        return None
+    return ("load refused: these rows carry confidence and flags, and course_outcomes.confidence/flags answered %s. "
+            "Apply %s first (kb/migrations/.apply), then load again; nothing was posted." % (status, SCORED_MIGRATION))
+
+
 def _rpc(body: dict, key: str) -> dict:
     req = urllib.request.Request(
         SUPABASE_URL + "/rest/v1/" + LOAD_RPC, data=json.dumps(body).encode(),
@@ -582,6 +614,10 @@ def main(argv=None) -> int:
         return 2
     if not a.run.isdigit():
         print("a numeric run id is required (--run, or GITHUB_RUN_ID)")
+        return 2
+    problem = scored_columns_problem(rows, key)
+    if problem:
+        print(problem)
         return 2
     results, error, sent = [], None, []
     for i in range(0, len(rows), BATCH):
