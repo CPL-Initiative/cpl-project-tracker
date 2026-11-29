@@ -1376,7 +1376,7 @@ async function seedCommonsDataView(page, theme, view) {
   await page.evaluate((v) => { const h = "collect/" + (v === "pathways" ? "college/cerritos-college/pathways" : v); if (location.hash.replace(/^#/, "") !== h) location.hash = h; }, view);
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
   await page.waitForSelector(view === "dictionary" ? "#commons-root #cdd-dict" : view === "districts" ? "#commons-root #cdd-districts"
-    : view === "slos" ? "#commons-root #cdd-slos" : view === "sharing" ? "#commons-root #cdc-sw-view" : view === "integrations" ? "#commons-root #cdc-in-view" : view === "eta" ? "#commons-root [data-eta-view]" : view === "clock" ? "#commons-root [data-eta-pane]"
+    : view === "slos" ? "#commons-root #cdd-slos" : view === "outlines-blocked" ? "#commons-root #cdd-cor" : view === "sharing" ? "#commons-root #cdc-sw-view" : view === "integrations" ? "#commons-root #cdc-in-view" : view === "eta" ? "#commons-root [data-eta-view]" : view === "clock" ? "#commons-root [data-eta-pane]"
     : view === "pathways" ? "#commons-root iframe[data-pathways-frame]" : "#commons-root #cdd-apis", { state: "attached", timeout: 60000 });
   await page.evaluate(() => {
     try { localStorage.setItem("cplFirstLight.seen.v1", new Date().toDateString()); } catch (e) { /* storage blocked */ }
@@ -4238,6 +4238,23 @@ module.exports = {
     routes: [{ hash: "collect/slos", name: "data-slos" }],
     widths: [320, 390, 768, 1440],
     seed: (page) => seedCommonsDataView(page, "light", "slos"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  /* S755: COR still needed, every college by what its course outline of record still needs (#collect/outlines-blocked). */
+  "commons-data-cor": {
+    file: "index.html",
+    title: "CPL Commons: the data dashboard, COR still needed",
+    routes: [{ hash: "collect/outlines-blocked", name: "data-cor" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedCommonsDataView(page, "light", "outlines-blocked"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-data-cor-dark": {
+    file: "index.html",
+    title: "CPL Commons: the data dashboard, COR still needed, dark",
+    routes: [{ hash: "collect/outlines-blocked", name: "data-cor-dark" }],
+    widths: [390, 1440],
+    seed: (page) => seedCommonsDataView(page, "dark", "outlines-blocked"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-data-slos-dark": {

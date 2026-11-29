@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-29T14:52:14Z",
+ "written_at": "2026-11-29T15:37:52Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -18488,7 +18488,7 @@
   }
  },
  "blocked_hunt": {
-  "title": "Course Outline and Catalog Fixes Needed",
+  "title": "The November 20 outline hand-hunt (closed)",
   "hunt": "Hunt only the courses still taught (in the Fall 2025 state course list); Sam, 2026-11-17: \"Why do we need the retired courses\".",
   "source": "COBIx's ask on #3464 (comment 6962137371), from the courses bot's step3_fetch_plan.csv route E and step1_targets.json. The 12 still-taught courses: COBIx on #3584 (comment 7039460536, 2026-11-20), route E, taught in Fall 2025. Local titles are the state course list's (kb/reference/coci_course_list.xlsx), and the one control number cut off in his read (Ohlone BRDC 127A) is from the same list. All 12 control numbers are in kb/reference/cb_course_basic_fall2025.csv.",
   "colleges": [
@@ -18866,5 +18866,1539 @@
   ],
   "file_in": "kb/hand_filed_catalogs/outlines",
   "open_link": "#commons/data"
+ },
+ "cor_needed": {
+  "title": "COR still needed",
+  "term": "course outline of record (COR)",
+  "source": "kb/cor_routes.json for the curated groups; the course outline census, each college's outcomes file and the live registry counts for the rest",
+  "updated": "2026-11-29",
+  "headline": {
+   "slo_on_active": 23947,
+   "obj_on_active": 17127,
+   "active": 88736,
+   "slo_colleges": 39,
+   "obj_colleges": 29,
+   "colleges": 118
+  },
+  "groups": [
+   {
+    "id": "sam",
+    "letter": "G",
+    "title": "Sam is on these",
+    "next": "Sam asks each college or district himself. Nothing for COBI to do until he hands over a file or a link.",
+    "url": null,
+    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, G).",
+    "colleges": [
+     {
+      "college": "Mt. San Antonio College",
+      "id": 86,
+      "slug": "mt_san_antonio",
+      "courses": 1458,
+      "slo": 1073,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "note": "Sam asks Pedro about WebCMS on November 30. Its SLOs come from its SLO pages (mtsac.edu/slo), not from a COR, and it has no objectives on file."
+     },
+     {
+      "college": "Fullerton College",
+      "id": 56,
+      "slug": "fullerton",
+      "courses": 1409,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "note": "North Orange district; Sam is trying it himself."
+     },
+     {
+      "college": "Cypress College",
+      "id": 46,
+      "slug": "cypress",
+      "courses": 1070,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "note": "North Orange district; Sam is trying it himself."
+     },
+     {
+      "college": "North Orange Continuing Education",
+      "id": 121,
+      "slug": "north_orange_continuing_education",
+      "courses": 309,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "CurricUNET",
+      "note": "North Orange district; Sam is trying it himself."
+     }
+    ],
+    "count": 4,
+    "courses": 4246
+   },
+   {
+    "id": "laccd",
+    "letter": "B",
+    "title": "The Los Angeles district's COR library",
+    "next": "Load the district library's reader (built and merged in pull request 3979). The library answers plain reads with no sign-in and needs no district request.",
+    "url": "https://portalapi-laccd.elumenapp.com/public/courses",
+    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, B; kb/cdc_integrations.json laccd_outline_library).",
+    "colleges": [
+     {
+      "college": "Los Angeles Trade Technical College",
+      "id": 74,
+      "slug": "los_angeles_trade_technical",
+      "courses": 1037,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Los Angeles City College",
+      "id": 69,
+      "slug": "los_angeles_city",
+      "courses": 955,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Los Angeles Pierce College",
+      "id": 72,
+      "slug": "los_angeles_pierce",
+      "courses": 935,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "East Los Angeles College",
+      "id": 49,
+      "slug": "east_los_angeles",
+      "courses": 816,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "West Los Angeles College",
+      "id": 115,
+      "slug": "west_los_angeles",
+      "courses": 667,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Los Angeles Valley College",
+      "id": 75,
+      "slug": "los_angeles_valley",
+      "courses": 665,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Los Angeles Harbor College",
+      "id": 70,
+      "slug": "los_angeles_harbor",
+      "courses": 626,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Los Angeles Mission College",
+      "id": 71,
+      "slug": "los_angeles_mission",
+      "courses": 543,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Los Angeles Southwest College",
+      "id": 73,
+      "slug": "los_angeles_southwest",
+      "courses": 314,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     }
+    ],
+    "count": 9,
+    "courses": 6558
+   },
+   {
+    "id": "elumen_live",
+    "letter": "C",
+    "title": "eLumen, live catalogs: COBI collects as Sam's delegate",
+    "next": "COBI reads each college's eLumen pages with eLumen's guest sign-in, as Sam's delegate; no other bot may. None of these has SLOs loaded yet.",
+    "url": null,
+    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, C).",
+    "colleges": [
+     {
+      "college": "Bakersfield College",
+      "id": 20,
+      "slug": "bakersfield",
+      "courses": 945,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen",
+      "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc"
+     },
+     {
+      "college": "West Valley College",
+      "id": 116,
+      "slug": "west_valley",
+      "courses": 904,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen",
+      "url": "https://westvalley.elumenapp.com/public/"
+     },
+     {
+      "college": "De Anza College",
+      "id": 47,
+      "slug": "de_anza",
+      "courses": 803,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "eLumen",
+      "note": "Its registry link field is empty; the address is proposed below.",
+      "url": "https://deanza.elumenapp.com/catalog/2025-2026/"
+     },
+     {
+      "college": "College of Marin",
+      "id": 34,
+      "slug": "college_of_marin",
+      "courses": 676,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen",
+      "url": "https://marin.elumenapp.com/public/"
+     },
+     {
+      "college": "Solano Community College",
+      "id": 109,
+      "slug": "solano_community",
+      "courses": 673,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen",
+      "url": "https://solano.elumenapp.com/public/"
+     },
+     {
+      "college": "Antelope Valley College",
+      "id": 19,
+      "slug": "antelope_valley",
+      "courses": 620,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen",
+      "url": "https://avc.elumenapp.com/catalog"
+     },
+     {
+      "college": "Porterville College",
+      "id": 92,
+      "slug": "porterville",
+      "courses": 357,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen"
+     },
+     {
+      "college": "Lemoore College",
+      "id": 114,
+      "slug": "lemoore",
+      "courses": 288,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen"
+     }
+    ],
+    "count": 8,
+    "courses": 5266
+   },
+   {
+    "id": "elumen_trial",
+    "letter": "C",
+    "title": "eLumen, trial shells",
+    "next": "COBI tries each trial shell with eLumen's guest sign-in, as Sam's delegate, after the live catalogs. No link and no SLOs on file yet.",
+    "url": null,
+    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, C).",
+    "colleges": [
+     {
+      "college": "Glendale Community College",
+      "id": 58,
+      "slug": "glendale_community",
+      "courses": 1004,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Merced College",
+      "id": 79,
+      "slug": "merced",
+      "courses": 618,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Compton College",
+      "id": 41,
+      "slug": "compton",
+      "courses": 491,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Coalinga College",
+      "id": 113,
+      "slug": "coalinga",
+      "courses": 271,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Calbright College",
+      "id": 24,
+      "slug": "calbright_credit",
+      "courses": 30,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     }
+    ],
+    "count": 5,
+    "courses": 2414
+   },
+   {
+    "id": "elumen_possible",
+    "letter": "C",
+    "title": "eLumen, possible views",
+    "next": "COBI confirms each eLumen address, then reads it as Sam's delegate, after the trial shells.",
+    "url": null,
+    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, C).",
+    "colleges": [
+     {
+      "college": "Cerritos College",
+      "id": 26,
+      "slug": "cerritos",
+      "courses": 1345,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Mendocino College",
+      "id": 78,
+      "slug": "mendocino",
+      "courses": 537,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Yuba College",
+      "id": 118,
+      "slug": "yuba",
+      "courses": 443,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "note": "Address not found; it may share an eLumen tenant with Woodland."
+     },
+     {
+      "college": "Barstow Community College",
+      "id": 10,
+      "slug": "barstow_community",
+      "courses": 302,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Woodland Community College",
+      "id": 117,
+      "slug": "woodland_community",
+      "courses": 242,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "note": "Address guessed: wcc.elumenapp.com."
+     }
+    ],
+    "count": 5,
+    "courses": 2869
+   },
+   {
+    "id": "elumen_palo_verde",
+    "letter": "C",
+    "title": "eLumen, public catalog: Palo Verde",
+    "next": "COBI reads its public eLumen catalog; it is not on the hold list and has no SLOs on file.",
+    "url": null,
+    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, C).",
+    "colleges": [
+     {
+      "college": "Palo Verde College",
+      "id": 13,
+      "slug": "palo_verde",
+      "courses": 342,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "eLumen",
+      "url": "https://pvc.elumenapp.com/catalog/2025-2026/"
+     }
+    ],
+    "count": 1,
+    "courses": 342
+   },
+   {
+    "id": "los_rios",
+    "letter": "D",
+    "title": "Los Rios: program-page SLOs read, not loaded",
+    "next": "Load the November 28 read. Its program pages are not official CORs and print no objectives, so each college still needs a COR for its objectives.",
+    "url": null,
+    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, D; read of November 28 (plain reads of program pages)).",
+    "colleges": [
+     {
+      "college": "American River College",
+      "id": 18,
+      "slug": "american_river",
+      "courses": 1549,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Sacramento City College",
+      "id": 95,
+      "slug": "sacramento_city",
+      "courses": 1143,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Cosumnes River College",
+      "id": 43,
+      "slug": "cosumnes_river",
+      "courses": 956,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Folsom Lake College",
+      "id": 53,
+      "slug": "folsom_lake",
+      "courses": 601,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     }
+    ],
+    "count": 4,
+    "courses": 4249
+   },
+   {
+    "id": "cor_found",
+    "letter": "E",
+    "title": "A public COR found, reader not loaded",
+    "next": "Record each route in the registry from its trial, then load the reader. The registry still reads not found for these.",
+    "url": null,
+    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, E; COBI's trial of November 28).",
+    "colleges": [
+     {
+      "college": "Long Beach City College",
+      "id": 68,
+      "slug": "long_beach_city",
+      "courses": 1188,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "route": "CourseLeaf public CORs, lbcc-public.courseleaf.com/courses/{code}/",
+      "confidence": 85
+     },
+     {
+      "college": "Foothill College",
+      "id": 54,
+      "slug": "foothill",
+      "courses": 1080,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "route": "CourseLeaf CORs, catalog.foothill.edu/course-outlines/{CODE}/",
+      "confidence": 95
+     },
+     {
+      "college": "College of the Desert",
+      "id": 11,
+      "slug": "college_of_the_desert",
+      "courses": 898,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "route": "A public PDF archive under /_web-items/documents/pdf-files/course-outlines/",
+      "confidence": 90
+     },
+     {
+      "college": "Mt. San Jacinto College",
+      "id": 6,
+      "slug": "mt_san_jacinto",
+      "courses": 806,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "route": "A public PDF archive under /catalog/documents/cor/{subj}/",
+      "confidence": 85
+     },
+     {
+      "college": "Cerro Coso Community College",
+      "id": 27,
+      "slug": "cerro_coso_community",
+      "courses": 340,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "note": "Read it slowly, as the trial said.",
+      "route": "The college's CAMS viewer, a public form POST to /cor",
+      "confidence": 90
+     },
+     {
+      "college": "Lassen College",
+      "id": 67,
+      "slug": "lassen",
+      "courses": 205,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "route": "WordPress subject pages, each linking a COR PDF",
+      "confidence": 90
+     }
+    ],
+    "count": 6,
+    "courses": 4517
+   },
+   {
+    "id": "evergreen",
+    "letter": "F",
+    "title": "Evergreen Valley",
+    "next": "Read its public CurrIQunet outlines once to see whether they print SLOs; the census recorded none. Its registry link field is empty.",
+    "url": "https://evc.curriqunet.com/",
+    "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, F).",
+    "colleges": [
+     {
+      "college": "Evergreen Valley College",
+      "id": 51,
+      "slug": "evergreen_valley",
+      "courses": 403,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "CurrIQunet"
+     }
+    ],
+    "count": 1,
+    "courses": 403
+   },
+   {
+    "id": "blocked",
+    "letter": "H",
+    "title": "Behind a sign-in, refused, or unreachable",
+    "next": "Whether to ask these colleges is Sam's call. Nobody emails them; they show as blocked.",
+    "defined": "The course outline census recorded a sign-in, a refusal or no answer at the college's curriculum system.",
+    "url": null,
+    "colleges": [
+     {
+      "college": "Pasadena City College",
+      "id": 91,
+      "slug": "pasadena_city",
+      "courses": 1318,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "CourseLeaf CIM",
+      "note": "Its CourseLeaf CIM behind a sign-in.",
+      "access": "sign_in"
+     },
+     {
+      "college": "Citrus College",
+      "id": 29,
+      "slug": "citrus",
+      "courses": 1007,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "CourseLeaf CIM",
+      "note": "Its CourseLeaf CIM behind a sign-in.",
+      "access": "sign_in"
+     },
+     {
+      "college": "Ohlone College",
+      "id": 88,
+      "slug": "ohlone",
+      "courses": 739,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "CurricUNET",
+      "note": "Its CurricUNET refused automated reading.",
+      "access": "refused"
+     },
+     {
+      "college": "Reedley College",
+      "id": 93,
+      "slug": "reedley",
+      "courses": 689,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "note": "Its CurrIQunet behind a sign-in.",
+      "access": "sign_in"
+     },
+     {
+      "college": "Butte College",
+      "id": 22,
+      "slug": "butte",
+      "courses": 623,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "CurrIQunet",
+      "note": "Its CurrIQunet behind a sign-in.",
+      "access": "sign_in"
+     },
+     {
+      "college": "Gavilan College",
+      "id": 57,
+      "slug": "gavilan",
+      "courses": 552,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "note": "Its CurrIQunet behind a sign-in.",
+      "access": "sign_in"
+     },
+     {
+      "college": "Napa Valley College",
+      "id": 87,
+      "slug": "napa_valley",
+      "courses": 445,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "CourseLeaf CIM",
+      "note": "Its CourseLeaf CIM refused automated reading.",
+      "access": "refused"
+     },
+     {
+      "college": "San Jose City College",
+      "id": 100,
+      "slug": "san_jose_city",
+      "courses": 355,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "CurricUNET",
+      "note": "Its CurricUNET did not answer.",
+      "access": "unreached"
+     },
+     {
+      "college": "Berkeley City College",
+      "id": 21,
+      "slug": "berkeley_city",
+      "courses": 346,
+      "slo": 372,
+      "obj": 372,
+      "link": true,
+      "system": "CurrIQunet",
+      "note": "Its CurrIQunet behind a sign-in.",
+      "access": "sign_in"
+     },
+     {
+      "college": "Copper Mountain College",
+      "id": 12,
+      "slug": "copper_mountain",
+      "courses": 192,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "note": "Its CurrIQunet refused automated reading.",
+      "access": "refused"
+     }
+    ],
+    "count": 10,
+    "courses": 6266
+   },
+   {
+    "id": "on_file_no_link",
+    "letter": "A",
+    "title": "Course SLOs on file, registry link empty",
+    "next": "Fill the registry's COR link from the host the college's own outcomes read used. These do not count as missing.",
+    "defined": "Course SLOs are in the college's outcomes file and the registry holds no course outline link.",
+    "url": null,
+    "colleges": [
+     {
+      "college": "City College of San Francisco",
+      "id": 30,
+      "slug": "city_of_san_francisco",
+      "courses": 1563,
+      "slo": 1419,
+      "obj": 0,
+      "link": false,
+      "system": "CurricUNET",
+      "url": "https://ccsf.curricunet.com/",
+      "note": "SLOs on file and no objectives."
+     },
+     {
+      "college": "Orange Coast College",
+      "id": 89,
+      "slug": "orange_coast",
+      "courses": 1489,
+      "slo": 1516,
+      "obj": 1519,
+      "link": false,
+      "system": null,
+      "url": "https://catalog.cccd.edu/orange-coast/"
+     },
+     {
+      "college": "San Diego Mesa College",
+      "id": 97,
+      "slug": "san_diego_mesa",
+      "courses": 1139,
+      "slo": 1113,
+      "obj": 1142,
+      "link": false,
+      "system": "CurrIQunet",
+      "url": "https://sdccd.curriqunet.com/"
+     },
+     {
+      "college": "Santiago Canyon College",
+      "id": 105,
+      "slug": "santiago_canyon",
+      "courses": 943,
+      "slo": 250,
+      "obj": 248,
+      "link": false,
+      "system": "CurrIQunet",
+      "url": "https://sac.curriqunet.com/",
+      "note": "Its SLO count is well below its course count."
+     },
+     {
+      "college": "Cuesta College",
+      "id": 44,
+      "slug": "cuesta",
+      "courses": 765,
+      "slo": 677,
+      "obj": 679,
+      "link": false,
+      "system": "CurrIQunet",
+      "url": "https://cuesta.curriqunet.com/"
+     },
+     {
+      "college": "Golden West College",
+      "id": 59,
+      "slug": "golden_west",
+      "courses": 620,
+      "slo": 578,
+      "obj": 580,
+      "link": false,
+      "system": null,
+      "url": "https://catalog.cccd.edu/golden-west/"
+     },
+     {
+      "college": "Coastline Community College",
+      "id": 32,
+      "slug": "coastline_community",
+      "courses": 502,
+      "slo": 524,
+      "obj": 522,
+      "link": false,
+      "system": null,
+      "url": "https://catalog.cccd.edu/coastline/"
+     }
+    ],
+    "count": 7,
+    "courses": 7021
+   },
+   {
+    "id": "no_slos_link",
+    "letter": "J",
+    "title": "COR source known, no course SLOs loaded",
+    "next": "Read the source where it prints SLOs; where the census says it prints none, it stays here until a COR that does is found.",
+    "defined": "The registry holds a course outline link and the college's outcomes file holds no course SLOs.",
+    "url": null,
+    "colleges": [
+     {
+      "college": "Fresno City College",
+      "id": 55,
+      "slug": "fresno_city",
+      "courses": 1122,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "note": "The census or a read recorded that its public view prints no SLOs."
+     },
+     {
+      "college": "Chaffey College",
+      "id": 9,
+      "slug": "chaffey",
+      "courses": 887,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "note": "The census or a read recorded that its public view prints no SLOs."
+     },
+     {
+      "college": "Victor Valley College",
+      "id": 14,
+      "slug": "victor_valley",
+      "courses": 842,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "note": "The census or a read recorded that its public view prints no SLOs."
+     },
+     {
+      "college": "Imperial Valley College",
+      "id": 62,
+      "slug": "imperial_valley",
+      "courses": 560,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "note": "The census or a read recorded that its public view prints no SLOs."
+     },
+     {
+      "college": "Hartnell College",
+      "id": 61,
+      "slug": "hartnell",
+      "courses": 533,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "Coursedog"
+     },
+     {
+      "college": "Madera College",
+      "id": 77,
+      "slug": "madera",
+      "courses": 471,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "note": "The census or a read recorded that its public view prints no SLOs."
+     }
+    ],
+    "count": 6,
+    "courses": 4415
+   },
+   {
+    "id": "none_found",
+    "letter": "I",
+    "title": "No COR source found yet",
+    "next": "COBI scouts each college for a public COR. Hand over a COR file or link if you have one.",
+    "defined": "No course outline link in the registry and no course SLOs on file.",
+    "url": null,
+    "colleges": [
+     {
+      "college": "Santa Rosa Junior College",
+      "id": 104,
+      "slug": "santa_rosa_junior",
+      "courses": 1540,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Santa Barbara City College",
+      "id": 102,
+      "slug": "santa_barbara_city",
+      "courses": 1397,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Santa Monica College",
+      "id": 103,
+      "slug": "santa_monica",
+      "courses": 1343,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "College of the Canyons",
+      "id": 36,
+      "slug": "college_of_the_canyons",
+      "courses": 1188,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Southwestern College",
+      "id": 110,
+      "slug": "southwestern",
+      "courses": 999,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Grossmont College",
+      "id": 60,
+      "slug": "grossmont",
+      "courses": 973,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "San Joaquin Delta College",
+      "id": 99,
+      "slug": "san_joaquin_delta",
+      "courses": 969,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "San Bernardino Valley College",
+      "id": 8,
+      "slug": "san_bernardino_valley",
+      "courses": 968,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Monterey Peninsula College",
+      "id": 84,
+      "slug": "monterey_peninsula",
+      "courses": 962,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "El Camino College",
+      "id": 50,
+      "slug": "el_camino",
+      "courses": 961,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Ventura College",
+      "id": 112,
+      "slug": "ventura",
+      "courses": 867,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Moorpark College",
+      "id": 85,
+      "slug": "moorpark",
+      "courses": 845,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Cuyamaca College",
+      "id": 45,
+      "slug": "cuyamaca",
+      "courses": 717,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "College of the Sequoias",
+      "id": 38,
+      "slug": "college_of_the_sequoias",
+      "courses": 695,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "College of San Mateo",
+      "id": 35,
+      "slug": "college_of_san_mateo",
+      "courses": 632,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Sierra College",
+      "id": 107,
+      "slug": "sierra",
+      "courses": 597,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "MiraCosta College",
+      "id": 81,
+      "slug": "miracosta",
+      "courses": 528,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Oxnard College",
+      "id": 90,
+      "slug": "oxnard",
+      "courses": 510,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Clovis Community College",
+      "id": 31,
+      "slug": "clovis_community",
+      "courses": 437,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Cañada College",
+      "id": 25,
+      "slug": "ca_ada",
+      "courses": 425,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Taft College",
+      "id": 111,
+      "slug": "taft",
+      "courses": 356,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     },
+     {
+      "college": "Skyline College",
+      "id": 108,
+      "slug": "skyline",
+      "courses": 266,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": null
+     }
+    ],
+    "count": 22,
+    "courses": 18175
+   },
+   {
+    "id": "on_file",
+    "letter": "K",
+    "title": "Course SLOs on file with a COR link",
+    "next": "Nothing needed for SLOs now. A college with no objectives on file still needs a COR that prints them.",
+    "defined": "Course SLOs are in the college's outcomes file and the registry holds a course outline link.",
+    "url": null,
+    "colleges": [
+     {
+      "college": "Santa Ana College",
+      "id": 101,
+      "slug": "santa_ana",
+      "courses": 1545,
+      "slo": 1366,
+      "obj": 1362,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Cabrillo College",
+      "id": 23,
+      "slug": "cabrillo",
+      "courses": 1127,
+      "slo": 1118,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen",
+      "note": "No objectives on file."
+     },
+     {
+      "college": "Riverside City College",
+      "id": 2,
+      "slug": "riverside_city",
+      "courses": 1098,
+      "slo": 1190,
+      "obj": 1159,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Palomar College",
+      "id": 15,
+      "slug": "palomar",
+      "courses": 1093,
+      "slo": 1108,
+      "obj": 1106,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Norco College",
+      "id": 1,
+      "slug": "norco",
+      "courses": 1080,
+      "slo": 1129,
+      "obj": 1048,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Saddleback College",
+      "id": 16,
+      "slug": "saddleback",
+      "courses": 1015,
+      "slo": 1280,
+      "obj": 1301,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Rio Hondo College",
+      "id": 94,
+      "slug": "rio_hondo",
+      "courses": 1012,
+      "slo": 945,
+      "obj": 939,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Moreno Valley College",
+      "id": 3,
+      "slug": "moreno_valley",
+      "courses": 992,
+      "slo": 1053,
+      "obj": 1019,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Diablo Valley College",
+      "id": 48,
+      "slug": "diablo_valley",
+      "courses": 987,
+      "slo": 935,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen",
+      "note": "No objectives on file."
+     },
+     {
+      "college": "Chabot College",
+      "id": 28,
+      "slug": "chabot",
+      "courses": 878,
+      "slo": 1013,
+      "obj": 1013,
+      "link": true,
+      "system": "CurricUNET"
+     },
+     {
+      "college": "Allan Hancock College",
+      "id": 17,
+      "slug": "allan_hancock",
+      "courses": 875,
+      "slo": 885,
+      "obj": 887,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Modesto Junior College",
+      "id": 83,
+      "slug": "modesto_junior",
+      "courses": 872,
+      "slo": 902,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen",
+      "note": "No objectives on file."
+     },
+     {
+      "college": "Shasta College",
+      "id": 106,
+      "slug": "shasta",
+      "courses": 872,
+      "slo": 775,
+      "obj": 774,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "San Diego City College",
+      "id": 96,
+      "slug": "san_diego_city",
+      "courses": 870,
+      "slo": 788,
+      "obj": 864,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Irvine Valley College",
+      "id": 63,
+      "slug": "irvine_valley",
+      "courses": 814,
+      "slo": 866,
+      "obj": 868,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Laney College",
+      "id": 65,
+      "slug": "laney",
+      "courses": 763,
+      "slo": 663,
+      "obj": 663,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Las Positas College",
+      "id": 66,
+      "slug": "las_positas",
+      "courses": 613,
+      "slo": 750,
+      "obj": 776,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Mission College",
+      "id": 82,
+      "slug": "mission",
+      "courses": 541,
+      "slo": 686,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen",
+      "note": "No objectives on file."
+     },
+     {
+      "college": "Crafton Hills College",
+      "id": 7,
+      "slug": "crafton_hills",
+      "courses": 534,
+      "slo": 557,
+      "obj": 566,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "San Diego Miramar College",
+      "id": 98,
+      "slug": "san_diego_miramar",
+      "courses": 513,
+      "slo": 576,
+      "obj": 620,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Los Medanos College",
+      "id": 76,
+      "slug": "los_medanos",
+      "courses": 491,
+      "slo": 481,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen",
+      "note": "No objectives on file."
+     },
+     {
+      "college": "Merritt College",
+      "id": 80,
+      "slug": "merritt",
+      "courses": 474,
+      "slo": 466,
+      "obj": 466,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Lake Tahoe Community College",
+      "id": 64,
+      "slug": "lake_tahoe_community",
+      "courses": 449,
+      "slo": 432,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen",
+      "note": "No objectives on file."
+     },
+     {
+      "college": "Contra Costa College",
+      "id": 42,
+      "slug": "contra_costa",
+      "courses": 424,
+      "slo": 473,
+      "obj": 11,
+      "link": true,
+      "system": "eLumen"
+     },
+     {
+      "college": "College of Alameda",
+      "id": 33,
+      "slug": "college_of_alameda",
+      "courses": 402,
+      "slo": 368,
+      "obj": 368,
+      "link": true,
+      "system": "CurrIQunet"
+     },
+     {
+      "college": "Columbia College",
+      "id": 40,
+      "slug": "columbia",
+      "courses": 398,
+      "slo": 409,
+      "obj": 0,
+      "link": true,
+      "system": "eLumen",
+      "note": "No objectives on file."
+     },
+     {
+      "college": "College of the Redwoods",
+      "id": 37,
+      "slug": "college_of_the_redwoods",
+      "courses": 397,
+      "slo": 377,
+      "obj": 50,
+      "link": true,
+      "system": "eLumen"
+     },
+     {
+      "college": "Feather River College",
+      "id": 52,
+      "slug": "feather_river",
+      "courses": 317,
+      "slo": 336,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "note": "No objectives on file."
+     },
+     {
+      "college": "College of the Siskiyous",
+      "id": 39,
+      "slug": "college_of_the_siskiyous",
+      "courses": 282,
+      "slo": 241,
+      "obj": 108,
+      "link": true,
+      "system": "eLumen"
+     },
+     {
+      "college": "San Diego College of Continuing Education",
+      "id": 119,
+      "slug": "san_diego_of_continuing_education",
+      "courses": 267,
+      "slo": 6,
+      "obj": 199,
+      "link": true,
+      "system": "CurrIQunet"
+     }
+    ],
+    "count": 30,
+    "courses": 21995
+   }
+  ],
+  "proposed_registry": [
+   {
+    "college": "Cerro Coso Community College",
+    "cor_route": "/cor (CAMS viewer, form POST)",
+    "cor_access": "public",
+    "source": "Sam, 2026-11-29 spec, E",
+    "on": "2026-11-28"
+   },
+   {
+    "college": "City College of San Francisco",
+    "cor_url": "https://ccsf.curricunet.com/",
+    "cor_system": "curricunet",
+    "source": "the host of its own outcomes read, kb/course_outcomes/ccsf/read_44748015052_p1of2.json"
+   },
+   {
+    "college": "Coastline Community College",
+    "cor_url": "https://catalog.cccd.edu/coastline/",
+    "cor_system": "courseleaf",
+    "source": "the host of its own outcomes read, kb/course_outcomes/cccd/read_38508963773_p1of2.json"
+   },
+   {
+    "college": "College of the Desert",
+    "cor_route": "/_web-items/documents/pdf-files/course-outlines/",
+    "cor_access": "public",
+    "source": "Sam, 2026-11-29 spec, E",
+    "on": "2026-11-28"
+   },
+   {
+    "college": "Cuesta College",
+    "cor_url": "https://cuesta.curriqunet.com/",
+    "cor_system": "curriqunet",
+    "source": "the host of its own outcomes read, kb/course_outcomes/cuesta/read_42768224688_p1of2.json"
+   },
+   {
+    "college": "De Anza College",
+    "cor_url": "https://deanza.elumenapp.com/catalog/2025-2026/",
+    "cor_system": "elumen",
+    "source": "Sam, 2026-11-29 spec, C",
+    "on": "2026-11-29"
+   },
+   {
+    "college": "Foothill College",
+    "cor_url": "https://catalog.foothill.edu/course-outlines/",
+    "cor_system": "courseleaf",
+    "cor_access": "public",
+    "source": "Sam, 2026-11-29 spec, E",
+    "on": "2026-11-28"
+   },
+   {
+    "college": "Golden West College",
+    "cor_url": "https://catalog.cccd.edu/golden-west/",
+    "cor_system": "courseleaf",
+    "source": "the host of its own outcomes read, kb/course_outcomes/cccd/read_41399075269_p1of2.json"
+   },
+   {
+    "college": "Lassen College",
+    "cor_route": "WordPress subject pages linking a COR PDF",
+    "cor_access": "public",
+    "source": "Sam, 2026-11-29 spec, E",
+    "on": "2026-11-28"
+   },
+   {
+    "college": "Long Beach City College",
+    "cor_url": "https://lbcc-public.courseleaf.com/courses/",
+    "cor_system": "courseleaf",
+    "cor_access": "public",
+    "source": "Sam, 2026-11-29 spec, E",
+    "on": "2026-11-28"
+   },
+   {
+    "college": "Mt. San Jacinto College",
+    "cor_route": "/catalog/documents/cor/{subj}/",
+    "cor_access": "public",
+    "source": "Sam, 2026-11-29 spec, E",
+    "on": "2026-11-28"
+   },
+   {
+    "college": "Orange Coast College",
+    "cor_url": "https://catalog.cccd.edu/orange-coast/",
+    "cor_system": "courseleaf",
+    "source": "the host of its own outcomes read, kb/course_outcomes/cccd/read_42585338847_p1of4.json"
+   },
+   {
+    "college": "San Diego Mesa College",
+    "cor_url": "https://sdccd.curriqunet.com/",
+    "cor_system": "curriqunet",
+    "source": "the host of its own outcomes read, kb/course_outcomes/sdccd/read_38351637385_p1of4.json"
+   },
+   {
+    "college": "Santiago Canyon College",
+    "cor_url": "https://sac.curriqunet.com/",
+    "cor_system": "curriqunet",
+    "source": "the host of its own outcomes read, kb/course_outcomes/sac/read_44258693099_p1of3.json"
+   }
+  ],
+  "elumen_guest": {
+   "page": "COBI may use eLumen's guest sign-in as Sam's delegate; no other bot may.",
+   "source": "Sam, 2026-11-29, 6:10 AM PT (cpl_memory r-elumen-guest-access-as-delegate-sam-2026-11-29); the note that no email asks eLumen for an API still stands",
+   "on": "2026-11-29"
+  },
+  "problems": []
  }
 }

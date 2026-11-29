@@ -1,7 +1,7 @@
 {
  "_what": "Sam's blocked-catalog hunt (Sam, 2026-11-17: \"Make sure those blocked catalogs and cors are on my cdc to do\"; \"To do should be on both cdc and commons\"). Six colleges whose course outline sites the outline reader cannot read. Sam, 2026-11-20 (his work order, relayed by COBIx on #3584): blocked course outlines are no longer a priority, except the courses still taught, and those are named on the page. One to-do, read by kb/_blocked_catalogs.py for both the College Data Collection page and the Commons' Needs you. A college is on the to-do while it has a still-taught course here and no file under kb/hand_filed_catalogs/outlines/<slug>.json (the README there says how); a college with no still-taught course is set aside.",
  "source": "COBIx's ask on #3464 (comment 6962137371), from the courses bot's step3_fetch_plan.csv route E and step1_targets.json. The 12 still-taught courses: COBIx on #3584 (comment 7039460536, 2026-11-20), route E, taught in Fall 2025. Local titles are the state course list's (kb/reference/coci_course_list.xlsx), and the one control number cut off in his read (Ohlone BRDC 127A) is from the same list. All 12 control numbers are in kb/reference/cb_course_basic_fall2025.csv.",
- "title": "Course Outline and Catalog Fixes Needed",
+ "title": "The November 20 outline hand-hunt (closed)",
  "hunt": "Hunt only the courses still taught (in the Fall 2025 state course list); Sam, 2026-11-17: \"Why do we need the retired courses\".",
  "colleges": [
   {"slug": "north_orange_continuing_education", "college": "North Orange Continuing Education", "reason": "bot challenge or robots.txt refusal", "local_courses": 207},

@@ -106,7 +106,7 @@ const STATUS = {
       pair: [{ n: 7536, of: null, words: "credentials from 1,525 issuers", open: "#exhibits" }], tests: ["issuer-published"],
       machine: { what: "the credential watch's catalog", at: "2026-10-18T00:00:00Z", every_hours: null }, sources: ["kb/it_ai_credential_catalog.json"] },
     { key: "outcomes", title: "Course outcomes", tab: "#coci-lookup", links: [{ href: "#coci-lookup", text: "Open the Courses List" }],
-      pair: [{ n: 19821, of: null, words: "outcomes read from 4,729 courses at 7 colleges", open: "#coci-lookup" }], tests: ["read from the public outline"],
+      pair: [{ n: 19821, of: null, words: "outcomes read from 4,729 courses at 7 colleges", open: "#coci-lookup" }], tests: ["read from its course outline of record (COR)"],
       machine: { what: "the last outline read", at: "2026-10-18T07:02:26Z", every_hours: null }, sources: ["kb/course_outcomes/*/read_*.json"] },
     { key: "skills", title: "Skills", tab: null, links: [],
       pair: [{ n: 26, of: null, words: "credentials list their issuer's skills so far", open: null }], tests: ["issuer-published"],

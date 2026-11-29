@@ -246,7 +246,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
     "commons/subjects/noncredit": true,   // S700: the noncredit subject title list, a view of the Subjects list
     "commons/subjects/held": /var HELD = "held";/.test(fs.readFileSync("commons_subjects.js", "utf8")),   // the held codes, a view of the Subjects list
     "commons/details/decisions": /RECORD\.on = !!\(a && a\[0\] === "details" && a\[1\] === "decisions"\)/.test(COMMONS),
-    "collect/outlines-blocked": /"outlines-blocked": "Course outlines blocked"/.test(DATA),
+    "collect/outlines-blocked": /"outlines-blocked": "COR still needed"/.test(DATA),
     "collect/unread": /unread: \{ word: "Not collected yet"/.test(DATA),
     "exhibits/held": /ROUTE_WORDS = \{ held:/.test(fs.readFileSync("exhibits.js", "utf8")),
     "cr-reference/names": /FILTERS = \[[^\]]*"names"/.test(fs.readFileSync("cr_reference.js", "utf8")),

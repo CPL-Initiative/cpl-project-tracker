@@ -53,7 +53,7 @@
     var lv = H.liveOf(M, c);
     return lv && lv.programs && lv.programs.active != null ? lv.programs.active : null;
   }
-  function outlineWord(kind) { return kind === "catalog" ? "the course pages of its public catalog" : "its public course outline reports"; }
+  function outlineWord(kind) { return kind === "catalog" ? "the course pages of its public catalog" : "its course outline of record (COR) reports"; }
 
   /* ── How it's collected: one block per lane ── */
   function lanes(M, c, H) {
