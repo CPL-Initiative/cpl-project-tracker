@@ -67,6 +67,9 @@ EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1801,)
 # 22245 Accounting on 07276 Accounting Clerk, 36006 Entrepreneurship on 43462 Digital Media Content
 # Entrepreneurship, 39474 Social Media on 43463 Social Media Strategy. Four more, and no other college moves.
 EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1805,)
+# S756: Delta's free reconcile (run 46313940813) refiled 33038 Art History on its own page, whose title holds
+# 32297 "History": one more of the same class, and no other college moves.
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1806,)
 WRONG = [("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
 # The 2.0 degree's page Coastline's reconcile entry pins for 43057 (site_pages), where paid read 46119872022 filed it.
 COAST_PIN = ("https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"
