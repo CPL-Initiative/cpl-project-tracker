@@ -5896,6 +5896,18 @@ check(lt_test3["tested"] == 9 and lt_test3["hits"] == 9 and not lt_test3["search
       and lt_ans3["N2"]["result"] != "not_searched" and lt_ans3["N2"].get("below_floor")
       and lt_test3["sample"] == 0.95,
       "fewer than NCL_MIN_TESTED (10) tested is a discount (S752, conversion 13): 9 of 9 is looked up, sample 0.95")
+# S752 second reader, finding 3: conversion 11 holds at any tested count. The list tested on 9 programs (under
+# NCL_MIN_TESTED) gives its reason, its confidence the recall times the sample discount (95), and so does the list
+# tested on 10 at recall 0.7 (lt_test2). Either old floor put back in files_not_listed (the sample's or the recall's)
+# turns this check red.
+check(lt_test3["catalog_list"]["files_not_listed"] is True and lt_test3["catalog_list"]["score"] == 95
+      and not lt_test3["catalog_list"]["above_floor"]
+      and {k: v for k, v in _bare(lt_ans3["N2"]).items() if k in ("result", "why", "list_confidence")}
+      == {"result": "not_matched", "why": "absent_from_catalog_list", "list_confidence": 95}
+      and lt_test2["catalog_list"]["files_not_listed"] is True,
+      "the catalog list's recall is its confidence at any tested count: 9 tested files absent_from_catalog_list at "
+      "95, 10 tested at recall 0.7 at 70; neither old floor holds it back: %r"
+      % {"9": lt_test3["catalog_list"], "N2": lt_ans3["N2"]})
 # The pages read are the catalog; the list is only its index (COBIx on #3300): a program the list lacks but a
 # read page names is found, even where the list passes its own test.
 lt_ans4, lt_test4 = C.ncl_lookup(lt_progs, lt_pages + [{"url": "https://c.edu/programs/welding/req",

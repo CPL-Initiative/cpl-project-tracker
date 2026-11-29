@@ -23,6 +23,6 @@
 {"cn":"07615","title":"Training in Pastry & Baking Skills","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"20867","title":"Training in Pastry & Baking Skills","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"31021","title":"Administration of Justice","award":"A.S. T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"38492","title":"Intersegmental General Education Curriculum (IGETC)","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"38492","title":"Intersegmental General Education Curriculum (IGETC)","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"33660","title":"Physical Education/Kinesiology","award":"A.S. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://ccc.elumenapp.com/catalog/ccc-2026-27/program/physical-education-kinesiology-spring-2021","units":{"sum":[21.0,21.0],"printed":[60.0,60.0],"status":"unequal","measure":"units","against":"degree"}}
 ]}

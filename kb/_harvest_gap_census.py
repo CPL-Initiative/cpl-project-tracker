@@ -52,6 +52,12 @@ GE-pattern certificate, a program the state lists twice, and a program its colle
 the gap noted (record false, flags, a bar from kb/_program_confidence_bar.py no_record) and leave the gap; each keeps
 its cause, sub-cause and lever, and the named_gaps and college_named_gaps summaries count them where they now sit.
 
+NOT IN THE CURRENT CATALOG (Sam, 2026-11-28 4:17-4:18 PM PT, r-not-in-catalog-abc-sam-2026-11-28). The 385
+programs COBIx's round found absent from their live 2026-27 catalogs (kb/reference/not_in_catalog_round_2026-11-28.json)
+stay in the gap and the Active universe, each gap row carrying the round's letter, its flag and a low bar (A likely
+discontinued, the college can correct it; B not in the current catalog; C not in the current catalog, verify, no
+college ask). No status changes: COCI keeps every one Active and none is marked Teachout.
+
 Writes no table. Workflow: .github/workflows/harvest-gap-census.yml (dispatch only, anon only).
 Guard: tests/harvest_gap_census_test.py.
 """
@@ -209,7 +215,8 @@ def collected_with_gaps(checks: dict | None) -> list[str]:
     return list(gaps) if gaps and c.get("coverage") is True and c.get("invented") is True else []
 
 
-def bar_collected(checks: dict | None, whole: dict | None, src: dict | None) -> dict | None:
+def bar_collected(checks: dict | None, whole: dict | None, src: dict | None,
+                  held: dict | None = None) -> dict | None:
     """The bar and flags of a program collected under Sam's no-hard-gates ruling (2026-11-28,
     r-no-hard-gates-confidence-bars-sam-2026-11-28), or None where it stays in the gap. A row that does not pass on
     the tab and names no gap: conversion 1 collects it where coverage and invented pass and the units alone fail (the
@@ -218,7 +225,8 @@ def bar_collected(checks: dict | None, whole: dict | None, src: dict | None) -> 
     conversion 3 where coverage fails on a share of the listed courses (flag list_incomplete, the share its
     course_list_match); conversion 8 where a record places none of the list on a page that names the program's
     title and award (places_none_of_list, course_list_match 10); conversion 12 where a course is added (course_added).
-    A row the bar refuses (known wrong, or no record) stays out."""
+    A row the bar refuses (known wrong, or no record) stays out. held: B.held_pages() of the college's sources.json,
+    so a page another program's source holds is never the program's own (second reader, S752 finding 1)."""
     c = checks or {}
     if not c or S.counts_passing_on_tab(c):
         return None
@@ -230,12 +238,12 @@ def bar_collected(checks: dict | None, whole: dict | None, src: dict | None) -> 
         return None
     if whole is not None and S.places_none(whole.get("score")):
         # Conversion 8: a record that places none of the list is collected only where its page names the program's
-        # title and award; another program's page scores 0 and stays out (B.refusal).
-        res = B.assess(whole, src)
+        # title and award and no other program's source holds; another program's page scores 0 and stays out.
+        res = B.assess(whole, src, held=held)
         return None if res.get("refused") else res
     if c.get("listed") and c.get("placed") == 0:
         return None
-    res = B.from_checks(c, whole, src)
+    res = B.from_checks(c, whole, src, held=held)
     return None if res is None or res.get("refused") else res
 
 
@@ -362,6 +370,7 @@ def read_college_dir(path: str) -> dict:
         # The whole filed record and its sources.json entry, for the confidence bar (kb/_program_confidence_bar.py).
         "filed": filed,
         "sources": {norm_cn(s.get("control_number")): s for s in sources},
+        "held": B.held_pages(sources),
         "lookup": {k: v for k, v in (((capture or {}).get("catalog_lookup") or {}).items())
                    if k in ("self_test", "found_read")},
         "kept": {norm_cn(k.get("control_number")) for k in kept.get("programs") or []},
@@ -506,14 +515,17 @@ LEVER_WORDS = {
 def census(universe: list[dict], committed: dict, records: dict | None, registry: dict,
            closed_now: dict | None = None, parked: dict | None = None,
            outside: dict | None = None, discontinued: dict | None = None,
-           college_named: dict | None = None) -> dict:
+           college_named: dict | None = None, not_in_catalog: dict | None = None) -> dict:
     """universe: [{college, control_number}]; committed: read_committed(); records: {cn: live row} or
     None when there is no live read; registry: {college: catalog_url}; closed_now: {cn: bool};
     discontinued: {(college, cn): flag} (kb/_program_discontinued.py keys()), each listed apart from the gap;
     college_named: {(college, cn): reason} (college_named_gaps()), each labeled in the gap where it has no live row,
-    or None to read no college's file (the output then carries no college_named_gaps key)."""
+    or None to read no college's file (the output then carries no college_named_gaps key); not_in_catalog:
+    {(slug, cn): entry} (kb/_program_confidence_bar.py not_in_catalog_round()), or None to read the committed round."""
     parked = PARKED if parked is None else parked
     live = records is not None
+    nic_round = B.not_in_catalog_round() if not_in_catalog is None else not_in_catalog
+    nic_in_gap = collections.Counter()
     by_slug = committed
     gap, passing, tab_only, flagged, collected = [], 0, [], [], []
     for prog in universe:
@@ -542,9 +554,9 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
         src = ((col or {}).get("sources") or {}).get(cn)
         if checks is not None and collected_with_gaps(checks):
             collected.append(collected_entry(college, cn, collected_with_gaps(checks),
-                                             B.from_checks(checks, whole, src)))
+                                             B.from_checks(checks, whole, src, held=(col or {}).get("held"))))
             continue
-        res = bar_collected(checks, whole, src)
+        res = bar_collected(checks, whole, src, (col or {}).get("held"))
         if res is not None:
             # The cause and lever it would carry in the gap stay with it: what would raise its bar.
             cause, sub = assign({"control_number": cn, "college": prog["college"]}, col, rec, live, parked)
@@ -572,6 +584,13 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
             collected.append(dict(collected_entry(college, cn, [], B.no_record(code, words)), record=False,
                                   **{k: v for k, v in row.items() if k not in ("college", "control_number")}))
             continue
+        nic = nic_round.get((slug, cn))
+        if nic:
+            # Sam, 2026-11-28 (r-not-in-catalog-abc-sam-2026-11-28): absent from its live 2026-27 catalog, the
+            # program stays in the gap and the Active universe (the ETA counts it) with the round's flag and a low
+            # bar; its COCI status is never changed and no Teachout is set (kb/_program_confidence_bar.py).
+            row.update(B.not_in_catalog_fields(nic))
+            nic_in_gap[nic["recommendation"]] += 1
         gap.append(row)
 
     labeled_all = gap + [c for c in collected if c.get("named_gap") or c.get("college_named")]
@@ -657,6 +676,15 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
                            "members": sorted(([g["college"], g["control_number"]] + ([g["other_listing"]] if g.get("other_listing") else []))
                                              for g in labeled_all if g.get("named_gap") == k)}
                        for k, w in NAMED_GAPS.items()},
+        # The round of programs absent from their live 2026-27 catalogs (Sam, 2026-11-28, r-not-in-catalog-abc-sam-
+        # 2026-11-28): flags and a low bar on gap rows, never a status; in_gap counts the round's programs still here.
+        "not_in_catalog_round": {"ruling": B.NOT_IN_CATALOG_RULING,
+                                 "source": os.path.relpath(B.NOT_IN_CATALOG_ROUND, ROOT),
+                                 "programs": dict(sorted(collections.Counter(
+                                     v["recommendation"] for v in nic_round.values()).items())),
+                                 "in_gap": dict(sorted(nic_in_gap.items())),
+                                 "flags": {code: {"recommendation": k, "bar": bar, "words": B.FLAG_WORDS[code]}
+                                           for k, (code, bar) in sorted(B.NOT_IN_CATALOG.items())}},
         "discontinued": {"cause": DISCONTINUED[0], "what": DISCONTINUED[1], "programs": len(flagged),
                          "members": sorted(flagged, key=lambda x: (x["college"], x["control_number"]))},
         "statewide_by_cause": {c: by_cause.get(c, 0) for c in CAUSE_IDS},

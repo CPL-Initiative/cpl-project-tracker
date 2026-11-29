@@ -22,23 +22,33 @@ A factor that does not apply is left out. The weakest factor sets the bar, so th
 discount lowers it for a thin measure (a truncated read, a small tested sample), never below what a factor says.
 
 WHAT STAYS HARD (refusal(): the record scores 0 and is never filed or counted): a record that is no record (an
-extraction error, no blocks); a page known to be another program's (places none of the listed courses and its
-heading does not name the program's title and award); and, outside this module and unchanged, rule B (a
+extraction error, no blocks); a page known to be another program's (places none of the listed courses and is not
+the program's own by title and award: another program's source at the college holds it, or its heading does not print
+the title exactly beside the award; title_award_match, its self-recall in
+tests/program_title_award_self_recall_s752_test.py); and, outside this module and unchanged, rule B (a
 course-descriptions or GE page is the wrong document type: kb/_reader_page_checks.py site_page), the
 universe of Active programs, privacy and legal holds, and the spend caps (MAX_PAGES, MAX_FALLBACKS, $1.55 a call,
 $40 a college), which limit spend and hold nothing out of a count.
+
+NOT IN THE CURRENT CATALOG (Sam, 2026-11-28, r-not-in-catalog-abc-sam-2026-11-28): not_in_catalog_round() reads
+COBIx's round of 385 by slug and control number, and not_in_catalog_fields() gives a census gap row its flag and low
+bar. A flag and a bar only: no status, no Teachout.
 
 Guard: tests/program_confidence_bar_s752_test.py.
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 import sys
+import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import _program_requirements_score as S  # noqa: E402
 import _program_named_gaps as NG  # noqa: E402
+import _reader_page_checks as RC  # noqa: E402
 
 RULING = "r-no-hard-gates-confidence-bars-sam-2026-11-28"
 BAR = "confidence_bar"
@@ -85,6 +95,56 @@ FLAG_WORDS = {
 NO_RECORD_BAR = {"ge_pattern_certificate": 70, "listed_twice": 60, "college_named": 30}
 
 
+
+# The programs absent from their live 2026-27 catalogs (Sam, 2026-11-28 4:17-4:18 PM PT, r-not-in-catalog-abc-sam-
+# 2026-11-28; COBIx's round, kb/reference/not_in_catalog_round_2026-11-28.json, one entry per program by slug and
+# control number with its recommendation A, B or C). Each keeps its COCI status (all 385 are Active; none is Teachout)
+# and stays in the Active universe and the gap, so the harvest's ETA still counts it: the round adds a flag and a low
+# bar, never a status. A: likely discontinued, and the college can correct it. B: a real program the current catalog
+# does not print (still advertised, or approved in 2025-26). C: not in the current catalog, to verify, with no
+# college ask. The bar is how far the harvest trusts that the program still runs as filed.
+NOT_IN_CATALOG_RULING = "r-not-in-catalog-abc-sam-2026-11-28"
+NOT_IN_CATALOG_ROUND = os.path.join(HERE, "reference", "not_in_catalog_round_2026-11-28.json")
+NOT_IN_CATALOG = {"A": ("likely_discontinued", 10), "B": ("not_in_current_catalog", 25),
+                  "C": ("not_in_current_catalog_verify", 15)}
+FLAG_WORDS.update({
+    "likely_discontinued": "Likely discontinued: the college's 2026-27 catalog does not print this program, and the "
+                           "college marks it deleted or no longer advertises it. The college can correct this.",
+    "not_in_current_catalog": "Not in the current catalog: the college's 2026-27 catalog does not print this program, "
+                              "though the college still advertises it or the state approved it in 2025-26.",
+    "not_in_current_catalog_verify": "Not in the current catalog, to verify: the college's 2026-27 catalog does not "
+                                     "print this program, and nothing yet shows whether it still runs.",
+})
+
+
+def not_in_catalog_round(path: str = NOT_IN_CATALOG_ROUND) -> dict:
+    """{(slug, control number): {"recommendation", "code", "bar", "college_can_correct"}} from the round's file;
+    {} where the file is absent. The control number is read as the census reads it (norm_cn: stripped)."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for p in d.get("programs") or []:
+        rec = str(p.get("recommendation") or "")
+        if rec not in NOT_IN_CATALOG or not p.get("slug") or not p.get("cn"):
+            continue
+        code, bar = NOT_IN_CATALOG[rec]
+        out[(p["slug"], str(p["cn"]).strip())] = {"recommendation": rec, "code": code, "bar": bar,
+                                                            "college_can_correct": rec == "A"}
+    return out
+
+
+def not_in_catalog_fields(entry: dict) -> dict:
+    """The fields a census gap row carries for a program in the round, in a collected entry's shape (bar, flags:
+    codes; FLAG_WORDS holds each sentence): the round's letter, and, for A alone, that the college can correct it.
+    Never a status."""
+    out = {"not_in_catalog": entry["recommendation"], "bar": entry["bar"], "flags": [entry["code"]]}
+    if entry.get("college_can_correct"):
+        out["college_can_correct"] = True
+    return out
+
 def flag(code: str, words: str | None = None) -> dict:
     """One public flag: its code and its plain sentence (FLAG_WORDS, else the named gap's own GAPS sentence)."""
     return {"code": code, "words": words or FLAG_WORDS.get(code) or NG.GAPS.get(code) or code}
@@ -119,26 +179,131 @@ def units_factor(arith: dict | None) -> int:
     return int(round(UNITS_HIGH - (UNITS_HIGH - UNITS_LOW) * min(1.0, rel / UNITS_SPAN)))
 
 
-def title_award_match(src: dict | None) -> bool:
-    """Whether the record's page names the program's title and award (conversions 7 and 8): the capture's own label
-    (award 1, every title word) on a site page, or a PDF block whose heading names the program."""
+def page_key(url: str | None) -> str:
+    """One page's address as the shared-page test compares it: scheme and host in lower case, the path's closing
+    slash set aside. A fragment stays, since a PDF block is its page number (catalog.pdf#page=340)."""
+    u = urllib.parse.urlsplit((url or "").strip())
+    return urllib.parse.urlunsplit((u.scheme.lower(), u.netloc.lower(), u.path.rstrip("/"), u.query, u.fragment))
+
+
+def held_pages(srcs) -> dict:
+    """{page_key: the control numbers whose source holds that page} over one college's sources.json entries."""
+    out: dict = {}
+    for s in srcs or []:
+        so = s.get("source") if isinstance(s, dict) and isinstance(s.get("source"), dict) else None
+        if so and so.get("url"):
+            out.setdefault(page_key(so["url"]), set()).add(str(s.get("control_number")))
+    return out
+
+
+def shared_page(src: dict | None, held: dict | None) -> bool:
+    """Whether another program's source at the college holds this source's page (second reader, S752 finding 1:
+    Fullerton's Technical Theatre 18750 sat on Advanced Technical Theatre 42491's page)."""
     so = (src or {}).get("source") if isinstance((src or {}).get("source"), dict) else {}
+    if not held or not so.get("url"):
+        return False
+    return bool(held.get(page_key(so["url"]), set()) - {str((src or {}).get("control_number"))})
+
+
+_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+_YEAR = re.compile(r"\b(?:19|20)\d\d\b")
+# A code a heading prints (Certificate T0328, CC8025, Major #7640).
+_CODE = re.compile(r"#[\w.-]+|\b(?:[A-Z]?0*\d{5,}[A-Z]?|[A-Z]{1,3}\d{3,}[A-Z]?)\b")
+_UNITS = re.compile(r"\d+(?:\.\d+)?(?:\s*-\s*\d+(?:\.\d+)?)?\s*(?:units?|credits?)(?:\s+or\s+more)?", re.I)
+# The award words a heading prints beyond HEADING_AWARD (a degree "for Transfer", a "Degree Major", a certificate "of
+# Competency", an ADT, a "CA", Santa Ana's "(Transcripted)"), set aside from the title and the heading alike.
+_AWARD_MORE = re.compile(r"\b(?:degree\s+major|transfer\s+major|for\s+transfer|of\s+competency|competency|noncredit|"
+                         r"adt|ca|coa|cert|transcripted)\b", re.I)
+_PAREN = re.compile(r"\(([^)]*)\)")
+
+
+def _bare(s: str | None) -> str:
+    """A title or heading with its award words, printed codes, years and units figures set aside; a parenthesis
+    that held only those goes with them ("(Certificate T0328)", "(18 units or more)"), one that holds a word keeps it
+    ("Nursing: ADN Program (RN)", "Cosmetology (1000 hours)")."""
+    import _program_requirements_college as C
+
+    def one(x: str) -> str:
+        x = _UNITS.sub(" ", _CODE.sub(" ", _YEAR.sub(" ", x)))
+        return C.HEADING_AWARD.sub(" ", _AWARD_MORE.sub(" ", x))
+    return one(_PAREN.sub(lambda m: " %s " % one(m.group(1)), s or ""))
+
+
+def _numbers(s: str | None) -> set:
+    """The numbers a title or heading prints once _bare() has set its codes, years and units aside: Math 2.0's 2.0,
+    a Level 2's 2, Cosmetology's 1000 hours."""
+    return set(_NUMBER.findall(_bare(s)))
+
+
+def _fold(words) -> set:
+    """Title words with a plural read as its word (Science, Sciences)."""
+    return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words}
+
+
+def heading_exact(src: dict | None) -> str | bool:
+    """Whether the source's own heading (its h1, else its page title before the site's name) prints the program's
+    title exactly: its words, its award words set aside (_bare), are the title's words and no others, and its numbers
+    are the title's (2.0, a level). "award" where that heading also passes the reader's rule A with the program's award
+    (kb/_reader_page_checks.py heading_line), "title" where it prints no award rule A refuses (an A.A. never reads an
+    AA-T heading), else False. Second reader, S752 finding 1: "every title word" passed Technical Theatre on Advanced
+    Technical Theatre's page."""
+    import _program_requirements_college as C
+    import _program_requirements_pilot as P
+    s = src or {}
+    so = s.get("source") if isinstance(s.get("source"), dict) else {}
+    title, award = s.get("title") or "", s.get("award")
+    want = _fold(P.title_tokens(_bare(title)))
+    if not want:
+        return False
+    heads = [x for x in ((so.get("h1") or "").strip(),
+                         C.TITLE_SPLIT.split(so.get("title") or "", 1)[0].strip()) if x]
+    lt = C.LEVEL.search(title)
+    found = False
+    for head in heads:
+        head = " ".join(head.split())
+        if _fold(P.title_tokens(_bare(head))) != want or _numbers(head) != _numbers(title):
+            continue
+        lh = C.LEVEL.search(head)
+        if (lt or lh) and not (lt and lh and lt.group(1).lower() == lh.group(1).lower()):
+            continue
+        if RC.heading_line([head], title, award) >= 0:
+            return "award"
+        if C.HEADING_AWARD.search(head):
+            continue      # it prints an award rule A refuses for this program's (an AA-T for an A.A.)
+        found = "title"   # the title exactly, the award left to the capture's label
+    return found
+
+
+def title_award_match(src: dict | None, held: dict | None = None) -> bool:
+    """Whether the record's page is the program's own by its title and award (conversions 7 and 8): no other
+    program's source at the college holds the page (held: held_pages() of its sources.json), its heading prints the
+    title exactly with no award rule A refuses (heading_exact), and the award is named: the capture's label (award 1,
+    every title word) on a site page, rule A's heading_named on a PDF block."""
+    so = (src or {}).get("source") if isinstance((src or {}).get("source"), dict) else {}
+    if shared_page(src, held):
+        return False
     lab = so.get("label") if isinstance(so.get("label"), dict) else {}
-    if lab.get("award") == 1 and float(lab.get("title") or 0) >= 0.99:
-        return True
-    return (src or {}).get("method") == "pdf_pages" and so.get("heading_named") is True
+    exact = heading_exact(src)
+    if (src or {}).get("method") == "pdf_pages":
+        return bool(exact) and so.get("heading_named") is True
+    return bool(exact) and lab.get("award") == 1 and float(lab.get("title") or 0) >= 0.99
 
 
-def refusal(filed: dict | None, src: dict | None = None) -> str | None:
+def refusal(filed: dict | None, src: dict | None = None, held: dict | None = None) -> str | None:
     """Why a filed record stays hard (scores 0, never filed or counted), or None. Only what is known wrong or is no
     record: an extraction error or a record with no blocks, and a page that places none of the state's listed courses
-    whose heading does not name the program's title and award (another program's page)."""
+    and is not the program's own by title and award (title_award_match: another program's source holds it, or its
+    heading does not print the program's title exactly with its award). held: held_pages() of the college's
+    sources.json; every reader that has the college's sources passes it."""
     f = filed or {}
     rec = f.get("record")
     if f.get("error") or not isinstance(rec, dict) or not isinstance(rec.get("blocks"), list):
         return "no record: %s" % (str(f.get("error"))[:80] if f.get("error") else "the read gave no blocks")
-    if S.places_none(f.get("score")) and not title_award_match(src):
-        return "another program's page: it places none of the listed courses and its heading does not name the " \
+    if S.places_none(f.get("score")) and not title_award_match(src, held):
+        if shared_page(src, held):
+            return "another program's page: it places none of the listed courses and another program's source at " \
+                   "the college holds the page"
+        return "another program's page: it places none of the listed courses and its heading does not print the " \
                "program's title and award"
     return None
 
@@ -148,14 +313,15 @@ def _gap_names(score: dict) -> list[str]:
 
 
 def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = None, kept_failing: bool = False,
-           method: str | None = None, year_ok: bool | None = True) -> dict:
+           method: str | None = None, year_ok: bool | None = True, held: dict | None = None) -> dict:
     """The bar and the flags of one filed record. src: its sources.json entry (labels, text length, method); lookup:
     its capture's page-finder measures, {"self_test": ncl_self_test(), "found_read": ncl_found_recall()}, for a
     record read from a found page; kept_failing: the latest read reached no page and this earlier record stands
-    (conversion 9). Returns {BAR: ..., FLAGS: [...], "refused": why or None}; a refused record's value is 0."""
+    (conversion 9); held: held_pages() of the college's sources.json (refusal). Returns {BAR: ..., FLAGS: [...],
+    "refused": why or None}; a refused record's value is 0."""
     filed = filed or {}
     sc = filed.get("score") or {}
-    why = refusal(filed, src)
+    why = refusal(filed, src, held)
     if why:
         return {BAR: {"value": 0, "factors": {}, "discounts": {}, "formula": FORMULA}, FLAGS: [], "refused": why}
     gaps = _gap_names(sc)
@@ -249,7 +415,8 @@ def self_test_factor(test: dict) -> int:
     return int(round(100 * max(0, good) / n))
 
 
-def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None = None) -> dict | None:
+def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None = None,
+                held: dict | None = None) -> dict | None:
     """The census's reading of a live row that does not pass on the tab (conversions 1, 3 and 12): the row is
     collected, with the bar and flags the load wrote (checks.confidence_bar, checks.flags) or, for a row loaded before
     they existed, those assess() gives its filed record where the row's checks still agree with it, else those its
@@ -260,7 +427,7 @@ def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None
     if isinstance(c.get(BAR), dict) and isinstance(c.get(FLAGS), list):
         return {BAR: c[BAR], FLAGS: c[FLAGS], "refused": None}
     if filed and isinstance(filed.get("record"), dict) and _agrees(c, filed.get("score") or {}):
-        return assess(filed, src)
+        return assess(filed, src, held=held)
     factors, flags = {}, [flag(g) for g in c.get("gaps") or []]
     conf = c.get("confidence") if isinstance(c.get("confidence"), dict) else {}
     factors.update({k: v for k, v in conf.items() if isinstance(v, (int, float))})

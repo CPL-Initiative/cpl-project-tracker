@@ -3,7 +3,7 @@
 {"cn":"23075","title":"Automotive Chassis Technology","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"10131","title":"Insurance and Coding","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"39306","title":"Mandarin Translation and Interpretation","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"45279","title":"Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"45279","title":"Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"05994","title":"Child Development","award":"A.A. Degree","cause":"units_incomplete","lever":"reconcile_steps","url":"https://deanza.elumenapp.com/catalog/2026-2027/program/child-development-fall-2025"},
 {"cn":"32006","title":"Early Childhood Education","award":"A.S. T Degree","cause":"units_incomplete","lever":"reconcile_steps","url":"https://deanza.elumenapp.com/catalog/2026-2027/program/early-childhood-education-for-transfer-fall-2025"},
 {"cn":"10137","title":"Energy Management and Building Science","award":"A.S. Degree","cause":"units_incomplete","lever":"reconcile_steps","url":"https://deanza.elumenapp.com/catalog/2026-2027/program/energy-management-and-building-science-fall-2025v2"},

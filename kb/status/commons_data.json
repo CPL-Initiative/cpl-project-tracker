@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-29T00:04:00Z",
+ "written_at": "2026-11-29T00:54:32Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -168,8 +168,8 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 18979,
-  "gap": 3356,
+  "passing": 18958,
+  "gap": 3377,
   "with_gap": 117,
   "cost_usd": 1341.49,
   "passed_at_read": 16589,
@@ -190,8 +190,8 @@
  "census_check": {
   "universe": 22335,
   "passing": 17012,
-  "gap": 3356,
-  "collected_with_gaps": 1967,
+  "gap": 3377,
+  "collected_with_gaps": 1946,
   "discontinued": 0
  },
  "census_live": {
@@ -212,11 +212,12 @@
    "harvested": true,
    "slug": "allan_hancock",
    "programs": 226,
-   "passing": 156,
-   "gap": 70,
+   "passing": 154,
+   "gap": 72,
    "causes": {
     "no_closed_list": 47,
-    "page_not_found": 23
+    "page_not_found": 23,
+    "places_none": 2
    },
    "census_causes": {
     "no_closed_list": 47,
@@ -272,7 +273,8 @@
    "run": "45605429253",
    "levers": {
     "program_course_file_check": 47,
-    "reader_page_search": 23
+    "reader_page_search": 23,
+    "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
@@ -2554,12 +2556,12 @@
    "harvested": true,
    "slug": "college_of_the_desert",
    "programs": 374,
-   "passing": 333,
-   "gap": 41,
+   "passing": 332,
+   "gap": 42,
    "causes": {
     "no_closed_list": 7,
     "page_not_found": 7,
-    "places_none": 27
+    "places_none": 28
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -2623,7 +2625,7 @@
    "read_seconds": 494.7,
    "run": "43421133593",
    "levers": {
-    "reader_page_assignment": 27,
+    "reader_page_assignment": 28,
     "program_course_file_check": 7,
     "reader_page_search": 7
    },
@@ -4061,12 +4063,12 @@
    "harvested": true,
    "slug": "east_los_angeles",
    "programs": 234,
-   "passing": 137,
-   "gap": 97,
+   "passing": 136,
+   "gap": 98,
    "causes": {
     "no_closed_list": 85,
     "page_not_found": 11,
-    "places_none": 1
+    "places_none": 2
    },
    "census_causes": {
     "no_closed_list": 87,
@@ -4135,7 +4137,7 @@
    "levers": {
     "program_course_file_check": 85,
     "reader_page_search": 11,
-    "reader_page_assignment": 1
+    "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
@@ -4751,12 +4753,12 @@
    "harvested": true,
    "slug": "fullerton",
    "programs": 332,
-   "passing": 317,
-   "gap": 15,
+   "passing": 316,
+   "gap": 16,
    "causes": {
     "no_closed_list": 6,
     "page_not_found": 8,
-    "places_none": 1
+    "places_none": 2
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -4811,7 +4813,7 @@
    "levers": {
     "reader_page_search": 8,
     "program_course_file_check": 6,
-    "reader_page_assignment": 1
+    "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
@@ -4851,11 +4853,12 @@
    "harvested": true,
    "slug": "gavilan",
    "programs": 135,
-   "passing": 105,
-   "gap": 30,
+   "passing": 104,
+   "gap": 31,
    "causes": {
     "no_closed_list": 15,
-    "page_not_found": 15
+    "page_not_found": 15,
+    "places_none": 1
    },
    "census_causes": {
     "no_closed_list": 15,
@@ -4909,7 +4912,8 @@
    "run": "44090922437",
    "levers": {
     "program_course_file_check": 15,
-    "reader_page_search": 15
+    "reader_page_search": 15,
+    "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
@@ -5166,12 +5170,12 @@
    "harvested": true,
    "slug": "grossmont",
    "programs": 187,
-   "passing": 145,
-   "gap": 42,
+   "passing": 144,
+   "gap": 43,
    "causes": {
     "no_closed_list": 31,
     "page_not_found": 10,
-    "places_none": 1
+    "places_none": 2
    },
    "census_causes": {
     "coverage_fails": 5,
@@ -5240,7 +5244,7 @@
    "levers": {
     "program_course_file_check": 31,
     "reader_page_search": 10,
-    "reader_page_assignment": 1
+    "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
@@ -6089,12 +6093,12 @@
    "harvested": true,
    "slug": "long_beach_city",
    "programs": 391,
-   "passing": 351,
-   "gap": 40,
+   "passing": 350,
+   "gap": 41,
    "causes": {
     "no_closed_list": 6,
     "page_not_found": 16,
-    "places_none": 18
+    "places_none": 19
    },
    "census_causes": {
     "no_closed_list": 3,
@@ -6152,7 +6156,7 @@
    "read_seconds": 10701.5,
    "run": "39891611701",
    "levers": {
-    "reader_page_assignment": 18,
+    "reader_page_assignment": 19,
     "reader_page_search": 16,
     "program_course_file_check": 6
    },
@@ -6398,11 +6402,12 @@
    "harvested": true,
    "slug": "los_angeles_mission",
    "programs": 160,
-   "passing": 129,
-   "gap": 31,
+   "passing": 127,
+   "gap": 33,
    "causes": {
     "no_closed_list": 18,
-    "page_not_found": 13
+    "page_not_found": 13,
+    "places_none": 2
    },
    "census_causes": {
     "coverage_fails": 2,
@@ -6458,7 +6463,8 @@
    "run": "44475511939",
    "levers": {
     "program_course_file_check": 18,
-    "reader_page_search": 13
+    "reader_page_search": 13,
+    "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
@@ -6705,11 +6711,12 @@
    "harvested": true,
    "slug": "los_angeles_trade_technical",
    "programs": 211,
-   "passing": 169,
-   "gap": 42,
+   "passing": 168,
+   "gap": 43,
    "causes": {
     "no_closed_list": 23,
-    "page_not_found": 19
+    "page_not_found": 19,
+    "places_none": 1
    },
    "census_causes": {
     "coverage_fails": 3,
@@ -6763,7 +6770,8 @@
    "run": "44475507447",
    "levers": {
     "program_course_file_check": 23,
-    "reader_page_search": 19
+    "reader_page_search": 19,
+    "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
@@ -6803,12 +6811,12 @@
    "harvested": true,
    "slug": "los_angeles_valley",
    "programs": 237,
-   "passing": 218,
-   "gap": 19,
+   "passing": 217,
+   "gap": 20,
    "causes": {
     "no_closed_list": 4,
     "page_not_found": 8,
-    "places_none": 7
+    "places_none": 8
    },
    "census_causes": {
     "no_closed_list": 5,
@@ -6862,8 +6870,8 @@
    "read_seconds": 137.5,
    "run": "41188677929",
    "levers": {
+    "reader_page_assignment": 8,
     "reader_page_search": 8,
-    "reader_page_assignment": 7,
     "program_course_file_check": 4
    },
    "collection": {
@@ -7497,12 +7505,12 @@
    "harvested": true,
    "slug": "mission",
    "programs": 124,
-   "passing": 110,
-   "gap": 14,
+   "passing": 109,
+   "gap": 15,
    "causes": {
     "no_closed_list": 7,
     "page_not_found": 5,
-    "places_none": 2
+    "places_none": 3
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -7561,7 +7569,7 @@
    "levers": {
     "program_course_file_check": 7,
     "reader_page_search": 5,
-    "reader_page_assignment": 2
+    "reader_page_assignment": 3
    },
    "collection": {
     "program_reader": {
@@ -7711,11 +7719,11 @@
    "harvested": true,
    "slug": "monterey_peninsula",
    "programs": 206,
-   "passing": 202,
-   "gap": 4,
+   "passing": 201,
+   "gap": 5,
    "causes": {
     "extraction_error": 3,
-    "places_none": 1
+    "places_none": 2
    },
    "census_causes": {
     "coverage_fails": 3,
@@ -7772,7 +7780,7 @@
    "run": "42195216637",
    "levers": {
     "paid_read": 3,
-    "reader_page_assignment": 1
+    "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
@@ -8013,11 +8021,12 @@
    "harvested": true,
    "slug": "mt_san_antonio",
    "programs": 469,
-   "passing": 389,
-   "gap": 80,
+   "passing": 387,
+   "gap": 82,
    "causes": {
     "no_closed_list": 38,
-    "page_not_found": 42
+    "page_not_found": 42,
+    "places_none": 2
    },
    "census_causes": {
     "no_closed_list": 41,
@@ -8071,7 +8080,8 @@
    "run": "46124747415",
    "levers": {
     "reader_page_search": 42,
-    "program_course_file_check": 38
+    "program_course_file_check": 38,
+    "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
@@ -9517,12 +9527,12 @@
    "harvested": true,
    "slug": "sacramento_city",
    "programs": 227,
-   "passing": 203,
-   "gap": 24,
+   "passing": 202,
+   "gap": 25,
    "causes": {
     "no_closed_list": 19,
     "page_not_found": 2,
-    "places_none": 3
+    "places_none": 4
    },
    "census_causes": {
     "coverage_fails": 3,
@@ -9579,7 +9589,7 @@
    "run": "45771862247",
    "levers": {
     "program_course_file_check": 19,
-    "reader_page_assignment": 3,
+    "reader_page_assignment": 4,
     "reader_page_search": 2
    },
    "collection": {
@@ -9931,11 +9941,12 @@
    "harvested": true,
    "slug": "san_diego_of_continuing_education",
    "programs": 144,
-   "passing": 100,
-   "gap": 44,
+   "passing": 99,
+   "gap": 45,
    "causes": {
     "no_closed_list": 24,
-    "page_not_found": 20
+    "page_not_found": 20,
+    "places_none": 1
    },
    "census_causes": {
     "no_closed_list": 24,
@@ -9989,7 +10000,8 @@
    "run": "45784241940",
    "levers": {
     "program_course_file_check": 24,
-    "reader_page_search": 20
+    "reader_page_search": 20,
+    "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
@@ -10650,11 +10662,12 @@
    "harvested": true,
    "slug": "santa_monica",
    "programs": 256,
-   "passing": 234,
-   "gap": 22,
+   "passing": 233,
+   "gap": 23,
    "causes": {
     "no_closed_list": 13,
-    "page_not_found": 9
+    "page_not_found": 9,
+    "places_none": 1
    },
    "census_causes": {
     "coverage_fails": 1,
@@ -10709,7 +10722,8 @@
    "run": "44885033145",
    "levers": {
     "program_course_file_check": 13,
-    "reader_page_search": 9
+    "reader_page_search": 9,
+    "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
@@ -11305,11 +11319,12 @@
    "harvested": true,
    "slug": "solano_community",
    "programs": 171,
-   "passing": 159,
-   "gap": 12,
+   "passing": 157,
+   "gap": 14,
    "causes": {
     "no_closed_list": 5,
-    "page_not_found": 7
+    "page_not_found": 7,
+    "places_none": 2
    },
    "census_causes": {
     "no_closed_list": 6,
@@ -11371,7 +11386,8 @@
    "run": "45840125172",
    "levers": {
     "reader_page_search": 7,
-    "program_course_file_check": 5
+    "program_course_file_check": 5,
+    "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {

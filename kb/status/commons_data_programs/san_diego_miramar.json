@@ -20,8 +20,8 @@
 {"cn":"31616","title":"Physics","award":"A.S. T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18186","title":"Pre-Engineering Studies","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"22273","title":"Professional Piloting","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"30512","title":"Graphics","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"30532","title":"Graphics","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"30512","title":"Graphics","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
+{"cn":"30532","title":"Graphics","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"18184","title":"Occupational/Technical Studies","award":"A.S. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://sdccd.curriqunet.com/catalog/iq/20879/20988/20089","units":{"sum":[17.0,19.0],"printed":[18.0,18.0],"status":"unequal","measure":"units","against":"program"}},
 {"cn":"18232","title":"World Language Studies","award":"A.A. Degree","cause":"units_unequal","lever":"reconcile_steps","url":"https://sdccd.curriqunet.com/catalog/iq/20879/20988/20129","units":{"sum":[33.0,40.0],"printed":[18.0,20.0],"status":"unequal","measure":"units","against":"program"}}
 ]}

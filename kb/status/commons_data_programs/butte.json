@@ -25,5 +25,5 @@
 {"cn":"01363","title":"Social and Behavioral Science","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"44891","title":"Cal-GETC","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"16226","title":"Child Development","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"30774","title":"Noncredit Certificate of Competency in ESL","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null}
+{"cn":"30774","title":"Noncredit Certificate of Competency in ESL","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]}
 ]}

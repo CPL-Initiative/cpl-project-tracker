@@ -41,7 +41,7 @@
 {"cn":"04993","title":"Media Communications: Audio Production","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"21367","title":"Media Communications: Audio Production","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"04992","title":"Media Communications: Cross-Media Journalism","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"08767","title":"Media Communications: Video Production","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
+{"cn":"08767","title":"Media Communications: Video Production","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"21368","title":"Media Communications: Video Production","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"42576","title":"Prep Cook","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"19821","title":"University Studies: Communication and Language Arts","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},

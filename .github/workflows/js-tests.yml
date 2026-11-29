@@ -1306,6 +1306,10 @@ jobs:
       - name: No hard gates, the confidence bar and its flags (S752)
         if: matrix.shard == 5
         run: python3 tests/program_confidence_bar_s752_test.py
+      # S752 second reader, finding 1: the title-and-award check's self-recall on the committed held answers.
+      - name: The title-and-award check, self-recall on held answers (S752)
+        if: matrix.shard == 5
+        run: python3 tests/program_title_award_self_recall_s752_test.py
       # S742: a compact live read (live_runs grouped by run, a count and an md5 a college) expands to keep-better's
       # shape only when it checks out against itself.
       - name: Live read, the compact form expanded and checked (S742)

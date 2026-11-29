@@ -614,9 +614,10 @@ def college_records(pilot_keys: set) -> list[tuple]:
             if filed.get("error") or not filed.get("record") or \
                     (filed["college"], filed["control_number"]) in pilot_keys:
                 continue
-            if places_none(filed.get("score")) and B.refusal(filed, source_of(path, filed)):
+            if places_none(filed.get("score")) and B.refusal(filed, source_of(path, filed), held_of(path)):
                 # another program's page: Sam, Open Asks Sheet 62 card 1 ("remove them"). Since S752 (conversion 8)
-                # one whose page names the program's title and award shows, flagged places_none_of_list.
+                # one whose page names the program's title and award, and no other program's source holds, shows,
+                # flagged places_none_of_list (second reader, S752 finding 1).
                 continue
             out.append(("%s_%s" % (os.path.basename(folder), filed["control_number"]), path, filed, cap))
     return out
@@ -981,10 +982,11 @@ def displayed(work: list) -> list:
 
 
 _SOURCES_CACHE: dict = {}
+_HELD_CACHE: dict = {}
 
 
-def source_of(path: str, filed: dict) -> dict | None:
-    """The record's entry in its college's sources.json (records/<cn>.json sits one folder below it), or None."""
+def _college_sources(path: str) -> dict:
+    """{control number: entry} of the sources.json beside a record (records/<cn>.json sits one folder below it)."""
     folder = os.path.dirname(os.path.dirname(path))
     if folder not in _SOURCES_CACHE:
         try:
@@ -992,12 +994,25 @@ def source_of(path: str, filed: dict) -> dict | None:
                 _SOURCES_CACHE[folder] = {str(e.get("control_number")): e for e in json.load(fh) if isinstance(e, dict)}
         except (OSError, ValueError):
             _SOURCES_CACHE[folder] = {}
-    return _SOURCES_CACHE[folder].get(str(filed.get("control_number")))
+    return _SOURCES_CACHE[folder]
+
+
+def source_of(path: str, filed: dict) -> dict | None:
+    """The record's entry in its college's sources.json, or None."""
+    return _college_sources(path).get(str(filed.get("control_number")))
+
+
+def held_of(path: str) -> dict:
+    """The pages the college's sources hold (B.held_pages), so a page another program holds is never this one's."""
+    folder = os.path.dirname(os.path.dirname(path))
+    if folder not in _HELD_CACHE:
+        _HELD_CACHE[folder] = B.held_pages(_college_sources(path).values())
+    return _HELD_CACHE[folder]
 
 
 def bar_of_filed(path: str, filed: dict) -> dict:
     """The record's confidence bar and flags (kb/_program_confidence_bar.py assess), from its sources.json entry."""
-    return B.assess(filed, source_of(path, filed))
+    return B.assess(filed, source_of(path, filed), held=held_of(path))
 
 
 # ── assemble ─────────────────────────────────────────────────────────────────────

@@ -235,8 +235,10 @@ check(nr[B.BAR]["value"] == 60 and nr[B.FLAGS][0]["code"] == "listed_twice" and 
 # ── conversion 7: MIN_COVERAGE converts where the title and award match ────
 import _program_requirements_extract as X  # noqa: E402
 
-LOW = {"method": "sitemap_page", "coverage": 0.33, "text": "Viticulture A.S.\nVIT 101 3",
-       "source": {"url": "https://c.edu/programs/viticulture-as.php", "label": {"award": 1, "title": 1.0}}}
+LOW = {"control_number": "70001", "title": "Viticulture", "award": "A.S. Degree", "method": "sitemap_page",
+       "coverage": 0.33, "text": "Viticulture A.S.\nVIT 101 3",
+       "source": {"url": "https://c.edu/programs/viticulture-as.php", "h1": "Viticulture Associate in Science",
+                  "label": {"award": 1, "title": 1.0}}}
 check(X.sendable(LOW) and not X.sendable(dict(LOW, source=dict(LOW["source"], label={"award": 0, "title": 1.0})))
       and not X.sendable(dict(LOW, source=dict(LOW["source"], label={"award": 1, "title": 0.75})))
       and not X.sendable(dict(LOW, text="")) and X.sendable(dict(LOW, coverage=0.6, source={}))
@@ -276,8 +278,11 @@ check(C.low_coverage_source("Fixture College", VIT_PROG, REG7, dict(NM, url=desc
 
 # ── conversion 8: places_none converts only after a title-and-award check ──
 PN = filed(score(cov=True, placed=0, listed=6), "P1")
-OWN = {"method": "sitemap_page", "source": {"url": "https://c.edu/p1.php", "label": {"award": 1, "title": 1.0}}}
-OTHER = {"method": "sitemap_page", "source": {"url": "https://c.edu/p1.php", "label": {"award": 0, "title": 1.0}}}
+OWN = {"control_number": "P1", "title": "Technical Theatre", "award": "Certificate of Achievement",
+       "method": "sitemap_page", "source": {"url": "https://c.edu/p1.php", "h1": "Technical Theatre Certificate",
+                                            "label": {"award": 1, "title": 1.0}}}
+OTHER = dict(OWN, control_number="P2", source=dict(OWN["source"], url="https://c.edu/p2.php",
+                                                   label={"award": 0, "title": 1.0}))
 r8 = B.assess(PN, OWN)
 check(r8["refused"] is None and "places_none_of_list" in [f["code"] for f in r8[B.FLAGS]]
       and r8[B.BAR]["factors"]["course_list_match"] == B.PLACES_NONE_LIST and r8[B.BAR]["value"] == 10,
@@ -285,10 +290,11 @@ check(r8["refused"] is None and "places_none_of_list" in [f["code"] for f in r8[
 r8x = B.assess(PN, OTHER)
 check(r8x["refused"] and r8x[B.BAR]["value"] == 0 and r8x[B.FLAGS] == [] and B.assess(PN)["refused"],
       "KEEP HARD, known wrong: the same record on a page whose heading misses the award scores 0 and is refused")
-check(B.title_award_match({"method": "pdf_pages", "source": {"heading_named": True}})
-      and not B.title_award_match({"method": "pdf_pages", "source": {"heading_named": False}}),
+PDF = {"title": "Fire Technology", "award": "Certificate of Achievement", "method": "pdf_pages",
+       "source": {"url": "https://c.edu/catalog.pdf#page=283", "h1": "Fire Technology", "heading_named": True}}
+check(B.title_award_match(PDF) and not B.title_award_match(dict(PDF, source=dict(PDF["source"], heading_named=False))),
       "a PDF block passes the check when its heading names the program")
-r = census_of({"P1": dict(OWN, title="P1"), "P2": dict(OTHER, title="P2")},
+r = census_of({"P1": OWN, "P2": OTHER},
               {"P1": filed(score(cov=True, placed=0, listed=6, arith="unequal"), "P1"),
                "P2": filed(score(cov=True, placed=0, listed=6, arith="unequal"), "P2")})
 check(collected(r).get("P1", {}).get("bar") == 10 and "P2" not in collected(r)
@@ -344,6 +350,172 @@ check("course_added" in [f["code"] for f in r12[B.FLAGS]] and r12[B.BAR]["factor
       "a record with one unmarked added course of five carries course_added, its list score 80: %r" % r12[B.BAR])
 check(collected(census_of({"A1": "sitemap_page"}, {"A1": f12})).get("A1", {}).get("bar") == 80,
       "the census collects it")
+
+
+# ── second reader, S752 finding 1: the program's own page by title and award, never a related one ──
+# "Every title word" passed Fullerton's Technical Theatre (18750) on Advanced Technical Theatre's (42491) page. The
+# check now asks the heading for the title exactly, and refuses a page another program's source at the college holds.
+FUL_URL = ("https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/"
+           "advanced-technical-theatre-certificate/")
+COA = "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units"
+TT = {"control_number": "18750", "title": "Technical Theatre", "award": COA, "method": "sitemap_page",
+      "source": {"url": FUL_URL, "title": "Advanced Technical Theatre Certificate < Fullerton College",
+                 "h1": "Advanced Technical Theatre Certificate", "label": {"award": 1, "title": 1.0}}}
+ATT = dict(TT, control_number="42491", title="Advanced Technical Theatre")
+TT_PN = filed(score(cov=True, placed=0, listed=9), "18750", "Fullerton College")
+check(not B.title_award_match(TT) and B.assess(TT_PN, TT)["refused"] and B.assess(TT_PN, TT)[B.BAR]["value"] == 0,
+      "KEEP HARD: Technical Theatre on Advanced Technical Theatre's page prints every title word but not the title; "
+      "it scores 0 and never loads")
+HELD = B.held_pages([TT, ATT])
+check(B.title_award_match(ATT) and B.title_award_match(ATT, B.held_pages([ATT]))
+      and not B.title_award_match(ATT, HELD)
+      and "another program's source" in B.refusal(filed(score(cov=True, placed=0, listed=9), "42491"), ATT, HELD),
+      "KEEP HARD: a page another program's source at the college holds is never the program's own, however its "
+      "heading reads; alone on its page, the same source passes")
+check(B.page_key(FUL_URL) == B.page_key(FUL_URL.rstrip("/"))
+      and B.page_key("https://C.EDU/x.pdf#page=3") != B.page_key("https://c.edu/x.pdf#page=4"),
+      "a page's address is compared without its closing slash; a PDF block keeps its page number")
+EXACT = [("Viticulture Level 2", "Viticulture Level 1 - Certificate of Achievement", COA, False),
+         ("Viticulture Level 1", "Viticulture Level 1 - Certificate of Achievement", COA, True),
+         ("Mathematics", "Mathematics 2.0 Associate in Science for Transfer", "A.S. T Degree", False),
+         ("Spanish", "Spanish (AA-T)", "A.A. Degree", False),
+         ("Medical Assisting: Administrative Option", "Medical Assisting: Combined Administrative/Clinical", COA, False),
+         ("Cosmetology", "Cosmetology Associate in Science Degree (1000 hours)", "A.S. Degree", False),
+         ("Industrial Design Engineering - Level III", "Industrial Design Engineering - Level III (Certificate T0328)",
+          COA, True),
+         ("Economics", "Economics – Associate in Arts Degree for Transfer", "A.A- T Degree", True),
+         ("Data Science", "Data Science - A.S. Degree Major (18 units or more)", "A.S. Degree", True),
+         ("Nursing: ADN Program (RN)", "Nursing: ADN Program (RN)", "A.S. Degree", True)]
+got = [(t, bool(B.heading_exact({"title": t, "award": a, "source": {"h1": h}}))) for t, h, a, _ in EXACT]
+check(got == [(t, want) for t, _, _, want in EXACT],
+      "the heading prints the title exactly: a level, a 2.0, an AA-T for an A.A., a sister option or an hours "
+      "figure refuses it; award words, a printed code and a units figure are set aside: %r" % got)
+
+# The three readers that judge a record pass the college's held pages: the census, the load and the display build.
+# P3 places none of its list on its own-titled page, which P4 (a passing record) holds too; P5 is alone on its page.
+P3 = {"control_number": "P3", "title": "Welding", "award": "A.S. Degree", "method": "sitemap_page",
+      "source": {"url": "https://c.edu/welding/", "h1": "Welding Associate in Science",
+                 "label": {"award": 1, "title": 1.0}}}
+P4 = dict(P3, control_number="P4", title="Welding Technology", award="Certificate of Achievement",
+          source=dict(P3["source"], url="https://c.edu/welding"))
+P5 = dict(P3, control_number="P5", source=dict(P3["source"], url="https://c.edu/welding-own"))
+F3 = filed(score(cov=True, placed=0, listed=6, arith="unequal"), "P3")
+F5 = filed(score(cov=True, placed=0, listed=6, arith="unequal"), "P5")
+r = census_of({"P3": P3, "P4": P4, "P5": P5}, {"P3": F3, "P4": filed(score(), "P4"), "P5": F5})
+check("P3" not in collected(r) and collected(r).get("P5", {}).get("bar") == 10
+      and {p["control_number"]: p["cause"] for p in r["programs"]} == {"P3": "places_none"},
+      "the census keeps a page another program's source holds in the gap as places_none, and collects one alone on "
+      "its own page at bar 10: %r" % {p["control_number"]: p["cause"] for p in r["programs"]})
+tmp = tempfile.mkdtemp()
+try:
+    d = os.path.join(tmp, "alpha")
+    os.makedirs(os.path.join(d, "records"))
+    json.dump({"college": "Alpha College", "catalog_year": "2026-2027"}, open(os.path.join(d, "capture.json"), "w"))
+    json.dump({}, open(os.path.join(d, "summary.json"), "w"))
+    json.dump([P3, P4, P5], open(os.path.join(d, "sources.json"), "w"))
+    for cn, f in (("P3", F3), ("P4", filed(score(), "P4")), ("P5", F5)):
+        json.dump(dict(f, college="Alpha College", extracted_run="37961137169", error=None),
+                  open(os.path.join(d, "records", cn + ".json"), "w"))
+    rows, skipped = C.load_rows("Alpha College", folder=d)
+    check(sorted(x["control_number"] for x in rows) == ["P4", "P5"]
+          and [(x["control_number"], x["why"]) for x in skipped]
+          == [("P3", "places none of its listed courses (another program's page)")],
+          "the load skips the record on a page another program's source holds and posts the one on its own page: "
+          "%r" % skipped)
+    import _build_roep_display as D  # noqa: E402
+    keep, D.COLLEGE_RECORDS = D.COLLEGE_RECORDS, tmp
+    D._SOURCES_CACHE.clear()
+    D._HELD_CACHE.clear()
+    try:
+        shown = sorted(k for k, _, _, _ in D.college_records(set()))
+    finally:
+        D.COLLEGE_RECORDS = keep
+        D._SOURCES_CACHE.clear()
+        D._HELD_CACHE.clear()
+    check(shown == ["alpha_P4", "alpha_P5"], "the display build leaves out the same record: %r" % shown)
+finally:
+    shutil.rmtree(tmp)
+
+# ── second reader, S752 finding 2: one page is never filed for two programs ──
+# Bakersfield's IGETC pair (36745, 36746) and Moreno Valley's 37393 and 37431 each put one near-miss page on two
+# programs, since taken was built once. The capture grows taken as it files, and unshare_low_coverage() takes back a
+# low-coverage filing whose page another program's source holds or another program's near miss claims.
+VIT2 = dict(VIT_PROG, control_number="70002")
+NF1 = dict(C.source_record("Fixture College", VIT_PROG, REG7, None, "not_found"), near_miss=NM)
+NF2 = dict(C.source_record("Fixture College", VIT2, REG7, None, "not_found"), near_miss=NM)
+recs = [C.low_coverage_source("Fixture College", VIT_PROG, REG7, NM, [vit_page()], set()), NF2]
+back = C.unshare_low_coverage(recs, {"70001": NF1}, [VIT_PROG, VIT2], [vit_page()])
+check(back == ["70001"] and recs[0]["method"] == "not_found" and recs[0]["near_miss"]["shared_page"] == ["70002"],
+      "a near-miss page two programs claim is filed for neither: %r" % back)
+lone = [C.low_coverage_source("Fixture College", VIT_PROG, REG7, NM, [vit_page()], set())]
+check(C.unshare_low_coverage(lone, {"70001": NF1}, [VIT_PROG], [vit_page()]) == [] and lone[0]["low_coverage"],
+      "a near-miss page one program claims alone stays filed")
+LINK = C.source_record("Fixture College", VIT2, REG7, {"url": VIT_URL + "/", "got": {}, "coverage": 0.9, "found": {},
+                                                        "text": "x"}, "link_search")
+two = [C.low_coverage_source("Fixture College", VIT_PROG, REG7, NM, [vit_page()], set()), LINK]
+check(C.unshare_low_coverage(two, {"70001": NF1}, [VIT_PROG, VIT2], [vit_page()]) == ["70001"],
+      "a near-miss filing on a page a later link search filed for another program is taken back")
+check(C.low_coverage_source("Fixture College", VIT_PROG, REG7, NM, [vit_page()], {VIT_URL + "/"}) is None,
+      "taken is compared by page address, its closing slash aside")
+check(C.low_coverage_source("Fixture College", dict(VIT_PROG, title="Viticulture Management"), REG7, NM,
+                            [vit_page()], set()) is None,
+      "a near miss whose heading does not print the title exactly (the old label rule passed it) is never filed")
+
+
+# ── the programs absent from their live 2026-27 catalogs (Sam, 2026-11-28, r-not-in-catalog-abc-sam-2026-11-28) ──
+# COBIx's round of 385: A (27) likely discontinued, the college can correct it; B (49) real programs the catalog does
+# not print; C (309) not in the current catalog, to verify, no college ask. Each keeps its COCI status (Active) and
+# its place in the gap and the Active universe; the round adds a flag and a low bar, never a status or a Teachout.
+NIC = B.not_in_catalog_round()
+NIC_FILE = json.load(open(B.NOT_IN_CATALOG_ROUND))
+by_letter = {k: sum(1 for v in NIC.values() if v["recommendation"] == k) for k in "ABC"}
+check(by_letter == {"A": 27, "B": 49, "C": 309} and len(NIC) == 385 == len(NIC_FILE["programs"])
+      and NIC_FILE["totals"] == {"A": 27, "B": 49, "C": 309, "n": 385},
+      "the round's file holds 27 A, 49 B and 309 C, one entry each by slug and control number: %r" % by_letter)
+check(all(p["coci_status"] == "Active" for p in NIC_FILE["programs"])
+      and not any("teachout" in str(p.get("coci_status")).lower() for p in NIC_FILE["programs"]),
+      "every program in the round is Active in COCI, none Teachout")
+fields = {k: B.not_in_catalog_fields({"recommendation": k, "code": c, "bar": b, "college_can_correct": k == "A"})
+          for k, (c, b) in B.NOT_IN_CATALOG.items()}
+check(all(set(f) <= {"not_in_catalog", "bar", "flags", "college_can_correct"} for f in fields.values())
+      and not any("status" in k or "teachout" in k.lower() for f in fields.values() for k in f)
+      and not any("teachout" in c for c, _ in B.NOT_IN_CATALOG.values())
+      and fields["A"]["flags"] == ["likely_discontinued"] and fields["A"].get("college_can_correct") is True
+      and fields["B"]["flags"] == ["not_in_current_catalog"] and "college_can_correct" not in fields["B"]
+      and fields["C"]["flags"] == ["not_in_current_catalog_verify"] and "college_can_correct" not in fields["C"]
+      and all(f["bar"] <= 25 for f in fields.values())
+      and all(B.FLAG_WORDS[c] for c, _ in B.NOT_IN_CATALOG.values()),
+      "a flag and a low bar, never a status or a Teachout; A alone says the college can correct it: %r" % fields)
+A1 = next(p for p in NIC_FILE["programs"] if p["recommendation"] == "A")
+C1 = next(p for p in NIC_FILE["programs"] if p["recommendation"] == "C")
+tmp = tempfile.mkdtemp()
+try:
+    for p in (A1, C1):
+        if not os.path.isdir(os.path.join(tmp, p["slug"])):
+            write(tmp, p["slug"], p["college"], {}, {})
+        d = os.path.join(tmp, p["slug"])
+        json.dump([{"control_number": p["cn"], "title": p["title"], "method": "not_found", "source": None}],
+                  open(os.path.join(d, "sources.json"), "w"))
+    committed = G.read_committed(tmp)
+    universe = [{"college": p["college"], "control_number": p["cn"]} for p in (A1, C1)]
+    r = G.census(universe, committed, None, {}, None, parked={})
+    rows = {g["control_number"]: g for g in r["programs"]}
+    check(r["universe"] == 2 and r["gap"] == 2 and rows[A1["cn"]]["flags"] == ["likely_discontinued"]
+          and rows[A1["cn"]]["bar"] == 10 and rows[A1["cn"]]["college_can_correct"] is True
+          and rows[C1["cn"]]["flags"] == ["not_in_current_catalog_verify"]
+          and "college_can_correct" not in rows[C1["cn"]]
+          and not any("status" in k for g in rows.values() for k in g)
+          and r["not_in_catalog_round"]["in_gap"] == {"A": 1, "C": 1}
+          and r["not_in_catalog_round"]["programs"] == {"A": 27, "B": 49, "C": 309},
+          "the census keeps each in the gap and the universe, flagged with its low bar, its cause and lever as "
+          "before: %r" % {cn: {k: g[k] for k in ("cause", "lever", "flags", "bar")} for cn, g in rows.items()})
+    r0 = G.census(universe, committed, None, {}, None, parked={}, not_in_catalog={})
+    check(r0["gap"] == 2 and [{k: v for k, v in g.items() if k not in ("not_in_catalog", "bar", "flags",
+                                                                          "college_can_correct")}
+                              for g in r["programs"]] == r0["programs"],
+          "the round changes nothing on a row beyond its flag, bar and letter")
+finally:
+    shutil.rmtree(tmp)
 
 print("\n%d checks, %d failures" % (checks[0], len(failures)))
 sys.exit(1 if failures else 0)
