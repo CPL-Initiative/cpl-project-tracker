@@ -1034,7 +1034,9 @@
   /* #commons/course/<control number> opens the front page with that course's hand-over panel beside it
      (commons_handover.js; Sam, 2026-11-20: a course opens in place, at an address of its own). */
   /* #commons/card/<key> opens the front page folded to that card under its trail (the anchor page, step 3, S729). */
-  var FRONT = { on: true, focus: "", job: 0, course: "", card: "" };
+  /* #commons/jobs/<n>/view[/<item>[/panel[/<college>/<code>]]] (Sam, 2026-11-30, the Priority List): job n's Detailed
+     View bar, its selected item and its row panel, so a reload keeps the place (FRONT.view). */
+  var FRONT = { on: true, focus: "", job: 0, course: "", card: "", view: null };
   /* The decision record (#3566, design decision 2): #commons/details/decisions. */
   var RECORD = { on: false };
   function need(src, name) {
@@ -1049,7 +1051,9 @@
         return CPL_COMMONS_FRONT.boot(root, r.data, { decisions: D, marksNote: function () { return marksNote(D, "cmf-marks"); }, focus: FRONT.focus, job: FRONT.job,
           /* The panel reports each course it opens and its close, so the address a sign-in link returns to follows it. */
           course: FRONT.course, onCourse: function (k) { FRONT.course = k || ""; seenHash = String(location.hash || ""); },
-          card: FRONT.card, onCard: function (k) { FRONT.card = k || ""; seenHash = String(location.hash || ""); } });
+          card: FRONT.card, onCard: function (k) { FRONT.card = k || ""; seenHash = String(location.hash || ""); },
+          /* The Priority List moves the address as its bar and panel open and close; the next visit compares against it. */
+          jobView: FRONT.view, onJobs: function () { seenHash = String(location.hash || ""); } });
       }).then(null, function (e) {
         notice(root, "The Commons' figures could not be read (" + (e && e.message ? e.message : e) + "). Reload the tab to try again.");
         return null;
@@ -1081,6 +1085,7 @@
     FRONT.on = !ASE.on && !DATA.on && !SUBJ.on && (!a || a[0] === "jobs" || a[0] === "needs-you" || a[0] === "course" || a[0] === "card");
     FRONT.focus = FRONT.on && a && (a[0] === "jobs" || a[0] === "needs-you") ? "jobs" : "";
     FRONT.job = FRONT.focus && a[0] === "jobs" && /^\d+$/.test(a[1] || "") ? +a[1] : 0;
+    FRONT.view = FRONT.job && a[2] === "view" ? { view: true, item: a[3] || "", panel: a[4] === "panel", at: a[4] === "panel" ? a[5] || "" : "", code: a[4] === "panel" ? a.slice(6).join("/") : "" } : null;
     FRONT.course = FRONT.on && a && a[0] === "course" ? String(a[1] || "") : "";
     FRONT.card = FRONT.on && a && a[0] === "card" ? String(a[1] || "") : "";
     RECORD.on = !!(a && a[0] === "details" && a[1] === "decisions");
@@ -1121,7 +1126,10 @@
       /* A card's address folds the page to it; leaving that address (browser Back, a link home) unfolds every card. */
       if (F && named && FRONT.card && F.foldCard) F.foldCard(FRONT.card);
       else if (F && hadCard && !FRONT.card && F.unfoldCards) F.unfoldCards();
-      if (F && named && FRONT.focus) { if (FRONT.job && F.pickJob) F.pickJob(FRONT.job); F.focusJobs(); }
+      if (F && named && FRONT.focus) {
+        if (F.jobsArrive) F.jobsArrive(FRONT.job, FRONT.view);
+        else { if (FRONT.job && F.pickJob) F.pickJob(FRONT.job); F.focusJobs(); }
+      } else if (F && named && !FRONT.course && !FRONT.card && F.jobsLeave) F.jobsLeave();   /* Back to the bare #commons closes the bar */
       return;
     }
     if (RECORD.on) return;
