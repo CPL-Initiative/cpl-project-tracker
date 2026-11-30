@@ -114,6 +114,23 @@
   function longDate(n) { return new Date(n * 86400000).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }); }
   function monthDay(n) { return new Date(n * 86400000).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" }); }
   function shortDay(n) { return new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }); }
+  /* The Pacific day and clock time of a moment (COB-30, Sam's note of 2026-11-30): "today" on the widget is the PT day
+     the page is read on, never whatever day the last data carries. */
+  function ptDay(ms) { return dnum(new Date(ms).toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" })); }
+  function ptTime(ms) { return new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" }); }
+  /* A census stamp such as "2026-11-29 23:24Z" or "2026-11-29T23:20:12Z", read as a moment; null when unreadable. */
+  function stampMs(s) {
+    if (!s) return null;
+    var t = Date.parse(String(s).trim().replace(" ", "T"));
+    return isNaN(t) ? null : t;
+  }
+  /* The label of a series' last data day: "Nov 30 today" only when that day is the PT day the page is read on;
+     otherwise the stamp of the read behind it ("last census Nov 29, 3:24 PM PT") or "as of Nov 29". */
+  function lastDayLabel(n, stamp, what) {
+    if (n === ptDay(Date.now())) return shortDay(n) + " today";
+    if (stamp != null) return "last " + what + " " + shortDay(ptDay(stamp)) + ", " + ptTime(stamp) + " PT";
+    return "as of " + shortDay(n);
+  }
   /* December 17–18, 2026: a range inside one month, else two long dates. */
   function dayRange(a, b) {
     if (a === b) return longDate(a);
@@ -182,6 +199,12 @@
      count on fewer than MIN_DAYS days, or an open reference with no pace, reads TBA. */
   var CUR_REFS = [{ key: "exhibit", name: "exhibit titles" }, { key: "course", name: "course cards" },
     { key: "cr", name: "credit-recommendation wordings" }, { key: "subjects", name: "common subjects" }];
+  /* Curate's counting-change days (COB-30, Sam's note of 2026-11-30, the default he left standing): a day a
+     reference's universe shrank because what it counts changed, not because anything was curated. Collect's rule
+     days already work this way: the day is drawn, asterisked, and stays out of the pace, the trend and the date. The
+     amount is read from the pairs; only the day and the reference are named here. */
+  var CUR_RULE_DAYS = { "2026-11-19": { course: "the course-card universe shrank when what it counts changed" } };
+  function curRule(n, key) { var r = CUR_RULE_DAYS[dstr(n)]; return r && r[key] ? r[key] : ""; }
   function curation(HIST) {
     var P = HIST && HIST.pairs;
     if (!P || typeof P !== "object") return { day: null, why: "file", refs: [] };
@@ -198,7 +221,7 @@
         if (!b) continue;
         counted++;
         if (!a) continue;
-        var c = Math.max(0, (b[0] - a[0]) + Math.max(0, a[1] - b[1]));
+        var c = curRule(n, R.key) ? 0 : Math.max(0, (b[0] - a[0]) + Math.max(0, a[1] - b[1]));
         if (c > 0) stepDays++;
         curated += c;
         if (typeof a[2] === "number" && typeof b[2] === "number") person += Math.max(0, b[2] - a[2]);
@@ -218,13 +241,16 @@
        the four references curated each day, summed, on the same 30 days; a day with no pair of counts is no figure. */
     var days = [];
     for (var dn = lastN - DAYS + 1; dn <= lastN; dn++) {
-      var any = false, sum = 0;
+      var any = false, sum = 0, bar = 0, rule = [];
       CUR_REFS.forEach(function (R) {
         var a = v(dn - 1, R.key), b = v(dn, R.key);
         if (!a || !b) return;
-        any = true; sum += Math.max(0, (b[0] - a[0]) + Math.max(0, a[1] - b[1]));
+        any = true;
+        var c = Math.max(0, (b[0] - a[0]) + Math.max(0, a[1] - b[1])), why = curRule(dn, R.key);
+        if (why && c > 0) { bar += c; rule.push(why + " (" + fmt(c) + " " + R.name + ")"); } else sum += c;
       });
-      days.push({ n: dn, v: any ? sum : null });
+      /* vp: what was curated (the pace, the trend and the date); v: what is drawn, the counting change included. */
+      days.push({ n: dn, vp: any ? sum : null, v: any ? sum + bar : null, bar: bar, rule: rule.join("; ") });
     }
     var left = open.reduce(function (s, r) { return s + r.remaining; }, 0);
     var need = day != null && day > lastN ? left / (day - lastN) : null;
@@ -376,6 +402,8 @@
     var needPace = collectEta.doneN != null && collectEta.doneN > lastN ? R.left / (collectEta.doneN - lastN) : null;
     return {
       lastN: lastN, written: PR.written_at || "", commonsAt: (C && C.written_at) || "",
+      /* The moment of the last census (the harvest-gap census's live read), for "last census Nov 29, 3:24 PM PT". */
+      censusAt: stampMs((D && D.census_live && D.census_live.at) || (D && D.live && D.live.read_at)),
       collectEta: collectEta, needPace: needPace, curation: curation(HIST), spendRead: !!SPEND,
       cdc: cdcModel(D, collectEta),
       /* Catalog Fixes (item 2): the colleges with no collected catalog, from the same file College Data Collection reads. */
@@ -625,9 +653,16 @@
     var share = P.target > 0 ? (P.complete + (P.gapsNoted || 0)) / P.target : null;
     function td(t, cls) { return el("td", { cls: t === "" || t == null ? "cmf-na" : cls || null, text: t == null ? "" : t }); }
     function rowBtn(text, fn) { var b = el("button", { type: "button", cls: "cmn-word", text: text }); if (fn) b.addEventListener("click", fn); return b; }
+    /* The Today column (COB-30): "Today" only when the census ran on the PT day the page is read; otherwise it names the
+       day and the stamp of the last census, and the screen-reader caption says which day each row's figure is. */
+    var nowFresh = M.lastN === ptDay(Date.now()), nowLabel = lastDayLabel(M.lastN, M.censusAt, "census");
+    var nowHead = nowFresh ? "Today" : "As of " + shortDay(M.lastN);
+    var nowWords = "The column “" + nowHead + "” holds Programs and Courses w/ SLOs from " + (nowFresh ? "today's census"
+      : (M.censusAt != null ? "the last census, " + longDate(ptDay(M.censusAt)) + ", " + ptTime(M.censusAt) + " PT" : "the figures of " + longDate(M.lastN)) + "; the census has not run today")
+      + (Q.lastN != null ? ", and Curate ETA from the daily build of " + longDate(Q.lastN) : "");
     var stat = el("table", { cls: "cmf-stat" }, [
-      el("caption", { cls: "cmf-sr", text: "Phase 1 lines at a glance. Today is November 29's figure; 7d is the last 7 days' average a day; 30d trend is the trend line's value today; Need is the pace the date needs; Left is what is still to do; ETA is the estimated date." }),
-      el("thead", null, [el("tr", null, ["Line", "30 days", "Today", "7d", "30d trend", "Need", "Left", "Collected", "ETA"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+      el("caption", { cls: "cmf-sr", text: "Phase 1 lines at a glance. " + nowWords + "; 7d is the last 7 days' average a day; 30d trend is the trend line's value on the last day; Need is the pace the date needs; Left is what is still to do; ETA is the estimated date." }),
+      el("thead", null, [el("tr", null, ["Line", "30 days", nowHead, "7d", "30d trend", "Need", "Left", "Collected", "ETA"].map(function (h) { return el("th", { scope: "col", text: h, title: h === nowHead && !nowFresh ? nowLabel : null }); }))]),
       el("tbody", null, [
         el("tr", null, [el("th", { scope: "row" }, [rowBtn("Programs", function () { cc._open && cc._open("programs"); })]), el("td", null, [spark(TW.map(function (q) { return q.vp == null ? null : q.v; }), cs.axMax)]),
           td(lastP.v == null ? "" : fmt(lastP.v) + (lastP.v > cs.axMax ? "*" : "")), td(r(cs.p7) + "/d"), td(r(cs.trendNow) + "/d"), td(r(cs.need) + "/d"), td(fmt(P.left)),
@@ -636,8 +671,8 @@
         el("tr", null, [el("th", { scope: "row" }, [rowBtn("Courses w/ SLOs", function () { cc._open && cc._open("courses"); })]), el("td", null, [spark(TW.map(function (q) { return q.slo; }))]),
           td(lastP.slo == null ? "" : "+" + fmt(lastP.slo)), td(M.slo7 && M.slo7.pace != null ? r(M.slo7.pace) + "/d" : ""), td(sloTrend == null ? "" : r(sloTrend) + "/d"), td(sloNeed == null ? "" : r(sloNeed) + "/d"), td(Co.sloLeft == null ? "" : fmt(Co.sloLeft)),
           el("td", null, Co.active > 0 && Co.slo != null ? [el("span", { cls: "cmf-breadth", title: fmt(Co.slo) + " of " + fmt(Co.active) + " courses in Active programs have SLOs" }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (Co.slo / Co.active * 100).toFixed(1) + "%" })]), Math.round(Co.slo / Co.active * 100) + "%"])] : []), td(sloEta == null ? "" : sd(sloEta), "cmf-eta-cell")]),
-        el("tr", null, [el("th", { scope: "row" }, [rowBtn("Curate ETA", function () { qc._open && qc._open("items"); })]), el("td", null, [spark((Q.days || []).map(function (d) { return d.v; }))]),
-          td(qs.last == null ? "" : fmt(qs.last)), td(QC.p7 == null ? "" : r(QC.p7) + "/d"), td(qs.trendNow == null ? "" : r(qs.trendNow) + "/d"), td(QC.need == null ? "TBA" : r(QC.need) + "/d"), td(QC.left == null ? "" : fmt(QC.left)), el("td", null, bar(curShare, fmt(curSet) + " of " + fmt(curOf) + " settled across the four references")), td(QC.dateN == null ? "TBA" : sd(QC.dateN), "cmf-eta-cell")])
+        el("tr", null, [el("th", { scope: "row" }, [rowBtn("Curate ETA", function () { qc._open && qc._open("items"); })]), el("td", null, [spark((Q.days || []).map(function (d) { return d.v; }), qs.axMax)]),
+          td(qs.last == null ? "" : fmt(qs.last) + (qs.lastBar ? "*" : "")), td(QC.p7 == null ? "" : r(QC.p7) + "/d"), td(qs.trendNow == null ? "" : r(qs.trendNow) + "/d"), td(QC.need == null ? "TBA" : r(QC.need) + "/d"), td(QC.left == null ? "" : fmt(QC.left)), el("td", null, bar(curShare, fmt(curSet) + " of " + fmt(curOf) + " settled across the four references")), td(QC.dateN == null ? "TBA" : sd(QC.dateN), "cmf-eta-cell")])
       ])]);
     var sec = el("section", { cls: "cmf-eta cmf-eta-two", "aria-labelledby": "cmf-eta-h" }, [
       el("h3", { id: "cmf-eta-h", cls: "cmf-eta-h cmf-sr", text: "Phase 1 Dates" }),
@@ -766,6 +801,9 @@
        No bars, no cost panel. */
     var D = M.two, h = D.length, E = M.collectEta, P = M.programs, need = M.needPace, T = trendOf(D.map(function (d) { return { v: d.vp }; }));
     var F = E.doneN != null && E.doneN > M.lastN ? E.doneN - M.lastN : 0, N = h + F, W = 600, H1 = 120;
+    /* COB-30: the last data day reads "today" only when it is today's PT day; otherwise the last census's stamp. No
+       point is drawn for a day the census has not run. */
+    var lastFresh = D[h - 1].n === ptDay(Date.now()), lastLabel = lastDayLabel(D[h - 1].n, M.censusAt, "census");
     var p7 = M.pace7, p7from = P.fromN != null ? P.fromN - D[0].n : null;
     function nOf(i) { return D[0].n + i; }
     function tAt(i) { return T ? Math.max(0, T.at(i)) : null; }
@@ -836,7 +874,7 @@
     function pct(i) { return (x(i) / W * 100).toFixed(2) + "%"; }
     var ax = el("div", { cls: "cmf-axis cmf-axis-x2" }, [
       el("span", { text: shortDay(nOf(0)), style: "left:0" }),
-      el("span", { text: shortDay(nOf(h - 1)) + " today", style: "left:" + pct(h - 1) + ";transform:translateX(-50%)" }),
+      el("span", { text: lastLabel, style: "left:" + pct(h - 1) + ";transform:translateX(-50%)" }),
       F ? el("span", { text: shortDay(nOf(N - 1)) + ", " + new Date(nOf(N - 1) * 86400000).getUTCFullYear() + " ETA", style: "right:0" }) : null]);
     var plotbox = el("div", { cls: "cmf-plotbox" }, [top].concat(stars.map(function (i) { return el("span", { cls: "cmf-star", "aria-hidden": "true", text: "*", style: "left:" + pct(i) + ";top:" + (y1(axMax) / H1 * 100).toFixed(1) + "%" }); })));
     var ends = [];
@@ -914,7 +952,7 @@
         day.push([NAMES[key], figure(key, i)]);
         heads = ["Day", NAMES[key]]; rowsOf = [];
         var pick = key === "pace7" ? function (j) { return j >= p7from && j < h; } : function (j) { return j === 0 || j === h - 1 || j === N - 1 || (j > h - 1 && (j - (h - 1)) % 7 === 0); };
-        for (var j = 0; j < N; j++) if (pick(j) || j === i) rowsOf.push({ hit: j === i, cells: [shortDay(nOf(j)) + (j === h - 1 ? ", today" : nOf(j) === E.doneN ? ", date" : ""), figure(key, j)] });
+        for (var j = 0; j < N; j++) if (pick(j) || j === i) rowsOf.push({ hit: j === i, cells: [shortDay(nOf(j)) + (j === h - 1 ? (lastFresh ? ", today" : ", last census") : nOf(j) === E.doneN ? ", date" : ""), figure(key, j)] });
       }
       paras.push("Scale: up to " + fmt(Math.round(axMax)) + " programs a day; courses at 10 to 1.");
       return { back: plots, path: "Phase 1 Dates / Collect", title: NAMES[key], paras: paras.filter(Boolean),
@@ -932,7 +970,7 @@
       li("cmf-key-need", need != null ? "Dashed line: daily pace needed for the estimated date" : "Dashed line: daily pace needed, TBA while the date is TBA"),
       li("cmf-key-trend", T ? "Dotted line: 30-day trend of programs, continued" : "Dotted line: trend, TBA"),
       p7 != null ? li("cmf-key-pace7", "Dash-dot line: the last 7 days’ pace of programs, continued") : null,
-      li("cmf-key-today", "Upright line: today"),
+      li("cmf-key-today", lastFresh ? "Upright line: today" : "Upright line: " + lastLabel),
       firstDays.length ? el("li", null, [firstDays.join(", ") + ": a counting rule began counting programs collected with a named gap; they are drawn on the days they first appeared"]) : null,      stars.length ? el("li", null, [el("span", { cls: "cmf-key cmf-key-star", "aria-hidden": "true", text: "*" }), "Asterisk: the line stops at the ordinary scale that day; the table holds the full count"]) : null
     ]);
     var heads = ["Day", "Programs drawn", "Complete rose", "Named gap, first listed", "Gap-noted count rose", "SLO courses rose", "Objective courses rose", "Pace needed", "30-day trend", "Last 7 days’ pace"];
@@ -951,7 +989,7 @@
       el("thead", null, [el("tr", null, heads.map(function (t) { return el("th", { scope: "col", text: t }); }))]),
       el("tbody", null, rows)]);
     var FIG = el("figure", { cls: "cmf-chart" }, [
-      el("figcaption", { cls: "cmf-sr", text: "Programs collected each day, " + longDate(nOf(0)) + " to " + longDate(nOf(h - 1)) + ": the rise in complete, plus programs collected with a named gap on the day a census first listed them, not the day the total began counting them. " + (barDays.length ? "* On " + barDays.map(function (r) { return shortDay(r.n); }).join(", ") + " the line stops at the ordinary scale: " + barDays.map(function (r) { return fmt(r.bar); }).join(", ") + " more programs were collected that day when the confidence-bar rule began counting them (the no-hard-gates rule of November 28); a rule-change day stays out of the pace, the trend and the date." : "") + " Courses with SLOs on Active programs are drawn at 10 to 1 so they do not dwarf programs; the rise in courses with objectives is in the table. Issuer skills are not on this chart. The graph continues to the estimated date: the solid lines end today, dashed is the pace the date needs, dotted is the 30-day trend, and dash-dot is the last 7 days’ pace." }),
+      el("figcaption", { cls: "cmf-sr", text: "Programs collected each day, " + longDate(nOf(0)) + " to " + longDate(nOf(h - 1)) + ": the rise in complete, plus programs collected with a named gap on the day a census first listed them, not the day the total began counting them. " + (barDays.length ? "* On " + barDays.map(function (r) { return shortDay(r.n); }).join(", ") + " the line stops at the ordinary scale: " + barDays.map(function (r) { return fmt(r.bar); }).join(", ") + " more programs were collected that day when the confidence-bar rule began counting them (the no-hard-gates rule of November 28); a rule-change day stays out of the pace, the trend and the date." : "") + " Courses with SLOs on Active programs are drawn at 10 to 1 so they do not dwarf programs; the rise in courses with objectives is in the table. Issuer skills are not on this chart. The graph continues to the estimated date: the solid lines end " + (lastFresh ? "today" : "on " + longDate(nOf(h - 1)) + ", the last census day") + ", dashed is the pace the date needs, dotted is the 30-day trend, and dash-dot is the last 7 days’ pace." }),
       plots, readout, legend,
       el("details", { cls: "cmf-tablefold" }, [el("summary", { text: "Daily figures table" }),
         el("div", { cls: "cmf-tablewrap", role: "region", "aria-label": "Daily figures table", tabindex: "0" }, [table])])
@@ -963,8 +1001,11 @@
   function curationChart(M) {
     var Q = M.curation;
     if (!Q.days || !Q.days.length) return p(["The daily curation chart is TBA: the daily series of the Commons references could not be read."], "cmf-muted");
-    var cvals = Q.days.filter(function (d) { return d.v != null; }), c30 = cvals.length ? cvals.reduce(function (s, d) { return s + d.v; }, 0) / cvals.length : null;
-    var last7 = Q.days.slice(-7), c7ok = last7.every(function (d) { return d.v != null; }), c7 = c7ok ? last7.reduce(function (s, d) { return s + d.v; }, 0) / 7 : null;
+    /* The pace, the trend and the date read vp, so a counting-change day's amount stays out of all three. */
+    var cvals = Q.days.filter(function (d) { return d.vp != null; }), c30 = cvals.length ? cvals.reduce(function (s, d) { return s + d.vp; }, 0) / cvals.length : null;
+    var last7 = Q.days.slice(-7), c7ok = last7.every(function (d) { return d.vp != null; }), c7 = c7ok ? last7.reduce(function (s, d) { return s + d.vp; }, 0) / 7 : null;
+    var ruleDays = Q.days.filter(function (d) { return d.bar > 0; });
+    var ruleWords = ruleDays.length ? " Counting-change days are drawn with an asterisk and stay out of the pace, the trend and the date: " + ruleDays.map(function (d) { return shortDay(d.n) + ", " + d.rule; }).join("; ") + "." : "";
     var cLeft = typeof Q.left === "number" ? Q.left : null, cDate = cLeft != null && c30 > 0 ? Q.lastN + Math.ceil(cLeft / c30) : null;
     var cNeed = cDate != null && cDate > Q.lastN ? cLeft / (cDate - Q.lastN) : null;
     var FIGC = dailyChart({ sfx: "-cur", days: Q.days, need: cNeed, future: cDate != null ? cDate - Q.lastN : 0, cost: false,
@@ -972,7 +1013,7 @@
         items: "Solid line. Exhibit titles, course cards, credit-recommendation wordings and common subjects settled or set aside that day, summed.",
         need: cNeed != null ? "Dashed line, flat to the date: the daily pace the date needs (" + fmt(cLeft) + " left over " + fmt(cDate - Q.lastN) + " days)." : "Dashed line: TBA while the date is TBA, so it is not drawn.",
         trend: "Dotted line: the 30-day trend of items curated, continued to the date.",
-        date: cDate != null ? "Date: " + fmt(cLeft) + " left (exhibit titles, course cards and credit-recommendation wordings still open) at the 30-day average of " + fmt(Math.round(c30)) + " a day, all four references summed. Daily curation is lumpy: one bulk day (Nov 19, 10,725) carries most of it; the last 7 days average " + (c7 == null ? "TBA" : fmt(Math.round(c7))) + " a day." : "" } }, axis: "Items curated a day", what: "items curated", none: "no count of curation",
+        date: cDate != null ? "Date: " + fmt(cLeft) + " left (exhibit titles, course cards and credit-recommendation wordings still open) at the 30-day average of " + fmt(Math.round(c30)) + " a day, all four references summed; the last 7 days average " + (c7 == null ? "TBA" : fmt(Math.round(c7))) + " a day." + ruleWords : ruleWords.trim() } }, axis: "Items curated a day", what: "items curated", none: "no count of curation",
       solid: "Solid line: items curated that day", col: "Items curated",
       caption: function (a, b) { return "Items curated each day, " + a + " to " + b + ": exhibit titles, course cards, credit-recommendation wordings and common subjects settled or set aside, summed."; } });
     FIGC._stats = (FIGC.querySelector(".cmf-plots") || {})._stats || {}; FIGC._open = (FIGC.querySelector(".cmf-plots") || {})._open;
@@ -980,13 +1021,19 @@
     return FIGC;
   }
   function dailyChart(o) {
-    var D = o.days, n = D.length, W = 600, H1 = 120, H2 = 120, need = o.need, T = trendOf(D), sfx = o.sfx, NN = n + (o.future || 0);
+    /* A day's ordinary figure (vp) sets the trend and the axis; a counting-change day's full figure (v) is drawn
+       to the ordinary scale and asterisked, as on the Collect side. */
+    function ord(d) { return d.vp !== undefined ? d.vp : d.v; }
+    var D = o.days, n = D.length, W = 600, H1 = 120, H2 = 120, need = o.need, T = trendOf(D.map(function (d) { return { v: ord(d) }; })), sfx = o.sfx, NN = n + (o.future || 0);
     var max1 = 1, max2 = 1;
-    D.forEach(function (d) { if (d.v != null) max1 = Math.max(max1, d.v); if (d.cost) max2 = Math.max(max2, d.cost.usd); });
+    D.forEach(function (d) { if (ord(d) != null) max1 = Math.max(max1, ord(d)); if (d.cost) max2 = Math.max(max2, d.cost.usd); });
     if (need != null) max1 = Math.max(max1, need);
     if (T) max1 = Math.max(max1, T.at(0), T.at(NN - 1));
+    var axMax = max1, cstars = [];
+    D.forEach(function (d, i) { if (d.v != null && d.v > axMax) cstars.push(i); });
+    if (cstars.length) max1 = max1 * 1.15;   /* headroom so the asterisk sits clear of the tallest ordinary point */
     function x(i) { return (i + 0.5) * W / NN; }
-    function y1(v) { return H1 - Math.max(0, v) / max1 * (H1 - 6); }
+    function y1(v) { return H1 - Math.max(0, Math.min(v, axMax)) / max1 * (H1 - 6); }
     var top = svgEl("svg", { viewBox: "0 0 " + W + " " + H1, preserveAspectRatio: "none", "class": "cmf-plot", "aria-hidden": "true" });
     top.appendChild(svgEl("line", { x1: 0, x2: W, y1: H1, y2: H1, "class": "cmf-base" }));
     var d = "", pen = false;
@@ -995,7 +1042,7 @@
       d += (pen ? " L" : " M") + x(i).toFixed(1) + " " + y1(r.v).toFixed(1); pen = true;
     });
     if (d) top.appendChild(svgEl("path", { d: d.trim(), "class": "cmf-l-actual" }));
-    D.forEach(function (r, i) { if (r.v != null) top.appendChild(svgEl("circle", { cx: x(i).toFixed(1), cy: y1(r.v).toFixed(1), r: 2.5, "class": "cmf-dot" })); });
+    D.forEach(function (r, i) { if (r.v != null && cstars.indexOf(i) < 0) top.appendChild(svgEl("circle", { cx: x(i).toFixed(1), cy: y1(r.v).toFixed(1), r: 2.5, "class": "cmf-dot" })); });
     if (need != null) top.appendChild(svgEl("line", { x1: x(0).toFixed(1), x2: x(NN - 1).toFixed(1), y1: y1(need).toFixed(1), y2: y1(need).toFixed(1), "class": "cmf-l-need" }));
     if (T) top.appendChild(svgEl("line", { x1: x(0).toFixed(1), x2: x(NN - 1).toFixed(1), y1: y1(T.at(0)).toFixed(1), y2: y1(Math.max(0, T.at(NN - 1))).toFixed(1), "class": "cmf-l-trend" }));
     if (NN > n) top.appendChild(svgEl("line", { x1: x(n - 1).toFixed(1), x2: x(n - 1).toFixed(1), y1: 0, y2: H1, "class": "cmf-l-today" }));
@@ -1016,7 +1063,7 @@
     }
     function costWords(r) { return r.cost ? "cost " + usd(r.cost.usd) + (r.cost.from === "billing" ? " (account totals)" : " (the reading jobs’ and sessions’ own figures)") : o.spendRead ? "no cost recorded" : "cost TBA"; }
     function dayWords(i) {
-      var r = D[i], out = [longDate(r.n) + ":", r.v == null ? o.none : fmt(r.v) + " " + o.what];
+      var r = D[i], out = [longDate(r.n) + ":", r.v == null ? o.none : fmt(r.v) + " " + o.what + (r.bar ? ", of them " + fmt(r.bar) + " a counting change (" + r.rule + "), drawn with an asterisk and out of the pace, the trend and the date" : "")];
       if (need != null) out.push("pace needed about " + fmt(Math.round(need)) + " a day");
       if (T) out.push("trend about " + fmt(Math.max(0, Math.round(T.at(i)))) + " a day");
       if (o.cost) out.push(costWords(r));
@@ -1053,13 +1100,13 @@
       readout.className = "cmf-readout cmf-sr";
       var CL = [{ key: "items", at: function (i) { return D[i].v; } }, { key: "need", at: function () { return need; } }, { key: "trend", at: function (i) { return T ? Math.max(0, T.at(i)) : null; } }];
       var CN = { items: o.col, need: "Pace needed", trend: "30-day trend" };
-      var cfig = function (k, i) { return k === "items" ? (D[i].v == null ? "no count" : fmt(D[i].v)) : k === "need" ? (need == null ? "TBA" : "about " + fmt(Math.round(need)) + " a day") : (T ? "about " + fmt(Math.max(0, Math.round(T.at(i)))) + " a day" : "TBA"); };
+      var cfig = function (k, i) { return k === "items" ? (D[i].v == null ? "no count" : fmt(D[i].v) + (D[i].bar ? "* (" + fmt(D[i].bar) + " a counting change, out of the pace)" : "")) : k === "need" ? (need == null ? "TBA" : "about " + fmt(Math.round(need)) + " a day") : (T ? "about " + fmt(Math.max(0, Math.round(T.at(i)))) + " a day" : "TBA"); };
       var ctip = el("div", { cls: "cmf-tip", "aria-hidden": "true", hidden: true });
       plots.insertBefore(el("div", { cls: "cmf-plotbox" }, [top, ctip]), plots.children[1]);
       var cat = function (e) { var r = top.getBoundingClientRect(); if (!r.width) return null; var i = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * NN)));
         return { i: i, key: nearestLine(CL.filter(function (L) { return L.key !== "need" || need != null; }), i, e.clientY - r.top, function (v) { return y1(v) / H1 * r.height; }) || "items", x: e.clientX - r.left, w: r.width }; };
       var cspec = function (k, i) {
-        return { back: plots, path: o.panel.path, title: (k === "items" && o.panel.itemsTitle) || CN[k], paras: [o.panel.words[k], k === "items" || k === "need" ? o.panel.words.date : "", "Scale: up to " + fmt(Math.round(max1)) + " " + o.what + " a day."].filter(Boolean), dayTitle: longDate(D[i].n), day: [[CN[k], cfig(k, i)]],
+        return { back: plots, path: o.panel.path, title: (k === "items" && o.panel.itemsTitle) || CN[k], paras: [o.panel.words[k], k === "items" || k === "need" ? o.panel.words.date : "", "Scale: up to " + fmt(Math.round(axMax)) + " " + o.what + " a day" + (cstars.length ? "; an asterisk marks a counting-change day drawn at the top of the scale." : ".")].filter(Boolean), dayTitle: longDate(D[i].n), day: [[CN[k], cfig(k, i)]],
           table: { title: "By day", heads: ["Day", CN[k]], rows: D.map(function (q, j) { return { hit: j === i, cells: [shortDay(q.n), cfig(k, j)] }; }) },
           others: Object.keys(CN).filter(function (x) { return x !== k; }).map(function (x) { return { name: CN[x], open: function () { openLinePanel(cspec(x, i)); } }; }) };
       };
@@ -1069,15 +1116,20 @@
       plots.addEventListener("click", function (e) { var t = cat(e); if (t) openLinePanel(cspec(t.key, t.i)); });
       plots.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); openLinePanel(cspec("items", cur)); } });
       var cbox = ctip.parentNode, cends = [];
+      cstars.forEach(function (i) {
+        var at = (x(i) / W * 100).toFixed(2) + "%", top1 = (y1(axMax) / H1 * 100).toFixed(1) + "%";
+        cbox.appendChild(el("span", { cls: "cmf-star", "aria-hidden": "true", text: "*", style: "left:" + at + ";top:" + top1 }));
+        cbox.appendChild(el("span", { cls: "cmf-dlab cmf-dlab-at", "aria-hidden": "true", text: fmt(D[i].v), style: "left:calc(" + at + " + 7px);top:" + top1 }));
+      });
       if (NN > n) {
         cbox.appendChild(el("span", { cls: "cmf-dlab cmf-dlab-at", "aria-hidden": "true", text: "Last " + (D[n - 1].v == null ? "TBA" : fmt(D[n - 1].v)), style: "left:calc(" + (x(n - 1) / W * 100).toFixed(2) + "% + 4px);top:" + (y1(D[n - 1].v || 0) / H1 * 100 - 6).toFixed(1) + "%" }));
         var xa = plots.querySelector(".cmf-axis-x");
-        if (xa) { xa.className = "cmf-axis cmf-axis-x2"; xa.textContent = ""; [[shortDay(D[0].n), "left:0"], [shortDay(D[n - 1].n) + " today", "left:" + (x(n - 1) / W * 100).toFixed(2) + "%;transform:translateX(-50%)"], [shortDay(D[n - 1].n + NN - n) + ", " + new Date((D[n - 1].n + NN - n) * 86400000).getUTCFullYear() + " ETA", "right:0"]].forEach(function (q) { xa.appendChild(el("span", { text: q[0], style: q[1] })); }); }
+        if (xa) { xa.className = "cmf-axis cmf-axis-x2"; xa.textContent = ""; [[shortDay(D[0].n), "left:0"], [lastDayLabel(D[n - 1].n, null, "build"), "left:" + (x(n - 1) / W * 100).toFixed(2) + "%;transform:translateX(-50%)"], [shortDay(D[n - 1].n + NN - n) + ", " + new Date((D[n - 1].n + NN - n) * 86400000).getUTCFullYear() + " ETA", "right:0"]].forEach(function (q) { xa.appendChild(el("span", { text: q[0], style: q[1] })); }); }
       } else cends.push({ t: "Last " + (D[n - 1].v == null ? "TBA" : fmt(D[n - 1].v)), v: D[n - 1].v });
       if (T) cends.push({ t: "Trend " + fmt(Math.max(0, Math.round(T.at(NN - 1)))), v: Math.max(0, T.at(NN - 1)) });
       if (need != null) cends.push({ t: "Need " + fmt(Math.round(need)), v: need });
       directLabels(cbox, cends, function (v) { return y1(v) / H1 * 120; });
-      plots._stats = { last: D[n - 1].v, trendNow: T ? Math.max(0, T.at(n - 1)) : null, need: need };
+      plots._stats = { last: D[n - 1].v, lastBar: D[n - 1].bar || 0, trendNow: T ? Math.max(0, T.at(n - 1)) : null, need: need, axMax: axMax };
       plots._open = function (k) { openLinePanel(cspec(k, n - 1)); };
       [0.25, 0.5, 0.75].forEach(function (f) { top.insertBefore(svgEl("line", { x1: 0, x2: W, y1: (H1 * f).toFixed(1), y2: (H1 * f).toFixed(1), "class": "cmf-grid" }), top.firstChild); });
     }
@@ -1085,14 +1137,15 @@
       el("li", null, [el("span", { cls: "cmf-key cmf-key-actual", "aria-hidden": "true" }), o.solid]),
       el("li", null, [el("span", { cls: "cmf-key cmf-key-need", "aria-hidden": "true" }), need != null ? "Dashed line: daily pace needed for the estimated date" : "Dashed line: daily pace needed, TBA while the date is TBA"]),
       el("li", null, [el("span", { cls: "cmf-key cmf-key-trend", "aria-hidden": "true" }), T ? "Dotted line: trend" : "Dotted line: trend, TBA"]),
-      o.cost ? el("li", null, [el("span", { cls: "cmf-key cmf-key-cost", "aria-hidden": "true" }), "Bars: cost per day"]) : null
+      o.cost ? el("li", null, [el("span", { cls: "cmf-key cmf-key-cost", "aria-hidden": "true" }), "Bars: cost per day"]) : null,
+      cstars.length ? el("li", null, [el("span", { cls: "cmf-key cmf-key-star", "aria-hidden": "true", text: "*" }), "Asterisk: a counting-change day, drawn at the top of the scale and out of the pace, the trend and the date; the table holds the full count"]) : null
     ]);
     var heads = ["Day", o.col, "Pace needed", "Trend"].concat(o.cost ? ["Cost"] : []);
     var table = el("table", { cls: "cmf-table" }, [
       el("caption", { text: "Daily figures, " + longDate(D[0].n) + " to " + longDate(D[n - 1].n) }),
       el("thead", null, [el("tr", null, heads.map(function (h) { return el("th", { scope: "col", text: h }); }))]),
       el("tbody", null, D.map(function (r, i) {
-        return el("tr", null, [el("th", { scope: "row", text: shortDay(r.n) }), el("td", { text: r.v == null ? "no count" : fmt(r.v) }),
+        return el("tr", null, [el("th", { scope: "row", text: shortDay(r.n) }), el("td", { text: r.v == null ? "no count" : fmt(r.v) + (r.bar ? "*, " + fmt(r.bar) + " a counting change" : "") }),
           el("td", { text: need == null ? "TBA" : fmt(Math.round(need)) }), el("td", { text: T ? fmt(Math.max(0, Math.round(T.at(i)))) : "TBA" }),
           o.cost ? el("td", { text: r.cost ? usd(r.cost.usd) + (r.cost.from === "billing" ? "" : ", measured") : o.spendRead ? "none recorded" : "TBA" }) : null]);
       }))
