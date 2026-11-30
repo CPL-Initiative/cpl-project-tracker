@@ -1050,14 +1050,14 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1346
+     "line": 1546
     },
     {
      "id": "module:commons_subjects.js",
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1662,
+     "line": 1668,
      "tabs": [
       "commons"
      ]
@@ -1333,6 +1333,13 @@
       "college-briefing",
       "cpl-pathways"
      ]
+    },
+    {
+     "id": "module:commons_front.js",
+     "kind": "module",
+     "direction": "read",
+     "how": "url",
+     "line": 737
     },
     {
      "id": "module:comms.js",
@@ -2109,7 +2116,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1588,
+     "line": 1590,
      "tabs": [
       "commons"
      ]
@@ -2357,7 +2364,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 54
+     "line": 53
     },
     {
      "id": "module:commons_progress.js",
@@ -4055,7 +4062,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1111,
+     "line": 1117,
      "tabs": [
       "commons"
      ]
@@ -4758,7 +4765,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 524
+     "line": 537
     },
     {
      "id": "module:cpl_pathways.js",
@@ -7204,7 +7211,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1162,
+     "line": 1164,
      "tabs": [
       "commons"
      ]
@@ -7480,7 +7487,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1336
+     "line": 1536
     },
     {
      "id": "module:csr_local_subjects.js",
@@ -38233,7 +38240,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1336,
+     "line": 1338,
      "tabs": [
       "commons"
      ]
@@ -39729,7 +39736,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1082
+     "line": 1304
     },
     {
      "id": "module:cr_reference.js",
@@ -40353,7 +40360,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 946
+     "line": 1168
     },
     {
      "id": "module:commons_subjects.js",
@@ -41975,7 +41982,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1314,
+     "line": 1316,
      "tabs": [
       "commons"
      ]
