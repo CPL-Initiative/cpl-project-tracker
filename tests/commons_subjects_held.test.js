@@ -78,6 +78,23 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   check("(2) ⭐ with the shell titles held, the ask carries only what a decision frees (2 codes, 3 courses)",
     /^2 local codes need a common subject code; a decision frees 3 courses for an M-ID\./.test(txt(sx.d.getElementById("csb-held-ask"))), txt(sx.d.getElementById("csb-held-ask")));
   check("(2) a shell-only row says a decision frees none", /Shell titles only: a decision frees none\./.test(txt(sx.d.querySelector('.csb-held tbody tr[data-code="TUTR"]'))));
+  /* Sam, 2026-11-29: the job's note says Start with the same row the held view leads with, code and college alike.
+     Pinned on the shell fixture and on today's committed held file. */
+  async function sameFirst(files, label) {
+    const v = load("#commons/subjects/held", files);
+    await v.M.boot(); await settle();
+    const row = v.d.querySelector(".csb-held tbody tr");
+    const code = row && row.querySelector("th").firstChild.textContent, college = row && (/^(.*?) [\d,]+$/.exec(txt(row.children[2]).split("; ")[0]) || [])[1];
+    const f = load("#commons", files);
+    await f.M.boot(); await settle();
+    const li = f.d.querySelector('#cmf-jobs-list > li[data-job="held"]');
+    if (li) li.querySelector(".cmf-job-pick").dispatchEvent(new f.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+    const start = (/Start with: First row a decision frees: (\S+) at ([^.]+)\./.exec(txt(f.d.getElementById("cmf-note"))) || []);
+    check("(2) ⭐ the job's note starts with the held view's first row, same code and college (" + label + ": " + code + " at " + college + ")",
+      !!code && !!college && start[1] === code && start[2] === college);
+  }
+  await sameFirst({ "kb/status/held_subject_codes.json": shellFix }, "shell fixture");
+  await sameFirst({ "kb/status/held_subject_codes.json": JSON.parse(fs.readFileSync("kb/status/held_subject_codes.json", "utf8")) }, "committed file");
   const tutr = rows[0];
   check("(2) the colleges using a code carry their counts", txt(tutr.children[2]) === "Alpha College 4; Beta College 2");
   check("(2) the printed name shows under the code", /Tutoring/.test(txt(tutr.querySelector("th .csb-sub"))));

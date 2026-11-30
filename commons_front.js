@@ -710,14 +710,18 @@
      that hold one. */
   var SHELL_HOLD = "shell_title_no_convention";
   function heldSplit(HS) {
-    var t = HS.totals, d = 0, dc = 0, first = null;
+    var t = HS.totals, d = 0, dc = 0, first = null, best = null;
     (HS.codes || []).forEach(function (c) {
       var n = 0, r = c.by_reason || {};
       for (var k in r) if (k !== SHELL_HOLD) n += r[k] || 0;
       d += n; if (n > 0) dc++;
-      /* The first record a decision frees, in the file's own order: the code and its first college. */
-      if (n > 0 && !first) first = { code: c.code, college: ((c.colleges || [])[0] || {}).college || "" };
+      /* The first record is the held view's first row (commons_subjects.js heldModel): the most courses a decision
+         frees, then the most held, then the key; its college is the first the row lists (Sam, 2026-11-29: the note's
+         Start with names the same row the view leads with). */
+      if (n > 0 && (!best || n > best.n || (n === best.n && ((c.held || 0) > best.held || ((c.held || 0) === best.held && String(c.key).localeCompare(best.key) < 0)))))
+        best = { n: n, held: c.held || 0, key: String(c.key), code: c.code, college: ((c.colleges || [])[0] || {}).college || "" };
     });
+    if (best) first = { code: best.code, college: best.college };
     return { held: t.held, codes: t.codes, pairs: t.pairs, decidable: d, decidableCodes: dc, shell: (t.by_reason || {})[SHELL_HOLD] || 0, first: first };
   }
   /* ── Jobs (Sam, 2026-11-29: "take Needs you off the page. The ranked Jobs sidebar replaces it. One name, one click,
