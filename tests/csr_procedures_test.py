@@ -53,8 +53,10 @@ check(isinstance(doc.get("_about"), str) and "docs/reference/lanes/" in doc["_ab
 
 src = open(TAB, encoding="utf-8").read()
 ids = part_ids(src)
-check(len(ids) == 8, "the view defines eight cards (Sam's eight steps, consolidated): %r" % (ids,))
-proc_ids = [p.get("id") for p in procs]
+check(len(ids) == 7, "the view defines seven cards (Sam's eight steps, consolidated; Confirmation retired 2026-11-30): %r" % (ids,))
+# A procedure marked "card": false runs on the back end with no card (S758: confirmation, its card retired by Sam's 11:59 AM PT call 3).
+proc_ids = [p.get("id") for p in procs if p.get("card") is not False]
+check([p.get("id") for p in procs if p.get("card") is False] == ["confirmation"], "only the confirmation procedure runs without a card")
 check(sorted(proc_ids) == sorted(ids), "one procedure per card, no more and no less: %r vs %r" % (sorted(proc_ids), sorted(ids)))
 check(len(set(proc_ids)) == len(proc_ids), "procedure ids are unique")
 
