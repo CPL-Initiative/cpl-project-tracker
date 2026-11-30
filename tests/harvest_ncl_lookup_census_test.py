@@ -398,10 +398,40 @@ for slug in NEWLY:
 for slug in STILL_UNDER:
     check(not rows[slug]["searches"], "%s still reports not searched (the floor is %s, not lowered): %r" % (slug, C.NCL_FLOOR, rows[slug]["recall"]))
 check(C.NCL_FLOOR == 0.8 and C.NCL_MIN_TESTED == 10, "the floor and the minimum are as S652 set them")
-sw = N.census()["statewide"]
+cz = N.census()
+sw = cz["statewide"]
 check(sw["false"] == 0 and sw["false_off_own"] == 0, "no college has a false match: %r" % ({k: sw[k] for k in ("false", "false_off_own")}))
 check(sw["colleges_under_floor"] == len(STILL_UNDER),
       "the colleges under the floor are the five listed: %r" % sw["colleges_under_floor"])
+
+# 7. on or off, college by college (kb/_ncl_lookup_per_college.py, S757 night): each college is judged on its own
+# self-test, the floor unchanged, and a held college is turned on by nothing.
+import _ncl_lookup_per_college as T  # noqa: E402
+
+
+def _row(tested, hits, false=0, off_own=0, conv_wrong=0, route="site"):
+    return {"route": route, "today": {"tested": tested, "hits": hits, "false": false, "false_off_own": off_own},
+            "conversion": {"found_wrong": conv_wrong}}
+
+
+check(T.verdict(_row(100, 81))[0] == "on" and T.verdict(_row(100, 79))[0] == "off",
+      "a college at 81 of 100 is on and one at 79 of 100 is off: each by its own self-test, the floor 0.8")
+check(T.verdict(_row(100, 100, false=1))[0] == "off" and T.verdict(_row(100, 100, off_own=1))[0] == "off"
+      and T.verdict(_row(100, 100, conv_wrong=1))[0] == "off",
+      "one wrong, in the self-test or the conversion test, turns a college off whatever its recall")
+check(T.verdict(_row(9, 9))[0] == "off" and T.verdict(_row(10, 10))[0] == "on",
+      "under the minimum tested a college is off")
+check(T.verdict(_row(100, 100, route="pdf"))[0] == "off", "a PDF-route college is not looked up in this slice")
+tb = T.table(census=cz)
+on = {k for k, r in tb["colleges"].items() if r["verdict"] == "on"}
+check(on == {k for k, r in cz["colleges"].items() if r.get("searches") and not r["conversion"]["found_wrong"]},
+      "the colleges on are the ones the reader's own self-test clears (ncl_self_test's searches), no more")
+check(all(tb["colleges"][k]["wrong"] == 0 for k in on) and tb["statewide"]["wrong"] == 0,
+      "no college that is on has a wrong answer in its self-test or its conversion test")
+check(set(STILL_UNDER) == set(tb["statewide"]["off"]), "the five colleges under the floor are off: %r" % tb["statewide"]["off"])
+check(not (on - set(tb["statewide"]["on_but_held"])) & set(T.HELD)
+      and tb["statewide"]["on_and_free_tonight"] == len(on - set(T.HELD)),
+      "a held college is never counted among the colleges free to open")
 
 
 if failures:
