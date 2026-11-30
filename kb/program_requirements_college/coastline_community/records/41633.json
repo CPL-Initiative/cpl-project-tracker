@@ -5,11 +5,11 @@
  "title": "Nutrition and Dietetics",
  "award": "A.S. T Degree",
  "source_url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/foods-nutrition/nutrition-dietetics-associate-science-degree-transfer/",
- "record_shape": 4,
+ "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 6006,
+  "input_tokens": 7172,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 6006,
-    "output_tokens": 2807,
+    "input_tokens": 7172,
+    "output_tokens": 2873,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,16 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 2807,
+  "output_tokens": 2873,
   "output_tokens_details": {
-   "thinking_tokens": 1186
+   "thinking_tokens": 1216
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.08016,
- "ms": 22535,
- "seconds": 22.8,
+ "cost_usd": 0.08615,
+ "ms": 24473,
+ "seconds": 36.0,
  "parts": null,
  "error": null,
  "score": {
@@ -81,15 +82,37 @@
    "status": "unequal",
    "computed": [
     23.0,
-    25.0
+    29.0
    ],
    "stated": [
     27.0,
     30.0
    ],
+   "against": "program",
    "why": [
-    "the blocks sum to 23.0-25.0; the catalog states 27.0-30.0"
-   ]
+    "the blocks sum to 23.0-29.0; the catalog states 27.0-30.0"
+   ],
+   "degree": {
+    "pass": false,
+    "status": "unequal",
+    "computed": [
+     57.0,
+     63.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     34.0,
+     34.0
+    ],
+    "why": [
+     "the blocks and general education come to 57.0-63.0, past the 60.0-60.0 the catalog prints for the degree"
+    ],
+    "fill": null
+   }
   },
   "repeated": {
    "codes": [],
@@ -110,6 +133,9 @@
    "not_verbatim": [],
    "pass": true
   },
+  "degree": {
+   "status": "read"
+  },
   "pass": false
  },
  "record": {
@@ -121,7 +147,20 @@
     "max": 30
    },
    "open_elective_units": null,
-   "ge_pattern": "CalGETC (Coastline Option 2 General Education pattern)",
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "CalGETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 34,
+    "max": 34
+   },
+   "electives_fill_degree": true,
    "outcomes": [
     "Utilize up to date, evidence-based practices in the field of nutrition and dietetics.",
     "Communicate effectively orally and in writing in a health care or community nutrition environment whether working with children, families, and seniors.",
@@ -308,13 +347,14 @@
    }
   ],
   "notes": [
-   "The catalog prints '5-10' units for 'Complete one sequence' as a whole; it is not recorded on either sequence block. Sequence 1 lists only CHEM C180C and Sequence 2 only CHEM C185C (5 units each), which does not match the 5-10 range; Sequence 2 may be intended to include CHEM C180C as well. Reviewer should check.",
-   "List A rule depends on the sequence: two courses if Sequence 1 was completed, one course if Sequence 2 was completed ('Complete one or two courses'); minimum recorded as 1. Units are not printed beside List A or List B courses.",
-   "In List B, BIOL C100 & BIOL C100L together are one option, alternative to BIOL C100C; recorded as BIOL C100 (alternative BIOL C100C) plus a separate BIOL C100L entry.",
-   "List B note: FN A180 Principles of Food at Orange Coast College may be completed to satisfy 3 units of List B; recorded as a catalog addition with 3 units.",
-   "List B stated 3-4 taken from 'Complete three to four units'.",
-   "Program Learning Outcomes are printed on the program overview and apply to this degree."
+   "The sequence choice prints a stated total of 5-10 units for 'Complete one sequence', but each printed sequence shows only one 5-unit course (Sequence 1: CHEM C180C; Sequence 2: CHEM C185C). Sequence 2 may actually be CHEM C180C and CHEM C185C; reviewer should check.",
+   "List A rule depends on the sequence: two courses if Sequence 1 was completed, one course if Sequence 2 was completed. Recorded minimum as 1 (the least). BIOL C220 or BIOL C225 count as one choice.",
+   "List A and List B courses print no units beside them in the text, so units are null.",
+   "List B: BIOL C100 & C100L together, or BIOL C100C alone, is one choice; recorded as BIOL C100 (alternative BIOL C100C) and BIOL C100L as separate entries in the same block. 'Complete three to four units' recorded as stated 3-4.",
+   "FN A180 (Principles of Food at Orange Coast College) may satisfy 3 units of List B per the catalog note; recorded in List B as a catalog addition.",
+   "Degree total 60 with CalGETC 34 and transfer electives 'as needed to reach 60 transferable units' (Varies)."
   ]
  },
- "extracted_run": "38445051060"
+ "extracted_run": "46373735661",
+ "catalog_year": "2026-2027"
 }

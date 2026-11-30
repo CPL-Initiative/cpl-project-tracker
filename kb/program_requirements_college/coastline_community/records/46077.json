@@ -5,11 +5,11 @@
  "title": "Public Health",
  "award": "A.S. T Degree",
  "source_url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/public-health-ast/",
- "record_shape": 4,
+ "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 6091,
+  "input_tokens": 7267,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 6091,
-    "output_tokens": 2174,
+    "input_tokens": 7267,
+    "output_tokens": 2907,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,16 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 2174,
+  "output_tokens": 2907,
   "output_tokens_details": {
-   "thinking_tokens": 594
+   "thinking_tokens": 1173
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.06784,
- "ms": 16976,
- "seconds": 17.3,
+ "cost_usd": 0.08721,
+ "ms": 24653,
+ "seconds": 24.9,
  "parts": null,
  "error": null,
  "score": {
@@ -67,25 +68,44 @@
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "unequal",
+   "pass": true,
+   "status": "equal",
    "computed": [
     24.0,
-    29.0
+    25.0
    ],
    "stated": [
     24.0,
     25.0
    ],
-   "why": [
-    "the blocks sum to 24.0-29.0; the catalog states 24.0-25.0"
-   ]
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     58.0,
+     59.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     34.0,
+     34.0
+    ],
+    "why": [],
+    "fill": [
+     1.0,
+     2.0
+    ]
+   }
   },
   "repeated": {
-   "codes": [
-    "BIOLC100C in 'Required Core'"
-   ],
-   "pass": false
+   "codes": [],
+   "pass": true
   },
   "outcomes": {
    "program": 3,
@@ -102,7 +122,10 @@
    "not_verbatim": [],
    "pass": true
   },
-  "pass": false
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
  },
  "record": {
   "program": {
@@ -113,7 +136,20 @@
     "max": 25
    },
    "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
    "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 34,
+    "max": 34
+   },
+   "electives_fill_degree": true,
    "outcomes": [
     "Assess the burden of disease on the health of populations, including the impact of environmental exposures.",
     "Develop and deliver health programs and interventions that are based on behavior frameworks and evaluate health programs and initiatives for effectiveness.",
@@ -152,31 +188,50 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
+     }
+    ]
+   },
+   {
+    "name": "Required Core - BIOL C100 & C100L",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Required Core biology",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
      {
       "code": "BIOL C100",
       "units": 3,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "BIOL C100C",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
+      "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "BIOL C100L",
       "units": null,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "BIOL C100C",
-        "units": null,
-        "catalog_addition": false
-       }
-      ],
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Required Core - or BIOL C100C",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Required Core biology",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOL C100C",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
       "catalog_addition": false
      }
     ]
@@ -299,20 +354,21 @@
   "missing_explained": [
    {
     "code": "CHEM C180",
-    "why": "not in the text; catalog lists CHEM C180C (General Chemistry A, 5 units) in List A instead"
+    "why": "not in the text; catalog lists CHEM C180C (General Chemistry A) in List A instead"
    },
    {
     "code": "CHEM C180L",
-    "why": "not in the text; catalog lists combined CHEM C180C instead"
+    "why": "not in the text; catalog lists CHEM C180C in List A instead"
    }
   ],
   "notes": [
-   "The catalog prints 'BIOL C100 & C100L ... 3 or BIOL C100C'. Recorded as BIOL C100 (3 units printed for the pair) and BIOL C100L (no units printed), each with BIOL C100C as alternative; BIOL C100C replaces the lecture+lab pair as a whole. The printed 3 units for the pair seems low (closed list: 3 + 1); no units printed beside BIOL C100C.",
-   "List A prints 4 beside its heading although CHEM C180C, BIOL C210 and BIOL C220 are 5 units; recorded stated as printed.",
-   "Units Required for Major printed as 24-25; Cal-GETC 34 units; transfer electives 'Varies' to reach 60 total units are not part of the major and not recorded as open electives.",
-   "CHEM C180C is not in the closed list (closed list has CHEM C180 and CHEM C180L); flagged as catalog addition.",
-   "No careers named in the program text."
+   "The core prints 'BIOL C100 & C100L ... 3 or BIOL C100C'; recorded as two option blocks (BIOL C100 + BIOL C100L, or BIOL C100C) inside the required core. The '3' beside the pair is recorded on BIOL C100; no units printed for BIOL C100L or BIOL C100C.",
+   "The table looks misaligned: the '4' printed on the List A heading line may actually be the units for the BIOL C100 & C100L / C100C row (core 3+3+4+4=14, plus List A 4-5, B 3, C 3 = 24-25). List A stated recorded as printed (4); reviewer should check.",
+   "CHEM C180C is not in the closed list (closed list has CHEM C180 and CHEM C180L); marked catalog_addition.",
+   "Transfer electives 'as needed to reach 60 transferable units' printed as 'Varies'; electives_fill_degree set true.",
+   "Program Learning Outcomes are printed for this degree page."
   ]
  },
- "extracted_run": "38445051060"
+ "extracted_run": "46373735661",
+ "catalog_year": "2026-2027"
 }
