@@ -1,0 +1,333 @@
+{
+ "college": "Calbright College Credit",
+ "catalog_url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+ "platform": "pdf",
+ "catalog_year": "2026-2027",
+ "programs": 20,
+ "with_closed_list": 19,
+ "started": "2026-11-30T06:51:24Z",
+ "pdf": {
+  "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf",
+  "access": "ok",
+  "status": 200,
+  "bytes": 16316124,
+  "pages_total": 102,
+  "error": null,
+  "chars_total": 169631,
+  "pypdf_accepted": 12,
+  "sample": [
+   "p31: ' \\n \\n \\nDefensive Cybersecurity Program  \\n(320 clock hours) \\nThis skills-based, noncredit program prepares adult students for employment in the \\nInformation Security ﬁeld. Students will progress through the program by mastering \\na working kno'",
+   "p62: ' \\n \\n● VPNs and ad-blockers may interfere with some platform functionalities and \\nshould be paused.. \\nIf you experience any issues or require further assistance, please contact our \\nsupport team at itsupport@calbright.org. \\nMilitary Residenc'"
+  ],
+  "extractor": "pypdf",
+  "numbers_after": {
+   "after": 0,
+   "before": 0,
+   "after_mode": false,
+   "gated": false,
+   "read": "heading"
+  },
+  "picks": [
+   {
+    "control_number": "38571",
+    "pages": [
+     15
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 15] CALBRIGHT PROGRAM OPTIONS Programs Courses Community Health Worker (CHW) Program ● CHW501: Introduction to Community Health Worker ● CHW502: Community Health Worker Core Roles ● CHW503: Com"
+   },
+   {
+    "control_number": "38572",
+    "pages": [
+     16
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 16] Information Technology Support ● IT501: Introduction to IT SUPPORT Core 1 (A+) *industry certiﬁcation exams are administered by third parties ● IT502: Introduction to IT SUPPORT Core 2 (A+) *indust"
+   },
+   {
+    "control_number": "38573",
+    "pages": [
+     16
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.667,
+    "opens": "[page 16] Information Technology Support ● IT501: Introduction to IT SUPPORT Core 1 (A+) *industry certiﬁcation exams are administered by third parties ● IT502: Introduction to IT SUPPORT Core 2 (A+) *indust"
+   },
+   {
+    "control_number": "41516",
+    "pages": [
+     16
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 16] Information Technology Support ● IT501: Introduction to IT SUPPORT Core 1 (A+) *industry certiﬁcation exams are administered by third parties ● IT502: Introduction to IT SUPPORT Core 2 (A+) *indust"
+   },
+   {
+    "control_number": "43231",
+    "pages": [
+     17
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 17] Data Analysis ● BUS500: Introduction to Structured Data ● BUS501: Application of Structured Data Human Resources Learning and Development ● BUS515: Learning & Development Foundations ● BUS516: Lea"
+   },
+   {
+    "control_number": "43528",
+    "pages": [
+     17
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 17] Data Analysis ● BUS500: Introduction to Structured Data ● BUS501: Application of Structured Data Human Resources Learning and Development ● BUS515: Learning & Development Foundations ● BUS516: Lea"
+   },
+   {
+    "control_number": "43529",
+    "pages": [
+     17
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 17] Data Analysis ● BUS500: Introduction to Structured Data ● BUS501: Application of Structured Data Human Resources Learning and Development ● BUS515: Learning & Development Foundations ● BUS516: Lea"
+   },
+   {
+    "control_number": "44618",
+    "pages": [
+     15
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 15] CALBRIGHT PROGRAM OPTIONS Programs Courses Community Health Worker (CHW) Program ● CHW501: Introduction to Community Health Worker ● CHW502: Community Health Worker Core Roles ● CHW503: Com"
+   },
+   {
+    "control_number": "44851",
+    "pages": [
+     16
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 16] Information Technology Support ● IT501: Introduction to IT SUPPORT Core 1 (A+) *industry certiﬁcation exams are administered by third parties ● IT502: Introduction to IT SUPPORT Core 2 (A+) *indust"
+   },
+   {
+    "control_number": "46233",
+    "pages": [
+     16
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 16] Information Technology Support ● IT501: Introduction to IT SUPPORT Core 1 (A+) *industry certiﬁcation exams are administered by third parties ● IT502: Introduction to IT SUPPORT Core 2 (A+) *indust"
+   },
+   {
+    "control_number": "46480",
+    "pages": [
+     16
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.667,
+    "opens": "[page 16] Information Technology Support ● IT501: Introduction to IT SUPPORT Core 1 (A+) *industry certiﬁcation exams are administered by third parties ● IT502: Introduction to IT SUPPORT Core 2 (A+) *indust"
+   }
+  ],
+  "page_checks": {
+   "read": 1,
+   "own_page": 0,
+   "no_own_page": 1,
+   "not_printed": 0
+  },
+  "unproven": []
+ },
+ "loads": 1,
+ "pages_listed": 1,
+ "pages_answered": 1,
+ "seconds": 13.5,
+ "found": 11,
+ "by_method": {
+  "no_closed_list": 1,
+  "not_found": 8,
+  "pdf_pages": 11
+ },
+ "shared_pages": {
+  "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15": [
+   "38571",
+   "44618"
+  ],
+  "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16": [
+   "38572",
+   "38573",
+   "41516",
+   "44851",
+   "46233",
+   "46480"
+  ],
+  "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=17": [
+   "43231",
+   "43528",
+   "43529"
+  ]
+ },
+ "not_found": [
+  {
+   "control_number": "41215",
+   "title": "Transition to Technology: IT Help Desk Technician",
+   "award": "Noncredit program",
+   "near_miss": null,
+   "status": "Active"
+  },
+  {
+   "control_number": "42862",
+   "title": "Licensed Vocational Nursing (LVN) Program",
+   "award": "Noncredit program",
+   "near_miss": null,
+   "status": "Active"
+  },
+  {
+   "control_number": "43232",
+   "title": "Junior Developer",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=17",
+    "coverage": 0.125
+   },
+   "status": "Approved"
+  },
+  {
+   "control_number": "43233",
+   "title": "User Experience/User Interface",
+   "award": "Noncredit program",
+   "near_miss": null,
+   "status": "Approved"
+  },
+  {
+   "control_number": "44230",
+   "title": "3D Animation and Game Design",
+   "award": "Noncredit program",
+   "near_miss": null,
+   "status": "Approved"
+  },
+  {
+   "control_number": "44719",
+   "title": "Medical Billing",
+   "award": "Noncredit program",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Approved"
+  },
+  {
+   "control_number": "46534",
+   "title": "Nonprofit Management and Leadership",
+   "award": "Noncredit program",
+   "near_miss": null,
+   "status": "Approved"
+  },
+  {
+   "control_number": "46535",
+   "title": "Generative AI for Career Productivity",
+   "award": "Noncredit program",
+   "near_miss": null,
+   "status": "Approved"
+  }
+ ],
+ "page_claimed": [],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 2,
+  "0.8-1.0": 0,
+  "1.0": 9
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/calbright_credit",
+  "kept": 11,
+  "kept_moved": 0,
+  "programs": 0,
+  "list": [],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "38571": {
+   "sha256": "f9d54baacc5b80c29a1c102ff3ce6f6a88670c90aed609f24849b29d3e2459c0",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15"
+  },
+  "38572": {
+   "sha256": "f6ed65b255303cbd6f7a6e43ca178016cdcf1af2884365adcabefb0aa28aaad2",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16"
+  },
+  "38573": {
+   "sha256": "f6ed65b255303cbd6f7a6e43ca178016cdcf1af2884365adcabefb0aa28aaad2",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16"
+  },
+  "41516": {
+   "sha256": "f6ed65b255303cbd6f7a6e43ca178016cdcf1af2884365adcabefb0aa28aaad2",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16"
+  },
+  "43231": {
+   "sha256": "a4570f9e854f6971a2ed43fd0e9cf22330a5e63c2d82e131d7133eba8a134167",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=17"
+  },
+  "43528": {
+   "sha256": "a4570f9e854f6971a2ed43fd0e9cf22330a5e63c2d82e131d7133eba8a134167",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=17"
+  },
+  "43529": {
+   "sha256": "a4570f9e854f6971a2ed43fd0e9cf22330a5e63c2d82e131d7133eba8a134167",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=17"
+  },
+  "44618": {
+   "sha256": "f9d54baacc5b80c29a1c102ff3ce6f6a88670c90aed609f24849b29d3e2459c0",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=15"
+  },
+  "44851": {
+   "sha256": "f6ed65b255303cbd6f7a6e43ca178016cdcf1af2884365adcabefb0aa28aaad2",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16"
+  },
+  "46233": {
+   "sha256": "f6ed65b255303cbd6f7a6e43ca178016cdcf1af2884365adcabefb0aa28aaad2",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16"
+  },
+  "46480": {
+   "sha256": "f6ed65b255303cbd6f7a6e43ca178016cdcf1af2884365adcabefb0aa28aaad2",
+   "url": "https://www.calbright.edu/wp-content/uploads/2026/09/Final-Calbright-College-Academic-Catalog-2026-2027-September-18-2026.docx.pdf#page=16"
+  }
+ },
+ "run": "46369198941"
+}
