@@ -1,0 +1,13 @@
+{
+ "expect": "disagrees with the file name's 20261130120502",
+ "ops": [
+  {
+   "op": "set",
+   "file": "grok_columbia/read_20261130120502_p1of1.json",
+   "path": [
+    "run"
+   ],
+   "value": "20261130120599"
+  }
+ ]
+}

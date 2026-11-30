@@ -1,0 +1,51 @@
+{
+ "run": "20261130120502",
+ "part": 1,
+ "of": 1,
+ "slugs": "columbia",
+ "complete": true,
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "host": "cor.example.edu",
+ "wanted": 1,
+ "slice": 1,
+ "at": "2026-11-30T20:00:00Z",
+ "read_by": "fixture bot 01",
+ "rows": [
+  {
+   "code": "ENGL 1",
+   "title": "Composition",
+   "control_number": null,
+   "report": "https://cor.example.edu/ENGL1",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [
+    "Plan an essay.",
+    "Revise a draft."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "bcfba57d95079c25967ce69b38263198",
+   "named_by": [
+    "columbia"
+   ],
+   "confidence": 90,
+   "flags": [
+    "missing_slos",
+    "objectives_hidden_in_template"
+   ],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "Composition"
+  }
+ ]
+}

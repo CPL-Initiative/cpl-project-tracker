@@ -1,0 +1,10 @@
+{
+ "expect": "not JSON",
+ "ops": [
+  {
+   "op": "write",
+   "file": "grok_columbia/read_20261130120502_p1of1.json",
+   "text": "[1,"
+  }
+ ]
+}

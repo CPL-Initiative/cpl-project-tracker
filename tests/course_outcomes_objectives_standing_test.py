@@ -189,11 +189,25 @@ def _():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def guarded(reads):
+    """The reads the two objectives GUARDs hold to their bar: every host but a COR collection wave's grok_<slug>
+    folder. A wave is bar-and-flag (Sam, 2026-11-30 afternoon note, Part 1: no hard gates on content), so one college
+    whose outlines print few objectives never refuses the wave; its objectives share is reported per college in the
+    wave PR's counts table instead (scripts/cor_drop_intake.py counts_md; COBIx on #4013, item 2)."""
+    return {k: v for k, v in reads.items() if not k[0].startswith("grok_")}
+
+
+@check("the objectives GUARDs skip grok_ hosts (a COR wave reports its objectives share, never fails on it)")
+def _():
+    reads = {("grok_foothill", "foothill"): [], ("rccd", "riverside_city"): []}
+    assert list(guarded(reads)) == [("rccd", "riverside_city")], guarded(reads)
+
+
 @check("GUARD: a filed read that holds SLOs files objectives too, or the reread plan names why none exist")
 def _():
     named = {s for step in PLAN["order"] for s in step["slugs"]}
     named |= {r["slug"] for r in PLAN["not_reread"]} | {r["slug"] for r in PLAN["held"]}
-    reads = newest_reads()
+    reads = guarded(newest_reads())
     assert len(reads) >= 19, len(reads)
     bad = []
     for (host, slug), docs in sorted(reads.items()):
@@ -218,7 +232,7 @@ def _():
 
 @check("GUARD: a read the objectives reader ran on a system that prints them files objectives on most SLO pages")
 def _():
-    for (host, slug), docs in sorted(newest_reads().items()):
+    for (host, slug), docs in sorted(guarded(newest_reads()).items()):
         if read.OBJECTIVES_BY_SYSTEM.get(docs[0].get("system"), {}).get("printed") is not True:
             continue
         rows = [r for d in docs for r in d["rows"]]

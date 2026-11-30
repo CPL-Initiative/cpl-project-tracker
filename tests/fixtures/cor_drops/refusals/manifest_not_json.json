@@ -1,0 +1,10 @@
+{
+ "expect": "manifest.json: not JSON",
+ "ops": [
+  {
+   "op": "write",
+   "file": "manifest.json",
+   "text": "{"
+  }
+ ]
+}

@@ -137,11 +137,8 @@ def row_requirements(root):
         "links": [{"href": tab + "/list", "text": "Open the tab"}],
         "status_file": "kb/status/program-requirements.json" if exists(root, "kb/status/program-requirements.json") else None,
         "pair": [{"n": len(complete), "of": len(active),
-                  "words": "complete at %d colleges" % len(set(c for c, _ in complete)), "open": tab + "/list"},
-                 confirmed_pair(len(checked) if checked is not None else None, len(active),
-                                sum(1 for k in complete if k in checked) if checked is not None else None,
-                                "complete", tab + "/list", chk["error"])],
-        "tests": ["machine-checked", "confirmed by a person"],
+                  "words": "complete at %d colleges" % len(set(c for c, _ in complete)), "open": tab + "/list"}],
+        "tests": ["machine-checked"],
         "issues": [
             {"n": failing, "words": "active programs whose record fails a check", "owner": "the college's reading procedure", "carry": "routine", "open": tab + "/list/fail"},
             {"n": unread, "words": "active programs with no record yet", "owner": "the harvest", "carry": "routine", "open": tab + "/list/unread"},
@@ -163,20 +160,10 @@ def row_requirements(root):
     }
 
 
-# ── Confirmed by a person (Sam, Open Asks Sheet 160, 2026-11-03) ─────────────────────────
-# "The personal confirmation is an attribute we can give the reference when it occurs and we can then count
-# confirmed CCRs." Complete stays each reference's own test; every row carries a second pair beside it, never in
-# its place: how many of its units a person has confirmed, and how many of those are also complete. Sam asked for
-# it on all five references on 2026-11-03 (S565: "yes to both, build them for all four").
-def confirmed_pair(n, of, done, unit_done, open_, error=None, kept=None):
-    words = "confirmed by a person" + (", %s of them %s" % (fmt(done), unit_done) if done is not None and n else "")
-    # A person's work a flag keeps out of the denominator stays in the words (Sam, 2026-11-17: flag the record, never
-    # delete it), so the figure never drops it without saying so.
-    if kept:
-        words += "; a person also confirmed %s %s now kept for the record and left out of the counts (%s)" % (
-            fmt(sum(kept.values())), "card" if sum(kept.values()) == 1 else "cards",
-            ", ".join("%s %s" % (fmt(v), k.replace("_", " ")) for k, v in sorted(kept.items(), key=lambda x: (-x[1], x[0]))))
-    return {"n": n, "of": of, "words": words, "open": open_, "error": error}
+# ── One pair per row (Sam, 2026-11-30, 6:45 AM PT ruling; S758) ─────────────────────────────
+# A person's confirm is a back-end score input, never a front-end success or progress measure: each row writes its
+# first pair alone, and the confirmed counts stay in facts (facts.confirmed and its kin) for the score. The second
+# pair Sheet 160 added (2026-11-03) is no longer written, and no pair's words split a person from a cohort.
 
 
 # ── Common Exhibit Reference ──────────────────────────────────────────────────────────────
@@ -267,13 +254,10 @@ def row_exhibit(root):
         "links": [{"href": tab + "/list", "text": "Open Exhibits"}],
         "status_file": "kb/status/exhibit.json" if exists(root, "kb/status/exhibit.json") else None,
         "pair": [{"n": len(stamped), "of": universe,
-                  "words": "titles carry a review stamp (%s a person's, %s a cohort's)%s; %s credentials, %s of %s records stamped"
-                           % (fmt(person), fmt(cohort),
-                              ", counting %s titles MAP carries with no entry yet" % fmt(backlog) if backlog else "",
-                              fmt(len(creds)), fmt(rec_stamped), fmt(len(records))), "open": tab + "/list"},
-                 # A person's stamp is complete by definition here (complete is a review stamp), so no "of them" clause.
-                 confirmed_pair(person, universe, None, "", tab + "/list")],
-        "tests": ["curator-stamped", "procedure-settled", "confirmed by a person"],
+                  "words": "titles carry a review stamp%s; %s credentials, %s of %s records stamped"
+                           % (", counting %s titles MAP carries with no entry yet" % fmt(backlog) if backlog else "",
+                              fmt(len(creds)), fmt(rec_stamped), fmt(len(records))), "open": tab + "/list"}],
+        "tests": ["curator-stamped", "procedure-settled"],
         # An issue that reads zero has nothing in it and is left out; an unread one (null, its error) stays.
         # The fold's conflicts read 0 after the CER procedures run of 2026-11-01 14:34Z (dd95a03f).
         "issues": [i for i in [
@@ -386,11 +370,8 @@ def row_course(root):
         "pair": [{"n": fr.get("ready", 0), "of": st["total_cards"],
                   "words": "cards the auditor scores 0.85 or better; %s at needs review, %s at needs repair, %s not ready"
                            % (fmt(fr.get("needs_review", 0)), fmt(fr.get("needs_repair", 0)), fmt(fr.get("not_ready", 0))),
-                  "open": tab},
-                 confirmed_pair(conf["n"]["confirmed"] if conf["n"] else None, st["total_cards"],
-                                conf["n"]["ready"] if conf["n"] else None, "ready", tab, conf["error"],
-                                conf["n"]["kept"] if conf["n"] else None)],
-        "tests": ["scored by the auditor", "confirmed by a person"],
+                  "open": tab}],
+        "tests": ["scored by the auditor"],
         "issues": [
             {"n": tags.get("seed_untouched_discipline"), "words": "common courses (cards) carry a discipline no seed has touched, capped at %s" % (cap["n"] if cap["n"] is not None else "0.79"),
              "owner": "the Common Subjects reference", "carry": "no_procedure", "open": "#coci-lookup/list/seedless"},
@@ -536,10 +517,14 @@ def row_cr(root):
                      "rows": sum(rows_of[w] for w in ranked[:n])} for n in HEAD_BANDS}
     look = [g for g in G if g.get("acts_automatically") and g["wordings"] > 1 and g["key"] not in decided]
     names = [g for g in G if g.get("official_id") and g.get("title_divergent") and g["key"] not in settling]
-    words = ("wordings resolve to a settled reference (%s by a rung 1 to 4 rule, %s more by a curator); %s of %s articulations"
-             % (fmt(len(by_rule)), fmt(len(by_curator - by_rule)), fmt(sum(rows_of[w] for w in settled)), fmt(st["total_rows"])))
+    words = ("wordings resolve to a settled reference; %s of %s articulations"
+             % (fmt(sum(rows_of[w] for w in settled)), fmt(st["total_rows"])))
+    # How the settled count splits between a rule and a curator is a method note, never the big figure's words
+    # (Sam, 2026-11-30, the CR "80 more by a curator" default: allowed in a method note only).
+    method = ("Of the settled wordings, %s are placed by a rung 1 to 4 rule and %s more by a curator"
+              % (fmt(len(by_rule)), fmt(len(by_curator - by_rule))))
     if through:
-        words += ("; the curator count holds the decisions saved through %s, and decisions saved on the tab since then "
+        method += ("; the curator count holds the decisions saved through %s, and decisions saved on the tab since then "
                   "join it once they are copied here" % through)
     return {
         "key": "cr", "title": "Common CR Reference", "tab": tab,
@@ -547,10 +532,8 @@ def row_cr(root):
         # List's filters do not match (the worklist's open is not the List's Needs a decision).
         "links": [{"href": tab + "/list", "text": "Open the tab"}],
         "status_file": "kb/status/cr.json" if exists(root, "kb/status/cr.json") else None,
-        "pair": [{"n": len(settled), "of": len(rows_of), "words": words, "open": tab + "/list"},
-                 # The CR's curator decisions are a person's verdicts read from a decision sheet (the receipts' _doc).
-                 confirmed_pair(len(by_curator), len(rows_of), len(by_curator & settled), "settled", tab + "/list")],
-        "tests": ["rule-settled", "curator-decided", "confirmed by a person"],
+        "pair": [{"n": len(settled), "of": len(rows_of), "words": words, "open": tab + "/list"}],
+        "tests": ["rule-settled", "curator-decided"],
         # An issue leaves at zero, as the other rows' do: Sam's college wording rule (2026-11-19) settled the 36 names.
         "issues": [i for i in [
             {"n": len(unsettled), "words": "wordings no rule places and no curator has decided, where a curator judges across groups",
@@ -562,6 +545,7 @@ def row_cr(root):
             {"n": st["auto_groups"], "words": "groups a rung 1 to 4 rule folds: five rungs, groups form on a shared key, the course count gates a cartesian line",
              "open": tab + "/auto"},
             {"words": "0 hours reads as noncredit; a range names the group"},
+            {"words": method},
         ],
         "machine": {"what": "the worklist build, last changed", "at": git_stamp(root, "kb/cr_reference_worklist.json"), "every_hours": None},
         "facts": {"groups": len(G), "by_rule": st["auto_groups"], "rung_5": st["rung_5_groups"], "rows": st["total_rows"],
@@ -630,7 +614,6 @@ def row_subjects(root):
     settled = [k for k in confirmed if k not in collided]
     scan = load_json(root, "kb/csr_out/latest.json") if exists(root, "kb/csr_out/latest.json") else None
     procs = load_json(root, "kb/csr_procedures.json") if exists(root, "kb/csr_procedures.json") else None
-    who = "%s by a person" % fmt(len(confirmed) - cohort) + (", %s by the nightly procedure or a session cohort" % fmt(cohort) if cohort else "")
     issues = [
         {"n": len(modal), "words": "MQ disciplines on the data's modal code, unconfirmed", "owner": "a curator", "carry": "unsure", "open": tab + "/open"},
         {"n": len(shared), "words": "codes on two MQ disciplines" + (" (" + ", ".join(sorted(shared)) + ")" if shared else ""),
@@ -689,11 +672,9 @@ def row_subjects(root):
         "links": [{"href": tab + "/list", "text": "Open the tab"}],
         "status_file": "kb/status/subjects.json" if exists(root, "kb/status/subjects.json") else None,
         "pair": [{"n": len(settled), "of": len(D),
-                  "words": "MQ disciplines with courses carry a settled Common SUBJ: confirmed (by a person, or by the nightly procedure where the code is the authority's own), on the authority rule, in no collision (%s)" % who,
-                  "open": tab + "/list"},
-                 confirmed_pair(len(confirmed) - cohort, len(D),
-                                sum(1 for k in settled if not is_cohort(confirmed[k].get("reviewed_by"))), "settled", tab + "/list/person")],
-        "tests": ["confirmed", "authority rule", "collision-free", "confirmed by a person"],
+                  "words": "MQ disciplines with courses carry a settled Common SUBJ: confirmed, on the authority rule, in no collision",
+                  "open": tab + "/list"}],
+        "tests": ["confirmed", "authority rule", "collision-free"],
         "issues": issues,
         "procedures": procedures,
         "machine": machine,

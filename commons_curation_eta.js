@@ -158,9 +158,10 @@
   }
   function paceWords(w) {
     if (!w) return "no week the series can date";
-    var conf = Math.round(w.confirmed * w.days);
-    if (w.net <= 0) return "no net fall (" + fmt(Math.round(w.net * w.days)) + " in " + w.days + " days" + (conf ? "; " + fmt(conf) + " confirmed by a person moved none of it" : "") + ")";
-    return fmt(Math.round(w.net * w.days)) + " fewer in " + w.days + " days, " + fmt(Math.round(w.people * w.days)) + " of them by people" +
+    /* No person count rides on the pace: a person's confirm is a back-end score input, never a front-end measure
+       (Sam, 2026-11-30, 6:45 AM PT ruling; S758). */
+    if (w.net <= 0) return "no net fall (" + fmt(Math.round(w.net * w.days)) + " in " + w.days + " days)";
+    return fmt(Math.round(w.net * w.days)) + " fewer in " + w.days + " days" +
       (w.fell === 0 ? "; it fell only across a day the series is missing, so the pace rests on one step" :
         w.fell <= 2 ? "; it fell on " + (w.fell === 1 ? "one day" : "two days") + " of " + w.days + ", so the pace rests on " + (w.fell === 1 ? "one step" : "two steps") : "");
   }
@@ -224,7 +225,7 @@
     C.parts.forEach(function (p) {
       var R = p.R, w = R.pace[S.mode];
       tb.appendChild(el("tr", { "data-ref": R.key }, [el("th", { scope: "row", text: R.name }),
-        el("td", { text: fmt(R.n) + " of " + fmt(R.of) + " settled" + (R.person != null ? "; " + fmt(R.person) + " by a person" : "") }),
+        el("td", { text: fmt(R.n) + " of " + fmt(R.of) + " settled" }),
         el("td", { text: R.remaining ? paceWords(w) : "Complete" }),
         el("td", { text: p.f.done ? "Complete" : p.f.day == null ? "Not dated: waits on a procedure or a person" : longDate(p.f.day) + (p.f.moved ? " (projected)" : "") })]));
     });

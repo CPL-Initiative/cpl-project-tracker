@@ -1,0 +1,15 @@
+{
+ "expect": "neither all nor objective",
+ "ops": [
+  {
+   "op": "set",
+   "file": "manifest.json",
+   "path": [
+    "folders",
+    0,
+    "kind"
+   ],
+   "value": "slo"
+  }
+ ]
+}

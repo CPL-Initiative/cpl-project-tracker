@@ -3,8 +3,8 @@
 
 Guards the failure mode: a doctrine edit that drops "No blockers", the cobi-cto login, the marker or the head-SHA
 condition would let a session load and merge a COR wave on a missing, stale or blocker-listing COBIx comment; one that
-drops "only COR collection wave PRs" or "other data loads and public pages still wait for Sam" would let any data load
-merge without Sam; one that drops the green intake / tests / size guard gate, the load-then-receipt-then-merge order,
+drops "the COR-wave rule now governs only how a wave loads" would leave two merge rules for one PR (since Sam's
+"COBIx's three", the afternoon of 2026-11-30, the merge follows the every-tracker-PR rule); one that drops the green intake / tests / size guard gate, the load-then-receipt-then-merge order,
 the one-line undo, the morning-brief line or "no wave until this rule is on main" would remove the parts that make a
 wave reversible and visible. Each check reads only the COR-wave passage, so the internal-merge rule's text beside it
 cannot satisfy it.
@@ -50,7 +50,7 @@ SECTIONS = {
                                 ["\n## "]),
     "cobix_pr_loop.md": passage("docs/reference/cobix_pr_loop.md", "- **COR collection wave PRs (Sam, 2026-11-30",
                                 ["\n- **", "\n## "]),
-    "conductor_mode.md": passage("docs/reference/conductor_mode.md", "- A COR collection wave PR is the one data-load",
+    "conductor_mode.md": passage("docs/reference/conductor_mode.md", "- A COR collection wave PR loads by its own rule",
                                  ["\n- ", "\n## "]),
     "sam_rulings.md": passage("docs/reference/sam_rulings.md", "| 2026-11-30 | No words of his quoted in the note",
                               ["\n"]),
@@ -61,8 +61,10 @@ for name, text in SECTIONS.items():
     low = text.lower()
     for part in ("cobi-cto", "<!-- cobix -->", "No blockers", "current head SHA"):
         check(f"{name} names the check part {part!r}", part in text)
-    check(f"{name}: other data loads and public pages still wait for Sam",
-          "other data loads and public pages still wait for sam" in low)
+    check(f"{name}: the COR-wave rule now governs only how a wave loads",
+          "cor-wave rule now governs only how a wave loads" in low)
+    check(f"{name}: no longer says other data loads and public pages wait for Sam",
+          "other data loads and public pages still wait" not in low)
     check(f"{name}: the gate names the intake check", "intake check" in low)
     check(f"{name}: the gate names the tests", "the tests" in low or "`test`" in low)
     check(f"{name}: the gate names the size guard", "size guard" in low)
@@ -70,11 +72,16 @@ for name, text in SECTIONS.items():
     check(f"{name}: the receipt carries its one-line undo", "receipt with its one-line undo" in low)
     check(f"{name}: then merge", re.search(r"one-line undo,? (and )?merges?\b", low))
 
-for name in ("CLAUDE.md", "branch_policy.md", "cobix_pr_loop.md"):
-    check(f"{name}: covers only COR collection wave PRs", "only cor collection wave prs" in SECTIONS[name].lower())
-check("conductor_mode.md: the one data-load exception",
-      "A COR collection wave PR is the one data-load exception" in SECTIONS["conductor_mode.md"])
-check("sam_rulings.md: COR collection wave PRs only", "COR collection wave PRs only" in SECTIONS["sam_rulings.md"])
+check("branch_policy.md: covers only COR collection wave PRs",
+      "only cor collection wave prs" in SECTIONS["branch_policy.md"].lower())
+for name in ("CLAUDE.md", "cobix_pr_loop.md", "conductor_mode.md", "sam_rulings.md"):
+    check(f"{name}: the merge follows the every-tracker-PR rule",
+          "merge follows the every-tracker-pr rule" in SECTIONS[name].lower())
+check("branch_policy.md: other data PRs, Los Rios and eLumen included, merge under the every-tracker-PR rule",
+      "Other data PRs, Los Rios and eLumen included, merge under the every-tracker-PR rule" in SECTIONS["branch_policy.md"])
+check("conductor_mode.md: a COR wave loads by its own rule",
+      "A COR collection wave PR loads by its own rule" in SECTIONS["conductor_mode.md"])
+check("sam_rulings.md: COR collection wave PRs", "COR collection wave PRs: Sam no longer approves them" in SECTIONS["sam_rulings.md"])
 
 for name in ("CLAUDE.md", "branch_policy.md", "conductor_mode.md", "sam_rulings.md"):
     low = SECTIONS[name].lower()
