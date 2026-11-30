@@ -41,7 +41,7 @@ another program's page (an oracle error), so it reads as the pessimistic bound. 
 HELD. A college a plain session holds, or one off for the night, is listed with held true and is in no turn_on list.
 
   python3 kb/_ncl_lookup_per_college.py            # the table
-  python3 kb/_ncl_lookup_per_college.py --write    # also kb/status/ncl_lookup_per_college_s757.json
+  python3 kb/_ncl_lookup_per_college.py --write    # also kb/reference/ncl_lookup_per_college_s757.json
 
 Guard: tests/harvest_ncl_lookup_census_test.py (section 7).
 """
@@ -58,7 +58,7 @@ import _harvest_ncl_lookup_census as N  # noqa: E402
 import _program_confidence_bar as B  # noqa: E402
 import _program_requirements_college as C  # noqa: E402
 
-OUT = os.path.join(HERE, "status", "ncl_lookup_per_college_s757.json")
+OUT = os.path.join(HERE, "reference", "ncl_lookup_per_college_s757.json")
 NOV28 = os.path.join(HERE, "status", "harvest_ncl_lookup_census.json")
 # The colleges nobody in the S757 night run touches (the conductor's brief, 2026-11-30): seven a plain session
 # holds, seven off for the night. The table lists them; nothing turns them on until the holder releases them.

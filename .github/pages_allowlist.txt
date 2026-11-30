@@ -92,6 +92,7 @@ withhold kb/reference/moc_crosswalk.json
 withhold kb/reference/restricted_table_access.json
 # The blocked-catalog hunt list (S678): the builders read it; the pages read commons_data.json and commons.json.
 withhold kb/reference/blocked_catalog_hunt.json
+withhold kb/reference/ncl_lookup_per_college_s757.json
 # The COR routes a person chose (S755): kb/_cor_still_needed.py reads it; the page reads commons_data.json.
 withhold kb/cor_routes.json
 # The attempts to read a college's subject titles (S717): kb/_subject_sources.py reads it; the page reads
@@ -121,7 +122,6 @@ withhold kb/harvest_scouting
 withhold kb/status/harvest_heading_agreement.json
 withhold kb/status/harvest_heading_agreement.md
 withhold kb/status/harvest_ncl_lookup_census.json
-withhold kb/status/ncl_lookup_per_college_s757.json
 withhold kb/status/program_named_gaps.json
 withhold kb/status/program_discontinued.json
 # The paid reread plan for the cheap-piles lane (S680); the conductor reads it, no page does.
