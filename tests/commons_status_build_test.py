@@ -572,7 +572,7 @@ _sp = {"2026-11-26": {"subjects": [151, 246, 1]}, "2026-11-27": {"subjects": [15
 check("the completion day is the start of the run at 247/247, never an earlier completion at a smaller universe",
       B.subjects_done_day(dict(_sp, **{"2026-11-01": {"subjects": [147, 147, 1]}, "2026-11-02": {"subjects": [147, 247, 1]}})) == "2026-11-28"
       and B.subjects_done_day({"2026-11-01": {"subjects": [1, 2, 0]}}) is None)
-_sw = B.stamp_subject_work(_sp, ["2026-11-24", "2026-11-28", "2026-11-29", "2026-11-29", "2026-11-30"], 50, "2026-12-01")
+_sw = B.stamp_subject_work(_sp, ["2026-11-24", "2026-11-27", "2026-11-29", "2026-11-29", "2026-11-30"], 50, "2026-12-01")
 check("a save counts on its own day after completion; saves before completion (the 247/247 work) never do",
       [(_sw[d].get("subject_work") or [None])[0] for d in sorted(_sw)] == [None, None, 0, 2, 3], {d: _sw[d].get("subject_work") for d in sorted(_sw)})
 check("a past day keeps the waiting count its build recorded; the remaining work is the held courses still waiting",
@@ -580,6 +580,28 @@ check("a past day keeps the waiting count its build recorded; the remaining work
 _sw2 = B.stamp_subject_work(dict(_sw, **{"2026-12-01": {"subjects": [247, 247, 1]}}), ["2026-11-29", "2026-12-01"], 40, "2026-12-01")
 check("a freed held course is credited the day the build sees it freed: the universe falls on that day alone",
       _sw2["2026-12-01"]["subject_work"] == [2, 42, None] and _sw2["2026-11-30"]["subject_work"][1] - _sw2["2026-11-30"]["subject_work"][0] == 57, _sw2["2026-12-01"])
+# COBIx on #4015: saves on the completion day count when stamped after the filing that made 247/247.
+_cd = [("2026-11-28", "2026-11-28T17:00:00Z", "decisions"),    # before the 247th filing: part of reaching 247
+       ("2026-11-28", "2026-11-28T18:00:00Z", "statewide"),    # the 247th filing
+       ("2026-11-28", "2026-11-28T19:30:00Z", "decisions"),    # after it: subject work
+       ("2026-11-28", "2026-11-28T20:00:00Z", "courses"),      # after it: subject work
+       ("2026-11-29", "2026-11-29T18:00:00Z", "statewide")]    # the next day: subject work, filing or not
+_swc = B.stamp_subject_work(_sp, _cd, 57, "2026-11-30")
+check("on the completion day only the saves stamped after the 247th count; the next day's all count",
+      B.completion_moment(_cd, "2026-11-28") == "2026-11-28T18:00:00Z"
+      and [_swc[d]["subject_work"][0] for d in ("2026-11-28", "2026-11-29", "2026-11-30")] == [2, 3, 3],
+      {d: _swc[d].get("subject_work") for d in sorted(_swc)})
+_swn = B.stamp_subject_work(_sp, [("2026-11-28", "2026-11-28T19:30:00Z", "decisions")], 57, "2026-11-30")
+check("with no filing on the completion day to place the 247th, that day's saves all count",
+      B.completion_moment([("2026-11-28", "2026-11-28T19:30:00Z", "decisions")], "2026-11-28") is None and _swn["2026-11-28"]["subject_work"][0] == 1)
+_four = ("exhibit", "course", "cr", "subjects")
+_hp = (hist_file or {}).get("pairs") or {}
+_st = B.stamp_subject_work(_hp, B.subject_saves(ROOT), B.held_waiting(ROOT), "2026-11-30")
+check("stamping subject_work leaves the four references' pairs unchanged on every day",
+      set(_st) == set(_hp) and all({k: (_st[d] or {}).get(k) for k in _four} == {k: (_hp[d] or {}).get(k) for k in _four} for d in _hp)
+      and all(set(_st[d]) - set(_hp[d]) <= {"subject_work"} for d in _hp))
+check("the builder says the unit is credit only, out of the Curate date",
+      "CREDIT ONLY" in open(os.path.join(ROOT, "kb", "_build_commons_status.py"), encoding="utf-8").read())
 check("the waiting count leaves out the shell titles no decision releases",
       B.held_waiting(ROOT) == sum(v for k, v in (json.load(open(os.path.join(ROOT, B.HELD_SUBJECT_CODES), encoding="utf-8"))["totals"]["by_reason"]).items() if k != "shell_title_no_convention"))
 check("the unit's third place stays empty: no person-confirmed count rides on it",

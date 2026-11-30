@@ -1007,6 +1007,9 @@ def pt_day(stamp):
 # can still free (kb/status/held_subject_codes.json); the shell titles no decision releases are left out.
 # The pair: [saves since the subjects finished, saves plus the held courses still waiting, None]. The third place
 # stays empty: the Phase 1 widget shows no person-confirmed count.
+# CREDIT ONLY (Sam, 2026-11-30, 1:55 PM PT, via COBIx on #4015: keep subject work out of the Curate date for now).
+# The widget credits the unit's daily rise as curation and keeps it out of the open references, the thin and undated
+# tests, Left and the date; its universe is recorded so that can change later without a backfill.
 SUBJECT_DECISIONS = "kb/status/subject_decisions.json"
 HELD_SUBJECT_CODES = "kb/status/held_subject_codes.json"
 SUBJECT_WORK_KEY = "subject_work"
@@ -1028,16 +1031,34 @@ def subjects_done_day(pairs):
     return start
 
 
-def subject_save_days(root):
-    """The Pacific day of every saved subject decision: college saves, statewide filings and course saves."""
+def subject_saves(root):
+    """Every saved subject decision as (Pacific day, UTC stamp, kind): college saves ("decisions"), statewide filings
+    ("statewide") and course saves ("courses"). The stamp is ISO UTC, so stamps compare as text."""
     d = load_json(root, SUBJECT_DECISIONS)
     out = []
     for k in ("decisions", "statewide", "courses"):
         for r in d.get(k) or []:
-            day = pt_day(r.get("at")) if isinstance(r, dict) else None
-            if day:
-                out.append(day)
+            if not isinstance(r, dict):
+                continue
+            at = r.get("at")
+            t = _when(at.rstrip(".") if isinstance(at, str) else at)
+            day = pt_day(at)
+            if day and t:
+                out.append((day, t.strftime("%Y-%m-%dT%H:%M:%SZ"), k))
     return sorted(out)
+
+
+def _save(x):
+    """A save as (day, stamp, kind); a bare day (the tests' short form) carries no stamp and no kind."""
+    return (x, None, None) if isinstance(x, str) else tuple(x)
+
+
+def completion_moment(saves, start):
+    """The stamp of the save that brought common subjects to 247/247: the last statewide filing on the completion day
+    (a statewide filing of a code's discipline is what settles a common subject). None when no filing that day
+    places it; then every save on the completion day counts."""
+    fil = [st for d, st, k in map(_save, saves) if d == start and k == "statewide" and st]
+    return max(fil) if fil else None
 
 
 def held_waiting(root):
@@ -1047,20 +1068,25 @@ def held_waiting(root):
     return sum(v for k, v in by.items() if k != SHELL_REASON and isinstance(v, int) and not isinstance(v, bool))
 
 
-def stamp_subject_work(pairs, save_days, waiting, today):
+def stamp_subject_work(pairs, saves, waiting, today):
     """pairs with each day's subject_work pair from the subjects' completion day on. A day's settled count is the saves
-    dated after the completion day through that day, so a save is credited on its own day even when the sync reads it
-    a day later. A day's waiting count is kept as that day's build recorded it (only today's is read fresh), so a
-    held course freed is credited on the day the build saw it freed. Days before completion carry no pair."""
+    from the completion day through that day, so a save is credited on its own day even when the sync reads it a day
+    later; on the completion day itself only the saves stamped after the one that made 247/247 count (COBIx on #4015).
+    A day's waiting count is kept as that day's build recorded it (only today's is read fresh), so a held course freed
+    is credited on the day the build saw it freed. Days before completion carry no pair. The four references' pairs
+    are never touched."""
     start = subjects_done_day(pairs)
     out = {d: dict(v) for d, v in pairs.items()}
     if start is None:
         return out
+    S = [_save(x) for x in saves]
+    moment = completion_moment(S, start)
+    after = [d for d, st, k in S if d > start or (d == start and (moment is None or (st is not None and st > moment)))]
     for d in sorted(out):
         if d < start:
             out[d].pop(SUBJECT_WORK_KEY, None)
             continue
-        n = sum(1 for s in save_days if start < s <= d)
+        n = sum(1 for s in after if s <= d)
         old = out[d].get(SUBJECT_WORK_KEY)
         w = waiting if d == today or not (isinstance(old, list) and len(old) >= 2 and isinstance(old[0], int) and isinstance(old[1], int)) else old[1] - old[0]
         out[d][SUBJECT_WORK_KEY] = [n, n + max(0, w), None]
@@ -1467,7 +1493,7 @@ def build_with_history(root, now=None):
     today = pt_day(now) or now[:10]
     history = record_history(load_history(root), now[:10], routine_readings(rows), pair_readings(rows), pair_day=today)
     try:
-        history["pairs"] = stamp_subject_work(history.get("pairs") or {}, subject_save_days(root), held_waiting(root), today)
+        history["pairs"] = stamp_subject_work(history.get("pairs") or {}, subject_saves(root), held_waiting(root), today)
     except Exception as e:  # noqa: BLE001  (an unreadable saves or held file leaves the unit as the last build wrote it)
         print("[commons_status] subject work not stamped: %s: %s" % (type(e).__name__, e), file=sys.stderr)
     queue["stalled"] = build_stalled(rows, history, now)
