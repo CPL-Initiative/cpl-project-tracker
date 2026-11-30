@@ -122,6 +122,7 @@ jobs:
       # counts (key live, its own basis), the data dictionary and the API checklist. With no live file the builder
       # keeps the previous block and records "not read". Fails soft, as the heading agreement does. --census hands it
       # the census just written (basis live), so each college's cause lists and counts come from this run (#3261).
+      # It also stamps kb/status/commons_history.json `outcomes` from the live read it takes in (Sam, 2026-11-30).
       - name: Commons data dashboard (committed files and the live counts; fails soft)
         env:
           ACCEPT_ACTIVE_SHIFT: ${{ inputs.accept_active_shift }}
@@ -134,6 +135,7 @@ jobs:
           if ! python3 kb/_build_commons_data_status.py --live out/commons_data_live.json --census kb/status/harvest_gap_census.json $shift_arg; then
             echo "::warning::the Commons data dashboard did not regenerate; the census files without it"
             git checkout -- kb/status/commons_data.json 2>/dev/null || true
+            git checkout -- kb/status/commons_history.json 2>/dev/null || true
             git checkout -- kb/status/commons_data_programs 2>/dev/null || true
             git clean -fdq -- kb/status/commons_data_programs 2>/dev/null || true
           fi
@@ -146,7 +148,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add kb/status/harvest_gap_census.json kb/status/harvest_gap_census.md
-          for f in kb/status/program-requirements.json kb/status/harvest_heading_agreement.json kb/status/harvest_heading_agreement.md kb/status/commons_data.json kb/reference/model_spend_daily.json; do
+          for f in kb/status/program-requirements.json kb/status/harvest_heading_agreement.json kb/status/harvest_heading_agreement.md kb/status/commons_data.json kb/status/commons_history.json kb/reference/model_spend_daily.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           # Each cause's programs, one file per college (S649); -A files a college's file removed as well as written.

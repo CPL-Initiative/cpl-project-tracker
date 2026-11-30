@@ -228,6 +228,10 @@ def faults(q, root=ROOT, parts=None):
             need(isinstance(g, int) and not isinstance(g, bool) and g >= 0, w + ".gaps_noted must be a whole number")
             if isinstance(g, int) and isinstance(e.get("complete"), int) and isinstance(e.get("active"), int):
                 need(e["complete"] + g <= e["active"], w + ": complete plus gaps_noted cannot exceed active")
+        if "counting_change" in e:
+            # A day whose collected count moved because a counting rule changed (Sam, 2026-11-30): the ETA marks it and
+            # leaves its collected rise out of the 7-day pace. The words say what changed.
+            text(e.get("counting_change"), w + ".counting_change")
         if isinstance(d, str):
             need(d > prev, w + ".day must come after the entry before it (one entry per day, oldest first)")
             prev = d
@@ -370,10 +374,14 @@ def add_headline(hist, day, active, complete, colleges, gaps_noted=None):
     """hist with day's entry set to the pair: replaced when the day is already there. gaps_noted is the census's
     collected-with-gaps count, which the Collections ETA counts as collected (Sam, 2026-11-28,
     r-eta-gaps-noted-count-collected-sam-2026-11-28)."""
+    old = [e for e in (hist if isinstance(hist, list) else []) if isinstance(e, dict) and e.get("day") == day]
     hist = [e for e in (hist if isinstance(hist, list) else []) if not (isinstance(e, dict) and e.get("day") == day)]
     row = {"day": day, "active": active, "complete": complete, "colleges": colleges}
     if gaps_noted is not None:
         row["gaps_noted"] = gaps_noted
+    # A counting-change mark is a person's or a session's word on the day; a rerun of the day keeps it.
+    if old and old[0].get("counting_change"):
+        row["counting_change"] = old[0]["counting_change"]
     hist.append(row)
     return sorted(hist, key=lambda e: str(e.get("day", "")))
 

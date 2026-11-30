@@ -455,10 +455,10 @@
 
   function programsMethod(M) {
     var P = M.programs, E = M.collectEta;
-    return "Phase 1 of data collection is what COBI collects itself from public college catalogs and course outlines. Its date today is set by program records: " + fmt(P.complete) + " of " + fmt(P.active) + " Active programs are complete as of " + monthDay(M.lastN) + ". "
+    return "Phase 1 of data collection is what COBI collects itself from public college catalogs and course outlines. Its date today is set by program records: " + fmt(P.complete) + " of " + fmt(P.active) + " Active programs are complete as of " + monthDay(M.lastN) + (P.gapsNoted ? ", and " + fmt(P.gapsNoted) + " more are collected with a gap noted or a confidence bar, which count as collected" : "") + ". The date counts collected programs: what is left and the 7-day pace share that unit, and a day a counting rule moved stays out of the pace. "
       + "The target is every Active program in its college’s current catalog: " + fmt(P.active) + " minus the COCI-only programs, about " + fmt(P.target) + ", so about " + fmt(P.left) + " are left. "
       + (P.gain == null ? "The daily count holds no week to measure a pace from. "
-        : fmt(P.gain) + " more were completed from " + monthDay(P.fromN) + " to " + monthDay(M.lastN) + " (about " + fmt(Math.round(P.pace)) + " a day), counted on " + E.counted + " of those 7 days. ")
+        : fmt(P.gain) + " more were collected from " + monthDay(P.fromN) + " to " + monthDay(M.lastN) + " (about " + fmt(Math.round(P.pace)) + " a day), counted on " + E.counted + " of those 7 days. ")
       + (E.doneN == null ? "The date reads TBA when that week holds a count on fewer than " + MIN_DAYS + " days, or when the count did not rise. "
         : "At that pace this target finishes in about " + fmt(Math.floor(P.exact)) + " days, on " + dayRange(P.lowN, P.doneN) + (P.lowN !== P.doneN ? "; this page uses " + longDate(P.doneN) : "") + ". ")
       + "Programs that appear only in the Chancellor’s Office curriculum inventory are optional cleanup, not part of this date. "

@@ -1339,6 +1339,14 @@ def dumps(d: dict) -> str:
     return json.dumps(d, indent=1, ensure_ascii=False, sort_keys=False) + "\n"
 
 
+def stamp_history_outcomes(root):
+    here = os.path.dirname(os.path.abspath(__file__))
+    spec = importlib.util.spec_from_file_location("build_commons_status", os.path.join(here, "_build_commons_status.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.stamp_outcomes(root)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -1377,6 +1385,10 @@ def main(argv=None) -> int:
             f.write(dumps_programs(v))
     with open(out, "w", encoding="utf-8") as f:
         f.write(dumps(d))
+    if not a.out:
+        # The committed file's live read reaches the history's course SLO and objective series every time, the last
+        # read of the UTC day winning (Sam, 2026-11-30); a build to another path is a look and stamps nothing.
+        stamp_history_outcomes(a.root)
     if not a.quiet:
         s = d["statewide"]
         print("%d colleges, %d harvested; %d of %d programs passing; %d unmatched names; live %s (%s); "

@@ -14,7 +14,15 @@ H[H.length - 1] = day("2026-11-28", 15700, 696);
 const R = P.compute({ headline: H });
 assert.strictEqual(R.collected, 15700 + 696, "collected is complete plus gaps noted");
 assert.strictEqual(R.left, 20282 - P.COCI_ONLY - (15700 + 696), "left leaves out the gaps-noted programs");
-assert.strictEqual(R.gain, 15700 - 15350, "the pace reads complete alone, not a 696 jump");
+// The pace is in the unit of what is left, collected (Sam, 2026-11-30): an unmarked rise in gaps noted is collection.
+assert.strictEqual(R.unit, "collected");
+assert.strictEqual(R.gain, 15700 + 696 - 15350, "an unmarked day's gaps noted count in the pace, the unit of what is left");
+// A day the headline marks counting_change adds only its rise in complete: the rule moved the count, not the work.
+const HC = H.slice(); HC[HC.length - 1] = Object.assign({}, HC[HC.length - 1], { counting_change: "the census began counting gaps noted" });
+const RC = P.compute({ headline: HC });
+assert.strictEqual(RC.gain, 15700 - 15350, "a counting change's 696 stay out of the pace");
+assert.strictEqual(RC.left, R.left, "a counting change still comes off what is left");
+assert.strictEqual(RC.countingChanges, 1);
 // A headline with no gaps_noted counts complete alone (older days and files).
 const R0 = P.compute({ headline: H.slice(0, -1) });
 assert.strictEqual(R0.collected, R0.complete);
