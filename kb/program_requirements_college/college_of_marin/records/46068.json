@@ -4,12 +4,12 @@
  "shape": "adt",
  "title": "Biology",
  "award": "A.S. T Degree",
- "source_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-biology-fall-2026-credit-noncredit",
+ "source_url": "https://marin.elumenapp.com/catalog/current/program,as-t-biology-fall-2025-credit-noncredit",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 7148,
+  "input_tokens": 6934,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 7148,
-    "output_tokens": 2961,
+    "input_tokens": 6934,
+    "output_tokens": 1968,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 2961,
+  "output_tokens": 1968,
   "output_tokens_details": {
-   "thinking_tokens": 862
+   "thinking_tokens": 591
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.08781,
- "ms": 23463,
- "seconds": 23.8,
+ "cost_usd": 0.0671,
+ "ms": 16148,
+ "seconds": 18.3,
  "parts": null,
  "error": null,
  "score": {
@@ -55,56 +55,43 @@
    "pass": true
   },
   "invented": {
-   "count": 14,
-   "codes": [
-    "BIOL112A",
-    "BIOL112B",
-    "BIOL112C",
-    "BIOL120",
-    "BIOL162",
-    "BIOL224",
-    "BIOL235",
-    "BIOL240",
-    "CHEM231",
-    "CHEM232",
-    "MATH104",
-    "MATH108",
-    "PHYS207C",
-    "STATC1000"
-   ],
-   "flagged": [
-    "BIOL112A",
-    "BIOL112B",
-    "BIOL112C",
-    "BIOL120",
-    "BIOL162",
-    "BIOL224",
-    "BIOL235",
-    "BIOL240",
-    "CHEM231",
-    "CHEM232",
-    "MATH104",
-    "MATH108",
-    "PHYS207C",
-    "STATC1000"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "unequal",
+   "pass": true,
+   "status": "equal",
    "computed": [
-    26.0,
+    31.0,
     35.0
    ],
    "stated": [
-    28.0,
+    31.0,
     35.0
    ],
    "against": "program",
-   "why": [
-    "the blocks sum to 26.0-35.0; the catalog states 28.0-35.0"
-   ]
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     66.0,
+     74.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     34.0,
+     34.0
+    ],
+    "why": [],
+    "overlap": true
+   }
   },
   "repeated": {
    "codes": [],
@@ -126,34 +113,31 @@
    "pass": true
   },
   "degree": {
-   "status": "major only",
-   "why": [
-    "the record names no degree total and no general education units"
-   ]
+   "status": "read"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "A.S. in Biology",
+   "section_heading": "AS-T Biology",
    "measure": "units",
    "total_units": {
-    "min": 28,
+    "min": 31,
     "max": 35
    },
    "open_elective_units": null,
    "degree_elective_units": {
-    "min": null,
-    "max": null
+    "min": 1,
+    "max": 5
    },
-   "ge_pattern": null,
+   "ge_pattern": "Cal-GETC",
    "degree_total": {
-    "min": null,
-    "max": null
+    "min": 60,
+    "max": 60
    },
    "ge_units": {
-    "min": null,
-    "max": null
+    "min": 34,
+    "max": 34
    },
    "electives_fill_degree": false,
    "outcomes": [
@@ -177,13 +161,13 @@
   },
   "blocks": [
    {
-    "name": "Biology Requirement - select one series (BIOL111A/BIOL111B series)",
+    "name": "1. Required Core",
     "rule": "all",
     "minimum": null,
-    "option_group": "Biology series",
+    "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
+     "min": 20,
+     "max": 20
     },
     "courses": [
      {
@@ -199,52 +183,7 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     }
-    ]
-   },
-   {
-    "name": "Biology Requirement - select one series (BIOL112A/BIOL112B/BIOL112C series)",
-    "rule": "all",
-    "minimum": null,
-    "option_group": "Biology series",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "BIOL112A",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      },
-     {
-      "code": "BIOL112B",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BIOL112C",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Chemistry Requirement",
-    "rule": "all",
-    "minimum": null,
-    "option_group": null,
-    "stated": {
-     "min": 10,
-     "max": 10
-    },
-    "courses": [
      {
       "code": "CHEM131",
       "units": 5,
@@ -262,7 +201,7 @@
     ]
    },
    {
-    "name": "LIST A: Mathematics - select one course",
+    "name": "2. Choose one MATH course",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -271,20 +210,6 @@
      "max": 5
     },
     "courses": [
-     {
-      "code": "MATH104",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "MATH108",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
      {
       "code": "MATH121",
       "units": 3,
@@ -298,75 +223,19 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "STATC1000",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      }
     ]
    },
    {
-    "name": "LIST B - select one course",
-    "rule": "choose_courses",
-    "minimum": 1,
-    "option_group": null,
+    "name": "3. Choose two PHYS courses (PHYS 108AB or PHYS 207AB) - PHYS 108AB",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "PHYS sequence",
     "stated": {
-     "min": 0,
-     "max": 0
+     "min": null,
+     "max": null
     },
     "courses": [
-     {
-      "code": "BIOL120",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BIOL162",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BIOL224",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BIOL235",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "BIOL240",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CHEM231",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CHEM232",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
      {
       "code": "PHYS108A",
       "units": 4,
@@ -380,7 +249,19 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
+     }
+    ]
+   },
+   {
+    "name": "3. Choose two PHYS courses (PHYS 108AB or PHYS 207AB) - PHYS 207AB",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "PHYS sequence",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
      {
       "code": "PHYS207A",
       "units": 5,
@@ -394,13 +275,6 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "PHYS207C",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      }
     ]
    }
@@ -408,15 +282,13 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The requested award is the A.S.-T, but the catalog text is headed 'A.S. in Biology' / 'A.S. Degree Major' (source URL also says a-s-in-biology). No A.S.-T section was provided; this record reads the A.S. section. Reviewer should verify whether an A.S.-T page exists.",
-   "The Biology Requirement prints a combined total of 10-15 units for 'select one series'; the two series are recorded as separate blocks in option_group 'Biology series' (BIOL111A+111B = 10 units; BIOL112A+112B+112C = 15 units), with stated left null on each.",
-   "The Required Core prints a total of 20-25 units, covering the Biology and Chemistry requirements.",
-   "LIST B says 'select one course' but prints 'Total 0 Units' / 'Complete the following number of credits: 0'. This looks inconsistent; recorded as choose 1 course with stated 0 as printed.",
-   "The major total of 28-35 does not match the sum of the printed parts exactly (core 20-25 + List A 3-5 + List B 0 = 23-30). Total recorded as printed.",
-   "No general education pattern or degree total is printed; the text refers only to 'additional general education and graduation requirements'.",
-   "The program learning outcomes are printed for the program as a whole; recorded for this award.",
-   "Careers are taken from the specialties named in the description's sentence 'Biology career options include dozens of intriguing specialties'."
+   "The PHYS heading 'Choose two PHYS courses (PHYS 108AB or PHYS 207AB)' was read as a choice between two sequences (PHYS 108A/108B or PHYS 207A/207B); the printed total 'Total 8 - 10 Units' applies to the heading as a whole, so each sequence block's stated is null.",
+   "The page prints 'Double Counted Units 10' (major units also counting toward Cal-GETC); not recorded in any field.",
+   "Elective Units 1 - 5 recorded as degree_elective_units since the page prints both a major total (31-35) and a degree total (60).",
+   "Careers list taken from the description's biology specialties (microbiology, cytology, etc.) and 'allied health professions'; 'the concern for the environment' was not recorded as a career. Reviewer may wish to check whether these specialties should count as career fields.",
+   "The text names the GE pattern as 'California General Education Transfer Curriculum (Cal-GETC)'."
   ]
  },
- "extracted_run": "38984695817"
+ "extracted_run": "46371045074",
+ "catalog_year": "2026-2027"
 }
