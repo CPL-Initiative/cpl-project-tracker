@@ -274,7 +274,8 @@
    "text_sha": "eac188314b88b17b"
   },
   "listed": 16,
-  "text_chars": 10934
+  "text_chars": 10934,
+  "text_truncated": false
  },
  {
   "control_number": "04597",
@@ -365,10 +366,12 @@
     "fetched_by": "Sam Lee",
     "fetched_at": "2026-10-17",
     "sha256": "f3cf33553b34b7a8cbc76a6e18d71501f92be6822d7fbb598cc5bcabe4c9ccfc"
-   }
+   },
+   "text_sha": "c2b8eaeb6dd4112e"
   },
   "listed": 13,
-  "text_chars": 14690
+  "text_chars": 14690,
+  "text_truncated": false
  },
  {
   "control_number": "04601",
@@ -979,7 +982,8 @@
   "codes_found": [],
   "source": null,
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "04645",
@@ -1834,7 +1838,8 @@
    "text_sha": "1202b0cac74c1a4f"
   },
   "listed": 10,
-  "text_chars": 12072
+  "text_chars": 12072,
+  "text_truncated": false
  },
  {
   "control_number": "07320",
@@ -2649,7 +2654,8 @@
   "codes_found": [],
   "source": null,
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "12667",
@@ -3021,16 +3027,16 @@
    "PHYS431"
   ],
   "source": {
-   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=233",
-   "title": "students conduct hands-on chemical experimentation in a modern,",
-   "h1": "students conduct hands-on chemical experimentation in a modern,",
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=232",
+   "title": "A.S. in Chemistry",
+   "h1": "A.S. in Chemistry",
    "text_from": "pdf_pages",
    "label": null,
    "pages": [
+    232,
     233,
     234,
-    235,
-    236
+    235
    ],
    "extractor": "pypdf",
    "heading_named": true,
@@ -3038,10 +3044,12 @@
     "fetched_by": "Sam Lee",
     "fetched_at": "2026-10-17",
     "sha256": "f3cf33553b34b7a8cbc76a6e18d71501f92be6822d7fbb598cc5bcabe4c9ccfc"
-   }
+   },
+   "text_sha": "5f4bb1225aeed714"
   },
   "listed": 10,
-  "text_chars": 15835
+  "text_chars": 12264,
+  "text_truncated": false
  },
  {
   "control_number": "12791",
@@ -3119,10 +3127,12 @@
     "fetched_by": "Sam Lee",
     "fetched_at": "2026-10-17",
     "sha256": "f3cf33553b34b7a8cbc76a6e18d71501f92be6822d7fbb598cc5bcabe4c9ccfc"
-   }
+   },
+   "text_sha": "1df65ce44bc1cce8"
   },
   "listed": 8,
-  "text_chars": 15189
+  "text_chars": 15189,
+  "text_truncated": false
  },
  {
   "control_number": "14268",
@@ -3323,7 +3333,8 @@
   "codes_found": [],
   "source": null,
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "14396",
@@ -3376,7 +3387,8 @@
   "codes_found": [],
   "source": null,
   "listed": 120,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "15246",
@@ -4473,7 +4485,8 @@
    "text_sha": "3abe98f9977f6bd0"
   },
   "listed": 9,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "20200",
@@ -5432,7 +5445,8 @@
   "codes_found": [],
   "source": null,
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "31674",
@@ -6629,12 +6643,14 @@
    "CISS321"
   ],
   "source": {
-   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=248",
-   "title": "A.S. in Information Technology Associate",
-   "h1": "A.S. in Information Technology Associate",
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=246",
+   "title": "The Business Information Technology Associate in Science (A.S.) degree",
+   "h1": "The Business Information Technology Associate in Science (A.S.) degree",
    "text_from": "pdf_pages",
    "label": null,
    "pages": [
+    246,
+    247,
     248
    ],
    "extractor": "pypdf",
@@ -6643,10 +6659,12 @@
     "fetched_by": "Sam Lee",
     "fetched_at": "2026-10-17",
     "sha256": "f3cf33553b34b7a8cbc76a6e18d71501f92be6822d7fbb598cc5bcabe4c9ccfc"
-   }
+   },
+   "text_sha": "b8e79aae4aa626cd"
   },
   "listed": 9,
-  "text_chars": 4126
+  "text_chars": 12272,
+  "text_truncated": false
  },
  {
   "control_number": "35303",
@@ -6745,7 +6763,8 @@
   "codes_found": [],
   "source": null,
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "35350",
@@ -7115,7 +7134,8 @@
   "codes_found": [],
   "source": null,
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "35366",
@@ -7269,7 +7289,8 @@
   "codes_found": [],
   "source": null,
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "35378",
@@ -7907,7 +7928,8 @@
    "text_sha": "2e76bfe77e1032e3"
   },
   "listed": 9,
-  "text_chars": 10915
+  "text_chars": 10915,
+  "text_truncated": false
  },
  {
   "control_number": "35900",
@@ -8727,7 +8749,8 @@
    "text_sha": "3abe98f9977f6bd0"
   },
   "listed": 9,
-  "text_chars": 16000
+  "text_chars": 16000,
+  "text_truncated": true
  },
  {
   "control_number": "39146",
@@ -8852,7 +8875,8 @@
   "codes_found": [],
   "source": null,
   "listed": 39,
-  "text_chars": 0
+  "text_chars": 0,
+  "text_truncated": false
  },
  {
   "control_number": "39585",
@@ -9691,12 +9715,13 @@
    "SURG122"
   ],
   "source": {
-   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=600",
+   "url": "https://crc.losrios.edu/catalog/compiled-catalog/crc-catalog-26-27.pdf#page=599",
    "title": "A.S. in Surgical Technology",
    "h1": "A.S. in Surgical Technology",
    "text_from": "pdf_pages",
    "label": null,
    "pages": [
+    599,
     600,
     601
    ],
@@ -9706,10 +9731,12 @@
     "fetched_by": "Sam Lee",
     "fetched_at": "2026-10-17",
     "sha256": "f3cf33553b34b7a8cbc76a6e18d71501f92be6822d7fbb598cc5bcabe4c9ccfc"
-   }
+   },
+   "text_sha": "0c7d5ebc6753324a"
   },
   "listed": 7,
-  "text_chars": 7937
+  "text_chars": 8201,
+  "text_truncated": false
  },
  {
   "control_number": "45615",
