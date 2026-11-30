@@ -3355,7 +3355,11 @@
     card.setAttribute("aria-label", rec.title + ", " + roepAward(rec));
     var top = el("div", "top");
     top.appendChild(el("div", null, [el("h2", null, rec.title || ""), el("div", "award", roepAward(rec) + " · " + rec.college)]));
-    top.appendChild(el("span", "cplpw-rstatus" + (checks.checked ? "" : " open"), checks.checked ? "Checked record" : "Not yet confirmed"));
+    /* Provenance only when a person has confirmed the record; otherwise the machine's 0-100 confidence, and no
+       not-yet line (Sam, 2026-11-30, 11:59 AM PT, call 3, which replaces Sheet 65 for the public card; S758). */
+    var cbar = checks.confidence_bar && typeof checks.confidence_bar.value === "number" ? checks.confidence_bar.value : null;
+    if (checks.checked) top.appendChild(el("span", "cplpw-rstatus", "Checked record"));
+    else if (cbar != null) top.appendChild(el("span", "cplpw-rstatus open", "Confidence " + cbar + " of 100"));
     card.appendChild(top);
     var proc = el("p", "procline");
     proc.appendChild(document.createTextNode("Read from the "));
@@ -5034,7 +5038,8 @@
         card(fig(count(function (r) { return r.ad > 0; })), "Could adopt", "Programs with a course another college awards credit for prior learning, and " + (college || "this one") + " could adopt", "adopt");
         // The fourth card counts programs too (Sam, 2026-11-06, call 1: "Yes to all"), so every card opens the List.
         card(fig(count(function (r) { return r.c > 0; })), "For consideration", "Programs with a course a statewide credit recommendation names", "consider");
-        card(statNum(count(function (r) { return r.conf; })), "Confirmed", "Records a person has checked; the rest are Beta drafts", "conf");
+        // No Confirmed card: a person's confirm is a score input, never a count on the front (Sam, 2026-11-30; S758).
+        // The List keeps its Confirmed filter as provenance.
       }
       paintList();
       if (!adoptState.data && !adoptState.error) loadAdopt().then(function () { if (host.isConnected) paintList(); });

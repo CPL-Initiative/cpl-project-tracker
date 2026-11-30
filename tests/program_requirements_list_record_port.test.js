@@ -208,7 +208,7 @@ const btn = (root, re) => Array.from(root.querySelectorAll("button")).find((b) =
   titleBtn(tr.d, "Welding Technology").click(); await settle();
   p = pnl(tr.d);
   check("(5) ⭐ a reviewer gets Your reading's Confirm and Needs a fix, and the state line", !!btn(p, /^Confirm$/) && !!btn(p, /^Needs a fix$/)
-    && /Waiting on your reading/.test(txt(p.querySelector(".prl-acts .prh-state"))));
+    && /Machine checks only/.test(txt(p.querySelector(".prl-acts .prh-state"))));
   // (16) Check alignment beside Confirm and Needs a fix (Sam, 2026-11-04: "We could use that feature on all our commons list views").
   const al = btn(p, /^Check alignment$/), alHint = () => txt(p.querySelector(".prh-verdict .prh-align"));
   check("(16) Your reading offers Check alignment, named for the program", !!al && al.getAttribute("aria-label") === "Check the alignment of Welding Technology");
