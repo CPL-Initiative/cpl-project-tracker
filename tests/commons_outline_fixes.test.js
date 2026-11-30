@@ -61,7 +61,7 @@ function withHunt(change) {
   /* S723 (Sam, 2026-11-24): Needs you is the ranked links; the outline list lives in the Courses data card's outlines
      check, and each college's Needs you link lands on that college's own link there. */
   const OUT = (d) => d.querySelector('.cmf-card[data-key="courses-data"] .cmf-check[data-ref="outlines"]');
-  const box = OUT(x.d), needs = x.d.querySelector("#cmf-needs");
+  const box = OUT(x.d), needs = x.d.querySelector("#cmf-jobs");
   const hunted = HUNT.colleges.filter((c) => c.hunted && !c.filed);
   const line = (b) => txt(b.querySelector(".cmf-check-line"));
 
@@ -70,11 +70,12 @@ function withHunt(change) {
   check("(1) the hunt lists 12 courses and they are the 12 the file counts", HUNT.still_taught_total === 12 && HUNT.courses.length === 12 && HUNT.still_taught_open === 12);
   check("(1) ⭐ no typed-in figure is left: the source has no outlinesBlocked, and the page prints no \"140 cards\" or \"13 current\"",
     !/outlinesBlocked/.test(SRC) && !/140 cards|13 current/.test(txt(x.d.querySelector("#commons-root"))));
-  const ranked = Array.from(needs.querySelectorAll("#cmf-rank li a")).filter((a) => /: course outlines$/.test(txt(a)));
-  check("(1) ⭐ Needs you links each hunted college, and each link lands on that college's own link in the card",
-    ranked.length === hunted.length && ranked.every((a) => a.getAttribute("data-onpage") === "courses-data" && a.getAttribute("data-onpage-ref") === "outlines"
-      && box.querySelector('.cmf-land a[href="' + a.getAttribute("data-onpage-to") + '"]')), ranked.map((a) => a.outerHTML).join(" "));
-  check("(2) ⭐ \"Rows waiting on a person\" is gone, and Needs you holds no outline box of its own", !/Rows waiting on a person/.test(txt(needs)) && !needs.querySelector("[data-hunt-college]"));
+  /* S756: the Jobs list holds one job for the outlines a person must find, counted, opening its view in one click. */
+  const job = needs.querySelector('#cmf-jobs-list > li[data-job="hunt"]'), jobA = job && job.querySelector("a.cmf-job-t");
+  check("(1) ⭐ the Jobs list holds one job for the hunted outlines, its count the card's, opening its view in one click",
+    jobA && txt(jobA) === "Outlines to find by hand" && jobA.getAttribute("href") === "#collect/slos" && !jobA.hasAttribute("data-onpage")
+      && txt(job.querySelector(".cmf-job-m")) === HUNT.still_taught_open + " courses at " + hunted.length + " colleges", job && txt(job));
+  check("(2) ⭐ \"Rows waiting on a person\" is gone, and the Jobs list holds no outline box of its own", !/Rows waiting on a person/.test(txt(needs)) && !needs.querySelector("[data-hunt-college]"));
 
   const rows = Array.from(box.querySelectorAll("[data-hunt-college]"));
   check("(3) each hunted college is a row that names its still-taught courses",
@@ -92,15 +93,15 @@ function withHunt(change) {
   const y = load(withHunt((h) => { const g = h.colleges.filter((c) => c.slug === "grossmont")[0]; g.filed = true; h.open -= 1; h.still_taught_open -= g.still_taught.length; }));
   await y.M.boot(); await settle();
   const b2 = OUT(y.d);
-  check("(6) ⭐ a filed college leaves the list, the count and Needs you", b2 && !b2.querySelector('[data-hunt-college="grossmont"]') && b2.querySelectorAll("[data-hunt-college]").length === hunted.length - 1
+  check("(6) ⭐ a filed college leaves the list, the count and the Jobs list", b2 && !b2.querySelector('[data-hunt-college="grossmont"]') && b2.querySelectorAll("[data-hunt-college]").length === hunted.length - 1
     && new RegExp("^" + (HUNT.still_taught_open - 1) + " courses still taught at " + (hunted.length - 1) + " colleges").test(line(b2))
-    && !Array.from(y.d.querySelectorAll("#cmf-rank li")).some((l) => /Grossmont/.test(txt(l))), txt(b2));
+    && !Array.from(y.d.querySelectorAll("#cmf-jobs-list > li")).some((l) => /Grossmont/.test(txt(l))), txt(b2));
   const z = load(withHunt((h) => { h.colleges.forEach((c) => { c.filed = true; }); h.open = 0; h.still_taught_open = 0; }));
   await z.M.boot(); await settle();
   const b3 = OUT(z.d);
-  check("(6) every hunted college filed: the check says nothing waits, with no list and no send line, and Needs you names none",
+  check("(6) every hunted college filed: the check says nothing waits, with no list and no send line, and the Jobs list holds no outline job",
     b3 && /^No still-taught course waits on an outline from a person\./.test(line(b3)) && !b3.querySelector("[data-hunt-college]") && !/Send the PDF/.test(txt(b3))
-    && !Array.from(z.d.querySelectorAll("#cmf-rank li")).some((l) => /course outlines$/.test(txt(l.querySelector("a")))), txt(b3));
+    && !z.d.querySelector('#cmf-jobs-list > li[data-job="hunt"]'), txt(b3));
 
   results.forEach((r) => console.log((r[1] ? "PASS " : "FAIL ") + r[0] + (r[1] || !r[2] ? "" : "\n     " + r[2])));
   const failed = results.filter((r) => !r[1]).length;

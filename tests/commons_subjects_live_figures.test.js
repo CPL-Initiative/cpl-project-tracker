@@ -139,7 +139,7 @@ async function listed(x, pick) {
   const note = txt(x.d.getElementById("csb-held-note"));
   const mrow = x.d.querySelector('.csb-held tr[data-code="MATH"]');
   check("(4) ⭐ the held total drops by the two ordinary titles the save releases; the three shell titles stay held",
-    /^7 courses the M-ID mint holds wait on 2 local subject codes/.test(note) && /2 courses are released by decisions saved since the build/.test(note)
+    /^In all, 7 courses the M-ID mint holds wait on 2 local subject codes/.test(note) && /2 courses are released by decisions saved since the build/.test(note)
     && mrow && mrow.getAttribute("data-held") === "3" && /2 released at Alpha College by a save since the build\./.test(txt(mrow.children[1])), note);
   check("(4) a code no save touched keeps its held count", x.d.querySelector('.csb-held tr[data-code="WELD"]').getAttribute("data-held") === "4");
 
@@ -156,7 +156,7 @@ async function listed(x, pick) {
   const fm = x.d.querySelector("#cmf-subj-titles"), fh = x.d.querySelector("#cmf-subj-held");
   check("(6) ⭐ the Commons front's Subjects card shows the live counts",
     fm && /^4 local titles at 1 of 2 colleges/.test(txt(fm)) && /2 titles to check/.test(txt(fm))
-    && fh && /^7 courses the M-ID mint holds sit under 2 local subject codes\. A common subject code decision releases 7 of them/.test(txt(fh)), txt(fm) + " | " + txt(fh));
+    && fh && /^Pick a common subject code: 7 held courses sit under 2 local subject codes\. A common subject code decision releases 7 of them/.test(txt(fh)), txt(fm) + " | " + txt(fh));
   const card = x.d.querySelector('.cmf-card[data-key="subjects"]');
   check("(6) ⭐ the card's headline and level line read the live bands: the saved pair is at 90 or better",
     txt(card.querySelector(".cmf-big")) === "60%" && /of courses sit under a local code whose common code scores 90 or better/.test(txt(card.querySelector(".cmf-rest")))
@@ -189,7 +189,7 @@ async function listed(x, pick) {
   FILES["kb/status/local_subject_titles.json"] = carried;
   x = load("#commons/subjects/held", { sess: ME, saves: [{ course_id: "SUBJ:alpha|MATH|credit", value: JSON.stringify({ common_code: "MATH" }), reviewed_at: "2026-11-22T10:00:00Z", reviewer_email: "b@rccd.edu", reviewer_label: "b" }] });
   await x.M.boot(); await settle();
-  check("(4) ⭐ a save the build already carried releases nothing a second time", /^9 courses the M-ID mint holds/.test(txt(x.d.getElementById("csb-held-note"))),
+  check("(4) ⭐ a save the build already carried releases nothing a second time", /^In all, 9 courses the M-ID mint holds/.test(txt(x.d.getElementById("csb-held-note"))),
     txt(x.d.getElementById("csb-held-note")));
   FILES["kb/status/local_subject_titles.json"] = FIX;
 

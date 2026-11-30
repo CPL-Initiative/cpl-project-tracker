@@ -10,12 +10,12 @@
 //   Exhibit titles (a held title a person names on the Exhibits tab):
 //     (E1) with no save since the build, the headline, the stamp check and the held link read the committed counts;
 //     (E2) ⭐ a save moves them at once on the return to the tab: one more reviewed, one fewer unstamped, one fewer held,
-//          and the held link equals the titles Needs you's held line says are still to name;
+//          and the held link equals the titles Jobs list says are still to name;
 //     (E3) ⭐ Take it back (the save's row removed) moves every one of them back;
 //     (E4) ⭐ a save made before the fold's last report adds no second stamp.
 //   Courses data (a course outline handed over):
 //     (H1) with no hand-over, the outlines a person must find equal the hunt file's still-taught courses;
-//     (H2) ⭐ a hand-over moves the figure and its quick link at once, and Needs you's list and College Data
+//     (H2) ⭐ a hand-over moves the figure and the Jobs row at once, and the card's list and College Data
 //          Collection's to-do (the list the check opens) show the same number;
 //     (H3) ⭐ Take it back moves it back;
 //     (H4) ⭐ a course the build already counts as answered is not taken off a second time.
@@ -103,25 +103,24 @@ async function comeBack(x) { x.w.dispatchEvent(new x.w.CustomEvent("cpl-tab-acti
 const cardOf = (x, k) => x.d.querySelector('.cmf-card[data-key="' + k + '"]');
 const num = (s) => { const m = /([\d,]+)/.exec(s || ""); return m ? Number(m[1].replace(/,/g, "")) : null; };
 const fig = (x, k, n) => txt(x.d.querySelector("#cmf-" + k + "-check-" + n + " .cmf-check-fig"));
-const quick = (x, k, re) => { const a = Array.from(cardOf(x, k).querySelectorAll(".cmf-quick a")).map(txt).filter((t) => re.test(t))[0]; return a ? num(a) : 0; };
+/* S756: the cards hold no quick links; the Jobs sidebar's row for the same work carries the count instead. */
+const job = (x, key) => { const li = x.d.querySelector('#cmf-jobs-list > li[data-job="' + key + '"]'); return li ? num(txt(li.querySelector(".cmf-job-m"))) : 0; };
+const ofLeft = (s) => { const m = /([\d,]+) of ([\d,]+)/.exec(s || ""); return m ? Number(m[2].replace(/,/g, "")) - Number(m[1].replace(/,/g, "")) : null; };
 function exhibit(x) {
   const c = cardOf(x, "exhibit"), heldLink = Array.from(c.querySelectorAll(".cmf-links a")).filter((a) => a.getAttribute("href") === "#exhibits/held")[0];
   /* S723: check 1 is now "Every held title named" (its figure is the live held count); the stamp check is 2. */
-  return { big: txt(c.querySelector(".cmf-big")), stamp: fig(x, "exhibit", 2), unstamped: quick(x, "exhibit", /no review stamp/),
-    held: heldLink ? num(txt(heldLink)) : null, heldFig: num(fig(x, "exhibit", 1)), heldQuick: quick(x, "exhibit", /held titles? to name/),
+  return { big: txt(c.querySelector(".cmf-big")), stamp: fig(x, "exhibit", 2), unstamped: ofLeft(fig(x, "exhibit", 2)),
+    held: heldLink ? num(txt(heldLink)) : null, heldFig: num(fig(x, "exhibit", 1)), heldQuick: job(x, "exhibit"),
     line: txt(x.d.querySelector("#cmf-exhibit-check-2 .cmf-check-line")) };
 }
-/* Needs you's ranked link for the held titles (S723: Needs you is the ranked links): the titles still to name, or 0
-   when no link is left. Its count must agree with the card's held check and quick link. */
+/* The Jobs list's row for the held titles (S756): the titles still to name, or 0 when the row is gone. Its count must
+   agree with the card's held check. */
 function needsHeld(x) {
-  const li = Array.from(x.d.querySelectorAll("#cmf-rank li")).filter((l) => /^Exhibit titles to name/.test(txt(l)))[0];
-  const m = li && /frees ([\d,]+) exhibit titles?/.exec(txt(li));
-  const c = cardOf(x, "exhibit"), f = num(fig(x, "exhibit", 1)), q = quick(x, "exhibit", /held titles? to name/);
-  const n = m ? num(m[1]) : 0;
-  return n === (f || 0) && n === (q || 0) ? n : "Needs you " + n + ", card " + f + ", quick " + q;
+  const n = job(x, "exhibit"), f = num(fig(x, "exhibit", 1));
+  return n === (f || 0) ? n : "Jobs " + n + ", card " + f;
 }
-function outlines(x) { return { fig: num(fig(x, "courses-data", 3)), quick: quick(x, "courses-data", /outline needs a person/) }; }
-/* Needs you's Course Outline Fixes: one link a course still to find. */
+function outlines(x) { return { fig: num(fig(x, "courses-data", 3)), quick: job(x, "hunt") }; }
+/* The Courses data card's Course Outline Fixes: one link a course still to find. */
 function needsOutlines(x) { return x.d.querySelectorAll("#cmf-outline-list a[data-course]").length; }
 
 (async function () {
@@ -137,7 +136,7 @@ function needsOutlines(x) { return x.d.querySelectorAll("#cmf-outline-list a[dat
   let e1 = exhibit(x);
   check("(E2) ⭐ a save moves the card at once: 31 of 50 reviewed, 19 unstamped, 2 held",
     e1.big === "31 of 50" && num(e1.stamp) === 31 && e1.unstamped === 19 && e1.held === 2, JSON.stringify(e1));
-  check("(E2) ⭐ the held link equals the titles Needs you's held line says are still to name, and the stamp line names the person's save",
+  check("(E2) ⭐ the held link equals the titles Jobs list says are still to name, and the stamp line names the person's save",
     e1.held === needsHeld(x) && /11 carry a person’s stamp/.test(e1.line) && /holds 1 held title a person named since the last nightly build/.test(e1.line), needsHeld(x) + " | " + e1.line);
   ex.saves = [];
   await comeBack(x);
@@ -161,7 +160,7 @@ function needsOutlines(x) { return x.d.querySelectorAll("#cmf-outline-list a[dat
   ho.handed = handed;
   await comeBack(x);
   let h1 = outlines(x);
-  check("(H2) ⭐ a hand-over moves the check's figure and its quick link at once, and Needs you's list shows the same number",
+  check("(H2) ⭐ a hand-over moves the check's figure and the Jobs row at once, and the card's list shows the same number",
     h1.fig === HUNT_OPEN - 1 && h1.quick === HUNT_OPEN - 1 && needsOutlines(x) === h1.fig, JSON.stringify(h1) + " needs " + needsOutlines(x));
   const act = Array.from(x.d.querySelectorAll("#cmf-courses-data-check-3 .cmf-act a")).map((a) => a.getAttribute("href"));
   const cdd = load("#collect/outlines-blocked", { handed: handed });

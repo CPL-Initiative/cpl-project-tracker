@@ -1,15 +1,15 @@
-// Commons Needs you: one path per item, a way back, and live updates (issue 3566; Sam on the live page, 10:34 AM PT
+// Commons the Jobs list: one path per item, a way back, and live updates (issue 3566; Sam on the live page, 10:34 AM PT
 // Nov 19, 2026, relayed by COBIx; built in S687).
 //
 // WHAT THIS GUARDS (each a way Sam got lost that morning):
 //   (A) ⭐ a settled decision shown as open. The Nov 18 slash-titles ruling ("they stay as printed") shows exactly once,
 //       as decided, in the decision record, with Change it; never as "Your next batch", in "One decision waits on you",
-//       as a Needs you pill on Common Exhibits, or under Decisions waiting. The details view and the front page read one
+//       as a the Jobs list pill on Common Exhibits, or under Decisions waiting. The details view and the front page read one
 //       decisions list (CPL_COMMONS.decisions).
 //   (A) ⭐ the college wording rule leads Decisions waiting while it has no answer, linked to #cr-reference/names with
 //       the POST Basic Academy example, and leaves the list (into the record) once an answer is fixtured.
-//   (B) ⭐ every Needs you link resolves to a view whose address is in the router, and that view carries one
-//       "Back to Needs you" link to #commons/needs-you, gone again once the person is back; #commons/needs-you
+//   (B) ⭐ every the Jobs list link resolves to a view whose address is in the router, and that view carries one
+//       "Back to the Jobs list" link to #commons/needs-you, gone again once the person is back; #commons/needs-you
 //       scrolls to the section and focuses its heading.
 //   (C) ⭐ the held exhibit titles read live: with the 36 saves in kb_curation the line reads as saved by a person and
 //       waiting for the nightly fold, with no link to work, and the five titles COBIx could not find are listed under it;
@@ -80,7 +80,7 @@ function baseFiles() {
   ["exhibit", "cr", "course", "subjects"].forEach((k) => { f["kb/status/" + k + ".json"] = runLog(k); });
   return f;
 }
-/* A COBI page with the panes a Needs you link opens, as both HTMLs draw them: a pane, its main container, its root. */
+/* A COBI page with the panes a the Jobs list link opens, as both HTMLs draw them: a pane, its main container, its root. */
 const PANES = ["commons", "exhibits", "cr-reference", "coci-lookup", "program-requirements", "canonical-subj4"];
 function load(hash, opts) {
   opts = opts || {};
@@ -115,18 +115,18 @@ async function go(x, hash) { x.w.location.hash = hash; await settle(); x.w.dispa
 const count = (hay, needle) => hay.split(needle).length - 1;
 
 (async function () {
-  // ── (A) the front page's Needs you ──
+  // ── (A) the front page's the Jobs list ──
   const f = load("#commons");
   await f.M.boot(); await settle();
-  const needs = f.d.getElementById("cmf-needs");
-  /* S723 (Sam, 2026-11-24): Needs you is the ranked links to what waits on you; a decision is one of them, and its
+  const needs = f.d.getElementById("cmf-jobs");
+  /* S723 (Sam, 2026-11-24): the Jobs list is the ranked links to what waits on you; a decision is one of them, and its
      link opens the decision itself. Its words are the decision record's, one press away. */
-  const decList = f.d.querySelectorAll("#cmf-rank li[data-todo]");
-  check("(A) ⭐ the college wording rule leads the decisions in Needs you while it has no answer", decList.length >= 1 && decList[0].getAttribute("data-todo") === WORDING
+  const decList = f.d.querySelectorAll("#cmf-jobs-list > li[data-todo]");
+  check("(A) ⭐ the college wording rule leads the decisions in the Jobs list while it has no answer", decList.length >= 1 && decList[0].getAttribute("data-todo") === WORDING
     && decList[0].querySelector('a[href="#cr-reference/names"]') && /^Decision waiting: /.test(txt(decList[0])));
-  check("(A) ⭐ Needs you shows only what waits: no None waiting, no empty box", !/None waiting|No college waits|No still-taught course waits|No term report waits/.test(txt(needs))
+  check("(A) ⭐ the Jobs list shows only what waits: no None waiting, no empty box", !/None waiting|No college waits|No still-taught course waits|No term report waits/.test(txt(needs))
     && !f.d.getElementById("cmf-need-decisions") && !f.d.getElementById("cmf-need-rows") && !f.d.getElementById("cmf-need-catalogs") && !f.d.getElementById("cmf-need-titles"));
-  check("(A) ⭐ the slash ruling is nowhere on Needs you, open or closed", needs && !/slash/i.test(txt(needs)));
+  check("(A) ⭐ the slash ruling is nowhere on the Jobs list, open or closed", needs && !/slash/i.test(txt(needs)));
   check("(A) ⭐ Decision record opens its own address, not the bare details", !!needs.querySelector('a[href="#commons/details/decisions"]') && !needs.querySelector('a[href="#commons/details"]'));
   check("the wording rule is not applied: nothing is written anywhere", !f.calls.some((c) => c[1] && c[1].method && c[1].method !== "GET"));
   const rec0 = load("#commons/details/decisions");
@@ -136,13 +136,13 @@ const count = (hay, needle) => hay.split(needle).length - 1;
     && /different list from the 36 exhibit titles a person saved/.test(txt(recLi)));
 
   // ── (C) the held titles, live ──
-  /* S723: the held titles live on the Exhibit titles card's held check; Needs you links to it only while one waits. */
+  /* S723: the held titles live on the Exhibit titles card's held check; the Jobs list links to it only while one waits. */
   const heldCheck = (x) => x.d.querySelector('.cmf-card[data-key="exhibit"] .cmf-check[data-ref="held"]');
-  const heldRank = (x) => Array.from(x.d.querySelectorAll("#cmf-rank li")).filter((l) => /^Exhibit titles to name/.test(txt(l)))[0] || null;
+  const heldRank = (x) => x.d.querySelector('#cmf-jobs-list > li[data-job="exhibit"]');
   const held = heldCheck(f);
   check("(C) ⭐ with the saves in kb_curation, the held check reads as saved by a person, waiting for the nightly build",
     held && new RegExp(HELD.length + " saved titles wait for the nightly build, which adds them to the reference; no one needs to act\\.").test(txt(held.querySelector(".cmf-check-line"))));
-  check("(C) and it is work for no one: no Needs you link, and the held figure reads 0", !heldRank(f) && /^0 held for a person/.test(txt(held.querySelector(".cmf-check-fig"))));
+  check("(C) and it is work for no one: no the Jobs list link, and the held figure reads 0", !heldRank(f) && /^0 held for a person/.test(txt(held.querySelector(".cmf-check-fig"))));
   check("(C) ⭐ the five titles COBIx could not find are findable from the check", /Completed NC\.NURSNG-089 at College of the Canyons is saved as Success in Fundamental Nursing/.test(txt(held)) && held.querySelectorAll(".cmf-saved-list li").length === HELD.length);
   const live = f.calls.filter((c) => c[0].indexOf("/rest/v1/kb_curation") >= 0);
   check("(C) the read is Range-paged and read-only, in chunks of 40", live.length === Math.ceil(HELD.length / 40)
@@ -151,14 +151,14 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   await off.M.boot(); await settle();
   check("(C) ⭐ a failed live read leaves the status file's count, named with its time in Pacific time",
     /^36 held for a person/.test(txt(heldCheck(off).querySelector(".cmf-check-fig"))) && /\(it is unsure on 12, a merge would join two issuers on 19, a course code is left in the title on 5\); this count is as of 8:53 AM PT on November 19 until the live read answers\./.test(txt(heldCheck(off).querySelector(".cmf-check-line")))
-    && /frees 36 exhibit titles/.test(txt(heldRank(off))));
+    && /^36 titles to name$/.test(txt(heldRank(off).querySelector(".cmf-job-m"))));
   const some = load("#commons", { files: { "kb/exhibits_review.json": Object.assign({}, REVIEW, { held: REVIEW.held.concat([{ raw: "A title no one saved", step: "Proposed" }]) }) } });
   await some.M.boot(); await settle();
-  check("(C) a title still unsaved keeps its Needs you link, landing on the held check's link", /frees 1 exhibit title$/.test(txt(heldRank(some)))
-    && heldRank(some).querySelector("a").getAttribute("data-onpage-to") === "#exhibits/held" && /^1 held for a person/.test(txt(heldCheck(some).querySelector(".cmf-check-fig"))));
+  check("(C) a title still unsaved keeps its job, which opens the held titles view in one click", /^1 title to name$/.test(txt(heldRank(some).querySelector(".cmf-job-m")))
+    && heldRank(some).querySelector("a").getAttribute("href") === "#exhibits/held" && !heldRank(some).querySelector("a").hasAttribute("data-onpage") && /^1 held for a person/.test(txt(heldCheck(some).querySelector(".cmf-check-fig"))));
   const folded = load("#commons", { files: { "kb/exhibits_review.json": Object.assign({}, REVIEW, { held: [] }) } });
   await folded.M.boot(); await settle();
-  check("(C) once the fold lands the Needs you link goes", !heldRank(folded));
+  check("(C) once the fold lands the the Jobs list link goes", !heldRank(folded));
 
   // ── (A) the details view ──
   const dv = load("#commons/details");
@@ -168,8 +168,8 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   check("(A) ⭐ nor as a decision that waits on you", !band || !/slash/i.test(txt(band)));
   check("(A) the band leads with the college wording rule", band && /^Common Credit Recommendations: The college wording rule/.test(txt(band.querySelector("li"))));
   const exCard = dv.d.querySelector('.cmn-card[data-card="exhibit"]');
-  check("(A) ⭐ Common Exhibits carries no Needs you pill and no Your decision line", exCard && exCard.getAttribute("data-kind") !== "needs"
-    && txt(exCard.querySelector(".cmn-pill")) !== "Needs you" && !exCard.querySelector(".cmn-card-ask"));
+  check("(A) ⭐ Common Exhibits carries no the Jobs list pill and no Your decision line", exCard && exCard.getAttribute("data-kind") !== "needs"
+    && txt(exCard.querySelector(".cmn-pill")) !== "the Jobs list" && !exCard.querySelector(".cmn-card-ask"));
   const first = dv.M.decisions(STALE, { exhibit: { Q: runLog("exhibit") }, cr: { Q: runLog("cr") }, course: { Q: runLog("course") }, subjects: { Q: runLog("subjects") } });
   check("(A) ⭐ one decisions list: the front page's decision links are decisions()'s open list, in its order",
     Array.from(decList).map((li) => li.getAttribute("data-todo") || "").join("|") === first.open.map((x) => x.call.todo_id || "").join("|"));
@@ -194,8 +194,8 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   subjAnswered.calls = subjAnswered.calls.filter((c) => c.answer);
   const ruled = load("#commons", { files: { "kb/status/cr.json": crRuled, "kb/status/subjects.json": subjAnswered } });
   await ruled.M.boot(); await settle();
-  check("(A) ⭐ once a decision is fixtured, the wording rule leaves Needs you", !ruled.d.querySelector('#cmf-rank li[data-todo="' + WORDING + '"]')
-    && !/None waiting/.test(txt(ruled.d.getElementById("cmf-needs"))));
+  check("(A) ⭐ once a decision is fixtured, the wording rule leaves the Jobs list", !ruled.d.querySelector('#cmf-jobs-list > li[data-todo="' + WORDING + '"]')
+    && !/None waiting/.test(txt(ruled.d.getElementById("cmf-jobs"))));
   /* S701: Sam answered the noncredit subject title list (r-noncredit-title-list-go-sam-2026-11-22), so the Subjects
      run log waits on nothing and the list is empty again once the wording rule is answered. */
   const ruledRec = load("#commons/details/decisions", { files: { "kb/status/cr.json": crRuled, "kb/status/subjects.json": subjAnswered } });
@@ -215,32 +215,32 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   crBad.calls.push({ title: "A call whose address is a script", text: "x", view: { href: "javascript:alert(1)", text: "x" }, todo_id: "bad-href-fixture" });
   const bad = load("#commons", { files: { "kb/status/cr.json": crBad } });
   await bad.M.boot(); await settle();
-  const badLi = bad.d.querySelector('#cmf-rank li[data-todo="bad-href-fixture"]');
-  check("⭐ a call whose view.href is javascript:alert(1) links to the decision record instead on Needs you", badLi && /A call whose address is a script/.test(txt(badLi))
+  const badLi = bad.d.querySelector('#cmf-jobs-list > li[data-todo="bad-href-fixture"]');
+  check("⭐ a call whose view.href is javascript:alert(1) links to the decision record instead on the Jobs list", badLi && /A call whose address is a script/.test(txt(badLi))
     && badLi.querySelector("a").getAttribute("href") === "#commons/details/decisions" && !bad.d.querySelector('a[href^="javascript"]'));
   const badRec = load("#commons/details/decisions", { files: { "kb/status/cr.json": crBad } });
   await badRec.M.boot(); await settle();
   check("and none in the decision record", !badRec.d.querySelector('a[href^="javascript"]') && /A call whose address is a script/.test(txt(badRec.d.getElementById("cmn-rec-open"))));
 
   // ── COBIx's review of #3570, item 2: Mark done's closings are read behind a reviewer sign-in only ──
-  check("⭐ signed out, Needs you says signing in also hides the items already marked done",
-    /Signing in as a reviewer also hides the items already marked done\./.test(txt(f.d.getElementById("cmf-needs")))
+  check("⭐ signed out, the Jobs list says signing in also hides the items already marked done",
+    /Signing in as a reviewer also hides the items already marked done\./.test(txt(f.d.getElementById("cmf-jobs")))
     && /Signing in as a reviewer also hides the items already marked done\./.test(txt(rec.d.getElementById("cmn-rec-open").parentNode)));
   const mark = [{ project: "cr", todo_id: WORDING, by_email: "reviewer@example.org", at: "2026-11-19T20:00:00Z", note: "keep the wording", reopen: false }];
   const rv = load("#commons", { reviewer: true, marks: mark });
   await rv.M.boot(); await settle();
-  check("⭐ signed in, a call closed by Mark done leaves Needs you, and the line goes",
-    !rv.d.querySelector('#cmf-rank li[data-todo="' + WORDING + '"]') && !/Signing in as a reviewer/.test(txt(rv.d.getElementById("cmf-needs"))));
+  check("⭐ signed in, a call closed by Mark done leaves the Jobs list, and the line goes",
+    !rv.d.querySelector('#cmf-jobs-list > li[data-todo="' + WORDING + '"]') && !/Signing in as a reviewer/.test(txt(rv.d.getElementById("cmf-jobs"))));
   const rvRec = load("#commons/details/decisions", { reviewer: true, marks: mark });
   await rvRec.M.boot(); await settle();
   check("and the record lists it as decided by its mark", /Marked done: keep the wording/.test(txt(rvRec.d.getElementById("cmn-rec-done")))
     && !rvRec.d.querySelector('#cmn-rec-open li[data-todo="' + WORDING + '"]'));
   const rvNone = load("#commons", { reviewer: true, marks: [] });
   await rvNone.M.boot(); await settle();
-  check("signed in with no marks, the rule still waits and the line is not shown", !!rvNone.d.querySelector('#cmf-rank li[data-todo="' + WORDING + '"]')
-    && !/Signing in as a reviewer/.test(txt(rvNone.d.getElementById("cmf-needs"))));
+  check("signed in with no marks, the rule still waits and the line is not shown", !!rvNone.d.querySelector('#cmf-jobs-list > li[data-todo="' + WORDING + '"]')
+    && !/Signing in as a reviewer/.test(txt(rvNone.d.getElementById("cmf-jobs"))));
 
-  // ── (B) every Needs you link: a view in the router, and the way back ──
+  // ── (B) every the Jobs list link: a view in the router, and the way back ──
   const tabs = new Set(Array.from(HTML.matchAll(/class="cpl-tab[^"]*" data-tab="([a-z0-9-]+)"/g)).map((m) => m[1]).concat(["collect"]));
   const SUBVIEWS = {
     "commons/subjects/noncredit": true,   // S700: the noncredit subject title list, a view of the Subjects list
@@ -250,52 +250,66 @@ const count = (hay, needle) => hay.split(needle).length - 1;
     "collect/unread": /unread: \{ word: "Not collected yet"/.test(DATA),
     "exhibits/held": /ROUTE_WORDS = \{ held:/.test(fs.readFileSync("exhibits.js", "utf8")),
     "cr-reference/names": /FILTERS = \[[^\]]*"names"/.test(fs.readFileSync("cr_reference.js", "utf8")),
-    "coci-lookup/list/doubt": /\["doubt", "Common subject in doubt", null\]/.test(fs.readFileSync("coci_lookup.js", "utf8"))   // Fixes owed's list (S723)
+    "coci-lookup/list/doubt": /\["doubt", "Common subject in doubt", null\]/.test(fs.readFileSync("coci_lookup.js", "utf8")),   // Fixes owed's list (S723)
+    /* The Jobs list's views (S756): College Data Collection's own filters, the Subjects list's titles to check, the
+       Exhibits filter for no common subject, the programs list. */
+    "collect/outlines_stuck": /outlines_stuck: \{ word:/.test(DATA),
+    "collect/catalogs_stuck": /catalogs_stuck: \{ word:/.test(DATA),
+    "collect/slos": /view: "slos"/.test(DATA),
+    "collect/integrations": /integrations/.test(DATA),
+    "commons/subjects/disagree": /var DISAGREE = "disagree";/.test(fs.readFileSync("commons_subjects.js", "utf8")),
+    "exhibits/list/nosubj": /\["nosubj", "No Common SUBJ"\]/.test(fs.readFileSync("exhibits.js", "utf8")),
+    "program-requirements/list": /\{ id: "list", label: "List" \}/.test(fs.readFileSync("program_requirements.js", "utf8"))
   };
+  /* A lever filter (#collect/fix_<key>) is College Data Collection's own (filterOf). */
+  const fixView = (h) => /^collect\/fix_[a-z_]+$/.test(h) && /m = \/\^fix_\(\[a-z_\]\+\)\$\//.test(DATA);
   /* Sam, 2026-11-21 (item 1): the ranked links jump to a card on this page (data-onpage); they are guarded in
-     tests/commons_page_clarity.test.js. Every other Needs you link opens a view in the router. */
-  const links = Array.from(f.d.querySelectorAll("#cmf-needs a")).filter((l) => /^#/.test(l.getAttribute("href")) && !l.hasAttribute("data-onpage"));
+     tests/commons_page_clarity.test.js. Every other the Jobs list link opens a view in the router. */
+  const links = Array.from(f.d.querySelectorAll("#cmf-jobs a")).filter((l, i, all) => /^#/.test(l.getAttribute("href")) && !l.hasAttribute("data-onpage")
+    && all.findIndex((m) => m.getAttribute("href") === l.getAttribute("href")) === i);
   /* Sam, 2026-11-20 (his work order): the catalog addresses in Course Outline and Catalog Fixes Needed are links that
      open in a new tab. They are the one exception (a.cmf-out inside #cmf-need-rows, guarded in
-     tests/commons_outline_fixes.test.js); every other Needs you link stays in the site. */
+     tests/commons_outline_fixes.test.js); every other the Jobs list link stays in the site. */
   /* S723: Fixes owed's Ask COBI opens a new issue in the tracker, already written, in a new tab (Sam: "something queued
-     up for me to do to prompt COBI"); it is Needs you's one off-site link. */
-  const offSite = (l) => l.closest("#cmf-need-owed") && /^https:\/\/github\.com\/CPL-Initiative\/cpl-project-tracker\/issues\/new\?title=/.test(l.getAttribute("href"))
+     up for me to do to prompt COBI"); it is the Jobs list's one off-site link. */
+  const offSite = (l) => (l.closest('li[data-job="owed"]') || l.id === "cmf-note-open") && /^https:\/\/github\.com\/CPL-Initiative\/cpl-project-tracker\/issues\/new\?title=/.test(l.getAttribute("href"))
     && l.getAttribute("target") === "_blank" && /noopener/.test(l.getAttribute("rel") || "");
-  check("(B) Needs you carries in-site links only, but for Fixes owed's Ask COBI, which opens in a new tab",
-    Array.from(f.d.querySelectorAll("#cmf-needs a")).every((l) => /^#/.test(l.getAttribute("href")) || offSite(l)));
+  check("(B) the Jobs list carries in-site links only, but for Fixes owed's Ask COBI, which opens in a new tab",
+    Array.from(f.d.querySelectorAll("#cmf-jobs a")).every((l) => /^#/.test(l.getAttribute("href")) || offSite(l)));
   for (const l of links) {
     const href = l.getAttribute("href"), h = href.slice(1), tab = h.split("/")[0];
-    if (/^#?(commons\/?|commons\/needs-you)?$/.test(href)) continue;
-    check("(B) ⭐ " + href + " is an address in the router", tabs.has(tab) && (h.indexOf("/") < 0 || SUBVIEWS[h] === true), Array.from(tabs).length + " tabs");
+    /* The front page's own addresses (a card's fold, the Jobs list) carry no back link: they are the front page. */
+    if (/^#?(commons\/?|commons\/(jobs|needs-you)(\/\d+)?|commons\/card\/[a-z-]+)?$/.test(href)) continue;
+    check("(B) ⭐ " + href + " is an address in the router", tabs.has(tab) && (h.indexOf("/") < 0 || SUBVIEWS[h] === true || fixView(h)), Array.from(tabs).length + " tabs");
     const x = load("#commons");
     await x.M.boot(); await settle();
-    const same = x.d.querySelector('#cmf-needs a[href="' + href + '"]');
+    const same = x.d.querySelector('#cmf-jobs a[href="' + href + '"]');
     same.dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true }));
     await go(x, href);
     const pane = x.d.getElementById("tab-" + (tab === "collect" ? "commons" : tab));
     const back = pane && pane.querySelector(":scope > #cpl-back-needs a");
-    check("(B) ⭐ " + href + " carries Back to Needs you at its top", back && txt(back) === "Back to Needs you" && back.getAttribute("href") === "#commons/needs-you"
+    check("(B) ⭐ " + href + " carries Back to Jobs at its top", back && txt(back) === "Back to Jobs" && back.getAttribute("href") === "#commons/jobs"
       && x.d.querySelectorAll("#cpl-back-needs").length === 1);
     if (href === "#commons/details/decisions") {
       check("(B) the link survives the view drawing its own root", !!x.d.querySelector("#tab-commons > #cpl-back-needs") && !!x.d.getElementById("cmn-rec-h"));
     }
+    if (!back) continue;
     back.dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true }));
-    await go(x, "#commons/needs-you");
-    check("(B) back at Needs you, the link is gone (" + href + ")", !x.d.getElementById("cpl-back-needs"));
+    await go(x, "#commons/jobs");
+    check("(B) back at the Jobs list, the link is gone (" + href + ")", !x.d.getElementById("cpl-back-needs"));
   }
   // A tab outside the Commons. (This was #exhibits/held until S747, when Exhibits, the Exhibit titles card's own page,
   // began to carry Back to CPL Commons however it is reached.)
   const plain = load("#program-requirements/list");
   await settle();
   plain.w.dispatchEvent(new plain.w.CustomEvent("cpl-tab-activated", { detail: { tab: "program-requirements" } }));
-  check("(B) a view opened without Needs you carries no back link, and nothing is stored for it", !plain.d.getElementById("cpl-back-needs") && !/localStorage\.setItem|sessionStorage/.test(FRONT.slice(FRONT.indexOf("var BACK = "), FRONT.indexOf("function ensureBackCss"))));
+  check("(B) a view opened without the Jobs list carries no back link, and nothing is stored for it", !plain.d.getElementById("cpl-back-needs") && !/localStorage\.setItem|sessionStorage/.test(FRONT.slice(FRONT.indexOf("var BACK = "), FRONT.indexOf("function ensureBackCss"))));
   const away = load("#commons");
   await away.M.boot(); await settle();
-  away.d.querySelector('#cmf-needs a[href="#cr-reference/names"]').dispatchEvent(new away.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  away.d.querySelector('#cmf-jobs a[href="#cr-reference/names"]').dispatchEvent(new away.w.MouseEvent("click", { bubbles: true, cancelable: true }));
   await go(away, "#cr-reference/names");
   await go(away, "#cpl-pathways");   // a tab outside the Commons (was #exhibits until S747)
-  check("(B) leaving the tab a Needs you link opened drops the link", !away.d.getElementById("cpl-back-needs"));
+  check("(B) leaving the tab a the Jobs list link opened drops the link", !away.d.getElementById("cpl-back-needs"));
 
   /* Sam, 2026-11-24 (S723): "the 417 link goes to Courses and Programs, which is good, but there's no link back to
      commons, so user gets stranded". Every link from a Commons card into another tab carries the way back. */
@@ -324,12 +338,12 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   // #commons/needs-you
   const ny = load("#commons/needs-you");
   await ny.M.boot(); await settle();
-  check("(B) ⭐ #commons/needs-you draws the front page scrolled to Needs you, its heading focused", ny.w.scrolled.indexOf("cmf-needs") >= 0 && ny.d.activeElement === ny.d.getElementById("cmf-needs-h"));
+  check("(B) ⭐ #commons/needs-you (the older address) draws the front page with the Jobs sidebar open, its heading focused", ny.w.scrolled.indexOf("cmf-jobs") >= 0 && ny.d.activeElement === ny.d.getElementById("cmf-jobs-h"));
   /* The course panel's address joins the same line (commons_handover.js, 2026-11-20). */
-  check("(B) the address stays reported", /return FRONT\.course \? "commons\/course\/" \+ FRONT\.course : FRONT\.focus \? "commons\/needs-you" : "commons"/.test(COMMONS));
+  check("(B) the address stays reported", /return FRONT\.course \? "commons\/course\/" \+ FRONT\.course : FRONT\.focus \? \(window\.CPL_COMMONS_FRONT && CPL_COMMONS_FRONT\.jobsAddress \? CPL_COMMONS_FRONT\.jobsAddress\(\) : "commons\/jobs"\) : "commons"/.test(COMMONS));
   const bare = load("#commons");
   await bare.M.boot(); await settle();
-  check("(B) the bare #commons does not scroll", bare.w.scrolled.indexOf("cmf-needs") < 0);
+  check("(B) the bare #commons does not scroll", bare.w.scrolled.indexOf("cmf-jobs") < 0);
 
   // ── (6) one program-records date and count ──
   const PR = J("kb/status/program-requirements.json");
@@ -359,8 +373,8 @@ const count = (hay, needle) => hay.split(needle).length - 1;
 
   // ── the plain words ──
   const page = txt(f.d.querySelector(".cmf"));
-  check("plain words: no discipline-in-doubt file on main, no Backfill fix, no off-site link on Needs you but Ask COBI", !/discipline-in-doubt file|on main|Backfill fix/.test(txt(needs)) && Array.from(needs.querySelectorAll('a[href^="http"]')).every(offSite));
-  check("no glyph on Needs you", !/[\u2190-\u21FF\u2600-\u27BF\u{1F300}-\u{1FAFF}]/u.test(txt(needs)));
+  check("plain words: no discipline-in-doubt file on main, no Backfill fix, no off-site link on the Jobs list but Ask COBI", !/discipline-in-doubt file|on main|Backfill fix/.test(txt(needs)) && Array.from(needs.querySelectorAll('a[href^="http"]')).every(offSite));
+  check("no glyph on the Jobs list", !/[\u2190-\u21FF\u2600-\u27BF\u{1F300}-\u{1FAFF}]/u.test(txt(needs)));
   check("American spelling", !/\b(colour|behaviour|organisation|analyse|centre|catalogue|whilst|amongst)\b/i.test(FRONT + PRG));
   check("the back link's CSS uses tokens only", !/#[0-9a-fA-F]{3,8}\b/.test(FRONT.slice(FRONT.indexOf("var BACK_CSS"), FRONT.indexOf("function ensureBackCss"))));
   check("page text has no UTC stamp", !/\d\d:\d\dZ\b/.test(page));
