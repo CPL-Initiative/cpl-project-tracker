@@ -1366,7 +1366,6 @@ mid,INDT M90AW,INDT,VOCE,SUBJ:pasadena_city|EVST|nc:short-term-vocational,1
 mid,INDT M90AX,INDT,VOCE,SUBJ:pasadena_city|EVST|nc:short-term-vocational,1
 mid,INDT M90AY,INDT,VOCE,SUBJ:pasadena_city|EVST|nc:short-term-vocational,1
 mid,INDT M90BL,INDT,VOCE,SUBJ:pasadena_city|EVST|nc:short-term-vocational,1
-mid,INDT M90CA,INDT,VOCE,SUBJ:cabrillo|TEST|nc:short-term-vocational,1
 mid,ITAL M90AA,ITAL,OLAD,SUBJ:saddleback|EITA|nc:courses-for-older-adults,1
 mid,ITAL M90AB,ITAL,OLAD,SUBJ:saddleback|EITA|nc:courses-for-older-adults,1
 mid,ITAL M90AC,ITAL,OLAD,SUBJ:saddleback|EITA|nc:courses-for-older-adults,1
@@ -1810,3 +1809,4 @@ replacement,SUBJ:santa_barbara_city|ESLV|nc:english-as-a-second-language-esl,ESO
 replacement,SUBJ:santa_monica|CT|nc:courses-for-older-adults,CNST,OLAD,SUBJ:santa_monica|CT|nc:courses-for-older-adults,1
 replacement,SUBJ:santa_monica|SPEECH|nc:courses-for-older-adults,COMM,OLAD,SUBJ:santa_monica|SPEECH|nc:courses-for-older-adults,1
 replacement,SUBJ:santa_rosa_junior|BOT|nc:elementary-and-secondary-basic-skills,BSOT,BSKL,SUBJ:santa_rosa_junior|BOT|nc:elementary-and-secondary-basic-skills,1
+placeholder,INDT M90CA,"cabrillo TEST test, test",,"not a real course: never count or mint it. Sam in session, 2026-11-30, about 3:30 PM PT: ""test test is not a subject. flag and exclude it."" The person's save (not a subject) stands untouched.",0

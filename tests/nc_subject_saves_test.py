@@ -117,7 +117,34 @@ check("(4) none of the 104 is filed", not (set(NOT_APPROVED) & filed), sorted(se
 check("(4) the forward SQL names none of them",
       not any(("SUBJ:" + x + "|nc:") in forward for x in NOT_APPROVED))
 check("(4) every key comes from a CSV row", all(set(p["csv_codes"]) <= {r["code"] for r in rows} for p in plan.values()))
-check("(4) 375 keys", len(plan) == 375, len(plan))
+check("(4) 374 keys", len(plan) == 374, len(plan))
+
+# (8) Cabrillo TEST: excluded by Sam's ruling, flagged as a placeholder, its person's save untouched.
+CAB = "SUBJ:cabrillo|TEST|"
+check("(8) the CSV still holds the Cabrillo TEST row", any(r["college"] == "Cabrillo College" and r["code"] == "TEST" for r in rows))
+check("(8) the exclusion cites Sam's words", "test test is not a subject. flag and exclude it." in F.EXCLUDED[("cabrillo", "TEST")])
+check("(8) Cabrillo TEST files no key", not any(k.startswith(CAB) for k in plan))
+check("(8) neither the migration nor the rollback names it", CAB not in forward and CAB not in rollback)
+check("(8) 376 of the 377 rows file", sum(len(p["csv_codes"]) for p in plan.values()) == 376)
+check("(8) the flags name it a placeholder for Courses",
+      any(l.startswith("placeholder,INDT M90CA,") and "never count or mint" in l for l in flags.splitlines()))
+check("(8) its M-ID is not flagged as a card to move", not any(l.startswith("mid,INDT M90CA,") for l in flags.splitlines()))
+
+# (9) LA Pierce OLD: a guarded UPDATE of the person's save, by Sam's ruling; not inserted.
+PK = "SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults"
+ins = forward[forward.index("insert into"):forward.index("on conflict")]
+check("(9) Pierce OLD is not among the inserts", PK not in ins)
+check("(9) the update sets OLAD and keeps the title",
+      "jsonb_build_object('common_code', 'OLAD'" in forward and "->>'local_title' = 'Older Adults'" in forward)
+check("(9) the update is guarded on no code and no revised note",
+      "coalesce(k.value::jsonb->>'common_code', '') = ''" in forward and forward.count("not (k.value::jsonb ? 'revised')") == 2)
+check("(9) the revised note names Sam's ruling", "good to use olad on pierce" in forward)
+check("(9) step 1 reads Pierce's before-image", forward.index("pierce_before") < forward.index("Step 2b"))
+check("(9) the receipt carries the before-value", receipt["pierce"]["before_value_committed"]["local_title"] == "Older Adults"
+      and receipt["pierce"]["course_id"] == PK)
+check("(9) the rollback drops the code and note on that key alone",
+      "- 'common_code' - 'revised'" in rollback and rollback.count(PK) == 1)
+check("(9) Pierce OLD's cards are flagged for Courses", "ENGL M90EQ" in flags and PK in flags)
 
 # (5) The six overrides keep their band the actual category.
 SIX = {("college_of_the_siskiyous", "HOSP"): ("VOCE", "courses-for-older-adults"),
@@ -147,7 +174,9 @@ canon = {v.get("canonical_subj4") for v in F.read_json(F.CANONICAL)["disciplines
 slugs = set(F.read_json(F.TITLES)["noncredit_slugs"].values()) - {"uncategorized"}
 check("(7) every key is SUBJ:<college>|<code>|nc:<listed slug> on a canonical code",
       all((sd.parse_key(k) or (0, 0, ""))[2][3:] in slugs and p["common_code"] in canon for k, p in plan.items()))
-check("(7) the read-back expects the cohort less the person-held keys", "expect cohort_rows 373" in forward)
+check("(7) the read-back expects 373 inserted and both updates",
+      "expect cohort_rows 373" in forward and "pierce_common OLAD" in forward and "aed_common VOCE" in forward)
+check("(7) the INSERT holds 373 rows", forward[forward.index("insert into"):forward.index("on conflict")].count("'subjects-nc-s758@bot')") == 373)
 for rel, t in F.outputs().items():
     check("(7) %s is current" % rel, text(rel) == t)
 

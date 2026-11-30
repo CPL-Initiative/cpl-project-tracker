@@ -1,29 +1,42 @@
 -- Sam's approved college-level noncredit saves of 2026-11-30 as kb_curation rows (S758, Part 7; #4010, COBIx's
 -- comment 7293130299). NOT APPLIED. Sam applies it (a data load waits for Sam); NOT pointed at by kb/migrations/.apply.
--- Written by kb/_file_nc_subject_saves.py from kb/reference/subjects_nc_saves_2026-11-30.csv: 377 rows, 375 keys (Chabot HEAGFN and HEAGSW are one),
--- rows md5 3dd9732d17f56fe8a2af71df4eff2e48. Key SUBJ:<college>|<local code>|nc:<category slug>, field subject_decision; by common code:
--- VOCE 121, BSKL 113, OLAD 64, ESLN 25, DSPN 18, CTZN 13, PARN 11, HLSN 5, HMEN 5.
+-- Written by kb/_file_nc_subject_saves.py from kb/reference/subjects_nc_saves_2026-11-30.csv: 377 rows, 376 filed (Cabrillo TEST excluded by
+-- Sam's ruling, a placeholder record), 374 keys (Chabot HEAG, HEAGFN and HEAGSW are one),
+-- rows md5 e4f47ab68589a28bd990b7129a7d15ce. Key SUBJ:<college>|<local code>|nc:<category slug>, field subject_decision; by common code:
+-- VOCE 120, BSKL 113, OLAD 64, ESLN 25, DSPN 18, CTZN 13, PARN 11, HLSN 5, HMEN 5.
 -- 37 replace a credit common code on the Subjects row; no M-ID is re-minted (the cards to flag: kb/reference/subjects_nc_saves_2026-11-30_mid_flags.csv).
 -- Rule 10: INSERT only, ON CONFLICT (course_id, field) DO NOTHING, so a row a person saved first stands. One cohort,
 -- reviewer_email subjects-nc-s758@bot; reviewer_label is generated from it and reads the same cohort id.
--- Step 2 is the one guarded UPDATE, Cerritos AED's Short-term Vocational save, OLAD to VOCE; step 1 reads its
--- before-image for the receipt. Assumes kb_curation.value is text holding JSON (the sync reads it so).
+-- Steps 2a and 2b are the two guarded UPDATEs of a person's save: Cerritos AED's Short-term Vocational save, OLAD to
+-- VOCE (Sam's approved list), and LA Pierce OLD, OLAD added beside the person's title (Sam in session, 2026-11-30, about 3:25 PM PT: "good to use olad on pierce").
+-- Step 1 reads both before-images for the receipt. Cabrillo TEST files nothing and its person's save (not a
+-- subject) stands. Assumes kb_curation.value is text holding JSON (the sync reads it so).
 -- Privacy (Rule 10 a3): a college slug, a subject code and a common code per row, and the cohort id; no student or
 -- staff detail. kb/governance_surface_map.json maps field:kb_curation.subject_decision to DR-25.
 -- ROLLBACK: kb/migrations/2026-11-30_s758_nc_subject_saves_rollback.sql
 
--- Step 1. The AED before-image (copy the result into the receipt as before_value):
+-- Step 1. The before-images (copy each into the receipt's before_value_live):
 select json_build_object('aed_before', (select to_jsonb(k) - 'reviewer_email' from public.kb_curation k
-  where k.course_id = 'SUBJ:cerritos|AED|nc:short-term-vocational' and k.field = 'subject_decision'));
+  where k.course_id = 'SUBJ:cerritos|AED|nc:short-term-vocational' and k.field = 'subject_decision'),
+  'pierce_before', (select to_jsonb(k) - 'reviewer_email' from public.kb_curation k
+  where k.course_id = 'SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults' and k.field = 'subject_decision'));
 
--- Step 2. The guarded UPDATE (expect 1 row; 0 means the save moved since 2026-11-22: stop and read it):
+-- Step 2a. AED (expect 1 row; 0 means the save moved since 2026-11-22: stop and read it):
 update public.kb_curation k
 set value = (jsonb_set(k.value::jsonb, '{common_code}', '"VOCE"') || jsonb_build_object('revised', '{"by":"Sam","from":"OLAD","on":"2026-11-30","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv","to":"VOCE"}'::jsonb))::text
 where k.course_id = 'SUBJ:cerritos|AED|nc:short-term-vocational' and k.field = 'subject_decision'
   and k.value::jsonb->>'common_code' = 'OLAD' and not (k.value::jsonb ? 'revised')
 returning k.course_id, k.value;
 
--- Step 3. The 375 saves:
+-- Step 2b. Pierce OLD (expect 1 row; 0 means the save moved since 2026-11-26: stop and read it):
+update public.kb_curation k
+set value = (k.value::jsonb || jsonb_build_object('common_code', 'OLAD', 'revised', '{"by":"Sam","from":null,"kept":"the person''s local title Older Adults","on":"2026-11-30","source":"Sam in session, 2026-11-30, about 3:25 PM PT: \"good to use olad on pierce\"","to":"OLAD"}'::jsonb))::text
+where k.course_id = 'SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults' and k.field = 'subject_decision'
+  and coalesce(k.value::jsonb->>'common_code', '') = '' and k.value::jsonb->>'local_title' = 'Older Adults'
+  and not (k.value::jsonb ? 'revised')
+returning k.course_id, k.value;
+
+-- Step 3. The 373 saves (the 374 keys less the 1 a person saved first):
 insert into public.kb_curation (course_id, field, value, reviewer_email) values
   ('SUBJ:allan_hancock|EDUN|nc:short-term-vocational', 'subject_decision', '{"common_code":"VOCE","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
   ('SUBJ:allan_hancock|ELDV|nc:english-as-a-second-language-esl', 'subject_decision', '{"common_code":"ESLN","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
@@ -37,7 +50,6 @@ insert into public.kb_curation (course_id, field, value, reviewer_email) values
   ('SUBJ:barstow_community|MAKE|nc:short-term-vocational', 'subject_decision', '{"common_code":"VOCE","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
   ('SUBJ:butte|CPE|nc:courses-for-persons-with-substantial-disabilities', 'subject_decision', '{"common_code":"DSPN","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
   ('SUBJ:butte|PAR|nc:parenting', 'subject_decision', '{"common_code":"PARN","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
-  ('SUBJ:cabrillo|TEST|nc:short-term-vocational', 'subject_decision', '{"common_code":"VOCE","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
   ('SUBJ:cerro_coso_community|CTD|nc:short-term-vocational', 'subject_decision', '{"common_code":"VOCE","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
   ('SUBJ:cerro_coso_community|EDUC|nc:elementary-and-secondary-basic-skills', 'subject_decision', '{"common_code":"BSKL","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
   ('SUBJ:cerro_coso_community|ENSL|nc:english-as-a-second-language-esl', 'subject_decision', '{"common_code":"ESLN","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
@@ -146,7 +158,6 @@ insert into public.kb_curation (course_id, field, value, reviewer_email) values
   ('SUBJ:los_angeles_mission|OLD ADL|nc:courses-for-older-adults', 'subject_decision', '{"common_code":"OLAD","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
   ('SUBJ:los_angeles_mission|PARENT|nc:parenting', 'subject_decision', '{"common_code":"PARN","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
   ('SUBJ:los_angeles_pierce|OLD ADL|nc:courses-for-older-adults', 'subject_decision', '{"common_code":"OLAD","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
-  ('SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults', 'subject_decision', '{"common_code":"OLAD","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
   ('SUBJ:los_angeles_pierce|TUTOR|nc:elementary-and-secondary-basic-skills', 'subject_decision', '{"common_code":"BSKL","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
   ('SUBJ:los_angeles_southwest|BASIC SKILLS|nc:elementary-and-secondary-basic-skills', 'subject_decision', '{"common_code":"BSKL","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
   ('SUBJ:los_angeles_southwest|BSICKL|nc:elementary-and-secondary-basic-skills', 'subject_decision', '{"common_code":"BSKL","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot'),
@@ -402,10 +413,12 @@ insert into public.kb_curation (course_id, field, value, reviewer_email) values
   ('SUBJ:woodland_community|LEARN|nc:elementary-and-secondary-basic-skills', 'subject_decision', '{"common_code":"BSKL","decided_at":"2026-11-30","decided_by":"Sam","source":"Sam''s approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv"}', 'subjects-nc-s758@bot')
 on conflict (course_id, field) do nothing;
 
--- Read back (expect cohort_rows 373 and md5 3df6db1f0ac60ea7074cff5c61ed3f34: the 375 keys less the 2 a person saved first,
--- SUBJ:cabrillo|TEST|nc:short-term-vocational, SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults; aed_common VOCE):
+-- Read back (expect cohort_rows 373, md5 3df6db1f0ac60ea7074cff5c61ed3f34, aed_common VOCE, pierce_common OLAD,
+-- pierce_title Older Adults):
 select json_build_object('cohort_rows', count(*) filter (where reviewer_email = 'subjects-nc-s758@bot'),
   'md5', md5(string_agg(course_id || chr(9) || value, chr(10) order by course_id)
     filter (where reviewer_email = 'subjects-nc-s758@bot')),
-  'aed_common', max(value::jsonb->>'common_code') filter (where course_id = 'SUBJ:cerritos|AED|nc:short-term-vocational'))
+  'aed_common', max(value::jsonb->>'common_code') filter (where course_id = 'SUBJ:cerritos|AED|nc:short-term-vocational'),
+  'pierce_common', max(value::jsonb->>'common_code') filter (where course_id = 'SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults'),
+  'pierce_title', max(value::jsonb->>'local_title') filter (where course_id = 'SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults'))
 from public.kb_curation where field = 'subject_decision' and course_id like 'SUBJ:%';
