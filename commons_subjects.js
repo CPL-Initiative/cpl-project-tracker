@@ -865,9 +865,14 @@
   }
 
   /* ── the held codes (S695): one row per local subject code, ranked by the held courses it releases ── */
+  /* The held courses a common subject code decision frees at a code: every held course but those held for a shell title. */
+  function frees(c) { var r = (c && c.by_reason) || {}, n = 0; for (var k in r) if (k !== SHELL_HOLD) n += r[k] || 0; return n; }
   function heldModel(f) {
     f = f || {};
-    var codes = (f.codes || []).slice().sort(function (a, b) { return (b.held || 0) - (a.held || 0) || String(a.key).localeCompare(String(b.key)); });
+    /* Sam, 2026-11-29 (S756): the first row is the first code a decision frees. The codes a common subject code decision
+       frees come first, ranked by the courses it frees; a code whose held courses are all shell titles (SHELL_HOLD)
+       frees none whatever is decided, so those follow, by their held count. */
+    var codes = (f.codes || []).slice().sort(function (a, b) { return frees(b) - frees(a) || (b.held || 0) - (a.held || 0) || String(a.key).localeCompare(String(b.key)); });
     return { codes: codes, totals: f.totals || {}, floors: f.floors || {}, rule: f._rule || "", plan: (f._sources || {}).plan_date || "" };
   }
   function pct(v) { return v == null ? "" : Math.round(v * 100) + "%"; }
@@ -899,7 +904,8 @@
         var rel = HN.by[c.key] || { n: 0, at: [] }, left = (c.held || 0) - rel.n;
         return el("tr", { "data-code": c.key, "data-held": String(left) }, [
           el("th", { scope: "row" }, [c.code, (c.printed_names || []).length ? el("span", { cls: "csb-sub", text: c.printed_names.join("; ") }) : null]),
-          el("td", null, [fmt(left), rel.n ? el("span", { cls: "csb-sub csb-saved", text: fmt(rel.n) + " released at " + rel.at.join(", ") + " by a save since the build." }) : null]),
+          el("td", null, [fmt(left), el("span", { cls: "csb-sub", text: frees(c) ? "A decision frees " + fmt(Math.max(0, Math.min(frees(c), left))) + "." : "Shell titles only: a decision frees none." }),
+            rel.n ? el("span", { cls: "csb-sub csb-saved", text: fmt(rel.n) + " released at " + rel.at.join(", ") + " by a save since the build." }) : null]),
           el("td", null, sep((c.colleges || []).map(function (x) { return codeAt(slugOfName(x.college), c.code, x.college + " " + fmt(x.held)); }))),
           el("td", { text: (c.examples || []).map(function (x) { return x.title + " (" + x.college + ")"; }).join("; ") }),
           el("td", { cls: "csb-ev" }, evidence(c))]);
@@ -2824,9 +2830,9 @@
     M.list.forEach(function (x) { all = all.concat(x.rows); });
     var untitled = F.untitled, nSaved = F.saved;   /* counted as the lists they open count, the live saves on top */
     var wrap = el("div", { cls: "cmn-wrap csb" });
-    wrap.appendChild(trail(c ? c.college : S.view === DISAGREE ? "Titles to check" : S.view === HELD ? "Codes the M-ID mint holds on" : S.view === NC ? "Noncredit subject titles" : S.view === SW ? "Every local code, statewide" : S.view === SRC ? "Colleges by source" : S.view === MQ ? "MQ disciplines" : S.view === RAPID ? "Lightning round" : ""));
+    wrap.appendChild(trail(c ? c.college : S.view === DISAGREE ? "Titles to check" : S.view === HELD ? "Pick a common subject code" : S.view === NC ? "Noncredit subject titles" : S.view === SW ? "Every local code, statewide" : S.view === SRC ? "Colleges by source" : S.view === MQ ? "MQ disciplines" : S.view === RAPID ? "Lightning round" : ""));
     wrap.appendChild(el("header", { cls: "cmn-top" }, [
-      el("h2", { cls: "cmn-title", id: "csb-h", text: c ? "Subjects at " + c.college : S.view === DISAGREE ? "Subject titles to check" : S.view === HELD ? "Codes the M-ID mint holds on" : S.view === NC ? "Noncredit subject titles" : S.view === SW ? "Every local subject code, statewide" : S.view === SRC ? "Subjects: colleges by source" : S.view === MQ ? "Minimum Qualifications disciplines" : S.view === RAPID ? "Subject titles: lightning round" : "Subjects" }),
+      el("h2", { cls: "cmn-title", id: "csb-h", text: c ? "Subjects at " + c.college : S.view === DISAGREE ? "Subject titles to check" : S.view === HELD ? "Pick a common subject code" : S.view === NC ? "Noncredit subject titles" : S.view === SW ? "Every local subject code, statewide" : S.view === SRC ? "Subjects: colleges by source" : S.view === MQ ? "Minimum Qualifications disciplines" : S.view === RAPID ? "Subject titles: lightning round" : "Subjects" }),
       el("div", { cls: "cmn-rule", "aria-hidden": "true" }),
       el("p", { cls: "cmn-lede", text: S.view === MQ ? MQ_LEDE : "Step a is the common subject code each discipline shares; Step b is each college’s own name for its subject codes, read from its catalog. The Courses bot drafts each local title from the catalog’s subject heading, and COBI scores each code’s common subject code. A code is settled once that score is 90 or better on the 0-100 bar, from the evidence or from a person’s confirm or save. Needs attention counts each college’s codes below 90 or with no title." })
     ]));
@@ -2839,7 +2845,7 @@
       go("#commons/subjects/" + RAPID, "Lightning round"), ": one code at a time, from the keyboard. ",
       count(F.withCommon, "", "common", fmt(F.withCommon) + " codes with a common subject code. Show them."), " codes have a common subject code, each with its confidence score. ",
       el("a", { href: "#canonical-subj4", text: "Common Subjects Reference" }), ". ",
-      go("#commons/subjects/" + HELD, "Codes the M-ID mint holds on"), ". ",
+      go("#commons/subjects/" + HELD, "Pick a common subject code"), ". ",
       go("#commons/subjects/" + NC, "Noncredit subject titles"), ". ",
       go("#commons/subjects/" + SRC, "Colleges by source"), ". ",
       go("#commons/subjects/" + MQ, "MQ disciplines"), ".",
@@ -2872,7 +2878,12 @@
       if (!H) wrap.appendChild(el("p", { cls: "csb-note", role: "status", text: VIEW.heldError ? "The held codes could not be read (" + VIEW.heldError + "). Reload the tab to try again." : "Reading the held codes…" }));
       else {
         var HT = H.totals, HN = heldNow(H);
-        wrap.appendChild(el("p", { cls: "csb-note", id: "csb-held-note" }, [el("strong", { text: fmt(HN.held) }), " courses the M-ID mint holds wait on ", el("strong", { text: fmt(HN.codes) }),
+        /* Sam, 2026-11-29 (S756): the view leads with the ask, the codes a decision frees and the courses it frees; the
+           full held count follows it. */
+        wrap.appendChild(el("p", { cls: "csb-note csb-held-ask", id: "csb-held-ask" }, [el("strong", { text: fmt(HN.decidableCodes) }),
+          (HN.decidableCodes === 1 ? " local code needs" : " local codes need") + " a common subject code; a decision frees ", el("strong", { text: fmt(HN.decidable) }),
+          (HN.decidable === 1 ? " course" : " courses") + " for an M-ID. One save is for one local code at one college. The table starts with the code that frees the most."]));
+        wrap.appendChild(el("p", { cls: "csb-note", id: "csb-held-note" }, ["In all, ", el("strong", { text: fmt(HN.held) }), " courses the M-ID mint holds wait on ", el("strong", { text: fmt(HN.codes) }),
           " local subject codes (" + fmt(HT.pairs) + " college-and-code pairs) that no route gives a common subject code. The top 20 codes held " + fmt(HT.top_20_release) + " of them at the last build. "
           + (HN.released ? fmt(HN.released) + (HN.released === 1 ? " course is" : " courses are") + " released by decisions saved since the build; the next nightly mint places them. " : "")
           + "A common subject code saved at a college releases that college’s held credit courses with ordinary titles. A shell title stays held whatever a person decides, and a statewide filing decides no M-ID. Each suggestion is a vote that missed the 98% floor, shown with its votes; it decides nothing."

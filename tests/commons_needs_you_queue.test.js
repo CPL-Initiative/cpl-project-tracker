@@ -7,7 +7,7 @@
 //   (J1) ⭐ Needs you is off the page, and no card holds a ranked list of its own (no "Needs action first" links);
 //   (J2) ⭐ the order is what blocks the next wave, then Collect, then Curate, then Connect;
 //   (J3) ⭐ the worked case: the job's name, the Subjects card's Where to act link and the held codes view's title are
-//        the same words, "Codes the M-ID mint holds on", and the job's metric is the count a decision frees (4 of
+//        the same words, "Pick a common subject code", and the job's metric is the count a decision frees (4 of
 //        the fixture's 10 held courses), never the total that includes shell titles;
 //   (J4) ⭐ one click lands on the view: a job link is a plain link to the view's address, the click is not taken over,
 //        and nothing on the page is highlighted for a second press;
@@ -108,11 +108,12 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
 
   /* ── the worked case: one name, one click ── */
   const held = row(x, "held"), hl = held && held.querySelector("a.cmf-job-t");
-  const NAME = "Codes the M-ID mint holds on";
+  const NAME = "Pick a common subject code";
   check("(J3) ⭐ the held codes job is first, a wave blocker", R[0] === held && held.getAttribute("data-wave") === "yes");
   check("(J3) ⭐ its name is the view's name, and it opens the view", hl && txt(hl) === NAME && hl.getAttribute("href") === "#commons/subjects/held", hl && hl.outerHTML);
   check("(J3) ⭐ its metric is what a decision frees (4 courses under 2 codes), never the 10 held in all",
     /^2 local codes; a decision frees 4 courses for an M-ID$/.test(txt(held.querySelector(".cmf-job-m"))) && !/\b10\b/.test(txt(held.querySelector(".cmf-job-m"))), txt(held));
+  check("(J3) ⭐ the job says one save is for one local code at one college (Sam, 2026-11-29)", txt(held.querySelector(".cmf-job-s")) === "One save is for one local code at one college.");
   const subj = x.d.querySelector('.cmf-card[data-key="subjects"]');
   const subjAct = subj && Array.from(subj.querySelectorAll('#cmf-subj-check-3 .cmf-act a')).filter((a) => a.getAttribute("href") === "#commons/subjects/held");
   check("(J3) ⭐ the Subjects card's Where to act link reads the job's name and opens the same view", subjAct && subjAct.length === 1 && txt(subjAct[0]) === NAME, subjAct && subjAct.map(txt).join(" | "));
@@ -120,7 +121,7 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
     Array.from(subj.querySelectorAll('a[href="#commons/subjects/held"]')).map(txt).join(" | "));
   const SUBJ = fs.readFileSync("commons_subjects.js", "utf8");
   check("(J3) ⭐ the held codes view's trail and title read the job's name",
-    /S\.view === HELD \? "Codes the M-ID mint holds on" : S\.view === NC/.test(SUBJ) && /id: "csb-h", text: c \? "Subjects at " \+ c\.college : S\.view === DISAGREE \? "Subject titles to check" : S\.view === HELD \? "Codes the M-ID mint holds on"/.test(SUBJ));
+    /S\.view === HELD \? "Pick a common subject code" : S\.view === NC/.test(SUBJ) && /id: "csb-h", text: c \? "Subjects at " \+ c\.college : S\.view === DISAGREE \? "Subject titles to check" : S\.view === HELD \? "Pick a common subject code"/.test(SUBJ));
   check("(J4) ⭐ a job link is a plain link: no on-page jump, no landing to press again", R.every((li) => { const a = li.querySelector("a.cmf-job-t"); return !a.hasAttribute("data-onpage") || a.hasAttribute("data-onpage-direct"); })
     && !hl.hasAttribute("data-onpage") && !hl.hasAttribute("data-onpage-to"));
   check("(J4) ⭐ every other job named for its view matches the card's Where to act link to that view", R.every((li) => {

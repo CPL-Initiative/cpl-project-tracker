@@ -733,7 +733,7 @@
   var SITE = "https://cpl-initiative.github.io/cpl-project-tracker/";
   /* A job's name where its view is the job's own list: the card's link to that view reads the same words. */
   var JOB_NAMES = {
-    "#commons/subjects/held": "Codes the M-ID mint holds on",
+    "#commons/subjects/held": "Pick a common subject code",
     "#collect/slos": "Outlines to find by hand",
     "#collect/catalogs_stuck": "Colleges whose catalogs are stuck",
     "#collect/outlines_stuck": "Colleges whose course outlines are stuck",
@@ -753,6 +753,7 @@
     var dn = HC ? (HC.decidable != null ? HC.decidable : HC.held) : 0, dk = HC ? (HC.decidableCodes != null ? HC.decidableCodes : HC.codes) : 0;
     if (dn > 0) add({ key: "held", wave: true, pillar: "Curate", n: dn, to: "#commons/subjects/held",
       metric: plural(dk, "local code", "local codes") + "; a decision frees " + plural(dn, "course", "courses") + " for an M-ID",
+      sub: "One save is for one local code at one college.",
       counted: "kb/status/held_subject_codes.json: the held courses less those held for a shell title = " + fmt(dn) + " under " + fmt(dk) + " codes (" + fmt(HC.held) + " held under " + fmt(HC.codes) + " codes in all)",
       first: HC.first ? "First row a decision frees: " + HC.first.code + " at " + HC.first.college + "." : "The first row on the view.",
       rule: "For each code: the common subject code to save at that college (one save releases its held courses with ordinary titles).",
@@ -849,7 +850,7 @@
     var where = it.on ? SITE + "#commons/jobs/" + n : it.to && it.to.charAt(0) === "#" ? SITE + it.to : it.to || "";
     return ["COBI, lightning round: job " + n + " of " + of + " on CPL Commons (" + it.pillar + ").",
       "Job: " + it.name + ".",
-      "Metric: " + it.metric + ".",
+      "Metric: " + it.metric + "." + (it.sub ? " " + it.sub : ""),
       "View: " + where,
       "How it was counted: " + it.counted + ".",
       "Start with: " + it.first,
@@ -883,6 +884,7 @@
       var li = el("li", { "data-job": it.key, "data-pillar": it.pillar, "data-wave": it.wave ? "yes" : "no", "data-todo": it.todo || null }, [
         jobLink(it),
         el("span", { cls: "cmf-job-m", text: it.metric }),
+        it.sub ? el("span", { cls: "cmf-job-s", text: it.sub }) : null,
         el("span", { cls: "cmf-job-tags" }, [el("span", { cls: "cmf-pill " + PILL_CLS[it.pillar], text: it.pillar }),
           it.wave ? el("span", { cls: "cmf-job-w", text: "blocks the next wave" }) : null, pick].filter(Boolean)),
         el("span", { cls: "cmf-job-v", text: it.on ? "on this page: " + it.on.id : "view: " + (it.external ? "a new tracker issue" : it.to) })]);
@@ -2452,6 +2454,7 @@
     ".cmf-jobs-list li.cmf-job-on { background:var(--cmn-pill-bg); outline:2px solid var(--cmn-accent); outline-offset:2px; }",
     ".cmf-job-t { font-weight:600; display:inline-block; min-height:24px; line-height:24px; }",
     ".cmf-job-m { font-size:.9rem; color:var(--cmn-ink); }",
+    ".cmf-job-s { font-size:.85rem; color:var(--cmn-ink-2); }",
     ".cmf-job-tags { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }",
     ".cmf-pill { font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; font-weight:700; padding:1px 6px; border-radius:2px; }",
     ".cmf-pill-collect { background:var(--cmn-pill-bg); color:var(--cmn-pill-fg); } .cmf-pill-curate { background:var(--cmn-ask-bg); color:var(--cmn-ask-fg); } .cmf-pill-connect { background:var(--cmn-done-bg); color:var(--cmn-done-fg); }",
