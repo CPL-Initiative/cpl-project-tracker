@@ -476,8 +476,11 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
                                            int(round(100 * placed / (placed + unflagged))))
         flags.append(flag("course_added"))
     src_cov = (src or {}).get("coverage")
-    if (src or {}).get("low_coverage") or (isinstance(src_cov, (int, float)) and 0 < src_cov < 0.5
-                                           and title_award_match(src)):
+    so = (src or {}).get("source") if isinstance((src or {}).get("source"), dict) else {}
+    # A page a catalog-check round's pin bound is sent on the pin (X.round_pinned, S755): below half its listed share
+    # it carries the flag as a near miss does, whatever its label reads.
+    if (src or {}).get("low_coverage") or (isinstance(src_cov, (int, float)) and src_cov < 0.5
+                                           and (so.get("round") or (0 < src_cov and title_award_match(src)))):
         flags.append(flag("low_page_coverage"))
     discounts = {}
     chars = (src or {}).get("text_chars")

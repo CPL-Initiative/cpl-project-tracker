@@ -778,3 +778,9 @@ of 20,282.
   a dollar was spent, and #3986 fixed the reader first.
 - A plain session and the routine split by college: the session holds the pin colleges (Delta, El Camino, Diablo
   Valley, Los Medanos, Citrus, Mission, Taft, Hartnell) until its handoff releases them.
+
+
+## S756 (SkyTern, 2026-11-29): Delta's five degrees and El Camino's nine pins
+
+- **The `sendable()` fix freed Delta's five degrees for $0.37** (#3987); 32820 and 10257 still fail by the NURSPT ruling, which is right.
+- **A paid read of only the bound pins keeps the bill to the pins:** El Camino's 9 cost $0.45; the 26 other programs its capture would extract stay with the routine. Four pins failed at 0 coverage (15492, 19860, 39004, 40635).

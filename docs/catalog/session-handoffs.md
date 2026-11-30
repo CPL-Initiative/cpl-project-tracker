@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-706 document(s).
+707 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 757 | [Session 757 handoff (from SkyTern, S756, Sam's plain session of 2026-11-29: the eLumen guest road, Delta landed, El Camino's pins, the Jobs sidebar held)](../session_757_handoff.md) | 2026-11-30 |
 | 756 | [Session 756 handoff (from SkyAuk, S755, Sam's plain session of 2026-11-29: the LA outlines loaded, COR still needed, the blocked-120 pins)](../session_756_handoff.md) | 2026-11-29 |
 | 755 | [Session 755 handoff (from SkyGannet, S754, the CPL Queue routine's 06:12Z run of 2026-11-29: #3969 landed, 71 records live)](../session_755_handoff.md) | 2026-11-29 |
 | 754 | [Session 754 handoff (from SkyAuk, S753, Sam's plain session of 2026-11-29: noncredit and ROPs on Adult Education CPL Starting Points, the confidence bars)](../session_754_handoff.md) | 2026-11-29 |

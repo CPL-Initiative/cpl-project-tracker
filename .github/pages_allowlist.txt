@@ -57,6 +57,8 @@ withhold kb/coci_unified_courses.json
 withhold kb/coci_retired_cards.json
 withhold kb/common_courses.json
 withhold kb/course_crosswalk.json
+# The CTE M-ID remint intents and their memory receipt (S756): read by a remint dry run, never by a page.
+withhold kb/cte_remint
 withhold kb/discipline_inference.json
 withhold kb/found_pages_wrong_verdicts_2026-11-28.json
 withhold kb/promotions.json

@@ -1,0 +1,31 @@
+{
+ "_readme": "S755 (Sam, r-delta-unlock-sendable-joins-sam-2026-11-29, 2c): San Joaquin Delta's Psychiatric Technician certificate 10257, read 46297780396 from the page the catalog-check round pins (poid=3194), prints its 17 courses as NURSPT 10 to NURSPT 41L in the 2026-2027 catalog, where the state's Program Course File lists the six former courses NURSPT 50, 51, 52A, 52B, 53 and 54. The numbers do not pair one to one (NURSPT 51 reads as 11, 11L, 12 and 12L in the reading's own notes), so no course_renumbers pair is filed and no map is invented: the record stays filed with its low bar (places_none_of_list), and this file says why. It is complete when the Program Course File carries the new numbers or Sam accepts a cited map. Psychiatric Technology A.S. 32820 is the same call once its read files it. No model call, no Supabase write.",
+ "college": "San Joaquin Delta College",
+ "written": "2026-11-29T20:28:26Z",
+ "capture": "46297780396",
+ "page_reads": [
+  "46297780396"
+ ],
+ "reasons": {
+  "catalog_renumbered": "The program's own page prints its courses under codes the college renumbered after the state's file was written, so the page names none of the state's listed courses by code. It waits on the Program Course File, or on a map Sam accepts, each pair cited by the title both print."
+ },
+ "programs": [
+  {
+   "control_number": "10257",
+   "title": "Psychiatric Technician",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "reason": "catalog_renumbered",
+   "note": "Its own page (catalog.deltacollege.edu preview_program.php?catoid=14&poid=3194) prints NURSPT 10, 10L, 11, 11L, 12, 12L, 20, 21, 22, 30, 30L, 31, 31L, 40, 40L, 41 and 41L; the state lists NURSPT 50, 51, 52A, 52B, 53 and 54. The filed record flags all 17 as catalog additions and explains each listed course as renumbered (NURSPT 51 as 11/11L/12/12L), so the two lists do not pair one to one.",
+   "listed": 6,
+   "placed": 0,
+   "confidence": {
+    "unit_arithmetic": 100,
+    "course_list_match": 0,
+    "ge_pattern": null,
+    "catalog_year": 100,
+    "source": 100
+   },
+   "record": "kb/program_requirements_college/san_joaquin_delta/records/10257.json"
+  }
+ ]
+}

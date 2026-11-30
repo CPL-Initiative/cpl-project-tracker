@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 251,
  "with_closed_list": 233,
- "started": "2026-11-22T13:20:45Z",
+ "started": "2026-11-29T21:46:38Z",
  "acalog": {
   "base": "https://catalog.deltacollege.edu",
   "start_status": 200,
@@ -242,7 +242,7 @@
     "access": "ok",
     "status": 200,
     "title": "Certificates and Degrees by Area - San Joaquin Delta College",
-    "links": 406,
+    "links": 402,
     "sample": [
      [
       "Skip to Content",
@@ -351,7 +351,7 @@
     "access": "ok",
     "status": 200,
     "title": "Certificates and Degrees (A-Z) - San Joaquin Delta College",
-    "links": 392,
+    "links": 389,
     "sample": [
      [
       "Skip to Content",
@@ -456,20 +456,118 @@
     ]
    }
   ],
-  "program_pages": 247,
+  "program_pages": 244,
   "listing_failed": 0
  },
  "catalog_year_from": "catalog menu",
- "pages_read": 247,
- "pages_listed": 247,
- "pages_answered": 247,
+ "pages_read": 244,
+ "pages_listed": 244,
+ "pages_answered": 244,
  "listing_failed": 0,
  "banner_h1": null,
+ "site_pins": {
+  "05584": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3253&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 3 of 10 listed courses"
+  },
+  "07276": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3320&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coverage 0.45 in innerText, below 0.50"
+  },
+  "07303": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3268&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 2 of 9 listed courses"
+  },
+  "07445": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3218&print",
+   "bound": true
+  },
+  "10257": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3194&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 6 listed courses"
+  },
+  "14773": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3217&print",
+   "bound": true
+  },
+  "19694": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3305&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 4 of 11 listed courses"
+  },
+  "19742": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3207&print",
+   "bound": true
+  },
+  "19752": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3221&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coverage 0.40 in innerText, below 0.50"
+  },
+  "22245": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3307&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 2 of 6 listed courses"
+  },
+  "32820": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3192&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 6 listed courses"
+  },
+  "33123": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3222&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coverage 0.40 in innerText, below 0.50"
+  },
+  "42524": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3375&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 2 of 9 listed courses"
+  },
+  "43462": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3377&print",
+   "bound": true
+  },
+  "43463": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3378&print",
+   "bound": true
+  },
+  "43492": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3376&print",
+   "bound": true
+  },
+  "45193": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3396&print",
+   "bound": true
+  },
+  "45194": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3395&print",
+   "bound": true
+  },
+  "45195": {
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3398&print",
+   "bound": true
+  }
+ },
  "catalog_lookup": {
   "self_test": {
-   "tested": 207,
-   "hits": 201,
-   "recall": 0.971,
+   "tested": 223,
+   "hits": 216,
+   "recall": 0.969,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
@@ -477,16 +575,18 @@
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
+   "score": 97,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 18,
   "by_result": {
-   "found": 15,
-   "not_matched": 3
+   "found": 14,
+   "not_matched": 4
   },
-  "found": 15,
+  "found": 14,
   "found_active": 14,
-  "found_pages": 15,
+  "found_pages": 14,
   "found_programs": [
    {
     "control_number": "05601",
@@ -498,7 +598,9 @@
     "page_title": "Program: Heating and Air Conditioning - Refrigeration, AS - San Joaquin Delta College",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "07421",
@@ -510,7 +612,9 @@
     "page_title": "Program: Graphic Arts, AA - San Joaquin Delta College",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "14147",
@@ -522,7 +626,9 @@
     "page_title": "Program: Heavy Equipment Technician, AS - San Joaquin Delta College",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "18858",
@@ -534,7 +640,9 @@
     "page_title": "Program: Interdisciplinary Studies: Business Option, AA - San Joaquin Delta College",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "19689",
@@ -546,7 +654,9 @@
     "page_title": "Program: Business, AS - San Joaquin Delta College",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "19692",
@@ -558,7 +668,9 @@
     "page_title": "Program: Retail Management and Merchandising, AS - San Joaquin Delta College",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "19738",
@@ -570,7 +682,9 @@
     "page_title": "Program: Interior Design, AA - San Joaquin Delta College",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "19739",
@@ -582,7 +696,9 @@
     "page_title": "Program: Fashion Merchandising, AS - San Joaquin Delta College",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "19740",
@@ -594,7 +710,9 @@
     "page_title": "Program: Early Childhood Education, AA - San Joaquin Delta College",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "19741",
@@ -606,7 +724,9 @@
     "page_title": "Program: Culinary Arts, AA - San Joaquin Delta College",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "32478",
@@ -618,19 +738,9 @@
     "page_title": "Program: Political Science, AA-T - San Joaquin Delta College",
     "awards": [
      "adt"
-    ]
-   },
-   {
-    "control_number": "33018",
-    "title": "Computer Science",
-    "award": "A.S. T Degree",
-    "status": "Approved",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3165&print",
-    "h1": "Computer Science, AS-T",
-    "page_title": "Program: Computer Science, AS-T - San Joaquin Delta College",
-    "awards": [
-     "adt"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "33038",
@@ -642,7 +752,8 @@
     "page_title": "Program: Art History, AA-T - San Joaquin Delta College",
     "awards": [
      "adt"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "33197",
@@ -654,7 +765,8 @@
     "page_title": "Program: Music, AA-T - San Joaquin Delta College",
     "awards": [
      "adt"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "35073",
@@ -666,7 +778,8 @@
     "page_title": "Program: Electrical Technology - General Electrician Trainee Certificate of Achievement - San Joaquin Delta College",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    }
   ],
   "other_programs": [
@@ -693,20 +806,75 @@
     "status": "Active",
     "result": "not_matched",
     "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33018",
+    "title": "Computer Science",
+    "award": "A.S. T Degree",
+    "status": "Approved",
+    "result": "not_matched",
+    "why": "its page went to closed-list 31651 (Physics)",
+    "yield_held": {
+     "holder": "31651",
+     "held": "refused_passing",
+     "why": "its filed record passes live"
+    },
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3165&print",
+    "h1": "Computer Science, AS-T",
+    "awards": [
+     "adt"
+    ]
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 1,
+  "found_read": {
+   "tested": 213,
+   "right": 206,
+   "wrong": 1,
+   "not_found": 6,
+   "recall": 0.967,
+   "wrongs": [
+    {
+     "control_number": "22252",
+     "title": "Diesel Equipment Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3325&print",
+     "read_from": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3324&print"
+    }
+   ],
+   "not_read": 3,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "22252",
+     "title": "Diesel Equipment Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3325&print",
+     "read_from": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3324&print"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 97,
+   "filed": 3,
+   "unfiled": {
+    "rule B": 11
+   }
+  }
  },
- "loads": 252,
- "seconds": 1422.3,
- "found": 209,
+ "loads": 249,
+ "seconds": 1393.9,
+ "found": 229,
  "by_method": {
-  "no_closed_list": 18,
-  "not_found": 18,
-  "page_claimed": 6,
-  "sitemap_page": 209
+  "catalog_lookup": 3,
+  "no_closed_list": 15,
+  "page_claimed": 7,
+  "sitemap_page": 226
  },
  "shared_pages": {
   "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3324&print": [
@@ -714,495 +882,7 @@
    "22252"
   ]
  },
- "not_found": [
-  {
-   "control_number": "05584",
-   "title": "Accounting",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3253&print",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.3,
-    "body": 0.3,
-    "content": 0.1,
-    "net": 3,
-    "listed": 10,
-    "why": "coarse net: the page's code tokens name 3 of 10 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4167,
-     "content": 38038,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "07276",
-   "title": "Accounting Clerk",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3320&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.455,
-    "body": 0.455,
-    "content": 0.182,
-    "net": 5,
-    "listed": 11,
-    "why": "coverage 0.45 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 2229,
-     "content": 36152,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "07303",
-   "title": "Tax Preparation",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3268&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.222,
-    "body": 0.222,
-    "content": 0.111,
-    "net": 2,
-    "listed": 9,
-    "why": "coarse net: the page's code tokens name 2 of 9 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1793,
-     "content": 35682,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "07445",
-   "title": "Substance Abuse Counselor",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3218&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.083,
-    "body": 0.083,
-    "content": 0.0,
-    "net": 1,
-    "listed": 12,
-    "why": "coarse net: the page's code tokens name 1 of 12 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2958,
-     "content": 36846,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "10257",
-   "title": "Psychiatric Technician",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3194&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 6,
-    "why": "coarse net: the page's code tokens name 0 of 6 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3447,
-     "content": 37336,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "14773",
-   "title": "Mental Health Specialist",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3217&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.444,
-    "body": 0.444,
-    "content": 0.056,
-    "net": 8,
-    "listed": 18,
-    "why": "coverage 0.44 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 2626,
-     "content": 36505,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "19694",
-   "title": "Real Estate",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3305&print",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.364,
-    "body": 0.364,
-    "content": 0.273,
-    "net": 4,
-    "listed": 11,
-    "why": "coarse net: the page's code tokens name 4 of 11 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4176,
-     "content": 38084,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "19742",
-   "title": "Psychology",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3208&print",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.25,
-    "body": 0.25,
-    "content": 0.083,
-    "net": 3,
-    "listed": 12,
-    "why": "coarse net: the page's code tokens name 3 of 12 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2575,
-     "content": 36459,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "19752",
-   "title": "Spanish Language",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3221&print",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.4,
-    "body": 0.4,
-    "content": 0.0,
-    "net": 2,
-    "listed": 5,
-    "why": "coverage 0.40 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 2815,
-     "content": 36690,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "22245",
-   "title": "Accounting",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3307&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.333,
-    "body": 0.333,
-    "content": 0.0,
-    "net": 2,
-    "listed": 6,
-    "why": "coarse net: the page's code tokens name 2 of 6 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2180,
-     "content": 36069,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "32820",
-   "title": "Psychiatric Technology",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3192&print",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 6,
-    "why": "coarse net: the page's code tokens name 0 of 6 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3677,
-     "content": 37568,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "42524",
-   "title": "Real Estate Broker",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3375&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.222,
-    "body": 0.222,
-    "content": 0.111,
-    "net": 2,
-    "listed": 9,
-    "why": "coarse net: the page's code tokens name 2 of 9 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2827,
-     "content": 36716,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "43462",
-   "title": "Digital Media Content Entrepreneurship",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3377&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2160,
-     "content": 36061,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "43463",
-   "title": "Social Media Strategy",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3378&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 4,
-    "why": "coarse net: the page's code tokens name 0 of 4 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2076,
-     "content": 35973,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "43492",
-   "title": "Digital Imaging",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3376&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1596,
-     "content": 35494,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "45193",
-   "title": "Control Systems Technician",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3396&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 7,
-    "why": "coarse net: the page's code tokens name 0 of 7 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1821,
-     "content": 35715,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "45194",
-   "title": "Basic Electronics Technician",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3395&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1295,
-     "content": 35192,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "45195",
-   "title": "Nurse Assistant and Home Health Aide",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3398&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1585,
-     "content": 35483,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  }
- ],
+ "not_found": [],
  "page_claimed": [
   {
    "control_number": "05593",
@@ -1268,13 +948,20 @@
    "status": "Active"
   },
   {
-   "control_number": "33123",
-   "title": "Spanish",
+   "control_number": "18815",
+   "title": "Interdisciplinary Studies - Mathematics and Science Option",
+   "award": "A.S. Degree",
+   "pages": [
+    "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3168&print"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "32942",
+   "title": "Elementary Teacher Education",
    "award": "A.A- T Degree",
    "pages": [
-    "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3357&print",
-    "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3346&print",
-    "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3363&print"
+    "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3346&print"
    ],
    "status": "Active"
   }
@@ -1282,88 +969,177 @@
  "page_challenged": [],
  "coverage_bands": {
   "0.5-0.8": 15,
-  "0.8-1.0": 54,
-  "1.0": 140
+  "0.8-1.0": 55,
+  "1.0": 146
  },
  "would_extract": {
   "against": "kb/program_requirements_college/san_joaquin_delta",
-  "kept": 203,
+  "kept": 213,
   "kept_moved": 0,
-  "programs": 6,
+  "programs": 14,
   "list": [
    {
-    "control_number": "14594",
-    "title": "Industrial Technology: Maintenance Apprenticeship Option",
+    "control_number": "07445",
+    "title": "Substance Abuse Counselor",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3285&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3218&print",
+    "coverage": 0.833,
+    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3218&print",
+    "was_coverage": 0.083,
+    "was_method": "sitemap_page"
    },
    {
-    "control_number": "14595",
-    "title": "Electrical Technology: Apprenticeship Option",
+    "control_number": "14773",
+    "title": "Mental Health Specialist",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3327&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3217&print",
+    "coverage": 0.889,
+    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3217&print",
+    "was_coverage": 0.444,
+    "was_method": "sitemap_page"
    },
    {
-    "control_number": "14597",
-    "title": "Industrial Technology: Electrical Apprenticeship Option",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3286&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
+    "control_number": "18586",
+    "title": "Interdisciplinary Studies - Arts, Humanities, and Social Sciences Option",
+    "award": "A.A. Degree",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3346&print",
+    "coverage": 0.862,
+    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3346&print",
+    "was_coverage": 0.848,
+    "was_method": "sitemap_page"
    },
    {
-    "control_number": "14598",
-    "title": "Industrial Technology: Mechanical Apprenticeship Option",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3284&print",
+    "control_number": "22262",
+    "title": "Correctional Science",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3210&print",
     "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
+    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3210&print",
+    "was_coverage": 0.955,
+    "was_method": "sitemap_page"
    },
    {
-    "control_number": "14599",
-    "title": "Industrial Technology: Operations Apprenticeship Option",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3283&print",
-    "coverage": 0.941,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
+    "control_number": "30758",
+    "title": "Psychology",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3208&print",
+    "coverage": 0.875,
+    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3208&print",
+    "was_coverage": 0.625,
+    "was_method": "sitemap_page"
    },
    {
-    "control_number": "37611",
-    "title": "Electrical Technology: Apprenticeship",
-    "award": "A.S. Degree",
-    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3355&print",
-    "coverage": 1.0,
+    "control_number": "33038",
+    "title": "Art History",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3226&print",
+    "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "not_found"
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "33197",
+    "title": "Music",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3237&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "35073",
+    "title": "Electrical Technology - General Electrician Trainee",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3328&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "43462",
+    "title": "Digital Media Content Entrepreneurship",
+    "award": "Noncredit program",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3377&print",
+    "coverage": 1.0,
+    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3377&print",
+    "was_coverage": 0.0,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "43463",
+    "title": "Social Media Strategy",
+    "award": "Noncredit program",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3378&print",
+    "coverage": 1.0,
+    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3378&print",
+    "was_coverage": 0.0,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "43492",
+    "title": "Digital Imaging",
+    "award": "Noncredit program",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3376&print",
+    "coverage": 1.0,
+    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3376&print",
+    "was_coverage": 0.0,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "45193",
+    "title": "Control Systems Technician",
+    "award": "Noncredit program",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3396&print",
+    "coverage": 1.0,
+    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3396&print",
+    "was_coverage": 0.0,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "45194",
+    "title": "Basic Electronics Technician",
+    "award": "Noncredit program",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3395&print",
+    "coverage": 1.0,
+    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3395&print",
+    "was_coverage": 0.0,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "45195",
+    "title": "Nurse Assistant and Home Health Aide",
+    "award": "Noncredit program",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3398&print",
+    "coverage": 1.0,
+    "was_url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3398&print",
+    "was_coverage": 0.0,
+    "was_method": "sitemap_page"
    }
   ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
-  "only": [
-   "14594",
-   "14595",
-   "14597",
-   "14598",
-   "14599",
-   "37611"
+  "held_worse_window": [
+   {
+    "control_number": "31651",
+    "title": "Physics",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3165&print",
+    "coverage": 0.667,
+    "was_coverage": 1.0
+   }
   ],
-  "not_named": [],
+  "held_no_gain": [
+   {
+    "control_number": "31655",
+    "title": "Mathematics",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3168&print",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_opens_on_list": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1379,6 +1155,10 @@
   "05581": {
    "sha256": "41a83d8629d7f4ca563cde4c902b162bd9d01a6d366f3d953f37da240b8d8af8",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3309&print"
+  },
+  "05584": {
+   "sha256": "576819b5bd5241a5c1533e7a3ef28c73e86adea595ec842443263b2a0728b527",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3253&print"
   },
   "05586": {
    "sha256": "3359c57eaca7f48bcced3c1de44bf791f672d62da2f9df2d3b4fdeb8dd132c28",
@@ -1460,6 +1240,14 @@
    "sha256": "771829ab4c539586133de56c6fc08270d0aaa8a34e622e92e994f9d37211250e",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3172&print"
   },
+  "07276": {
+   "sha256": "2270798aab56c172e36ba3fce4f9997b1fe8d3b093218a8256c62602131d1895",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3320&print"
+  },
+  "07303": {
+   "sha256": "597c335ecb54d52c53df63c4ae7c25abcac9eb4f20b8d10a6f9c47096da2815e",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3268&print"
+  },
   "07304": {
    "sha256": "87c28c0e5149bea5dab5437b6e396aa14643c2725794b99c8723d66ec7fa1a36",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3164&print"
@@ -1512,6 +1300,10 @@
    "sha256": "d5b4b9a650914296030be8773a3041b8a31a33989b411ce103885ea65f6411a3",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3247&print"
   },
+  "07445": {
+   "sha256": "e75f04d2812b513c836a3eaa8e95249aeb222b9d79cec1c77e5287b867753375",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3218&print"
+  },
   "07446": {
    "sha256": "4880f0a5896ffeb2a85341fbdced30ec78722d26fe136fb19bd0769ae0cf53c0",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3203&print"
@@ -1527,6 +1319,10 @@
   "10142": {
    "sha256": "fd55bd8fea7fd26263589106675e814441df66cc29fdacde3c0f3d07fd1c0a59",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3229&print"
+  },
+  "10257": {
+   "sha256": "9766005b2445d36c3d4479f8bda0dfe484eb015c87682d1842b3d380359c1cf7",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3194&print"
   },
   "10258": {
    "sha256": "3f107226334af7ea3dc893b5ad9d615311676ead93bc060aec64af7edd2ea01c",
@@ -1624,6 +1420,10 @@
    "sha256": "37240f612e2fdaa7dc95e18f105f340f7a1c4230c3add8766a9deef9c36ebf28",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3248&print"
   },
+  "14773": {
+   "sha256": "c5205c3e6ac4de9fa8076a28ec4f1cf16ffc8f2cc6177fe7de7e1dc5605bfd92",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3217&print"
+  },
   "14777": {
    "sha256": "53056ab87853b4d32a88c1d17bcc38687ee98dbc62ad7b98659c32ec772f1acd",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3215&print"
@@ -1644,13 +1444,13 @@
    "sha256": "ccdaf3f38a807fbb4d2a6ae8f332f8f08b7f93dae585682c17304ff94df09f17",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3346&print"
   },
-  "18815": {
-   "sha256": "9af58f10d20430d0eac93a122cb62395b474dede07f54055e43cff12816902b2",
-   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3168&print"
-  },
   "19688": {
    "sha256": "79db27532155380ce948b83145236fe98f4c08c395eb9cd28eb005ea12652cf0",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3167&print"
+  },
+  "19694": {
+   "sha256": "9d899bd3053a67d09fa85f79bc370872672c90dd4ff98ce4b0650fa0144067fa",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3305&print"
   },
   "19728": {
    "sha256": "41504ba979d23f8d9b9cad806810ef9a5334e5224a5bc5da7b0bce1afbc52bc3",
@@ -1667,6 +1467,10 @@
   "19737": {
    "sha256": "cd9623844425bc204ab22c35d412a9f9e85afd991f126698ce534f9a109447bf",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3189&print"
+  },
+  "19742": {
+   "sha256": "6e3e19540f8c4f8814110cb8477516b8f45ea278f12430c1cb111e97bde36cb8",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3207&print"
   },
   "19744": {
    "sha256": "d137f67cbc6799ad04eac3b00ead267bb0e2a0272d8259d41e28616da0e4c214",
@@ -1687,6 +1491,10 @@
   "19749": {
    "sha256": "ed8207aecbff6a167e94568159752d188d69444f862ca0d5933980ab47cd6bc7",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3220&print"
+  },
+  "19752": {
+   "sha256": "2c530e79bea8146b73c21ec5521cb61c28f00fe2c522595ff1336169145371e2",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3221&print"
   },
   "19799": {
    "sha256": "67221f94ec37bffea20de6aab43adaf99f9b11168852df31bb6ed5576ee857ad",
@@ -1715,6 +1523,10 @@
   "22244": {
    "sha256": "5dd212d70cc27256434575d5f1c30eff999c248be72e524535166836fcd7e2dd",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3310&print"
+  },
+  "22245": {
+   "sha256": "60fe7358c0b6df3f4282a2321f718a5f60e1faa03cd5fff3b4e0b68462f53a6a",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3307&print"
   },
   "22246": {
    "sha256": "f37822911f2a3d4649f757de781593e73f342eeabccbc217b83302c3d12739d9",
@@ -1777,12 +1589,12 @@
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3208&print"
   },
   "31651": {
-   "sha256": "2fb63fb89fdbe373198cdcdd180c4c9490c5a188826b6ffdc7d7903c673ee7cc",
-   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3170&print"
+   "sha256": "d3010a616bfbcccddc2296130ba8ac42e2debfde0e48fc0d3a193486da74b4ab",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3165&print"
   },
   "31655": {
-   "sha256": "67a294b6a60a7eb1a21ac407bd7124ed74132a43113da0b54fd85dac074c5579",
-   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3169&print"
+   "sha256": "cdd5986f129ca29a64f4439b0b51efc5a6db64e7496d4d02f1be226b153b00b6",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3168&print"
   },
   "31685": {
    "sha256": "badb0c5c7a59f58fbd26bc191dfb3d467cf486c0771fe53a181a9af135101315",
@@ -1824,6 +1636,10 @@
    "sha256": "47ee5ab2ddfbb1f2d8cd6e2e963a00e1eb84b76ea62a9ffb4bde459b5f817ca6",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3252&print"
   },
+  "32820": {
+   "sha256": "ab367fa7bf38da0b6d022f6c1e82a1f21e6e079abd75ffc8239d4cf60973338a",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3192&print"
+  },
   "32913": {
    "sha256": "f9dd012326e0d046e15a95c58c954144b91210b0ecedeba0a1152737c389cbd8",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3197&print"
@@ -1832,17 +1648,25 @@
    "sha256": "a0a0fd1aea98a3561892305d47b9e3e87932dfc20e8cd2b44855eba841ef26ba",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3196&print"
   },
-  "32942": {
-   "sha256": "ae8fcd0ce9716a780f8990b1d07695fe5eb26e8f7758c6c7eb14a020dd88c5ac",
-   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3199&print"
-  },
   "32950": {
    "sha256": "8dd5990f4f471d8dcae522e920169022d769c81c89ffd18fc031c50b80bdbf25",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3323&print"
   },
+  "33038": {
+   "sha256": "4665d5db2a53c4613737b0dae91e9bf75b27f748986b847cd93d970c5c96ae5b",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3226&print"
+  },
   "33039": {
    "sha256": "b72af64bf156444a1b25ced2812558f17bee4cd137cabbabcaf1f72d92adb3b6",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3202&print"
+  },
+  "33123": {
+   "sha256": "7bcc85f73a96e417c029795f5a604ea6d1aae606936f31ddef0590929133eb9d",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3222&print"
+  },
+  "33197": {
+   "sha256": "25928dde91572a858b9a28f32a246ad51a8b580eab68041d98fff32981635ea7",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3237&print"
   },
   "33706": {
    "sha256": "71f9720b22768db6f1f58e61fc5447c1bdcfe4c8df29f28f71b88a6ec1d94273",
@@ -1879,6 +1703,10 @@
   "35066": {
    "sha256": "8f6276e534f206ad9246a4170108d3f9550ce681039dab23539455a87c6626c6",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3303&print"
+  },
+  "35073": {
+   "sha256": "7373e8659454d4413ea063307c694187fb7333fe53b650b455c2bfac95414588",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3328&print"
   },
   "35074": {
    "sha256": "b579d0853dd25e0ba6481229d2149a97b8a84d8f99475ef3997d07a9d997770e",
@@ -2052,6 +1880,10 @@
    "sha256": "fa3cce00baf74bf7b5a36c65e66eeed4b7e093e1479fbdfe64d198d02c79d286",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3367&print"
   },
+  "42524": {
+   "sha256": "a2f939cc10f7c9d36dbc35e6cd195afdfa36015dfbfe010f6292600ba809c342",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3375&print"
+  },
   "42565": {
    "sha256": "232d92e9fc9d4b928356ad9d19719020d078abc5ee8c8e03ebc835341814d0da",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3374&print"
@@ -2067,6 +1899,18 @@
   "43308": {
    "sha256": "3b6cc67ca53ca2ff5d661cf9ace2ea689d57881c43e8be83691ccf0b78add9ad",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3379&print"
+  },
+  "43462": {
+   "sha256": "28d221bae7b6586d04931d9132a50d424fdc6fee49875c398bc3ea549102acad",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3377&print"
+  },
+  "43463": {
+   "sha256": "c7d9b0604d6746d228f207a48875d9948c0a84c02aa38e5c16cf170e52024cb7",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3378&print"
+  },
+  "43492": {
+   "sha256": "f71aa7f2919ce7e1bc3dca189dc33a0fa2c549bcfeef437adc4bf3852e295ea7",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3376&print"
   },
   "43785": {
    "sha256": "929876b7227bbebb28e83ee887b4f1ba98b5b95e08010a5061f02bbc41505a16",
@@ -2144,6 +1988,18 @@
    "sha256": "8e0e9720495921a1d2a4fc90074e85bc0b9858768f9ab14b611ade66dd362457",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3386&print"
   },
+  "45193": {
+   "sha256": "8fb51210de2a3ef8aa05d02380ede09e64c321abaa259a198081ad6b0c6dff0e",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3396&print"
+  },
+  "45194": {
+   "sha256": "8e1cf56960c681315057a5c859e5ffcf48c2bff4527c37956c37fe685e406415",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3395&print"
+  },
+  "45195": {
+   "sha256": "e113707ed77da46a3147d83c934c5be9d3eeebed335d272f37aaa26388b3aea4",
+   "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3398&print"
+  },
   "45583": {
    "sha256": "7ef5bc8019c914a063249ebd59fc97268073e922d4bb84d7f2d294740dcc6277",
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3402&print"
@@ -2205,10 +2061,5 @@
    "url": "https://catalog.deltacollege.edu/preview_program.php?catoid=14&poid=3427&print"
   }
  },
- "staged_from": {
-  "run": "45026904552",
-  "proof": "text sha256 of 209 programs",
-  "pages_loaded": 0
- },
- "run": "45029248913"
+ "run": "46313940813"
 }

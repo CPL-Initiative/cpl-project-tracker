@@ -2,14 +2,14 @@
   "schema": 1,
   "project": "program-requirements",
   "written_at": "2026-11-29T19:51:07Z",
-  "session": 755,
-  "moniker": "SkyAuk",
+  "session": 756,
+  "moniker": "SkyTern",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_756_handoff.md",
+  "handoff": "docs/session_757_handoff.md",
   "next_step": {
-    "title": "Land San Joaquin Delta, then El Camino's pins",
-    "text": "San Joaquin Delta's 14 new records wait on their change's checks. El Camino's free capture is running; its bound pins get a paid read and a load next, then Diablo Valley, Los Medanos, Citrus, Mission, Taft and Hartnell, one college at a time."
+    "title": "Land El Camino's pins, then Diablo Valley",
+    "text": "El Camino's nine pins are read and loaded and wait on their reconcile and a change of their own. Then Diablo Valley, Los Medanos, Citrus, Mission, Taft and Hartnell, one college at a time, each with a free capture first."
   },
   "calls": [
     {
@@ -337,6 +337,14 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-11-29T23:46:00Z",
+      "text": "El Camino: a free recapture, then a paid read of only its 9 bound pins for $0.45. 5 pass and 4 place none of their courses. 9 records loaded; the reconcile was running."
+    },
+    {
+      "at": "2026-11-29T21:30:00Z",
+      "text": "San Joaquin Delta landed: its five local degrees read for $0.37 and loaded, the reconcile passing 8 of 9. Delta in all: 19 records for $1.19."
+    },
     {
       "at": "2026-11-29T19:00:00Z",
       "text": "San Joaquin Delta: 19 of 19 catalog pins bound, 14 programs read for $0.82 and loaded, 209 records kept. The change waits on its checks."
@@ -1307,9 +1315,9 @@
     {
       "day": "2026-11-29",
       "active": 20282,
-      "complete": 15712,
+      "complete": 15721,
       "colleges": 118,
-      "gaps_noted": 1853
+      "gaps_noted": 1881
     }
   ],
   "next_run": {

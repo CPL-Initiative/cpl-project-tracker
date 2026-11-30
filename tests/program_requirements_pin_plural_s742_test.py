@@ -303,7 +303,10 @@ STEPS = R.load_steps()
 STAGE_CASE = ("coastline_community", "43057")   # the one page the rule before S742 held wrongly (preview 46008933093)
 # A refused program a pin stages before a read through the pin files it: College of the Canyons 37868, pinned in S752
 # (free capture 46181985419; d-canyons-37868-needs-pin-s750), the same case as Coastline's until its paid read files it.
-PINNED_UNREAD = {("college_of_the_canyons", "37868")}
+# San Joaquin Delta 19752 Spanish Language AA is the same case (S755): the catalog-check round pins it, the capture
+# 46294016198 bound the page, and sendable() held it out of read 46297780396 until the bound round pin sends (Sam,
+# r-delta-unlock-sendable-joins-sam-2026-11-29); the five-degree read through the pin files it.
+PINNED_UNREAD = {("college_of_the_canyons", "37868"), ("san_joaquin_delta", "19752")}
 st = collections.Counter()
 wrong_before, wrong_after, pin_not_entry = [], [], []
 for folder in sorted(glob.glob(os.path.join(ROOT, "kb", "program_requirements_college", "*", ""))):
@@ -331,8 +334,11 @@ for folder in sorted(glob.glob(os.path.join(ROOT, "kb", "program_requirements_co
     except (OSError, ValueError):
         pass
     entry = STEPS.get(college) or {}
-    site_entry = {str(cn): C._page_key(pin.get("url")) for cn, pin in (entry.get("site_pages") or {}).items()
-                  if isinstance(pin, dict)}
+    # The college's pins as the capture reads them: the reconcile entry's site_pages and, since S755, a committed
+    # catalog-check round's pins where the entry names none (C.site_pin_entries; Delta's pins, capture 46294016198).
+    # A pin is compared as the page it names (C.page_stem): Acalog's road reads a pin written without &print as the
+    # print view it loads (ac_site_pins), so the filed address carries &print where the round's pin does not.
+    site_entry = {str(cn): C.page_stem(pin.get("url")) for cn, pin in C.site_pin_entries(college).items()}
     for kind, srcs in staged_sets:
         after = set(C.stage_held(srcs, standing))
         for s in srcs:
@@ -342,7 +348,7 @@ for folder in sorted(glob.glob(os.path.join(ROOT, "kb", "program_requirements_co
             st["answers"] += 1
             st["pinned"] += bool(src.get("pinned"))
             st["refused"] += cn in standing
-            if src.get("pinned") and not (site_entry.get(cn) == C._page_key(src.get("url"))
+            if src.get("pinned") and not (site_entry.get(cn) == C.page_stem(src.get("url"))
                                           or cn in (entry.get("pdf_pages") or {})):
                 pin_not_entry.append((slug, cn, kind))
             own = bool(src.get("pinned") or src.get("page_check"))      # the answer: stage it
