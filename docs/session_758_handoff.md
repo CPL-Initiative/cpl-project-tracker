@@ -211,3 +211,20 @@ list). A worker is building it; no PR yet. The next session finishes it, opens t
 Spend: not available; start not recorded to 2026-11-30T14:45Z.
 
 Counts: the session's PRs merged 3 (#3992, #3997, #3998, plus the routine's #4001, #4000, #3999 and dependabot #3383 merged by Sam after trial merges); records reread 14 (El Camino 6, San Joaquin Delta 8); outline rows added 0.
+
+### Daytime addendum, SkyPuffin (S757 daytime), 2026-11-30 15:45Z: EMERGENCY checkpoint
+
+An emergency checkpoint at the context limit (Rule 9a). Not refreshed: the INDEX rebuild, the To-Do feed, the pipeline
+tab, kb/README, the root README, the lessons docs, KB notes, the vault session note and the wiki candidates.
+
+- **#4003 merged (Sam):** the merge-read guard takes the `gh` route. A `gh api` GET of a PR's `issues/N/comments`,
+  `pulls/N/comments` or `pulls/N/reviews` stamps the read; one REST `gh api -X PUT repos/O/R/pulls/N/merge` passes the
+  same 3-minute test. `gh pr merge`, graphql merges, the `.../ccr/auto_merge` endpoint and two merges in one line stay
+  refused. Sessions can merge again: read the thread with `gh api ... --paginate`, then merge in the same step. A
+  session started before 15:40Z runs `python3 scripts/check_hooks_live.py --fix` from a checkout of `main` first.
+  `f-sessions-cannot-merge-s757d` is superseded by `d-gh-merge-after-gh-read-s757d`.
+- **#4004 open, HOLD for Sam:** the Priority List (Sam's note of 2026-11-30), branch `claude/s757-priority-list`, head
+  eb9cef7a. Built by a worker; 40/40 new test, the rewritten Commons tests pass, no new a11y failure. Known: at 1440
+  with both side panels open the Detailed View bar sits at its 360px minimum and the held table's "Frees" header
+  breaks mid-word. Open for Sam: shrink the Priority List to its rail sooner? Never merge before he looks.
+- Still open for Sam: the Phase 1 stat table's row height (target size), and the counting-change pace rule.
