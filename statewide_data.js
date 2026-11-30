@@ -1313,596 +1313,6 @@ window.CPL_STATEWIDE = {
       "rec_units_total": 362.0
     },
     {
-      "exhibit_id": "MAPICI-CFAR-1-001",
-      "exhibit_ids": [
-        "MAPICI-CFAR-1-001"
-      ],
-      "title": "C-5 Framing and Rough Carpentry Contractor",
-      "unified_title": "C-5 Framing and Rough Carpentry Contractor",
-      "is_classified": true,
-      "issuing_agency": "Contractors State License Board (CSLB)",
-      "training_agency": "",
-      "confidence_title": 1.0,
-      "confidence_issuer": 1.0,
-      "quality_flag": "",
-      "raw_titles": [
-        "C-5 Framing and Rough Carpentry Contractor"
-      ],
-      "cpl_type": "Industry Certification",
-      "discipline": "Public and Protective Services",
-      "sector": "Business & Entrepreneurship",
-      "cip_sector": "52",
-      "top_codes": [
-        "128",
-        "16",
-        "5",
-        "68"
-      ],
-      "collaborative_type": "CCC Collaborative",
-      "adopters": 2,
-      "adopter_names": [
-        "Cabrillo College",
-        "Copper Mountain College"
-      ],
-      "potential": 114,
-      "potential_names": [
-        "Allan Hancock College",
-        "American River College",
-        "Antelope Valley College",
-        "Bakersfield College",
-        "Barstow Community College",
-        "Berkeley City College",
-        "Butte College",
-        "Cañada College",
-        "Cerritos College",
-        "Cerro Coso Community College",
-        "Chabot College",
-        "Chaffey College",
-        "Citrus College",
-        "City College of San Francisco",
-        "Clovis Community College",
-        "Coalinga College",
-        "Coastline Community College",
-        "College of Alameda",
-        "College of Marin",
-        "College of San Mateo",
-        "College of the Canyons",
-        "College of the Desert",
-        "College of the Redwoods",
-        "College of the Sequoias",
-        "College of the Siskiyous",
-        "Columbia College",
-        "Compton College",
-        "Contra Costa College",
-        "Cosumnes River College",
-        "Crafton Hills College",
-        "Cuesta College",
-        "Cuyamaca College",
-        "Cypress College",
-        "De Anza College",
-        "Diablo Valley College",
-        "East Los Angeles College",
-        "El Camino College",
-        "Evergreen Valley College",
-        "Feather River College",
-        "Folsom Lake College",
-        "Foothill College",
-        "Fresno City College",
-        "Fullerton College",
-        "Gavilan College",
-        "Glendale Community College",
-        "Golden West College",
-        "Grossmont College",
-        "Hartnell College",
-        "Imperial Valley College",
-        "Irvine Valley College",
-        "Lake Tahoe Community College",
-        "Laney College",
-        "Las Positas College",
-        "Lassen College",
-        "Lemoore College",
-        "Long Beach City College",
-        "Los Angeles City College",
-        "Los Angeles Harbor College",
-        "Los Angeles Mission College",
-        "Los Angeles Pierce College",
-        "Los Angeles Southwest College",
-        "Los Angeles Trade Technical College",
-        "Los Angeles Valley College",
-        "Los Medanos College",
-        "Madera College",
-        "Mendocino College",
-        "Merced College",
-        "Merritt College",
-        "MiraCosta College",
-        "Mission College",
-        "Modesto Junior College",
-        "Monterey Peninsula College",
-        "Moorpark College",
-        "Moreno Valley College",
-        "Mt. San Antonio College",
-        "Mt. San Jacinto College",
-        "Napa Valley College",
-        "Norco College",
-        "North Orange Continuing Education",
-        "Ohlone College",
-        "Orange Coast College",
-        "Palo Verde College",
-        "Palomar College",
-        "Pasadena City College",
-        "Porterville College",
-        "Reedley College",
-        "Rio Hondo College",
-        "Riverside City College",
-        "Sacramento City College",
-        "Saddleback College",
-        "San Bernardino Valley College",
-        "San Diego City College",
-        "San Diego College of Continuing Education",
-        "San Diego Mesa College",
-        "San Diego Miramar College",
-        "San Joaquin Delta College",
-        "San Jose City College",
-        "Santa Ana College",
-        "Santa Barbara City College",
-        "Santa Monica College",
-        "Santa Rosa Junior College",
-        "Santiago Canyon College",
-        "Shasta College",
-        "Sierra College",
-        "Skyline College",
-        "Solano Community College",
-        "Southwestern College",
-        "Taft College",
-        "Ventura College",
-        "Victor Valley College",
-        "West Los Angeles College",
-        "West Valley College",
-        "Woodland Community College",
-        "Yuba College"
-      ],
-      "total_addressable": 116,
-      "credit_recs": [
-        {
-          "course": "CEM 151",
-          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)"
-        },
-        {
-          "course": "CEM 151L",
-          "credit": "3-5 hours in Introduction to Residential Construction Lab"
-        },
-        {
-          "course": "CEM 154",
-          "credit": "3 hours in Introduction to Construction Estimating"
-        },
-        {
-          "course": "CEM 155",
-          "credit": "3-4 hours in Construction Drawing/Blueprint Reading (Lecture)"
-        },
-        {
-          "course": "CEM 155",
-          "credit": "1-3 hours in Construction Drawing/Blueprint Reading Lab"
-        },
-        {
-          "course": "CEM 157",
-          "credit": "3-5 hours in Construction Law"
-        },
-        {
-          "course": "CNST 010",
-          "credit": "1-3 hours in Introduction to Construction Safety"
-        },
-        {
-          "course": "CNST 010",
-          "credit": "3-5 hours in Construction Law"
-        },
-        {
-          "course": "ACC 1A",
-          "credit": "1-3 hours in Construction Drawing/Blueprint Reading Lab"
-        },
-        {
-          "course": "ACC 55",
-          "credit": "3-4 hours in Construction Drawing/Blueprint Reading (Lecture)"
-        },
-        {
-          "course": "ADJ 9",
-          "credit": "3-5 hours in Introduction to Residential Construction Lab"
-        }
-      ],
-      "authoritative_recs": [
-        {
-          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)",
-          "cid": "",
-          "eids": [
-            "MAPICI-CFAR-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Introduction to Residential Construction Lab",
-          "cid": "",
-          "eids": [
-            "MAPICI-CFAR-1-001"
-          ]
-        },
-        {
-          "credit": "3 hours in Introduction to Construction Estimating",
-          "cid": "",
-          "eids": [
-            "MAPICI-CFAR-1-001"
-          ]
-        },
-        {
-          "credit": "3-4 hours in Construction Drawing/Blueprint Reading (Lecture)",
-          "cid": "",
-          "eids": [
-            "MAPICI-CFAR-1-001"
-          ]
-        },
-        {
-          "credit": "1-3 hours in Construction Drawing/Blueprint Reading Lab",
-          "cid": "",
-          "eids": [
-            "MAPICI-CFAR-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Construction Law",
-          "cid": "",
-          "eids": [
-            "MAPICI-CFAR-1-001"
-          ]
-        },
-        {
-          "credit": "1-3 hours in Introduction to Construction Safety",
-          "cid": "",
-          "eids": [
-            "MAPICI-CFAR-1-001"
-          ]
-        }
-      ],
-      "exhibit_records": [
-        {
-          "id": "MAPICI-CFAR-1-001",
-          "title": "C-5 Framing and Rough Carpentry Contractor",
-          "units": 27.0,
-          "lines": 11
-        }
-      ],
-      "adopter_units": {
-        "Cabrillo College": 16.0,
-        "Copper Mountain College": 4.0
-      },
-      "adopter_lines": {
-        "Cabrillo College": 6,
-        "Copper Mountain College": 2
-      },
-      "adopter_rec_idx": {
-        "Cabrillo College": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "Copper Mountain College": [
-          6,
-          7
-        ]
-      },
-      "peer_units_median": 10.0,
-      "peer_units_max": 16.0,
-      "rec_units_total": 27.0
-    },
-    {
-      "exhibit_id": "MAPICA-CA3-1-001",
-      "exhibit_ids": [
-        "MAPICA-CA3-1-001"
-      ],
-      "title": "Carpenters Apprenticeship — Carpenter",
-      "unified_title": "Carpenters Apprenticeship — Carpenter",
-      "is_classified": true,
-      "issuing_agency": "Carpenters Training Committee for Northern California (CTCNC)",
-      "training_agency": "",
-      "confidence_title": 1.0,
-      "confidence_issuer": 1.0,
-      "quality_flag": "",
-      "raw_titles": [
-        "Carpentry Apprenticeship"
-      ],
-      "cpl_type": "Industry Certification",
-      "discipline": "Public and Protective Services",
-      "sector": "Business & Entrepreneurship",
-      "cip_sector": "52",
-      "top_codes": [
-        "128",
-        "16",
-        "5",
-        "68",
-        "70"
-      ],
-      "collaborative_type": "CCC Collaborative",
-      "adopters": 2,
-      "adopter_names": [
-        "Cabrillo College",
-        "Copper Mountain College"
-      ],
-      "potential": 114,
-      "potential_names": [
-        "Allan Hancock College",
-        "American River College",
-        "Antelope Valley College",
-        "Bakersfield College",
-        "Barstow Community College",
-        "Berkeley City College",
-        "Butte College",
-        "Cañada College",
-        "Cerritos College",
-        "Cerro Coso Community College",
-        "Chabot College",
-        "Chaffey College",
-        "Citrus College",
-        "City College of San Francisco",
-        "Clovis Community College",
-        "Coalinga College",
-        "Coastline Community College",
-        "College of Alameda",
-        "College of Marin",
-        "College of San Mateo",
-        "College of the Canyons",
-        "College of the Desert",
-        "College of the Redwoods",
-        "College of the Sequoias",
-        "College of the Siskiyous",
-        "Columbia College",
-        "Compton College",
-        "Contra Costa College",
-        "Cosumnes River College",
-        "Crafton Hills College",
-        "Cuesta College",
-        "Cuyamaca College",
-        "Cypress College",
-        "De Anza College",
-        "Diablo Valley College",
-        "East Los Angeles College",
-        "El Camino College",
-        "Evergreen Valley College",
-        "Feather River College",
-        "Folsom Lake College",
-        "Foothill College",
-        "Fresno City College",
-        "Fullerton College",
-        "Gavilan College",
-        "Glendale Community College",
-        "Golden West College",
-        "Grossmont College",
-        "Hartnell College",
-        "Imperial Valley College",
-        "Irvine Valley College",
-        "Lake Tahoe Community College",
-        "Laney College",
-        "Las Positas College",
-        "Lassen College",
-        "Lemoore College",
-        "Long Beach City College",
-        "Los Angeles City College",
-        "Los Angeles Harbor College",
-        "Los Angeles Mission College",
-        "Los Angeles Pierce College",
-        "Los Angeles Southwest College",
-        "Los Angeles Trade Technical College",
-        "Los Angeles Valley College",
-        "Los Medanos College",
-        "Madera College",
-        "Mendocino College",
-        "Merced College",
-        "Merritt College",
-        "MiraCosta College",
-        "Mission College",
-        "Modesto Junior College",
-        "Monterey Peninsula College",
-        "Moorpark College",
-        "Moreno Valley College",
-        "Mt. San Antonio College",
-        "Mt. San Jacinto College",
-        "Napa Valley College",
-        "Norco College",
-        "North Orange Continuing Education",
-        "Ohlone College",
-        "Orange Coast College",
-        "Palo Verde College",
-        "Palomar College",
-        "Pasadena City College",
-        "Porterville College",
-        "Reedley College",
-        "Rio Hondo College",
-        "Riverside City College",
-        "Sacramento City College",
-        "Saddleback College",
-        "San Bernardino Valley College",
-        "San Diego City College",
-        "San Diego College of Continuing Education",
-        "San Diego Mesa College",
-        "San Diego Miramar College",
-        "San Joaquin Delta College",
-        "San Jose City College",
-        "Santa Ana College",
-        "Santa Barbara City College",
-        "Santa Monica College",
-        "Santa Rosa Junior College",
-        "Santiago Canyon College",
-        "Shasta College",
-        "Sierra College",
-        "Skyline College",
-        "Solano Community College",
-        "Southwestern College",
-        "Taft College",
-        "Ventura College",
-        "Victor Valley College",
-        "West Los Angeles College",
-        "West Valley College",
-        "Woodland Community College",
-        "Yuba College"
-      ],
-      "total_addressable": 116,
-      "credit_recs": [
-        {
-          "course": "CEM 151",
-          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)"
-        },
-        {
-          "course": "CEM 151FC",
-          "credit": "3-5 hours in Residential Finishes (Lecture)"
-        },
-        {
-          "course": "CEM 151FC",
-          "credit": "3-5 hours in Finish Carpentry (Lecture)"
-        },
-        {
-          "course": "CEM 151L",
-          "credit": "3-5 hours in Introduction to Residential Construction Lab"
-        },
-        {
-          "course": "CEM 155",
-          "credit": "3-4 hours in Construction Drawing/Blueprint Reading (Lecture)"
-        },
-        {
-          "course": "CEM 155",
-          "credit": "1-3 hours in Construction Drawing/Blueprint Reading Lab"
-        },
-        {
-          "course": "CEM 178B",
-          "credit": "3-5 hours in Residential Finishes Lab"
-        },
-        {
-          "course": "CNST 010",
-          "credit": "1-3 hours in Introduction to Construction Safety"
-        },
-        {
-          "course": "ACC 1A",
-          "credit": "1-3 hours in Construction Drawing/Blueprint Reading Lab"
-        },
-        {
-          "course": "ACC 55",
-          "credit": "3-4 hours in Construction Drawing/Blueprint Reading (Lecture)"
-        },
-        {
-          "course": "ACC 62",
-          "credit": "1-3 hours in Introduction to Construction Safety"
-        },
-        {
-          "course": "ADJ 14",
-          "credit": "3-5 hours in Finish Carpentry (Lecture)"
-        },
-        {
-          "course": "ADJ 5",
-          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)"
-        },
-        {
-          "course": "ADJ 9",
-          "credit": "3-5 hours in Introduction to Residential Construction Lab"
-        },
-        {
-          "course": "AHS 1",
-          "credit": "3-5 hours in Residential Finishes Lab"
-        },
-        {
-          "course": "AHS 5",
-          "credit": "3-5 hours in Residential Finishes (Lecture)"
-        }
-      ],
-      "authoritative_recs": [
-        {
-          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)",
-          "cid": "",
-          "eids": [
-            "MAPICA-CA3-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Residential Finishes (Lecture)",
-          "cid": "",
-          "eids": [
-            "MAPICA-CA3-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Finish Carpentry (Lecture)",
-          "cid": "",
-          "eids": [
-            "MAPICA-CA3-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Introduction to Residential Construction Lab",
-          "cid": "",
-          "eids": [
-            "MAPICA-CA3-1-001"
-          ]
-        },
-        {
-          "credit": "3-4 hours in Construction Drawing/Blueprint Reading (Lecture)",
-          "cid": "",
-          "eids": [
-            "MAPICA-CA3-1-001"
-          ]
-        },
-        {
-          "credit": "1-3 hours in Construction Drawing/Blueprint Reading Lab",
-          "cid": "",
-          "eids": [
-            "MAPICA-CA3-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Residential Finishes Lab",
-          "cid": "",
-          "eids": [
-            "MAPICA-CA3-1-001"
-          ]
-        },
-        {
-          "credit": "1-3 hours in Introduction to Construction Safety",
-          "cid": "",
-          "eids": [
-            "MAPICA-CA3-1-001"
-          ]
-        }
-      ],
-      "exhibit_records": [
-        {
-          "id": "MAPICA-CA3-1-001",
-          "title": "Carpentry Apprenticeship",
-          "units": 40.0,
-          "lines": 16
-        }
-      ],
-      "adopter_units": {
-        "Cabrillo College": 19.0,
-        "Copper Mountain College": 1.0
-      },
-      "adopter_lines": {
-        "Cabrillo College": 7,
-        "Copper Mountain College": 1
-      },
-      "adopter_rec_idx": {
-        "Cabrillo College": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "Copper Mountain College": [
-          7
-        ]
-      },
-      "peer_units_median": 10.0,
-      "peer_units_max": 19.0,
-      "rec_units_total": 40.0
-    },
-    {
       "exhibit_id": "MAPCXS-E1AR-1-001",
       "exhibit_ids": [
         "MAPCXS-E1AR-1-001"
@@ -21277,275 +20687,6 @@ window.CPL_STATEWIDE = {
       "rec_units_total": 26.0
     },
     {
-      "exhibit_id": "MAPICI-AWSD-1-001|MAPICI-DSQW-1-001",
-      "exhibit_ids": [
-        "MAPICI-AWSD-1-001",
-        "MAPICI-DSQW-1-001"
-      ],
-      "title": "AWS D1.1 SMAW Qualified Welder",
-      "unified_title": "AWS D1.1 SMAW Qualified Welder",
-      "is_classified": true,
-      "issuing_agency": "American Welding Society (AWS)",
-      "training_agency": "",
-      "confidence_title": 0.95,
-      "confidence_issuer": 0.9,
-      "quality_flag": "",
-      "raw_titles": [
-        "American Welding Society D1.1 SMAW Certification",
-        "D1.1 SMAW Qualified Welder"
-      ],
-      "cpl_type": "Industry Certification",
-      "discipline": "Business and Management",
-      "sector": "Advanced Manufacturing",
-      "cip_sector": "15",
-      "top_codes": [
-        "5",
-        "66"
-      ],
-      "collaborative_type": "CCC Collaborative",
-      "adopters": 5,
-      "adopter_names": [
-        "Bakersfield College",
-        "Barstow Community College",
-        "Glendale Community College",
-        "Orange Coast College",
-        "Santa Ana College"
-      ],
-      "potential": 107,
-      "potential_names": [
-        "Allan Hancock College",
-        "American River College",
-        "Antelope Valley College",
-        "Berkeley City College",
-        "Butte College",
-        "Cabrillo College",
-        "Cañada College",
-        "Cerritos College",
-        "Cerro Coso Community College",
-        "Chabot College",
-        "Chaffey College",
-        "Citrus College",
-        "City College of San Francisco",
-        "Clovis Community College",
-        "Coalinga College",
-        "Coastline Community College",
-        "College of Alameda",
-        "College of Marin",
-        "College of San Mateo",
-        "College of the Canyons",
-        "College of the Desert",
-        "College of the Redwoods",
-        "College of the Sequoias",
-        "College of the Siskiyous",
-        "Columbia College",
-        "Compton College",
-        "Contra Costa College",
-        "Copper Mountain College",
-        "Cosumnes River College",
-        "Crafton Hills College",
-        "Cuesta College",
-        "Cuyamaca College",
-        "Cypress College",
-        "De Anza College",
-        "Diablo Valley College",
-        "East Los Angeles College",
-        "El Camino College",
-        "Evergreen Valley College",
-        "Folsom Lake College",
-        "Foothill College",
-        "Fresno City College",
-        "Fullerton College",
-        "Gavilan College",
-        "Golden West College",
-        "Hartnell College",
-        "Imperial Valley College",
-        "Irvine Valley College",
-        "Lake Tahoe Community College",
-        "Laney College",
-        "Las Positas College",
-        "Lassen College",
-        "Lemoore College",
-        "Long Beach City College",
-        "Los Angeles City College",
-        "Los Angeles Harbor College",
-        "Los Angeles Mission College",
-        "Los Angeles Pierce College",
-        "Los Angeles Trade Technical College",
-        "Los Angeles Valley College",
-        "Los Medanos College",
-        "Madera College",
-        "Mendocino College",
-        "Merced College",
-        "Merritt College",
-        "MiraCosta College",
-        "Mission College",
-        "Modesto Junior College",
-        "Monterey Peninsula College",
-        "Moorpark College",
-        "Moreno Valley College",
-        "Mt. San Antonio College",
-        "Mt. San Jacinto College",
-        "Napa Valley College",
-        "Norco College",
-        "North Orange Continuing Education",
-        "Ohlone College",
-        "Palo Verde College",
-        "Palomar College",
-        "Pasadena City College",
-        "Porterville College",
-        "Reedley College",
-        "Rio Hondo College",
-        "Riverside City College",
-        "Sacramento City College",
-        "San Bernardino Valley College",
-        "San Diego City College",
-        "San Diego College of Continuing Education",
-        "San Diego Mesa College",
-        "San Diego Miramar College",
-        "San Joaquin Delta College",
-        "San Jose City College",
-        "Santa Barbara City College",
-        "Santa Monica College",
-        "Santa Rosa Junior College",
-        "Santiago Canyon College",
-        "Shasta College",
-        "Sierra College",
-        "Skyline College",
-        "Solano Community College",
-        "Southwestern College",
-        "Taft College",
-        "Ventura College",
-        "Victor Valley College",
-        "West Los Angeles College",
-        "West Valley College",
-        "Woodland Community College",
-        "Yuba College"
-      ],
-      "total_addressable": 112,
-      "credit_recs": [
-        {
-          "course": "WELD B53A",
-          "credit": "3-4 hours in Introduction to Shield Metal Arc Welding (SMAW)"
-        },
-        {
-          "course": "WELD B55A",
-          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
-        },
-        {
-          "course": "WELD 51",
-          "credit": "3-4 hours in Introduction to Shield Metal Arc Welding (SMAW)"
-        },
-        {
-          "course": "WELD 52",
-          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
-        },
-        {
-          "course": "WELD B53B",
-          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
-        },
-        {
-          "course": "ACC 1B",
-          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
-        },
-        {
-          "course": "WELD 240",
-          "credit": "3-4 hours in Introduction to Shield Metal Arc Welding (SMAW)"
-        },
-        {
-          "course": "WELD 240",
-          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
-        },
-        {
-          "course": "WELD 244",
-          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
-        },
-        {
-          "course": "WELD A201",
-          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
-        },
-        {
-          "course": "WELD 121",
-          "credit": "3-4 hours in Introduction to Shield Metal Arc Welding (SMAW)"
-        },
-        {
-          "course": "WELD 122",
-          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
-        }
-      ],
-      "authoritative_recs": [
-        {
-          "credit": "3-4 hours in Introduction to Shield Metal Arc Welding (SMAW)",
-          "cid": "",
-          "eids": [
-            "MAPICI-AWSD-1-001",
-            "MAPICI-DSQW-1-001"
-          ]
-        },
-        {
-          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)",
-          "cid": "",
-          "eids": [
-            "MAPICI-AWSD-1-001",
-            "MAPICI-DSQW-1-001"
-          ]
-        }
-      ],
-      "exhibit_records": [
-        {
-          "id": "MAPICI-AWSD-1-001",
-          "title": "American Welding Society D1.1 SMAW Certification",
-          "units": 36.0,
-          "lines": 12
-        },
-        {
-          "id": "MAPICI-DSQW-1-001",
-          "title": "D1.1 SMAW Qualified Welder",
-          "units": 33.0,
-          "lines": 11
-        }
-      ],
-      "adopter_units": {
-        "Bakersfield College": 9.0,
-        "Barstow Community College": 6.0,
-        "Glendale Community College": 6.0,
-        "Orange Coast College": 3.0,
-        "Santa Ana College": 9.0
-      },
-      "adopter_lines": {
-        "Bakersfield College": 3,
-        "Barstow Community College": 2,
-        "Glendale Community College": 2,
-        "Orange Coast College": 1,
-        "Santa Ana College": 3
-      },
-      "adopter_rec_idx": {
-        "Bakersfield College": [
-          0,
-          1,
-          4
-        ],
-        "Barstow Community College": [
-          2,
-          3
-        ],
-        "Glendale Community College": [
-          10,
-          11
-        ],
-        "Orange Coast College": [
-          9
-        ],
-        "Santa Ana College": [
-          6,
-          7,
-          8
-        ]
-      },
-      "peer_units_median": 6.0,
-      "peer_units_max": 9.0,
-      "rec_units_total": 36.0
-    },
-    {
       "exhibit_id": "MAPICI-IQOC-1-001|MAPICI-QCUO-1-001",
       "exhibit_ids": [
         "MAPICI-IQOC-1-001",
@@ -30083,196 +29224,6 @@ window.CPL_STATEWIDE = {
       "rec_units_total": 12.0
     },
     {
-      "exhibit_id": "MAPICA-AIA-1-001",
-      "exhibit_ids": [
-        "MAPICA-AIA-1-001"
-      ],
-      "title": "Carpenters Apprenticeship — Acoustical Installer",
-      "unified_title": "Carpenters Apprenticeship — Acoustical Installer",
-      "is_classified": true,
-      "issuing_agency": "Carpenters Training Committee for Northern California / Southern California Carpenters Joint Apprenticeship",
-      "training_agency": "Joint Apprenticeship Training Committee (JATC)",
-      "confidence_title": 1.0,
-      "confidence_issuer": 0.6,
-      "quality_flag": "",
-      "raw_titles": [
-        "Acoustical Installer Apprenticeship"
-      ],
-      "cpl_type": "Industry Certification",
-      "discipline": "Business and Management",
-      "sector": "Business & Entrepreneurship",
-      "cip_sector": "46",
-      "top_codes": [
-        "5",
-        "68"
-      ],
-      "collaborative_type": "CCC Collaborative",
-      "adopters": 1,
-      "adopter_names": [
-        "Cabrillo College"
-      ],
-      "potential": 104,
-      "potential_names": [
-        "Allan Hancock College",
-        "American River College",
-        "Antelope Valley College",
-        "Bakersfield College",
-        "Barstow Community College",
-        "Berkeley City College",
-        "Butte College",
-        "Cañada College",
-        "Cerritos College",
-        "Chabot College",
-        "Chaffey College",
-        "Citrus College",
-        "City College of San Francisco",
-        "Clovis Community College",
-        "Coalinga College",
-        "Coastline Community College",
-        "College of Alameda",
-        "College of Marin",
-        "College of San Mateo",
-        "College of the Canyons",
-        "College of the Desert",
-        "College of the Redwoods",
-        "College of the Sequoias",
-        "College of the Siskiyous",
-        "Columbia College",
-        "Contra Costa College",
-        "Copper Mountain College",
-        "Cosumnes River College",
-        "Crafton Hills College",
-        "Cuesta College",
-        "Cuyamaca College",
-        "Cypress College",
-        "De Anza College",
-        "Diablo Valley College",
-        "East Los Angeles College",
-        "El Camino College",
-        "Evergreen Valley College",
-        "Folsom Lake College",
-        "Foothill College",
-        "Fresno City College",
-        "Fullerton College",
-        "Gavilan College",
-        "Glendale Community College",
-        "Golden West College",
-        "Hartnell College",
-        "Imperial Valley College",
-        "Irvine Valley College",
-        "Lake Tahoe Community College",
-        "Laney College",
-        "Las Positas College",
-        "Lemoore College",
-        "Long Beach City College",
-        "Los Angeles City College",
-        "Los Angeles Harbor College",
-        "Los Angeles Mission College",
-        "Los Angeles Pierce College",
-        "Los Angeles Trade Technical College",
-        "Los Angeles Valley College",
-        "Los Medanos College",
-        "Madera College",
-        "Mendocino College",
-        "Merced College",
-        "Merritt College",
-        "MiraCosta College",
-        "Mission College",
-        "Modesto Junior College",
-        "Monterey Peninsula College",
-        "Moorpark College",
-        "Moreno Valley College",
-        "Mt. San Antonio College",
-        "Mt. San Jacinto College",
-        "Napa Valley College",
-        "Norco College",
-        "North Orange Continuing Education",
-        "Ohlone College",
-        "Orange Coast College",
-        "Palomar College",
-        "Pasadena City College",
-        "Porterville College",
-        "Reedley College",
-        "Rio Hondo College",
-        "Riverside City College",
-        "Sacramento City College",
-        "San Diego City College",
-        "San Diego Mesa College",
-        "San Diego Miramar College",
-        "San Joaquin Delta College",
-        "San Jose City College",
-        "Santa Ana College",
-        "Santa Barbara City College",
-        "Santa Monica College",
-        "Santa Rosa Junior College",
-        "Santiago Canyon College",
-        "Shasta College",
-        "Sierra College",
-        "Skyline College",
-        "Solano Community College",
-        "Southwestern College",
-        "Ventura College",
-        "Victor Valley College",
-        "West Los Angeles College",
-        "West Valley College",
-        "Woodland Community College",
-        "Yuba College"
-      ],
-      "total_addressable": 105,
-      "credit_recs": [
-        {
-          "course": "CEM 99",
-          "credit": "1-2 hours in Work Experience - Construction"
-        },
-        {
-          "course": "ACC 1B",
-          "credit": "0.5-1.5 hours in Introduction to Construction Safety"
-        },
-        {
-          "course": "ACC 62",
-          "credit": "0.5-1.5 hours in Introduction to Construction Safety"
-        }
-      ],
-      "authoritative_recs": [
-        {
-          "credit": "1-2 hours in Work Experience - Construction",
-          "cid": "",
-          "eids": [
-            "MAPICA-AIA-1-001"
-          ]
-        },
-        {
-          "credit": "0.5-1.5 hours in Introduction to Construction Safety",
-          "cid": "",
-          "eids": [
-            "MAPICA-AIA-1-001"
-          ]
-        }
-      ],
-      "exhibit_records": [
-        {
-          "id": "MAPICA-AIA-1-001",
-          "title": "Acoustical Installer Apprenticeship",
-          "units": 2.0,
-          "lines": 3
-        }
-      ],
-      "adopter_units": {
-        "Cabrillo College": 1.0
-      },
-      "adopter_lines": {
-        "Cabrillo College": 1
-      },
-      "adopter_rec_idx": {
-        "Cabrillo College": [
-          0
-        ]
-      },
-      "peer_units_median": 1.0,
-      "peer_units_max": 1.0,
-      "rec_units_total": 2.0
-    },
-    {
       "exhibit_id": "MAPCBEH-ITBS-1-001",
       "exhibit_ids": [
         "MAPCBEH-ITBS-1-001"
@@ -31742,513 +30693,6 @@ window.CPL_STATEWIDE = {
       "peer_units_median": 3.0,
       "peer_units_max": 3.0,
       "rec_units_total": 6.0
-    },
-    {
-      "exhibit_id": "MAPICI-CGMH-1-001",
-      "exhibit_ids": [
-        "MAPICI-CGMH-1-001"
-      ],
-      "title": "C-47 General Manufactured Housing Contractor",
-      "unified_title": "C-47 General Manufactured Housing Contractor",
-      "is_classified": true,
-      "issuing_agency": "Contractors State License Board (CSLB)",
-      "training_agency": "",
-      "confidence_title": 1.0,
-      "confidence_issuer": 1.0,
-      "quality_flag": "",
-      "raw_titles": [
-        "C-47 General Manufactured Housing Contractor"
-      ],
-      "cpl_type": "Industry Certification",
-      "discipline": "Public and Protective Services",
-      "sector": "Academic Transfer & General Education",
-      "cip_sector": "43",
-      "top_codes": [
-        "128",
-        "68"
-      ],
-      "collaborative_type": "CCC Collaborative",
-      "adopters": 2,
-      "adopter_names": [
-        "Cabrillo College",
-        "Copper Mountain College"
-      ],
-      "potential": 102,
-      "potential_names": [
-        "Allan Hancock College",
-        "American River College",
-        "Antelope Valley College",
-        "Bakersfield College",
-        "Barstow Community College",
-        "Butte College",
-        "Cerritos College",
-        "Cerro Coso Community College",
-        "Chabot College",
-        "Chaffey College",
-        "Citrus College",
-        "City College of San Francisco",
-        "Clovis Community College",
-        "Coalinga College",
-        "Coastline Community College",
-        "College of Marin",
-        "College of San Mateo",
-        "College of the Canyons",
-        "College of the Desert",
-        "College of the Redwoods",
-        "College of the Sequoias",
-        "College of the Siskiyous",
-        "Compton College",
-        "Contra Costa College",
-        "Cosumnes River College",
-        "Cuesta College",
-        "Cypress College",
-        "De Anza College",
-        "Diablo Valley College",
-        "East Los Angeles College",
-        "El Camino College",
-        "Evergreen Valley College",
-        "Feather River College",
-        "Folsom Lake College",
-        "Fresno City College",
-        "Fullerton College",
-        "Gavilan College",
-        "Glendale Community College",
-        "Golden West College",
-        "Grossmont College",
-        "Hartnell College",
-        "Imperial Valley College",
-        "Irvine Valley College",
-        "Lake Tahoe Community College",
-        "Laney College",
-        "Las Positas College",
-        "Lassen College",
-        "Lemoore College",
-        "Long Beach City College",
-        "Los Angeles City College",
-        "Los Angeles Harbor College",
-        "Los Angeles Mission College",
-        "Los Angeles Pierce College",
-        "Los Angeles Southwest College",
-        "Los Angeles Trade Technical College",
-        "Los Angeles Valley College",
-        "Los Medanos College",
-        "Madera College",
-        "Mendocino College",
-        "Merced College",
-        "Merritt College",
-        "MiraCosta College",
-        "Mission College",
-        "Modesto Junior College",
-        "Monterey Peninsula College",
-        "Moorpark College",
-        "Moreno Valley College",
-        "Mt. San Antonio College",
-        "Mt. San Jacinto College",
-        "Napa Valley College",
-        "Norco College",
-        "Ohlone College",
-        "Palo Verde College",
-        "Palomar College",
-        "Pasadena City College",
-        "Porterville College",
-        "Reedley College",
-        "Rio Hondo College",
-        "Riverside City College",
-        "Sacramento City College",
-        "Saddleback College",
-        "San Bernardino Valley College",
-        "San Diego Mesa College",
-        "San Diego Miramar College",
-        "San Joaquin Delta College",
-        "San Jose City College",
-        "Santa Ana College",
-        "Santa Barbara City College",
-        "Santa Monica College",
-        "Santa Rosa Junior College",
-        "Shasta College",
-        "Sierra College",
-        "Skyline College",
-        "Solano Community College",
-        "Southwestern College",
-        "Taft College",
-        "Ventura College",
-        "Victor Valley College",
-        "West Los Angeles College",
-        "West Valley College",
-        "Woodland Community College",
-        "Yuba College"
-      ],
-      "total_addressable": 104,
-      "credit_recs": [
-        {
-          "course": "CEM 151",
-          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)"
-        },
-        {
-          "course": "CEM 151FC",
-          "credit": "3-5 hours in Residential Finishes"
-        },
-        {
-          "course": "CEM 151L",
-          "credit": "3-5 hours in Introduction to Residential Construction Lab"
-        },
-        {
-          "course": "CEM 157",
-          "credit": "3-5 hours in Construction Law"
-        },
-        {
-          "course": "CNST 010",
-          "credit": "1-3 hours in Introduction to Construction Safety"
-        },
-        {
-          "course": "CNST 010",
-          "credit": "3-5 hours in Construction Law"
-        },
-        {
-          "course": "ADJ 9",
-          "credit": "3-5 hours in Introduction to Residential Construction Lab"
-        }
-      ],
-      "authoritative_recs": [
-        {
-          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)",
-          "cid": "",
-          "eids": [
-            "MAPICI-CGMH-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Residential Finishes",
-          "cid": "",
-          "eids": [
-            "MAPICI-CGMH-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Introduction to Residential Construction Lab",
-          "cid": "",
-          "eids": [
-            "MAPICI-CGMH-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Construction Law",
-          "cid": "",
-          "eids": [
-            "MAPICI-CGMH-1-001"
-          ]
-        },
-        {
-          "credit": "1-3 hours in Introduction to Construction Safety",
-          "cid": "",
-          "eids": [
-            "MAPICI-CGMH-1-001"
-          ]
-        }
-      ],
-      "exhibit_records": [
-        {
-          "id": "MAPICI-CGMH-1-001",
-          "title": "C-47 General Manufactured Housing Contractor",
-          "units": 19.0,
-          "lines": 7
-        }
-      ],
-      "adopter_units": {
-        "Cabrillo College": 12.0,
-        "Copper Mountain College": 4.0
-      },
-      "adopter_lines": {
-        "Cabrillo College": 4,
-        "Copper Mountain College": 2
-      },
-      "adopter_rec_idx": {
-        "Cabrillo College": [
-          0,
-          1,
-          2,
-          3
-        ],
-        "Copper Mountain College": [
-          4,
-          5
-        ]
-      },
-      "peer_units_median": 8.0,
-      "peer_units_max": 12.0,
-      "rec_units_total": 19.0
-    },
-    {
-      "exhibit_id": "MAPICI-CCMA-1-001",
-      "exhibit_ids": [
-        "MAPICI-CCMA-1-001"
-      ],
-      "title": "C-6 Cabinet, Millwork and Finish Carpentry Contractor",
-      "unified_title": "C-6 Cabinet, Millwork and Finish Carpentry Contractor",
-      "is_classified": true,
-      "issuing_agency": "Contractors State License Board (CSLB)",
-      "training_agency": "",
-      "confidence_title": 1.0,
-      "confidence_issuer": 1.0,
-      "quality_flag": "",
-      "raw_titles": [
-        "C-6 Cabinet, Millwork and Finish Carpentry Contractor"
-      ],
-      "cpl_type": "Industry Certification",
-      "discipline": "Public and Protective Services",
-      "sector": "Academic Transfer & General Education",
-      "cip_sector": "43",
-      "top_codes": [
-        "128",
-        "68",
-        "70"
-      ],
-      "collaborative_type": "CCC Collaborative",
-      "adopters": 2,
-      "adopter_names": [
-        "Cabrillo College",
-        "Copper Mountain College"
-      ],
-      "potential": 102,
-      "potential_names": [
-        "Allan Hancock College",
-        "American River College",
-        "Antelope Valley College",
-        "Bakersfield College",
-        "Barstow Community College",
-        "Butte College",
-        "Cerritos College",
-        "Cerro Coso Community College",
-        "Chabot College",
-        "Chaffey College",
-        "Citrus College",
-        "City College of San Francisco",
-        "Clovis Community College",
-        "Coalinga College",
-        "Coastline Community College",
-        "College of Marin",
-        "College of San Mateo",
-        "College of the Canyons",
-        "College of the Desert",
-        "College of the Redwoods",
-        "College of the Sequoias",
-        "College of the Siskiyous",
-        "Compton College",
-        "Contra Costa College",
-        "Cosumnes River College",
-        "Cuesta College",
-        "Cypress College",
-        "De Anza College",
-        "Diablo Valley College",
-        "East Los Angeles College",
-        "El Camino College",
-        "Evergreen Valley College",
-        "Feather River College",
-        "Folsom Lake College",
-        "Fresno City College",
-        "Fullerton College",
-        "Gavilan College",
-        "Glendale Community College",
-        "Golden West College",
-        "Grossmont College",
-        "Hartnell College",
-        "Imperial Valley College",
-        "Irvine Valley College",
-        "Lake Tahoe Community College",
-        "Laney College",
-        "Las Positas College",
-        "Lassen College",
-        "Lemoore College",
-        "Long Beach City College",
-        "Los Angeles City College",
-        "Los Angeles Harbor College",
-        "Los Angeles Mission College",
-        "Los Angeles Pierce College",
-        "Los Angeles Southwest College",
-        "Los Angeles Trade Technical College",
-        "Los Angeles Valley College",
-        "Los Medanos College",
-        "Madera College",
-        "Mendocino College",
-        "Merced College",
-        "Merritt College",
-        "MiraCosta College",
-        "Mission College",
-        "Modesto Junior College",
-        "Monterey Peninsula College",
-        "Moorpark College",
-        "Moreno Valley College",
-        "Mt. San Antonio College",
-        "Mt. San Jacinto College",
-        "Napa Valley College",
-        "Norco College",
-        "Ohlone College",
-        "Palo Verde College",
-        "Palomar College",
-        "Pasadena City College",
-        "Porterville College",
-        "Reedley College",
-        "Rio Hondo College",
-        "Riverside City College",
-        "Sacramento City College",
-        "Saddleback College",
-        "San Bernardino Valley College",
-        "San Diego Mesa College",
-        "San Diego Miramar College",
-        "San Joaquin Delta College",
-        "San Jose City College",
-        "Santa Ana College",
-        "Santa Barbara City College",
-        "Santa Monica College",
-        "Santa Rosa Junior College",
-        "Shasta College",
-        "Sierra College",
-        "Skyline College",
-        "Solano Community College",
-        "Southwestern College",
-        "Taft College",
-        "Ventura College",
-        "Victor Valley College",
-        "West Los Angeles College",
-        "West Valley College",
-        "Woodland Community College",
-        "Yuba College"
-      ],
-      "total_addressable": 104,
-      "credit_recs": [
-        {
-          "course": "CEM 151",
-          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)"
-        },
-        {
-          "course": "CEM 151FC",
-          "credit": "3-5 hours in Residential Finishes (Lecture)"
-        },
-        {
-          "course": "CEM 151FC",
-          "credit": "3-5 hours in Finish Carpentry (Lecture)"
-        },
-        {
-          "course": "CEM 151L",
-          "credit": "3-5 hours in Introduction to Residential Construction Lab"
-        },
-        {
-          "course": "CEM 157",
-          "credit": "3-5 hours in Construction Law"
-        },
-        {
-          "course": "CEM 178B",
-          "credit": "3-5 hours in Residential Finishes Lab"
-        },
-        {
-          "course": "CNST 010",
-          "credit": "1-3 hours in Introduction to Construction Safety"
-        },
-        {
-          "course": "CNST 010",
-          "credit": "3-5 hours in Construction Law"
-        },
-        {
-          "course": "ADJ 14",
-          "credit": "3-5 hours in Finish Carpentry (Lecture)"
-        },
-        {
-          "course": "ADJ 9",
-          "credit": "3-5 hours in Introduction to Residential Construction Lab"
-        },
-        {
-          "course": "AHS 1",
-          "credit": "3-5 hours in Residential Finishes Lab"
-        },
-        {
-          "course": "AHS 5",
-          "credit": "3-5 hours in Residential Finishes (Lecture)"
-        }
-      ],
-      "authoritative_recs": [
-        {
-          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)",
-          "cid": "",
-          "eids": [
-            "MAPICI-CCMA-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Residential Finishes (Lecture)",
-          "cid": "",
-          "eids": [
-            "MAPICI-CCMA-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Finish Carpentry (Lecture)",
-          "cid": "",
-          "eids": [
-            "MAPICI-CCMA-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Introduction to Residential Construction Lab",
-          "cid": "",
-          "eids": [
-            "MAPICI-CCMA-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Construction Law",
-          "cid": "",
-          "eids": [
-            "MAPICI-CCMA-1-001"
-          ]
-        },
-        {
-          "credit": "3-5 hours in Residential Finishes Lab",
-          "cid": "",
-          "eids": [
-            "MAPICI-CCMA-1-001"
-          ]
-        },
-        {
-          "credit": "1-3 hours in Introduction to Construction Safety",
-          "cid": "",
-          "eids": [
-            "MAPICI-CCMA-1-001"
-          ]
-        }
-      ],
-      "exhibit_records": [
-        {
-          "id": "MAPICI-CCMA-1-001",
-          "title": "C-6 Cabinet, Millwork and Finish Carpentry Contractor",
-          "units": 34.0,
-          "lines": 12
-        }
-      ],
-      "adopter_units": {
-        "Cabrillo College": 18.0,
-        "Copper Mountain College": 4.0
-      },
-      "adopter_lines": {
-        "Cabrillo College": 6,
-        "Copper Mountain College": 2
-      },
-      "adopter_rec_idx": {
-        "Cabrillo College": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ],
-        "Copper Mountain College": [
-          6,
-          7
-        ]
-      },
-      "peer_units_median": 11.0,
-      "peer_units_max": 18.0,
-      "rec_units_total": 34.0
     },
     {
       "exhibit_id": "MAPCBEN-PTAW-1-001",
@@ -67600,10 +66044,6 @@ window.CPL_STATEWIDE = {
           "credit": "3 hours in CSU Semester Units Earned toward CSU Admission"
         },
         {
-          "course": "BUS 22",
-          "credit": "3 hours in CSU Semester Units Earned toward CSU Admission"
-        },
-        {
           "course": "MGMT C100",
           "credit": "3 hours in Principles of Management"
         },
@@ -67667,8 +66107,8 @@ window.CPL_STATEWIDE = {
         {
           "id": "MAPSAS-CPOM2-1-001",
           "title": "CLEP Principles of Management (CSU Semester Units Earned Toward CSU Admission)",
-          "units": 6.0,
-          "lines": 2
+          "units": 3.0,
+          "lines": 1
         },
         {
           "id": "MAPSAS-CPOM57-1-001",
@@ -67729,16 +66169,16 @@ window.CPL_STATEWIDE = {
       },
       "adopter_rec_idx": {
         "California State University Los Angeles": [
-          10
+          9
         ],
         "Coastline Community College": [
-          4
+          3
         ],
         "Los Angeles Pierce College": [
-          8
+          7
         ],
         "Merced College": [
-          5
+          4
         ],
         "Moreno Valley College": [
           0
@@ -67754,18 +66194,18 @@ window.CPL_STATEWIDE = {
           2
         ],
         "Santa Monica College": [
-          6
+          5
         ],
         "Shasta College": [
-          7
+          6
         ],
         "Woodland Community College": [
-          9
+          8
         ]
       },
       "peer_units_median": 3.0,
       "peer_units_max": 6.0,
-      "rec_units_total": 33.0
+      "rec_units_total": 30.0
     },
     {
       "exhibit_id": "MAPSAH-ACSA1-1-001|MAPSAS-AC\"T1-1-001|MAPSAS-AC\"T2-1-001|MAPSAS-ACSA11-1-001|MAPSAS-ACSA13-1-001|MAPSAS-ACSA17-1-001|MAPSAS-ACSA2-1-001|MAPSAS-ACSA26-1-001|MAPSAS-ACSA27-1-001|MAPSAS-ACSA29-1-001|MAPSAS-ACSA31-1-001|MAPSAS-ACSA4-1-001|MAPSAS-ACSA6-1-001|MAPSAS-ACSA9-1-001|MAPSAS-AECS3-1-001",
@@ -167706,746 +166146,6 @@ window.CPL_STATEWIDE = {
       "rec_units_total": 235.0
     },
     {
-      "exhibit_id": "MAPICA-F1C-1-001|MAPICA-FRAC-1-001|MAPICG-FF1C-1-001|MAPICI-F1A-1-001|MAPICI-F1AH-1-001|MAPICI-F1C2-1-001|MAPICI-F1C3-1-001|MAPICI-F1OF-1-001|MAPICI-FC1A-1-001|MAPICI-FF1(-1-001|MAPICI-FF1C-1-001|MAPICI-FFI2-1-001|MAPICI-FPO1-1-001",
-      "exhibit_ids": [
-        "MAPICA-F1C-1-001",
-        "MAPICA-FRAC-1-001",
-        "MAPICG-FF1C-1-001",
-        "MAPICI-F1A-1-001",
-        "MAPICI-F1AH-1-001",
-        "MAPICI-F1C2-1-001",
-        "MAPICI-F1C3-1-001",
-        "MAPICI-F1OF-1-001",
-        "MAPICI-FC1A-1-001",
-        "MAPICI-FF1(-1-001",
-        "MAPICI-FF1C-1-001",
-        "MAPICI-FFI2-1-001",
-        "MAPICI-FPO1-1-001"
-      ],
-      "title": "Firefighter 1",
-      "unified_title": "Firefighter 1",
-      "is_classified": true,
-      "issuing_agency": "California State Fire Training (SFT)",
-      "training_agency": "",
-      "confidence_title": 0.95,
-      "confidence_issuer": 0.85,
-      "quality_flag": "",
-      "raw_titles": [
-        "Fire Fighter 1 (FF1) Certification",
-        "Fire Fighter 1 Certification (CFSTES)",
-        "Fire Fighter I",
-        "Fire Protection Organization 1 or 1A Certification",
-        "Firefigher 1 and HAZMAT Tech-Specialist-Incident Cmdr or HAZWOPER",
-        "Firefighter 1 Academy",
-        "Firefighter 1 Certificate",
-        "Firefighter 1 Certification",
-        "Firefighter 1 or Firefighter 1A Certification",
-        "Firefighter Certificate 1 A",
-        "Firefighter Recruit Academy Certificate"
-      ],
-      "cpl_type": "Industry Certification",
-      "discipline": "Public and Protective Services",
-      "sector": "Academic Transfer & General Education",
-      "cip_sector": "43",
-      "top_codes": [
-        "130",
-        "132",
-        "189",
-        "40"
-      ],
-      "collaborative_type": "CCC Collaborative",
-      "adopters": 20,
-      "adopter_names": [
-        "American River College",
-        "Bakersfield College",
-        "Cabrillo College",
-        "Chabot College",
-        "Chaffey College",
-        "City College of San Francisco",
-        "College of the Desert",
-        "College of the Sequoias",
-        "Columbia College",
-        "Glendale Community College",
-        "Lake Tahoe Community College",
-        "Los Angeles Mission College",
-        "Mendocino College",
-        "Palo Verde College",
-        "Rio Hondo College",
-        "San Diego City College",
-        "San Diego Mesa College",
-        "San Diego Miramar College",
-        "Santa Ana College",
-        "Sierra College"
-      ],
-      "potential": 64,
-      "potential_names": [
-        "Allan Hancock College",
-        "Antelope Valley College",
-        "Butte College",
-        "Coastline Community College",
-        "College of Marin",
-        "College of San Mateo",
-        "College of the Canyons",
-        "College of the Redwoods",
-        "College of the Siskiyous",
-        "Contra Costa College",
-        "Copper Mountain College",
-        "Cosumnes River College",
-        "Crafton Hills College",
-        "Cuyamaca College",
-        "East Los Angeles College",
-        "El Camino College",
-        "Feather River College",
-        "Folsom Lake College",
-        "Foothill College",
-        "Fresno City College",
-        "Fullerton College",
-        "Gavilan College",
-        "Grossmont College",
-        "Imperial Valley College",
-        "Laney College",
-        "Las Positas College",
-        "Lassen College",
-        "Long Beach City College",
-        "Los Angeles Harbor College",
-        "Los Angeles Southwest College",
-        "Los Angeles Trade Technical College",
-        "Los Angeles Valley College",
-        "Los Medanos College",
-        "Merced College",
-        "Merritt College",
-        "Mission College",
-        "Modesto Junior College",
-        "Monterey Peninsula College",
-        "Moreno Valley College",
-        "Mt. San Antonio College",
-        "Mt. San Jacinto College",
-        "Norco College",
-        "Ohlone College",
-        "Orange Coast College",
-        "Oxnard College",
-        "Palomar College",
-        "Pasadena City College",
-        "Porterville College",
-        "Reedley College",
-        "Riverside City College",
-        "Sacramento City College",
-        "Saddleback College",
-        "San Joaquin Delta College",
-        "Santa Barbara City College",
-        "Santa Rosa Junior College",
-        "Santiago Canyon College",
-        "Shasta College",
-        "Skyline College",
-        "Solano Community College",
-        "Southwestern College",
-        "Taft College",
-        "Victor Valley College",
-        "West Los Angeles College",
-        "Yuba College"
-      ],
-      "total_addressable": 84,
-      "credit_recs": [
-        {
-          "course": "FIPT 101",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "FIPT 101",
-          "credit": "3 hours in Principles of Emergency Services"
-        },
-        {
-          "course": "FIR 101",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "FSC 111",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "FIPT 150A",
-          "credit": "1.5 hours in Introduction to Fire Suppression and Maintenance Manipulative Tasks (Beginning)"
-        },
-        {
-          "course": "FIPT 150B",
-          "credit": "1.5 hours in Introduction to Fire Suppression and Maintenance Manipulative Tasks (Intermediate)"
-        },
-        {
-          "course": "FIPT 150C",
-          "credit": "1.5 hours in Introduction to Fire Suppression and Maintenance Manipulative Tasks (Advanced)"
-        },
-        {
-          "course": "FT 5",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "FIR 104",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FIR 105",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "FIPT 104",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FIPT 105",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "CSU GE E",
-          "credit": "3 hours in CSU GE E – Lifelong Understanding and Self-Development"
-        },
-        {
-          "course": "FIRETEC 1",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "FIRETEC 2",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "FIRETEC 4",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FIRE B1",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "FIRE B4",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "FIRE B7",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FTC 101",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "FTC 102",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "FTC 105",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FTC 121L",
-          "credit": "3 hours in CSU-GE Area E or Native GE Area Equivalent"
-        },
-        {
-          "course": "FIRE 001",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "F SC 50",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "F SC 55",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "F SC 57",
-          "credit": "3 hours in CSU-GE Area E or Native GE Area Equivalent"
-        },
-        {
-          "course": "F SC 64",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "FIRE 1",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "FIRE 4",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FIRE 5",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "FTEC 101",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "FTEC 103",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "FTEC 105",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FIRE 0001",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "FIRE 0003",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "FIRE 0008",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FT 1",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "FT 3",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "FT 6",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FT 7",
-          "credit": "3 hours in CSU-GE Area E or Native GE Area Equivalent"
-        },
-        {
-          "course": "FIR 170L",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "FIR 170L",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FIR 170M",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "GE E",
-          "credit": "3 hours in CSU-GE Area E or Native GE Area Equivalent"
-        },
-        {
-          "course": "FIRE 004",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FIRE 005",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "FSC 90",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "CSU GE E",
-          "credit": "3 hours in CSU-GE Area E or Native GE Area Equivalent"
-        },
-        {
-          "course": "CRP 421C",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "CRP 482B",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FIRE 155",
-          "credit": "3 hours in Fire Behavior and Combustion"
-        },
-        {
-          "course": "FIRE 159",
-          "credit": "3 hours in Fire Protection Organization"
-        },
-        {
-          "course": "FIRE 182",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FAC 060B",
-          "credit": "1 hour in Firefighter 1B - Hazardous Materials / WMD"
-        },
-        {
-          "course": "FAC 060C",
-          "credit": "2 hours in Firefighter 1C - Wildland Firefighter 1"
-        },
-        {
-          "course": "FAC 060A",
-          "credit": "10 hours in Basic Fire Academy- Fire Fighter 1A Structure"
-        },
-        {
-          "course": "FST 090",
-          "credit": "7.5 hours in Pre-Service Academy"
-        },
-        {
-          "course": "BFFA 063A",
-          "credit": "9.5 hours in Basic Fire Fighter I Academy (Part 1)"
-        },
-        {
-          "course": "BFFA 063B",
-          "credit": "9 hours in Basic Fire Fighter I Academy (Part 2)"
-        },
-        {
-          "course": "LACCD GE 7",
-          "credit": "3 hours in Lifelong Learning and Self Development"
-        },
-        {
-          "course": "F SC 111",
-          "credit": "13.5 hours in Firefighter One Academy"
-        },
-        {
-          "course": "FIRE 101",
-          "credit": "3 hours in Principles of Fire Emergency Services"
-        },
-        {
-          "course": "FIRE 102",
-          "credit": "3 hours in Fire Behavior & Combustion"
-        },
-        {
-          "course": "FIRE 104",
-          "credit": "3 hours in Building Construction for Fire Protection"
-        },
-        {
-          "course": "FIRE 105",
-          "credit": "3 hours in Fire Protection Systems"
-        },
-        {
-          "course": "FIRE 106",
-          "credit": "3 hours in Principles of Fire and Emergency Services Safety and Survival"
-        },
-        {
-          "course": "FIRE 144",
-          "credit": "1.5 hours in Physical Standards for the Firefighter"
-        },
-        {
-          "course": "FIRE 1500",
-          "credit": "11 hours in Firefighter Academy"
-        }
-      ],
-      "authoritative_recs": [
-        {
-          "credit": "3 hours in Fire Behavior and Combustion",
-          "cid": "",
-          "eids": [
-            "MAPICI-FC1A-1-001",
-            "MAPICA-F1C-1-001"
-          ]
-        },
-        {
-          "credit": "3 hours in Building Construction for Fire Protection",
-          "cid": "FIRE 130 X",
-          "eids": [
-            "MAPICI-FC1A-1-001",
-            "MAPICA-F1C-1-001",
-            "MAPICI-F1C3-1-001"
-          ]
-        },
-        {
-          "credit": "3 hours in Principles of Emergency Services",
-          "cid": "",
-          "eids": [
-            "MAPICI-FC1A-1-001"
-          ]
-        },
-        {
-          "credit": "3 hours in CSU GE E – Lifelong Understanding and Self-Development",
-          "cid": "",
-          "eids": [
-            "MAPICI-FC1A-1-001"
-          ]
-        },
-        {
-          "credit": "3 hours in Fire Protection Organization",
-          "cid": "FIRE 100 X",
-          "eids": [
-            "MAPICA-F1C-1-001"
-          ]
-        },
-        {
-          "credit": "3 hours in CSU-GE Area E or Native GE Area Equivalent",
-          "cid": "",
-          "eids": [
-            "MAPICA-F1C-1-001"
-          ]
-        },
-        {
-          "credit": "3 hours in Principles of Fire Emergency Services",
-          "cid": "FIRE 100 X",
-          "eids": [
-            "MAPICI-F1C3-1-001"
-          ]
-        },
-        {
-          "credit": "3 hours in Fire Behavior & Combustion",
-          "cid": "FIRE 140 X",
-          "eids": [
-            "MAPICI-F1C3-1-001"
-          ]
-        },
-        {
-          "credit": "3 hours in Fire Protection Systems",
-          "cid": "FIRE 120 X",
-          "eids": [
-            "MAPICI-F1C3-1-001"
-          ]
-        },
-        {
-          "credit": "3 hours in Principles of Fire and Emergency Services Safety and Survival",
-          "cid": "FIRE 150 X",
-          "eids": [
-            "MAPICI-F1C3-1-001"
-          ]
-        },
-        {
-          "credit": "1.5 hours in Physical Standards for the Firefighter",
-          "cid": "",
-          "eids": [
-            "MAPICI-F1C3-1-001"
-          ]
-        }
-      ],
-      "exhibit_records": [
-        {
-          "id": "MAPICA-F1C-1-001",
-          "title": "Firefighter 1 Certification",
-          "units": 144.0,
-          "lines": 48
-        },
-        {
-          "id": "MAPICA-FRAC-1-001",
-          "title": "Firefighter Recruit Academy Certificate",
-          "units": 11.0,
-          "lines": 1
-        },
-        {
-          "id": "MAPICG-FF1C-1-001",
-          "title": "Fire Fighter 1 Certification (CFSTES)",
-          "units": 13.0,
-          "lines": 3
-        },
-        {
-          "id": "MAPICI-F1A-1-001",
-          "title": "Firefighter 1 Academy",
-          "units": 18.5,
-          "lines": 2
-        },
-        {
-          "id": "MAPICI-F1AH-1-001",
-          "title": "Firefigher 1 and HAZMAT Tech-Specialist-Incident Cmdr or HAZWOPER",
-          "units": 3.0,
-          "lines": 1
-        },
-        {
-          "id": "MAPICI-F1C2-1-001",
-          "title": "Firefighter 1 Certification",
-          "units": 13.5,
-          "lines": 1
-        },
-        {
-          "id": "MAPICI-F1C3-1-001",
-          "title": "Firefighter 1 Certificate",
-          "units": 16.5,
-          "lines": 6
-        },
-        {
-          "id": "MAPICI-F1OF-1-001",
-          "title": "Firefighter 1 or Firefighter 1A Certification",
-          "units": 10.5,
-          "lines": 5
-        },
-        {
-          "id": "MAPICI-FC1A-1-001",
-          "title": "Firefighter Certificate 1 A",
-          "units": 21.0,
-          "lines": 7
-        },
-        {
-          "id": "MAPICI-FF1(-1-001",
-          "title": "Fire Fighter 1 (FF1) Certification",
-          "units": 3.0,
-          "lines": 1
-        },
-        {
-          "id": "MAPICI-FF1C-1-001",
-          "title": "Fire Fighter 1 Certification (CFSTES)",
-          "units": 10.0,
-          "lines": 1
-        },
-        {
-          "id": "MAPICI-FFI2-1-001",
-          "title": "Fire Fighter I",
-          "units": 7.5,
-          "lines": 1
-        },
-        {
-          "id": "MAPICI-FPO1-1-001",
-          "title": "Fire Protection Organization 1 or 1A Certification",
-          "units": 12.0,
-          "lines": 4
-        }
-      ],
-      "adopter_units": {
-        "American River College": 11.0,
-        "Bakersfield College": 9.0,
-        "Cabrillo College": 9.0,
-        "Chabot College": 12.0,
-        "Chaffey College": 9.0,
-        "City College of San Francisco": 25.5,
-        "College of the Desert": 27.5,
-        "College of the Sequoias": 9.0,
-        "Columbia College": 9.0,
-        "Glendale Community College": 16.5,
-        "Lake Tahoe Community College": 18.0,
-        "Los Angeles Mission College": 3.0,
-        "Mendocino College": 6.0,
-        "Palo Verde College": 7.5,
-        "Rio Hondo College": 9.0,
-        "San Diego City College": 3.0,
-        "San Diego Mesa College": 3.0,
-        "San Diego Miramar College": 22.5,
-        "Santa Ana College": 25.0,
-        "Sierra College": 9.0
-      },
-      "adopter_lines": {
-        "American River College": 1,
-        "Bakersfield College": 3,
-        "Cabrillo College": 3,
-        "Chabot College": 4,
-        "Chaffey College": 3,
-        "City College of San Francisco": 5,
-        "College of the Desert": 5,
-        "College of the Sequoias": 3,
-        "Columbia College": 3,
-        "Glendale Community College": 6,
-        "Lake Tahoe Community College": 6,
-        "Los Angeles Mission College": 1,
-        "Mendocino College": 2,
-        "Palo Verde College": 1,
-        "Rio Hondo College": 3,
-        "San Diego City College": 1,
-        "San Diego Mesa College": 1,
-        "San Diego Miramar College": 9,
-        "Santa Ana College": 7,
-        "Sierra College": 3
-      },
-      "adopter_rec_idx": {
-        "American River College": [
-          68
-        ],
-        "Bakersfield College": [
-          16,
-          17,
-          18
-        ],
-        "Cabrillo College": [
-          7,
-          37,
-          48
-        ],
-        "Chabot College": [
-          37,
-          38,
-          39,
-          40
-        ],
-        "Chaffey College": [
-          13,
-          14,
-          15
-        ],
-        "City College of San Francisco": [
-          24,
-          25,
-          26,
-          27,
-          61
-        ],
-        "College of the Desert": [
-          23,
-          45,
-          46,
-          58,
-          59
-        ],
-        "College of the Sequoias": [
-          51,
-          52,
-          53
-        ],
-        "Columbia College": [
-          28,
-          29,
-          30
-        ],
-        "Glendale Community College": [
-          62,
-          63,
-          64,
-          65,
-          66,
-          67
-        ],
-        "Lake Tahoe Community College": [
-          2,
-          8,
-          9,
-          41,
-          42,
-          43
-        ],
-        "Los Angeles Mission College": [
-          60
-        ],
-        "Mendocino College": [
-          3,
-          47
-        ],
-        "Palo Verde College": [
-          57
-        ],
-        "Rio Hondo College": [
-          31,
-          32,
-          33
-        ],
-        "San Diego City College": [
-          12
-        ],
-        "San Diego Mesa College": [
-          12
-        ],
-        "San Diego Miramar College": [
-          0,
-          1,
-          4,
-          5,
-          6,
-          10,
-          11,
-          12,
-          44
-        ],
-        "Santa Ana College": [
-          19,
-          20,
-          21,
-          22,
-          54,
-          55,
-          56
-        ],
-        "Sierra College": [
-          34,
-          35,
-          36
-        ]
-      },
-      "peer_units_median": 9.0,
-      "peer_units_max": 27.5,
-      "rec_units_total": 240.5
-    },
-    {
       "exhibit_id": "MAPCBEN-ITAT-1-001|MAPCXH-A1-1-001|MAPCXH-CHSA-1-001|MAPCXH-ITAT-1-001|MAPCXH-UHSA-1-001|MAPCXS-GA-1-001",
       "exhibit_ids": [
         "MAPCBEN-ITAT-1-001",
@@ -211306,6 +209006,732 @@ window.CPL_STATEWIDE = {
       "rec_units_total": 244.0
     },
     {
+      "exhibit_id": "MAPICA-F1C-1-001|MAPICA-FRAC-1-001|MAPICG-FF1C-1-001|MAPICI-F1A-1-001|MAPICI-F1AH-1-001|MAPICI-F1C2-1-001|MAPICI-F1C3-1-001|MAPICI-F1OF-1-001|MAPICI-FC1A-1-001|MAPICI-FF1(-1-001|MAPICI-FF1C-1-001|MAPICI-FFI2-1-001|MAPICI-FPO1-1-001",
+      "exhibit_ids": [
+        "MAPICA-F1C-1-001",
+        "MAPICA-FRAC-1-001",
+        "MAPICG-FF1C-1-001",
+        "MAPICI-F1A-1-001",
+        "MAPICI-F1AH-1-001",
+        "MAPICI-F1C2-1-001",
+        "MAPICI-F1C3-1-001",
+        "MAPICI-F1OF-1-001",
+        "MAPICI-FC1A-1-001",
+        "MAPICI-FF1(-1-001",
+        "MAPICI-FF1C-1-001",
+        "MAPICI-FFI2-1-001",
+        "MAPICI-FPO1-1-001"
+      ],
+      "title": "Firefighter 1",
+      "unified_title": "Firefighter 1",
+      "is_classified": true,
+      "issuing_agency": "California State Fire Training (SFT)",
+      "training_agency": "",
+      "confidence_title": 0.95,
+      "confidence_issuer": 0.85,
+      "quality_flag": "",
+      "raw_titles": [
+        "Fire Fighter 1 (FF1) Certification",
+        "Fire Fighter 1 Certification (CFSTES)",
+        "Fire Fighter I",
+        "Fire Protection Organization 1 or 1A Certification",
+        "Firefigher 1 and HAZMAT Tech-Specialist-Incident Cmdr or HAZWOPER",
+        "Firefighter 1 Academy",
+        "Firefighter 1 Certificate",
+        "Firefighter 1 Certification",
+        "Firefighter 1 or Firefighter 1A Certification",
+        "Firefighter Certificate 1 A",
+        "Firefighter Recruit Academy Certificate"
+      ],
+      "cpl_type": "Industry Certification",
+      "discipline": "Public and Protective Services",
+      "sector": "Academic Transfer & General Education",
+      "cip_sector": "43",
+      "top_codes": [
+        "130",
+        "132",
+        "40"
+      ],
+      "collaborative_type": "CCC Collaborative",
+      "adopters": 20,
+      "adopter_names": [
+        "American River College",
+        "Bakersfield College",
+        "Cabrillo College",
+        "Chabot College",
+        "Chaffey College",
+        "City College of San Francisco",
+        "College of the Desert",
+        "College of the Sequoias",
+        "Columbia College",
+        "Glendale Community College",
+        "Lake Tahoe Community College",
+        "Los Angeles Mission College",
+        "Mendocino College",
+        "Palo Verde College",
+        "Rio Hondo College",
+        "San Diego City College",
+        "San Diego Mesa College",
+        "San Diego Miramar College",
+        "Santa Ana College",
+        "Sierra College"
+      ],
+      "potential": 59,
+      "potential_names": [
+        "Allan Hancock College",
+        "Antelope Valley College",
+        "Butte College",
+        "Coastline Community College",
+        "College of Marin",
+        "College of San Mateo",
+        "College of the Canyons",
+        "College of the Siskiyous",
+        "Contra Costa College",
+        "Copper Mountain College",
+        "Cosumnes River College",
+        "Crafton Hills College",
+        "Cuyamaca College",
+        "East Los Angeles College",
+        "El Camino College",
+        "Feather River College",
+        "Folsom Lake College",
+        "Foothill College",
+        "Fresno City College",
+        "Fullerton College",
+        "Gavilan College",
+        "Grossmont College",
+        "Imperial Valley College",
+        "Las Positas College",
+        "Lassen College",
+        "Long Beach City College",
+        "Los Angeles Harbor College",
+        "Los Angeles Valley College",
+        "Los Medanos College",
+        "Merced College",
+        "Merritt College",
+        "Mission College",
+        "Modesto Junior College",
+        "Monterey Peninsula College",
+        "Moreno Valley College",
+        "Mt. San Antonio College",
+        "Mt. San Jacinto College",
+        "Norco College",
+        "Ohlone College",
+        "Orange Coast College",
+        "Oxnard College",
+        "Palomar College",
+        "Pasadena City College",
+        "Porterville College",
+        "Reedley College",
+        "Riverside City College",
+        "Sacramento City College",
+        "Saddleback College",
+        "San Joaquin Delta College",
+        "Santa Barbara City College",
+        "Santa Rosa Junior College",
+        "Shasta College",
+        "Skyline College",
+        "Solano Community College",
+        "Southwestern College",
+        "Taft College",
+        "Victor Valley College",
+        "West Los Angeles College",
+        "Yuba College"
+      ],
+      "total_addressable": 79,
+      "credit_recs": [
+        {
+          "course": "FIPT 101",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "FIPT 101",
+          "credit": "3 hours in Principles of Emergency Services"
+        },
+        {
+          "course": "FIR 101",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "FSC 111",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "FIPT 150A",
+          "credit": "1.5 hours in Introduction to Fire Suppression and Maintenance Manipulative Tasks (Beginning)"
+        },
+        {
+          "course": "FIPT 150B",
+          "credit": "1.5 hours in Introduction to Fire Suppression and Maintenance Manipulative Tasks (Intermediate)"
+        },
+        {
+          "course": "FIPT 150C",
+          "credit": "1.5 hours in Introduction to Fire Suppression and Maintenance Manipulative Tasks (Advanced)"
+        },
+        {
+          "course": "FT 5",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "FIR 104",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FIR 105",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "FIPT 104",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FIPT 105",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "CSU GE E",
+          "credit": "3 hours in CSU GE E – Lifelong Understanding and Self-Development"
+        },
+        {
+          "course": "FIRETEC 1",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "FIRETEC 2",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "FIRETEC 4",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FIRE B1",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "FIRE B4",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "FIRE B7",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FTC 101",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "FTC 102",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "FTC 105",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FTC 121L",
+          "credit": "3 hours in CSU-GE Area E or Native GE Area Equivalent"
+        },
+        {
+          "course": "FIRE 001",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "F SC 50",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "F SC 55",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "F SC 57",
+          "credit": "3 hours in CSU-GE Area E or Native GE Area Equivalent"
+        },
+        {
+          "course": "F SC 64",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "FIRE 1",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "FIRE 4",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FIRE 5",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "FTEC 101",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "FTEC 103",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "FTEC 105",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FIRE 0001",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "FIRE 0003",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "FIRE 0008",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FT 1",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "FT 3",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "FT 6",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FT 7",
+          "credit": "3 hours in CSU-GE Area E or Native GE Area Equivalent"
+        },
+        {
+          "course": "FIR 170L",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "FIR 170L",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FIR 170M",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "GE E",
+          "credit": "3 hours in CSU-GE Area E or Native GE Area Equivalent"
+        },
+        {
+          "course": "FIRE 004",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FIRE 005",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "FSC 90",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "CSU GE E",
+          "credit": "3 hours in CSU-GE Area E or Native GE Area Equivalent"
+        },
+        {
+          "course": "FIRE 155",
+          "credit": "3 hours in Fire Behavior and Combustion"
+        },
+        {
+          "course": "FIRE 159",
+          "credit": "3 hours in Fire Protection Organization"
+        },
+        {
+          "course": "FIRE 182",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FAC 060B",
+          "credit": "1 hour in Firefighter 1B - Hazardous Materials / WMD"
+        },
+        {
+          "course": "FAC 060C",
+          "credit": "2 hours in Firefighter 1C - Wildland Firefighter 1"
+        },
+        {
+          "course": "FAC 060A",
+          "credit": "10 hours in Basic Fire Academy- Fire Fighter 1A Structure"
+        },
+        {
+          "course": "FST 090",
+          "credit": "7.5 hours in Pre-Service Academy"
+        },
+        {
+          "course": "BFFA 063A",
+          "credit": "9.5 hours in Basic Fire Fighter I Academy (Part 1)"
+        },
+        {
+          "course": "BFFA 063B",
+          "credit": "9 hours in Basic Fire Fighter I Academy (Part 2)"
+        },
+        {
+          "course": "LACCD GE 7",
+          "credit": "3 hours in Lifelong Learning and Self Development"
+        },
+        {
+          "course": "F SC 111",
+          "credit": "13.5 hours in Firefighter One Academy"
+        },
+        {
+          "course": "FIRE 101",
+          "credit": "3 hours in Principles of Fire Emergency Services"
+        },
+        {
+          "course": "FIRE 102",
+          "credit": "3 hours in Fire Behavior & Combustion"
+        },
+        {
+          "course": "FIRE 104",
+          "credit": "3 hours in Building Construction for Fire Protection"
+        },
+        {
+          "course": "FIRE 105",
+          "credit": "3 hours in Fire Protection Systems"
+        },
+        {
+          "course": "FIRE 106",
+          "credit": "3 hours in Principles of Fire and Emergency Services Safety and Survival"
+        },
+        {
+          "course": "FIRE 144",
+          "credit": "1.5 hours in Physical Standards for the Firefighter"
+        },
+        {
+          "course": "FIRE 1500",
+          "credit": "11 hours in Firefighter Academy"
+        }
+      ],
+      "authoritative_recs": [
+        {
+          "credit": "3 hours in Fire Behavior and Combustion",
+          "cid": "",
+          "eids": [
+            "MAPICI-FC1A-1-001",
+            "MAPICA-F1C-1-001"
+          ]
+        },
+        {
+          "credit": "3 hours in Building Construction for Fire Protection",
+          "cid": "FIRE 130 X",
+          "eids": [
+            "MAPICI-FC1A-1-001",
+            "MAPICA-F1C-1-001",
+            "MAPICI-F1C3-1-001"
+          ]
+        },
+        {
+          "credit": "3 hours in Principles of Emergency Services",
+          "cid": "",
+          "eids": [
+            "MAPICI-FC1A-1-001"
+          ]
+        },
+        {
+          "credit": "3 hours in CSU GE E – Lifelong Understanding and Self-Development",
+          "cid": "",
+          "eids": [
+            "MAPICI-FC1A-1-001"
+          ]
+        },
+        {
+          "credit": "3 hours in Fire Protection Organization",
+          "cid": "FIRE 100 X",
+          "eids": [
+            "MAPICA-F1C-1-001"
+          ]
+        },
+        {
+          "credit": "3 hours in CSU-GE Area E or Native GE Area Equivalent",
+          "cid": "",
+          "eids": [
+            "MAPICA-F1C-1-001"
+          ]
+        },
+        {
+          "credit": "3 hours in Principles of Fire Emergency Services",
+          "cid": "FIRE 100 X",
+          "eids": [
+            "MAPICI-F1C3-1-001"
+          ]
+        },
+        {
+          "credit": "3 hours in Fire Behavior & Combustion",
+          "cid": "FIRE 140 X",
+          "eids": [
+            "MAPICI-F1C3-1-001"
+          ]
+        },
+        {
+          "credit": "3 hours in Fire Protection Systems",
+          "cid": "FIRE 120 X",
+          "eids": [
+            "MAPICI-F1C3-1-001"
+          ]
+        },
+        {
+          "credit": "3 hours in Principles of Fire and Emergency Services Safety and Survival",
+          "cid": "FIRE 150 X",
+          "eids": [
+            "MAPICI-F1C3-1-001"
+          ]
+        },
+        {
+          "credit": "1.5 hours in Physical Standards for the Firefighter",
+          "cid": "",
+          "eids": [
+            "MAPICI-F1C3-1-001"
+          ]
+        }
+      ],
+      "exhibit_records": [
+        {
+          "id": "MAPICA-F1C-1-001",
+          "title": "Firefighter 1 Certification",
+          "units": 138.0,
+          "lines": 46
+        },
+        {
+          "id": "MAPICA-FRAC-1-001",
+          "title": "Firefighter Recruit Academy Certificate",
+          "units": 11.0,
+          "lines": 1
+        },
+        {
+          "id": "MAPICG-FF1C-1-001",
+          "title": "Fire Fighter 1 Certification (CFSTES)",
+          "units": 13.0,
+          "lines": 3
+        },
+        {
+          "id": "MAPICI-F1A-1-001",
+          "title": "Firefighter 1 Academy",
+          "units": 18.5,
+          "lines": 2
+        },
+        {
+          "id": "MAPICI-F1AH-1-001",
+          "title": "Firefigher 1 and HAZMAT Tech-Specialist-Incident Cmdr or HAZWOPER",
+          "units": 3.0,
+          "lines": 1
+        },
+        {
+          "id": "MAPICI-F1C2-1-001",
+          "title": "Firefighter 1 Certification",
+          "units": 13.5,
+          "lines": 1
+        },
+        {
+          "id": "MAPICI-F1C3-1-001",
+          "title": "Firefighter 1 Certificate",
+          "units": 16.5,
+          "lines": 6
+        },
+        {
+          "id": "MAPICI-F1OF-1-001",
+          "title": "Firefighter 1 or Firefighter 1A Certification",
+          "units": 10.5,
+          "lines": 5
+        },
+        {
+          "id": "MAPICI-FC1A-1-001",
+          "title": "Firefighter Certificate 1 A",
+          "units": 21.0,
+          "lines": 7
+        },
+        {
+          "id": "MAPICI-FF1(-1-001",
+          "title": "Fire Fighter 1 (FF1) Certification",
+          "units": 3.0,
+          "lines": 1
+        },
+        {
+          "id": "MAPICI-FF1C-1-001",
+          "title": "Fire Fighter 1 Certification (CFSTES)",
+          "units": 10.0,
+          "lines": 1
+        },
+        {
+          "id": "MAPICI-FFI2-1-001",
+          "title": "Fire Fighter I",
+          "units": 7.5,
+          "lines": 1
+        },
+        {
+          "id": "MAPICI-FPO1-1-001",
+          "title": "Fire Protection Organization 1 or 1A Certification",
+          "units": 12.0,
+          "lines": 4
+        }
+      ],
+      "adopter_units": {
+        "American River College": 11.0,
+        "Bakersfield College": 9.0,
+        "Cabrillo College": 9.0,
+        "Chabot College": 12.0,
+        "Chaffey College": 9.0,
+        "City College of San Francisco": 25.5,
+        "College of the Desert": 27.5,
+        "College of the Sequoias": 9.0,
+        "Columbia College": 9.0,
+        "Glendale Community College": 16.5,
+        "Lake Tahoe Community College": 18.0,
+        "Los Angeles Mission College": 3.0,
+        "Mendocino College": 6.0,
+        "Palo Verde College": 7.5,
+        "Rio Hondo College": 9.0,
+        "San Diego City College": 3.0,
+        "San Diego Mesa College": 3.0,
+        "San Diego Miramar College": 22.5,
+        "Santa Ana College": 25.0,
+        "Sierra College": 9.0
+      },
+      "adopter_lines": {
+        "American River College": 1,
+        "Bakersfield College": 3,
+        "Cabrillo College": 3,
+        "Chabot College": 4,
+        "Chaffey College": 3,
+        "City College of San Francisco": 5,
+        "College of the Desert": 5,
+        "College of the Sequoias": 3,
+        "Columbia College": 3,
+        "Glendale Community College": 6,
+        "Lake Tahoe Community College": 6,
+        "Los Angeles Mission College": 1,
+        "Mendocino College": 2,
+        "Palo Verde College": 1,
+        "Rio Hondo College": 3,
+        "San Diego City College": 1,
+        "San Diego Mesa College": 1,
+        "San Diego Miramar College": 9,
+        "Santa Ana College": 7,
+        "Sierra College": 3
+      },
+      "adopter_rec_idx": {
+        "American River College": [
+          66
+        ],
+        "Bakersfield College": [
+          16,
+          17,
+          18
+        ],
+        "Cabrillo College": [
+          7,
+          37,
+          48
+        ],
+        "Chabot College": [
+          37,
+          38,
+          39,
+          40
+        ],
+        "Chaffey College": [
+          13,
+          14,
+          15
+        ],
+        "City College of San Francisco": [
+          24,
+          25,
+          26,
+          27,
+          59
+        ],
+        "College of the Desert": [
+          23,
+          45,
+          46,
+          56,
+          57
+        ],
+        "College of the Sequoias": [
+          49,
+          50,
+          51
+        ],
+        "Columbia College": [
+          28,
+          29,
+          30
+        ],
+        "Glendale Community College": [
+          60,
+          61,
+          62,
+          63,
+          64,
+          65
+        ],
+        "Lake Tahoe Community College": [
+          2,
+          8,
+          9,
+          41,
+          42,
+          43
+        ],
+        "Los Angeles Mission College": [
+          58
+        ],
+        "Mendocino College": [
+          3,
+          47
+        ],
+        "Palo Verde College": [
+          55
+        ],
+        "Rio Hondo College": [
+          31,
+          32,
+          33
+        ],
+        "San Diego City College": [
+          12
+        ],
+        "San Diego Mesa College": [
+          12
+        ],
+        "San Diego Miramar College": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          10,
+          11,
+          12,
+          44
+        ],
+        "Santa Ana College": [
+          19,
+          20,
+          21,
+          22,
+          52,
+          53,
+          54
+        ],
+        "Sierra College": [
+          34,
+          35,
+          36
+        ]
+      },
+      "peer_units_median": 9.0,
+      "peer_units_max": 27.5,
+      "rec_units_total": 234.5
+    },
+    {
       "exhibit_id": "MAPICI-I7SS-1-001",
       "exhibit_ids": [
         "MAPICI-I7SS-1-001"
@@ -223640,10 +222066,6 @@ window.CPL_STATEWIDE = {
           "credit": "3 hours in Real Estate Practice"
         },
         {
-          "course": "RLE 80",
-          "credit": "3 hours in Real Estate Principles"
-        },
-        {
           "course": "REAL ES 005",
           "credit": "3 hours in LEGAL ASPECTS OF REAL ESTATE I"
         },
@@ -223653,10 +222075,6 @@ window.CPL_STATEWIDE = {
         },
         {
           "course": "REAL ES 003",
-          "credit": "3 hours in REAL ESTATE PRACTICES"
-        },
-        {
-          "course": "RLE 81",
           "credit": "3 hours in REAL ESTATE PRACTICES"
         }
       ],
@@ -223695,14 +222113,14 @@ window.CPL_STATEWIDE = {
         {
           "id": "MAPICI-CRES1-1-001",
           "title": "CA Real Estate Salesperson",
-          "units": 12.0,
-          "lines": 4
+          "units": 9.0,
+          "lines": 3
         },
         {
           "id": "MAPICI-DRES-1-001",
           "title": "DRE Real Estate Salesperson License v2",
-          "units": 42.0,
-          "lines": 14
+          "units": 39.0,
+          "lines": 13
         },
         {
           "id": "MAPICI-DRES1-1-001",
@@ -223756,21 +222174,21 @@ window.CPL_STATEWIDE = {
           14
         ],
         "Los Angeles Southwest College": [
+          17,
           18,
-          19,
-          20
+          19
         ],
         "West Los Angeles College": [
           3,
           4,
+          17,
           18,
-          19,
-          20
+          19
         ]
       },
       "peer_units_median": 9.0,
       "peer_units_max": 18.0,
-      "rec_units_total": 66.0
+      "rec_units_total": 60.0
     },
     {
       "exhibit_id": "MAPICI-NWL1-1-001|MAPICO-ILI-1-001|MAPICO-ILI2-1-001|MAPICO-IWLI2-1-001",
@@ -224015,6 +222433,220 @@ window.CPL_STATEWIDE = {
       "peer_units_median": 6.0,
       "peer_units_max": 12.0,
       "rec_units_total": 39.0
+    },
+    {
+      "exhibit_id": "MAPICI-AWSD-1-001|MAPICI-DSQW-1-001",
+      "exhibit_ids": [
+        "MAPICI-AWSD-1-001",
+        "MAPICI-DSQW-1-001"
+      ],
+      "title": "AWS D1.1 SMAW Qualified Welder",
+      "unified_title": "AWS D1.1 SMAW Qualified Welder",
+      "is_classified": true,
+      "issuing_agency": "American Welding Society (AWS)",
+      "training_agency": "",
+      "confidence_title": 0.95,
+      "confidence_issuer": 0.9,
+      "quality_flag": "",
+      "raw_titles": [
+        "American Welding Society D1.1 SMAW Certification",
+        "D1.1 SMAW Qualified Welder"
+      ],
+      "cpl_type": "Industry Certification",
+      "discipline": "Engineering and Industrial Technologies",
+      "sector": "Advanced Manufacturing",
+      "cip_sector": "15",
+      "top_codes": [
+        "66"
+      ],
+      "collaborative_type": "CCC Collaborative",
+      "adopters": 5,
+      "adopter_names": [
+        "Bakersfield College",
+        "Barstow Community College",
+        "Glendale Community College",
+        "Orange Coast College",
+        "Santa Ana College"
+      ],
+      "potential": 57,
+      "potential_names": [
+        "Allan Hancock College",
+        "American River College",
+        "Antelope Valley College",
+        "Butte College",
+        "Cabrillo College",
+        "Cerritos College",
+        "Cerro Coso Community College",
+        "Chabot College",
+        "Coalinga College",
+        "College of Marin",
+        "College of the Canyons",
+        "College of the Desert",
+        "College of the Redwoods",
+        "College of the Sequoias",
+        "College of the Siskiyous",
+        "Columbia College",
+        "Compton College",
+        "Cosumnes River College",
+        "Cuesta College",
+        "El Camino College",
+        "Fresno City College",
+        "Fullerton College",
+        "Gavilan College",
+        "Hartnell College",
+        "Imperial Valley College",
+        "Laney College",
+        "Las Positas College",
+        "Lassen College",
+        "Long Beach City College",
+        "Los Angeles Pierce College",
+        "Los Angeles Trade Technical College",
+        "Los Medanos College",
+        "Madera College",
+        "Merced College",
+        "Modesto Junior College",
+        "Mt. San Antonio College",
+        "Mt. San Jacinto College",
+        "Napa Valley College",
+        "Palo Verde College",
+        "Palomar College",
+        "Pasadena City College",
+        "Porterville College",
+        "Reedley College",
+        "Rio Hondo College",
+        "Riverside City College",
+        "San Bernardino Valley College",
+        "San Diego College of Continuing Education",
+        "San Joaquin Delta College",
+        "Santa Rosa Junior College",
+        "Shasta College",
+        "Sierra College",
+        "Solano Community College",
+        "Taft College",
+        "Ventura College",
+        "Victor Valley College",
+        "Woodland Community College",
+        "Yuba College"
+      ],
+      "total_addressable": 62,
+      "credit_recs": [
+        {
+          "course": "WELD B53A",
+          "credit": "3-4 hours in Introduction to Shield Metal Arc Welding (SMAW)"
+        },
+        {
+          "course": "WELD B55A",
+          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
+        },
+        {
+          "course": "WELD 51",
+          "credit": "3-4 hours in Introduction to Shield Metal Arc Welding (SMAW)"
+        },
+        {
+          "course": "WELD 52",
+          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
+        },
+        {
+          "course": "WELD B53B",
+          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
+        },
+        {
+          "course": "WELD 240",
+          "credit": "3-4 hours in Introduction to Shield Metal Arc Welding (SMAW)"
+        },
+        {
+          "course": "WELD 240",
+          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
+        },
+        {
+          "course": "WELD 244",
+          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
+        },
+        {
+          "course": "WELD A201",
+          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
+        },
+        {
+          "course": "WELD 121",
+          "credit": "3-4 hours in Introduction to Shield Metal Arc Welding (SMAW)"
+        },
+        {
+          "course": "WELD 122",
+          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)"
+        }
+      ],
+      "authoritative_recs": [
+        {
+          "credit": "3-4 hours in Introduction to Shield Metal Arc Welding (SMAW)",
+          "cid": "",
+          "eids": [
+            "MAPICI-AWSD-1-001",
+            "MAPICI-DSQW-1-001"
+          ]
+        },
+        {
+          "credit": "3-4 hours in Advanced Shield Metal Arc Welding (SMAW)",
+          "cid": "",
+          "eids": [
+            "MAPICI-AWSD-1-001",
+            "MAPICI-DSQW-1-001"
+          ]
+        }
+      ],
+      "exhibit_records": [
+        {
+          "id": "MAPICI-AWSD-1-001",
+          "title": "American Welding Society D1.1 SMAW Certification",
+          "units": 33.0,
+          "lines": 11
+        },
+        {
+          "id": "MAPICI-DSQW-1-001",
+          "title": "D1.1 SMAW Qualified Welder",
+          "units": 33.0,
+          "lines": 11
+        }
+      ],
+      "adopter_units": {
+        "Bakersfield College": 9.0,
+        "Barstow Community College": 6.0,
+        "Glendale Community College": 6.0,
+        "Orange Coast College": 3.0,
+        "Santa Ana College": 9.0
+      },
+      "adopter_lines": {
+        "Bakersfield College": 3,
+        "Barstow Community College": 2,
+        "Glendale Community College": 2,
+        "Orange Coast College": 1,
+        "Santa Ana College": 3
+      },
+      "adopter_rec_idx": {
+        "Bakersfield College": [
+          0,
+          1,
+          4
+        ],
+        "Barstow Community College": [
+          2,
+          3
+        ],
+        "Glendale Community College": [
+          9,
+          10
+        ],
+        "Orange Coast College": [
+          8
+        ],
+        "Santa Ana College": [
+          5,
+          6,
+          7
+        ]
+      },
+      "peer_units_median": 6.0,
+      "peer_units_max": 9.0,
+      "rec_units_total": 33.0
     },
     {
       "exhibit_id": "MAPICA-SFI11-1-001|MAPICA-SFI14-1-001",
@@ -226118,22 +224750,6 @@ window.CPL_STATEWIDE = {
           "credit": "3 hours in Real Estate Finance"
         },
         {
-          "course": "RLE 83",
-          "credit": "3 hours in Real Estate Finance"
-        },
-        {
-          "course": "RLE 80",
-          "credit": "15 hours in Elective Course Credits"
-        },
-        {
-          "course": "RLE 82",
-          "credit": "3 hours in Legal Aspects of Real Estate"
-        },
-        {
-          "course": "RLE 84",
-          "credit": "3 hours in Real Estate Appraisal 1"
-        },
-        {
           "course": "REAL ES 005",
           "credit": "3 hours in LEGAL ASPECTS OF REAL ESTATE I"
         },
@@ -226204,13 +224820,6 @@ window.CPL_STATEWIDE = {
           "eids": [
             "MAPICI-DREB-1-001"
           ]
-        },
-        {
-          "credit": "15 hours in Elective Course Credits",
-          "cid": "",
-          "eids": [
-            "MAPICI-DREB1-1-001"
-          ]
         }
       ],
       "exhibit_records": [
@@ -226229,8 +224838,8 @@ window.CPL_STATEWIDE = {
         {
           "id": "MAPICI-DREB1-1-001",
           "title": "DRE Real Estate Broker v1",
-          "units": 48.0,
-          "lines": 12
+          "units": 24.0,
+          "lines": 8
         }
       ],
       "adopter_units": {
@@ -226284,31 +224893,31 @@ window.CPL_STATEWIDE = {
           11
         ],
         "Los Angeles Southwest College": [
+          19,
+          20,
+          21,
+          22,
           23,
           24,
           25,
-          26,
-          27,
-          28,
-          29,
-          30
+          26
         ],
         "West Los Angeles College": [
           17,
           18,
+          19,
+          20,
+          21,
+          22,
           23,
           24,
           25,
-          26,
-          27,
-          28,
-          29,
-          30
+          26
         ]
       },
       "peer_units_median": 10.5,
       "peer_units_max": 30.0,
-      "rec_units_total": 114.0
+      "rec_units_total": 90.0
     },
     {
       "exhibit_id": "MAPICI-LC(D-1-001|MAPICI-LCCW2-1-001",
@@ -348868,6 +347477,338 @@ window.CPL_STATEWIDE = {
       "rec_units_total": 10.0
     },
     {
+      "exhibit_id": "MAPICI-CGMH-1-001",
+      "exhibit_ids": [
+        "MAPICI-CGMH-1-001"
+      ],
+      "title": "C-47 General Manufactured Housing Contractor",
+      "unified_title": "C-47 General Manufactured Housing Contractor",
+      "is_classified": true,
+      "issuing_agency": "Contractors State License Board (CSLB)",
+      "training_agency": "",
+      "confidence_title": 1.0,
+      "confidence_issuer": 1.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "C-47 General Manufactured Housing Contractor"
+      ],
+      "cpl_type": "Industry Certification",
+      "discipline": "Engineering and Industrial Technologies",
+      "sector": "Energy, Construction & Utilities",
+      "cip_sector": "46",
+      "top_codes": [
+        "68"
+      ],
+      "collaborative_type": "CCC Collaborative",
+      "adopters": 2,
+      "adopter_names": [
+        "Cabrillo College",
+        "Copper Mountain College"
+      ],
+      "potential": 26,
+      "potential_names": [
+        "Bakersfield College",
+        "Chabot College",
+        "Citrus College",
+        "City College of San Francisco",
+        "College of the Canyons",
+        "College of the Desert",
+        "Cosumnes River College",
+        "Diablo Valley College",
+        "Fullerton College",
+        "Gavilan College",
+        "Hartnell College",
+        "Laney College",
+        "Long Beach City College",
+        "Los Angeles Valley College",
+        "Mt. San Antonio College",
+        "Norco College",
+        "Pasadena City College",
+        "Rio Hondo College",
+        "San Diego Mesa College",
+        "Santa Ana College",
+        "Santa Rosa Junior College",
+        "Sierra College",
+        "Southwestern College",
+        "Ventura College",
+        "Victor Valley College",
+        "West Los Angeles College"
+      ],
+      "total_addressable": 28,
+      "credit_recs": [
+        {
+          "course": "CEM 151",
+          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)"
+        },
+        {
+          "course": "CEM 151FC",
+          "credit": "3-5 hours in Residential Finishes"
+        },
+        {
+          "course": "CEM 151L",
+          "credit": "3-5 hours in Introduction to Residential Construction Lab"
+        },
+        {
+          "course": "CEM 157",
+          "credit": "3-5 hours in Construction Law"
+        },
+        {
+          "course": "CNST 010",
+          "credit": "1-3 hours in Introduction to Construction Safety"
+        },
+        {
+          "course": "CNST 010",
+          "credit": "3-5 hours in Construction Law"
+        }
+      ],
+      "authoritative_recs": [
+        {
+          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)",
+          "cid": "",
+          "eids": [
+            "MAPICI-CGMH-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Residential Finishes",
+          "cid": "",
+          "eids": [
+            "MAPICI-CGMH-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Introduction to Residential Construction Lab",
+          "cid": "",
+          "eids": [
+            "MAPICI-CGMH-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Construction Law",
+          "cid": "",
+          "eids": [
+            "MAPICI-CGMH-1-001"
+          ]
+        },
+        {
+          "credit": "1-3 hours in Introduction to Construction Safety",
+          "cid": "",
+          "eids": [
+            "MAPICI-CGMH-1-001"
+          ]
+        }
+      ],
+      "exhibit_records": [
+        {
+          "id": "MAPICI-CGMH-1-001",
+          "title": "C-47 General Manufactured Housing Contractor",
+          "units": 16.0,
+          "lines": 6
+        }
+      ],
+      "adopter_units": {
+        "Cabrillo College": 12.0,
+        "Copper Mountain College": 4.0
+      },
+      "adopter_lines": {
+        "Cabrillo College": 4,
+        "Copper Mountain College": 2
+      },
+      "adopter_rec_idx": {
+        "Cabrillo College": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "Copper Mountain College": [
+          4,
+          5
+        ]
+      },
+      "peer_units_median": 8.0,
+      "peer_units_max": 12.0,
+      "rec_units_total": 16.0
+    },
+    {
+      "exhibit_id": "MAPICI-CFAR-1-001",
+      "exhibit_ids": [
+        "MAPICI-CFAR-1-001"
+      ],
+      "title": "C-5 Framing and Rough Carpentry Contractor",
+      "unified_title": "C-5 Framing and Rough Carpentry Contractor",
+      "is_classified": true,
+      "issuing_agency": "Contractors State License Board (CSLB)",
+      "training_agency": "",
+      "confidence_title": 1.0,
+      "confidence_issuer": 1.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "C-5 Framing and Rough Carpentry Contractor"
+      ],
+      "cpl_type": "Industry Certification",
+      "discipline": "Engineering and Industrial Technologies",
+      "sector": "Energy, Construction & Utilities",
+      "cip_sector": "46",
+      "top_codes": [
+        "68"
+      ],
+      "collaborative_type": "CCC Collaborative",
+      "adopters": 2,
+      "adopter_names": [
+        "Cabrillo College",
+        "Copper Mountain College"
+      ],
+      "potential": 26,
+      "potential_names": [
+        "Bakersfield College",
+        "Chabot College",
+        "Citrus College",
+        "City College of San Francisco",
+        "College of the Canyons",
+        "College of the Desert",
+        "Cosumnes River College",
+        "Diablo Valley College",
+        "Fullerton College",
+        "Gavilan College",
+        "Hartnell College",
+        "Laney College",
+        "Long Beach City College",
+        "Los Angeles Valley College",
+        "Mt. San Antonio College",
+        "Norco College",
+        "Pasadena City College",
+        "Rio Hondo College",
+        "San Diego Mesa College",
+        "Santa Ana College",
+        "Santa Rosa Junior College",
+        "Sierra College",
+        "Southwestern College",
+        "Ventura College",
+        "Victor Valley College",
+        "West Los Angeles College"
+      ],
+      "total_addressable": 28,
+      "credit_recs": [
+        {
+          "course": "CEM 151",
+          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)"
+        },
+        {
+          "course": "CEM 151L",
+          "credit": "3-5 hours in Introduction to Residential Construction Lab"
+        },
+        {
+          "course": "CEM 154",
+          "credit": "3 hours in Introduction to Construction Estimating"
+        },
+        {
+          "course": "CEM 155",
+          "credit": "3-4 hours in Construction Drawing/Blueprint Reading (Lecture)"
+        },
+        {
+          "course": "CEM 155",
+          "credit": "1-3 hours in Construction Drawing/Blueprint Reading Lab"
+        },
+        {
+          "course": "CEM 157",
+          "credit": "3-5 hours in Construction Law"
+        },
+        {
+          "course": "CNST 010",
+          "credit": "1-3 hours in Introduction to Construction Safety"
+        },
+        {
+          "course": "CNST 010",
+          "credit": "3-5 hours in Construction Law"
+        }
+      ],
+      "authoritative_recs": [
+        {
+          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)",
+          "cid": "",
+          "eids": [
+            "MAPICI-CFAR-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Introduction to Residential Construction Lab",
+          "cid": "",
+          "eids": [
+            "MAPICI-CFAR-1-001"
+          ]
+        },
+        {
+          "credit": "3 hours in Introduction to Construction Estimating",
+          "cid": "",
+          "eids": [
+            "MAPICI-CFAR-1-001"
+          ]
+        },
+        {
+          "credit": "3-4 hours in Construction Drawing/Blueprint Reading (Lecture)",
+          "cid": "",
+          "eids": [
+            "MAPICI-CFAR-1-001"
+          ]
+        },
+        {
+          "credit": "1-3 hours in Construction Drawing/Blueprint Reading Lab",
+          "cid": "",
+          "eids": [
+            "MAPICI-CFAR-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Construction Law",
+          "cid": "",
+          "eids": [
+            "MAPICI-CFAR-1-001"
+          ]
+        },
+        {
+          "credit": "1-3 hours in Introduction to Construction Safety",
+          "cid": "",
+          "eids": [
+            "MAPICI-CFAR-1-001"
+          ]
+        }
+      ],
+      "exhibit_records": [
+        {
+          "id": "MAPICI-CFAR-1-001",
+          "title": "C-5 Framing and Rough Carpentry Contractor",
+          "units": 20.0,
+          "lines": 8
+        }
+      ],
+      "adopter_units": {
+        "Cabrillo College": 16.0,
+        "Copper Mountain College": 4.0
+      },
+      "adopter_lines": {
+        "Cabrillo College": 6,
+        "Copper Mountain College": 2
+      },
+      "adopter_rec_idx": {
+        "Cabrillo College": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "Copper Mountain College": [
+          6,
+          7
+        ]
+      },
+      "peer_units_median": 10.0,
+      "peer_units_max": 16.0,
+      "rec_units_total": 20.0
+    },
+    {
       "exhibit_id": "MAPICI-CACL-1-001",
       "exhibit_ids": [
         "MAPICI-CACL-1-001"
@@ -349015,6 +347956,184 @@ window.CPL_STATEWIDE = {
         {
           "id": "MAPICI-CACL-1-001",
           "title": "Class A Contractor License",
+          "units": 22.0,
+          "lines": 8
+        }
+      ],
+      "adopter_units": {
+        "Cabrillo College": 18.0,
+        "Copper Mountain College": 4.0
+      },
+      "adopter_lines": {
+        "Cabrillo College": 6,
+        "Copper Mountain College": 2
+      },
+      "adopter_rec_idx": {
+        "Cabrillo College": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "Copper Mountain College": [
+          6,
+          7
+        ]
+      },
+      "peer_units_median": 11.0,
+      "peer_units_max": 18.0,
+      "rec_units_total": 22.0
+    },
+    {
+      "exhibit_id": "MAPICI-CCMA-1-001",
+      "exhibit_ids": [
+        "MAPICI-CCMA-1-001"
+      ],
+      "title": "C-6 Cabinet, Millwork and Finish Carpentry Contractor",
+      "unified_title": "C-6 Cabinet, Millwork and Finish Carpentry Contractor",
+      "is_classified": true,
+      "issuing_agency": "Contractors State License Board (CSLB)",
+      "training_agency": "",
+      "confidence_title": 1.0,
+      "confidence_issuer": 1.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "C-6 Cabinet, Millwork and Finish Carpentry Contractor"
+      ],
+      "cpl_type": "Industry Certification",
+      "discipline": "Engineering and Industrial Technologies",
+      "sector": "Energy, Construction & Utilities",
+      "cip_sector": "46",
+      "top_codes": [
+        "68"
+      ],
+      "collaborative_type": "CCC Collaborative",
+      "adopters": 2,
+      "adopter_names": [
+        "Cabrillo College",
+        "Copper Mountain College"
+      ],
+      "potential": 26,
+      "potential_names": [
+        "Bakersfield College",
+        "Chabot College",
+        "Citrus College",
+        "City College of San Francisco",
+        "College of the Canyons",
+        "College of the Desert",
+        "Cosumnes River College",
+        "Diablo Valley College",
+        "Fullerton College",
+        "Gavilan College",
+        "Hartnell College",
+        "Laney College",
+        "Long Beach City College",
+        "Los Angeles Valley College",
+        "Mt. San Antonio College",
+        "Norco College",
+        "Pasadena City College",
+        "Rio Hondo College",
+        "San Diego Mesa College",
+        "Santa Ana College",
+        "Santa Rosa Junior College",
+        "Sierra College",
+        "Southwestern College",
+        "Ventura College",
+        "Victor Valley College",
+        "West Los Angeles College"
+      ],
+      "total_addressable": 28,
+      "credit_recs": [
+        {
+          "course": "CEM 151",
+          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)"
+        },
+        {
+          "course": "CEM 151FC",
+          "credit": "3-5 hours in Residential Finishes (Lecture)"
+        },
+        {
+          "course": "CEM 151FC",
+          "credit": "3-5 hours in Finish Carpentry (Lecture)"
+        },
+        {
+          "course": "CEM 151L",
+          "credit": "3-5 hours in Introduction to Residential Construction Lab"
+        },
+        {
+          "course": "CEM 157",
+          "credit": "3-5 hours in Construction Law"
+        },
+        {
+          "course": "CEM 178B",
+          "credit": "3-5 hours in Residential Finishes Lab"
+        },
+        {
+          "course": "CNST 010",
+          "credit": "1-3 hours in Introduction to Construction Safety"
+        },
+        {
+          "course": "CNST 010",
+          "credit": "3-5 hours in Construction Law"
+        }
+      ],
+      "authoritative_recs": [
+        {
+          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)",
+          "cid": "",
+          "eids": [
+            "MAPICI-CCMA-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Residential Finishes (Lecture)",
+          "cid": "",
+          "eids": [
+            "MAPICI-CCMA-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Finish Carpentry (Lecture)",
+          "cid": "",
+          "eids": [
+            "MAPICI-CCMA-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Introduction to Residential Construction Lab",
+          "cid": "",
+          "eids": [
+            "MAPICI-CCMA-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Construction Law",
+          "cid": "",
+          "eids": [
+            "MAPICI-CCMA-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Residential Finishes Lab",
+          "cid": "",
+          "eids": [
+            "MAPICI-CCMA-1-001"
+          ]
+        },
+        {
+          "credit": "1-3 hours in Introduction to Construction Safety",
+          "cid": "",
+          "eids": [
+            "MAPICI-CCMA-1-001"
+          ]
+        }
+      ],
+      "exhibit_records": [
+        {
+          "id": "MAPICI-CCMA-1-001",
+          "title": "C-6 Cabinet, Millwork and Finish Carpentry Contractor",
           "units": 22.0,
           "lines": 8
         }
@@ -349523,6 +348642,191 @@ window.CPL_STATEWIDE = {
       "peer_units_median": 3.5,
       "peer_units_max": 4.0,
       "rec_units_total": 7.0
+    },
+    {
+      "exhibit_id": "MAPICA-CA3-1-001",
+      "exhibit_ids": [
+        "MAPICA-CA3-1-001"
+      ],
+      "title": "Carpenters Apprenticeship — Carpenter",
+      "unified_title": "Carpenters Apprenticeship — Carpenter",
+      "is_classified": true,
+      "issuing_agency": "Carpenters Training Committee for Northern California (CTCNC)",
+      "training_agency": "",
+      "confidence_title": 1.0,
+      "confidence_issuer": 1.0,
+      "quality_flag": "",
+      "raw_titles": [
+        "Carpentry Apprenticeship"
+      ],
+      "cpl_type": "Industry Certification",
+      "discipline": "Engineering and Industrial Technologies",
+      "sector": "Energy, Construction & Utilities",
+      "cip_sector": "46",
+      "top_codes": [
+        "68"
+      ],
+      "collaborative_type": "CCC Collaborative",
+      "adopters": 2,
+      "adopter_names": [
+        "Cabrillo College",
+        "Copper Mountain College"
+      ],
+      "potential": 26,
+      "potential_names": [
+        "Bakersfield College",
+        "Chabot College",
+        "Citrus College",
+        "City College of San Francisco",
+        "College of the Canyons",
+        "College of the Desert",
+        "Cosumnes River College",
+        "Diablo Valley College",
+        "Fullerton College",
+        "Gavilan College",
+        "Hartnell College",
+        "Laney College",
+        "Long Beach City College",
+        "Los Angeles Valley College",
+        "Mt. San Antonio College",
+        "Norco College",
+        "Pasadena City College",
+        "Rio Hondo College",
+        "San Diego Mesa College",
+        "Santa Ana College",
+        "Santa Rosa Junior College",
+        "Sierra College",
+        "Southwestern College",
+        "Ventura College",
+        "Victor Valley College",
+        "West Los Angeles College"
+      ],
+      "total_addressable": 28,
+      "credit_recs": [
+        {
+          "course": "CEM 151",
+          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)"
+        },
+        {
+          "course": "CEM 151FC",
+          "credit": "3-5 hours in Residential Finishes (Lecture)"
+        },
+        {
+          "course": "CEM 151FC",
+          "credit": "3-5 hours in Finish Carpentry (Lecture)"
+        },
+        {
+          "course": "CEM 151L",
+          "credit": "3-5 hours in Introduction to Residential Construction Lab"
+        },
+        {
+          "course": "CEM 155",
+          "credit": "3-4 hours in Construction Drawing/Blueprint Reading (Lecture)"
+        },
+        {
+          "course": "CEM 155",
+          "credit": "1-3 hours in Construction Drawing/Blueprint Reading Lab"
+        },
+        {
+          "course": "CEM 178B",
+          "credit": "3-5 hours in Residential Finishes Lab"
+        },
+        {
+          "course": "CNST 010",
+          "credit": "1-3 hours in Introduction to Construction Safety"
+        }
+      ],
+      "authoritative_recs": [
+        {
+          "credit": "3-5 hours in Introduction to Residential Construction (Lecture)",
+          "cid": "",
+          "eids": [
+            "MAPICA-CA3-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Residential Finishes (Lecture)",
+          "cid": "",
+          "eids": [
+            "MAPICA-CA3-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Finish Carpentry (Lecture)",
+          "cid": "",
+          "eids": [
+            "MAPICA-CA3-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Introduction to Residential Construction Lab",
+          "cid": "",
+          "eids": [
+            "MAPICA-CA3-1-001"
+          ]
+        },
+        {
+          "credit": "3-4 hours in Construction Drawing/Blueprint Reading (Lecture)",
+          "cid": "",
+          "eids": [
+            "MAPICA-CA3-1-001"
+          ]
+        },
+        {
+          "credit": "1-3 hours in Construction Drawing/Blueprint Reading Lab",
+          "cid": "",
+          "eids": [
+            "MAPICA-CA3-1-001"
+          ]
+        },
+        {
+          "credit": "3-5 hours in Residential Finishes Lab",
+          "cid": "",
+          "eids": [
+            "MAPICA-CA3-1-001"
+          ]
+        },
+        {
+          "credit": "1-3 hours in Introduction to Construction Safety",
+          "cid": "",
+          "eids": [
+            "MAPICA-CA3-1-001"
+          ]
+        }
+      ],
+      "exhibit_records": [
+        {
+          "id": "MAPICA-CA3-1-001",
+          "title": "Carpentry Apprenticeship",
+          "units": 20.0,
+          "lines": 8
+        }
+      ],
+      "adopter_units": {
+        "Cabrillo College": 19.0,
+        "Copper Mountain College": 1.0
+      },
+      "adopter_lines": {
+        "Cabrillo College": 7,
+        "Copper Mountain College": 1
+      },
+      "adopter_rec_idx": {
+        "Cabrillo College": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "Copper Mountain College": [
+          7
+        ]
+      },
+      "peer_units_median": 10.0,
+      "peer_units_max": 19.0,
+      "rec_units_total": 20.0
     },
     {
       "exhibit_id": "MAPICI-CBCL-1-001",
@@ -351054,6 +350358,102 @@ window.CPL_STATEWIDE = {
       "peer_units_median": 29.0,
       "peer_units_max": 29.0,
       "rec_units_total": 29.0
+    },
+    {
+      "exhibit_id": "MAPICA-AIA-1-001",
+      "exhibit_ids": [
+        "MAPICA-AIA-1-001"
+      ],
+      "title": "Carpenters Apprenticeship — Acoustical Installer",
+      "unified_title": "Carpenters Apprenticeship — Acoustical Installer",
+      "is_classified": true,
+      "issuing_agency": "Carpenters Training Committee for Northern California / Southern California Carpenters Joint Apprenticeship",
+      "training_agency": "Joint Apprenticeship Training Committee (JATC)",
+      "confidence_title": 1.0,
+      "confidence_issuer": 0.6,
+      "quality_flag": "",
+      "raw_titles": [
+        "Acoustical Installer Apprenticeship"
+      ],
+      "cpl_type": "Industry Certification",
+      "discipline": "Engineering and Industrial Technologies",
+      "sector": "Energy, Construction & Utilities",
+      "cip_sector": "46",
+      "top_codes": [
+        "68"
+      ],
+      "collaborative_type": "CCC Collaborative",
+      "adopters": 1,
+      "adopter_names": [
+        "Cabrillo College"
+      ],
+      "potential": 26,
+      "potential_names": [
+        "Bakersfield College",
+        "Chabot College",
+        "Citrus College",
+        "City College of San Francisco",
+        "College of the Canyons",
+        "College of the Desert",
+        "Cosumnes River College",
+        "Diablo Valley College",
+        "Fullerton College",
+        "Gavilan College",
+        "Hartnell College",
+        "Laney College",
+        "Long Beach City College",
+        "Los Angeles Valley College",
+        "Mt. San Antonio College",
+        "Norco College",
+        "Pasadena City College",
+        "Rio Hondo College",
+        "San Diego Mesa College",
+        "Santa Ana College",
+        "Santa Rosa Junior College",
+        "Sierra College",
+        "Southwestern College",
+        "Ventura College",
+        "Victor Valley College",
+        "West Los Angeles College"
+      ],
+      "total_addressable": 27,
+      "credit_recs": [
+        {
+          "course": "CEM 99",
+          "credit": "1-2 hours in Work Experience - Construction"
+        }
+      ],
+      "authoritative_recs": [
+        {
+          "credit": "1-2 hours in Work Experience - Construction",
+          "cid": "",
+          "eids": [
+            "MAPICA-AIA-1-001"
+          ]
+        }
+      ],
+      "exhibit_records": [
+        {
+          "id": "MAPICA-AIA-1-001",
+          "title": "Acoustical Installer Apprenticeship",
+          "units": 1.0,
+          "lines": 1
+        }
+      ],
+      "adopter_units": {
+        "Cabrillo College": 1.0
+      },
+      "adopter_lines": {
+        "Cabrillo College": 1
+      },
+      "adopter_rec_idx": {
+        "Cabrillo College": [
+          0
+        ]
+      },
+      "peer_units_median": 1.0,
+      "peer_units_max": 1.0,
+      "rec_units_total": 1.0
     },
     {
       "exhibit_id": "MAPICI-NCCJ-1-001",
@@ -449724,7 +449124,7 @@ window.CPL_STATEWIDE = {
         "disciplines": 4,
         "ccc_collaborative": 1,
         "industry_certs": 557,
-        "pct": 3.2
+        "pct": 3.3
       },
       {
         "college": "Chaffey College",
@@ -449958,7 +449358,7 @@ window.CPL_STATEWIDE = {
         "disciplines": 16,
         "ccc_collaborative": 0,
         "industry_certs": 24,
-        "pct": 0.9
+        "pct": 1.0
       },
       {
         "college": "Hartnell College",
@@ -450390,7 +449790,7 @@ window.CPL_STATEWIDE = {
         "disciplines": 3,
         "ccc_collaborative": 1,
         "industry_certs": 2,
-        "pct": 0.4
+        "pct": 0.5
       },
       {
         "college": "Palo Verde College",
@@ -450399,7 +449799,7 @@ window.CPL_STATEWIDE = {
         "disciplines": 2,
         "ccc_collaborative": 0,
         "industry_certs": 79,
-        "pct": 0.4
+        "pct": 0.5
       },
       {
         "college": "Sacramento City College",
@@ -450408,7 +449808,7 @@ window.CPL_STATEWIDE = {
         "disciplines": 2,
         "ccc_collaborative": 0,
         "industry_certs": 0,
-        "pct": 0.4
+        "pct": 0.5
       },
       {
         "college": "Los Medanos College",
@@ -450546,15 +449946,6 @@ window.CPL_STATEWIDE = {
         "pct": 0.3
       },
       {
-        "college": "CA MAP INITIATIVE COLLEGE",
-        "credit_recs": 28,
-        "exhibits": 11,
-        "disciplines": 4,
-        "ccc_collaborative": 26,
-        "industry_certs": 27,
-        "pct": 0.2
-      },
-      {
         "college": "Cerro Coso Community College",
         "credit_recs": 23,
         "exhibits": 12,
@@ -450653,24 +450044,24 @@ window.CPL_STATEWIDE = {
         "courses": 534,
         "colleges": 89,
         "ccc_collaborative": 35,
-        "pct": 40.6
+        "pct": 40.7
       },
       {
         "discipline": "Engineering and Industrial Technologies",
-        "credit_recs": 3829,
-        "exhibits": 1266,
+        "credit_recs": 3827,
+        "exhibits": 1265,
         "courses": 1642,
-        "colleges": 61,
-        "ccc_collaborative": 595,
+        "colleges": 60,
+        "ccc_collaborative": 593,
         "pct": 21.8
       },
       {
         "discipline": "Public and Protective Services",
-        "credit_recs": 1649,
-        "exhibits": 647,
-        "courses": 733,
-        "colleges": 58,
-        "ccc_collaborative": 553,
+        "credit_recs": 1642,
+        "exhibits": 643,
+        "courses": 731,
+        "colleges": 57,
+        "ccc_collaborative": 546,
         "pct": 9.4
       },
       {
@@ -450683,21 +450074,21 @@ window.CPL_STATEWIDE = {
         "pct": 3.6
       },
       {
-        "discipline": "Business and Management",
-        "credit_recs": 562,
-        "exhibits": 335,
-        "courses": 270,
-        "colleges": 52,
-        "ccc_collaborative": 68,
-        "pct": 3.2
-      },
-      {
         "discipline": "Information Technology",
         "credit_recs": 552,
         "exhibits": 321,
         "courses": 336,
         "colleges": 58,
         "ccc_collaborative": 135,
+        "pct": 3.1
+      },
+      {
+        "discipline": "Business and Management",
+        "credit_recs": 547,
+        "exhibits": 330,
+        "courses": 268,
+        "colleges": 51,
+        "ccc_collaborative": 55,
         "pct": 3.1
       },
       {
@@ -450720,11 +450111,11 @@ window.CPL_STATEWIDE = {
       },
       {
         "discipline": "Fine and Applied Arts",
-        "credit_recs": 376,
-        "exhibits": 323,
-        "courses": 292,
-        "colleges": 47,
-        "ccc_collaborative": 4,
+        "credit_recs": 372,
+        "exhibits": 321,
+        "courses": 291,
+        "colleges": 46,
+        "ccc_collaborative": 0,
         "pct": 2.1
       },
       {
@@ -450857,24 +450248,24 @@ window.CPL_STATEWIDE = {
     "by_cpl_type": [
       {
         "cpl_type": "Standardized Assessment",
-        "credit_recs": 8165,
+        "credit_recs": 8164,
         "exhibits": 3362,
-        "colleges": 89,
-        "pct": 46.4
+        "colleges": 88,
+        "pct": 46.5
       },
       {
         "cpl_type": "Industry Certification",
-        "credit_recs": 6215,
+        "credit_recs": 6188,
         "exhibits": 1547,
-        "colleges": 85,
-        "pct": 35.4
+        "colleges": 84,
+        "pct": 35.3
       },
       {
         "cpl_type": "Credit By Exam",
         "credit_recs": 2468,
         "exhibits": 1985,
         "colleges": 68,
-        "pct": 14.0
+        "pct": 14.1
       },
       {
         "cpl_type": "Portfolio Review",
@@ -450901,23 +450292,23 @@ window.CPL_STATEWIDE = {
     "by_mode_of_learning": [
       {
         "mode": "Self-study, exam preparation, other (S)",
-        "credit_recs": 9649,
+        "credit_recs": 9648,
         "exhibits": 4538,
-        "colleges": 96,
-        "pct": 54.9
+        "colleges": 95,
+        "pct": 55.0
       },
       {
         "mode": "Apprenticeships, internships, work-based learning, industry-based experiential learning (A)",
-        "credit_recs": 3554,
+        "credit_recs": 3542,
         "exhibits": 640,
-        "colleges": 48,
+        "colleges": 47,
         "pct": 20.2
       },
       {
         "mode": "Industry training (I)",
-        "credit_recs": 3187,
+        "credit_recs": 3172,
         "exhibits": 1306,
-        "colleges": 80,
+        "colleges": 79,
         "pct": 18.1
       },
       {
@@ -450973,19 +450364,19 @@ window.CPL_STATEWIDE = {
     "collaborative_analysis": [
       {
         "category": "Local",
-        "credit_recs": 15711,
+        "credit_recs": 15709,
         "exhibits": 7142,
-        "colleges": 101,
+        "colleges": 100,
         "disciplines": 23,
-        "pct": 89.4
+        "pct": 89.5
       },
       {
         "category": "CCC Collaborative",
-        "credit_recs": 1532,
+        "credit_recs": 1506,
         "exhibits": 197,
-        "colleges": 71,
-        "disciplines": 13,
-        "pct": 8.7
+        "colleges": 70,
+        "disciplines": 12,
+        "pct": 8.6
       },
       {
         "category": "Industry/Other",
@@ -451399,8 +450790,8 @@ window.CPL_STATEWIDE = {
       }
     ]
   },
-  "generated_at": "2026-11-29T06:19:00",
-  "total_credit_recs": 17579,
+  "generated_at": "2026-11-30T06:17:45",
+  "total_credit_recs": 17551,
   "cip_sectors": {
     "01": "Agricultural/Animal/Plant/Veterinary Science and Related Fields",
     "03": "Natural Resources and Conservation",
