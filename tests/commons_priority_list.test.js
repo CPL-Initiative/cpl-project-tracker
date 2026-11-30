@@ -149,6 +149,17 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
   click(x, nums[0]);
   x.w.innerWidth = 2400; x.F().layoutFront();
   check("(P3) a wide window keeps the full list beside the panel", !page.classList.contains("cmf-rail") && page.classList.contains("cmf-row-on") && page.style.getPropertyValue("--cmf-list-w") === "480px", page.className + " " + page.getAttribute("style"));
+  /* Sam's 1440 desktop: the page's content box is about 1112px (1440 less the 280px nav and the page padding). Under 1360
+     the list is the 56px rail, so the bar keeps about 576px (W - 440 - 56 - 40) instead of sticking at 360. */
+  x.w.innerWidth = 1112; x.F().layoutFront();
+  const bar1440 = 1112 - parseInt(page.style.getPropertyValue("--cmf-row-w"), 10) - 56 - 40;
+  check("(P3) ⭐ at a 1440 desktop (content width 1112) the list is the 56px rail and the bar keeps about 576px",
+    page.classList.contains("cmf-rail") && page.style.getPropertyValue("--cmf-list-w") === "56px" && page.style.getPropertyValue("--cmf-row-w") === "440px" && bar1440 === 576,
+    page.className + " " + page.getAttribute("style"));
+  x.w.innerWidth = 1359; x.F().layoutFront();
+  check("(P3) just under 1360 the list is still the rail", page.classList.contains("cmf-rail") && page.style.getPropertyValue("--cmf-list-w") === "56px", page.getAttribute("style"));
+  x.w.innerWidth = 1360; x.F().layoutFront();
+  check("(P3) at 1360 the list leaves the rail", !page.classList.contains("cmf-rail") && parseInt(page.style.getPropertyValue("--cmf-list-w"), 10) >= 320, page.getAttribute("style"));
   x.w.innerWidth = 1000; x.F().layoutFront();
 
   /* ── (P4) Escape, topmost only ── */
@@ -225,6 +236,18 @@ async function back(x) { x.w.history.back(); await settle(); x.w.dispatchEvent(n
   check("(P8) ⭐ the link and the line follow the config file", zl && zl.getAttribute("href") === "grokbot://app/v1/agent?id=00000000-1111-2222-3333-444444444444" && txt(zl) === "Open Local Subjects bot"
     && txt(z.d.getElementById("cmf-prompt-said")) === "Copied, paste it into the Local Subjects bot.", zl && zl.outerHTML);
   check("(P8) a decision-* job matches the COBI CTO bot by prefix", z.F().botFor("decision-3") && z.F().botFor("decision-3").area === "COBI CTO" && !z.F().botFor("nothing"));
+  /* The Open link is only grokbot://app/v1/agent?id= plus a UUID: another scheme or a non-UUID id draws no link, and the
+     paste line stays. */
+  for (const [label, scheme, id] of [["a javascript: scheme", "javascript:alert(1)//", BOTS.bots[0].id], ["an https: scheme", "https://example.org/agent", BOTS.bots[0].id],
+    ["a scheme with a suffix", "grokbot://app/v1/agent/x", BOTS.bots[0].id], ["a non-UUID id", "grokbot://app/v1/agent", "abc\"><script>"], ["a UUID with a tail", "grokbot://app/v1/agent", BOTS.bots[0].id + "x"]]) {
+    const bad = JSON.parse(JSON.stringify(BOTS));
+    bad.scheme = scheme; bad.bots.forEach((b) => { b.id = id; });
+    const q = load("#commons", { files: { "kb/reference/cobi_area_bots.json": bad } });
+    await q.M.boot(); await settle();
+    click(q, job(q, "held").querySelector(".cmf-job-pick")); await settle();
+    check("(P8) ⭐ " + label + " produces no Open href; the paste line stays", !q.d.getElementById("cmf-bot-link") && !q.d.querySelector("#cmf-prompt a[href]")
+      && !q.F().botHref(q.F().botFor("held")) && /paste it into the .+\.$/.test(txt(q.d.getElementById("cmf-prompt-said"))), txt(q.d.getElementById("cmf-prompt-said")));
+  }
   const none = load("#commons", { files: { "kb/reference/cobi_area_bots.json": null } });
   await none.M.boot(); await settle();
   click(none, job(none, "held").querySelector(".cmf-job-pick")); await settle();

@@ -1322,12 +1322,20 @@
   /* Each job's area bot (kb/reference/cobi_area_bots.json): its area names the status line and the Open link. A job
      entry ending in * matches by prefix (decision-*). The ids live in that file only. */
   var BOTS = { scheme: "", bots: [] };
+  /* The Open link is only grokbot://app/v1/agent?id= plus a UUID (Sam, 2026-11-30): a typo or a bad file must never
+     make a javascript: or https: link. A scheme or id off the allowlist draws no link; the paste line stays. */
+  var BOT_SCHEME = "grokbot://app/v1/agent", BOT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  function botScheme(s) { return String(s || "") === BOT_SCHEME ? BOT_SCHEME : ""; }
+  function botHref(bot) {
+    if (!bot || botScheme(BOTS.scheme) !== BOT_SCHEME || !BOT_ID.test(String(bot.id || ""))) return null;
+    return BOT_SCHEME + "?id=" + encodeURIComponent(String(bot.id));
+  }
   function botFor(key) {
     var hit = null;
     (BOTS.bots || []).forEach(function (b) {
       (b.jobs || []).forEach(function (j) { j = String(j); if (!hit && (j === key || (j.slice(-1) === "*" && String(key).indexOf(j.slice(0, -1)) === 0))) hit = b; });
     });
-    return hit && hit.id && hit.area && BOTS.scheme ? hit : null;
+    return hit && hit.id && hit.area ? hit : null;
   }
   function pasteLine(bot) { return bot ? "paste it into the " + bot.area + " bot." : "paste it into the COBI chat in Grok Bot."; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -1413,7 +1421,8 @@
     var close = closeX("cmf-prompt-close");
     var pre = el("pre", { cls: "cmf-note", id: "cmf-note", text: jobNote(it, n, JOBS.items.length) });
     var said = el("p", { cls: "cmf-note-said", id: "cmf-prompt-said", role: "status", text: cap(pasteLine(bot)) });
-    var link = bot ? el("a", { cls: "cmf-bot-link", id: "cmf-bot-link", href: BOTS.scheme + "?id=" + encodeURIComponent(bot.id), text: "Open " + bot.area + " bot" }) : null;
+    var href = botHref(bot);
+    var link = href ? el("a", { cls: "cmf-bot-link", id: "cmf-bot-link", href: href, text: "Open " + bot.area + " bot" }) : null;
     var next = el("button", { type: "button", cls: "cmn-word", id: "cmf-note-next", text: "Next job" });
     var box = el("div", { cls: "cmf-prompt", id: "cmf-prompt", role: "group", "aria-labelledby": "cmf-note-h" }, [
       el("div", { cls: "cmf-prompt-top" }, [el("h3", { cls: "cmf-note-h", id: "cmf-note-h", tabindex: "-1", text: "Bot prompt for job " + n }), close]),
@@ -1627,6 +1636,10 @@
   /* [ main + bar | row panel | Priority List ]: from 900px up the view keeps VIEW_MIN; where the three cannot fit, the
      list narrows to its least, then the panel to its least (320px), then the list to its numbers. Below 900px the panel is a full-width sheet and the list a rail. */
   var ROW_W = { def: 440, min: 320 }, RAIL_W = 56;
+  /* With both side panels open, the list turns to its numbers whenever the page's content width is under 1360px: there,
+     keeping the list at its least (320) would leave the main view's bar under a 560px floor (560 + 440 + 320 + 40 = 1360;
+     Sam, 2026-11-30, the 1440 desktop where "Frees" broke mid-word). JOBS_W.viewMin stays 360 for the list-closed case. */
+  var BAR_FLOOR = 560, RAIL_BELOW = BAR_FLOOR + ROW_W.def + 320 + 40;
   function layoutFront() {
     var page = document.querySelector(".cmf-page");
     if (!page) return;
@@ -1642,7 +1655,8 @@
       else if (JOBS_W.closed) rowW = Math.max(ROW_W.min, Math.min(pref, W - JOBS_W.viewMin - gap));
       else {
         var lw = Math.max(JOBS_W.min, jobsWidth() || JOBS_W.def), avail = W - JOBS_W.viewMin - 2 * gap;
-        if (pref + lw <= avail) { rowW = pref; listW = lw; }
+        if (W < RAIL_BELOW) { rail = true; listW = RAIL_W; rowW = Math.max(ROW_W.min, Math.min(pref, avail - RAIL_W)); }
+        else if (pref + lw <= avail) { rowW = pref; listW = lw; }
         else if (pref + JOBS_W.min <= avail) { rowW = pref; listW = JOBS_W.min; }
         else if (ROW_W.min + JOBS_W.min <= avail) { rowW = Math.max(ROW_W.min, avail - JOBS_W.min); listW = JOBS_W.min; }   /* both at their least, still side by side */
         else { rail = true; listW = RAIL_W; rowW = Math.max(ROW_W.min, Math.min(pref, avail - RAIL_W)); }
@@ -2904,7 +2918,7 @@
       M.readiness = subjReadiness(r[7], r[3]);
       M.platforms = {}; M.allColleges = ((r[1] && r[1].colleges) || []).length || null;
       ((r[1] && r[1].colleges) || []).forEach(function (c) { if (c && c.platform) M.platforms[c.platform] = (M.platforms[c.platform] || 0) + 1; });
-      if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: String(r[10].scheme || ""), bots: r[10].bots };
+      if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: botScheme(r[10].scheme), bots: r[10].bots };
       if (opts.job) JOBS_PICK.n = opts.job;   /* #commons/jobs/<n>: the job the Priority List selects */
       render(root, M, opts);
       /* The Subjects card's figures, with the live saves on top; a failed read keeps the status files' lines. */
@@ -3487,7 +3501,7 @@
   window.CPL_COMMONS_FRONT = { boot: boot, model: model, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
-    layoutFront: layoutFront, botFor: botFor, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldLine: heldLine, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldLine: heldLine, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED };
 })();
