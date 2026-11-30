@@ -92,3 +92,28 @@ session's to land: it checked merge-ready (one new file, absent on `main`, no ch
 was not merged.
 
 Opening line: *Greetings, you are SkyPuffin (Session 757), see SkyTern's handoff — `docs/session_757_handoff.md` — let's keep rolling with our queue.*
+
+## Late S756
+
+**(a) The eLumen guest road is loaded, all seven tenants** (read run 46312672023; insert-only; each receipt rolls back
+by its keys):
+
+| Tenant | Rows inserted | Receipt |
+|---|---|---|
+| West Valley | 1,958 | `kb/receipts/course_outcomes_elumen_westvalley_46320954368.json` |
+| De Anza | 3,571 | `kb/receipts/course_outcomes_elumen_deanza_46322539783.json` |
+| Marin | 2,289 | `kb/receipts/course_outcomes_elumen_marin_46325079956.json` |
+| Solano | 1,800 | `kb/receipts/course_outcomes_elumen_solano_46326598265.json` |
+| Antelope Valley | 2,228 | `kb/receipts/course_outcomes_elumen_avc_46330105506.json` |
+| Porterville | 1,140 | `kb/receipts/course_outcomes_elumen_porterville_46333498800.json` |
+| Lemoore | 852 | `kb/receipts/course_outcomes_elumen_westhillslemoore_46333767678.json` |
+
+Total 13,838 rows. The loader skipped only hard stops; a score of 30 loaded with its flag (Sam, 2026-11-28).
+
+**(b) El Camino #3994 was green-pending at sign-off.** Its reconcile set general education 24-34 to 24 on six local
+degrees (02481, 02487, 02527, 38839, 38949, 43992), and no load has posted run 46326569714, so those live rows still
+read 24-34. SkyPuffin decides whether a reread posts them, and checks Delta's rescored records (07445, 14773, 43462,
+43463, 43492, 45193, 45194, 45195) the same way.
+
+**(c) De Anza's 1,280 scores of 30** are D-prefixed codes that miss the active-program join. They wait on a look at
+the join before anyone rescores them.
