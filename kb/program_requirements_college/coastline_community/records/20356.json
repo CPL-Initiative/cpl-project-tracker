@@ -5,11 +5,11 @@
  "title": "Management",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
  "source_url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-coa/",
- "record_shape": 4,
+ "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 6666,
+  "input_tokens": 7830,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 6666,
-    "output_tokens": 2956,
+    "input_tokens": 7830,
+    "output_tokens": 3004,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,49 @@
     "model": null
    }
   ],
-  "output_tokens": 2956,
+  "output_tokens": 3004,
   "output_tokens_details": {
-   "thinking_tokens": 765
+   "thinking_tokens": 699
   },
   "service_tier": "standard",
-  "inference_geo": "global"
+  "inference_geo": "global",
+  "speed": "standard"
  },
- "cost_usd": 0.08578,
- "ms": 22540,
- "seconds": 22.8,
+ "cost_usd": 0.0914,
+ "ms": 22665,
+ "seconds": 35.6,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 29,
+   "placed": 27,
    "listed": 30,
-   "share": 0.967,
+   "share": 0.9,
    "missing": [
-    "CMSTC140"
+    "CMSTC140",
+    "ECONC170",
+    "ECONC175"
    ],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 0,
-   "codes": [],
-   "flagged": [],
+   "count": 2,
+   "codes": [
+    "ECONC2001",
+    "ECONC2002"
+   ],
+   "flagged": [
+    "ECONC2001",
+    "ECONC2002"
+   ],
    "pass": true
   },
   "arithmetic": {
-   "pass": false,
-   "status": "unequal",
+   "pass": true,
+   "status": "equal",
    "computed": [
     24.0,
     24.0
@@ -72,9 +81,9 @@
     24.0,
     26.0
    ],
-   "why": [
-    "the blocks sum to 24.0-24.0; the catalog states 24.0-26.0"
-   ]
+   "against": "program",
+   "why": [],
+   "short_high": true
   },
   "repeated": {
    "codes": [],
@@ -95,7 +104,10 @@
    "not_verbatim": [],
    "pass": true
   },
-  "pass": false
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": true
  },
  "record": {
   "program": {
@@ -106,7 +118,20 @@
     "max": 26
    },
    "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
    "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
    "outcomes": [
     "Effectively communicate solutions to business problems, using appropriate language and tools and demonstrating understanding of business terms and concepts.",
     "Analyze and recommend effective business decisions/solutions using a systematic, evaluative, and data-driven approach.",
@@ -348,18 +373,18 @@
       "catalog_addition": false
      },
      {
-      "code": "ECON C170",
+      "code": "ECON C2001",
       "units": null,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
-      "code": "ECON C175",
+      "code": "ECON C2002",
       "units": null,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "PHIL C140",
@@ -399,18 +424,27 @@
    {
     "code": "CMST C140",
     "why": "not in the text"
+   },
+   {
+    "code": "ECON C170",
+    "why": "not in the text; catalog lists ECON C2001 Principles of Microeconomics instead"
+   },
+   {
+    "code": "ECON C175",
+    "why": "not in the text; catalog lists ECON C2002 Principles of Macroeconomics instead"
    }
   ],
   "notes": [
-   "Concentration courses print no units beside them; units left null.",
-   "CMST C100 as the 'or' alternative to BUS C110 in the core prints no units; left null.",
-   "Concentration rule: 'Select a minimum of 6 units from one concentration below' (courses may not have been used to complete Core requirements); each concentration recorded as a block in option group 'Required Concentration'.",
-   "Concentration: Technology lists only CIS C100 or CIS C205 or CYBR C101 as 'or' rows; read as one choice with alternatives, yet the concentration requires 6 units, so the student presumably takes two of these three courses. Reviewer should check.",
-   "COMM C1000 is printed with former code '(COMM C110)'.",
-   "Work Experience BUS C281-C284 are variable-unit 'or' options (1-4 units per state file).",
-   "Program learning outcomes are printed on the certificate's own page.",
-   "Footnotes: '#' courses are required in the Business Administration 2.0 AS-T; '*' courses also satisfy Cal-GETC; GE pattern not applicable to this certificate."
+   "Concentration courses print no units beside them; units left null rather than taken from the state file.",
+   "CMST C100 as the alternative to BUS C110 in the core prints no units; left null.",
+   "Required Concentration: 'Select a minimum of 6 units from one concentration below'; each concentration recorded as a choose_units block of 6 in option_group 'Required Concentration'. Courses may not have been used to complete Core requirements (e.g., CMST C100).",
+   "Concentration: Technology lists only one 'or' chain (CIS C100 or CIS C205 or CYBR C101), which appears to yield only one 3-unit course, short of the 6-unit minimum; reviewer should check whether these are meant as separate choices.",
+   "CIS C100 and CYBR C101 appear in both the Technology and General Management Studies concentrations.",
+   "ECON C2001 and ECON C2002 are not in the closed list (state file has ECON C170/C175, likely renumbered); recorded as catalog additions.",
+   "Program learning outcomes printed on the certificate's overview tab; recorded for this award.",
+   "Certificate lists 'Not Financial Aid Eligible'; Total Units 24-26."
   ]
  },
- "extracted_run": "38445051060"
+ "extracted_run": "46373735661",
+ "catalog_year": "2026-2027"
 }
