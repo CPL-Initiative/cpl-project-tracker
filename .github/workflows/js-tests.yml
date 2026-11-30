@@ -1333,6 +1333,10 @@ jobs:
       - name: No hard gates, the confidence bar and its flags (S752)
         if: matrix.shard == 5
         run: python3 tests/program_confidence_bar_s752_test.py
+      # S758 (Sam, 2026-11-30, call 1): a person's confirm raises the bar; its absence never lowers it.
+      - name: A confirm raises the confidence bar, never lowers it (S758)
+        if: matrix.shard == 5
+        run: python3 tests/program_confidence_confirm_s758_test.py
       # S753 (COBIx's procedure note, Sam 2026-11-29): only HARD_RULES may keep a record out of collection; a
       # refusal, a load skip or a check field outside the stated lists fails here.
       - name: No hard gates, guarded (S753)
