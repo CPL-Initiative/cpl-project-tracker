@@ -1196,6 +1196,11 @@ jobs:
       - name: Course renumbers S740 at Shasta and Los Angeles Trade-Technical (cited pairs, the fresh score)
         if: matrix.shard == 5
         run: python3 tests/program_renumbers_s740_test.py
+      # S758: El Camino's renumbered BUS and noncredit ESL courses, each pair derived from the filed records' text
+      # and the state's title and units; what a fresh score moves with them read; 40635 stays an empty list.
+      - name: Course renumbers S758 at El Camino (derived pairs, the fresh score)
+        if: matrix.shard == 5
+        run: python3 tests/program_renumbers_s758_elcamino_test.py
       # S740 at Cabrillo (s740d): the 13 records s720b held, read again by key: 7 collected with named gaps (no new
       # kind), 6 held (four on a reconcile wording rule, one on no proved live run, one with no kind).
       - name: Cheap piles S740 at Cabrillo (the earlier holds, named gaps, the plan)
