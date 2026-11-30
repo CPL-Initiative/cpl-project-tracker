@@ -1,13 +1,13 @@
 {
  "_about": "Snapshot-tier metrics for the public CPL Fact Sheet (fact-sheet/). Sourced from the same MAP Custom Reporting Module exhibit data as COBI's headline KPI cards, so the two never diverge. Refreshed by the daily dashboard cron.",
- "_as_of": "2026-11-29T06:19:50.310Z",
+ "_as_of": "2026-11-30T06:18:41.845Z",
  "credit_recommendations": {
-  "total": "17,579",
-  "ccc": "1,532",
-  "local": "16,047",
+  "total": "17,551",
+  "ccc": "1,506",
+  "local": "16,045",
   "by_type": [
-   "Standardized Assessment: 8,165",
-   "Industry Certification: 6,215",
+   "Standardized Assessment: 8,164",
+   "Industry Certification: 6,188",
    "Credit By Exam: 2,468",
    "Portfolio Review: 469",
    "Military: 160"
@@ -22,29 +22,29 @@
  "statewide_exhibits": {
   "total": "162",
   "program_areas": "12",
-  "distinct_credit_recs": "1,320",
-  "adoptions": "1,519",
-  "adopting_colleges": "70",
+  "distinct_credit_recs": "1,294",
+  "adoptions": "1,493",
+  "adopting_colleges": "69",
   "by_sector": [
    {
     "sector": "Construction Technology",
     "exhibits": 54,
-    "credit_recs": 175,
-    "adoptions": 175,
+    "credit_recs": 157,
+    "adoptions": 157,
     "could_adopt": 0
    },
    {
     "sector": "Welding",
     "exhibits": 24,
-    "credit_recs": 213,
-    "adoptions": 268,
+    "credit_recs": 212,
+    "adoptions": 267,
     "could_adopt": 27
    },
    {
     "sector": "Fire Technology",
     "exhibits": 18,
-    "credit_recs": 305,
-    "adoptions": 358,
+    "credit_recs": 303,
+    "adoptions": 356,
     "could_adopt": 44
    },
    {
@@ -85,8 +85,8 @@
    {
     "sector": "Real Estate",
     "exhibits": 2,
-    "credit_recs": 37,
-    "adoptions": 51,
+    "credit_recs": 32,
+    "adoptions": 46,
     "could_adopt": 12
    },
    {
@@ -124,9 +124,9 @@
   ]
  },
  "articulating_colleges": {
-  "total": "104",
+  "total": "103",
   "originating": "91",
-  "adopting_ccc": "70"
+  "adopting_ccc": "69"
  },
  "veteran_sprint": {
   "star_colleges": "72",

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-29T16:35:08Z",
+ "written_at": "2026-11-30T06:26:04Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15699,
+     "n": 15721,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -34,14 +34,14 @@
    ],
    "issues": [
     {
-     "n": 1735,
+     "n": 1741,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 2848,
+     "n": 2820,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -63,15 +63,15 @@
    ],
    "machine": {
     "what": "the last college read",
-    "at": "2026-11-29T10:45:38Z",
+    "at": "2026-11-30T00:04:03Z",
     "every_hours": null
    },
    "facts": {
     "active": 20282,
-    "complete": 15699,
-    "failing": 1735,
-    "unread": 2848,
-    "records": 19041,
+    "complete": 15721,
+    "failing": 1741,
+    "unread": 2820,
+    "records": 19069,
     "colleges": 118,
     "outside_active": 1607,
     "confirmed": 33,
@@ -285,7 +285,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-11-29T06:23:55+00:00",
+    "at": "2026-11-30T06:23:56+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -502,7 +502,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-11-29T06:19:59Z",
+    "at": "2026-11-30T06:18:53Z",
     "every_hours": 24
    },
    "facts": {
@@ -515,7 +515,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-11-29",
+    "scanned_at": "2026-11-30",
     "procedures_on": 6
    },
    "sources": [
@@ -579,7 +579,7 @@
     {
      "n": 95390,
      "of": null,
-     "words": "outcomes read from 27,191 courses at 39 colleges",
+     "words": "outcomes read from 45,276 courses at 59 colleges",
      "open": "#coci-lookup"
     }
    ],
@@ -588,37 +588,53 @@
    ],
    "facts": {
     "outcomes": 95390,
-    "courses": 27191,
+    "courses": 45276,
     "colleges": [
      "allan_hancock",
+     "antelope_valley",
+     "bakersfield",
      "berkeley_city",
      "cabrillo",
+     "cerritos",
      "chabot",
      "city_of_san_francisco",
      "coastline_community",
      "college_of_alameda",
+     "college_of_marin",
      "college_of_the_redwoods",
      "college_of_the_siskiyous",
      "columbia",
      "contra_costa",
      "crafton_hills",
      "cuesta",
+     "de_anza",
      "diablo_valley",
+     "east_los_angeles",
      "feather_river",
      "golden_west",
      "irvine_valley",
      "lake_tahoe_community",
      "laney",
      "las_positas",
+     "lemoore",
+     "los_angeles_city",
+     "los_angeles_harbor",
+     "los_angeles_mission",
+     "los_angeles_pierce",
+     "los_angeles_southwest",
+     "los_angeles_trade_technical",
+     "los_angeles_valley",
      "los_medanos",
      "merritt",
      "mission",
      "modesto_junior",
      "moreno_valley",
      "mt_san_antonio",
+     "napa_valley",
      "norco",
      "orange_coast",
      "palomar",
+     "porterville",
      "rio_hondo",
      "riverside_city",
      "saddleback",
@@ -627,14 +643,18 @@
      "san_diego_miramar",
      "san_diego_of_continuing_education",
      "santa_ana",
+     "santa_barbara_city",
      "santiago_canyon",
-     "shasta"
+     "shasta",
+     "solano_community",
+     "west_los_angeles",
+     "west_valley"
     ],
-    "reads": 86
+    "reads": 105
    },
    "machine": {
     "what": "the last outline read",
-    "at": "2026-11-23T09:01:50Z",
+    "at": "2026-11-30T00:58:35Z",
     "every_hours": null
    },
    "sources": [
@@ -761,7 +781,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1735,
+    "n": 1741,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -769,7 +789,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2848,
+    "n": 2820,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -797,8 +817,8 @@
     "title": "Common Exhibit Reference",
     "kind": "not_shrinking",
     "n": 600,
-    "was": 584,
-    "since": "2026-11-22",
+    "was": 597,
+    "since": "2026-11-23",
     "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "the subject fill, then a curator (kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj"
@@ -1069,7 +1089,7 @@
   "eleven": 37,
   "max": 32,
   "lines": 4239,
-  "at": "2026-11-29T06:21:11+00:00",
+  "at": "2026-11-30T06:20:12+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
