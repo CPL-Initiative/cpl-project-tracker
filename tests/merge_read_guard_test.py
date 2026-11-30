@@ -113,6 +113,45 @@ def main():
                     "bash -c 'gh pr view 12'", "echo mergePullRequest", "sh -c 'git merge origin/main'"):
             rc, body = run(bash(cmd), st, T0 + 10)
             checks.append(("Bash `%s` passes" % cmd, rc == 0 and body == {}))
+        # The `gh` route (Sam, 2026-11-30: the built-in GitHub MCP server was retired mid-session): a `gh api` read
+        # of the PR's comments stamps, and one REST `gh api -X PUT .../pulls/N/merge` then passes the same 3-minute test.
+        def ghread(cmd, session="s1"):
+            return {"hook_event_name": "PostToolUse", "session_id": session, "tool_name": "Bash",
+                    "tool_input": {"command": cmd}, "tool_response": {"stdout": "[]"}}
+        MERGE_CMD = "gh api -X PUT repos/CPL-Initiative/cpl-project-tracker/pulls/4100/merge -f merge_method=squash -f sha=abc"
+        with tempfile.TemporaryDirectory() as g:
+            rc, body = run(bash(MERGE_CMD), g, T0)
+            checks.append(("gh: a REST merge with no read is denied, and names the gh read", rc == 0 and denied(body)
+                           and "issues/N/comments --paginate" in (body.get("hookSpecificOutput") or {}).get("permissionDecisionReason", "")))
+            run(ghread("gh api repos/CPL-Initiative/cpl-project-tracker/issues/4100/comments --paginate"), g, T0)
+            rc, body = run(bash(MERGE_CMD), g, T0 + 60)
+            checks.append(("gh: ⭐ a REST merge a minute after a gh read of its comments passes", rc == 0 and body == {}))
+            rc, body = run(bash(MERGE_CMD), g, T0 + 4 * 60)
+            checks.append(("gh: a REST merge four minutes after the read is denied", rc == 0 and denied(body)))
+            rc, body = run(bash(MERGE_CMD.replace("4100", "4101")), g, T0 + 60)
+            checks.append(("gh: a read of one PR does not let another merge", rc == 0 and denied(body)))
+            rc, body = run(dict(bash(MERGE_CMD), session_id="s2"), g, T0 + 60)
+            checks.append(("gh: another session's read does not count", rc == 0 and denied(body)))
+            for cmd in ("gh pr merge 4100 --squash",
+                        "gh api -X PUT repos/CPL-Initiative/cpl-project-tracker/pulls/4100/ccr/auto_merge",
+                        "gh api graphql -f query='mutation { mergePullRequest(input: {pullRequestId: \"x\"}) { clientMutationId } }'",
+                        MERGE_CMD + " && gh pr merge 4100",
+                        MERGE_CMD + "; " + MERGE_CMD.replace("4100", "4101"),
+                        "gh api repos/CPL-Initiative/cpl-project-tracker/pulls/4100/merge"):
+                rc, body = run(bash(cmd), g, T0 + 60)
+                checks.append(("gh: ⭐ right after a read, `%s` is still refused" % cmd[:70], rc == 0 and denied(body)))
+        with tempfile.TemporaryDirectory() as g:
+            run(ghread("gh api -X POST repos/o/r/issues/7/comments -f body=hi"), g, T0)
+            rc, body = run(bash("gh api -X PUT repos/o/r/pulls/7/merge"), g, T0 + 10)
+            checks.append(("gh: posting a comment is no read", rc == 0 and denied(body)))
+        with tempfile.TemporaryDirectory() as g:
+            run(ghread("bash -c 'gh api \"repos/o/r/pulls/8/reviews?per_page=100\"'"), g, T0)
+            rc, body = run(bash("gh api --method PUT /repos/o/r/pulls/8/merge"), g, T0 + 10)
+            checks.append(("gh: a wrapped reviews read with a query string stamps, and --method PUT merges", rc == 0 and body == {}))
+        with tempfile.TemporaryDirectory() as g:
+            run(read(number=9, session="s1"), g, T0)
+            rc, body = run(bash("gh api -X PUT repos/CPL-Initiative/cpl-project-tracker/pulls/9/merge"), g, T0 + 10)
+            checks.append(("gh: an MCP read stamps for a gh merge too (one stamp)", rc == 0 and body == {}))
         rc, body = run(None, st, T0, raw=json.dumps({"hook_event_name": "PreToolUse", "tool_name": "Bash",
                                                       "tool_input": {"command": ["not", "a", "string"]}}))
         checks.append(("a Bash input the guard cannot read fails open", rc == 0 and not denied(body)))

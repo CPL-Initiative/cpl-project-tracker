@@ -211,7 +211,7 @@ LESSON_MARK = "# cpl-lesson-hook"
 LESSONS = [
     ("PreToolUse", "mcp__github__merge_pull_request|mcp__github__enable_pr_auto_merge|Bash",
      "scripts/merge_read_guard.py"),
-    ("PostToolUse", "mcp__github__issue_read|mcp__github__pull_request_read",
+    ("PostToolUse", "mcp__github__issue_read|mcp__github__pull_request_read|Bash",
      "scripts/merge_read_guard.py"),
     ("PreToolUse", "mcp__github__add_issue_comment|mcp__github__update_issue_comment|"
      "mcp__github__create_pull_request|mcp__github__update_pull_request|Bash",

@@ -147,3 +147,84 @@ One writer per college. The conductor holds every Supabase call, every load and 
 - No COBIx lane PR is open; the `cobix/lane1-*` and `cobix/lane2-*` branches date from Nov 28.
 
 Spend line: conductor model Fable 5.2 as configured (`get_session` absent, serving model unconfirmed); session cost not available (`get_session` absent); paid reads $8.72 (collection), workers on Fable 5.2, no Opus worker; records collected 101 new (live count at 09:20Z) and 39 replaced by reread; outline rows added 0; substantive PRs merged 0 (#4000 and the land PR #4001 green and unmerged behind the merge block; CPLBrain#886 and #887 merged).
+
+
+## Daytime session, SkyPuffin (S757 daytime), 2026-11-30
+
+Sam's plain Commons session of 2026-11-30, the side session the night's *The side session* names. Per the daytime rule
+(`d-daytime-session-appends-handoff-s683`) it adds this section; the opening, the moniker (SkyShearwater) and the
+opening line above stay the night's. **A light checkpoint:** lanes moved `commons` (under 20 KB; #3992's HOLD
+paragraph, S756's eLumen paragraph and #3989's line moved verbatim to `docs/roadmap_archive_8.md`, *(S757 daytime
+checkpoint)*) and `program-requirements-harvest` (El Camino off *NEXT from S756*). Skipped: steps 2, 3, 5 (no KB note),
+7 (the pipeline did not move), 4 (no retired text beyond the archive), 11 (the vault note is the conductor's) and 12
+(`kb/status/**`, which needs Supabase). Rows drafted for the conductor: `kb/receipts/cpl_memory_s757_day_rows_2026-11-30.sql` (8).
+
+### What shipped (merged by Sam)
+
+- **#3992:** the Jobs sidebar replaces Needs you, after Sam's look. SkyPuffin merged `main` into it first and resolved
+  `kb/status/commons_data.json` by rebuilding (`kb/_build_commons_data_status.py`), never by hand.
+- **#3997:** `docs/reference/engineering_ui_practices.md`, *Fix it as high up as you can (Sam, 2026-11-29)*.
+- **#3998** (`24ba43575`): the College Collections ETA in one unit per series (programs collected = complete plus gaps
+  noted); headline days marked `counting_change` (Nov 28, Nov 29) draw dashed and add only their rise in complete to
+  the pace; SLO and objective daily bars. `kb/_build_commons_data_status.py` stamps `commons_history.json` `outcomes`
+  from every live read and is its one writer (Nov 29 restamped 29,634 and 22,844). Sam's compact Phase 1 Dates widget
+  (his diff, `commons_front.js`); `kb/_collected_first_listed.py` stamps `collected_first` {day: [named, bar]} from
+  every census (backfilled from 46 census commits; 696 named Nov 19 to 28, 1,185 bar Nov 29), run by
+  `harvest-gap-census.yml`, checked by `check_generated.sh`. A rule day is only a `counting_change` day. Guards
+  `tests/commons_eta_one_unit.test.js`, `tests/commons_phase1_widget.test.js`. COBIx reviewed on the thread.
+- **Rereads on `main`:** El Camino, 6 records (general education 24-34 to 24; reconcile 46326569714, reread
+  46339525285) and San Joaquin Delta, 8 (reconcile 46313940813, reread 46339528560); receipts committed; all 14 rows
+  carry their reconcile run (read live).
+- Sam's routine (06:13Z) proceeded past this session under #3998's declared scope. SkyPuffin trial-merged its PRs on
+  `main` (no conflicts, generated files current, Commons tests pass) and Sam merged #4001, #4000, #3999 and dependabot
+  #3383 in that order. The night's merge block is cleared for those four.
+
+### Open for Sam (no default changed)
+
+1. **The pace rule:** COBIx's finding 1 asks whether a `counting_change` day stays out of the pace whole; the shipped
+   rule adds its rise in complete. Sam: *"hold for new instructions"*.
+2. **Row height:** the Phase 1 stat table's row-name buttons are 15px in 17px rows and fail WCAG 2.2 target size
+   (`npm run a11y -- commons-front-open`); 24px rows make the widget about 209px.
+3. *Soonest* (the newer week) dates later than *Latest*.
+
+### In flight at sign-off
+
+`claude/s757-priority-list`: Sam's *Priority List panel* note of 2026-11-30 (renames the Jobs sidebar; Write a Bot
+Prompt with the area bots in `kb/reference/cobi_area_bots.json`; a Detailed View bottom bar; the row panel beside the
+list). A worker is building it; no PR yet. The next session finishes it, opens the PR and leaves the merge to Sam.
+
+### NEXT for the night (from the lanes)
+
+- Harvest *NEXT from S756*: Diablo Valley 8, Los Medanos 7, Citrus 7, Mission 2, Taft 2, Hartnell 1, one at a time.
+- The night's list above stands from item 2 on (Irvine Valley, the falses, the lookup's captures, Cosumnes River's
+  guard). Item 6 is free now: #3998 has merged, so a Sky PR may touch its files.
+- Commons: the Priority List PR; the open questions above stay Sam's. The ESL monthly pass is due (the lint, 32 days).
+
+### Standing notes
+
+- **Sessions cannot merge.** The merge-read guard hook refuses a `gh` merge and the GitHub MCP merge tool is retired in
+  these sessions, so Sam merges by hand. Trial-merge on `main`, report green, and hand him the order.
+- Resolve a generated-file conflict by rebuilding with its generator, never by hand.
+- Let go: the brief named no PR subscription, check-in or artifact watch held by this session; drop any the conductor
+  still holds.
+
+Spend: not available; start not recorded to 2026-11-30T14:45Z.
+
+Counts: the session's PRs merged 3 (#3992, #3997, #3998, plus the routine's #4001, #4000, #3999 and dependabot #3383 merged by Sam after trial merges); records reread 14 (El Camino 6, San Joaquin Delta 8); outline rows added 0.
+
+### Daytime addendum, SkyPuffin (S757 daytime), 2026-11-30 15:45Z: EMERGENCY checkpoint
+
+An emergency checkpoint at the context limit (Rule 9a). Not refreshed: the INDEX rebuild, the To-Do feed, the pipeline
+tab, kb/README, the root README, the lessons docs, KB notes, the vault session note and the wiki candidates.
+
+- **#4003 merged (Sam):** the merge-read guard takes the `gh` route. A `gh api` GET of a PR's `issues/N/comments`,
+  `pulls/N/comments` or `pulls/N/reviews` stamps the read; one REST `gh api -X PUT repos/O/R/pulls/N/merge` passes the
+  same 3-minute test. `gh pr merge`, graphql merges, the `.../ccr/auto_merge` endpoint and two merges in one line stay
+  refused. Sessions can merge again: read the thread with `gh api ... --paginate`, then merge in the same step. A
+  session started before 15:40Z runs `python3 scripts/check_hooks_live.py --fix` from a checkout of `main` first.
+  `f-sessions-cannot-merge-s757d` is superseded by `d-gh-merge-after-gh-read-s757d`.
+- **#4004 open, HOLD for Sam:** the Priority List (Sam's note of 2026-11-30), branch `claude/s757-priority-list`, head
+  eb9cef7a. Built by a worker; 40/40 new test, the rewritten Commons tests pass, no new a11y failure. Known: at 1440
+  with both side panels open the Detailed View bar sits at its 360px minimum and the held table's "Frees" header
+  breaks mid-word. Open for Sam: shrink the Priority List to its rail sooner? Never merge before he looks.
+- Still open for Sam: the Phase 1 stat table's row height (target size), and the counting-change pace rule.

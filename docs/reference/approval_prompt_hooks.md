@@ -16,6 +16,11 @@ related:
 
 ## 2026-11-14 (S652, SkyAvocet): two lesson hooks that only refuse (#3306)
 
+**2026-11-30 (S757 daytime, Sam's go):** the built-in GitHub MCP server was retired for the organization, so the guard
+also takes the `gh` route. A `gh api` GET of `repos/O/R/issues/N/comments`, `pulls/N/comments` or `pulls/N/reviews`
+stamps the read (PostToolUse on Bash), and one REST `gh api -X PUT repos/O/R/pulls/N/merge` passes the same 3-minute
+test. `gh pr merge`, graphql merges, the `.../ccr/auto_merge` endpoint, and a merge beside another merge stay refused.
+
 - `scripts/merge_read_guard.py` denies `merge_pull_request` unless this session read that PR's comments
   (`pull_request_read` `get_comments`, `get_review_comments` or `get_reviews`, or `issue_read` `get_comments`) in
   the last 3 minutes, in any repository, and always denies `enable_pr_auto_merge`, `gh pr merge`, a `gh api`

@@ -193,8 +193,8 @@ def main():
                            t in m.split("|") for t in ("mcp__github__merge_pull_request",
                                                        "mcp__github__enable_pr_auto_merge", "Bash"))
                            for e, m, c in lesson_cmds)
-                       and any(e == "PostToolUse" and "issue_read" in m and "pull_request_read" in m
-                               for e, m, _ in lesson_cmds)))
+                       and any(e == "PostToolUse" and "issue_read" in m and "pull_request_read" in m and "Bash" in m.split("|")
+                               for e, m, _ in lesson_cmds)))   # a `gh api` read stamps too (Sam, 2026-11-30)
         checks.append(("the clock guard matches the comment, PR and Bash tools",
                        any("clock_time_guard.py" in c and all(t in m for t in (
                            "add_issue_comment", "create_pull_request", "update_pull_request", "Bash"))
