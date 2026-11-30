@@ -1319,6 +1319,11 @@ jobs:
       - name: Found pages, round 2 (S750, the request, the scorer at zero listed, the measured opt-in)
         if: matrix.shard == 5
         run: python3 tests/program_requirements_found_pages_s750_test.py
+      # The self-test tests its oracle (S758, the Southwestern #4001 lesson): a filed page that does not name the
+      # program, beside a found page that does, is an oracle suspect, never a false. Pure stdlib.
+      - name: Harvest lookup self-test oracle suspects
+        if: matrix.shard == 4
+        run: python3 tests/program_requirements_oracle_suspect_s758_test.py
       # S752 (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28): every harvest gate becomes a 0-100
       # confidence bar plus a public flag; what stays hard (a known-wrong page, rule B) is still refused.
       # S752: the no_state_course_list rule (a found page whose state lists no course, collected with the gap named).
