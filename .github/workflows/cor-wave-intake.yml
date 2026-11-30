@@ -11,15 +11,18 @@ name: COR wave intake
 #   the intake test and a dry load of every folder, commits to cor-wave/<wave> (never claude/**, never
 #   kb/course_outcomes/.load, so the push-triggered load cannot fire), checks the commit with the size guard, and
 #   opens "COR wave <wave> (data)" with the dry-run counts per college and a link to this run. A pull request opened
-#   with GITHUB_TOKEN starts no CI, so this run is its test record. No database call.
+#   with GITHUB_TOKEN starts no CI, so this run is its test record: it writes its result as the commit status
+#   cor-wave-intake on the branch head, where the merge gate reads it (COBIx on #4013, item 3). No database call.
 #
-# mode=load (dispatch on cor-wave/<wave>, only under the wave-merge rule once it is on main: a cobi-cto comment
-#   starting <!-- cobix --> that says "No blockers" and names the branch's current head, and green intake, tests and
-#   size guard on that head): reruns the intake and the standing test, checks the branch's files are the drop's,
-#   loads each folder with the service key (kb/_course_outcomes_load.py, insert-only), stops at the first error,
-#   commits kb/receipts/course_outcomes_grok_<slug>_<run>.json to the branch (a failed batch's receipt too), and
-#   adds the posted, inserted and kept counts and each receipt's rollback line to the pull request body. It never
-#   merges: the merge is a step the session takes after the load succeeds.
+# mode=load (dispatch on MAIN with wave and head_sha, in the live-counts environment, only under the wave-merge rule:
+#   a cobi-cto comment starting <!-- cobix --> that says "No blockers" and names head_sha, and a green
+#   cor-wave-intake status on it): refuses unless cor-wave/<wave>'s head is head_sha, then takes from that commit the
+#   read files alone (kb/course_outcomes/grok_*/read_*.json) as data; main's intake, standing test and loader run on
+#   them, so no code from the branch runs with the service key (COBIx on #4013, item 1). It checks the files are the
+#   drop's, loads each folder (insert-only), stops at the first error, and pushes one receipts-only commit onto
+#   head_sha: kb/receipts/course_outcomes_grok_<slug>_<load run>.json, keyed by this load's GITHUB_RUN_ID (the
+#   loader's --run), a failed batch's receipt too. It adds the counts and each receipt's undo line to the pull request
+#   body and writes the cor-wave-intake status on the receipt commit. It never merges.
 on:
   workflow_dispatch:
     inputs:
@@ -28,15 +31,21 @@ on:
         required: true
         type: string
       mode:
-        description: 'dry (on main: intake, dry load, open the PR) or load (on cor-wave/<wave>: load, receipts)'
+        description: 'dry (intake, dry load, open the PR) or load (load the branch head_sha names, receipts). Both on main.'
         required: true
         type: choice
         options: [dry, load]
         default: dry
+      head_sha:
+        description: 'mode=load: the cor-wave/<wave> head COBIx checked (40 hex); the load refuses any other head'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: write
   pull-requests: write
+  statuses: write
 
 concurrency:
   group: cor-wave-intake-${{ inputs.wave }}
@@ -45,6 +54,7 @@ concurrency:
 env:
   WAVE: ${{ inputs.wave }}
   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  HEAD_SHA: ${{ inputs.head_sha }}
 
 jobs:
   dry:
@@ -130,6 +140,14 @@ jobs:
           python3 scripts/repo_size_guard.py --base "$GITHUB_SHA"
           git push -q origin "HEAD:refs/heads/$BRANCH"
           echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
+          echo "WAVE_HEAD=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Write the result on the branch head (status cor-wave-intake)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$WAVE_HEAD" -f state=success -f context=cor-wave-intake \
+            -f target_url="$RUN_URL" -f description="intake, standing and intake tests, size guard, dry load: green"
 
       - name: Open "COR wave <wave> (data)"
         env:
@@ -150,10 +168,14 @@ jobs:
             echo '```'
             echo "</details>"
             echo
-            echo "Merge rule: a COR collection wave PR loads and merges under the wave-merge rule once that rule is on"
-            echo "main: green intake, tests and size guard, and a cobi-cto comment starting \`<!-- cobix -->\` that says"
-            echo "\"No blockers\" and names the current head SHA. Then dispatch this workflow with mode=load on"
-            echo "\`$BRANCH\`; it commits each receipt and adds its counts and rollback line below. The workflow never merges."
+            echo "Head checked by this run: \`$WAVE_HEAD\` (commit status \`cor-wave-intake\`: success)."
+            echo
+            echo "Merge rule: a COR collection wave PR loads and merges under the wave-merge rule: a green"
+            echo "\`cor-wave-intake\` status on the head and a cobi-cto comment starting \`<!-- cobix -->\` that says"
+            echo "\"No blockers\" and names that head. Then dispatch this workflow on main with mode=load, wave=$WAVE and"
+            echo "head_sha=<that head>. The load adds one receipts-only commit after the checked head:"
+            echo "\`kb/receipts/course_outcomes_grok_<slug>_<load run>.json\`, keyed by the load's GITHUB_RUN_ID, each with"
+            echo "its undo line below, and writes the same status on it. The workflow never merges."
           } > "$RUNNER_TEMP/body.md"
           gh pr create -R "$GITHUB_REPOSITORY" --base main --head "$BRANCH" \
             --title "COR wave $WAVE (data)" --body-file "$RUNNER_TEMP/body.md"
@@ -161,15 +183,18 @@ jobs:
   load:
     if: inputs.mode == 'load'
     runs-on: ubuntu-latest
+    # Main only (the environment's branch policy): the code that holds the service key is always main's.
+    environment: live-counts
     timeout-minutes: 60
     steps:
-      - name: Refuse a bad wave name, a ref other than cor-wave/<wave>, or a missing key
+      - name: Refuse a bad wave name or head, a ref other than main, or a missing key
         env:
           HAS_KEY: ${{ secrets.COR_DROPS_DEPLOY_KEY != '' }}
         run: |
           set -euo pipefail
           [[ "$WAVE" =~ ^w[0-9]+[a-z]?$ ]] || { echo "wave '$WAVE' is not w<n> or w<n><letter>"; exit 1; }
-          [ "$GITHUB_REF" = "refs/heads/cor-wave/$WAVE" ] || { echo "mode=load runs on cor-wave/$WAVE, not $GITHUB_REF"; exit 1; }
+          [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "head_sha must be the 40-hex head COBIx checked"; exit 1; }
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "mode=load runs on main, not $GITHUB_REF"; exit 1; }
           [ "$HAS_KEY" = "true" ] || { echo "the repository secret COR_DROPS_DEPLOY_KEY is not set"; exit 1; }
 
       - uses: actions/checkout@v7
@@ -186,20 +211,37 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Intake check again, and the branch holds exactly the drop's files
+      - name: Take the wave's read files from head_sha as data, and only those
+        run: |
+          set -euo pipefail
+          git fetch -q --depth=1 origin "refs/heads/cor-wave/$WAVE"
+          got=$(git rev-parse FETCH_HEAD)
+          [ "$got" = "$HEAD_SHA" ] || { echo "cor-wave/$WAVE is at $got, not head_sha $HEAD_SHA: nothing loads"; exit 1; }
+          git ls-tree -r --name-only "$HEAD_SHA" -- kb/course_outcomes \
+            | grep -E '^kb/course_outcomes/grok_[a-z0-9_]+/read_[0-9]+_p[0-9]+of[0-9]+\.json$' > "$RUNNER_TEMP/reads.txt" || true
+          [ -s "$RUNNER_TEMP/reads.txt" ] || { echo "head_sha holds no grok_ read file"; exit 1; }
+          while read -r f; do
+            mkdir -p "$(dirname "$f")"
+            git show "$HEAD_SHA:$f" > "$f"
+          done < "$RUNNER_TEMP/reads.txt"
+          echo "$(wc -l < "$RUNNER_TEMP/reads.txt") read file(s) taken from $HEAD_SHA; every script is main's ($GITHUB_SHA)"
+
+      - name: Intake check again, and the files are the drop's
         run: |
           set -euo pipefail
           python3 scripts/cor_drop_intake.py drops "$WAVE" --summary "$RUNNER_TEMP/summary.json"
           python3 - "$RUNNER_TEMP/summary.json" <<'PY'
-          import filecmp, glob, json, os, sys
+          import filecmp, json, os, sys
           s = json.load(open(sys.argv[1]))
           bad = []
           for f in s["folders"]:
               here = os.path.join("kb", "course_outcomes", f["folder"])
               for fn in f["files"]:
-                  if not filecmp.cmp(os.path.join(s["wave_dir"], f["folder"], fn), os.path.join(here, fn), shallow=False):
-                      bad.append("%s/%s differs from the drop" % (f["folder"], fn))
-          print("\n".join(bad) or "the branch holds the drop's files")
+                  mine = os.path.join(here, fn)
+                  if not os.path.exists(mine) or not filecmp.cmp(os.path.join(s["wave_dir"], f["folder"], fn), mine,
+                                                                 shallow=False):
+                      bad.append("%s/%s is not the drop's file at head_sha" % (f["folder"], fn))
+          print("\n".join(bad) or "head_sha holds the drop's files")
           sys.exit(1 if bad else 0)
           PY
           python3 -c 'import json,sys; [print(f["folder"], f["kind"]) for f in json.load(open(sys.argv[1]))["folders"]]' \
@@ -222,35 +264,37 @@ jobs:
             fi
           done < "$RUNNER_TEMP/folders.txt"
 
-      - name: Commit the receipts to the branch
+      - name: Commit the receipts onto head_sha (receipts only) and push to the branch
         if: always()
         run: |
           set -euo pipefail
+          ls kb/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json >/dev/null 2>&1 || { echo "No receipt."; exit 0; }
+          mkdir -p "$RUNNER_TEMP/receipts"
+          cp kb/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json "$RUNNER_TEMP/receipts/"
+          git checkout -q -f -B "cor-wave/$WAVE" "$HEAD_SHA"
+          cp "$RUNNER_TEMP"/receipts/*.json kb/receipts/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kb/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json 2>/dev/null || true
-          if git diff --cached --quiet; then echo "No receipt."; exit 0; fi
-          git commit -q -m "Receipts: COR wave $WAVE load (run $GITHUB_RUN_ID)"
-          for i in 1 2 3 4; do
-            git pull -q --rebase origin "cor-wave/$WAVE" && git push -q origin "HEAD:cor-wave/$WAVE" && exit 0
-            sleep $((i * 5))
-          done
-          exit 1
+          git add kb/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json
+          git commit -q -m "Receipts: COR wave $WAVE load (run $GITHUB_RUN_ID), receipts only, after $HEAD_SHA"
+          # A plain push: if the branch moved past head_sha, it refuses and the receipts stay in this run's log.
+          git push -q origin "HEAD:refs/heads/cor-wave/$WAVE"
+          echo "RECEIPT_HEAD=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
-      - name: Add the counts and rollback lines to the PR body
+      - name: Add the counts and undo lines to the PR body; write the status on the receipt commit
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           LOAD_OUTCOME: ${{ steps.load.outcome }}
         run: |
           set -euo pipefail
-          ls kb/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json >/dev/null 2>&1 || { echo "No receipt to report."; exit 0; }
+          ls "$RUNNER_TEMP"/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json >/dev/null 2>&1 || { echo "No receipt to report."; exit 0; }
           number=$(gh pr list -R "$GITHUB_REPOSITORY" --head "cor-wave/$WAVE" --base main --state open \
             --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository == false)][0].number // empty')
           [ -n "$number" ] || { echo "no open pull request for cor-wave/$WAVE"; exit 1; }
-          python3 - "$GITHUB_RUN_ID" > "$RUNNER_TEMP/load.md" <<'PY'
+          python3 - "$GITHUB_RUN_ID" "$RUNNER_TEMP/receipts" > "$RUNNER_TEMP/load.md" <<'PY'
           import glob, json, os, sys
-          run = sys.argv[1]
+          run, folder = sys.argv[1], sys.argv[2]
 
           def ranges(ids):
               """The receipt's ids as an exact delete: contiguous runs become BETWEEN clauses."""
@@ -263,18 +307,21 @@ jobs:
                   i = j + 1
               return " or ".join(out)
 
-          print("**Load, run [%s](%s)** (%s)" % (run, os.environ["RUN_URL"],
-                "succeeded" if os.environ["LOAD_OUTCOME"] == "success" else "STOPPED: do not merge"))
+          print("**Load, run [%s](%s)** of head `%s` (%s). The receipt commit `%s` after it is receipts only."
+                % (run, os.environ["RUN_URL"], os.environ["HEAD_SHA"],
+                   "succeeded" if os.environ["LOAD_OUTCOME"] == "success" else "STOPPED: do not merge",
+                   os.environ.get("RECEIPT_HEAD") or "not pushed"))
           print()
-          for path in sorted(glob.glob("kb/receipts/course_outcomes_grok_*_%s.json" % run)):
+          for path in sorted(glob.glob(os.path.join(folder, "course_outcomes_grok_*_%s.json" % run))):
               r = json.load(open(path))
               ids = [k["id"] for k in r.get("inserted_keys") or []]
               line = ("delete from public.course_outcomes where %s;" % ranges(ids)) if ids else "nothing inserted"
               if len(line) > 3000:
                   line = "the receipt's rollback (%d ids; too long for this body)" % len(ids)
-              print("- `%s`: posted %d, inserted %d, kept %d, skipped %d%s. Receipt `%s`. Undo: `%s`" % (
-                  r["host"], r["posted"], r["inserted"], r["kept"], r["skipped"],
-                  "; ERROR " + r["error"] if r.get("error") else "", path, line))
+              print("- `%s`: posted %d, inserted %d, kept %d, skipped %d%s. Receipt `kb/receipts/%s` (keyed by this "
+                    "load's run id). Undo: `%s`" % (r["host"], r["posted"], r["inserted"], r["kept"], r["skipped"],
+                                                    "; ERROR " + r["error"] if r.get("error") else "",
+                                                    os.path.basename(path), line))
               if r.get("rollback_by_key_if_error"):
                   print("  - A batch failed; it may have committed. Undo by key: `%s`"
                         % " ".join(r["rollback_by_key_if_error"].split()))
@@ -282,3 +329,8 @@ jobs:
           { gh pr view "$number" -R "$GITHUB_REPOSITORY" --json body --jq .body; echo; cat "$RUNNER_TEMP/load.md"; } \
             > "$RUNNER_TEMP/body.md"
           gh pr edit "$number" -R "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body.md"
+          if [ -n "${RECEIPT_HEAD:-}" ]; then
+            state=$([ "$LOAD_OUTCOME" = "success" ] && echo success || echo failure)
+            gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$RECEIPT_HEAD" -f state="$state" -f context=cor-wave-intake \
+              -f target_url="$RUN_URL" -f description="load of $HEAD_SHA: $LOAD_OUTCOME; this commit adds receipts only"
+          fi

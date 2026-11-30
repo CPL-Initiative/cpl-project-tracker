@@ -37,21 +37,26 @@ def step_index(job, pred):
 
 
 on = DOC.get(True, DOC.get("on"))
-check("workflow_dispatch is the only trigger, with wave and mode (dry or load, default dry)",
+check("workflow_dispatch is the only trigger, with wave, mode (dry or load, default dry) and head_sha",
       list(on) == ["workflow_dispatch"]
-      and set(on["workflow_dispatch"]["inputs"]) == {"wave", "mode"}
+      and set(on["workflow_dispatch"]["inputs"]) == {"wave", "mode", "head_sha"}
       and on["workflow_dispatch"]["inputs"]["mode"]["options"] == ["dry", "load"]
       and on["workflow_dispatch"]["inputs"]["mode"]["default"] == "dry", on)
-check("permissions are contents and pull-requests write, nothing else",
-      DOC["permissions"] == {"contents": "write", "pull-requests": "write"}, DOC["permissions"])
+check("permissions are contents, pull-requests and statuses write, nothing else",
+      DOC["permissions"] == {"contents": "write", "pull-requests": "write", "statuses": "write"}, DOC["permissions"])
 check("the two jobs run on their mode", JOBS["dry"]["if"] == "inputs.mode == 'dry'"
       and JOBS["load"]["if"] == "inputs.mode == 'load'")
 check("the wave reaches a shell through env only, and is checked before use",
       "${{ inputs.wave }}" not in "".join(s.get("run") or "" for j in JOBS for s in JOBS[j]["steps"])
       and all('[[ "$WAVE" =~ ^w[0-9]+[a-z]?$ ]]' in (JOBS[j]["steps"][0].get("run") or "") for j in JOBS))
-check("dry runs on main only; load on cor-wave/<wave> only",
-      '[ "$GITHUB_REF" = "refs/heads/main" ]' in JOBS["dry"]["steps"][0]["run"]
-      and '[ "$GITHUB_REF" = "refs/heads/cor-wave/$WAVE" ]' in JOBS["load"]["steps"][0]["run"])
+check("both modes run on main; the load in the main-only live-counts environment, so its code is always main's "
+      "(COBIx on #4013, item 1)",
+      all('[ "$GITHUB_REF" = "refs/heads/main" ]' in JOBS[j]["steps"][0]["run"] for j in JOBS)
+      and JOBS["load"].get("environment") == "live-counts" and "environment" not in JOBS["dry"])
+check("load: refuses unless head_sha is 40 hex and is cor-wave/<wave>'s head",
+      '[[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]]' in JOBS["load"]["steps"][0]["run"]
+      and 'git fetch -q --depth=1 origin "refs/heads/cor-wave/$WAVE"' in runs("load")
+      and '[ "$got" = "$HEAD_SHA" ]' in runs("load"))
 
 for job in JOBS:
     drops = [s for s in JOBS[job]["steps"] if (s.get("with") or {}).get("repository") == "CPL-Initiative/cor-collection-drops"]
@@ -84,11 +89,18 @@ check("dry: opens 'COR wave <wave> (data)' with the counts and this run's link",
       and "$RUN_URL" in dry)
 
 load = runs("load")
-li = step_index("load", lambda s: s.get("id") == "load")
+li = li_ = step_index("load", lambda s: s.get("id") == "load")
 check("load: the intake and the standing test run before the load step",
       step_index("load", lambda s: "cor_drop_intake.py" in (s.get("run") or "")) < li
       and step_index("load", lambda s: "course_outcomes_objectives_standing_test.py" in (s.get("run") or "")) < li)
-check("load: the branch's files must be the drop's", "filecmp.cmp" in load)
+check("load: takes only grok_ read files from head_sha, as data, before the intake runs; never checks the branch "
+      "out before the load",
+      "grep -E '^kb/course_outcomes/grok_[a-z0-9_]+/read_[0-9]+_p[0-9]+of[0-9]+\\.json$'" in load
+      and 'git show "$HEAD_SHA:$f" > "$f"' in load
+      and step_index("load", lambda s: "git show" in (s.get("run") or ""))
+      < step_index("load", lambda s: "cor_drop_intake.py" in (s.get("run") or ""))
+      and step_index("load", lambda s: "git checkout" in (s.get("run") or "")) > li_)
+check("load: the files must be the drop's", "filecmp.cmp" in load)
 lstep = JOBS["load"]["steps"][li]
 check("load: the service key is read at the load step alone; each folder loads without --dry; the first error stops it",
       lstep.get("env", {}).get("SUPABASE_SERVICE_KEY") == "${{ secrets.SUPABASE_SERVICE_KEY }}"
@@ -96,11 +108,18 @@ check("load: the service key is read at the load step alone; each folder loads w
       and '--host "$folder" --kind "$kind"; then' in lstep["run"] and "--dry" not in lstep["run"]
       and "exit 1" in lstep["run"])
 after = JOBS["load"]["steps"][li + 1:]
-check("load: the receipts are committed to the branch and the PR body gains counts and undo lines, even after a failure",
+check("load: a receipts-only commit onto head_sha, a plain push, the PR body's counts and undo lines and the status "
+      "on the receipt commit, even after a failure",
       len(after) == 2 and all(s.get("if") == "always()" for s in after)
-      and 'kb/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json' in after[0]["run"]
-      and 'git push -q origin "HEAD:cor-wave/$WAVE"' in after[0]["run"]
-      and "gh pr edit" in after[1]["run"] and "delete from public.course_outcomes where" in after[1]["run"])
+      and 'git checkout -q -f -B "cor-wave/$WAVE" "$HEAD_SHA"' in after[0]["run"]
+      and 'git add kb/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json' in after[0]["run"]
+      and "git add" in after[0]["run"] and after[0]["run"].count("git add") == 1
+      and 'git push -q origin "HEAD:refs/heads/cor-wave/$WAVE"' in after[0]["run"] and "--force" not in after[0]["run"]
+      and "gh pr edit" in after[1]["run"] and "delete from public.course_outcomes where" in after[1]["run"]
+      and "receipts only" in after[1]["run"] and "statuses/$RECEIPT_HEAD" in after[1]["run"])
+check("dry: writes its green result as the commit status cor-wave-intake on the head it pushed (COBIx on #4013, item 3)",
+      'statuses/$WAVE_HEAD" -f state=success -f context=cor-wave-intake' in dry
+      and dry.index("git push") < dry.index("statuses/$WAVE_HEAD") < dry.index("gh pr create"))
 check("nothing in the workflow merges", not re.search(r"gh pr merge|merge_pull_request|--auto|pulls/.*/merge", TEXT))
 
 for job in JOBS:

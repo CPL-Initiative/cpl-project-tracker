@@ -57,7 +57,6 @@ PENDING = {
     ("college-contacts-harvest.yml", "apply"): ("branch", "dispatched on claude/ branches by the contacts harvest"),
     ("course-outcomes-load.yml", "load"): ("branch", "push to claude/** fires it; the other session's step 11 does"),
     ("course-outline-census.yml", "census"): ("branch", "push to claude/** fires it"),
-    ("cor-wave-intake.yml", "load"): ("branch", "dispatched on cor-wave/<wave> by the wave-merge rule (S758)"),
     ("cpl-landing-pages.yml", "sync"):("branch", "push to claude/** fires it; recent runs on claude/ branches"),
     ("cpl-news.yml", "harvest"): ("branch", "push to claude/** fires it, though its last 30 runs were on main"),
     ("daily-dashboard.yml", "update-dashboard"): ("daily", "the daily run; its own PR after group 1 runs on schedule"),
