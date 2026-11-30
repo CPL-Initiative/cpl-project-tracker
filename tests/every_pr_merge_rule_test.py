@@ -61,9 +61,8 @@ HYGIENE = (("an older SHA does not count", r"older sha"),
            ("another login is not the check", r"(any other|another) login"))
 THREE_HOLDS = ("kb/migrations/.apply", "delete of college- or person-entered data",
                "funding figures published to colleges")
-ON_THE_CHECK = ("data loads", "kb_curation", "cpl_memory", "a public page's first go-live", "this rule's own pr")
-NOT_HOLDS = ("merge button only", "for that act", "push-triggered", "session's reading", "sam merges this rule's pr",
-             "stays as written", "public pages still wait", "other data loads")
+ON_THE_CHECK = ("data loads", "kb_curation", "cpl_memory", "a public page's first go-live")
+NOT_HOLDS = ("merge button only", "for that act", "push-triggered", "session's reading", "stays as written", "public pages still wait", "other data loads")
 
 for name, text in SECTIONS.items():
     low = text.lower()
@@ -106,6 +105,13 @@ for name, text in (("branch_policy.md", policy), ("sam_rulings.md", rulings)):
     check(f"{name}: COBIx's relay on #4014 and #4011", "#4014" in text and "#4011" in text)
 check("branch_policy.md: every PR in this repo, whatever files it changes",
       "Every PR in `CPL-Initiative/cpl-project-tracker`, whatever files it changes" in policy)
+for name in SECTIONS:
+    check(f"{name}: this rule's own PR is not on the check list", "and this rule's own pr" not in SECTIONS[name].lower())
+for name in ("branch_policy.md", "sam_rulings.md"):
+    check(f"{name}: Sam merges this rule's PR himself", "Sam merges this rule's PR himself" in SECTIONS[name])
+    check(f"{name}: Sam's words, i will merge 4024", '"i will merge 4024"' in SECTIONS[name])
+check("sam_rulings.md: he picked the option labeled COBIx's three",
+      'he picked the option labeled "COBIx\'s three"' in SECTIONS["sam_rulings.md"])
 check("branch_policy.md: a public KB merge stays a hold", "a public KB merge stays a hold" in policy)
 
 claude_raw = raw("CLAUDE.md")

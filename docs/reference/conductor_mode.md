@@ -152,7 +152,7 @@ at the top of each piece of work so Sam can change the dial before it runs.
   still commits its receipt with a one-line undo, and the morning brief lists every merge. It supersedes in scope
   the morning's signed-in Commons rule. Only three acts still wait for Sam (his words, "COBIx's three"): a migration apply (a committed `kb/migrations/.apply`), a delete of college- or person-entered data, and
   funding figures published to colleges. Everything else merges on the green `test` and COBIx's check: data loads, live
-  `kb_curation` and `cpl_memory` writes, a public page's first go-live, and this rule's own PR. Tracker PRs only; the
+  `kb_curation` and `cpl_memory` writes, and a public page's first go-live. Tracker PRs only; the
   public KB repo is outside it, and a public KB merge waits for Sam
   ([`branch_policy`](branch_policy.md#every-tracker-pr-sam-2026-11-30)).
 - A COR collection wave PR loads by its own rule (Sam, 2026-11-30, wave merge rule set 12:02 PM PT): once the

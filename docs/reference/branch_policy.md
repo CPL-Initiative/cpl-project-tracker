@@ -254,7 +254,10 @@ head, only these still wait for Sam's go:
 3. funding figures published to colleges.
 
 **Everything else merges on the green `test` and COBIx's check:** data loads (the receipt with its one-line undo, listed
-in the morning brief), live `kb_curation` and `cpl_memory` writes, a public page's first go-live, and this rule's own PR.
+in the morning brief), live `kb_curation` and `cpl_memory` writes, and a public page's first go-live.
+
+**This rule's own PR.** Sam merges this rule's PR himself (in session, the afternoon of 2026-11-30: *"i will merge
+4024"*).
 
 **Tracker PRs only.** The rule covers PRs in this repo. The public KB repo (`CPL-Initiative/cpl-knowledge-base`) is
 outside it, and a public KB merge stays a hold.

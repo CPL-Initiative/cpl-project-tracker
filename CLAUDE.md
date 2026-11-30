@@ -574,7 +574,7 @@ against, and the toggle history are in
     undo, and the morning brief lists every merge. Only three acts still wait for Sam (his words, "COBIx's three"):
     a migration apply (a committed `kb/migrations/.apply`), a delete of college- or person-entered data, and funding
     figures published to colleges. Everything else merges on the green `test` and COBIx's check: data loads, live
-    `kb_curation` and `cpl_memory` writes, a public page's first go-live, and this rule's own PR. Tracker PRs only;
+    `kb_curation` and `cpl_memory` writes, and a public page's first go-live. Tracker PRs only;
     the public KB repo is outside it. It supersedes
     the signed-in Commons rule (8:12 AM PT) in scope for the merge. Full rule:
     [`branch_policy`](docs/reference/branch_policy.md#every-tracker-pr-sam-2026-11-30).
