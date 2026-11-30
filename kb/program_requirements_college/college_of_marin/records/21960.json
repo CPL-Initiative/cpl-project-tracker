@@ -1,0 +1,318 @@
+{
+ "college": "College of Marin",
+ "control_number": "21960",
+ "shape": "certificate",
+ "title": "Dental Assisting: Registered",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-dental-assisting-registered-fall-2026-credit-noncredit",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6617,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6617,
+    "output_tokens": 1732,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1732,
+  "output_tokens_details": {
+   "thinking_tokens": 316
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.06111,
+ "ms": 13464,
+ "seconds": 13.8,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 14,
+   "codes": [
+    "DENT172",
+    "DENT174",
+    "DENT176",
+    "DENT178",
+    "DENT180",
+    "DENT182",
+    "DENT183",
+    "DENT184",
+    "DENT186",
+    "DENT187",
+    "DENT188",
+    "DENT190",
+    "DENT192",
+    "DENT192A"
+   ],
+   "flagged": [
+    "DENT172",
+    "DENT174",
+    "DENT176",
+    "DENT178",
+    "DENT180",
+    "DENT182",
+    "DENT183",
+    "DENT184",
+    "DENT186",
+    "DENT187",
+    "DENT188",
+    "DENT190",
+    "DENT192",
+    "DENT192A"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    31.5,
+    31.5
+   ],
+   "stated": [
+    31.5,
+    31.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 9,
+   "courses": 0,
+   "count": 9,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in Dental Assisting, Registered",
+   "measure": "units",
+   "total_units": {
+    "min": 31.5,
+    "max": 31.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Perform the components of preventive and restorative dentistry including nutritional diet analysis, oral hygiene instruction, caries detection, pit and fissure sealants, and coronal polishing procedures.",
+    "Explain the ethical parameters of the Dental Law as it relates to the dental assistant.",
+    "Expose intraoral and extraoral dental radiographs for the patient's oral health assessment.",
+    "Take and pour diagnostic impressions used for study models.",
+    "Assist the dentist at chairside with regards to moisture control, oral evacuation, instrument transfers, charting, and dental patient emergencies.",
+    "Manipulate dental materials for restorative dental procedures.",
+    "Sterilize instruments and disinfect dental equipment to prevent cross contamination following OSHA compliance.",
+    "Seek entry-level employment in the dental field.",
+    "Sit for the State Registered Dental Assisting Examination and the Dental National Board."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "1. First Semester",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 12.5,
+     "max": 12.5
+    },
+    "courses": [
+     {
+      "code": "DENT172",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DENT174",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DENT176",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DENT180",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DENT182",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "2. Second Semester",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 16,
+     "max": 16
+    },
+    "courses": [
+     {
+      "code": "DENT178",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DENT183",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DENT184",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DENT186",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DENT187",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DENT188",
+      "units": 6,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DENT190",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "3. Summer Session",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "DENT192",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DENT192A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; every course recorded with catalog_addition true.",
+   "Summer Session says 'Complete the following number of credits: 3' (Total 3 Units), but the two listed courses (DENT192 1.5 + DENT192A 1) sum to only 2.5 units; recorded as choose_units minimum 3. Reviewer should check whether DENT192 units or the block total is misprinted, or whether both courses are simply required.",
+   "Block totals 12.5 + 16 + 3 equal the printed program total of 31.5 units.",
+   "The outcome 'Seek entry-level employment in the dental field' mentions the dental field; not recorded as a career since it appears only within an outcome statement."
+  ]
+ },
+ "extracted_run": "46371045074",
+ "catalog_year": "2026-2027"
+}

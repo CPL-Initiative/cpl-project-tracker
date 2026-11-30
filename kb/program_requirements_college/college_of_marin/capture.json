@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 155,
  "with_closed_list": 94,
- "started": "2026-11-23T08:05:14Z",
+ "started": "2026-11-30T06:38:56Z",
  "elumen": {
   "catalog": "current",
   "read": "publish/content",
@@ -35,13 +35,13 @@
  "banner_h1": null,
  "catalog_lookup": {
   "self_test": {
-   "tested": 87,
-   "hits": 20,
-   "recall": 0.23,
+   "tested": 89,
+   "hits": 79,
+   "recall": 0.888,
    "false": 0,
    "false_off_own": 1,
    "false_no_claims": 1,
-   "shared": 2,
+   "shared": 0,
    "false_matches": [
     {
      "control_number": "45456",
@@ -61,525 +61,640 @@
     }
    ],
    "searches": false,
+   "score": 88,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 61,
   "by_result": {
-   "not_searched": 61
+   "found": 14,
+   "not_matched": 47
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 14,
+  "found_active": 14,
+  "found_pages": 14,
+  "found_programs": [
    {
     "control_number": "03363",
     "title": "Architecture",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-architecture-spring-2020-credit-noncredit",
+    "h1": "A.S. in Architecture",
+    "page_title": "A.S. in Architecture",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "03364",
     "title": "Biology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03367",
-    "title": "Business Management",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03368",
-    "title": "Real Estate",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-biology-fall-2026-credit-noncredit",
+    "h1": "A.S. in Biology",
+    "page_title": "A.S. in Biology",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "03371",
     "title": "Communications, Mass Communications",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03375",
-    "title": "Computer Information Systems: Desktop Publishing Specialty",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03379",
-    "title": "Engineering, Transfer",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03380",
-    "title": "Engineering Technology",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03382",
-    "title": "Automotive Master Repair Technician",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03383",
-    "title": "Master Collision Repair",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03385",
-    "title": "Machine and Metals Technology",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-communication-mass-communications-fall-2026-credit-noncredit",
+    "h1": "A.A. in Communication, Mass Communications",
+    "page_title": "A.A. in Communication, Mass Communications",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
    },
    {
     "control_number": "03388",
     "title": "Drama",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03390",
-    "title": "Applied Design: Two-dimensional",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03392",
-    "title": "Modern Language, General",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-drama-fall-2026-credit-noncredit",
+    "h1": "A.A. in Drama",
+    "page_title": "A.A. in Drama",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "03393",
     "title": "French",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-french-fall-2026-credit-noncredit",
+    "h1": "A.A. in French",
+    "page_title": "A.A. in French",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "03395",
     "title": "Spanish",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03396",
-    "title": "Nursing: Registered",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03397",
-    "title": "Medical Assisting: Administrative and Clinical",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-spanish-fall-2026-credit-noncredit",
+    "h1": "A.A. in Spanish",
+    "page_title": "A.A. in Spanish",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "03398",
     "title": "Dental Assisting: Registered",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03399",
-    "title": "English",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03404",
-    "title": "Physics",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03405",
-    "title": "Chemistry",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-dental-assisting-registered-fall-2026-credit-noncredit",
+    "h1": "A.S. in Dental Assisting, Registered",
+    "page_title": "A.S. in Dental Assisting, Registered",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "03406",
     "title": "Geology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03408",
-    "title": "Administration of Justice",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03411",
-    "title": "Social Science",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03413",
-    "title": "Ethnic Studies",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03415",
-    "title": "History",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03416",
-    "title": "Geography",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03420",
-    "title": "Natural Science",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-geology-fall-2026-credit-noncredit",
+    "h1": "A.S. in Geology",
+    "page_title": "A.S. in Geology",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "03421",
     "title": "Humanities",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "07633",
-    "title": "Business Administration -- Transfer",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "07635",
-    "title": "Applied Accounting",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "07660",
-    "title": "Design, Applied--Interior",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "07665",
-    "title": "University Transfer",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "12087",
-    "title": "Behavioral Science",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "12469",
-    "title": "Computer Information Systems: Microcomputer Manager Specialt",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "12470",
-    "title": "Computer Information Systems: Microcomputer Programmer",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "12471",
-    "title": "Applied Design: Three-dimensional",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "15422",
-    "title": "Medical Assisting : Administrative",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "15423",
-    "title": "Medical Assisting: Clinical",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "15465",
-    "title": "Automotive Electrical/Performance Technician",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "15466",
-    "title": "Automotive Emissions/Performance Technician",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "15468",
-    "title": "Automotive Chassis Repair Technician",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "15542",
-    "title": "International Studies",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "19787",
-    "title": "Physical Sciences",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "21933",
-    "title": "Business, General",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "21934",
-    "title": "Applied Accounting",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "21937",
-    "title": "Real Estate",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "21939",
-    "title": "Certified Shorthand Reporter",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "21947",
-    "title": "Computer Information Systems: Microcomputer Manager Specialt",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "21948",
-    "title": "Computer Information Systems: Microcomputer Programmer",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "21953",
-    "title": "Automotive Master Repair Technician",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "21954",
-    "title": "Master Collision Repair",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-humanities-fall-2026-credit-noncredit",
+    "h1": "A.A. in Humanities",
+    "page_title": "A.A. in Humanities",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "21955",
     "title": "Machine and Metals Technology",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "21956",
-    "title": "Medical Assisting: Clinical",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "21959",
-    "title": "Medical Assisting: Administrative and Clinical",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-in-machine-and-metals-technology-fall-2022-credit-noncredit",
+    "h1": "Certificate of Achievement in Machine and Metals Technology",
+    "page_title": "Certificate of Achievement in Machine and Metals Technology",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "21960",
     "title": "Dental Assisting: Registered",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "21961",
-    "title": "Early Childhood Education",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-dental-assisting-registered-fall-2026-credit-noncredit",
+    "h1": "Certificate of Achievement in Dental Assisting, Registered",
+    "page_title": "Certificate of Achievement in Dental Assisting, Registered",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "21962",
     "title": "Administration of Justice",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-administration-of-justice-summer-2020-credit-noncredit",
+    "h1": "Certificate of Achievement, Administration of Justice",
+    "page_title": "Certificate of Achievement, Administration of Justice",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "35295",
     "title": "Italian",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-italian-fall-2023-credit-noncredit",
+    "h1": "A.A. in Italian",
+    "page_title": "A.A. in Italian",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "36356",
     "title": "Film, Television, and Electronic Media",
     "award": "A.S. T Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://marin.elumenapp.com/catalog/current/program,as-t-film-television-and-electronic-media-fall-2026-credit-noncredit",
+    "h1": "AS-T Film, Television, and Electronic Media",
+    "page_title": "AS-T Film, Television, and Electronic Media",
+    "awards": [
+     "adt"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "03367",
+    "title": "Business Management",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03368",
+    "title": "Real Estate",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03375",
+    "title": "Computer Information Systems: Desktop Publishing Specialty",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03379",
+    "title": "Engineering, Transfer",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03380",
+    "title": "Engineering Technology",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03382",
+    "title": "Automotive Master Repair Technician",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03383",
+    "title": "Master Collision Repair",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03385",
+    "title": "Machine and Metals Technology",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03390",
+    "title": "Applied Design: Two-dimensional",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03392",
+    "title": "Modern Language, General",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03396",
+    "title": "Nursing: Registered",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03397",
+    "title": "Medical Assisting: Administrative and Clinical",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03399",
+    "title": "English",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03404",
+    "title": "Physics",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03405",
+    "title": "Chemistry",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03408",
+    "title": "Administration of Justice",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03411",
+    "title": "Social Science",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03413",
+    "title": "Ethnic Studies",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03415",
+    "title": "History",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03416",
+    "title": "Geography",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03420",
+    "title": "Natural Science",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "07633",
+    "title": "Business Administration -- Transfer",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "07635",
+    "title": "Applied Accounting",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "07660",
+    "title": "Design, Applied--Interior",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "07665",
+    "title": "University Transfer",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "12087",
+    "title": "Behavioral Science",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "12469",
+    "title": "Computer Information Systems: Microcomputer Manager Specialt",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "12470",
+    "title": "Computer Information Systems: Microcomputer Programmer",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "12471",
+    "title": "Applied Design: Three-dimensional",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "15422",
+    "title": "Medical Assisting : Administrative",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "15423",
+    "title": "Medical Assisting: Clinical",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "15465",
+    "title": "Automotive Electrical/Performance Technician",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "15466",
+    "title": "Automotive Emissions/Performance Technician",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "15468",
+    "title": "Automotive Chassis Repair Technician",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "15542",
+    "title": "International Studies",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "19787",
+    "title": "Physical Sciences",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21933",
+    "title": "Business, General",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "its page went to closed-list 21935 (Business: Business Administration)",
+    "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-business-general-fall-2026-credit-noncredit",
+    "h1": "Certificate of Achievement in Business, General",
+    "awards": [
+     "coa"
+    ]
+   },
+   {
+    "control_number": "21934",
+    "title": "Applied Accounting",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21937",
+    "title": "Real Estate",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21939",
+    "title": "Certified Shorthand Reporter",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21947",
+    "title": "Computer Information Systems: Microcomputer Manager Specialt",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21948",
+    "title": "Computer Information Systems: Microcomputer Programmer",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21953",
+    "title": "Automotive Master Repair Technician",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21954",
+    "title": "Master Collision Repair",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21956",
+    "title": "Medical Assisting: Clinical",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21959",
+    "title": "Medical Assisting: Administrative and Clinical",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "21961",
+    "title": "Early Childhood Education",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 44,
+   "right": 35,
+   "wrong": 1,
+   "not_found": 8,
+   "recall": 0.795,
+   "wrongs": [
+    {
+     "control_number": "40777",
+     "title": "Graphic Design",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-graphic-design-fall-2026-credit-noncredit",
+     "read_from": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-multimedia-studies-graphic-design-fall-2020-credit-noncredit"
+    }
+   ],
+   "not_read": 39,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "40777",
+     "title": "Graphic Design",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-graphic-design-fall-2026-credit-noncredit",
+     "read_from": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-multimedia-studies-graphic-design-fall-2020-credit-noncredit"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 80,
+   "filed": 12,
+   "unfiled": {
+    "rule A": 1,
+    "rule B": 1
+   }
+  }
  },
  "loads": 275,
- "seconds": 1132.3,
- "found": 89,
+ "seconds": 1138.2,
+ "found": 101,
  "by_method": {
-  "no_closed_list": 61,
+  "catalog_lookup": 12,
+  "no_closed_list": 49,
   "not_found": 3,
   "page_claimed": 2,
   "sitemap_page": 89
  },
- "shared_pages": {
-  "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-multimedia-studies-graphic-design-fall-2020-credit-noncredit": [
-   "21945",
-   "40777"
-  ]
- },
+ "shared_pages": {},
  "not_found": [
   {
    "control_number": "44296",
@@ -638,65 +753,135 @@
  ],
  "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 3,
+  "0.5-0.8": 4,
   "0.8-1.0": 18,
-  "1.0": 68
+  "1.0": 67
  },
  "would_extract": {
   "against": "kb/program_requirements_college/college_of_marin",
-  "kept": 44,
+  "kept": 43,
   "kept_moved": 0,
-  "programs": 7,
+  "programs": 13,
   "list": [
    {
-    "control_number": "19789",
-    "title": "Liberal Arts: Language and Communication Emphasis",
+    "control_number": "03363",
+    "title": "Architecture",
+    "award": "A.S. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-architecture-spring-2020-credit-noncredit",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "03364",
+    "title": "Biology",
+    "award": "A.S. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-biology-fall-2026-credit-noncredit",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "03388",
+    "title": "Drama",
     "award": "A.A. Degree",
-    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-liberal-arts-language-and-communication-emphasis-fall-2026-credit-noncredit",
-    "coverage": 0.972,
-    "was_url": "https://marin.elumenapp.com/catalog/current/program/a-a-in-liberal-arts-language-and-communication-emphasis-fall-2026-credit-noncredit",
-    "was_coverage": 0.972,
-    "was_method": "sitemap_page"
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-drama-fall-2026-credit-noncredit",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "19790",
-    "title": "Liberal Arts: Natural Science Emphasis",
+    "control_number": "03393",
+    "title": "French",
     "award": "A.A. Degree",
-    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-liberal-arts-natural-science-emphasis-fall-2026-credit-noncredit",
-    "coverage": 0.98,
-    "was_url": "https://marin.elumenapp.com/catalog/current/program/a-a-in-liberal-arts-natural-science-emphasis-fall-2026-credit-noncredit",
-    "was_coverage": 0.98,
-    "was_method": "sitemap_page"
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-french-fall-2026-credit-noncredit",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "19791",
-    "title": "Liberal Arts: Social and Behavioral Science Emphasis",
+    "control_number": "03395",
+    "title": "Spanish",
     "award": "A.A. Degree",
-    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-liberal-arts-social-and-behavioral-sciences-emphasis-fall-2026-credit-noncredit",
-    "coverage": 0.955,
-    "was_url": "https://marin.elumenapp.com/catalog/current/program/a-a-in-liberal-arts-social-and-behavioral-sciences-emphasis-fall-2026-credit-noncredit",
-    "was_coverage": 0.955,
-    "was_method": "sitemap_page"
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-spanish-fall-2026-credit-noncredit",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "33075",
-    "title": "Mathematics",
-    "award": "A.S. T Degree",
-    "url": "https://marin.elumenapp.com/catalog/current/program,as-t-in-mathematics-fall-2025-credit-noncredit",
-    "coverage": 0.9,
-    "was_url": "https://marin.elumenapp.com/catalog/current/program/as-t-in-mathematics-fall-2025-credit-noncredit",
-    "was_coverage": 0.9,
-    "was_method": "sitemap_page"
+    "control_number": "03398",
+    "title": "Dental Assisting: Registered",
+    "award": "A.S. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-dental-assisting-registered-fall-2026-credit-noncredit",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "33824",
-    "title": "Kinesiology",
-    "award": "A.A- T Degree",
-    "url": "https://marin.elumenapp.com/catalog/current/program,aa-t-kinesiology-fall-2026-credit-noncredit",
-    "coverage": 0.925,
-    "was_url": "https://marin.elumenapp.com/catalog/current/program/aa-t-kinesiology-fall-2026-credit-noncredit",
-    "was_coverage": 0.925,
-    "was_method": "sitemap_page"
+    "control_number": "03406",
+    "title": "Geology",
+    "award": "A.S. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-geology-fall-2026-credit-noncredit",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "03421",
+    "title": "Humanities",
+    "award": "A.A. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-humanities-fall-2026-credit-noncredit",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "21955",
+    "title": "Machine and Metals Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-in-machine-and-metals-technology-fall-2022-credit-noncredit",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "21960",
+    "title": "Dental Assisting: Registered",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-dental-assisting-registered-fall-2026-credit-noncredit",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "21962",
+    "title": "Administration of Justice",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-administration-of-justice-summer-2020-credit-noncredit",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "35295",
+    "title": "Italian",
+    "award": "A.A. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-italian-fall-2023-credit-noncredit",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
     "control_number": "46068",
@@ -707,19 +892,18 @@
     "was_url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-biology-fall-2026-credit-noncredit",
     "was_coverage": 1.0,
     "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46242",
-    "title": "Studio Arts",
-    "award": "A.A- T Degree",
-    "url": "https://marin.elumenapp.com/catalog/current/program,aa-t-in-studio-arts-fall-2026-credit-noncredit",
-    "coverage": 0.938,
-    "was_url": "https://marin.elumenapp.com/catalog/current/program/aa-t-in-studio-arts-fall-2026-credit-noncredit",
-    "was_coverage": 0.938,
-    "was_method": "sitemap_page"
    }
   ],
-  "held_worse_window": [],
+  "held_worse_window": [
+   {
+    "control_number": "40777",
+    "title": "Graphic Design",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-graphic-design-fall-2026-credit-noncredit",
+    "coverage": 0.5,
+    "was_coverage": 1.0
+   }
+  ],
   "held_no_gain": [
    {
     "control_number": "03366",
@@ -1018,6 +1202,14 @@
     "was_coverage": 1.0
    },
    {
+    "control_number": "46242",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program,aa-t-in-studio-arts-fall-2026-credit-noncredit",
+    "coverage": 0.938,
+    "was_coverage": 0.938
+   },
+   {
     "control_number": "46243",
     "title": "Child and Adolescent Development",
     "award": "A.A- T Degree",
@@ -1027,10 +1219,85 @@
    }
   ],
   "held_opens_on_list": [],
+  "only": [
+   "03363",
+   "03364",
+   "03388",
+   "03393",
+   "03395",
+   "03398",
+   "03406",
+   "03421",
+   "21955",
+   "21960",
+   "21962",
+   "35295",
+   "46068"
+  ],
+  "not_named": [
+   {
+    "control_number": "19789",
+    "title": "Liberal Arts: Language and Communication Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-liberal-arts-language-and-communication-emphasis-fall-2026-credit-noncredit",
+    "coverage": 0.972,
+    "was_url": "https://marin.elumenapp.com/catalog/current/program/a-a-in-liberal-arts-language-and-communication-emphasis-fall-2026-credit-noncredit",
+    "was_coverage": 0.972,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "19790",
+    "title": "Liberal Arts: Natural Science Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-liberal-arts-natural-science-emphasis-fall-2026-credit-noncredit",
+    "coverage": 0.98,
+    "was_url": "https://marin.elumenapp.com/catalog/current/program/a-a-in-liberal-arts-natural-science-emphasis-fall-2026-credit-noncredit",
+    "was_coverage": 0.98,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "19791",
+    "title": "Liberal Arts: Social and Behavioral Science Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-liberal-arts-social-and-behavioral-sciences-emphasis-fall-2026-credit-noncredit",
+    "coverage": 0.955,
+    "was_url": "https://marin.elumenapp.com/catalog/current/program/a-a-in-liberal-arts-social-and-behavioral-sciences-emphasis-fall-2026-credit-noncredit",
+    "was_coverage": 0.955,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "33075",
+    "title": "Mathematics",
+    "award": "A.S. T Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program,as-t-in-mathematics-fall-2025-credit-noncredit",
+    "coverage": 0.9,
+    "was_url": "https://marin.elumenapp.com/catalog/current/program/as-t-in-mathematics-fall-2025-credit-noncredit",
+    "was_coverage": 0.9,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "33824",
+    "title": "Kinesiology",
+    "award": "A.A- T Degree",
+    "url": "https://marin.elumenapp.com/catalog/current/program,aa-t-kinesiology-fall-2026-credit-noncredit",
+    "coverage": 0.925,
+    "was_url": "https://marin.elumenapp.com/catalog/current/program/aa-t-kinesiology-fall-2026-credit-noncredit",
+    "was_coverage": 0.925,
+    "was_method": "sitemap_page"
+   }
+  ],
   "refused_passing": [],
   "forced_unbound": []
  },
  "fingerprints": {
+  "03363": {
+   "sha256": "64f3a8f9684567e81dd6d0b0771e7679cc49235c883a7fb0138aa6e7356e3e82",
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-architecture-spring-2020-credit-noncredit"
+  },
+  "03364": {
+   "sha256": "27469fae2d26394c87a2731f8b2c4b6eb81b391bf8502a023c726a071c0884d5",
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-biology-fall-2026-credit-noncredit"
+  },
   "03366": {
    "sha256": "6023ee195f5b3443acfe916dc2955d172d18cd6dbfbd7373e2c9510a04d4c0c6",
    "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-business-general-fall-2026-credit-noncredit"
@@ -1055,9 +1322,33 @@
    "sha256": "398f12069153e00a9ec7323268ace687bf9f3e5b3ef018d35e1ce0d321a1e2f4",
    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-music-fall-2022-credit-noncredit"
   },
+  "03388": {
+   "sha256": "2ed87905a9fef57028651980d5e02666672ee442af98c9cebf7a1e51c69aa8c3",
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-drama-fall-2026-credit-noncredit"
+  },
   "03389": {
    "sha256": "609572bf531073b495d91d3d4993c5050df38f24be834953b0ad44c08fe6ada0",
    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-dance-fall-2026-credit-noncredit"
+  },
+  "03393": {
+   "sha256": "f8e4cd8e2f9ebf68f4503e2a80c7dc897ddaac76f210ae51b922862c0fe7907a",
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-french-fall-2026-credit-noncredit"
+  },
+  "03395": {
+   "sha256": "8b4a52548d8d4f4b85770991a7d18e3f3c8c3cec7910aad24136c1e72fa8686a",
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-spanish-fall-2026-credit-noncredit"
+  },
+  "03398": {
+   "sha256": "2d33f1452c451f8bd5024ef5c74d74fec2b618c70f3bc20f57b352bd949d797b",
+   "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-dental-assisting-registered-fall-2026-credit-noncredit"
+  },
+  "03406": {
+   "sha256": "c45d75e8960b9489f6f8f71ccc5dfe94717e455f30f249b066a1883b687f8004",
+   "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-geology-fall-2026-credit-noncredit"
+  },
+  "03421": {
+   "sha256": "51b459bbe724298769e86cc9b60eb3185fb69da509b9ba3d1ee37666b0fb4cdc",
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-humanities-fall-2026-credit-noncredit"
   },
   "07171": {
    "sha256": "227913415400c5f18246665c9bd36b82c9847b39ba3b84c2c8d04515bbed8f02",
@@ -1131,9 +1422,21 @@
    "sha256": "0f02e8778e3c1f74a8a46f5a43edee5d57efc9ba43e4271c8a168f6582369d9d",
    "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-automotive-engine-specialist-a1-a9-fall-2025-credit-noncredit"
   },
+  "21955": {
+   "sha256": "581f730cbabb024ff5e7ad92c61278a62d3886aac45329334dbb1076019d5f22",
+   "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-in-machine-and-metals-technology-fall-2022-credit-noncredit"
+  },
   "21957": {
    "sha256": "7c99adc8412a074d37555da2e506793a1f407bf812a476bcf21a5cd07c2e9c74",
    "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-medical-assisting-administrative-option-occupational-fall-2023-credit-noncredit"
+  },
+  "21960": {
+   "sha256": "8677450883e73f11a0077004c3544634e72dd7a1a78f203b0b189d94136047e6",
+   "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-dental-assisting-registered-fall-2026-credit-noncredit"
+  },
+  "21962": {
+   "sha256": "60647c14deb2dd41e9e3ec75bfa1d27c4c66780c370920aa3dadf90783a1bf56",
+   "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-administration-of-justice-summer-2020-credit-noncredit"
   },
   "30893": {
    "sha256": "98fa947540fbde1245b7dbaa02f6ab27db9d8553da95d4ef4a7491d0257f7875",
@@ -1203,6 +1506,10 @@
    "sha256": "0f14fbea73d98abb621a038f4ef6f38d774bfe861aec073f28eaea52cf45488b",
    "url": "https://marin.elumenapp.com/catalog/current/program,aa-t-kinesiology-fall-2026-credit-noncredit"
   },
+  "35295": {
+   "sha256": "e2660983f54b080599a8021098de6cc51badb7ee327e579f5b08d007bb5dd9e6",
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-italian-fall-2023-credit-noncredit"
+  },
   "36465": {
    "sha256": "d99123c222f151be759193ce568b7a0b4f7496ec16726027952958cd68bd53d7",
    "url": "https://marin.elumenapp.com/catalog/current/program,as-t-hospitality-management-fall-2026-credit-noncredit"
@@ -1220,8 +1527,8 @@
    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-graphic-design-fall-2026-credit-noncredit"
   },
   "40777": {
-   "sha256": "9c1c0042659cead6915f7a7bd7c0b6ed4d4aae4d9beea27ee5463191a994180c",
-   "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-multimedia-studies-graphic-design-fall-2020-credit-noncredit"
+   "sha256": "77890b4dc2c16a3b5743a97a56176ef7311e49c4ba09823e9eba550210035bac",
+   "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-graphic-design-fall-2026-credit-noncredit"
   },
   "41032": {
    "sha256": "4190d5b7932381f5325304e08f806185cef43b68d53eb187f7dc713a69ac0315",
@@ -1384,9 +1691,14 @@
    "url": "https://marin.elumenapp.com/catalog/current/program,aa-t-in-studio-arts-fall-2026-credit-noncredit"
   },
   "46243": {
-   "sha256": "c8c980e4e32b3165e3949d0af64e21648ee732e660bd83886cd1a7af561c2a21",
+   "sha256": "10bcd1cd73aafe8451a9d099070c791ccdc07c9236e03ac43a2150d72be0e4d9",
    "url": "https://marin.elumenapp.com/catalog/current/program,aa-t-in-child-and-adolescent-development-fall-2026-credit-noncredit"
   }
  },
- "run": "45135695869"
+ "staged_from": {
+  "run": "46367465873",
+  "proof": "text sha256 of 101 programs",
+  "pages_loaded": 0
+ },
+ "run": "46371045074"
 }
