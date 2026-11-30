@@ -189,10 +189,9 @@ function cellText(li, title) {
     /11,625 of 20,282 complete at 113 colleges/.test(txt(reqCard.querySelector(".cmn-card-n")).replace(/\s+/g, " "))
     && reqCard.querySelector(".cmn-card-meter") && /57\.3%/.test(reqCard.querySelector(".cmn-card-meter i").style.width));
   const courseCard = t.d.querySelector('.cmn-card[data-card="course"]');
-  check("Sheet 160 (S565): a card counts Confirmed by a person under its figure, beside the first pair and never in its place; a one-pair card adds no line",
+  check("S758 (Sam, 2026-11-30): a card draws its first pair only; a second pair (confirmed by a person) in the status file is not drawn",
     /^3,208 of 27,581/.test(txt(courseCard.querySelector(".cmn-card-n")).replace(/\s+/g, " "))
-    && txt(courseCard.querySelector(".cmn-card-also")) === "957 confirmed by a person, 152 of them ready"
-    && !reqCard.querySelector(".cmn-card-also"));
+    && !t.d.querySelector(".cmn-card-also") && !/confirmed by a person/i.test(txt(t.d.querySelector("#cmn-cards"))));
   check("Recently is the run log's latest change, cut to its first sentence; Next is its next step",
     /Recently\s+Glendale's 220 records loaded\.$/.test(txt(reqCard.querySelector(".cmn-card-lines p:nth-child(2)")).replace(/\s+/g, " "))
     && /Next\s+Hand Sam the Commons mock-up/.test(txt(reqCard.querySelector(".cmn-card-lines p:nth-child(3)")).replace(/\s+/g, " ")));
@@ -501,12 +500,14 @@ function cellText(li, title) {
     await c.M.boot();
     const sec = c.d.querySelector(".cmn-conf");
     check("confidence 1: the section draws, headed How far to trust the procedures", sec && txt(sec.querySelector("#cmn-conf-h")) === "How far to trust the procedures");
-    check("confidence 2: a reference's line says how many a person looked at and what they did",
-      /A person has looked at 94 of 1,178: 23 kept, 71 renamed with their family, 0 moved elsewhere\. 24 later revised by another procedure; 13 left the reference\./.test(txt(sec)));
-    check("confidence 3: a reference no person has looked at says so", /No person has looked at any of the 13 yet\./.test(txt(sec)));
+    check("confidence 2: a reference's line leads with the keep and move rates of the reviewed sample (S758, call 4)",
+      /Of the reviewed sample of 94: 24% kept, 76% renamed with their family, 0% moved elsewhere\. 24 later revised by another procedure; 13 left the reference\./.test(txt(sec)), txt(sec));
+    check("confidence 3: a reference with no reviewed sample says so, with no not-yet wording", /No reviewed sample to rate\./.test(txt(sec)) && !/not looked at yet|No person has looked/i.test(txt(sec)));
+    check("confidence 3b: the trust table sits in the details, off the first view (S758, call 4)",
+      !!c.d.querySelector("#cmn-details #cmn-conf") && c.d.getElementById("cmn-details").hidden);
     const th = sec.querySelector("table").querySelectorAll("thead th");
     check("confidence 4: each table names its columns with th scope=col, its rows with th scope=row",
-      th.length === 7 && Array.prototype.every.call(th, function (h) { return h.getAttribute("scope") === "col"; })
+      th.length === 6 && Array.prototype.every.call(th, function (h) { return h.getAttribute("scope") === "col"; })
       && sec.querySelector("tbody th").getAttribute("scope") === "row" && txt(sec.querySelector("tbody th")) === "the classifier");
     check("confidence 5: the table scrolls in its own labelled region", sec.querySelector(".cmn-conf-wrap").getAttribute("role") === "region"
       && /Common Exhibits: each procedure/.test(sec.querySelector(".cmn-conf-wrap").getAttribute("aria-label")));
@@ -521,11 +522,11 @@ function cellText(li, title) {
       await w.M.boot();
       const ws = w.d.querySelector(".cmn-conf");
       check("confidence 6c: a group a person widened is counted apart from kept, in the line and in its own column",
-        /0 kept, .*9 kept with wordings a person added, which the rule had left in another group\./.test(txt(ws))
-        && Array.prototype.map.call(ws.querySelectorAll("thead th"), txt).join("|") === "Procedure|Placed|A person looked|Kept|Kept, wordings added|Renamed with its family|Moved elsewhere|Not looked at yet"
-        && Array.prototype.map.call(ws.querySelectorAll("tbody td"), txt).join("|") === "113|9|0|9|0|0|104");
-      check("confidence 6d: a count with no widened state keeps its six columns",
-        sec.querySelectorAll(".cmn-conf-table")[0].querySelectorAll("thead th").length === 7);
+        /0% kept, .*100% kept with wordings a person added, which the rule had left in another group\./.test(txt(ws))
+        && Array.prototype.map.call(ws.querySelectorAll("thead th"), txt).join("|") === "Procedure|Kept|Kept, wordings added|Renamed with its family|Moved elsewhere|Reviewed sample|Placed"
+        && Array.prototype.map.call(ws.querySelectorAll("tbody td"), txt).join("|") === "0%|100%|0%|0%|9|113", Array.prototype.map.call(ws.querySelectorAll("tbody td"), txt).join("|"));
+      check("confidence 6d: a count with no widened state keeps its five count columns",
+        sec.querySelectorAll(".cmn-conf-table")[0].querySelectorAll("thead th").length === 6);
     }
     check("confidence 7: the section sits after the queue's place and names no person", !/Sam/.test(txt(sec)) && !t.d.querySelector(".cmn-conf"));
   }
@@ -814,11 +815,9 @@ function cellText(li, title) {
         /\.cmn-case-ev > summary \{ list-style:none;[^}]*text-decoration:underline/.test(src) && /\.cmn-case-ev > summary::-webkit-details-marker \{ display:none; \}/.test(src));
       check("case 14: the view's address names the case it opened on", /if \(BATCH\.pin\) return "commons\/case\/" \+ BATCH\.pin;/.test(src));
     }
-    const learn = b.d.querySelector(".cmn-learn");
-    check("learn 1: the learning line counts what people did, from the confidence count, and calls the rest unchecked",
-      /The procedures placed 1,201 exhibit titles\. A person checked 103 and moved 0 elsewhere\. The rest are unchecked, not proven\./.test(txt(learn)));
-    check("learn 2: its word opens the trust table", (function () {
-      const f = b.d.getElementById("cmn-conf-fold"); const was = f.open; learn.querySelector("button.cmn-word").click(); return !was && f.open; })());
+    check("learn 1 (S758): the first view carries no learning line and no person count; the trust table is in the details",
+      !b.d.querySelector(".cmn-learn") && !/unchecked, not proven|A person checked/.test(txt(b.d.querySelector(".cmn-wrap")))
+      && !!b.d.querySelector("#cmn-details #cmn-conf"));
     const q = b.d.querySelector(".cmn-queue:not(.cmn-conf)");
     check("fold 1: the pools sit behind one word, closed, and say how many they hold",
       q.querySelector("details.cmn-fold") && !q.querySelector("details.cmn-fold").open
@@ -830,7 +829,7 @@ function cellText(li, title) {
     check("complete 1: a reference whose headline pair is all done reads Complete, with its own pill",
       subj && txt(subj.querySelector(".cmn-pill")) === "Complete" && subj.querySelector(".cmn-pill-done"));
     check("complete 2: one still in progress does not", !/Complete/.test(txt(b.d.querySelector('.cmn-card[data-card="requirements"] .cmn-pill'))));
-    check("batch 5: the new words carry no glyph", !/[←-⇿☀-➿\u{1F300}-\u{1FAFF}✔✖▶▼]/u.test(txt(nb) + txt(learn)));
+    check("batch 5: the new words carry no glyph", !/[←-⇿☀-➿\u{1F300}-\u{1FAFF}✔✖▶▼]/u.test(txt(nb)));
   }
 
   // every view has an address (2026-11-04): #commons/<needs|build> opens that filter word; the view reports it back
