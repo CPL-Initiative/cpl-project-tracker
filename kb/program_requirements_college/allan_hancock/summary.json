@@ -2,21 +2,21 @@
  "college": "Allan Hancock College",
  "programs": 226,
  "with_closed_list": 179,
- "found": 157,
- "extracted": 156,
+ "found": 168,
+ "extracted": 166,
  "errors": 0,
  "passed_machine_checks": 139,
  "failed": {
-  "coverage": 2,
+  "coverage": 12,
   "invented": 0,
-  "arithmetic": 17,
+  "arithmetic": 19,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.08,
- "cost_usd_filed": 12.42,
- "cost_per_program": 0.0796,
- "extract_calls": 1,
+ "cost_usd_run": 0.69,
+ "cost_usd_filed": 13.11,
+ "cost_per_program": 0.079,
+ "extract_calls": 10,
  "extract_failed": [],
  "not_found": [
   {
@@ -74,8 +74,8 @@
     "why": "coarse net: the page's code tokens name 11 of 45 listed courses",
     "error": null,
     "chars": {
-     "body": 10034,
-     "content": 10034,
+     "body": 10104,
+     "content": 10104,
      "tabs": 0
     },
     "tab_panels": []
@@ -139,33 +139,6 @@
    "status": "Active"
   },
   {
-   "control_number": "43479",
-   "title": "Personal Care Attendant",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31784",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 7027,
-     "content": 7027,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "43741",
    "title": "Certified Registered Central Service Technician",
    "award": "Noncredit program",
@@ -220,8 +193,8 @@
     "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
     "error": null,
     "chars": {
-     "body": 10962,
-     "content": 10962,
+     "body": 11032,
+     "content": 11032,
      "tabs": 0
     },
     "tab_panels": []
@@ -373,5 +346,31 @@
    "status": "Active"
   }
  ],
- "run": "45605429253"
+ "run": "46254428490",
+ "kept_no_read": [
+  {
+   "control_number": "42208",
+   "title": "Viticulture Level 2",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30924",
+   "filed_run": "38843474519"
+  },
+  {
+   "control_number": "42210",
+   "title": "Viticulture Level 3",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31644",
+   "filed_run": "38843474519"
+  }
+ ]
 }

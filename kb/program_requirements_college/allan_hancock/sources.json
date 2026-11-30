@@ -983,12 +983,38 @@
   "title": "Business",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31120",
+   "title": "Business - Certificate of Achievement",
+   "h1": "Business - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 8274,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31120",
+    "title": "Business - Certificate of Achievement",
+    "h1": "Business - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
+  }
  },
  {
   "control_number": "07174",
@@ -1074,12 +1100,38 @@
   "title": "Sound Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30942",
+   "title": "Sound Technology - Certificate of Achievement",
+   "h1": "Sound Technology - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 8794,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30942",
+    "title": "Sound Technology - Certificate of Achievement",
+    "h1": "Sound Technology - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
+  }
  },
  {
   "control_number": "07181",
@@ -2374,36 +2426,114 @@
   "title": "Computer Business Office Technology: Word/Info Processing",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31086",
+   "title": "Computer Business Office Technology: Word/Information Processing - Certificate of Achievement",
+   "h1": "Computer Business Office Technology: Word/Information Processing - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 0.857
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 8723,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31086",
+    "title": "Computer Business Office Technology: Word/Information Processing - Certificate of Achievement",
+    "h1": "Computer Business Office Technology: Word/Information Processing - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
+  }
  },
  {
   "control_number": "19902",
   "title": "Computer Business Office Tech: Legal Secretarial",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31089",
+   "title": "Computer Business Office Technology: Legal Secretarial - Certificate of Achievement",
+   "h1": "Computer Business Office Technology: Legal Secretarial - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 0.833
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 8237,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31089",
+    "title": "Computer Business Office Technology: Legal Secretarial - Certificate of Achievement",
+    "h1": "Computer Business Office Technology: Legal Secretarial - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
+  }
  },
  {
   "control_number": "19903",
   "title": "Computer Business Information Systems",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31099",
+   "title": "Computer Business Information Systems - Certificate of Achievement",
+   "h1": "Computer Business Information Systems - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 8285,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31099",
+    "title": "Computer Business Information Systems - Certificate of Achievement",
+    "h1": "Computer Business Information Systems - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
+  }
  },
  {
   "control_number": "19904",
@@ -2443,12 +2573,38 @@
   "title": "Early Childhood Studies: Elementary Education in Diversity Studies",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31057",
+   "title": "Early Childhood Studies: Elementary Education in Diversity Studies - Certificate of Achievement",
+   "h1": "Early Childhood Studies: Elementary Education in Diversity Studies - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 10481,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31057",
+    "title": "Early Childhood Studies: Elementary Education in Diversity Studies - Certificate of Achievement",
+    "h1": "Early Childhood Studies: Elementary Education in Diversity Studies - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
+  }
  },
  {
   "control_number": "19907",
@@ -2551,12 +2707,38 @@
   "title": "Welding Technology: Pipe Welding",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30917",
+   "title": "Welding: Pipe Welding Technology - Certificate of Achievement",
+   "h1": "Welding: Pipe Welding Technology - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 7750,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30917",
+    "title": "Welding: Pipe Welding Technology - Certificate of Achievement",
+    "h1": "Welding: Pipe Welding Technology - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
+  }
  },
  {
   "control_number": "19920",
@@ -2695,24 +2877,76 @@
   "title": "Early Childhood Studies: General",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31054",
+   "title": "Early Childhood Studies: General - Certificate of Achievement",
+   "h1": "Early Childhood Studies: General - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 10286,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31054",
+    "title": "Early Childhood Studies: General - Certificate of Achievement",
+    "h1": "Early Childhood Studies: General - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
+  }
  },
  {
   "control_number": "19926",
   "title": "Early Childhood Studies: Special Education",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31049",
+   "title": "Early Childhood Studies: Special Education - Certificate of Achievement",
+   "h1": "Early Childhood Studies: Special Education - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 9916,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31049",
+    "title": "Early Childhood Studies: Special Education - Certificate of Achievement",
+    "h1": "Early Childhood Studies: Special Education - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
+  }
  },
  {
   "control_number": "19927",
@@ -2801,12 +3035,38 @@
   "title": "Fire Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31019",
+   "title": "Fire Technology - Certificate of Achievement",
+   "h1": "Fire Technology - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 8376,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31019",
+    "title": "Fire Technology - Certificate of Achievement",
+    "h1": "Fire Technology - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
+  }
  },
  {
   "control_number": "19931",
