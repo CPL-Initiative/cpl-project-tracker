@@ -77,6 +77,10 @@ for name, text in SECTIONS.items():
     for part in CARVE_OUTS:
         check(f"{name}: carve-out {part!r}", part in text)
     check(f"{name}: supersedes the signed-in Commons rule in scope", "supersedes" in low)
+    check(f"{name}: a data load still commits its receipt with a one-line undo",
+          "data load still commits its receipt with a one-line undo" in low)
+    check(f"{name}: the morning brief lists every merge", "the morning brief lists every merge" in low)
+    check(f"{name}: no stale confirmation time", "3:20" not in text)
     if name != "branch_policy.md":
         check(f"{name} links the branch_policy section", ANCHOR in text)
 

@@ -147,8 +147,9 @@ at the top of each piece of work so Sam can change the dial before it runs.
 - Dispatch with `actions_run_trigger` (ref `main`, the inputs its `workflow_dispatch` names), read the run with
   `actions_get`, pull its receipt, and confirm with one aggregate live count before telling COBIx or Sam it landed.
 - Every tracker PR may merge on a green `test` plus COBIx's check (a `cobi-cto` comment containing `<!-- cobix -->`,
-  "No blockers", and the current head SHA; Sam, 2026-11-30, 1:55 PM PT, confirmed in session about 3:20 PM PT). An
-  older SHA, a comment listing blockers, or another login is not the check; never merge on silence. It supersedes in scope the morning's signed-in Commons rule. It governs the merge button only: a merge that itself
+  "No blockers", and the current head SHA; Sam, 2026-11-30, 1:55 PM PT, confirmed in session, the afternoon of 2026-11-30). An
+  older SHA, a comment listing blockers, or another login is not the check; never merge on silence. A data load
+  still commits its receipt with a one-line undo, and the morning brief lists every merge. It supersedes in scope the morning's signed-in Commons rule. It governs the merge button only: a merge that itself
   performs an act the ask test still governs (a committed `kb/migrations/.apply`, a push-triggered load, a delete of
   college- or person-entered data, a live `kb_curation` or `cpl_memory` write) still needs Sam's go for that act.
   Tracker PRs only; a public KB merge and funding figures to colleges wait for Sam

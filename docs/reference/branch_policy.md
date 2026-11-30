@@ -221,7 +221,7 @@ read once you are at the merge button.*
 
 Sam's rule of 1:55 PM PT on 2026-11-30, as COBIx relayed it on #4014 and #4011 the same day: *"Merge path: under
 Sam's 1:55 PM PT rule, every tracker PR merges on green tests plus a cobi-cto "No blockers" comment naming its
-current head, once that rule is recorded on main."* Sam confirmed it in session at about 3:20 PM PT: *"yes, that was my
+current head, once that rule is recorded on main."* Sam confirmed it in session, the afternoon of 2026-11-30: *"yes, that was my
 ruling"* ([`sam_rulings`](sam_rulings.md), `r-every-tracker-pr-merges-on-cobix-check-sam-2026-11-30`).
 
 **What it covers.** Every PR in `CPL-Initiative/cpl-project-tracker`, whatever files it changes. It widens the signed-in
@@ -234,6 +234,9 @@ as written, because it also covers running the wave's load.
 1. `test` has succeeded on the current head, and
 2. a comment from the GitHub login `cobi-cto` contains the marker `<!-- cobix -->`, says "No blockers", and names the
    current head SHA (the full SHA or its short form).
+
+**Two parts that ride with every merge.** A PR that carries a data load still commits its receipt with a one-line undo.
+The morning brief lists every merge.
 
 **Comment hygiene, the same as the signed-in Commons rule.** A comment on an older SHA does not count. A comment that
 lists blockers does not count. Never merge on silence. A comment from any other login is not the check, Sam's

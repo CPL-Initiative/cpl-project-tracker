@@ -570,7 +570,8 @@ against, and the toggle history are in
   - **Every tracker PR (Sam, 2026-11-30, 1:55 PM PT, relayed by COBIx on #4011 and #4014; confirmed in session).**
     Any PR in this repo may merge once `test` has succeeded on the current head and a `cobi-cto` comment containing
     `<!-- cobix -->` says "No blockers" and names the current head SHA. An older SHA, a comment listing blockers, or
-    another login is not the check; never merge on silence. It governs the merge button only: a merge that itself
+    another login is not the check; never merge on silence. A data load still commits its receipt with a one-line
+    undo, and the morning brief lists every merge. It governs the merge button only: a merge that itself
     performs an act the ask test above still governs (a committed `kb/migrations/.apply`, a push-triggered load, a
     delete of college- or person-entered data, a live `kb_curation` or `cpl_memory` write) still needs Sam's go for
     that act. Tracker PRs only; a public KB merge and funding figures published to colleges stay holds. It supersedes
