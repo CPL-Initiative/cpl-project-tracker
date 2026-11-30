@@ -20,15 +20,37 @@
   "title": "Business Administration",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-administration-associate-of-science-degree",
+   "title": "Crafton Hills College - Business Administration - Associate of Science Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6967,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-administration-associate-of-science-degree",
+    "title": "Crafton Hills College - Business Administration - Associate of Science Degree",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -36,15 +58,37 @@
   "title": "Marketing Management",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/marketing-market/marketing-management-certificate-of-achievement",
+   "title": "Crafton Hills College - Marketing Management Certificate of Achievement",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6871,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/marketing-market/marketing-management-certificate-of-achievement",
+    "title": "Crafton Hills College - Marketing Management Certificate of Achievement",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -68,15 +112,37 @@
   "title": "Art",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/art-art/art-associate-of-arts-degree",
+   "title": "Crafton Hills College - Art - Associate of Arts Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6879,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/art-art/art-associate-of-arts-degree",
+    "title": "Crafton Hills College - Art - Associate of Arts Degree",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -84,15 +150,37 @@
   "title": "Music",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/music-music/music-associate-of-arts-degree",
+   "title": "Crafton Hills College - Music - Associate of Arts Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7802,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/music-music/music-associate-of-arts-degree",
+    "title": "Crafton Hills College - Music - Associate of Arts Degree",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -100,15 +188,37 @@
   "title": "Theatre Arts",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/theatre-arts-thart/theatre-arts-associate-of-arts-degree",
+   "title": "Crafton Hills College - Theatre Arts - Associate of Arts Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 8928,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/theatre-arts-thart/theatre-arts-associate-of-arts-degree",
+    "title": "Crafton Hills College - Theatre Arts - Associate of Arts Degree",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -194,15 +304,37 @@
   "title": "Radiologic Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/radiologic-technology-radiol/radiologic-technology-associate-of-science-degree",
+   "title": "Crafton Hills College - Radiologic Technology - Associate of Science Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 8783,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/radiologic-technology-radiol/radiologic-technology-associate-of-science-degree",
+    "title": "Crafton Hills College - Radiologic Technology - Associate of Science Degree",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -210,15 +342,37 @@
   "title": "English",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/english-engl/english-associate-of-arts-degree",
+   "title": "Crafton Hills College - English - Associate of Arts Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6763,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/english-engl/english-associate-of-arts-degree",
+    "title": "Crafton Hills College - English - Associate of Arts Degree",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -242,15 +396,37 @@
   "title": "Philosophy",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/philosophy-phil/philosophy-associate-of-arts-degree",
+   "title": "Crafton Hills College - Philosophy - Associate of Arts Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6746,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/philosophy-phil/philosophy-associate-of-arts-degree",
+    "title": "Crafton Hills College - Philosophy - Associate of Arts Degree",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -258,15 +434,37 @@
   "title": "Religious Studies",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/religious-studies-relig/religious-studies-associate-of-arts-degree",
+   "title": "Crafton Hills College - Religious Studies - Associate of Arts Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6805,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/religious-studies-relig/religious-studies-associate-of-arts-degree",
+    "title": "Crafton Hills College - Religious Studies - Associate of Arts Degree",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -290,15 +488,37 @@
   "title": "Physics",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/physics-physic/physics-associate-of-science-degree",
+   "title": "Crafton Hills College - Physics - Associate of Science Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6129,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/physics-physic/physics-associate-of-science-degree",
+    "title": "Crafton Hills College - Physics - Associate of Science Degree",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -306,15 +526,37 @@
   "title": "Chemistry",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/chemistry-chem/chemistry-associate-of-science-degree",
+   "title": "Crafton Hills College - Chemistry - Associate of Science Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7051,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/chemistry-chem/chemistry-associate-of-science-degree",
+    "title": "Crafton Hills College - Chemistry - Associate of Science Degree",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -322,15 +564,37 @@
   "title": "Geology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/geology-geol/geology-associate-of-science-degree",
+   "title": "Crafton Hills College - Geology - Associate of Science Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7277,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/geology-geol/geology-associate-of-science-degree",
+    "title": "Crafton Hills College - Geology - Associate of Science Degree",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -338,15 +602,37 @@
   "title": "Psychology",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/psychology-psyc/psychology-associate-of-arts-degree",
+   "title": "Crafton Hills College - Psychology - Associate of Arts Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6304,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/psychology-psyc/psychology-associate-of-arts-degree",
+    "title": "Crafton Hills College - Psychology - Associate of Arts Degree",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -354,15 +640,37 @@
   "title": "Fire Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/fire-technology-firet/fire-technology-associate-of-science-degree",
+   "title": "Crafton Hills College - Fire Technology - Associate of Science Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7087,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/fire-technology-firet/fire-technology-associate-of-science-degree",
+    "title": "Crafton Hills College - Fire Technology - Associate of Science Degree",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -386,15 +694,37 @@
   "title": "History",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/history-hist/history-associate-of-arts-degree",
+   "title": "Crafton Hills College - History - Associate of Arts Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 9432,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/history-hist/history-associate-of-arts-degree",
+    "title": "Crafton Hills College - History - Associate of Arts Degree",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -402,15 +732,37 @@
   "title": "Geography",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/geography-geog/geography-associate-of-science-degree",
+   "title": "Crafton Hills College - Geography - Associate of Science Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7193,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/geography-geog/geography-associate-of-science-degree",
+    "title": "Crafton Hills College - Geography - Associate of Science Degree",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -483,15 +835,37 @@
   "title": "Emergency Medical Services",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/emergency-medical-services-ems/emergency-medical-services-associate-of-science-degree",
+   "title": "Crafton Hills College - Emergency Medical Services - Associate of Science Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6556,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/emergency-medical-services-ems/emergency-medical-services-associate-of-science-degree",
+    "title": "Crafton Hills College - Emergency Medical Services - Associate of Science Degree",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -537,15 +911,37 @@
   "title": "Master Teacher",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/master-teacher-certificate-of-achievement",
+   "title": "Crafton Hills College - Master Teacher Certificate of Achievement",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7668,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/master-teacher-certificate-of-achievement",
+    "title": "Crafton Hills College - Master Teacher Certificate of Achievement",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -553,15 +949,37 @@
   "title": "Site Supervisor",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/site-supervisor-certificate-of-achievement",
+   "title": "Crafton Hills College - Site Supervisor Certificate of Achievement",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7219,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/site-supervisor-certificate-of-achievement",
+    "title": "Crafton Hills College - Site Supervisor Certificate of Achievement",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -569,15 +987,37 @@
   "title": "Environmental Science",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/environmental-science-envs/environmental-science-associate-of-science-degree",
+   "title": "Crafton Hills College - Environmental Science - Associate of Science Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 8229,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/environmental-science-envs/environmental-science-associate-of-science-degree",
+    "title": "Crafton Hills College - Environmental Science - Associate of Science Degree",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -585,15 +1025,37 @@
   "title": "Multiple Sciences",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/multiple-sciences-associate-of-science-degree",
+   "title": "Crafton Hills College - Multiple Sciences - Associate of Science Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 9215,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/multiple-sciences-associate-of-science-degree",
+    "title": "Crafton Hills College - Multiple Sciences - Associate of Science Degree",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -601,15 +1063,37 @@
   "title": "Social Science",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/social-science-associate-of-arts-degree",
+   "title": "Crafton Hills College - Social Science - Associate of Arts Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 9234,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/social-science-associate-of-arts-degree",
+    "title": "Crafton Hills College - Social Science - Associate of Arts Degree",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -750,15 +1234,37 @@
   "title": "Humanities",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/humanities-associate-of-arts-degree",
+   "title": "Crafton Hills College - Humanities - Associate of Arts Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 8499,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/humanities-associate-of-arts-degree",
+    "title": "Crafton Hills College - Humanities - Associate of Arts Degree",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -766,15 +1272,37 @@
   "title": "Health Sciences",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/health-sciences-associate-of-science-degree",
+   "title": "Crafton Hills College - Health Sciences - Associate of Science Degree",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7091,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/health-sciences-associate-of-science-degree",
+    "title": "Crafton Hills College - Health Sciences - Associate of Science Degree",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -782,15 +1310,37 @@
   "title": "Business Management",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-management-certificate-of-achievement",
+   "title": "Crafton Hills College - Business Management Certificate of Achievement",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7165,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-management-certificate-of-achievement",
+    "title": "Crafton Hills College - Business Management Certificate of Achievement",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -814,15 +1364,37 @@
   "title": "Radiologic Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/radiologic-technology-radiol/radiologic-technology-certificate-of-achievement",
+   "title": "Crafton Hills College - Radiologic Technology Certificate of Achievement",
+   "h1": "2026-2027 Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 8652,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 60 of 64 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/radiologic-technology-radiol/radiologic-technology-certificate-of-achievement",
+    "title": "Crafton Hills College - Radiologic Technology Certificate of Achievement",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 98
   }
  },
  {
