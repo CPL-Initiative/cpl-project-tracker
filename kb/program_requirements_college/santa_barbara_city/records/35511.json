@@ -1,0 +1,187 @@
+{
+ "college": "Santa Barbara City College",
+ "control_number": "35511",
+ "shape": "noncredit",
+ "title": "ESL Level 4",
+ "award": "Noncredit program",
+ "source_url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level4-certificate-competency/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6598,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6598,
+    "output_tokens": 872,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 872,
+  "output_tokens_details": {
+   "thinking_tokens": 141
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.04383,
+ "ms": 8052,
+ "seconds": 8.3,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "ESLNNC4A",
+    "ESLNNC4B",
+    "ESLNNC4C"
+   ],
+   "flagged": [
+    "ESLNNC4A",
+    "ESLNNC4B",
+    "ESLNNC4C"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "unstated",
+   "computed": null,
+   "stated": null,
+   "against": null,
+   "why": [
+    "the catalog prints no total, no hours and no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "ESL Level 4, Certificate of Competency",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Ask and answer 5 or more questions demonstrating the ability to use appropriate verb tenses (past, present, future, present perfect, past continuous and past perfect).",
+    "After listening to a dialogue, conversation, small group discussion, or a simple lecture, identify the main idea and at least three supporting details.",
+    "Write a formal letter or email to report a problem related to housing, community resources, or health, and write three cohesive paragraphs on a researched topic including an introductory statement, supporting facts and details, appropriate transition words, and a conclusion.",
+    "Read, compare and contrast 2 articles that present different viewpoints related to community resources, health, or housing, restate some of the key ideas, and express ideas in a group discussion.",
+    "Give an oral presentation and respond to questions from the audience on a topic related to employment, education or citizenship."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Course List",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ESLN NC04A",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESLN NC04B",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESLN NC04C",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Noncredit certificate of competency, but the page prints no hours for the courses or the program, only 0 units beside each course; measure recorded as units with the printed 0 values, and no total recorded.",
+   "The section does not explicitly state that all courses are required; the three courses in the Course List were read as all required.",
+   "Closed list is empty; all three courses are recorded as catalog additions.",
+   "Outcomes taken from the page's Learning Outcomes tab for this certificate."
+  ]
+ },
+ "extracted_run": "46378974635",
+ "catalog_year": "2026-2027"
+}
