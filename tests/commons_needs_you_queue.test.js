@@ -113,7 +113,15 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
   check("(J3) ⭐ its name is the view's name, and it opens the view", hl && txt(hl) === NAME && hl.getAttribute("href") === "#commons/subjects/held", hl && hl.outerHTML);
   check("(J3) ⭐ its metric is what a decision frees (4 courses under 2 codes), never the 10 held in all",
     /^2 local codes; a decision frees 4 courses for an M-ID$/.test(txt(held.querySelector(".cmf-job-m"))) && !/\b10\b/.test(txt(held.querySelector(".cmf-job-m"))), txt(held));
-  check("(J3) ⭐ the job says one save is for one local code at one college (Sam, 2026-11-29)", txt(held.querySelector(".cmf-job-s")) === "One save is for one local code at one college.");
+  const parts = Array.from(held.children);
+  check("(J3) ⭐ the name, the metric and the one-save line are separate blocks, so they never run together beside the number",
+    parts[0].tagName === "DIV" && parts[0].contains(hl) && parts[1].tagName === "DIV" && parts[1].classList.contains("cmf-job-m") && !held.querySelector(".cmf-job-s")
+    && x.w.getComputedStyle(parts[1]).display === "block" && x.w.getComputedStyle(parts[0]).display === "block" && x.w.getComputedStyle(held).display === "list-item");
+  /* Sam, 2026-11-29: the one-save line is off the row and on the note, on its own line under the metric. */
+  held.querySelector(".cmf-job-pick").dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  const noteLines = x.d.getElementById("cmf-note").textContent.split("\n");
+  check("(J3) ⭐ the note says one save is for one local code at one college, on its own line under the metric",
+    noteLines[noteLines.findIndex((l) => /^Metric: /.test(l)) + 1] === "One save is for one local code at one college.", noteLines.slice(0, 5).join(" | "));
   const subj = x.d.querySelector('.cmf-card[data-key="subjects"]');
   const subjAct = subj && Array.from(subj.querySelectorAll('#cmf-subj-check-3 .cmf-act a')).filter((a) => a.getAttribute("href") === "#commons/subjects/held");
   check("(J3) ⭐ the Subjects card's Where to act link reads the job's name and opens the same view", subjAct && subjAct.length === 1 && txt(subjAct[0]) === NAME, subjAct && subjAct.map(txt).join(" | "));

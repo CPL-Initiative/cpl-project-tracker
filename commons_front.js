@@ -854,13 +854,13 @@
     var where = it.on ? SITE + "#commons/jobs/" + n : it.to && it.to.charAt(0) === "#" ? SITE + it.to : it.to || "";
     return ["COBI, lightning round: job " + n + " of " + of + " on CPL Commons (" + it.pillar + ").",
       "Job: " + it.name + ".",
-      "Metric: " + it.metric + "." + (it.sub ? " " + it.sub : ""),
+      "Metric: " + it.metric + "."].concat(it.sub ? [it.sub] : [], [   /* the one-save line, its own line under the metric */
       "View: " + where,
       "How it was counted: " + it.counted + ".",
       "Start with: " + it.first,
       "I can rule on: " + it.rule,
       "Holds: " + it.holds,
-      LIGHTNING].join("\n");
+      LIGHTNING]).join("\n");
   }
   function jobLink(it) {
     if (it.on) {
@@ -886,12 +886,13 @@
     var rows = items.map(function (it, i) {
       var pick = el("button", { type: "button", cls: "cmn-word cmf-job-pick", "aria-label": "Note for " + it.name, text: "Note" });
       var li = el("li", { "data-job": it.key, "data-pillar": it.pillar, "data-wave": it.wave ? "yes" : "no", "data-todo": it.todo || null }, [
-        jobLink(it),
-        el("span", { cls: "cmf-job-m", text: it.metric }),
-        it.sub ? el("span", { cls: "cmf-job-s", text: it.sub }) : null,
-        el("span", { cls: "cmf-job-tags" }, [el("span", { cls: "cmf-pill " + PILL_CLS[it.pillar], text: it.pillar }),
+        /* Each part is a block of its own, so the name and the metric never run together beside the list number
+           (Sam, 2026-11-29, on #3992): the name, then the metric under it, then the one-save line, as the mock is. */
+        el("div", { cls: "cmf-job-name" }, [jobLink(it)]),
+        el("div", { cls: "cmf-job-m", text: it.metric }),
+        el("div", { cls: "cmf-job-tags" }, [el("span", { cls: "cmf-pill " + PILL_CLS[it.pillar], text: it.pillar }),
           it.wave ? el("span", { cls: "cmf-job-w", text: "blocks the next wave" }) : null, pick].filter(Boolean)),
-        el("span", { cls: "cmf-job-v", text: it.on ? "on this page: " + it.on.id : "view: " + (it.external ? "a new tracker issue" : it.to) })]);
+        el("div", { cls: "cmf-job-v", text: it.on ? "on this page: " + it.on.id : "view: " + (it.external ? "a new tracker issue" : it.to) })]);
       pick.addEventListener("click", function () { show(i + 1, true); });
       return li;
     });
@@ -2457,6 +2458,8 @@
     ".cmf-jobs-list li > * + * { margin-top:2px; } .cmf-jobs-list li::marker { color:var(--cmn-muted); }",
     ".cmf-jobs-list li.cmf-job-on { background:var(--cmn-pill-bg); outline:2px solid var(--cmn-accent); outline-offset:2px; }",
     ".cmf-job-t { font-weight:600; display:inline-block; min-height:24px; line-height:24px; }",
+    ".cmf-jobs-list li > div { display:block; }",
+    ".cmf-jobs-list li > div.cmf-job-tags { display:flex; }",
     ".cmf-job-m { font-size:.9rem; color:var(--cmn-ink); }",
     ".cmf-job-s { font-size:.85rem; color:var(--cmn-ink-2); }",
     ".cmf-job-tags { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }",
