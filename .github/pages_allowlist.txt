@@ -120,6 +120,8 @@ withhold kb/status/subject_decisions.json
 withhold kb/harvest_scouting
 withhold kb/status/harvest_heading_agreement.json
 withhold kb/status/harvest_heading_agreement.md
+# The first-listed day of each collected-with-gaps program (S757): the widget reads its counts from commons_history.json.
+withhold kb/status/collected_first_listed.json
 withhold kb/status/harvest_ncl_lookup_census.json
 withhold kb/status/program_named_gaps.json
 withhold kb/status/program_discontinued.json
