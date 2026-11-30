@@ -361,7 +361,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.958,
+  "coverage": 1.0,
   "codes_found": [
    "AFRAM10",
    "AFRAM12",
@@ -385,7 +385,8 @@
    "AFRAM42",
    "AFRAM43",
    "AFRAM45",
-   "AFRAM5"
+   "AFRAM5",
+   "M/LAT32"
   ],
   "source": {
    "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48780",
@@ -394,11 +395,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "african american studies - a.a. degree - afram",
+    "section_fit": 0.75,
+    "exact": 0
    }
   },
   "listed": 24,
-  "text_chars": 5920
+  "text_chars": 5990,
+  "text_truncated": false
  },
  {
   "control_number": "09040",
@@ -764,7 +770,7 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.963,
+  "coverage": 1.0,
   "codes_found": [
    "ADJUS21",
    "ADJUS22",
@@ -855,6 +861,11 @@
    "HISTC1001",
    "HISTC1002",
    "HUMAN2",
+   "M/LAT12",
+   "M/LAT17B",
+   "M/LAT30A",
+   "M/LAT32",
+   "M/LAT6",
    "MATH1",
    "MATH11",
    "MATH15",
@@ -903,11 +914,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "california general education transfer curriculum (cal-getc) - certificate of achievement - coun",
+    "section_fit": 0.625,
+    "exact": 0
    }
   },
   "listed": 134,
-  "text_chars": 15032
+  "text_chars": 15032,
+  "text_truncated": false
  },
  {
   "control_number": "22010",
@@ -1562,7 +1578,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.962,
+  "coverage": 1.0,
   "codes_found": [
    "ADJUS21",
    "ADJUS22",
@@ -1603,6 +1619,8 @@
    "HISTC1001",
    "HISTC1002",
    "HLTED1",
+   "M/LAT12",
+   "M/LAT6",
    "POLSC1000",
    "PSYCC1000",
    "PSYCH10",
@@ -1623,11 +1641,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "social and behavioral sciences - a.a. degree - soc",
+    "section_fit": 0.75,
+    "exact": 0
    }
   },
   "listed": 53,
-  "text_chars": 7395
+  "text_chars": 7395,
+  "text_truncated": false
  },
  {
   "control_number": "33439",

@@ -5,16 +5,19 @@
  "found": 81,
  "extracted": 81,
  "errors": 0,
- "passed_machine_checks": 68,
+ "passed_machine_checks": 72,
  "failed": {
   "coverage": 0,
   "invented": 0,
-  "arithmetic": 13,
+  "arithmetic": 9,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 6.13,
- "cost_per_program": 0.0757,
+ "cost_usd_run": 0.47,
+ "cost_usd_filed": 6.12,
+ "cost_per_program": 0.0756,
+ "extract_calls": 3,
+ "extract_failed": [],
  "not_found": [],
- "run": "38935152199"
+ "run": "46373479335"
 }
