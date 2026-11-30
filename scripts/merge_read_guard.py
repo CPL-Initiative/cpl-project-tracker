@@ -15,14 +15,22 @@ One script, two hook events, told apart by `hook_event_name`:
   sit in the same step; otherwise deny, with one sentence telling the session to
   read the PR's comments to the last page first.
 
-  PreToolUse on mcp__github__enable_pr_auto_merge, and on a Bash `gh pr merge`,
-  `gh api .../merge`, or `gh api graphql` in a line that names `mergePullRequest` or
-  an auto-merge mutation (`enablePullRequestAutoMerge`): deny always. The Bash check
+  The same through `gh` (Sam, 2026-11-30: the built-in GitHub MCP server was retired
+  for the organization mid-session, so `gh api` is the one route left): PostToolUse on
+  a Bash `gh api` GET of `repos/O/R/issues/N/comments`, `repos/O/R/pulls/N/comments`
+  or `repos/O/R/pulls/N/reviews` writes the same stamp, and PreToolUse on a Bash
+  `gh api -X PUT repos/O/R/pulls/N/merge` is allowed when that stamp is at most 3
+  minutes old, and denied otherwise, exactly as the merge tool is.
+
+  PreToolUse on mcp__github__enable_pr_auto_merge, and on a Bash `gh pr merge`, a
+  `gh api` call on an auto-merge endpoint, a `gh api` merge that is not the REST one
+  above (or sits in one line beside another merge), or `gh api graphql` in a line that
+  names `mergePullRequest` or an auto-merge mutation (`enablePullRequestAutoMerge`):
+  deny always. The Bash check
   also reads the string a `bash -c`, `sh -c` or `eval` wrapper runs. Auto-merge
   lands later with no read at all (with no required check it merges at once;
-  `CLAUDE.md` and conductor_mode say never use it), and this environment allows
-  `gh` only for search. Both refusals say to merge with merge_pull_request after
-  reading the thread (COBIx on #3307).
+  `CLAUDE.md` and conductor_mode say never use it). Both refusals name the two merges
+  that read first (COBIx on #3307).
 
 WHY THIS EXISTS
 ---------------
@@ -78,6 +86,7 @@ Tests: tests/merge_read_guard_test.py
 """
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -193,8 +202,8 @@ def writable_state_dir():
         return False
 
 
-def check_merge(payload):
-    ti = payload.get("tool_input") or {}
+def check_merge(payload, ti=None, how="pull_request_read get_comments and get_reviews, or issue_read get_comments"):
+    ti = ti or payload.get("tool_input") or {}
     number = ti.get("pullNumber")
     if number is None:
         raise ValueError("merge call carries no pullNumber")
@@ -216,9 +225,9 @@ def check_merge(payload):
             else "%d minutes ago" % int(age // 60) if age > 0
             else "with a stamp %d seconds in the future" % int(-age))
     reason = ("Refused by the merge-read guard: read %s's comments to the last page "
-              "(pull_request_read get_comments and get_reviews, or issue_read get_comments) "
+              "(%s) "
               "before merging; this session last read them %s, and a read counts for 3 minutes, so read and merge in one step."
-              % (where, when))
+              % (where, how, when))
     print(json.dumps({"hookSpecificOutput": {
         "hookEventName": "PreToolUse",
         "permissionDecision": "deny",
@@ -227,8 +236,10 @@ def check_merge(payload):
     return 0
 
 
-OTHER_PATH = ("Merge with merge_pull_request after reading the PR's comments to the last page; "
-              "auto-merge and `gh` merges skip that read.")
+GH_READ = "`gh api repos/O/R/issues/N/comments --paginate` and `gh api repos/O/R/pulls/N/reviews --paginate`"
+OTHER_PATH = ("Merge with merge_pull_request, or with `gh api -X PUT repos/O/R/pulls/N/merge`, after reading the PR's "
+              "comments to the last page (" + GH_READ + ") in the same step; auto-merge, `gh pr merge` and graphql merges "
+              "skip that read.")
 
 
 def deny(reason):
@@ -298,12 +309,94 @@ def gh_merge(command, depth=0):
             return True
         if rest[:1] == ["api"] and any(w.rstrip("/").endswith("/merge") for w in rest[1:]):
             return True
+        # The REST auto-merge endpoint (`.../pulls/N/ccr/auto_merge`) merges later with no read.
+        if rest[:1] == ["api"] and any("auto_merge" in w.lower() for w in rest[1:]):
+            return True
         # The mutation may sit in a variable set earlier in the line, so the whole
         # line is read: a graphql call beside the word is refused.
         if rest[:1] == ["api"] and "graphql" in rest[1:] \
                 and any(m in command.lower() for m in GRAPHQL_MERGE_WORDS):
             return True
     return False
+
+
+READ_PATH = re.compile(r"^/?repos/([^/\s]+)/([^/\s]+)/(issues|pulls)/(\d+)/(comments|reviews)/?(\?.*)?$")
+MERGE_PATH = re.compile(r"^/?repos/([^/\s]+)/([^/\s]+)/pulls/(\d+)/merge/?$")
+WRITE_FLAGS = {"-f", "-F", "--field", "--raw-field", "--input"}
+
+
+def gh_api_calls(command, depth=0):
+    """The argument lists of every `gh api` call in a Bash line, wrappers included."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from clock_time_guard import shell_commands
+    out = []
+    for words, _ in shell_commands(command):
+        k = _program(words)
+        if k >= len(words):
+            continue
+        inner = _wrapped(words, k)
+        if inner is not None and depth < MAX_DEPTH:
+            out.extend(gh_api_calls(inner, depth + 1))
+        if os.path.basename(words[k]) == "gh" and words[k + 1:k + 2] == ["api"]:
+            out.append(words[k + 2:])
+    return out
+
+
+def _method(args):
+    for i, w in enumerate(args):
+        if w in ("-X", "--method") and i + 1 < len(args):
+            return args[i + 1].upper()
+        if w.startswith("--method="):
+            return w.split("=", 1)[1].upper()
+        if w.startswith("-X") and len(w) > 2:
+            return w[2:].upper()
+    return None
+
+
+def _path(args, pattern):
+    for w in args:
+        m = pattern.match(w)
+        if m:
+            return m
+    return None
+
+
+def gh_reads(command):
+    """(owner, repo, number) for each `gh api` GET of a PR's comments or reviews."""
+    out = []
+    for args in gh_api_calls(command):
+        m = _path(args, READ_PATH)
+        if not m or (_method(args) or "GET") != "GET" or any(w in WRITE_FLAGS for w in args):
+            continue
+        out.append((m.group(1), m.group(2), int(m.group(4))))
+    return out
+
+
+def gh_rest_merge(command):
+    """(owner, repo, number) when the line's only merge is one REST `gh api -X PUT
+    repos/O/R/pulls/N/merge` call; None otherwise."""
+    if "auto_merge" in command.lower() or "automerge" in command.lower():
+        return None
+    found = []
+    for args in gh_api_calls(command):
+        m = _path(args, MERGE_PATH)
+        if m and _method(args) == "PUT":
+            found.append((m.group(1), m.group(2), int(m.group(3))))
+    if len(found) != 1:
+        return None
+    # Any other merge in the same line (gh pr merge, graphql, a second endpoint) still refuses the line.
+    others = [a for a in gh_api_calls(command) if any(w.rstrip("/").endswith("/merge") for w in a)]
+    if len(others) != 1 or "pr merge" in " ".join(command.split()) or "mergepullrequest" in command.lower():
+        return None
+    return found[0]
+
+
+def stamp_gh(payload):
+    """A `gh api` read of a PR's comments stamps as the MCP read does."""
+    for owner, repo, number in gh_reads(str((payload.get("tool_input") or {}).get("command") or "")):
+        stamp(dict(payload, tool_name="mcp__github__pull_request_read",
+                   tool_input={"owner": owner, "repo": repo, "method": "get_comments", "pullNumber": number}))
+    return 0
 
 
 def main():
@@ -315,13 +408,19 @@ def main():
         tool = payload.get("tool_name")
         if event == "PostToolUse" and tool in READ_TOOLS:
             return stamp(payload)
+        if event == "PostToolUse" and tool == "Bash":
+            return stamp_gh(payload)
         if event == "PreToolUse" and tool == AUTO_MERGE_TOOL:
             return deny("Refused by the merge-read guard: auto-merge is never used here (with no "
                         "required check it merges at once, with no read at all). " + OTHER_PATH)
-        if event == "PreToolUse" and tool == "Bash" \
-                and gh_merge(str((payload.get("tool_input") or {}).get("command") or "")):
-            return deny("Refused by the merge-read guard: this environment allows `gh` for search "
-                        "only, and a `gh` merge skips the read. " + OTHER_PATH)
+        if event == "PreToolUse" and tool == "Bash":
+            cmd = str((payload.get("tool_input") or {}).get("command") or "")
+            if gh_merge(cmd):
+                rest = gh_rest_merge(cmd)
+                if rest:
+                    return check_merge(payload, {"owner": rest[0], "repo": rest[1], "pullNumber": rest[2]}, how=GH_READ)
+                return deny("Refused by the merge-read guard: a `gh` merge other than one REST "
+                            "`gh api -X PUT repos/O/R/pulls/N/merge` skips the read. " + OTHER_PATH)
         if event == "PreToolUse" and tool == MERGE_TOOL:
             return check_merge(payload)
         return 0
