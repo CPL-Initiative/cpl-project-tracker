@@ -292,13 +292,19 @@
    "PHOT6B"
   ],
   "source": {
-   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6168",
-   "title": "Photography - Certificate of Achivement",
-   "h1": "Photography - Certificate of Achivement",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5869",
+   "title": "Photography - Certificate of Achievement",
+   "h1": "Photography - Certificate of Achievement",
    "text_from": "innerText",
    "label": {
     "award": 1,
     "title": 1.0
+   },
+   "retargeted": {
+    "from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6168",
+    "from_title": "Photography - Certificate of Achivement",
+    "why": "same program, the identical 18-course list; the 6084 copy's title misprints 'Achivement'",
+    "by": "COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)"
    }
   },
   "listed": 18,
@@ -1193,13 +1199,19 @@
    "PEACYOG1"
   ],
   "source": {
-   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6216",
-   "title": "Pathway to Sports Injury Care - Certificate for Achievement",
-   "h1": "Pathway to Sports Injury Care - Certificate for Achievement",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5861",
+   "title": "Pathway to Sports Injury Care - Certificate of Achievement",
+   "h1": "Pathway to Sports Injury Care - Certificate of Achievement",
    "text_from": "innerText",
    "label": {
     "award": 1,
     "title": 1.0
+   },
+   "retargeted": {
+    "from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6216",
+    "from_title": "Pathway to Sports Injury Care - Certificate for Achievement",
+    "why": "same program, identical requirements; the 6084 copy's title prints 'Certificate for Achievement'",
+    "by": "COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)"
    }
   },
   "listed": 16,
@@ -2026,12 +2038,39 @@
   "title": "Automotive Technology, Automotive Maintenance Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6595",
+   "title": "Automotive Maintenance Technology - Certificate of Achievement",
+   "h1": "Automotive Maintenance Technology - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3300,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6595",
+    "title": "Automotive Maintenance Technology - Certificate of Achievement",
+    "h1": "Automotive Maintenance Technology - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 70,
+   "below_floor": "the matcher found 195 of 229 closed-list programs on their own page, 4 on another program's and 31 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "20655",
@@ -4117,12 +4156,39 @@
   "title": "Harmony & Musicianship",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6161",
+   "title": "Harmony & Musicianship - Certificate of Achievement",
+   "h1": "Harmony & Musicianship - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2850,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6161",
+    "title": "Harmony & Musicianship - Certificate of Achievement",
+    "h1": "Harmony & Musicianship - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 70,
+   "below_floor": "the matcher found 195 of 229 closed-list programs on their own page, 4 on another program's and 31 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "37811",
@@ -5917,13 +5983,19 @@
    "BUS93"
   ],
   "source": {
-   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6180",
-   "title": "Tax Preparer - Certificate of Achievemenet",
-   "h1": "Tax Preparer - Certificate of Achievemenet",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5945",
+   "title": "Tax Preparer - Certificate of Achievement",
+   "h1": "Tax Preparer - Certificate of Achievement",
    "text_from": "innerText",
    "label": {
     "award": 1,
     "title": 1.0
+   },
+   "retargeted": {
+    "from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6180",
+    "from_title": "Tax Preparer - Certificate of Achievemenet",
+    "why": "same program, the identical BUS 3A-93 list; the 6084 copy's title misprints 'Achievemenet'",
+    "by": "COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)"
    }
   },
   "listed": 7,
@@ -6159,13 +6231,19 @@
    "SPA2B"
   ],
   "source": {
-   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6292",
-   "title": "Philosophy - Associate for Arts for Transfer",
-   "h1": "Philosophy - Associate for Arts for Transfer",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5157",
+   "title": "Philosophy - Associate in Arts for Transfer",
+   "h1": "Philosophy - Associate in Arts for Transfer",
    "text_from": "innerText",
    "label": {
     "award": 1,
     "title": 1.0
+   },
+   "retargeted": {
+    "from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6292",
+    "from_title": "Philosophy - Associate for Arts for Transfer",
+    "why": "same program, the identical 25-course list; the 6084 copy's title prints 'Associate for Arts'; the local A.A. is 40718",
+    "by": "COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)"
    }
   },
   "listed": 25,
@@ -7222,12 +7300,39 @@
   "title": "Electrician, Inside Wireman Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6574",
+   "title": "Electrician, Inside Wireman Technology - Associate in Science",
+   "h1": "Electrician, Inside Wireman Technology - Associate in Science",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3917,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6574",
+    "title": "Electrician, Inside Wireman Technology - Associate in Science",
+    "h1": "Electrician, Inside Wireman Technology - Associate in Science",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 70,
+   "below_floor": "the matcher found 195 of 229 closed-list programs on their own page, 4 on another program's and 31 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "42133",

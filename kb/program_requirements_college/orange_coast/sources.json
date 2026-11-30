@@ -244,15 +244,37 @@
   "title": "General Marketing",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-associate-science-degree/",
+   "title": "General Marketing, Associate in Science Degree < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5740,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-associate-science-degree/",
+    "title": "General Marketing, Associate in Science Degree < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -674,15 +696,37 @@
   "title": "Construction Technology: Construction Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-associate-science-degree/",
+   "title": "Construction Technology, Associate in Science Degree < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5307,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-associate-science-degree/",
+    "title": "Construction Technology, Associate in Science Degree < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -760,15 +804,37 @@
   "title": "Music",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree/",
+   "title": "Music, Associate in Arts Degree < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4974,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree/",
+    "title": "Music, Associate in Arts Degree < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -820,15 +886,37 @@
   "title": "Theatre Arts",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/theatre-arts/theatre-arts-associate-arts-degree/",
+   "title": "Theatre Arts, Associate in Arts Degree < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 8716,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/theatre-arts/theatre-arts-associate-arts-degree/",
+    "title": "Theatre Arts, Associate in Arts Degree < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -921,15 +1009,37 @@
   "title": "Photography: Still",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-associate-science-degree/",
+   "title": "Photography-Still, Associate in Science Degree < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6954,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-associate-science-degree/",
+    "title": "Photography-Still, Associate in Science Degree < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -975,15 +1085,37 @@
   "title": "Foreign Languages",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/foreign-languages/foreign-languages-associate-arts-degree/",
+   "title": "Foreign Languages, Associate in Arts Degree < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6915,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/foreign-languages/foreign-languages-associate-arts-degree/",
+    "title": "Foreign Languages, Associate in Arts Degree < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -1420,15 +1552,37 @@
   "title": "Chemistry",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/chemistry/chemistry-associate-science-degree/",
+   "title": "Chemistry, Associate in Science Degree < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4428,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/chemistry/chemistry-associate-science-degree/",
+    "title": "Chemistry, Associate in Science Degree < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -1511,15 +1665,37 @@
   "title": "Liberal Arts",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/liberal-arts/liberal-arts-associate-arts-degree/",
+   "title": "Liberal Arts, Associate in Arts Degree < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5541,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/liberal-arts/liberal-arts-associate-arts-degree/",
+    "title": "Liberal Arts, Associate in Arts Degree < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -2710,15 +2886,37 @@
   "title": "Architecture",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/architecture-associate-science-degree/",
+   "title": "Architecture, Associate in Science Degree < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5362,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/architecture-associate-science-degree/",
+    "title": "Architecture, Associate in Science Degree < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -2726,15 +2924,37 @@
   "title": "Journalism",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/journalism/journalism-associate-arts-degree/",
+   "title": "Journalism, Associate in Arts Degree < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5303,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/journalism/journalism-associate-arts-degree/",
+    "title": "Journalism, Associate in Arts Degree < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -4661,15 +4881,37 @@
   "title": "General Marketing",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-certificate-achievement/",
+   "title": "General Marketing, Certificate of Achievement < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4480,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-certificate-achievement/",
+    "title": "General Marketing, Certificate of Achievement < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -4689,15 +4931,37 @@
   "title": "Real Estate Broker",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/real-estate/real-estate-broker-certificate-achievement/",
+   "title": "Real Estate-Broker, Certificate of Achievement < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3653,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/real-estate/real-estate-broker-certificate-achievement/",
+    "title": "Real Estate-Broker, Certificate of Achievement < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -5068,15 +5332,37 @@
   "title": "Construction Technology: Construction Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-certificate-achievement/",
+   "title": "Construction Technology, Certificate of Achievement < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3846,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-certificate-achievement/",
+    "title": "Construction Technology, Certificate of Achievement < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -11714,15 +12000,37 @@
   "title": "Digital Communication Fundamentals",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/computer-high-technology/digital-communication-fundamentals-certificate-completion/",
+   "title": "Digital Communication Fundamentals, Certificate of Completion < Orange Coast College",
+   "h1": "Academic Catalogs",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3658,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 235 of 253 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/computer-high-technology/digital-communication-fundamentals-certificate-completion/",
+    "title": "Digital Communication Fundamentals, Certificate of Completion < Orange Coast College",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93
   }
  },
  {

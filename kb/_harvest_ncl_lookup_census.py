@@ -95,7 +95,7 @@ def college_census(sources: list[dict], capture: dict, folder: str | None = None
     year = registry_year or capture.get("catalog_year")
     answers, test = C.ncl_lookup(programs, raw, own, listed, C.ncl_named(sources), capture.get("college"), year,
                                  filed=None if gated else C.ncl_filed_records(folder),
-                                 yielded=C.ncl_capture_yields(capture))
+                                 yielded=C.ncl_capture_yields(capture), held_out=C.ncl_held_out(folder))
     test["conversion"] = conversion(programs, pages, own, C.ncl_named(sources, award=True))
     title = {p["control_number"]: p["title"] for p in programs}
     by = {x["control_number"]: x for x in sources}

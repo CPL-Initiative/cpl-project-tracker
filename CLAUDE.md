@@ -574,6 +574,12 @@ against, and the toggle history are in
     [`branch_policy`](docs/reference/branch_policy.md#signed-in-commons-pages-sam-2026-11-30)). Sam looks at it live
     afterward; revert is available. Public pages, the Worker, auth, RLS, migrations, secrets, and data deletes still
     wait for Sam. If it is unclear whether a file is internal or public, treat it as public.
+  - **COR collection wave PRs (Sam, 2026-11-30, wave merge rule set 12:02 PM PT).** Once the intake check, `test` and
+    the size guard are green and a `cobi-cto` comment with `<!-- cobix -->`, "No blockers" and the current head SHA is
+    on the PR: load on the PR branch, commit the receipt with its one-line undo, merge, and give each wave one line in
+    the morning brief. It covers only COR collection wave PRs; other data loads and public pages still wait for Sam.
+    No wave loads or merges until this rule's PR is on `main`. Full rule:
+    [`branch_policy`](docs/reference/branch_policy.md#cor-collection-wave-prs-sam-2026-11-30).
   - **The `test` check must have succeeded on the current head before you
     merge (Sam's E ruling, amended to doctrine-level 2026-08-30).** GitHub
     cannot make it a required check without rejecting the cron's direct

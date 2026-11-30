@@ -289,6 +289,10 @@ jobs:
       - name: COR drop intake (one good wave, one fixture per refusal)
         if: matrix.shard == 1
         run: python3 tests/cor_drop_intake_test.py
+      # The COR-wave merge rule keeps its COBIx check, its scope and its load-receipt-merge order (Sam, 2026-11-30, 12:02 PM PT).
+      - name: COR-wave merge rule doctrine
+        if: matrix.shard == 1
+        run: python3 tests/cor_wave_merge_rule_test.py
       # First Light contrast lint (Session 49) — verifies the live :root in
       # both HTMLs matches the blessed spec (prototype v1.6) and measures AA
       # on worst-case backdrops. Pure-stdlib python; part of this same
@@ -1516,6 +1520,11 @@ jobs:
       - name: Harvest no-closed-list lookup census (recall and false matches)
         if: matrix.shard == 4 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/harvest_ncl_lookup_census_test.py
+      # The seven lookup falses (S758): six oracle retargets with their pins, and a successor_printed gap held out of
+      # the self-test (Orange Coast 32235). Pure stdlib plus the college reader's own imports.
+      - name: Program requirements seven lookup falses (retargets and the held gap)
+        if: matrix.shard == 4
+        run: python3 tests/program_requirements_seven_falses_s758_test.py
       - name: Program requirements dated reads (the SQL's aggregate in Python, verify first)
         if: matrix.shard == 3
         run: python3 tests/program_requirements_dated_reads_test.py
