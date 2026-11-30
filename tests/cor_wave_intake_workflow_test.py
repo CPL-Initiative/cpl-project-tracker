@@ -60,14 +60,20 @@ check("load: refuses unless head_sha is 40 hex and is cor-wave/<wave>'s head",
 
 for job in JOBS:
     drops = [s for s in JOBS[job]["steps"] if (s.get("with") or {}).get("repository") == "CPL-Initiative/cor-collection-drops"]
-    check("%s: the drops repo is checked out into ./drops with the deploy key, its credentials not kept" % job,
+    check("%s: the drops repo is checked out into ./drops with the read-only token, its credentials not kept" % job,
           len(drops) == 1 and drops[0]["with"].get("path") == "drops"
-          and drops[0]["with"].get("ssh-key") == "${{ secrets.COR_DROPS_DEPLOY_KEY }}"
+          and drops[0]["with"].get("token") == "${{ secrets.COR_DROPS_TOKEN }}"
+          and "ssh-key" not in drops[0]["with"]
           and drops[0]["with"].get("persist-credentials") is False, drops)
-check("the drops key is read only by checkout's ssh-key and the is-it-set test (never in a run line or an echo)",
-      TEXT.count("secrets.COR_DROPS_DEPLOY_KEY") == 4
-      and TEXT.count("${{ secrets.COR_DROPS_DEPLOY_KEY != '' }}") == 2
-      and not re.search(r"run:.*COR_DROPS_DEPLOY_KEY", TEXT))
+check("the drops token is read only by checkout's token and the is-it-set test (never in a run line or an echo)",
+      TEXT.count("secrets.COR_DROPS_TOKEN") == 4
+      and TEXT.count("${{ secrets.COR_DROPS_TOKEN != '' }}") == 2
+      and not re.search(r"run:.*COR_DROPS_TOKEN", TEXT)
+      and not re.search(r"echo[^\n]*\$\{\{\s*secrets\.", TEXT))
+check("no deploy key: deploy keys are disabled by org policy (Sam, 2026-11-30), so no ssh-key and no COR_DROPS_DEPLOY_KEY",
+      "COR_DROPS_DEPLOY" + "_KEY" not in TEXT and "ssh-key" not in TEXT and "deploy key" not in TEXT.lower())
+check("no set -x anywhere in the workflow, so no step traces a command near the token",
+      not re.search(r"set -[a-wyz]*x", TEXT))
 
 dry = runs("dry")
 DRY_CODE = "\n".join(ln for ln in dry.splitlines() if not ln.strip().startswith("#"))

@@ -6,7 +6,7 @@ name: COR wave intake
 # writes to the tracker or Supabase; this workflow is the one way a wave comes in.
 #
 # mode=dry (dispatch on main):
-#   checks out the drops repo with the read-only deploy key COR_DROPS_DEPLOY_KEY (never echoed), runs
+#   checks out the drops repo with COR_DROPS_TOKEN, a fine-grained read-only token on that repo (never echoed), runs
 #   scripts/cor_drop_intake.py, copies the read files into kb/course_outcomes/grok_<slug>/, runs the standing test,
 #   the intake test and a dry load of every folder, commits to cor-wave/<wave> (never claude/**, never
 #   kb/course_outcomes/.load, so the push-triggered load cannot fire), checks the commit with the size guard, and
@@ -62,22 +62,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Refuse a bad wave name, a ref other than main, or a missing key
+      - name: Refuse a bad wave name, a ref other than main, or a missing token
         env:
-          HAS_KEY: ${{ secrets.COR_DROPS_DEPLOY_KEY != '' }}
+          HAS_TOKEN: ${{ secrets.COR_DROPS_TOKEN != '' }}
         run: |
           set -euo pipefail
           [[ "$WAVE" =~ ^w[0-9]+[a-z]?$ ]] || { echo "wave '$WAVE' is not w<n> or w<n><letter>"; exit 1; }
           [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "mode=dry runs on main, not $GITHUB_REF"; exit 1; }
-          [ "$HAS_KEY" = "true" ] || { echo "the repository secret COR_DROPS_DEPLOY_KEY is not set"; exit 1; }
+          [ "$HAS_TOKEN" = "true" ] || { echo "the repository secret COR_DROPS_TOKEN is not set"; exit 1; }
 
       - uses: actions/checkout@v7
 
-      - name: Check out the drops repo (read-only deploy key)
+      - name: Check out the drops repo (read-only token)
         uses: actions/checkout@v7
         with:
           repository: CPL-Initiative/cor-collection-drops
-          ssh-key: ${{ secrets.COR_DROPS_DEPLOY_KEY }}
+          token: ${{ secrets.COR_DROPS_TOKEN }}
           persist-credentials: false
           path: drops
 
@@ -187,23 +187,23 @@ jobs:
     environment: live-counts
     timeout-minutes: 60
     steps:
-      - name: Refuse a bad wave name or head, a ref other than main, or a missing key
+      - name: Refuse a bad wave name or head, a ref other than main, or a missing token
         env:
-          HAS_KEY: ${{ secrets.COR_DROPS_DEPLOY_KEY != '' }}
+          HAS_TOKEN: ${{ secrets.COR_DROPS_TOKEN != '' }}
         run: |
           set -euo pipefail
           [[ "$WAVE" =~ ^w[0-9]+[a-z]?$ ]] || { echo "wave '$WAVE' is not w<n> or w<n><letter>"; exit 1; }
           [[ "$HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "head_sha must be the 40-hex head COBIx checked"; exit 1; }
           [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "mode=load runs on main, not $GITHUB_REF"; exit 1; }
-          [ "$HAS_KEY" = "true" ] || { echo "the repository secret COR_DROPS_DEPLOY_KEY is not set"; exit 1; }
+          [ "$HAS_TOKEN" = "true" ] || { echo "the repository secret COR_DROPS_TOKEN is not set"; exit 1; }
 
       - uses: actions/checkout@v7
 
-      - name: Check out the drops repo (read-only deploy key)
+      - name: Check out the drops repo (read-only token)
         uses: actions/checkout@v7
         with:
           repository: CPL-Initiative/cor-collection-drops
-          ssh-key: ${{ secrets.COR_DROPS_DEPLOY_KEY }}
+          token: ${{ secrets.COR_DROPS_TOKEN }}
           persist-credentials: false
           path: drops
 
