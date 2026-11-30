@@ -1,0 +1,1317 @@
+{
+ "college": "Crafton Hills College",
+ "catalog_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog",
+ "platform": "smartcatalog",
+ "catalog_year": "2026-2027",
+ "programs": 118,
+ "with_closed_list": 79,
+ "started": "2026-11-30T17:14:26Z",
+ "scope": null,
+ "sitemap": {
+  "url": "https://craftonhills.smartcatalogiq.com/sitemap.xml",
+  "status": 404,
+  "listed": 0,
+  "nested": 0,
+  "program_pages": 0,
+  "refused": null,
+  "errors": null,
+  "failed": null,
+  "challenged": null
+ },
+ "index_fallback": 3,
+ "index_failed": [],
+ "listing_failed": 0,
+ "pages_read": 229,
+ "pages_listed": 229,
+ "pages_answered": 229,
+ "child_pages": 224,
+ "banner_h1": "2026-2027 Catalog",
+ "site_pins": {
+  "11766": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/teacher-certificate-of-achievement",
+   "bound": false,
+   "why": "the pinned page's heading ('Crafton Hills College\\xa0-\\xa0Teacher Certificate of Achievement') does not print the program's title with its award"
+  },
+  "41675": {
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci/social-justice-studies-associate-in-arts-for-transfer-degree-aa-t",
+   "bound": false,
+   "why": "the pinned page's heading ('Crafton Hills College\\xa0-\\xa0Associate in Arts in Social Justice Studies for Transfer (AA-T) Degree') does not print the program's title with its award"
+  }
+ },
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 62,
+   "hits": 61,
+   "recall": 0.984,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
+   "shared": 10,
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "score": 98,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 39,
+  "by_result": {
+   "not_matched": 12,
+   "found": 27
+  },
+  "found": 27,
+  "found_active": 27,
+  "found_pages": 27,
+  "found_programs": [
+   {
+    "control_number": "04825",
+    "title": "Business Administration",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-administration-associate-of-science-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Business Administration - Associate of Science Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04826",
+    "title": "Marketing Management",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/marketing-market/marketing-management-certificate-of-achievement",
+    "h1": "",
+    "page_title": "Crafton Hills College - Marketing Management Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04831",
+    "title": "Art",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/art-art/art-associate-of-arts-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Art - Associate of Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04832",
+    "title": "Music",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/music-music/music-associate-of-arts-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Music - Associate of Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04833",
+    "title": "Theatre Arts",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/theatre-arts-thart/theatre-arts-associate-of-arts-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Theatre Arts - Associate of Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04838",
+    "title": "Radiologic Technology",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/radiologic-technology-radiol/radiologic-technology-associate-of-science-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Radiologic Technology - Associate of Science Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04839",
+    "title": "English",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/english-engl/english-associate-of-arts-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - English - Associate of Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04841",
+    "title": "Philosophy",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/philosophy-phil/philosophy-associate-of-arts-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Philosophy - Associate of Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04842",
+    "title": "Religious Studies",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/religious-studies-relig/religious-studies-associate-of-arts-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Religious Studies - Associate of Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04844",
+    "title": "Physics",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/physics-physic/physics-associate-of-science-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Physics - Associate of Science Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04845",
+    "title": "Chemistry",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/chemistry-chem/chemistry-associate-of-science-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Chemistry - Associate of Science Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04846",
+    "title": "Geology",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/geology-geol/geology-associate-of-science-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Geology - Associate of Science Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04847",
+    "title": "Psychology",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/psychology-psyc/psychology-associate-of-arts-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Psychology - Associate of Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04849",
+    "title": "Fire Technology",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/fire-technology-firet/fire-technology-associate-of-science-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Fire Technology - Associate of Science Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04852",
+    "title": "History",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/history-hist/history-associate-of-arts-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - History - Associate of Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "04853",
+    "title": "Geography",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/geography-geog/geography-associate-of-science-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Geography - Associate of Science Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "07491",
+    "title": "Emergency Medical Services",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/emergency-medical-services-ems/emergency-medical-services-associate-of-science-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Emergency Medical Services - Associate of Science Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "11767",
+    "title": "Master Teacher",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/master-teacher-certificate-of-achievement",
+    "h1": "",
+    "page_title": "Crafton Hills College - Master Teacher Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "11768",
+    "title": "Site Supervisor",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/site-supervisor-certificate-of-achievement",
+    "h1": "",
+    "page_title": "Crafton Hills College - Site Supervisor Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "17040",
+    "title": "Environmental Science",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/environmental-science-envs/environmental-science-associate-of-science-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Environmental Science - Associate of Science Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "17041",
+    "title": "Multiple Sciences",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/multiple-sciences-associate-of-science-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Multiple Sciences - Associate of Science Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "17042",
+    "title": "Social Science",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/social-science-associate-of-arts-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Social Science - Associate of Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "18598",
+    "title": "Liberal Studies - Teacher Preparation",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/liberal-studies-teacher-preparation-associate-of-arts-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Liberal Studies Teacher Preparation - Associate of Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   },
+   {
+    "control_number": "18678",
+    "title": "Humanities",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/humanities-associate-of-arts-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Humanities - Associate of Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "18679",
+    "title": "Health Sciences",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/health-sciences-associate-of-science-degree",
+    "h1": "",
+    "page_title": "Crafton Hills College - Health Sciences - Associate of Science Degree",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "20894",
+    "title": "Business Management",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-management-certificate-of-achievement",
+    "h1": "",
+    "page_title": "Crafton Hills College - Business Management Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "20906",
+    "title": "Radiologic Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/radiologic-technology-radiol/radiologic-technology-certificate-of-achievement",
+    "h1": "",
+    "page_title": "Crafton Hills College - Radiologic Technology Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "04823",
+    "title": "Biology",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "04829",
+    "title": "Computer Information Systems",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "04840",
+    "title": "Speech",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "04843",
+    "title": "Mathematics",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "04850",
+    "title": "Anthropology",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "04854",
+    "title": "Political Science",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "04855",
+    "title": "Sociology",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18161",
+    "title": "CSU General Education - Breadth",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18162",
+    "title": "IGETC",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "title_has_no_words"
+   },
+   {
+    "control_number": "20896",
+    "title": "Computer Information Systems",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "its page went to closed-list 41335 (Computer Hardware Technician)",
+    "yield_held": {
+     "holder": "41335",
+     "held": "refused_passing",
+     "why": "its filed record passes live"
+    },
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis/computer-information-systems-certificate-of-achievement",
+    "h1": "",
+    "awards": [
+     "coa"
+    ]
+   },
+   {
+    "control_number": "20907",
+    "title": "EMT-Paramedic",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "35849",
+    "title": "Job Readiness Skills",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 1,
+  "found_read": {
+   "tested": 63,
+   "right": 54,
+   "wrong": 0,
+   "not_found": 9,
+   "recall": 0.857,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 86,
+   "filed": 26,
+   "unfiled": {
+    "rule B": 1
+   }
+  }
+ },
+ "loads": 231,
+ "seconds": 1261.2,
+ "found": 100,
+ "by_method": {
+  "catalog_lookup": 26,
+  "no_closed_list": 13,
+  "not_found": 3,
+  "page_claimed": 2,
+  "sitemap_page": 74
+ },
+ "shared_pages": {
+  "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/communication-studies-comm/communication-studies-associate-in-arts-for-transfer-degree-aa-t": [
+   "30556",
+   "43530"
+  ],
+  "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/mathematics-math/mathematics-associate-in-science-for-transfer-degree-as-t": [
+   "30559",
+   "46391"
+  ],
+  "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-administration-20-associate-in-science-for-transfer-degree-as-t": [
+   "31385",
+   "41140"
+  ],
+  "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/physics-physic/physics-associate-in-science-for-transfer-degree-as-t": [
+   "31770",
+   "46553"
+  ],
+  "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/associate-in-arts-in-elementary-teacher-education-for-transfer-aa-t": [
+   "33545",
+   "46384"
+  ]
+ },
+ "not_found": [
+  {
+   "control_number": "11766",
+   "title": "Teacher",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/teacher-certificate-of-achievement",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Crafton Hills College\\xa0-\\xa0Teacher Certificate of Achievement') does not print the program's title with its award"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "30347",
+   "title": "Japanese",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "41675",
+   "title": "Social Justice Studies",
+   "award": "A.A- T Degree",
+   "near_miss": {
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci/social-justice-studies-associate-in-arts-for-transfer-degree-aa-t",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Crafton Hills College\\xa0-\\xa0Associate in Arts in Social Justice Studies for Transfer (AA-T) Degree') does not print the program's title with its award"
+   },
+   "status": "Active"
+  }
+ ],
+ "page_claimed": [
+  {
+   "control_number": "37876",
+   "title": "Public Health Science",
+   "award": "A.S. T Degree",
+   "pages": [
+    "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/health-heatlth/nutrition-and-dietetics-associate-in-science-for-transfer-degree-as-t"
+   ],
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "41365",
+   "title": "Computer Information Systems: Programming",
+   "award": "A.S. Degree",
+   "pages": [
+    "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis/computer-information-systems-certificate-of-achievement"
+   ],
+   "status": "Active"
+  }
+ ],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 2,
+  "0.8-1.0": 15,
+  "1.0": 57
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/crafton_hills",
+  "kept": 74,
+  "kept_moved": 0,
+  "programs": 26,
+  "list": [
+   {
+    "control_number": "04825",
+    "title": "Business Administration",
+    "award": "A.S. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-administration-associate-of-science-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04826",
+    "title": "Marketing Management",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/marketing-market/marketing-management-certificate-of-achievement",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04831",
+    "title": "Art",
+    "award": "A.A. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/art-art/art-associate-of-arts-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04832",
+    "title": "Music",
+    "award": "A.A. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/music-music/music-associate-of-arts-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04833",
+    "title": "Theatre Arts",
+    "award": "A.A. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/theatre-arts-thart/theatre-arts-associate-of-arts-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04838",
+    "title": "Radiologic Technology",
+    "award": "A.S. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/radiologic-technology-radiol/radiologic-technology-associate-of-science-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04839",
+    "title": "English",
+    "award": "A.A. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/english-engl/english-associate-of-arts-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04841",
+    "title": "Philosophy",
+    "award": "A.A. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/philosophy-phil/philosophy-associate-of-arts-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04842",
+    "title": "Religious Studies",
+    "award": "A.A. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/religious-studies-relig/religious-studies-associate-of-arts-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04844",
+    "title": "Physics",
+    "award": "A.S. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/physics-physic/physics-associate-of-science-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04845",
+    "title": "Chemistry",
+    "award": "A.S. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/chemistry-chem/chemistry-associate-of-science-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04846",
+    "title": "Geology",
+    "award": "A.S. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/geology-geol/geology-associate-of-science-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04847",
+    "title": "Psychology",
+    "award": "A.A. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/psychology-psyc/psychology-associate-of-arts-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04849",
+    "title": "Fire Technology",
+    "award": "A.S. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/fire-technology-firet/fire-technology-associate-of-science-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04852",
+    "title": "History",
+    "award": "A.A. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/history-hist/history-associate-of-arts-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04853",
+    "title": "Geography",
+    "award": "A.S. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/geography-geog/geography-associate-of-science-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "07491",
+    "title": "Emergency Medical Services",
+    "award": "A.S. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/emergency-medical-services-ems/emergency-medical-services-associate-of-science-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "11767",
+    "title": "Master Teacher",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/master-teacher-certificate-of-achievement",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "11768",
+    "title": "Site Supervisor",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/site-supervisor-certificate-of-achievement",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "17040",
+    "title": "Environmental Science",
+    "award": "A.S. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/environmental-science-envs/environmental-science-associate-of-science-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "17041",
+    "title": "Multiple Sciences",
+    "award": "A.S. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/multiple-sciences-associate-of-science-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "17042",
+    "title": "Social Science",
+    "award": "A.A. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/social-science-associate-of-arts-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18678",
+    "title": "Humanities",
+    "award": "A.A. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/humanities-associate-of-arts-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18679",
+    "title": "Health Sciences",
+    "award": "A.S. Degree",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/health-sciences-associate-of-science-degree",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "20894",
+    "title": "Business Management",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-management-certificate-of-achievement",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "20906",
+    "title": "Radiologic Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/radiologic-technology-radiol/radiologic-technology-certificate-of-achievement",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "04825": {
+   "sha256": "1e5e1c13989544aacbfaabc90f73e102446c64ad337a593b8222be503d96b563",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-administration-associate-of-science-degree"
+  },
+  "04826": {
+   "sha256": "57f7fe904f172a77f69657361f02d1034221dfd11cd9f5c55acde889643f9fe5",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/marketing-market/marketing-management-certificate-of-achievement"
+  },
+  "04831": {
+   "sha256": "557a84609fd2c5293a36a5dfeb378dee57f703e6a2cc998ac9a7b63695b3f920",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/art-art/art-associate-of-arts-degree"
+  },
+  "04832": {
+   "sha256": "08238920657a923f79714a0dae0b488b59702770ec6dc9f2245d7f0ef67c9f94",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/music-music/music-associate-of-arts-degree"
+  },
+  "04833": {
+   "sha256": "aa7cb990645755196a165fed57133c1a370725c1fe6a238069f1c4b73be093e5",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/theatre-arts-thart/theatre-arts-associate-of-arts-degree"
+  },
+  "04836": {
+   "sha256": "7a8eb13c90afd86c299d69ea856e94730b8976ad6e3851315fffcd99019f8bb6",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/spanish-span/spanish-associate-of-arts-degree"
+  },
+  "04837": {
+   "sha256": "97c6f45ba226acc761a4d333dea82dff5c4dac18aeffd270eeb332e248e9fad7",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/respiratory-care-resp/respiratory-care-associate-of-science-degree"
+  },
+  "04838": {
+   "sha256": "dae3871102d3bab7a34c75e3bd5d95ae5d479d5f571eb1166f25d139e5c18c80",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/radiologic-technology-radiol/radiologic-technology-associate-of-science-degree"
+  },
+  "04839": {
+   "sha256": "0f69eced50a3b828d0b40a809d957ebc00021c1c2187a1e22b328e1c4db2468d",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/english-engl/english-associate-of-arts-degree"
+  },
+  "04841": {
+   "sha256": "9fb09d8687a94280cd090350855fb08c1fa1765da303f89ca9a76816f94cae7c",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/philosophy-phil/philosophy-associate-of-arts-degree"
+  },
+  "04842": {
+   "sha256": "050dea0db1ac34cd6fc865ec170913a733cf4db470d3dcebcd36d93cdd359292",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/religious-studies-relig/religious-studies-associate-of-arts-degree"
+  },
+  "04844": {
+   "sha256": "8e0bfe54836dadb661c03a3020f798ec59bcd4a16b17a1d79d8a32054c00edd9",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/physics-physic/physics-associate-of-science-degree"
+  },
+  "04845": {
+   "sha256": "696f9136317da20aac10527e45d5a659e7b07130d82871f28fc5b90f87388d1a",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/chemistry-chem/chemistry-associate-of-science-degree"
+  },
+  "04846": {
+   "sha256": "4a22f4f782f2c2f1f3cfcb1f0d3c239c7145349c7aada4947f2685dc192d5a16",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/geology-geol/geology-associate-of-science-degree"
+  },
+  "04847": {
+   "sha256": "f3cff7911e56c8f157f53ddbc578d5c8df35109b2739911cf150e838dbcf0c6c",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/psychology-psyc/psychology-associate-of-arts-degree"
+  },
+  "04849": {
+   "sha256": "949644fa8a9e7aa3b0d6fcc3ccfbfae9d8eb2f1d3581f39d4868d56491ac7500",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/fire-technology-firet/fire-technology-associate-of-science-degree"
+  },
+  "04852": {
+   "sha256": "06c23363dc14d926ab56219014b46fb851edcfa36b6534f5a26a0c8a0d8a62ca",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/history-hist/history-associate-of-arts-degree"
+  },
+  "04853": {
+   "sha256": "d0429b166748482530a64371d80c24eed6e333d8efe07fa2f5909f8fbc112304",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/geography-geog/geography-associate-of-science-degree"
+  },
+  "04856": {
+   "sha256": "0c60e808fd24689700a17a36e009a9b7083572e053d57199a9828652a3fa3f6b",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/child-development-associate-of-arts-degree"
+  },
+  "07491": {
+   "sha256": "99e2867254e5cba293b0087e3c890cf6d64430992f7f3f9733acade4a500bd79",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/emergency-medical-services-ems/emergency-medical-services-associate-of-science-degree"
+  },
+  "11767": {
+   "sha256": "3dbd98fefd3bc20866dd9edf85598bedba38361cfbae56ad6b4913c644cad476",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/master-teacher-certificate-of-achievement"
+  },
+  "11768": {
+   "sha256": "0f80c84095068e264c5d41e9eb3c0a8b31f78acc6e22ac3cb6333ef8d44f08fa",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/site-supervisor-certificate-of-achievement"
+  },
+  "17040": {
+   "sha256": "d6ba9415a87803f18adae9984023b2d67b5bd4f1b9200108fb6da6eb2815fed0",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/environmental-science-envs/environmental-science-associate-of-science-degree"
+  },
+  "17041": {
+   "sha256": "36bacdc88d817c155404f2e5de31e43c282f6a54a2f8e6dbabe8242c88bd3eb3",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/multiple-sciences-associate-of-science-degree"
+  },
+  "17042": {
+   "sha256": "1c96e51481f11a7c50a6a0d82b7993addda644aee1db3a78146d31099189f04f",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/social-science-associate-of-arts-degree"
+  },
+  "18677": {
+   "sha256": "55c2414d73d4d130d425db7fab21287ac0b137a920c2a3726c591210cd5d59fa",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/fine-arts-associate-of-arts-degree"
+  },
+  "18678": {
+   "sha256": "d7f74e5ecb55fe59789f3165016dcac47f4c4e92608958efa33681fb804cc8d9",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/humanities-associate-of-arts-degree"
+  },
+  "18679": {
+   "sha256": "d890a67fcce4c223fe6cf0ca4a224dcd1beec75b52d4c6aaf1a00fd722b7034f",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/health-sciences-associate-of-science-degree"
+  },
+  "20894": {
+   "sha256": "7c6bb58925440f28e4e2fdd97d4a2cf3f707ff22984682c74065257ce41b9a3a",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-management-certificate-of-achievement"
+  },
+  "20906": {
+   "sha256": "9546e9005f68e47ed6157c5d5dc6c99edc21be34c41b18f7fd677c2323ae6b40",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/radiologic-technology-radiol/radiologic-technology-certificate-of-achievement"
+  },
+  "30451": {
+   "sha256": "f8abb05bb0a7034b4ba127e2da7997666ae2640ea67e62c559a7e10dad8cdbea",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/american-sign-language-asl/american-sign-language-certificate-of-achievement"
+  },
+  "30453": {
+   "sha256": "728115649cb7511a875eabe22106aaab9b7f59273a3387b1b3eb776c19ac4a34",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/american-sign-language-asl/american-sign-language-associate-of-arts-degree"
+  },
+  "30555": {
+   "sha256": "9597b0432393940cdb8dc2ed1aa8a1453275459e73266196f99533382b99a0b7",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci/sociology-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "30556": {
+   "sha256": "b45b99fd701f5ecc2d97262988b4207ae0dc523740bacf0dae9b052dda2676e8",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/communication-studies-comm/communication-studies-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "30559": {
+   "sha256": "c349e0709ec6f7904bac5ed193b2887fc123c68af6b2ba090c63628474b2497a",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/mathematics-math/mathematics-associate-in-science-for-transfer-degree-as-t"
+  },
+  "31355": {
+   "sha256": "2c70f1fa8b5b5e85bead39f1134ff453d87f9eebb8afc3b62efe14bb99ac535c",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/psychology-psyc/psychology-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "31384": {
+   "sha256": "19188b988e722d691e4cff6dfc6220ccd46c36f66ef93088082cf351d3442cfb",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/geology-geol/geology-associate-in-science-for-transfer-degree-as-t"
+  },
+  "31385": {
+   "sha256": "6d006eaf9fa6276a7b60782ac257e6abc065a4e8897494f5d901c0afb8b664a7",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-administration-20-associate-in-science-for-transfer-degree-as-t"
+  },
+  "31386": {
+   "sha256": "f1bfbb37984d3df86d6f137b7a5a64ab9a3af9094e2dafe03f72ff750132994c",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/english-engl/english-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "31387": {
+   "sha256": "7929e3f3d0fbaa28bc15d8f3e1e9f40b2d5f08349d0c93621bc0e9e07b85ccae",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/theatre-arts-thart/theatre-arts-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "31388": {
+   "sha256": "7fb404e7db0d5c2d09acd3ed4781c3caabe2ee846ffddab00ed08c54028ef021",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/history-hist/history-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "31389": {
+   "sha256": "281ee57af56e56fedd63ca12941c7ce7fd45ac9066a3282695869bdbb7ae3a67",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/political-science-pols/political-science-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "31418": {
+   "sha256": "a91589e686599eebd8763e9a1646d9ef79a0f9f5cb48ae3483a945430cb3e87f",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/retail-management-certificate-of-achievement"
+  },
+  "31770": {
+   "sha256": "e8b1028e22ac31a4efb44743976ca98df86e3b774200e947f69c5cb6dcf1375a",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/physics-physic/physics-associate-in-science-for-transfer-degree-as-t"
+  },
+  "32014": {
+   "sha256": "a5f12c7ad0afb780eed61908304450a0f1270831ea215573885ad280fcc9a805",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/early-childhood-education-associate-in-science-for-transfer-degree-as-t"
+  },
+  "33027": {
+   "sha256": "41b92423d9c7fcd6c0d3c5c14a5a9f9abb8913c284bb95fa6456ae2a0620342a",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/art-art/studio-arts-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "33037": {
+   "sha256": "0e8666637dd34850806540d65251a463ac128fe77fed0bbfb19d637b5bae1220",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/art-art/art-history-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "33068": {
+   "sha256": "94d52206fd0cf8707a95045f6f30350df234a1bc5711d5a9e047c70612f78605",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-science-csci/computer-science-associate-in-science-for-transfer-degree-as-t"
+  },
+  "33105": {
+   "sha256": "2b954629382fa4139a2cd7cbccce124b0ef32475faaf4db75f62356c99623219",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/kinesiology-kin/kinesiology-associate-in-arts-for-transfer-degree"
+  },
+  "33106": {
+   "sha256": "a0739768a21961449e01e4a0c9ee0e0f99b2ff85357078c84624c3160ed38d47",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/spanish-span/spanish-associate-of-arts-for-transfer-degree-aa-t"
+  },
+  "33107": {
+   "sha256": "dbf5efe6f807f8d38e700051d3be531393e696a4d36da1f74b7e8210be5d918a",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/geography-geog/geography-associate-in-arts-for-transfer-degree-aat"
+  },
+  "33145": {
+   "sha256": "bcfe74e9dfca123bc77a8e2b9605f6345910117acb8220def2b20dca485c6a7b",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/anthropology-anth/anthropology-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "33232": {
+   "sha256": "aa25a6b76452abc0055b4715ad2acecf13ff15a65f32254bc9c12a39dfa154bb",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/economics-econ/economics-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "33345": {
+   "sha256": "e7a5d3050219da1a1697dec496fade2511c53f376afb89a011bda4d89d03a270",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/philosophy-phil/philosophy-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "33539": {
+   "sha256": "2051f979809a616add2df8941dd391347ea3b8a41114d777c090825a12f5f821",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/music-music/music-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "33545": {
+   "sha256": "63a7c18101a79b91ddf0741f77fa1c6dd8751c9bb37b8361bf4c627caba952df",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/associate-in-arts-in-elementary-teacher-education-for-transfer-aa-t"
+  },
+  "33618": {
+   "sha256": "84f4c3f6e9c9656b237e033e3eaab725a8e686833a543ebdfe441040d5904b23",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/chemistry-chem/chemistry-associate-of-science-for-transfer-degree-as-t"
+  },
+  "35149": {
+   "sha256": "d6a106e992a28aa13fa7828c3936041ed443f6ba164360a41f15245689ffbc35",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/biology-biol/biology-associate-of-science-for-transfer-degree-as-t"
+  },
+  "35451": {
+   "sha256": "1a89d2aed4c4c1a8a9d911d871dbbe99867d6074e7ec27c3cee9a2cf7164af64",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-science-csci/computer-science-associate-of-science"
+  },
+  "35822": {
+   "sha256": "3d6b80b42a075430f66dd02393d9e80564909e792e0b7be4b7333056ac1b0d60",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates/certificates-of-completion/workforce-literacy-skills"
+  },
+  "37652": {
+   "sha256": "7f6c279b20e69e142d054c636d60657b1ad3ed07c76cf711dc0b144e7efa3470",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/fire-technology-firet/firefighter-i-basic-training-academy-certificate-of-achievement"
+  },
+  "37794": {
+   "sha256": "331e8bdea913b343fdb570f889ba4825560227927f39edd5d14c48380fbc040b",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/health-heatlth/nutrition-and-dietetics-associate-in-science-for-transfer-degree-as-t"
+  },
+  "38418": {
+   "sha256": "023f68dd61656415e76f891720697825e8b15c89864a8133967169f51c2e0c73",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates/certificates-of-competency/basic-skills-in-esl"
+  },
+  "38464": {
+   "sha256": "f57aac26d901963cdf8ed089baf4b7a6f7675557f13a65ab0896fe7784f2909f",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates/certificates-of-competency/basic-skills-in-math-elementary-level"
+  },
+  "38495": {
+   "sha256": "6d26dc19bad300a0ae53da29de043a0c7336a34a70f9762c861034284c6cf900",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multimedia-multi/3d-modeling-for-animation-game-art-and-visual-effects-associate-of-science-degree"
+  },
+  "38513": {
+   "sha256": "01abfd1aeaa7994e712e4269d8913baa0876b8daf34a0309aca49e36a2d59ff4",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multimedia-multi/multimedia-graphic-and-media-design-associate-of-science-degree"
+  },
+  "38518": {
+   "sha256": "f8313bc657dd2694484e80fa5261ee4593a893157019238e2c5a2b39fc76089b",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis/cloud-technology-specialist-certificate-of-achievement"
+  },
+  "38519": {
+   "sha256": "408d89b591585d58adbe5640ec2b67f01f3e4c235f2f2ac752bb15045e31923b",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis/cybersecurity-specialist-certificate-of-achievement"
+  },
+  "38520": {
+   "sha256": "b501cd32e819110e37e01130e59c681f649d404c28e77155b07b4646e320db70",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multimedia-multi/3d-modeling-for-animation-game-art-and-visual-effects-certificate-of-achievement"
+  },
+  "38521": {
+   "sha256": "a4b354373af816fbdd955a97d43afcbb6cebe6967703fb157b9b20272e792dcd",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multimedia-multi/graphic-and-media-design-certificate-of-achievement"
+  },
+  "38537": {
+   "sha256": "456f716ff5a260a960c62ec3df729e4722ac3e75191ae4c6c6c89a7a8a71c0e7",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multimedia-multi/web-development-certificate-of-achievement"
+  },
+  "38538": {
+   "sha256": "e3cbd5217bf08259a6ebc3f81dbad571294848d8bca560dd0fcf62dbfe7d6ed8",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multimedia-multi/user-interface-design-certificate-of-achievement"
+  },
+  "38539": {
+   "sha256": "31b387d3ec3698eee981b6129a729be518061c4c8b919ba441e3f8472f24e73f",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multimedia-multi/multimedia-web-development-and-interface-design-associate-of-science-degree"
+  },
+  "41025": {
+   "sha256": "fed0b6966cb25e14b3bcd66876cd471e50381c53c0f4dde163bed5e6eebdbca5",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis/computer-information-systems-network-administration-associate-of-science-degree"
+  },
+  "41140": {
+   "sha256": "6d006eaf9fa6276a7b60782ac257e6abc065a4e8897494f5d901c0afb8b664a7",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/business-administration-busad/business-administration-20-associate-in-science-for-transfer-degree-as-t"
+  },
+  "41284": {
+   "sha256": "f690284b804ac666e146d81e0ffec07df4e2a3ae615212f06b1bea37d2617ad3",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/marketing-market/marketing-associate-of-arts-degree"
+  },
+  "41285": {
+   "sha256": "5495db55391dd284c912987a2323bc8f66c47b2716a0aff392a2529811cae18e",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/accounting-acct/accounting-associate-of-arts-degree"
+  },
+  "41286": {
+   "sha256": "8a742870446261e991095c7e1a549e80f90b2fbe8ac88875a68d9a8e4b882872",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis/cisco-certified-network-associate-certificate-of-achievement"
+  },
+  "41335": {
+   "sha256": "199b04487d204db5c6aa1bbb48d9bc6ae4b0f3c1fb4f86cb4178111e6c737536",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/computer-information-systems-cis/computer-information-systems-certificate-of-achievement"
+  },
+  "42455": {
+   "sha256": "1af981d8f4cf448af155ffc2fa0f3a2719760e2e8d2e21f09fa3c5e6a38b480b",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates/certificates-of-completion/certified-nursing-assistant"
+  },
+  "43313": {
+   "sha256": "c90935be50896915713fe1e276285d6c1642b060f8f0c472d691eda8f8119ec9",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/respiratory-care-resp/bachelor-of-science-in-respiratory-care"
+  },
+  "43530": {
+   "sha256": "b45b99fd701f5ecc2d97262988b4207ae0dc523740bacf0dae9b052dda2676e8",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/communication-studies-comm/communication-studies-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "43604": {
+   "sha256": "87ab084c2de2b04048779f35784155bc1746edf909b1fabbec56176bb73374f1",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates/certificates-of-completion/acute-care-nursing-assistant"
+  },
+  "43611": {
+   "sha256": "fd535c08fee2b27ca07eaf36392d5075deec6d49c4b3aed6a9e924b3f468143f",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates/certificates-of-completion/home-health-aide"
+  },
+  "44042": {
+   "sha256": "41af2cce2eaa31e701d8dbee0501f4ddc29aabe1e22d11964b73719b62cad225",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates/certificates-of-completion/essential-asl-and-deaf-culture-for-customer-service-professionals"
+  },
+  "44088": {
+   "sha256": "b6dd7ac5caaa8eb5e5518f8320c111d83b1c42de62e12ecfe3a9a0ee324bf459",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates/certificates-of-completion/mathematics-for-medical-professionals"
+  },
+  "44341": {
+   "sha256": "a759ba101023b5e4acf90892a60333719bc8648c32fb6ffb6d52627bea350caa",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/library-science-libr/library-support-staff-certificate-of-achievement"
+  },
+  "44342": {
+   "sha256": "3cdc156548344b9a0d0c57934504f5cade2fc60bbf3020a252e9af05ace1808b",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/theatre-arts-thart/technical-theatre-certificate-of-achievement"
+  },
+  "44736": {
+   "sha256": "d6ce19402529c502b87c46c317de66a0c709fd14a1a3520163dc991d8885ef24",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/health-heatlth/public-health-associate-in-science-for-transfer-degree-as-t"
+  },
+  "44803": {
+   "sha256": "7893e128e0751c7a5b1e2dd77dfb1a02b0e9a097746f2139a68d50a08b00432b",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates/certificates-of-completion/phlebotomy-technician"
+  },
+  "44826": {
+   "sha256": "081f25484f908bb9b5b0c47763a26ce4801aa54848769dd7180ea8a4a262420c",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/spanish-span/basic-spanish-language-certificate-of-achievement"
+  },
+  "45083": {
+   "sha256": "73952050d331a1488211f5c7c323bb77dbb9fa0acea4f09875ab464e825f84e8",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/noncredit-certificates/certificates-of-completion/personal-trainer"
+  },
+  "45714": {
+   "sha256": "8175492747ef6083e5b5146dcc908dad7514dfe0d9079a10e56092249045da9e",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/cal-getc-certificate-of-achievement"
+  },
+  "45730": {
+   "sha256": "168f763776548ea9c91ddaf3cf0f0298498e38b25815d4d9787a61d7a74f71bd",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/transitional-kindergarten-teacher-certificate-of-achievement"
+  },
+  "46010": {
+   "sha256": "5205fe547c3228f15ef49c81dec627d9ee4bdba5b40a8791fe799b2ca57fe2d6",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/vocational-nursing/vocational-nursing-certificate-of-achievement"
+  },
+  "46011": {
+   "sha256": "582c03d71591b1d387215fc7d13a0cbfca15a47f1c63f0d14a76c1088b98ca34",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/vocational-nursing/vocational-nursing-associate-of-science"
+  },
+  "46347": {
+   "sha256": "52e38685912a5adcfd10b219b1414e839159b6b8280e2c4a4b9e0c0e6a292df2",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/political-science-pols/law-public-policy-and-society-associate-in-arts-for-transfer-degree-aa-t"
+  },
+  "46384": {
+   "sha256": "63a7c18101a79b91ddf0741f77fa1c6dd8751c9bb37b8361bf4c627caba952df",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/associate-in-arts-in-elementary-teacher-education-for-transfer-aa-t"
+  },
+  "46391": {
+   "sha256": "c349e0709ec6f7904bac5ed193b2887fc123c68af6b2ba090c63628474b2497a",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/mathematics-math/mathematics-associate-in-science-for-transfer-degree-as-t"
+  },
+  "46553": {
+   "sha256": "0b4a497d95eab37abc9528515a9ba2395b8ec2f705f1e45e174b6bb37a37d3dd",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/physics-physic/physics-associate-in-science-for-transfer-degree-as-t"
+  }
+ },
+ "run": "46470831286"
+}
