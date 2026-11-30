@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 8233,
+  "input_tokens": 8253,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 8233,
-    "output_tokens": 2793,
+    "input_tokens": 8253,
+    "output_tokens": 2763,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,7 +30,7 @@
     "model": null
    }
   ],
-  "output_tokens": 2793,
+  "output_tokens": 2763,
   "output_tokens_details": {
    "thinking_tokens": 906
   },
@@ -38,42 +38,48 @@
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.08879,
- "ms": 22810,
- "seconds": 23.6,
+ "cost_usd": 0.08827,
+ "ms": 21494,
+ "seconds": 21.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 20,
+   "placed": 22,
    "listed": 25,
-   "share": 0.8,
+   "share": 0.88,
    "missing": [
     "ART2",
-    "ENGL1B",
-    "ENGL1BH",
     "ENGL2",
     "ENGL2H"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ENGLC1002",
+     "listed": "ENGL1B",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ENGLC1002H",
+     "listed": "ENGL1BH",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 6,
+   "count": 4,
    "codes": [
     "ARTH2",
-    "ENGLC1002",
-    "ENGLC1002H",
     "ENGLC1003",
     "ENGLC1003H",
     "LING11"
    ],
    "flagged": [
     "ARTH2",
-    "ENGLC1002",
-    "ENGLC1002H",
     "ENGLC1003",
     "ENGLC1003H",
     "LING11"
@@ -93,8 +99,7 @@
    ],
    "against": "program",
    "why": [],
-   "short_high": true,
-   "rescored": "Sam's ruling of 2026-11-17, short high end"
+   "short_high": true
   },
   "repeated": {
    "codes": [],
@@ -125,7 +130,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Elementary Teacher Education A.A-T Degree (no heading printed in the text; course table begins at SUBJECT # / TITLE / UNITS)",
+   "section_heading": "Elementary Teacher Education A.A-T Degree (no heading printed in the extracted text)",
    "measure": "units",
    "total_units": {
     "min": 49,
@@ -379,7 +384,7 @@
   "missing_explained": [
    {
     "code": "ART 2",
-    "why": "catalog prints ARTH 2 (same title, Introduction to Visual Culture); recorded as ARTH 2"
+    "why": "catalog prints ARTH 2 (same title, Introduction to Visual Culture); recorded as printed"
    },
    {
     "code": "ENGL 1B",
@@ -399,14 +404,13 @@
    }
   ],
   "notes": [
-   "The text contains no program heading, description, outcomes or careers; only the course table is present after CSS residue.",
-   "The first block has no printed name; 'Required Courses' is a descriptive label.",
-   "The catalog prints 'ENGL C1000 and C1000H' with 4.0 units for the row; read as an honors twin (either course), since the row total equals one course. Reviewer should confirm.",
-   "The 'Optional' block (0.0-3.0, LING 11) is recorded as recommended; the printed total 49.0-52.0 includes its 0-3 units (required courses sum to 49).",
-   "ARTH 2 recorded as printed; closed list has ART 2 with the same title, likely a subject rename.",
-   "Honors twins within 'Select one course' (ENGL C1003/C1003H, ENGL C1001/C1001H) recorded as single entries with alternatives.",
-   "No GE pattern or degree total is printed on the page."
+   "No section heading, required-core heading, outcomes, careers, or GE pattern appear in the extracted text; the required block name 'Required Courses' is supplied, not printed.",
+   "Catalog prints 'ENGL C1000 and C1000H' with 4.0 units; read as an honors twin (or), since taking both would be 8 units and the total 49-52 only works with one.",
+   "'Optional' group (LING 11) prints 0.0-3.0 units and accounts for the difference between 49 and 52 in the printed total; recorded as recommended since it is not required, though the catalog total range includes it.",
+   "ARTH 2 likely corresponds to closed-list ART 2 (same title); reviewer should confirm the subject code change.",
+   "ENGL C1002/C1002H and ENGL C1003/C1003H appear to replace closed-list ENGL 1B/1BH and ENGL 2/2H."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "46368778147",
+ "catalog_year": "2026-2027"
 }
