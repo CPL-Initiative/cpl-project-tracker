@@ -124,7 +124,8 @@ for slug in ("chabot", "crafton_hills", "orange_coast"):
     live = st.get("false_matches", [])[:st.get("false", 0)]
     left = [m["control_number"] for m in live if m["control_number"] not in hold
             and C.page_stem(m["page"]) != C.page_stem((src[m["control_number"]].get("source") or {}).get("url"))]
-    check(live and not left, "4 %s: the capture's %d live falses are each the program's own page or held (left %s)"
+    # A capture filed after the retargets (Crafton Hills, Orange Coast: S758) reads false 0 itself, so none is left.
+    check(not left and (live or st.get("false") == 0), "4 %s: the capture's %d live falses are each the program's own page or held (left %s)"
           % (slug, len(live), left))
 
 print("%d checks, %d failures" % (checks[0], len(failures)))
