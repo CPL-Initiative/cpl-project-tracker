@@ -53,10 +53,16 @@ off until the repository variable `COBIX_REVIEW_ENABLED` is `true`, and it needs
   A finding that does not survive the trace gets a reply with what was traced and the call
   goes to Sam, whose answer holds for later PRs.
 - **Approval stays human.** Nothing on GitHub lets CC treat a COBIx comment as an approval. A comment is still a
-  finding. For a PR that touches only signed-in Commons pages, a `cobi-cto` comment that contains `<!-- cobix -->`,
-  the phrase "No blockers", and the current head SHA is the check Sam's 2026-11-30 ruling asks for, together with a
-  green `test`; Sam looks afterward. Public pages, the Worker, auth, RLS, migrations, secrets, and data deletes still
-  wait for Sam's go. The branch policy's `test` and mergeability gates are unchanged.
+  finding. Under Sam's merge rules of 2026-11-30 it is also the check a merge waits for, together with a green `test`.
+- **Every tracker PR (Sam, 2026-11-30, 1:55 PM PT; confirmed in session about 3:20 PM PT).** Any PR in this repo may
+  merge once `test` is green on the current head and a `cobi-cto` comment that contains `<!-- cobix -->`, the phrase
+  "No blockers", and the current head SHA is on it. A comment on an older SHA does not count, a comment that lists
+  blockers does not count, never merge on silence, and a comment from any other login is not the check. The rule
+  governs the merge button only: a merge that itself performs an act the ask test still governs (a committed
+  `kb/migrations/.apply`, a push-triggered load, a delete of college- or person-entered data, a live `kb_curation` or
+  `cpl_memory` write) still needs Sam's go for that act. Tracker PRs only; a public KB merge and funding figures
+  published to colleges stay holds ([`branch_policy`](branch_policy.md#every-tracker-pr-sam-2026-11-30)). It
+  supersedes in scope the morning's signed-in Commons rule, whose record stays in the branch policy.
 - **COR collection wave PRs (Sam, 2026-11-30, wave merge rule set 12:02 PM PT).** On a COR collection wave PR, COBIx
   checks the counts, the flags, and samples against the live pages. A `cobi-cto` comment that contains
   `<!-- cobix -->`, the phrase "No blockers", and the current head SHA, together with a green intake check, the tests and the

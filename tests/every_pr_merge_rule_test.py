@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""The every-tracker-PR merge rule (Sam, 2026-11-30, 1:55 PM PT; confirmed in session) keeps its check, its hygiene,
+its tracker-only scope and its ask-test carve-outs.
+
+Guards the failure mode: a doctrine edit that drops "No blockers", the cobi-cto login, the marker or the head-SHA
+condition would let a session merge any PR on a missing, stale or blocker-listing COBIx comment; one that drops the
+hygiene (older SHA, a comment listing blockers, silence, another login) would let the wrong comment count; one that
+drops "tracker PRs only" would stretch the rule to a public KB merge; and one that drops the carve-outs would let a
+merge carry a migration apply, a push-triggered load, a delete of college- or person-entered data, or a live
+kb_curation or cpl_memory write past Sam. Each check reads only the rule's own passage, so the internal-merge and
+COR-wave text beside it cannot satisfy it.
+Run: python3 tests/every_pr_merge_rule_test.py
+"""
+import os
+import re
+import sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+SLUG = "r-every-tracker-pr-merges-on-cobix-check-sam-2026-11-30"
+ANCHOR = "branch_policy.md#every-tracker-pr-sam-2026-11-30"
+RECEIPT = "kb/receipts/cpl_memory_s758_every_pr_rule_2026-11-30.sql"
+results = []
+
+
+def check(name, cond):
+    results.append((name, bool(cond)))
+
+
+def raw(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        return f.read()
+
+
+def passage(rel, start, ends):
+    """The rule's passage in a file: from `start` to the first of `ends` after it, whitespace collapsed."""
+    text = raw(rel)
+    i = text.find(start)
+    if i < 0:
+        return ""
+    j = len(text)
+    for end in ends:
+        k = text.find(end, i + len(start))
+        if k >= 0:
+            j = min(j, k)
+    return " ".join(text[i:j].split())
+
+
+SECTIONS = {
+    "CLAUDE.md": passage("CLAUDE.md", "  - **Every tracker PR (Sam, 2026-11-30", ["\n  - **", "\n- **", "\n## "]),
+    "branch_policy.md": passage("docs/reference/branch_policy.md", "## Every tracker PR (Sam, 2026-11-30)", ["\n## "]),
+    "cobix_pr_loop.md": passage("docs/reference/cobix_pr_loop.md", "- **Every tracker PR (Sam, 2026-11-30",
+                                ["\n- **", "\n## "]),
+    "conductor_mode.md": passage("docs/reference/conductor_mode.md", "- Every tracker PR may merge", ["\n- ", "\n## "]),
+    "sam_rulings.md": passage("docs/reference/sam_rulings.md", '| 2026-11-30 | "yes, that was my ruling"', ["\n"]),
+}
+CHECK_PARTS = ("cobi-cto", "<!-- cobix -->", "No blockers", "current head SHA")
+HYGIENE = (("an older SHA does not count", r"older sha"),
+           ("a comment listing blockers does not count", r"(lists|listing) blockers"),
+           ("never merge on silence", r"never merge on silence"),
+           ("another login is not the check", r"(any other|another) login"))
+CARVE_OUTS = ("kb/migrations/.apply", "push-triggered load", "delete of college- or person-entered data",
+              "kb_curation", "cpl_memory")
+
+for name, text in SECTIONS.items():
+    low = text.lower()
+    check(f"{name} has the every-PR passage", text)
+    for part in CHECK_PARTS:
+        check(f"{name} names the check part {part!r}", part in text)
+    check(f"{name}: the gate is `test` green on the current head", "`test`" in text and "current head" in low)
+    for label, pat in HYGIENE:
+        check(f"{name}: {label}", re.search(pat, low))
+    check(f"{name}: tracker PRs only", "tracker prs only" in low)
+    check(f"{name}: a public KB merge stays outside / a hold", "public kb merge" in low)
+    check(f"{name}: funding figures to colleges stay a hold", "funding figures" in low)
+    check(f"{name}: governs the merge button only", "merge button only" in low)
+    check(f"{name}: the ask test still governs the act", "ask test" in low and "sam's go for that act" in low)
+    for part in CARVE_OUTS:
+        check(f"{name}: carve-out {part!r}", part in text)
+    check(f"{name}: supersedes the signed-in Commons rule in scope", "supersedes" in low)
+    if name != "branch_policy.md":
+        check(f"{name} links the branch_policy section", ANCHOR in text)
+
+policy = SECTIONS["branch_policy.md"]
+rulings = SECTIONS["sam_rulings.md"]
+for name, text in (("branch_policy.md", policy), ("sam_rulings.md", rulings)):
+    low = text.lower()
+    check(f"{name}: squash, the merge-read guard and never force-push main are unchanged",
+          "squash" in low and "merge-read guard" in low and "never force-push `main`" in low and "unchanged" in low)
+    check(f"{name}: the COR-wave rule stays as written", "cor-wave rule" in low and "stays as written" in low)
+    check(f"{name}: scope is the session's reading, for Sam to correct", "the session's reading, for sam to correct" in low)
+    check(f"{name}: names the slug", SLUG in text)
+    check(f"{name}: Sam's confirmation in his words", "yes, that was my ruling" in text)
+    check(f"{name}: COBIx's relay on #4014 and #4011", "#4014" in text and "#4011" in text)
+check("branch_policy.md: every PR in this repo, whatever files it changes",
+      "Every PR in `CPL-Initiative/cpl-project-tracker`, whatever files it changes" in policy)
+check("branch_policy.md: a merge does not apply a data receipt by itself",
+      "A merge does not apply a data receipt by itself" in policy)
+check("sam_rulings.md: Sam merges this rule's PR", "Sam merges this rule's PR" in rulings)
+
+claude_raw = raw("CLAUDE.md")
+check("CLAUDE.md hold list: a tracker PR is not the public KB hold",
+      "standing holds: a public KB merge (a tracker PR is not this hold: every tracker PR merges on a green `test` plus"
+      in claude_raw)
+policy_raw = raw("docs/reference/branch_policy.md")
+check("branch_policy.md: the Commons section says it is superseded in scope",
+      "*Superseded in scope for the merge itself by the every-tracker-PR rule above" in policy_raw)
+
+rulings_raw = raw("docs/reference/sam_rulings.md")
+check("sam_rulings.md: the row is the newest",
+      0 <= rulings_raw.find(SLUG) < rulings_raw.find("r-cor-wave-merge-on-cobix-check-sam-2026-11-30"))
+
+receipt = raw(RECEIPT) if os.path.exists(os.path.join(ROOT, RECEIPT)) else ""
+check("receipt exists", receipt)
+check("receipt inserts the slug ON CONFLICT DO NOTHING", SLUG in receipt and "on conflict (slug) do nothing" in receipt)
+check("receipt row is proposed", "'proposed'" in receipt)
+check("receipt carries its rollback", "-- ROLLBACK" in receipt and f"slug = '{SLUG}'" in receipt)
+m = re.search(r"'decision','(?:[^']|'')*','((?:[^']|'')*)'", receipt)
+summary = m.group(1).replace("''", "'") if m else ""
+check("receipt summary is at most 400 characters", 0 < len(summary) <= 400)
+for part in CHECK_PARTS + ("test is green", "Merge button only", "ask test", "Tracker PRs only", "public KB",
+                           "funding"):
+    check(f"receipt summary names {part!r}", part in summary)
+
+wf = raw(".github/workflows/js-tests.yml")
+check("js-tests.yml runs this test in shard 1",
+      re.search(r"if: matrix\.shard == 1\s+run: python3 tests/every_pr_merge_rule_test\.py", wf))
+
+bad = [n for n, ok in results if not ok]
+for n, ok in results:
+    print(("PASS " if ok else "FAIL ") + n)
+print(f"{len(results) - len(bad)}/{len(results)} passed")
+sys.exit(1 if bad else 0)

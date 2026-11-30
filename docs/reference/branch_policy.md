@@ -217,7 +217,49 @@ read once you are at the merge button.*
     cannot do the `test` wait for you. Call it (or merge manually) only
     AFTER `test` reports success on the current head.
 
+## Every tracker PR (Sam, 2026-11-30)
+
+Sam's rule of 1:55 PM PT on 2026-11-30, as COBIx relayed it on #4014 and #4011 the same day: *"Merge path: under
+Sam's 1:55 PM PT rule, every tracker PR merges on green tests plus a cobi-cto "No blockers" comment naming its
+current head, once that rule is recorded on main."* Sam confirmed it in session at about 3:20 PM PT: *"yes, that was my
+ruling"* ([`sam_rulings`](sam_rulings.md), `r-every-tracker-pr-merges-on-cobix-check-sam-2026-11-30`).
+
+**What it covers.** Every PR in `CPL-Initiative/cpl-project-tracker`, whatever files it changes. It widens the signed-in
+Commons rule below from signed-in Commons pages to every tracker PR, and it supersedes that rule in scope for the merge
+itself; the Commons section stays as the record of the morning's rule and its file lists. The COR-wave rule below stays
+as written, because it also covers running the wave's load.
+
+**The rule.** A tracker PR may merge once both hold:
+
+1. `test` has succeeded on the current head, and
+2. a comment from the GitHub login `cobi-cto` contains the marker `<!-- cobix -->`, says "No blockers", and names the
+   current head SHA (the full SHA or its short form).
+
+**Comment hygiene, the same as the signed-in Commons rule.** A comment on an older SHA does not count. A comment that
+lists blockers does not count. Never merge on silence. A comment from any other login is not the check, Sam's
+`## COBIx` relays included. After a new push, wait for a new comment that names the new head.
+
+**What it does not change.** Squash, merge on `clean` or `unstable`, the merge-read guard (a `gh api` read of the
+thread in the last 3 minutes, then one `gh api -X PUT .../pulls/N/merge`), and "never force-push `main`" are unchanged.
+
+**Scope: the merge button only (the session's reading, for Sam to correct).** The rule governs the merge. A merge that
+itself performs an act the ask test in `CLAUDE.md` still governs still needs Sam's go for that act, and the green check
+does not supply it:
+
+- a committed `kb/migrations/.apply` that applies on merge through `supabase-migrate.yml`;
+- a push-triggered load (a workflow that writes live data when the PR lands on `main`);
+- a delete of college- or person-entered data;
+- a live `kb_curation` or `cpl_memory` write.
+
+A merge does not apply a data receipt by itself: a receipt committed in a PR stays a plan until someone runs it, and
+running it is the act the ask test governs. The rule covers tracker PRs only: a public KB merge
+(`CPL-Initiative/cpl-knowledge-base`) stays outside it and stays a hold. Funding figures published to colleges remain a
+hold.
+
 ## Signed-in Commons pages (Sam, 2026-11-30)
+
+*Superseded in scope for the merge itself by the every-tracker-PR rule above (Sam, 2026-11-30, 1:55 PM PT). This
+section stays as the record of the morning's rule; its file lists still say which pages are public.*
 
 Sam, 2026-11-30, 8:12 AM PT, in session, approving the three items of the day's note: *"do all 3"*. This is the
 merge rule of the three ([`sam_rulings`](sam_rulings.md), `r-internal-commons-merge-on-cobix-check-sam-2026-11-30`).
