@@ -15,7 +15,7 @@
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
   "outcomes_compare": "kb/status/mid_outcomes_compare_2026-11-23.json.gz",
   "outcomes_compare_rows": 49407,
-  "outcomes_reads_rows": 68594,
+  "outcomes_reads_rows": 71704,
   "outcomes_current": false
  },
  "scopes": {

@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 755,
-  "moniker": "SkyAuk",
+  "session": 756,
+  "moniker": "SkyTern",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_756_handoff.md",
+  "handoff": "docs/session_757_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-11-29T19:51:07Z",
+  "written_at": "2026-11-30T00:28:23Z",
   "project": "subjects",
   "next_step": {
     "title": "Confirm the picks after the re-mint",
-    "text": "The re-mint merged on Nov 28. The next build should show all 1,663 of COBI's common-subject picks applying; then file COBIx's titles and the rest of his list."
+    "text": "The next build should show all 1,663 of COBI's common-subject picks applying; then file COBIx's titles and the rest of his list. Sam's three CTE remint intents are recorded and wait for their dry run."
   },
   "changes": [
+    {
+      "at": "2026-11-29T22:20:00Z",
+      "text": "Sam's three CTE remint intents and two rules were recorded, not applied: Family and Consumer Sciences M1020 to Child Development, Biology M1022 to Dental, and Health M1157's credit courses to Nursing."
+    },
+    {
+      "at": "2026-11-29T20:40:00Z",
+      "text": "The Subjects course panel has a file for every college, 116 in all, with units, TOP and control number columns. 97 panels that answered not found now open."
+    },
     {
       "at": "2026-11-29T14:30:00Z",
       "text": "The held subject codes item counts only the courses a decision frees: 57 courses under 23 codes. The other 1,337 held courses are practicum and seminar shell titles that no subject decision releases."

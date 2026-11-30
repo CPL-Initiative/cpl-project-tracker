@@ -1040,3 +1040,19 @@ moves courses in the Local subjects sidebar, #3851), then rerun the dry run for 
 - **A verdict on a program record needs Sam's signed-in session** (`f-program-verdict-needs-signed-in-reviewer-s749`):
   `program_record_verdict_add` takes a signed-in reviewer, so a session files his rulings on records only by handing
   him the list.
+
+
+## Moved from the lane (S756)
+
+**LIVE (#3976, S755): the held ask counts what a decision frees.** The Commons' Needs you held-codes item counts the 57 held courses under 23 codes that a subject-code decision releases, not 1,394: 1,337 are practicum and seminar shell titles that no decision releases (S701). The promised *432 to about 137* mixed in the untitled-codes count; the lesson: [`methodology-a-figure-that-promises-a-release-counts-only-what-it-releases`](../../kb-notes/methodology-a-figure-that-promises-a-release-counts-only-what-it-releases.md).
+
+**LIVE (#3908, S744; #3918, S745): the campus letter fold and the Chabot glue fold.** `kb/coci_campus_letter.py` holds explicit lists (26 Cerro Coso, 6 Porterville, 25 Chabot in `GLUED`), never a suffix rule; a person's save follows the fold (`kb/subject_decisions.py`). Both paragraphs as they stood: [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S746)*. **DECIDED:** the wider `code_address` exception (11 titles at five colleges) is held for its own measured change.
+
+**LIVE (#3929, #3932, S746): COBIx's subject-parse bundle, the college's own codes:** verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S749)*. **RULED** `r-folds-take-the-colleges-own-codes-sam-2026-11-28`; **FINDING** `f-saves-on-a-folded-code-go-unseen-s746`.
+
+
+## S756 (SkyTern, 2026-11-29): the CTE remint intents and a stale column
+
+- **Sam's three intents and two rules are recorded, not applied** (#3991, `kb/cte_remint/intents_2026-11-29.json`; rules `r-cte-remint-both-needs-vocational-top-sam-2026-11-29` and `r-cte-remint-nc-leaves-credit-mid-sam-2026-11-29`, rows in `cpl_memory`).
+- **The CTE remint 200, rebuilt on COBIx's recipe, matched his exactly:** pool 7,358, cut at 13 colleges; 97 M-IDs hold 236 N/E courses (full pair 22 M-IDs and 32 courses, partial 25/112, band mix 22/47, not in the file 28/45).
+- **The state course list's M-ID column is stale for some M-IDs.** The first rebuild read it and FCSH M1020 showed 2 courses; the membership file holds 35. Read memberships from `unified_courses_members.js`.

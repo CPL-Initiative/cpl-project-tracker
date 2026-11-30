@@ -3,6 +3,8 @@ title: "Session 753 handoff (from SkyPuffin, S752): EMERGENCY checkpoint"
 created: 2026-11-29
 tags: [handoff, session]
 kb-status: internal
+superseded: true
+superseded_by: session_757_handoff.md
 ---
 
 # You are SkyAuk (Session 753). Emergency checkpoint from SkyPuffin (S752)
