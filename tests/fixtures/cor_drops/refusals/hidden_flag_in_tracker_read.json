@@ -1,0 +1,18 @@
+{
+ "expect": "outside a grok_ folder",
+ "ops": [
+  {
+   "op": "set",
+   "root": true,
+   "file": "kb/course_outcomes/oldhost/read_40000000001_p1of1.json",
+   "path": [
+    "rows",
+    1,
+    "flags"
+   ],
+   "value": [
+    "objectives_hidden_in_template"
+   ]
+  }
+ ]
+}

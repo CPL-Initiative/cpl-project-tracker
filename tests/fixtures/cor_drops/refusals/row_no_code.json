@@ -1,0 +1,15 @@
+{
+ "expect": "no course code",
+ "ops": [
+  {
+   "op": "set",
+   "file": "grok_alpha_college/read_20261130120501_p1of1.json",
+   "path": [
+    "rows",
+    0,
+    "code"
+   ],
+   "value": ""
+  }
+ ]
+}

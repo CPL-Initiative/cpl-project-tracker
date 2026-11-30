@@ -1,0 +1,15 @@
+{
+ "expect": "a hard stop scores confidence 0, not 30",
+ "ops": [
+  {
+   "op": "set",
+   "file": "grok_alpha_college/read_20261130120501_p1of1.json",
+   "path": [
+    "rows",
+    2,
+    "confidence"
+   ],
+   "value": 30
+  }
+ ]
+}

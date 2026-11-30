@@ -1,0 +1,55 @@
+{
+ "run": 40000000001,
+ "part": 1,
+ "of": 1,
+ "slugs": "alpha_college,columbia",
+ "complete": true,
+ "system": "curriqunet",
+ "rows": [
+  {
+   "code": "BIO 1",
+   "status": 200,
+   "shape": "paragraph",
+   "outcomes": [
+    "Explain cell structure."
+   ],
+   "fingerprint": "3309b214ebd821138094bdcaa9bad15a",
+   "objectives": [],
+   "named_by": [
+    "alpha_college"
+   ],
+   "report": "https://old.example.edu/BIO1"
+  },
+  {
+   "code": "ENGL 1",
+   "status": 200,
+   "shape": "paragraph",
+   "outcomes": [
+    "Write an essay."
+   ],
+   "fingerprint": "a52f780cdb06d91d5b6dad52b1ce02ae",
+   "objectives": [],
+   "named_by": [
+    "columbia"
+   ],
+   "report": "https://old.example.edu/ENGL1"
+  },
+  {
+   "code": "ENGL 2",
+   "status": 200,
+   "shape": "paragraph",
+   "outcomes": [
+    "Argue a claim."
+   ],
+   "fingerprint": "18bd53add3f81d5d61d6d6def63f84d1",
+   "objectives": [
+    "Draft a thesis."
+   ],
+   "objectives_fingerprint": "e614e72dc7dbbf88da4cf8565f0cb412",
+   "named_by": [
+    "columbia"
+   ],
+   "report": "https://old.example.edu/ENGL2"
+  }
+ ]
+}
