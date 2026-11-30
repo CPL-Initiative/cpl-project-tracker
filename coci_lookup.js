@@ -1538,7 +1538,8 @@
     out.push(el("p", { "class": "ccl-cc-name" }, [c.title || mid]));
     out.push(h.meta([c.disc ? c.disc + (DSRC_WORDS[c.dsrc] ? ", " + DSRC_WORDS[c.dsrc] : "") : "No discipline yet", c.credit, units,
       c.conf == null ? "" : "Confidence " + Number(c.conf).toFixed(2),
-      ccVerified(c) ? "Confirmed" + (c.reviewed_by ? " by " + c.reviewed_by : "") + (c.reviewed_at ? " on " + c.reviewed_at : "") : "Not confirmed by a person"]));
+      // Provenance only when a person saved; otherwise the confidence above is the state (Sam, 2026-11-30, call 3; S758).
+      ccVerified(c) ? "Confirmed" + (c.reviewed_by ? " by " + c.reviewed_by : "") + (c.reviewed_at ? " on " + c.reviewed_at : "") : ""]));
     var saved = [];
     if (live.unified_title && live.unified_title.value !== c.title) saved.push("the name " + live.unified_title.value);
     if (live.discipline && live.discipline.value !== c.disc) saved.push("the discipline " + live.discipline.value);

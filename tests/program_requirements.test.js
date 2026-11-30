@@ -2175,9 +2175,9 @@ block("(24h)", function () {
     r.M.goTo(r.M.TO.waiting);
     return r.M._idle();
   }).then(function () {
-    /* S574: the waiting count opens the List on Waiting on your reading, every college; the List's own first-waiting
+    /* S574: the waiting count opens the List on Machine checks only (formerly Waiting on your reading), every college; the List's own first-waiting
        word and its order are guarded in program_requirements_list_record_port (11). */
-    check("(24h) the waiting list spans every college, whatever is picked: the List on Waiting on your reading",
+    check("(24h) the waiting list spans every college, whatever is picked: the List on Machine checks only",
       r.M._state.view === "list" && r.M._state.ls.f === "waiting" && r.M._state.pick.length === 0,
       JSON.stringify({ v: r.M._state.view, f: (r.M._state.ls || {}).f, pick: r.M._state.pick }));
   });

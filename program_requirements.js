@@ -3358,9 +3358,9 @@
   var LIST_FILTERS = [["", "All"], ["unread", "Not read yet"], ["read", "Read"], ["pass", "Pass the machine checks"],
     ["fail", "Fail a machine check"], ["conflict", "Disagree with the state's course list"], ["units", "Units do not add up"],
     ["checked", "Confirmed by a person"], ["off", "On a program COCI does not list as active"]];
-  /* Program records' Waiting on your reading (S574): offered to a signed-in reviewer, as that view offered it, and kept
+  /* Program records' waiting filter, named Machine checks only since S758 (S574): offered to a signed-in reviewer, as that view offered it, and kept
      while an address set it. A record waits until a person confirms it or notes a fix (stateLine). */
-  var LIST_WAITING = ["waiting", "Waiting on your reading"];
+  var LIST_WAITING = ["waiting", "Machine checks only"];   // the state line's words (S758, call 3)
   function listFilters() {
     var L = listState();
     var m = listBuild(), F = LIST_FILTERS;
