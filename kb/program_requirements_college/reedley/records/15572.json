@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 8319,
-    "output_tokens": 3005,
+    "output_tokens": 3180,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,49 +30,55 @@
     "model": null
    }
   ],
-  "output_tokens": 3005,
+  "output_tokens": 3180,
   "output_tokens_details": {
-   "thinking_tokens": 1006
+   "thinking_tokens": 1069
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.09338,
- "ms": 23491,
- "seconds": 24.1,
+ "cost_usd": 0.09688,
+ "ms": 25210,
+ "seconds": 25.4,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 23,
+   "placed": 25,
    "listed": 28,
-   "share": 0.821,
+   "share": 0.893,
    "missing": [
     "ART2",
-    "ENGL1B",
-    "ENGL1BH",
     "ENGL2",
     "ENGL2H"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ENGLC1002",
+     "listed": "ENGL1B",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ENGLC1002H",
+     "listed": "ENGL1BH",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 5,
+   "count": 3,
    "codes": [
     "ARTH2",
-    "ENGLC1002",
-    "ENGLC1002H",
     "ENGLC1003",
     "ENGLC1003H"
    ],
    "flagged": [
     "ARTH2",
-    "ENGLC1002",
-    "ENGLC1002H",
     "ENGLC1003",
     "ENGLC1003H"
    ],
@@ -90,8 +96,7 @@
     19.0
    ],
    "against": "program",
-   "why": [],
-   "rescored": "Open Asks Sheet 144 card 2 \"floor\", Sam, 2026-10-30"
+   "why": []
   },
   "repeated": {
    "codes": [],
@@ -215,8 +220,8 @@
    },
    {
     "name": "Select one course",
-    "rule": "choose_courses",
-    "minimum": 1,
+    "rule": "choose_units",
+    "minimum": 4,
     "option_group": null,
     "stated": {
      "min": 4,
@@ -403,32 +408,35 @@
   "missing_explained": [
    {
     "code": "ART 2",
-    "why": "not in the text; catalog prints ARTH 2 Introduction to Visual Culture (same title), recorded as catalog addition"
+    "why": "catalog prints ARTH 2 with the same title (Introduction to Visual Culture); recorded as ARTH 2"
    },
    {
     "code": "ENGL 1B",
-    "why": "not in the text; catalog lists ENGL C1002 Introduction to Literature instead"
+    "why": "not in the text"
    },
    {
     "code": "ENGL 1BH",
-    "why": "not in the text; catalog lists ENGL C1002H instead"
+    "why": "not in the text"
    },
    {
     "code": "ENGL 2",
-    "why": "not in the text; catalog lists ENGL C1003 instead"
+    "why": "not in the text"
    },
    {
     "code": "ENGL 2H",
-    "why": "not in the text; catalog lists ENGL C1003H instead"
+    "why": "not in the text"
    }
   ],
   "notes": [
-   "The extracted text prints no program heading, description, outcomes or careers; section_heading uses the program title. Reviewer should confirm the page is the A.A. Degree in Liberal Studies.",
-   "In the science block, 'BIOL C1001 and C1001L' (4.0) is a single option taken together; BIOL C1001 and BIOL C1001L are listed as separate entries but together count as the one choice.",
-   "Closed-list codes ARTHC1100, ARTHC1200, ARTHC1200H were matched to catalog codes ARTH C1100, ARTH C1200, ARTH C1200H (spacing difference only).",
-   "ARTH 2 likely corresponds to closed-list ART 2 (same title, subject code differs).",
-   "No general education pattern or degree total is printed in the text; Total : 19.0 recorded as the major total."
+   "The catalog text prints no section heading, award title, outcomes or career information; section_heading uses the program title.",
+   "Closed-list codes ARTHC1100, ARTHC1200 and ARTHC1200H are stored without a space; the catalog prints ARTH C1100, ARTH C1200 and ARTH C1200H with matching titles, so they are treated as closed-list courses (catalog_addition false).",
+   "Closed list has ART 2; catalog prints ARTH 2 with the same title. Recorded ARTH 2 as a catalog addition; reviewer should confirm it is the same course.",
+   "Second block is printed 'Select one course 4.0' with the option 'BIOL C1001 and C1001L' (both required together, 3+1 units), GEOL 9 or SCI 1A. Recorded as choose_units 4 so the BIOL lecture and lab pair counts as one choice.",
+   "ENGL C1003/C1003H and ENGL C1002/C1002H appear in the catalog but not in the closed list (likely replacing ENGL 2/2H and ENGL 1B/1BH from the closed list).",
+   "Honors courses printed as separate rows (ENGL C1001H, ENGL C1003H, ARTH C1200H, ENGL C1002H) are recorded as alternatives of their non-honors twins.",
+   "Total 19.0 is the major total; the page prints no degree total or general education pattern."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "46368778147",
+ "catalog_year": "2026-2027"
 }

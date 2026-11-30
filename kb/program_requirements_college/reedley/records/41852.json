@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7648,
-    "output_tokens": 1655,
+    "output_tokens": 1643,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,44 +30,49 @@
     "model": null
    }
   ],
-  "output_tokens": 1655,
+  "output_tokens": 1643,
   "output_tokens_details": {
-   "thinking_tokens": 451
+   "thinking_tokens": 477
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06369,
- "ms": 13864,
- "seconds": 14.4,
+ "cost_usd": 0.06345,
+ "ms": 12650,
+ "seconds": 12.9,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 13,
+   "placed": 15,
    "listed": 15,
-   "share": 0.867,
-   "missing": [
-    "MATH5A",
-    "MATH5B"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "MATHC2210",
+     "listed": "MATH5A",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "MATHC2220",
+     "listed": "MATH5B",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 3,
+   "count": 1,
    "codes": [
-    "ENGR40",
-    "MATHC2210",
-    "MATHC2220"
+    "ENGR40"
    ],
    "flagged": [
-    "ENGR40",
-    "MATHC2210",
-    "MATHC2220"
+    "ENGR40"
    ],
    "pass": true
   },
@@ -137,7 +142,7 @@
   },
   "blocks": [
    {
-    "name": "Required courses",
+    "name": "Required Courses",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -274,21 +279,22 @@
   "missing_explained": [
    {
     "code": "MATH 5A",
-    "why": "not in the text; catalog lists MATH C2210 Calculus I: Early Transcendentals instead"
+    "why": "not in the text; catalog lists MATH C2210 Calculus I instead"
    },
    {
     "code": "MATH 5B",
-    "why": "not in the text; catalog lists MATH C2220 Calculus II: Early Transcendentals instead"
+    "why": "not in the text; catalog lists MATH C2220 Calculus II instead"
    }
   ],
   "notes": [
-   "The extracted text prints no section heading or description; the program title is used as section_heading.",
-   "The first block has no printed name; 'Required courses' is a descriptive label for the unlabeled required list.",
-   "CSCI 40 is printed as 'same as ENGR 40' (cross-listed); ENGR 40 is recorded as an alternative and is not on the closed list.",
-   "MATH C2210 and MATH C2220 (common course numbering) appear in place of the closed list's MATH 5A and MATH 5B.",
-   "The 'CHEM 1A or 3A' group prints 4.0-5.0 units; CHEM 1A (5) is the entry and CHEM 3A (4) its alternative.",
-   "No program outcomes or careers appear in the extracted text."
+   "The catalog text prints no section heading; section_heading uses the program title.",
+   "The first block has no printed name; 'Required Courses' is a descriptive label for the unheaded required list.",
+   "CSCI 40 is printed as 'same as ENGR 40' (cross-listing); ENGR 40 recorded as an alternative and is not in the closed list.",
+   "MATH C2210 and MATH C2220 (common course numbering) appear to replace closed-list MATH 5A and MATH 5B.",
+   "The 'CHEM 1A or 3A' entry is printed with 4.0-5.0 units; it counts as one of the four selected courses.",
+   "No program outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38843477136"
+ "extracted_run": "46368778147",
+ "catalog_year": "2026-2027"
 }

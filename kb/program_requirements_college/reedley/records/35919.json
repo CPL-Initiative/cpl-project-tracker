@@ -1,0 +1,269 @@
+{
+ "college": "Reedley College",
+ "control_number": "35919",
+ "shape": "certificate",
+ "title": "Manufacturing 1",
+ "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+ "source_url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3351",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7485,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7485,
+    "output_tokens": 1335,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1335,
+  "output_tokens_details": {
+   "thinking_tokens": 324
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05664,
+ "ms": 10880,
+ "seconds": 11.2,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 7,
+   "codes": [
+    "MFGT11",
+    "MFGT21",
+    "MFGT22",
+    "MFGT23",
+    "MFGT51",
+    "MFGT60",
+    "MFGT80"
+   ],
+   "flagged": [
+    "MFGT11",
+    "MFGT21",
+    "MFGT22",
+    "MFGT23",
+    "MFGT51",
+    "MFGT60",
+    "MFGT80"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    12.0,
+    15.0
+   ],
+   "stated": [
+    12.0,
+    15.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Manufacturing 1, Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 12,
+    "max": 15
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate shop safety.",
+    "Operate turning and milling proficiently.",
+    "Identify basic operation of electrical systems.",
+    "Demonstrate basic precision measurement.",
+    "Interpret blueprints and shop drawings.",
+    "Demonstrate basic welding processes."
+   ],
+   "careers": [
+    "manufacturing trades"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Option A",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Select one option",
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "MFGT 11",
+      "units": 12,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Option B",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Select one option",
+    "stated": {
+     "min": 15,
+     "max": 15
+    },
+    "courses": [
+     {
+      "code": "MFGT 51",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MFGT 60",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MFGT 80",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Option C",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Select one option",
+    "stated": {
+     "min": 14,
+     "max": 14
+    },
+    "courses": [
+     {
+      "code": "MFGT 21",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MFGT 60",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MFGT 80",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MFGT 22",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MFGT 23",
+        "units": 2,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The closed list is empty; every course is recorded as a catalog addition.",
+   "The 'Select one option' heading prints 12.0-15.0 units; Options A, B and C share one option_group.",
+   "In Option C, 'MFGT 22 or 23' (2.0 units) is recorded as MFGT 22 with MFGT 23 as an alternative.",
+   "The career field 'manufacturing trades' is taken from the description's phrase 'entry level employment in the manufacturing trades'.",
+   "The award title in the request is truncated ('12 to fewer than 18 semester(or 18 to fewer than 27'); the catalog section is the Manufacturing 1 Certificate of Achievement (R.8394.CA).",
+   "CSS styling text embedded in the page was ignored."
+  ]
+ },
+ "extracted_run": "46368778147",
+ "catalog_year": "2026-2027"
+}

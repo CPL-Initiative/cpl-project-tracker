@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7870,
-    "output_tokens": 1746,
+    "output_tokens": 1715,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 1746,
+  "output_tokens": 1715,
   "output_tokens_details": {
-   "thinking_tokens": 251
+   "thinking_tokens": 253
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.0664,
- "ms": 14442,
- "seconds": 14.9,
+ "cost_usd": 0.06578,
+ "ms": 15375,
+ "seconds": 15.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 19,
+   "placed": 20,
    "listed": 20,
-   "share": 0.95,
-   "missing": [
-    "MATH5A"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "MATHC2210",
+     "listed": "MATH5A",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 3,
+   "count": 2,
    "codes": [
     "FOR19",
-    "MATH11C",
-    "MATHC2210"
+    "MATH11C"
    ],
    "flagged": [
     "FOR19",
-    "MATH11C",
-    "MATHC2210"
+    "MATH11C"
    ],
    "pass": true
   },
@@ -110,7 +113,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Forest Surveying Technology",
+   "section_heading": "Forest Surveying Technology (no section heading printed in the extracted text)",
    "measure": "units",
    "total_units": {
     "min": 16,
@@ -136,7 +139,7 @@
   },
   "blocks": [
    {
-    "name": "Required courses",
+    "name": "Required Courses",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -330,17 +333,17 @@
   "missing_explained": [
    {
     "code": "MATH 5A",
-    "why": "not in the text; catalog lists MATH C2210 Calculus I: Early Transcendentals instead"
+    "why": "not in the text; the math list names MATH C2210 (Calculus I: Early Transcendentals) instead"
    }
   ],
   "notes": [
-   "The catalog text excerpt prints no section heading; the program title is used as section_heading.",
-   "The first block of required courses has no printed name; 'Required courses' is a descriptive label. Its courses (FOR 8, 17, 18, 19, 20) total 12 units, consistent with the printed total of 16.0-18.0.",
-   "FOR 19 (Work Experience Education, Forestry) is required in the catalog but missing from the closed list.",
-   "MATH C2210 appears in place of closed-list MATH 5A (Calculus I); likely a common course numbering replacement.",
-   "MATH 11C is listed in the math options but marked '( Historical )' in the catalog; recorded as printed.",
-   "No program learning outcomes or careers appear in the text excerpt."
+   "The extracted text begins mid-stylesheet and prints no program heading, description, outcomes or careers; section heading taken from the program title.",
+   "The first five FOR courses are listed without a block heading; recorded as a required 'all' block named 'Required Courses' (name not printed).",
+   "MATH 11C is marked '( Historical )' in the catalog list; recorded as printed with catalog_addition true.",
+   "FOR 19 (Work Experience Education, Forestry, 2.0) is not in the closed list; recorded as catalog addition.",
+   "Total printed as 'Total : 16.0- 18.0'."
   ]
  },
- "extracted_run": "39616074283"
+ "extracted_run": "46368778147",
+ "catalog_year": "2026-2027"
 }

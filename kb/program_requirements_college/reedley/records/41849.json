@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7900,
-    "output_tokens": 2184,
+    "output_tokens": 2419,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,44 +30,49 @@
     "model": null
    }
   ],
-  "output_tokens": 2184,
+  "output_tokens": 2419,
   "output_tokens_details": {
-   "thinking_tokens": 678
+   "thinking_tokens": 870
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07528,
- "ms": 18100,
- "seconds": 18.6,
+ "cost_usd": 0.07998,
+ "ms": 19754,
+ "seconds": 20.2,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 18,
+   "placed": 20,
    "listed": 20,
-   "share": 0.9,
-   "missing": [
-    "MATH5A",
-    "MATH5B"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "MATHC2210",
+     "listed": "MATH5A",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "MATHC2220",
+     "listed": "MATH5B",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 3,
+   "count": 1,
    "codes": [
-    "ENGR40",
-    "MATHC2210",
-    "MATHC2220"
+    "ENGR40"
    ],
    "flagged": [
-    "ENGR40",
-    "MATHC2210",
-    "MATHC2220"
+    "ENGR40"
    ],
    "pass": true
   },
@@ -83,8 +88,7 @@
     45.0
    ],
    "against": "program",
-   "why": [],
-   "rescored": "Open Asks Sheet 144 card 2 \"floor\", Sam, 2026-10-30"
+   "why": []
   },
   "repeated": {
    "codes": [],
@@ -311,22 +315,23 @@
   "missing_explained": [
    {
     "code": "MATH 5A",
-    "why": "not in the text; catalog lists MATH C2210 Calculus I instead"
+    "why": "not in the text; catalog lists MATH C2210 Calculus I: Early Transcendentals instead"
    },
    {
     "code": "MATH 5B",
-    "why": "not in the text; catalog lists MATH C2220 Calculus II instead"
+    "why": "not in the text; catalog lists MATH C2220 Calculus II: Early Transcendentals instead"
    }
   ],
   "notes": [
-   "The extracted text prints no section heading, award title, description, outcomes or careers; section_heading uses the program title.",
-   "The required-course block has no printed name; 'Required Courses' is a supplied label. Its courses sum to 27 units, which with the 14-18 unit choice block matches the printed Total 41.0-45.0.",
-   "ENGR 4 and 4L are printed as one grouped entry ('ENGR 4 and 4L', 4.0 units) and appear to count together as one of the four selected courses; recorded as two entries.",
-   "'FOR 17 or SURV 1 and 1L' (3.0-4.0 units) is one choice: FOR 17 alone, or SURV 1 together with SURV 1L; SURV 1 and SURV 1L are recorded as alternatives of FOR 17.",
-   "'CHEM 1A or 3A' is printed as one choice of 4.0-5.0 units.",
-   "CSCI 40 is printed as 'same as ENGR 40' (cross-listed); ENGR 40 recorded as an alternative not in the closed list.",
-   "No general education pattern, degree total, or elective units are printed in the extracted text."
+   "The text has no printed program heading (it begins with page CSS); section_heading uses the program title. The first block's name 'Required Courses' is supplied, as the catalog prints no name for the unheaded required list.",
+   "Total 41.0-45.0 is read as the major total; the text prints no degree total, GE pattern, outcomes or careers.",
+   "CSCI 40 is printed 'same as ENGR 40' (cross-listed); ENGR 40 recorded as an alternative with catalog_addition true.",
+   "In 'Select four courses', 'ENGR 4 and 4L' (4 units) counts as one selection; ENGR 4 and ENGR 4L are listed as separate entries but must be taken together.",
+   "'FOR 17 or SURV 1 and 1L' (3-4 units) is one selection: FOR 17, or both SURV 1 and SURV 1L together; SURV 1 and SURV 1L are recorded as alternatives on FOR 17.",
+   "'CHEM 1A or 3A' printed with 4.0-5.0; CHEM 1A 5 units, CHEM 3A 4 units.",
+   "Required core sums to 27 units; with 14-18 from the choice block this matches the printed 41-45 total."
   ]
  },
- "extracted_run": "38843477136"
+ "extracted_run": "46368778147",
+ "catalog_year": "2026-2027"
 }
