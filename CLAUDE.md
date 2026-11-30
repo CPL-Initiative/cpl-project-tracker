@@ -413,7 +413,8 @@ first day.** Do the remembering for them.
   with your collaboration to pick a side when ambiguity is the current state, run with it, and I will see how it
   looks when I can see it in action."* File an ask only for an act that is irreversible, an external send, a
   go-live, a touch of student or staff data, or a delete of college- or person-entered data. Beside those, the
-  standing holds: a public KB merge, funding figures published to colleges, the program's name or identity, who
+  standing holds: a public KB merge (a signed-in-Commons-only PR is not this hold: it merges on a green `test` plus
+  COBIx's check, below), funding figures published to colleges, the program's name or identity, who
   does what on the team, a cost above a standing limit, reversing a dated ruling of his, and a call a lane marks as
   his. Decide everything else, record it in `cpl_memory` and the lane, and reverse it if he reacts. A COBI-made
   write or delete with a rollback receipt (course_outcomes loads, M-IDs, CERs, memory rows) is not an ask. A
@@ -566,6 +567,13 @@ against, and the toggle history are in
   explicit "merge" go-ahead. There is no carve-out for architecturally
   significant PRs: the real safety mechanisms live inside the workstream
   (dry-runs, in-script apply gates, `workflow_dispatch`), not at the merge button.
+  - **Signed-in Commons pages (Sam, 2026-11-30, 8:12 AM PT, "do all 3").** A PR that touches only signed-in
+    (internal) Commons pages may merge once `test` has succeeded on the current head and COBIx has checked that
+    head: a `cobi-cto` comment containing `<!-- cobix -->`, the phrase "No blockers", and the current head SHA
+    ([`sam_rulings`](docs/reference/sam_rulings.md); file list:
+    [`branch_policy`](docs/reference/branch_policy.md#signed-in-commons-pages-sam-2026-11-30)). Sam looks at it live
+    afterward; revert is available. Public pages, the Worker, auth, RLS, migrations, secrets, and data deletes still
+    wait for Sam. If it is unclear whether a file is internal or public, treat it as public.
   - **The `test` check must have succeeded on the current head before you
     merge (Sam's E ruling, amended to doctrine-level 2026-08-30).** GitHub
     cannot make it a required check without rejecting the cron's direct

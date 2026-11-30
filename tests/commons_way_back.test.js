@@ -104,13 +104,15 @@ function withHunt() { const d = JSON.parse(JSON.stringify(FILES["kb/status/commo
   await settle();
   menu.w.dispatchEvent(new menu.w.CustomEvent("cpl-tab-activated", { detail: { tab: "program-requirements" } })); await settle();
   check("(9) ⭐ the same tab opened from the side menu carries none", !menu.d.getElementById("cpl-back-needs"));
-  // The Jobs list says Back to Jobs (S756)
+  // The Priority List says Back to Priority List (S756; renamed by Sam, 2026-11-30). A Detailed View visit never leaves
+  // the front page, so it needs no back link; the list's own links (the decision record) carry it.
   const ny = load("#commons");
   await ny.M.boot(); await settle();
   const dec = ny.d.querySelector('#cmf-jobs a[href="#commons/details/decisions"]');
   dec.dispatchEvent(new ny.w.MouseEvent("click", { bubbles: true, cancelable: true }));
   await go(ny, "#commons/details/decisions");
-  check("(9) a view the Jobs list opened keeps going back to Jobs", txt(back(ny, "commons")) === "Back to Jobs");
+  check("(9) a view the Priority List opened keeps going back to Priority List", txt(back(ny, "commons")) === "Back to Priority List"
+    && back(ny, "commons").closest("nav").getAttribute("aria-label") === "Back to the Commons Priority List");
 
   // ── (10) collapse all but the college rows ──
   const c = load("#collect");

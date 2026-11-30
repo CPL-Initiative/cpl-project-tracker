@@ -146,7 +146,10 @@ at the top of each piece of work so Sam can change the dial before it runs.
   `p-one-pending-run-per-branch-s714`, where Cosumnes River's read was canceled before it ran).
 - Dispatch with `actions_run_trigger` (ref `main`, the inputs its `workflow_dispatch` names), read the run with
   `actions_get`, pull its receipt, and confirm with one aggregate live count before telling COBIx or Sam it landed.
-- Deleting data, funding figures to colleges and a public KB merge wait for Sam (the hold list in `CLAUDE.md`).
+- Deleting data, funding figures to colleges, a public KB merge, and any PR that is not a signed-in-Commons-only change wait
+  for Sam (the hold list in `CLAUDE.md`). A PR that touches only signed-in Commons pages may merge on a green `test` plus
+  COBIx's check (a `cobi-cto` comment containing `<!-- cobix -->`, "No blockers", and the current head SHA); Sam looks
+  afterward, with revert available.
 
 ## COBIx (`docs/reference/cobix_pr_loop.md`)
 

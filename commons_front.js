@@ -44,7 +44,7 @@
   var FILES = { program: "kb/status/program-requirements.json", data: "kb/status/commons_data.json",
     skills: "kb/reference/industry_credential_skills.json", subjects: "kb/status/local_subject_titles.json",
     held: "kb/status/held_subject_codes.json", readiness: "kb/status/mid_readiness.json", history: "kb/status/commons_history.json", spend: "kb/reference/model_spend_daily.json",
-    doubt: "kb/ccr_doubt.json", integ: "kb/status/cdc_integrations.json" };
+    doubt: "kb/ccr_doubt.json", integ: "kb/status/cdc_integrations.json", bots: "kb/reference/cobi_area_bots.json" };
   /* Collect / Curate / Connect, then the Plan (Sam, 2026-11-21, item 4: "check every card sits under the right one"):
      Credentials and Credit Recommendations are curated references, so they sit under Curate. */
   var KEYS = ["colleges", "programs", "courses-data", "cdc", "subjects", "courses", "exhibit", "credentials", "cr", "interconnect", "plan"];
@@ -496,7 +496,7 @@
     var all = el("button", { type: "button", cls: "cmn-word cmf-all", id: "cmf-all", text: "Collapse all" });
     all.addEventListener("click", onAll);
     /* The Jobs sidebar's opener, shown only while it is closed: one underlined word (Sam, 2026-11-29). */
-    var jobs = el("button", { type: "button", cls: "cmn-word cmf-jobs-open", id: "cmf-jobs-open", text: "Jobs", "aria-controls": "cmf-jobs" });
+    var jobs = el("button", { type: "button", cls: "cmn-word cmf-jobs-open", id: "cmf-jobs-open", text: "Priority List", "aria-controls": "cmf-jobs" });
     if (!JOBS_W.closed) jobs.setAttribute("hidden", "");
     jobs.addEventListener("click", function () { setJobsOpen(true, true); });
     return el("header", { cls: "cmn-top cmf-top" }, [
@@ -703,6 +703,7 @@
     var back = LINE_PANEL ? LINE_PANEL.back : spec.back;
     var keep = LINE_PANEL ? { jobsHidden: LINE_PANEL.jobsHidden, jobsOff: LINE_PANEL.jobsOff, w: LINE_PANEL.w } : null;
     if (LINE_PANEL) { LINE_PANEL.back = null; closeLinePanel(); }
+    if (PL.view) closeBar(false);   /* the Detailed View bar and its row panel close first, so the two modes never fight */
     var jobs = document.getElementById("cmf-jobs");
     var S = { back: back, jobsHidden: keep ? keep.jobsHidden : !!(jobs && jobs.hasAttribute("hidden")), jobsOff: keep ? keep.jobsOff : page.classList.contains("cmf-jobs-off") };
     var close = el("button", { type: "button", cls: "cmn-word cmf-jobs-close", id: "cmf-line-close", text: "Close" });
@@ -734,7 +735,8 @@
     page.classList.remove("cmf-jobs-off");
     page.insertBefore(aside, page.firstChild);
     S.aside = aside;
-    S.esc = function (e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeLinePanel(); } };
+    /* The line panel's Escape never takes the key from a Detailed View or a row panel (none is open beside it). */
+    S.esc = function (e) { if (e.key === "Escape" && !PL.view && !PL.panel) { e.preventDefault(); e.stopPropagation(); closeLinePanel(); } };
     document.addEventListener("keydown", S.esc, true);
     LINE_PANEL = S;
     var hit = aside.querySelector(".cmf-line-hit"); if (hit && hit.scrollIntoView) hit.scrollIntoView({ block: "nearest" });
@@ -1307,80 +1309,401 @@
       "Holds: " + it.holds,
       LIGHTNING]).join("\n");
   }
-  function jobLink(it) {
-    if (it.on) {
-      var l = onPage(it.on.id, it.name, "cmf-job-t");
-      l.setAttribute("data-onpage-ref", it.on.ref);
-      l.setAttribute("data-onpage-direct", "");   /* lands on the hand-over itself, open and focused: no second press */
-      return l;
-    }
-    var x = a(it.to, it.name, "cmf-job-t");
-    if (it.external) { x.setAttribute("target", "_blank"); x.setAttribute("rel", "noopener"); }
-    x.setAttribute("data-job-link", it.key);
-    return x;
-  }
   var PILL_CLS = { Collect: "cmf-pill-collect", Curate: "cmf-pill-curate", Connect: "cmf-pill-connect" };
-  /* The job the note column holds: its place in the list, kept for the visit and in the address (#commons/jobs/<n>). */
+  /* ── The Priority List (Sam, 2026-11-30, his calls of 6:12, 6:18 and 6:19 AM PT): the Jobs sidebar renamed, each job
+     a plain name with Detailed View beside it and Write a Bot Prompt under it. Detailed View opens the job's work in a
+     bar at the foot of the page, filtered to what the job counts with its first item selected; a row's Open puts the
+     row's panel beside the Priority List, and where the window cannot hold both, the list shrinks to its numbers. The
+     place lives in the address: #commons/jobs/<n>[/view[/<item>[/panel[/<college>/<code>]]]], so a reload keeps it and
+     browser Back closes the panel, then the bar. Escape closes the topmost surface only. ── */
   var JOBS_PICK = { n: 1 };
-  function jobsAddress() { return "commons/jobs/" + JOBS_PICK.n; }
+  var JOBS = { items: [] };
+  var PL = { prompt: 0, view: false, n: 0, key: "", item: "", panel: false, at: "", code: "", from: null, figs: "" };
+  /* Each job's area bot (kb/reference/cobi_area_bots.json): its area names the status line and the Open link. A job
+     entry ending in * matches by prefix (decision-*). The ids live in that file only. */
+  var BOTS = { scheme: "", bots: [] };
+  /* The Open link is only grokbot://app/v1/agent?id= plus a UUID (Sam, 2026-11-30): a typo or a bad file must never
+     make a javascript: or https: link. A scheme or id off the allowlist draws no link; the paste line stays. */
+  var BOT_SCHEME = "grokbot://app/v1/agent", BOT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  function botScheme(s) { return String(s || "") === BOT_SCHEME ? BOT_SCHEME : ""; }
+  function botHref(bot) {
+    if (!bot || botScheme(BOTS.scheme) !== BOT_SCHEME || !BOT_ID.test(String(bot.id || ""))) return null;
+    return BOT_SCHEME + "?id=" + encodeURIComponent(String(bot.id));
+  }
+  function botFor(key) {
+    var hit = null;
+    (BOTS.bots || []).forEach(function (b) {
+      (b.jobs || []).forEach(function (j) { j = String(j); if (!hit && (j === key || (j.slice(-1) === "*" && String(key).indexOf(j.slice(0, -1)) === 0))) hit = b; });
+    });
+    return hit && hit.id && hit.area ? hit : null;
+  }
+  function pasteLine(bot) { return bot ? "paste it into the " + bot.area + " bot." : "paste it into the COBI chat in Grok Bot."; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function jobsAddress() {
+    var h = "commons/jobs/" + JOBS_PICK.n;
+    if (!PL.view) return h;
+    h += "/view";
+    if (!PL.item) return h;
+    h += "/" + encodeURIComponent(PL.item);
+    if (!PL.panel) return h;
+    return h + "/panel" + (PL.at ? "/" + encodeURIComponent(PL.at) + "/" + encodeURIComponent(PL.code) : "");
+  }
+  function onJobsHash() { return /^#commons\/(jobs|needs-you)(\/|$)/.test(location.hash || ""); }
+  /* push: a surface opened, so browser Back closes it; otherwise the address follows in place. */
+  function setAddress(push) {
+    var h = "#" + jobsAddress();
+    try {
+      if (location.hash === h || !window.history) return;
+      if (push && history.pushState) history.pushState(null, "", h); else if (history.replaceState) history.replaceState(null, "", h);
+    } catch (e) { /* the place still shows */ }
+    var o = NOW.M && NOW.M._opts;
+    if (o && typeof o.onJobs === "function") o.onJobs();
+  }
+  function closeX(id, label) {
+    return el("button", { type: "button", cls: "cmf-close-x", id: id, "aria-label": label || "Close", text: "×" });
+  }
+  function jobRow(n) { return document.querySelector('#cmf-jobs-list > li[data-job-n="' + n + '"]'); }
+  function focusIn(n, sel) { var li = jobRow(n), b = li && li.querySelector(sel); if (b && b.focus) b.focus(); return b; }
+  function markJob() {
+    Array.prototype.forEach.call(document.querySelectorAll("#cmf-jobs-list > li"), function (r) { r.classList.toggle("cmf-job-on", r.getAttribute("data-job-n") === String(JOBS_PICK.n)); });
+    Array.prototype.forEach.call(document.querySelectorAll("#cmf-jobs-rail button"), function (b) {
+      if (b.getAttribute("data-job-n") === String(JOBS_PICK.n)) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+  }
   function drawJobs(box, M, N, opts) {
     box.textContent = "";
     var items = jobItems(M, N, opts);
+    JOBS.items = items;
+    drawRail(items);
     if (!items.length) { box.appendChild(p(["Nothing waits on you."])); return; }
     if (JOBS_PICK.n > items.length) JOBS_PICK.n = 1;
     var rows = items.map(function (it, i) {
-      var pick = el("button", { type: "button", cls: "cmn-word cmf-job-pick", "aria-label": "Note for " + it.name, text: "Note" });
-      var li = el("li", { "data-job": it.key, "data-pillar": it.pillar, "data-wave": it.wave ? "yes" : "no", "data-todo": it.todo || null }, [
+      var n = i + 1;
+      var write = el("button", { type: "button", cls: "cmn-word cmf-job-pick", "aria-label": "Write a Bot Prompt for " + it.name, text: "Write a Bot Prompt" });
+      var dv = it.external ? null : el("button", { type: "button", cls: "cmn-word cmf-job-dv", "aria-label": "Detailed View: " + it.name, text: "Detailed View" });
+      var view = it.external ? el("a", { cls: "cmf-job-x", href: it.to, target: "_blank", rel: "noopener", text: "Open a new tracker issue" })
+        : it.on ? "on this page: " + it.on.id : "view: " + it.to;
+      var li = el("li", { "data-job": it.key, "data-job-n": String(n), "data-pillar": it.pillar, "data-wave": it.wave ? "yes" : "no", "data-todo": it.todo || null }, [
         /* Each part is a block of its own, so the name and the metric never run together beside the list number
-           (Sam, 2026-11-29, on #3992): the name, then the metric under it, then the one-save line, as the mock is. */
-        el("div", { cls: "cmf-job-name" }, [jobLink(it)]),
+           (Sam, 2026-11-29, on #3992): the name with Detailed View beside it, then the metric, then the tags. */
+        el("div", { cls: "cmf-job-name" }, [el("span", { cls: "cmf-job-t", text: it.name }), dv ? " " : null, dv]),
         el("div", { cls: "cmf-job-m", text: it.metric }),
         el("div", { cls: "cmf-job-tags" }, [el("span", { cls: "cmf-pill " + PILL_CLS[it.pillar], text: it.pillar }),
-          it.wave ? el("span", { cls: "cmf-job-w", text: "blocks the next wave" }) : null, pick].filter(Boolean)),
-        el("div", { cls: "cmf-job-v", text: it.on ? "on this page: " + it.on.id : "view: " + (it.external ? "a new tracker issue" : it.to) })]);
-      pick.addEventListener("click", function () { show(i + 1, true); });
+          it.wave ? el("span", { cls: "cmf-job-w", text: "blocks the next wave" }) : null, write].filter(Boolean)),
+        el("div", { cls: "cmf-job-v" }, [view])]);
+      write.addEventListener("click", function () { writePrompt(n); });
+      if (dv) dv.addEventListener("click", function () { openView(n, null, { push: true, focus: true }); });
       return li;
     });
-    var list = el("ol", { cls: "cmf-jobs-list", id: "cmf-jobs-list" }, rows);
-    var nh = el("h3", { cls: "cmf-note-h", id: "cmf-note-h", tabindex: "-1" });
-    var pre = el("pre", { cls: "cmf-note", id: "cmf-note", "aria-live": "polite" });
-    var copy = el("button", { type: "button", cls: "cmn-word", id: "cmf-note-copy", text: "Copy the note" });
-    var openv = el("a", { id: "cmf-note-open", href: "#" , text: "Open the view" });
+    box.appendChild(el("ol", { cls: "cmf-jobs-list", id: "cmf-jobs-list" }, rows));
+    markJob();
+    if (PL.prompt) { if (PL.prompt <= items.length) drawPrompt(PL.prompt); else PL.prompt = 0; }
+  }
+  /* The number rail: the list's numbers only, shown when the window cannot hold the list beside a row's panel. */
+  function drawRail(items) {
+    var nav = document.getElementById("cmf-jobs-rail");
+    if (!nav) return;
+    nav.textContent = "";
+    items.forEach(function (it, i) {
+      var n = i + 1, b = el("button", { type: "button", cls: "cmn-word cmf-rail-n", "data-job-n": String(n), "aria-label": "Job " + n + ": " + it.name, text: String(n) });
+      b.addEventListener("click", function () { JOBS_PICK.n = n; markJob(); if (onJobsHash() && !PL.view) setAddress(false); });
+      nav.appendChild(b);
+    });
+    markJob();
+  }
+  /* Write a Bot Prompt: the prompt opens under its own row, is copied, and a status line always says where it goes. */
+  function drawPrompt(n) {
+    var it = JOBS.items[n - 1], li = jobRow(n);
+    var old = document.getElementById("cmf-prompt");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (!it || !li) return null;
+    var bot = botFor(it.key);
+    var close = closeX("cmf-prompt-close");
+    var pre = el("pre", { cls: "cmf-note", id: "cmf-note", text: jobNote(it, n, JOBS.items.length) });
+    var said = el("p", { cls: "cmf-note-said", id: "cmf-prompt-said", role: "status", text: cap(pasteLine(bot)) });
+    var href = botHref(bot);
+    var link = href ? el("a", { cls: "cmf-bot-link", id: "cmf-bot-link", href: href, text: "Open " + bot.area + " bot" }) : null;
     var next = el("button", { type: "button", cls: "cmn-word", id: "cmf-note-next", text: "Next job" });
-    var said = el("span", { cls: "cmf-note-said", "aria-live": "polite" });
-    function show(n, focus) {
-      JOBS_PICK.n = n;
-      var it = items[n - 1];
-      rows.forEach(function (r, j) { r.classList.toggle("cmf-job-on", j === n - 1); });
-      nh.textContent = "Note for COBI: " + it.name;
-      pre.textContent = jobNote(it, n, items.length);
-      said.textContent = "";
-      openv.setAttribute("href", it.on ? "#commons/jobs/" + n : it.to);
-      if (it.external) { openv.setAttribute("target", "_blank"); openv.setAttribute("rel", "noopener"); } else { openv.removeAttribute("target"); openv.removeAttribute("rel"); }
-      if (focus) {
-        try { if (window.history && history.replaceState && /^#commons\/(jobs|needs-you)/.test(location.hash || "")) history.replaceState(null, "", "#" + jobsAddress()); } catch (e) { /* the note still shows */ }
-        if (nh.focus) nh.focus();
+    var box = el("div", { cls: "cmf-prompt", id: "cmf-prompt", role: "group", "aria-labelledby": "cmf-note-h" }, [
+      el("div", { cls: "cmf-prompt-top" }, [el("h3", { cls: "cmf-note-h", id: "cmf-note-h", tabindex: "-1", text: "Bot prompt for job " + n }), close]),
+      said, el("p", { cls: "cmf-note-acts" }, [link, next].filter(Boolean)), pre,
+      el("details", { cls: "cmf-note-how" }, [el("summary", { text: "Why a prompt, not a chat here" }),
+        p(["COBI is a static site, and Grok Bot has no supported way to sit inside another site or take typed text from it. Sam chose the note (November 29, 2026): copy it, paste it in the area bot, and take the lightning round from there. The Open link works only where the Grok Bot app is installed; the copied prompt works everywhere. The list is only as fresh as the files and live reads the Commons already uses."])])]);
+    close.addEventListener("click", function () { closePrompt(true); });
+    next.addEventListener("click", nextJob);
+    li.appendChild(box);
+    if (box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
+    return box;
+  }
+  function copyPrompt(box, it) {
+    var bot = botFor(it.key), pre = box.querySelector("#cmf-note"), said = box.querySelector("#cmf-prompt-said"), Cb = navigator.clipboard;
+    function sel() {
+      try { var r = document.createRange(); r.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) { /* nothing to select with */ }
+      said.textContent = "Select the prompt and copy it. " + cap(pasteLine(bot));
+      return false;
+    }
+    if (!Cb || typeof Cb.writeText !== "function") return Promise.resolve(sel());
+    return Cb.writeText(pre.textContent).then(function () { said.textContent = "Copied, " + pasteLine(bot); return true; }, sel);
+  }
+  function writePrompt(n) {
+    var it = JOBS.items[n - 1];
+    if (!it) return null;
+    JOBS_PICK.n = n; PL.prompt = n;
+    markJob();
+    var box = drawPrompt(n);
+    if (onJobsHash()) setAddress(false);
+    return box ? copyPrompt(box, it) : null;
+  }
+  function closePrompt(focus) {
+    var n = PL.prompt, b = document.getElementById("cmf-prompt");
+    PL.prompt = 0;
+    if (b && b.parentNode) b.parentNode.removeChild(b);
+    if (focus && n) focusIn(n, ".cmf-job-pick");
+  }
+  /* Next job: close the prompt, the bar and the row panel, select the next job, open nothing, and land on its row. */
+  function nextJob() {
+    var L = JOBS.items.length;
+    if (!L) return null;
+    var n = JOBS_PICK.n % L + 1;
+    closePrompt(false);
+    closeBar(false, true);
+    JOBS_PICK.n = n;
+    markJob();
+    if (onJobsHash()) setAddress(false);
+    var li = jobRow(n); if (li && li.scrollIntoView) li.scrollIntoView({ block: "nearest" });
+    return focusIn(n, ".cmf-job-pick");
+  }
+
+  /* ── The Detailed View bar ── */
+  /* The items a job's metric counts, where the front page holds them; else the job's own first line, with its view. */
+  function barItems(it, M, N) {
+    var H = HO(), C = M.cdc;
+    function college(c) { return { key: c.slug || c.name, label: c.name, sub: c.fix || "", href: c.slug ? collegeTo(c.name, c.slug) : null }; }
+    if (it.key === "hunt" && N.outline) return [].concat.apply([], N.outline.colleges.map(function (c) {
+      return c.still_taught.map(function (x) {
+        var row = { course: x.course, control_number: x.control_number, college_slug: c.slug };
+        return { key: c.slug + "|" + (x.control_number || x.course), label: x.course + ", " + c.college, sub: x.title || "", href: H ? H.courseHref(row) : collegeTo(c.college, c.slug) };
+      });
+    }));
+    if (it.key === "catalogs" && C) return C.catalogs.stuckList.map(college);
+    if (it.key === "stuck" && C) return C.outlines.stuckList.map(college);
+    if (it.key === "terms") return N.term.wanted.map(function (t) { return { key: t, label: t, sub: "Hand over this term's course file on the Courses data card.", href: null }; });
+    if (it.key === "doubt" && M.doubtFile) return M.doubtFile.map(function (id) { return { key: id, label: id, sub: "", href: "#coci-lookup/list/doubt" }; });
+    return [{ key: it.key, label: it.first, sub: "What you can rule on: " + it.rule, href: it.to && it.to.charAt(0) === "#" ? it.to : null }];
+  }
+  function barHost() {
+    var page = document.querySelector(".cmf-page");
+    if (!page) return null;
+    var h = document.getElementById("cmf-rowhost");
+    if (!h) { h = el("div", { cls: "cmf-rowhost", id: "cmf-rowhost" }); page.appendChild(h); }
+    return h;
+  }
+  function subjectsModule() {
+    if (window.CPL_COMMONS_SUBJECTS && window.CPL_COMMONS_SUBJECTS.embed) return Promise.resolve(window.CPL_COMMONS_SUBJECTS);
+    var T = window.CPL_TABS;
+    if (!T || typeof T.loadScript !== "function") return Promise.resolve(null);
+    return new Promise(function (res) { T.loadScript("commons_subjects.js", "CPL_COMMONS_SUBJECTS", function () { res(window.CPL_COMMONS_SUBJECTS || null); }); });
+  }
+  var EMBED_KIND = { held: "held", titles: "disagree" };
+  /* openView(n, place, o): place {item, panel, at, code} from an address; o.push adds a history step, o.focus lands on
+     the selected item. A Phase 1 Dates line panel in the same slot closes first. */
+  function openView(n, place, o) {
+    o = o || {}; place = place || {};
+    var it = JOBS.items[n - 1], main = document.querySelector(".cmf-page > .cmf-main");
+    if (!it || it.external || !main) return null;
+    if (LINE_PANEL) closeLinePanel();
+    closeBar(false, true);
+    JOBS_PICK.n = n; markJob();
+    PL.view = true; PL.n = n; PL.key = it.key; PL.item = place.item || ""; PL.panel = !!place.panel; PL.at = place.at || ""; PL.code = place.code || ""; PL.from = null;
+    var close = closeX("cmf-bar-close");
+    var body = el("div", { cls: "cmf-bar-body", id: "cmf-bar-body" });
+    var bar = el("section", { cls: "cmf-bar", id: "cmf-bar", "aria-labelledby": "cmf-bar-h", "data-job": it.key }, [
+      el("div", { cls: "cmf-bar-top" }, [el("div", null, [p(["Detailed View, job " + n + " of " + JOBS.items.length], "cmf-jobs-path"),
+        el("h2", { cls: "cmf-bar-h", id: "cmf-bar-h", tabindex: "-1", text: it.name })]), close]),
+      EMBED_KIND[it.key] ? null : el("p", { cls: "cmf-bar-m", text: it.metric + "." }), body]);   /* an embedded list leads with its own live ask */
+    close.addEventListener("click", function () { closeBar(true); });
+    main.appendChild(bar);
+    if (bar.scrollIntoView) bar.scrollIntoView({ block: "start" });
+    if (o.push) setAddress(true);
+    var kind = EMBED_KIND[it.key];
+    if (kind) return embedView(it, kind, body, o);
+    genericView(it, body, o);
+    return Promise.resolve(bar);
+  }
+  function genericView(it, body, o) {
+    var M = NOW.M, list = barItems(it, M, needsModel(M));
+    if (!list.some(function (x) { return x.key === PL.item; })) PL.item = list[0] ? list[0].key : "";
+    PL.panel = false; PL.at = ""; PL.code = "";
+    var ol = el("ol", { cls: "cmf-bar-list", id: "cmf-bar-list" }, list.map(function (x) {
+      var pick = el("button", { type: "button", cls: "cmn-word cmf-bar-pick", "data-item": x.key, text: x.label });
+      pick.addEventListener("click", function () { PL.item = x.key; markItem(false); setAddress(false); });
+      return el("li", { "data-item": x.key }, [pick, x.sub ? el("span", { cls: "cmf-bar-sub", text: " " + x.sub }) : null,
+        x.href ? " " : null, x.href ? el("a", { href: x.href, cls: "cmf-bar-open", "aria-label": "Open " + x.label, text: "Open" }) : null]);
+    }));
+    body.appendChild(el("div", { cls: "cmf-bar-wrap", role: "region", "aria-label": it.name, tabindex: "0" }, [ol]));
+    var full = it.on ? onPage(it.on.id, "The hand-over on this page") : it.to && it.to.charAt(0) === "#" ? a(it.to, "The full view") : null;
+    if (full && it.on) { full.setAttribute("data-onpage-ref", it.on.ref); full.setAttribute("data-onpage-direct", ""); }
+    if (full) body.appendChild(p([full, it.on ? "." : ", with every item and its filters."], "cmf-bar-full"));
+    markItem(!!o.focus);
+    setAddress(false);
+  }
+  function markItem(focus) {
+    Array.prototype.forEach.call(document.querySelectorAll("#cmf-bar-list > li"), function (li) {
+      var on = li.getAttribute("data-item") === PL.item;
+      li.classList.toggle("cmf-bar-on", on);
+      if (on) li.setAttribute("aria-current", "true"); else li.removeAttribute("aria-current");
+      if (on && focus) { var b = li.querySelector(".cmf-bar-pick"); if (b && b.focus) b.focus(); if (li.scrollIntoView) li.scrollIntoView({ block: "nearest" }); }
+    });
+  }
+  function embedView(it, kind, body, o) {
+    var key = it.key;
+    return subjectsModule().then(function (X) {
+      if (!X || !PL.view || PL.key !== key) { if (!X) body.appendChild(p(["The list could not be loaded. ", a(it.to, "Open the full view"), "."])); return null; }
+      return X.embed(kind, body, barHost(), {
+        panel: function (item, slug, code, from) {
+          var pl = X.embedPlace(item);
+          if (!PL.panel || !PL.from) PL.from = from || document.activeElement;
+          PL.item = item; PL.panel = true;
+          PL.at = pl && pl.slug === slug && pl.code === code ? "" : slug; PL.code = PL.at ? code : "";
+          X.embedSet({ item: item, panel: { slug: slug, code: code }, focus: "panel" });
+          layoutFront();
+          setAddress(true);
+        },
+        closePanel: function () { closePanel(true); },
+        changed: subjectsMoved,
+        layout: layoutFront,
+        leave: function (to) { closeBar(false, true); location.hash = to; }
+      }).then(function (M) {
+        if (!M || !PL.view || PL.key !== key) return null;
+        var pl = X.embedPlace(PL.item);
+        PL.item = pl ? pl.item : "";
+        var panel = PL.panel && pl ? { slug: PL.at || pl.slug, code: PL.code || pl.code } : null;
+        X.embedSet({ item: PL.item, panel: panel, focus: o.focus ? (panel ? "panel" : "row") : "" });
+        var host = document.getElementById("cmf-rowhost");
+        if (!(host && host.querySelector("#csb-panel"))) { PL.panel = false; PL.at = ""; PL.code = ""; }
+        layoutFront();
+        setAddress(false);
+        return M;
+      });
+    });
+  }
+  function closePanel(focus) {
+    if (!PL.panel) return;
+    PL.panel = false; PL.at = ""; PL.code = "";
+    var X = window.CPL_COMMONS_SUBJECTS;
+    if (X && X.embedOn && X.embedOn()) X.embedSet({ item: PL.item, panel: null });
+    layoutFront();
+    setAddress(false);
+    var from = PL.from; PL.from = null;
+    if (!focus) return;
+    if (from && from.isConnected && from.focus) { from.focus(); return; }
+    var tr = Array.prototype.filter.call(document.querySelectorAll("#cmf-bar tbody tr[data-item]"), function (r) { return r.getAttribute("data-item") === PL.item; })[0];
+    var b = tr && tr.querySelector(".csb-embed-act");
+    if (b && b.focus) b.focus();
+  }
+  /* closeBar(focus, quiet): the bar and its row panel; focus returns to the job's Detailed View; quiet leaves the
+     address to the caller. */
+  function closeBar(focus, quiet) {
+    var bar = document.getElementById("cmf-bar"), n = PL.n, was = PL.view;
+    var X = window.CPL_COMMONS_SUBJECTS;
+    if (X && X.embedOn && X.embedOn()) X.embedEnd();
+    if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+    var host = document.getElementById("cmf-rowhost"); if (host) host.textContent = "";
+    PL.view = false; PL.n = 0; PL.key = ""; PL.item = ""; PL.panel = false; PL.at = ""; PL.code = ""; PL.from = null;
+    layoutFront();
+    if (!quiet && was) setAddress(false);
+    if (focus && n) focusIn(n, ".cmf-job-dv");
+  }
+  /* A save in the row panel moves the bar's count (the module redraws its rows) and, here, the Priority List's metric
+     and the Subjects card, at once. */
+  function subjectsMoved(F) {
+    var M = NOW.M;
+    if (!M || !F) return;
+    var sig = JSON.stringify([PL.key, F.decidable, F.decidableCodes, F.held, F.untitled, F.notInCatalog, F.notRead]);
+    if (sig === PL.figs) return;
+    PL.figs = sig;
+    if (F.decidable != null && M.heldCodes) M.heldCodes = { held: F.held, codes: F.codes, pairs: M.heldCodes.pairs, released: F.released,
+      decidable: F.decidable, decidableCodes: F.decidableCodes, shell: F.shell, first: M.heldCodes.first };
+    if (F.untitled != null && M.localTitles) {
+      var LT = {};
+      for (var k in M.localTitles) LT[k] = M.localTitles[k];
+      ["named", "collegesNamed", "colleges", "untitled", "notInCatalog", "notRead", "blocked"].forEach(function (k2) { if (F[k2] != null) LT[k2] = F[k2]; });
+      M.localTitles = LT;
+    }
+    redrawSubjects(M);
+    redrawJobs(M);
+  }
+  /* [ main + bar | row panel | Priority List ]: from 900px up the view keeps VIEW_MIN; where the three cannot fit, the
+     list narrows to its least, then the panel to its least (320px), then the list to its numbers. Below 900px the panel is a full-width sheet and the list a rail. */
+  var ROW_W = { def: 440, min: 320 }, RAIL_W = 56;
+  /* With both side panels open, the list turns to its numbers whenever the page's content width is under 1360px: there,
+     keeping the list at its least (320) would leave the main view's bar under a 560px floor (560 + 440 + 320 + 40 = 1360;
+     Sam, 2026-11-30, the 1440 desktop where "Frees" broke mid-word). JOBS_W.viewMin stays 360 for the list-closed case. */
+  var BAR_FLOOR = 560, RAIL_BELOW = BAR_FLOOR + ROW_W.def + 320 + 40;
+  function layoutFront() {
+    var page = document.querySelector(".cmf-page");
+    if (!page) return;
+    var host = document.getElementById("cmf-rowhost"), panel = host && host.querySelector(".csb-panel");
+    var vw = window.innerWidth || 1280, rail = false, rowW = null, listW = null;
+    page.classList.toggle("cmf-row-on", !!panel);
+    if (panel) {
+      /* the page's content box: the grid's columns share its width less its padding */
+      var cs = window.getComputedStyle ? window.getComputedStyle(page) : null, pad = cs ? (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) : 0;
+      var pw = page.getBoundingClientRect ? page.getBoundingClientRect().width : 0, W = pw > 0 ? Math.round(pw - pad) : vw, gap = 20;
+      var pref = Math.max(ROW_W.min, parseInt(panel.style.width, 10) || ROW_W.def);
+      if (vw < 900) rail = !JOBS_W.closed;
+      else if (JOBS_W.closed) rowW = Math.max(ROW_W.min, Math.min(pref, W - JOBS_W.viewMin - gap));
+      else {
+        var lw = Math.max(JOBS_W.min, jobsWidth() || JOBS_W.def), avail = W - JOBS_W.viewMin - 2 * gap;
+        if (W < RAIL_BELOW) { rail = true; listW = RAIL_W; rowW = Math.max(ROW_W.min, Math.min(pref, avail - RAIL_W)); }
+        else if (pref + lw <= avail) { rowW = pref; listW = lw; }
+        else if (pref + JOBS_W.min <= avail) { rowW = pref; listW = JOBS_W.min; }
+        else if (ROW_W.min + JOBS_W.min <= avail) { rowW = Math.max(ROW_W.min, avail - JOBS_W.min); listW = JOBS_W.min; }   /* both at their least, still side by side */
+        else { rail = true; listW = RAIL_W; rowW = Math.max(ROW_W.min, Math.min(pref, avail - RAIL_W)); }
       }
     }
-    copy.addEventListener("click", function () {
-      var text = pre.textContent, Cb = navigator.clipboard;
-      function sel() {
-        try { var r = document.createRange(); r.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) { /* nothing to select with */ }
-        said.textContent = "Select the note and copy it.";
-      }
-      if (!Cb || typeof Cb.writeText !== "function") { sel(); return; }
-      Cb.writeText(text).then(function () { said.textContent = "Copied."; }, sel);
-    });
-    next.addEventListener("click", function () { show(JOBS_PICK.n % items.length + 1, true); });
-    if (openv.getAttribute("href") === "#") openv.setAttribute("href", "#commons/jobs");
-    box.appendChild(el("div", { cls: "cmf-jobs-cols" }, [el("div", { cls: "cmf-jobs-listcol" }, [list]),
-      el("div", { cls: "cmf-notebox" }, [nh,
-        p(["The note this job writes. Paste it into the COBI chat in Grok Bot."], "cmf-note-label"),
-        el("p", { cls: "cmf-note-acts" }, [copy, " ", openv, " ", next, " ", said]), pre,
-        el("details", { cls: "cmf-note-how" }, [el("summary", { text: "Why a note, not a chat here" }),
-          p(["COBI is a static site, and Grok Bot has no supported way to sit inside another site. Sam chose the note (November 29, 2026): copy it, paste it in the COBI chat, and take the lightning round from there. The list is only as fresh as the files and live reads the Commons already uses."])])])]));
-    show(JOBS_PICK.n, false);
+    page.classList.toggle("cmf-rail", rail);
+    if (rowW) page.style.setProperty("--cmf-row-w", rowW + "px"); else page.style.removeProperty("--cmf-row-w");
+    if (listW) page.style.setProperty("--cmf-list-w", listW + "px"); else page.style.removeProperty("--cmf-list-w");
   }
+  /* An address on the front page already drawn (or on its first draw): the job, and the bar's place where it names one. */
+  function jobsArrive(n, v) {
+    if (n && n !== JOBS_PICK.n) { JOBS_PICK.n = n; markJob(); }
+    setJobsOpen(true, false);
+    if (v && v.view) {
+      var X = window.CPL_COMMONS_SUBJECTS;
+      if (!PL.view || PL.n !== JOBS_PICK.n) return openView(JOBS_PICK.n, v, { focus: true });
+      if (EMBED_KIND[PL.key] && X && X.embedOn && X.embedOn()) {
+        if (v.panel) {
+          var pl = X.embedPlace(v.item || PL.item);
+          if (!pl) return null;
+          PL.item = pl.item; PL.panel = true; PL.at = v.at || ""; PL.code = v.at ? v.code : "";
+          X.embedSet({ item: PL.item, panel: { slug: v.at || pl.slug, code: v.at ? v.code : pl.code }, focus: "panel" });
+          layoutFront();
+        } else if (PL.panel) { PL.item = v.item || PL.item; closePanel(true); }
+        else if (v.item && v.item !== PL.item) { PL.item = v.item; X.embedSet({ item: PL.item, panel: null, focus: "row" }); }
+      } else if (v.item && v.item !== PL.item) { PL.item = v.item; markItem(true); }
+      return null;
+    }
+    if (PL.view) { closeBar(true, true); return null; }
+    focusJobs();
+    return null;
+  }
+  /* Browser Back to the bare #commons closes the bar and its panel. */
+  function jobsLeave() { if (PL.view) closeBar(false, true); }
+  /* Escape closes the topmost surface only: the row panel, then the prompt, then the bar, then the Priority List. The
+     Phase 1 Dates line panel keeps its own key while it is open. */
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || e.defaultPrevented || LINE_PANEL || !document.querySelector(".cmf-page")) return;
+    var t = e.target, inPage = t && t.closest && t.closest(".cmf-page");
+    if (!inPage && t !== document.body && t !== document.documentElement) return;
+    if (PL.panel) closePanel(true);
+    else if (PL.prompt) closePrompt(true);
+    else if (PL.view) closeBar(true);
+    else if (!JOBS_W.closed && t && t.closest && t.closest("#cmf-jobs")) setJobsOpen(false, true);
+    else return;
+    e.preventDefault();
+  });
   /* Course Outline Fixes: the still-taught courses whose outline needs a person, by college (Sam's work order,
      2026-11-20), held by the Courses data card's outlines check. Each course opens beside the page
      (#commons/course/<control number>); each college opens College Data Collection's own panel. A course a person
@@ -1529,7 +1852,7 @@
   }
   function jobsGrip(aside) {
     var g = el("span", { cls: "cmf-jobs-grip", id: "cmf-jobs-grip", role: "separator", tabindex: "0", "aria-orientation": "vertical",
-      "aria-label": "Resize the Jobs sidebar", "aria-controls": "cmf-jobs", "aria-valuemin": String(JOBS_W.min), "aria-valuemax": "1280", "aria-valuenow": String(jobsWidth() || JOBS_W.def) });
+      "aria-label": "Resize the Priority List sidebar", "aria-controls": "cmf-jobs", "aria-valuemin": String(JOBS_W.min), "aria-valuemax": "1280", "aria-valuenow": String(jobsWidth() || JOBS_W.def) });
     function page() { return aside.parentNode; }
     function now() { return jobsWidth() || Math.round(aside.getBoundingClientRect ? aside.getBoundingClientRect().width : 0) || JOBS_W.def; }
     function set(w) { keepJobsWidth(sizeJobs(page(), w)); }
@@ -1573,16 +1896,17 @@
     var note = typeof opts.marksNote === "function" ? opts.marksNote() : null;
     var box = el("div", { id: "cmf-jobs-box", cls: "cmf-jobs-box" });
     drawJobs(box, M, N, opts);
-    var close = el("button", { type: "button", cls: "cmn-word cmf-jobs-close", id: "cmf-jobs-close", text: "Close" });
+    var close = el("button", { type: "button", cls: "cmf-close-x cmf-jobs-close", id: "cmf-jobs-close", "aria-label": "Close", text: "×" });
     close.addEventListener("click", function () { setJobsOpen(false, true); });
     var aside = el("aside", { cls: "cmf-jobs", id: "cmf-jobs", "aria-labelledby": "cmf-jobs-h" });
     aside.appendChild(jobsGrip(aside));
     aside.appendChild(el("div", { cls: "cmf-jobs-col" }, [
-      el("div", { cls: "cmf-jobs-head" }, [el("div", { cls: "cmf-jobs-top" }, [p([a("#commons", "CPL Commons"), " / Jobs"], "cmf-jobs-path"), close]),
-        el("h2", { id: "cmf-jobs-h", cls: "cmf-jobs-h", tabindex: "-1", text: "Your next jobs, in order" })]),
+      el("div", { cls: "cmf-jobs-head" }, [el("div", { cls: "cmf-jobs-top" }, [p([a("#commons", "CPL Commons"), " / Priority List"], "cmf-jobs-path"), close]),
+        el("h2", { id: "cmf-jobs-h", cls: "cmf-jobs-h", tabindex: "-1", text: "Your priority list, in order" })]),
       el("div", { cls: "cmf-jobs-in", id: "cmf-jobs-in" }, [
-        p(["What blocks the next wave first, then Collect, Curate in your Nov 20 order (subject code, local title, M-ID, exhibit, credential, skills), then Connect. A job's name opens its view; Note writes its note for COBI. A finished job leaves the list at the next read."], "cmf-jobs-sub"),
+        p(["What blocks the next wave first, then Collect, Curate in your Nov 20 order (subject code, local title, M-ID, exhibit, credential, skills), then Connect. A job's Detailed View opens the work in the bar below; Write a Bot Prompt writes the prompt under that item. A finished job leaves the list at the next read."], "cmf-jobs-sub"),
         box, note, p([a("#commons/details/decisions", "Decision record")], "cmf-need-links")].filter(Boolean))]));
+    aside.appendChild(el("nav", { cls: "cmf-jobs-rail", id: "cmf-jobs-rail", "aria-label": "Priority List, by number" }));
     if (JOBS_W.closed) aside.setAttribute("hidden", "");
     return aside;
   }
@@ -2441,6 +2765,7 @@
     var pageEl = el("div", { cls: "cmn-page cmf-page cmf-withjobs" + (JOBS_W.closed ? " cmf-jobs-off" : "") }, [jobsSidebar(M, opts), el("div", { cls: "cmf-main" }, [wrap, foldView])]);
     root.appendChild(pageEl);
     sizeJobs(pageEl, jobsWidth());
+    drawRail(JOBS.items);
     var F = { key: "", mark: null, was: false };
     function byKey(k) { return all.filter(function (c) { return c.getAttribute("data-key") === k; })[0] || null; }
     /* The folded card: open whatever its own Collapse said, its Collapse hidden, its title plain text. */
@@ -2583,7 +2908,8 @@
     var spend = readJson(FILES.spend).then(null, function () { return null; });
     var doubt = readJson(FILES.doubt).then(null, function () { return null; });
     var integ = readJson(FILES.integ).then(null, function () { return null; });
-    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ]).then(function (r) {
+    var bots = readJson(FILES.bots).then(null, function () { return null; });   /* the Priority List's area bots; none read, the COBI chat line */
+    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots]).then(function (r) {
       var M = model(C, r[0], r[1], r[2], r[3], r[4], r[5], r[6]);
       M.laOutlines = laOutlines(r[9]);
       M.elumenGuest = elumenGuest(r[9], r[1]);
@@ -2592,16 +2918,17 @@
       M.readiness = subjReadiness(r[7], r[3]);
       M.platforms = {}; M.allColleges = ((r[1] && r[1].colleges) || []).length || null;
       ((r[1] && r[1].colleges) || []).forEach(function (c) { if (c && c.platform) M.platforms[c.platform] = (M.platforms[c.platform] || 0) + 1; });
-      if (opts.job) JOBS_PICK.n = opts.job;   /* #commons/jobs/<n>: the job the note column opens on */
+      if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: botScheme(r[10].scheme), bots: r[10].bots };
+      if (opts.job) JOBS_PICK.n = opts.job;   /* #commons/jobs/<n>: the job the Priority List selects */
       render(root, M, opts);
       /* The Subjects card's figures, with the live saves on top; a failed read keeps the status files' lines. */
       M.subjectsReady = subjectsLive(M).then(null, function (e) { M.subjectsLiveError = String(e && e.message || e); return null; });
       wireHandover(M, opts);
       PAGE.noted = opts.onCard || null;
       if (opts.card && !foldCard(opts.card)) setFoldAddress("", false);   /* an unknown card, or one with no list: all cards */
-      if (opts.focus) focusJobs();
-      if (opts.course) openCourse(opts.course);
       NOW.M = M;
+      if (opts.focus) { focusJobs(); if (opts.jobView && opts.jobView.view) jobsArrive(JOBS_PICK.n, opts.jobView); }
+      if (opts.course) openCourse(opts.course);
       var round = liveReads(M);
       return round.held.then(function () { return M; });
     });
@@ -2722,7 +3049,7 @@
 
   /* A link to a card on this page (onPage): jump, never route. */
   document.addEventListener("click", function (e) {
-    var l = e.target && e.target.closest ? e.target.closest(".cmf a[data-onpage], .cmf-jobs a[data-onpage]") : null;
+    var l = e.target && e.target.closest ? e.target.closest(".cmf a[data-onpage], .cmf-jobs a[data-onpage], .cmf-bar a[data-onpage]") : null;
     if (!l || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (jump(l.getAttribute("data-onpage"), l.getAttribute("data-onpage-to"), l.getAttribute("data-onpage-ref"), l.hasAttribute("data-onpage-fold"), l.hasAttribute("data-onpage-direct"))) e.preventDefault();
   });
@@ -2770,8 +3097,8 @@
     if (old && old.parentNode && pane.contains(old) && old.getAttribute("data-back") === from) return old;
     if (old && old.parentNode) old.parentNode.removeChild(old);
     ensureBackCss();
-    var link = from === "jobs" ? a("#commons/jobs", "Back to Jobs") : a("#commons", "Back to CPL Commons");
-    var nav = el("nav", { id: BACK.id, cls: "cpl-back-needs", "data-back": from, "aria-label": from === "jobs" ? "Back to the Commons jobs" : "Back to the CPL Commons" }, [link]);
+    var link = from === "jobs" ? a("#commons/jobs", "Back to Priority List") : a("#commons", "Back to CPL Commons");
+    var nav = el("nav", { id: BACK.id, cls: "cpl-back-needs", "data-back": from, "aria-label": from === "jobs" ? "Back to the Commons Priority List" : "Back to the CPL Commons" }, [link]);
     var main = pane.querySelector(":scope > .main-container");
     pane.insertBefore(nav, main || pane.firstChild);
     return nav;
@@ -2795,7 +3122,7 @@
     if (!l || l.hasAttribute("data-onpage")) return;
     var href = l.getAttribute("href");
     if (atFront(href)) return;
-    var from = l.closest(".cmf-jobs") ? "jobs" : "commons";
+    var from = l.closest(".cmf-jobs, .cmf-bar") ? "jobs" : "commons";
     /* A link inside College Data Collection keeps the mark Jobs gave it while it stays in the Commons tab. */
     if (from === "commons" && BACK.tab && BACK.tab === tabOf(href)) return;
     markBack(href, from);
@@ -2997,7 +3324,6 @@
     ".cmf-jobs-h:focus { outline:none; } .cmf-jobs-h:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:3px; }",
     ".cmf-jobs-in { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:10px 16px 18px 6px; display:grid; gap:10px; align-content:start; }",
     ".cmf-jobs-sub { margin:0; font-size:.9rem; color:var(--cmn-muted); }",
-    ".cmf-jobs-cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap:18px; align-items:start; }",
     ".cmf-jobs-list { margin:0; padding-left:22px; }",
     /* list-item, not grid: a grid li drops its number, and the mock numbers the jobs (Sam, 2026-11-29). */
     ".cmf-jobs-list li { padding:8px 4px; border-bottom:1px solid var(--cmn-line-soft); display:list-item; min-width:0; overflow-wrap:anywhere; }",
@@ -3014,7 +3340,47 @@
     ".cmf-job-w { font-size:.8rem; font-weight:600; color:var(--cmn-ask-label); }",
     ".cmf-job-v { font-size:.78rem; color:var(--cmn-muted); }",
     ".cmf-jobs .cmn-word { min-height:24px; }",
-    ".cmf-notebox { display:grid; gap:6px; align-content:start; min-width:0; }",
+    /* The Priority List (Sam, 2026-11-30): Detailed View beside the name, the prompt under its own row, a close × on
+       every surface, each control a 24px target at least. */
+    ".cmf-job-name { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; }",
+    ".cmf-jobs-list li > div.cmf-job-name { display:flex; }",
+    ".cmf-page button.cmf-job-dv, .cmf-page button.cmf-job-pick, .cmf-page button.cmf-rail-n, .cmf-page button.cmf-bar-pick { display:inline-block; min-height:24px; min-width:24px; line-height:24px; }",
+    ".cmf-job-x, .cmf-bot-link, .cmf-bar-open, .cmf-bar-full a { display:inline-block; min-height:24px; line-height:24px; }",
+    ".cmf-close-x { all:unset; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; min-width:24px; min-height:24px; padding:0 4px; font-size:1.25rem; line-height:1; cursor:pointer; color:var(--cmn-heading); border-radius:4px; }",
+    ".cmf-close-x:hover { background:var(--cmn-pill-bg); } .cmf-close-x:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; }",
+    ".cmf-prompt { display:grid; gap:6px; margin-top:8px; padding:10px; border:1px solid var(--cmn-line); border-radius:8px; background:var(--cmn-surface); min-width:0; }",
+    ".cmf-prompt-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }",
+    ".cmf-note-h:focus { outline:none; } .cmf-note-h:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; }",
+    ".cmf-prompt .cmf-note-said { margin:0; color:var(--cmn-ask-fg); background:var(--cmn-ask-bg); padding:3px 6px; font-size:.88rem; justify-self:start; }",
+    /* The number rail: the list's numbers only, when the window cannot hold the list beside a row's panel. */
+    ".cmf-jobs-rail { display:none; }",
+    ".cmf-rail .cmf-jobs-col, .cmf-rail .cmf-jobs-grip { display:none; }",
+    ".cmf-rail .cmf-jobs-rail { display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 4px; width:100%; overflow-y:auto; max-height:calc(100vh - 16px); }",
+    ".cmf-page button.cmf-rail-n { font-variant-numeric:tabular-nums; display:inline-flex; align-items:center; justify-content:center; min-width:32px; min-height:28px; text-align:center; }",
+    ".cmf-rail-n[aria-current='true'] { font-weight:700; background:var(--cmn-pill-bg); outline:2px solid var(--cmn-accent); outline-offset:1px; border-radius:4px; }",
+    /* The Detailed View bar: at the foot of the page's column, its full width, as tall as its content. */
+    ".cmf-bar { margin-top:18px; display:grid; gap:10px; min-width:0; padding:12px 16px 16px; background:var(--cmn-dialog, var(--cmn-surface)); border:1px solid var(--cmn-line); border-top:4px solid var(--cmn-accent); border-radius:12px; color:var(--cmn-ink); }",
+    ".cmf-bar-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }",
+    ".cmf-bar-h { margin:2px 0 0; font-family:var(--cmn-serif); font-size:clamp(1.15rem, 1rem + .6vw, 1.4rem); color:var(--cmn-heading); }",
+    ".cmf-bar-h:focus { outline:none; } .cmf-bar-h:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:3px; }",
+    ".cmf-bar-m { margin:0; color:var(--cmn-ink-2); font-size:.92rem; }",
+    ".cmf-bar-body { display:grid; gap:10px; min-width:0; }",
+    ".cmf-bar-wrap { max-height:60vh; overflow-y:auto; border:1px solid var(--cmn-line); border-radius:8px; background:var(--cmn-surface); }",
+    ".cmf-bar-wrap:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; }",
+    ".cmf-bar-list { margin:0; padding:4px 8px 4px 30px; }",
+    ".cmf-bar-list li { padding:6px 4px; border-bottom:1px solid var(--cmn-line-soft); overflow-wrap:anywhere; }",
+    ".cmf-bar-list li.cmf-bar-on { background:var(--cmn-pill-bg); box-shadow:inset 4px 0 0 var(--cmn-accent); }",
+    ".cmf-bar-sub { color:var(--cmn-muted); font-size:.88rem; }",
+    ".cmf-bar-full { margin:0; font-size:.9rem; }",
+    /* The row panel beside the Priority List: [ main + bar | row panel | Priority List ], never one over the other. */
+    ".cmf-rowhost { display:none; }",
+    ".cmf-row-on > .cmf-rowhost { display:block; grid-column:2; grid-row:1; min-width:0; position:sticky; top:8px; }",
+    ".cmf-withjobs.cmf-row-on { grid-template-columns:minmax(0, 1fr) var(--cmf-row-w, 440px) var(--cmf-list-w, var(--cmf-jobs-w, 480px)); }",
+    ".cmf-withjobs.cmf-row-on.cmf-jobs-off { grid-template-columns:minmax(0, 1fr) var(--cmf-row-w, 440px); }",
+    ".cmf-row-on > .cmf-jobs { grid-column:3; }",
+    /* A course table in the narrow panel keeps room for each header's sort word (a 24px target) and scrolls inside its own box. */
+    ".cmf-rowhost .csb-panel table.csb-courses { min-width:40rem; } .cmf-rowhost .csb-courses .csb-c-units { width:4.75rem; } .cmf-rowhost .csb-courses .csb-c-top { width:4.5rem; }",
+    ".cmf-rowhost > .csb-panel { position:relative; top:auto !important; right:auto !important; bottom:auto; left:auto; width:auto !important; height:calc(100vh - 16px); z-index:auto; border:1px solid var(--cmn-line); border-radius:12px; box-shadow:none; }",
     ".cmf-note-h { margin:0; font-size:.98rem; color:var(--cmn-heading); overflow-wrap:anywhere; }",
     ".cmf-note-label { margin:0; justify-self:start; font-size:.8rem; color:var(--cmn-ask-fg); background:var(--cmn-ask-bg); padding:3px 6px; }",
     ".cmf-note-acts { margin:0; display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; font-size:.92rem; }",
@@ -3026,6 +3392,7 @@
     "button.cmn-word.cmf-jobs-open[hidden] { display:none; }",
     /* The term hand-over's summary sits between two lines of text: a full 24px row with room around it (axe target-size). */
     "#cmf-term > summary { display:list-item; min-height:24px; line-height:24px; padding:2px 0; margin:4px 0; }",
+    "@media (max-width: 899px) { .cmf-withjobs.cmf-row-on, .cmf-withjobs.cmf-row-on.cmf-jobs-off { grid-template-columns:minmax(0, 1fr); } .cmf-row-on > .cmf-jobs { grid-column:1; } .cmf-row-on > .cmf-rowhost { grid-column:1; grid-row:auto; position:static; } .cmf-rowhost > .csb-panel { position:fixed; top:0 !important; right:0 !important; bottom:0; left:0; width:100% !important; height:auto; z-index:1000; border-radius:0; } .cmf-rail .cmf-jobs-rail { flex-direction:row; flex-wrap:wrap; max-height:none; } }",
     "@media (max-width: 899px) { .cmf-withjobs { grid-template-columns:minmax(0, 1fr); } .cmf-jobs { grid-column:1; grid-row:auto; position:static; max-height:none; } .cmf-withjobs > .cmf-main { grid-row:auto; } .cmf-jobs-col { max-height:none; } .cmf-jobs-in { overflow:visible; } .cmf-jobs-grip { display:none; } .cmf-jobs-head, .cmf-jobs-in { padding-left:16px; } }",
     ".cmf-need { display:grid; gap:4px; align-content:start; min-width:0; }",
     ".cmf-need h4 { margin:0; font-size:.98rem; color:var(--cmn-heading); }",
@@ -3132,7 +3499,9 @@
   }
 
   window.CPL_COMMONS_FRONT = { boot: boot, model: model, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
-    focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); }, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldLine: heldLine, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
+    jobsArrive: jobsArrive, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldLine: heldLine, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED };
 })();

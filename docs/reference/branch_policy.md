@@ -216,3 +216,74 @@ read once you are at the merge button.*
     required checks configured, GitHub auto-merge fires IMMEDIATELY, so it
     cannot do the `test` wait for you. Call it (or merge manually) only
     AFTER `test` reports success on the current head.
+
+## Signed-in Commons pages (Sam, 2026-11-30)
+
+Sam, 2026-11-30, 8:12 AM PT, in session, approving the three items of the day's note: *"do all 3"*. This is the
+merge rule of the three ([`sam_rulings`](sam_rulings.md), `r-internal-commons-merge-on-cobix-check-sam-2026-11-30`).
+
+Changes that touch only signed-in (internal) Commons pages may merge on a green `test` plus COBIx's check. Sam looks
+at them live afterward, and any of them can be reverted. Public pages, the Worker, auth, RLS, migrations, secrets, and
+data deletes still wait for Sam.
+
+It amends the auto-merge authorization (2026-05-30) and the ask-test hold list in `CLAUDE.md`; it replaces neither.
+The `test` check on the current head, merge on `clean` or `unstable`, squash, the merge-read guard (a `gh api` read of
+the thread in the last 3 minutes, then one `gh api -X PUT .../pulls/N/merge`), and "never force-push `main`" are
+unchanged. What changes is which PRs still wait for Sam's click. The hold list's exception, in full: a public KB
+merge stays a hold; *a change that touches only signed-in Commons pages is not this hold: it may merge on a green
+`test` plus COBIx's check — a `cobi-cto` comment containing `<!-- cobix -->`, the phrase "No blockers", and the
+current head SHA — and Sam looks at it live afterward, with revert available.*
+
+### What "COBIx's check" is
+
+A comment on the PR from the GitHub login **`cobi-cto`** whose body:
+
+1. contains the marker `<!-- cobix -->`,
+2. contains the exact phrase **`No blockers`**, and
+3. names the PR's **current head SHA**.
+
+A comment on an older SHA does not count. A comment that lists blockers does not count, even if it also says no
+blockers on a subset. After a new push, wait for a new comment that names the new head. If COBIx has not commented,
+nudge with a comment as the loop already allows; never merge on silence. A comment from any other login, Sam's
+`## COBIx` relays included, is not this check ([`cobix_pr_loop`](cobix_pr_loop.md)). The comment is still a finding,
+never an approval: "No blockers" on the current head plus a green `test` is the check the rule asks for, and Sam
+looks afterward. `git revert` of the squash, or its Rule 10 receipt, has to be available.
+
+How to check, in the same step as the merge-read guard: read the PR's issue comments with
+`gh api repos/CPL-Initiative/cpl-project-tracker/issues/N/comments --paginate`; confirm one comment has
+`user.login == "cobi-cto"`, a body containing `<!-- cobix -->` and `No blockers`, and the current head SHA in that
+body (the full SHA or its short form); then merge with `gh api -X PUT .../pulls/N/merge` (`merge_method=squash`).
+
+### Internal or public: classify by the files changed
+
+Classify the PR by the files it changes, not by the tab you had in mind. **Anything unclear counts as public** and
+waits for Sam.
+
+**Internal** only if every changed file is in this set, plus tests and fixtures that cover only these files:
+
+- `commons.js`, `commons_front.js`, `commons_subjects.js`, `commons_page.js`, `commons_list.js`, `commons_look.js`,
+  `commons_data.js`, `commons_data_cards.js`, `commons_data_integrations.js`, `commons_data_sharing.js`,
+  `commons_eta_clock.js`, `commons_curation_eta.js`, `commons_gather.js`, `commons_handover.js`, `commons_ase.js`,
+  `commons_program_records.js`, `commons_progress.js`
+- `csr_local_subjects.js` (the Local subjects list, signed-in)
+- `kb/reference/cobi_area_bots.json` (the Priority List's area-bot config; signed-in only)
+- `.github/pages_allowlist.txt` only when the added or removed line is a Commons-only signed-in asset
+- `tests/commons_*.test.js`, `tests/csr_local_subjects*.js` / `tests/csr_local_subjects*.test.js`, and a11y targets in
+  `a11y.config.js` only when the edit is to a signed-in Commons route
+
+Signed-in Commons routes include `#commons`, `#commons/jobs…`, `#commons/subjects…`, `#commons/card/…`,
+`#commons/course/…`, `#commons/ase/…`, and the College Data Collection / hand-over hashes those files draw
+(`#collect/…` views rendered by `commons_*.js`).
+
+**Public** (always waits for Sam) if the PR touches any of: `fact-sheet/**`; `library/**`; `sierra/**` (the public
+CPL assistant); `funding-model/**`; `veteran-sprint-map/**`; `kb-portal/**`; `privacy.html`;
+`prototype/common_subj_explainer.html`, `prototype/skyview.html`, `prototype/funding_video/**`; the signed-out
+Implementation Funding "Public page view" and the public Credential Catalog views; `index.html` or
+`CPL_Dashboard.html` unless the diff provably changes only a signed-in Commons hash route and no signed-out markup;
+`cloudflare-worker-proxy.js` or any Worker config; auth or session code, Supabase RLS, login or invite flows;
+`kb/migrations/**` or any other migration; secrets, tokens, workflow permissions, or a credential; anything that
+deletes data; a public KB merge (`CPL-Initiative/cpl-knowledge-base`), or funding figures published to colleges.
+
+A PR that mixes an internal Commons file with any public or unclear file is public. Generated `kb/status/**` updates
+riding along with a Commons UI change do not on their own make the PR public; a status rebuild that also changes a
+public page's data does.

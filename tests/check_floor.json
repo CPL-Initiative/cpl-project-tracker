@@ -448,6 +448,7 @@
     "commons_subjects_rapid.test.js": 33,
     "commons_page_clarity.test.js": 53,
     "commons_way_back.test.js": 23,
+    "commons_priority_list.test.js": 40,
     "commons_subjects_mq.test.js": 60,
     "commons_cards_checks.test.js": 14,
     "commons_cards_live_figures.test.js": 23,

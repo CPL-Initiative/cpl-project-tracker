@@ -123,7 +123,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
      link opens the decision itself. Its words are the decision record's, one press away. */
   const decList = f.d.querySelectorAll("#cmf-jobs-list > li[data-todo]");
   check("(A) ⭐ the college wording rule leads the decisions in the Jobs list while it has no answer", decList.length >= 1 && decList[0].getAttribute("data-todo") === WORDING
-    && decList[0].querySelector('a[href="#cr-reference/names"]') && /^Decision waiting: /.test(txt(decList[0])));
+    && txt(decList[0].querySelector(".cmf-job-v")) === "view: #cr-reference/names" && /^Decision waiting: /.test(txt(decList[0])));
   check("(A) ⭐ the Jobs list shows only what waits: no None waiting, no empty box", !/None waiting|No college waits|No still-taught course waits|No term report waits/.test(txt(needs))
     && !f.d.getElementById("cmf-need-decisions") && !f.d.getElementById("cmf-need-rows") && !f.d.getElementById("cmf-need-catalogs") && !f.d.getElementById("cmf-need-titles"));
   check("(A) ⭐ the slash ruling is nowhere on the Jobs list, open or closed", needs && !/slash/i.test(txt(needs)));
@@ -154,8 +154,8 @@ const count = (hay, needle) => hay.split(needle).length - 1;
     && /^36 titles to name$/.test(txt(heldRank(off).querySelector(".cmf-job-m"))));
   const some = load("#commons", { files: { "kb/exhibits_review.json": Object.assign({}, REVIEW, { held: REVIEW.held.concat([{ raw: "A title no one saved", step: "Proposed" }]) }) } });
   await some.M.boot(); await settle();
-  check("(C) a title still unsaved keeps its job, which opens the held titles view in one click", /^1 title to name$/.test(txt(heldRank(some).querySelector(".cmf-job-m")))
-    && heldRank(some).querySelector("a").getAttribute("href") === "#exhibits/held" && !heldRank(some).querySelector("a").hasAttribute("data-onpage") && /^1 held for a person/.test(txt(heldCheck(some).querySelector(".cmf-check-fig"))));
+  check("(C) a title still unsaved keeps its job, its view the held titles, opened in place by Detailed View", /^1 title to name$/.test(txt(heldRank(some).querySelector(".cmf-job-m")))
+    && txt(heldRank(some).querySelector(".cmf-job-v")) === "view: #exhibits/held" && !!heldRank(some).querySelector("button.cmf-job-dv") && !heldRank(some).querySelector(".cmf-job-name a") && /^1 held for a person/.test(txt(heldCheck(some).querySelector(".cmf-check-fig"))));
   const folded = load("#commons", { files: { "kb/exhibits_review.json": Object.assign({}, REVIEW, { held: [] }) } });
   await folded.M.boot(); await settle();
   check("(C) once the fold lands the the Jobs list link goes", !heldRank(folded));
@@ -217,7 +217,10 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   await bad.M.boot(); await settle();
   const badLi = bad.d.querySelector('#cmf-jobs-list > li[data-todo="bad-href-fixture"]');
   check("⭐ a call whose view.href is javascript:alert(1) links to the decision record instead on the Jobs list", badLi && /A call whose address is a script/.test(txt(badLi))
-    && badLi.querySelector("a").getAttribute("href") === "#commons/details/decisions" && !bad.d.querySelector('a[href^="javascript"]'));
+    && txt(badLi.querySelector(".cmf-job-v")) === "view: #commons/details/decisions" && !bad.d.querySelector('a[href^="javascript"]'));
+  badLi.querySelector(".cmf-job-dv").dispatchEvent(new bad.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  await settle();
+  check("⭐ and its Detailed View bar links to the decision record, never the script", !!bad.d.querySelector('#cmf-bar a[href="#commons/details/decisions"]') && !bad.d.querySelector('a[href^="javascript"]'));
   const badRec = load("#commons/details/decisions", { files: { "kb/status/cr.json": crBad } });
   await badRec.M.boot(); await settle();
   check("and none in the decision record", !badRec.d.querySelector('a[href^="javascript"]') && /A call whose address is a script/.test(txt(badRec.d.getElementById("cmn-rec-open"))));
@@ -265,30 +268,45 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   const fixView = (h) => /^collect\/fix_[a-z_]+$/.test(h) && /m = \/\^fix_\(\[a-z_\]\+\)\$\//.test(DATA);
   /* Sam, 2026-11-21 (item 1): the ranked links jump to a card on this page (data-onpage); they are guarded in
      tests/commons_page_clarity.test.js. Every other the Jobs list link opens a view in the router. */
-  const links = Array.from(f.d.querySelectorAll("#cmf-jobs a")).filter((l, i, all) => /^#/.test(l.getAttribute("href")) && !l.hasAttribute("data-onpage")
-    && all.findIndex((m) => m.getAttribute("href") === l.getAttribute("href")) === i);
+  /* The Priority List (Sam, 2026-11-30): a job's name is no link; its view opens in place in the Detailed View bar, whose
+     full-view link is the way into the view. So the addresses are each job's view line, plus the list's own links. */
+  const views = Array.from(f.d.querySelectorAll("#cmf-jobs-list > li .cmf-job-v")).map((v) => txt(v).replace(/^view: /, "")).filter((h) => /^#/.test(h));
+  const links = Array.from(f.d.querySelectorAll("#cmf-jobs a")).filter((l) => /^#/.test(l.getAttribute("href")) && !l.hasAttribute("data-onpage")).map((l) => l.getAttribute("href"))
+    .concat(views).filter((h, i, all) => all.indexOf(h) === i);
+  /* The link that opens a job's view from the front page: in the list, or in that job's Detailed View bar. */
+  async function linkTo(x, href) {
+    const inList = x.d.querySelector('#cmf-jobs a[href="' + href + '"]');
+    if (inList) return inList;
+    const li = Array.from(x.d.querySelectorAll("#cmf-jobs-list > li")).find((r) => txt(r.querySelector(".cmf-job-v")) === "view: " + href);
+    if (!li) return null;
+    li.querySelector(".cmf-job-dv").dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+    await settle();
+    return x.d.querySelector('#cmf-bar a[href="' + href + '"]');
+  }
   /* Sam, 2026-11-20 (his work order): the catalog addresses in Course Outline and Catalog Fixes Needed are links that
      open in a new tab. They are the one exception (a.cmf-out inside #cmf-need-rows, guarded in
      tests/commons_outline_fixes.test.js); every other the Jobs list link stays in the site. */
   /* S723: Fixes owed's Ask COBI opens a new issue in the tracker, already written, in a new tab (Sam: "something queued
      up for me to do to prompt COBI"); it is the Jobs list's one off-site link. */
-  const offSite = (l) => (l.closest('li[data-job="owed"]') || l.id === "cmf-note-open") && /^https:\/\/github\.com\/CPL-Initiative\/cpl-project-tracker\/issues\/new\?title=/.test(l.getAttribute("href"))
+  const offSite = (l) => l.closest('li[data-job="owed"]') && /^https:\/\/github\.com\/CPL-Initiative\/cpl-project-tracker\/issues\/new\?title=/.test(l.getAttribute("href"))
     && l.getAttribute("target") === "_blank" && /noopener/.test(l.getAttribute("rel") || "");
   check("(B) the Jobs list carries in-site links only, but for Fixes owed's Ask COBI, which opens in a new tab",
     Array.from(f.d.querySelectorAll("#cmf-jobs a")).every((l) => /^#/.test(l.getAttribute("href")) || offSite(l)));
-  for (const l of links) {
-    const href = l.getAttribute("href"), h = href.slice(1), tab = h.split("/")[0];
+  for (const href of links) {
+    const h = href.slice(1), tab = h.split("/")[0];
     /* The front page's own addresses (a card's fold, the Jobs list) carry no back link: they are the front page. */
     if (/^#?(commons\/?|commons\/(jobs|needs-you)(\/\d+)?|commons\/card\/[a-z-]+)?$/.test(href)) continue;
     check("(B) ⭐ " + href + " is an address in the router", tabs.has(tab) && (h.indexOf("/") < 0 || SUBVIEWS[h] === true || fixView(h)), Array.from(tabs).length + " tabs");
     const x = load("#commons");
     await x.M.boot(); await settle();
-    const same = x.d.querySelector('#cmf-jobs a[href="' + href + '"]');
+    const same = await linkTo(x, href);
+    check("(B) " + href + " opens from the Priority List or its Detailed View bar", !!same);
+    if (!same) continue;
     same.dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true }));
     await go(x, href);
     const pane = x.d.getElementById("tab-" + (tab === "collect" ? "commons" : tab));
     const back = pane && pane.querySelector(":scope > #cpl-back-needs a");
-    check("(B) ⭐ " + href + " carries Back to Jobs at its top", back && txt(back) === "Back to Jobs" && back.getAttribute("href") === "#commons/jobs"
+    check("(B) ⭐ " + href + " carries Back to Priority List at its top", back && txt(back) === "Back to Priority List" && back.getAttribute("href") === "#commons/jobs"
       && x.d.querySelectorAll("#cpl-back-needs").length === 1);
     if (href === "#commons/details/decisions") {
       check("(B) the link survives the view drawing its own root", !!x.d.querySelector("#tab-commons > #cpl-back-needs") && !!x.d.getElementById("cmn-rec-h"));
@@ -306,7 +324,7 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   check("(B) a view opened without the Jobs list carries no back link, and nothing is stored for it", !plain.d.getElementById("cpl-back-needs") && !/localStorage\.setItem|sessionStorage/.test(FRONT.slice(FRONT.indexOf("var BACK = "), FRONT.indexOf("function ensureBackCss"))));
   const away = load("#commons");
   await away.M.boot(); await settle();
-  away.d.querySelector('#cmf-jobs a[href="#cr-reference/names"]').dispatchEvent(new away.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  (await linkTo(away, "#cr-reference/names")).dispatchEvent(new away.w.MouseEvent("click", { bubbles: true, cancelable: true }));
   await go(away, "#cr-reference/names");
   await go(away, "#cpl-pathways");   // a tab outside the Commons (was #exhibits until S747)
   check("(B) leaving the tab a the Jobs list link opened drops the link", !away.d.getElementById("cpl-back-needs"));

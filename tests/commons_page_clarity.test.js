@@ -85,13 +85,15 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
     dec + " in " + decCodes + " | " + txt(heldLi));
   check("(1) ⭐ the shell-title courses a decision cannot release are never promised", shellHeld === 0 || !rank.some((li) => txt(li).indexOf("frees " + hc.held.toLocaleString("en-US") + " course") >= 0));
   const open = hunted.reduce((n, c) => n + c.still_taught.length, 0);
-  const hunt = x.d.querySelector('#cmf-jobs-list > li[data-job="hunt"]'), huntA = hunt && hunt.querySelector("a.cmf-job-t");
-  check("(1) ⭐ the outlines a person must find are one job, counted, opening their view in one click", hunt && txt(huntA) === "Outlines to find by hand" && huntA.getAttribute("href") === "#collect/slos"
-    && !huntA.hasAttribute("data-onpage") && txt(hunt.querySelector(".cmf-job-m")) === open + " course" + (open === 1 ? "" : "s") + " at " + hunted.length + " college" + (hunted.length === 1 ? "" : "s"), hunt && txt(hunt));
-  check("(1) ⭐ no job is one college's row: the list holds one row a job", !rank.some((li) => /: (course outlines|catalog)$/.test(txt(li.querySelector("a.cmf-job-t")))));
-  check("(1) ⭐ every job opens a view by its address, or lands on the hand-over itself on this page", rank.every((li) => { const l = li.querySelector("a.cmf-job-t");
-    return l.hasAttribute("data-onpage") ? l.hasAttribute("data-onpage-direct") && x.d.getElementById(l.getAttribute("data-onpage")) : /^#[a-z]/.test(l.getAttribute("href")) || li.getAttribute("data-job") === "owed"; }),
-    rank.map((li) => li.querySelector("a").getAttribute("href")).join(" "));
+  /* The Priority List (Sam, 2026-11-30): a job's name is plain text; Detailed View opens its work in place, and the
+     view line names the view's address. */
+  const hunt = x.d.querySelector('#cmf-jobs-list > li[data-job="hunt"]'), huntA = hunt && hunt.querySelector(".cmf-job-t");
+  check("(1) ⭐ the outlines a person must find are one job, counted, its view named, opened in place by Detailed View", hunt && txt(huntA) === "Outlines to find by hand" && huntA.tagName === "SPAN"
+    && txt(hunt.querySelector(".cmf-job-v")) === "view: #collect/slos" && !!hunt.querySelector("button.cmf-job-dv") && txt(hunt.querySelector(".cmf-job-m")) === open + " course" + (open === 1 ? "" : "s") + " at " + hunted.length + " college" + (hunted.length === 1 ? "" : "s"), hunt && txt(hunt));
+  check("(1) ⭐ no job is one college's row: the list holds one row a job", !rank.some((li) => /: (course outlines|catalog)$/.test(txt(li.querySelector(".cmf-job-t")))));
+  check("(1) ⭐ every job names its view by its address, or the hand-over on this page, and opens it in place", rank.every((li) => { const v = txt(li.querySelector(".cmf-job-v"));
+    return li.getAttribute("data-job") === "owed" ? !!li.querySelector("a.cmf-job-x") : (/^view: #[a-z]/.test(v) || (/^on this page: (.+)$/.test(v) && x.d.getElementById(/^on this page: (.+)$/.exec(v)[1]))) && !!li.querySelector("button.cmf-job-dv"); }),
+    rank.map((li) => txt(li.querySelector(".cmf-job-v"))).join(" | "));
   // more colleges to hunt add courses to the one job, never rows
   const many = JSON.parse(JSON.stringify(OPEN_HUNT));
   for (let i = 0; i < 12; i++) many.colleges.push({ slug: "fixture_" + i, college: "Fixture College " + i, hunted: true, filed: false, catalog_url: "", still_taught: [{ course: "FIX " + i, control_number: "CCC9" + i, title: "Fixture" }], answered: [] });
@@ -235,16 +237,20 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   x = load({ files: { "kb/ccr_doubt.json": doubtWith(["KINE M1524", "KINE M1762", "KINE M1142"]) } });
   await x.M.boot(); await settle();
   const rk = Array.from(x.d.querySelectorAll("#cmf-jobs-list > li"));
-  const owedLi = x.d.querySelector('#cmf-jobs-list > li[data-job="owed"]'), ask = owedLi && owedLi.querySelector("a.cmf-job-t");
+  const owedLi = x.d.querySelector('#cmf-jobs-list > li[data-job="owed"]'), ask = owedLi && owedLi.querySelector("a.cmf-job-x");
   check("⭐ the rulings job never claims a ruling: it counts the cards still listed and asks COBI to look",
-    owedLi && txt(ask) === "Ask COBI to find the rulings" && txt(owedLi.querySelector(".cmf-job-m")) === "2 cards named as ruled on, with no ruling on file"
+    owedLi && txt(owedLi.querySelector(".cmf-job-t")) === "Ask COBI to find the rulings" && txt(ask) === "Open a new tracker issue" && !owedLi.querySelector(".cmf-job-dv") && txt(owedLi.querySelector(".cmf-job-m")) === "2 cards named as ruled on, with no ruling on file"
     && !/you already ruled|COBI owes|M1553|M1142/.test(txt(owedLi)) && ask.getAttribute("target") === "_blank" && /noopener/.test(ask.getAttribute("rel"))
     && /^https:\/\/github\.com\/CPL-Initiative\/cpl-project-tracker\/issues\/new\?title=Find%20the%20Discipline%20in%20doubt%20rulings/.test(ask.getAttribute("href")) && /M1524%20and%20M1762/.test(ask.getAttribute("href")), owedLi && txt(owedLi));
   const curate = rk.filter((li) => li.getAttribute("data-pillar") === "Curate" && li.getAttribute("data-wave") === "no");
   check("⭐ it is the last Curate job", curate[curate.length - 1] === owedLi, curate.map((li) => li.getAttribute("data-job")).join(","));
   const doubtLi = x.d.querySelector('#cmf-jobs-list > li[data-job="doubt"]');
-  check("⭐ the doubt list is one job with its count, opening the Courses List's doubt filter in one click", doubtLi && txt(doubtLi.querySelector(".cmf-job-m")) === "3 cards to rule on"
-    && doubtLi.querySelector("a").getAttribute("href") === "#coci-lookup/list/doubt" && txt(doubtLi.querySelector("a")) === "Common subject in doubt" && !doubtLi.querySelector("a").hasAttribute("data-onpage")
+  doubtLi.querySelector(".cmf-job-dv").dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+  await settle();
+  check("⭐ the doubt job's Detailed View lists its cards, the first selected, each opening the doubt filter", Array.from(x.d.querySelectorAll("#cmf-bar-list > li")).map((li) => li.getAttribute("data-item")).join(",") === "KINE M1524,KINE M1762,KINE M1142"
+    && x.d.querySelector("#cmf-bar-list > li").classList.contains("cmf-bar-on") && x.d.querySelector("#cmf-bar-list > li a").getAttribute("href") === "#coci-lookup/list/doubt");
+  check("⭐ the doubt list is one job with its count, naming the Courses List's doubt filter, opened in place by Detailed View", doubtLi && txt(doubtLi.querySelector(".cmf-job-m")) === "3 cards to rule on"
+    && txt(doubtLi.querySelector(".cmf-job-v")) === "view: #coci-lookup/list/doubt" && txt(doubtLi.querySelector(".cmf-job-t")) === "Common subject in doubt" && !doubtLi.querySelector(".cmf-job-name a")
     && /^3 to rule on/.test(txt(x.d.querySelector('.cmf-card[data-key="courses"] .cmf-check[data-ref="doubt"] .cmf-check-fig'))));
   x = load({ files: { "kb/ccr_doubt.json": doubtWith([]) } });
   await x.M.boot(); await settle();

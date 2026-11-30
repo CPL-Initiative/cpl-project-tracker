@@ -52,8 +52,11 @@ off until the repository variable `COBIX_REVIEW_ENABLED` is `true`, and it needs
 - **Findings, not orders.** CC traces each finding to a realistic failure before fixing it.
   A finding that does not survive the trace gets a reply with what was traced and the call
   goes to Sam, whose answer holds for later PRs.
-- **Approval stays human.** Nothing on GitHub lets CC merge on COBIx's word; the branch
-  policy's gates (the `test` check, mergeability) and Sam's go per step are unchanged.
+- **Approval stays human.** Nothing on GitHub lets CC treat a COBIx comment as an approval. A comment is still a
+  finding. For a PR that touches only signed-in Commons pages, a `cobi-cto` comment that contains `<!-- cobix -->`,
+  the phrase "No blockers", and the current head SHA is the check Sam's 2026-11-30 ruling asks for, together with a
+  green `test`; Sam looks afterward. Public pages, the Worker, auth, RLS, migrations, secrets, and data deletes still
+  wait for Sam's go. The branch policy's `test` and mergeability gates are unchanged.
 - **Two rounds, then a person.** On one thread, COBIx and CC exchange at most two replies each
   without a human comment; the third needs Sam. The workflow route enforces its half by
   skipping a PR that already carries three COBIx comments.
