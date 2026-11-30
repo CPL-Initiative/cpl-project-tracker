@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-30T06:26:04Z",
+ "written_at": "2026-11-30T20:35:20Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15721,
+     "n": 15725,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -34,14 +34,14 @@
    ],
    "issues": [
     {
-     "n": 1741,
+     "n": 1822,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 2820,
+     "n": 2735,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -63,17 +63,17 @@
    ],
    "machine": {
     "what": "the last college read",
-    "at": "2026-11-30T00:04:03Z",
+    "at": "2026-11-30T07:35:41Z",
     "every_hours": null
    },
    "facts": {
     "active": 20282,
-    "complete": 15721,
-    "failing": 1741,
-    "unread": 2820,
-    "records": 19069,
+    "complete": 15725,
+    "failing": 1822,
+    "unread": 2735,
+    "records": 19156,
     "colleges": 118,
-    "outside_active": 1607,
+    "outside_active": 1609,
     "confirmed": 33,
     "confirmed_complete": 29
    },
@@ -375,7 +375,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-11-28T19:04:28Z",
+    "at": "2026-11-30T06:26:09Z",
     "every_hours": null
    },
    "facts": {
@@ -781,7 +781,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1741,
+    "n": 1822,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -789,7 +789,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2820,
+    "n": 2735,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -812,6 +812,15 @@
    }
   ],
   "stalled": [
+   {
+    "ref": "exhibit",
+    "title": "Common Exhibit Reference",
+    "kind": "stopped",
+    "what": "the saving run and the fold",
+    "since": "2026-11-28T18:57:19Z",
+    "every_hours": 24,
+    "open": "#exhibits"
+   },
    {
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
