@@ -511,8 +511,8 @@
    "CDEVC1000"
   ],
   "source": {
-   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/master-teacher-certificate-of-achievement",
-   "title": "Crafton Hills College - Master Teacher Certificate of Achievement",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/teacher-certificate-of-achievement",
+   "title": null,
    "h1": "2026-2027 Catalog",
    "text_from": "innerText",
    "label": {
@@ -521,6 +521,12 @@
     "section": "coa",
     "section_line": "teacher certificate of achievement",
     "section_fit": 1.0
+   },
+   "retargeted": {
+    "from": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/master-teacher-certificate-of-achievement",
+    "from_title": "Crafton Hills College - Master Teacher Certificate of Achievement",
+    "why": "the filed page is Master Teacher's (36-37 units); Teacher is 25.00 units, the 16-to-fewer-than-30 award; 11767 Master Teacher is another program; reread from this page",
+    "by": "COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)"
    }
   },
   "listed": 8,
@@ -2816,8 +2822,8 @@
    "SOCI145"
   ],
   "source": {
-   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/ethnic-studies-eths/associate-in-art-in-social-justice-ethnic-studies-for-transfer-aat-degree",
-   "title": "Crafton Hills College - Associate in Art in Social Justice: Ethnic Studies for Transfer (AA-T) Degree",
+   "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci/social-justice-studies-associate-in-arts-for-transfer-degree-aa-t",
+   "title": null,
    "h1": "2026-2027 Catalog",
    "text_from": "innerText",
    "label": {
@@ -2826,6 +2832,12 @@
     "section": "adt",
     "section_line": "associate in art in social justice: ethnic studies for transfer (aa-t) degree",
     "section_fit": 0.429
+   },
+   "retargeted": {
+    "from": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/ethnic-studies-eths/associate-in-art-in-social-justice-ethnic-studies-for-transfer-aat-degree",
+    "from_title": "Crafton Hills College - Associate in Art in Social Justice: Ethnic Studies for Transfer (AA-T) Degree",
+    "why": "the filed page is the 'Social Justice: Ethnic Studies' AA-T; the official title is Social Justice Studies; the course inventory overlaps, the core grouping does not; reread from this page",
+    "by": "COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)"
    }
   },
   "listed": 22,

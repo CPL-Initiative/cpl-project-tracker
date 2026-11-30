@@ -1507,6 +1507,11 @@ jobs:
       - name: Harvest no-closed-list lookup census (recall and false matches)
         if: matrix.shard == 4 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/harvest_ncl_lookup_census_test.py
+      # The seven lookup falses (S758): six oracle retargets with their pins, and a successor_printed gap held out of
+      # the self-test (Orange Coast 32235). Pure stdlib plus the college reader's own imports.
+      - name: Program requirements seven lookup falses (retargets and the held gap)
+        if: matrix.shard == 4
+        run: python3 tests/program_requirements_seven_falses_s758_test.py
       - name: Program requirements dated reads (the SQL's aggregate in Python, verify first)
         if: matrix.shard == 3
         run: python3 tests/program_requirements_dated_reads_test.py

@@ -292,13 +292,19 @@
    "PHOT6B"
   ],
   "source": {
-   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6168",
-   "title": "Photography - Certificate of Achivement",
-   "h1": "Photography - Certificate of Achivement",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5869",
+   "title": "Photography - Certificate of Achievement",
+   "h1": "Photography - Certificate of Achievement",
    "text_from": "innerText",
    "label": {
     "award": 1,
     "title": 1.0
+   },
+   "retargeted": {
+    "from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6168",
+    "from_title": "Photography - Certificate of Achivement",
+    "why": "same program, the identical 18-course list; the 6084 copy's title misprints 'Achivement'",
+    "by": "COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)"
    }
   },
   "listed": 18,
@@ -1193,13 +1199,19 @@
    "PEACYOG1"
   ],
   "source": {
-   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6216",
-   "title": "Pathway to Sports Injury Care - Certificate for Achievement",
-   "h1": "Pathway to Sports Injury Care - Certificate for Achievement",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5861",
+   "title": "Pathway to Sports Injury Care - Certificate of Achievement",
+   "h1": "Pathway to Sports Injury Care - Certificate of Achievement",
    "text_from": "innerText",
    "label": {
     "award": 1,
     "title": 1.0
+   },
+   "retargeted": {
+    "from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6216",
+    "from_title": "Pathway to Sports Injury Care - Certificate for Achievement",
+    "why": "same program, identical requirements; the 6084 copy's title prints 'Certificate for Achievement'",
+    "by": "COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)"
    }
   },
   "listed": 16,
@@ -5971,13 +5983,19 @@
    "BUS93"
   ],
   "source": {
-   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6180",
-   "title": "Tax Preparer - Certificate of Achievemenet",
-   "h1": "Tax Preparer - Certificate of Achievemenet",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5945",
+   "title": "Tax Preparer - Certificate of Achievement",
+   "h1": "Tax Preparer - Certificate of Achievement",
    "text_from": "innerText",
    "label": {
     "award": 1,
     "title": 1.0
+   },
+   "retargeted": {
+    "from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6180",
+    "from_title": "Tax Preparer - Certificate of Achievemenet",
+    "why": "same program, the identical BUS 3A-93 list; the 6084 copy's title misprints 'Achievemenet'",
+    "by": "COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)"
    }
   },
   "listed": 7,
@@ -6213,13 +6231,19 @@
    "SPA2B"
   ],
   "source": {
-   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6292",
-   "title": "Philosophy - Associate for Arts for Transfer",
-   "h1": "Philosophy - Associate for Arts for Transfer",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5157",
+   "title": "Philosophy - Associate in Arts for Transfer",
+   "h1": "Philosophy - Associate in Arts for Transfer",
    "text_from": "innerText",
    "label": {
     "award": 1,
     "title": 1.0
+   },
+   "retargeted": {
+    "from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6292",
+    "from_title": "Philosophy - Associate for Arts for Transfer",
+    "why": "same program, the identical 25-course list; the 6084 copy's title prints 'Associate for Arts'; the local A.A. is 40718",
+    "by": "COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)"
    }
   },
   "listed": 25,

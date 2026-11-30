@@ -61,6 +61,7 @@
    "award": "A.S. T Degree",
    "reason": "successor_printed",
    "successor": "46863",
+   "held_from_self_test": "S758 (COBIx's live check, 2026-11-30; Sam approved the note 08:45 PT): the title-and-award lookup's self-test is not run on 32235 (kb/_program_requirements_college.py ncl_held_out), so the capture of run 46122364368 reads false 0, not 1. The only transfer-degree page, mathematics-associate-science-degree-transfer-ast/, prints Control Number 46863, Mathematics 2.0, with a calculus core (MATH A180, A185, A280, A285) that is not 32235's listed list, so 32235 is never retargeted to it or extracted from it. The filed source, the department index, is no program page of 32235's. 46863 is not added to the harvest list; whether to add 46863, retire 32235, or both is Sam's call on the sheet.",
    "note": "The Mathematics department page links one transfer degree, 'Mathematics 2.0, Associate in Science for Transfer' (mathematics-associate-science-degree-transfer-ast/), whose page prints 'Control Number: 46863'; no page read prints 32235. 46863 is not in the harvest's program list for the college."
   }
  ]

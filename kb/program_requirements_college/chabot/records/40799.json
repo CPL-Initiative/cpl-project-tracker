@@ -4,7 +4,7 @@
  "shape": "certificate",
  "title": "Tax Preparer",
  "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
- "source_url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6180",
+ "source_url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5945",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
@@ -201,5 +201,6 @@
    "Description refers to the program as 'Taxation Preparer' certificate."
   ]
  },
- "extracted_run": "38843479215"
+ "extracted_run": "38843479215",
+ "page_moved_from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6180"
 }

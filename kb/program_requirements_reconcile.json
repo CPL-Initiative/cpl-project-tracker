@@ -3444,6 +3444,29 @@
     }
    ]
   },
+  "Chabot College": {
+   "why": "S758: no reconcile step; the entry names four programs' own pages (site_pages).",
+   "steps": [],
+   "site_pages_why": "S758 (the seven lookup falses): the title-and-award lookup's live self-test found these programs on their own pages and scored them false, because the closed-list search had filed another page as theirs. Each pin binds the program to the page COBIx checked live, so the next capture reads it from there and its self-test counts it as its own. Reversible by deleting these pins. Chabot's catalog prints each of the four twice, once under node 6084 with a misprinted award in its title, and the closed-list search filed the 6084 copy.",
+   "site_pages": {
+    "01080": {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5869",
+     "evidence": "Photography 01080 (Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units): same program, the identical 18-course list; the 6084 copy's title misprints 'Achivement'. The filed page was https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6168. COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)."
+    },
+    "13596": {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5861",
+     "evidence": "Pathway to Sports Injury Care 13596 (Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units): same program, identical requirements; the 6084 copy's title prints 'Certificate for Achievement'. The filed page was https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6216. COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)."
+    },
+    "40799": {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5945",
+     "evidence": "Tax Preparer 40799 (Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units): same program, the identical BUS 3A-93 list; the 6084 copy's title misprints 'Achievemenet'. The filed page was https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6180. COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)."
+    },
+    "41087": {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5157",
+     "evidence": "Philosophy 41087 (A.A- T Degree): same program, the identical 25-course list; the 6084 copy's title prints 'Associate for Arts'; the local A.A. is 40718. The filed page was https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6292. COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)."
+    }
+   }
+  },
   "Crafton Hills College": {
    "why": "S652 SkyAvocet, 2026-11-14, issue #3299 slice C (catalog-first collection; Sam's go relayed by COBIx): the catalog prints SOCI n where the state's Program Course File lists SOC n, the same number and title in every case kb/_prefix_alias_census.py could title (SOCI for SOC, 4 courses), with no number naming two different courses at the college. Evidence and the held pairs: kb/program_requirements_reconcile_out/prefix_aliases_2026-11-14/plan.json.",
    "prefix_aliases": {
@@ -3470,7 +3493,18 @@
      "plan": "kb/program_requirements_reconcile_out/prefix_aliases_2026-11-14/plan.json"
     }
    ],
-   "steps": []
+   "steps": [],
+   "site_pages_why": "S758 (the seven lookup falses): the title-and-award lookup's live self-test found these programs on their own pages and scored them false, because the closed-list search had filed another page as theirs. Each pin binds the program to the page COBIx checked live, so the next capture reads it from there and its self-test counts it as its own. Reversible by deleting these pins. Both records are reread from the pinned page, keep-better first.",
+   "site_pages": {
+    "11766": {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/teacher-certificate-of-achievement",
+     "evidence": "Teacher 11766 (Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units): the filed page is Master Teacher's (36-37 units); Teacher is 25.00 units, the 16-to-fewer-than-30 award; 11767 Master Teacher is another program; reread from this page. The filed page was https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/master-teacher-certificate-of-achievement. COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)."
+    },
+    "41675": {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci/social-justice-studies-associate-in-arts-for-transfer-degree-aa-t",
+     "evidence": "Social Justice Studies 41675 (A.A- T Degree): the filed page is the 'Social Justice: Ethnic Studies' AA-T; the official title is Social Justice Studies; the course inventory overlaps, the core grouping does not; reread from this page. The filed page was https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/ethnic-studies-eths/associate-in-art-in-social-justice-ethnic-studies-for-transfer-aat-degree. COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)."
+    }
+   }
   },
   "Diablo Valley College": {
    "why": "S652 SkyAvocet, 2026-11-14, issue #3299 slice C (catalog-first collection; Sam's go relayed by COBIx): the catalog prints BIOL n where the state's Program Course File lists BIOSC n, the same number and title in every case kb/_prefix_alias_census.py could title (BIOL for BIOSC, 14 courses), with no number naming two different courses at the college. Evidence and the held pairs: kb/program_requirements_reconcile_out/prefix_aliases_2026-11-14/plan.json.",

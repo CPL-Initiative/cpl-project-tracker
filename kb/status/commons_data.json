@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-30T09:00:00Z",
+ "written_at": "2026-11-30T17:10:02Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -168,11 +168,11 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 19326,
-  "gap": 3009,
+  "passing": 19329,
+  "gap": 3006,
   "with_gap": 116,
-  "cost_usd": 1352.46,
-  "passed_at_read": 16701,
+  "cost_usd": 1352.64,
+  "passed_at_read": 16710,
   "cost_receipts": 118,
   "spent_usd": 1254.88,
   "spent_runs": 285,
@@ -190,8 +190,8 @@
  "census_check": {
   "universe": 22335,
   "passing": 17047,
-  "gap": 3009,
-  "collected_with_gaps": 2279,
+  "gap": 3006,
+  "collected_with_gaps": 2282,
   "discontinued": 0
  },
  "census_live": {
@@ -1382,10 +1382,10 @@
    "harvested": true,
    "slug": "chabot",
    "programs": 248,
-   "passing": 233,
-   "gap": 15,
+   "passing": 236,
+   "gap": 12,
    "causes": {
-    "no_closed_list": 4,
+    "no_closed_list": 1,
     "page_not_found": 11
    },
    "census_causes": {
@@ -1406,10 +1406,10 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-10-16T03:03:31Z",
+   "read_at": "2026-11-30T06:21:14Z",
    "read_kind": "capture",
-   "cost_usd": 15.83,
-   "passed_at_read": 201,
+   "cost_usd": 16.01,
+   "passed_at_read": 210,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -1418,13 +1418,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 244,
-   "found": 233,
-   "extracted": 233,
+   "found": 234,
+   "extracted": 236,
    "errors": 0,
    "failed_checks": {
-    "coverage": 2,
+    "coverage": 5,
     "invented": 0,
-    "arithmetic": 30,
+    "arithmetic": 21,
     "repeated": 0,
     "outcomes": 0
    },
@@ -1434,21 +1434,21 @@
    "capture_root": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/6077",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 5559.5,
-   "run": "38843479215",
+   "read_seconds": 5791.1,
+   "run": "46377927773",
    "levers": {
     "reader_page_search": 11,
-    "program_course_file_check": 4
+    "program_course_file_check": 1
    },
    "collection": {
     "program_reader": {
-     "records": 233,
+     "records": 236,
      "models": {
-      "claude-opus-5-5": 233
+      "claude-opus-5-5": 236
      },
-     "run": "38843479215",
-     "at": "2026-10-16T03:03:31Z",
-     "cost_usd": 15.83,
+     "run": "46377927773",
+     "at": "2026-11-30T06:21:14Z",
+     "cost_usd": 16.01,
      "platform": "curriqunet"
     },
     "slo_read": {
@@ -1458,7 +1458,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/chabot/read_44472580748_p3of3.json"
     },
-    "plo_programs": 225,
+    "plo_programs": 228,
     "ppm_member": {
      "host": "chabot.programmapper.com",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"

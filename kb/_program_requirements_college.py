@@ -2045,7 +2045,32 @@ def ncl_claims(own: dict[str, str], pages: list[dict]) -> dict[str, list[str]]:
     return out
 
 
-def ncl_self_test(programs: list[dict], pages: list[dict], own: dict[str, str], named: set[str] | None = None) -> dict:
+# A program a named-gaps file holds as successor_printed (its catalog prints no page for it, and the page under its
+# title and award prints another program's control number) has no own page to be found on, so the self-test does
+# not test it: the matcher finding its title on the successor's page is no false match (S758: Orange Coast 32235,
+# whose only page prints Mathematics 2.0, control number 46863). It keeps its filed page's claim; only the test
+# leaves it out, and the self-test counts it as held_out.
+NCL_HELD_REASONS = ("successor_printed",)
+
+
+def ncl_held_out(folder: str | None) -> set[str]:
+    """The control numbers the college's named-gaps files (<folder>/named_gaps_*.json) hold for a reason in
+    NCL_HELD_REASONS; empty with no folder or no file."""
+    out: set[str] = set()
+    for path in sorted(glob.glob(os.path.join(folder, "named_gaps_*.json"))) if folder else []:
+        try:
+            with open(path) as fh:
+                gaps = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        for g in (gaps.get("programs") or []) if isinstance(gaps, dict) else []:
+            if isinstance(g, dict) and g.get("reason") in NCL_HELD_REASONS and g.get("control_number"):
+                out.add(str(g["control_number"]))
+    return out
+
+
+def ncl_self_test(programs: list[dict], pages: list[dict], own: dict[str, str], named: set[str] | None = None,
+                  held_out: set[str] | None = None) -> dict:
     """The matcher tried on the college's closed-list programs, each looked up as if it had no list, three ways:
     (1) recall: against every page, the other closed-list programs' pages claimed; a hit comes back to its own
     page, a false match lands on another; (2) the strict false match (the #3300 review): against every page but
@@ -2053,14 +2078,18 @@ def ncl_self_test(programs: list[dict], pages: list[dict], own: dict[str, str], 
     unclaimed page would let through). own: {control number: page_stem() of its own page}. Tested: a program whose
     page is among `pages` (ncl_page), which the closed-list search's own label says names it (`named`; None
     tests all), and which no other closed-list program shares (counted as shared). A college is searched when at
-    least NCL_MIN_TESTED are tested, recall reaches NCL_FLOOR, and neither false measure finds one."""
+    least NCL_MIN_TESTED are tested, recall reaches NCL_FLOOR, and neither false measure finds one. held_out:
+    control numbers left untested (ncl_held_out), counted as held_out; their pages stay claimed."""
     keys = {k for pg in pages for k in pg["keys"]}
     own = {cn: s for cn, s in own.items() if s in keys}
     claimed = ncl_claims(own, pages)
-    hits, false, strict, loose, shared, tested = 0, [], [], [], 0, 0
+    hits, false, strict, loose, shared, tested, held = 0, [], [], [], 0, 0, 0
     for prog in programs:
         cn = prog["control_number"]
         if cn not in own or (named is not None and cn not in named):
+            continue
+        if held_out and cn in held_out:
+            held += 1
             continue
         if len(claimed.get(own[cn], ())) > 1:
             shared += 1
@@ -2079,8 +2108,9 @@ def ncl_self_test(programs: list[dict], pages: list[dict], own: dict[str, str], 
                 out.append({"control_number": cn, "title": prog.get("title"), "award": prog.get("award"),
                             "page": a["page"]["url"], "h1": a["page"].get("h1")})
     n = tested
+    extra = {"held_out": held} if held else {}
     return {"tested": n, "hits": hits, "recall": round(hits / n, 3) if n else None, "false": len(false),
-            "false_off_own": len(strict), "false_no_claims": len(loose), "shared": shared,
+            "false_off_own": len(strict), "false_no_claims": len(loose), "shared": shared, **extra,
             "false_matches": (false + strict)[:20], "no_claims_matches": loose[:20],
             "searches": bool(n >= NCL_MIN_TESTED and hits / n >= NCL_FLOOR and not false and not strict)}
 
@@ -2209,7 +2239,7 @@ def ncl_yield(prog: dict, pages: list[dict], claimed: dict[str, list[str]], ever
 def ncl_lookup(programs: list[dict], pages: list[dict], own: dict[str, str], listed: list[dict] | None = None,
                named: set[str] | None = None, college: str | None = None,
                catalog_year: str | None = None, filed=None,
-               yielded: set | None = None) -> tuple[dict[str, dict], dict]:
+               yielded: set | None = None, held_out: set[str] | None = None) -> tuple[dict[str, dict], dict]:
     """({control number: answer} for each no-closed-list program, the self-test). An answer is found (with
     the page); not_matched with the reason (title_has_no_words for a title of decorations alone;
     absent_from_catalog_list where no page read names the program, the capture holds the catalog's own list,
@@ -2224,10 +2254,11 @@ def ncl_lookup(programs: list[dict], pages: list[dict], own: dict[str, str], lis
     number): a closed-list program's filed record, or None; given, a found answer may take its page from the
     closed-list program holding it (ncl_yield, S668), naming it as took_from, and one that may not names why
     (yield_held: the holder, unjudged or refused_passing, and why); not given, no page moves. yielded: the filed
-    capture's yields (ncl_filed_yields), which stand without the holder's record."""
+    capture's yields (ncl_filed_yields), which stand without the holder's record. held_out: the programs the
+    self-test leaves untested (ncl_held_out, S758)."""
     import _program_confidence_bar as B
     feats = ncl_pages(pages, college, catalog_year)
-    test = ncl_self_test(programs, feats, own, named)
+    test = ncl_self_test(programs, feats, own, named, held_out)
     test["score"] = B.self_test_factor(test)
     test["sample"] = B.sample_discount(test.get("tested"), NCL_MIN_TESTED)
     claimed = ncl_claims(own, feats)
@@ -6907,7 +6938,8 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
             answers, test = ncl_lookup(programs, pages, own,
                                        ncl_listed_names(report.get("coursedog")) if platform == "coursedog" else None,
                                        ncl_named(recs), college, reg.get("catalog_year"),
-                                       filed=ncl_filed_records(folder), yielded=ncl_filed_yields(folder))
+                                       filed=ncl_filed_records(folder), yielded=ncl_filed_yields(folder),
+                                       held_out=ncl_held_out(folder))
             # A page a no-closed-list program took back (ncl_yield, S668): its holder is read from no page now.
             took = {a["took_from"]: cn for cn, a in answers.items() if a.get("took_from")}
             by_cn = {p["control_number"]: p for p in programs}
