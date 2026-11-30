@@ -77,7 +77,7 @@
     "status": "equal",
     "computed": [
      60.0,
-     70.0
+     60.0
     ],
     "stated": [
      60.0,
@@ -86,11 +86,13 @@
     "against": "degree",
     "ge": [
      24.0,
-     34.0
+     24.0
     ],
     "why": [],
-    "meets": true,
-    "fill": null
+    "fill": [
+     0.0,
+     0.0
+    ]
    }
   },
   "repeated": {
@@ -133,7 +135,7 @@
    },
    "ge_units": {
     "min": 24,
-    "max": 34
+    "max": 24
    },
    "electives_fill_degree": true,
    "outcomes": [],
@@ -282,6 +284,20 @@
    "No program learning outcomes are printed on this page."
   ]
  },
- "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "extracted_run": 46326569714,
+ "read_run": 45768189197,
+ "reconciled": [
+  {
+   "field": "ge_units",
+   "was": {
+    "min": 24,
+    "max": 34
+   },
+   "now": {
+    "min": 24,
+    "max": 24
+   },
+   "words": "ECC GE: 24 units\n\nRequired for local degrees (AA and AS).\n\nCal-GETC: 34 units\n\nRequired for transfer degrees"
+  }
+ ]
 }

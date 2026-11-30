@@ -327,9 +327,19 @@ for path in sorted(glob.glob(os.path.join(ELC_FOLDER, "*.json"))):
     was, now = S.passes_live(elc_score(f, f["record"], ELC_PAGE)), S.passes_live(elc_score(f, trial, ELC_PAGE))
     if was != now:
         flips.append((str(f["control_number"]), was, now))
-check(set(reach) <= {"02481", "02487", "02527", "38839", "38949", "43992"} and len(reach) >= 5,
-      "the local degrees holding 24-34 are the six read (02487 leaves the list once a reconcile applies the step): %r"
-      % reach)
+# S756's free reconcile 46326569714 applied the step to all six at once (02481, 02487, 02527, 38839, 38949, 43992),
+# each now holding 24 with a `reconciled` ge_units note, so the list reads empty after it. Read in either state.
+SIX = {"02481", "02487", "02527", "38839", "38949", "43992"}
+applied = set()
+for cn in SIX:
+    with open(os.path.join(ELC_FOLDER, cn + ".json"), encoding="utf-8") as fh:
+        f = json.load(fh)
+    if any(x.get("field") == "ge_units" and x.get("was") == {"min": 24, "max": 34}
+           and x.get("now") == {"min": 24, "max": 24} for x in f.get("reconciled") or []):
+        applied.add(cn)
+check((set(reach) <= SIX and len(reach) >= 5 and not applied) or (not reach and applied == SIX),
+      "the local degrees holding 24-34 are the six read, or none once S756's reconcile applied the step to all six:"
+      " %r (applied %r)" % (reach, sorted(applied)))
 check(flips in ([("02487", False, True)], []), "the step moves 02487's verdict alone, fail to pass (%r)" % flips)
 
 print("El Camino: four certificates pinned to their own pages")

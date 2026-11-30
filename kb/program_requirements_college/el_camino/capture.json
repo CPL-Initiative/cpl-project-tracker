@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 189,
  "with_closed_list": 135,
- "started": "2026-11-27T13:03:13Z",
+ "started": "2026-11-30T00:04:03Z",
  "acalog": {
   "base": "http://catalog.elcamino.edu",
   "start_status": 200,
@@ -853,13 +853,67 @@
   "43993": {
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3728&print",
    "bound": true
+  },
+  "02489": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3553&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 2 of 13 listed courses"
+  },
+  "15492": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3550&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 9 listed courses"
+  },
+  "19859": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3547&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 2 of 8 listed courses"
+  },
+  "19860": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3549&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 6 listed courses"
+  },
+  "37191": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3686&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coverage 0.43 in innerText, below 0.50"
+  },
+  "39004": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3703&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 3 listed courses"
+  },
+  "40200": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3708&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coverage 0.40 in innerText, below 0.50"
+  },
+  "40201": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3707&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 1 of 3 listed courses"
+  },
+  "40635": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3706&print",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 3 listed courses"
   }
  },
  "catalog_lookup": {
   "self_test": {
-   "tested": 110,
-   "hits": 104,
-   "recall": 0.945,
+   "tested": 119,
+   "hits": 111,
+   "recall": 0.933,
    "false": 0,
    "false_off_own": 1,
    "false_no_claims": 1,
@@ -883,265 +937,468 @@
     }
    ],
    "searches": false,
+   "score": 92,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 54,
   "by_result": {
-   "not_searched": 53,
-   "not_matched": 1
+   "not_matched": 30,
+   "found": 24
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
-   {
-    "control_number": "02483",
-    "title": "Business Administration",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "02486",
-    "title": "Office Administration: Management",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
+  "found": 24,
+  "found_active": 24,
+  "found_pages": 24,
+  "found_programs": [
    {
     "control_number": "02488",
     "title": "Real Estate",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "02490",
-    "title": "Film/Video Production",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3495&print",
+    "h1": "Real Estate, AA",
+    "page_title": "Degree & Certificate: Real Estate, AA - El Camino College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "02497",
     "title": "Pre-Engineering",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3648&print",
+    "h1": "Pre-Engineering, AS",
+    "page_title": "Degree & Certificate: Pre-Engineering, AS - El Camino College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "02500",
     "title": "Automotive Technology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3535&print",
+    "h1": "Automotive Technology, AS",
+    "page_title": "Degree & Certificate: Automotive Technology, AS - El Camino College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "02501",
     "title": "Automotive Collision Repair/Painting",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3530&print",
+    "h1": "Automotive Collision Repair/Painting, AS",
+    "page_title": "Degree & Certificate: Automotive Collision Repair/Painting, AS - El Camino College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "02505",
     "title": "Machine Tool Technology: Machinist",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "02529",
-    "title": "Physics",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3626&print",
+    "h1": "Machine Tool Technology: Machinist, AS",
+    "page_title": "Degree & Certificate: Machine Tool Technology: Machinist, AS - El Camino College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "02530",
     "title": "Chemistry",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "02532",
-    "title": "Psychology",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3556&print",
+    "h1": "Chemistry, AS",
+    "page_title": "Degree & Certificate: Chemistry, AS - El Camino College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "02533",
     "title": "Administration of Justice",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "02537",
-    "title": "Anthropology",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "02539",
-    "title": "History",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "02540",
-    "title": "Geography",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "02541",
-    "title": "Political Science",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3497&print",
+    "h1": "Administration of Justice, AA",
+    "page_title": "Degree & Certificate: Administration of Justice, AA - El Camino College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "02546",
     "title": "Manufacturing Technology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3630&print",
+    "h1": "Manufacturing Technology, AS",
+    "page_title": "Degree & Certificate: Manufacturing Technology, AS - El Camino College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "08020",
     "title": "Biology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "08029",
-    "title": "Astronomy",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3504&print",
+    "h1": "Biology, AS",
+    "page_title": "Degree & Certificate: Biology, AS - El Camino College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "08032",
     "title": "Ethnic Studies",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3600&print",
+    "h1": "Ethnic Studies, AA",
+    "page_title": "Degree & Certificate: Ethnic Studies, AA - El Camino College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "08033",
     "title": "General Science",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3613&print",
+    "h1": "General Science, AS",
+    "page_title": "Degree & Certificate: General Science, AS - El Camino College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "09526",
     "title": "Gallery Management",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3525&print",
+    "h1": "Gallery Management Certificate of Achievement",
+    "page_title": "Degree & Certificate: Gallery Management Certificate of Achievement - El Camino College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "13432",
     "title": "Real Estate: Appraisal",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4010&print",
+    "h1": "Real Estate: Appraisal, AA",
+    "page_title": "Degree & Certificate: Real Estate: Appraisal, AA - El Camino College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "13433",
     "title": "Real Estate: Mortgage Brokerage",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4011&print",
+    "h1": "Real Estate: Mortgage Brokerage, AA",
+    "page_title": "Degree & Certificate: Real Estate: Mortgage Brokerage, AA - El Camino College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "19529",
+    "title": "Early Intervention Assistant",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3558&print",
+    "h1": "Early Intervention Assistant Certificate of Achievement",
+    "page_title": "Degree & Certificate: Early Intervention Assistant Certificate of Achievement - El Camino College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "19862",
+    "title": "Real Estate",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3653&print",
+    "h1": "Real Estate Certificate of Achievement",
+    "page_title": "Degree & Certificate: Real Estate Certificate of Achievement - El Camino College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "19863",
+    "title": "Real Estate: Appraisal",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3654&print",
+    "h1": "Real Estate Appraisal Certificate of Achievement",
+    "page_title": "Degree & Certificate: Real Estate Appraisal Certificate of Achievement - El Camino College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "19867",
+    "title": "Film/Video Production",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3606&print",
+    "h1": "Film/Video Production Certificate of Achievement",
+    "page_title": "Degree & Certificate: Film/Video Production Certificate of Achievement - El Camino College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "19878",
+    "title": "Manufacturing Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3631&print",
+    "h1": "Manufacturing Technology Certificate of Achievement",
+    "page_title": "Degree & Certificate: Manufacturing Technology Certificate of Achievement - El Camino College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "19890",
+    "title": "Administration of Justice",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3498&print",
+    "h1": "Administration of Justice Certificate of Achievement",
+    "page_title": "Degree & Certificate: Administration of Justice Certificate of Achievement - El Camino College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "32332",
+    "title": "Political Science",
+    "award": "A.A- T Degree",
+    "status": "Active",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3647&print",
+    "h1": "Political Science, AA-T",
+    "page_title": "Degree & Certificate: Political Science, AA-T - El Camino College",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "32354",
+    "title": "Art History",
+    "award": "A.A- T Degree",
+    "status": "Active",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3528&print",
+    "h1": "Art History, AA-T",
+    "page_title": "Degree & Certificate: Art History, AA-T - El Camino College",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "32939",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "status": "Active",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3529&print",
+    "h1": "Studio Arts, AA-T",
+    "page_title": "Degree & Certificate: Studio Arts, AA-T - El Camino College",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "37091",
+    "title": "English as a Second Language",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3720&print",
+    "h1": "English as a Second Language Certificate of Competency",
+    "page_title": "Degree & Certificate: English as a Second Language Certificate of Competency - El Camino College",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "02483",
+    "title": "Business Administration",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "02486",
+    "title": "Office Administration: Management",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "02490",
+    "title": "Film/Video Production",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "02529",
+    "title": "Physics",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "02532",
+    "title": "Psychology",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "02537",
+    "title": "Anthropology",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "02539",
+    "title": "History",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "02540",
+    "title": "Geography",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "02541",
+    "title": "Political Science",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "08029",
+    "title": "Astronomy",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "13436",
     "title": "Infant/Toddler Education",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "13438",
     "title": "Program Administration",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "15253",
     "title": "Digital Arts: Illustration",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "15255",
     "title": "Digital Arts: Digital Photography",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "15583",
     "title": "Electronics & Comp. Hard. Tech/Industrial Comp Control Tech",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "17488",
     "title": "Liberal Studies (Teacher Preparation)",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "18807",
     "title": "CSU General Education - Breadth",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "18808",
@@ -1156,189 +1413,200 @@
     "title": "General Studies: Arts and Humanities",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "18927",
     "title": "General Studies: Biological and Physical Sciences",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "18929",
     "title": "General Studies: Communication Studies",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "18931",
     "title": "General Studies: Fine and Applied Arts",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "18933",
     "title": "General Studies: Social and Behavioral Sciences",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "19529",
-    "title": "Early Intervention Assistant",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "19775",
     "title": "General Studies: Kinesiology and Wellness",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "19862",
-    "title": "Real Estate",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "19863",
-    "title": "Real Estate: Appraisal",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "19864",
     "title": "Real Estate: Mortgage Brokerage",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "19867",
-    "title": "Film/Video Production",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "19874",
     "title": "Automotive Collision Repair/Painting",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "19878",
-    "title": "Manufacturing Technology",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "19879",
     "title": "Machine Tool Technology: Machinist",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "19890",
-    "title": "Administration of Justice",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "30304",
     "title": "Automotive Technology: Tune-Up Technician",
     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "30306",
     "title": "Automotive Technology: Automotive Brakes/Suspension, Transmission/Drive Train Technician",
     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "30307",
     "title": "Machine Tool Technology:  CNC Machine Operator",
     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "32332",
-    "title": "Political Science",
-    "award": "A.A- T Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "32354",
-    "title": "Art History",
-    "award": "A.A- T Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "32939",
-    "title": "Studio Arts",
-    "award": "A.A- T Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "37091",
-    "title": "English as a Second Language",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 104 of 110 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 104,
+   "right": 93,
+   "wrong": 5,
+   "not_found": 6,
+   "recall": 0.894,
+   "wrongs": [
+    {
+     "control_number": "19869",
+     "title": "Sign Language Interpreter Training",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3659&print",
+     "read_from": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3660&print"
+    },
+    {
+     "control_number": "19877",
+     "title": "Computer Aided Design/Drafting",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3563&print",
+     "read_from": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3562&print"
+    },
+    {
+     "control_number": "19881",
+     "title": "Welding",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3669&print",
+     "read_from": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3668&print"
+    },
+    {
+     "control_number": "19885",
+     "title": "Paramedical Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3610&print",
+     "read_from": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4008&print"
+    },
+    {
+     "control_number": "19889",
+     "title": "Paralegal Studies",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "found": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3636&print",
+     "read_from": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3635&print"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "19869",
+     "title": "Sign Language Interpreter Training",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3659&print",
+     "read_from": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3660&print"
+    },
+    {
+     "control_number": "19877",
+     "title": "Computer Aided Design/Drafting",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3563&print",
+     "read_from": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3562&print"
+    },
+    {
+     "control_number": "19881",
+     "title": "Welding",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3669&print",
+     "read_from": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3668&print"
+    },
+    {
+     "control_number": "19885",
+     "title": "Paramedical Technician",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3610&print",
+     "read_from": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4008&print"
+    },
+    {
+     "control_number": "19889",
+     "title": "Paralegal Studies",
+     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+     "found": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3636&print",
+     "read_from": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3635&print"
+    }
+   ],
+   "raw_wrong": 5,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 89,
+   "filed": 24,
+   "unfiled": {}
+  }
  },
  "loads": 271,
- "seconds": 1424.0,
- "found": 126,
+ "seconds": 1422.0,
+ "found": 159,
  "by_method": {
-  "no_closed_list": 54,
-  "not_found": 9,
-  "sitemap_page": 126
+  "catalog_lookup": 24,
+  "no_closed_list": 30,
+  "sitemap_page": 135
  },
  "shared_pages": {
   "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3523&print": [
@@ -1374,251 +1642,7 @@
    "30302"
   ]
  },
- "not_found": [
-  {
-   "control_number": "02489",
-   "title": "Business Office Administration",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3553&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.154,
-    "body": 0.154,
-    "content": 0.0,
-    "net": 2,
-    "listed": 13,
-    "why": "coarse net: the page's code tokens name 2 of 13 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1789,
-     "content": 13992,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "15492",
-   "title": "Retail Management (WAFC)",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "near_miss": {
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3550&print",
-    "label": {
-     "award": 1,
-     "title": 0.667
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 9,
-    "why": "coarse net: the page's code tokens name 0 of 9 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1366,
-     "content": 13577,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "19859",
-   "title": "Accounting - CPA Track",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3547&print",
-    "label": {
-     "award": 1,
-     "title": 0.667
-    },
-    "field": "innerText",
-    "coverage": 0.25,
-    "body": 0.25,
-    "content": 0.125,
-    "net": 2,
-    "listed": 8,
-    "why": "coarse net: the page's code tokens name 2 of 8 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1371,
-     "content": 13590,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "19860",
-   "title": "Business Management",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "near_miss": {
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3548&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 6,
-    "why": "coarse net: the page's code tokens name 0 of 6 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1786,
-     "content": 13992,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "37191",
-   "title": "Business Information Worker",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "near_miss": {
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3686&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.429,
-    "body": 0.429,
-    "content": 0.143,
-    "net": 3,
-    "listed": 7,
-    "why": "coverage 0.43 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 1324,
-     "content": 13541,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "39004",
-   "title": "ESL Listening and Speaking",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3703&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 928,
-     "content": 13154,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "40200",
-   "title": "Accounting - Tax Preparation",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3708&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.4,
-    "body": 0.4,
-    "content": 0.0,
-    "net": 2,
-    "listed": 5,
-    "why": "coverage 0.40 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 1267,
-     "content": 13493,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "40201",
-   "title": "Accounting Clerical",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "near_miss": {
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3707&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.333,
-    "body": 0.333,
-    "content": 0.0,
-    "net": 1,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 1 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 907,
-     "content": 13133,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "40635",
-   "title": "Fundamentals of Construction",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3706&print",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 993,
-     "content": 13219,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  }
- ],
+ "not_found": [],
  "page_claimed": [],
  "page_challenged": [],
  "coverage_bands": {
@@ -1628,59 +1652,269 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/el_camino",
-  "kept": 117,
+  "kept": 131,
   "kept_moved": 0,
-  "programs": 5,
+  "programs": 26,
   "list": [
    {
-    "control_number": "19861",
-    "title": "Marketing",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3552&print",
-    "coverage": 1.0,
-    "was_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3551&print",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "control_number": "02488",
+    "title": "Real Estate",
+    "award": "A.A. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3495&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "19866",
-    "title": "Journalism",
+    "control_number": "02497",
+    "title": "Pre-Engineering",
+    "award": "A.S. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3648&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "02500",
+    "title": "Automotive Technology",
+    "award": "A.S. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3535&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "02501",
+    "title": "Automotive Collision Repair/Painting",
+    "award": "A.S. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3530&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "02505",
+    "title": "Machine Tool Technology: Machinist",
+    "award": "A.S. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3626&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "02530",
+    "title": "Chemistry",
+    "award": "A.S. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3556&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "02533",
+    "title": "Administration of Justice",
+    "award": "A.A. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3497&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "02546",
+    "title": "Manufacturing Technology",
+    "award": "A.S. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3630&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "08020",
+    "title": "Biology",
+    "award": "A.S. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3504&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "08032",
+    "title": "Ethnic Studies",
+    "award": "A.A. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3600&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "08033",
+    "title": "General Science",
+    "award": "A.S. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3613&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "09526",
+    "title": "Gallery Management",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3622&print",
-    "coverage": 1.0,
-    "was_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3623&print",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3525&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "19883",
-    "title": "Photography",
+    "control_number": "13432",
+    "title": "Real Estate: Appraisal",
+    "award": "A.A. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4010&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "13433",
+    "title": "Real Estate: Mortgage Brokerage",
+    "award": "A.A. Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4011&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19529",
+    "title": "Early Intervention Assistant",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3640&print",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3558&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19857",
+    "title": "Architecture",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3523&print",
+    "coverage": 0.571,
+    "was_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3524&print",
+    "was_coverage": 0.571,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "19862",
+    "title": "Real Estate",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3653&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19863",
+    "title": "Real Estate: Appraisal",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3654&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19867",
+    "title": "Film/Video Production",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3606&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19878",
+    "title": "Manufacturing Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3631&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19884",
+    "title": "Respiratory Care",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3657&print",
     "coverage": 1.0,
-    "was_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3639&print",
+    "was_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3657&print",
     "was_coverage": 1.0,
     "was_method": "sitemap_page"
    },
    {
-    "control_number": "38948",
-    "title": "Entrepreneurial Studies",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3699&print",
-    "coverage": 1.0,
-    "was_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3697&print",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "control_number": "19890",
+    "title": "Administration of Justice",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3498&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "43993",
-    "title": "Hybrid, Electric, and Alternative Fuels",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3728&print",
-    "coverage": 1.0,
-    "was_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3729&print",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "control_number": "32332",
+    "title": "Political Science",
+    "award": "A.A- T Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3647&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "32354",
+    "title": "Art History",
+    "award": "A.A- T Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3528&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "32939",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3529&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "37091",
+    "title": "English as a Second Language",
+    "award": "Noncredit program",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3720&print",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
   ],
   "held_worse_window": [],
@@ -1703,35 +1937,6 @@
    }
   ],
   "held_opens_on_list": [],
-  "only": [
-   "19861",
-   "19866",
-   "19883",
-   "38948",
-   "43993"
-  ],
-  "not_named": [
-   {
-    "control_number": "19857",
-    "title": "Architecture",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3523&print",
-    "coverage": 0.571,
-    "was_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3524&print",
-    "was_coverage": 0.571,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19884",
-    "title": "Respiratory Care",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3657&print",
-    "coverage": 1.0,
-    "was_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3657&print",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   }
-  ],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1747,6 +1952,14 @@
   "02487": {
    "sha256": "56f1a0badd39850a37184c85fdc6bbe8acea7ddebe1690daf0095f98120c826c",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3551&print"
+  },
+  "02488": {
+   "sha256": "0cb71a2ed156aab4451eb5de97759b9ea599a8a22c87fa04e60ef8bcbf5862d8",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3495&print"
+  },
+  "02489": {
+   "sha256": "31436daa3f86f9e4980bb5a6ed583df25a0f2514171a30f104931bad85336fd4",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3553&print"
   },
   "02491": {
    "sha256": "ea153503fda5858ea95e814e8c060fbd635d54d3d61b10a98e1cea3b4194fbf7",
@@ -1764,9 +1977,25 @@
    "sha256": "a420bc8429d78a2162d56ea508f2084349d6a35bf597e4e18344c461f5b04be2",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3512&print"
   },
+  "02497": {
+   "sha256": "062b28c5be9720d7c7193359e0b1dd70a9960a627ccb7829ed48c088cec10a66",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3648&print"
+  },
+  "02500": {
+   "sha256": "8d6d0914c361ca459d66e90fbf7610b00f7a9ef9368eecf67aac5b41252a92d4",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3535&print"
+  },
+  "02501": {
+   "sha256": "6f6eaf3df2c9ed2925b1ca56209acf2a77f2dc94aca167754d0f51c9b5abc284",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3530&print"
+  },
   "02503": {
    "sha256": "ce3d65af99065ce8cb5bc2e548f043fd72abafd8d38eed653b4bd8eceef6180e",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3562&print"
+  },
+  "02505": {
+   "sha256": "e879877d9d2be7d3ddc86012b53628c3113b9011db906fcde4860e4911d9bef5",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3626&print"
   },
   "02506": {
    "sha256": "7d0342e8360ce4d0554d46e0512130619bd06aa34ef705a40a3f7cf8a40e5352",
@@ -1824,6 +2053,14 @@
    "sha256": "6acbfca24ac6d2b16c75f12326da802f7c3e34e43407679e232df691fa3a8497",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3643&print"
   },
+  "02530": {
+   "sha256": "26bd0394cb27441b3a0c98459de9908468e357ceff275cb106dfd4b1dc5bb233",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3556&print"
+  },
+  "02533": {
+   "sha256": "09eca835498dc5feb828c284ca429b3c3800d7dacce76b0b4ef37dd6c836b895",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3497&print"
+  },
   "02535": {
    "sha256": "0466f4ad391e6534b2172b1f101fdf748584b411d7e8f55ee5a1e151118a04dc",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3656&print"
@@ -1839,6 +2076,14 @@
   "02544": {
    "sha256": "59e1a297dbd4df027c28623d87e853c008f23fac4b8dda83223981a940ae2321",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3577&print"
+  },
+  "02546": {
+   "sha256": "34743cba584b3e436dbe0a88a59c2099831750433ee14c33af654f9f11442c69",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3630&print"
+  },
+  "08020": {
+   "sha256": "3b622ee74f834fe2f528c6b800d64cb86e400ec1430508ac842e7d0e8d88cfc5",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3504&print"
   },
   "08021": {
    "sha256": "4b6198be7c4fbfcf52a4d5ce04434041cb900d58f75e05519ef73cc3d1074980",
@@ -1856,9 +2101,29 @@
    "sha256": "c98c563f9fff1b5d97b6cd3962df671832ac33d99cf843997a91c740778f297d",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3609&print"
   },
+  "08032": {
+   "sha256": "56dc7e5f15e2a4281ec5c6245945341a3356434c9c9716cb215db1024c565d71",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3600&print"
+  },
+  "08033": {
+   "sha256": "6ba14f936ca5091aebaf2ba38f1bd1e1602f3e45f6b6ada3ff34e1540d0d5f4d",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3613&print"
+  },
   "08636": {
    "sha256": "769c91ce95500aab74057f1300e1c2084bba7d4094cf6de3504e53168f220173",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4008&print"
+  },
+  "09526": {
+   "sha256": "f03ceff0b27f1ee32b3768b1d54577fd9ba68daf1e41d9973ccdd8a9d39baedc",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3525&print"
+  },
+  "13432": {
+   "sha256": "0ba711ec8a6f31d80379d559a1502eee2d696b5670393c7244adf569162947bb",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4010&print"
+  },
+  "13433": {
+   "sha256": "012e038f5dd2feb2f7aca7d518c701eb21f5027868e50c8c322662f31ba642ca",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4011&print"
   },
   "15250": {
    "sha256": "109437c04f9e1c65bca856016aaadeb2be9d5957dbdb68355bd2d2114b3d7e9d",
@@ -1868,6 +2133,10 @@
    "sha256": "1d70da08b0bb666560b699b29cf698ade11200715470aa390c14a9eed1ad0631",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3527&print"
   },
+  "15492": {
+   "sha256": "6e8a8f783cb4da4774e361e6b3e0fd27f94f3491bd2a501a59b79e632bd85e33",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3550&print"
+  },
   "15566": {
    "sha256": "5be78cd275d66aeba3df589465e2a8af9fb1778230570a8cc29dec33fd08adf3",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3604&print"
@@ -1876,17 +2145,41 @@
    "sha256": "59baf5161cab9d2dda0055c7f3e3e482a21052ad084e40671c77fecab6a18172",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3583&print"
   },
+  "19529": {
+   "sha256": "383967e7cd63eb0ba8d7fafbf47db542984ecef84319681738f326569f98f740",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3558&print"
+  },
   "19857": {
    "sha256": "a4554be07d1105b75e01d5b72b2290711924f650e013cbc3d6bded23d1e67a74",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3523&print"
+  },
+  "19859": {
+   "sha256": "9f6f99a973153c3990c3ec7e9395900dab83fa8623084de9f4704c6717c297a0",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3547&print"
+  },
+  "19860": {
+   "sha256": "7a05a976e3506efb42d942cb5bff891e9006891c6a41b70f70351c903e1816aa",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3549&print"
   },
   "19861": {
    "sha256": "55731683910dd9679bb79c02f84c319ee37e442bbcdacac1aff4606cbccbb4e3",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3552&print"
   },
+  "19862": {
+   "sha256": "98515b9e86b444a78225246411db237d93bf5f62b29c2556155f1f57b3dd9b66",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3653&print"
+  },
+  "19863": {
+   "sha256": "808fda26f7be9f0d814227979cca1a2bb4558315f29a8808b30f31ebf23ac14b",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3654&print"
+  },
   "19866": {
    "sha256": "59d2b9e401724d818f133c606d87ea561ab3479d37040f018f44c647d5aa79e4",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3622&print"
+  },
+  "19867": {
+   "sha256": "cf9cac4bd88f3d61cbdde09145b25cf88c2511a64e46f6458de60b8d160096c6",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3606&print"
   },
   "19869": {
    "sha256": "759e006ad886fc7666d3b21f31bf9ce2e5e01ba7145369598625db38b9e0d21a",
@@ -1907,6 +2200,10 @@
   "19877": {
    "sha256": "ce3d65af99065ce8cb5bc2e548f043fd72abafd8d38eed653b4bd8eceef6180e",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3562&print"
+  },
+  "19878": {
+   "sha256": "7697b72cfb2c33ee68facf557bf9eee77686edb3483da07a571399dc77dd022b",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3631&print"
   },
   "19881": {
    "sha256": "7d0342e8360ce4d0554d46e0512130619bd06aa34ef705a40a3f7cf8a40e5352",
@@ -1931,6 +2228,10 @@
   "19889": {
    "sha256": "17fc304e4e2b692ef49c3e634e9ee28a130d13f5293df32757f3dd227630a63c",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3635&print"
+  },
+  "19890": {
+   "sha256": "2031116a94a7a8f3937b084f8a9b1bbea3a3ca67efd7c9d16be7288b9a41f1f6",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3498&print"
   },
   "19891": {
    "sha256": "cb1cf79831eb47663b6763c1877d25356ff0444ea30ba1f35ae664877c851aae",
@@ -2000,13 +2301,25 @@
    "sha256": "4d67cfe9d62ae8b1a8054401687c4330f55cf8444bbc7608ab2aa233f5020b1f",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3625&print"
   },
+  "32332": {
+   "sha256": "8940f4232ece329cea7ab157f2512fc37b396c4527654ea6b20efecd0079e1fc",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3647&print"
+  },
   "32333": {
    "sha256": "75bde9c13a2e320c788838c807edadc5bb1ccc6d346fa30b1cd8d07078bceac5",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3560&print"
   },
+  "32354": {
+   "sha256": "244995df0d711539c36c42fb8adea94da4c73b6485c2514c23e32dca7d94d002",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3528&print"
+  },
   "32378": {
    "sha256": "8cd311acb765424de761addc8ba05237e35db4b381340beb62db2cbc394d5d57",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3666&print"
+  },
+  "32939": {
+   "sha256": "accf9361b5789a797ff6dc707561699f0daf0c9329dce7cbd8b0f34f046130fc",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3529&print"
   },
   "33577": {
    "sha256": "c9553e7e261114bfe656955c702c9f85f92195464cb01022b06ffcf33d5a92f4",
@@ -2028,6 +2341,10 @@
    "sha256": "8790f844a059faa8291bbe7dc7b48a08f86148f51128170679b0ba3f305c05ce",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3689&print"
   },
+  "37091": {
+   "sha256": "50733af1fd1f6b2586ea9a95457bf26ba34132ab6c5a32b373e6eb92bd4cf24e",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3720&print"
+  },
   "37112": {
    "sha256": "14361c0cc6b5ab3bf8cc6fe6738116a2327ad8861fdcb23bc12a5a731d981d9e",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3687&print"
@@ -2039,6 +2356,10 @@
   "37186": {
    "sha256": "40a725b3b065716ed7f6b5771e1d89147ac7517bd67e63afa390a59e1d898f2b",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3688&print"
+  },
+  "37191": {
+   "sha256": "ac34ea83a8216dc8fde75ee73e3eda4c0078b6c9b01fe3c565266242967c1dda",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3686&print"
   },
   "37904": {
    "sha256": "f6612f03a863a03c470f3cae1ef267c2140c78e55278fb09bea5c9dead73babb",
@@ -2064,6 +2385,10 @@
    "sha256": "099ded0038a5c163a665c0ca51175bdbcdcae75a1c0076e55b8857252a57c035",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3698&print"
   },
+  "39004": {
+   "sha256": "5db8b89adc2785682e78009c2e57ce0c0ebd08c2d0dc9dc8209cbb8e4a8a5dc6",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3703&print"
+  },
   "39005": {
    "sha256": "483a21491f8ce8e43341ddc49cb81aee6e2397be46a7e254ca4b75fdc6de3bfb",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3721&print"
@@ -2075,6 +2400,18 @@
   "39056": {
    "sha256": "7790849a773f2fb88903fb9db7ba37acebc9d90c883dc3c8d67bd237927b36d8",
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3701&print"
+  },
+  "40200": {
+   "sha256": "ead451f40fc2a109f2636311025731c3fc6accb6d15b785630dd6fb77c159367",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3708&print"
+  },
+  "40201": {
+   "sha256": "3a79e437f54e7e136a99422b1c5dc1aa0cf948d294a6d7b0a2104c32cb1f6277",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3707&print"
+  },
+  "40635": {
+   "sha256": "ec186bc45a7275acf19b5630fc6cb28b3eab4eb55f585a9d54b5a752357d7d8a",
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3706&print"
   },
   "40650": {
    "sha256": "4465a7f2d53959be9cf6feb320ecd988e2b123c4f536129b13542bb204aa15d3",
@@ -2241,10 +2578,5 @@
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4034&print"
   }
  },
- "staged_from": {
-  "run": "46003498776",
-  "proof": "text sha256 of 126 programs",
-  "pages_loaded": 0
- },
- "run": "46007782666"
+ "run": "46326569714"
 }
