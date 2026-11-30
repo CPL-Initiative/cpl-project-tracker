@@ -107,15 +107,38 @@
   "title": "Machine Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/machine-technology-associate-science/",
+   "title": "Machine Technology - Associate in Science < CourseLeaf",
+   "h1": "Machine Technology - Associate in Science",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7809,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/machine-technology-associate-science/",
+    "title": "Machine Technology - Associate in Science < CourseLeaf",
+    "h1": "Machine Technology - Associate in Science",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 80,
+   "below_floor": "the matcher found 69 of 82 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -245,15 +268,38 @@
   "title": "Early Childhood Education",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/early-childhood-education/early-childhood-education-associate-science/",
+   "title": "Early Childhood Education - Associate in Science < CourseLeaf",
+   "h1": "Early Childhood Education - Associate in Science",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7725,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sjcc.edu/degrees-certificates/early-childhood-education/early-childhood-education-associate-science/",
+    "title": "Early Childhood Education - Associate in Science < CourseLeaf",
+    "h1": "Early Childhood Education - Associate in Science",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 80,
+   "below_floor": "the matcher found 69 of 82 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1617,15 +1663,38 @@
   "title": "Administration of Justice : Judicial Administration",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-judicial-administration-associate-science/",
+   "title": "Administration of Justice - Judicial Administration Associate in Science < CourseLeaf",
+   "h1": "Administration of Justice - Judicial Administration Associate in Science",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7707,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-judicial-administration-associate-science/",
+    "title": "Administration of Justice - Judicial Administration Associate in Science < CourseLeaf",
+    "h1": "Administration of Justice - Judicial Administration Associate in Science",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 80,
+   "below_floor": "the matcher found 69 of 82 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1842,15 +1911,38 @@
   "title": "Administration of Justice",
   "award": "A.S. T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-associate-science-transfer/",
+   "title": "Administration of Justice - Associate in Science for Transfer < CourseLeaf",
+   "h1": "Administration of Justice - Associate in Science for Transfer",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 8434,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-associate-science-transfer/",
+    "title": "Administration of Justice - Associate in Science for Transfer < CourseLeaf",
+    "h1": "Administration of Justice - Associate in Science for Transfer",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 80,
+   "below_floor": "the matcher found 69 of 82 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -3180,12 +3272,22 @@
   "title": "Business and Data Analytics",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-applications/business-data-analytics-certificate-achievement-level-1/",
+   "title": "Business and Data Analytics - Certificate of Achievement Level 1 < CourseLeaf",
+   "h1": "Business and Data Analytics - Certificate of Achievement Level 1",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 5624,
+  "text_truncated": false
  },
  {
   "control_number": "41473",
@@ -3391,12 +3493,22 @@
   "title": "User Experience and Interaction Design",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/user-experience-interaction-design-certificate-achievement/",
+   "title": "User Experience and Interaction Design - Certificate of Achievement Level 2 < CourseLeaf",
+   "h1": "User Experience and Interaction Design - Certificate of Achievement Level 2",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 8,
-  "text_chars": 0
+  "text_chars": 6832,
+  "text_truncated": false
  },
  {
   "control_number": "42682",
@@ -3688,12 +3800,22 @@
   "title": "Motion Graphic Design",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/motion-graphic-design-certificate-ofachievement-level-2/",
+   "title": "Motion Graphic Design - Certificate of Achievement - Level 2 < CourseLeaf",
+   "h1": "Motion Graphic Design - Certificate of Achievement - Level 2",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 9,
-  "text_chars": 0
+  "text_chars": 6029,
+  "text_truncated": false
  },
  {
   "control_number": "44388",

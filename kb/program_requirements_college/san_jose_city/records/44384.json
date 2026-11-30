@@ -1,0 +1,238 @@
+{
+ "college": "San Jose City College",
+ "control_number": "44384",
+ "shape": "certificate",
+ "title": "Motion Graphic Design",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/motion-graphic-design-certificate-ofachievement-level-2/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8350,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 8350,
+    "output_tokens": 1894,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1894,
+  "output_tokens_details": {
+   "thinking_tokens": 807
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.07128,
+ "ms": 16309,
+ "seconds": 17.1,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 2,
+   "share": 0.0,
+   "missing": [
+    "COMPUTERGRAP",
+    "DMA1"
+   ],
+   "unexplained": [
+    "COMPUTERGRAP",
+    "DMA1"
+   ],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 9,
+   "codes": [
+    "CGID1",
+    "CGID2",
+    "CGID21",
+    "CGID22",
+    "CGID23",
+    "CGID25",
+    "CGID3",
+    "CGID5",
+    "CGID6"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    27.0,
+    27.0
+   ],
+   "stated": [
+    27.0,
+    27.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Motion Graphic Design - Certificate of Achievement - Level 2",
+   "measure": "units",
+   "total_units": {
+    "min": 27,
+    "max": 27
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply the elements and principles of design in finished multimedia projects for a Motion Graphic Design portfolio.",
+    "Analyze video production for motion graphics and create multimedia projects utilizing principles of motion design commonly used in commercials, movie, game, broadcasting and websites.",
+    "Produce video composites combining graphic design, visual storytelling and animation, and applying effects, cinematic techniques and audio for branding, advertisement and entertainment purpose.",
+    "Evaluate and critique digital media projects utilizing relevant terminology and concepts."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "certificate requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 27,
+     "max": 27
+    },
+    "courses": [
+     {
+      "code": "CGID 001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CGID 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CGID 003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CGID 005",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CGID 006",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CGID 021",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CGID 022",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CGID 023",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CGID 025",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The closed list stores truncated codes ('ComputerGrap') without course numbers; catalog courses were matched to closed-list entries by title.",
+   "CGID 001 'Introduction to Digital Media Arts' matched to closed-list DMA 1 (same title; appears renumbered under CGID).",
+   "CGID 003 'Typography' matched to closed-list 'Introduction to Typography and Business Branding' by partial title; reviewer should confirm.",
+   "CGID 021 'Concept Art' matched to closed-list 'Visual Development' by elimination (9 catalog courses vs 9 closed-list entries, all others match by title); titles differ, reviewer should confirm.",
+   "Course units for the closed-list ComputerGrap entries are not stored; units recorded are those printed in the catalog.",
+   "The description names industries/skill areas (corporate branding, social media, user experience, marketing, television, broadcasting, the internet; advertising, tech and entertainment industries) but no explicit careers or job titles, so careers is left empty."
+  ]
+ },
+ "extracted_run": "46372535883",
+ "catalog_year": "2026-2027"
+}

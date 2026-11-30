@@ -2,168 +2,23 @@
  "college": "San Jose City College",
  "programs": 125,
  "with_closed_list": 90,
- "found": 84,
- "extracted": 84,
+ "found": 91,
+ "extracted": 90,
  "errors": 0,
  "passed_machine_checks": 64,
  "failed": {
-  "coverage": 9,
-  "invented": 5,
-  "arithmetic": 13,
+  "coverage": 15,
+  "invented": 6,
+  "arithmetic": 14,
   "repeated": 1,
   "outcomes": 0
  },
- "cost_usd_run": 0.06,
- "cost_usd_filed": 6.65,
- "cost_per_program": 0.0791,
- "extract_calls": 1,
+ "cost_usd_run": 0.52,
+ "cost_usd_filed": 7.11,
+ "cost_per_program": 0.079,
+ "extract_calls": 7,
  "extract_failed": [],
  "not_found": [
-  {
-   "control_number": "18738",
-   "title": "Residential Carpentry Technology",
-   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-   "near_miss": {
-    "url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.25,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 1,
-    "listed": 4,
-    "why": "coarse net: the page's code tokens name 1 of 4 listed courses",
-    "error": null,
-    "chars": {
-     "body": 5021,
-     "content": 36114,
-     "tabs": 278
-    },
-    "tab_panels": [
-     [
-      "Program Learning Outcomes",
-      501
-     ],
-     [
-      "Requirements",
-      258
-     ]
-    ],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "40875",
-   "title": "Business and Data Analytics",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "near_miss": {
-    "url": "https://catalog.sjcc.edu/degrees-certificates/computer-applications/business-data-analytics-certificate-achievement-level-1/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4798,
-     "content": 36089,
-     "tabs": 302
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      462
-     ],
-     [
-      "Requirements",
-      282
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "42654",
-   "title": "User Experience and Interaction Design",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/user-experience-interaction-design-certificate-achievement/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 5503,
-     "content": 37105,
-     "tabs": 378
-    },
-    "tab_panels": [
-     [
-      "Program Learning Outcomes",
-      889
-     ],
-     [
-      "Requirements",
-      358
-     ]
-    ]
-   },
-   "status": "Approved"
-  },
-  {
-   "control_number": "44384",
-   "title": "Motion Graphic Design",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/motion-graphic-design-certificate-ofachievement-level-2/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4960,
-     "content": 36299,
-     "tabs": 355
-    },
-    "tab_panels": [
-     [
-      "Program Learning Outcomes",
-      652
-     ],
-     [
-      "Requirements",
-      335
-     ]
-    ]
-   },
-   "status": "Approved"
-  },
   {
    "control_number": "46067",
    "title": "Legal Studies",
@@ -202,5 +57,5 @@
    "status": "Approved"
   }
  ],
- "run": "46121988906"
+ "run": "46372535883"
 }

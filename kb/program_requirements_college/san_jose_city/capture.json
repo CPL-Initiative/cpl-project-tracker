@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 125,
  "with_closed_list": 90,
- "started": "2026-11-27T13:56:33Z",
+ "started": "2026-11-30T06:41:00Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.sjcc.edu/sitemap.xml",
@@ -26,14 +26,21 @@
  "banner_h1": null,
  "catalog_lookup": {
   "self_test": {
-   "tested": 78,
-   "hits": 51,
-   "recall": 0.654,
+   "tested": 82,
+   "hits": 69,
+   "recall": 0.841,
    "false": 0,
-   "false_off_own": 2,
-   "false_no_claims": 2,
+   "false_off_own": 3,
+   "false_no_claims": 3,
    "shared": 4,
    "false_matches": [
+    {
+     "control_number": "22241",
+     "title": "Alcohol & Drug Studies",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "page": "https://catalog.sjcc.edu/degrees-certificates/alcohol-drug-studies/alcohol-drug-studies-certificate-achievement-level-2/",
+     "h1": "Alcohol and Drug Studies - Certificate of Achievement Level 2"
+    },
     {
      "control_number": "38726",
      "title": "History",
@@ -51,6 +58,13 @@
    ],
    "no_claims_matches": [
     {
+     "control_number": "22241",
+     "title": "Alcohol & Drug Studies",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "page": "https://catalog.sjcc.edu/degrees-certificates/alcohol-drug-studies/alcohol-drug-studies-certificate-achievement-level-2/",
+     "h1": "Alcohol and Drug Studies - Certificate of Achievement Level 2"
+    },
+    {
      "control_number": "38726",
      "title": "History",
      "award": "A.A- T Degree",
@@ -66,311 +80,399 @@
     }
    ],
    "searches": false,
+   "score": 80,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 35,
   "by_result": {
-   "not_searched": 35
+   "not_matched": 24,
+   "found": 11
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
-   {
-    "control_number": "06200",
-    "title": "Air Conditioning & Refrigeration",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
+  "found": 11,
+  "found_active": 11,
+  "found_pages": 11,
+  "found_programs": [
    {
     "control_number": "06209",
     "title": "Machine Technology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/machine-technology-associate-science/",
+    "h1": "Machine Technology - Associate in Science",
+    "page_title": "Machine Technology - Associate in Science < CourseLeaf",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "06231",
     "title": "Early Childhood Education",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "08855",
-    "title": "CIS Programming 3",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "08863",
-    "title": "Alcohol & Drug Studies",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "10595",
-    "title": "CIS Network Administration: General Networking 2",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "10834",
-    "title": "CIS Programming 2",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "10837",
-    "title": "Entry Level Machinist",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "10838",
-    "title": "CNC Machine Operator",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "11679",
-    "title": "Web Developer 3",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "11849",
-    "title": "Web Developer 2",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "13661",
-    "title": "Business Management 3",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sjcc.edu/degrees-certificates/early-childhood-education/early-childhood-education-associate-science/",
+    "h1": "Early Childhood Education - Associate in Science",
+    "page_title": "Early Childhood Education - Associate in Science < CourseLeaf",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "13662",
     "title": "Business Management 2",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "13664",
-    "title": "Entrepreneurship 3",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sjcc.edu/degrees-certificates/business/management-certificate-achievement-level-2/",
+    "h1": "Business: Management - Certificate of Achievement Level 2",
+    "page_title": "Business: Management - Certificate of Achievement Level 2 < CourseLeaf",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
    },
    {
     "control_number": "13665",
     "title": "Entrepreneurship 2",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "13667",
-    "title": "Marketing 3",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-certificate-achievement-level-2/",
+    "h1": "Business: Entrepreneurship - Certificate of Achievement Level 2",
+    "page_title": "Business: Entrepreneurship - Certificate of Achievement Level 2 < CourseLeaf",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
    },
    {
     "control_number": "13668",
     "title": "Marketing 2",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "14892",
-    "title": "CIS Network Administration: Microsoft Networks MCSE 2",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "14893",
-    "title": "CIS Network Administration: MCSA Level 2",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "14894",
-    "title": "CIS Network Administration: UNIX Networks 2",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "14895",
-    "title": "CIS Network Administration: CISCO Networks CCNA 2",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "15113",
-    "title": "Facilities Maintenance Technology",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "18920",
-    "title": "Air Conditioning & Refrigeration",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-certificate-achievement-level-2/",
+    "h1": "Business: Marketing - Certificate of Achievement Level 2",
+    "page_title": "Business: Marketing - Certificate of Achievement Level 2 < CourseLeaf",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
    },
    {
     "control_number": "18985",
     "title": "Esthetics 2",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sjcc.edu/degrees-certificates/cosmetology/esthetics-certificate-achievement-level-2/",
+    "h1": "Esthetics - Certificate of Achievement Level 2",
+    "page_title": "Esthetics - Certificate of Achievement Level 2 < CourseLeaf",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
    },
    {
     "control_number": "22221",
     "title": "Business Management 3",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sjcc.edu/degrees-certificates/business/management-certificate-achievement-level-3/",
+    "h1": "Business: Management - Certificate of Achievement Level 3",
+    "page_title": "Business: Management - Certificate of Achievement Level 3 < CourseLeaf",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
    },
    {
     "control_number": "22222",
     "title": "Entrepreneurship 3",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sjcc.edu/degrees-certificates/business/entrepreneurship-certificate-achievement-level-3/",
+    "h1": "Business: Entrepreneurship - Certificate of Achievement Level 3",
+    "page_title": "Business: Entrepreneurship - Certificate of Achievement Level 3 < CourseLeaf",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
    },
    {
     "control_number": "22223",
     "title": "Marketing 3",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22228",
-    "title": "CIS Programming 3",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22233",
-    "title": "CIS Network Administration: UNIX Networks",
-    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22234",
-    "title": "CIS Network Administration: Microsoft Networks MCSE 2",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22235",
-    "title": "Web Developer 3",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22236",
-    "title": "Facilities Maintenance Technology",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22238",
-    "title": "Machine Technology",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sjcc.edu/degrees-certificates/business/marketing-certificate-achievement-level-3/",
+    "h1": "Business: Marketing - Certificate of Achievement Level 3",
+    "page_title": "Business: Marketing - Certificate of Achievement Level 3 < CourseLeaf",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
    },
    {
     "control_number": "22989",
     "title": "Administration of Justice : Judicial Administration",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-judicial-administration-associate-science/",
+    "h1": "Administration of Justice - Judicial Administration Associate in Science",
+    "page_title": "Administration of Justice - Judicial Administration Associate in Science < CourseLeaf",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "31087",
     "title": "Administration of Justice",
     "award": "A.S. T Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 51 of 78 closed-list programs on their own page, 0 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-associate-science-transfer/",
+    "h1": "Administration of Justice - Associate in Science for Transfer",
+    "page_title": "Administration of Justice - Associate in Science for Transfer < CourseLeaf",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "06200",
+    "title": "Air Conditioning & Refrigeration",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "08855",
+    "title": "CIS Programming 3",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "08863",
+    "title": "Alcohol & Drug Studies",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "10595",
+    "title": "CIS Network Administration: General Networking 2",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "10834",
+    "title": "CIS Programming 2",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "10837",
+    "title": "Entry Level Machinist",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "10838",
+    "title": "CNC Machine Operator",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11679",
+    "title": "Web Developer 3",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11849",
+    "title": "Web Developer 2",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "13661",
+    "title": "Business Management 3",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "13664",
+    "title": "Entrepreneurship 3",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "13667",
+    "title": "Marketing 3",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "14892",
+    "title": "CIS Network Administration: Microsoft Networks MCSE 2",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "14893",
+    "title": "CIS Network Administration: MCSA Level 2",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "14894",
+    "title": "CIS Network Administration: UNIX Networks 2",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "14895",
+    "title": "CIS Network Administration: CISCO Networks CCNA 2",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "15113",
+    "title": "Facilities Maintenance Technology",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18920",
+    "title": "Air Conditioning & Refrigeration",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22228",
+    "title": "CIS Programming 3",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22233",
+    "title": "CIS Network Administration: UNIX Networks",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22234",
+    "title": "CIS Network Administration: Microsoft Networks MCSE 2",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22235",
+    "title": "Web Developer 3",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22236",
+    "title": "Facilities Maintenance Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22238",
+    "title": "Machine Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 65,
+   "right": 54,
+   "wrong": 0,
+   "not_found": 11,
+   "recall": 0.831,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 83,
+   "filed": 4,
+   "unfiled": {
+    "rule A": 7
+   }
+  }
  },
  "loads": 236,
- "seconds": 1131.8,
- "found": 84,
+ "seconds": 1190.2,
+ "found": 91,
  "by_method": {
+  "catalog_lookup": 4,
   "link_search": 2,
-  "no_closed_list": 35,
-  "not_found": 5,
+  "no_closed_list": 31,
+  "not_found": 1,
   "page_claimed": 1,
-  "sitemap_page": 82
+  "sitemap_page": 86
  },
  "shared_pages": {
   "https://catalog.sjcc.edu/degrees-certificates/art/art-associate-science/": [
@@ -387,151 +489,6 @@
   ]
  },
  "not_found": [
-  {
-   "control_number": "18738",
-   "title": "Residential Carpentry Technology",
-   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-   "near_miss": {
-    "url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/residential-carpentry-technology-certificate-achievement-level-1/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.25,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 1,
-    "listed": 4,
-    "why": "coarse net: the page's code tokens name 1 of 4 listed courses",
-    "error": null,
-    "chars": {
-     "body": 5021,
-     "content": 36114,
-     "tabs": 278
-    },
-    "tab_panels": [
-     [
-      "Program Learning Outcomes",
-      501
-     ],
-     [
-      "Requirements",
-      258
-     ]
-    ],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "40875",
-   "title": "Business and Data Analytics",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "near_miss": {
-    "url": "https://catalog.sjcc.edu/degrees-certificates/computer-applications/business-data-analytics-certificate-achievement-level-1/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4798,
-     "content": 36089,
-     "tabs": 302
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      462
-     ],
-     [
-      "Requirements",
-      282
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "42654",
-   "title": "User Experience and Interaction Design",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/user-experience-interaction-design-certificate-achievement/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 5503,
-     "content": 37105,
-     "tabs": 378
-    },
-    "tab_panels": [
-     [
-      "Program Learning Outcomes",
-      889
-     ],
-     [
-      "Requirements",
-      358
-     ]
-    ]
-   },
-   "status": "Approved"
-  },
-  {
-   "control_number": "44384",
-   "title": "Motion Graphic Design",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/motion-graphic-design-certificate-ofachievement-level-2/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4960,
-     "content": 36299,
-     "tabs": 355
-    },
-    "tab_panels": [
-     [
-      "Program Learning Outcomes",
-      652
-     ],
-     [
-      "Requirements",
-      335
-     ]
-    ]
-   },
-   "status": "Approved"
-  },
   {
    "control_number": "46067",
    "title": "Legal Studies",
@@ -593,8 +550,92 @@
   "against": "kb/program_requirements_college/san_jose_city",
   "kept": 83,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 7,
   "list": [
+   {
+    "control_number": "06209",
+    "title": "Machine Technology",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/machine-technology-associate-science/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "06231",
+    "title": "Early Childhood Education",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sjcc.edu/degrees-certificates/early-childhood-education/early-childhood-education-associate-science/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "22989",
+    "title": "Administration of Justice : Judicial Administration",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-judicial-administration-associate-science/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "31087",
+    "title": "Administration of Justice",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-associate-science-transfer/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "40875",
+    "title": "Business and Data Analytics",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.sjcc.edu/degrees-certificates/computer-applications/business-data-analytics-certificate-achievement-level-1/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "42654",
+    "title": "User Experience and Interaction Design",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/user-experience-interaction-design-certificate-achievement/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "44384",
+    "title": "Motion Graphic Design",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/motion-graphic-design-certificate-ofachievement-level-2/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "06209",
+   "06231",
+   "22989",
+   "31087",
+   "40875",
+   "42654",
+   "44384"
+  ],
+  "not_named": [
    {
     "control_number": "22225",
     "title": "Real Estate",
@@ -606,13 +647,6 @@
     "was_method": "sitemap_page"
    }
   ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
-  "only": [
-   "22225"
-  ],
-  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -625,6 +659,10 @@
    "sha256": "6a3529a575e9fad6727a6fe89e45b4230715a912a014ed19598c97491d701c9b",
    "url": "https://catalog.sjcc.edu/degrees-certificates/construction-technology/construction-technology-associate-science/"
   },
+  "06209": {
+   "sha256": "a7cb641ddc2f863e70847d7c1bdf9ce3b2423bd63deacb830e0020bdd7c58577",
+   "url": "https://catalog.sjcc.edu/degrees-certificates/machine-technology/machine-technology-associate-science/"
+  },
   "06210": {
    "sha256": "4a3699303bb2a100e00bd5b6219b6f4e3380a18a16c7cc2282f6bf3f01bf259e",
    "url": "https://catalog.sjcc.edu/degrees-certificates/art/art-associate-science/"
@@ -636,6 +674,10 @@
   "06230": {
    "sha256": "410f15b4bcc5d4aa7ea08313d1dd035a779565558aeb80c537009530622fd6e7",
    "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-associate-science/"
+  },
+  "06231": {
+   "sha256": "636ff86ba27de7ab2755e1eb9028d2d449b4aa7a803bebb1218449deef24a2db",
+   "url": "https://catalog.sjcc.edu/degrees-certificates/early-childhood-education/early-childhood-education-associate-science/"
   },
   "06236": {
    "sha256": "8731412b4022268137c668169b44e9bc446fddaf1444eb2f188a07a82ee1ef0d",
@@ -713,6 +755,10 @@
    "sha256": "ab1b04dd8619a6353ee4b7e0a7cce069374f544b43d700d1dfc20ddc409d4f00",
    "url": "https://catalog.sjcc.edu/degrees-certificates/cosmetology/cosmetology-certificate-achievement-level-3/"
   },
+  "22989": {
+   "sha256": "42650074a1aea389a5df902a896236bf5c1098799e455f7f7cbdda747b2b97b5",
+   "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-judicial-administration-associate-science/"
+  },
   "22991": {
    "sha256": "d200da3e5d7d79f518613abb859662947b19084048bc7a20dce1fe4622bf22dc",
    "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-judicial-administration-certificate-achievement-judicial-administration/"
@@ -736,6 +782,10 @@
   "30443": {
    "sha256": "a6a342874f1b4a8a1d0c2eadb4766a8fd10ab5c129a36b91108ffe92d2133922",
    "url": "https://catalog.sjcc.edu/degrees-certificates/medical-assisting/medical-assisting-administrative-certificate-achievement-level-3/"
+  },
+  "31087": {
+   "sha256": "eb3ea26ba294322a3658acc3c51c6c3c0ebc93850ffe90fd4196d00b2d1b905a",
+   "url": "https://catalog.sjcc.edu/degrees-certificates/administration-justice/administration-justice-associate-science-transfer/"
   },
   "32078": {
    "sha256": "dee17c873850567cc21dfff3bef190ed88e28cc66caa04ad88e4404ff0f51614",
@@ -869,6 +919,10 @@
    "sha256": "4a375d180d9fdefe0864b8df510e6c03ab78591212058cf8a2c1f93f6f34caf3",
    "url": "https://catalog.sjcc.edu/degrees-certificates/medical-assisting/community-health-worker-certificate-completion-noncredit/"
   },
+  "40875": {
+   "sha256": "daea789d03da7cd2cae96d45c03fb01e8d9608facc5781950a432acc989c5b53",
+   "url": "https://catalog.sjcc.edu/degrees-certificates/computer-applications/business-data-analytics-certificate-achievement-level-1/"
+  },
   "41473": {
    "sha256": "99e8c581b7bbaebede084ca3073f37b3b4609a7e3c86b690083c9506ba0a7352",
    "url": "https://catalog.sjcc.edu/degrees-certificates/business/business-administration-2.0-associate-science-transfer/"
@@ -892,6 +946,10 @@
   "42529": {
    "sha256": "3fc5b7588a4098bd1eda144331607ef8c20f8b7af8732db50507fec5f611e9f1",
    "url": "https://catalog.sjcc.edu/degrees-certificates/computer-science/computer-science-associate-science-transfer/"
+  },
+  "42654": {
+   "sha256": "2a94e9d208c9d2a6fab6627153f0c58449f287532181b0fe5fddae3d88e734fc",
+   "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/user-experience-interaction-design-certificate-achievement/"
   },
   "42682": {
    "sha256": "79e8e6204ff50b22c588b5dce990d6da9450a8674a9c07ae156d4bfd4989b4e2",
@@ -925,6 +983,10 @@
    "sha256": "3b35410ea7ac41614f920ee45dcdf35f634203863bc97507049507b08127b44a",
    "url": "https://catalog.sjcc.edu/degrees-certificates/health-sciences/health-sciences-certificate-achievement-level-2/"
   },
+  "44384": {
+   "sha256": "ac469f8af2c76f2297062e71ca435f8b03f14c751d85c30ae9911ef2635ab5c1",
+   "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/motion-graphic-design-certificate-ofachievement-level-2/"
+  },
   "44388": {
    "sha256": "c8e7eaee295e467bb7a8c132b5d6854022a33333a234ecde4d16ce010dc58a98",
    "url": "https://catalog.sjcc.edu/degrees-certificates/digital-media-arts/motion-graphic-design-associate20in20science/"
@@ -954,10 +1016,13 @@
    "url": "https://catalog.sjcc.edu/degrees-certificates/mathematics/"
   }
  },
+ "refused_staged": [
+  "18738"
+ ],
  "staged_from": {
-  "run": "46011334736",
-  "proof": "text sha256 of 84 programs",
+  "run": "46367891299",
+  "proof": "text sha256 of 92 programs",
   "pages_loaded": 0
  },
- "run": "46121988906"
+ "run": "46372535883"
 }
