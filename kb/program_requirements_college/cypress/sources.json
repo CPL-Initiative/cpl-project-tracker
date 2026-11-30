@@ -1696,17 +1696,19 @@
    "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/human-services/addiction-studies-certificate/",
    "title": "Addiction Studies Certificate < Cypress College",
    "h1": "Addiction Studies Certificate",
-   "text_from": "innerText",
+   "text_from": "innerText+tabs",
    "label": {
     "award": 1,
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 22,
-  "text_chars": 4597
+  "text_chars": 4572,
+  "text_truncated": false
  },
  {
   "control_number": "07847",
