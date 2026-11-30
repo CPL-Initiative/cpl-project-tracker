@@ -14,7 +14,9 @@ WHAT this pins:
      in kb/program_requirements_reconcile.json all name the page COBIx checked, so the next capture binds there;
   2. ncl_held_out: a named gap with reason successor_printed is left out of the self-test and counted held_out,
      and its page stays claimed (a fixture shows the false it would otherwise score);
-  3. Orange Coast 32235 is that gap, held, with no pin and no retarget to the 46863 page, and 46863 is not filed;
+  3. Orange Coast 32235 is that gap, held, with no pin and no retarget to the 46863 page; 46863 joins the harvest
+     (Sam, afternoon note of 2026-11-30: add 46863, keep 32235 a named gap) through Orange Coast's added_programs
+     entry, with no closed list, so the catalog lookup reads it from its own page;
   4. replayed on each college's filed capture, every live false the capture reported is now its program's own page
      or a held program, so each reads false 0.
 Run from repo root: python3 tests/program_requirements_seven_falses_s758_test.py
@@ -112,8 +114,22 @@ osrc = {s["control_number"]: s for s in load("orange_coast", "sources.json")}
 check(C.page_stem((osrc["32235"].get("source") or {}).get("url")) != C.page_stem(OCC_AST)
       and "32235" not in C.site_pin_entries("Orange Coast College"),
       "3 32235 is neither filed on nor pinned to the Mathematics 2.0 page")
-check("46863" not in osrc and not os.path.exists(os.path.join(occ, "records", "46863.json")),
-      "3 46863 is not added to the harvest (Sam's call on the sheet)")
+import _program_requirements_reconcile as R  # noqa: E402
+added = (R.load_steps().get("Orange Coast College") or {}).get("added_programs") or {}
+a = added.get("46863") or {}
+check(a.get("title") == "Mathematics 2.0" and C.page_stem(a.get("url")) == C.page_stem(OCC_AST),
+      "3 46863 Mathematics 2.0 is added to Orange Coast's harvest, its page the transfer-degree page (Sam, Nov 30)")
+progs = C.with_added_programs([{"control_number": "32235", "title": "Mathematics", "award": "A.S. T Degree",
+                                "closed_list": [{"code": "MATH A180"}]}], added)
+p46 = [p for p in progs if p["control_number"] == "46863"]
+check([p["control_number"] for p in progs] == ["32235", "46863"] and p46 and p46[0]["closed_list"] == []
+      and p46[0]["shape"] == "adt",
+      "3 college_programs() adds 46863 beside 32235, with no closed list, read as a transfer degree")
+check(C.with_added_programs([{"control_number": "46863", "title": "Mathematics 2.0", "status": "Active"}],
+                            added)[0].get("status") == "Active",
+      "3 where the state's read lists 46863, its row wins and nothing is added")
+check("32235" not in added and g.get("reason") == "successor_printed",
+      "3 32235 stays a named gap, not retired and not added")
 
 # ── 4. each filed capture's live falses, replayed on the new oracle ──────────────────────────────
 for slug in ("chabot", "crafton_hills", "orange_coast"):

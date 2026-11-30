@@ -152,12 +152,37 @@ def college_programs(college: str) -> list[dict]:
     conf = R.load_steps().get(college) or {}
     programs = with_renumbers(group_programs(progs, rows), R.course_renumbers(college),
                               conf.get("prefix_aliases"))
+    programs = with_added_programs(programs, conf.get("added_programs"))
     if conf.get("tabs_with_prose"):
         # The college's pages may name every course in an Overview sentence and keep the course
         # list and its total in a hidden tab (Victor Valley's EMS certificates, S639; best_text).
         for p in programs:
             p["tabs_with_prose"] = True
     return programs
+
+
+ADDED_STATUS = "Added (catalog)"
+
+
+def with_added_programs(programs: list[dict], added: dict | None) -> list[dict]:
+    """The state's programs, and each program a reconcile entry adds to the harvest (added_programs, {control number:
+    {title, award, url, why}}) that the state's read does not already hold. An added program carries no closed list
+    (the state's file lists no course for it), so the catalog lookup reads it from its own page like any other
+    program without one (method catalog_lookup, S748). The state's row wins wherever it lists the control number.
+
+    WHY (S758; Sam, afternoon note of 2026-11-30, part 3): Orange Coast's 2026-27 catalog prints Mathematics 2.0,
+    control number 46863, and the harvest's read of the state's programs does not list it. Sam: add 46863, keep 32235
+    (Mathematics) a named gap (named_gaps_s727.json, successor_printed), never retargeted to 46863's page. Reversible
+    by deleting the entry."""
+    have = {str(p["control_number"]) for p in programs}
+    out = list(programs)
+    for cn, a in sorted((added or {}).items()):
+        if str(cn) in have or not isinstance(a, dict):
+            continue
+        out.append({"control_number": str(cn), "title": a.get("title") or "", "award": a.get("award"),
+                    "status": ADDED_STATUS, "top_code": a.get("top_code"), "shape": shape_of(a.get("award")),
+                    "closed_list": [], "load_id": None, "added": True})
+    return sorted(out, key=lambda p: p["control_number"])
 
 
 def with_renumbers(programs: list[dict], renumbers: dict, aliases: dict | None = None) -> list[dict]:
