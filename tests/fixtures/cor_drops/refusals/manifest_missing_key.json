@@ -1,0 +1,14 @@
+{
+ "expect": "missing bot",
+ "ops": [
+  {
+   "op": "del",
+   "file": "manifest.json",
+   "path": [
+    "folders",
+    0,
+    "bot"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "expect": "collects ['slo']",
+ "ops": [
+  {
+   "op": "set",
+   "file": "grok_columbia/read_20261130120502_p1of1.json",
+   "path": [
+    "collects"
+   ],
+   "value": [
+    "slo"
+   ]
+  }
+ ]
+}

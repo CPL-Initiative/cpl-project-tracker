@@ -1,0 +1,10 @@
+{
+ "expect": "the manifest does not list this folder",
+ "ops": [
+  {
+   "op": "copytree",
+   "from": "grok_columbia",
+   "to": "grok_beta"
+  }
+ ]
+}
