@@ -836,7 +836,8 @@
     }
     ROWS.forEach(function (r) {
       var max = rowMax(r.id, B.bars);
-      box.appendChild(el("p", { cls: "eta-rowlabel", "data-row": r.id, text: r.label + ": " + fmt(rowTotal(r.id, B.bars)) + " in " + n + " days" }));
+      var left = r.id === "programs" ? B.bars.filter(function (b) { return b.change; }).reduce(function (a, b) { return a + (b.counted || 0); }, 0) : 0;
+      box.appendChild(el("p", { cls: "eta-rowlabel", "data-row": r.id, text: r.label + ": " + fmt(rowTotal(r.id, B.bars)) + " in " + n + " days" + (left ? ", not counting the " + fmt(left) + " a counting change added" : "") }));
       var rs = svg("svg", { viewBox: "0 0 " + W + " " + plotH, preserveAspectRatio: "none", width: "100%", class: "eta-row", "data-row": r.id, "aria-hidden": "true" });
       rs.appendChild(svg("line", { x1: padX, x2: W - padX, y1: plotH, y2: plotH, class: "eta-axis" }));
       B.bars.forEach(function (b, i) {
@@ -874,7 +875,7 @@
       }
       legend.appendChild(withTip(el("span", { cls: "eta-key", "data-series": x.id }, [el("span", { cls: "eta-swatch eta-sw-" + x.id, "aria-hidden": "true" }), t]), tips[x.id], false));
     });
-    legend.appendChild(el("span", { cls: "eta-key", "data-series": "counted" }, [el("span", { cls: "eta-swatch eta-sw-counted", "aria-hidden": "true" }), "Programs newly counted as collected (a gap noted or a confidence bar)"]));
+    if (B.bars.some(function (b) { return !b.change && b.counted > 0; })) legend.appendChild(el("span", { cls: "eta-key", "data-series": "counted" }, [el("span", { cls: "eta-swatch eta-sw-counted", "aria-hidden": "true" }), "Programs newly counted as collected (a gap noted or a confidence bar)"]));
     if (B.bars.some(function (b) { return b.change; })) legend.appendChild(el("span", { cls: "eta-key", "data-series": "change" }, [el("span", { cls: "eta-swatch eta-sw-change", "aria-hidden": "true" }), "Counting change (dashed outline, to the row's top): a counting rule moved the count, so it stays out of the 7-day pace"]));
     if (S.costs) legend.appendChild(el("span", { cls: "eta-key", "data-series": "spend" }, [el("span", { cls: "eta-swatch eta-sw-spend", "aria-hidden": "true" }), "Daily spend (line; the scale stops at $1,500; a day marked * has a note, such as October 26 and 27, when a runaway process ran)"]));
     wrap.appendChild(legend);
@@ -1010,7 +1011,7 @@
     row.appendChild(chip("Clear levers", null, function () { var f = freshState(); S.on = f.on; S.factors = f.factors; S.start = f.start; S.twoReads = false; S.open = null; S.catalogParts = f.catalogParts; S.outlineParts = f.outlineParts; redraw("clear"); }, { "data-eta": "clear" }));
     box.appendChild(row);
     var active = LEVERS.filter(function (l) { return S.on[l.id]; });
-    if (!active.length) box.appendChild(el("p", { cls: "eta-note", text: "No lever is on. The dates above are the baseline from the daily count of Active programs complete." }));
+    if (!active.length) box.appendChild(el("p", { cls: "eta-note", text: "No lever is on. The dates above are the baseline from the daily count of Active programs collected." }));
     active.forEach(function (l) {
       box.appendChild(el("div", { cls: "eta-lever", "data-lever": l.id }, [el("h5", { text: l.name + ": " + l.status }),
         el("p", { cls: "eta-note", text: "Affects " + l.effects.join(", ") + ". " + (l.moves ? "If this lands by " + (S.start[l.id] === "now" ? longDate(B.asOf) : longDate(dnum(S.start[l.id]))) + "; a projection, not a partner commitment." : "Does not move this ETA.") }),
@@ -1051,9 +1052,9 @@
     return root;
   }
   function tbaRoot(root, M) {
-    if (!ST.pr) { root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of Active programs complete could not be read, so the clock has no pace to date. Reload the tab to try again."])); return null; }
+    if (!ST.pr) { root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of Active programs collected could not be read, so the clock has no pace to date. Reload the tab to try again."])); return null; }
     var B = base(M, ST.pr, ST.skills);
-    if (!B) root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of Active programs complete holds no day with a count."]));
+    if (!B) root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of Active programs collected holds no day with a count."]));
     return B;
   }
   function view(key, M, host) {

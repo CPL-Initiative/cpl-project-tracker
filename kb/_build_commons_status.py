@@ -1381,7 +1381,10 @@ def build_with_history(root, now=None):
     dk = _safe(docket, root)
     bl = _safe(lambda r: batches(r, queue, dk if isinstance(dk, list) else []), root)
     nb = (next((b for b in bl if not b.get("error")), None) if isinstance(bl, list) else bl)
-    history = record_outcomes(history, outcomes_reading(root))
+    # The course SLO and objective series has one writer, the live read's builder (stamp_outcomes, called from
+    # kb/_build_commons_data_status.py, Sam, 2026-11-30). This build carries the series through as loaded: when it
+    # stamped from its own checkout too, a run that checked out an older live read could push the day's entry back
+    # over a newer one (COBIx on #3998).
     return {"schema": SCHEMA, "written_at": now, "rows": rows, "building": building, "queue": queue,
             "confidence": build_confidence(root), "docket": dk, "batches": bl, "next_batch": nb,
             "credential_list": _safe(credential_list, root), "membership": _safe(membership_gap, root)}, history

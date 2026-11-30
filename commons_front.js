@@ -511,7 +511,7 @@
     var P = M.programs, E = M.collectEta, Q = M.curation;
     var colNote = E.doneN != null
       ? ["Set by program records: about " + fmt(P.left) + " Active programs left at about " + fmt(Math.round(P.pace)) + " a day. Course SLOs and objectives join it once the count of readable courses exists; see ", cardLink("Courses data"), "."]
-      : [E.why === "pace" ? "TBA: Active programs complete did not rise over the last 7 days." : "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days."];
+      : [E.why === "pace" ? "TBA: Active programs collected did not rise over the last 7 days." : "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days."];
     var curNote = Q.day != null
       ? [Q.last ? "Set by " + Q.last.name + ": " + fmt(Q.last.remaining) + " left at about " + fmt(Math.round(Q.last.pace)) + " a day, counting rules, reader fixes and new M-IDs beside a person’s edits." : "Every reference is complete."]
       : [Q.why === "file" ? "TBA: the daily series of the Commons references could not be read."

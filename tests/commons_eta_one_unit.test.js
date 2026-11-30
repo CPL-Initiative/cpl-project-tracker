@@ -107,6 +107,8 @@ const tick = (w) => new Promise((r) => w.setTimeout(r, 0));
   fs.rmSync(tmp, { recursive: true, force: true });
   const DS = fs.readFileSync("kb/_build_commons_data_status.py", "utf8"), WF = fs.readFileSync(".github/workflows/harvest-gap-census.yml", "utf8");
   check("(4) ⭐ the live-read builder stamps the history when it writes the committed file", /f\.write\(dumps\(d\)\)\n    if not a\.out:\n[\s\S]{0,300}stamp_history_outcomes\(a\.root\)/.test(DS));
+  check("(4) ⭐ one writer: the status build carries the outcomes series and never stamps it from its own checkout",
+    !/history = record_outcomes\(history, outcomes_reading\(root\)\)/.test(fs.readFileSync("kb/_build_commons_status.py", "utf8")));
   check("(4) ⭐ the census workflow commits the history it stamps", /git add "\$f"/.test(WF) && /kb\/status\/commons_data\.json kb\/status\/commons_history\.json/.test(WF));
 
   // (5) the render.
@@ -118,10 +120,13 @@ const tick = (w) => new Promise((r) => w.setTimeout(r, 0));
   check("(5) SLO bars draw on the days the count rose", w.document.querySelectorAll('rect[data-part="slo"]').length > 0 && w.document.querySelectorAll('rect[data-part="objectives"]').length > 0);
   const chg = w.document.querySelector('.eta-day[data-day="2026-11-29"] rect[data-part="change"]');
   check("(5) ⭐ Nov 29's newly counted programs are drawn as a counting change", !!chg && /Counting change/.test(txt(w.document.querySelector(".eta-legend"))));
+  const gray = w.document.querySelectorAll('rect[data-part="counted"]').length, key = !!w.document.querySelector('.eta-key[data-series="counted"]');
+  check("(5) the gray newly-counted key shows exactly when a day draws a gray segment", gray > 0 === key, [gray, key]);
+  check("(5) the programs row says a counting change is not in its total", /not counting the 1,881 a counting change added/.test(txt(w.document.querySelector('.eta-rowlabel[data-row="programs"]'))), txt(w.document.querySelector('.eta-rowlabel[data-row="programs"]')));
   const heads = Array.from(w.document.querySelectorAll(".eta-daytable th[scope=col]")).map(txt);
   check("(5) the table carries newly complete, newly counted, SLOs and objectives", ["Programs newly complete", "Programs newly counted as collected", "Course student learning outcomes (SLOs) added", "Course objectives added"].every((h) => heads.indexOf(h) >= 0), heads);
   check("(5) ⭐ the fixed SLO estimate is gone once both weeks are measured", B.outMeasured.soonest && B.outMeasured.latest && !/fixed estimate|2,530|courses a night, from reading/.test(txt(root)), txt(root).match(/.{60}fixed estimate.{60}/));
-  check("(5) no page text says the date comes from complete alone", !/dated from the daily count of Active programs complete|7-day complete ÷ 7/.test(txt(root)));
+  check("(5) no page text says the date comes from complete alone", !/(daily count of|baseline from the daily count of) Active programs complete|7-day complete ÷ 7/.test(txt(root)));
 
   let fail = 0;
   results.forEach(([n, ok, info]) => { console.log((ok ? "ok   " : "FAIL ") + n + (ok || info === undefined ? "" : "\n       " + JSON.stringify(info))); if (!ok) fail++; });
