@@ -71,7 +71,29 @@
     28.0
    ],
    "against": "program",
-   "why": []
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     51.0,
+     52.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     24.0,
+     24.0
+    ],
+    "why": [],
+    "fill": [
+     8.0,
+     9.0
+    ]
+   }
   },
   "repeated": {
    "codes": [],
@@ -92,6 +114,9 @@
    "not_verbatim": [],
    "pass": true
   },
+  "degree": {
+   "status": "read"
+  },
   "pass": true
  },
  "record": {
@@ -110,7 +135,7 @@
    },
    "ge_units": {
     "min": 24,
-    "max": 34
+    "max": 24
    },
    "electives_fill_degree": true,
    "outcomes": [],
@@ -215,5 +240,20 @@
    "The page also states that a minimum of 12 units must be completed at El Camino College."
   ]
  },
- "extracted_run": "38631686677"
+ "extracted_run": 46326569714,
+ "reconciled": [
+  {
+   "field": "ge_units",
+   "was": {
+    "min": 24,
+    "max": 34
+   },
+   "now": {
+    "min": 24,
+    "max": 24
+   },
+   "words": "ECC GE: 24 units\n\nRequired for local degrees (AA and AS).\n\nCal-GETC: 34 units\n\nRequired for transfer degrees"
+  }
+ ],
+ "read_run": "38631686677"
 }

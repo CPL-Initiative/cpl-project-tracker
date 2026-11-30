@@ -50,23 +50,42 @@ MOVED_S739 = ("02513", "02515", "02517")
 moved = {cn for cn in MOVED_S739 if W.S.passes_live((W._load(cn) or {}).get("score"))}
 check(moved in (set(), set(MOVED_S739)), "S739's three moved together or not at all: %s" % sorted(moved))
 
+# S756's free reconcile 46326569714 refiled 38839 Entrepreneurial Studies A.S. and 43992 Hybrid, Electric and
+# Alternative Fuels A.S. with general education at 24, the ECC GE the catalog prints for a local A.A. or A.S. (it was
+# 24-34, Cal-GETC's 34 being for transfer degrees). The fix is right, and nothing else in either record moved. Until a
+# load posts run 46326569714 the live rows carry the older run, so on_live_run holds both and they leave the claims;
+# once it posts, each stands again with its gap. Read in either state, the two together.
+RECONCILED_S756 = ("38839", "43992")
+lagging = {cn for cn in RECONCILED_S756 if not W.on_live_run(W._load(cn))}
+check(lagging in (set(), set(RECONCILED_S756)), "S756's two lag their live rows together or not at all: %s"
+      % sorted(lagging))
+for cn in RECONCILED_S756:
+    f = W._load(cn)
+    check(f["extracted_run"] == 46326569714 and f.get("reconciled") == [{
+        "field": "ge_units", "was": {"min": 24, "max": 34}, "now": {"min": 24, "max": 24},
+        "words": f["reconciled"][0]["words"]}] and "ECC GE: 24 units" in f["reconciled"][0]["words"]
+          and "local degrees" in f["reconciled"][0]["words"] and f["award"].endswith("A.S. Degree"),
+          "%s: S756's reconcile changed its general education alone, to the local degree's 24" % cn)
+held_now = moved | lagging
+
 members = W.census_members(CENSUS_AT_PLAN)
 check(set(members) == set(ROWS) | HELD and len(members) == 22 and not set(W.PERSON) & set(members),
       "the fixture gives the 22 keys")
 pr = W.precision(CENSUS_AT_PLAN)
-check(pr["read"] == 22 and pr["right"] == 22 - len(moved)
-      and sorted(w[0] for w in pr["wrong"]) == sorted(moved) and all(w[2] == "none" for w in pr["wrong"]),
-      "precision 22 of 22, less the three S739 passed: %s" % pr["wrong"])
+check(pr["read"] == 22 and pr["right"] == 22 - len(held_now)
+      and sorted(w[0] for w in pr["wrong"]) == sorted(held_now) and all(w[2] == "none" for w in pr["wrong"]),
+      "precision 22 of 22, less the three S739 passed and S756's two lagging: %s" % pr["wrong"])
 
 cc = W.claim_checks(CENSUS_AT_PLAN)
-check(cc["counts"] == {"stands": 14 - len(moved)} and not cc["not_standing"], "14 claims stand, less S739's three")
+check(cc["counts"] == {"stands": 14 - len(held_now)} and not cc["not_standing"],
+      "14 claims stand, less S739's three and S756's two lagging")
 src = W._sources()
 s2 = copy.deepcopy(src)
 s2['43992']["codes_found"] = [c for c in s2['43992']["codes_found"] if c != 'ATEC26']
 check(W.claim(W._load('43992'), s2) == "a named course not found", "a named course the capture lacks holds it")
 
 bd = W.boundaries(CENSUS_AT_PLAN)
-check(not bd["wrong"] and sum(bd["counts"].values()) == 3 * (14 - len(moved)),
+check(not bd["wrong"] and sum(bd["counts"].values()) == 3 * (14 - len(held_now)),
       "every boundary reading names no gap: %s" % bd)
 
 with open(RECEIPT, encoding="utf-8") as fh:
@@ -91,11 +110,16 @@ for r in rec["records"]:
     else:
         check(__import__("_receipt_fields").receipt_view(img["checks"]) == __import__("_receipt_fields").receipt_view(r["after_image"]["checks"]), "%s: the load posts the receipt's after-image" % r["control_number"])
         check(img["checks"].get("gaps") == [r["moves_to"]], "%s: the image carries its one gap" % r["control_number"])
-    check(img["record"] == r["before_image"]["record"], "%s: the record is unchanged" % r["control_number"])
+    before = copy.deepcopy(r["before_image"]["record"])
+    if r["control_number"] in RECONCILED_S756:
+        before["program"]["ge_units"] = {"min": 24, "max": 24}
+    check(img["record"] == before, "%s: the record is unchanged (S756's two but their general education)"
+          % r["control_number"])
 
 check(not any(W.scorer_passes(W._load(cn)) for cn in ROWS if cn not in moved),
       "the scorer passes none of the rows (#3753's MAJOR)")
-check(all(W.on_live_run(W._load(cn)) for cn in ROWS), "every row is on its live run")
+check(all(W.on_live_run(W._load(cn)) for cn in ROWS if cn not in lagging),
+      "every row is on its live run, S756's two once a load posts their reconcile")
 # S742: the Acalog road reads site_pages pins, and paid read 46007782666 moved Photography certificate 19883 to its
 # own page (poid 3640), so 02512, the Photography A.S., is alone on its page since. Read in either state.
 shared = W.shared_with("02512")

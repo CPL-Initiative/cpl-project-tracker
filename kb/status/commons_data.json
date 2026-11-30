@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-30T01:18:12Z",
+ "written_at": "2026-11-30T00:40:41Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -158,8 +158,8 @@
   "coe": "The regional labor market crosswalk is committed but not yet read per college here.",
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
-  "slo": "Course SLO reads are committed for 36 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-  "objectives": "Course objectives are committed for 26 hosts (ccc, cccd, chabot, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_solano, elumen_westhillslemoore, elumen_westvalley, hancockcollege, laccd, lan, laspositas, palomar, rccd, redwoods, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
+  "slo": "Course SLO reads are committed for 29 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
+  "objectives": "Course objectives are committed for 19 hosts (ccc, cccd, chabot, craftonhills, cuesta, elumen_bakersfield, hancockcollege, laccd, lan, laspositas, palomar, rccd, redwoods, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
   "colleges": 118,
@@ -168,11 +168,11 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 19230,
-  "gap": 3105,
+  "passing": 19239,
+  "gap": 3096,
   "with_gap": 117,
-  "cost_usd": 1346.77,
-  "passed_at_read": 16642,
+  "cost_usd": 1347.21,
+  "passed_at_read": 16647,
   "cost_receipts": 118,
   "spent_usd": 1254.88,
   "spent_runs": 285,
@@ -189,9 +189,9 @@
  },
  "census_check": {
   "universe": 22335,
-  "passing": 17037,
-  "gap": 3105,
-  "collected_with_gaps": 2193,
+  "passing": 17042,
+  "gap": 3096,
+  "collected_with_gaps": 2197,
   "discontinued": 0
  },
  "census_live": {
@@ -433,9 +433,7 @@
    },
    "programs_file": "kb/status/commons_data_programs/antelope_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/antelope_valley.outcomes.json",
-   "outline_system": [
-    "elumen_public_view"
-   ],
+   "outline_system": null,
    "objectives_printed": null,
    "read_at": "2026-11-25T12:19:48Z",
    "read_kind": "capture",
@@ -487,13 +485,7 @@
      "cost_usd": 14.11,
      "platform": "elumen"
     },
-    "slo_read": {
-     "run": "46312672023",
-     "at": "2026-11-30T00:23:30Z",
-     "system": "elumen_public_view",
-     "source_kind": "course_outline",
-     "file": "kb/course_outcomes/elumen_avc/read_46312672023_p1of1.json"
-    },
+    "slo_read": null,
     "plo_programs": 131,
     "ppm_member": null,
     "maps": {
@@ -2205,9 +2197,7 @@
    },
    "programs_file": "kb/status/commons_data_programs/college_of_marin.json",
    "outcomes_file": "kb/status/commons_data_programs/college_of_marin.outcomes.json",
-   "outline_system": [
-    "elumen_public_view"
-   ],
+   "outline_system": null,
    "objectives_printed": null,
    "read_at": "2026-11-23T08:05:14Z",
    "read_kind": "capture",
@@ -2258,13 +2248,7 @@
      "cost_usd": 6.13,
      "platform": "elumen"
     },
-    "slo_read": {
-     "run": "46312672023",
-     "at": "2026-11-29T23:28:59Z",
-     "system": "elumen_public_view",
-     "source_kind": "course_outline",
-     "file": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json"
-    },
+    "slo_read": null,
     "plo_programs": 89,
     "ppm_member": null,
     "maps": {
@@ -3739,9 +3723,7 @@
    },
    "programs_file": "kb/status/commons_data_programs/de_anza.json",
    "outcomes_file": "kb/status/commons_data_programs/de_anza.outcomes.json",
-   "outline_system": [
-    "elumen_public_view"
-   ],
+   "outline_system": null,
    "objectives_printed": null,
    "read_at": "2026-11-26T08:16:19Z",
    "read_kind": "capture",
@@ -3792,13 +3774,7 @@
      "cost_usd": 17.32,
      "platform": "elumen"
     },
-    "slo_read": {
-     "run": "46312672023",
-     "at": "2026-11-29T22:45:58Z",
-     "system": "elumen_public_view",
-     "source_kind": "course_outline",
-     "file": "kb/course_outcomes/elumen_deanza/read_46312672023_p1of2.json"
-    },
+    "slo_read": null,
     "plo_programs": 13,
     "ppm_member": {
      "host": "program-maps.deanza.edu",
@@ -4048,11 +4024,11 @@
    "harvested": true,
    "slug": "el_camino",
    "programs": 189,
-   "passing": 128,
-   "gap": 61,
+   "passing": 137,
+   "gap": 52,
    "causes": {
-    "no_closed_list": 52,
-    "page_not_found": 9
+    "no_closed_list": 28,
+    "page_not_found": 24
    },
    "census_causes": {
     "no_closed_list": 52,
@@ -4070,10 +4046,10 @@
    "outcomes_file": null,
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-27T13:03:13Z",
+   "read_at": "2026-11-30T00:04:03Z",
    "read_kind": "capture",
-   "cost_usd": 8.09,
-   "passed_at_read": 99,
+   "cost_usd": 8.53,
+   "passed_at_read": 104,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -4082,11 +4058,11 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 135,
-   "found": 126,
-   "extracted": 126,
+   "found": 159,
+   "extracted": 135,
    "errors": 0,
    "failed_checks": {
-    "coverage": 0,
+    "coverage": 4,
     "invented": 0,
     "arithmetic": 27,
     "repeated": 0,
@@ -4098,21 +4074,21 @@
    "capture_root": "http://catalog.elcamino.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1424.0,
-   "run": "46007782666",
+   "read_seconds": 1422.0,
+   "run": "46326569714",
    "levers": {
-    "program_course_file_check": 52,
-    "reader_page_search": 9
+    "program_course_file_check": 28,
+    "reader_page_search": 24
    },
    "collection": {
     "program_reader": {
-     "records": 126,
+     "records": 135,
      "models": {
-      "claude-opus-5-5": 126
+      "claude-opus-5-5": 135
      },
-     "run": "46007782666",
-     "at": "2026-11-27T13:03:13Z",
-     "cost_usd": 8.09,
+     "run": "46326569714",
+     "at": "2026-11-30T00:04:03Z",
+     "cost_usd": 8.53,
      "platform": "acalog"
     },
     "slo_read": null,
@@ -5826,9 +5802,7 @@
    },
    "programs_file": "kb/status/commons_data_programs/lemoore.json",
    "outcomes_file": "kb/status/commons_data_programs/lemoore.outcomes.json",
-   "outline_system": [
-    "elumen_public_view"
-   ],
+   "outline_system": null,
    "objectives_printed": null,
    "read_at": "2026-11-29T06:37:05Z",
    "read_kind": "capture",
@@ -5879,13 +5853,7 @@
      "cost_usd": 5.12,
      "platform": "elumen"
     },
-    "slo_read": {
-     "run": "46312672023",
-     "at": "2026-11-30T00:58:35Z",
-     "system": "elumen_public_view",
-     "source_kind": "course_outline",
-     "file": "kb/course_outcomes/elumen_westhillslemoore/read_46312672023_p1of1.json"
-    },
+    "slo_read": null,
     "plo_programs": 66,
     "ppm_member": {
      "host": "programmap.lemoorecollege.edu",
@@ -8876,9 +8844,7 @@
    },
    "programs_file": "kb/status/commons_data_programs/porterville.json",
    "outcomes_file": "kb/status/commons_data_programs/porterville.outcomes.json",
-   "outline_system": [
-    "elumen_public_view"
-   ],
+   "outline_system": null,
    "objectives_printed": null,
    "read_at": "2026-11-19T08:09:02Z",
    "read_kind": "capture",
@@ -8925,13 +8891,7 @@
      "cost_usd": 6.0,
      "platform": "pdf"
     },
-    "slo_read": {
-     "run": "46312672023",
-     "at": "2026-11-30T00:44:44Z",
-     "system": "elumen_public_view",
-     "source_kind": "course_outline",
-     "file": "kb/course_outcomes/elumen_porterville/read_46312672023_p1of1.json"
-    },
+    "slo_read": null,
     "plo_programs": 68,
     "ppm_member": {
      "host": "pathwaysmap.portervillecollege.edu",
@@ -10996,9 +10956,7 @@
    },
    "programs_file": "kb/status/commons_data_programs/solano_community.json",
    "outcomes_file": "kb/status/commons_data_programs/solano_community.outcomes.json",
-   "outline_system": [
-    "elumen_public_view"
-   ],
+   "outline_system": null,
    "objectives_printed": null,
    "read_at": "2026-11-26T14:33:58Z",
    "read_kind": "capture",
@@ -11055,13 +11013,7 @@
      "cost_usd": 13.23,
      "platform": "pdf"
     },
-    "slo_read": {
-     "run": "46312672023",
-     "at": "2026-11-29T23:51:27Z",
-     "system": "elumen_public_view",
-     "source_kind": "course_outline",
-     "file": "kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json"
-    },
+    "slo_read": null,
     "plo_programs": 153,
     "ppm_member": null,
     "maps": {
@@ -11590,9 +11542,7 @@
    },
    "programs_file": "kb/status/commons_data_programs/west_valley.json",
    "outcomes_file": "kb/status/commons_data_programs/west_valley.outcomes.json",
-   "outline_system": [
-    "elumen_public_view"
-   ],
+   "outline_system": null,
    "objectives_printed": null,
    "read_at": "2026-11-25T11:15:42Z",
    "read_kind": "capture",
@@ -11639,13 +11589,7 @@
      "cost_usd": 11.34,
      "platform": "custom_html"
     },
-    "slo_read": {
-     "run": "46312672023",
-     "at": "2026-11-29T22:02:50Z",
-     "system": "elumen_public_view",
-     "source_kind": "course_outline",
-     "file": "kb/course_outcomes/elumen_westvalley/read_46312672023_p1of1.json"
-    },
+    "slo_read": null,
     "plo_programs": 135,
     "ppm_member": {
      "host": "programmapper.westvalley.edu",
@@ -19033,8 +18977,8 @@
    "slo_on_active": 29634,
    "obj_on_active": 22844,
    "active": 88736,
-   "slo_colleges": 59,
-   "obj_colleges": 49,
+   "slo_colleges": 52,
+   "obj_colleges": 42,
    "colleges": 118
   },
   "groups": [
@@ -19220,8 +19164,8 @@
       "id": 116,
       "slug": "west_valley",
       "courses": 904,
-      "slo": 933,
-      "obj": 933,
+      "slo": 0,
+      "obj": 0,
       "link": true,
       "system": "eLumen",
       "url": "https://westvalley.elumenapp.com/public/"
@@ -19231,8 +19175,8 @@
       "id": 47,
       "slug": "de_anza",
       "courses": 803,
-      "slo": 1785,
-      "obj": 1786,
+      "slo": 0,
+      "obj": 0,
       "link": false,
       "system": "eLumen",
       "note": "Its registry link field is empty; the address is proposed below.",
@@ -19243,8 +19187,8 @@
       "id": 34,
       "slug": "college_of_marin",
       "courses": 676,
-      "slo": 1264,
-      "obj": 1023,
+      "slo": 0,
+      "obj": 0,
       "link": true,
       "system": "eLumen",
       "url": "https://marin.elumenapp.com/public/"
@@ -19254,8 +19198,8 @@
       "id": 109,
       "slug": "solano_community",
       "courses": 673,
-      "slo": 896,
-      "obj": 904,
+      "slo": 0,
+      "obj": 0,
       "link": true,
       "system": "eLumen",
       "url": "https://solano.elumenapp.com/public/"
@@ -19265,8 +19209,8 @@
       "id": 19,
       "slug": "antelope_valley",
       "courses": 620,
-      "slo": 1112,
-      "obj": 1116,
+      "slo": 0,
+      "obj": 0,
       "link": true,
       "system": "eLumen",
       "url": "https://avc.elumenapp.com/catalog"
@@ -19276,8 +19220,8 @@
       "id": 92,
       "slug": "porterville",
       "courses": 357,
-      "slo": 577,
-      "obj": 563,
+      "slo": 0,
+      "obj": 0,
       "link": true,
       "system": "eLumen"
      },
@@ -19286,8 +19230,8 @@
       "id": 114,
       "slug": "lemoore",
       "courses": 288,
-      "slo": 413,
-      "obj": 437,
+      "slo": 0,
+      "obj": 0,
       "link": true,
       "system": "eLumen"
      }

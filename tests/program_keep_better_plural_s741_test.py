@@ -70,6 +70,11 @@ EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1805,)
 # S756: Delta's free reconcile (run 46313940813) refiled 33038 Art History on its own page, whose title holds
 # 32297 "History": one more of the same class, and no other college moves.
 EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1806,)
+# S756: El Camino's recapture and pin read (46318964087, 46322570435) and its reconcile (46326569714) filed six more
+# pages of the same class: 02483 Business Administration on 02489 Business Office Administration; 02488 Real Estate
+# on 13432 Real Estate: Appraisal and on 13433 Real Estate: Mortgage Brokerage; 13438 Program Administration on 19890
+# Administration of Justice; 19862 Real Estate on 19863 Real Estate: Appraisal; 32165 History on 32354 Art History.
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1812,)
 WRONG = [("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
 # The 2.0 degree's page Coastline's reconcile entry pins for 43057 (site_pages), where paid read 46119872022 filed it.
 COAST_PIN = ("https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"
