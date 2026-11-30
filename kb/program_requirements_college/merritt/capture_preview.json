@@ -1,0 +1,810 @@
+{
+ "college": "Merritt College",
+ "catalog_url": "https://mc.curriqunet.com/catalog/iq/48767",
+ "platform": "curriqunet",
+ "catalog_year": "2026-2027",
+ "programs": 83,
+ "with_closed_list": 81,
+ "started": "2026-11-30T06:20:55Z",
+ "curriqunet": {
+  "catalog": 10549,
+  "view_prefix": "https://mc.curriqunet.com/catalog/iq/",
+  "errors": [],
+  "sections": [
+   "Associate Degrees and Certificates",
+   "Courses and Programs"
+  ],
+  "nodes_read": 36,
+  "calls": 72,
+  "entries": 179,
+  "stopped_at_cap": false,
+  "same_title_entries": 1,
+  "group_ends": {
+   "pages": 6,
+   "lines": 6
+  },
+  "entries_read": 178,
+  "twin_ids": {
+   "49657": [
+    49653
+   ]
+  },
+  "failed_calls": 0
+ },
+ "pages_read": 178,
+ "pages_listed": 178,
+ "pages_answered": 178,
+ "listing_failed": 0,
+ "banner_h1": null,
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 81,
+   "hits": 2,
+   "recall": 0.025,
+   "false": 3,
+   "false_off_own": 77,
+   "false_no_claims": 77,
+   "shared": 0,
+   "false_matches": [
+    {
+     "control_number": "36826",
+     "title": "Bridge to Credit ESOL",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49136/49353"
+    },
+    {
+     "control_number": "37798",
+     "title": "Research Skills",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49139/49530"
+    },
+    {
+     "control_number": "39761",
+     "title": "Computer Science and Information Systems Career Readiness",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/cis/49280"
+    },
+    {
+     "control_number": "01192",
+     "title": "Basic Landscape Horticulture",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49138/49475",
+     "h1": "Basic Landscape Horticulture - Certificate of Achievement"
+    },
+    {
+     "control_number": "01195",
+     "title": "Accounting",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49127/49215",
+     "h1": "Accounting - A.A. Degree"
+    },
+    {
+     "control_number": "01196",
+     "title": "Business Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49127/49218",
+     "h1": "Business Management - Certificate of Achievement"
+    },
+    {
+     "control_number": "01197",
+     "title": "Real Estate",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49149/49628",
+     "h1": "Real Estate - A.A. Degree"
+    },
+    {
+     "control_number": "01208",
+     "title": "Nursing",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/nursing-courses/nursing-program",
+     "h1": "Nursing - A.S. Degree"
+    },
+    {
+     "control_number": "01210",
+     "title": "Radiologic Science",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49148/49619",
+     "h1": "Radiologic Science - A.S. Degree"
+    },
+    {
+     "control_number": "01212",
+     "title": "Dietary Manager",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/nutr/49590",
+     "h1": "Dietary Manager - Certificate of Achievement"
+    },
+    {
+     "control_number": "01213",
+     "title": "Paralegal Studies",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49145/49603",
+     "h1": "Paralegal Studies - A.A. Degree"
+    },
+    {
+     "control_number": "01226",
+     "title": "Administration of Justice: Police Science",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49122/49155",
+     "h1": "Administration of Justice: Police Science - A.A. Degree"
+    },
+    {
+     "control_number": "01227",
+     "title": "Child Development",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49128/49246",
+     "h1": "Child Development - A.A. Degree"
+    },
+    {
+     "control_number": "01231",
+     "title": "African American Studies",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49176/49178",
+     "h1": "African American Studies - A.A. Degree"
+    },
+    {
+     "control_number": "09040",
+     "title": "Nursery Management",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49138/49483",
+     "h1": "Nursery Management  - A.S. Degree"
+    },
+    {
+     "control_number": "09042",
+     "title": "Landscape Design and Construction",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49138/49479",
+     "h1": "Landscape Design and Construction - A.S. Degree"
+    },
+    {
+     "control_number": "09050",
+     "title": "Community Social Services/Substance Abuse",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49131/49315",
+     "h1": "Community Social Services/Substance Abuse - A.A. Degree"
+    },
+    {
+     "control_number": "09051",
+     "title": "Administration of Justice: Corrections",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49122/49153",
+     "h1": "Administration of Justice: Corrections - A.A. Degree"
+    },
+    {
+     "control_number": "09054",
+     "title": "Health Sciences",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49126/49729",
+     "h1": "Health Sciences - A.S. Degree"
+    },
+    {
+     "control_number": "09055",
+     "title": "Natural Sciences",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49146/49609",
+     "h1": "Natural Sciences - A.S. Degree"
+    }
+   ],
+   "no_claims_matches": [
+    {
+     "control_number": "01192",
+     "title": "Basic Landscape Horticulture",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49138/49475",
+     "h1": "Basic Landscape Horticulture - Certificate of Achievement"
+    },
+    {
+     "control_number": "01195",
+     "title": "Accounting",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49127/49215",
+     "h1": "Accounting - A.A. Degree"
+    },
+    {
+     "control_number": "01196",
+     "title": "Business Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49127/49218",
+     "h1": "Business Management - Certificate of Achievement"
+    },
+    {
+     "control_number": "01197",
+     "title": "Real Estate",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49149/49628",
+     "h1": "Real Estate - A.A. Degree"
+    },
+    {
+     "control_number": "01208",
+     "title": "Nursing",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/nursing-courses/nursing-program",
+     "h1": "Nursing - A.S. Degree"
+    },
+    {
+     "control_number": "01210",
+     "title": "Radiologic Science",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49148/49619",
+     "h1": "Radiologic Science - A.S. Degree"
+    },
+    {
+     "control_number": "01212",
+     "title": "Dietary Manager",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/nutr/49590",
+     "h1": "Dietary Manager - Certificate of Achievement"
+    },
+    {
+     "control_number": "01213",
+     "title": "Paralegal Studies",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49145/49603",
+     "h1": "Paralegal Studies - A.A. Degree"
+    },
+    {
+     "control_number": "01226",
+     "title": "Administration of Justice: Police Science",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49122/49155",
+     "h1": "Administration of Justice: Police Science - A.A. Degree"
+    },
+    {
+     "control_number": "01227",
+     "title": "Child Development",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49128/49246",
+     "h1": "Child Development - A.A. Degree"
+    },
+    {
+     "control_number": "01231",
+     "title": "African American Studies",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49176/49178",
+     "h1": "African American Studies - A.A. Degree"
+    },
+    {
+     "control_number": "09040",
+     "title": "Nursery Management",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49138/49483",
+     "h1": "Nursery Management  - A.S. Degree"
+    },
+    {
+     "control_number": "09042",
+     "title": "Landscape Design and Construction",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49138/49479",
+     "h1": "Landscape Design and Construction - A.S. Degree"
+    },
+    {
+     "control_number": "09050",
+     "title": "Community Social Services/Substance Abuse",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49131/49315",
+     "h1": "Community Social Services/Substance Abuse - A.A. Degree"
+    },
+    {
+     "control_number": "09051",
+     "title": "Administration of Justice: Corrections",
+     "award": "A.A. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49122/49153",
+     "h1": "Administration of Justice: Corrections - A.A. Degree"
+    },
+    {
+     "control_number": "09054",
+     "title": "Health Sciences",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49126/49729",
+     "h1": "Health Sciences - A.S. Degree"
+    },
+    {
+     "control_number": "09055",
+     "title": "Natural Sciences",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49146/49609",
+     "h1": "Natural Sciences - A.S. Degree"
+    },
+    {
+     "control_number": "11693",
+     "title": "Landscape And Parks Maintenance",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49138/49476",
+     "h1": "Landscape and Parks Maintenance  - A.S. Degree"
+    },
+    {
+     "control_number": "12299",
+     "title": "Dietetic Technology",
+     "award": "A.S. Degree",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/nutr/49591",
+     "h1": "Dietetic Technology - A.S. Degree"
+    },
+    {
+     "control_number": "22010",
+     "title": "Landscape and Parks Maintenance",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "page": "https://mc.curriqunet.com/catalog/iq/48441/49120/49138/49477",
+     "h1": "Landscape and Parks Maintenance  - Certificate of Achievement"
+    }
+   ],
+   "searches": false,
+   "score": 0,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 2,
+  "by_result": {
+   "not_matched": 2
+  },
+  "found": 0,
+  "found_active": 0,
+  "found_pages": 0,
+  "found_programs": [],
+  "other_programs": [
+   {
+    "control_number": "09043",
+    "title": "Business Administration",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33054",
+    "title": "Psychology",
+    "award": "A.A- T Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://mc.curriqunet.com/catalog/iq/48441/48770/psychologyaat, https://mc.curriqunet.com/catalog/iq/48441/49120/49147/49614"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 72,
+   "right": 1,
+   "wrong": 3,
+   "not_found": 68,
+   "recall": 0.014,
+   "wrongs": [
+    {
+     "control_number": "36826",
+     "title": "Bridge to Credit ESOL",
+     "award": "Noncredit program",
+     "found": "https://mc.curriqunet.com/catalog/iq/48441/49120/49136/49353",
+     "read_from": "https://mc.curriqunet.com/catalog/iq/48441/48770/48793"
+    },
+    {
+     "control_number": "37798",
+     "title": "Research Skills",
+     "award": "Noncredit program",
+     "found": "https://mc.curriqunet.com/catalog/iq/48441/49120/49139/49530",
+     "read_from": "https://mc.curriqunet.com/catalog/iq/48441/48770/48851"
+    },
+    {
+     "control_number": "39761",
+     "title": "Computer Science and Information Systems Career Readiness",
+     "award": "Noncredit program",
+     "found": "https://mc.curriqunet.com/catalog/iq/48441/49120/cis/49280",
+     "read_from": "https://mc.curriqunet.com/catalog/iq/48441/48770/48805"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "36826",
+     "title": "Bridge to Credit ESOL",
+     "award": "Noncredit program",
+     "found": "https://mc.curriqunet.com/catalog/iq/48441/49120/49136/49353",
+     "read_from": "https://mc.curriqunet.com/catalog/iq/48441/48770/48793"
+    },
+    {
+     "control_number": "37798",
+     "title": "Research Skills",
+     "award": "Noncredit program",
+     "found": "https://mc.curriqunet.com/catalog/iq/48441/49120/49139/49530",
+     "read_from": "https://mc.curriqunet.com/catalog/iq/48441/48770/48851"
+    },
+    {
+     "control_number": "39761",
+     "title": "Computer Science and Information Systems Career Readiness",
+     "award": "Noncredit program",
+     "found": "https://mc.curriqunet.com/catalog/iq/48441/49120/cis/49280",
+     "read_from": "https://mc.curriqunet.com/catalog/iq/48441/48770/48805"
+    }
+   ],
+   "raw_wrong": 3,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 1,
+   "filed": 0,
+   "unfiled": {}
+  }
+ },
+ "loads": 787,
+ "seconds": 3773.8,
+ "found": 81,
+ "by_method": {
+  "no_closed_list": 2,
+  "sitemap_page": 81
+ },
+ "shared_pages": {},
+ "not_found": [],
+ "page_claimed": [],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 0,
+  "0.8-1.0": 0,
+  "1.0": 81
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/merritt",
+  "kept": 78,
+  "kept_moved": 0,
+  "programs": 3,
+  "list": [
+   {
+    "control_number": "01231",
+    "title": "African American Studies",
+    "award": "A.A. Degree",
+    "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48780",
+    "coverage": 1.0,
+    "was_url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48780",
+    "was_coverage": 0.958,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "19145",
+    "title": "California General Education Transfer Curriculum (Cal-GETC)",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/49733",
+    "coverage": 1.0,
+    "was_url": "https://mc.curriqunet.com/catalog/iq/48441/48770/49733",
+    "was_coverage": 0.963,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "33371",
+    "title": "Social and Behavioral Sciences",
+    "award": "A.A. Degree",
+    "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48852",
+    "coverage": 1.0,
+    "was_url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48852",
+    "was_coverage": 0.962,
+    "was_method": "sitemap_page"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "01192": {
+   "sha256": "fce48846c4c7e9f46192f4e1ea9ec03626c3288bed1497cd9852569ddcdb6237",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48791"
+  },
+  "01195": {
+   "sha256": "83e8b778a50b88811b3cba7d1d3596e90a96f4ab0b74e126a70aa84ae39877e9",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48772"
+  },
+  "01196": {
+   "sha256": "efcd85a80f66cf41a696662cb522bc2ab638b7c4c34d832202920f2c1436a06a",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48795"
+  },
+  "01197": {
+   "sha256": "e79b829cdfed108a0172acb5bfd9fb7356a35389a54ba21a313cde0c5e490c8d",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48849"
+  },
+  "01208": {
+   "sha256": "03a9bde3354ef669f584ca7e76eb77f278657ee3f86add2a5b211d5728780bff",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48840"
+  },
+  "01210": {
+   "sha256": "2df266ef9e0eedc362911eb7fb6669c4262d638e019547cb6eb6dc3a110db42b",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48847"
+  },
+  "01212": {
+   "sha256": "47a2cb411a3b137696faba0ae59e4aefb9491cb9eac36586c6f00c2190adf182",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48809"
+  },
+  "01213": {
+   "sha256": "39df777a1eaa5a21e6e340477e0a61fc05837d53bf4a22ba0c70132953804134",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48843"
+  },
+  "01226": {
+   "sha256": "913ab256b26fe5987e1810fefea729b6033b67744fcbfccfc8894f531f06cd36",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48777"
+  },
+  "01227": {
+   "sha256": "7e22e84ff7e6706bf5a80f80bc662a7d9ddc605d2cd1154914f917df36a95cb2",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48797"
+  },
+  "01231": {
+   "sha256": "a779a57473e9c06c6e53321691a36c165b52377eb555789d4c7897328d709af7",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48780"
+  },
+  "09040": {
+   "sha256": "1f48811bfb8d15fae4c862bc70409a94b1cb38943d4f4e9380bf1db28c8f9387",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48838"
+  },
+  "09042": {
+   "sha256": "86d3c8842c3d185ed59ce1693789f3b9ac343c9d25afb176b94a3d2973fbb621",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48831"
+  },
+  "09050": {
+   "sha256": "2a862071cfefefc88abb5027de03291a002ad52f20a76450c2aaa8792554bb15",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48800"
+  },
+  "09051": {
+   "sha256": "a5af21480d08b7dea23abaa7a2f0008e73b0588a0b1c2c4fe92bebd25a985c53",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48775"
+  },
+  "09054": {
+   "sha256": "d02c054b9a50f433bb17e69e1839b444af2350436bbb0a686425950ad59b0e52",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48821"
+  },
+  "09055": {
+   "sha256": "0b16ed68e1eba2adf0941908a05e47a6c3ffc3b91e8654423ba1220f29a73c39",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48837"
+  },
+  "11693": {
+   "sha256": "f89fbf9bc68db685e04a76238c3d315ba3e2a2787721bf53e2f778ec275eb6f1",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48828"
+  },
+  "12299": {
+   "sha256": "fb63f49695c81f0aa2daf1f441e8af265fccb69afb596d10ea1f84fc0d6e6cff",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48810"
+  },
+  "19145": {
+   "sha256": "5e7dde29f62c00f77cc18cfb9c1b1b3d30542dcae0a22b400a51173132b687e9",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/49733"
+  },
+  "22010": {
+   "sha256": "8a324dc846bc79d9927943ecf80e2701bd8ec0fa44a503a0a08400b4182f1916",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48829"
+  },
+  "22011": {
+   "sha256": "c7d610b76acf6512d68de259143eb8b691424000ed2dc3deef3707064180fe3c",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48832"
+  },
+  "22012": {
+   "sha256": "d249020ff0992b110bf96414cab472361848e85da89e79edd3e1ee31c2e16d9e",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48839"
+  },
+  "22015": {
+   "sha256": "390bd5a54936510e39e92245174ef53f35b620f5ce23e2aed41f960660a72d3d",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48773"
+  },
+  "22016": {
+   "sha256": "5a37aa8438f0c076dffaea5d6e9eea4b96f1b206b5dda3469a468c2fc7a8230a",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48850"
+  },
+  "22023": {
+   "sha256": "3de1f5e4c6d7d71c26545c60aebed9cd99d6a7a33781c958d2371602f06320d5",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48848"
+  },
+  "22025": {
+   "sha256": "08a99d20b042da7e0972fcd5701935354a5c4e9759872526b6817e1e40fa3c3a",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48854"
+  },
+  "22026": {
+   "sha256": "6fe1a90e4e48f6dcf10a41409205e33383007443a0f3450ec3e35a03fe7b1671",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48844"
+  },
+  "22028": {
+   "sha256": "7b825f5eaf11983ac29838448c3b17690b287236d845491fc5b2f87a936e7171",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48801"
+  },
+  "22029": {
+   "sha256": "c764dbf810169495c142882f0e02607f7e935b881035343c5d71ae014c3cdf61",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48778"
+  },
+  "22030": {
+   "sha256": "8d78a79f7d99063b148df7165ee331fb013b6d9648060ae700db46bc6902f0d1",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48776"
+  },
+  "30967": {
+   "sha256": "485af6ad5600b736e4f01777a9ac557d8e5cf73e254bcfcf8c4e998142308688",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48830"
+  },
+  "31180": {
+   "sha256": "6980c45792d5671b3a9de1d10e57a0d55055ecb7fb00046fdf87037e2197ee65",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48774"
+  },
+  "32928": {
+   "sha256": "4c82bf0482fa6eb6de72e0ff9154e79196f39da29177cdb3617091fa8ddddc3c",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/math2-ast"
+  },
+  "33081": {
+   "sha256": "5dbdba3f54ee5852ac6b5bfa21de223b4e628d4f829425be3bb4fcb00ab2b3b7",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48813"
+  },
+  "33332": {
+   "sha256": "460e7d04edf7f8ce8e4fbc886d58b858563436b1dd50b88e0978e1d4e96d3bc3",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48823"
+  },
+  "33357": {
+   "sha256": "de60e530a90d377bbb3da210ce9667221c4808c775d5996931cfe6b3dece0b9d",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48783"
+  },
+  "33371": {
+   "sha256": "f79223e486b527e7ada9a458e7d5348195097bbdf16434b3cfdcc3470cc9152f",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48852"
+  },
+  "33439": {
+   "sha256": "5a90b9ed5873971be308199906184d732b728b60719c2b1ebbbf8c4e0e5b972d",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48827"
+  },
+  "33536": {
+   "sha256": "f84d311560a9fc9a40cb30d8e2d127a2ff36e9a557769d366ae3e9b59e9ea28b",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48781"
+  },
+  "33540": {
+   "sha256": "7d41e61bde6ff51b492e41185d56ebaeada313a0fe67931ce52ae72322857376",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48814"
+  },
+  "33675": {
+   "sha256": "1d412b3ae47db642b791c95b18e0d8be74f8153b41bd8b7ca837afe6e8b9d228",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48782"
+  },
+  "33709": {
+   "sha256": "1e6ee0d85129a43c6d3c3382663039feed233db5864cc4d8bd19d2db24828275",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48853"
+  },
+  "33716": {
+   "sha256": "4d53da1287e6eabb48457a9d055a5d2bb07cf217cbf59778ea6e606bc74e547d",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48826"
+  },
+  "35211": {
+   "sha256": "0e7aa0783a832d4be983715e9b241f8d6fa51dfe4ef381c283f5e855d8db0bc0",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48841"
+  },
+  "35315": {
+   "sha256": "14f14f8c60ec0a4ef70de8e4c8857d514ff50a18787b170a29f6d4eec61492a6",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48822"
+  },
+  "36514": {
+   "sha256": "870a23c931b06cb6b3629b2ee08ab0c43186dfa35540ce30660d46c2934b4a98",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48856"
+  },
+  "36515": {
+   "sha256": "7983722174f08c6ab398f1fb8a899c3d3d111385fc655e26a874f14677e67d1d",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48857"
+  },
+  "36516": {
+   "sha256": "c5e313e68772d902d48c660ae3959f59d70f8b1d42d98040aa82cd17e027d33e",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48784"
+  },
+  "36826": {
+   "sha256": "f660fa49fd192dd49bfb5397f9d240e1ce7e24d2bbb9ea26c0e2350b9caa03c1",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48793"
+  },
+  "37718": {
+   "sha256": "17d4f7fc18f96068ccd57eeb2b6acd07431e90ae264ceafd5d173c28d37d76aa",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48785"
+  },
+  "37798": {
+   "sha256": "2887f5a4e9efab20da1f5b6ca9baf2a9e830dfd05195e32c47290a934eda8806",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48851"
+  },
+  "37964": {
+   "sha256": "38bcaa563088bd0eb2f9ce8408b5626439730b74aa1cc271ea0f31df256488e3",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48803"
+  },
+  "37966": {
+   "sha256": "3a1ca47cabca95df4b452faedbe1b456d0f6b066486cf0684d1370d233259b65",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48804"
+  },
+  "38375": {
+   "sha256": "0b8050c85dda9ca8ba20095425ec9f0e73355090112bbda8c4e44ae67048b03c",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48818"
+  },
+  "38376": {
+   "sha256": "867f3fca0451e36288e7afca4371c922f8c6102aa3b864c62a3bf815f68460b1",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48817"
+  },
+  "38377": {
+   "sha256": "f944892e773dbf0c1cf934b1b777b39b72a775e90d788befa59f07a853033031",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48796"
+  },
+  "38635": {
+   "sha256": "9d45af9a8ce0886d23d3d6e11e04c8f8296ab641a2ac4547cb99969eb0e3b22f",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48819"
+  },
+  "38636": {
+   "sha256": "a51cf5d41b96905bc69730001393bbd0b4c74bbcab7ea3d20f4fe38f3e5f90fb",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48842"
+  },
+  "38637": {
+   "sha256": "124bf80b4397382e505fbd854c4b3a26526ed7661e8a1ba2a666825e893d78ba",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48820"
+  },
+  "38648": {
+   "sha256": "1bd5f78de0146ffba75c11d9a2de55d47292b2a1e386e5df3a08cb2bf8ad9f6d",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/conservation-resource-mgmt"
+  },
+  "38649": {
+   "sha256": "5638458234fc745d0cfd49fa307c6929877d8aadf2bc86f744bcf6ab4df6de2b",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48836"
+  },
+  "38650": {
+   "sha256": "4a9ee3f7bb19d282d9cefb0ca255bef60ff1d4e7bcbdfab58fa5c829b0b6478f",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48858"
+  },
+  "39761": {
+   "sha256": "53b1fd08a91ebdc83ac6ca8f91f42417d34e3738a7b9906cd568b8a7cb804fa3",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48805"
+  },
+  "41119": {
+   "sha256": "a46c362eaf6d3035610e0c3d888e0c5f4f1a86f944517a8e91ff8eee6b9929bc",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48812"
+  },
+  "41238": {
+   "sha256": "fd16e62302c754f2fa113890da56f0d29d5906da23ec3cfb31195912c642febb",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48798"
+  },
+  "41274": {
+   "sha256": "2a870da21d7fec0f4a34f8a7f6f7246089e3eb79d442ab91326be4b0b611045c",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48779"
+  },
+  "41331": {
+   "sha256": "510121237a8cc77c1975a5d229994063ac43d69be3e4c08e220e030302b474ab",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48802"
+  },
+  "41368": {
+   "sha256": "03cc4c8ffe53ff9c1625ad9bdff9cc9c5e744d98a84f21f2a7b4acb3c070e8af",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48855"
+  },
+  "41523": {
+   "sha256": "556bb665cf3603503a7d6c45d8ab532ae070275167514a54f04ef94f555d9deb",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48788"
+  },
+  "41761": {
+   "sha256": "bf962c5696015890d460c81ee30f266a835c4eeb163f284690a730dd56ee2697",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48794"
+  },
+  "42483": {
+   "sha256": "859a2a8a94678d366616e9e5190fe8e5634799887c40cf047a3aabf67109e3a4",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48808"
+  },
+  "42571": {
+   "sha256": "b4e49e7ed88021e5e0b93652e496a43b154d45bbe21946067d05b77696b50ac0",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48807"
+  },
+  "42959": {
+   "sha256": "0a9d7687d1e3f2a10de4c55e5beb64b5d472d3e4eab6c99d88fa1b9da1576a0e",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48811"
+  },
+  "43040": {
+   "sha256": "249f166033f28e48a93ca7499435785b0a379b988888041090de9f8ac07baf25",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48799"
+  },
+  "43075": {
+   "sha256": "e84c750306b05b98e1b846030859dbf24be561e9bfde9f8cfd89b9e8efdef170",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48792"
+  },
+  "43947": {
+   "sha256": "5b4c5b00899329b288b779df4bd241979c44057cc8649a746c601e40e9538941",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/49657"
+  },
+  "44195": {
+   "sha256": "bdc287b3cacd9dbc258fd8b006a419b8bf3445ca5275cce627f12805c790b7ed",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48834"
+  },
+  "44196": {
+   "sha256": "6292f907bfd9c6bcc79f7219dea4f81d160e9b886a53dea5f80ee501a579dbb2",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48835"
+  },
+  "44202": {
+   "sha256": "93c0ed6558f13c51b54826b343e5ef3215cf3ec5ea5b32b68e4217047d20fa8f",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/48845"
+  },
+  "44448": {
+   "sha256": "c9808e5cc4d331bb312c1a68b33aae9326e7b3fedabf1cbc9e13cfa2ed754fa0",
+   "url": "https://mc.curriqunet.com/catalog/iq/48441/48770/paramedic-as-degree"
+  }
+ },
+ "run": "46365579437"
+}
