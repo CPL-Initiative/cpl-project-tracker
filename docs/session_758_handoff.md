@@ -47,7 +47,7 @@ a block (`r-a-block-is-a-block-sam-2026-11-21`): it is the conductor's and Sam's
 
 ## What shipped (live in the tables; no PR merged)
 
-- 96 new records (95 live at 08:50Z plus Cypress 07845 loading) and 39 replaced by reread, $8.72 in paid reads.
+- 101 new records (the live count at 09:20Z, 19,002 rows in all; Cypress's load inserted 6, and the `cpl_memory` row `m-collection-s757n` still says 96) and 39 replaced by reread, $8.72 in paid reads.
 - Allan Hancock's 10 found pages (load 46369774722; bars 60 for eight, 49 for 19906, 35 for 07172).
 - #4000 (open, green): the title-and-award lookup's per-college self-test; 78 of 83 site-route colleges on, 0 wrong.
 - The lookup's loads: Marin 12, San Jose City 7, Grossmont 3, Pasadena City 7, Santa Barbara City 20.
@@ -107,7 +107,7 @@ No PR subscription, check-in or artifact watch was held this run, and no COBIx w
 
 Opening line: *Greetings, you are SkyShearwater (Session 758), see S757 night's handoff — `docs/session_758_handoff.md` — let's keep rolling with our queue.*
 
-Spend line: conductor model Fable 5.2 as configured (`get_session` absent, serving model unconfirmed); session cost not available (`get_session` absent); paid reads $8.72 (collection), workers on Fable 5.2, no Opus worker; records collected 96 new (95 live at 08:50Z plus Cypress 07845 loading) and 39 replaced by reread; outline rows added 0; substantive PRs merged 0 (#4000 and the land PR green and unmerged behind the merge block; CPLBrain#886 and #887 merged).
+Spend line: conductor model Fable 5.2 as configured (`get_session` absent, serving model unconfirmed); session cost not available (`get_session` absent); paid reads $8.72 (collection), workers on Fable 5.2, no Opus worker; records collected 101 new (live count at 09:20Z) and 39 replaced by reread; outline rows added 0; substantive PRs merged 0 (#4000 and the land PR green and unmerged behind the merge block; CPLBrain#886 and #887 merged).
 
 ## The side session (#3998, declared scope)
 

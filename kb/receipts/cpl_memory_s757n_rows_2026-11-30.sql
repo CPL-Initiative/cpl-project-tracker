@@ -1,5 +1,5 @@
 -- cpl_memory rows for S757 night, the CPL Queue routine's 06:12Z run of 2026-11-30 (from 06:14Z), a light checkpoint.
--- DRAFTED by the checkpoint-docs worker, NOT applied: the conductor runs it as one execute_sql call.
+-- Drafted by the checkpoint-docs worker; APPLIED by the conductor 2026-11-30 (9 rows in). The milestone row says 96 new records; the live count at 09:20Z was 101.
 -- The run's milestone, the conductor's six decisions, and two findings (the merge block, the spend undercount).
 -- Sam did not speak this run. INSERT ... ON CONFLICT (slug) DO NOTHING, status proposed, author 'S757 night (the routine)';
 -- each summary is 400 characters or fewer.
