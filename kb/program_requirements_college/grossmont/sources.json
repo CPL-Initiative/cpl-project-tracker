@@ -165,15 +165,37 @@
   "title": "Music",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/music-aa/",
+   "title": "Music Associate in Arts | Grossmont-Cuyamaca Community College District Academic Catalog",
+   "h1": "Academic Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3984,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 63 of 79 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/visual-performing-arts/music-aa/",
+    "title": "Music Associate in Arts | Grossmont-Cuyamaca Community College District Academic Catalog",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86
   }
  },
  {
@@ -1935,15 +1957,37 @@
   "title": "Japanese",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/language-communication/japanese-aa/",
+   "title": "Japanese Associate in Arts | Grossmont-Cuyamaca Community College District Academic Catalog",
+   "h1": "Academic Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4255,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 63 of 79 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/language-communication/japanese-aa/",
+    "title": "Japanese Associate in Arts | Grossmont-Cuyamaca Community College District Academic Catalog",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86
   }
  },
  {
@@ -3477,15 +3521,38 @@
   "title": "Business, General",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/business/business-general-as-cert/",
+   "title": "Business – General Associate in Science and Certificate of Achievement | Grossmont-Cuyamaca Community College District Academic Catalog",
+   "h1": "Academic Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5443,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 63 of 79 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.gcccd.edu/grossmont/associate-degree-programs-certificates/business/business-general-as-cert/",
+    "title": "Business – General Associate in Science and Certificate of Achievement | Grossmont-Cuyamaca Community College District Academic Catalog",
+    "h1": "",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86
   }
  },
  {

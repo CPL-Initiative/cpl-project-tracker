@@ -2,21 +2,21 @@
  "college": "Grossmont College",
  "programs": 187,
  "with_closed_list": 154,
- "found": 144,
- "extracted": 144,
+ "found": 147,
+ "extracted": 147,
  "errors": 0,
  "passed_machine_checks": 126,
  "failed": {
-  "coverage": 7,
+  "coverage": 10,
   "invented": 5,
-  "arithmetic": 17,
+  "arithmetic": 18,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.04,
- "cost_usd_filed": 11.03,
- "cost_per_program": 0.0766,
- "extract_calls": 1,
+ "cost_usd_run": 0.19,
+ "cost_usd_filed": 11.22,
+ "cost_per_program": 0.0763,
+ "extract_calls": 3,
  "extract_failed": [],
  "not_found": [
   {
@@ -48,5 +48,5 @@
    "status": "Active"
   }
  ],
- "run": "45799536686"
+ "run": "46371534361"
 }
