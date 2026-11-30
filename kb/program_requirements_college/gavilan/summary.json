@@ -2,23 +2,51 @@
  "college": "Gavilan College",
  "programs": 135,
  "with_closed_list": 120,
- "found": 103,
- "extracted": 103,
+ "found": 111,
+ "extracted": 111,
  "errors": 0,
- "passed_machine_checks": 82,
+ "passed_machine_checks": 83,
  "failed": {
-  "coverage": 1,
+  "coverage": 9,
   "invented": 0,
   "arithmetic": 21,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.33,
- "cost_usd_filed": 7.35,
- "cost_per_program": 0.0713,
- "extract_calls": 3,
+ "cost_usd_run": 0.48,
+ "cost_usd_filed": 7.83,
+ "cost_per_program": 0.0706,
+ "extract_calls": 8,
  "extract_failed": [],
  "not_found": [
+  {
+   "control_number": "21290",
+   "title": "Spanish Native Speakers 4",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4044",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 2,
+    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
+    "error": null,
+    "chars": {
+     "body": 1701,
+     "content": 1701,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active"
+  },
   {
    "control_number": "31719",
    "title": "Music",
@@ -74,33 +102,6 @@
    "status": "Active"
   },
   {
-   "control_number": "36978",
-   "title": "ESL Intermediate II Level",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4132/4018",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 5,
-    "why": "coarse net: the page's code tokens name 0 of 5 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2233,
-     "content": 2233,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "42771",
    "title": "Construction Management",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
@@ -137,5 +138,19 @@
    "status": "Active"
   }
  ],
- "run": "44090922437"
+ "run": "46524199888",
+ "kept_no_read": [
+  {
+   "control_number": "21290",
+   "title": "Spanish Native Speakers 4",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4148/4045",
+   "filed_run": "38948144064"
+  }
+ ]
 }

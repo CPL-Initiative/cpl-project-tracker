@@ -1,0 +1,287 @@
+{
+ "college": "Gavilan College",
+ "control_number": "14947",
+ "shape": "certificate",
+ "title": "School Age Child Care",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://gavilan.curriqunet.com/catalog/iq/4089/4099/4124",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6504,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6504,
+    "output_tokens": 1909,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1909,
+  "output_tokens_details": {
+   "thinking_tokens": 687
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.0642,
+ "ms": 15572,
+ "seconds": 16.5,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 12,
+   "codes": [
+    "CD1",
+    "CD14A",
+    "CD14B",
+    "CD19",
+    "CD2",
+    "CD3",
+    "CD31",
+    "CD5",
+    "CD7",
+    "CD8A",
+    "CD9",
+    "CD97"
+   ],
+   "flagged": [
+    "CD1",
+    "CD14A",
+    "CD14B",
+    "CD19",
+    "CD2",
+    "CD3",
+    "CD31",
+    "CD5",
+    "CD7",
+    "CD8A",
+    "CD9",
+    "CD97"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    26.0
+   ],
+   "stated": [
+    24.0,
+    26.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 3,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "School Age Child Care - Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 26
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Apply to become teachers, master teachers, or site supervisors within the California Child Development and School Age Matrix",
+    "Transfer to CSU and UC colleges with Child Development and Early Childhood Education Bachelor programs.",
+    "Articulate major child development theories and translate these theories into appropriate classroom environments that include I learning centers and materials",
+    "Plan developmentally appropriate curriculum activities in four domains of development: Cognitive (intellectual), Affective socialemotional), Psychomotor (physical) and Language Development."
+   ],
+   "careers": [
+    "teachers",
+    "master teachers",
+    "site supervisors"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "CORE COURSES",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 14,
+     "max": 14
+    },
+    "courses": [
+     {
+      "code": "CD 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CD 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CD 5",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CD 7",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CD 9",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CD 19",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "ADDITIONAL REQUIREMENTS",
+    "rule": "choose_units",
+    "minimum": 10,
+    "option_group": null,
+    "stated": {
+     "min": 10,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "CD 3",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CD 8A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CD 14A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CD 14B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CD 31",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CD 97",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; every course recorded with catalog_addition true.",
+   "Core block: 'Choose one: CD 5 or CD 7' recorded as one entry with CD 7 as alternative; core sums to the stated 14 units.",
+   "CD 8A is marked '(Historical)' in the catalog yet still listed among the additional requirements; reviewer may check whether it is still offered.",
+   "Outcomes copied as printed, including apparent typos ('include I learning centers', 'Affective socialemotional)'). Two outcomes (applying for teacher/site supervisor permits, transfer) read more like program goals than learning outcomes.",
+   "Careers 'teachers', 'master teachers', 'site supervisors' are taken from the outcomes list; the description also says students work 'as leaders in programs for children aged 6-18' and lists work settings (before and after school programs, youth sports activities, camps, etc.), which were not recorded as careers."
+  ]
+ },
+ "extracted_run": "46524199888",
+ "catalog_year": "2026-2027"
+}
