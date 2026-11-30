@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-29T23:26:44Z",
+ "written_at": "2026-11-30T01:20:29Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -168,11 +168,11 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 19230,
-  "gap": 3105,
+  "passing": 19239,
+  "gap": 3096,
   "with_gap": 117,
-  "cost_usd": 1346.77,
-  "passed_at_read": 16642,
+  "cost_usd": 1347.21,
+  "passed_at_read": 16647,
   "cost_receipts": 118,
   "spent_usd": 1254.88,
   "spent_runs": 285,
@@ -189,9 +189,9 @@
  },
  "census_check": {
   "universe": 22335,
-  "passing": 17037,
-  "gap": 3105,
-  "collected_with_gaps": 2193,
+  "passing": 17042,
+  "gap": 3096,
+  "collected_with_gaps": 2197,
   "discontinued": 0
  },
  "census_live": {
@@ -4020,11 +4020,11 @@
    "harvested": true,
    "slug": "el_camino",
    "programs": 189,
-   "passing": 128,
-   "gap": 61,
+   "passing": 137,
+   "gap": 52,
    "causes": {
-    "no_closed_list": 52,
-    "page_not_found": 9
+    "no_closed_list": 28,
+    "page_not_found": 24
    },
    "census_causes": {
     "no_closed_list": 52,
@@ -4042,10 +4042,10 @@
    "outcomes_file": null,
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-27T13:03:13Z",
+   "read_at": "2026-11-30T00:04:03Z",
    "read_kind": "capture",
-   "cost_usd": 8.09,
-   "passed_at_read": 99,
+   "cost_usd": 8.53,
+   "passed_at_read": 104,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -4054,11 +4054,11 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 135,
-   "found": 126,
-   "extracted": 126,
+   "found": 159,
+   "extracted": 135,
    "errors": 0,
    "failed_checks": {
-    "coverage": 0,
+    "coverage": 4,
     "invented": 0,
     "arithmetic": 27,
     "repeated": 0,
@@ -4070,21 +4070,21 @@
    "capture_root": "http://catalog.elcamino.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1424.0,
-   "run": "46007782666",
+   "read_seconds": 1422.0,
+   "run": "46326569714",
    "levers": {
-    "program_course_file_check": 52,
-    "reader_page_search": 9
+    "program_course_file_check": 28,
+    "reader_page_search": 24
    },
    "collection": {
     "program_reader": {
-     "records": 126,
+     "records": 135,
      "models": {
-      "claude-opus-5-5": 126
+      "claude-opus-5-5": 135
      },
-     "run": "46007782666",
-     "at": "2026-11-27T13:03:13Z",
-     "cost_usd": 8.09,
+     "run": "46326569714",
+     "at": "2026-11-30T00:04:03Z",
+     "cost_usd": 8.53,
      "platform": "acalog"
     },
     "slo_read": null,

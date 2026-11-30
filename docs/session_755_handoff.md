@@ -5,6 +5,8 @@ updated: 2026-11-29
 tags: [handoff, session]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/handoffs
+superseded: true
+superseded_by: session_757_handoff.md
 ---
 
 # You are SkyPetrel (Session 755), the CPL Queue routine's next run

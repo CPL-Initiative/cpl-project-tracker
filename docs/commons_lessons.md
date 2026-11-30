@@ -1,7 +1,7 @@
 ---
 title: "The Commons — lessons"
 date: 2026-10-18
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [lessons, commons, program-requirements, cer-procedures, skyview, common-cr-reference]
 artifacts:
   - commons_progress.js
@@ -762,3 +762,13 @@ applied.
 - The LA list caps `pageSize` at 25 and serves about 1.3 MB a page in about 25 s: 9,833 outlines took about 3 hours.
 - The auto permission check denied a worker's live guest call before Sam's ruling; the call ran only after his own
   words, from the conductor. A denial is recorded, never routed around.
+
+
+## S756 (SkyTern, Sam's plain session, 2026-11-29 to 30): the eLumen guest road, the Subjects panel files, the Jobs sidebar
+
+- **The guest road loads a tenant at a time.** Bakersfield (#3990) put 617 of 1,579 outlines at 30 and 3 at 0. Sam restated the rule: a 30 loads with its flag, and only a hard stop stays out. De Anza's 1,280 courses at 30 have one cause: D-prefixed codes (ACCT D001A) miss the active-program join though each carries a control number. Look at the join before reading the score as the outlines' quality. Marin's 203 hard stops are outlines with no SLOs and no objectives.
+- **`scripts/check_generated.sh` resets the index.** A commit made after it lost #3989's staged edits. Stage the files again after the script, then commit.
+- **A new `kb/` folder needs a Pages allowlist line.** `kb/cte_remint/` carries internal remint intents; #3991 withheld it.
+- **CI's checkout leaves out `kb/receipts/`.** A test or a status line that cites evidence must cite a committed status file, not a receipt.
+- **A permission denial is recorded, not routed around.** The auto check denied a local web server and headless screenshot of #3992; the session described the change instead and left the look to Sam.
+- **The Jobs sidebar names one thing once** (`r-commons-jobs-sidebar-one-name-one-click-sam-2026-11-29`): the job, its card link and the view title say the same words, *Pick a common subject code*.

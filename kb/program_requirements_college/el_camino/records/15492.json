@@ -1,0 +1,289 @@
+{
+ "college": "El Camino College",
+ "control_number": "15492",
+ "shape": "certificate",
+ "title": "Retail Management (WAFC)",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3550&print",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6366,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6366,
+    "output_tokens": 1587,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1587,
+  "output_tokens_details": {
+   "thinking_tokens": 331
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.0572,
+ "ms": 12227,
+ "seconds": 13.2,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 9,
+   "share": 0.0,
+   "missing": [
+    "BUS11",
+    "BUS14",
+    "BUS19",
+    "BUS1A",
+    "BUS20",
+    "BUS21",
+    "BUS22",
+    "BUS28",
+    "CIS2"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 10,
+   "codes": [
+    "BUS107",
+    "BUS109",
+    "BUS110",
+    "BUS119",
+    "BUS120",
+    "BUS121",
+    "BUS122",
+    "BUS126",
+    "BUS150",
+    "CIS13"
+   ],
+   "flagged": [
+    "BUS107",
+    "BUS109",
+    "BUS110",
+    "BUS119",
+    "BUS120",
+    "BUS121",
+    "BUS122",
+    "BUS126",
+    "BUS150",
+    "CIS13"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    25.0
+   ],
+   "stated": [
+    24.0,
+    25.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 25
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUS 150",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BUS 126",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 119",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 122",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 109",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BUS 107",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 13",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "BUS 1A",
+    "why": "not in the text under this code; catalog prints BUS 150 - Financial Accounting (apparent renumbering)"
+   },
+   {
+    "code": "BUS 11",
+    "why": "not in the text under this code; catalog prints BUS 126 - Accounting for Small Business (apparent renumbering)"
+   },
+   {
+    "code": "BUS 14",
+    "why": "not in the text under this code; catalog prints BUS 110 - Marketing (apparent renumbering)"
+   },
+   {
+    "code": "BUS 19",
+    "why": "not in the text under this code; catalog prints BUS 119 - Principles of Retailing Management (apparent renumbering)"
+   },
+   {
+    "code": "BUS 20",
+    "why": "not in the text under this code; catalog prints BUS 120 - Business Management (apparent renumbering)"
+   },
+   {
+    "code": "BUS 21",
+    "why": "not in the text under this code; catalog prints BUS 121 - Human Resources Management (apparent renumbering)"
+   },
+   {
+    "code": "BUS 22",
+    "why": "not in the text under this code; catalog prints BUS 122 - Human Relations in Organizations (apparent renumbering)"
+   },
+   {
+    "code": "BUS 28",
+    "why": "not in the text; Written Business Communications does not appear (catalog lists BUS 109 Oral Business Communications or BUS 107 Effective English for Business)"
+   },
+   {
+    "code": "CIS2",
+    "why": "not in the text; Office Applications does not appear (catalog lists CIS 13 Computer Information Systems)"
+   }
+  ],
+  "notes": [
+   "The catalog uses a new course numbering (e.g., BUS 150, BUS 110) while the closed list uses older codes (BUS 1A, BUS 14); titles match for seven courses, so all printed codes are flagged as catalog additions. Reviewer should confirm the renumbering crosswalk.",
+   "BUS 28 Written Business Communications and CIS2 Office Applications from the closed list appear replaced by BUS 109/BUS 107 and CIS 13 in the 2026-2027 catalog.",
+   "A minimum of 12 units must be completed at El Camino College.",
+   "No program learning outcomes or careers are printed on the page."
+  ]
+ },
+ "extracted_run": "46322570435",
+ "catalog_year": "2026-2027"
+}

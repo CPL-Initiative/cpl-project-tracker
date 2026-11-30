@@ -4,7 +4,7 @@
   "supabase_tables": 119,
   "rpcs": 68,
   "edge_functions": 16,
-  "file_datasets": 1460,
+  "file_datasets": 1461,
   "external_services": 205,
   "consumers": 763,
   "workflows": 77,
@@ -490,7 +490,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 3408
+     "line": 3413
     }
    ],
    "main_committers": []
@@ -549,7 +549,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 3364
+     "line": 3369
     }
    ],
    "main_committers": []
@@ -764,7 +764,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 3301
+     "line": 3306
     }
    ],
    "main_committers": []
@@ -3263,7 +3263,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 2802
+     "line": 2807
     },
     {
      "id": "workflow:program-requirements-college.yml",
@@ -6481,7 +6481,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 36
+     "line": 44
     },
     {
      "id": "script:kb/_closest_mid.py",
@@ -9430,7 +9430,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8303
+     "line": 8331
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -9450,7 +9450,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8379
+     "line": 8407
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -9881,7 +9881,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 2389
+     "line": 2394
     }
    ],
    "served": false,
@@ -20077,7 +20077,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 4252
+     "line": 4257
     }
    ],
    "served": false,
@@ -20090,7 +20090,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9263
+     "line": 9291
     }
    ],
    "served": false,
@@ -22303,7 +22303,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 39
+     "line": 50
     },
     {
      "id": "script:kb/_crossdisc_dryrun.py",
@@ -24130,6 +24130,13 @@
      "direction": "read",
      "how": "literal",
      "line": 53
+    },
+    {
+     "id": "script:kb/_build_subject_courses.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 49
     },
     {
      "id": "script:kb/_file_subject_decisions.py",
@@ -25981,7 +25988,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8873
+     "line": 8901
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -26001,7 +26008,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 7714
+     "line": 7742
     }
    ],
    "served": false,
@@ -26704,7 +26711,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9130
+     "line": 9158
     }
    ],
    "served": false,
@@ -26717,7 +26724,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8341
+     "line": 8369
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -34918,6 +34925,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/round_pin_sendable_s755_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/row_audit_prune_test.py": {
    "consumers": [
     {
@@ -38146,7 +38166,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 9237
+     "line": 9265
     }
    ],
    "main_committers": []
@@ -38158,7 +38178,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 9371
+     "line": 9399
     }
    ],
    "main_committers": []
@@ -43717,6 +43737,7 @@
     "tests/no_hard_gates_guard_test.py",
     "tests/catalog_check_round_test.py",
     "tests/round_pin_low_bind_s755_test.py",
+    "tests/round_pin_sendable_s755_test.py",
     "tests/live_read_expand_test.py",
     "tests/program_piles_s742_modesto_test.py",
     "tests/program_piles_s742_elcamino_test.py",
@@ -44891,6 +44912,7 @@
   "kb/cor_routes.json",
   "kb/course_crosswalk.json",
   "kb/cpl_memory_*seed*.json",
+  "kb/cte_remint",
   "kb/discipline_inference.json",
   "kb/docs_audit",
   "kb/exhibit_audit/*.md",

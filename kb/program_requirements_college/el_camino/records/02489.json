@@ -1,0 +1,368 @@
+{
+ "college": "El Camino College",
+ "control_number": "02489",
+ "shape": "degree",
+ "title": "Business Office Administration",
+ "award": "A.S. Degree",
+ "source_url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3553&print",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6589,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6589,
+    "output_tokens": 2234,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2234,
+  "output_tokens_details": {
+   "thinking_tokens": 532
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.07104,
+ "ms": 17290,
+ "seconds": 18.3,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 2,
+   "listed": 13,
+   "share": 0.154,
+   "missing": [
+    "BUS11",
+    "BUS1A",
+    "BUS20",
+    "BUS21",
+    "BUS22",
+    "BUS25",
+    "BUS27",
+    "BUS28",
+    "BUS29",
+    "BUS60A",
+    "BUS60B"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 12,
+   "codes": [
+    "BUS101",
+    "BUS107",
+    "BUS108",
+    "BUS109",
+    "BUS117",
+    "BUS120",
+    "BUS121",
+    "BUS122",
+    "BUS126",
+    "BUS145",
+    "BUS146",
+    "BUS150"
+   ],
+   "flagged": [
+    "BUS101",
+    "BUS107",
+    "BUS108",
+    "BUS109",
+    "BUS117",
+    "BUS120",
+    "BUS121",
+    "BUS122",
+    "BUS126",
+    "BUS145",
+    "BUS146",
+    "BUS150"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    32.0,
+    33.0
+   ],
+   "stated": [
+    32.0,
+    33.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     56.0,
+     57.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     24.0,
+     24.0
+    ],
+    "why": [],
+    "fill": [
+     3.0,
+     4.0
+    ]
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Business Office Administration, AS",
+   "measure": "units",
+   "total_units": {
+    "min": 32,
+    "max": 33
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "ECC GE",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 24,
+    "max": 24
+   },
+   "electives_fill_degree": true,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUS 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 107",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 108",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 109",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 121",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 122",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 126",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BUS 150",
+        "units": 4,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 145",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BUS 146",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CIS 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "CIS 13",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   },
+   {
+    "name": "Recommended Electives",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BUS 117",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "BUS 25",
+    "why": "not in the text by this code; catalog prints BUS 101 Introduction to Business (apparent renumbering)"
+   },
+   {
+    "code": "BUS 27",
+    "why": "not in the text by this code; catalog prints BUS 107 Effective English for Business (apparent renumbering)"
+   },
+   {
+    "code": "BUS 28",
+    "why": "not in the text by this code; catalog prints BUS 108 Written Business Communications (apparent renumbering)"
+   },
+   {
+    "code": "BUS 29",
+    "why": "not in the text by this code; catalog prints BUS 109 Oral Business Communications (apparent renumbering)"
+   },
+   {
+    "code": "BUS 20",
+    "why": "not in the text by this code; catalog prints BUS 120 Business Management (apparent renumbering)"
+   },
+   {
+    "code": "BUS 21",
+    "why": "not in the text by this code; catalog prints BUS 121 Human Resources Management (apparent renumbering)"
+   },
+   {
+    "code": "BUS 22",
+    "why": "not in the text by this code; catalog prints BUS 122 Human Relations in Organizations (apparent renumbering)"
+   },
+   {
+    "code": "BUS 11",
+    "why": "not in the text by this code; catalog prints BUS 126 Accounting for Small Business (apparent renumbering)"
+   },
+   {
+    "code": "BUS 1A",
+    "why": "not in the text by this code; catalog prints BUS 150 Financial Accounting (apparent renumbering)"
+   },
+   {
+    "code": "BUS 60A",
+    "why": "not in the text by this code; catalog prints BUS 145 Keyboarding I (apparent renumbering)"
+   },
+   {
+    "code": "BUS 60B",
+    "why": "not in the text by this code; catalog prints BUS 146 Keyboarding II (apparent renumbering)"
+   }
+  ],
+  "notes": [
+   "The catalog uses new BUS course numbers (BUS 101-150) that do not match the closed list's old numbers; titles match one-to-one, so these appear to be renumbered courses. Recorded as printed with catalog_addition true; reviewer should confirm the mapping.",
+   "GE: page offers ECC GE (24 units, required for local AA/AS degrees) or Cal-GETC (34 units, for transfer degrees). Recorded ECC GE since this is a local A.S. degree.",
+   "Degree total recorded from 'Minimum Degree Total: 60 units'; electives 'as needed to reach a minimum of 60 degree-applicable units' with no units printed.",
+   "No program learning outcomes list is printed; the description's 'students will be able to...' sentence was not treated as an outcomes list.",
+   "The description names degree options (office systems, management, bookkeeping, computer applications, office clerk) but these are options, not stated careers; careers left empty.",
+   "18 units of the major must be completed at El Camino College."
+  ]
+ },
+ "extracted_run": "46322570435",
+ "catalog_year": "2026-2027"
+}

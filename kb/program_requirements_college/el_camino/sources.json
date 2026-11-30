@@ -38,7 +38,8 @@
    }
   },
   "listed": 15,
-  "text_chars": 2813
+  "text_chars": 2813,
+  "text_truncated": false
  },
  {
   "control_number": "02483",
@@ -51,9 +52,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -106,9 +110,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -146,22 +153,46 @@
    }
   },
   "listed": 11,
-  "text_chars": 1618
+  "text_chars": 1618,
+  "text_truncated": false
  },
  {
   "control_number": "02488",
   "title": "Real Estate",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3495&print",
+   "title": "Degree & Certificate: Real Estate, AA - El Camino College",
+   "h1": "Real Estate, AA",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1896,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3495&print",
+    "title": "Degree & Certificate: Real Estate, AA - El Camino College",
+    "h1": "Real Estate, AA",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -169,12 +200,31 @@
   "title": "Business Office Administration",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.154,
+  "codes_found": [
+   "CIS13",
+   "CIS2"
+  ],
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3553&print",
+   "title": "Degree & Certificate: Business Office Administration, AS - El Camino College",
+   "h1": "Business Office Administration, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 13,
-  "text_chars": 0
+  "text_chars": 1789,
+  "text_truncated": false
  },
  {
   "control_number": "02490",
@@ -187,9 +237,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -474,15 +527,38 @@
   "title": "Pre-Engineering",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3648&print",
+   "title": "Degree & Certificate: Pre-Engineering, AS - El Camino College",
+   "h1": "Pre-Engineering, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1300,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3648&print",
+    "title": "Degree & Certificate: Pre-Engineering, AS - El Camino College",
+    "h1": "Pre-Engineering, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -490,15 +566,38 @@
   "title": "Automotive Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3535&print",
+   "title": "Degree & Certificate: Automotive Technology, AS - El Camino College",
+   "h1": "Automotive Technology, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2801,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3535&print",
+    "title": "Degree & Certificate: Automotive Technology, AS - El Camino College",
+    "h1": "Automotive Technology, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -506,15 +605,38 @@
   "title": "Automotive Collision Repair/Painting",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3530&print",
+   "title": "Degree & Certificate: Automotive Collision Repair/Painting, AS - El Camino College",
+   "h1": "Automotive Collision Repair/Painting, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3077,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3530&print",
+    "title": "Degree & Certificate: Automotive Collision Repair/Painting, AS - El Camino College",
+    "h1": "Automotive Collision Repair/Painting, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -564,15 +686,38 @@
   "title": "Machine Tool Technology: Machinist",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3626&print",
+   "title": "Degree & Certificate: Machine Tool Technology: Machinist, AS - El Camino College",
+   "h1": "Machine Tool Technology: Machinist, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2443,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3626&print",
+    "title": "Degree & Certificate: Machine Tool Technology: Machinist, AS - El Camino College",
+    "h1": "Machine Tool Technology: Machinist, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1215,7 +1360,8 @@
    }
   },
   "listed": 12,
-  "text_chars": 2394
+  "text_chars": 2394,
+  "text_truncated": false
  },
  {
   "control_number": "02528",
@@ -1288,9 +1434,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1298,15 +1447,38 @@
   "title": "Chemistry",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3556&print",
+   "title": "Degree & Certificate: Chemistry, AS - El Camino College",
+   "h1": "Chemistry, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1539,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3556&print",
+    "title": "Degree & Certificate: Chemistry, AS - El Camino College",
+    "h1": "Chemistry, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1320,9 +1492,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1330,15 +1505,38 @@
   "title": "Administration of Justice",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3497&print",
+   "title": "Degree & Certificate: Administration of Justice, AA - El Camino College",
+   "h1": "Administration of Justice, AA",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2971,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3497&print",
+    "title": "Degree & Certificate: Administration of Justice, AA - El Camino College",
+    "h1": "Administration of Justice, AA",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1427,9 +1625,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1484,9 +1685,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1500,9 +1704,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1516,9 +1723,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1555,15 +1765,38 @@
   "title": "Manufacturing Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3630&print",
+   "title": "Degree & Certificate: Manufacturing Technology, AS - El Camino College",
+   "h1": "Manufacturing Technology, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4085,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3630&print",
+    "title": "Degree & Certificate: Manufacturing Technology, AS - El Camino College",
+    "h1": "Manufacturing Technology, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1571,15 +1804,38 @@
   "title": "Biology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3504&print",
+   "title": "Degree & Certificate: Biology, AS - El Camino College",
+   "h1": "Biology, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1528,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3504&print",
+    "title": "Degree & Certificate: Biology, AS - El Camino College",
+    "h1": "Biology, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1739,9 +1995,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1779,15 +2038,38 @@
   "title": "Ethnic Studies",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3600&print",
+   "title": "Degree & Certificate: Ethnic Studies, AA - El Camino College",
+   "h1": "Ethnic Studies, AA",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5362,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3600&print",
+    "title": "Degree & Certificate: Ethnic Studies, AA - El Camino College",
+    "h1": "Ethnic Studies, AA",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1795,15 +2077,38 @@
   "title": "General Science",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3613&print",
+   "title": "Degree & Certificate: General Science, AS - El Camino College",
+   "h1": "General Science, AS",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3759,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3613&print",
+    "title": "Degree & Certificate: General Science, AS - El Camino College",
+    "h1": "General Science, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1847,15 +2152,38 @@
   "title": "Gallery Management",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3525&print",
+   "title": "Degree & Certificate: Gallery Management Certificate of Achievement - El Camino College",
+   "h1": "Gallery Management Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1593,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3525&print",
+    "title": "Degree & Certificate: Gallery Management Certificate of Achievement - El Camino College",
+    "h1": "Gallery Management Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1863,15 +2191,38 @@
   "title": "Real Estate: Appraisal",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4010&print",
+   "title": "Degree & Certificate: Real Estate: Appraisal, AA - El Camino College",
+   "h1": "Real Estate: Appraisal, AA",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1914,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4010&print",
+    "title": "Degree & Certificate: Real Estate: Appraisal, AA - El Camino College",
+    "h1": "Real Estate: Appraisal, AA",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1879,15 +2230,38 @@
   "title": "Real Estate: Mortgage Brokerage",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4011&print",
+   "title": "Degree & Certificate: Real Estate: Mortgage Brokerage, AA - El Camino College",
+   "h1": "Real Estate: Mortgage Brokerage, AA",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1989,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4011&print",
+    "title": "Degree & Certificate: Real Estate: Mortgage Brokerage, AA - El Camino College",
+    "h1": "Real Estate: Mortgage Brokerage, AA",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1901,9 +2275,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1917,9 +2294,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2026,9 +2406,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2042,9 +2425,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2052,12 +2438,28 @@
   "title": "Retail Management (WAFC)",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3550&print",
+   "title": "Degree & Certificate: Retail Management Certificate of Achievement - El Camino College",
+   "h1": "Retail Management Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 0.667,
+    "section": "coa",
+    "section_line": "retail management certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 9,
-  "text_chars": 0
+  "text_chars": 1366,
+  "text_truncated": false
  },
  {
   "control_number": "15566",
@@ -2142,9 +2544,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2158,9 +2563,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2174,9 +2582,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2190,6 +2601,7 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "not_matched",
    "why": "title_has_no_words"
@@ -2206,9 +2618,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2222,9 +2637,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2238,9 +2656,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2254,9 +2675,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2270,9 +2694,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2280,15 +2707,38 @@
   "title": "Early Intervention Assistant",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3558&print",
+   "title": "Degree & Certificate: Early Intervention Assistant Certificate of Achievement - El Camino College",
+   "h1": "Early Intervention Assistant Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2505,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3558&print",
+    "title": "Degree & Certificate: Early Intervention Assistant Certificate of Achievement - El Camino College",
+    "h1": "Early Intervention Assistant Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2302,9 +2752,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2345,24 +2798,59 @@
   "title": "Accounting - CPA Track",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.25,
+  "codes_found": [
+   "BUS159",
+   "BUS161"
+  ],
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3547&print",
+   "title": "Degree & Certificate: Accounting - CPA Certificate of Achievement - El Camino College",
+   "h1": "Accounting - CPA Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "accounting - cpa certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 8,
-  "text_chars": 0
+  "text_chars": 1371,
+  "text_truncated": false
  },
  {
   "control_number": "19860",
   "title": "Business Management",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3549&print",
+   "title": "Degree & Certificate: Business Management Certificate of Achievement - El Camino College",
+   "h1": "Business Management Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "business management certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 6,
-  "text_chars": 0
+  "text_chars": 1289,
+  "text_truncated": false
  },
  {
   "control_number": "19861",
@@ -2401,15 +2889,38 @@
   "title": "Real Estate",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3653&print",
+   "title": "Degree & Certificate: Real Estate Certificate of Achievement - El Camino College",
+   "h1": "Real Estate Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1335,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3653&print",
+    "title": "Degree & Certificate: Real Estate Certificate of Achievement - El Camino College",
+    "h1": "Real Estate Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2417,15 +2928,38 @@
   "title": "Real Estate: Appraisal",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3654&print",
+   "title": "Degree & Certificate: Real Estate Appraisal Certificate of Achievement - El Camino College",
+   "h1": "Real Estate Appraisal Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1091,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3654&print",
+    "title": "Degree & Certificate: Real Estate Appraisal Certificate of Achievement - El Camino College",
+    "h1": "Real Estate Appraisal Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2439,9 +2973,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2484,15 +3021,38 @@
   "title": "Film/Video Production",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3606&print",
+   "title": "Degree & Certificate: Film/Video Production Certificate of Achievement - El Camino College",
+   "h1": "Film/Video Production Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1621,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3606&print",
+    "title": "Degree & Certificate: Film/Video Production Certificate of Achievement - El Camino College",
+    "h1": "Film/Video Production Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2652,9 +3212,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2705,15 +3268,38 @@
   "title": "Manufacturing Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3631&print",
+   "title": "Degree & Certificate: Manufacturing Technology Certificate of Achievement - El Camino College",
+   "h1": "Manufacturing Technology Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3447,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3631&print",
+    "title": "Degree & Certificate: Manufacturing Technology Certificate of Achievement - El Camino College",
+    "h1": "Manufacturing Technology Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2727,9 +3313,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2959,15 +3548,38 @@
   "title": "Administration of Justice",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3498&print",
+   "title": "Degree & Certificate: Administration of Justice Certificate of Achievement - El Camino College",
+   "h1": "Administration of Justice Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1000,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3498&print",
+    "title": "Degree & Certificate: Administration of Justice Certificate of Achievement - El Camino College",
+    "h1": "Administration of Justice Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -3094,9 +3706,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -3141,9 +3756,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -3157,9 +3775,12 @@
   "source": null,
   "listed": 0,
   "text_chars": 0,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "not_matched",
+   "why": "no page read names it by title and award",
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -3720,15 +4341,38 @@
   "title": "Political Science",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3647&print",
+   "title": "Degree & Certificate: Political Science, AA-T - El Camino College",
+   "h1": "Political Science, AA-T",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4779,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3647&print",
+    "title": "Degree & Certificate: Political Science, AA-T - El Camino College",
+    "h1": "Political Science, AA-T",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -3770,15 +4414,38 @@
   "title": "Art History",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3528&print",
+   "title": "Degree & Certificate: Art History, AA-T - El Camino College",
+   "h1": "Art History, AA-T",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3683,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3528&print",
+    "title": "Degree & Certificate: Art History, AA-T - El Camino College",
+    "h1": "Art History, AA-T",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -3825,15 +4492,38 @@
   "title": "Studio Arts",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3529&print",
+   "title": "Degree & Certificate: Studio Arts, AA-T - El Camino College",
+   "h1": "Studio Arts, AA-T",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4540,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3529&print",
+    "title": "Degree & Certificate: Studio Arts, AA-T - El Camino College",
+    "h1": "Studio Arts, AA-T",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -4003,15 +4693,38 @@
   "title": "English as a Second Language",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3720&print",
+   "title": "Degree & Certificate: English as a Second Language Certificate of Competency - El Camino College",
+   "h1": "English as a Second Language Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1627,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 95 of 102 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3720&print",
+    "title": "Degree & Certificate: English as a Second Language Certificate of Competency - El Camino College",
+    "h1": "English as a Second Language Certificate of Competency",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92,
+   "below_floor": "the matcher found 111 of 119 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -4108,12 +4821,32 @@
   "title": "Business Information Worker",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.429,
+  "codes_found": [
+   "CIS13",
+   "CIS2",
+   "CIS26"
+  ],
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3686&print",
+   "title": "Degree & Certificate: Business Information Worker Certificate of Achievement - El Camino College",
+   "h1": "Business Information Worker Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "business information worker certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 7,
-  "text_chars": 0
+  "text_chars": 1324,
+  "text_truncated": false
  },
  {
   "control_number": "37904",
@@ -4253,7 +4986,8 @@
    }
   },
   "listed": 16,
-  "text_chars": 1937
+  "text_chars": 1937,
+  "text_truncated": false
  },
  {
   "control_number": "38948",
@@ -4331,19 +5065,36 @@
    }
   },
   "listed": 14,
-  "text_chars": 2046
+  "text_chars": 2046,
+  "text_truncated": false
  },
  {
   "control_number": "39004",
   "title": "ESL Listening and Speaking",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3703&print",
+   "title": "Degree & Certificate: ESL Listening and Speaking Certificate of Competency - El Camino College",
+   "h1": "ESL Listening and Speaking Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "esl listening and speaking certificate of competency",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 928,
+  "text_truncated": false
  },
  {
   "control_number": "39005",
@@ -4444,36 +5195,89 @@
   "title": "Accounting - Tax Preparation",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.4,
+  "codes_found": [
+   "BUS161",
+   "BUS169"
+  ],
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3708&print",
+   "title": "Degree & Certificate: Accounting - Tax Preparation Certificate of Achievement - El Camino College",
+   "h1": "Accounting - Tax Preparation Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "accounting - tax preparation certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 5,
-  "text_chars": 0
+  "text_chars": 1267,
+  "text_truncated": false
  },
  {
   "control_number": "40201",
   "title": "Accounting Clerical",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.333,
+  "codes_found": [
+   "CIS13"
+  ],
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3707&print",
+   "title": "Degree & Certificate: Accounting Clerical Certificate of Achievement - El Camino College",
+   "h1": "Accounting Clerical Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "accounting clerical certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 907,
+  "text_truncated": false
  },
  {
   "control_number": "40635",
   "title": "Fundamentals of Construction",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3706&print",
+   "title": "Degree & Certificate: Fundamentals of Construction Certificate of Completion - El Camino College",
+   "h1": "Fundamentals of Construction Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "fundamentals of construction certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "blocked-catalog-120-2026-11-28"
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 993,
+  "text_truncated": false
  },
  {
   "control_number": "40650",
@@ -5068,7 +5872,8 @@
    }
   },
   "listed": 13,
-  "text_chars": 2424
+  "text_chars": 2424,
+  "text_truncated": false
  },
  {
   "control_number": "43993",
