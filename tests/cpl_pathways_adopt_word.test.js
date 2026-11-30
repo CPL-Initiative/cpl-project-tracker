@@ -82,7 +82,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   for (const [name, ok, why] of results) {
     if (!ok) { failed++; console.log("FAIL " + name + (why !== undefined ? "  [" + (typeof why === "string" ? why : JSON.stringify(why)) + "]" : "")); }
   }
-  console.log((results.length - failed) + "/" + results.length + " CPL Pathways Adopt word checks passed");
+  console.log((results.length - failed) + "/" + results.length + " checks passed");
   w.close();
   if (failed) process.exit(1);
 })().catch((e) => { console.error(e); process.exit(1); });
