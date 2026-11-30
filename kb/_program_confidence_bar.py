@@ -36,7 +36,15 @@ catalog_checks() reads the blocked-120 round's EXACT, CLOSE and RETIRED rows; as
 for EXACT, a low catalog_check factor and the close-match flag for CLOSE, and 0 with the retirement flag for an IGETC
 or CSU-GE certificate replaced by Cal-GETC. A bar and a flag, never a refusal: HARD_RULES is unchanged.
 
-Guard: tests/program_confidence_bar_s752_test.py; the rounds: tests/catalog_check_round_test.py.
+A PERSON'S CONFIRM RAISES THE BAR; ITS ABSENCE NEVER LOWERS IT (Sam, 2026-11-30, 11:59 AM PT, call 1; S758). A
+record a person checked in CPL Pathways (program_requirement_records.checked, checked_by, checked_at) carries the
+CONFIRMED key, {"by": "a person", "at": day}, and its value is raised to at least CONFIRM_BAR, the settled line the
+Subjects bar uses ("from the data or from a person's confirm"). The machine's own value stays in machine_value. With
+no confirm nothing changes: no factor, discount or penalty reads an unchecked record. A session or procedure cohort
+(@bot) is no person's confirm, and a refused record stays 0. The address never rides on the bar.
+
+Guard: tests/program_confidence_bar_s752_test.py; the rounds: tests/catalog_check_round_test.py; the confirm:
+tests/program_confidence_confirm_s758_test.py.
 """
 from __future__ import annotations
 
@@ -88,6 +96,9 @@ def hard(code: str, words: str) -> str:
     return "%s: %s" % (code, words)
 BAR = "confidence_bar"
 FLAGS = "flags"
+CONFIRMED = "confirmed"
+CONFIRM_RULING = "r-confirm-raises-bar-sam-2026-11-30"
+CONFIRM_BAR = 90             # the settled line (Subjects: 90 or better, from the data or from a person's confirm)
 FORMULA = "min(factors) x product(discounts), 0-100"
 
 # The generic units gap (conversion 1): coverage and invented pass, the units do not add up, and no named gap's rule
@@ -432,7 +443,7 @@ def _gap_names(score: dict) -> list[str]:
 
 def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = None, kept_failing: bool = False,
            method: str | None = None, year_ok: bool | None = True, holders: dict | None = None,
-           college: str | None = None) -> dict:
+           college: str | None = None, confirm: dict | None = None) -> dict:
     """The bar and the flags of one filed record. src: its sources.json entry (labels, text length, method); lookup:
     its capture's page-finder measures, {"self_test": ncl_self_test(), "found_read": ncl_found_recall()}, for a
     record read from a found page; kept_failing: the latest read reached no page and this earlier record stands
@@ -511,7 +522,7 @@ def assess(filed: dict | None, src: dict | None = None, lookup: dict | None = No
     # The blocked-120 catalog check (Sam, 2026-11-28; kb/_catalog_check_round.py): college is the slug.
     apply_catalog_check(factors, flags, catalog_check_of(college, filed.get("control_number")
                                                           or (src or {}).get("control_number")))
-    return {BAR: bar_of(factors, discounts), FLAGS: flags, "refused": None}
+    return with_confirm({BAR: bar_of(factors, discounts), FLAGS: flags, "refused": None}, confirm)
 
 
 def bar_of(factors: dict, discounts: dict | None = None) -> dict:
@@ -546,7 +557,7 @@ def self_test_factor(test: dict) -> int:
 
 
 def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None = None,
-                holders: dict | None = None, college: str | None = None) -> dict | None:
+                holders: dict | None = None, college: str | None = None, confirm: dict | None = None) -> dict | None:
     """The census's reading of a live row that does not pass on the tab (conversions 1, 3 and 12): the row is
     collected, with the bar and flags the load wrote (checks.confidence_bar, checks.flags) or, for a row loaded before
     they existed, those assess() gives its filed record where the row's checks still agree with it, else those its
@@ -555,9 +566,9 @@ def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None
     if not c:
         return None
     if isinstance(c.get(BAR), dict) and isinstance(c.get(FLAGS), list):
-        return {BAR: c[BAR], FLAGS: c[FLAGS], "refused": None}
+        return with_confirm({BAR: c[BAR], FLAGS: c[FLAGS], "refused": None}, confirm)
     if filed and isinstance(filed.get("record"), dict) and _agrees(c, filed.get("score") or {}):
-        return assess(filed, src, holders=holders, college=college)
+        return assess(filed, src, holders=holders, college=college, confirm=confirm)
     factors, flags = {}, [flag(g) for g in c.get("gaps") or []]
     conf = c.get("confidence") if isinstance(c.get("confidence"), dict) else {}
     factors.update({k: v for k, v in conf.items() if isinstance(v, (int, float))})
@@ -579,7 +590,7 @@ def from_checks(checks: dict | None, filed: dict | None = None, src: dict | None
         flags.append(flag("course_added"))
     apply_catalog_check(factors, flags, catalog_check_of(college, (filed or {}).get("control_number")
                                                           or (src or {}).get("control_number")))
-    return {BAR: bar_of(factors), FLAGS: flags, "refused": None}
+    return with_confirm({BAR: bar_of(factors), FLAGS: flags, "refused": None}, confirm)
 
 
 def _agrees(checks: dict, score: dict) -> bool:
@@ -594,6 +605,32 @@ def no_record(code: str, words: str | None = None) -> dict:
     state lists twice, a gap the college's own file names), its bar NO_RECORD_BAR."""
     return {BAR: bar_of({"written_gap": NO_RECORD_BAR.get(code, NO_RECORD_BAR["college_named"])}),
             FLAGS: [flag(code, words)], "refused": None}
+
+
+def confirm_of(row: dict | None) -> dict | None:
+    """A person's confirm on a live row (checked, checked_by, checked_at), as {"by": "a person", "at": day}, or None.
+    A cohort's check (@bot) or an unchecked row is None. The address is never kept."""
+    r = row or {}
+    if not r.get("checked"):
+        return None
+    if str(r.get("checked_by") or "").endswith("@bot"):
+        return None
+    return {"by": "a person", "at": str(r.get("checked_at") or "")[:10] or None}
+
+
+def with_confirm(result: dict, confirm: dict | None) -> dict:
+    """Raise-only (S758, call 1): a person's confirm lifts the bar to at least CONFIRM_BAR and is named beside it; with
+    no confirm the result is returned unchanged. A refused record (a hard rule) is never raised."""
+    if not confirm or result.get("refused"):
+        return result
+    bar = dict(result.get(BAR) or {})
+    machine = bar.get("value")
+    bar["machine_value"] = machine
+    bar["value"] = CONFIRM_BAR if machine is None else max(int(machine), CONFIRM_BAR)
+    bar[CONFIRMED] = {"by": confirm.get("by") or "a person", "at": confirm.get("at")}
+    out = dict(result)
+    out[BAR] = bar
+    return out
 
 
 def checks_fields(result: dict) -> dict:

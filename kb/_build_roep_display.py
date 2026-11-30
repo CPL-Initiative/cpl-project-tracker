@@ -1006,10 +1006,11 @@ def holders_of(path: str) -> dict:
     return _HOLDERS_CACHE[folder]
 
 
-def bar_of_filed(path: str, filed: dict) -> dict:
-    """The record's confidence bar and flags (kb/_program_confidence_bar.py assess), from its sources.json entry."""
+def bar_of_filed(path: str, filed: dict, row: dict | None = None) -> dict:
+    """The record's confidence bar and flags (kb/_program_confidence_bar.py assess), from its sources.json entry. A
+    person's confirm on its row raises the bar and its absence never lowers it (S758; B.confirm_of, no address)."""
     return B.assess(filed, source_of(path, filed), holders=holders_of(path),
-                    college=os.path.basename(os.path.dirname(os.path.dirname(path))))
+                    college=os.path.basename(os.path.dirname(os.path.dirname(path))), confirm=B.confirm_of(row))
 
 
 # ── assemble ─────────────────────────────────────────────────────────────────────
@@ -1242,7 +1243,7 @@ def build() -> dict:
                              "reviewer": verdict}
         # One 0-100 bar and its public flags (Sam, 2026-11-28; r-no-hard-gates-confidence-bars-sam-2026-11-28):
         # kb/_program_confidence_bar.py names both fields; the Commons and CPL Pathways read them here.
-        display["checks"].update(B.checks_fields(bar_of_filed(path, filed)))
+        display["checks"].update(B.checks_fields(bar_of_filed(path, filed, row)))
         # The degree total a page prints with general education, where it prints no major total
         # (record shape 5, Sam's Open Asks Sheet 78 card 2): the page names it and adds nothing.
         deg = program.get("degree_total") or {}
