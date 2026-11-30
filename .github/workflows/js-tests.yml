@@ -284,8 +284,8 @@ jobs:
       - name: Internal-merge rule doctrine
         if: matrix.shard == 1
         run: python3 tests/internal_merge_rule_test.py
-      # The 2026-11-30 noncredit subject saves: the six overrides, both codes on a replacement, no TOP read,
-      # the CPR carve-outs, and the SQL current with its CSV (S758, Part 7).
+      # Sam's approved noncredit subject saves of 2026-11-30: 377 rows, the four special keys, Cerritos AED,
+      # none of the 104 unapproved rows, no TOP read, and the SQL current with its CSV (S758, Part 7).
       - name: Noncredit subject saves (2026-11-30)
         if: matrix.shard == 1
         run: python3 tests/nc_subject_saves_test.py

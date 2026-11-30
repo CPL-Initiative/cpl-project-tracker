@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""The 2026-11-30 noncredit subject saves (S758, Part 7): kb/_file_nc_subject_saves.py and its committed CSV.
+"""Sam's approved noncredit subject saves of 2026-11-30 (S758, Part 7; #4010): kb/_file_nc_subject_saves.py and the
+committed CSV it files from.
 
-Guards the failure modes: an override saved under its overriding code's category instead of the actual one; a row
-that replaces a credit common code losing the code it replaces; a TOP code read; Victor Valley EMC or Sequoias HLTH
-saved whole-code (their CPR courses move one at a time); a multi-category, credit-bearing or Workforce Preparation
-code counted clear-cut; and the SQL drifting from the CSV it is filed from. The rule checks run on injected rows, so
-a nightly change to the Subjects file never fails them.
+Guards the failure modes: the approved list replaced by a rebuild (counts drift from 377 / 2,053 / 75); a row Sam did
+not approve filed as his decision (the 104 an earlier rebuild proposed); one of the four special keys filed under the
+printed code; Cerritos AED's change written without its before-value or touching another AED band; an override saved
+under its overriding code's category; a TOP code read; and the SQL drifting from the CSV.
 Run: python3 tests/nc_subject_saves_test.py
 """
-import csv
-import io
+import collections
+import json
 import os
 import sys
 import tokenize
@@ -26,111 +26,130 @@ def check(name, cond, detail=None):
     results.append((name, bool(cond), detail))
 
 
+def text(rel):
+    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
+        return f.read()
+
+
 rows = F.read_csv()
-by = {(r["college"], r["code"]): r for r in rows}
 plan = {p["course_id"]: p for p in F.plan(rows)}
+forward, rollback = text(F.FORWARD), text(F.ROLLBACK)
 
-# (1) The six overrides: the note's common code, the band the actual category.
-SIX = {
-    ("college_of_the_siskiyous", "HOSP"): ("VOCE", "courses-for-older-adults"),
-    ("crafton_hills", "HSE/N"): ("VOCE", "health-and-safety"),
-    ("santa_ana", "SAFE"): ("VOCE", "health-and-safety"),
-    ("north_orange_continuing_education", "DAN"): ("OLAD", "health-and-safety"),
-    ("crafton_hills", "CIS/N"): ("VOCE", "english-as-a-second-language-esl"),
-    ("north_orange_continuing_education", "PSYC"): ("OLAD", "home-economics"),
+# (1) The approved list as committed: 377 rows, 2,053 noncredit courses, 75 colleges, the per-code counts.
+check("(1) 377 rows", len(rows) == 377, len(rows))
+check("(1) 2,053 noncredit courses", sum(int(r["nc_total"]) for r in rows) == 2053)
+check("(1) 75 colleges", len({r["college"] for r in rows}) == 75)
+want = {"VOCE": 121, "BSKL": 113, "OLAD": 66, "ESLN": 25, "DSPN": 18, "CTZN": 13, "PARN": 11, "HLSN": 5, "HMEN": 5}
+got = collections.Counter(r["new_common"] for r in rows)
+check("(1) the counts by common code", dict(got) == want, dict(got))
+check("(1) 37 rows replace a credit common code, each showing both",
+      sum(1 for r in rows if r["existing_common"]) == 37
+      and all(r["existing_common"] != r["new_common"] for r in rows if r["existing_common"]))
+check("(1) the builder never writes the CSV", "--rebuild" not in text("kb/_file_nc_subject_saves.py")
+      and F.CSV_PATH not in F.outputs())
+
+# (2) The four special keys.
+SPECIAL = {
+    "SUBJ:hartnell|HSE|nc:elementary-and-secondary-basic-skills": "BSKL",
+    "SUBJ:glendale_community|RET S|nc:courses-for-older-adults": "OLAD",
+    "SUBJ:chabot|HEAG|nc:courses-for-older-adults": "OLAD",
+    "SUBJ:cerro_coso_community|EDUC|nc:elementary-and-secondary-basic-skills": "BSKL",
 }
+for k, common in SPECIAL.items():
+    check("(2) %s saves %s" % (k, common), k in plan and plan[k]["common_code"] == common)
+for bad in ("SUBJ:glendale_community|RET|", "SUBJ:chabot|HEAGFN|", "SUBJ:chabot|HEAGSW|", "SUBJ:cerro_coso_community|EDUC|credit"):
+    check("(2) no key starts %s" % bad, not any(k.startswith(bad) for k in plan))
+check("(2) Chabot's glued codes are one save", sorted(plan["SUBJ:chabot|HEAG|nc:courses-for-older-adults"]["csv_codes"])
+      == ["HEAG", "HEAGFN", "HEAGSW"])
+flags = text(F.FLAGS)
+check("(2) Hartnell HSE's IDST cards are flagged for Courses",
+      "IDST M9179" in flags and "SUBJ:hartnell|HSE|" in flags)
+
+# (3) Cerritos AED: the Short-term Vocational band only, OLAD to VOCE, guarded, its before-value in the receipt.
+check("(3) AED is not among the inserts", not any(k.startswith("SUBJ:cerritos|AED|") for k in plan))
+check("(3) the update names the one band", forward.count("SUBJ:cerritos|AED|") == forward.count(F.AED_KEY) >= 2)
+check("(3) the update is guarded on OLAD with no revised note",
+      "->>'common_code' = 'OLAD' and not (k.value::jsonb ? 'revised')" in forward and '\'"VOCE"\'' in forward)
+check("(3) step 1 reads the before-image", "aed_before" in forward and forward.index("aed_before") < forward.index("update public"))
+receipt = json.loads(text("kb/migrations/2026-11-30_s758_nc_subject_saves_receipt.json"))
+check("(3) the receipt carries the AED before-value", receipt["aed"]["before_value_committed"]["common_code"] == "OLAD"
+      and receipt["aed"]["course_id"] == F.AED_KEY)
+check("(3) the rollback restores OLAD on that key alone",
+      "'\"OLAD\"'" in rollback and F.AED_KEY in rollback and rollback.count("SUBJ:cerritos") == 1)
+
+# (4) None of the 104 rows an earlier rebuild of this PR proposed and Sam did not approve is filed.
+NOT_APPROVED = (
+    "allan_hancock|BASK", "allan_hancock|ELDN", "allan_hancock|OLDR", "barstow_community|SDEV", "butte|HAL",
+    "city_of_san_francisco|APPR", "city_of_san_francisco|ESLA", "city_of_san_francisco|OLAD",
+    "city_of_san_francisco|TRST", "college_of_marin|VOCN", "college_of_the_canyons|NC.BCSK",
+    "college_of_the_canyons|NC.CUL", "college_of_the_canyons|NC.ESL", "college_of_the_canyons|NC.KPET",
+    "college_of_the_canyons|NC.OAD", "college_of_the_canyons|NC.SURV", "college_of_the_desert|ESLN",
+    "college_of_the_redwoods|ESL", "college_of_the_redwoods|SR", "crafton_hills|CNA/N", "crafton_hills|ESL/N",
+    "cuesta|BSNC", "east_los_angeles|ACAD PR", "east_los_angeles|BSICSKL", "foothill|ALCB", "glendale_community|LLS",
+    "glendale_community|PARED", "golden_west|ELL", "las_positas|NESL", "las_positas|NMUS", "las_positas|NTUT",
+    "lassen|BS", "los_angeles_city|ESLCVCS", "los_angeles_mission|ACAD PR", "merced|MAT", "merritt|ESOL",
+    "miracosta|NCSPC", "mt_san_antonio|BSHS", "mt_san_antonio|ESL", "mt_san_antonio|OAD",
+    "north_orange_continuing_education|ABED", "north_orange_continuing_education|BMGR",
+    "north_orange_continuing_education|BUSA", "north_orange_continuing_education|BUSN",
+    "north_orange_continuing_education|COMP", "north_orange_continuing_education|CRAE",
+    "north_orange_continuing_education|DSSS", "north_orange_continuing_education|EDEN",
+    "north_orange_continuing_education|ELET", "north_orange_continuing_education|FINC",
+    "north_orange_continuing_education|FSRV", "north_orange_continuing_education|IHSS",
+    "north_orange_continuing_education|MEDA", "north_orange_continuing_education|MEDO",
+    "north_orange_continuing_education|MEOC", "north_orange_continuing_education|MUSC", "orange_coast|ELL",
+    "palomar|N BASC", "palomar|N CTED", "palomar|N ESL", "pasadena_city|OLAD", "porterville|VESL", "rio_hondo|NBAS",
+    "rio_hondo|NESL", "rio_hondo|NVOC", "riverside_city|SCE", "saddleback|AEBE", "saddleback|CIS", "saddleback|CNA",
+    "saddleback|EBIO", "saddleback|SPS", "san_diego_of_continuing_education|ARTX",
+    "san_diego_of_continuing_education|AUTO", "san_diego_of_continuing_education|CEMR",
+    "san_diego_of_continuing_education|COMM", "san_diego_of_continuing_education|COMP",
+    "san_diego_of_continuing_education|FDNT", "san_diego_of_continuing_education|HEAL",
+    "san_diego_of_continuing_education|HMDV", "san_diego_of_continuing_education|HSDP",
+    "san_diego_of_continuing_education|MUSV", "santa_ana|ABE", "santa_ana|HSART", "santa_ana|HSENG",
+    "santa_ana|VAUTO", "santa_ana|VFPA", "santa_barbara_city|CRAO", "santa_barbara_city|CRMO",
+    "santa_barbara_city|ECEP", "santa_barbara_city|EHV", "santa_barbara_city|GEDB", "santa_barbara_city|HMEC",
+    "santa_rosa_junior|SE", "santiago_canyon|ESL", "santiago_canyon|OAP", "santiago_canyon|VBUS",
+    "santiago_canyon|VMED", "ventura|ESL", "victor_valley|CDL", "victor_valley|CORT", "victor_valley|NOTR",
+    "victor_valley|PTS", "west_valley|NCGO", "west_valley|NCPE",
+)
+check("(4) the list of rows not approved holds 104", len(set(NOT_APPROVED)) == 104)
+filed = {p["slug"] + "|" + c for p in plan.values() for c in p["csv_codes"]} | {k.split("|", 1)[0][5:] + "|" + k.split("|")[1] for k in plan}
+check("(4) none of the 104 is filed", not (set(NOT_APPROVED) & filed), sorted(set(NOT_APPROVED) & filed))
+check("(4) the forward SQL names none of them",
+      not any(("SUBJ:" + x + "|nc:") in forward for x in NOT_APPROVED))
+check("(4) every key comes from a CSV row", all(set(p["csv_codes"]) <= {r["code"] for r in rows} for p in plan.values()))
+check("(4) 375 keys", len(plan) == 375, len(plan))
+
+# (5) The six overrides keep their band the actual category.
+SIX = {("college_of_the_siskiyous", "HOSP"): ("VOCE", "courses-for-older-adults"),
+       ("crafton_hills", "HSE/N"): ("VOCE", "health-and-safety"),
+       ("santa_ana", "SAFE"): ("VOCE", "health-and-safety"),
+       ("north_orange_continuing_education", "DAN"): ("OLAD", "health-and-safety"),
+       ("crafton_hills", "CIS/N"): ("VOCE", "english-as-a-second-language-esl"),
+       ("north_orange_continuing_education", "PSYC"): ("OLAD", "home-economics")}
 for (slug, code), (common, band) in SIX.items():
-    r = by.get((slug, code))
-    check("(1) override %s %s saves %s" % (slug, code, common), r and r["new_common"] == common, r)
     k = "SUBJ:%s|%s|nc:%s" % (slug, code, band)
-    check("(1) override %s %s keeps its band %s" % (slug, code, band), k in plan and plan[k]["common_code"] == common)
+    check("(5) override %s" % k, k in plan and plan[k]["common_code"] == common)
 
-# (2) A row that replaces a credit common code shows both codes, and the two differ.
-repl = [r for r in rows if r["existing_common"]]
-check("(2) replacements are listed", len(repl) > 0, len(repl))
-check("(2) each replacement shows both codes, different",
-      all(r["new_common"] and r["existing_common"] != r["new_common"] for r in repl))
-check("(2) the SQL header counts the replacements",
-      ("%d replace a credit common code" % len(repl)) in open(os.path.join(ROOT, F.FORWARD), encoding="utf-8").read())
-
-# (3) No TOP code is read: no name or string in the builder's code names one.
+# (6) No TOP code is read: no name or string in the builder's code names one.
 names = []
 with open(os.path.join(ROOT, "kb", "_file_nc_subject_saves.py"), "rb") as f:
     for tok in tokenize.tokenize(f.readline):
-        if tok.type in (tokenize.NAME, tokenize.STRING) and not tok.string.startswith(('"""', "'''")):
-            names.append(tok.string.strip("\"'").lower())
-check("(3) the builder names no TOP field", not any(n in ("top", "top_code", "top_division") or n.startswith("top_")
-                                                    for n in names))
+        if tok.type == tokenize.NAME:
+            names.append(tok.string.lower())
+        elif tok.type == tokenize.STRING and not tok.string.startswith(('"""', "'''")):
+            names.append("str:" + tok.string.strip("\"'").lower())
+# "p" is the M-ID member file's TOP field, "top" the course file's, "topmap" the member file's TOP lookup.
+check("(6) the builder names no TOP field", not any(n in ("top", "top_code", "topmap", "str:top", "str:p", "str:topmap")
+                                                    or n.startswith(("top_", "str:top_")) for n in names))
 
-# (4) Victor Valley EMC and Sequoias HLTH stay course-level; Cerritos AED is not in this filing.
-for k in (("victor_valley", "EMC"), ("college_of_the_sequoias", "HLTH"), ("cerritos", "AED")):
-    check("(4) %s %s is not whole-coded" % k, k not in by)
-check("(4) no key for a carve-out", not any(p.startswith(("SUBJ:victor_valley|EMC|", "SUBJ:college_of_the_sequoias|HLTH|"))
-                                            for p in plan))
-
-# (5) Every key reads as a noncredit save the decisions reader accepts, on a canonical common code.
+# (7) Keys the decisions reader accepts, canonical codes, the person-held keys left to the person, files current.
 canon = {v.get("canonical_subj4") for v in F.read_json(F.CANONICAL)["disciplines"].values()}
-slugs = set(F.read_json(F.TITLES)["noncredit_slugs"].values())
-ok = True
-for cid, p in plan.items():
-    k = sd.parse_key(cid)
-    ok = ok and k is not None and k[2].startswith("nc:") and k[2][3:] in slugs and k[2] != "nc:uncategorized"
-    ok = ok and p["common_code"] in canon
-check("(5) every key is SUBJ:<college>|<code>|nc:<listed slug> on a canonical code", ok)
-check("(5) one key per row", len(plan) == len(rows))
-
-# (6) The SQL, rollback and flags are current with the CSV.
-for rel, text in F.outputs().items():
-    with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
-        check("(6) %s is current" % rel, f.read() == text)
-check("(6) the rollback deletes the cohort only",
-      "reviewer_email = 'subjects-nc-s758@bot'" in open(os.path.join(ROOT, F.ROLLBACK), encoding="utf-8").read())
-
-# (7) The clear-cut rule, on injected rows.
-MQ = {"Short-term Vocational": {"common_code": "VOCE"}, "Health & Safety": {"common_code": "HLSN"},
-      "Workforce Preparation": {"common_code": None}, "Courses for Older Adults": {"common_code": "OLAD"},
-      "English as a Second Language (ESL)": {"common_code": "ESLN"}, "Home Economics": {"common_code": "HMEN"}}
-SLUGS = {c: c.lower().replace(" & ", "-and-").replace(" ", "-").replace("(", "").replace(")", "") for c in MQ}
-
-
-def row(slug, code, cats, credit=0, title="T", common=None):
-    return {"slug": slug, "code": code, "printed_name": title, "credit_courses": credit,
-            "noncredit_courses": sum(n for _, n in cats or []) or 1, "categories": cats, "common": common}
-
-
-inj = [
-    row("a", "ONE", [["Short-term Vocational", 4], ["(no category in the export)", 2]]),
-    row("a", "TWO", [["Short-term Vocational", 4], ["Health & Safety", 1]]),
-    row("a", "ZERO", [["Short-term Vocational", 4], ["Health & Safety", 0]]),
-    row("a", "CR", [["Short-term Vocational", 4]], credit=3),
-    row("a", "WP", [["Workforce Preparation", 4]]),
-    row("a", "SAME", [["Short-term Vocational", 4]], common="VOCE"),
-    row("a", "NOTITLE", [["Short-term Vocational", 4]], title=None),
-    row("a", "FALSE", [["Short-term Vocational", 4]], common="BUSI"),
-    row("victor_valley", "EMC", [["Short-term Vocational", 15]]),
-    row("college_of_the_sequoias", "HLTH", [["Short-term Vocational", 2]], common="HLTH"),
-] + [row(s, c, [[cat, 2]] if s != "north_orange_continuing_education" else None, title=None)
-     for (s, c), (cat, _) in F.OVERRIDES.items()]
-saved = (F.title_rows, F.saved_keys)
-F.title_rows = lambda: ({"noncredit_mq": MQ, "noncredit_slugs": SLUGS}, inj)
-F.saved_keys = lambda: set()
-try:
-    got = {(r["college"], r["code"]): r for r in F.rebuild()}
-finally:
-    F.title_rows, F.saved_keys = saved
-check("(7) one named category beside uncategorized is clear-cut", ("a", "ONE") in got)
-check("(7) a zero-count category is ignored", ("a", "ZERO") in got)
-check("(7) two categories are not clear-cut", ("a", "TWO") not in got)
-check("(7) a code with a credit course is not clear-cut", ("a", "CR") not in got)
-check("(7) Workforce Preparation takes no code", ("a", "WP") not in got)
-check("(7) a code already on the proposed common is skipped", ("a", "SAME") not in got)
-check("(7) a code with no printed title is left out", ("a", "NOTITLE") not in got)
-check("(7) a false friend is replaced and shows both codes",
-      got.get(("a", "FALSE"), {}).get("existing_common") == "BUSI" and got[("a", "FALSE")]["new_common"] == "VOCE")
-check("(7) the carve-outs are never whole-coded",
-      ("victor_valley", "EMC") not in got and ("college_of_the_sequoias", "HLTH") not in got)
-check("(7) every override lands, with or without a title or a category in the export",
-      all(k in got and got[k]["new_common"] == F.OVERRIDES[k][1] for k in F.OVERRIDES))
+slugs = set(F.read_json(F.TITLES)["noncredit_slugs"].values()) - {"uncategorized"}
+check("(7) every key is SUBJ:<college>|<code>|nc:<listed slug> on a canonical code",
+      all((sd.parse_key(k) or (0, 0, ""))[2][3:] in slugs and p["common_code"] in canon for k, p in plan.items()))
+check("(7) the read-back expects the cohort less the person-held keys", "expect cohort_rows 373" in forward)
+for rel, t in F.outputs().items():
+    check("(7) %s is current" % rel, text(rel) == t)
 
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:

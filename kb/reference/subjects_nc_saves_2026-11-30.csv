@@ -1,404 +1,378 @@
 college,code,local_title,existing_common,new_common,nc_total,categories
-allan_hancock,BASK,Basic Skills (NC),,BSKL,24,Elementary and Secondary Basic Skills: 1
-allan_hancock,EDUN,Education (NC),,VOCE,5,Short-term Vocational: 5
-allan_hancock,ELDN,English Language Development (NC),,ESLN,25,English as a Second Language (ESL): 24
-allan_hancock,ELDV,English Language Development Vocational (NC),,ESLN,10,English as a Second Language (ESL): 10
-allan_hancock,FASN,Fashion Studies (NC),,VOCE,11,Short-term Vocational: 11
-allan_hancock,OLDR,Older Adults (NC),,OLAD,36,Courses for Older Adults: 7
-allan_hancock,TRCK,Truck Driving (NC),,VOCE,5,Short-term Vocational: 5
-antelope_valley,ESL,English as a Second Language Non Credit,ESOL,ESLN,17,English as a Second Language (ESL): 17
-antelope_valley,READ,Reading Non Credit,READ,BSKL,1,Elementary and Secondary Basic Skills: 1
-barstow_community,CUST,Customer Service,,VOCE,2,Short-term Vocational: 2
-barstow_community,HOSP,Hospitality Services,,VOCE,1,Short-term Vocational: 1
-barstow_community,MAIN,Maintenance and Janitorial Services,,VOCE,1,Short-term Vocational: 1
-barstow_community,MAKE,Maker Space,,VOCE,1,Short-term Vocational: 1
-barstow_community,SDEV,Student Development,,BSKL,4,Elementary and Secondary Basic Skills: 2
-butte,CPE,Community Partners in Education,,DSPN,11,Courses for Persons with Substantial Disabilities: 11
-butte,HAL,Healthy Aging and Living,,OLAD,5,Courses for Older Adults: 3
-butte,PAR,Parenting,,PARN,1,Parenting: 1
-cerro_coso_community,CTD,Commercial Truck Driving,,VOCE,8,Short-term Vocational: 8
-cerro_coso_community,ENSL,English as a Second Language,,ESLN,2,English as a Second Language (ESL): 2
-cerro_coso_community,HEAV,Heavy Machinery,,VOCE,1,Short-term Vocational: 1
-chabot,HEAG,Healthy Aging Older Adults,,OLAD,14,Courses for Older Adults: 8
-chaffey,HVACR,"Heating, Ventilation, Air Conditioning and Refrigeration",HVAC,VOCE,13,Short-term Vocational: 13
-chaffey,NURAST,Nursing Assistant,,VOCE,3,Short-term Vocational: 3
-chaffey,PHLEB,Phlebotomy,,VOCE,3,Short-term Vocational: 3
-chaffey,SUCCESS,Success Centers,,BSKL,1,Elementary and Secondary Basic Skills: 1
-city_of_san_francisco,APPR,Apprenticeship,AUTB,VOCE,7,Short-term Vocational: 4
-city_of_san_francisco,CSST,Culinary Service Skills Trng,,VOCE,2,Short-term Vocational: 2
-city_of_san_francisco,ESLA,ESL Academic - Noncredit,ESOL,ESLN,5,English as a Second Language (ESL): 3
-city_of_san_francisco,LACR,Labor & Community Studies,,VOCE,6,Short-term Vocational: 6
-city_of_san_francisco,OLAD,Older Adults,,OLAD,13,Courses for Older Adults: 11
-city_of_san_francisco,TRST,Transitional Studies,,BSKL,57,Elementary and Secondary Basic Skills: 34; (no category in the export): 3
-clovis_community,ESC,Educational Strategies Courses,,BSKL,7,Elementary and Secondary Basic Skills: 7
-clovis_community,ESL,English as a Second Language,ESOL,ESLN,3,English as a Second Language (ESL): 3
-coastline_community,ELL,English Language Learning,,ESLN,11,English as a Second Language (ESL): 11
-college_of_marin,VOCN,Nursing Education Vocational,,VOCE,4,Short-term Vocational: 2; (no category in the export): 1
-college_of_the_canyons,NC.ART,Art,ARTS,VOCE,2,Short-term Vocational: 2
-college_of_the_canyons,NC.BCSK,Basic College Skills,,BSKL,10,Elementary and Secondary Basic Skills: 9
-college_of_the_canyons,NC.CIAC,Crime and Intelligence Analysis,,VOCE,10,Short-term Vocational: 10
-college_of_the_canyons,NC.CITZ,Immigrant Education,,CTZN,1,Citizenship for Immigrants: 1
-college_of_the_canyons,NC.CUL,Culinary Arts,,VOCE,3,Short-term Vocational: 2
-college_of_the_canyons,NC.ENGL,English,,BSKL,2,Elementary and Secondary Basic Skills: 2
-college_of_the_canyons,NC.ESL,English as a Second Language,,ESLN,23,English as a Second Language (ESL): 22
-college_of_the_canyons,NC.GNST,General Studies,,DSPN,4,Courses for Persons with Substantial Disabilities: 4
-college_of_the_canyons,NC.KPET,Sports Medicine,,VOCE,2,Short-term Vocational: 1
-college_of_the_canyons,NC.MATH,Mathematics,,BSKL,19,Elementary and Secondary Basic Skills: 19
-college_of_the_canyons,NC.OAD,Older Adult,,OLAD,16,Courses for Older Adults: 15
-college_of_the_canyons,NC.PHOT,Photography,,VOCE,5,Short-term Vocational: 5
-college_of_the_canyons,NC.REAL,Real Estate,,VOCE,6,Short-term Vocational: 6
-college_of_the_canyons,NC.SURV,Land Surveying,,VOCE,10,Short-term Vocational: 2
-college_of_the_canyons,NC.THTR,Theatre,,VOCE,6,Short-term Vocational: 6
-college_of_the_canyons,NC.VESL,Vocational English as a Second Language,,ESLN,2,English as a Second Language (ESL): 2
-college_of_the_canyons,NC.YOGA,Yoga,,VOCE,5,Short-term Vocational: 5
-college_of_the_desert,ASC,Academic Skills Center,,BSKL,1,Elementary and Secondary Basic Skills: 1
-college_of_the_desert,DPSP,Disabled Programs and Services,,DSPN,1,Courses for Persons with Substantial Disabilities: 1
-college_of_the_desert,ESLN,English as a Second Language Noncredit,ESOL,ESLN,17,English as a Second Language (ESL): 10
-college_of_the_redwoods,ESL,English as Second Language,ESOL,ESLN,12,English as a Second Language (ESL): 11
-college_of_the_redwoods,SR,Senior,,OLAD,2,Courses for Older Adults: 1
-college_of_the_sequoias,LA,Learning Assistance,,BSKL,1,Elementary and Secondary Basic Skills: 1
-college_of_the_siskiyous,ESL,English as a Second Language: Non-Credit,ESOL,ESLN,3,English as a Second Language (ESL): 3
-college_of_the_siskiyous,HOSP,Hospitality: Non-Credit,,VOCE,2,Courses for Older Adults: 2
-compton,HSED,High School Education,,BSKL,17,Elementary and Secondary Basic Skills: 17
-crafton_hills,CIS/N,Computer Information Systems (Noncredit),ITIS,VOCE,1,English as a Second Language (ESL): 1
-crafton_hills,CNA/N,Certified Nursing Assistant (Noncredit),,VOCE,11,Short-term Vocational: 8
-crafton_hills,COA/N,Course for Older Adults (Noncredit),,OLAD,7,Courses for Older Adults: 7
-crafton_hills,ESL/N,English as a Second Language (Noncredit),ESOL,ESLN,5,English as a Second Language (ESL): 1
-crafton_hills,HSE/N,Health and Safety Education (Noncredit),,VOCE,4,Health & Safety: 4
-crafton_hills,IEC/N,Immigrant Education Including Citizenship (Noncredit),,CTZN,1,Citizenship for Immigrants: 1
-crafton_hills,KIN/N,Kinesiology and Health Education (Noncredit),,VOCE,2,Short-term Vocational: 2
-crafton_hills,MATH/N,Mathematics (Noncredit),,BSKL,11,Elementary and Secondary Basic Skills: 11
-cuesta,BSHS,Basic Skills High School,,BSKL,10,Elementary and Secondary Basic Skills: 10
-cuesta,BSNC,Basic Skills Noncredit,,BSKL,6,Elementary and Secondary Basic Skills: 4
-cuesta,NAWD,Noncredit Adults with Disabilities,,DSPN,5,Courses for Persons with Substantial Disabilities: 5
-cuesta,NCTE,Noncredit Career Technical Education,,VOCE,1,Short-term Vocational: 1
-cuesta,VESL,Vocational ESL,,ESLN,2,English as a Second Language (ESL): 2
-cuyamaca,IS,Interdisciplinary Studies,,BSKL,1,Elementary and Secondary Basic Skills: 1
-cypress,LAR,Learning Assistance Resources,,BSKL,1,Elementary and Secondary Basic Skills: 1
-east_los_angeles,ACAD PR,Ac Ademic Preparation,,BSKL,14,Elementary and Secondary Basic Skills: 12
-east_los_angeles,BSICSKL,Basic Skills,,BSKL,14,Elementary and Secondary Basic Skills: 11
-east_los_angeles,CITIZN,Citizenship,,CTZN,1,Citizenship for Immigrants: 1
-east_los_angeles,MATH NC,Mathematics Noncredit,,BSKL,11,Elementary and Secondary Basic Skills: 11
-east_los_angeles,TUTOR,Supervised Learning Assistance,,BSKL,1,Elementary and Secondary Basic Skills: 1
-el_camino,AHSD,Adult High School Diploma,,BSKL,33,Elementary and Secondary Basic Skills: 33
-el_camino,NENG,Noncredit English,,BSKL,1,Elementary and Secondary Basic Skills: 1
-el_camino,NESL,Noncredit English as a Second Language,,ESLN,35,English as a Second Language (ESL): 35
-el_camino,PAR,Parenting,,PARN,3,Parenting: 3
-feather_river,TUTR,Tutoring,,BSKL,1,Elementary and Secondary Basic Skills: 1
-foothill,ALCB,Adaptive Learning: Community Based,,DSPN,18,Courses for Persons with Substantial Disabilities: 7
-fullerton,TUT,Tutoring,,BSKL,1,Elementary and Secondary Basic Skills: 1
-gavilan,AE,Adult Education [Vocational Preparation - Disability],,DSPN,7,Courses for Persons with Substantial Disabilities: 7
-glendale_community,LLS,Lifelong Learning Seminars,,OLAD,46,Courses for Older Adults: 17
-glendale_community,PARED,Parent Education - Child Observation,,PARN,22,Parenting: 10
-golden_west,ELL,English Language Learning,,ESLN,15,English as a Second Language (ESL): 13
-golden_west,GED,General Education Development,,BSKL,4,Elementary and Secondary Basic Skills: 4
-golden_west,LIFE,Lifeguard,,VOCE,2,Short-term Vocational: 2
-grossmont,IDS,Interdisciplinary Studies,,BSKL,1,Elementary and Secondary Basic Skills: 1
-imperial_valley,CITZ,Citizenship,,CTZN,1,Citizenship for Immigrants: 1
-imperial_valley,LRNA,Supervised Tutoring,,BSKL,1,Elementary and Secondary Basic Skills: 1
-irvine_valley,FN,Food and Nutrition,,OLAD,1,Courses for Older Adults: 1
-laney,LIS,Library and Information Studies,,BSKL,3,Elementary and Secondary Basic Skills: 3
-las_positas,NENG,Noncredit English,,BSKL,2,Elementary and Secondary Basic Skills: 2
-las_positas,NESL,Noncredit English as a Second Language,,ESLN,21,English as a Second Language (ESL): 13
-las_positas,NMAT,Noncredit Mathematics,,BSKL,8,Elementary and Secondary Basic Skills: 8
-las_positas,NMUS,Noncredit Music,,OLAD,6,Courses for Older Adults: 4
-las_positas,NNTR,Noncredit Nutrition,,HMEN,1,Home Economics: 1
-las_positas,NTUT,Noncredit Tutoring,,VOCE,4,Short-term Vocational: 3
-lassen,BS,Basic Skills,,BSKL,3,Elementary and Secondary Basic Skills: 2
-lassen,CDL,Commercial Driver’s License,,VOCE,3,Short-term Vocational: 3
-lassen,ESL,English as a Second Language,ESOL,CTZN,1,Citizenship for Immigrants: 1
-long_beach_city,CDPE,Child Development-Parent Education,,PARN,2,Parenting: 2
-long_beach_city,ESLLC,"English as a Second Language, Learning Center",,ESLN,1,English as a Second Language (ESL): 1
-long_beach_city,FS,Foundation Skills Development,,BSKL,2,Elementary and Secondary Basic Skills: 2
-long_beach_city,FT,Food Technology,FIRE,VOCE,2,Short-term Vocational: 2
-long_beach_city,GED/HSET,GED/HiSET Preparation,,BSKL,8,Elementary and Secondary Basic Skills: 8
-long_beach_city,MONEY,Money Management,,BSKL,2,Elementary and Secondary Basic Skills: 2
-long_beach_city,TEAS,Teas Preparation,,BSKL,2,Elementary and Secondary Basic Skills: 2
-los_angeles_city,ACAD PR,Academic Preparation,,BSKL,1,Elementary and Secondary Basic Skills: 1
-los_angeles_city,ESLCVCS,Civics,,ESLN,15,English as a Second Language (ESL): 14; (no category in the export): 1
-los_angeles_city,OLD ADL,Older Adults,,OLAD,4,Courses for Older Adults: 4
-los_angeles_city,PARENT,Parenting,,PARN,1,Parenting: 1
-los_angeles_city,TUTOR,Supervised Learning Assistance,,BSKL,2,Elementary and Secondary Basic Skills: 2
-los_angeles_harbor,BSICSKL,Basic Skills (Noncredit),,BSKL,22,Elementary and Secondary Basic Skills: 22
-los_angeles_harbor,ESLCVCS,English as a Second Language - Civics,,ESLN,2,English as a Second Language (ESL): 2
-los_angeles_harbor,OLD ADL,Older Adults,,OLAD,4,Courses for Older Adults: 4
-los_angeles_harbor,PARENT,Parenting,,PARN,2,Parenting: 2
-los_angeles_harbor,TUTOR,Tutoring,,BSKL,1,Elementary and Secondary Basic Skills: 1
-los_angeles_mission,ACAD PR,Academic Preparation,,BSKL,5,Elementary and Secondary Basic Skills: 1
-los_angeles_mission,MATH NC,Mathematics Noncredit,,BSKL,5,Elementary and Secondary Basic Skills: 5
-los_angeles_mission,OLD ADL,Older Adults,,OLAD,1,Courses for Older Adults: 1
-los_angeles_mission,PARENT,Parenting,,PARN,4,Parenting: 4
-los_angeles_pierce,OLD ADL,Older Adults,,OLAD,13,Courses for Older Adults: 13
-los_angeles_pierce,TUTOR,Tutor,,BSKL,1,Elementary and Secondary Basic Skills: 1
-los_angeles_southwest,BSICKL,Basic Skills,,BSKL,2,Elementary and Secondary Basic Skills: 1
-los_angeles_southwest,ESLCVCS,English as a Second Language Civics,,ESLN,1,English as a Second Language (ESL): 1
-los_angeles_southwest,OLD ADL,Older Adults,,OLAD,1,Courses for Older Adults: 1
-los_angeles_southwest,PARENT,Parenting,,PARN,2,Parenting: 2
-los_angeles_trade_technical,ACAD PR,Academic Preparation,,BSKL,5,Elementary and Secondary Basic Skills: 5
-los_angeles_trade_technical,ESLCVCS,ESL Civics,,ESLN,2,English as a Second Language (ESL): 2
-los_angeles_valley,ACAD PR,Academic Preparation,,BSKL,1,Elementary and Secondary Basic Skills: 1
-los_angeles_valley,ESLCVCS,ESL Civics,,ESLN,6,English as a Second Language (ESL): 6
-los_angeles_valley,MATH NC,Mathematics Noncredit,,BSKL,2,Elementary and Secondary Basic Skills: 2
-los_angeles_valley,OLD ADL,Older Adults,,OLAD,8,Courses for Older Adults: 8
-los_angeles_valley,PARENT,Parenting,,PARN,2,Parenting: 2
-los_angeles_valley,TUTOR,Assistance,,BSKL,1,Elementary and Secondary Basic Skills: 1
-los_medanos,CONST,Construction Noncredit,CNST,VOCE,4,Short-term Vocational: 4
-los_medanos,DRONE,Uas/Drone Operations Noncredit,,VOCE,3,Short-term Vocational: 3
-los_medanos,ESLN,English as a Second Language Noncredit,ESOL,ESLN,17,English as a Second Language (ESL): 17
-los_medanos,SPTUT,Tutoring,,BSKL,1,Elementary and Secondary Basic Skills: 1
-madera,ST,Supervised Tutoring,,BSKL,1,Elementary and Secondary Basic Skills: 1
-mendocino,BSK,Basic Skills,,BSKL,2,Elementary and Secondary Basic Skills: 2
-mendocino,PEA,Physical Education - Adaptive,,DSPN,1,Courses for Persons with Substantial Disabilities: 1
-merced,ARTS,"Arts, Noncredit",ARTS,OLAD,4,Courses for Older Adults: 4
-merced,BUSN,"Business, Noncredit",BUSI,VOCE,3,Short-term Vocational: 3
-merced,GED,"General Education, Noncredit",,BSKL,1,Elementary and Secondary Basic Skills: 1
-merced,GUI,"Guidance, Noncredit",,BSKL,2,Elementary and Secondary Basic Skills: 2
-merced,HLT,"Health, Noncredit",,HLSN,1,Health & Safety: 1
-merced,HST,"History, Noncredit",,CTZN,1,Citizenship for Immigrants: 1
-merced,ICT,"Computer Information Technology, Noncredit",,VOCE,3,Short-term Vocational: 3
-merced,LANG,"Language, Noncredit",,VOCE,1,Short-term Vocational: 1
-merced,LAW,"Law, Noncredit",LEGL,VOCE,1,Short-term Vocational: 1
-merced,MAT,"Mathematics, Noncredit",MATH,BSKL,4,(no category in the export): 2; Elementary and Secondary Basic Skills: 2
-merced,MED,"Medical, Noncredit",,VOCE,1,Short-term Vocational: 1
-merced,SEW,"Sewing, Noncredit",,HMEN,2,Home Economics: 2
-merced,SKLS,"Skills for Daily Living, Noncredit",,DSPN,1,Courses for Persons with Substantial Disabilities: 1
-merced,TRK,"Truck Driver Training, Noncredit",,VOCE,3,Short-term Vocational: 3
-merced,TRNG,"Training, Noncredit",,VOCE,1,Short-term Vocational: 1
-merced,TUT,"Tutoring, Noncredit",,BSKL,1,Elementary and Secondary Basic Skills: 1
-merritt,ESOL,English for Speakers of Other Languages,ESOL,ESLN,13,English as a Second Language (ESL): 9
-miracosta,NCSPC,Noncredit Special Education Courses,,DSPN,7,Courses for Persons with Substantial Disabilities: 5
-miracosta,NCVOC,Vocational Education,,VOCE,10,Short-term Vocational: 10
-mission,NCB,Noncredit Basic Skills,,BSKL,2,Elementary and Secondary Basic Skills: 2
-mission,NCO,Noncredit Older Adults,,OLAD,11,Courses for Older Adults: 11
-mission,PHT,Pharmacy Tech,,VOCE,16,Short-term Vocational: 16
-modesto_junior,IIS,Individualized Instruction and Services,,DSPN,6,Courses for Persons with Substantial Disabilities: 6
-modesto_junior,NURSK,Nursing,,VOCE,1,Short-term Vocational: 1
-modesto_junior,PHARM,Pharmacy Technician,,VOCE,5,Short-term Vocational: 5
-monterey_peninsula,ART,Art - Older Adult,ARTS,OLAD,1,Courses for Older Adults: 1
-monterey_peninsula,INDS,Interdisciplinary Studies,,VOCE,1,Short-term Vocational: 1
-moreno_valley,CDL,Commercial Driver's License,,VOCE,3,Short-term Vocational: 3
-moreno_valley,SCE,School of Continuing Education,,OLAD,6,Courses for Older Adults: 5
-mt_san_antonio,BSHS,High School Basic Skills,,BSKL,41,Elementary and Secondary Basic Skills: 19
-mt_san_antonio,CITZ,Citizenship,,CTZN,1,Citizenship for Immigrants: 1
-mt_san_antonio,ESL,English as a Second Language,ESOL,ESLN,43,English as a Second Language (ESL): 24
-mt_san_antonio,OAD,Older Adult,,OLAD,19,Courses for Older Adults: 16
-mt_san_jacinto,ABE,Adult Basic Education,,BSKL,1,Elementary and Secondary Basic Skills: 1
-mt_san_jacinto,CTZN,Citizenship,,CTZN,1,Citizenship for Immigrants: 1
-mt_san_jacinto,GED,General Education Development,,BSKL,1,Elementary and Secondary Basic Skills: 1
-mt_san_jacinto,LL,Supervised Tutoring,,BSKL,1,Elementary and Secondary Basic Skills: 1
-mt_san_jacinto,LNSK,Learning Skills,,DSPN,3,Courses for Persons with Substantial Disabilities: 3
-napa_valley,ARTSNC,Arts for Older Adults-Noncredit,,OLAD,1,Courses for Older Adults: 1
-napa_valley,MATHNC,Mathematics Skills-Noncredit,,BSKL,3,Elementary and Secondary Basic Skills: 3
-napa_valley,MUSINC,Music for Older Adults-Noncredit,,OLAD,5,Courses for Older Adults: 5
-napa_valley,THEANC,Theater Arts-Noncredit,,OLAD,1,Courses for Older Adults: 1
-napa_valley,YNVS,Specialized Instruction-Noncredit,,DSPN,2,Courses for Persons with Substantial Disabilities: 2
-north_orange_continuing_education,ABED,Adult Basic Education,,BSKL,18,Elementary and Secondary Basic Skills: 8
-north_orange_continuing_education,BMGR,Business Management - Noce,,VOCE,26,Short-term Vocational: 11
-north_orange_continuing_education,BUSA,Business Accounting,,VOCE,3,Short-term Vocational: 2
-north_orange_continuing_education,BUSN,Business,BUSI,VOCE,46,Short-term Vocational: 2
-north_orange_continuing_education,CNED,Consumer Ed,,OLAD,2,Courses for Older Adults: 2
-north_orange_continuing_education,COMP,Computer,COMP,VOCE,41,Short-term Vocational: 9
-north_orange_continuing_education,CRAE,Creative Arts,,OLAD,26,Courses for Older Adults: 6
-north_orange_continuing_education,DAN,Dance-Noce,DANC,OLAD,15,
-north_orange_continuing_education,DSSS,Disability Support Services,,DSPN,62,Courses for Persons with Substantial Disabilities: 49
-north_orange_continuing_education,ECED,Early Childhood Education,,VOCE,10,Short-term Vocational: 10
-north_orange_continuing_education,EDEN,Educational Enrichment,,OLAD,4,Courses for Older Adults: 3
-north_orange_continuing_education,ELET,Electrical,,VOCE,28,Short-term Vocational: 14
-north_orange_continuing_education,FINC,Financial,,VOCE,15,Short-term Vocational: 1
-north_orange_continuing_education,FSRV,Funeral Service - Noce,,VOCE,5,Short-term Vocational: 3
-north_orange_continuing_education,IHSS,Individual High School Subjcts,,BSKL,65,Elementary and Secondary Basic Skills: 37
-north_orange_continuing_education,MEDA,Medical Assisting,HTEC,VOCE,15,Short-term Vocational: 13
-north_orange_continuing_education,MEDO,Medical Occupations,,VOCE,8,Short-term Vocational: 5
-north_orange_continuing_education,MEOC,Medical Occupations-Clerical,,VOCE,19,Short-term Vocational: 11
-north_orange_continuing_education,MS,Microsoft,,VOCE,13,Short-term Vocational: 12
-north_orange_continuing_education,MUSC,Music - Noce,MUSC,OLAD,21,Courses for Older Adults: 2
-north_orange_continuing_education,PSYC,,PSYC,OLAD,1,
-north_orange_continuing_education,QAMD,Quality Assurance Medical Devices,,VOCE,6,Short-term Vocational: 6
-orange_coast,ELL,English Language Learning,,ESLN,27,English as a Second Language (ESL): 25
-orange_coast,PHMT,Pharmacy Technician,,VOCE,7,Short-term Vocational: 7
-palomar,N ABED,Adult Basic Education,,BSKL,2,Elementary and Secondary Basic Skills: 2
-palomar,N ART,Noncredit Art,,OLAD,9,Courses for Older Adults: 9
-palomar,N BASC,Basic Education,,BSKL,5,Elementary and Secondary Basic Skills: 4
-palomar,N BUS,Noncredit Business,,OLAD,1,Courses for Older Adults: 1
-palomar,N CTED,Career and Technical Education,,HLSN,2,Health & Safety: 1
-palomar,N CTZN,Citizenship,,CTZN,1,Citizenship for Immigrants: 1
-palomar,N ESL,English as a Second Language,,ESLN,30,English as a Second Language (ESL): 24
-palomar,N GEOG,Noncredit Geography,,VOCE,3,Short-term Vocational: 3
-palomar,N MATH,Noncredit Mathematics,,BSKL,1,Elementary and Secondary Basic Skills: 1
-palomar,N MUS,Noncredit Music,,OLAD,10,Courses for Older Adults: 10
-palomar,N PHOT,Noncredit Photography,,OLAD,3,Courses for Older Adults: 3
-palomar,N READ,Noncredit Reading,,BSKL,6,Elementary and Secondary Basic Skills: 6
-palomar,N SOC,Noncredit Sociology,,OLAD,1,Courses for Older Adults: 1
-palomar,N WELD,Noncredit Welding,,VOCE,4,Short-term Vocational: 4
-pasadena_city,ABE,Adult Basic Education,,BSKL,3,Elementary and Secondary Basic Skills: 3
-pasadena_city,AHSD,Adult High School Diploma,,BSKL,37,Elementary and Secondary Basic Skills: 37
-pasadena_city,CHDN,Child Development Noncredit,,VOCE,4,Short-term Vocational: 4
-pasadena_city,DSPS,Disabled Student Programs & Services,DSPS,DSPN,12,Courses for Persons with Substantial Disabilities: 12
-pasadena_city,ESLV,ESL Vocational Noncredit,ESOL,ESLN,13,English as a Second Language (ESL): 13
-pasadena_city,EVST,Electric Vehicle Charging Station Technician,,VOCE,4,Short-term Vocational: 4
-pasadena_city,GRFN,Graphic Design Noncredit,,VOCE,2,Short-term Vocational: 2
-pasadena_city,HLTN,Health Noncredit,,VOCE,5,Short-term Vocational: 5
-pasadena_city,HSE,High School Equivalency Preparation,,BSKL,4,Elementary and Secondary Basic Skills: 4
-pasadena_city,IMME,Immigrant Education,,CTZN,3,Citizenship for Immigrants: 3
-pasadena_city,LAC,Learning Assistance,,BSKL,2,Elementary and Secondary Basic Skills: 2
-pasadena_city,MAN,Medical Assisting Noncredit,,VOCE,2,Short-term Vocational: 2
-pasadena_city,MATN,Mathematics - Noncredit,,BSKL,4,Elementary and Secondary Basic Skills: 4
-pasadena_city,OLAD,Older Adults,,OLAD,8,Courses for Older Adults: 6
-pasadena_city,PAR,Parent Education,,PARN,24,Parenting: 24
-pasadena_city,PCAN,Personal Care Attendant NC,,VOCE,2,Short-term Vocational: 2
-pasadena_city,TRLN,Translation,,VOCE,4,Short-term Vocational: 4
-porterville,VESL,Vocational ESL,,ESLN,4,English as a Second Language (ESL): 3
-reedley,ST,Supervised Tutoring,,BSKL,1,Elementary and Secondary Basic Skills: 1
-reedley,VESL,Vocational English as a Second Language,,ESLN,2,English as a Second Language (ESL): 2
-reedley,WELD,Welding Technology,WELD,VOCE,6,Short-term Vocational: 6
-rio_hondo,NAJ,Administration of Justice,,VOCE,1,Short-term Vocational: 1
-rio_hondo,NBAS,Basic Skills,,BSKL,40,Elementary and Secondary Basic Skills: 37
-rio_hondo,NCHS,Health and Safety,,HLSN,2,Health & Safety: 2
-rio_hondo,NCIT,Citizenship,,CTZN,1,Citizenship for Immigrants: 1
-rio_hondo,NCOA,Older Adults,,OLAD,5,Courses for Older Adults: 5
-rio_hondo,NESL,English as a Second Language,,ESLN,8,English as a Second Language (ESL): 7
-rio_hondo,NGBD,Green Building,,VOCE,1,Short-term Vocational: 1
-rio_hondo,NHSN,Health Science and Nursing,,VOCE,15,Short-term Vocational: 15
-rio_hondo,NVOC,Vocational,,VOCE,24,Short-term Vocational: 23
-riverside_city,SCE,Senior Citizen Education,,OLAD,6,Courses for Older Adults: 5
-saddleback,AEBE,Adult Education Basic Education (Noncredit),,BSKL,8,Elementary and Secondary Basic Skills: 7
-saddleback,CIS,Computer Information Systems (Noncredit),ITIS,VOCE,8,Short-term Vocational: 3
-saddleback,CNA,Certified Nursing Assistant (Noncredit),,VOCE,6,Short-term Vocational: 5
-saddleback,COS,Cosmetology (Noncredit),COSM,VOCE,16,Short-term Vocational: 16
-saddleback,EACT,Emeritus Accounting (Noncredit),,OLAD,5,Courses for Older Adults: 5
-saddleback,EART,Emeritus Art (Noncredit),,OLAD,55,Courses for Older Adults: 55
-saddleback,EBIO,Emeritus Biology (Noncredit),,OLAD,3,Courses for Older Adults: 2
-saddleback,ECIM,Emeritus Computer Information & Management (Noncredit),,OLAD,4,Courses for Older Adults: 4
-saddleback,EENG,Emeritus English (Noncredit),,OLAD,12,Courses for Older Adults: 12
-saddleback,EFRN,Emeritus French (Noncredit),,OLAD,3,Courses for Older Adults: 3
-saddleback,EFSH,Emeritus Fashion (Noncredit),,OLAD,11,Courses for Older Adults: 11
-saddleback,EGRO,Emeritus Gerontology (Noncredit),,OLAD,2,Courses for Older Adults: 2
-saddleback,EHEA,Emeritus Health (Noncredit),,OLAD,42,Courses for Older Adults: 42
-saddleback,EHSC,Emeritus Health Science (Noncredit),,OLAD,2,Courses for Older Adults: 2
-saddleback,EHSR,Emeritus Human Services (Noncredit),,OLAD,3,Courses for Older Adults: 3
-saddleback,EHST,Emeritus History (Noncredit),,OLAD,8,Courses for Older Adults: 8
-saddleback,EHUM,Emeritus Humanities (Noncredit),,OLAD,3,Courses for Older Adults: 3
-saddleback,EITA,Emeritus Italian (Noncredit),,OLAD,3,Courses for Older Adults: 3
-saddleback,EMUS,Emeritus Music (Noncredit),,OLAD,10,Courses for Older Adults: 10
-saddleback,EPHL,Emeritus Philosophy (Noncredit),,OLAD,3,Courses for Older Adults: 3
-saddleback,EPHO,Emeritus Photography (Noncredit),,OLAD,7,Courses for Older Adults: 7
-saddleback,EPOL,Emeritus Political Science (Noncredit),,OLAD,3,Courses for Older Adults: 3
-saddleback,ESPA,Emeritus Spanish (Noncredit),,OLAD,3,Courses for Older Adults: 3
-saddleback,ETHE,Emeritus Theatre Arts (Noncredit),,OLAD,2,Courses for Older Adults: 2
-saddleback,SPS,Special Services (Noncredit),,DSPN,7,Courses for Persons with Substantial Disabilities: 6
-saddleback,TU,Tutoring (Noncredit),,BSKL,1,Elementary and Secondary Basic Skills: 1
-san_diego_of_continuing_education,ABED,Adult Basic Education,,BSKL,13,Elementary and Secondary Basic Skills: 13
-san_diego_of_continuing_education,ACCT,Accounting,BUSI,VOCE,4,Short-term Vocational: 4
-san_diego_of_continuing_education,AGRI,Agriculture,,VOCE,2,Short-term Vocational: 2
-san_diego_of_continuing_education,ARTX,Arts Experimental,,OLAD,3,Courses for Older Adults: 1
-san_diego_of_continuing_education,AUTO,Automotive Technology,AUTO,VOCE,12,Short-term Vocational: 11; (no category in the export): 1
-san_diego_of_continuing_education,BUSN,Business Management,BUSI,VOCE,26,Short-term Vocational: 26
-san_diego_of_continuing_education,CEMR,Consumer Education Management of Resources,,VOCE,4,Short-term Vocational: 3
-san_diego_of_continuing_education,CLTX,Clothing and Textiles,,VOCE,33,Short-term Vocational: 33
-san_diego_of_continuing_education,CNCT,Construction Crafts Technology,,VOCE,3,Short-term Vocational: 3
-san_diego_of_continuing_education,COMM,Communications,COMM,VOCE,28,Short-term Vocational: 27
-san_diego_of_continuing_education,COMP,Computer and Information Sciences,COMP,VOCE,43,Short-term Vocational: 40
-san_diego_of_continuing_education,ELRN,Electronics,,VOCE,3,Short-term Vocational: 3
-san_diego_of_continuing_education,ENGL,English,ENGL,OLAD,1,Courses for Older Adults: 1
-san_diego_of_continuing_education,ESLA,English as a Second Language,ESOL,ESLN,34,English as a Second Language (ESL): 34
-san_diego_of_continuing_education,FDNT,Foods and Nutrition,,VOCE,28,Short-term Vocational: 27
-san_diego_of_continuing_education,HEAL,Health Education,,HLSN,3,Health & Safety: 1
-san_diego_of_continuing_education,HLTH,Health,HLTH,VOCE,16,Short-term Vocational: 16
-san_diego_of_continuing_education,HMDV,Human Development,,VOCE,27,Short-term Vocational: 26
-san_diego_of_continuing_education,HMID,"Housing, Maintenance and Interior Design",,VOCE,1,Short-term Vocational: 1
-san_diego_of_continuing_education,HSDP,High School Diploma Program,,BSKL,33,Elementary and Secondary Basic Skills: 30
-san_diego_of_continuing_education,HSEP,High School Equivalency Preparation,,BSKL,9,Elementary and Secondary Basic Skills: 9
-san_diego_of_continuing_education,INDT,Industrial Technology,,VOCE,14,Short-term Vocational: 14
-san_diego_of_continuing_education,INVS,Investments,,OLAD,1,Courses for Older Adults: 1
-san_diego_of_continuing_education,MECT,Mechanical Technology,,VOCE,8,Short-term Vocational: 8
-san_diego_of_continuing_education,MUSN,Music Instrumental,,OLAD,2,Courses for Older Adults: 2
-san_diego_of_continuing_education,MUSV,Music Vocal,,OLAD,2,Courses for Older Adults: 1
-san_diego_of_continuing_education,OFSY,Office Systems,,VOCE,40,Short-term Vocational: 40
-san_diego_of_continuing_education,PHYE,Physical Education,,VOCE,1,Short-term Vocational: 1
-san_diego_of_continuing_education,PRTG,Printing/Graphics,,VOCE,1,Short-term Vocational: 1
-san_diego_of_continuing_education,PSYC,Psychology,PSYC,OLAD,1,Courses for Older Adults: 1
-san_diego_of_continuing_education,SPEE,Speech,,BSKL,1,Elementary and Secondary Basic Skills: 1
-san_joaquin_delta,ALTW,Adaptive Learning Transition to Work,,DSPN,4,Courses for Persons with Substantial Disabilities: 4
-san_joaquin_delta,DV ED,Developmental Education,,BSKL,1,Elementary and Secondary Basic Skills: 1
-san_jose_city,EMERGING TECHNOLOGIES (ETEC),Emerging Technologies,,VOCE,1,Short-term Vocational: 1
-santa_ana,ABE,Adult Basic Education,,BSKL,18,Elementary and Secondary Basic Skills: 13
-santa_ana,CTZN,Citizenship,,CTZN,1,Citizenship for Immigrants: 1
-santa_ana,HSART,High School Subjects - Arts,,BSKL,3,Elementary and Secondary Basic Skills: 2; (no category in the export): 1
-santa_ana,HSENG,High School Subjects - English,,BSKL,18,Elementary and Secondary Basic Skills: 15; (no category in the export): 3
-santa_ana,HSGED,Secondary Subjects GED,,BSKL,1,Elementary and Secondary Basic Skills: 1
-santa_ana,HSMTH,High School Subjects - Math,,BSKL,15,Elementary and Secondary Basic Skills: 15
-santa_ana,HSOTH,High School Subjects - Other,,BSKL,5,Elementary and Secondary Basic Skills: 5
-santa_ana,HSRDG,High School Subjects - Reading,,BSKL,3,Elementary and Secondary Basic Skills: 3
-santa_ana,HSS,High School Subjects,,BSKL,12,Elementary and Secondary Basic Skills: 12
-santa_ana,HSSCI,High School Subjects - Natural Sciences,,BSKL,11,Elementary and Secondary Basic Skills: 11
-santa_ana,HSSOC,High School Subjects - Social Sciences,,BSKL,11,Elementary and Secondary Basic Skills: 11
-santa_ana,LRN,Learning,,BSKL,5,Elementary and Secondary Basic Skills: 5
-santa_ana,OAP,Older Adults,,OLAD,8,Courses for Older Adults: 8
-santa_ana,PRNT,Parent Education,,PARN,9,Parenting: 9
-santa_ana,SAFE,Health and Safety,,VOCE,2,Health & Safety: 2
-santa_ana,SSD,Substantial Disabilities,,DSPN,6,Courses for Persons with Substantial Disabilities: 6
-santa_ana,VAUTO,Vocational - Automotive,,VOCE,7,Short-term Vocational: 6
-santa_ana,VCNST,Vocational - Construction,,VOCE,4,Short-term Vocational: 4
-santa_ana,VDMA,Vocational - Digital Media Arts,,VOCE,3,Short-term Vocational: 3
-santa_ana,VFDM,Vocational - Fashion Design & Merchandising,,VOCE,2,Short-term Vocational: 2
-santa_ana,VFOOD,Vocational - Food,,VOCE,7,Short-term Vocational: 7
-santa_ana,VFPA,Vocational - Fine Performing Arts,,VOCE,21,Short-term Vocational: 19
-santa_ana,VHOSP,Vocational - Hospitality,,VOCE,1,Short-term Vocational: 1
-santa_ana,VMFG,Vocational - Manufacturing,,VOCE,1,Short-term Vocational: 1
-santa_barbara_city,CNAV,Certified Nursing Assistant,,VOCE,12,Short-term Vocational: 12
-santa_barbara_city,CRAO,Creative Arts Older Adults,,OLAD,68,Courses for Older Adults: 66
-santa_barbara_city,CREO,Creative Writing Older Adults,,OLAD,14,Courses for Older Adults: 14
-santa_barbara_city,CRMO,Creative Music Older Adults,,OLAD,26,Courses for Older Adults: 25
-santa_barbara_city,CRTO,Creative Theater Older Adults,,OLAD,3,Courses for Older Adults: 3
-santa_barbara_city,CTV,Construction Technology Vocational,,VOCE,20,Short-term Vocational: 20
-santa_barbara_city,ECEP,Early Childhood Education Parenting,,PARN,22,Parenting: 21
-santa_barbara_city,EHV,Environmental Horticulture Vocational,,VOCE,10,Short-term Vocational: 9
-santa_barbara_city,GEDB,GED Bilingual,,BSKL,4,Elementary and Secondary Basic Skills: 1
-santa_barbara_city,HMEC,Home Economics,,HMEN,9,Home Economics: 8
-santa_barbara_city,WELO,Wellness Older Adults,,OLAD,7,Courses for Older Adults: 7
-santa_monica,BCYCLE,Bicycle Maintenance – Noncredit,,VOCE,2,Short-term Vocational: 2
-santa_monica,SST,Sustainability Systems and Technology – Noncredit,,VOCE,7,Short-term Vocational: 7
-santa_rosa_junior,BOT,Business Office Technology,BSOT,BSKL,1,Elementary and Secondary Basic Skills: 1
-santa_rosa_junior,LL,Lifelong Learning,,OLAD,5,Courses for Older Adults: 5
-santa_rosa_junior,SE,Special Education,,OLAD,2,Courses for Older Adults: 1
-santa_rosa_junior,VE,Vocational Education,,DSPN,1,Courses for Persons with Substantial Disabilities: 1
-santiago_canyon,ABE,Adult Basic Education,,BSKL,7,Elementary and Secondary Basic Skills: 7
-santiago_canyon,CNG,Counseling and Guidance,,BSKL,1,Elementary and Secondary Basic Skills: 1
-santiago_canyon,ESL,ESL Integrated,ESOL,ESLN,31,English as a Second Language (ESL): 20
-santiago_canyon,OAP,Older Adults Program,,OLAD,25,Courses for Older Adults: 24
-santiago_canyon,PRNT,Child Development/Early Care Education,,PARN,3,Parenting: 3
-santiago_canyon,SSD,Learning Skills Handicap,,DSPN,4,Courses for Persons with Substantial Disabilities: 4
-santiago_canyon,VBUS,Office Technology/ Computer Applications,,VOCE,37,Short-term Vocational: 29
-santiago_canyon,VCST,Custodial Technician,,VOCE,2,Short-term Vocational: 2
-santiago_canyon,VDOG,Vocational Dog Training,,VOCE,2,Short-term Vocational: 2
-santiago_canyon,VMED,Vocational Medical,,VOCE,33,Short-term Vocational: 29
-santiago_canyon,VRE,Vocational Real Estate,,VOCE,17,Short-term Vocational: 17
-taft,TUTR,Tutoring,,BSKL,1,Elementary and Secondary Basic Skills: 1
-ventura,ESL,English as a Second Language,ESOL,ESLN,13,English as a Second Language (ESL): 7
-victor_valley,ADPE,Adaptive Physical Education,,HLSN,2,Health & Safety: 2
-victor_valley,AENG,English as a Second Language Noncredit,,ESLN,4,English as a Second Language (ESL): 2
-victor_valley,AMUS,Music Noncredit,,OLAD,5,Courses for Older Adults: 5
-victor_valley,ANUR,Allied Health Nursing,,VOCE,1,Short-term Vocational: 1
-victor_valley,CDL,Commercial Drivers License,,VOCE,13,Short-term Vocational: 11
-victor_valley,CORT,Court Reporting,,VOCE,20,Short-term Vocational: 12
-victor_valley,ENVT,Environmental Technology,,VOCE,8,Short-term Vocational: 8
-victor_valley,MNLO,Manufacturing and Logistics,,VOCE,5,Short-term Vocational: 5
-victor_valley,NOTR,Notary Public,,VOCE,3,Short-term Vocational: 1
-victor_valley,PHLE,Phlebotomy,,VOCE,4,Short-term Vocational: 4
-victor_valley,PTS,Physical Therapy Services,,HLSN,2,Health & Safety: 1
-west_los_angeles,ACAD PR,Academic Preparation,,BSKL,5,Elementary and Secondary Basic Skills: 5
-west_los_angeles,ESLCVCS,English as a Second Language – Civics,,ESLN,6,English as a Second Language (ESL): 6
-west_los_angeles,TUTOR,Tutoring Courses,,BSKL,1,Elementary and Secondary Basic Skills: 1
-west_valley,NCAD,Older Adult,,OLAD,5,Courses for Older Adults: 5
-west_valley,NCCC,Court Reporting and Captioning,,VOCE,31,Short-term Vocational: 31
-west_valley,NCCH,Noncredit Chemistry,,BSKL,1,Elementary and Secondary Basic Skills: 1
-west_valley,NCCS,Noncredit Computer Science,,VOCE,6,Short-term Vocational: 6
-west_valley,NCEL,ESL and Citizenship (Tuition-Free),,ESLN,30,English as a Second Language (ESL): 30
-west_valley,NCGO,Google,,VOCE,9,Short-term Vocational: 6
-west_valley,NCID,Noncredit Industrial Design,,VOCE,2,Short-term Vocational: 2
-west_valley,NCLS,Disability and Educational Support Program (Tuition-Free),,DSPN,5,Courses for Persons with Substantial Disabilities: 5
-west_valley,NCMA,Mathematics (Tuition-Free),,BSKL,3,Elementary and Secondary Basic Skills: 3
-west_valley,NCPE,Adapted Physical Education,,DSPN,8,Courses for Persons with Substantial Disabilities: 7
-west_valley,NCPM,Park Management (Tuition-Free),,VOCE,3,Short-term Vocational: 3
-west_valley,NCRL,Real Estate (Tuition-Free),,VOCE,10,Short-term Vocational: 10
-woodland_community,LEARN,Learning Assistance,,BSKL,2,Elementary and Secondary Basic Skills: 2
+Pasadena City College,AHSD,Adult High School Diploma,,BSKL,37,Elementary and Secondary Basic Skills 37
+El Camino College,AHSD,Adult High School Diploma,,BSKL,33,Elementary and Secondary Basic Skills 33
+Los Angeles Harbor College,BSICSKL,Basic Skills (Noncredit),,BSKL,22,Elementary and Secondary Basic Skills 22
+College of the Canyons,NC.MATH,Mathematics,,BSKL,19,Elementary and Secondary Basic Skills 19
+Glendale Community College,MATHL,,,BSKL,19,Elementary and Secondary Basic Skills 19
+Compton College,HSED,High School Education,,BSKL,17,Elementary and Secondary Basic Skills 17
+Santa Ana College,HSMTH,High School Subjects - Math,,BSKL,15,Elementary and Secondary Basic Skills 15
+San Diego College of Continuing Education,ABED,Adult Basic Education,,BSKL,13,Elementary and Secondary Basic Skills 13
+Santa Ana College,HSS,High School Subjects,,BSKL,12,Elementary and Secondary Basic Skills 12
+Santiago Canyon College,HSOTH,,,BSKL,12,Elementary and Secondary Basic Skills 12
+Santiago Canyon College,HSS,,,BSKL,12,Elementary and Secondary Basic Skills 12
+Crafton Hills College,MATH/N,Mathematics (Noncredit),,BSKL,11,Elementary and Secondary Basic Skills 11
+East Los Angeles College,MATH NC,Mathematics Noncredit,,BSKL,11,Elementary and Secondary Basic Skills 11
+Santa Ana College,HSSCI,High School Subjects - Natural Sciences,,BSKL,11,Elementary and Secondary Basic Skills 11
+Santa Ana College,HSSOC,High School Subjects - Social Sciences,,BSKL,11,Elementary and Secondary Basic Skills 11
+Cuesta College,BSHS,Basic Skills High School,,BSKL,10,Elementary and Secondary Basic Skills 10
+Santa Barbara City College,HSPD,,,BSKL,10,Elementary and Secondary Basic Skills 10
+San Diego College of Continuing Education,HSEP,High School Equivalency Preparation,,BSKL,9,Elementary and Secondary Basic Skills 9
+Las Positas College,NMAT,Noncredit Mathematics,,BSKL,8,Elementary and Secondary Basic Skills 8
+Long Beach City College,GED/HSET,GED/HiSET Preparation,,BSKL,8,Elementary and Secondary Basic Skills 8
+Clovis Community College,ESC,Educational Strategies Courses,,BSKL,7,Elementary and Secondary Basic Skills 7
+MiraCosta College,HSSCI,,,BSKL,7,Elementary and Secondary Basic Skills 7
+Santiago Canyon College,ABE,Adult Basic Education,,BSKL,7,Elementary and Secondary Basic Skills 7
+Hartnell College,HSE,,,BSKL,6,Elementary and Secondary Basic Skills 6
+Palomar College,N READ,Noncredit Reading,,BSKL,6,Elementary and Secondary Basic Skills 6
+Santa Barbara City College,HSCA,,,BSKL,6,Elementary and Secondary Basic Skills 6
+Los Angeles Mission College,MATH NC,Mathematics Noncredit,,BSKL,5,Elementary and Secondary Basic Skills 5
+Los Angeles Trade-Technical College,ACAD PR,Academic Preparation,,BSKL,5,Elementary and Secondary Basic Skills 5
+Santa Ana College,HSOTH,High School Subjects - Other,,BSKL,5,Elementary and Secondary Basic Skills 5
+Santa Ana College,LRN,Learning,,BSKL,5,Elementary and Secondary Basic Skills 5
+Santa Barbara City College,HSMA,,,BSKL,5,Elementary and Secondary Basic Skills 5
+West Los Angeles College,ACAD PR,Academic Preparation,,BSKL,5,Elementary and Secondary Basic Skills 5
+Golden West College,GED,General Education Development,,BSKL,4,Elementary and Secondary Basic Skills 4
+Pasadena City College,HSE,High School Equivalency Preparation,,BSKL,4,Elementary and Secondary Basic Skills 4
+Pasadena City College,MATN,Mathematics - Noncredit,,BSKL,4,Elementary and Secondary Basic Skills 4
+Santa Barbara City College,HSVA,,,BSKL,4,Elementary and Secondary Basic Skills 4
+Laney College,LIS,Library and Information Studies,,BSKL,3,Elementary and Secondary Basic Skills 3
+Napa Valley College,MATHNC,Mathematics Skills-Noncredit,,BSKL,3,Elementary and Secondary Basic Skills 3
+Pasadena City College,ABE,Adult Basic Education,,BSKL,3,Elementary and Secondary Basic Skills 3
+Santa Ana College,HSRDG,High School Subjects - Reading,,BSKL,3,Elementary and Secondary Basic Skills 3
+Santa Barbara City College,HSHI,,,BSKL,3,Elementary and Secondary Basic Skills 3
+West Valley College,NCMA,Mathematics (Tuition-Free),,BSKL,3,Elementary and Secondary Basic Skills 3
+College of Marin,ESBS,,,BSKL,2,Elementary and Secondary Basic Skills 2
+College of the Canyons,NC.ENGL,English,,BSKL,2,Elementary and Secondary Basic Skills 2
+Crafton Hills College,WRIT/N,,,BSKL,2,Elementary and Secondary Basic Skills 2
+Las Positas College,NENG,Noncredit English,,BSKL,2,Elementary and Secondary Basic Skills 2
+Long Beach City College,FS,Foundation Skills Development,,BSKL,2,Elementary and Secondary Basic Skills 2
+Long Beach City College,MONEY,Money Management,,BSKL,2,Elementary and Secondary Basic Skills 2
+Long Beach City College,TEAS,Teas Preparation,,BSKL,2,Elementary and Secondary Basic Skills 2
+Los Angeles City College,TUTOR,Supervised Learning Assistance,,BSKL,2,Elementary and Secondary Basic Skills 2
+Los Angeles Southwest College,BASIC SKILLS,,,BSKL,2,Elementary and Secondary Basic Skills 2
+Los Angeles Valley College,MATH NC,Mathematics Noncredit,,BSKL,2,Elementary and Secondary Basic Skills 2
+Mendocino College,BSK,Basic Skills,,BSKL,2,Elementary and Secondary Basic Skills 2
+Merced College,GUI,"Guidance, Noncredit",,BSKL,2,Elementary and Secondary Basic Skills 2
+Mission College,NCB,Noncredit Basic Skills,,BSKL,2,Elementary and Secondary Basic Skills 2
+Napa Valley College,LRNSNC,,,BSKL,2,Elementary and Secondary Basic Skills 2
+Palomar College,N ABED,Adult Basic Education,,BSKL,2,Elementary and Secondary Basic Skills 2
+Pasadena City College,LAC,Learning Assistance,,BSKL,2,Elementary and Secondary Basic Skills 2
+Santa Barbara City College,HSEC,,,BSKL,2,Elementary and Secondary Basic Skills 2
+Santa Barbara City College,HSPS,,,BSKL,2,Elementary and Secondary Basic Skills 2
+Santa Barbara City College,HSWH,,,BSKL,2,Elementary and Secondary Basic Skills 2
+Woodland Community College,LEARN,Learning Assistance,,BSKL,2,Elementary and Secondary Basic Skills 2
+Glendale Community College,SCIL,,,BSKL,6,Elementary and Secondary Basic Skills 6
+North Orange Continuing Education,GPHY,,,BSKL,6,Elementary and Secondary Basic Skills 6
+Glendale Community College,SCI,,,BSKL,2,Elementary and Secondary Basic Skills 2
+Los Angeles Southwest College,BSICKL,Basic Skills,,BSKL,2,Elementary and Secondary Basic Skills 2
+North Orange Continuing Education,PHSY,,,BSKL,2,Elementary and Secondary Basic Skills 2
+Chaffey College,SUCCESS,Success Centers,,BSKL,1,Elementary and Secondary Basic Skills 1
+City College of San Francisco,LIS,,,BSKL,1,Elementary and Secondary Basic Skills 1
+College of the Canyons,NC.TUTR,,,BSKL,1,Elementary and Secondary Basic Skills 1
+College of the Desert,ASC,Academic Skills Center,,BSKL,1,Elementary and Secondary Basic Skills 1
+College of the Sequoias,LA,Learning Assistance,,BSKL,1,Elementary and Secondary Basic Skills 1
+Crafton Hills College,READ/N,,,BSKL,1,Elementary and Secondary Basic Skills 1
+Cuyamaca College,IS,Interdisciplinary Studies,,BSKL,1,Elementary and Secondary Basic Skills 1
+Cypress College,LAR,Learning Assistance Resources,,BSKL,1,Elementary and Secondary Basic Skills 1
+East Los Angeles College,TUTOR,Supervised Learning Assistance,,BSKL,1,Elementary and Secondary Basic Skills 1
+El Camino College,NENG,Noncredit English,,BSKL,1,Elementary and Secondary Basic Skills 1
+Feather River College,TUTR,Tutoring,,BSKL,1,Elementary and Secondary Basic Skills 1
+Fullerton College,TUT,Tutoring,,BSKL,1,Elementary and Secondary Basic Skills 1
+Grossmont College,IDS,Interdisciplinary Studies,,BSKL,1,Elementary and Secondary Basic Skills 1
+Imperial Valley College,LRNA,Supervised Tutoring,,BSKL,1,Elementary and Secondary Basic Skills 1
+Los Angeles City College,ACAD PR,Academic Preparation,,BSKL,1,Elementary and Secondary Basic Skills 1
+Los Angeles Harbor College,TUTOR,Tutoring,,BSKL,1,Elementary and Secondary Basic Skills 1
+Los Angeles Pierce College,TUTOR,Tutor,,BSKL,1,Elementary and Secondary Basic Skills 1
+Los Angeles Valley College,ACAD PR,Academic Preparation,,BSKL,1,Elementary and Secondary Basic Skills 1
+Los Angeles Valley College,TUTOR,Assistance,,BSKL,1,Elementary and Secondary Basic Skills 1
+Los Medanos College,SPTUT,Tutoring,,BSKL,1,Elementary and Secondary Basic Skills 1
+Madera College,ST,Supervised Tutoring,,BSKL,1,Elementary and Secondary Basic Skills 1
+Merced College,GED,"General Education, Noncredit",,BSKL,1,Elementary and Secondary Basic Skills 1
+Merced College,TUT,"Tutoring, Noncredit",,BSKL,1,Elementary and Secondary Basic Skills 1
+MiraCosta College,HSAGT,,,BSKL,1,Elementary and Secondary Basic Skills 1
+MiraCosta College,HSETHN,,,BSKL,1,Elementary and Secondary Basic Skills 1
+Mt. San Jacinto College,ABE,Adult Basic Education,,BSKL,1,Elementary and Secondary Basic Skills 1
+Mt. San Jacinto College,GED,General Education Development,,BSKL,1,Elementary and Secondary Basic Skills 1
+Mt. San Jacinto College,LL,Supervised Tutoring,,BSKL,1,Elementary and Secondary Basic Skills 1
+Palomar College,N MATH,Noncredit Mathematics,,BSKL,1,Elementary and Secondary Basic Skills 1
+Reedley College,ST,Supervised Tutoring,,BSKL,1,Elementary and Secondary Basic Skills 1
+Saddleback College,TU,Tutoring (Noncredit),,BSKL,1,Elementary and Secondary Basic Skills 1
+San Diego College of Continuing Education,PHYN,,,BSKL,1,Elementary and Secondary Basic Skills 1
+San Diego College of Continuing Education,SPEE,Speech,,BSKL,1,Elementary and Secondary Basic Skills 1
+San Joaquin Delta College,DV ED,Developmental Education,,BSKL,1,Elementary and Secondary Basic Skills 1
+Santa Ana College,HSGED,Secondary Subjects GED,,BSKL,1,Elementary and Secondary Basic Skills 1
+Santa Barbara City College,HSHE,,,BSKL,1,Elementary and Secondary Basic Skills 1
+Santiago Canyon College,CNG,Counseling and Guidance,,BSKL,1,Elementary and Secondary Basic Skills 1
+Santiago Canyon College,MUSCE,,,BSKL,1,Elementary and Secondary Basic Skills 1
+Taft College,TUTR,Tutoring,,BSKL,1,Elementary and Secondary Basic Skills 1
+West Los Angeles College,TUTOR,Tutoring Courses,,BSKL,1,Elementary and Secondary Basic Skills 1
+West Valley College,NCCH,Noncredit Chemistry,,BSKL,1,Elementary and Secondary Basic Skills 1
+Saddleback College,EART,Emeritus Art (Noncredit),,OLAD,55,Courses for Older Adults 55
+Saddleback College,EHEA,Emeritus Health (Noncredit),,OLAD,42,Courses for Older Adults 42
+Glendale Community College,RET,,,OLAD,26,Courses for Older Adults 26
+Santa Barbara City College,CREO,Creative Writing Older Adults,,OLAD,14,Courses for Older Adults 14
+Los Angeles Pierce College,OLD ADL,Older Adults,,OLAD,13,Courses for Older Adults 13
+Saddleback College,EENG,Emeritus English (Noncredit),,OLAD,12,Courses for Older Adults 12
+Mission College,NCO,Noncredit Older Adults,,OLAD,11,Courses for Older Adults 11
+Saddleback College,EFSH,Emeritus Fashion (Noncredit),,OLAD,11,Courses for Older Adults 11
+Palomar College,N MUS,Noncredit Music,,OLAD,10,Courses for Older Adults 10
+Saddleback College,EMUS,Emeritus Music (Noncredit),,OLAD,10,Courses for Older Adults 10
+Palomar College,N ART,Noncredit Art,,OLAD,9,Courses for Older Adults 9
+Chabot College,HEAG,Healthy Aging Older Adults,,OLAD,8,Courses for Older Adults 8
+Los Angeles Valley College,OLD ADL,Older Adults,,OLAD,8,Courses for Older Adults 8
+Saddleback College,EHST,Emeritus History (Noncredit),,OLAD,8,Courses for Older Adults 8
+Santa Ana College,OAP,Older Adults,,OLAD,8,Courses for Older Adults 8
+Crafton Hills College,COA/N,Course for Older Adults (Noncredit),,OLAD,7,Courses for Older Adults 7
+Saddleback College,EPHO,Emeritus Photography (Noncredit),,OLAD,7,Courses for Older Adults 7
+Santa Barbara City College,WELO,Wellness Older Adults,,OLAD,7,Courses for Older Adults 7
+Napa Valley College,MUSINC,Music for Older Adults-Noncredit,,OLAD,5,Courses for Older Adults 5
+Rio Hondo College,NCOA,Older Adults,,OLAD,5,Courses for Older Adults 5
+Saddleback College,EACT,Emeritus Accounting (Noncredit),,OLAD,5,Courses for Older Adults 5
+Santa Rosa Junior College,LL,Lifelong Learning,,OLAD,5,Courses for Older Adults 5
+Victor Valley College,AMUS,Music Noncredit,,OLAD,5,Courses for Older Adults 5
+West Valley College,NCAD,Older Adult,,OLAD,5,Courses for Older Adults 5
+Los Angeles City College,OLD ADL,Older Adults,,OLAD,4,Courses for Older Adults 4
+Los Angeles Harbor College,OLD ADL,Older Adults,,OLAD,4,Courses for Older Adults 4
+Saddleback College,ECIM,Emeritus Computer Information & Management (Noncredit),,OLAD,4,Courses for Older Adults 4
+Santa Monica College,HME EC,,,OLAD,4,Courses for Older Adults 4
+Palomar College,N PHOT,Noncredit Photography,,OLAD,3,Courses for Older Adults 3
+Saddleback College,EFRN,Emeritus French (Noncredit),,OLAD,3,Courses for Older Adults 3
+Saddleback College,EHSR,Emeritus Human Services (Noncredit),,OLAD,3,Courses for Older Adults 3
+Saddleback College,EHUM,Emeritus Humanities (Noncredit),,OLAD,3,Courses for Older Adults 3
+Saddleback College,EITA,Emeritus Italian (Noncredit),,OLAD,3,Courses for Older Adults 3
+Saddleback College,EPHL,Emeritus Philosophy (Noncredit),,OLAD,3,Courses for Older Adults 3
+Saddleback College,EPOL,Emeritus Political Science (Noncredit),,OLAD,3,Courses for Older Adults 3
+Saddleback College,ESPA,Emeritus Spanish (Noncredit),,OLAD,3,Courses for Older Adults 3
+Santa Barbara City College,CRTO,Creative Theater Older Adults,,OLAD,3,Courses for Older Adults 3
+Santa Monica College,BILING,,,OLAD,3,Courses for Older Adults 3
+College of the Siskiyous,HOSP,Hospitality: Non-Credit,,VOCE,2,Courses for Older Adults 2
+North Orange Continuing Education,CNED,Consumer Ed,,OLAD,2,Courses for Older Adults 2
+Saddleback College,EGRO,Emeritus Gerontology (Noncredit),,OLAD,2,Courses for Older Adults 2
+Saddleback College,EHSC,Emeritus Health Science (Noncredit),,OLAD,2,Courses for Older Adults 2
+Saddleback College,ETHE,Emeritus Theatre Arts (Noncredit),,OLAD,2,Courses for Older Adults 2
+San Diego College of Continuing Education,MUSN,Music Instrumental,,OLAD,2,Courses for Older Adults 2
+Santa Barbara City College,ESLN,,ESOL,ESLN,46,English as a Second Language (ESL) 46
+San Diego College of Continuing Education,ESLA,English as a Second Language,ESOL,ESLN,34,English as a Second Language (ESL) 34
+Antelope Valley College,ESL,English as a Second Language Non Credit,ESOL,ESLN,17,English as a Second Language (ESL) 17
+Saddleback College,COS,Cosmetology (Noncredit),COSM,VOCE,16,Short-term Vocational 16
+North Orange Continuing Education,DAN,Dance-Noce,DANC,OLAD,15,Health & Safety 15
+Chaffey College,HVACR,"Heating, Ventilation, Air Conditioning and Refrigeration",HVAC,VOCE,13,Short-term Vocational 13
+Pasadena City College,ESLV,ESL Vocational Noncredit,ESOL,ESLN,13,English as a Second Language (ESL) 13
+Pasadena City College,DSPS,Disabled Student Programs & Services,DSPS,DSPN,12,Courses for Persons with Substantial Disabilities 12
+Reedley College,WELD,Welding Technology,WELD,VOCE,6,Short-term Vocational 6
+Santa Barbara City College,ESLV,,ESOL,ESLN,6,English as a Second Language (ESL) 6
+Los Medanos College,CONST,Construction Noncredit,CNST,VOCE,4,Short-term Vocational 4
+Merced College,ARTS,"Arts, Noncredit",ARTS,OLAD,4,Courses for Older Adults 4
+San Diego College of Continuing Education,ACCT,Accounting,BUSI,VOCE,4,Short-term Vocational 4
+Merced College,BUSN,"Business, Noncredit",BUSI,VOCE,3,Short-term Vocational 3
+Clovis Community College,ESL,English as a Second Language,ESOL,ESLN,3,English as a Second Language (ESL) 3
+College of the Siskiyous,ESL,English as a Second Language: Non-Credit,ESOL,ESLN,3,English as a Second Language (ESL) 3
+Cerro Coso Community College,EDUC,Education,EDUC,BSKL,2,Elementary and Secondary Basic Skills 2
+College of the Canyons,NC.ART,Art,ARTS,VOCE,2,Short-term Vocational 2
+Long Beach City College,FT,Food Technology,FIRE,VOCE,2,Short-term Vocational 2
+North Orange Continuing Education,ELEC,,ELEC,VOCE,2,Short-term Vocational 2
+Antelope Valley College,READ,Reading Non Credit,READ,BSKL,1,Elementary and Secondary Basic Skills 1
+Glendale Community College,LAW,,LEGL,BSKL,1,Elementary and Secondary Basic Skills 1
+Merced College,LAW,"Law, Noncredit",LEGL,VOCE,1,Short-term Vocational 1
+Crafton Hills College,CIS/N,Computer Information Systems (Noncredit),ITIS,VOCE,1,English as a Second Language (ESL) 1
+Lassen College,ESL,English as a Second Language,ESOL,CTZN,1,Citizenship for Immigrants 1
+Monterey Peninsula College,ART,Art - Older Adult,ARTS,OLAD,1,Courses for Older Adults 1
+North Orange Continuing Education,ECE,,CDEV,VOCE,1,Short-term Vocational 1
+North Orange Continuing Education,PSYC,,PSYC,OLAD,1,Home Economics 1
+San Diego College of Continuing Education,BIOL,,BIOL,BSKL,1,Elementary and Secondary Basic Skills 1
+San Diego College of Continuing Education,BUSN,Business Management,BUSI,VOCE,26,Short-term Vocational 26
+Los Medanos College,ESLN,English as a Second Language Noncredit,ESOL,ESLN,17,English as a Second Language (ESL) 17
+San Diego College of Continuing Education,HLTH,Health,HLTH,VOCE,16,Short-term Vocational 16
+San Diego College of Continuing Education,ENGL,English,ENGL,OLAD,1,Courses for Older Adults 1
+San Diego College of Continuing Education,PSYC,Psychology,PSYC,OLAD,1,Courses for Older Adults 1
+Santa Monica College,CT,,CNST,OLAD,1,Courses for Older Adults 1
+Santa Monica College,SPEECH,,COMM,OLAD,1,Courses for Older Adults 1
+Santa Rosa Junior College,BOT,Business Office Technology,BSOT,BSKL,1,Elementary and Secondary Basic Skills 1
+North Orange Continuing Education,MOER,,,VOCE,8,Short-term Vocational 8
+Glendale Community College,NCCS,,,VOCE,7,Short-term Vocational 7
+North Orange Continuing Education,HOSM,Hospitality Management,,VOCE,7,Short-term Vocational 7
+Moreno Valley College,SCE,School of Continuing Education,,OLAD,6,Courses for Older Adults 6
+North Orange Continuing Education,FITN,Fitness,,HLSN,5,Health & Safety 5
+Pasadena City College,HLTN,Health Noncredit,,VOCE,5,Short-term Vocational 5
+North Orange Continuing Education,APR,,,VOCE,4,Short-term Vocational 4
+Victor Valley College,AENG,English as a Second Language Noncredit,,ESLN,4,English as a Second Language (ESL) 4
+Glendale Community College,BASIC,,,HMEN,3,Home Economics 3
+Glendale Community College,ESLT,,,ESLN,3,English as a Second Language (ESL) 3
+North Orange Continuing Education,ENED,,,VOCE,3,Short-term Vocational 3
+Glendale Community College,TLADV,,,HMEN,2,Home Economics 2
+Los Angeles Pierce College,OLD,Older Adults,,OLAD,2,Courses for Older Adults 2
+Barstow Community College,HOSP,Hospitality Services,,VOCE,1,Short-term Vocational 1
+Barstow Community College,MAIN,Maintenance and Janitorial Services,,VOCE,1,Short-term Vocational 1
+Barstow Community College,MAKE,Maker Space,,VOCE,1,Short-term Vocational 1
+Butte College,PAR,Parenting,,PARN,1,Parenting 1
+Cabrillo College,TEST,,,VOCE,1,Short-term Vocational 1
+Cerro Coso Community College,HEAV,Heavy Machinery,,VOCE,1,Short-term Vocational 1
+Chabot College,HEAGFN,,,OLAD,1,Courses for Older Adults 1
+Chabot College,HEAGSW,,,OLAD,1,Courses for Older Adults 1
+College of the Canyons,NC.CITZ,Immigrant Education,,CTZN,1,Citizenship for Immigrants 1
+College of the Desert,DPSP,Disabled Programs and Services,,DSPN,1,Courses for Persons with Substantial Disabilities 1
+Crafton Hills College,IEC/N,Immigrant Education Including Citizenship (Noncredit),,CTZN,1,Citizenship for Immigrants 1
+Cuesta College,NCTE,Noncredit Career Technical Education,,VOCE,1,Short-term Vocational 1
+East Los Angeles College,CITIZN,Citizenship,,CTZN,1,Citizenship for Immigrants 1
+Glendale Community College,NCSOT,,,HLSN,1,Health & Safety 1
+Glendale Community College,SPECD,,,DSPN,1,Courses for Persons with Substantial Disabilities 1
+Imperial Valley College,CITZ,Citizenship,,CTZN,1,Citizenship for Immigrants 1
+Irvine Valley College,FN,Food and Nutrition,,OLAD,1,Courses for Older Adults 1
+Las Positas College,NNTR,Noncredit Nutrition,,HMEN,1,Home Economics 1
+Lassen College,SOSC,Social Science,,OLAD,1,Courses for Older Adults 1
+Long Beach City College,ESLLC,"English as a Second Language, Learning Center",,ESLN,1,English as a Second Language (ESL) 1
+Los Angeles City College,PARENT,Parenting,,PARN,1,Parenting 1
+Los Angeles Mission College,OLD ADL,Older Adults,,OLAD,1,Courses for Older Adults 1
+Los Angeles Southwest College,ESLCVCS,English as a Second Language Civics,,ESLN,1,English as a Second Language (ESL) 1
+Los Angeles Southwest College,OLD ADL,Older Adults,,OLAD,1,Courses for Older Adults 1
+Mendocino College,PEA,Physical Education - Adaptive,,DSPN,1,Courses for Persons with Substantial Disabilities 1
+Merced College,HLT,"Health, Noncredit",,HLSN,1,Health & Safety 1
+Merced College,HST,"History, Noncredit",,CTZN,1,Citizenship for Immigrants 1
+Merced College,LANG,"Language, Noncredit",,VOCE,1,Short-term Vocational 1
+Merced College,MED,"Medical, Noncredit",,VOCE,1,Short-term Vocational 1
+Merced College,SKLS,"Skills for Daily Living, Noncredit",,DSPN,1,Courses for Persons with Substantial Disabilities 1
+Merced College,TRNG,"Training, Noncredit",,VOCE,1,Short-term Vocational 1
+Modesto Junior College,NURSK,Nursing,,VOCE,1,Short-term Vocational 1
+Monterey Peninsula College,INDS,Interdisciplinary Studies,,VOCE,1,Short-term Vocational 1
+Mt. San Antonio College,CITZ,Citizenship,,CTZN,1,Citizenship for Immigrants 1
+Mt. San Jacinto College,CTZN,Citizenship,,CTZN,1,Citizenship for Immigrants 1
+Napa Valley College,AGN,,,VOCE,1,Short-term Vocational 1
+Napa Valley College,ARTSNC,Arts for Older Adults-Noncredit,,OLAD,1,Courses for Older Adults 1
+Napa Valley College,THEANC,Theater Arts-Noncredit,,OLAD,1,Courses for Older Adults 1
+North Orange Continuing Education,ECNO,,,OLAD,1,Courses for Older Adults 1
+North Orange Continuing Education,GUNS,,,VOCE,1,Short-term Vocational 1
+North Orange Continuing Education,SHOP,,,VOCE,1,Short-term Vocational 1
+Palomar College,N BUS,Noncredit Business,,OLAD,1,Courses for Older Adults 1
+Palomar College,N CTZN,Citizenship,,CTZN,1,Citizenship for Immigrants 1
+Palomar College,N SOC,Noncredit Sociology,,OLAD,1,Courses for Older Adults 1
+Rio Hondo College,NAJ,Administration of Justice,,VOCE,1,Short-term Vocational 1
+Rio Hondo College,NCIT,Citizenship,,CTZN,1,Citizenship for Immigrants 1
+Rio Hondo College,NGBD,Green Building,,VOCE,1,Short-term Vocational 1
+San Diego College of Continuing Education,ENGE,,,VOCE,1,Short-term Vocational 1
+San Diego College of Continuing Education,HMID,"Housing, Maintenance and Interior Design",,VOCE,1,Short-term Vocational 1
+San Diego College of Continuing Education,INVS,Investments,,OLAD,1,Courses for Older Adults 1
+San Diego College of Continuing Education,MARK,,,VOCE,1,Short-term Vocational 1
+San Diego College of Continuing Education,OFBA,,,VOCE,1,Short-term Vocational 1
+San Diego College of Continuing Education,PHYE,Physical Education,,VOCE,1,Short-term Vocational 1
+San Diego College of Continuing Education,PRTG,Printing/Graphics,,VOCE,1,Short-term Vocational 1
+San Jose City College,EMERGING TECHNOLOGIES (ETEC),Emerging Technologies,,VOCE,1,Short-term Vocational 1
+Santa Ana College,CTZN,Citizenship,,CTZN,1,Citizenship for Immigrants 1
+Santa Ana College,VHOSP,Vocational - Hospitality,,VOCE,1,Short-term Vocational 1
+Santa Ana College,VMFG,Vocational - Manufacturing,,VOCE,1,Short-term Vocational 1
+Santa Monica College,HUMREL,,,OLAD,1,Courses for Older Adults 1
+Santa Monica College,SECRTR,,,VOCE,1,Short-term Vocational 1
+Santa Rosa Junior College,VE,Vocational Education,,DSPN,1,Courses for Persons with Substantial Disabilities 1
+Santiago Canyon College,CTZN,,,CTZN,1,Citizenship for Immigrants 1
+Victor Valley College,ANUR,Allied Health Nursing,,VOCE,1,Short-term Vocational 1
+El Camino College,NESL,Noncredit English as a Second Language,,ESLN,35,English as a Second Language (ESL) 35
+West Valley College,NCEL,ESL and Citizenship (Tuition-Free),,ESLN,30,English as a Second Language (ESL) 30
+Coastline Community College,ELL,English Language Learning,,ESLN,11,English as a Second Language (ESL) 11
+Allan Hancock College,ELDV,English Language Development Vocational (NC),,ESLN,10,English as a Second Language (ESL) 10
+Los Angeles Valley College,ESLCVCS,ESL Civics,,ESLN,6,English as a Second Language (ESL) 6
+West Los Angeles College,ESLCVCS,English as a Second Language – Civics,,ESLN,6,English as a Second Language (ESL) 6
+Napa Valley College,ABEN,,,ESLN,3,English as a Second Language (ESL) 3
+Cerro Coso Community College,ENSL,English as a Second Language,,ESLN,2,English as a Second Language (ESL) 2
+College of the Canyons,NC.VESL,Vocational English as a Second Language,,ESLN,2,English as a Second Language (ESL) 2
+Cuesta College,VESL,Vocational ESL,,ESLN,2,English as a Second Language (ESL) 2
+Los Angeles Harbor College,ESLCVCS,English as a Second Language - Civics,,ESLN,2,English as a Second Language (ESL) 2
+Los Angeles Trade-Technical College,ESLCVCS,ESL Civics,,ESLN,2,English as a Second Language (ESL) 2
+Reedley College,VESL,Vocational English as a Second Language,,ESLN,2,English as a Second Language (ESL) 2
+Butte College,CPE,Community Partners in Education,,DSPN,11,Courses for Persons with Substantial Disabilities 11
+College of Marin,PEN,,,DSPN,10,Courses for Persons with Substantial Disabilities 10
+Gavilan College,AE,Adult Education [Vocational Preparation - Disability],,DSPN,7,Courses for Persons with Substantial Disabilities 7
+Modesto Junior College,IIS,Individualized Instruction and Services,,DSPN,6,Courses for Persons with Substantial Disabilities 6
+Santa Ana College,SSD,Substantial Disabilities,,DSPN,6,Courses for Persons with Substantial Disabilities 6
+Cuesta College,NAWD,Noncredit Adults with Disabilities,,DSPN,5,Courses for Persons with Substantial Disabilities 5
+West Valley College,NCLS,Disability and Educational Support Program (Tuition-Free),,DSPN,5,Courses for Persons with Substantial Disabilities 5
+College of the Canyons,NC.GNST,General Studies,,DSPN,4,Courses for Persons with Substantial Disabilities 4
+San Joaquin Delta College,ALTW,Adaptive Learning Transition to Work,,DSPN,4,Courses for Persons with Substantial Disabilities 4
+Santiago Canyon College,SSD,Learning Skills Handicap,,DSPN,4,Courses for Persons with Substantial Disabilities 4
+Mt. San Jacinto College,LNSK,Learning Skills,,DSPN,3,Courses for Persons with Substantial Disabilities 3
+Napa Valley College,YNVS,Specialized Instruction-Noncredit,,DSPN,2,Courses for Persons with Substantial Disabilities 2
+Pasadena City College,IMME,Immigrant Education,,CTZN,3,Citizenship for Immigrants 3
+Pasadena City College,PAR,Parent Education,,PARN,24,Parenting 24
+Santa Ana College,PRNT,Parent Education,,PARN,9,Parenting 9
+Los Angeles Mission College,PARENT,Parenting,,PARN,4,Parenting 4
+El Camino College,PAR,Parenting,,PARN,3,Parenting 3
+Santiago Canyon College,PRNT,Child Development/Early Care Education,,PARN,3,Parenting 3
+Long Beach City College,CDPE,Child Development-Parent Education,,PARN,2,Parenting 2
+Los Angeles Harbor College,PARENT,Parenting,,PARN,2,Parenting 2
+Los Angeles Southwest College,PARENT,Parenting,,PARN,2,Parenting 2
+Los Angeles Valley College,PARENT,Parenting,,PARN,2,Parenting 2
+Crafton Hills College,HSE/N,Health and Safety Education (Noncredit),,VOCE,4,Health & Safety 4
+Rio Hondo College,NCHS,Health and Safety,,HLSN,2,Health & Safety 2
+Santa Ana College,SAFE,Health and Safety,,VOCE,2,Health & Safety 2
+Victor Valley College,ADPE,Adaptive Physical Education,,HLSN,2,Health & Safety 2
+Glendale Community College,HOM,,,HMEN,4,Home Economics 4
+Merced College,SEW,"Sewing, Noncredit",,HMEN,2,Home Economics 2
+San Diego College of Continuing Education,OFSY,Office Systems,,VOCE,40,Short-term Vocational 40
+San Diego College of Continuing Education,CLTX,Clothing and Textiles,,VOCE,33,Short-term Vocational 33
+North Orange Continuing Education,DIG,Digital,,VOCE,32,Short-term Vocational 32
+West Valley College,NCCC,Court Reporting and Captioning,,VOCE,31,Short-term Vocational 31
+North Orange Continuing Education,CONS,,,VOCE,25,Short-term Vocational 25
+Santa Barbara City College,CTV,Construction Technology Vocational,,VOCE,20,Short-term Vocational 20
+Santiago Canyon College,VRE,Vocational Real Estate,,VOCE,17,Short-term Vocational 17
+Mission College,PHT,Pharmacy Tech,,VOCE,16,Short-term Vocational 16
+North Orange Continuing Education,FLOR,,,VOCE,15,Short-term Vocational 15
+Rio Hondo College,NHSN,Health Science and Nursing,,VOCE,15,Short-term Vocational 15
+San Diego College of Continuing Education,INDT,Industrial Technology,,VOCE,14,Short-term Vocational 14
+North Orange Continuing Education,MS,Microsoft,,VOCE,13,Short-term Vocational 13
+Santa Barbara City College,CNAV,Certified Nursing Assistant,,VOCE,12,Short-term Vocational 12
+Allan Hancock College,FASN,Fashion Studies (NC),,VOCE,11,Short-term Vocational 11
+College of the Canyons,NC.CIAC,Crime and Intelligence Analysis,,VOCE,10,Short-term Vocational 10
+MiraCosta College,NCVOC,Vocational Education,,VOCE,10,Short-term Vocational 10
+North Orange Continuing Education,ECED,Early Childhood Education,,VOCE,10,Short-term Vocational 10
+West Valley College,NCRL,Real Estate (Tuition-Free),,VOCE,10,Short-term Vocational 10
+Cerro Coso Community College,CTD,Commercial Truck Driving,,VOCE,8,Short-term Vocational 8
+Glendale Community College,NCECT,,,VOCE,8,Short-term Vocational 8
+San Diego College of Continuing Education,MECT,Mechanical Technology,,VOCE,8,Short-term Vocational 8
+Victor Valley College,ENVT,Environmental Technology,,VOCE,8,Short-term Vocational 8
+Orange Coast College,PHMT,Pharmacy Technician,,VOCE,7,Short-term Vocational 7
+Santa Ana College,VFOOD,Vocational - Food,,VOCE,7,Short-term Vocational 7
+Santa Monica College,SST,Sustainability Systems and Technology – Noncredit,,VOCE,7,Short-term Vocational 7
+City College of San Francisco,LACR,Labor & Community Studies,,VOCE,6,Short-term Vocational 6
+College of Marin,VOCH,,,VOCE,6,Short-term Vocational 6
+College of the Canyons,NC.REAL,Real Estate,,VOCE,6,Short-term Vocational 6
+College of the Canyons,NC.THTR,Theatre,,VOCE,6,Short-term Vocational 6
+North Orange Continuing Education,QAMD,Quality Assurance Medical Devices,,VOCE,6,Short-term Vocational 6
+West Valley College,NCCS,Noncredit Computer Science,,VOCE,6,Short-term Vocational 6
+Allan Hancock College,EDUN,Education (NC),,VOCE,5,Short-term Vocational 5
+Allan Hancock College,TRCK,Truck Driving (NC),,VOCE,5,Short-term Vocational 5
+College of the Canyons,NC.PHOT,Photography,,VOCE,5,Short-term Vocational 5
+College of the Canyons,NC.YOGA,Yoga,,VOCE,5,Short-term Vocational 5
+Modesto Junior College,PHARM,Pharmacy Technician,,VOCE,5,Short-term Vocational 5
+Victor Valley College,MNLO,Manufacturing and Logistics,,VOCE,5,Short-term Vocational 5
+Palomar College,N WELD,Noncredit Welding,,VOCE,4,Short-term Vocational 4
+Pasadena City College,CHDN,Child Development Noncredit,,VOCE,4,Short-term Vocational 4
+Pasadena City College,EVST,Electric Vehicle Charging Station Technician,,VOCE,4,Short-term Vocational 4
+Pasadena City College,TRLN,Translation,,VOCE,4,Short-term Vocational 4
+Santa Ana College,VCNST,Vocational - Construction,,VOCE,4,Short-term Vocational 4
+Victor Valley College,PHLE,Phlebotomy,,VOCE,4,Short-term Vocational 4
+Chaffey College,NURAST,Nursing Assistant,,VOCE,3,Short-term Vocational 3
+Chaffey College,PHLEB,Phlebotomy,,VOCE,3,Short-term Vocational 3
+Lassen College,CDL,Commercial Driver’s License,,VOCE,3,Short-term Vocational 3
+Los Medanos College,DRONE,Uas/Drone Operations Noncredit,,VOCE,3,Short-term Vocational 3
+Merced College,ICT,"Computer Information Technology, Noncredit",,VOCE,3,Short-term Vocational 3
+Merced College,TRK,"Truck Driver Training, Noncredit",,VOCE,3,Short-term Vocational 3
+Moreno Valley College,CDL,Commercial Driver's License,,VOCE,3,Short-term Vocational 3
+Palomar College,N GEOG,Noncredit Geography,,VOCE,3,Short-term Vocational 3
+San Diego College of Continuing Education,CNCT,Construction Crafts Technology,,VOCE,3,Short-term Vocational 3
+San Diego College of Continuing Education,ELRN,Electronics,,VOCE,3,Short-term Vocational 3
+Santa Ana College,VDMA,Vocational - Digital Media Arts,,VOCE,3,Short-term Vocational 3
+West Valley College,NCPM,Park Management (Tuition-Free),,VOCE,3,Short-term Vocational 3
+Barstow Community College,CUST,Customer Service,,VOCE,2,Short-term Vocational 2
+City College of San Francisco,CSST,Culinary Service Skills Trng,,VOCE,2,Short-term Vocational 2
+College of the Canyons,NC.WATR,,,VOCE,2,Short-term Vocational 2
+Crafton Hills College,KIN/N,Kinesiology and Health Education (Noncredit),,VOCE,2,Short-term Vocational 2
+Golden West College,LIFE,Lifeguard,,VOCE,2,Short-term Vocational 2
+Pasadena City College,GRFN,Graphic Design Noncredit,,VOCE,2,Short-term Vocational 2
+Pasadena City College,MAN,Medical Assisting Noncredit,,VOCE,2,Short-term Vocational 2
+Pasadena City College,PCAN,Personal Care Attendant NC,,VOCE,2,Short-term Vocational 2
+San Diego College of Continuing Education,AGRI,Agriculture,,VOCE,2,Short-term Vocational 2
+San Diego College of Continuing Education,DIES,,,VOCE,2,Short-term Vocational 2
+Santa Ana College,VFDM,Vocational - Fashion Design & Merchandising,,VOCE,2,Short-term Vocational 2
+Santa Barbara City College,MATNC,,,VOCE,2,Short-term Vocational 2
+Santa Monica College,BCYCLE,Bicycle Maintenance – Noncredit,,VOCE,2,Short-term Vocational 2
+Santiago Canyon College,VCST,Custodial Technician,,VOCE,2,Short-term Vocational 2
+Santiago Canyon College,VDOG,Vocational Dog Training,,VOCE,2,Short-term Vocational 2
+West Valley College,NCID,Noncredit Industrial Design,,VOCE,2,Short-term Vocational 2
