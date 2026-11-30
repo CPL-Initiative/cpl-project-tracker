@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-30T17:10:02Z",
+ "written_at": "2026-11-30T18:18:13Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -168,11 +168,11 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 19329,
-  "gap": 3006,
+  "passing": 19369,
+  "gap": 2966,
   "with_gap": 116,
-  "cost_usd": 1352.64,
-  "passed_at_read": 16710,
+  "cost_usd": 1355.74,
+  "passed_at_read": 16718,
   "cost_receipts": 118,
   "spent_usd": 1254.88,
   "spent_runs": 285,
@@ -190,8 +190,8 @@
  "census_check": {
   "universe": 22335,
   "passing": 17047,
-  "gap": 3006,
-  "collected_with_gaps": 2282,
+  "gap": 2966,
+  "collected_with_gaps": 2322,
   "discontinued": 0
  },
  "census_live": {
@@ -3335,10 +3335,10 @@
    "harvested": true,
    "slug": "crafton_hills",
    "programs": 118,
-   "passing": 78,
-   "gap": 40,
+   "passing": 104,
+   "gap": 14,
    "causes": {
-    "no_closed_list": 37,
+    "no_closed_list": 11,
     "page_not_found": 3
    },
    "census_causes": {
@@ -3359,10 +3359,10 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-17T13:16:55Z",
+   "read_at": "2026-11-30T17:14:26Z",
    "read_kind": "capture",
-   "cost_usd": 6.0,
-   "passed_at_read": 56,
+   "cost_usd": 8.14,
+   "passed_at_read": 63,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -3371,13 +3371,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 79,
-   "found": 76,
-   "extracted": 76,
+   "found": 100,
+   "extracted": 102,
    "errors": 0,
    "failed_checks": {
-    "coverage": 6,
+    "coverage": 32,
     "invented": 4,
-    "arithmetic": 18,
+    "arithmetic": 13,
     "repeated": 0,
     "outcomes": 0
    },
@@ -3387,21 +3387,21 @@
    "capture_root": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1131.5,
-   "run": "44090908924",
+   "read_seconds": 1261.2,
+   "run": "46477364877",
    "levers": {
-    "program_course_file_check": 37,
+    "program_course_file_check": 11,
     "reader_page_search": 3
    },
    "collection": {
     "program_reader": {
-     "records": 76,
+     "records": 102,
      "models": {
-      "claude-opus-5-5": 76
+      "claude-opus-5-5": 102
      },
-     "run": "44090908924",
-     "at": "2026-11-17T13:16:55Z",
-     "cost_usd": 6.0,
+     "run": "46477364877",
+     "at": "2026-11-30T17:14:26Z",
+     "cost_usd": 8.14,
      "platform": "smartcatalog"
     },
     "slo_read": {
@@ -3411,7 +3411,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/craftonhills/read_44509906805_p2of2.json"
     },
-    "plo_programs": 74,
+    "plo_programs": 100,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -8367,10 +8367,10 @@
    "harvested": true,
    "slug": "orange_coast",
    "programs": 328,
-   "passing": 272,
-   "gap": 56,
+   "passing": 286,
+   "gap": 42,
    "causes": {
-    "no_closed_list": 27,
+    "no_closed_list": 13,
     "page_not_found": 29
    },
    "census_causes": {
@@ -8391,10 +8391,10 @@
     "courseleaf"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-27T14:03:42Z",
+   "read_at": "2026-11-30T17:14:20Z",
    "read_kind": "capture",
-   "cost_usd": 19.73,
-   "passed_at_read": 230,
+   "cost_usd": 20.69,
+   "passed_at_read": 231,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -8403,13 +8403,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 301,
-   "found": 271,
-   "extracted": 271,
+   "found": 285,
+   "extracted": 285,
    "errors": 0,
    "failed_checks": {
-    "coverage": 6,
+    "coverage": 19,
     "invented": 0,
-    "arithmetic": 33,
+    "arithmetic": 35,
     "repeated": 0,
     "outcomes": 8
    },
@@ -8419,21 +8419,21 @@
    "capture_root": "https://catalog.cccd.edu/orange-coast/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 2270.9,
-   "run": "46122364368",
+   "read_seconds": 2319.0,
+   "run": "46481236800",
    "levers": {
     "reader_page_search": 29,
-    "program_course_file_check": 27
+    "program_course_file_check": 13
    },
    "collection": {
     "program_reader": {
-     "records": 271,
+     "records": 285,
      "models": {
-      "claude-opus-5-5": 271
+      "claude-opus-5-5": 285
      },
-     "run": "46122364368",
-     "at": "2026-11-27T14:03:42Z",
-     "cost_usd": 19.73,
+     "run": "46481236800",
+     "at": "2026-11-30T17:14:20Z",
+     "cost_usd": 20.69,
      "platform": "courseleaf"
     },
     "slo_read": {
@@ -8443,7 +8443,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/cccd/read_42585338847_p4of4.json"
     },
-    "plo_programs": 262,
+    "plo_programs": 275,
     "ppm_member": {
      "host": "programmap.orangecoastcollege.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
