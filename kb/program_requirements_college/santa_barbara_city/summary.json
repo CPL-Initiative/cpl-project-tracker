@@ -2,21 +2,21 @@
  "college": "Santa Barbara City College",
  "programs": 319,
  "with_closed_list": 287,
- "found": 251,
- "extracted": 251,
+ "found": 271,
+ "extracted": 271,
  "errors": 0,
- "passed_machine_checks": 237,
+ "passed_machine_checks": 236,
  "failed": {
-  "coverage": 1,
-  "invented": 0,
-  "arithmetic": 13,
+  "coverage": 21,
+  "invented": 1,
+  "arithmetic": 14,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.0,
- "cost_usd_filed": 18.21,
- "cost_per_program": 0.0725,
- "extract_calls": null,
+ "cost_usd_run": 1.12,
+ "cost_usd_filed": 19.33,
+ "cost_per_program": 0.0713,
+ "extract_calls": 20,
  "extract_failed": [],
  "not_found": [
   {
@@ -318,70 +318,6 @@
    "status": "Active"
   },
   {
-   "control_number": "35508",
-   "title": "Strategic Marketing",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.sbcc.edu/sel/career-skills/strategic-marketing-certificate-completion/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 4,
-    "why": "coarse net: the page's code tokens name 0 of 4 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1270,
-     "content": 16856,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      490
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36839",
-   "title": "Green Documents: Documents for the Environment",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.sbcc.edu/sel/career-skills/green-documents-documents-for-the-environment-nc-completion/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1353,
-     "content": 16768,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      314
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "36970",
    "title": "Secondary Education/Bi-lingual/Biliterate GED Preparation",
    "award": "Noncredit program",
@@ -421,5 +357,5 @@
    "status": "Active - Teachout Only"
   }
  ],
- "run": "46010148668"
+ "run": "46378974635"
 }

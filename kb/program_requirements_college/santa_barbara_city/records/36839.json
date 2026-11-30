@@ -1,0 +1,176 @@
+{
+ "college": "Santa Barbara City College",
+ "control_number": "36839",
+ "shape": "noncredit",
+ "title": "Green Documents: Documents for the Environment",
+ "award": "Noncredit program",
+ "source_url": "https://catalog.sbcc.edu/sel/career-skills/green-documents-documents-for-the-environment-nc-completion/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6438,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6438,
+    "output_tokens": 959,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 959,
+  "output_tokens_details": {
+   "thinking_tokens": 310
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.04493,
+ "ms": 9205,
+ "seconds": 9.3,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 2,
+   "share": 0.0,
+   "missing": [
+    "GDPNC51",
+    "GDPNC52"
+   ],
+   "unexplained": [
+    "GDPNC51",
+    "GDPNC52"
+   ],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "GDPWNC51",
+    "GDPWNC52"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "unstated",
+   "computed": null,
+   "stated": null,
+   "against": null,
+   "why": [
+    "the catalog prints no total, no hours and no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Green Documents: Documents for the Environment, Certificate of Completion",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Construct an interactive digital document to be used for electronic distribution.",
+    "Set appropriate security for interactive digital documents and to sign using digital signatures.",
+    "Examine, determine and manipulate digital images for the intended use",
+    "Save digital images that meet industry standards for intended use"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Course List",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "GDPW NC051",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "GDPW NC052",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog prints the codes as 'GDPW NC051' and 'GDPW NC052'; the closed list stores 'GDPNC051' and 'GDPNC052'. The titles match: the closed list's 'Size Matters! Preparing Digital Images' corresponds to the catalog's 'Preparing Digital Images'. I treated these as the same courses, so neither is marked as a catalog addition. A reviewer should confirm the subject code.",
+   "This is a noncredit program, but the page prints no hours for the courses or the award. It shows only a Units column with 0 for each course, so measure is 'units' with the printed 0 values, and total_units is null.",
+   "The page's heading names the award a Certificate of Completion, and the description calls it a 'badge/certificate'.",
+   "The outcomes come from the page's Learning Outcomes tab, which is printed for this certificate."
+  ]
+ },
+ "extracted_run": "46378974635",
+ "catalog_year": "2026-2027"
+}
