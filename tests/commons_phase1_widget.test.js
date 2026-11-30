@@ -153,8 +153,13 @@ function sidebarRows(x) {
   const num = (t) => +String(t).replace(/[^\d]/g, "");
   const a1 = HP.pairs[pk1].subject_work, a2 = HP.pairs[pk2].subject_work;
   const hpRise = a1 && a2 ? Math.max(0, (a2[0] - a1[0]) + Math.max(0, a1[1] - a2[1])) : 0, hpLeft = a2 ? Math.max(0, a2[1] - a2[0]) : 0;
-  check("(7) ⭐ subject work after 247/247 is a Curate unit: three saves on the last day are that day's curation, its waiting courses join Left",
-    num(srow[2]) === num(qrow[2]) - hpRise + 3 && num(srow[6]) === num(qrow[6]) - hpLeft + 57, [qrow[2], srow[2], qrow[6], srow[6]]);
+  check("(7) ⭐ subject work after 247/247 is credit only: three saves on the last day add to that day's curation, its waiting courses never join Left, the date stays",
+    num(srow[2]) === num(qrow[2]) - hpRise + 3 && num(srow[6]) === num(qrow[6]) && srow[8] === qrow[8], [qrow[2], srow[2], qrow[6], srow[6], qrow[8], srow[8]]);
+  // COBIx on #4014: a 3-day subject_work series with no rise leaves the date where the four references put it (no TBA).
+  const HT = JSON.parse(JSON.stringify(HP)); pk.slice(-3).forEach((k) => { HT.pairs[k].subject_work = [0, 57, null]; });
+  const t3 = load({ "kb/status/commons_history.json": HT }); await t3.M.boot(); await settle();
+  const trow = Array.from(t3.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[2].cells).map(txt);
+  check("(7) ⭐ a 3-day subject_work series with no rise leaves the Curate date where the four references put it", trow[8] === qrow[8] && !/TBA/.test(trow[8]), [qrow[8], trow[8]]);
   check("(7) the curate axis never says today for a day that is not the PT day", !Array.from(q.d.querySelectorAll("#cmf-eta-curate .cmf-axis-x2 span")).map(txt).some((t) => /today/.test(t)) || pN === dnum(new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" })));
 
   // (8) the widget's type, from the stylesheet the page injects

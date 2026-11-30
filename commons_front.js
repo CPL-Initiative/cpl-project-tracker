@@ -201,12 +201,15 @@
     { key: "cr", name: "credit-recommendation wordings" }, { key: "subjects", name: "common subjects" },
     /* COB-30 item 3: the subject work after common subjects reached 247/247 (saves and filings on their own day, held
        courses freed), stamped by kb/_build_commons_status.py as `subject_work`; a day without the pair reads none. */
-    { key: "subject_work", name: "subject work" }];
+    /* Credit only (Sam, 2026-11-30, 1:55 PM PT, relayed by COBIx on #4014: keep subject work out of the Curate date for
+       now): it adds to the daily chart, the 7-day curated figure and the method list, never to open, thin, undated,
+       left or the date. */
+    { key: "subject_work", name: "subject work", credit: true }];
   /* Curate's counting-change days (COB-30, Sam's note of 2026-11-30, the default he left standing): a day a
      reference's universe shrank because what it counts changed, not because anything was curated. Collect's rule
      days already work this way: the day is drawn, asterisked, and stays out of the pace, the trend and the date. The
      amount is read from the pairs; only the day and the reference are named here. */
-  var CUR_RULE_DAYS = { "2026-11-19": { course: "the course-card universe shrank when what it counts changed" } };
+  var CUR_RULE_DAYS = { "2026-11-19": { course: "the course-card universe shrank when what it counts changed; the day’s course-card settles are left out of the pace with it" } };
   function curRule(n, key) { var r = CUR_RULE_DAYS[dstr(n)]; return r && r[key] ? r[key] : ""; }
   function curation(HIST) {
     var P = HIST && HIST.pairs;
@@ -231,12 +234,13 @@
       }
       var pace = curated / 7, enough = counted >= MIN_DAYS;
       var dayN = remaining <= 0 ? lastN : enough && pace > 0 ? lastN + Math.ceil(remaining / pace) : null;
-      return { key: R.key, name: R.name, settled: now[0], of: now[1], remaining: remaining, curated: curated,
+      return { key: R.key, name: R.name, credit: !!R.credit, settled: now[0], of: now[1], remaining: remaining, curated: curated,
         person: Math.min(person, curated), bulk: Math.max(0, curated - person), counted: counted, stepDays: stepDays, pace: pace, dayN: dayN, done: remaining <= 0 };
     }).filter(Boolean);
     if (!refs.length) return { day: null, why: "file", refs: [] };
-    var open = refs.filter(function (r) { return !r.done; });
-    var thin = refs.filter(function (r) { return r.counted < MIN_DAYS; });
+    var dated = refs.filter(function (r) { return !r.credit; });
+    var open = dated.filter(function (r) { return !r.done; });
+    var thin = dated.filter(function (r) { return r.counted < MIN_DAYS; });
     var undated = open.filter(function (r) { return r.dayN == null; });
     var day = thin.length || undated.length ? null : open.length ? Math.max.apply(null, open.map(function (r) { return r.dayN; })) : lastN;
     var last = open.filter(function (r) { return r.dayN === day; })[0] || null;
@@ -554,6 +558,7 @@
     var Q = M.curation;
     if (!Q.refs.length) return [p(["The daily series of the Commons references could not be read, so the date reads TBA."])];
     var out = [p(["Phase 1 of data curation settles the four common references: exhibit titles, course cards, credit-recommendation wordings and common subjects. "
+      + "Subject work after common subjects reached 247 of 247 (saves, filings and held courses freed) counts toward each day’s curation as credit only; it does not set the date. "
       + "A day’s curation counts what it settled and what a procedure set aside in bulk, so a rule, a reader fix or a new M-ID counts beside a person’s own edits. New work arriving is not taken off it. "
       + "Each reference finishes when its remaining work runs out at its last 7 days’ pace; the phase finishes with the last of them. "
       + "The date reads TBA when the series holds a count on fewer than " + MIN_DAYS + " of those days, or when an open reference curated nothing in them."])];
