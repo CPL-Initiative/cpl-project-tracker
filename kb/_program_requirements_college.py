@@ -533,7 +533,7 @@ def on_elumen(page: dict) -> bool:
 
 def _page_heads(page: dict) -> list[str]:
     """A page's heading and its title before the site's name, as site_heading_names() reads them."""
-    title0 = TITLE_SPLIT.split(page.get("title") or (page.get("got") or {}).get("title") or "")[0].strip()
+    title0 = site_title_head(page)
     return [x for x in ((page.get("h1") or "").strip(), title0) if x]
 
 
@@ -6299,6 +6299,78 @@ def _page_key(url: str | None) -> str:
     return "%s://%s%s%s" % (u.scheme, (u.hostname or "").lower(), u.path.rstrip("/"), "?" + u.query if u.query else "")
 
 
+# A page title that opens with the site's name and a dash ("Crafton Hills College - Teacher Certificate of
+# Achievement", SmartCatalog, S758): the name is the site's, never the program's, and rule A reads every word before
+# the title as a sister program's (HEADING_FILLER), so the pin to 11766's own page was refused (run 46470831286).
+# Only a name that ends in "College" or opens with "College of" is cut, and only where a title follows it.
+SITE_NAME_LEAD = re.compile(r"^\s*(?:(?:[A-Z][\w.'&]*\s+){0,5}College|College\s+of(?:\s+[Tt]he)?(?:\s+[A-Z][\w.'&]*){1,4})"
+                            r"\s*[-\u2013\u2014]\s+(?=\S)")
+
+
+def site_title_head(pg: dict) -> str:
+    """A page's title as a heading: the part before the site's name where the name closes it (TITLE_SPLIT: a bar, or
+    Orange Coast's angle bracket), less the site's name where the name opens it (SITE_NAME_LEAD)."""
+    t = TITLE_SPLIT.split(pg.get("title") or (pg.get("got") or {}).get("title") or "", 1)[0].strip()
+    return SITE_NAME_LEAD.sub("", t, count=1).strip()
+
+
+# Sam, 2026-11-29 (r-delta-unlock-sendable-joins-sam-2026-11-29): an EXACT or CLOSE pin that binds with page text is
+# filed; label.award == 1 is not asked for. A pinned page's heading must still print every word of the program's
+# title (rule A without its award), and the page must name no other award of that title: a heading that prints a
+# sibling award ("Teacher, Associate in Science" for the certificate), an award line under a title-alone heading that
+# prints another (Redwoods 13559 on its A.S. page, S721), or a department page whose lines print the title with its
+# other awards (the Southwestern #4001 lesson: a department index is the wrong page) refuses it. SITE_PIN_TITLE_ONLY
+# lets a test measure the check as it stood before.
+SITE_PIN_TITLE_ONLY = True
+
+
+def site_heading_title_only(pg: dict, program: dict) -> tuple[bool, str]:
+    """(whether the page's own heading prints the program's title, its award left out, and the page names no other
+    award of it (site_other_award); the heading tested). Read only where site_heading_names() refuses the heading."""
+    if not SITE_PIN_TITLE_ONLY:
+        return False, ""
+    h1 = pg.get("h1") if "h1" in pg else (pg.get("got") or {}).get("h1")
+    title0 = "" if AC_PROGRAM.search(pg.get("url") or "") else site_title_head(pg)
+    heads = [x for x in ((h1 or "").strip(), title0) if x]
+    for head in heads:
+        if RC.heading_line([head], program.get("title"), None) < 0:
+            continue
+        if site_other_award(pg, heads, program):
+            return False, head
+        return True, head
+    return False, ""
+
+
+def site_other_award(pg: dict, heads: list[str], program: dict) -> bool:
+    """Whether the page names an award of the program's title other than its own: on a heading, on a line of the page
+    that prints the title the way a heading does (rule A's test, its award left out), or on the award-only line under
+    either (site_award_line's shape). A line that prints the program's own award names no other."""
+    title, own = program.get("title"), RC.award_pattern(program.get("award"))
+    body = pg.get("body") if "body" in pg else (pg.get("got") or {}).get("body")
+    lines = [ln.strip() for ln in (body or "").split("\n") if ln.strip()]
+    looked = list(heads)
+    for j, ln in enumerate(lines):
+        if RC.heading_line([ln], title, None) >= 0:
+            looked.append(ln)
+            if j + 1 < len(lines):
+                looked.append(lines[j + 1])
+    for x in looked:
+        if own is not None and own.search(x):
+            continue
+        for rx in RC.AWARD_WORDS.values():
+            if not rx.search(x):
+                continue
+            if x in heads or RC.heading_line([x], title, None) >= 0 or site_award_only(x, rx):
+                return True
+    return False
+
+
+def site_award_only(line: str, rx: re.Pattern) -> bool:
+    """Whether a line prints an award and nothing else (the award's words, a credits figure)."""
+    rest = SITE_AWARD_FIGURE.sub(" ", rx.sub(" ", line))
+    return set(re.findall(r"[a-z]+", rest.lower())) <= SITE_AWARD_REST | {"certificate", "achievement"}
+
+
 def site_heading_names(pg: dict, program: dict) -> tuple[bool, str]:
     """(whether the page's own heading prints the program's title with its award, the heading tested). The heading
     is the page's h1 as the capture holds it, which drop_banner_h1() blanks where the catalog prints one banner on
@@ -6310,7 +6382,7 @@ def site_heading_names(pg: dict, program: dict) -> tuple[bool, str]:
     Self-recall on San Bernardino Valley's filed sources: tests/program_requirements_site_pins_s720_test.py; on
     Orange Coast's: tests/program_requirements_lever_pins_s727_test.py."""
     h1 = pg.get("h1") if "h1" in pg else (pg.get("got") or {}).get("h1")
-    title0 = TITLE_SPLIT.split(pg.get("title") or (pg.get("got") or {}).get("title") or "", 1)[0].strip()
+    title0 = site_title_head(pg)
     if AC_PROGRAM.search(pg.get("url") or ""):
         # An Acalog program page's title opens with the catalog's page-type label and closes with the college's name
         # ("Degree & Certificate: Journalism, AA-T - El Camino College"), so the label's word "Certificate" stood
@@ -6401,7 +6473,7 @@ def site_heading_plural(pg: dict, program: dict, programs: list | None = None) -
     if not SITE_PLURAL_ON or not title or programs is None:
         return None, ""
     h1 = pg.get("h1") if "h1" in pg else (pg.get("got") or {}).get("h1")
-    title0 = TITLE_SPLIT.split(pg.get("title") or (pg.get("got") or {}).get("title") or "", 1)[0].strip()
+    title0 = site_title_head(pg)
     if AC_PROGRAM.search(pg.get("url") or ""):
         title0 = ""           # an Acalog page's heading is its h1 alone (site_heading_names)
     want = K.page_words(title)
@@ -6521,12 +6593,25 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict],
             # A second reading (S742), only where the first shows nothing: a title word and its plural are one word.
             as_printed, plural_head = site_heading_plural(pg, prog, programs)
             named, head = bool(as_printed), (plural_head or head)
+        title_only = False
         if not named:
-            out[cn] = {"why": "the pinned page's heading (%r) does not print the program's title with its award"
-                              % head}
+            # A third (Sam, 2026-11-29; S758): the heading prints the title (a round pin's printed title where it
+            # names one) and no other award; the award's own words are not asked for.
+            for t in [prog.get("title")] + ([pin["printed_title"]] if pin_printed(pin) else []):
+                ok, alone = site_heading_title_only(pg, dict(prog, title=t))
+                if ok:
+                    named, head, title_only = True, alone, True
+                    as_printed = t if t != prog.get("title") else None
+                    break
+        if not named:
+            out[cn] = {"why": "the pinned page's heading (%r) does not print the program's title, or prints another "
+                              "award" % head}
             continue
         # Its heading names it, so rule B's general-education check stands aside for this page (RC.PIN_HEADING, S721).
         prog = dict(prog, **{RC.PIN_HEADING: True})
+        if title_only:
+            # Rule A on the page (RC.site_page) asks the same of it: the title, its award left out.
+            prog[RC.PIN_TITLE_ONLY] = True
         if as_printed:
             # The page is read under the title as its heading prints it, so rule A (RC.site_page) and the label read
             # the same word the heading test did; the source and the record keep the state's title.

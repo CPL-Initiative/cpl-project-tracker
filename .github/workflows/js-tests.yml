@@ -711,6 +711,11 @@ jobs:
       - name: Program requirements site pins (S720)
         if: matrix.shard == 4
         run: python3 tests/program_requirements_site_pins_s720_test.py
+      # S758: the pin check per Sam's 2026-11-29 ruling: a heading need not print the award, the site's leading
+      # name is cut, and a sibling-award or department page still refuses (Crafton Hills 11766, 41675). Pure stdlib.
+      - name: Program requirements pin check (S758)
+        if: matrix.shard == 4
+        run: python3 tests/program_requirements_pin_check_s758_test.py
       # S721: site_pages pins load on the eLumen and curriQunet roads; Antelope Valley's and Redwoods' pins bind on
       # their own pages, a heading with its award on the line under it binds (self-recall on Redwoods' 71 pages), and
       # the named gaps and forced re-reads cover the rest of the lever. Pure stdlib.
