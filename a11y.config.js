@@ -1280,6 +1280,17 @@ async function seedCommonsFrontOpen(page, theme) {
   await page.waitForTimeout(200);
 }
 
+// The Priority List (Sam, 2026-11-30): job 1's Detailed View bar, and with the panel the bar's first row's course panel
+// beside the list, each reached by its address as a reload lands.
+async function seedPriorityList(page, theme, panel) {
+  const want = "commons/jobs/1/view" + (panel ? "//panel" : "");
+  await page.evaluate((h) => { if (location.hash.replace(/^#/, "") !== h) location.hash = h; }, want);
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForSelector("#cmf-bar tbody tr.csb-embed-on", { state: "attached", timeout: 90000 });
+  if (panel) await page.waitForSelector("#cmf-rowhost #csb-panel", { state: "attached", timeout: 60000 });
+  await page.waitForTimeout(600);
+}
+
 // The CPL Commons folded to one card (S729, S730): reached by its address, as a reload or a Needs you link lands.
 async function seedCommonsFold(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/card/courses") location.hash = "commons/card/courses"; });
@@ -3932,6 +3943,22 @@ module.exports = {
     routes: [{ hash: "commons", name: "front-stages-open" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsFrontOpen(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-priority-list": {
+    file: "index.html",
+    title: "CPL Commons: the Priority List's Detailed View bar and a row panel beside it",
+    routes: [{ hash: "commons/jobs/1/view//panel", name: "bar-panel" }],
+    widths: [390, 1280],
+    seed: (page) => seedPriorityList(page, "light", true),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-priority-list-dark": {
+    file: "index.html",
+    title: "CPL Commons: the Priority List's Detailed View bar and a row panel beside it, dark",
+    routes: [{ hash: "commons/jobs/1/view//panel", name: "bar-panel-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedPriorityList(page, "dark", true),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-front-open-dark": {
