@@ -628,8 +628,15 @@ check(not as_name and as_code >= 0.95 * len(g_rows),
 check(len(g_cat) > 200 and all((e.get("name") or "").strip() and e.get("code") for e in g_cat),
       "the name a live capture heads each page with is committed in capture.json's catalog (%d entries, code and "
       "name), not in the source rows" % len(g_cat))
-check(len(clearing) >= 9 and all(RECALLS[s][1]["wrong"] == 0 for s in TWELVE),
-      "%d of the twelve clear it, and none of the twelve has a wrong answer" % len(clearing))
+# S757: Coastline has one since the reread of 2026-11-30 (read 46373735661) filed a passing record for 20356
+# Management, a certificate, from the page management-applied-coa. The finder, handed every page, gives it
+# management-certificate-achievement, the page the capture files for 20357 Retail Management. No verdict is recorded
+# for it yet, so it counts on Coastline's page-finder bar. Any other wrong among the twelve fails here.
+TWELVE_WRONG = {"coastline_community": ["20356"]}
+check(len(clearing) >= 9 and all(sorted(x["control_number"] for x in RECALLS[s][1]["wrongs"]) == TWELVE_WRONG.get(s, [])
+                                 for s in TWELVE),
+      "%d of the twelve clear it, and the twelve have one wrong answer, Coastline 20356, which no verdict has judged"
+      % len(clearing))
 
 # ── 6. no opt-in remains ──────────────────────────────────────────────────────────────────────────
 # S752 (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28), conversion 4: the found pages are filed

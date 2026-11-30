@@ -257,9 +257,13 @@ for i, (college, cn, code, own, run, q) in enumerate(ROWS, 1):
           "%s: today's scorer still reads %s as the one unexplained course" % (cn, code))
     ev = w.evidence(g)
     got = w.passing_score(g)
+    # The receipt's words name the capture the plan read. A later capture of the college carries another run
+    # (College of Marin's, 46371045074, S757): the evidence must stand on it too, in the same words but the run.
+    then = __import__("re").search(r"\(run (\d+)\)", r["words"]).group(1)
     check(ev is not None and ev["not_on_page"] == [code] and got is not None and got[0] == f["score"]
-          and got[1] == r["words"] and code in r["words"] and "on no line" in r["words"]
-          and "(run %s)" % w.capture_run() in r["words"] and NG.answer(g) is None,
+          and got[1].replace("(run %s)" % w.capture_run(), "(run %s)" % then) == r["words"]
+          and code in r["words"] and "on no line" in r["words"]
+          and "(run %s)" % w.capture_run() in got[1] and NG.answer(g) is None,
           "%s: the capture's evidence stands on the record as scored, the rescore is the committed score, the words "
           "name %s and the capture's run, and no record rule names a gap" % (cn, code))
     check(w.on_live_run(f) and w.on_live_run(f, skip=(M.TAG,)), "%s: the row is on its live run" % cn)

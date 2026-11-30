@@ -1,12 +1,11 @@
 {
- "_readme": "S703 (worker levers for SkyDovekie), census lever 10 (Santa Barbara City College, page not found, 28). Capture 44519697720 read these programs as not_found or page_claimed. Free page read 45029864826 printed each near-miss page, each claimed program's first candidate and an index page. Each program is filed here as a named gap with one reason. The state's lists were not read in this session (the coci_program_courses read goes to the conductor). No model call, no Supabase write.",
+ "_readme": "S703 (worker levers for SkyDovekie), census lever 10 (Santa Barbara City College, page not found, 28). Capture 44519697720 read these programs as not_found or page_claimed. Free page read 45029864826 printed each near-miss page, each claimed program's first candidate and an index page. Each program is filed here as a named gap with one reason. The state's lists were not read in this session (the coci_program_courses read goes to the conductor). No model call, no Supabase write. S757 (2026-11-30): 35508 Strategic Marketing and 36839 Green Documents: Documents for the Environment left this file. The lookup read of that night (capture and read 46378974635) bound each to its own page and filed its record, and load 46383220088 inserted both; 26 programs remain.",
  "college": "Santa Barbara City College",
- "written": "2026-11-22T14:03:40Z",
+ "written": "2026-11-30T09:19:36Z",
  "capture": "44519697720",
  "page_read": "45029864826",
  "reasons": {
   "no_own_page": "No page in the catalog is the program's own.",
-  "own_page_coverage_low": "The program's own page (its title); it prints few of the state's listed courses.",
   "page_held_by_another_program": "The page the capture reached holds another program the state lists, which the capture placed there; this one is an older or sibling listing."
  },
  "programs": [
@@ -217,19 +216,6 @@
    "why": "The page is 31787 History's, a program the state lists beside this one, which holds it."
   },
   {
-   "control_number": "35508",
-   "title": "Strategic Marketing",
-   "award": "Noncredit program",
-   "capture_method": "not_found",
-   "page": "https://catalog.sbcc.edu/sel/career-skills/strategic-marketing-certificate-completion/",
-   "page_title": "Strategic Marketing, Certificate of Completion < CourseLeaf",
-   "coarse_net": "0 of 4",
-   "page_coverage": 0.0,
-   "reason": "own_page_coverage_low",
-   "page_prints": [],
-   "why": "The page is the program's own (its title), and it prints few of the state's listed courses."
-  },
-  {
    "control_number": "35643",
    "title": "Film and Media Studies",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
@@ -240,19 +226,6 @@
    "held_by": "36140",
    "held_by_title": "Film and Media Studies",
    "why": "The page is 36140 Film and Media Studies's, a program the state lists beside this one, which holds it."
-  },
-  {
-   "control_number": "36839",
-   "title": "Green Documents: Documents for the Environment",
-   "award": "Noncredit program",
-   "capture_method": "not_found",
-   "page": "https://catalog.sbcc.edu/sel/career-skills/green-documents-documents-for-the-environment-nc-completion/",
-   "page_title": "Green Documents: Documents for the Environment, Certificate of Completion < CourseLeaf",
-   "coarse_net": "0 of 2",
-   "page_coverage": 0.0,
-   "reason": "own_page_coverage_low",
-   "page_prints": [],
-   "why": "The page is the program's own (its title), and it prints few of the state's listed courses."
   },
   {
    "control_number": "36970",

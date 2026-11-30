@@ -108,8 +108,18 @@ check(figs(rec(series, ["The Biology requirement prints a combined total of 10-1
 
 # ── the self-recall, live ─────────────────────────────────────────────────
 rc = M.self_recall()
-check(rc["differ"] == len(M.S731_FIRES) == 18 and rc["right"] == 18 and not rc["wrong"] and not rc["missed"],
-      "the reading differs on the 18 hand-held records, every one right: %s %s" % (rc["wrong"], rc["missed"]))
+# S757: College of Marin's "A.S. in Biology" page, which 46068 held when S731 was written (the built check above
+# names it), was read again as 03364's own record (run 46371045074, 2026-11-30). Its note now says the heading
+# "prints a combined total of 10-15 units for the two series", words the reading before S731 takes as a pool of 10
+# over the two series. POOLED_S731 reads no pool there, the hand answer: one series is taken, never both. The
+# record differs by a figure the reading drops, so it is counted apart from the 18 it adds a pool to.
+NO_POOL = {("College of Marin", "03364")}
+dropped = [w for w in rc["wrong"] if (w[0], w[1]) in NO_POOL and w[2] == []]
+wrong = [w for w in rc["wrong"] if w not in dropped]
+check(rc["differ"] - len(dropped) == len(M.S731_FIRES) == 18 and rc["right"] == 18 and not wrong and not rc["missed"],
+      "the reading differs on the 18 hand-held records, every one right: %s %s" % (wrong, rc["missed"]))
+check(len(dropped) <= len(NO_POOL),
+      "beside them it differs only where it drops a pool over an option group's alternatives (Marin 03364): %s" % dropped)
 check(all(M.S731_FIRES[k] for k in M.S731_FIRES), "every hand answer is a real pool")
 cj = M.continued_joins()
 check(cj["right"] == 4 and not cj["wrong"] and cj["refused"] == 27,

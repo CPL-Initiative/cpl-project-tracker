@@ -253,11 +253,25 @@ for slug, holder, taker in RESOLVED_BY_NOT_FOUND_S677:
 # (Math & Pre-Engineering) the Science Studies-Chemistry page for 18272. They stay pinned until a filing moves them.
 YIELDS_S753 = [("college_of_marin", "46068", "03364"), ("san_diego_city", "22333", "05238"),
                ("san_diego_mesa", "31695", "18271"), ("san_diego_mesa", "18270", "18272")]
+# Filed in S757 (the lookup's read at College of Marin, 2026-11-30, capture and read 46371045074): the yield S753
+# judged at Marin is applied, so it leaves the list. 46068 Biology (the A.S.-T) is refiled from its own page and
+# passes; 03364 Biology (the A.S.) holds the "A.S. in Biology" page the lookup found for it, with its record filed.
+RESOLVED_BY_FILING_S757 = [("college_of_marin", "46068", "03364")]
+for slug, holder, taker in RESOLVED_BY_FILING_S757:
+    folder = os.path.join(ROOT, "kb", "program_requirements_college", slug)
+    capj = json.load(open(os.path.join(folder, "capture.json")))
+    found = {p.get("control_number"): p for p in (capj.get("catalog_lookup") or {}).get("found_programs") or []}
+    h = json.load(open(os.path.join(folder, "records", holder + ".json")))
+    t = json.load(open(os.path.join(folder, "records", taker + ".json")))
+    check(taker in found and found[taker].get("url") == t.get("source_url") != h.get("source_url")
+          and (h.get("score") or {}).get("pass") is True,
+          "%s %s holds the page the lookup found for it, with its record filed from it, and %s passes on a page of "
+          "its own (S757)" % (slug, taker, holder))
 expected = sorted((set(YIELDS_S668) | set(YIELDS_S753)) - set(RESOLVED_BY_CLAIM_S676) - set(RESOLVED_BY_NOT_FOUND_S677)
-                  - set(RESOLVED_BY_CLAIM_S754))
+                  - set(RESOLVED_BY_CLAIM_S754) - set(RESOLVED_BY_FILING_S757))
 moved = sorted((y["college"], y["holder"], y["taker"]) for y in sw["yield_list"])
 check(moved == expected and sw["yields"] == len(expected) and sw["yields_passing_moved"] == 0,
-      "the census yields exactly the 13 judged in S668 less the 3 resolved by a page claim in S676, Chaffey 18435 (S677) and the 2 resolved by a page claim in S754, plus the 4 judged in S753, Skyline's Dance "
+      "the census yields exactly the 13 judged in S668 less the 3 resolved by a page claim in S676, Chaffey 18435 (S677) and the 2 resolved by a page claim in S754, plus the 4 judged in S753 less Marin's, filed in S757, Skyline's Dance "
       "A.A. and Automotive Advanced Engine Performance Technology among them, whether a filing has applied them yet "
       "or not: %r" % moved)
 

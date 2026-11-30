@@ -140,6 +140,11 @@ check(sisters <= SISTER_CEILING, "rule A accepts %d sister programs on a record'
 # the four entries' held text, kept below as each entry's Requirements page prints its courses, is put to the rule:
 # it admits 22367 alone, and at the reader's own share it would admit 38732 too.
 REVIEWED = {("san_diego_city", "22367"), ("san_diego_city", "38732")}
+# S757: Reedley 43050 Health Care Interpreter (a noncredit program) joins them, read on 2026-11-30 (capture and read
+# 46368778147). Its entry is headed "Health Care Interpreter, Certificate of Completion", the noncredit award, and
+# the filed record's required courses are HCI 314, 315 and 316 where the state lists HLTH314, HLTH315 and HLTH316:
+# the program's own page, under another subject code, so the record places none of the state's list.
+REVIEWED = REVIEWED | {("reedley", "43050")}
 marked = with_page = by_heading = catalogs = 0
 reach = []
 reached = set()

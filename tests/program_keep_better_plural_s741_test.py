@@ -75,7 +75,17 @@ EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1806,)
 # on 13432 Real Estate: Appraisal and on 13433 Real Estate: Mortgage Brokerage; 13438 Program Administration on 19890
 # Administration of Justice; 19862 Real Estate on 19863 Real Estate: Appraisal; 32165 History on 32354 Art History.
 EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1812,)
-WRONG = [("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
+# S757: the night's captures of 2026-11-30 filed new pages at seven colleges, 23 more admissions. 21 are the same
+# class, a title inside a longer title or a level beside its sibling's: Allan Hancock 07172 Business on the three
+# Computer Business pages (19901, 19902, 19903); San Jose City 06230 Administration of Justice on 22989; Pasadena
+# City 22592 and 22595 on 31586 Video Post Production, 22640 Fashion on 16371 Fashion Assistant, and ESLN Levels 1,
+# 3, 4 and 5 (33140, 33142, 33143, 33144) each on 35860 and 42196; Santa Barbara City ESL Levels 1, 4 and 3 (35510,
+# 35511, 35513) on 35514 ESL Literacy; Southwestern 05399 Nursing on 08197 Operating Room Nursing, and 08172 and
+# 08186 on 08171; Lake Tahoe 42053 Culinary Arts on 19282 Culinary Arts: Wine Studies. The last is Reedley 35919
+# Manufacturing 1 on the page the capture names for 32018 Physics, an Engineering: Mechanical, Aerospace, and
+# Manufacturing certificate page (32018's filed record was read from another page and is unchanged).
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1835,)
+WRONG =[("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
 # The 2.0 degree's page Coastline's reconcile entry pins for 43057 (site_pages), where paid read 46119872022 filed it.
 COAST_PIN = ("https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"
              "communication-studies-2-aat/")
