@@ -42,6 +42,7 @@ srun "status: noncredit_subject_titles.json"      "python3 kb/_build_noncredit_s
 srun "status: local_subject_recommendations.json" "python3 kb/_build_local_subject_recommendations.py --check"
 srun "status: mid_readiness.json"                 "python3 kb/_mid_readiness.py --check"
 srun "status: outline_hunt.json"                  "python3 kb/_outline_hunt.py --check"
+srun "status: collected_first_listed.json"       "python3 kb/_collected_first_listed.py --check"
 srun "status: statewide_subject_codes.json"       "python3 kb/_statewide_subject_codes.py --check"
 srun "status: subject_sources.json"               "python3 kb/_subject_sources.py --check"
 srun "status: subject_courses/"                  "python3 kb/_build_subject_courses.py --check"   # reads the COCI folds (S749: a fold change staled it unseen)

@@ -93,29 +93,39 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   const at = (n) => { for (let i = 0; i < 8; i++) { const r = PR.find((h) => dnum(h.day) === n - i); if (r) return r.complete; } return null; };
   const pace = (at(lastN) - at(lastN - 7)) / 7, left = last.active - x.F.ASKED.cociOnly - last.complete - (last.gaps_noted || 0); // gaps noted count as collected (r-eta-gaps-noted-count-collected-sam-2026-11-28)
   const want = longDate(lastN + Math.ceil(left / pace));
-  check("⭐ the Data Collection Phase 1 date is the 7-day pace rule on the committed series (" + want + "), labeled estimated", txt(d.querySelector(".cmf-date-v")) === want + " estimated");
+  /* Sam's compact Phase 1 Dates widget (2026-11-29, #3998): the dates are the stat table's ETA cells, the one bold. */
+  const short = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  const statRow = (k) => d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[k];
+  check("⭐ the Collect Phase 1 date is the 7-day pace rule on the committed series (" + want + "), the Programs row's ETA", txt(statRow(0).querySelector("td.cmf-eta-cell")) === short(lastN + Math.ceil(left / pace))
+    && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("ETA " + want + ", estimated.") >= 0);
   const pair = fmt(last.complete) + " of " + fmt(last.active);
-  check("⭐ S490: the widget's notes and the Programs card show the same pair", txt(d.querySelector(".cmf-date .cmf-more-body")).indexOf(pair + " Active programs are complete") >= 0
+  check("⭐ S490: the widget and the Programs card agree on what is left", txt(statRow(0)).indexOf(fmt(left)) >= 0
+    && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("about " + fmt(left) + " Active programs left") >= 0
     && txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) === pair);
-  /* COBIx's review of #3554: one "left to finish" on the page, the target's (active minus the COCI-only programs minus complete). */
   check("S490: the Colleges card's programs left to finish is the same target-based figure the date uses", txt(d.querySelector('.cmf-card[data-key="colleges"] .cmf-body')).indexOf("about " + fmt(left) + " Active programs in current catalogs left") >= 0
     && txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-more-body')).indexOf("about " + fmt(left) + " remain") >= 0);
   check("no link opens #credentials, which is no route", !d.querySelector('a[href="#credentials"]') && d.querySelector('.cmf-card[data-key="credentials"] .cmf-links a[href="#exhibits/list"]'));
-  check("the Data Collection line says program records set its date", /^Set by program records:/.test(txt(d.querySelector(".cmf-date .cmf-date-n"))));
+  check("the Collect title's words say program records set its date, and the visible title is the name alone", /Set by program records:/.test(txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")))
+    && txt(d.querySelector("#cmf-eta-collect .cmf-title-l")) === "Collect Progress" && txt(d.querySelector("#cmf-eta-curate .cmf-title-l")) === "Curate Progress");
   /* The held line draws only while titles are held (the 2026-11-23 CER run held none, and the line left the card), so the
      check reads the line where it is and asks only for no lone owner line where it is not. */
   const heldLine = Array.from(d.querySelectorAll(".cmf-need p")).find((p) => /held for a person/.test(txt(p)));
   check("the curator owner trails the held titles' line, never a paragraph of its own", !Array.from(d.querySelectorAll(".cmf-need p")).some((p) => txt(p) === "· a curator")
     && (!heldLine || /held for a person.*· a curator$/.test(txt(heldLine))));
   check("no card carries a fixed tall minimum in the CSS", !/\.cmf-card \{[^}]*min-height:\s*44rem/.test(SRC));
-  check("the Data Curation line reads an estimated date or TBA, never Not dated yet", /^(\w+ \d+, \d{4} estimated|TBA)$/.test(txt(d.querySelectorAll(".cmf-date-v")[1])) && !/Not dated yet/.test(txt(d.querySelector(".cmf-eta"))));
+  check("the Curate ETA reads a date or TBA, never Not dated yet", /^(\w+ \d+, \d{4}|TBA)$/.test(txt(statRow(2).querySelector("td.cmf-eta-cell"))) && !/Not dated yet/.test(txt(d.querySelector(".cmf-eta"))));
 
-  // (2) the daily chart's table
-  const rows = Array.from(d.querySelectorAll(".cmf-table tbody tr"));
-  check("⭐ thirty daily rows ending on the last headline day", rows.length === 30 && txt(rows[29].querySelector("th")) === new Date(lastN * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }));
+  // (2) the daily figures live in the line's sidebar (Sam, 2026-11-29: no folded daily tables)
+  check("no folded daily table and no table toggle in the widget", !d.querySelector(".cmf-eta details.cmf-tablefold") && !d.querySelector(".cmf-eta .cmf-title-table"));
+  statRow(0).querySelector("th button").click();
+  const side = d.getElementById("cmf-line"), rows = side ? Array.from(side.querySelectorAll(".cmf-table tbody tr")) : [];
+  check("⭐ the Programs row opens its sidebar in the Jobs slot, thirty daily rows ending on the last headline day", side && txt(side.querySelector("h2")) === "Programs" && d.getElementById("cmf-jobs").hasAttribute("hidden")
+    && rows.length === 30 && txt(rows[29].querySelector("th")) === new Date(lastN * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }), rows.length);
   const byDay = {}; PR.forEach((h) => { byDay[dnum(h.day)] = h.complete; });
   const rise = byDay[lastN] != null && byDay[lastN - 1] != null ? fmt(Math.max(0, byDay[lastN] - byDay[lastN - 1])) : "no count";
-  check("each day's program records is the day's rise in complete", txt(rows[29].querySelectorAll("td")[0]) === rise);
+  check("each day's Complete is the day's rise in complete", rows.length && txt(rows[29].querySelectorAll("td")[1]) === rise);
+  d.getElementById("cmf-line-close").click();
+  check("Close removes the sidebar and the Jobs panel returns", !d.getElementById("cmf-line") && !d.getElementById("cmf-jobs").hasAttribute("hidden"));
 
   // (4) the fold
   const all = d.getElementById("cmf-all");

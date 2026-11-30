@@ -17,8 +17,11 @@
 //   target    Every Active program in its college's current catalog: active less the COCI-only programs (in the
 //             Chancellor's Office inventory, not the current catalog; COBIx's open question 4 on #3533). Optional
 //             cleanup, never part of the date.
-//   pace      The last 7 days' net rise in complete (complete alone, so the first day that records gaps_noted is not
-//             read as a jump). A missed build day never blanks a pace (COBIx on #3371): each
+//   pace      The last 7 days' net rise in collected, the same unit as what is left (Sam, 2026-11-30: "Each series'
+//             bar, its remaining work, and its 7-day pace have to use the same unit"). A day the headline marks
+//             `counting_change` (a counting rule moved the collected count, as on Nov 28 and Nov 29) adds only its
+//             rise in complete: its rise in gaps noted is a counting change, drawn and marked, and stays out of the
+//             pace. A missed build day never blanks a pace (COBIx on #3371): each
 //             window ends on the closest earlier day that has a count, within 7 days, and divides by the days it
 //             really spans. The 7 days before give the earlier pace.
 //   date      The last headline day plus the days left at that pace, rounded up; the low end rounds down.
@@ -36,8 +39,9 @@
   /* The headline's days, oldest first, each { n, day, active, complete }. */
   function series(PR) {
     return ((PR && PR.headline) || []).filter(function (r) { return r && r.day && typeof r.complete === "number"; })
-      .map(function (r) { return { n: dnum(r.day), day: String(r.day).slice(0, 10), active: r.active, complete: r.complete,
-        gapsNoted: typeof r.gaps_noted === "number" ? r.gaps_noted : 0 }; })
+      .map(function (r) { var g = typeof r.gaps_noted === "number" ? r.gaps_noted : 0;
+        return { n: dnum(r.day), day: String(r.day).slice(0, 10), active: r.active, complete: r.complete,
+          gapsNoted: g, collected: r.complete + g, countingChange: typeof r.counting_change === "string" && r.counting_change ? r.counting_change : "" }; })
       .sort(function (a, b) { return a.n - b.n; });
   }
 
@@ -55,12 +59,31 @@
       pace: gain == null || !span ? null : gain / span, prevPace: prevGain == null || !prevSpan ? null : prevGain / prevSpan };
   }
 
+  /* Each headline day's rise against the day before it, in one unit, collected: newly complete, newly counted as
+     collected (a gap noted or a confidence bar), and whether a counting rule moved it. The bars draw these; the pace
+     sums the same rises, leaving a counting change's gap-noted rise out. */
+  function daily(H) {
+    var out = [];
+    for (var i = 1; i < H.length; i++) {
+      var r = H[i], p = H[i - 1], dc = r.complete - p.complete, dl = r.collected - p.collected;
+      out.push({ n: r.n, since: p.n, complete: dc, counted: dl - dc, collected: dl, countingChange: r.countingChange,
+        paced: r.countingChange ? dc : dl });
+    }
+    return out;
+  }
+  /* The collected count as the pace reads it: the first day's collected, then each day's paced rise. */
+  function pacedSeries(H, D) {
+    var by = {}, v = H[0].collected;
+    by[H[0].n] = v;
+    D.forEach(function (d) { v += d.paced; by[d.n] = v; });
+    return by;
+  }
+
   /* null when the file holds no headline of complete programs. */
   function compute(PR) {
     var H = series(PR);
     if (!H.length) return null;
-    var by = {};
-    H.forEach(function (r) { by[r.n] = r.complete; });
+    var D = daily(H), by = pacedSeries(H, D);
     var last = H[H.length - 1], lastN = last.n;
     var W = windows(by, lastN), d7 = W.fromN, d14 = W.prevFromN;
     var complete = last.complete, active = last.active;
@@ -71,6 +94,8 @@
     return {
       lastN: lastN, day: last.day, written: (PR && PR.written_at) || "",
       complete: complete, gapsNoted: gapsNoted, collected: collected, active: active, cociOnly: COCI_ONLY, target: target, left: left,
+      unit: "collected", days: D,
+      countingChanges: D.filter(function (d) { return d.countingChange && d7 != null && d.n > d7 && d.n <= lastN; }).length,
       gain: gain, span: span, pace: pace, fromN: d7,
       prevGain: prevGain, prevSpan: prevSpan, prevPace: prevPace, prevFromN: d14,
       exact: exact,
@@ -95,5 +120,5 @@
       sloPace: windows(slo, dnum(lastDay)), objPace: windows(obj, dnum(lastDay)) };
   }
 
-  window.CPL_PROGRAM_RECORDS = { URL: URL, COCI_ONLY: COCI_ONLY, compute: compute, series: series, windows: windows, outcomes: outcomes };
+  window.CPL_PROGRAM_RECORDS = { URL: URL, COCI_ONLY: COCI_ONLY, compute: compute, series: series, daily: daily, windows: windows, outcomes: outcomes };
 })();

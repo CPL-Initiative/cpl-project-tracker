@@ -362,10 +362,11 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   const longDate = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
   const tile = Array.from(cw.document.querySelectorAll(".cdd-tile")).find((t) => /Active programs complete/.test(txt(t)));
   const pair = R.complete.toLocaleString("en-US") + " of " + R.active.toLocaleString("en-US");
-  check("(6) ⭐ #collect's Active programs tile shows the Commons' count (" + pair + ")", tile && txt(tile).indexOf(pair) === 0 && txt(fr.d.querySelector(".cmf-date .cmf-more-body")).indexOf(pair + " Active programs are complete") >= 0, txt(tile));
+  check("(6) ⭐ #collect's Active programs tile shows the Commons' count (" + pair + ")", tile && txt(tile).indexOf(pair) === 0 && txt(fr.d.querySelector(".cmf-eta .cmf-stat tbody tr")).indexOf(R.left.toLocaleString("en-US")) >= 0, txt(tile));
   const E = cw.CPL_COMMONS_ETA, B = E.base(cw.CPL_COMMONS_DATA.model(cfiles["kb/status/commons_data.json"]), PR, cfiles["kb/reference/industry_credential_skills.json"]);
   const progDay = E.phase1(B, E.freshState(), null).parts.filter((p) => p.id === "programs")[0].now.day;
-  check("(6) ⭐ #collect's program-records date is the Commons' date (" + longDate(R.doneN) + ")", progDay === R.doneN && txt(fr.d.querySelector(".cmf-date-v")) === longDate(R.doneN) + " estimated" && B.remaining === R.left);
+  check("(6) ⭐ #collect's program-records date is the Commons' date (" + longDate(R.doneN) + ")", progDay === R.doneN && txt(fr.d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("ETA " + longDate(R.doneN) + ", estimated") >= 0
+    && txt(fr.d.querySelector(".cmf-eta .cmf-stat td.cmf-eta-cell")) === new Date(R.doneN * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) && B.remaining === R.left);
   check("(6) ⭐ computed in one file: no page keeps its own COCI-only count or its own target",
     !/\b713\b/.test(FRONT) && !/\b713\b/.test(ETA) && !/\b713\b/.test(DATA) && /COCI_ONLY = 713/.test(PRG) && !/h\.active - h\.complete/.test(ETA));
   check("(6) the shared module is published and loaded before both pages", /^publish commons_program_records\.js$/m.test(fs.readFileSync(".github/pages_allowlist.txt", "utf8"))

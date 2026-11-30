@@ -260,7 +260,7 @@ M0.census_live = Object.assign({}, M0.census_live, { gap: 5751 });
   const X = dom("#collect/eta", { "kb/status/commons_data.json": M0 });
   await X.w.CPL_COMMONS_DATA.boot(X.root, "eta");
   await flush(X.w);
-  check("(5) without the headline series the view says TBA and why", /TBA\. The daily count of Active programs complete could not be read/.test(txt(X.root)));
+  check("(5) without the headline series the view says TBA and why", /TBA\. The daily count of Active programs collected could not be read/.test(txt(X.root)));
   const css = E.CSS.replace(/--eta-[a-z-]+:(#[0-9A-Fa-f]{3,6}|rgba\([^)]*\))/g, "");
   check("(5) tokens only: a hex appears only inside an --eta token definition", !/#[0-9a-fA-F]{3,6}\b/.test(css));
   check("(5) every header cell on the page is scoped", [...V.root.querySelectorAll("[data-eta-view] th")].every((th) => th.getAttribute("scope")));

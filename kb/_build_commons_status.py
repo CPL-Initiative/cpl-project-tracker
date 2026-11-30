@@ -974,8 +974,11 @@ def record_history(history, day, readings, pairs=None):
         P[day] = pairs
     if P:
         out["pairs"] = {d: P[d] for d in sorted(P)[-HISTORY_KEEP_DAYS:]}
-    if history.get("outcomes"):   # the course SLO and objective series rides along (record_outcomes adds to it)
-        out["outcomes"] = dict(history["outcomes"])
+    # Series another writer owns ride along untouched: `outcomes` (stamp_outcomes, from each live read) and
+    # `collected_first` (kb/_collected_first_listed.py, from each census).
+    for k in ("outcomes", "collected_first"):
+        if history.get(k):
+            out[k] = dict(history[k])
     return out
 
 
@@ -1010,6 +1013,29 @@ def record_outcomes(history, reading):
     if O:
         out["outcomes"] = {d: O[d] for d in sorted(O)[-HISTORY_KEEP_DAYS:]}
     return out
+
+
+def write_history(root, history):
+    with open(os.path.join(root, HISTORY), "w", encoding="utf-8") as f:
+        json.dump(history, f, indent=1, ensure_ascii=False, sort_keys=True)
+        f.write("\n")
+
+
+def stamp_outcomes(root):
+    """Stamp the day's course SLO and objective counts into the history from the live read
+    kb/status/commons_data.json carries, the last read of the UTC day winning (Sam, 2026-11-30: "Stamp
+    kb/status/commons_history.json `outcomes` from the live read ... every time that live read runs"). Before this
+    only a build of this file stamped them, so the Nov 29 3:20 PM PT read (29,634 SLOs, 22,844 objectives) never
+    reached the series and the ETA's pace read the morning's 23,947. kb/_build_commons_data_status.py calls it each
+    time it writes the committed file. True when the entry changed."""
+    reading = outcomes_reading(root)
+    if reading is None:
+        return False
+    history = load_history(root)
+    if (history.get("outcomes") or {}).get(reading[0]) == reading[1]:
+        return False
+    write_history(root, record_outcomes(history, reading))
+    return True
 
 
 def backfill_outcomes(root):
@@ -1358,7 +1384,10 @@ def build_with_history(root, now=None):
     dk = _safe(docket, root)
     bl = _safe(lambda r: batches(r, queue, dk if isinstance(dk, list) else []), root)
     nb = (next((b for b in bl if not b.get("error")), None) if isinstance(bl, list) else bl)
-    history = record_outcomes(history, outcomes_reading(root))
+    # The course SLO and objective series has one writer, the live read's builder (stamp_outcomes, called from
+    # kb/_build_commons_data_status.py, Sam, 2026-11-30). This build carries the series through as loaded: when it
+    # stamped from its own checkout too, a run that checked out an older live read could push the day's entry back
+    # over a newer one (COBIx on #3998).
     return {"schema": SCHEMA, "written_at": now, "rows": rows, "building": building, "queue": queue,
             "confidence": build_confidence(root), "docket": dk, "batches": bl, "next_batch": nb,
             "credential_list": _safe(credential_list, root), "membership": _safe(membership_gap, root)}, history
@@ -1386,9 +1415,7 @@ def main(argv=None):
     if a.backfill_outcomes and not a.out:
         h = load_history(a.root)
         h = dict(h, outcomes=dict(backfill_outcomes(a.root), **(h.get("outcomes") or {})))
-        with open(os.path.join(a.root, HISTORY), "w", encoding="utf-8") as f:
-            json.dump(h, f, indent=1, ensure_ascii=False, sort_keys=True)
-            f.write("\n")
+        write_history(a.root, h)
     data, history = build_with_history(a.root)
     out = a.out or os.path.join(a.root, OUT)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
@@ -1396,9 +1423,7 @@ def main(argv=None):
         json.dump(data, f, indent=1, ensure_ascii=False)
         f.write("\n")
     if not a.out:   # a build to another path is a look, and a look must not move the day's record
-        with open(os.path.join(a.root, HISTORY), "w", encoding="utf-8") as f:
-            json.dump(history, f, indent=1, ensure_ascii=False, sort_keys=True)
-            f.write("\n")
+        write_history(a.root, history)
     if not a.quiet:
         for r in data["rows"]:
             p = r["pair"][0]

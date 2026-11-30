@@ -15,16 +15,24 @@
 // page at #collect/eta. The three share one set of picks for the visit.
 //
 // What it reads, committed files the site already serves (it WRITES NOTHING):
-//   kb/status/program-requirements.json   the headline series: Active programs complete each day. The remaining work,
-//                                         the 7-day pace (Soonest), the 7 days before it (Latest) and the daily bars.
+//   kb/status/program-requirements.json   the headline series: Active programs collected each day (complete, plus
+//                                         collected with a gap noted or a confidence bar, Sam's Nov 28 rule). The
+//                                         remaining work, the 7-day pace (Soonest), the 7 days before it (Latest) and
+//                                         the daily bars, all in that one unit (Sam, 2026-11-30); a day the headline
+//                                         marks counting_change is drawn and marked, and its rise in gaps noted stays
+//                                         out of the pace (commons_program_records.js).
 //   kb/status/commons_data.json           (commons_data.js passes it as M) the live read's statewide SLO, objective and
 //                                         course counts, each college's counts, confidence, freshness.
 //   kb/status/commons.json                the references' own counts, for the datasets table.
 //   kb/status/cdc_integrations.json       the integrations by status.
 //   kb/reference/industry_credential_skills.json   each credential's harvest day: the skills bars.
-//   kb/status/commons_history.json        `outcomes`: the course SLO and objective counts by live-read day, whose
-//                                         7-day paces date SLOs and objectives (S755); the fixed estimate stands
-//                                         only for a window that series cannot measure yet, and says so.
+//   kb/status/commons_history.json        `outcomes`: the course SLO and objective counts on Active programs by
+//                                         live-read day, stamped by every live read (kb/_build_commons_data_status.py,
+//                                         Sam, 2026-11-30). Their daily rises are the SLO and objective bars and
+//                                         their 7-day paces date SLOs and objectives, in the unit of what is left;
+//                                         the fixed estimate stands only for a window that series cannot measure yet.
+// Left off these bars (Sam, 2026-11-30): M-ID remints, subject rulings, exhibit curation and rereads of programs
+// already collected. They do not finish Phase 1 collection; they belong to the curation clock.
 // The census gap behind Unblock catalogs is the census's own (commons_data.json census_live, S755).
 // Kept as the mock states them, each with its source (no committed series supplies them yet): the stalled shares
 // behind the two Unblock chips (counted Nov 13), each connection's factor and start date (assumptions, shown in Assumptions), and the daily spend Sam pasted
@@ -123,8 +131,8 @@
 
   var SERIES = [
     { id: "programs", title: "Catalog programs, course requirements, and program learning outcomes (PLOs)", daily: true },
-    { id: "slo", title: "Course student learning outcomes (SLOs)", daily: false },
-    { id: "objectives", title: "Course objectives", daily: false },
+    { id: "slo", title: "Course student learning outcomes (SLOs)", daily: true },
+    { id: "objectives", title: "Course objectives", daily: true },
     { id: "skills", title: "Issuer-published credential skills", daily: true }];
 
   /* Each connection: its phase, its default start and factors (programs, SLOs, objectives), why, and the full clock's
@@ -283,6 +291,20 @@
     });
     return out;
   }
+  /* The SLO and objective rise at each live-read day against the read before it (kb/status/commons_history.json
+     `outcomes`), in courses on Active programs, the unit of what is left. {dayN: {slo, obj, since}}. */
+  function outcomeRises(H) {
+    var O = (H && H.outcomes) || {}, days = Object.keys(O).filter(function (d) { return Array.isArray(O[d]) && typeof O[d][0] === "number" && typeof O[d][1] === "number"; }).sort(), out = {};
+    for (var i = 1; i < days.length; i++) out[dnum(days[i])] = { slo: O[days[i]][0] - O[days[i - 1]][0], obj: O[days[i]][1] - O[days[i - 1]][1], since: dnum(days[i - 1]) };
+    return out;
+  }
+  /* The window's largest SLO rise, so a pace that holds one afternoon's loads says so beside the bar that shows it. */
+  function bigDay(rises, w) {
+    if (!w) return null;
+    var best = null;
+    for (var n = w[0] + 1; n <= w[1]; n++) { var r = rises[n]; if (r && (!best || r.slo > best.slo)) best = { day: n, slo: r.slo, obj: r.obj }; }
+    return best;
+  }
   function stalledFactor(total, stalled) { return stalled <= 0 || total <= stalled ? 1 : Math.round(total / (total - stalled) * 100) / 100; }
 
   /* Everything the clock draws that comes from a file; null where the headline series cannot date a pace. */
@@ -308,20 +330,30 @@
       rate.objectives[m] = measured[m] ? ro : EST_DAILY[m];
       owin[m] = !measured[m] ? null : m === "soonest" ? [ws.fromN, ws.lastN] : [ws.prevFromN, ws.fromN];
     });
-    var bySkill = skillsByDay(sk), bars = [];
+    var bySkill = skillsByDay(sk), bars = [], pday = {}, orise = outcomeRises(ST.history);
+    (R.days || []).forEach(function (d) { pday[d.n] = d; });
     for (var n = asOf - DAYS + 1; n <= asOf; n++) {
-      var t = at(n), y = at(n - 1), s = bySkill[dstr(n)] || { skills: 0, creds: 0 };
-      bars.push({ day: n, programs: t != null && y != null ? Math.max(0, t - y) : null, skills: s.skills, creds: s.creds });
+      var s = bySkill[dstr(n)] || { skills: 0, creds: 0 }, d = pday[n] || null, o = orise[n] || null;
+      bars.push({ day: n,
+        /* Programs, in collected: newly complete, newly counted as collected (a gap noted or a confidence bar), and
+           whether a counting rule moved the day (drawn hatched, kept out of the pace). */
+        programs: d ? d.collected : null, complete: d ? d.complete : null, counted: d ? d.counted : null,
+        change: d ? d.countingChange : "", paced: d ? d.paced : null, since: d ? d.since : null,
+        /* SLOs and objectives, in courses on Active programs: the rise since the live read before. */
+        slo: o ? o.slo : null, obj: o ? o.obj : null, outSince: o ? o.since : null,
+        skills: s.skills, creds: s.creds });
     }
     return {
       asOf: asOf, written: (pr && pr.written_at) || "", active: R.active, complete: R.complete, remaining: R.left, target: R.target, cociOnly: R.cociOnly,
+      collected: R.collected, gapsNoted: R.gapsNoted || 0, unit: R.unit || "complete", changes: R.countingChanges || 0,
       pace: { soonest: R.gain, latest: R.prevGain },
       span: { soonest: R.span, latest: R.prevSpan },
       /* The days each window averages, so the page can say them (COBIx's S678 list, item 1c). */
       window: { soonest: d7 == null ? null : [d7, asOf], latest: d14 == null ? null : [d14, d7] },
       slo: { have: oc.slo_courses_on_active || 0, universe: universe }, obj: { have: oc.objective_courses_on_active || 0, universe: universe },
       liveAt: live.read_at || "", bars: bars, colleges: collegeRows(M),
-      outRate: rate, outMeasured: measured, outWindow: owin, outDays: OC ? OC.days : 0, catalogGap: CATALOG_GAP
+      outRate: rate, outMeasured: measured, outWindow: owin, outDays: OC ? OC.days : 0, catalogGap: CATALOG_GAP,
+      outBig: { soonest: bigDay(orise, owin.soonest), latest: bigDay(orise, owin.latest) }
     };
   }
   function collegeRows(M) {
@@ -341,7 +373,7 @@
     var n = B.pace[m], d = B.span[m];
     if (n == null) return "a pace the daily count cannot date";
     if (n <= 0) return "no net progress (" + fmt(n) + " in " + d + " days)";
-    return fmt(n) + " in " + d + " days";
+    return fmt(n) + " collected in " + d + " days";
   }
   /* The days a window averages, in plain words: "the pace of Nov 10 to 17" (or "Oct 28 to Nov 3" across a month). */
   function paceDays(B, m) {
@@ -360,8 +392,14 @@
   }
   function rateWords(B, m) {
     if (B.outMeasured && B.outMeasured[m])
-      return "course student learning outcomes (SLOs) and objectives at their measured pace of " + outDays(B, m) + " (about " + fmt(Math.round(B.outRate.slo[m])) + " SLOs and " + fmt(Math.round(B.outRate.objectives[m])) + " objectives a night)";
+      return "course student learning outcomes (SLOs) and objectives at their measured pace of " + outDays(B, m) + " (about " + fmt(Math.round(B.outRate.slo[m])) + " SLOs and " + fmt(Math.round(B.outRate.objectives[m])) + " objectives a night" + bigWords(B, m) + ")";
     return "a fixed estimate of about " + fmt(EST_DAILY[m]) + " courses a night for course student learning outcomes (SLOs) and objectives, not a measured rate, until their daily count holds a measured week";
+  }
+  /* A window whose largest day holds half its rise or more is said, since one afternoon's loads are not a typical night. */
+  function bigWords(B, m) {
+    var b = B.outBig && B.outBig[m], tot = B.outRate.slo[m] * ((B.outWindow[m][1] - B.outWindow[m][0]) || 1);
+    if (!b || !(b.slo > 0) || !(tot > 0) || b.slo < tot / 2) return "";
+    return "; " + shortDate(b.day) + " alone added " + fmt(b.slo) + " SLOs and " + fmt(b.obj) + " objectives, the bar that shows it";
   }
   function outSentence(B) {
     if (B.outMeasured.soonest && B.outMeasured.latest)
@@ -487,12 +525,12 @@
       if (!have) return "At " + c.name + ", " + label + " have not been read yet (0 of " + fmt(c.c) + " courses). We don't have an estimated date just for this college. " + COLLEGE_AS_OF;
       return "At " + c.name + ", " + counts + " have " + (id === "slo" ? "an SLO" : "objectives") + ". We don't have an estimated date just for this college. " + COLLEGE_AS_OF;
     }
-    if (id === "programs") return "These are the programs in each college catalog, the courses required for each program, and the learning outcomes for those programs. " + fmt(B.complete) + " of " + fmt(B.active) + " active programs are done. The bars in this color show how many were finished each day.";
+    if (id === "programs") return "These are the programs in each college catalog, the courses required for each program, and the learning outcomes for those programs. " + fmt(B.collected) + " of the " + fmt(B.target) + " active programs in current catalogs are collected (" + fmt(B.complete) + " complete, " + fmt(B.gapsNoted) + " with a gap noted or a confidence bar). The bars in this row show how many were newly collected each day.";
     if (id === "skills") return "These are the skills that certificate and exam issuers publish for their own credentials. The bars in this color show skills newly collected each day from those issuer pages.";
     var part = P.parts.filter(function (p) { return p.id === id; })[0], h = id === "slo" ? B.slo : B.obj;
     return (id === "slo" ? "Course SLOs are the student learning outcomes" : "Course objectives are the course objectives") + " printed on course outlines of record (CORs). We have them for " +
-      fmt(h.have) + " of " + fmt(h.universe) + " courses in active programs. We don't have a day-by-day count yet. " +
-      (S.mode === "soonest" ? "This uses a faster pace, like a day when we read a large college's outlines." : "This uses a slower pace, like a day when we read a smaller college's outlines.") +
+      fmt(h.have) + " of " + fmt(h.universe) + " courses in active programs. The bars in this row show the courses added each day the database count runs. " +
+      (B.outMeasured[S.mode] ? "This uses the measured pace of " + outDays(B, S.mode) + "." : S.mode === "soonest" ? "No week is measured yet, so this uses a fixed faster estimate." : "No week is measured yet, so this uses a fixed slower estimate.") +
       (S.twoReads ? " The 2 reads/day option is on, so this assumes we read twice a day, and the date is sooner." : " Right now we read one college's outlines a day.") +
       " Estimated finish: " + (part && part.now.day != null ? longDate(part.now.day) : "pace not measured yet") + "." +
       (id === "slo" ? " Some colleges' public pages don't print SLOs" : " Some colleges' CORs don't print objectives") + ", so we may never reach every course. This is an estimate, not a promise.";
@@ -707,61 +745,125 @@
     if (sess) out.push(sess);
     return out;
   }
+  function programWords(b) {
+    if (b.programs == null) return "Catalog programs: we don't have a count of how many were newly collected this day.";
+    if (!b.programs && !b.complete) return "Catalog programs: none newly collected this day.";
+    return "Catalog programs: " + fmt(b.programs) + " newly collected (" + fmt(b.complete) + " newly complete, " + fmt(b.counted) + " newly counted as collected with a gap noted or a confidence bar).";
+  }
+  function outWords(b, k) {
+    var v = b[k], name = k === "slo" ? "Course SLOs" : "Course objectives";
+    if (v == null) return name + ": no database count to compare this day with.";
+    var span = b.day - b.outSince, from = span > 1 ? " since the database count of " + shortDate(b.outSince) : "";
+    if (v < 0) return name + ": " + fmt(-v) + " fewer courses on Active programs" + from + ".";
+    return name + ": " + (v ? fmt(v) + " more courses on Active programs" : "no change") + from + ".";
+  }
   function barLines(b, S) {
     var out = [longDate(b.day)];
-    out.push(b.programs == null ? "Catalog programs: we don't have a count of how many were newly finished this day." : b.programs === 0 ? "Catalog programs: none newly finished this day." : "Catalog programs: " + fmt(b.programs) + " newly finished.");
+    out.push(programWords(b));
+    if (b.change) out.push("Counting change: " + b.change + " The " + fmt(b.counted) + " newly counted stay out of the 7-day pace.");
+    out.push(outWords(b, "slo"));
+    out.push(outWords(b, "obj"));
     out.push(b.skills ? "Credential skills: " + fmt(b.skills) + " skills on " + fmt(b.creds) + " credentials." : "Credential skills: none collected this day.");
-    var t = (b.programs || 0) + b.skills;
-    out.push(t ? "Total this day: " + fmt(t) + "." : "Total this day: none added.");
     return S.costs ? out.concat(spendLines(dstr(b.day))) : out;
   }
 
-  /* The 30-day bars: programs and credential skills stacked, statewide; with Show costs, each day's spend on a label
-     band above the plot and a line on a $1,500 scale. A table of the same counts sits under it for screen readers. */
+  /* The 30-day bars, one row a series on one day axis, each row its own scale and unit (Sam, 2026-11-30): catalog
+     programs collected (newly complete, then newly counted as collected with a gap noted or a confidence bar; a
+     counting change hatched, clipped at the row's top and kept out of the pace), course SLOs and course objectives
+     (the rise in courses on Active programs since the live read before) and credential skills (the day's harvest).
+     With Show costs, each day's spend on a label band above the rows and its own line row. A table of the same counts
+     sits under it for screen readers. */
+  var ROWS = [
+    { id: "programs", label: "Catalog programs collected" },
+    { id: "slo", label: "Course student learning outcomes (SLOs), courses on Active programs" },
+    { id: "objectives", label: "Course objectives, courses on Active programs" },
+    { id: "skills", label: "Credential skills collected" }];
+  function rowParts(id, b) {
+    if (id === "programs") {
+      if (b.programs == null) return null;
+      var c = Math.max(0, b.complete), k = Math.max(0, b.programs - c);
+      return [["programs", c, false], ["counted", k, !!b.change]];
+    }
+    if (id === "slo") return b.slo == null ? null : [["slo", Math.max(0, b.slo), false]];
+    if (id === "objectives") return b.obj == null ? null : [["objectives", Math.max(0, b.obj), false]];
+    return [["skills", b.skills, false]];
+  }
+  /* A row's scale is its largest day, leaving out a counting change, which clips at the row's top instead. */
+  function rowMax(id, bars) {
+    return Math.max(1, Math.max.apply(null, bars.map(function (b) {
+      var p = rowParts(id, b);
+      return p ? p.reduce(function (a, x) { return a + (x[2] ? 0 : x[1]); }, 0) : 0;
+    })));
+  }
+  function rowTotal(id, bars) {
+    return bars.reduce(function (a, b) { var p = rowParts(id, b); return a + (p ? p.reduce(function (t, x) { return t + (x[2] ? 0 : x[1]); }, 0) : 0); }, 0);
+  }
   function chart(B, S, P, college, redraw) {
-    var W = 640, plotH = 44, tickH = 14, n = B.bars.length, padX = 10, slot = (W - padX * 2) / n, barW = Math.max(2, slot * 0.88);
-    var costH = S.costs ? Math.max.apply(null, B.bars.map(function (b) { return spendLabel(dstr(b.day)).length * 8 * 0.62 + 4; })) + 6 : 0;
-    var H = costH + plotH + tickH;
-    var max = Math.max(1, Math.max.apply(null, B.bars.map(function (b) { return Math.max(b.programs || 0, b.skills); })));
+    /* Each row its own SVG at a fixed height that stretches to the width, its label and the day ticks in HTML, so the
+       words stay readable at phone width (a single scaled SVG drew them at about 5px on a 390px screen). */
+    var W = 640, plotH = 30, n = B.bars.length, padX = 10, slot = (W - padX * 2) / n, barW = Math.max(2, slot * 0.88);
     var wrap = el("div", { cls: "eta-chart" + (college ? " eta-dim" : "") });
     if (college) wrap.appendChild(el("p", { cls: "eta-note eta-center", text: "Statewide only — no day-by-day counts by college yet" }));
-    var s = svg("svg", { viewBox: "0 0 " + W + " " + H, width: "100%", role: "img", "aria-label": "Daily counts from " + longDate(B.bars[0].day) + " to " + longDate(B.bars[n - 1].day) + ": newly finished catalog programs and newly collected credential skills. Course SLOs and course objectives have no daily counts yet." });
-    s.appendChild(svg("line", { x1: padX, x2: W - padX, y1: costH + plotH, y2: costH + plotH, class: "eta-axis" }));
-    var ys = function (v) { return costH + plotH - 2 - Math.min(v, COST_CAP) / COST_CAP * (plotH - 4); };
-    B.bars.forEach(function (b, i) {
-      var cx = padX + slot * i + slot / 2, x = cx - barW / 2, g = svg("g", { class: "eta-day" + (S.bar === i ? " eta-dayon" : ""), "data-day": dstr(b.day) });
-      g.appendChild(svg("rect", { x: padX + slot * i, y: costH, width: slot, height: plotH, fill: "transparent" }));
-      var y = costH + plotH, stack = [["programs", b.programs || 0], ["skills", b.skills]];
-      if (!stack[0][1] && !stack[1][1]) g.appendChild(svg("line", { x1: cx, x2: cx, y1: y - 4, y2: y, class: "eta-gap" }));
-      stack.forEach(function (p) {
-        if (p[1] <= 0) return;
-        var h = Math.max(2, p[1] / max * (plotH - 2)); y -= h;
-        g.appendChild(svg("rect", { x: x, y: y, width: barW, height: h, class: "eta-fill-" + p[0] }));
-      });
-      var lab = spendLabel(dstr(b.day));
-      if (S.costs && lab) {
-        var tx = svg("text", { x: cx, y: costH - 3, "text-anchor": "start", "dominant-baseline": "middle", transform: "rotate(-90 " + cx + " " + (costH - 3) + ")", class: "eta-costlabel" });
-        tx.textContent = lab;
-        if (dayNote(dstr(b.day))) { var ti = svg("title", {}); ti.textContent = dayNote(dstr(b.day)); tx.appendChild(ti); }
-        g.appendChild(tx);
-      }
-      if ((n - 1 - i) % 7 === 0 || (i === 0 && (n - 1) % 7 >= 3)) { /* weekly back from the as-of day; the first day only with room */ var tk = svg("text", { x: cx, y: H - 2, "text-anchor": "middle", class: "eta-tick" }); tk.textContent = shortDate(b.day); g.appendChild(tk); }
+    var box = el("div", { cls: "eta-rows", role: "img", "aria-label": "Daily counts from " + longDate(B.bars[0].day) + " to " + longDate(B.bars[n - 1].day) + ", one row each: catalog programs newly collected, course student learning outcomes (SLOs) and course objectives added on Active programs, and credential skills collected. The table under the chart gives each day's counts." });
+    function daySlot(g, i) {
       g.addEventListener("mouseenter", function () { show(i); });
       g.addEventListener("click", function () { S.bar = S.bar === i ? null : i; show(S.bar); });
-      s.appendChild(g);
-    });
+    }
     if (S.costs) {
-      var gc = svg("g", { "aria-hidden": "true" });
-      gc.appendChild(svg("polyline", { class: "eta-costline", fill: "none", points: B.bars.map(function (b, i) { return (padX + slot * i + slot / 2) + "," + ys(spend(dstr(b.day))); }).join(" ") }));
+      var costH = Math.max.apply(null, B.bars.map(function (b) { return spendLabel(dstr(b.day)).length * 8 * 0.62 + 4; })) + 6, CH = costH + plotH;
+      var ys = function (v) { return costH + plotH - 2 - Math.min(v, COST_CAP) / COST_CAP * (plotH - 4); };
+      box.appendChild(el("p", { cls: "eta-rowlabel", "data-row": "spend", text: "Daily spend (the scale stops at $1,500)" }));
+      var cs = svg("svg", { viewBox: "0 0 " + W + " " + CH, width: "100%", class: "eta-costs", "aria-hidden": "true" });
+      cs.appendChild(svg("line", { x1: padX, x2: W - padX, y1: CH, y2: CH, class: "eta-axis" }));
+      B.bars.forEach(function (b, i) {
+        var d = dstr(b.day), cx = padX + slot * i + slot / 2, lab = spendLabel(d), g = svg("g", { class: "eta-day", "data-i": i, "data-day": d });
+        g.appendChild(svg("rect", { x: padX + slot * i, y: 0, width: slot, height: CH, fill: "transparent" }));
+        if (lab) {
+          var tx = svg("text", { x: cx, y: costH - 3, "text-anchor": "start", "dominant-baseline": "middle", transform: "rotate(-90 " + cx + " " + (costH - 3) + ")", class: "eta-costlabel" });
+          tx.textContent = lab;
+          if (dayNote(d)) { var ti = svg("title", {}); ti.textContent = dayNote(d); tx.appendChild(ti); }
+          g.appendChild(tx);
+        }
+        daySlot(g, i); cs.appendChild(g);
+      });
+      cs.appendChild(svg("polyline", { class: "eta-costline", fill: "none", points: B.bars.map(function (b, i) { return (padX + slot * i + slot / 2) + "," + ys(spend(dstr(b.day))); }).join(" ") }));
       B.bars.forEach(function (b, i) {
         var d = dstr(b.day), x = padX + slot * i + slot / 2, tot = spend(d);
-        if (tot - (apiCost(d) || 0) > 0) gc.appendChild(svg("line", { x1: x, x2: x, y1: ys(apiCost(d) || 0), y2: ys(tot), class: "eta-costtick" }));
-        if (hasSpend(d)) gc.appendChild(svg("circle", { cx: x, cy: ys(tot), r: dayNote(d) || tot > COST_CAP ? 2.4 : 1.8, class: "eta-costdot" }));
+        if (tot - (apiCost(d) || 0) > 0) cs.appendChild(svg("line", { x1: x, x2: x, y1: ys(apiCost(d) || 0), y2: ys(tot), class: "eta-costtick" }));
+        if (hasSpend(d)) cs.appendChild(svg("circle", { cx: x, cy: ys(tot), r: dayNote(d) || tot > COST_CAP ? 2.4 : 1.8, class: "eta-costdot" }));
       });
-      s.appendChild(gc);
+      box.appendChild(cs);
     }
-    s.addEventListener("mouseleave", function () { show(S.bar); });
-    wrap.appendChild(s);
+    ROWS.forEach(function (r) {
+      var max = rowMax(r.id, B.bars);
+      var left = r.id === "programs" ? B.bars.filter(function (b) { return b.change; }).reduce(function (a, b) { return a + (b.counted || 0); }, 0) : 0;
+      box.appendChild(el("p", { cls: "eta-rowlabel", "data-row": r.id, text: r.label + ": " + fmt(rowTotal(r.id, B.bars)) + " in " + n + " days" + (left ? ", not counting the " + fmt(left) + " a counting change added" : "") }));
+      var rs = svg("svg", { viewBox: "0 0 " + W + " " + plotH, preserveAspectRatio: "none", width: "100%", class: "eta-row", "data-row": r.id, "aria-hidden": "true" });
+      rs.appendChild(svg("line", { x1: padX, x2: W - padX, y1: plotH, y2: plotH, class: "eta-axis" }));
+      B.bars.forEach(function (b, i) {
+        var cx = padX + slot * i + slot / 2, x = cx - barW / 2, g = svg("g", { class: "eta-day" + (S.bar === i ? " eta-dayon" : ""), "data-i": i, "data-day": dstr(b.day) });
+        g.appendChild(svg("rect", { x: padX + slot * i, y: 0, width: slot, height: plotH, fill: "transparent" }));
+        var parts = rowParts(r.id, b), y = plotH, tot = parts ? parts.reduce(function (a, p) { return a + p[1]; }, 0) : 0;
+        if (!tot) g.appendChild(svg("line", { x1: cx, x2: cx, y1: y - 4, y2: y, class: "eta-gap" }));
+        else parts.forEach(function (p) {
+          if (p[1] <= 0 || y <= 0) return;
+          var h = p[2] ? y : Math.min(y, Math.max(2, p[1] / max * (plotH - 2)));
+          y -= h;
+          var cls = p[2] ? "eta-fill-change" : p[0] === "counted" ? "eta-fill-counted" : "eta-fill-" + p[0];
+          g.appendChild(svg("rect", { x: x, y: y, width: barW, height: h, class: cls, "data-part": p[2] ? "change" : p[0] }));
+        });
+        daySlot(g, i); rs.appendChild(g);
+      });
+      box.appendChild(rs);
+    });
+    var ticks = el("div", { cls: "eta-ticks", "aria-hidden": "true" });
+    B.bars.forEach(function (b, i) {
+      if ((n - 1 - i) % 7 === 0 || (i === 0 && (n - 1) % 7 >= 3)) /* weekly back from the as-of day; the first day only with room */
+        ticks.appendChild(el("span", { cls: "eta-tick" + (i === 0 ? " eta-tick-first" : i === n - 1 ? " eta-tick-last" : ""), style: "left:" + ((padX + slot * i + slot / 2) / W * 100).toFixed(2) + "%", text: shortDate(b.day) }));
+    });
+    box.appendChild(ticks);
+    box.addEventListener("mouseleave", function () { show(S.bar); });
+    wrap.appendChild(box);
     var legend = el("div", { cls: "eta-legend" });
     var tips = {}; SERIES.forEach(function (x) { tips[x.id] = seriesTip(x.id, B, S, P, college); });
     SERIES.forEach(function (x) {
@@ -771,8 +873,10 @@
         else if (x.id === "skills") t += " (statewide only)";
         else { var h = x.id === "slo" ? college.sl : college.o; t += college.c > 0 && h >= college.c ? " (complete)" : " (" + fmt(h) + " of " + fmt(college.c) + ")"; }
       }
-      legend.appendChild(withTip(el("span", { cls: "eta-key", "data-series": x.id }, [el("span", { cls: "eta-swatch eta-sw-" + x.id + (x.daily ? "" : " eta-hatch"), "aria-hidden": "true" }), t]), tips[x.id], !x.daily));
+      legend.appendChild(withTip(el("span", { cls: "eta-key", "data-series": x.id }, [el("span", { cls: "eta-swatch eta-sw-" + x.id, "aria-hidden": "true" }), t]), tips[x.id], false));
     });
+    if (B.bars.some(function (b) { return !b.change && b.counted > 0; })) legend.appendChild(el("span", { cls: "eta-key", "data-series": "counted" }, [el("span", { cls: "eta-swatch eta-sw-counted", "aria-hidden": "true" }), "Programs newly counted as collected (a gap noted or a confidence bar)"]));
+    if (B.bars.some(function (b) { return b.change; })) legend.appendChild(el("span", { cls: "eta-key", "data-series": "change" }, [el("span", { cls: "eta-swatch eta-sw-change", "aria-hidden": "true" }), "Counting change (dashed outline, to the row's top): a counting rule moved the count, so it stays out of the 7-day pace"]));
     if (S.costs) legend.appendChild(el("span", { cls: "eta-key", "data-series": "spend" }, [el("span", { cls: "eta-swatch eta-sw-spend", "aria-hidden": "true" }), "Daily spend (line; the scale stops at $1,500; a day marked * has a note, such as October 26 and 27, when a runaway process ran)"]));
     wrap.appendChild(legend);
     var hover = el("div", { cls: "eta-hover", "aria-live": "polite" });
@@ -781,15 +885,18 @@
       hover.textContent = "";
       if (i == null) return;
       barLines(B.bars[i], S).forEach(function (l) { hover.appendChild(el("div", { text: l })); });
-      Array.prototype.forEach.call(s.querySelectorAll(".eta-day"), function (g, k) { g.setAttribute("class", "eta-day" + (k === i ? " eta-dayon" : "")); });
+      Array.prototype.forEach.call(box.querySelectorAll(".eta-day"), function (g) { g.setAttribute("class", "eta-day" + (+g.getAttribute("data-i") === i ? " eta-dayon" : "")); });
     }
     show(S.bar);
-    var tb = el("tbody");
+    var tb = el("tbody"), num = function (v) { return v == null ? "no count" : fmt(v); };
     B.bars.forEach(function (b) {
-      tb.appendChild(el("tr", null, [el("th", { scope: "row", text: longDate(b.day) }), el("td", { text: b.programs == null ? "no count" : fmt(b.programs) }), el("td", { text: fmt(b.skills) }),
+      tb.appendChild(el("tr", { "data-day": dstr(b.day) }, [el("th", { scope: "row", text: longDate(b.day) }),
+        el("td", { text: b.programs == null ? "no count" : fmt(b.complete) }),
+        el("td", { text: b.programs == null ? "no count" : fmt(b.counted) + (b.change ? " (counting change, out of the pace)" : "") }),
+        el("td", { text: num(b.slo) }), el("td", { text: num(b.obj) }), el("td", { text: fmt(b.skills) }),
         S.costs ? el("td", { text: spendLabel(dstr(b.day)) || "none recorded" }) : null]));
     });
-    var heads = ["Day", "Catalog programs newly finished", "Credential skills collected"].concat(S.costs ? ["Daily spend (a figure marked * has a note on that day)"] : []);
+    var heads = ["Day", "Programs newly complete", "Programs newly counted as collected", "Course student learning outcomes (SLOs) added", "Course objectives added", "Credential skills collected"].concat(S.costs ? ["Daily spend (a figure marked * has a note on that day)"] : []);
     wrap.appendChild(el("details", { cls: "eta-daytable" }, [el("summary", { text: "The daily counts as a table" }),
       el("div", { cls: "eta-scroll", role: "region", "aria-label": "Daily counts", tabindex: "0" }, [el("table", { cls: "eta-table" }, [
         el("thead", null, [el("tr", null, heads.map(function (h) { return el("th", { scope: "col", text: h }); }))]), tb])])]));
@@ -809,7 +916,7 @@
     sec.appendChild(sw);
     var pr = function (m) { return paceWords(B, m); };
     sec.appendChild(el("p", { cls: "eta-callout" }, [el("strong", { text: "Projections, not partner commitments. " }), S.phase === "1"
-      ? "The Phase 1 date is the latest of programs and requirements, course SLOs, and course objectives. Programs are dated from the daily count of Active programs complete (" + fmt(B.complete) + " of " + fmt(B.active) + " complete), toward every Active program in its college's current catalog (about " + fmt(B.target) + ", leaving out the " + fmt(B.cociOnly) + " found only in the Chancellor's Office curriculum inventory, the same target the CPL Commons page uses): Soonest uses " + paceDays(B, "soonest") + " (" + pr("soonest") + "), Latest " + paceDays(B, "latest") + " (" + pr("latest") + "). " + outSentence(B) + " Colleges and partners should not read a lever as a promise."
+      ? "The Phase 1 date is the latest of programs and requirements, course SLOs, and course objectives. Programs are dated from the daily count of Active programs collected (" + fmt(B.collected) + ": " + fmt(B.complete) + " complete and " + fmt(B.gapsNoted) + " collected with a gap noted or a confidence bar, which count as collected), toward every Active program in its college's current catalog (about " + fmt(B.target) + ", leaving out the " + fmt(B.cociOnly) + " found only in the Chancellor's Office curriculum inventory, the same target the CPL Commons page uses). The bars, what is left and the pace all count collected programs, and a counting change stays out of the pace" + (B.changes ? " (" + (B.changes === 1 ? "one day" : B.changes + " days") + " in the last 7)" : "") + ": Soonest uses " + paceDays(B, "soonest") + " (" + pr("soonest") + "), Latest " + paceDays(B, "latest") + " (" + pr("latest") + "). " + outSentence(B) + " Colleges and partners should not read a lever as a promise."
       : "Phase 2 and Phase 3 are dated only when a partner or college feed has a start date in the registry. None of those feeds is dated today, so this phase's completion is not dated."]));
     var grid = el("div", { cls: "eta-grid" });
     function cell(h, v, d, key) { grid.appendChild(el("div", { cls: "eta-cell", "data-cell": key }, [el("h4", { text: h }), el("p", { cls: "eta-v", text: v }), d ? el("p", { cls: "eta-note", text: d }) : null])); }
@@ -821,10 +928,10 @@
       cell(late.moved ? "Latest date (projected)" : "Latest date", lbl(late), "Latest: " + paceDays(B, "latest") + " for programs, and " + rateWords(B, "latest") + ".", "latest");
       cell("Cost per collected record equivalent (CRE)", (function () { var X = creWindow(M, B.asOf); return X.per == null ? "TBA" : "$" + X.per.toFixed(2); })(), creWords(creWindow(M, B.asOf))
         + " The weights are fixed for Phase 1.", "cre");
-      cell("As of", longDate(B.asOf), "The daily count of Active programs complete, written " + (B.written ? pacific(B.written) : "on a date the file does not give") + ".", "asof");
+      cell("As of", longDate(B.asOf), "The daily count of Active programs collected, written " + (B.written ? pacific(B.written) : "on a date the file does not give") + ".", "asof");
     } else { cell("Soonest date", "Not dated"); cell("Latest date", "Not dated"); cell("As of", "Integrations registry" + (ST.integ && ST.integ.updated ? ", " + longDate(dnum(ST.integ.updated)) : "")); }
     sec.appendChild(grid);
-    if (S.phase === "1") sec.appendChild(el("p", { cls: "eta-p eta-eq", text: "Finish day = as-of day + remaining units ÷ (7-day complete ÷ 7), rounded up to a whole day." }));
+    if (S.phase === "1") sec.appendChild(el("p", { cls: "eta-p eta-eq", text: "Finish day = as-of day + remaining units ÷ (7-day rise in the same units ÷ 7), rounded up to a whole day. Programs count collected programs; course SLOs and objectives count courses on Active programs." }));
     if (S.phase === "1") sec.appendChild(progress(B, M));
     sec.appendChild(datasets(B, S, P));
     sec.appendChild(levers(B, S, redraw));
@@ -834,9 +941,9 @@
         el("li", null, [el("a", { href: PLAN_URL, target: "_blank", rel: "noopener", text: "Its source, the plan the team agreed on November 11, 2026" })]),
         el("li", null, [el("a", { href: BRIEF_URL, target: "_blank", rel: "noopener", text: "The ETA clock brief (November 15, 2026)" })])])]));
     sec.appendChild(el("section", { cls: "eta-sub", "aria-labelledby": "eta-real-h" }, [el("h4", { id: "eta-real-h", text: "What is real, and what is not dated" }),
-      el("p", { cls: "eta-p", text: "Real, from committed files: the Active programs complete and their daily series, the database count's SLO, objective and course counts, each college's counts, the references' counts, the integrations by status, and the credential skills by harvest day. The Soonest and Latest program dates are computed from that daily series." }),
+      el("p", { cls: "eta-p", text: "Real, from committed files: the Active programs collected (complete, and collected with a gap noted or a confidence bar) and their daily series, the database count's SLO, objective and course counts and their daily series (one count each day the database count runs), each college's counts, the references' counts, the integrations by status, and the credential skills by harvest day. The Soonest and Latest program dates are computed from that daily series." }),
       el("p", { cls: "eta-p", text: "Estimates and assumptions, labeled where they appear: " + (B.outMeasured.soonest && B.outMeasured.latest ? "" : "the SLO and objectives rates where their daily count does not yet hold a measured week (about " + fmt(EST_DAILY.soonest) + " or " + fmt(EST_DAILY.latest) + " courses a night, from reading one host's outlines a night), ") + "the stalled shares behind the two Unblock chips (counted November 13, set against the latest gap census), and every connection's factor and start date. Any date that moves when a connection is on is a projection, not a partner commitment." }),
-      el("p", { cls: "eta-p", text: "Data gaps: course SLOs and objectives have no day-by-day counts, and some public pages print neither, so those dates may never reach every course. No committed file has day-by-day counts by college, so the bars stay statewide when a college is selected, and a college's date uses its share of statewide progress. Credential skills have no remaining count, so they do not set the date. The account totals for AI time are pasted by hand (October 17 to November 15, 2026 so far); the reading jobs' own cost and the sessions' own figures are measured every day from the committed files, from November 17, 2026 on, and shown beside those totals, never added to them." })]));
+      el("p", { cls: "eta-p", text: "Data gaps: course SLOs and objectives are counted each day the database count runs, so a day without one shows no bar and the next count's bar holds its rise; some public pages print neither, so those dates may never reach every course. No committed file has day-by-day counts by college, so the bars stay statewide when a college is selected, and a college's date uses its share of statewide progress. Credential skills have no remaining count, so they do not set the date. The account totals for AI time are pasted by hand (October 17 to November 15, 2026 so far); the reading jobs' own cost and the sessions' own figures are measured every day from the committed files, from November 17, 2026 on, and shown beside those totals, never added to them." })]));
     return sec;
   }
 
@@ -872,7 +979,7 @@
       var est = function (id) { var p = part(id); return p && p.now.day != null ? (p.est ? "Est. " + longDate(p.now.day) + ". Not a measured pace." : longDate(p.now.day)) : "Pace not measured yet"; };
       var outPace = function (k) { return B.outMeasured[S.mode] ? "Measured: " + outDays(B, S.mode) + ", about " + fmt(Math.round(B.outRate[k][S.mode])) + " a night." : "No measured week yet. A fixed estimate of about " + fmt(EST_DAILY[S.mode]) + " courses a night at the " + (S.mode === "soonest" ? "sooner" : "later") + " rate, not measured."; };
       var pp = ST.pr && ST.pr.harvest && ST.pr.harvest.parts || {}, plo = (pp.outcomes || {}).plo, cat = (pp.links || {}).catalog;
-      rows = [["Program requirements, Active", fmt(B.complete) + " of " + fmt(B.active), "Soonest: " + paceDays(B, "soonest") + " (" + paceWords(B, "soonest") + "); Latest: " + paceDays(B, "latest") + " (" + paceWords(B, "latest") + ")", part("programs").now.day != null ? longDate(part("programs").now.day) + (part("programs").now.moved ? " (projected)" : "") : "Pace not measured yet"],
+      rows = [["Program requirements, Active", fmt(B.collected) + " of " + fmt(B.target) + " collected (" + fmt(B.complete) + " complete)", "Soonest: " + paceDays(B, "soonest") + " (" + paceWords(B, "soonest") + "); Latest: " + paceDays(B, "latest") + " (" + paceWords(B, "latest") + ")", part("programs").now.day != null ? longDate(part("programs").now.day) + (part("programs").now.moved ? " (projected)" : "") : "Pace not measured yet"],
         ["Course SLOs on Active programs", fmt(B.slo.have) + " of " + fmt(B.slo.universe), outPace("slo"), est("slo")],
         ["Course objectives on Active programs", fmt(B.obj.have) + " of " + fmt(B.obj.universe), outPace("objectives"), est("objectives")],
         ["Program PLOs", plo ? fmt(plo[0]) + " of " + fmt(plo[1]) : "TBA", "Pace not measured yet", "Pace not measured yet"],
@@ -886,7 +993,7 @@
     } else {
       rows = LEVERS.filter(function (l) { return l.phase === S.phase; }).map(function (l) { return [l.name, l.status, l.replaces, "Not dated"]; });
     }
-    var heads = S.phase === "1" ? ["Dataset", "Complete", "Pace", "ETA"] : [S.phase === "2" ? "Partner feed" : "Connection", "Status", "What a connection would replace", "Dated?"];
+    var heads = S.phase === "1" ? ["Dataset", "Collected", "Pace", "ETA"] : [S.phase === "2" ? "Partner feed" : "Connection", "Status", "What a connection would replace", "Dated?"];
     var tb = el("tbody");
     rows.forEach(function (r) { tb.appendChild(el("tr", null, [el("th", { scope: "row", text: r[0] })].concat(r.slice(1).map(function (v) { return el("td", { text: v }); })))); });
     return el("section", { cls: "eta-sub", "aria-labelledby": "eta-ds-h" }, [el("h4", { id: "eta-ds-h", text: "Datasets in this phase" }),
@@ -904,7 +1011,7 @@
     row.appendChild(chip("Clear levers", null, function () { var f = freshState(); S.on = f.on; S.factors = f.factors; S.start = f.start; S.twoReads = false; S.open = null; S.catalogParts = f.catalogParts; S.outlineParts = f.outlineParts; redraw("clear"); }, { "data-eta": "clear" }));
     box.appendChild(row);
     var active = LEVERS.filter(function (l) { return S.on[l.id]; });
-    if (!active.length) box.appendChild(el("p", { cls: "eta-note", text: "No lever is on. The dates above are the baseline from the daily count of Active programs complete." }));
+    if (!active.length) box.appendChild(el("p", { cls: "eta-note", text: "No lever is on. The dates above are the baseline from the daily count of Active programs collected." }));
     active.forEach(function (l) {
       box.appendChild(el("div", { cls: "eta-lever", "data-lever": l.id }, [el("h5", { text: l.name + ": " + l.status }),
         el("p", { cls: "eta-note", text: "Affects " + l.effects.join(", ") + ". " + (l.moves ? "If this lands by " + (S.start[l.id] === "now" ? longDate(B.asOf) : longDate(dnum(S.start[l.id]))) + "; a projection, not a partner commitment." : "Does not move this ETA.") }),
@@ -945,9 +1052,9 @@
     return root;
   }
   function tbaRoot(root, M) {
-    if (!ST.pr) { root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of Active programs complete could not be read, so the clock has no pace to date. Reload the tab to try again."])); return null; }
+    if (!ST.pr) { root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of Active programs collected could not be read, so the clock has no pace to date. Reload the tab to try again."])); return null; }
     var B = base(M, ST.pr, ST.skills);
-    if (!B) root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of Active programs complete holds no day with a count."]));
+    if (!B) root.appendChild(el("p", { cls: "cdd-tbaline" }, [el("strong", { text: "TBA. " }), "The daily count of Active programs collected holds no day with a count."]));
     return B;
   }
   function view(key, M, host) {
@@ -1010,8 +1117,8 @@
   var CSS_ID = "eta-css";
   /* The CO palette (Brand Basics v1.0, April 2018, docs/kb-notes/reference-cccco-style-guide.md) as the clock's tokens;
      gold and light blue are fills, never text. In dark, the navy bar takes light blue so it holds 3:1 on the surface. */
-  var TOKENS_LIGHT = "--eta-programs:#002F6D; --eta-slo:#40B4E5; --eta-objectives:#D18A00; --eta-skills:#FFB600; --eta-spend:#D18A00; --eta-spendtick:#FFB600; --eta-badge-bg:#FFB600; --eta-badge-fg:#002F6D; --eta-wash:rgba(0,47,109,.08);";
-  var TOKENS_DARK = "--eta-programs:#40B4E5; --eta-slo:#40B4E5; --eta-objectives:#F6DC6B; --eta-skills:#FFB600; --eta-spend:#FFB600; --eta-spendtick:#F6DC6B; --eta-badge-bg:#FFB600; --eta-badge-fg:#002F6D; --eta-wash:rgba(64,180,229,.16);";
+  var TOKENS_LIGHT = "--eta-programs:#002F6D; --eta-slo:#40B4E5; --eta-objectives:#D18A00; --eta-skills:#FFB600; --eta-spend:#D18A00; --eta-spendtick:#FFB600; --eta-badge-bg:#FFB600; --eta-badge-fg:#002F6D; --eta-wash:rgba(0,47,109,.08); --eta-slo-bar:#0066BA; --eta-objectives-bar:#8B6800; --eta-counted:#717271;";
+  var TOKENS_DARK = "--eta-programs:#40B4E5; --eta-slo:#40B4E5; --eta-objectives:#F6DC6B; --eta-skills:#FFB600; --eta-spend:#FFB600; --eta-spendtick:#F6DC6B; --eta-badge-bg:#FFB600; --eta-badge-fg:#002F6D; --eta-wash:rgba(64,180,229,.16); --eta-slo-bar:#7DA1D4; --eta-objectives-bar:#F6DC6B; --eta-counted:#B2B3B2;";
   var CSS = [
     ".eta { " + TOKENS_LIGHT + " display:grid; gap:16px; margin-top:12px; }",
     ":root[data-theme=\"dark\"] .eta { " + TOKENS_DARK + " }",
@@ -1067,6 +1174,18 @@
     ".eta-gap { stroke:var(--cmn-muted); stroke-width:1; stroke-dasharray:1 1; }",
     ".eta-fill-programs { fill:var(--eta-programs); }",
     ".eta-fill-skills { fill:var(--eta-skills); }",
+    ".eta-fill-slo { fill:var(--eta-slo-bar); }",
+    ".eta-fill-objectives { fill:var(--eta-objectives-bar); }",
+    ".eta-fill-counted { fill:var(--eta-counted); }",
+    ".eta-fill-change { fill:var(--eta-wash); stroke:var(--eta-counted); stroke-width:1; stroke-dasharray:2 2; }",
+    ".eta-rows { display:grid; gap:2px; }",
+    ".eta-rowlabel { margin:6px 0 0; font-size:.78rem; color:var(--cmn-ink-2); text-align:left; }",
+    ".eta-row { display:block; height:34px; overflow:visible; }",
+    ".eta-row .eta-axis, .eta-row .eta-gap, .eta-row .eta-fill-change { vector-effect:non-scaling-stroke; }",
+    ".eta-costs { display:block; }",
+    ".eta-ticks { position:relative; height:1.2em; font-size:.72rem; }",
+    ".eta-ticks .eta-tick { position:absolute; top:0; transform:translateX(-50%); color:var(--cmn-muted); white-space:nowrap; font-size:.72rem; }",
+    ".eta-ticks .eta-tick-first { transform:none; } .eta-ticks .eta-tick-last { transform:translateX(-100%); }",
     ".eta-day { cursor:pointer; }",
     ".eta-day rect { opacity:.85; }",
     ".eta-dayon rect { opacity:1; }",
@@ -1079,8 +1198,10 @@
     ".eta-key { display:inline-flex; align-items:center; gap:4px; cursor:help; }",
     ".eta-swatch { width:9px; height:9px; border-radius:1px; display:inline-block; }",
     ".eta-sw-programs { background:var(--eta-programs); } .eta-sw-skills { background:var(--eta-skills); }",
-    ".eta-sw-slo { border:1px solid var(--eta-slo); background:repeating-linear-gradient(135deg, var(--eta-slo) 0 1px, transparent 1px 3px); }",
-    ".eta-sw-objectives { border:1px solid var(--eta-objectives); background:repeating-linear-gradient(135deg, var(--eta-objectives) 0 1px, transparent 1px 3px); }",
+    ".eta-sw-slo { background:var(--eta-slo-bar); }",
+    ".eta-sw-objectives { background:var(--eta-objectives-bar); }",
+    ".eta-sw-counted { background:var(--eta-counted); }",
+    ".eta-sw-change { background:var(--eta-wash); border:1px dashed var(--eta-counted); }",
     ".eta-sw-spend { height:2px; width:14px; background:var(--eta-spend); }",
     ".eta-hover { min-height:1em; font-size:.8rem; color:var(--cmn-ink-2); text-align:center; }",
     ".eta-daytable summary { cursor:pointer; color:var(--cmn-link); text-decoration:underline; font-size:.82rem; }",
