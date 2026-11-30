@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7764,
-    "output_tokens": 1196,
+    "output_tokens": 1138,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 1196,
+  "output_tokens": 1138,
   "output_tokens_details": {
-   "thinking_tokens": 266
+   "thinking_tokens": 227
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.05498,
- "ms": 9785,
- "seconds": 10.6,
+ "cost_usd": 0.05382,
+ "ms": 9152,
+ "seconds": 9.4,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 7,
+   "placed": 8,
    "listed": 8,
-   "share": 0.875,
-   "missing": [
-    "ECER102"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "CDEVC1000",
+     "listed": "ECER102",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "CDEVC1000"
-   ],
-   "flagged": [
-    "CDEVC1000"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -106,7 +107,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Required Core Courses",
+   "section_heading": "REQUIREMENTS",
    "measure": "units",
    "total_units": {
     "min": 24,
@@ -211,15 +212,16 @@
   "missing_explained": [
    {
     "code": "ECE R102",
-    "why": "not in the text; the catalog lists CDEV C1000 Child Growth and Development (same title) in its place"
+    "why": "not in the text; catalog lists CDEV C1000 Child Growth and Development (same title) in its place"
    }
   ],
   "notes": [
-   "The page text printed no program heading; section_heading uses the requirements list heading 'Required Core Courses' on the Early Childhood Studies COA page.",
-   "CDEV C1000 (Child Growth and Development) appears to be the common-course-numbered replacement for closed-list ECE R102; recorded as a catalog addition.",
-   "Total of 24 units taken from 'Total Required Units for Certificate 24'; the plan of study also totals 24.",
-   "Outcomes come from the page's program student learning outcomes tab, which appears to apply to this certificate."
+   "The page title/program heading is not included in the extracted text; section_heading uses the REQUIREMENTS tab label.",
+   "CDEV C1000 (Child Growth and Development) appears to be the common-course-numbering replacement for closed-list ECE R102; recorded as a catalog addition.",
+   "Total Required Units for Certificate printed as 24; Plan of Study total also 24.",
+   "Outcomes come from the page's program student learning outcomes tab and are assumed to apply to this certificate."
   ]
  },
- "extracted_run": "38842203500"
+ "extracted_run": "46368782907",
+ "catalog_year": "2026-2027"
 }

@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 8462,
-    "output_tokens": 2554,
+    "output_tokens": 2646,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 2554,
+  "output_tokens": 2646,
   "output_tokens_details": {
-   "thinking_tokens": 649
+   "thinking_tokens": 691
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.08493,
- "ms": 19463,
+ "cost_usd": 0.08677,
+ "ms": 19739,
  "seconds": 20.1,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 23,
+   "placed": 24,
    "listed": 24,
-   "share": 0.958,
-   "missing": [
-    "ECER102"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "CDEVC1000",
+     "listed": "ECER102",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "CDEVC1000"
-   ],
-   "flagged": [
-    "CDEVC1000"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -125,7 +126,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Course List",
+   "section_heading": "Elementary Teacher Education: Integrated Programs, A.A-T Degree (REQUIREMENTS tab)",
    "measure": "units",
    "total_units": {
     "min": 33,
@@ -376,14 +377,14 @@
    }
   ],
   "notes": [
-   "The catalog prints no units beside individual courses, only block totals; course units are left null.",
-   "List C (0-12 units) is printed as 'Optional - Complete courses as appropriate for the intended transfer institution' and also allows 'Any course from List A or List B not already selected'; recorded as recommended since the 33-unit major total equals Core 26 + List A 4 + List B 3.",
-   "Page prints Double-Counted Units -22-25 and Free Electives Required 15-18; free electives recorded in degree_elective_units.",
-   "CDEV C1000 (Child Growth and Development) is not on the closed list; it appears to replace ECE R102.",
-   "CSUCI transfer advice recommends PHSC R170, MUS R130, and List C courses ART R140, EDU R124, ENGL R125, HIST R104, MATH R102 and GEOL R121 (GEOL R121 is printed in List A, not List C).",
-   "The outcomes come from the page's program student learning outcomes tab; no heading text was printed with them.",
-   "Section heading taken from the 'Course List' label under the REQUIREMENTS tab; the page title itself is not in the extracted text."
+   "The catalog prints no units beside individual courses, only block totals (Core 26, List A 4, List B 3, List C 0-12); course units are left null.",
+   "List C is printed as 'Optional - Complete courses as appropriate for the intended transfer institution' with 0-12 units; recorded as recommended because the Total Required Major Units (33) equals Core 26 + List A 4 + List B 3. List C also includes 'Any course from List A or List B not already selected'; those courses are recorded only in Lists A and B.",
+   "CDEV C1000 (Child Growth and Development) is not on the closed list; the closed list's ECE R102 has the same title and may be its predecessor.",
+   "Degree table: Total Required Major Units 33, Cal-GETC 34, Double-Counted Units -22-25, Free Electives Required 15-18, Total Units Required for AA-T Degree 60.",
+   "Catalog note recommends specific courses for CSUCI transfer (PHSC R170, MUS R130, ART R140, EDU R124, ENGL R125, HIST R104, MATH R102 and GEOL R121).",
+   "Outcomes come from the page's program student learning outcomes tab for this award."
   ]
  },
- "extracted_run": "38842203500"
+ "extracted_run": "46368782907",
+ "catalog_year": "2026-2027"
 }

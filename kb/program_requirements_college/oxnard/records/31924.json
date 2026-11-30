@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7602,
-    "output_tokens": 1477,
+    "output_tokens": 1521,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,40 +30,41 @@
     "model": null
    }
   ],
-  "output_tokens": 1477,
+  "output_tokens": 1521,
   "output_tokens_details": {
-   "thinking_tokens": 305
+   "thinking_tokens": 340
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.05995,
- "ms": 12476,
- "seconds": 13.0,
+ "cost_usd": 0.06083,
+ "ms": 13033,
+ "seconds": 22.0,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 7,
+   "placed": 8,
    "listed": 8,
-   "share": 0.875,
-   "missing": [
-    "ECER102"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "CDEVC1000",
+     "listed": "ECER102",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 1,
-   "codes": [
-    "CDEVC1000"
-   ],
-   "flagged": [
-    "CDEVC1000"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -125,7 +126,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "REQUIREMENTS",
+   "section_heading": "Required Core Courses",
    "measure": "units",
    "total_units": {
     "min": 24,
@@ -165,8 +166,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
+     "min": 24,
+     "max": 24
     },
     "courses": [
      {
@@ -232,15 +233,16 @@
   "missing_explained": [
    {
     "code": "ECE R102",
-    "why": "not in the text; the catalog lists CDEV C1000 Child Growth and Development (common course number) in its place"
+    "why": "not in the text; the catalog lists CDEV C1000 Child Growth and Development in its place (likely common course numbering renumber)"
    }
   ],
   "notes": [
-   "The text prints no program heading for the award; section_heading uses the page's REQUIREMENTS tab. The page source URL and the line 'Total Units Required for AS-T Degree' identify the award.",
-   "Degree math as printed: Total Required Major Units 24, Cal-GETC 34, Double-Counted Units -3, Free Electives Required 5, Total 60. The 5 free elective units are recorded in degree_elective_units because they sit outside the 24-unit major.",
-   "CDEV C1000 (Child Growth and Development) appears to replace closed-list ECE R102 under California common course numbering; recorded as a catalog addition.",
-   "Outcomes are from the page's program student learning outcomes tab; the last outcome is printed without ending punctuation."
+   "The text prints no explicit award heading; section_heading uses the requirements block heading 'Required Core Courses' from the AS-T requirements tab.",
+   "Page prints 'Total Required Major Units 24', 'Cal-GETC 34', 'Double-Counted Units - 3', 'Free Electives Required 5', 'Total Units Required for AS-T Degree 60'. The 5 free elective units are recorded as degree_elective_units since they count toward the degree total and lie outside the major.",
+   "CDEV C1000 (Child Growth and Development) is not on the closed list and appears to replace ECE R102; reviewer should confirm.",
+   "The outcomes are from the page's program student learning outcomes tab and appear to be shared for the program."
   ]
  },
- "extracted_run": "38842203500"
+ "extracted_run": "46368782907",
+ "catalog_year": "2026-2027"
 }
