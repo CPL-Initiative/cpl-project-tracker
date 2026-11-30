@@ -129,15 +129,38 @@
   "title": "Management",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/management-aa/",
+   "title": "Management | Southwestern College Catalog",
+   "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4005,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/management-aa/",
+    "title": "Management | Southwestern College Catalog",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 76,
+   "below_floor": "the matcher found 164 of 202 closed-list programs on their own page, 4 on another program's and 7 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -145,15 +168,38 @@
   "title": "Real Estate",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/real-estate/real-estate-aa/",
+   "title": "Real Estate | Southwestern College Catalog",
+   "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5557,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/real-estate/real-estate-aa/",
+    "title": "Real Estate | Southwestern College Catalog",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 76,
+   "below_floor": "the matcher found 164 of 202 closed-list programs on their own page, 4 on another program's and 7 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1207,15 +1253,38 @@
   "title": "Economics",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/economics/economics-aa/",
+   "title": "Economics | Southwestern College Catalog",
+   "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3648,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/economics/economics-aa/",
+    "title": "Economics | Southwestern College Catalog",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 76,
+   "below_floor": "the matcher found 164 of 202 closed-list programs on their own page, 4 on another program's and 7 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1256,15 +1325,38 @@
   "title": "Political Science",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/political-science/political-science-aa/",
+   "title": "Political Science | Southwestern College Catalog",
+   "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4069,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/political-science/political-science-aa/",
+    "title": "Political Science | Southwestern College Catalog",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 76,
+   "below_floor": "the matcher found 164 of 202 closed-list programs on their own page, 4 on another program's and 7 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1596,15 +1688,38 @@
   "title": "Real Estate",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/real-estate/real-estate-as/",
+   "title": "Real Estate | Southwestern College Catalog",
+   "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5273,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/real-estate/real-estate-as/",
+    "title": "Real Estate | Southwestern College Catalog",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 76,
+   "below_floor": "the matcher found 164 of 202 closed-list programs on their own page, 4 on another program's and 7 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1612,15 +1727,38 @@
   "title": "OIS: Office Information Systems Professional---Bilingual",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/office-information-systems-professional-bilingual/ois-office-information-systems-professional-bilingual-as/",
+   "title": "OIS: Office Information Systems Professional---Bilingual | Southwestern College Catalog",
+   "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6520,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/office-information-systems-professional-bilingual/ois-office-information-systems-professional-bilingual-as/",
+    "title": "OIS: Office Information Systems Professional---Bilingual | Southwestern College Catalog",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 76,
+   "below_floor": "the matcher found 164 of 202 closed-list programs on their own page, 4 on another program's and 7 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1746,15 +1884,38 @@
   "title": "Automotive Performance Systems",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/automotive-technology/certificate-achievement-automotive-performance/",
+   "title": "Automotive Performance Systems | Southwestern College Catalog",
+   "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4089,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/automotive-technology/certificate-achievement-automotive-performance/",
+    "title": "Automotive Performance Systems | Southwestern College Catalog",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 76,
+   "below_floor": "the matcher found 164 of 202 closed-list programs on their own page, 4 on another program's and 7 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1833,15 +1994,39 @@
   "title": "Operating Room Nursing",
   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/nursing-health-occupations/operating-room-nursing-certificate/",
+   "title": "Operating Room Nursing | Southwestern College Catalog",
+   "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3856,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/nursing-health-occupations/operating-room-nursing-certificate/",
+    "title": "Operating Room Nursing | Southwestern College Catalog",
+    "h1": "",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 76,
+   "below_floor": "the matcher found 164 of 202 closed-list programs on their own page, 4 on another program's and 7 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1960,15 +2145,38 @@
   "title": "Mexican-American Studies",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/mexican-american-studies/mexican-american-studies-aa/",
+   "title": "Mexican-American Studies | Southwestern College Catalog",
+   "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4106,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/mexican-american-studies/mexican-american-studies-aa/",
+    "title": "Mexican-American Studies | Southwestern College Catalog",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 76,
+   "below_floor": "the matcher found 164 of 202 closed-list programs on their own page, 4 on another program's and 7 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2067,15 +2275,38 @@
   "title": "Dance",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/dance/dance-aa/",
+   "title": "Dance | Southwestern College Catalog",
+   "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4424,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/dance/dance-aa/",
+    "title": "Dance | Southwestern College Catalog",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 76,
+   "below_floor": "the matcher found 164 of 202 closed-list programs on their own page, 4 on another program's and 7 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2117,15 +2348,38 @@
   "title": "Humanities",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/humanities/humanities-aa/",
+   "title": "Humanities | Southwestern College Catalog",
+   "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5098,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/humanities/humanities-aa/",
+    "title": "Humanities | Southwestern College Catalog",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 76,
+   "below_floor": "the matcher found 164 of 202 closed-list programs on their own page, 4 on another program's and 7 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2370,15 +2624,38 @@
   "title": "Music---Mariachi Specialization",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/music/music-mariachi-specialization-aa/",
+   "title": "Music---Mariachi Specialization | Southwestern College Catalog",
+   "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5834,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/music/music-mariachi-specialization-aa/",
+    "title": "Music---Mariachi Specialization | Southwestern College Catalog",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 76,
+   "below_floor": "the matcher found 164 of 202 closed-list programs on their own page, 4 on another program's and 7 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -3924,9 +4201,10 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.889,
+  "coverage": 1.0,
   "codes_found": [
    "CI10",
+   "CI105",
    "CI20",
    "CI40",
    "CI50",
@@ -3936,20 +4214,22 @@
    "SES105"
   ],
   "source": {
-   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/construction-inspection/construction-inspection-certificate/",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/construction-inspection/",
    "title": "Construction Inspection | Southwestern College Catalog",
    "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
-   "text_from": "innerText",
+   "text_from": "innerText+tabs",
    "label": {
     "award": 1,
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 2973
+  "text_chars": 6770,
+  "text_truncated": false
  },
  {
   "control_number": "20717",
@@ -4546,30 +4826,33 @@
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.75,
+  "coverage": 0.875,
   "codes_found": [
    "FTMA111",
    "MUS100",
    "MUS150",
    "MUS151",
+   "RA&T100",
    "RA&T110",
    "RA&T120"
   ],
   "source": {
-   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/recording-arts-technology/recording-arts-technology-certificate/",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/recording-arts-technology/",
    "title": "Recording Arts and Technology | Southwestern College Catalog",
    "h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
-   "text_from": "innerText",
+   "text_from": "innerText+tabs",
    "label": {
     "award": 1,
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 8,
-  "text_chars": 2698
+  "text_chars": 9610,
+  "text_truncated": false
  },
  {
   "control_number": "30345",
@@ -5092,11 +5375,13 @@
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 15,
-  "text_chars": 11365
+  "text_chars": 11365,
+  "text_truncated": false
  },
  {
   "control_number": "32733",

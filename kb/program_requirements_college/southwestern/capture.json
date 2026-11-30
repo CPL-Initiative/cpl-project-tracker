@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 272,
  "with_closed_list": 233,
- "started": "2026-11-19T10:53:34Z",
+ "started": "2026-11-30T06:28:32Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.swccd.edu/sitemap.xml",
@@ -26,14 +26,34 @@
  "banner_h1": "SOUTHWESTERN COLLEGE\n2026-2027 CATALOG",
  "catalog_lookup": {
   "self_test": {
-   "tested": 201,
-   "hits": 160,
-   "recall": 0.796,
-   "false": 0,
-   "false_off_own": 3,
-   "false_no_claims": 3,
+   "tested": 202,
+   "hits": 164,
+   "recall": 0.812,
+   "false": 4,
+   "false_off_own": 7,
+   "false_no_claims": 7,
    "shared": 6,
    "false_matches": [
+    {
+     "control_number": "08203",
+     "title": "Law Enforcement Training Academy",
+     "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/law-enforcement-training-academy/law-enforcement-training-academy-certificate/"
+    },
+    {
+     "control_number": "20707",
+     "title": "Construction Inspection",
+     "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/construction-inspection/construction-inspection-certificate/"
+    },
+    {
+     "control_number": "30344",
+     "title": "Recording Arts and Technology",
+     "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/recording-arts-technology/recording-arts-technology-certificate/"
+    },
+    {
+     "control_number": "36429",
+     "title": "Emergency Medical Technology",
+     "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/emergency-medical-technology/emt-certificate/"
+    },
     {
      "control_number": "05378",
      "title": "Journalism",
@@ -46,6 +66,34 @@
      "title": "Psychology",
      "award": "A.A. Degree",
      "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/psychology/psychology-transfer-aa/",
+     "h1": ""
+    },
+    {
+     "control_number": "08203",
+     "title": "Law Enforcement Training Academy",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/law-enforcement-training-academy/law-enforcement-training-academy-certificate/",
+     "h1": ""
+    },
+    {
+     "control_number": "20707",
+     "title": "Construction Inspection",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/construction-inspection/construction-inspection-certificate/",
+     "h1": ""
+    },
+    {
+     "control_number": "30344",
+     "title": "Recording Arts and Technology",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/recording-arts-technology/recording-arts-technology-certificate/",
+     "h1": ""
+    },
+    {
+     "control_number": "36429",
+     "title": "Emergency Medical Technology",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/emergency-medical-technology/emt-certificate/",
      "h1": ""
     },
     {
@@ -72,6 +120,34 @@
      "h1": ""
     },
     {
+     "control_number": "08203",
+     "title": "Law Enforcement Training Academy",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/law-enforcement-training-academy/law-enforcement-training-academy-certificate/",
+     "h1": ""
+    },
+    {
+     "control_number": "20707",
+     "title": "Construction Inspection",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/construction-inspection/construction-inspection-certificate/",
+     "h1": ""
+    },
+    {
+     "control_number": "30344",
+     "title": "Recording Arts and Technology",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/recording-arts-technology/recording-arts-technology-certificate/",
+     "h1": ""
+    },
+    {
+     "control_number": "36429",
+     "title": "Emergency Medical Technology",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "page": "https://catalog.swccd.edu/associate-degree-certificate-programs/emergency-medical-technology/emt-certificate/",
+     "h1": ""
+    },
+    {
      "control_number": "42414",
      "title": "Project Management",
      "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
@@ -80,342 +156,479 @@
     }
    ],
    "searches": false,
+   "score": 76,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 39,
   "by_result": {
-   "not_searched": 39
+   "not_matched": 24,
+   "found": 15
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
-   {
-    "control_number": "05374",
-    "title": "Accounting",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
+  "found": 15,
+  "found_active": 15,
+  "found_pages": 15,
+  "found_programs": [
    {
     "control_number": "05376",
     "title": "Management",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/management-aa/",
+    "h1": "",
+    "page_title": "Management | Southwestern College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "05377",
     "title": "Real Estate",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "05393",
-    "title": "Music",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "05398",
-    "title": "Spanish",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "05403",
-    "title": "English",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/real-estate/real-estate-aa/",
+    "h1": "",
+    "page_title": "Real Estate | Southwestern College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "05420",
     "title": "Economics",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/economics/economics-aa/",
+    "h1": "",
+    "page_title": "Economics | Southwestern College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "05423",
     "title": "Political Science",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "05425",
-    "title": "Travel and Tourism",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "05426",
-    "title": "General Studies",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "08159",
-    "title": "Business Administration",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/political-science/political-science-aa/",
+    "h1": "",
+    "page_title": "Political Science | Southwestern College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "08166",
     "title": "Real Estate",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/real-estate/real-estate-as/",
+    "h1": "",
+    "page_title": "Real Estate | Southwestern College Catalog",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "08171",
     "title": "OIS: Office Information Systems Professional---Bilingual",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "08185",
-    "title": "CIS---Systems Programming Emphasis",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/office-information-systems-professional-bilingual/ois-office-information-systems-professional-bilingual-as/",
+    "h1": "",
+    "page_title": "OIS: Office Information Systems Professional---Bilingual | Southwestern College Catalog",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "08193",
     "title": "Automotive Performance Systems",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/automotive-technology/certificate-achievement-automotive-performance/",
+    "h1": "",
+    "page_title": "Automotive Performance Systems | Southwestern College Catalog",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "08197",
     "title": "Operating Room Nursing",
     "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/nursing-health-occupations/operating-room-nursing-certificate/",
+    "h1": "",
+    "page_title": "Operating Room Nursing | Southwestern College Catalog",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "filed": true
    },
    {
     "control_number": "08208",
     "title": "Mexican-American Studies",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "08209",
-    "title": "Transfer Studies",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/mexican-american-studies/mexican-american-studies-aa/",
+    "h1": "",
+    "page_title": "Mexican-American Studies | Southwestern College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "10552",
     "title": "Dance",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/dance/dance-aa/",
+    "h1": "",
+    "page_title": "Dance | Southwestern College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "10554",
     "title": "Humanities",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "12017",
-    "title": "Golf and Sports Turf Management",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "12064",
-    "title": "Occupational Health and Safety",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/humanities/humanities-aa/",
+    "h1": "",
+    "page_title": "Humanities | Southwestern College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "15540",
     "title": "Music---Mariachi Specialization",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "16543",
-    "title": "Pharmaceutical and Laboratory Science",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "16865",
-    "title": "Event and Convention Planning-Advanced",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "16896",
-    "title": "Hospitality: Travel and Tourism Management---Basic",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "16898",
-    "title": "Hospitality: Event and Convention Management---Basic",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "16900",
-    "title": "Hospitality: Hotel Operations Management---Basic",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/music/music-mariachi-specialization-aa/",
+    "h1": "",
+    "page_title": "Music---Mariachi Specialization | Southwestern College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "19313",
     "title": "Liberal Arts: Emphasis in Arts and Humanities",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "19315",
-    "title": "Liberal Arts: Emphasis in Communication in the English Language",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/liberal-arts-areas-emphasis/liberal-arts-emphasis-arts-humanities-aa/",
+    "h1": "",
+    "page_title": "Liberal Arts: Emphasis in Arts and Humanities | Southwestern College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "19317",
     "title": "Liberal Arts: Emphasis in Math and Science",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "19319",
-    "title": "Liberal Arts: Emphasis in Social and Behavioral Sciences",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "20611",
-    "title": "Landscape Occupations",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "20615",
-    "title": "Architecture Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "20702",
-    "title": "Pharmaceutical and Laboratory Science",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/liberal-arts-areas-emphasis/liberal-arts-emphasis-math-science-aa/",
+    "h1": "",
+    "page_title": "Liberal Arts: Emphasis in Math and Science | Southwestern College Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "35846",
     "title": "Associate in Arts in Economics for Transfer",
     "award": "A.A- T Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/economics/economics-aat/",
+    "h1": "",
+    "page_title": "Economics | Southwestern College Catalog",
+    "awards": [
+     "adt"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "05374",
+    "title": "Accounting",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "05393",
+    "title": "Music",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://catalog.swccd.edu/associate-degree-certificate-programs/music/music-aa/, https://catalog.swccd.edu/associate-degree-certificate-programs/music/music-transfer-aa/"
+   },
+   {
+    "control_number": "05398",
+    "title": "Spanish",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "its page went to closed-list 38055 (Spanish for Bilinguals)",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/spanish/spanish-transfer-aa/",
+    "h1": "",
+    "awards": [
+     "aa"
+    ]
+   },
+   {
+    "control_number": "05403",
+    "title": "English",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://catalog.swccd.edu/associate-degree-certificate-programs/english/english-aa/, https://catalog.swccd.edu/associate-degree-certificate-programs/english/english-sb-1440-aa/"
+   },
+   {
+    "control_number": "05425",
+    "title": "Travel and Tourism",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "05426",
+    "title": "General Studies",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "08159",
+    "title": "Business Administration",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "its page went to closed-list 08156 (Accounting)",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/business-administration-aa/",
+    "h1": "",
+    "awards": [
+     "aa"
+    ]
+   },
+   {
+    "control_number": "08185",
+    "title": "CIS---Systems Programming Emphasis",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "08209",
+    "title": "Transfer Studies",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "12017",
+    "title": "Golf and Sports Turf Management",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "12064",
+    "title": "Occupational Health and Safety",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "16543",
+    "title": "Pharmaceutical and Laboratory Science",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "16865",
+    "title": "Event and Convention Planning-Advanced",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "16896",
+    "title": "Hospitality: Travel and Tourism Management---Basic",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "16898",
+    "title": "Hospitality: Event and Convention Management---Basic",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "16900",
+    "title": "Hospitality: Hotel Operations Management---Basic",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "19315",
+    "title": "Liberal Arts: Emphasis in Communication in the English Language",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "19319",
+    "title": "Liberal Arts: Emphasis in Social and Behavioral Sciences",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "its page went to closed-list 05418 (Anthropology)",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/liberal-arts-areas-emphasis/liberal-arts-emphasis-social-behavioral-sciences-aa/",
+    "h1": "",
+    "awards": [
+     "aa"
+    ]
+   },
+   {
+    "control_number": "20611",
+    "title": "Landscape Occupations",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "20615",
+    "title": "Architecture Technology",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "20702",
+    "title": "Pharmaceutical and Laboratory Science",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "45098",
     "title": "California General Education Transfer Curriculum (Cal-GETC) Certification",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "45457",
     "title": "Automotive Technology Direct Assessment Competency-Based Education",
     "award": "A.S. Degree",
     "status": "Approved",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "45458",
     "title": "Automotive Brake and Suspension Systems Direct Assessment Competency-Based Education",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
     "status": "Approved",
-    "result": "not_searched",
-    "why": "the matcher found 160 of 201 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 191,
+   "right": 155,
+   "wrong": 1,
+   "not_found": 35,
+   "recall": 0.812,
+   "wrongs": [
+    {
+     "control_number": "20622",
+     "title": "OIS: Office Information Systems Professional-Advanced",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://catalog.swccd.edu/associate-degree-certificate-programs/office-information-systems-professional/ois-office-information-systems-professional-advanced-certificate/",
+     "read_from": "https://catalog.swccd.edu/associate-degree-certificate-programs/office-information-systems-professional-bilingual/ois-office-information-systems-professional-bilingual-advanced-certificate/"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "20622",
+     "title": "OIS: Office Information Systems Professional-Advanced",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://catalog.swccd.edu/associate-degree-certificate-programs/office-information-systems-professional/ois-office-information-systems-professional-advanced-certificate/",
+     "read_from": "https://catalog.swccd.edu/associate-degree-certificate-programs/office-information-systems-professional-bilingual/ois-office-information-systems-professional-bilingual-advanced-certificate/"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 81,
+   "filed": 12,
+   "unfiled": {
+    "rule B": 2,
+    "rule A": 1
+   }
+  }
  },
  "loads": 457,
- "seconds": 2210.5,
- "found": 209,
+ "seconds": 2243.6,
+ "found": 221,
  "by_method": {
-  "no_closed_list": 39,
-  "not_found": 21,
+  "catalog_lookup": 12,
+  "no_closed_list": 27,
+  "not_found": 19,
   "page_claimed": 3,
-  "sitemap_page": 209
+  "sitemap_page": 211
  },
  "shared_pages": {
   "https://catalog.swccd.edu/associate-degree-certificate-programs/nursing-health-occupations/preparation-allied-health-programs-aa/": [
@@ -482,7 +695,8 @@
      "content": 5494,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -509,7 +723,8 @@
      "content": 5175,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -572,38 +787,26 @@
    "title": "Mathematics",
    "award": "A.S. T Degree",
    "near_miss": {
-    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/mathematics/",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/mathematics/mathematics-2.0-adt/",
     "label": {
-     "award": 0,
+     "award": 1,
      "title": 1.0
     },
-    "field": "innerText+tabs",
-    "coverage": 0.667,
-    "body": 0.0,
-    "content": 0.667,
-    "net": 6,
+    "field": "innerText",
+    "coverage": 1.0,
+    "body": 1.0,
+    "content": 0.333,
+    "net": 9,
     "listed": 9,
     "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
-     "body": 4506,
-     "content": 30406,
-     "tabs": 22914
+     "body": 5295,
+     "content": 6407,
+     "tabs": 0
     },
-    "tab_panels": [
-     [
-      "PROGRAMS",
-      412
-     ],
-     [
-      "FACULTY",
-      641
-     ],
-     [
-      "COURSES",
-      22469
-     ]
-    ]
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -612,38 +815,26 @@
    "title": "Physics",
    "award": "A.S. T Degree",
    "near_miss": {
-    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/physics/",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/physics/physics-2.0-adt/",
     "label": {
-     "award": 0,
+     "award": 1,
      "title": 1.0
     },
-    "field": "innerText+tabs",
+    "field": "innerText",
     "coverage": 1.0,
-    "body": 0.0,
-    "content": 1.0,
+    "body": 1.0,
+    "content": 0.0,
     "net": 5,
     "listed": 5,
     "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
-     "body": 3844,
-     "content": 12907,
-     "tabs": 6502
+     "body": 5478,
+     "content": 6592,
+     "tabs": 0
     },
-    "tab_panels": [
-     [
-      "PROGRAMS",
-      491
-     ],
-     [
-      "FACULTY",
-      110
-     ],
-     [
-      "COURSES",
-      5978
-     ]
-    ]
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -670,7 +861,8 @@
      "content": 4694,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -697,7 +889,8 @@
      "content": 6283,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -724,34 +917,8 @@
      "content": 8299,
      "tabs": 0
     },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "33630",
-   "title": "Spanish",
-   "award": "A.A- T Degree",
-   "near_miss": {
-    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/spanish/spanish-aat/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.3,
-    "body": 0.3,
-    "content": 0.3,
-    "net": 6,
-    "listed": 20,
-    "why": "coarse net: the page's code tokens name 6 of 20 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4152,
-     "content": 5284,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -791,7 +958,8 @@
       "COURSES",
       4804
      ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -800,65 +968,26 @@
    "title": "Social Work and Human Services",
    "award": "A.A- T Degree",
    "near_miss": {
-    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/swhs/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.217,
-    "body": 0.0,
-    "content": 0.217,
-    "net": 5,
-    "listed": 23,
-    "why": "coarse net: the page's code tokens name 5 of 23 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3445,
-     "content": 16736,
-     "tabs": 10788
-    },
-    "tab_panels": [
-     [
-      "PROGRAMS",
-      678
-     ],
-     [
-      "FACULTY",
-      49
-     ],
-     [
-      "COURSES",
-      10077
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "38051",
-   "title": "International Business",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/international-business/international-business-as/",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/swhs/swhs-adt/",
     "label": {
      "award": 1,
      "title": 1.0
     },
     "field": "innerText",
-    "coverage": 0.105,
-    "body": 0.105,
-    "content": 0.053,
-    "net": 2,
-    "listed": 19,
-    "why": "coarse net: the page's code tokens name 2 of 19 listed courses",
+    "coverage": 0.957,
+    "body": 0.957,
+    "content": 0.174,
+    "net": 22,
+    "listed": 23,
+    "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
-     "body": 3911,
-     "content": 5049,
+     "body": 6462,
+     "content": 7545,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -869,7 +998,7 @@
    "near_miss": {
     "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/healthandwellness/nutrition-dietetics-adt/",
     "label": {
-     "award": 0,
+     "award": 1,
      "title": 1.0
     },
     "field": "innerText",
@@ -885,7 +1014,8 @@
      "content": 7596,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -921,7 +1051,8 @@
      "content": 7851,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -961,7 +1092,8 @@
       "COURSES",
       3672
      ]
-    ]
+    ],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -988,7 +1120,8 @@
      "content": 6881,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -997,38 +1130,26 @@
    "title": "Mathematics 2.0",
    "award": "A.S. T Degree",
    "near_miss": {
-    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/mathematics/",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/mathematics/mathematics-2.0-adt/",
     "label": {
-     "award": 0,
+     "award": 1,
      "title": 1.0
     },
-    "field": "innerText+tabs",
-    "coverage": 0.75,
-    "body": 0.0,
-    "content": 0.75,
-    "net": 6,
+    "field": "innerText",
+    "coverage": 1.0,
+    "body": 1.0,
+    "content": 0.25,
+    "net": 8,
     "listed": 8,
     "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
-     "body": 4506,
-     "content": 30406,
-     "tabs": 22914
+     "body": 5295,
+     "content": 6407,
+     "tabs": 0
     },
-    "tab_panels": [
-     [
-      "PROGRAMS",
-      412
-     ],
-     [
-      "FACULTY",
-      641
-     ],
-     [
-      "COURSES",
-      22469
-     ]
-    ]
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -1037,38 +1158,26 @@
    "title": "Physics 2.0",
    "award": "A.S. T Degree",
    "near_miss": {
-    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/physics/",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/physics/physics-2.0-adt/",
     "label": {
-     "award": 0,
+     "award": 1,
      "title": 1.0
     },
-    "field": "innerText+tabs",
-    "coverage": 0.75,
-    "body": 0.0,
-    "content": 0.75,
-    "net": 9,
+    "field": "innerText",
+    "coverage": 1.0,
+    "body": 1.0,
+    "content": 0.0,
+    "net": 12,
     "listed": 12,
     "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
-     "body": 3844,
-     "content": 12907,
-     "tabs": 6502
+     "body": 5478,
+     "content": 6592,
+     "tabs": 0
     },
-    "tab_panels": [
-     [
-      "PROGRAMS",
-      491
-     ],
-     [
-      "FACULTY",
-      110
-     ],
-     [
-      "COURSES",
-      5978
-     ]
-    ]
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   }
@@ -1106,34 +1215,156 @@
  ],
  "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 9,
+  "0.5-0.8": 8,
   "0.8-1.0": 27,
-  "1.0": 173
+  "1.0": 174
  },
  "would_extract": {
   "against": "kb/program_requirements_college/southwestern",
-  "kept": 207,
+  "kept": 202,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 15,
   "list": [
    {
-    "control_number": "33642",
-    "title": "Geology",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/geology/geology-for-transfer-as/",
+    "control_number": "05376",
+    "title": "Management",
+    "award": "A.A. Degree",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/management-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "05377",
+    "title": "Real Estate",
+    "award": "A.A. Degree",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/real-estate/real-estate-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "05420",
+    "title": "Economics",
+    "award": "A.A. Degree",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/economics/economics-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "05423",
+    "title": "Political Science",
+    "award": "A.A. Degree",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/political-science/political-science-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "08166",
+    "title": "Real Estate",
+    "award": "A.S. Degree",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/real-estate/real-estate-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "08171",
+    "title": "OIS: Office Information Systems Professional---Bilingual",
+    "award": "A.S. Degree",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/office-information-systems-professional-bilingual/ois-office-information-systems-professional-bilingual-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "08193",
+    "title": "Automotive Performance Systems",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/automotive-technology/certificate-achievement-automotive-performance/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "08197",
+    "title": "Operating Room Nursing",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/nursing-health-occupations/operating-room-nursing-certificate/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "08208",
+    "title": "Mexican-American Studies",
+    "award": "A.A. Degree",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/mexican-american-studies/mexican-american-studies-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "10552",
+    "title": "Dance",
+    "award": "A.A. Degree",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/dance/dance-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "10554",
+    "title": "Humanities",
+    "award": "A.A. Degree",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/humanities/humanities-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "15540",
+    "title": "Music---Mariachi Specialization",
+    "award": "A.A. Degree",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/music/music-mariachi-specialization-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "20707",
+    "title": "Construction Inspection",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/construction-inspection/",
     "coverage": 1.0,
-    "was_url": "https://catalog.swccd.edu/associate-degree-certificate-programs/geology/geology-for-transfer-as/",
-    "was_coverage": 1.0,
+    "was_url": "https://catalog.swccd.edu/associate-degree-certificate-programs/construction-inspection/construction-inspection-certificate/",
+    "was_coverage": 0.889,
     "was_method": "sitemap_page"
-   }
-  ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
-  "only": [
-   "33642"
-  ],
-  "not_named": [
+   },
+   {
+    "control_number": "30344",
+    "title": "Recording Arts and Technology",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/recording-arts-technology/",
+    "coverage": 0.875,
+    "was_url": "https://catalog.swccd.edu/associate-degree-certificate-programs/recording-arts-technology/recording-arts-technology-certificate/",
+    "was_coverage": 0.75,
+    "was_method": "sitemap_page"
+   },
    {
     "control_number": "32693",
     "title": "Administration of Justice",
@@ -1145,6 +1376,60 @@
     "was_method": "sitemap_page"
    }
   ],
+  "held_worse_window": [],
+  "held_no_gain": [
+   {
+    "control_number": "08203",
+    "title": "Law Enforcement Training Academy",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/law-enforcement-training-academy/",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "11039",
+    "title": "Liberal Studies: Elementary Education",
+    "award": "A.A. Degree",
+    "url": "https://catalog.swccd.edu/certificates-certifications-degrees-csuuc-requirements/associate-degree-as-aa-general-education-requirements/",
+    "coverage": 0.905,
+    "was_coverage": 0.905
+   },
+   {
+    "control_number": "20618",
+    "title": "Accounting",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/accounting/as-accounting/",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "36429",
+    "title": "Emergency Medical Technology",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/emergency-medical-technology-paramedic/",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_opens_on_list": [],
+  "only": [
+   "05376",
+   "05377",
+   "05420",
+   "05423",
+   "08166",
+   "08171",
+   "08193",
+   "08197",
+   "08208",
+   "10552",
+   "10554",
+   "15540",
+   "20707",
+   "30344",
+   "32693"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1160,6 +1445,14 @@
   "05375": {
    "sha256": "16b75a2e5b68c1a72a3714b06a1ad5240a802c64c341f650b28ab550df397b68",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/finance-aa/"
+  },
+  "05376": {
+   "sha256": "6017ac488db0170e5b872cfd68618d1bed11bb2a2f189184665adf8d180c5901",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/management-aa/"
+  },
+  "05377": {
+   "sha256": "8c7c21f7322b83582e065689e11f454a3683641ad9d877adb0b8c3651143b028",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/real-estate/real-estate-aa/"
   },
   "05378": {
    "sha256": "039e41a634ed7894affd35dcef07d78a88a489140fa9457d39cd8c329110bde2",
@@ -1265,9 +1558,17 @@
    "sha256": "6542fb23930c3622fd348a3290cad583f6d762010d515233e7f6799be8797885",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/asian-american-studies/asian-american-studies-aa/"
   },
+  "05420": {
+   "sha256": "5bce4708d2683919caf3efdee035ed5309c12a0575da8b9bcaaafb9838a24701",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/economics/economics-aa/"
+  },
   "05421": {
    "sha256": "6e309f0855fa63fd32e3216c61fe74283bb18a9c57b6b807df70bb3d94dbf1c2",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/history/history-aa/"
+  },
+  "05423": {
+   "sha256": "ad789a63081c0faa078d64879a3ad5fd29647629c9169e0c4dcd400a7aa5322c",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/political-science/political-science-aa/"
   },
   "05424": {
    "sha256": "b5b0325091dff540fed7827e1e2e1191a373ae2712d35edaeccd8c994ea2604d",
@@ -1293,6 +1594,14 @@
    "sha256": "be6a10444b28a0e8f3b13d773e2b8dd24eb279abbafb14c8ca6a5e8b314e1db0",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/business-administration-aa/"
   },
+  "08166": {
+   "sha256": "860068e195ead72f4f720bf47fc4a36921ad9b764c4df973cd22f067ef6b228c",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/real-estate/real-estate-as/"
+  },
+  "08171": {
+   "sha256": "5fc8b4b459a4d0bf922133052b6073488c9a19c6541069417acdeb78fa44b6fb",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/office-information-systems-professional-bilingual/ois-office-information-systems-professional-bilingual-as/"
+  },
   "08172": {
    "sha256": "fbd2837916895e9f665529f5701e44f4aecbb653186b406b72d1bda1280bf59c",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/office-information-systems-professional/ois-office-information-systems-professional-as/"
@@ -1305,6 +1614,10 @@
    "sha256": "e21f3b779bbdb43743c861b5efab67bb5d20dae6d14c1f88b8ec30ed9e33a48a",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/computer-information-systems/cis-information-systems-aa/"
   },
+  "08193": {
+   "sha256": "bae3a103de4ebcb39cdb6f5f9b1d939022219e742c1ff0ad4ab9a52d68234fa9",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/automotive-technology/certificate-achievement-automotive-performance/"
+  },
   "08195": {
    "sha256": "5405b20bb1e49d742ff199f02fd93c22264cbc0e89e0acb3210db6fc46c29616",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/computer-aided-design-drafting/computer-aided-design-drafting-as/"
@@ -1313,17 +1626,25 @@
    "sha256": "26a1d8d8404e4a23818768c403d09f5463ac673832af7eb9652b25222bb85d37",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/nursing-health-occupations/preparation-allied-health-programs-aa/"
   },
+  "08197": {
+   "sha256": "b9dc72bbaf988cde1674081e2e1a2f25dbd95fa93d851b0b32a8a2e47dd7f358",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/nursing-health-occupations/operating-room-nursing-certificate/"
+  },
   "08202": {
    "sha256": "17df73671f665f489ebbbffbebe8bd4cce46351eb86d88b260db437cf954ca64",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/administration-justice/as-law-enforcement-emphasis/"
   },
   "08203": {
-   "sha256": "b572253e585485a9c21246c7ac0122f1c49621a10516f006e731efad78b63374",
-   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/law-enforcement-training-academy/law-enforcement-training-academy-certificate/"
+   "sha256": "b06c0b8d4ecbb70c5848dfe3e0966f007e4d6fae7db95d74f371edc1d95c31f4",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/law-enforcement-training-academy/"
   },
   "08207": {
    "sha256": "579aef619ca310eda0ab42c4faeaf10ca8903599447b3e0b6ad66bdd99480ccf",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/african-american-studies/aa-african-american-studies/"
+  },
+  "08208": {
+   "sha256": "9b6a3ea24fca9c6c4980bb1168c7917f9bd5c5a247b797c237884115213ca2b2",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/mexican-american-studies/mexican-american-studies-aa/"
   },
   "10548": {
    "sha256": "ee3c75fff0b5b263bd4cde6f521f23282f791b5481b2e5c868b125086961758e",
@@ -1333,17 +1654,25 @@
    "sha256": "d90373dda098f2291ed1b26393b892fd1c6059727bbcda32bb3c0a1cd5b66b14",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/computer-science/computer-science-aa/"
   },
+  "10552": {
+   "sha256": "b9e212d48881de3aaaea8f3ef72369f43124b1bac2faa210aa9c08c574a369ab",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/dance/dance-aa/"
+  },
   "10553": {
    "sha256": "8f258225d76dfef7c4302933d189493f47cd65bbefadccbc3057a9919396ca63",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/art/graphic-design-aa/"
+  },
+  "10554": {
+   "sha256": "8a68de7f223a6777a0f9fc7a1dd13bc73b78710b3e579e87fca8006892db9023",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/humanities/humanities-aa/"
   },
   "10557": {
    "sha256": "188c6a573189699d38078c207e81a1844c008c3531b4a67b7d3b7b8a74574716",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/business-administration/marketing-aa/"
   },
   "11039": {
-   "sha256": "dade3fdf28ff7d5f2315e9c6262d989e9f9f6fd0883d2d957327b54c1c18d2fb",
-   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/family-studies/liberal-studies-elem-edu/"
+   "sha256": "cc0d3fe0bdee31324cdad66b4cfeeeed5b37a2464752907e49cff7593501175f",
+   "url": "https://catalog.swccd.edu/certificates-certifications-degrees-csuuc-requirements/associate-degree-as-aa-general-education-requirements/"
   },
   "11413": {
    "sha256": "8cfc98ca753dc0cac7cb420dec1682e72c41032031c6db7a1aab3b9c623a325b",
@@ -1356,6 +1685,10 @@
   "14602": {
    "sha256": "4e2dfb8b85351b19ccc5ac1e91f921f502c6a4a9e351e6e6d61d41f89147ab7e",
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/exercise-science/fitness-specialist-certification-advanced-certificate/"
+  },
+  "15540": {
+   "sha256": "efbc9de588a81d0f288c29f822f3c145a8af6d83e626484cede5870b8907fb1c",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/music/music-mariachi-specialization-aa/"
   },
   "16560": {
    "sha256": "9b3bb863eb371919b07e90c757faa46501a38328fb93189aa43abb51d15bada6",
@@ -1470,8 +1803,8 @@
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/landscape-architecture-landscape-nursery-technology/golf-sports-turf-management-certificate/"
   },
   "20618": {
-   "sha256": "c02721bea99b5e4a7273bd6e544e6940888a331eb697a1b9ac3e8072f7e85a04",
-   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/accounting/certificate-accounting/"
+   "sha256": "fd1c335eb9942ae07fd69296e4386ab379e0f96d807704b097633066ccc41417",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/accounting/as-accounting/"
   },
   "20619": {
    "sha256": "8c8765d7451589b994082ef643874282082d263d06d273350bc648de328b0970",
@@ -1506,8 +1839,8 @@
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/construction-inspection/construction-management-certificate/"
   },
   "20707": {
-   "sha256": "2697daf5ca0661f38524b110069dc983c6b6545f6377c1ade72065f62a549220",
-   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/construction-inspection/construction-inspection-certificate/"
+   "sha256": "12e95831c040d546c972ed1816f580e76f9afdc2cee06614539ef27ecf1e2018",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/construction-inspection/"
   },
   "20717": {
    "sha256": "c64b286770c7c73c1d6d7b3ef9aab80038059acefb8c8908d58244016d7d3835",
@@ -1582,8 +1915,8 @@
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/geography/geospatial-technology-technician-certificate/"
   },
   "30344": {
-   "sha256": "4ec69f40ae0ffee02d740898e6b5847f284341f65245db1a76bd9dcd6eff969e",
-   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/recording-arts-technology/recording-arts-technology-certificate/"
+   "sha256": "ae3fd9fbd9fa778ff57661d8fb321e54a03a3d3f34a2269812abc46896f452dd",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/recording-arts-technology/"
   },
   "30345": {
    "sha256": "9d5a0919e9aa4b29b568bd7884816b41a6b816db45672793edafd6c4a99b3a25",
@@ -1682,8 +2015,8 @@
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/film-television-media-arts/aat/"
   },
   "36429": {
-   "sha256": "be5edc4f6e192d112079847289356584a7a96b44c162ed884a8388e4d02a98bc",
-   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/emergency-medical-technology/emt-certificate/"
+   "sha256": "0edb38b14e361913c885343d1e72db4bd41cd8d02b2aadabc0011a561251d689",
+   "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/emergency-medical-technology-paramedic/"
   },
   "36634": {
    "sha256": "cfad97d7b3ab12e8bd7938f425b85908edaf5d7fddb68ca889a4da6ef58bd04e",
@@ -1986,10 +2319,14 @@
    "url": "https://catalog.swccd.edu/associate-degree-certificate-programs/music/commercial-music-cert/"
   }
  },
+ "refused_staged": [
+  "33630",
+  "38051"
+ ],
  "staged_from": {
-  "run": "44529722751",
-  "proof": "text sha256 of 209 programs",
+  "run": "46366454272",
+  "proof": "text sha256 of 223 programs",
   "pages_loaded": 0
  },
- "run": "45567354959"
+ "run": "46373520837"
 }
