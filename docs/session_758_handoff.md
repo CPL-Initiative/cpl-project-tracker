@@ -120,7 +120,6 @@ No PR subscription, check-in or artifact watch was held this run, and no COBIx w
 
 Opening line: *Greetings, you are SkyShearwater (Session 758), see S757 night's handoff — `docs/session_758_handoff.md` — let's keep rolling with our queue.*
 
-Spend line: conductor model Fable 5.2 as configured (`get_session` absent, serving model unconfirmed); session cost not available (`get_session` absent); paid reads $8.72 (collection), workers on Fable 5.2, no Opus worker; records collected 101 new (live count at 09:20Z) and 39 replaced by reread; outline rows added 0; substantive PRs merged 0 (#4000 and the land PR green and unmerged behind the merge block; CPLBrain#886 and #887 merged).
 
 ## The side session (#3998, declared scope)
 
@@ -146,3 +145,5 @@ One writer per college. The conductor holds every Supabase call, every load and 
 - Not this run's: El Camino, Diablo Valley, Los Medanos, Citrus, Mission, Taft and Hartnell (the plain session's, handoff
   757); Skyline, San Mateo, San Joaquin Delta, Gavilan and Glendale (off); Saddleback (its repeat window).
 - No COBIx lane PR is open; the `cobix/lane1-*` and `cobix/lane2-*` branches date from Nov 28.
+
+Spend line: conductor model Fable 5.2 as configured (`get_session` absent, serving model unconfirmed); session cost not available (`get_session` absent); paid reads $8.72 (collection), workers on Fable 5.2, no Opus worker; records collected 101 new (live count at 09:20Z) and 39 replaced by reread; outline rows added 0; substantive PRs merged 0 (#4000 and the land PR #4001 green and unmerged behind the merge block; CPLBrain#886 and #887 merged).
