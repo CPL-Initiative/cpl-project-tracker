@@ -2,27 +2,64 @@
  "college": "Cypress College",
  "programs": 282,
  "with_closed_list": 282,
- "found": 274,
+ "found": 270,
  "extracted": 274,
  "errors": 0,
- "passed_machine_checks": 240,
+ "passed_machine_checks": 254,
  "failed": {
-  "coverage": 6,
+  "coverage": 5,
   "invented": 0,
-  "arithmetic": 34,
+  "arithmetic": 20,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 18.14,
- "cost_per_program": 0.0662,
+ "cost_usd_run": 0.07,
+ "cost_usd_filed": 18.17,
+ "cost_per_program": 0.0663,
+ "extract_calls": 1,
+ "extract_failed": [],
  "not_found": [
+  {
+   "control_number": "30290",
+   "title": "Digital Cinema Arts and Industry",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/media-arts-design/digital-cinema-production-certificate/",
+    "label": {
+     "award": 1,
+     "title": 0.75
+    },
+    "field": "innerText",
+    "coverage": 0.25,
+    "body": 0.25,
+    "content": 0.083,
+    "net": 3,
+    "listed": 12,
+    "why": "coarse net: the page's code tokens name 3 of 12 listed courses",
+    "error": null,
+    "chars": {
+     "body": 4182,
+     "content": 7178,
+     "tabs": 0
+    },
+    "tab_panels": [
+     [
+      "Program Student Learning Outcomes",
+      435
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
   {
    "control_number": "33913",
    "title": "Solar Energy",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "35041",
@@ -30,7 +67,8 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "35056",
@@ -56,7 +94,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "35090",
@@ -87,7 +126,51 @@
       28824
      ]
     ]
-   }
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "35421",
+   "title": "UAV/UAS Drone Photography and Video",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "42390",
+   "title": "Automotive Collision I-CAR Gold",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://catalog.nocccd.edu/cypress-college/degrees-certificates/automotive-collision-repair/auto-collision-advanced-technician-associate-in-science-degree/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.333,
+    "body": 0.333,
+    "content": 0.0,
+    "net": 3,
+    "listed": 9,
+    "why": "coarse net: the page's code tokens name 3 of 9 listed courses",
+    "error": null,
+    "chars": {
+     "body": 4859,
+     "content": 7939,
+     "tabs": 583
+    },
+    "tab_panels": [
+     [
+      "Program Student Learning Outcomes",
+      542
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "45943",
@@ -118,8 +201,9 @@
       28824
      ]
     ]
-   }
+   },
+   "status": "Active"
   }
  ],
- "run": "39853370754"
+ "run": "46370268608"
 }
