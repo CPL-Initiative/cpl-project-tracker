@@ -1,0 +1,18 @@
+{
+ "expect": "objectives_fingerprint does not recompute from objectives",
+ "ops": [
+  {
+   "op": "set",
+   "file": "grok_alpha_college/read_20261130120501_p1of1.json",
+   "path": [
+    "rows",
+    0,
+    "objectives"
+   ],
+   "value": [
+    "Describe meiosis.",
+    "Added after the fingerprint."
+   ]
+  }
+ ]
+}

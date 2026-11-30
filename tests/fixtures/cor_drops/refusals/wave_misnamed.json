@@ -1,0 +1,9 @@
+{
+ "expect": "a wave is named w<n>",
+ "ops": [
+  {
+   "op": "wave",
+   "value": "wave1"
+  }
+ ]
+}

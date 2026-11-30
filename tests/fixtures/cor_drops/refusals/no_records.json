@@ -1,0 +1,10 @@
+{
+ "expect": "no loaded program records name this college",
+ "ops": [
+  {
+   "op": "remove",
+   "root": true,
+   "file": "kb/program_requirements_college/columbia"
+  }
+ ]
+}
