@@ -46,6 +46,7 @@ lightweight standing practices — honor them in normal work.
   (`.github/workflows/js-tests.yml`) runs `npm install && npm test` as a
   **non-required** check (never gates merge-on-green). See
   [`docs/kb-notes/methodology-commit-the-test-harness.md`](docs/kb-notes/methodology-commit-the-test-harness.md).
+- **Fix it as high up as you can (Sam, 2026-11-29).** When you correct a mistake, make the next copy of it fail. First make it impossible in the code. Then add a test or a lint that guards that failure mode. A rule or a note to the next session comes last. Same idea as change the generator, not the HTML, and fix the reading procedure, never by hand. This does not move a fix ahead of a data wave (collection comes first).
 - **New CSS uses `var(--token)`, never a raw hex.** The `:root` block (top of both
   HTMLs) holds the brand + surface/text/link tokens. If a role is missing, add a
   token (in BOTH HTMLs — Rule 4) rather than inlining hex. Palette + canonical
