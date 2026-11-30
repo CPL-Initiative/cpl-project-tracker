@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """The every-tracker-PR merge rule (Sam, 2026-11-30, 1:55 PM PT; confirmed in session) keeps its check, its hygiene,
-its tracker-only scope and its ask-test carve-outs.
+its tracker-only scope and its three holds ("COBIx's three", Sam, in session, the afternoon of 2026-11-30).
 
 Guards the failure mode: a doctrine edit that drops "No blockers", the cobi-cto login, the marker or the head-SHA
 condition would let a session merge any PR on a missing, stale or blocker-listing COBIx comment; one that drops the
 hygiene (older SHA, a comment listing blockers, silence, another login) would let the wrong comment count; one that
-drops "tracker PRs only" would stretch the rule to a public KB merge; and one that drops the carve-outs would let a
-merge carry a migration apply, a push-triggered load, a delete of college- or person-entered data, or a live
-kb_curation or cpl_memory write past Sam. Each check reads only the rule's own passage, so the internal-merge and
+drops "tracker PRs only" would stretch the rule to a public KB merge; one that drops a hold would let a migration
+apply, a delete of college- or person-entered data, or funding figures published to colleges merge without Sam; and one
+that brings back an old hold (the merge-button-only reading, a push-triggered load, "Sam merges this rule's PR") would
+hold acts Sam put under the check. Each check reads only the rule's own passage, so the internal-merge and
 COR-wave text beside it cannot satisfy it.
 Run: python3 tests/every_pr_merge_rule_test.py
 """
@@ -58,8 +59,11 @@ HYGIENE = (("an older SHA does not count", r"older sha"),
            ("a comment listing blockers does not count", r"(lists|listing) blockers"),
            ("never merge on silence", r"never merge on silence"),
            ("another login is not the check", r"(any other|another) login"))
-CARVE_OUTS = ("kb/migrations/.apply", "push-triggered load", "delete of college- or person-entered data",
-              "kb_curation", "cpl_memory")
+THREE_HOLDS = ("kb/migrations/.apply", "delete of college- or person-entered data",
+               "funding figures published to colleges")
+ON_THE_CHECK = ("data loads", "kb_curation", "cpl_memory", "a public page's first go-live", "this rule's own pr")
+NOT_HOLDS = ("merge button only", "for that act", "push-triggered", "session's reading", "sam merges this rule's pr",
+             "stays as written", "public pages still wait", "other data loads")
 
 for name, text in SECTIONS.items():
     low = text.lower()
@@ -70,12 +74,17 @@ for name, text in SECTIONS.items():
     for label, pat in HYGIENE:
         check(f"{name}: {label}", re.search(pat, low))
     check(f"{name}: tracker PRs only", "tracker prs only" in low)
-    check(f"{name}: a public KB merge stays outside / a hold", "public kb merge" in low)
-    check(f"{name}: funding figures to colleges stay a hold", "funding figures" in low)
-    check(f"{name}: governs the merge button only", "merge button only" in low)
-    check(f"{name}: the ask test still governs the act", "ask test" in low and "sam's go for that act" in low)
-    for part in CARVE_OUTS:
-        check(f"{name}: carve-out {part!r}", part in text)
+    check(f"{name}: the public KB repo is outside it", "public kb repo" in low)
+    check(f"{name}: only three acts still wait for Sam", "only three acts still wait for sam" in low)
+    check(f"{name}: Sam's words, COBIx's three", "cobix's three" in low)
+    for part in THREE_HOLDS:
+        check(f"{name}: hold {part!r}", part in low)
+    check(f"{name}: everything else merges on the check", "everything else merges on the green `test` and cobix's check"
+          in low)
+    for part in ON_THE_CHECK:
+        check(f"{name}: on the check, not a hold: {part!r}", part in low)
+    for part in NOT_HOLDS:
+        check(f"{name}: no other hold ({part!r} absent)", part not in low)
     check(f"{name}: supersedes the signed-in Commons rule in scope", "supersedes" in low)
     check(f"{name}: a data load still commits its receipt with a one-line undo",
           "data load still commits its receipt with a one-line undo" in low)
@@ -90,21 +99,21 @@ for name, text in (("branch_policy.md", policy), ("sam_rulings.md", rulings)):
     low = text.lower()
     check(f"{name}: squash, the merge-read guard and never force-push main are unchanged",
           "squash" in low and "merge-read guard" in low and "never force-push `main`" in low and "unchanged" in low)
-    check(f"{name}: the COR-wave rule stays as written", "cor-wave rule" in low and "stays as written" in low)
-    check(f"{name}: scope is the session's reading, for Sam to correct", "the session's reading, for sam to correct" in low)
+    check(f"{name}: the COR-wave rule now governs only how a wave loads",
+          "cor-wave rule now governs only how a wave loads" in low)
     check(f"{name}: names the slug", SLUG in text)
     check(f"{name}: Sam's confirmation in his words", "yes, that was my ruling" in text)
     check(f"{name}: COBIx's relay on #4014 and #4011", "#4014" in text and "#4011" in text)
 check("branch_policy.md: every PR in this repo, whatever files it changes",
       "Every PR in `CPL-Initiative/cpl-project-tracker`, whatever files it changes" in policy)
-check("branch_policy.md: a merge does not apply a data receipt by itself",
-      "A merge does not apply a data receipt by itself" in policy)
-check("sam_rulings.md: Sam merges this rule's PR", "Sam merges this rule's PR" in rulings)
+check("branch_policy.md: a public KB merge stays a hold", "a public KB merge stays a hold" in policy)
 
 claude_raw = raw("CLAUDE.md")
 check("CLAUDE.md hold list: a tracker PR is not the public KB hold",
-      "standing holds: a public KB merge (a tracker PR is not this hold: every tracker PR merges on a green `test` plus"
-      in claude_raw)
+      " ".join(claude_raw.split()).count("standing holds: a public KB merge (for a tracker PR, only a migration apply, a "
+                                         "delete of college- or person-entered data and funding figures wait for Sam; "
+                                         "a go-live and data or memory writes merge on COBIx's check, below), funding "
+                                         "figures published to colleges") == 1)
 policy_raw = raw("docs/reference/branch_policy.md")
 check("branch_policy.md: the Commons section says it is superseded in scope",
       "*Superseded in scope for the merge itself by the every-tracker-PR rule above" in policy_raw)
@@ -121,8 +130,10 @@ check("receipt carries its rollback", "-- ROLLBACK" in receipt and f"slug = '{SL
 m = re.search(r"'decision','(?:[^']|'')*','((?:[^']|'')*)'", receipt)
 summary = m.group(1).replace("''", "'") if m else ""
 check("receipt summary is at most 400 characters", 0 < len(summary) <= 400)
-for part in CHECK_PARTS + ("test is green", "Merge button only", "ask test", "Tracker PRs only", "public KB",
-                           "funding"):
+check("receipt no longer says live cpl_memory waits for Sam", "waits for him" not in receipt)
+for part in CHECK_PARTS + ("test is green", "Only three acts wait for Sam", "COBIx's three", "migration apply",
+                           "delete of college- or person-entered data", "funding figures to colleges",
+                           "Tracker PRs only"):
     check(f"receipt summary names {part!r}", part in summary)
 
 wf = raw(".github/workflows/js-tests.yml")

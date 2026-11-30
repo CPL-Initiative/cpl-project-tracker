@@ -222,12 +222,13 @@ read once you are at the merge button.*
 Sam's rule of 1:55 PM PT on 2026-11-30, as COBIx relayed it on #4014 and #4011 the same day: *"Merge path: under
 Sam's 1:55 PM PT rule, every tracker PR merges on green tests plus a cobi-cto "No blockers" comment naming its
 current head, once that rule is recorded on main."* Sam confirmed it in session, the afternoon of 2026-11-30: *"yes, that was my
-ruling"* ([`sam_rulings`](sam_rulings.md), `r-every-tracker-pr-merges-on-cobix-check-sam-2026-11-30`).
+ruling"* ([`sam_rulings`](sam_rulings.md), `r-every-tracker-pr-merges-on-cobix-check-sam-2026-11-30`). Asked which
+acts still wait for him, he answered in session the same afternoon: *"COBIx's three"*.
 
 **What it covers.** Every PR in `CPL-Initiative/cpl-project-tracker`, whatever files it changes. It widens the signed-in
 Commons rule below from signed-in Commons pages to every tracker PR, and it supersedes that rule in scope for the merge
-itself; the Commons section stays as the record of the morning's rule and its file lists. The COR-wave rule below stays
-as written, because it also covers running the wave's load.
+itself; the Commons section stays as the record of the morning's rule and its file lists. The COR-wave rule now governs
+only how a wave loads (its section is below).
 
 **The rule.** A tracker PR may merge once both hold:
 
@@ -245,19 +246,18 @@ lists blockers does not count. Never merge on silence. A comment from any other 
 **What it does not change.** Squash, merge on `clean` or `unstable`, the merge-read guard (a `gh api` read of the
 thread in the last 3 minutes, then one `gh api -X PUT .../pulls/N/merge`), and "never force-push `main`" are unchanged.
 
-**Scope: the merge button only (the session's reading, for Sam to correct).** The rule governs the merge. A merge that
-itself performs an act the ask test in `CLAUDE.md` still governs still needs Sam's go for that act, and the green check
-does not supply it:
+**Only three acts still wait for Sam ("COBIx's three").** Once `test` is green and COBIx's check names the current
+head, only these still wait for Sam's go:
 
-- a committed `kb/migrations/.apply` that applies on merge through `supabase-migrate.yml`;
-- a push-triggered load (a workflow that writes live data when the PR lands on `main`);
-- a delete of college- or person-entered data;
-- a live `kb_curation` or `cpl_memory` write.
+1. a migration apply (a committed `kb/migrations/.apply`, which `supabase-migrate.yml` applies on merge);
+2. a delete of college- or person-entered data;
+3. funding figures published to colleges.
 
-A merge does not apply a data receipt by itself: a receipt committed in a PR stays a plan until someone runs it, and
-running it is the act the ask test governs. The rule covers tracker PRs only: a public KB merge
-(`CPL-Initiative/cpl-knowledge-base`) stays outside it and stays a hold. Funding figures published to colleges remain a
-hold.
+**Everything else merges on the green `test` and COBIx's check:** data loads (the receipt with its one-line undo, listed
+in the morning brief), live `kb_curation` and `cpl_memory` writes, a public page's first go-live, and this rule's own PR.
+
+**Tracker PRs only.** The rule covers PRs in this repo. The public KB repo (`CPL-Initiative/cpl-knowledge-base`) is
+outside it, and a public KB merge stays a hold.
 
 ## Signed-in Commons pages (Sam, 2026-11-30)
 
@@ -335,16 +335,18 @@ public page's data does.
 
 ## COR collection wave PRs (Sam, 2026-11-30)
 
-Sam, 2026-11-30, in the afternoon note (Part 1, Build 0): *wave merge rule set 12:02 PM PT*. This is the data-load
-exception to the hold list ([`sam_rulings`](sam_rulings.md), `r-cor-wave-merge-on-cobix-check-sam-2026-11-30`). It
+Sam, 2026-11-30, in the afternoon note (Part 1, Build 0): *wave merge rule set 12:02 PM PT*. It now governs only how
+a COR wave loads ([`sam_rulings`](sam_rulings.md), `r-cor-wave-merge-on-cobix-check-sam-2026-11-30`); the merge follows
+the every-tracker-PR rule above. It
 sits beside the signed-in Commons rule above and borrows its comment hygiene.
 
 **When it starts.** No wave loads or merges until this rule's PR is on `main`. Sam merges the rule
 PR himself; it is not a wave PR, and the signed-in Commons rule does not cover it.
 
 **What it covers.** This rule covers only COR collection wave PRs: the PRs that bring one wave of course outline
-(COR) reads from the drop repo into the tracker and load them into `course_outcomes`. Other data loads and public
-pages still wait for Sam. Los Rios and eLumen data PRs still wait for Sam.
+(COR) reads from the drop repo into the tracker and load them into `course_outcomes`. The COR-wave rule now governs
+only how a wave loads: load on the PR branch, commit the receipt with its one-line undo, and give the wave one line in
+the morning brief. Other data PRs, Los Rios and eLumen included, merge under the every-tracker-PR rule above.
 
 **The rule.**
 

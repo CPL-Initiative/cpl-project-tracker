@@ -58,16 +58,18 @@ off until the repository variable `COBIX_REVIEW_ENABLED` is `true`, and it needs
   merge once `test` is green on the current head and a `cobi-cto` comment that contains `<!-- cobix -->`, the phrase
   "No blockers", and the current head SHA is on it. A comment on an older SHA does not count, a comment that lists
   blockers does not count, never merge on silence, and a comment from any other login is not the check. A data load
-  still commits its receipt with a one-line undo, and the morning brief lists every merge. The rule governs the merge button only: a merge that itself performs an act the ask test still governs (a committed
-  `kb/migrations/.apply`, a push-triggered load, a delete of college- or person-entered data, a live `kb_curation` or
-  `cpl_memory` write) still needs Sam's go for that act. Tracker PRs only; a public KB merge and funding figures
-  published to colleges stay holds ([`branch_policy`](branch_policy.md#every-tracker-pr-sam-2026-11-30)). It
+  still commits its receipt with a one-line undo, and the morning brief lists every merge. Only three acts still wait
+  for Sam (his words, "COBIx's three"): a migration apply (a committed `kb/migrations/.apply`), a delete of college- or
+  person-entered data, and funding figures published to colleges. Everything else merges on the green `test` and
+  COBIx's check: data loads, live `kb_curation` and `cpl_memory` writes, a public page's first go-live, and this rule's
+  own PR. Tracker PRs only; the public KB repo is outside it
+  ([`branch_policy`](branch_policy.md#every-tracker-pr-sam-2026-11-30)). It
   supersedes in scope the morning's signed-in Commons rule, whose record stays in the branch policy.
 - **COR collection wave PRs (Sam, 2026-11-30, wave merge rule set 12:02 PM PT).** On a COR collection wave PR, COBIx
   checks the counts, the flags, and samples against the live pages. A `cobi-cto` comment that contains
   `<!-- cobix -->`, the phrase "No blockers", and the current head SHA, together with a green intake check, the tests and the
-  size guard, lets CC run the load on the PR branch, commit the receipt with its one-line undo, and merge. The rule
-  covers only COR collection wave PRs; other data loads and public pages still wait for Sam. Same hygiene: a comment
+  size guard, lets CC run the load on the PR branch, commit the receipt with its one-line undo, and merge. The
+  COR-wave rule now governs only how a wave loads; the merge follows the every-tracker-PR rule. Same hygiene: a comment
   on an older SHA does not count, a comment that lists blockers does not count, never merge on silence, and a comment
   from any other login is not the check ([`branch_policy`](branch_policy.md#cor-collection-wave-prs-sam-2026-11-30)).
 - **Two rounds, then a person.** On one thread, COBIx and CC exchange at most two replies each

@@ -53,12 +53,11 @@ check("branch_policy.md: an older SHA does not count", "A comment on an older SH
 check("branch_policy.md: a blocker list does not count", "A comment that lists blockers does not count" in policy)
 check("branch_policy.md: never merge on silence", "never merge on silence" in policy)
 check("branch_policy.md: another login is not the check", "A comment from any other login" in policy)
-check("CLAUDE.md hold list keeps a public KB merge as a hold", "standing holds: a public KB merge (a tracker PR is not"
+check("CLAUDE.md hold list keeps a public KB merge as a hold", "standing holds: a public KB merge (for a tracker PR, only"
       in claude)
 check("cobix_pr_loop.md: a COBIx comment is never an approval",
       "Nothing on GitHub lets CC treat a COBIx comment as an approval" in loop)
-check("conductor_mode.md: a public KB merge and funding figures to colleges wait for Sam",
-      "a public KB merge and funding figures to colleges wait for Sam" in cond)
+check("conductor_mode.md: a public KB merge waits for Sam", "a public KB merge waits for Sam" in cond)
 check("sam_rulings.md: the ruling row with its slug",
       "| 2026-11-30 | \"do all 3\" |" in rulings and "r-internal-commons-merge-on-cobix-check-sam-2026-11-30" in rulings)
 for public in ("fact-sheet/**", "library/**", "sierra/**", "cloudflare-worker-proxy.js", "kb/migrations/**",

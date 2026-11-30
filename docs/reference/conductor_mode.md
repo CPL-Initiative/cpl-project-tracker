@@ -149,16 +149,17 @@ at the top of each piece of work so Sam can change the dial before it runs.
 - Every tracker PR may merge on a green `test` plus COBIx's check (a `cobi-cto` comment containing `<!-- cobix -->`,
   "No blockers", and the current head SHA; Sam, 2026-11-30, 1:55 PM PT, confirmed in session, the afternoon of 2026-11-30). An
   older SHA, a comment listing blockers, or another login is not the check; never merge on silence. A data load
-  still commits its receipt with a one-line undo, and the morning brief lists every merge. It supersedes in scope the morning's signed-in Commons rule. It governs the merge button only: a merge that itself
-  performs an act the ask test still governs (a committed `kb/migrations/.apply`, a push-triggered load, a delete of
-  college- or person-entered data, a live `kb_curation` or `cpl_memory` write) still needs Sam's go for that act.
-  Tracker PRs only; a public KB merge and funding figures to colleges wait for Sam
+  still commits its receipt with a one-line undo, and the morning brief lists every merge. It supersedes in scope
+  the morning's signed-in Commons rule. Only three acts still wait for Sam (his words, "COBIx's three"): a migration apply (a committed `kb/migrations/.apply`), a delete of college- or person-entered data, and
+  funding figures published to colleges. Everything else merges on the green `test` and COBIx's check: data loads, live
+  `kb_curation` and `cpl_memory` writes, a public page's first go-live, and this rule's own PR. Tracker PRs only; the
+  public KB repo is outside it, and a public KB merge waits for Sam
   ([`branch_policy`](branch_policy.md#every-tracker-pr-sam-2026-11-30)).
-- A COR collection wave PR is the one data-load exception (Sam, 2026-11-30, wave merge rule set 12:02 PM PT): once the
+- A COR collection wave PR loads by its own rule (Sam, 2026-11-30, wave merge rule set 12:02 PM PT): once the
   intake check, the tests and the size guard are green and a `cobi-cto` comment containing `<!-- cobix -->`, "No
   blockers", and the current head SHA is on it, the session runs the load on the PR branch, commits the receipt with its
-  one-line undo, and merges; each wave gets a one-line summary in the morning brief. Other data loads and public pages
-  still wait for Sam. No wave loads or merges until the rule's PR is on `main`
+  one-line undo, and merges; each wave gets a one-line summary in the morning brief. The COR-wave rule now governs
+  only how a wave loads; the merge follows the every-tracker-PR rule. No wave loads or merges until the rule's PR is on `main`
   ([`branch_policy`](branch_policy.md#cor-collection-wave-prs-sam-2026-11-30)).
 
 ## COBIx (`docs/reference/cobix_pr_loop.md`)

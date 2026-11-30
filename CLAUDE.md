@@ -413,8 +413,8 @@ first day.** Do the remembering for them.
   with your collaboration to pick a side when ambiguity is the current state, run with it, and I will see how it
   looks when I can see it in action."* File an ask only for an act that is irreversible, an external send, a
   go-live, a touch of student or staff data, or a delete of college- or person-entered data. Beside those, the
-  standing holds: a public KB merge (a tracker PR is not this hold: every tracker PR merges on a green `test` plus
-  COBIx's check, below), funding figures published to colleges, the program's name or identity, who
+  standing holds: a public KB merge (for a tracker PR, only a migration apply, a delete of college- or person-entered
+  data and funding figures wait for Sam; a go-live and data or memory writes merge on COBIx's check, below), funding figures published to colleges, the program's name or identity, who
   does what on the team, a cost above a standing limit, reversing a dated ruling of his, and a call a lane marks as
   his. Decide everything else, record it in `cpl_memory` and the lane, and reverse it if he reacts. A COBI-made
   write or delete with a rollback receipt (course_outcomes loads, M-IDs, CERs, memory rows) is not an ask. A
@@ -571,16 +571,17 @@ against, and the toggle history are in
     Any PR in this repo may merge once `test` has succeeded on the current head and a `cobi-cto` comment containing
     `<!-- cobix -->` says "No blockers" and names the current head SHA. An older SHA, a comment listing blockers, or
     another login is not the check; never merge on silence. A data load still commits its receipt with a one-line
-    undo, and the morning brief lists every merge. It governs the merge button only: a merge that itself
-    performs an act the ask test above still governs (a committed `kb/migrations/.apply`, a push-triggered load, a
-    delete of college- or person-entered data, a live `kb_curation` or `cpl_memory` write) still needs Sam's go for
-    that act. Tracker PRs only; a public KB merge and funding figures published to colleges stay holds. It supersedes
+    undo, and the morning brief lists every merge. Only three acts still wait for Sam (his words, "COBIx's three"):
+    a migration apply (a committed `kb/migrations/.apply`), a delete of college- or person-entered data, and funding
+    figures published to colleges. Everything else merges on the green `test` and COBIx's check: data loads, live
+    `kb_curation` and `cpl_memory` writes, a public page's first go-live, and this rule's own PR. Tracker PRs only;
+    the public KB repo is outside it. It supersedes
     the signed-in Commons rule (8:12 AM PT) in scope for the merge. Full rule:
     [`branch_policy`](docs/reference/branch_policy.md#every-tracker-pr-sam-2026-11-30).
   - **COR collection wave PRs (Sam, 2026-11-30, wave merge rule set 12:02 PM PT).** Once the intake check, `test` and
     the size guard are green and a `cobi-cto` comment with `<!-- cobix -->`, "No blockers" and the current head SHA is
     on the PR: load on the PR branch, commit the receipt with its one-line undo, merge, and give each wave one line in
-    the morning brief. It covers only COR collection wave PRs; other data loads and public pages still wait for Sam.
+    the morning brief. The COR-wave rule now governs only how a wave loads; the merge follows the every-tracker-PR rule.
     No wave loads or merges until this rule's PR is on `main`. Full rule:
     [`branch_policy`](docs/reference/branch_policy.md#cor-collection-wave-prs-sam-2026-11-30).
   - **The `test` check must have succeeded on the current head before you
