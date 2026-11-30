@@ -30,7 +30,8 @@ Usage:
 
 <drops dir>/<wave>/ is the wave, or <drops dir>/drops/<wave>/ when the drops repo is checked out whole. --summary
 files the folders the workflow copies and loads; --counts files the dry-run counts per college for the PR body,
-taken from the loader's own rows_from (rows by kind, skipped by reason, confidence bands, the top 5 flags).
+taken from the loader's own rows_from (rows by kind, skipped by reason, confidence bands, the top 5 flags), with each
+college's objectives share (outlines printing SLOs that print objectives too), reported and never a gate.
 """
 from __future__ import annotations
 
@@ -391,25 +392,33 @@ def counts_of(root: str, wave_dir: str, manifest: list[dict]) -> list[dict]:
         rows, skipped = load.rows_from(paths, host)
         rows, held = load.only_kind(rows, e["kind"])
         flags = Counter(f for r in rows for f in r.get("flags") or [])
+        # The objectives share: of the outlines that print SLOs, how many print objectives too. Reported, never a
+        # gate (the standing test's objectives GUARDs skip grok_ hosts; COBIx on #4013, item 2).
+        filed = [r for p in paths for r in json.load(open(p, encoding="utf-8"))["rows"]
+                 if isinstance(r, dict) and not r.get("why_none") and r.get("outcomes")]
         out.append({
             "slug": e["slug"], "kind": e["kind"], "bot": e["bot"], "college": rows[0]["college"] if rows else None,
             "rows": dict(Counter(r["kind"] for r in rows)), "held_back": held,
             "skipped": dict(Counter(s.get("why") or "no SLOs printed (shape %s)" % s.get("shape") for s in skipped)),
             "bands": {b: sum(1 for r in rows if band(r.get("confidence")) == b) for b in ("80+", "50-79", "under 50")},
             "top_flags": flags.most_common(5),
+            "objectives_share": [sum(1 for r in filed if r.get("objectives")), len(filed)],
         })
     return out
 
 
 def counts_md(wave: str, counts: list[dict]) -> str:
-    lines = ["| College | Kind | Rows by kind | Held back | Skipped by reason | 80+ / 50-79 / under 50 | Top 5 flags |",
-             "|---|---|---|---|---|---|---|"]
+    lines = ["| College | Kind | Rows by kind | Held back | Skipped by reason | 80+ / 50-79 / under 50 | "
+             "Objectives on SLO pages | Top 5 flags |",
+             "|---|---|---|---|---|---|---|---|"]
     for c in counts:
-        lines.append("| %s (`%s`) | %s | %s | %d | %s | %d / %d / %d | %s |" % (
+        got, of = c["objectives_share"]
+        lines.append("| %s (`%s`) | %s | %s | %d | %s | %d / %d / %d | %s | %s |" % (
             c["college"] or c["slug"], c["slug"], c["kind"],
             ", ".join("%s %d" % kv for kv in sorted(c["rows"].items())) or "none", c["held_back"],
             "; ".join("%s: %d" % kv for kv in sorted(c["skipped"].items())) or "none",
             c["bands"]["80+"], c["bands"]["50-79"], c["bands"]["under 50"],
+            ("%d of %d (%d%%)" % (got, of, round(100 * got / of))) if of else "no SLO pages",
             ", ".join("%s %d" % kv for kv in c["top_flags"]) or "none"))
     return "Dry-run counts for wave %s, per college (the loader's rows_from):\n\n%s\n" % (wave, "\n".join(lines))
 

@@ -134,7 +134,8 @@ def _():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
-@check("the dry-run counts come from the loader's rows_from: rows by kind, skips by reason, bands, top flags")
+@check("the dry-run counts come from the loader's rows_from: rows by kind, skips by reason, bands, objectives share, "
+       "top flags")
 def _():
     tmp = tempfile.mkdtemp(prefix="cor_counts_")
     try:
@@ -144,9 +145,9 @@ def _():
         assert code == 0, text
         md = open(out).read()
         assert ("| Alpha College (`alpha_college`) | all | objective 2, slo 1 | 0 | no SLOs printed (shape none): 1; "
-                "the outline prints no SLOs and no objectives: 1 | 2 / 0 / 1 | no_code_match 1, missing_slos 1 |") in md, md
+                "the outline prints no SLOs and no objectives: 1 | 2 / 0 / 1 | 1 of 1 (100%) | no_code_match 1, missing_slos 1 |") in md, md
         assert ("| Columbia College (`columbia`) | objective | objective 1 | 0 | no SLOs printed (shape none): 1 | "
-                "1 / 0 / 0 | missing_slos 1, objectives_hidden_in_template 1 |") in md, md
+                "1 / 0 / 0 | no SLO pages | missing_slos 1, objectives_hidden_in_template 1 |") in md, md
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
