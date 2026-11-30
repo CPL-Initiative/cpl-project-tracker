@@ -974,8 +974,11 @@ def record_history(history, day, readings, pairs=None):
         P[day] = pairs
     if P:
         out["pairs"] = {d: P[d] for d in sorted(P)[-HISTORY_KEEP_DAYS:]}
-    if history.get("outcomes"):   # the course SLO and objective series rides along (record_outcomes adds to it)
-        out["outcomes"] = dict(history["outcomes"])
+    # Series another writer owns ride along untouched: `outcomes` (stamp_outcomes, from each live read) and
+    # `collected_first` (kb/_collected_first_listed.py, from each census).
+    for k in ("outcomes", "collected_first"):
+        if history.get(k):
+            out[k] = dict(history[k])
     return out
 
 

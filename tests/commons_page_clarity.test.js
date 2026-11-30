@@ -154,10 +154,15 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   // ── (3) the two estimated dates ──
   x = load();
   await x.M.boot(); await settle();
-  const lines = Array.from(x.d.querySelectorAll(".cmf-eta .cmf-date"));
-  check("(3) ⭐ the two labels, exactly", lines.map((l) => txt(l.querySelector(".cmf-date-l"))).join(" | ") === "Data Collection Phase 1 ETA | Data Curation Phase 1 ETA");
-  check("(3) ⭐ every date says estimated, or reads TBA", lines.every((l) => /^(\w+ \d+, \d{4} estimated|TBA)$/.test(txt(l.querySelector(".cmf-date-v")))), lines.map((l) => txt(l.querySelector(".cmf-date-v"))).join(" | "));
-  check("(3) ⭐ Phase 1 in each label links to the Plan card", lines.every((l) => { const a = l.querySelector(".cmf-date-l a"); return a && txt(a) === "Phase 1" && a.getAttribute("data-onpage") === "cmf-card-plan"; }) && !!x.d.getElementById("cmf-card-plan"));
+  /* Sam's compact widget (2026-11-29, #3998): the titles read Collect Progress and Curate Progress; each date is its
+     stat-table row's ETA cell, a date or TBA; Phase 1 links to the Plan card from the line's sidebar path. */
+  const etaCells = () => Array.from(x.d.querySelectorAll(".cmf-eta .cmf-stat td.cmf-eta-cell")).map(txt);
+  check("(3) ⭐ the two titles, exactly", Array.from(x.d.querySelectorAll(".cmf-eta .cmf-title-l")).map(txt).join(" | ") === "Collect Progress | Curate Progress");
+  check("(3) ⭐ every ETA is a date or TBA", etaCells().length === 3 && etaCells().every((t) => /^(\w+ \d+, \d{4}|TBA)$/.test(t)), etaCells().join(" | "));
+  x.d.querySelector(".cmf-eta .cmf-stat tbody tr th button").click();
+  const pa = x.d.querySelector("#cmf-line .cmf-jobs-path a");
+  check("(3) ⭐ Phase 1 in the sidebar's path links to the Plan card", pa && txt(pa) === "Phase 1" && pa.getAttribute("data-onpage") === "cmf-card-plan" && !!x.d.getElementById("cmf-card-plan"));
+  x.d.getElementById("cmf-line-close").click();
   // too few days: the program headline thinned to three days of its last week
   const PR = J("kb/status/program-requirements.json"), H = PR.headline, last = H[H.length - 1].day;
   const dn = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 86400000, L = dn(last);
@@ -166,8 +171,8 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   const thin = { pairs: {} }; [hd[hd.length - 1], hd[hd.length - 9]].forEach((k) => { thin.pairs[k] = hist.pairs[k]; });
   x = load({ files: { "kb/status/program-requirements.json": PR, "kb/status/commons_history.json": thin } });
   await x.M.boot(); await settle();
-  const tba = Array.from(x.d.querySelectorAll(".cmf-eta .cmf-date-v")).map(txt);
-  check("(3) ⭐ a window with a count on fewer than 5 of its days reads TBA, never a date", tba[0] === "TBA" && tba[1] === "TBA" && /fewer than 5 days/.test(txt(x.d.querySelector(".cmf-eta"))), tba.join(" | "));
+  const tba = Array.from(x.d.querySelectorAll(".cmf-eta .cmf-stat td.cmf-eta-cell")).map(txt);
+  check("(3) ⭐ a program window with a count on fewer than 5 of its days reads TBA, never a date", tba[0] === "TBA" && /fewer than 5 days/.test(txt(x.d.querySelector("#cmf-eta-collect .cmf-title1"))), tba.join(" | "));
   // bulk curation counts: a set-aside that shrinks the universe dates a reference no person touched
   const days = []; for (let i = 7; i >= 0; i--) days.push(new Date((L - i) * 86400000).toISOString().slice(0, 10));
   const bulk = { pairs: {} };
@@ -175,9 +180,9 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   bulk.pairs[days[days.length - 1]].course = [20, 20, 0];
   x = load({ files: { "kb/status/commons_history.json": bulk } });
   await x.M.boot(); await settle();
-  const cur = x.d.querySelectorAll(".cmf-eta .cmf-date")[1];
-  check("(3) ⭐ curation counts bulk work: a set-aside of 35 titles in 7 days dates exhibit titles with no hand edit",
-    /^\w+ \d+, \d{4} estimated$/.test(txt(cur.querySelector(".cmf-date-v"))) && /35 were curated \(0 by a person, 35 by rules, reader fixes, new M-IDs or set-asides\)/.test(txt(cur)), txt(cur).slice(0, 400));
+  const cur = x.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[2];
+  check("(3) ⭐ curation counts bulk work: set-asides with no hand edit date the Curate ETA (the summed 30-day pace, Sam's ruling)",
+    /^\w+ \d+, \d{4}$/.test(txt(cur.querySelector("td.cmf-eta-cell"))), txt(cur));
 
   // ── (4) the headers and the groups ──
   x = load();
@@ -205,27 +210,23 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   check("(6) pressed again, it closes", txt(pm) === "...(more)" && !pc.classList.contains("cmf-unclamped"));
   check("(6) the control is the link blue, underlined, 24px tall", /\.cmf-more \{[^}]*min-height:24px[^}]*color:var\(--cmn-link\)[^}]*text-decoration:underline/.test(SRC));
 
-  // ── (7) the chart ──
-  check("(7) ⭐ a solid line of records a day, a dashed pace-needed line, a dotted trend", !!x.d.querySelector(".cmf-plot path.cmf-l-actual") && !!x.d.querySelector(".cmf-plot line.cmf-l-need") && !!x.d.querySelector(".cmf-plot line.cmf-l-trend")
-    && /\.cmf-l-need \{[^}]*stroke-dasharray:8 5/.test(SRC) && /\.cmf-l-trend \{[^}]*stroke-dasharray:2 4/.test(SRC));
+  // ── (7) the charts (Sam's compact widget, 2026-11-29) ──
+  check("(7) ⭐ Collect: programs solid, courses with SLOs thin with diamonds, need dashed, trend dotted, 7-day pace dash-dot", ["path.cmf-l-actual", "path.cmf-l-course", "line.cmf-l-need", "line.cmf-l-trend", "line.cmf-l-pace7"].every((q) => !!x.d.querySelector("#cmf-eta-collect .cmf-plot " + q))
+    && /\.cmf-l-need \{[^}]*stroke-dasharray:8 5/.test(SRC) && /\.cmf-l-trend \{[^}]*stroke-dasharray:2 4/.test(SRC) && /\.cmf-l-pace7 \{[^}]*stroke-dasharray:12 3 2 3/.test(SRC));
   const colCol = x.d.getElementById("cmf-eta-collect"), curCol = x.d.getElementById("cmf-eta-curate");
-  /* Sam, S723, 2026-11-24: "delete the bar graph on collection widget. we just need the trend line". */
-  check("(7) ⭐ no cost bars on the page: each column is its line graph alone", !x.d.querySelector(".cmf-plot-cost, rect.cmf-b-cost") && colCol.querySelectorAll(".cmf-plot").length === 1);
-  /* S723 (Sam, 2026-11-24): "put the collection stuff all on the left, including the line graph and the curation stuff
-     to the right of it, and make the bar graph match the line graph of the collection side". */
+  check("(7) ⭐ no bars in the charts and no folded daily table", !x.d.querySelector(".cmf-eta .cmf-plot-cost, .cmf-eta rect, .cmf-eta details.cmf-tablefold") && colCol.querySelectorAll(".cmf-plot").length === 1 && curCol.querySelectorAll(".cmf-plot").length === 1);
   const etaCols = Array.from(x.d.querySelectorAll(".cmf-dates > .cmf-eta-col"));
-  check("(7) ⭐ two columns: collection on the left with its date and graph, curation on the right with its own",
-    etaCols.length === 2 && etaCols[0] === colCol && etaCols[1] === curCol && /^Data Collection/.test(txt(colCol.querySelector(".cmf-date-l"))) && /^Data Curation/.test(txt(curCol.querySelector(".cmf-date-l")))
-    && colCol.querySelector("figure.cmf-chart") && curCol.querySelector("figure.cmf-chart") && !x.d.querySelector(".cmf-eta > figure"));
-  check("(7) ⭐ the curation graph matches the collection graph: the same lines, the same 30 days, and no cost panel of its own",
-    !!curCol.querySelector(".cmf-plot path.cmf-l-actual") && curCol.querySelectorAll(".cmf-plot").length === 1 && !curCol.querySelector(".cmf-plot-cost")
-    && curCol.querySelectorAll(".cmf-table tbody tr").length === 30 && /^Items curated a day, up to /.test(txt(curCol.querySelector(".cmf-axis"))) && x.d.getElementById("cmf-plots-cur"));
-  check("(7) the legend says each line in words", /Solid line/.test(txt(x.d.querySelector(".cmf-legend"))) && /Dashed line: daily pace needed/.test(txt(x.d.querySelector(".cmf-legend"))) && /Dotted line: trend/.test(txt(x.d.querySelector(".cmf-legend"))) && !/cost per day/.test(txt(x.d.querySelector(".cmf-legend"))));
+  check("(7) ⭐ two panels side by side, Collect then Curate, over the stat table; the heading is for screen readers",
+    etaCols.length === 2 && etaCols[0] === colCol && etaCols[1] === curCol && x.d.querySelector(".cmf-eta > .cmf-statwrap[role=region] table.cmf-stat") && x.d.getElementById("cmf-eta-h").classList.contains("cmf-sr"));
+  check("(7) ⭐ Curate projects to its ETA: solid, need dashed, trend dotted", !!curCol.querySelector(".cmf-plot path.cmf-l-actual") && !!curCol.querySelector(".cmf-plot line.cmf-l-trend") && x.d.getElementById("cmf-plots-cur"));
+  check("(7) the legend says each line in words, for screen readers", /Solid line, round dots/.test(txt(colCol.querySelector(".cmf-legend"))) && /Dashed line: daily pace needed/.test(txt(colCol.querySelector(".cmf-legend"))) && /Dash-dot line/.test(txt(colCol.querySelector(".cmf-legend"))));
   const plots = x.d.getElementById("cmf-plots"), ro = x.d.getElementById("cmf-readout"), r0 = txt(ro);
   plots.dispatchEvent(new x.w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true, cancelable: true }));
-  check("(7) ⭐ the keyboard reads one day at a time: the readout moves and is a live region", plots.getAttribute("tabindex") === "0" && ro.getAttribute("aria-live") === "polite" && txt(ro) !== r0 && /program records|no count/.test(txt(ro)) && !/cost/.test(txt(ro)), r0 + " -> " + txt(ro));
-  const trows = colCol.querySelectorAll(".cmf-chart .cmf-table tbody tr");
-  check("(7) the table holds every day's figures, with scoped headers", trows.length === 30 && Array.from(x.d.querySelectorAll(".cmf-chart .cmf-table th")).every((t) => t.hasAttribute("scope")));
+  check("(7) ⭐ the keyboard reads one day at a time: the readout moves and is a live region", plots.getAttribute("tabindex") === "0" && ro.getAttribute("aria-live") === "polite" && txt(ro) !== r0 && /programs collected|no count/.test(txt(ro)) && !/cost/.test(txt(ro)), r0 + " -> " + txt(ro));
+  plots.dispatchEvent(new x.w.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+  check("(7) ⭐ Enter opens the line's sidebar, scoped headers in its table; Esc closes it", !!x.d.getElementById("cmf-line") && Array.from(x.d.querySelectorAll("#cmf-line .cmf-table th")).every((t) => t.hasAttribute("scope")));
+  x.d.dispatchEvent(new x.w.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+  check("(7) Esc closed it", !x.d.getElementById("cmf-line"));
   check("(7) the plots scale to the width, with no fixed pixel width", /\.cmf-plot \{ width:100%/.test(SRC) && !/\.cmf-plot \{[^}]*width:\d+px/.test(SRC));
 
   // ── the rulings job and the doubt list (Sam, S723, 2026-11-24: "I don't remember anything about those rulings...",

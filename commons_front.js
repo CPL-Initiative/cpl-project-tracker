@@ -283,6 +283,47 @@
       var n = dnum(c.harvested_on), s = skillsBy[n] || (skillsBy[n] = { skills: 0, creds: 0 });
       s.skills += Array.isArray(c.skills) ? c.skills.length : 0; s.creds += 1;
     });
+    /* The two collection lines. */
+    var hd = {}; H.forEach(function (r) { hd[dnum(r.day)] = r; });
+    var OUTC = (HIST && HIST.outcomes) || {}, oc = {};
+    Object.keys(OUTC).forEach(function (k) { var a = OUTC[k]; if (Array.isArray(a) && typeof a[0] === "number" && typeof a[1] === "number") oc[dnum(k)] = [a[0], a[1], a[2]]; });
+    /* The last history day restamped from the live read of the same day (live.statewide), so that day's loads show. */
+    var LSo = live.outcomes || {}, restamp = null;
+    if (D && D.live && D.live.read_at && typeof LSo.slo_courses_on_active === "number" && typeof LSo.objective_courses_on_active === "number") {
+      var rn = dnum(D.live.read_at);
+      if (oc[rn]) { restamp = { n: rn, was: oc[rn].slice(), now: [LSo.slo_courses_on_active, LSo.objective_courses_on_active, (live.program_courses || {}).active_courses] }; oc[rn] = restamp.now; }
+    }
+    /* Each day's programs first listed as collected with a gap noted or a bar (Sam, 2026-11-29: the named-gap programs
+       on the day a census first listed them, not the day a counting rule began counting them): commons_history.json
+       `collected_first` {day: [named, bar]}, stamped from every census by kb/_collected_first_listed.py. */
+    var CF = (HIST && HIST.collected_first) || {};
+    function firstAt(n) { var v = CF[dstr(n)]; return Array.isArray(v) ? { named: +v[0] || 0, bar: +v[1] || 0 } : { named: 0, bar: 0 }; }
+    /* The SLO-course 7-day pace on the restamped series (the program clock's own window rule). */
+    var sloMap = {}, ocLast = null; Object.keys(oc).forEach(function (k) { sloMap[k] = oc[k][0]; if (ocLast == null || +k > ocLast) ocLast = +k; });
+    var slo7 = ocLast != null && PRG().windows ? PRG().windows(sloMap, ocLast) : null;
+    var two = [], seenRule = false;
+    for (var tn = lastN - DAYS + 1; tn <= lastN; tn++) {
+      var a = hd[tn], b = hd[tn - 1], cRise = a && b ? Math.max(0, a.complete - b.complete) : null;
+      var gA = a ? (typeof a.gaps_noted === "number" ? a.gaps_noted : 0) : null, gB = b ? (typeof b.gaps_noted === "number" ? b.gaps_noted : 0) : null;
+      /* A rule day is one the headline marks counting_change (Nov 28, Nov 29), never any day the gap-noted count rose:
+         a program collected with a gap on an ordinary day is collection, and stays in the pace. */
+      var gRise = a && b ? gA - gB : null, rule = !!(a && a.counting_change), fl = firstAt(tn);
+      var oa = oc[tn], ob = oc[tn - 1];
+      var slo = oa && ob ? oa[0] - ob[0] : null, obj = oa && ob ? oa[1] - ob[1] : null;
+      two.push({ n: tn, complete: cRise, gaps: gRise, rule: rule, ruleWords: a && a.counting_change ? a.counting_change : "",
+        named: fl.named + (rule && seenRule ? 0 : fl.bar), firstRule: rule && !seenRule,
+        /* Sam, 8:21 PM PT: the programs a later rule day collected (the confidence-bar, no-hard-gates rule) are drawn on
+           that day, asterisked, and stay out of the pace, the trend, the need and the date. The first rule day's jump is
+           the named-gap programs, already drawn on the days they first appeared. */
+        bar: rule && seenRule ? fl.bar : 0, slo: slo, obj: obj, cv: slo == null ? null : slo / 10 });
+      var tl = two[two.length - 1];
+      tl.vp = cRise == null ? null : cRise + tl.named;
+      tl.v = tl.vp == null ? null : tl.vp + tl.bar;
+      if (rule) seenRule = true;
+    }
+    var w7 = 0, w7ok = R.fromN != null;
+    if (w7ok) for (var wn = R.fromN + 1; wn <= lastN; wn++) { var tw = two.filter(function (q) { return q.n === wn; })[0]; if (!tw || tw.vp == null) { w7ok = false; break; } w7 += tw.vp; }
+    var pace7 = w7ok ? w7 / (lastN - R.fromN) : null, projDoneN = pace7 > 0 ? lastN + Math.ceil(R.left / pace7) : null;
     var days = [];
     for (var n = lastN - DAYS + 1; n <= lastN; n++) {
       /* The day's rise in complete, only where both days hold their own count (a gap is no figure, never a zero). */
@@ -344,7 +385,7 @@
         fromN: R.fromN, exact: R.exact, doneN: R.doneN, lowN: R.lowN, prevN: R.prevN,
         gap: pr.failing, unread: pr.unread, confirmed: pr.confirmed, confirmedComplete: pr.confirmed_complete,
         wider: sw.passing, widerOf: sw.programs, approved: progs.approved, teachout: progs.teachout },
-      days: days,
+      days: days, two: two, pace7: pace7, projDoneN: projDoneN, restamp: restamp, slo7: slo7,
       hunt: (D && D.blocked_hunt) || null,   /* the still-taught courses whose outline needs a person: kb/_blocked_catalogs.py, one source for this page and #collect */
       colleges: { collected: sw.harvested, total: sw.colleges, blocked: Math.max(0, (sw.colleges || 0) - (sw.harvested || 0)),
         ce: sw.continuing_education, districts: sw.districts, outlineLinks: reg.course_outline_link, registry: reg.row || sw.colleges, cor: corCounts(D) },
@@ -499,7 +540,7 @@
 
   /* ── the ETA widget (item 3): two estimated dates, each "Phase 1" a link to the Plan card ── */
   function etaLine(label, dayN, note, methodKids) {
-    var m = more(methodKids);
+    var m = methodKids ? more(methodKids) : {};
     return el("div", { cls: "cmf-date" }, [
       p([label + " ", onPage("cmf-card-plan", "Phase 1"), " ETA"], "cmf-date-l"),
       dayN == null ? p(["TBA"], "cmf-date-v cmf-undated")
@@ -508,26 +549,116 @@
     ]);
   }
   function eta(M) {
+    /* (Sam, 8:38 to 8:41 PM PT): side by side, one title line and one dense stat strip per chart, small type,
+       direct labels on the lines instead of legends. The title shrinks 12.5px to 12px, then shorter wording; the strip
+       is 11px with shorter wording before an ellipsis. Full words stay as screen-reader text and in the sidebars. */
     var P = M.programs, E = M.collectEta, Q = M.curation;
-    var colNote = E.doneN != null
-      ? ["Set by program records: about " + fmt(P.left) + " Active programs left at about " + fmt(Math.round(P.pace)) + " a day. Course SLOs and objectives join it once the count of readable courses exists; see ", cardLink("Courses data"), "."]
-      : [E.why === "pace" ? "TBA: Active programs collected did not rise over the last 7 days." : "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days."];
-    var curNote = Q.day != null
-      ? [Q.last ? "Set by " + Q.last.name + ": " + fmt(Q.last.remaining) + " left at about " + fmt(Math.round(Q.last.pace)) + " a day, counting rules, reader fixes and new M-IDs beside a person’s edits." : "Every reference is complete."]
-      : [Q.why === "file" ? "TBA: the daily series of the Commons references could not be read."
-        : Q.why === "days" ? "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days."
-        : "TBA: " + Q.undated.map(function (r) { return r.name; }).join(", ") + " curated nothing in the last 7 days."];
-    /* Two columns (Sam, S723, 2026-11-24: "put the collection stuff all on the left, including the line graph and the
-       curation stuff to the right of it, and make the bar graph match the line graph of the collection side"): each
-       column holds its date, its note, its "...(more)" and its own chart, drawn by the one chart function, so the two
-       graphs share a form, a height and a window. Cost per day sits under the collection graph at the same height. */
-    return el("section", { cls: "cmf-eta", "aria-labelledby": "cmf-eta-h" }, [
-      el("h3", { id: "cmf-eta-h", cls: "cmf-eta-h", text: "Phase 1 Dates" }),
-      el("div", { cls: "cmf-dates" }, [
-        el("div", { cls: "cmf-eta-col", id: "cmf-eta-collect" }, [etaLine("Data Collection", E.doneN, colNote, [p([programsMethod(M)])]), chart(M)]),
-        el("div", { cls: "cmf-eta-col", id: "cmf-eta-curate" }, [etaLine("Data Curation", Q.day, curNote, curationMethod(M)), curationChart(M)])
-      ])
+    function sd(n) { return new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }); }
+    var colFull = E.doneN != null ? "Set by program records: about " + fmt(P.left) + " Active programs left at about " + fmt(Math.round(P.pace)) + " a day."
+      : E.why === "pace" ? "TBA: Active programs collected did not rise over the last 7 days." : "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days.";
+    var undated = (Q.undated || []).map(function (r) { return r.name; }).join(", ");
+    var curFull = Q.day != null ? (Q.last ? "Set by " + Q.last.name + ": " + fmt(Q.last.remaining) + " left at about " + fmt(Math.round(Q.last.pace)) + " a day." : "Every reference is complete.")
+      : Q.why === "file" ? "TBA: the daily series of the Commons references could not be read." : Q.why === "days" ? "TBA: the last 7 days hold a count on fewer than " + MIN_DAYS + " days."
+      : "TBA: " + undated + " curated nothing in the last 7 days.";
+    var cc = chart(M), qc = curationChart(M), cs = cc._stats || {}, qs = qc._stats || {}, QC = qc._cur || {};
+    function r(n) { return n == null ? "TBA" : fmt(Math.round(n)); }
+    var slope = cs.slope == null ? "TBA" : (cs.slope >= 0 ? "+" : "") + (Math.round(cs.slope * 10) / 10).toFixed(1) + "/d";
+    var colStrip = E.doneN != null ? [
+      [["Left", fmt(P.left)], ["Pace", r(P.pace) + "/d"], ["7d", r(cs.p7)], ["Need", r(cs.need)], ["Trend", slope]],
+      [["Left", fmt(P.left)], ["Pace", r(P.pace) + "/d"], ["7d", r(cs.p7)], ["Need", r(cs.need)], ["Trend", slope]],
+      [["Left", fmt(P.left)], ["Pace", r(P.pace)], ["7d", r(cs.p7)], ["Need", r(cs.need)], ["", slope, "Trend"]]]
+      : [[["Left", fmt(P.left)], ["7d", r(cs.p7)], ["Trend", slope]]];
+    var crs = undated.replace("credit-recommendation wordings", "CR wordings");
+    var curStrip = QC.dateN != null ? [
+      [["Left", fmt(QC.left)], ["Pace 30d", r(QC.p30) + "/d"], ["7d", r(QC.p7)], ["Need", r(QC.need)]],
+      [["Left", fmt(QC.left)], ["30d", r(QC.p30) + "/d"], ["7d", r(QC.p7)], ["Need", r(QC.need)]],
+      [["Left", fmt(QC.left)], ["30d", r(QC.p30)], ["7d", r(QC.p7)], ["Need", r(QC.need)]]]
+      : Q.day != null ? [[["Left", Q.last ? fmt(Q.last.remaining) : "0"], ["Pace", Q.last ? r(Q.last.pace) + "/d" : ""], ["Trend", r(qs.trendNow) + "/d"]]]
+      : [[["Idle 7d", undated], ["Last", r(qs.last)], ["Trend", r(qs.trendNow) + "/d"]],
+         [["Idle 7d", crs], ["Last", r(qs.last)], ["Trend", r(qs.trendNow) + "/d"]],
+         [["Idle 7d", crs], ["Trend", r(qs.trendNow) + "/d"]]];
+    function tableBtn(chartEl) {
+      var fold = chartEl && chartEl.querySelector ? chartEl.querySelector("details.cmf-tablefold") : null;
+      if (!fold) return null;
+      var sum = fold.querySelector("summary"); if (sum) sum.className = "cmf-sr";
+      var b = el("button", { type: "button", cls: "cmn-word cmf-title-table", "aria-expanded": "false", text: "table" });
+      b.addEventListener("click", function () { fold.open = !fold.open; });
+      fold.addEventListener("toggle", function () { b.setAttribute("aria-expanded", String(fold.open)); });
+      return b;
+    }
+    /* Sam, 9:18 PM PT: the top line is only the panel's name and the "table" toggle; the date and the figures it repeated
+       live in the stat table, the hover and the sidebar, and stay here as screen-reader text. */
+    function stripWords(v) { return v.map(function (kv) { return (kv[0] ? kv[0] + " " : (kv[2] ? kv[2] + " " : "")) + kv[1]; }).join(", "); }
+    function titleLine(chartEl, name, dayN, full, strip) {
+      /* Sam, 9:21 PM PT: no "table" toggle and no folded daily table; the daily figures are in the line's sidebar
+         (Enter on the focused chart, a click on a line, or the row's name in the table below). */
+      var fold = chartEl && chartEl.querySelector ? chartEl.querySelector("details.cmf-tablefold") : null;
+      if (fold && fold.parentNode) fold.parentNode.removeChild(fold);
+      var btn = null, line = el("p", { cls: "cmf-title1" }, [el("span", { cls: "cmf-title-l", text: name }),
+        el("span", { cls: "cmf-sr", text: ". ETA " + (dayN == null ? "TBA" : longDate(dayN)) + (dayN == null ? ". " : ", estimated. ") + full + " " + stripWords(strip) + ". Daily figures: press Enter on the chart, or use this line's name in the table below, to open its sidebar." })]);
+      if (btn) { line.appendChild(document.createTextNode(" ")); line.appendChild(btn); }
+      return line;
+    }
+    var t1 = titleLine(cc, "Collect Progress", E.doneN, colFull, colStrip[0]), t2 = titleLine(qc, "Curate Progress", QC.dateN != null ? QC.dateN : Q.day, QC.dateN != null ? "Date from the summed 30-day pace: " + fmt(QC.left) + " left at the 30-day average of " + r(QC.p30) + " items a day. " + curFull : curFull, curStrip[0]);
+    /* A dense stat row per line (Sam, 8:46 PM PT): real figures only, blank where none exists. */
+    function spark(vals, cap) {
+      var n = vals.length, mx = 1; vals.forEach(function (v) { if (v != null) mx = Math.max(mx, cap != null ? Math.min(v, cap) : v); });
+      var d = "", pen = false;
+      vals.forEach(function (v, i) { if (v == null) { pen = false; return; } var X = (i + 0.5) * 56 / n, Y = 14 - Math.min(v, cap != null ? cap : v) / mx * 13; d += (pen ? " L" : " M") + X.toFixed(1) + " " + Y.toFixed(1); pen = true; });
+      var sv = svgEl("svg", { viewBox: "0 0 56 14", preserveAspectRatio: "none", "class": "cmf-spark", "aria-hidden": "true" });
+      if (d) sv.appendChild(svgEl("path", { d: d.trim() }));
+      return sv;
+    }
+    var TW = M.two, lastP = cs.last || {}, Co = M.courses || {};
+    /* Courses w/ SLOs (Sam, 9:09 PM PT), the Programs row's way: the 30-day trend's value today on the daily SLO rise
+       (commons_history outcomes, the last day restamped from the live read); Need = left over the days to the Collect ETA;
+       ETA = today + left at the 30-day average rise. */
+    var sloD = TW.map(function (q) { return { n: q.n, v: q.slo }; }), sloT = trendOf(sloD), sloV = sloD.filter(function (d) { return d.v != null; });
+    var sloLastN = TW.length ? TW[TW.length - 1].n : null, slo30 = sloV.length ? sloV.reduce(function (s, d) { return s + d.v; }, 0) / sloV.length : null;
+    var sloTrend = sloT ? Math.max(0, sloT.at(sloD.length - 1)) : null;
+    var sloNeed = Co.sloLeft != null && sloLastN != null && E.doneN != null && E.doneN > sloLastN ? Co.sloLeft / (E.doneN - sloLastN) : null;
+    var sloEta = Co.sloLeft != null && sloLastN != null && slo30 > 0 ? sloLastN + Math.ceil(Co.sloLeft / slo30) : null;
+    /* Curate ETA's collected share: settled of total over the four references' pairs (the same pairs behind Left). */
+    var curSet = 0, curOf = 0; (QC.refs || []).forEach(function (q) { curSet += q.settled; curOf += q.of; });
+    var curShare = curOf > 0 ? curSet / curOf : null;
+    function bar(sh, tip) { return sh == null ? [] : [el("span", { cls: "cmf-breadth", title: tip }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (sh * 100).toFixed(1) + "%" })]), Math.round(sh * 100) + "%"])]; }
+    var share = P.target > 0 ? (P.complete + (P.gapsNoted || 0)) / P.target : null;
+    function td(t, cls) { return el("td", { cls: t === "" || t == null ? "cmf-na" : cls || null, text: t == null ? "" : t }); }
+    function rowBtn(text, fn) { var b = el("button", { type: "button", cls: "cmn-word", text: text }); if (fn) b.addEventListener("click", fn); return b; }
+    var stat = el("table", { cls: "cmf-stat" }, [
+      el("caption", { cls: "cmf-sr", text: "Phase 1 lines at a glance. Today is November 29's figure; 7d is the last 7 days' average a day; 30d trend is the trend line's value today; Need is the pace the date needs; Left is what is still to do; ETA is the estimated date." }),
+      el("thead", null, [el("tr", null, ["Line", "30 days", "Today", "7d", "30d trend", "Need", "Left", "Collected", "ETA"].map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+      el("tbody", null, [
+        el("tr", null, [el("th", { scope: "row" }, [rowBtn("Programs", function () { cc._open && cc._open("programs"); })]), el("td", null, [spark(TW.map(function (q) { return q.vp == null ? null : q.v; }), cs.axMax)]),
+          td(lastP.v == null ? "" : fmt(lastP.v) + (lastP.v > cs.axMax ? "*" : "")), td(r(cs.p7) + "/d"), td(r(cs.trendNow) + "/d"), td(r(cs.need) + "/d"), td(fmt(P.left)),
+          el("td", null, share == null ? [] : [el("span", { cls: "cmf-breadth" }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (share * 100).toFixed(1) + "%" })]), Math.round(share * 100) + "%"])]),
+          td(E.doneN == null ? "TBA" : sd(E.doneN), "cmf-eta-cell")]),
+        el("tr", null, [el("th", { scope: "row" }, [rowBtn("Courses w/ SLOs", function () { cc._open && cc._open("courses"); })]), el("td", null, [spark(TW.map(function (q) { return q.slo; }))]),
+          td(lastP.slo == null ? "" : "+" + fmt(lastP.slo)), td(M.slo7 && M.slo7.pace != null ? r(M.slo7.pace) + "/d" : ""), td(sloTrend == null ? "" : r(sloTrend) + "/d"), td(sloNeed == null ? "" : r(sloNeed) + "/d"), td(Co.sloLeft == null ? "" : fmt(Co.sloLeft)),
+          el("td", null, Co.active > 0 && Co.slo != null ? [el("span", { cls: "cmf-breadth", title: fmt(Co.slo) + " of " + fmt(Co.active) + " courses in Active programs have SLOs" }, [el("span", { cls: "cmf-breadth-track", "aria-hidden": "true" }, [el("span", { cls: "cmf-breadth-fill", style: "width:" + (Co.slo / Co.active * 100).toFixed(1) + "%" })]), Math.round(Co.slo / Co.active * 100) + "%"])] : []), td(sloEta == null ? "" : sd(sloEta), "cmf-eta-cell")]),
+        el("tr", null, [el("th", { scope: "row" }, [rowBtn("Curate ETA", function () { qc._open && qc._open("items"); })]), el("td", null, [spark((Q.days || []).map(function (d) { return d.v; }))]),
+          td(qs.last == null ? "" : fmt(qs.last)), td(QC.p7 == null ? "" : r(QC.p7) + "/d"), td(qs.trendNow == null ? "" : r(qs.trendNow) + "/d"), td(QC.need == null ? "TBA" : r(QC.need) + "/d"), td(QC.left == null ? "" : fmt(QC.left)), el("td", null, bar(curShare, fmt(curSet) + " of " + fmt(curOf) + " settled across the four references")), td(QC.dateN == null ? "TBA" : sd(QC.dateN), "cmf-eta-cell")])
+      ])]);
+    var sec = el("section", { cls: "cmf-eta cmf-eta-two", "aria-labelledby": "cmf-eta-h" }, [
+      el("h3", { id: "cmf-eta-h", cls: "cmf-eta-h cmf-sr", text: "Phase 1 Dates" }),
+      el("div", { cls: "cmf-dates cmf-dates-two" }, [
+        el("div", { cls: "cmf-eta-col", id: "cmf-eta-collect" }, [t1, cc]),
+        el("div", { cls: "cmf-eta-col", id: "cmf-eta-curate" }, [t2, qc])
+      ]),
+      el("div", { cls: "cmf-tablewrap cmf-statwrap", role: "region", "aria-label": "Phase 1 lines at a glance", tabindex: "0" }, [stat])
     ]);
+    /* No narrow face on this device: the house sans, a touch tighter (no web-font download either way). */
+    try {
+      var cv = document.createElement("canvas").getContext("2d"), probe = "Collect ETA: Jan 6, 2027 0123456789", have = [];
+      ["Arial Narrow", "Roboto Condensed", "Helvetica Neue Condensed"].forEach(function (f) {
+        cv.font = "12px '" + f + "', monospace"; var a1 = cv.measureText(probe).width; cv.font = "12px monospace"; var b1 = cv.measureText(probe).width;
+        cv.font = "12px '" + f + "', serif"; var a2 = cv.measureText(probe).width; cv.font = "12px serif"; var b2 = cv.measureText(probe).width;
+        if (a1 !== b1 || a2 !== b2) have.push(f);
+      });
+      document.documentElement.classList.toggle("cmf-nonarrow", !have.length);
+      sec.setAttribute("data-narrow", have.join(", ") || "none");
+    } catch (e) {}
+    return sec;
   }
 
   /* ── the daily charts (item 7): what was done each day (solid) against the daily pace the estimated date needs
@@ -551,27 +682,308 @@
     return { at: function (i) { return a0 + b * i; } };
   }
   function usd(v) { return "$" + Math.round(v).toLocaleString("en-US"); }
+  /* (Sam, 2026-11-29 8:30 PM PT): a line's sidebar. A click on a line (the nearest line to the pointer, on that
+     day), Enter on the focused chart, or a line's name in the legend opens it in the Jobs sidebar's slot, in the Jobs
+     panel's look; Jobs comes back when it closes. Close or Esc closes it, and focus returns to the chart. */
+  var LINE_PANEL = null;
+  function closeLinePanel() {
+    var S = LINE_PANEL; if (!S) return;
+    LINE_PANEL = null;
+    if (S.aside.parentNode) S.aside.parentNode.removeChild(S.aside);
+    var jobs = document.getElementById("cmf-jobs"), page = document.querySelector(".cmf-page");
+    if (jobs && !S.jobsHidden) jobs.removeAttribute("hidden");
+    if (page && S.jobsOff) page.classList.add("cmf-jobs-off");
+    if (page) { if (S.w) page.style.setProperty("--cmf-jobs-w", S.w); else page.style.removeProperty("--cmf-jobs-w"); }
+    document.removeEventListener("keydown", S.esc, true);
+    if (S.back && S.back.focus) S.back.focus();
+  }
+  function openLinePanel(spec) {
+    var page = document.querySelector(".cmf-page");
+    if (!page) return;
+    var back = LINE_PANEL ? LINE_PANEL.back : spec.back;
+    var keep = LINE_PANEL ? { jobsHidden: LINE_PANEL.jobsHidden, jobsOff: LINE_PANEL.jobsOff, w: LINE_PANEL.w } : null;
+    if (LINE_PANEL) { LINE_PANEL.back = null; closeLinePanel(); }
+    var jobs = document.getElementById("cmf-jobs");
+    var S = { back: back, jobsHidden: keep ? keep.jobsHidden : !!(jobs && jobs.hasAttribute("hidden")), jobsOff: keep ? keep.jobsOff : page.classList.contains("cmf-jobs-off") };
+    var close = el("button", { type: "button", cls: "cmn-word cmf-jobs-close", id: "cmf-line-close", text: "Close" });
+    close.addEventListener("click", closeLinePanel);
+    var kids = [p(/^Phase 1 /.test(spec.path) ? [onPage("cmf-card-plan", "Phase 1"), spec.path.slice(7)] : [spec.path], "cmf-jobs-path")];
+    var body = [];
+    (spec.paras || []).forEach(function (t) { body.push(p([t], "cmf-line-p")); });
+    if (spec.day && spec.day.length) {
+      body.push(el("h3", { cls: "cmf-line-h3", text: spec.dayTitle }));
+      body.push(el("dl", { cls: "cmf-line-dl" }, [].concat.apply([], spec.day.map(function (r) { return [el("dt", { text: r[0] }), el("dd", { text: r[1] })]; }))));
+    }
+    if (spec.table) {
+      body.push(el("h3", { cls: "cmf-line-h3", text: spec.table.title }));
+      body.push(el("div", { cls: "cmf-tablewrap", role: "region", "aria-label": spec.table.title, tabindex: "0" }, [el("table", { cls: "cmf-table" }, [
+        el("thead", null, [el("tr", null, spec.table.heads.map(function (h) { return el("th", { scope: "col", text: h }); }))]),
+        el("tbody", null, spec.table.rows.map(function (r) { return el("tr", { cls: r.hit ? "cmf-line-hit" : null }, [el("th", { scope: "row", text: r.cells[0] })].concat(r.cells.slice(1).map(function (c) { return el("td", { text: c }); }))); }))])]));
+    }
+    if (spec.others && spec.others.length) body.push(p(["Other lines: "].concat([].concat.apply([], spec.others.map(function (o, k) {
+      var b = el("button", { type: "button", cls: "cmn-word", text: o.name }); b.addEventListener("click", o.open);
+      return k ? [", ", b] : [b]; }))), "cmf-line-others"));
+    var aside = el("aside", { cls: "cmf-jobs cmf-line", id: "cmf-line", "aria-labelledby": "cmf-line-h" }, [
+      el("div", { cls: "cmf-jobs-col" }, [
+        el("div", { cls: "cmf-jobs-head" }, [el("div", { cls: "cmf-jobs-top" }, kids.concat([close])),
+          el("h2", { id: "cmf-line-h", cls: "cmf-jobs-h", tabindex: "-1", text: spec.title })]),
+        el("div", { cls: "cmf-jobs-in" }, body)])]);
+    if (jobs) jobs.setAttribute("hidden", "");
+    S.w = keep ? keep.w : page.style.getPropertyValue("--cmf-jobs-w");
+    page.style.setProperty("--cmf-jobs-w", "340px");
+    page.classList.remove("cmf-jobs-off");
+    page.insertBefore(aside, page.firstChild);
+    S.aside = aside;
+    S.esc = function (e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeLinePanel(); } };
+    document.addEventListener("keydown", S.esc, true);
+    LINE_PANEL = S;
+    var hit = aside.querySelector(".cmf-line-hit"); if (hit && hit.scrollIntoView) hit.scrollIntoView({ block: "nearest" });
+    var h = document.getElementById("cmf-line-h"); if (h) h.focus();
+  }
+  /* The nearest line to a pointer's height on one day: lines = [{ key, at(i) -> drawn value or null }]. */
+  function nearestLine(lines, i, yPx, toPx) {
+    var best = null;
+    lines.forEach(function (L) { var v = L.at(i); if (v == null) return; var d = Math.abs(toPx(v) - yPx); if (!best || d < best.d) best = { key: L.key, d: d }; });
+    return best ? best.key : null;
+  }
+  /* Direct labels at a plot's right edge (no legend): [{ t, v }], y from the chart's scale in a 120-unit box; nudged
+     apart so two never overlap. */
+  function directLabels(box, items, yOf) {
+    var L = items.filter(function (q) { return q.v != null; }).map(function (q) { return { t: q.t, y: yOf(q.v) }; }).sort(function (a, b) { return a.y - b.y; });
+    /* Labels are ~11px tall; the plot is 75px for 120 units, so keep them 19 units apart and inside the plot. */
+    var G = 19, lo = 6, hi = 116;
+    for (var k = 1; k < L.length; k++) if (L[k].y - L[k - 1].y < G) L[k].y = L[k - 1].y + G;
+    if (L.length && L[L.length - 1].y > hi) { L[L.length - 1].y = hi; for (var j = L.length - 2; j >= 0; j--) if (L[j + 1].y - L[j].y < G) L[j].y = L[j + 1].y - G; }
+    L.forEach(function (q) { q.y = Math.max(lo, q.y); });
+    L.forEach(function (q) { box.appendChild(el("span", { cls: "cmf-dlab", "aria-hidden": "true", text: q.t, style: "right:0;top:" + (q.y / 120 * 100).toFixed(1) + "%" })); });
+  }
   function chart(M) {
-    /* No cost panel (Sam, S723, 2026-11-24: "delete the bar graph on collection widget. we just need the trend line"). */
-    return dailyChart({ sfx: "", days: M.days.map(function (d) { return { n: d.n, v: d.programs }; }), need: M.needPace,
-      cost: false, axis: "Program records a day", what: "program records collected", none: "no count of program records",
-      solid: "Solid line: program records collected that day", col: "Program records collected",
-      caption: function (a, b) { return "Program records collected each day, " + a + " to " + b + ": the day’s rise in complete Active program records."; } });
+    /* (Sam, 2026-11-29): two solid lines on one programs-a-day axis, projected to the Data Collection date.
+       Programs: the day's rise in complete, plus named-gap programs on the day a census first listed them, plus the
+       programs a later rule day collected (asterisked above the ordinary scale, out of the pace and the trend). Courses: the day's rise in courses with SLOs on Active programs, drawn at 10 courses to 1 program.
+       No bars, no cost panel. */
+    var D = M.two, h = D.length, E = M.collectEta, P = M.programs, need = M.needPace, T = trendOf(D.map(function (d) { return { v: d.vp }; }));
+    var F = E.doneN != null && E.doneN > M.lastN ? E.doneN - M.lastN : 0, N = h + F, W = 600, H1 = 120;
+    var p7 = M.pace7, p7from = P.fromN != null ? P.fromN - D[0].n : null;
+    function nOf(i) { return D[0].n + i; }
+    function tAt(i) { return T ? Math.max(0, T.at(i)) : null; }
+    var max1 = 1;
+    /* The axis from the ordinary days only (Sam, 8:21 PM PT): a rule day's extra programs never set it. */
+    D.forEach(function (d) { if (d.vp != null) max1 = Math.max(max1, d.vp); if (d.cv != null) max1 = Math.max(max1, d.cv); });
+    if (need != null) max1 = Math.max(max1, need);
+    if (p7 != null) max1 = Math.max(max1, p7);
+    if (T) max1 = Math.max(max1, tAt(0), tAt(N - 1));
+    var axMax = max1; max1 = max1 * 1.15;   /* headroom above the tallest point, so the asterisk sits clear of it */
+    function x(i) { return (i + 0.5) * W / N; }
+    function y1(v) { return H1 - Math.max(0, Math.min(v, axMax)) / max1 * (H1 - 6); }
+    var top = svgEl("svg", { viewBox: "0 0 " + W + " " + H1, preserveAspectRatio: "none", "class": "cmf-plot", "aria-hidden": "true" });
+    [0.25, 0.5, 0.75].forEach(function (f) { top.appendChild(svgEl("line", { x1: 0, x2: W, y1: (H1 * f).toFixed(1), y2: (H1 * f).toFixed(1), "class": "cmf-grid" })); });
+    top.appendChild(svgEl("line", { x1: 0, x2: W, y1: H1, y2: H1, "class": "cmf-base" }));
+    function path(key, cls) {
+      var d = "", pen = false;
+      D.forEach(function (r, i) { if (r[key] == null) { pen = false; return; } d += (pen ? " L" : " M") + x(i).toFixed(1) + " " + y1(r[key]).toFixed(1); pen = true; });
+      if (d) top.appendChild(svgEl("path", { d: d.trim(), "class": cls }));
+    }
+    if (need != null) top.appendChild(svgEl("line", { x1: x(0).toFixed(1), x2: x(N - 1).toFixed(1), y1: y1(need).toFixed(1), y2: y1(need).toFixed(1), "class": "cmf-l-need" }));
+    if (T) top.appendChild(svgEl("line", { x1: x(0).toFixed(1), x2: x(N - 1).toFixed(1), y1: y1(tAt(0)).toFixed(1), y2: y1(tAt(N - 1)).toFixed(1), "class": "cmf-l-trend" }));
+    if (p7 != null && p7from != null) top.appendChild(svgEl("line", { x1: x(p7from).toFixed(1), x2: x(N - 1).toFixed(1), y1: y1(p7).toFixed(1), y2: y1(p7).toFixed(1), "class": "cmf-l-pace7" }));
+    path("cv", "cmf-l-course");
+    path("v", "cmf-l-actual");
+    D.forEach(function (r, i) {
+      if (r.cv == null) return;
+      var cx = x(i), cy = y1(r.cv), s = 3.2;
+      top.appendChild(svgEl("path", { d: "M" + cx.toFixed(1) + " " + (cy - s).toFixed(1) + " L" + (cx + s).toFixed(1) + " " + cy.toFixed(1) + " L" + cx.toFixed(1) + " " + (cy + s).toFixed(1) + " L" + (cx - s).toFixed(1) + " " + cy.toFixed(1) + " Z", "class": "cmf-dot-course" }));
+    });
+    var stars = [];
+    D.forEach(function (r, i) {
+      if (r.v == null) return;
+      if (r.v > axMax) { stars.push(i); return; }   /* the line stops at the ordinary scale; an asterisk, not a dot */
+      top.appendChild(svgEl("circle", { cx: x(i).toFixed(1), cy: y1(r.v).toFixed(1), r: 2.5, "class": "cmf-dot" }));
+    });
+    top.appendChild(svgEl("line", { x1: x(h - 1).toFixed(1), x2: x(h - 1).toFixed(1), y1: 0, y2: H1, "class": "cmf-l-today" }));
+    var mark = svgEl("line", { y1: 0, y2: H1, "class": "cmf-mark" });
+    top.appendChild(mark);
+    function a(v) { return "about " + fmt(Math.round(v)) + " a day"; }
+    function lines(i) {
+      var out = [];
+      if (need != null) out.push("pace needed " + a(need));
+      if (T) out.push("30-day trend" + (i >= h ? ", continued, " : " ") + a(tAt(i)));
+      if (p7 != null && p7from != null && i >= p7from) out.push("last 7 days’ pace" + (i >= h ? ", continued, " : " ") + a(p7));
+      return out;
+    }
+    function dayWords(i) {
+      var n = nOf(i), lead = longDate(n) + (n === E.doneN ? ", the estimated date" : "") + ":";
+      if (i >= h) return lead + " no collection yet. " + cap(lines(i).join("; ")) + ".";
+      var r = D[i], out = [];
+      if (r.v == null) out.push("no count of programs");
+      else out.push(fmt(r.v) + " programs collected (complete rose " + fmt(r.complete) + (r.named ? ", and " + fmt(r.named) + " were first collected with a named gap" : "") + (r.bar ? ", and " + fmt(r.bar) + " were collected when the confidence-bar rule began counting them, the no-hard-gates rule of November 28" : "") + ")" + (r.v > axMax ? "; the line stops at the ordinary scale, marked with an asterisk" : ""));
+      if (r.rule) out.push(ruleWords(r));
+      out.push(r.slo == null ? "no count of courses that day" : "courses with SLOs rose " + fmt(r.slo) + " (drawn at " + fmt(Math.round(r.cv * 10) / 10) + "), courses with objectives rose " + fmt(r.obj));
+      return lead + " " + out.concat(lines(i)).join("; ") + ".";
+    }
+    function ruleWords(r) {
+      var earlier = r.gaps - r.named;
+      return firstRule(r) ? "the count of programs collected with a gap noted rose " + fmt(r.gaps) + " because a counting rule began counting them; " + fmt(earlier) + " of them are drawn on the days they first appeared"
+        : "the " + fmt(r.bar) + " stay out of the pace, the trend and the date";
+    }
+    function firstRule(r) { var f = D.filter(function (q) { return q.rule; })[0]; return f === r; }
+    function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+    var readout = el("p", { cls: "cmf-readout cmf-sr", id: "cmf-readout", "aria-live": "polite" });
+    var cur = h - 1;
+    function show(i) { cur = Math.max(0, Math.min(N - 1, i)); mark.setAttribute("x1", x(cur).toFixed(1)); mark.setAttribute("x2", x(cur).toFixed(1)); readout.textContent = dayWords(cur); }
+    function pct(i) { return (x(i) / W * 100).toFixed(2) + "%"; }
+    var ax = el("div", { cls: "cmf-axis cmf-axis-x2" }, [
+      el("span", { text: shortDay(nOf(0)), style: "left:0" }),
+      el("span", { text: shortDay(nOf(h - 1)) + " today", style: "left:" + pct(h - 1) + ";transform:translateX(-50%)" }),
+      F ? el("span", { text: shortDay(nOf(N - 1)) + ", " + new Date(nOf(N - 1) * 86400000).getUTCFullYear() + " ETA", style: "right:0" }) : null]);
+    var plotbox = el("div", { cls: "cmf-plotbox" }, [top].concat(stars.map(function (i) { return el("span", { cls: "cmf-star", "aria-hidden": "true", text: "*", style: "left:" + pct(i) + ";top:" + (y1(axMax) / H1 * 100).toFixed(1) + "%" }); })));
+    var ends = [];
+    if (need != null) ends.push({ t: "Need " + fmt(Math.round(need)), v: need });
+    if (p7 != null) ends.push({ t: "7d " + fmt(Math.round(p7)), v: p7 });
+    if (T) ends.push({ t: "Trend " + fmt(Math.round(tAt(N - 1))), v: tAt(N - 1) });
+    directLabels(plotbox, ends, function (v) { return y1(v) / H1 * 120; });
+    stars.forEach(function (i) { plotbox.appendChild(el("span", { cls: "cmf-dlab cmf-dlab-at", "aria-hidden": "true", text: fmt(D[i].v), style: "left:calc(" + pct(i) + " + 7px);top:" + (y1(axMax) / H1 * 100).toFixed(1) + "%" })); });
+    var plots = el("div", { cls: "cmf-plots", tabindex: "0", role: "group", id: "cmf-plots",
+      "aria-label": "Programs a day, with courses with SLOs drawn at 10 to 1, " + longDate(nOf(0)) + " to " + longDate(nOf(h - 1)) + (F ? ", continued to " + longDate(nOf(N - 1)) : "") + ". The left and right arrow keys read one day at a time; Enter opens the programs line’s sidebar.", "aria-describedby": "cmf-readout" }, [
+      el("p", { cls: "cmf-axis cmf-sr", text: "Programs a day, up to " + fmt(Math.round(axMax)) + " (courses with SLOs drawn at 10 to 1)" }),
+      plotbox, ax]);
+    /* Lines a click can open, nearest to the pointer on that day (drawn values). */
+    var LINES = [
+      { key: "programs", at: function (i) { return i < h && D[i].v != null ? Math.min(D[i].v, axMax) : null; } },
+      { key: "courses", at: function (i) { return i < h ? D[i].cv : null; } },
+      { key: "need", at: function () { return need; } },
+      { key: "trend", at: function (i) { return T ? tAt(i) : null; } },
+      { key: "pace7", at: function (i) { return p7 != null && p7from != null && i >= p7from ? p7 : null; } }];
+    var NAMES = { programs: "Programs", courses: "Courses with SLOs", need: "Pace needed", trend: "30-day trend", pace7: "Last 7 days’ pace" };
+    function figure(key, i) {
+      var r = i < h ? D[i] : null;
+      if (key === "programs") return r && r.v != null ? fmt(r.v) + (r.v > axMax ? "*" : "") : "no collection yet";
+      if (key === "courses") return r ? (r.slo == null ? "no count" : fmt(r.slo) + " (drawn at " + fmt(Math.round(r.cv * 10) / 10) + ")") : "no count";
+      if (key === "need") return need == null ? "TBA" : "about " + fmt(Math.round(need)) + " a day";
+      if (key === "trend") return T ? "about " + fmt(Math.round(tAt(i))) + " a day" : "TBA";
+      return p7 != null ? "about " + fmt(Math.round(p7)) + " a day" : "TBA";
+    }
+    var tip = el("div", { cls: "cmf-tip", "aria-hidden": "true", hidden: true });
+    plotbox.appendChild(tip);
+    function at(e) {
+      var r = top.getBoundingClientRect(); if (!r.width) return null;
+      var i = Math.max(0, Math.min(N - 1, Math.floor((e.clientX - r.left) / r.width * N)));
+      var key = nearestLine(LINES, i, e.clientY - r.top, function (v) { return y1(v) / H1 * r.height; }) || "programs";
+      return { i: i, key: key, x: e.clientX - r.left, w: r.width };
+    }
+    function tipShow(t) {
+      var r = t.i < h ? D[t.i] : null, star = t.key === "programs" && r && r.v > axMax;
+      tip.textContent = "";
+      tip.appendChild(el("span", { text: shortDay(nOf(t.i)) + ": " + NAMES[t.key] + " " + figure(t.key, t.i) }));
+      if (star) tip.appendChild(el("span", { text: "* stops at the scale; " + fmt(r.bar) + " by the confidence-bar rule" }));
+      tip.style.left = Math.max(0, Math.min(t.x, t.w - 10)) + "px";
+      tip.style.transform = t.x > t.w / 2 ? "translateX(-100%)" : "none";
+      tip.removeAttribute("hidden");
+    }
+    plots.addEventListener("mousemove", function (e) { var t = at(e); if (!t) return; show(t.i); tipShow(t); });
+    plots.addEventListener("mouseleave", function () { tip.setAttribute("hidden", ""); });
+    plots.addEventListener("click", function (e) { var t = at(e); if (!t) return; show(t.i); openLinePanel(spec(t.key, t.i)); });
+    plots.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); openLinePanel(spec("programs", cur)); return; }
+      var k = e.key, to = k === "ArrowLeft" ? cur - 1 : k === "ArrowRight" ? cur + 1 : k === "Home" ? 0 : k === "End" ? N - 1 : null;
+      if (to == null) return; e.preventDefault(); show(to);
+    });
+    /* A line's sidebar: a short explanation, the day's figures, a compact table, the other lines as words. */
+    function spec(key, i) {
+      var r = i < h ? D[i] : null, rowsOf, heads, paras, day = [];
+      function hist(f) { return D.map(function (q, j) { return { hit: j === i, cells: [shortDay(q.n)].concat(f(q, j)) }; }); }
+      if (key === "programs") {
+        paras = ["Solid line, round dots. Each day: the rise in complete, plus programs first listed as collected with a named gap that day. Issuer skills are not on it.",
+          firstDays.length ? firstDays.join(", ") + ": the gap-noted total began counting (" + fmt(D.filter(function (q) { return q.firstRule; })[0].gaps) + "); those programs are drawn on the days they first appeared." : "",
+          barDays.length ? "* " + barDays.map(function (q) { return shortDay(q.n); }).join(", ") + ": the line stops at the ordinary scale; " + barDays.map(function (q) { return fmt(q.bar); }).join(", ") + " more were collected when the confidence-bar rule began (the no-hard-gates rule of November 28). Out of the pace, trend and date." : ""];
+        if (r) day = day.concat([["Drawn", r.v == null ? "no count" : fmt(r.v)], ["Complete rose", fmt(r.complete)], ["Named gap, first listed", fmt(r.named)]].concat(r.bar ? [["Confidence-bar rule", fmt(r.bar)]] : []));
+        heads = ["Day", "Drawn", "Complete", "Named gap"].concat(barDays.length ? ["Bar rule"] : []);
+        rowsOf = hist(function (q) { return [q.v == null ? "no count" : fmt(q.v), fmt(q.complete), fmt(q.named)].concat(barDays.length ? [q.bar ? fmt(q.bar) : ""] : []); });
+      } else if (key === "courses") {
+        paras = ["Thin solid line, open diamonds. The rise in courses with SLOs on Active programs, drawn at 10 courses to 1 program. The objective-course rise is beside it. No course date."];
+        if (r) day = day.concat([["SLO courses rose", r.slo == null ? "no count" : fmt(r.slo)], ["Drawn at", r.cv == null ? "" : fmt(Math.round(r.cv * 10) / 10)], ["Objective courses rose", r.obj == null ? "no count" : fmt(r.obj)]]);
+        heads = ["Day", "SLO", "Objective"];
+        rowsOf = hist(function (q) { return [q.slo == null ? "no count" : fmt(q.slo), q.obj == null ? "no count" : fmt(q.obj)]; });
+        var f0 = D.findIndex(function (q) { return q.slo != null; }); if (f0 > 0) rowsOf = rowsOf.slice(f0);
+      } else {
+        paras = [key === "need" ? "Dashed line, flat to the date: the daily pace the estimated date needs (about " + fmt(P.left) + " programs left)."
+          : key === "trend" ? "Dotted line: the 30-day trend of programs, continued to the date. The confidence-bar rule's programs are out."
+          : "Dash-dot line, flat: the last 7 days’ pace of programs, continued to the date. This pace sets the date. The confidence-bar rule's programs are out."];
+        day.push([NAMES[key], figure(key, i)]);
+        heads = ["Day", NAMES[key]]; rowsOf = [];
+        var pick = key === "pace7" ? function (j) { return j >= p7from && j < h; } : function (j) { return j === 0 || j === h - 1 || j === N - 1 || (j > h - 1 && (j - (h - 1)) % 7 === 0); };
+        for (var j = 0; j < N; j++) if (pick(j) || j === i) rowsOf.push({ hit: j === i, cells: [shortDay(nOf(j)) + (j === h - 1 ? ", today" : nOf(j) === E.doneN ? ", date" : ""), figure(key, j)] });
+      }
+      paras.push("Scale: up to " + fmt(Math.round(axMax)) + " programs a day; courses at 10 to 1.");
+      return { back: plots, path: "Phase 1 Dates / Collect", title: NAMES[key], paras: paras.filter(Boolean),
+        dayTitle: longDate(nOf(i)) + (i >= h ? ", no collection yet" : ""), day: day, table: { title: "By day", heads: heads, rows: rowsOf },
+        others: Object.keys(NAMES).filter(function (k) { return k !== key; }).map(function (k) { return { name: NAMES[k], open: function () { openLinePanel(spec(k, i)); } }; }) };
+    }
+    show(cur);
+    var ruleDays = D.filter(function (r) { return r.rule; }).map(function (r) { return shortDay(r.n); });
+    var firstDays = D.filter(function (r) { return r.rule && r.firstRule; }).map(function (r) { return shortDay(r.n); });
+    var barDays = D.filter(function (r) { return r.bar; });
+    function li(cls, text) { return el("li", null, [el("span", { cls: "cmf-key " + cls, "aria-hidden": "true" }), text]); }
+    var legend = el("ul", { cls: "cmf-legend cmf-sr" }, [
+      li("cmf-key-actual", "Solid line, round dots: programs collected that day"),
+      li("cmf-key-course", "Thin solid line, open diamonds: courses with SLOs that day, 10 courses to 1 program"),
+      li("cmf-key-need", need != null ? "Dashed line: daily pace needed for the estimated date" : "Dashed line: daily pace needed, TBA while the date is TBA"),
+      li("cmf-key-trend", T ? "Dotted line: 30-day trend of programs, continued" : "Dotted line: trend, TBA"),
+      p7 != null ? li("cmf-key-pace7", "Dash-dot line: the last 7 days’ pace of programs, continued") : null,
+      li("cmf-key-today", "Upright line: today"),
+      firstDays.length ? el("li", null, [firstDays.join(", ") + ": a counting rule began counting programs collected with a named gap; they are drawn on the days they first appeared"]) : null,      stars.length ? el("li", null, [el("span", { cls: "cmf-key cmf-key-star", "aria-hidden": "true", text: "*" }), "Asterisk: the line stops at the ordinary scale that day; the table holds the full count"]) : null
+    ]);
+    var heads = ["Day", "Programs drawn", "Complete rose", "Named gap, first listed", "Gap-noted count rose", "SLO courses rose", "Objective courses rose", "Pace needed", "30-day trend", "Last 7 days’ pace"];
+    var rows = [];
+    for (var i = 0; i < N; i++) {
+      var r = i < h ? D[i] : null, L = function (v) { return v == null ? "no count" : fmt(v); };
+      var cells = r ? [L(r.v), L(r.complete), fmt(r.named), r.gaps == null ? "no count" : r.rule ? fmt(r.gaps) + (firstRule(r) ? ", a counting rule began (" + fmt(r.gaps - r.named) + " drawn on earlier days)" : ": collected by the confidence-bar rule, drawn, out of pace and trend") : fmt(r.gaps), L(r.slo), L(r.obj)]
+        : null;
+      var tail = [need == null ? "TBA" : fmt(Math.round(need)), T ? fmt(Math.round(tAt(i))) : "TBA", p7 != null && p7from != null && i >= p7from ? fmt(Math.round(p7)) : ""];
+      rows.push(el("tr", null, [el("th", { scope: "row", cls: r ? null : "cmf-future", text: shortDay(nOf(i)) + (nOf(i) === E.doneN ? ", estimated date" : "") })]
+        .concat(cells ? cells.map(function (c) { return el("td", { text: c }); }) : [el("td", { cls: "cmf-future", colspan: "6", text: "no collection yet" })])
+        .concat(tail.map(function (c) { return el("td", { cls: r ? null : "cmf-future", text: c }); }))));
+    }
+    var table = el("table", { cls: "cmf-table" }, [
+      el("caption", { text: "Daily figures, " + longDate(nOf(0)) + " to " + longDate(nOf(h - 1)) + (F ? ", then the lines continued to " + longDate(nOf(N - 1)) : "") }),
+      el("thead", null, [el("tr", null, heads.map(function (t) { return el("th", { scope: "col", text: t }); }))]),
+      el("tbody", null, rows)]);
+    var FIG = el("figure", { cls: "cmf-chart" }, [
+      el("figcaption", { cls: "cmf-sr", text: "Programs collected each day, " + longDate(nOf(0)) + " to " + longDate(nOf(h - 1)) + ": the rise in complete, plus programs collected with a named gap on the day a census first listed them, not the day the total began counting them. " + (barDays.length ? "* On " + barDays.map(function (r) { return shortDay(r.n); }).join(", ") + " the line stops at the ordinary scale: " + barDays.map(function (r) { return fmt(r.bar); }).join(", ") + " more programs were collected that day when the confidence-bar rule began counting them (the no-hard-gates rule of November 28); a rule-change day stays out of the pace, the trend and the date." : "") + " Courses with SLOs on Active programs are drawn at 10 to 1 so they do not dwarf programs; the rise in courses with objectives is in the table. Issuer skills are not on this chart. The graph continues to the estimated date: the solid lines end today, dashed is the pace the date needs, dotted is the 30-day trend, and dash-dot is the last 7 days’ pace." }),
+      plots, readout, legend,
+      el("details", { cls: "cmf-tablefold" }, [el("summary", { text: "Daily figures table" }),
+        el("div", { cls: "cmf-tablewrap", role: "region", "aria-label": "Daily figures table", tabindex: "0" }, [table])])
+    ]);
+    FIG._stats = { p7: p7, need: need, slope: T ? T.at(1) - T.at(0) : null, trendNow: T ? tAt(h - 1) : null, last: D[h - 1], axMax: axMax };
+    FIG._open = function (key) { openLinePanel(spec(key, h - 1)); };
+    return FIG;
   }
   function curationChart(M) {
     var Q = M.curation;
     if (!Q.days || !Q.days.length) return p(["The daily curation chart is TBA: the daily series of the Commons references could not be read."], "cmf-muted");
-    return dailyChart({ sfx: "-cur", days: Q.days, need: Q.need, cost: false, axis: "Items curated a day", what: "items curated", none: "no count of curation",
+    var cvals = Q.days.filter(function (d) { return d.v != null; }), c30 = cvals.length ? cvals.reduce(function (s, d) { return s + d.v; }, 0) / cvals.length : null;
+    var last7 = Q.days.slice(-7), c7ok = last7.every(function (d) { return d.v != null; }), c7 = c7ok ? last7.reduce(function (s, d) { return s + d.v; }, 0) / 7 : null;
+    var cLeft = typeof Q.left === "number" ? Q.left : null, cDate = cLeft != null && c30 > 0 ? Q.lastN + Math.ceil(cLeft / c30) : null;
+    var cNeed = cDate != null && cDate > Q.lastN ? cLeft / (cDate - Q.lastN) : null;
+    var FIGC = dailyChart({ sfx: "-cur", days: Q.days, need: cNeed, future: cDate != null ? cDate - Q.lastN : 0, cost: false,
+      panel: { path: "Phase 1 Dates / Curate", itemsTitle: "Curate ETA", words: {
+        items: "Solid line. Exhibit titles, course cards, credit-recommendation wordings and common subjects settled or set aside that day, summed.",
+        need: cNeed != null ? "Dashed line, flat to the date: the daily pace the date needs (" + fmt(cLeft) + " left over " + fmt(cDate - Q.lastN) + " days)." : "Dashed line: TBA while the date is TBA, so it is not drawn.",
+        trend: "Dotted line: the 30-day trend of items curated, continued to the date.",
+        date: cDate != null ? "Date: " + fmt(cLeft) + " left (exhibit titles, course cards and credit-recommendation wordings still open) at the 30-day average of " + fmt(Math.round(c30)) + " a day, all four references summed. Daily curation is lumpy: one bulk day (Nov 19, 10,725) carries most of it; the last 7 days average " + (c7 == null ? "TBA" : fmt(Math.round(c7))) + " a day." : "" } }, axis: "Items curated a day", what: "items curated", none: "no count of curation",
       solid: "Solid line: items curated that day", col: "Items curated",
       caption: function (a, b) { return "Items curated each day, " + a + " to " + b + ": exhibit titles, course cards, credit-recommendation wordings and common subjects settled or set aside, summed."; } });
+    FIGC._stats = (FIGC.querySelector(".cmf-plots") || {})._stats || {}; FIGC._open = (FIGC.querySelector(".cmf-plots") || {})._open;
+    FIGC._cur = { left: cLeft, p30: c30, p7: c7, dateN: cDate, need: cNeed, refs: Q.refs, lastN: Q.lastN };
+    return FIGC;
   }
   function dailyChart(o) {
-    var D = o.days, n = D.length, W = 600, H1 = 120, H2 = 120, need = o.need, T = trendOf(D), sfx = o.sfx;
+    var D = o.days, n = D.length, W = 600, H1 = 120, H2 = 120, need = o.need, T = trendOf(D), sfx = o.sfx, NN = n + (o.future || 0);
     var max1 = 1, max2 = 1;
     D.forEach(function (d) { if (d.v != null) max1 = Math.max(max1, d.v); if (d.cost) max2 = Math.max(max2, d.cost.usd); });
     if (need != null) max1 = Math.max(max1, need);
-    if (T) max1 = Math.max(max1, T.at(0), T.at(n - 1));
-    function x(i) { return (i + 0.5) * W / n; }
+    if (T) max1 = Math.max(max1, T.at(0), T.at(NN - 1));
+    function x(i) { return (i + 0.5) * W / NN; }
     function y1(v) { return H1 - Math.max(0, v) / max1 * (H1 - 6); }
     var top = svgEl("svg", { viewBox: "0 0 " + W + " " + H1, preserveAspectRatio: "none", "class": "cmf-plot", "aria-hidden": "true" });
     top.appendChild(svgEl("line", { x1: 0, x2: W, y1: H1, y2: H1, "class": "cmf-base" }));
@@ -582,8 +994,9 @@
     });
     if (d) top.appendChild(svgEl("path", { d: d.trim(), "class": "cmf-l-actual" }));
     D.forEach(function (r, i) { if (r.v != null) top.appendChild(svgEl("circle", { cx: x(i).toFixed(1), cy: y1(r.v).toFixed(1), r: 2.5, "class": "cmf-dot" })); });
-    if (need != null) top.appendChild(svgEl("line", { x1: x(0).toFixed(1), x2: x(n - 1).toFixed(1), y1: y1(need).toFixed(1), y2: y1(need).toFixed(1), "class": "cmf-l-need" }));
-    if (T) top.appendChild(svgEl("line", { x1: x(0).toFixed(1), x2: x(n - 1).toFixed(1), y1: y1(T.at(0)).toFixed(1), y2: y1(T.at(n - 1)).toFixed(1), "class": "cmf-l-trend" }));
+    if (need != null) top.appendChild(svgEl("line", { x1: x(0).toFixed(1), x2: x(NN - 1).toFixed(1), y1: y1(need).toFixed(1), y2: y1(need).toFixed(1), "class": "cmf-l-need" }));
+    if (T) top.appendChild(svgEl("line", { x1: x(0).toFixed(1), x2: x(NN - 1).toFixed(1), y1: y1(T.at(0)).toFixed(1), y2: y1(Math.max(0, T.at(NN - 1))).toFixed(1), "class": "cmf-l-trend" }));
+    if (NN > n) top.appendChild(svgEl("line", { x1: x(n - 1).toFixed(1), x2: x(n - 1).toFixed(1), y1: 0, y2: H1, "class": "cmf-l-today" }));
     var marks = [svgEl("line", { y1: 0, y2: H1, "class": "cmf-mark" })];
     top.appendChild(marks[0]);
     var low = null;
@@ -616,14 +1029,14 @@
     }
     var plots = el("div", { cls: "cmf-plots", tabindex: "0", role: "group", id: "cmf-plots" + sfx,
       "aria-label": o.axis + ", " + longDate(D[0].n) + " to " + longDate(D[n - 1].n) + ". The left and right arrow keys read one day at a time.", "aria-describedby": "cmf-readout" + sfx }, [
-      el("p", { cls: "cmf-axis", text: o.axis + ", up to " + fmt(Math.round(max1)) }), top,
+      el("p", { cls: o.panel ? "cmf-axis cmf-sr" : "cmf-axis", text: o.axis + ", up to " + fmt(Math.round(max1)) }), top,
       o.cost ? el("p", { cls: "cmf-axis", text: "Cost a day" + (o.spendRead ? ", up to " + usd(max2) : ": TBA") }) : null, low,
       el("div", { cls: "cmf-axis cmf-axis-x" }, [el("span", { text: shortDay(D[0].n) }), el("span", { text: shortDay(D[n - 1].n) })])
     ]);
     function fromPointer(e) {
       var r = plots.getBoundingClientRect ? plots.getBoundingClientRect() : null;
       if (!r || !r.width) return;
-      show(Math.floor((e.clientX - r.left) / r.width * n));
+      show(Math.floor((e.clientX - r.left) / r.width * NN));
     }
     plots.addEventListener("mousemove", fromPointer);
     plots.addEventListener("click", fromPointer);
@@ -634,7 +1047,39 @@
       show(to);
     });
     show(cur);
-    var legend = el("ul", { cls: "cmf-legend" }, [
+    if (o.panel) {
+      readout.className = "cmf-readout cmf-sr";
+      var CL = [{ key: "items", at: function (i) { return D[i].v; } }, { key: "need", at: function () { return need; } }, { key: "trend", at: function (i) { return T ? Math.max(0, T.at(i)) : null; } }];
+      var CN = { items: o.col, need: "Pace needed", trend: "30-day trend" };
+      var cfig = function (k, i) { return k === "items" ? (D[i].v == null ? "no count" : fmt(D[i].v)) : k === "need" ? (need == null ? "TBA" : "about " + fmt(Math.round(need)) + " a day") : (T ? "about " + fmt(Math.max(0, Math.round(T.at(i)))) + " a day" : "TBA"); };
+      var ctip = el("div", { cls: "cmf-tip", "aria-hidden": "true", hidden: true });
+      plots.insertBefore(el("div", { cls: "cmf-plotbox" }, [top, ctip]), plots.children[1]);
+      var cat = function (e) { var r = top.getBoundingClientRect(); if (!r.width) return null; var i = Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * NN)));
+        return { i: i, key: nearestLine(CL.filter(function (L) { return L.key !== "need" || need != null; }), i, e.clientY - r.top, function (v) { return y1(v) / H1 * r.height; }) || "items", x: e.clientX - r.left, w: r.width }; };
+      var cspec = function (k, i) {
+        return { back: plots, path: o.panel.path, title: (k === "items" && o.panel.itemsTitle) || CN[k], paras: [o.panel.words[k], k === "items" || k === "need" ? o.panel.words.date : "", "Scale: up to " + fmt(Math.round(max1)) + " " + o.what + " a day."].filter(Boolean), dayTitle: longDate(D[i].n), day: [[CN[k], cfig(k, i)]],
+          table: { title: "By day", heads: ["Day", CN[k]], rows: D.map(function (q, j) { return { hit: j === i, cells: [shortDay(q.n), cfig(k, j)] }; }) },
+          others: Object.keys(CN).filter(function (x) { return x !== k; }).map(function (x) { return { name: CN[x], open: function () { openLinePanel(cspec(x, i)); } }; }) };
+      };
+      plots.addEventListener("mousemove", function (e) { var t = cat(e); if (!t) return; ctip.textContent = shortDay(D[t.i].n) + ": " + CN[t.key] + " " + cfig(t.key, t.i);
+        ctip.style.left = Math.max(0, Math.min(t.x, t.w - 10)) + "px"; ctip.style.transform = t.x > t.w / 2 ? "translateX(-100%)" : "none"; ctip.removeAttribute("hidden"); });
+      plots.addEventListener("mouseleave", function () { ctip.setAttribute("hidden", ""); });
+      plots.addEventListener("click", function (e) { var t = cat(e); if (t) openLinePanel(cspec(t.key, t.i)); });
+      plots.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); openLinePanel(cspec("items", cur)); } });
+      var cbox = ctip.parentNode, cends = [];
+      if (NN > n) {
+        cbox.appendChild(el("span", { cls: "cmf-dlab cmf-dlab-at", "aria-hidden": "true", text: "Last " + (D[n - 1].v == null ? "TBA" : fmt(D[n - 1].v)), style: "left:calc(" + (x(n - 1) / W * 100).toFixed(2) + "% + 4px);top:" + (y1(D[n - 1].v || 0) / H1 * 100 - 6).toFixed(1) + "%" }));
+        var xa = plots.querySelector(".cmf-axis-x");
+        if (xa) { xa.className = "cmf-axis cmf-axis-x2"; xa.textContent = ""; [[shortDay(D[0].n), "left:0"], [shortDay(D[n - 1].n) + " today", "left:" + (x(n - 1) / W * 100).toFixed(2) + "%;transform:translateX(-50%)"], [shortDay(D[n - 1].n + NN - n) + ", " + new Date((D[n - 1].n + NN - n) * 86400000).getUTCFullYear() + " ETA", "right:0"]].forEach(function (q) { xa.appendChild(el("span", { text: q[0], style: q[1] })); }); }
+      } else cends.push({ t: "Last " + (D[n - 1].v == null ? "TBA" : fmt(D[n - 1].v)), v: D[n - 1].v });
+      if (T) cends.push({ t: "Trend " + fmt(Math.max(0, Math.round(T.at(NN - 1)))), v: Math.max(0, T.at(NN - 1)) });
+      if (need != null) cends.push({ t: "Need " + fmt(Math.round(need)), v: need });
+      directLabels(cbox, cends, function (v) { return y1(v) / H1 * 120; });
+      plots._stats = { last: D[n - 1].v, trendNow: T ? Math.max(0, T.at(n - 1)) : null, need: need };
+      plots._open = function (k) { openLinePanel(cspec(k, n - 1)); };
+      [0.25, 0.5, 0.75].forEach(function (f) { top.insertBefore(svgEl("line", { x1: 0, x2: W, y1: (H1 * f).toFixed(1), y2: (H1 * f).toFixed(1), "class": "cmf-grid" }), top.firstChild); });
+    }
+    var legend = el("ul", { cls: o.panel ? "cmf-legend cmf-sr" : "cmf-legend" }, [
       el("li", null, [el("span", { cls: "cmf-key cmf-key-actual", "aria-hidden": "true" }), o.solid]),
       el("li", null, [el("span", { cls: "cmf-key cmf-key-need", "aria-hidden": "true" }), need != null ? "Dashed line: daily pace needed for the estimated date" : "Dashed line: daily pace needed, TBA while the date is TBA"]),
       el("li", null, [el("span", { cls: "cmf-key cmf-key-trend", "aria-hidden": "true" }), T ? "Dotted line: trend" : "Dotted line: trend, TBA"]),
@@ -651,7 +1096,7 @@
       }))
     ]);
     return el("figure", { cls: "cmf-chart" }, [
-      el("figcaption", { text: o.caption(longDate(D[0].n), longDate(D[n - 1].n)) }),
+      el("figcaption", { cls: o.panel ? "cmf-sr" : null, text: o.caption(longDate(D[0].n), longDate(D[n - 1].n)) }),
       plots, readout, legend,
       el("details", { cls: "cmf-tablefold" }, [el("summary", { text: "Daily figures table" }),
         el("div", { cls: "cmf-tablewrap", role: "region", "aria-label": "Daily figures table" + (sfx ? ", curation" : ""), tabindex: "0" }, [table])])
@@ -2415,6 +2860,107 @@
     ".cmf-dot { fill:var(--cmf-s-programs); }",
     ".cmf-l-need { stroke:var(--cmn-ink-2); stroke-width:2; stroke-dasharray:8 5; }",
     ".cmf-l-trend { stroke:var(--cmn-muted); stroke-width:2; stroke-dasharray:2 4; stroke-linecap:round; }",
+    ".cmf-l-course { stroke:var(--mustard-text); stroke-width:1.75; }",
+    ".cmf-plot .cmf-dot-course { fill:var(--cmn-surface); stroke:var(--mustard-text); stroke-width:1.5; }",
+    ".cmf-l-pace7 { stroke:var(--cmf-s-programs); stroke-width:2; stroke-dasharray:12 3 2 3; }",
+    ".cmf-l-today { stroke:var(--cmn-ink-soft, var(--cmn-ink)); stroke-width:1; stroke-dasharray:1 2; opacity:.7; vector-effect:non-scaling-stroke; }",
+    ".cmf-l-rule { stroke:var(--cmn-heading); stroke-width:2; }",
+    ".cmf-legend .cmf-key-course { border-top:1.75px solid var(--mustard-text); position:relative; }",
+    ".cmf-legend .cmf-key-course::after { content:''; position:absolute; left:7px; top:-5.5px; width:7px; height:7px; transform:rotate(45deg); border:1.5px solid var(--mustard-text); background:var(--cmn-surface); box-sizing:border-box; }",
+    ".cmf-legend .cmf-key-pace7 { border-top:0; height:2px; background:repeating-linear-gradient(90deg, var(--cmf-s-programs) 0 12px, transparent 12px 15px, var(--cmf-s-programs) 15px 17px, transparent 17px 20px); }",
+    ".cmf-legend .cmf-key-rule { width:2px; height:9px; border:0; border-top:0; background:var(--cmn-heading); align-self:center; margin:0 10px; }",
+    ".cmf-legend .cmf-key-today { width:1.5px; height:12px; border:0; border-top:0; background:var(--cmn-heading); align-self:center; margin:0 10px; }",
+    ".cmf-axis-x2 { position:relative; height:1.3em; }",
+    ".cmf-dates.cmf-dates-two { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px 16px; }",
+    ".cmf-title1 { margin:0; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.35; color:var(--cmn-ink); }",
+    ".cmf-title-l { font-weight:400; color:var(--cmn-heading); }",
+    ".cmf-title-v { font-weight:400; color:var(--cmn-title); }",
+    ".cmf-title1 button.cmn-word.cmf-title-table { font-size:.92em; font-weight:400; min-height:0; }",
+    "#tab-commons { --cmf-narrow:'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue Condensed', var(--cmn-sans); }",
+    ".cmf-eta.cmf-eta-two { padding:8px 12px 10px; gap:4px; }",
+    ".cmf-eta-two .cmf-eta-h { font-size:.95rem; }",
+    ".cmf-eta-two .cmf-eta-col { gap:1px; }",
+    ".cmf-eta-two .cmf-plots { padding:2px 0 0; gap:0; }",
+    ".cmf-eta-two .cmf-title1, .cmf-strip, .cmf-dlab, .cmf-eta-two .cmf-axis-x2, .cmf-tip, .cmf-line .cmf-line-dl, .cmf-line .cmf-table { font-family:var(--cmf-narrow); font-stretch:condensed; font-variant-numeric:tabular-nums; }",
+    "html.cmf-nonarrow .cmf-eta-two .cmf-title1, html.cmf-nonarrow .cmf-strip, html.cmf-nonarrow .cmf-dlab, html.cmf-nonarrow .cmf-eta-two .cmf-axis-x2, html.cmf-nonarrow .cmf-tip, html.cmf-nonarrow .cmf-line .cmf-line-dl, html.cmf-nonarrow .cmf-line .cmf-table { letter-spacing:-0.02em; }",
+    ".cmf-strip { margin:0; min-width:0; font-size:11px; line-height:1.3; color:var(--cmn-ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }",
+    ".cmf-strip b, .cmf-strip .cmf-strip-v { font-weight:400; color:var(--cmn-ink); }",
+    ".cmf-dlab { position:absolute; font-size:11px; line-height:1; color:var(--cmn-ink-2); background:var(--cmn-surface); padding:0 2px; transform:translateY(-100%); pointer-events:none; white-space:nowrap; }",
+    ".cmf-dlab-at { transform:translateY(-50%); font-weight:400; color:var(--cmn-heading); }",
+    ".cmf-eta-two .cmf-axis-x2 { font-size:11px; height:1.25em; }",
+    ".cmf-eta-two .cmf-axis { font-size:11px; font-family:var(--cmf-narrow); font-stretch:condensed; font-variant-numeric:tabular-nums; }",
+    ".cmf-eta-two .cmf-l-actual { stroke-width:1.5; } .cmf-eta-two .cmf-l-course { stroke-width:1.25; }",
+    ".cmf-eta-two .cmf-l-need, .cmf-eta-two .cmf-l-trend, .cmf-eta-two .cmf-l-pace7 { stroke-width:1.25; }",
+    ".cmf-eta-two .cmf-dot { r:1.8px; } .cmf-eta-two .cmf-plot .cmf-dot-course { stroke-width:1.1; }",
+    ".cmf-eta-two .cmf-star { font-size:.95rem; }",
+    ".cmf-grid { stroke:var(--cmn-line-soft); stroke-width:1; }",
+    ".cmf-dates.cmf-dates-two { gap:0; border:1px solid var(--cmn-line); border-radius:6px; overflow:hidden; }",
+    ".cmf-dates-two > .cmf-eta-col { padding:4px 6px 2px; }",
+    ".cmf-dates-two > .cmf-eta-col + .cmf-eta-col { border-left:1px solid var(--cmn-line); }",
+    ".cmf-eta.cmf-eta-two { padding:6px 8px 8px; gap:4px; border-radius:8px; }",
+    ".cmf-eta-two .cmf-eta-h { font-size:.9rem; line-height:1.2; }",
+    ".cmf-eta-two .cmf-plot { height:75px; }",
+    ".cmf-stat { width:100%; border-collapse:collapse; font-family:var(--cmf-narrow); font-stretch:condensed; font-variant-numeric:tabular-nums; font-size:11px; line-height:1.25; border:1px solid var(--cmn-line); }",
+    ".cmf-stat th, .cmf-stat td { padding:1px 6px; height:18px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--cmn-line-soft); color:var(--cmn-ink); font-weight:400; }",
+    ".cmf-stat thead th { color:var(--cmn-muted); font-weight:400; border-bottom:1px solid var(--cmn-line); }",
+    ".cmf-stat th[scope=row], .cmf-stat thead th:first-child { text-align:left; }",
+    ".cmf-stat th[scope=row] button.cmn-word { font-size:11px; font-weight:400; min-height:0; font-family:inherit; }",
+    ".cmf-stat td.cmf-na { color:var(--cmn-muted); }",
+    /* v6 (Sam, 8:55 PM PT): the same content, less vertical padding everywhere. */
+    ".cmf-eta.cmf-eta-two { padding:3px 4px 4px; gap:3px; }",
+    ".cmf-eta-two .cmf-dates.cmf-dates-two { margin:0; }",
+    ".cmf-dates-two > .cmf-eta-col { padding:2px 5px 0; gap:0; }",
+    ".cmf-eta-two .cmf-title1 { line-height:1.15; }",
+    ".cmf-eta-two .cmf-strip { line-height:1.15; margin:0 0 1px; }",
+    ".cmf-eta-two .cmf-plots { padding:0; margin:0; gap:0; }",
+    ".cmf-eta-two .cmf-plot { margin:0; display:block; }",
+    /* Sam, 9:18 PM PT: the today lines stay inside the plot. */
+    ".cmf-eta-two svg.cmf-plot { overflow:hidden; }",
+    /* Sam, 9:19 PM PT: the one bold in the widget is the table's ETA dates. */
+    ".cmf-eta.cmf-eta-two .cmf-stat td.cmf-eta-cell { font-weight:700 !important; }",
+    ".cmf-eta-two .cmf-axis-x2 { height:13px; line-height:13px; margin:0; }",
+    ".cmf-eta-two .cmf-statwrap { margin:0; padding:0; }",
+    ".cmf-stat th, .cmf-stat td { padding:0 5px; height:17px; line-height:15px; }",
+    ".cmf-stat thead th { padding:0 5px; height:16px; }",
+    ".cmf-stat th[scope=row] button.cmn-word { padding:0; line-height:15px; outline-offset:-1px; }",
+    ".cmf-stat td svg.cmf-spark { height:12px; vertical-align:middle; display:inline-block; }",
+    ".cmf-stat .cmf-breadth { line-height:15px; }",
+    /* v7 (Sam, 8:59 PM PT): no bold anywhere in the widget; hierarchy by size and color. */
+    ".cmf-eta.cmf-eta-two, .cmf-eta.cmf-eta-two * { font-weight:400 !important; }",
+    ".cmf-eta-two .cmf-title1 { font-size:12.5px; }",
+    /* v9 (Sam, 9:06 PM PT): one size for every word in the widget, the 11px the strip, table and x labels already use. */
+    ".cmf-eta.cmf-eta-two .cmf-title1, .cmf-eta.cmf-eta-two .cmf-title1 *, .cmf-eta.cmf-eta-two .cmf-strip, .cmf-eta.cmf-eta-two .cmf-dlab, .cmf-eta.cmf-eta-two .cmf-stat, .cmf-eta.cmf-eta-two .cmf-stat *, .cmf-eta.cmf-eta-two .cmf-axis, .cmf-eta.cmf-eta-two .cmf-axis *, .cmf-eta.cmf-eta-two .cmf-tip, .cmf-eta.cmf-eta-two .cmf-tip * { font-size:10px !important; }",
+    /* (Sam, 9:07 PM PT): every word at the x-label size, including the folded daily tables and the asterisk. */
+    ".cmf-eta.cmf-eta-two .cmf-tablefold, .cmf-eta.cmf-eta-two .cmf-tablefold *, .cmf-eta.cmf-eta-two .cmf-star { font-size:10px !important; }",
+    /* (Sam, 9:10 PM PT): two points smaller on all; 9:11 PM PT: 10px throughout, one size, weight 400. */
+    ".cmf-eta.cmf-eta-two, .cmf-eta.cmf-eta-two * { font-size:10px !important; }",
+    /* v8 (Sam, 9:02 PM PT): title and stat strip on one line; the strip part stays 11px. */
+    ".cmf-title1 .cmf-strip.cmf-strip-in { display:inline; font-size:11px; line-height:inherit; overflow:visible; white-space:nowrap; }",
+    ".cmf-spark { width:56px; height:14px; display:block; overflow:visible; }",
+    ".cmf-spark path { fill:none; stroke:var(--cmf-s-programs); stroke-width:1; vector-effect:non-scaling-stroke; }",
+    ".cmf-breadth { display:inline-flex; align-items:center; gap:4px; }",
+    ".cmf-breadth-track { display:inline-block; width:36px; height:5px; background:var(--cmn-track); border:1px solid var(--cmn-line); border-radius:2px; overflow:hidden; }",
+    ".cmf-breadth-fill { display:block; height:100%; background:var(--cmf-s-programs); }",
+    ".cmf-sr { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }",
+    ".cmf-tip { position:absolute; top:0; z-index:2; display:grid; gap:1px; padding:3px 7px; font-size:.76rem; line-height:1.3; white-space:nowrap; background:var(--cmn-dialog, var(--cmn-surface)); color:var(--cmn-ink); border:1px solid var(--cmn-line); border-radius:6px; pointer-events:none; }",
+    ".cmf-tip[hidden] { display:none; }",
+    ".cmf-line .cmf-jobs-in { gap:8px; font-size:.86rem; }",
+    ".cmf-line-p { margin:0; color:var(--cmn-ink-2); line-height:1.4; }",
+    ".cmf-line-h3 { margin:4px 0 0; font-size:.8rem; font-weight:700; color:var(--cmn-heading); }",
+    ".cmf-line-dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:2px 12px; font-variant-numeric:tabular-nums; }",
+    ".cmf-line-dl dt { color:var(--cmn-muted); } .cmf-line-dl dd { margin:0; color:var(--cmn-ink); }",
+    ".cmf-line .cmf-table { min-width:0; font-size:.8rem; }",
+    ".cmf-line .cmf-table th, .cmf-line .cmf-table td { white-space:nowrap; padding:2px 10px 2px 0; }",
+    ".cmf-line .cmf-table thead th { position:sticky; top:0; background:var(--cmn-dialog, var(--cmn-surface)); }",
+    ".cmf-line .cmf-tablewrap { max-height:46vh; overflow-y:auto; }",
+    ".cmf-line-hit th, .cmf-line-hit td { font-weight:700; color:var(--cmn-heading); }",
+    ".cmf-line-others { margin:0; font-size:.84rem; color:var(--cmn-muted); }",
+    ".cmf-line-others button.cmn-word { font-size:.84rem; }",
+    ".cmf-plotbox { position:relative; }",
+    ".cmf-star { position:absolute; transform:translate(-50%, -100%); font-weight:700; font-size:1.05rem; line-height:1; color:var(--cmn-heading); pointer-events:none; }",
+    ".cmf-legend .cmf-key-star { width:22px; height:auto; border:0; border-top:0; text-align:center; font-weight:700; color:var(--cmn-heading); }",
+    ".cmf-axis-x2 span { position:absolute; top:0; white-space:nowrap; }",
+    ".cmf-table td.cmf-future, .cmf-table th.cmf-future { color:var(--cmn-ink-2); }",
     ".cmf-b-cost { fill:var(--cmn-accent); }",
     ".cmf-mark { stroke:var(--cmn-heading); stroke-width:1; stroke-opacity:.5; }",
     ".cmf-base { stroke:var(--cmn-line); stroke-width:1; }",
