@@ -1511,6 +1511,11 @@ jobs:
       - name: Harvest no-closed-list lookup census (recall and false matches)
         if: matrix.shard == 4 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/harvest_ncl_lookup_census_test.py
+      # The self-test tests its oracle (S758, the Southwestern #4001 lesson): a filed page that does not name the
+      # program, beside a found page that does, is an oracle suspect, never a false. Pure stdlib.
+      - name: Harvest lookup self-test oracle suspects
+        if: matrix.shard == 4
+        run: python3 tests/program_requirements_oracle_suspect_s758_test.py
       - name: Program requirements dated reads (the SQL's aggregate in Python, verify first)
         if: matrix.shard == 3
         run: python3 tests/program_requirements_dated_reads_test.py
