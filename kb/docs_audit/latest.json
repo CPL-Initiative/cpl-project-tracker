@@ -11,27 +11,27 @@
   },
   "summary": {
     "files": 1625,
-    "bytes": 18434969,
+    "bytes": 18444196,
     "over_budget": 6,
     "handoff_max": 759,
     "always_loaded_files": 1,
-    "always_loaded_bytes": 66916,
+    "always_loaded_bytes": 67408,
     "superseded_files": 0,
     "superseded_bytes": 0,
     "lanes": {
       "always_loaded": {
         "files": 1,
-        "bytes": 66916,
+        "bytes": 67408,
         "over": 1
       },
       "other": {
         "files": 171,
-        "bytes": 6305883,
+        "bytes": 6313394,
         "over": 2
       },
       "index": {
         "files": 1,
-        "bytes": 11527,
+        "bytes": 11537,
         "over": 0
       },
       "lessons": {
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 44,
-        "bytes": 558891,
+        "bytes": 558982,
         "over": 2
       },
       "handoff": {
         "files": 709,
-        "bytes": 5643017,
+        "bytes": 5644140,
         "over": 0
       }
     },
@@ -59,12 +59,13 @@
       "oversized_doc": 6,
       "kb_note_dialect": 1,
       "vault_heavy_path": 93,
+      "checkpoint_overdue": 1,
       "esl_monthly_pass_due": 1
     },
     "vault": {
-      "files": 32134,
-      "bytes": 1744182089,
-      "heavy_bytes": 1337951183,
+      "files": 32193,
+      "bytes": 1744291181,
+      "heavy_bytes": 1338001064,
       "heavy_share": 0.767,
       "ignore_filters": [
         "agent-a2893c4116dfa25ce/kb/program_requirements_college",
@@ -168,13 +169,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 66916,
+        "bytes": 67408,
         "limit": 60000,
         "lane": "always_loaded",
-        "over_by": 6916,
+        "over_by": 7408,
         "ratio": 1.12
       },
-      "message": "66,916 B is 1.1× the always_loaded budget (60,000 B) — candidate for compaction",
+      "message": "67,408 B is 1.1× the always_loaded budget (60,000 B) — candidate for compaction",
       "path": "CLAUDE.md"
     },
     {
@@ -205,13 +206,13 @@
       "rule": "oversized_doc",
       "fixable": false,
       "detail": {
-        "bytes": 233820,
+        "bytes": 234510,
         "limit": 150000,
         "lane": "other",
-        "over_by": 83820,
+        "over_by": 84510,
         "ratio": 1.56
       },
-      "message": "233,820 B is 1.6× the other budget (150,000 B) — candidate for compaction",
+      "message": "234,510 B is 1.6× the other budget (150,000 B) — candidate for compaction",
       "path": "docs/reference/dependency_map.md"
     },
     {
@@ -348,10 +349,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 19828838,
+        "bytes": 19878719,
         "kind": "dir"
       },
-      "message": "directory totals 19,828,838 B inside the vault"
+      "message": "directory totals 19,878,719 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1182,6 +1183,17 @@
         "kind": "file"
       },
       "message": "2,014,560 B single file inside the vault"
+    },
+    {
+      "rule": "checkpoint_overdue",
+      "fixable": false,
+      "path": "docs/session_759_handoff.md",
+      "detail": {
+        "commits_since": 12,
+        "budget": 6,
+        "handoff": "session_759_handoff.md"
+      },
+      "message": "12 commit(s) have landed since `docs/session_759_handoff.md` was last written (budget 6), which is Rule 9's trigger. Run `/checkpoint`: improvising one from memory is how nine of its thirteen artifacts go missing."
     },
     {
       "rule": "esl_monthly_pass_due",
