@@ -2530,6 +2530,7 @@
   function pairW(panel) { return parseInt(panel.getAttribute("data-csb-pair-w"), 10) || PAIR_FIRST; }
   function stackLayout(root) {
     if (!root || !root.classList || !root.style) return;
+    if (EMBED.on && root === EMBED.host) { if (EMBED.hooks && EMBED.hooks.layout) EMBED.hooks.layout(); return; }
     var ps = sidePanels(root);
     if (!ps.length) { besideOff(root); return; }
     if (ps.length > 1) {
@@ -2653,7 +2654,7 @@
         ok.addEventListener("click", function () {
           ok.disabled = true; status.textContent = "Saving the statewide filing…";
           fileRows([{ code: A.sw.code, discipline: call.discipline }]).then(function (res) {
-            SAID["act|" + row.slug + "|" + row.code] = res.ok ? "Filed " + call.common + " statewide for " + A.sw.code + " under your name. The daily build carries it to every college that uses it."
+            SAID["act|" + row.slug + "|" + row.code] = res.ok ? "Filed " + call.common + " statewide for " + A.sw.code + " under your name. The daily build carries it to every college that uses it; it goes live in tonight's update."
               : res.lapsed ? "Not saved: your sign-in has ended. Sign in again, then confirm." : "Not saved: the server answered " + (res.status || "nothing") + ". Only a reviewer on the list may save.";
             if (!res.ok) { ok.disabled = false; status.textContent = SAID["act|" + row.slug + "|" + row.code]; return; }
             if (VIEW.root && VIEW.M) render(VIEW.root, VIEW.M, viewPath());
@@ -2683,7 +2684,9 @@
     if (!S.code || !M.by[slug]) { stackLayout(root); return; }
     var c = M.by[slug], code = S.code;
     var row = c.rows.filter(function (r) { return r.code === code; })[0];
-    var close = el("button", { type: "button", cls: "csb-word", id: "csb-panel-close", text: "Close" });
+    /* Beside the Priority List, the panel's close is a × named Close, as every surface there (Sam, 2026-11-30). */
+    var close = EMBED.on && root === EMBED.host ? el("button", { type: "button", cls: "csb-close-x", id: "csb-panel-close", "aria-label": "Close", text: "×" })
+      : el("button", { type: "button", cls: "csb-word", id: "csb-panel-close", text: "Close" });
     close.addEventListener("click", function () { open(back); });
     var body = el("div", { id: "csb-panel-body" }, [el("p", { cls: "csb-note", role: "status", text: "Reading the courses…" })]);
     var sv = row ? savedOf(row) : null;
@@ -2793,6 +2796,13 @@
       el("button", { type: "button", cls: "csb-word", "data-csb-pick": "", "data-csb-pick-at": S.view, text: "Show every code" })]);
   }
   function render(root, M, view) {
+    /* Embedded in the front page's bar: a redraw redraws the bar's rows and the panel, never the Subjects page. */
+    if (EMBED.on && root === EMBED.host) {
+      var es = String(view || "").split("/");
+      if (es.length >= 3 && (es[0] === HELD || es[0] === DISAGREE)) { S.at = es[1]; S.code = es.slice(2).join("/"); } else { S.at = ""; S.code = ""; }
+      embedDraw({ panel: true });
+      return null;
+    }
     VIEW.root = root; VIEW.M = M;
     ensureCss();
     view = String(view || "");
@@ -3018,6 +3028,17 @@
   }
   function open(view, keep) {
     if (!VIEW.root || !VIEW.M) return;
+    if (EMBED.on && VIEW.root === EMBED.host) {
+      /* In the bar: a code opens its panel beside the Priority List, Close returns to the rows, and another Subjects
+         surface is a deliberate move off the front page. */
+      var ev = String(view || "").split("/"), H = EMBED.hooks;
+      if ((ev[0] === EMBED.kind || ev[0] === ALL) && ev.length >= 3) { if (H.panel) H.panel(EMBED.item, ev[1], ev.slice(2).join("/")); return; }
+      if (ev[0] === EMBED.kind || ev[0] === "") { if (H.closePanel) H.closePanel(); return; }
+      var to = "#commons/subjects/" + String(view);
+      embedEnd();
+      if (H.leave) H.leave(to); else location.hash = to;
+      return;
+    }
     /* A count's filter lasts while its surface is open; a move to another surface drops it. */
     var first = String(view || "").split("/")[0];
     if (!keep && (first === ALL ? "" : first) !== S.view) S.pick = "";
@@ -3032,6 +3053,190 @@
     var sides = sidePanels(VIEW.root), last = sides[sides.length - 1];
     var h2 = S.code ? VIEW.root.querySelector("#csb-panel-h") : last ? last.querySelector("h3") : VIEW.root.querySelector("#csb-h");
     if (h2) { h2.setAttribute("tabindex", "-1"); if (h2.focus) h2.focus(); }
+  }
+
+  /* ── Embedded in the Commons front page's Detailed View bar (Sam, 2026-11-30, the Priority List note 3.5 to 3.9) ──
+     The front page draws the bar and owns the address (#commons/jobs/<n>/view/<item>[/panel]); this module draws the
+     job's rows into the bar and the course-under-a-code panel into a host beside the bar, never into #commons-root.
+     While embedded, the module's one way to move (open) and every redraw (render on VIEW.root) route here, so nothing
+     sets the address to #commons/subjects/... and nothing draws the Subjects page into the front page. Two lists:
+     held (Pick a common subject code: only the codes a decision can still free, most-freeing first; shell-title-only
+     codes stay on the standalone page) and disagree (Subject titles to check: the codes with no title). A code that
+     was on the list when the bar opened keeps its row for the visit, so a save shows on the row it was made from. */
+  var EMBED = { on: false, kind: "", bar: null, host: null, hooks: null, item: "", shown: null, panelKey: "" };
+  function embedKey(slug, code) { return slug + "|" + code; }
+  /* A held code's college a row action opens: the first the row lists where a decision frees a course and its panel can
+     open, else the first whose panel can open. */
+  function heldAt(c) {
+    var M = VIEW.M, can = (c.colleges || []).filter(function (x) { var s = slugOfName(x.college); return s && M && M.by[s] && M.by[s].rows.some(function (r) { return r.code === c.code; }); });
+    var dec = can.filter(function (x) { return (x.reasons || []).some(function (r) { return r !== SHELL_HOLD; }); });
+    var x = dec[0] || can[0];
+    return x ? { slug: slugOfName(x.college), college: x.college } : null;
+  }
+  function embedRows() {
+    var M = VIEW.M, out = [];
+    if (EMBED.kind === HELD) {
+      var H = VIEW.H, HN = heldNow(H);
+      if (!EMBED.shown) { EMBED.shown = {}; H.codes.forEach(function (c) { var rel = HN.by[c.key] || { n: 0 }, sh = (c.by_reason || {})[SHELL_HOLD] || 0; if (Math.max(0, (c.held || 0) - rel.n - sh) > 0) EMBED.shown[c.key] = 1; }); }
+      H.codes.forEach(function (c) {
+        if (!EMBED.shown[c.key]) return;
+        var rel = HN.by[c.key] || { n: 0, at: [] }, sh = (c.by_reason || {})[SHELL_HOLD] || 0, left = (c.held || 0) - rel.n;
+        out.push({ key: String(c.key), c: c, rel: rel, frees: Math.max(0, left - sh), at: heldAt(c) });
+      });
+      return out;
+    }
+    var order = { not_in_catalog: 0, blocked: 1, not_read: 2 };
+    if (!EMBED.shown) { EMBED.shown = {}; M.list.forEach(function (x) { x.rows.forEach(function (r) { if (untitledNow(r)) EMBED.shown[embedKey(r.slug, r.code)] = 1; }); }); }
+    M.list.forEach(function (x) { x.rows.forEach(function (r) { if (EMBED.shown[embedKey(r.slug, r.code)]) out.push({ key: embedKey(r.slug, r.code), r: r, at: { slug: r.slug, college: r.college }, open: untitledNow(r) }); }); });
+    return out.sort(function (a, b) {
+      return (order[a.r.title_state] == null ? 2 : order[a.r.title_state]) - (order[b.r.title_state] == null ? 2 : order[b.r.title_state])
+        || a.r.college.localeCompare(b.r.college) || String(a.r.code).localeCompare(String(b.r.code));
+    });
+  }
+  function embedCode(row) { return EMBED.kind === HELD ? row.c.code : row.r.code; }
+  /* The ask, the one line above the rows: what a decision can still move, counted live. */
+  function embedAsk() {
+    if (EMBED.kind === HELD) {
+      var HN = heldNow(VIEW.H);
+      return el("p", { cls: "csb-note csb-held-ask", id: "csb-embed-ask", role: "status" }, [el("strong", { text: fmt(HN.decidableCodes) }),
+        (HN.decidableCodes === 1 ? " local code needs" : " local codes need") + " a common subject code; a decision frees ", el("strong", { text: fmt(HN.decidable) }),
+        (HN.decidable === 1 ? " course" : " courses") + " for an M-ID. One save is for one local code at one college."]);
+    }
+    var F = figures(VIEW.M);
+    return el("p", { cls: "csb-note", id: "csb-embed-ask", role: "status" }, [el("strong", { text: fmt(F.untitled) }), (F.untitled === 1 ? " subject title" : " subject titles") + " to check ("
+      + fmt(F.notInCatalog) + " not in catalog, " + fmt(F.notRead) + " not read yet, " + fmt(F.blocked) + " blocked)."]);
+  }
+  /* Everything that explains the list, folded into one closed details, so the rows come first. */
+  function embedMore() {
+    var kids = [], T = VIEW.M.totals;
+    kids.push(el("p", { cls: "csb-note", text: "Step a is the common subject code each discipline shares; Step b is each college’s own name for its subject codes, read from its catalog. COBI scores each code’s common subject code; a code is settled once that score is 90 or better on the 0-100 bar, from the evidence or from a person’s confirm or save." }));
+    if (EMBED.kind === HELD) {
+      var H = VIEW.H, HT = H.totals, HN = heldNow(H);
+      kids.push(el("p", { cls: "csb-note", id: "csb-embed-note" }, ["In all, ", el("strong", { text: fmt(HN.held) }), " courses the M-ID mint holds wait on ", el("strong", { text: fmt(HN.codes) }),
+        " local subject codes (" + fmt(HT.pairs) + " college-and-code pairs) that no route gives a common subject code. "
+        + (HN.released ? fmt(HN.released) + (HN.released === 1 ? " course is" : " courses are") + " released by decisions saved since the build; the next nightly mint places them. " : "")
+        + "A common subject code saved at a college releases that college’s held credit courses with ordinary titles. A shell title stays held whatever a person decides, and a statewide filing decides no M-ID. "
+        + "This list shows only the codes a decision can still free; the codes held only for shell titles stay on the full list." + (H.plan ? " From the pile mint dry run of " + day(H.plan) + "." : "")]));
+    } else {
+      kids.push(el("p", { cls: "csb-note", text: "A derived title stands for every code COBI rates 80 or more on the confidence bar, and a person’s save replaces it. These codes are below 80 or have no recommendation." }));
+    }
+    kids.push(el("p", { cls: "csb-note csb-embed-links" }, [fmt(T.courses) + " courses at " + fmt(VIEW.M.list.length) + " colleges with a catalog on file. The full views: ",
+      el("a", { href: "#commons/subjects/" + HELD, text: "Pick a common subject code" }), ", ",
+      el("a", { href: "#commons/subjects/" + DISAGREE, text: "Subject titles to check" }), ", ",
+      el("a", { href: "#commons/subjects/" + RAPID, text: "Lightning round" }), ", ",
+      el("a", { href: "#commons/subjects", text: "Subjects" }), ", ",
+      el("a", { href: "#canonical-subj4", text: "Common Subjects Reference" }), "."]));
+    return el("details", { cls: "csb-embed-more", id: "csb-embed-more" }, [el("summary", { text: "About this list" })].concat(kids));
+  }
+  function embedTable(rows) {
+    var head = EMBED.kind === HELD ? ["Local code", "Frees", "Colleges using it", "Act"] : ["Local code", "College", "Why it is here", "Act"];
+    var tbl = el("table", { cls: "csb-table csb-embed-t" }, [
+      el("colgroup", null, [el("col", { cls: "csb-c-code" }), el("col", { cls: "csb-c-num" }), el("col", { cls: "csb-c-mid" }), el("col", { cls: "csb-c-act" })]),
+      el("thead", null, [el("tr", null, head.map(function (t) { return el("th", { scope: "col", text: t }); }))]),
+      el("tbody", null, rows.length ? rows.map(function (o) {
+        var code = embedCode(o), act = o.at ? el("button", { type: "button", cls: "csb-word csb-embed-act", "data-embed-item": o.key, "data-csb-slug": o.at.slug, "data-csb-code": code,
+          "aria-label": "Open the courses under " + code + " at " + o.at.college, text: "Open" }) : el("span", { cls: "csb-sub", text: "No catalog on file" });
+        var cells;
+        if (EMBED.kind === HELD) {
+          var c = o.c;
+          cells = [el("th", { scope: "row" }, [c.code, (c.printed_names || []).length ? el("span", { cls: "csb-sub", text: c.printed_names.join("; ") }) : null]),
+            el("td", { "data-sort": String(o.frees) }, [fmt(o.frees), o.rel.n ? el("span", { cls: "csb-sub csb-saved", text: fmt(o.rel.n) + " released at " + o.rel.at.join(", ") + " by a save since the build." }) : null]),
+            el("td", null, sep((c.colleges || []).map(function (x) {
+              var s = slugOfName(x.college), w = x.college + " " + fmt(x.held), b = codeAt(s, c.code, w);
+              if (typeof b !== "string") b.setAttribute("data-embed-item", o.key);
+              return b;
+            })))];
+        } else {
+          var r = o.r, st = STATES[r.title_state];
+          cells = [el("th", { scope: "row" }, [r.code]), el("td", { text: r.college }),
+            el("td", null, [o.open ? (st ? st.word : r.title_state || "") : "Titled since the list opened"])];
+        }
+        return el("tr", { "data-item": o.key, "data-code": code }, cells.concat([el("td", null, [act])]));
+      }) : [el("tr", null, [el("td", { colspan: "4", text: EMBED.kind === HELD ? "No code waits on a decision that frees a course." : "No subject title waits on a person." })])])]);
+    return el("div", { cls: "csb-wrap csb-embed-wrap", role: "region", "aria-label": EMBED.kind === HELD ? "Local codes a decision frees" : "Subject titles to check", tabindex: "0" }, [tbl]);
+  }
+  function embedMark(focus) {
+    var bar = EMBED.bar;
+    if (!bar) return;
+    Array.prototype.forEach.call(bar.querySelectorAll("tbody tr[data-item]"), function (tr) {
+      var on = tr.getAttribute("data-item") === EMBED.item;
+      tr.classList.toggle("csb-embed-on", on);
+      if (on) tr.setAttribute("aria-current", "true"); else tr.removeAttribute("aria-current");
+      if (on && focus) { var b = tr.querySelector(".csb-embed-act") || tr.querySelector("th"); if (b) { if (b.tagName === "TH") b.setAttribute("tabindex", "-1"); if (b.focus) b.focus(); } if (tr.scrollIntoView) tr.scrollIntoView({ block: "nearest" }); }
+    });
+  }
+  function embedDraw(o) {
+    o = o || {};
+    if (!EMBED.on || !EMBED.bar || !VIEW.M || (EMBED.kind === HELD && !VIEW.H)) return;
+    ensureCss();
+    var rows = embedRows();
+    if (!EMBED.item || !rows.some(function (x) { return x.key === EMBED.item; })) EMBED.item = rows[0] ? rows[0].key : "";
+    var bar = EMBED.bar, keepOpen = !!(bar.querySelector("#csb-embed-more") && bar.querySelector("#csb-embed-more").open);
+    bar.textContent = "";
+    bar.appendChild(embedAsk());
+    bar.appendChild(embedTable(rows));
+    var more = embedMore(); if (keepOpen) more.open = true;
+    bar.appendChild(more);
+    Array.prototype.forEach.call(bar.querySelectorAll("button[data-csb-code]"), function (b) {
+      b.addEventListener("click", function () {
+        EMBED.item = b.getAttribute("data-embed-item") || EMBED.item;
+        if (EMBED.hooks.panel) EMBED.hooks.panel(EMBED.item, b.getAttribute("data-csb-slug"), b.getAttribute("data-csb-code"), b);
+      });
+    });
+    embedMark(o.focus === "row");
+    var pk = S.code ? embedKey(S.at, S.code) : "";
+    if (o.panel || pk !== EMBED.panelKey) { EMBED.panelKey = pk; panelDraw(EMBED.host, VIEW.M); }
+    if (o.focus === "panel") { var h = EMBED.host.querySelector("#csb-panel-h"); if (h && h.focus) h.focus(); }
+    if (EMBED.hooks.changed) EMBED.hooks.changed(EMBED.kind === HELD ? heldNow(VIEW.H) : figures(VIEW.M));
+  }
+  /* The front page names the place: the row (item) and, where open, the panel's college and code. */
+  function embedSet(st) {
+    st = st || {};
+    if (!EMBED.on) return;
+    if (st.item != null) EMBED.item = String(st.item);
+    var p = st.panel, M = VIEW.M;
+    S.view = EMBED.kind; S.pick = ""; S.band = "";
+    if (p && M && M.by[p.slug] && M.by[p.slug].rows.some(function (r) { return r.code === p.code; })) { S.at = p.slug; S.code = p.code; }
+    else { S.at = ""; S.code = ""; }
+    embedDraw({ focus: st.focus || "" });
+  }
+  /* The row a person is on, and where its panel opens: its first college the panel can open. */
+  function embedPlace(item) {
+    var rows = embedRows(), o = rows.filter(function (x) { return x.key === item; })[0] || rows[0];
+    return o ? { item: o.key, slug: o.at ? o.at.slug : "", code: embedCode(o) } : null;
+  }
+  function embedEnd() {
+    if (!EMBED.on) return;
+    var host = EMBED.host;
+    EMBED.on = false; EMBED.bar = null; EMBED.hooks = null; EMBED.shown = null; EMBED.item = ""; EMBED.panelKey = "";
+    var p = host && host.querySelector("#csb-panel"); if (p && p.parentNode) p.parentNode.removeChild(p);
+    if (VIEW.root === host) VIEW.root = null;
+    EMBED.host = null; S.code = ""; S.at = "";
+  }
+  /* embed(kind, bar, host, hooks): kind "held" or "disagree"; bar, where the rows go; host, where the panel goes;
+     hooks: panel(item, slug, code, from), closePanel(), changed(figures), layout(), leave(view). */
+  function embed(kind, bar, host, hooks) {
+    embedEnd();
+    EMBED.on = true; EMBED.kind = kind === DISAGREE ? DISAGREE : HELD; EMBED.bar = bar; EMBED.host = host; EMBED.hooks = hooks || {}; EMBED.shown = null;
+    VIEW.root = host;
+    ensureCss();
+    bar.textContent = "";
+    bar.appendChild(el("p", { cls: "csb-note", role: "status", text: "Reading the list…" }));
+    cache = cache || load();
+    var mine = EMBED.bar;
+    return cache.then(function (M) {
+      VIEW.M = M;
+      var need = [EMBED.kind === HELD ? loadHeld().then(function (H) { VIEW.H = H; VIEW.heldError = ""; }) : Promise.resolve()];
+      if (!VIEW.W && !VIEW.swError) need.push(loadStatewide().then(function (W) { VIEW.W = W; }, function (e) { VIEW.swError = e && e.message ? e.message : String(e); }));
+      return Promise.all(need).then(function () { return M; });
+    }).then(function (M) {
+      if (!EMBED.on || EMBED.bar !== mine) return null;
+      VIEW.root = host;
+      return M;
+    }, function (e) {
+      if (EMBED.on && EMBED.bar === mine) { bar.textContent = ""; bar.appendChild(el("p", { cls: "csb-note", role: "status", text: "The list could not be read (" + (e && e.message ? e.message : e) + "). Reload the tab to try again." })); }
+      return null;
+    });
   }
 
   function load() {
@@ -3055,6 +3260,7 @@
   /* A sign-in or sign-out while a code is open redraws it, so Edit appears or goes without a reload. */
   try {
     window.addEventListener("cpl-session-changed", function () {
+      if (EMBED.on && VIEW.M) { LAPSED = false; embedDraw({ panel: true }); return; }
       if (VIEW.root && VIEW.M && VIEW.root.querySelector && VIEW.root.querySelector(".csb") && VIEW.root.isConnected !== false) {
         LAPSED = false;
         render(VIEW.root, VIEW.M, viewPath());
@@ -3080,6 +3286,7 @@
   }
   function boot(root, view, opts) {
     opts = opts || {};
+    embedEnd();   /* the standalone view takes the module back from the front page's bar */
     VIEW.noted = opts.noted || null;
     if (!root) return Promise.resolve(null);
     if (VIEW.M && cache) { render(root, VIEW.M, view); return withHeld(view).then(function () { return VIEW.M; }); }
@@ -3101,6 +3308,17 @@
     /* The Subjects surfaces take the window's width (Sam, 2026-11-22: "the subjects surfaces should use the full width of window, which is a design standard"). */
     ".cmn-wrap.csb { grid-template-columns:minmax(0, 1fr); max-width:none; }",
     ".csb-c-act { width:6%; }",
+    /* The front page's Detailed View bar (the Priority List, Sam 2026-11-30): the rows first, the selected row marked in
+       a word-free way (a tint and an edge, plus aria-current), each action a 24px target. */
+    ".csb-embed-t .csb-c-code { width:26%; } .csb-embed-t .csb-c-num { width:4.75rem; } .csb-embed-t .csb-c-mid { width:auto; } .csb-embed-t .csb-c-act { width:4.5rem; }",
+    ".csb-close-x { all:unset; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; min-width:24px; min-height:24px; padding:0 4px; font-size:1.25rem; line-height:1; cursor:pointer; color:var(--cmn-heading); border-radius:4px; }",
+    ".csb-close-x:hover { background:var(--cmn-pill-bg); } .csb-close-x:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; }",
+    ".csb-embed-t tbody tr.csb-embed-on > * { background:var(--cmn-pill-bg); } .csb-embed-t tbody tr.csb-embed-on > th { box-shadow:inset 4px 0 0 var(--cmn-accent); }",
+    ".csb-embed-t button.csb-word, .csb-embed-t button.csb-embed-act { display:inline-block; min-height:24px; min-width:24px; line-height:24px; }",
+    ".csb-embed-wrap { max-height:60vh; }",
+    ".csb-embed-more > summary { display:list-item; min-height:24px; line-height:24px; cursor:pointer; color:var(--cmn-link); text-decoration:underline; text-underline-offset:3px; }",
+    ".csb-embed-more > summary:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; }",
+    ".csb-embed-more > p { margin:6px 0 0; }",
     ".csb-num { font-weight:400; font-variant-numeric:tabular-nums; }",
     ".csb-stamp .csb-num { font-weight:700; }",
     ".csb-pick:focus { outline:none; } .csb-pick:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; }",
@@ -3287,6 +3505,7 @@
     /* The sidebar rules (beside the view, a resize from its inner edge that leaves VIEW_MIN of the view): a view that
        puts a .csb-panel in its root lays it out with layout(root), gives it grip(panel, id), and calls off(root) on Close. */
     sidebar: { layout: stackLayout, off: besideOff, grip: function (panel, id) { return gripFor(panel, MEM1, id); }, VIEW_MIN: VIEW_MIN },
+    embed: embed, embedSet: embedSet, embedEnd: embedEnd, embedPlace: embedPlace, embedOn: function () { return EMBED.on; },
     boot: boot, render: render, model: model, figures: figures, liveFigures: liveFigures, heldNow: heldNow, levels: levels, heldModel: heldModel, recModel: recModel, REC_FILE: REC_FILE,
     _recs: function (f) { REC = recModel(f); }, address: address, open: open, load: load, FILE: FILE, HELD_FILE: HELD_FILE, SIDES: SIDES, CSS: CSS,
     _state: S, COURSE_DIR: COURSE_DIR, bandOf: bandOf, saveKey: saveKey, titleCase: titleCase, savesModel: savesModel,

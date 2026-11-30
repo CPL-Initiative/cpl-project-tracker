@@ -71,9 +71,9 @@ function withHunt(change) {
   check("(1) ⭐ no typed-in figure is left: the source has no outlinesBlocked, and the page prints no \"140 cards\" or \"13 current\"",
     !/outlinesBlocked/.test(SRC) && !/140 cards|13 current/.test(txt(x.d.querySelector("#commons-root"))));
   /* S756: the Jobs list holds one job for the outlines a person must find, counted, opening its view in one click. */
-  const job = needs.querySelector('#cmf-jobs-list > li[data-job="hunt"]'), jobA = job && job.querySelector("a.cmf-job-t");
-  check("(1) ⭐ the Jobs list holds one job for the hunted outlines, its count the card's, opening its view in one click",
-    jobA && txt(jobA) === "Outlines to find by hand" && jobA.getAttribute("href") === "#collect/slos" && !jobA.hasAttribute("data-onpage")
+  const job = needs.querySelector('#cmf-jobs-list > li[data-job="hunt"]'), jobA = job && job.querySelector(".cmf-job-t");
+  check("(1) ⭐ the Priority List holds one job for the hunted outlines, its count the card's, its view named and opened in place by Detailed View",
+    jobA && txt(jobA) === "Outlines to find by hand" && txt(job.querySelector(".cmf-job-v")) === "view: #collect/slos" && !!job.querySelector("button.cmf-job-dv")
       && txt(job.querySelector(".cmf-job-m")) === HUNT.still_taught_open + " courses at " + hunted.length + " colleges", job && txt(job));
   check("(2) ⭐ \"Rows waiting on a person\" is gone, and the Jobs list holds no outline box of its own", !/Rows waiting on a person/.test(txt(needs)) && !needs.querySelector("[data-hunt-college]"));
 

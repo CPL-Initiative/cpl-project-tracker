@@ -444,6 +444,7 @@ publish kb/reference/cid_articulations_raw.csv
 publish kb/reference/cid_claim_holds.json
 publish kb/reference/cid_descriptors.json
 publish kb/reference/cip_cte_certified_260715.json
+publish kb/reference/cobi_area_bots.json
 publish kb/reference/coci_courses.json
 publish kb/reference/coci_program_course_file.csv.gz
 publish kb/reference/coe_occupation_demand_2024_2029.json
