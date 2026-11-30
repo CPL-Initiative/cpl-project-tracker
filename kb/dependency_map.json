@@ -4,9 +4,9 @@
   "supabase_tables": 119,
   "rpcs": 68,
   "edge_functions": 16,
-  "file_datasets": 1461,
+  "file_datasets": 1467,
   "external_services": 205,
-  "consumers": 763,
+  "consumers": 765,
   "workflows": 77,
   "data_js_files": 71,
   "tabs": 41
@@ -490,7 +490,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 3413
+     "line": 3469
     }
    ],
    "main_committers": []
@@ -549,7 +549,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 3369
+     "line": 3425
     }
    ],
    "main_committers": []
@@ -764,7 +764,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 3306
+     "line": 3362
     }
    ],
    "main_committers": []
@@ -1050,7 +1050,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1546
+     "line": 2315
     },
     {
      "id": "module:commons_subjects.js",
@@ -1311,7 +1311,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1896
+     "line": 1907
     },
     {
      "id": "module:admin.js",
@@ -1339,7 +1339,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 737
+     "line": 1184
     },
     {
      "id": "module:comms.js",
@@ -2060,7 +2060,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2556
+     "line": 2567
     }
    ],
    "main_committers": []
@@ -2116,7 +2116,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1590,
+     "line": 1598,
      "tabs": [
       "commons"
      ]
@@ -2357,7 +2357,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 49
+     "line": 57
     },
     {
      "id": "module:commons_front.js",
@@ -2731,7 +2731,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1506
+     "line": 1517
     }
    ],
    "main_committers": []
@@ -2750,7 +2750,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1851
+     "line": 1862
     },
     {
      "id": "module:college_briefing.js",
@@ -3270,7 +3270,7 @@
      "kind": "script",
      "direction": "read",
      "how": "url",
-     "line": 2807
+     "line": 2863
     },
     {
      "id": "workflow:program-requirements-college.yml",
@@ -3502,7 +3502,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1907
+     "line": 1918
     },
     {
      "id": "module:dashboard_filters.js",
@@ -4758,14 +4758,14 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 513
+     "line": 551
     },
     {
      "id": "module:commons_front.js",
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 537
+     "line": 668
     },
     {
      "id": "module:cpl_pathways.js",
@@ -4896,7 +4896,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2220
+     "line": 2231
     }
    ],
    "main_committers": []
@@ -6263,7 +6263,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 2104
+     "line": 2115
     },
     {
      "id": "module:admin.js",
@@ -7211,7 +7211,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1164,
+     "line": 1172,
      "tabs": [
       "commons"
      ]
@@ -7487,7 +7487,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1536
+     "line": 1505
     },
     {
      "id": "module:csr_local_subjects.js",
@@ -7692,7 +7692,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2495
+     "line": 2506
     },
     {
      "id": "module:college_briefing.js",
@@ -7905,7 +7905,7 @@
      "kind": "module",
      "direction": "read",
      "how": "global",
-     "line": 1566
+     "line": 1577
     },
     {
      "id": "module:cpl_funding.js",
@@ -9437,7 +9437,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8331
+     "line": 8388
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -9457,7 +9457,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8407
+     "line": 8464
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -9888,7 +9888,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 2394
+     "line": 2450
     }
    ],
    "served": false,
@@ -11136,6 +11136,19 @@
    "consumers": [
     {
      "id": "workflow:daily-dashboard.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/_collected_first_listed.py": {
+   "consumers": [
+    {
+     "id": "workflow:harvest-gap-census.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -17207,7 +17220,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1154
+     "line": 1180
     }
    ],
    "served": false,
@@ -17968,7 +17981,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1305
+     "line": 1331
     },
     {
      "id": "script:kb/_docket_rulings.py",
@@ -18993,7 +19006,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 1246
+     "line": 1272
     },
     {
      "id": "script:kb/_build_exhibits_related.py",
@@ -20084,7 +20097,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 4257
+     "line": 4313
     }
    ],
    "served": false,
@@ -20097,7 +20110,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9291
+     "line": 9348
     }
    ],
    "served": false,
@@ -23089,6 +23102,26 @@
    "served": true,
    "main_committers": []
   },
+  "file:kb/reference/ncl_lookup_per_college_s757.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_ncl_lookup_per_college.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 61
+    },
+    {
+     "id": "script:kb/_ncl_lookup_per_college.py",
+     "kind": "script",
+     "direction": "write",
+     "how": "literal",
+     "line": 61
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/reference/restricted_table_access.json": {
    "consumers": [
     {
@@ -23748,6 +23781,19 @@
    "served": true,
    "main_committers": []
   },
+  "file:kb/status/collected_first_listed.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_collected_first_listed.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 34
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:kb/status/commons.json": {
    "consumers": [
     {
@@ -23813,7 +23859,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 982
+     "line": 985
     },
     {
      "id": "script:kb/_cor_still_needed.py",
@@ -23841,6 +23887,13 @@
      "direction": "read",
      "how": "literal",
      "line": 908
+    },
+    {
+     "id": "script:kb/_collected_first_listed.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 35
     }
    ],
    "producers": [
@@ -23928,6 +23981,13 @@
      "line": 154
     },
     {
+     "id": "script:kb/_collected_first_listed.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 33
+    },
+    {
      "id": "script:kb/_harvest_gap_census.py",
      "kind": "script",
      "direction": "read",
@@ -23960,7 +24020,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 356
+     "line": 360
     }
    ],
    "producers": [
@@ -24032,6 +24092,13 @@
      "direction": "write",
      "how": "literal",
      "line": 41
+    },
+    {
+     "id": "script:kb/_ncl_lookup_per_college.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 62
     }
    ],
    "served": false,
@@ -25995,7 +26062,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8901
+     "line": 8958
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -26015,7 +26082,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 7742
+     "line": 7799
     }
    ],
    "served": false,
@@ -26654,6 +26721,13 @@
      "direction": "read",
      "how": "literal",
      "line": 257
+    },
+    {
+     "id": "script:kb/_program_requirements_college.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 2085
     }
    ],
    "served": false,
@@ -26718,7 +26792,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 9158
+     "line": 9215
     }
    ],
    "served": false,
@@ -26731,7 +26805,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 8369
+     "line": 8426
     },
     {
      "id": "script:kb/_program_requirements_wave.py",
@@ -30502,6 +30576,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/cor_wave_merge_rule_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/course_id_route_test.py": {
    "consumers": [
     {
@@ -31739,6 +31826,19 @@
    "main_committers": []
   },
   "file:tests/install_prompt_guards_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/internal_merge_rule_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -34601,6 +34701,19 @@
    "main_committers": []
   },
   "file:tests/program_requirements_same_page_recall_s697_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/program_requirements_seven_falses_s758_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -38173,7 +38286,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 9265
+     "line": 9322
     }
    ],
    "main_committers": []
@@ -38185,7 +38298,7 @@
      "kind": "script",
      "direction": "call",
      "how": "literal",
-     "line": 9399
+     "line": 9456
     }
    ],
    "main_committers": []
@@ -38240,7 +38353,7 @@
      "kind": "module",
      "direction": "call",
      "how": "literal",
-     "line": 1338,
+     "line": 1346,
      "tabs": [
       "commons"
      ]
@@ -39736,7 +39849,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1304
+     "line": 2073
     },
     {
      "id": "module:cr_reference.js",
@@ -40360,7 +40473,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1168
+     "line": 1937
     },
     {
      "id": "module:commons_subjects.js",
@@ -41982,7 +42095,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1316,
+     "line": 1324,
      "tabs": [
       "commons"
      ]
@@ -43515,7 +43628,8 @@
     "kb/_harvest_gap_census.py",
     "kb/_program_requirements_heading_agreement.py",
     "kb/_build_commons_data_status.py",
-    "scripts/queue_status.py"
+    "scripts/queue_status.py",
+    "kb/_collected_first_listed.py"
    ],
    "adds": [
     "kb/status/harvest_gap_census.json",
@@ -43542,6 +43656,8 @@
     "scripts/repo_size_guard.py",
     "tests/repo_size_guard_test.py",
     "tests/cobix_watch_test.py",
+    "tests/internal_merge_rule_test.py",
+    "tests/cor_wave_merge_rule_test.py",
     "prototype/check_contrast.py",
     "tests/supabase_function_grants_test.py",
     "tests/refresh_button_no_secret_test.py",
@@ -43778,6 +43894,7 @@
     "tests/program_reread_keep_better_test.py",
     "tests/harvest_no_closed_list_diagnosis_test.py",
     "tests/harvest_ncl_lookup_census_test.py",
+    "tests/program_requirements_seven_falses_s758_test.py",
     "tests/program_requirements_dated_reads_test.py",
     "tests/program_requirements_heading_agreement_test.py",
     "tests/program_requirements_pdf_numbers_after_test.py",
@@ -44948,6 +45065,7 @@
   "kb/reference/cos_certifications.json",
   "kb/reference/moc_crosswalk.json",
   "kb/reference/mq_handbook_20th.json",
+  "kb/reference/ncl_lookup_per_college_s757.json",
   "kb/reference/not_in_catalog_round_2026-11-28.json",
   "kb/reference/restricted_table_access.json",
   "kb/reference/subject_code_decisions_cerritos_2026-11-21.json",
@@ -44955,6 +45073,7 @@
   "kb/reference/subject_source_attempts.json",
   "kb/reference/subject_web_searches.json",
   "kb/row_audit/*.md",
+  "kb/status/collected_first_listed.json",
   "kb/status/csr_proposed_codes.json",
   "kb/status/harvest_heading_agreement.json",
   "kb/status/harvest_heading_agreement.md",
