@@ -115,12 +115,23 @@
   "title": "Auto Body",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47265/47508",
+   "title": "Auto Body - A.S. Degree",
+   "h1": "Auto Body - A.S. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2934,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -133,7 +144,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -318,12 +330,23 @@
   "title": "African-American Studies",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47229/47559",
+   "title": "African American Studies: A.A. Degree",
+   "h1": "African American Studies: A.A. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4019,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -336,7 +359,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -527,12 +551,23 @@
   "title": "Chassis Specialist",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47396",
+   "title": "Chassis Specialist - A.S. Degree",
+   "h1": "Chassis Specialist - A.S. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5637,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -545,7 +580,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -610,12 +646,23 @@
   "title": "Drivetrain Specialist",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47384",
+   "title": "Drivetrain Specialist - A.S. Degree",
+   "h1": "Drivetrain Specialist - A.S. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5547,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -628,7 +675,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -702,12 +750,23 @@
   "title": "Mexican/Latin-American Studies",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47365/47536",
+   "title": "Mexican Latin American Studies: A.A. Degree",
+   "h1": "Mexican Latin American Studies: A.A. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2710,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -720,7 +779,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -776,12 +836,23 @@
   "title": "Automotive Electronics Specialist",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47591",
+   "title": "Automotive Electronics Specialist - Certificate of Achievement",
+   "h1": "Automotive Electronics Specialist - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5201,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -794,7 +865,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -802,12 +874,23 @@
   "title": "Chassis and Drivetrain",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47360",
+   "title": "Chassis and Drivetrain - Certificate of Achievement",
+   "h1": "Chassis and Drivetrain - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5660,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -820,7 +903,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -828,12 +912,23 @@
   "title": "Drivetrain Specialist",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47592",
+   "title": "Drivetrain Specialist - Certificate of Achievement",
+   "h1": "Drivetrain Specialist - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5191,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -846,7 +941,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -1095,12 +1191,23 @@
   "title": "Chassis Specialist",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47538",
+   "title": "Chassis Specialist - Certificate of Achievement",
+   "h1": "Chassis Specialist - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5459,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1113,7 +1220,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -2318,12 +2426,23 @@
   "title": "Dance - A.A.",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47301/47480",
+   "title": "Dance - A.A. Degree",
+   "h1": "Dance - A.A. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3283,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -2336,7 +2455,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -2344,12 +2464,23 @@
   "title": "Dance",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47301/47481",
+   "title": "Dance - Certificate of Achievement",
+   "h1": "Dance - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2949,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -2362,7 +2493,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {

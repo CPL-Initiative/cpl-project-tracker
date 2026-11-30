@@ -2,21 +2,21 @@
  "college": "College of Alameda",
  "programs": 85,
  "with_closed_list": 68,
- "found": 59,
- "extracted": 59,
+ "found": 71,
+ "extracted": 70,
  "errors": 0,
  "passed_machine_checks": 36,
  "failed": {
-  "coverage": 3,
+  "coverage": 14,
   "invented": 3,
-  "arithmetic": 20,
+  "arithmetic": 23,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.0,
- "cost_usd_filed": 4.05,
- "cost_per_program": 0.0686,
- "extract_calls": null,
+ "cost_usd_run": 0.73,
+ "cost_usd_filed": 4.78,
+ "cost_per_program": 0.0683,
+ "extract_calls": 11,
  "extract_failed": [],
  "not_found": [
   {
@@ -34,33 +34,6 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "40310",
-   "title": "ESOL High Intermediate",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://coa.curriqunet.com/catalog/iq/47221/47321/47444",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 4,
-    "why": "coarse net: the page's code tokens name 0 of 4 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1651,
-     "content": 1651,
-     "tabs": 0
-    },
-    "tab_panels": []
    },
    "status": "Active"
   },
@@ -110,5 +83,5 @@
    "status": "Active"
   }
  ],
- "run": "46122729926"
+ "run": "46524205332"
 }

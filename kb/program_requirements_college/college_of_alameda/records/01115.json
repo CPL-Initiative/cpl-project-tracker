@@ -1,0 +1,232 @@
+{
+ "college": "College of Alameda",
+ "control_number": "01115",
+ "shape": "degree",
+ "title": "Auto Body",
+ "award": "A.S. Degree",
+ "source_url": "https://coa.curriqunet.com/catalog/iq/47221/47265/47508",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6792,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6792,
+    "output_tokens": 1271,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1271,
+  "output_tokens_details": {
+   "thinking_tokens": 452
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05259,
+ "ms": 11646,
+ "seconds": 12.4,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 5,
+   "codes": [
+    "ATECH23",
+    "AUTOB10",
+    "AUTOB12",
+    "AUTOB20",
+    "MATH225"
+   ],
+   "flagged": [
+    "ATECH23",
+    "AUTOB10",
+    "AUTOB12",
+    "AUTOB20",
+    "MATH225"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    29.0,
+    29.0
+   ],
+   "stated": [
+    29.0,
+    29.0
+   ],
+   "against": "program",
+   "why": [],
+   "degree": {
+    "pass": true,
+    "status": "equal",
+    "computed": [
+     60.0,
+     60.0
+    ],
+    "stated": [
+     60.0,
+     60.0
+    ],
+    "against": "degree",
+    "ge": [
+     22.0,
+     22.0
+    ],
+    "why": []
+   }
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 5,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Auto Body - A.S. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 29,
+    "max": 29
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": 9,
+    "max": 9
+   },
+   "ge_pattern": "Peralta General Education",
+   "degree_total": {
+    "min": 60,
+    "max": 60
+   },
+   "ge_units": {
+    "min": 22,
+    "max": 22
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Safely and effectively use hand tools and power tools and communicate the practices of occupational safety in the work environment.",
+    "Accurately apply technical skills in the workplace based on hands-on knowledge of practices common within the industry.",
+    "Understand parts of vehicles, vehicle construction and the language of the automotive trade.",
+    "Apply scope of automotive principles to the creative components of automotive repair, restoration and customization."
+   ],
+   "careers": [
+    "trained and qualified technicians",
+    "teachers",
+    "automotive collision repair",
+    "customization",
+    "restoration"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Degree Major/Certificate Requirements",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 29,
+     "max": 29
+    },
+    "courses": [
+     {
+      "code": "AUTOB 010",
+      "units": 10,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTOB 020",
+      "units": 10,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MATH 225",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTOB 012",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ATECH 023",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The closed list is empty, so every course is recorded as a catalog addition.",
+   "The description refers to 'the major course requirements listed below for each option', but the page prints only one requirement list and no options.",
+   "Peralta General Education is 22 units and Electives are 9 units. Both are printed outside the 29-unit major, within the 60-unit degree total. The 9 elective units are recorded as degree_elective_units, not open_elective_units.",
+   "Careers are drawn from the description and the Career Opportunities text. 'Teachers' appears in the context of continuing toward a baccalaureate degree; the reviewer may want to confirm it should be listed."
+  ]
+ },
+ "extracted_run": "46524205332",
+ "catalog_year": "2026-2027"
+}
