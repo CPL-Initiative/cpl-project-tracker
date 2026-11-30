@@ -1,0 +1,866 @@
+{
+ "college": "Pasadena City College",
+ "control_number": "19243",
+ "shape": "degree",
+ "title": "Gender, Ethnicity and Multicultural Studies",
+ "award": "A.A. Degree",
+ "source_url": "https://curriculum.pasadena.edu/academic-programs/gender-ethnicity-multicultural-studies/gender-ethnicity-multicultural-studies-aa/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 10380,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 10380,
+    "output_tokens": 4006,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 4006,
+  "output_tokens_details": {
+   "thinking_tokens": 543
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.12164,
+ "ms": 28524,
+ "seconds": 29.3,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 72,
+   "codes": [
+    "ANTH12",
+    "ANTH2",
+    "ANTH86",
+    "ART3A",
+    "ART3B",
+    "ART7",
+    "ART8",
+    "CHIN10",
+    "CHIN12",
+    "DANC4H",
+    "ENGL12",
+    "ENGL25C",
+    "ENGL25I",
+    "ENGL48",
+    "ENGL55",
+    "ENGL65",
+    "ENGL75",
+    "ENGL85",
+    "ETH14",
+    "ETH14H",
+    "ETH51",
+    "ETH55",
+    "ETH61A",
+    "ETH61B",
+    "ETH62",
+    "ETH63",
+    "ETH65",
+    "ETH71",
+    "ETH72",
+    "ETH73",
+    "ETH75",
+    "ETH81",
+    "ETH82",
+    "ETH85",
+    "ETH86",
+    "GEOG2",
+    "GEOG3",
+    "HIST18",
+    "HIST19",
+    "HIST25B",
+    "HIST27A",
+    "HIST27B",
+    "HIST30",
+    "HIST51",
+    "HIST61A",
+    "HIST61B",
+    "HIST71",
+    "HIST8",
+    "HIST81",
+    "HIST9A",
+    "HIST9B",
+    "JAPN10",
+    "JAPN11",
+    "JAPN12",
+    "LING12",
+    "MUSC23",
+    "MUSC25",
+    "MUSC27",
+    "PHIL31",
+    "PSYC31",
+    "PSYC62",
+    "PSYC72",
+    "PSYC82",
+    "SOC14",
+    "SOC14H",
+    "SOC63",
+    "SOC73",
+    "SPAN31",
+    "SPAN42A",
+    "SPAN42B",
+    "SPAN44A",
+    "SPAN44B"
+   ],
+   "flagged": [
+    "ANTH12",
+    "ANTH2",
+    "ANTH86",
+    "ART3A",
+    "ART3B",
+    "ART7",
+    "ART8",
+    "CHIN10",
+    "CHIN12",
+    "DANC4H",
+    "ENGL12",
+    "ENGL25C",
+    "ENGL25I",
+    "ENGL48",
+    "ENGL55",
+    "ENGL65",
+    "ENGL75",
+    "ENGL85",
+    "ETH14",
+    "ETH14H",
+    "ETH51",
+    "ETH55",
+    "ETH61A",
+    "ETH61B",
+    "ETH62",
+    "ETH63",
+    "ETH65",
+    "ETH71",
+    "ETH72",
+    "ETH73",
+    "ETH75",
+    "ETH81",
+    "ETH82",
+    "ETH85",
+    "ETH86",
+    "GEOG2",
+    "GEOG3",
+    "HIST18",
+    "HIST19",
+    "HIST25B",
+    "HIST27A",
+    "HIST27B",
+    "HIST30",
+    "HIST51",
+    "HIST61A",
+    "HIST61B",
+    "HIST71",
+    "HIST8",
+    "HIST81",
+    "HIST9A",
+    "HIST9B",
+    "JAPN10",
+    "JAPN11",
+    "JAPN12",
+    "LING12",
+    "MUSC23",
+    "MUSC25",
+    "MUSC27",
+    "PHIL31",
+    "PSYC31",
+    "PSYC62",
+    "PSYC72",
+    "PSYC82",
+    "SOC14",
+    "SOC14H",
+    "SOC63",
+    "SOC73",
+    "SPAN31",
+    "SPAN42A",
+    "SPAN42B",
+    "SPAN44A",
+    "SPAN44B"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "incomplete",
+   "computed": [
+    0.0,
+    0.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [
+    "'Multicultural Studies' chooses units but names no minimum",
+    "'Gender Studies' chooses units but names no minimum",
+    "'African American Studies' chooses units but names no minimum",
+    "'American Indian/Native American Studies' chooses units but names no minimum",
+    "'Asian American/Pacific Islander Studies' chooses units but names no minimum",
+    "'Mexican American/Chicano/Latino Studies' chooses units but names no minimum"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 7,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Gender, Ethnicity, and Multicultural Studies – Associate in Arts Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Explore and analyze different areas of history, culture, and contemporary issues through perspectives of ethnicity, class, race and gender.",
+    "Develop critical thinking skills in global and sociocultural issues as outlined in one or more of the core courses for G.E.M.S."
+   ],
+   "careers": [
+    "teaching",
+    "urban planning",
+    "social services",
+    "politics",
+    "recreation",
+    "law",
+    "the ministry"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Multicultural Studies",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANTH 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 012",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "LING 012",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 025I",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 002",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 003",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 008",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSC 023",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOC 014",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 014",
+        "units": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "SOC 014H",
+        "units": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "ETH 014H",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Gender Studies",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ENGL 025C",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 025B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "African American Studies",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ENGL 065",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 065",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 027A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 027B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSC 025",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 061A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 061A",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 061B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 061B",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC 062",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 062",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOC 063",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 063",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "American Indian/Native American Studies",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANTH 012",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 055",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 055",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 051",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 051",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Asian American/Pacific Islander Studies",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ART 003A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 003B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHIN 010",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHIN 012",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 048",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 075",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 075",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 018",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 019",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 071",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 071",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPN 010",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPN 011",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "JAPN 012",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSC 027",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC 072",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 072",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "SOC 073",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 073",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Mexican American/Chicano/Latino Studies",
+    "rule": "choose_units",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANTH 086",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 086",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 007",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 008",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 004H",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 085",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 085",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 009A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 009B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 030",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 081",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETH 081",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 031",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC 031",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PSYC 082",
+        "units": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "ETH 082",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 031",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 042A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 042B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 044A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "SPAN 044B",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The rule is a distribution: 'Students must complete at least 18 units with courses from at least three of the categories listed below.' Each category is recorded as its own choose_units block with minimum null because the catalog sets no per-category minimum; the 18-unit total is recorded in total_units.",
+   "Courses must be completed with a grade of C or better and must be numbered 001-099.",
+   "No general education pattern or whole-degree total is printed on this page.",
+   "Alternatives ('or' rows) print no units of their own; their units are left null.",
+   "The closed list is empty, so every course is marked catalog_addition true.",
+   "Careers are taken from the description sentence 'Fields in which such concerns can find application are teaching, urban planning, ...'; the page notes such fields typically require advanced degrees."
+  ]
+ },
+ "extracted_run": "46378934113",
+ "catalog_year": "2026-2027"
+}

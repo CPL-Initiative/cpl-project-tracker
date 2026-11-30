@@ -1,0 +1,188 @@
+{
+ "college": "Pasadena City College",
+ "control_number": "33419",
+ "shape": "noncredit",
+ "title": "WORKPLACE READINESS",
+ "award": "Noncredit program",
+ "source_url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/workplace-readiness-cert-completion/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7350,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7350,
+    "output_tokens": 931,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 931,
+  "output_tokens_details": {
+   "thinking_tokens": 261
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.04802,
+ "ms": 7904,
+ "seconds": 8.7,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "WRKP2101",
+    "WRKP2102",
+    "WRKP2103"
+   ],
+   "flagged": [
+    "WRKP2101",
+    "WRKP2102",
+    "WRKP2103"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "total_only": true,
+   "computed": null,
+   "stated": [
+    36.0,
+    117.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Workplace Readiness – Certificate of Completion",
+   "measure": "hours",
+   "total_units": {
+    "min": 36,
+    "max": 117
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate effective listening and speaking skills, including the use of industry-specific vocabulary, for the CTE classroom and the industry workplace.",
+    "Produce appropriate and accurate written communication required in the targeted CTE classroom and industry workplace.",
+    "Demonstrate effective use of measurements and calculations applicable to industry or career requirements.",
+    "Implement strategic and successful job search and application techniques."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "WRKP 2103",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "WRKP 2101",
+      "units": null,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "WRKP 2102",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Noncredit program counted in hours ('Total Hours: 36-117'); recorded in total_units with measure 'hours'.",
+   "The course list prints 0 in the Units column for WRKP 2103 and WRKP 2101 and nothing for WRKP 2102; these are credit units, not hours, and the page prints no hours per course, so course units are null.",
+   "WRKP 2101 or WRKP 2102 recorded as one choice with WRKP 2102 as the alternative.",
+   "The closed list is empty; all courses recorded with catalog_addition true.",
+   "The text names no specific careers; references to target industries, CTE training, pre-apprenticeship and apprenticeship programs were not recorded as careers."
+  ]
+ },
+ "extracted_run": "46378934113",
+ "catalog_year": "2026-2027"
+}
