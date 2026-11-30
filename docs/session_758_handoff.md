@@ -28,7 +28,7 @@ Spend: not available; 2026-11-30T06:12Z to 2026-11-30T09:05Z.
 The built-in GitHub MCP server was retired mid-run (about 08:00Z: "use `gh api`"), and the repo's
 `merge_read_guard.py` refuses a `gh` merge. The conductor did not route around the guard
 (`d-merge-guard-not-routed-around-s757n`). Green and unmerged: **#4000** (head `65d31350`, `test` success) and **the
-land PR** (the conductor names its number here). The guard needs a path that accepts a `gh api` merge after a `gh api`
+land PR, #4001** (head `ea2d924a`, fifteen colleges, 101 new and 39 replaced by the receipts; its lints were still running at sign-off, nothing failed: read `test` on the head before merging). The guard needs a path that accepts a `gh api` merge after a `gh api`
 read of the thread, or a plain session merges them. A worker's paid `gh api` dispatch (Irvine Valley) was also denied by
 the permission check and not routed around (`d-irvine-denied-dispatch-not-relayed-s757n`). Sam was notified. A block is
 a block (`r-a-block-is-a-block-sam-2026-11-21`): it is the conductor's and Sam's to clear.
@@ -60,9 +60,22 @@ a block (`r-a-block-is-a-block-sam-2026-11-21`): it is the conductor's and Sam's
 2. `docs/program_requirements_harvest_lessons.md`: *S757 night* (every run id and program).
 3. `docs/reference/lanes/common-subjects-reference.md`: *NEXT (S749)*.
 
+## Findings from the land (#4001), for a person or the next run
+
+- **Coastline 20356 (Management)** now passes from `management-applied-coa`, while the page finder picks
+  `management-certificate-achievement` (filed for 20357): one unjudged wrong at Coastline, which two tests now pin. It
+  needs a verdict before Coastline counts as a zero-wrong college again.
+- **Southwestern 32693** had no live row, so load 46374537743 inserted tonight's read (it places 0 of 15, a low bar
+  with its flag); 30344 was restored to `main`'s record. Rollback is the load receipt's key.
+- **Reedley 32018 (Physics):** the capture names an Engineering certificate page for it; its record is unchanged.
+- Seven records were refused for placing none of their courses (Allan Hancock 42208, 42210; San Jose City 43327, 43328;
+  Coastline 11459; Oxnard 38036, 42422).
+- The land changed eight tests that pinned counts these records move; each is named in #4001's body.
+- The vault session note is draft samueltlee/CPLBrain#888 (it cannot merge either).
+
 ## Open work, in order (from the lanes' NEXT lines)
 
-1. **Clear the merge block**, then merge the land PR, #4000 and this checkpoint; then a census and a display build
+1. **Clear the merge block**, then merge the land PR (#4001), #4000 and this checkpoint; then a census and a display build
    once the records are on `main` (harvest NEXT (2)).
 2. **Irvine Valley's paid read** (capture 46365549176, 26 programs, about $2): `college=Irvine Valley College, extract=1,
    step=read, sources_from=46365549176, only=04157,18363,18364,18365,20822,31288,33818,33853,36141,38237,38268,38508,45863,45864,45870,04129,04145,04147,04167,10287,15520,20838,20843,35143,35145,43580`
