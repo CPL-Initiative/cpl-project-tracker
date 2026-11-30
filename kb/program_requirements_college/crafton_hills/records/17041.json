@@ -1,0 +1,688 @@
+{
+ "college": "Crafton Hills College",
+ "control_number": "17041",
+ "shape": "degree",
+ "title": "Multiple Sciences",
+ "award": "A.S. Degree",
+ "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/multiple-sciences-associate-of-science-degree",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 10334,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 10334,
+    "output_tokens": 3478,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 3478,
+  "output_tokens_details": {
+   "thinking_tokens": 450
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.1109,
+ "ms": 25800,
+ "seconds": 26.0,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 56,
+   "codes": [
+    "ANAT101",
+    "ANAT150",
+    "ANAT151",
+    "ANTHC1001",
+    "ANTHC1001H",
+    "ASTRC1001",
+    "ASTRC1001L",
+    "BIOL123",
+    "BIOL130",
+    "BIOL130H",
+    "BIOL131",
+    "BIOL131H",
+    "BIOLC1000",
+    "CHEM101",
+    "CHEM102",
+    "CHEM123",
+    "CHEM150",
+    "CHEM151",
+    "CHEM212",
+    "CHEM213",
+    "ENGR101",
+    "GEOG110",
+    "GEOG110H",
+    "GEOG111",
+    "GEOG111H",
+    "GEOG126",
+    "GEOL100",
+    "GEOL100H",
+    "GEOL101",
+    "GEOL101H",
+    "GEOL112",
+    "GEOL113",
+    "GEOL150",
+    "GEOL150H",
+    "GEOL160",
+    "GEOL170",
+    "GEOL175",
+    "GEOL177",
+    "GEOL180",
+    "GEOL181",
+    "GEOL190",
+    "GEOL250",
+    "GEOL270",
+    "HEALTH263",
+    "HEALTH263H",
+    "MICRO102",
+    "MICRO150",
+    "OCEAN100",
+    "OCEAN101",
+    "OCEAN101H",
+    "PHYSIC100",
+    "PHYSIC110",
+    "PHYSIC111",
+    "PHYSIC250",
+    "PHYSIC251",
+    "PHYSIC252"
+   ],
+   "flagged": [
+    "ANAT101",
+    "ANAT150",
+    "ANAT151",
+    "ANTHC1001",
+    "ANTHC1001H",
+    "ASTRC1001",
+    "ASTRC1001L",
+    "BIOL123",
+    "BIOL130",
+    "BIOL130H",
+    "BIOL131",
+    "BIOL131H",
+    "BIOLC1000",
+    "CHEM101",
+    "CHEM102",
+    "CHEM123",
+    "CHEM150",
+    "CHEM151",
+    "CHEM212",
+    "CHEM213",
+    "ENGR101",
+    "GEOG110",
+    "GEOG110H",
+    "GEOG111",
+    "GEOG111H",
+    "GEOG126",
+    "GEOL100",
+    "GEOL100H",
+    "GEOL101",
+    "GEOL101H",
+    "GEOL112",
+    "GEOL113",
+    "GEOL150",
+    "GEOL150H",
+    "GEOL160",
+    "GEOL170",
+    "GEOL175",
+    "GEOL177",
+    "GEOL180",
+    "GEOL181",
+    "GEOL190",
+    "GEOL250",
+    "GEOL270",
+    "HEALTH263",
+    "HEALTH263H",
+    "MICRO102",
+    "MICRO150",
+    "OCEAN100",
+    "OCEAN101",
+    "OCEAN101H",
+    "PHYSIC100",
+    "PHYSIC110",
+    "PHYSIC111",
+    "PHYSIC250",
+    "PHYSIC251",
+    "PHYSIC252"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 5,
+   "courses": 0,
+   "count": 5,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Multiple Sciences - Associate of Science Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate the processes and skills associated with biological science research, including an integrated working knowledge of instrumentation and biological processes.",
+    "Demonstrate critical thinking skills through analysis of experimental data then drawing conclusions and making predictions based on evidence.",
+    "Demonstrate general knowledge of the scientific concepts as appropriate for courses in physics.",
+    "Utilize critical thinking skills to interpret, apply and/or evaluate an Earth Science topic, such as the concept of scale.",
+    "Collect, analyze and interpret information and clearly articulate the results through their writing, speech or other acceptable style of presentation."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Physical Sciences",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ASTR C1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ASTR C1001L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 101",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 102",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 123",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 150",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 151",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 212",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 213",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGR 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSIC 100",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSIC 110",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSIC 111",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSIC 250",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSIC 251",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSIC 252",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Earth Sciences",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "GEOL 100",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOL 100H",
+        "units": 4,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOL 101H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 112",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 113",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOL 150H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 160",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 170",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 175",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 177",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 180",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 181",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 190",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 250",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 270",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOG 110H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 111",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOG 111H",
+        "units": 1,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 126",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "OCEAN 100",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "OCEAN 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "OCEAN 101H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Biological Sciences",
+    "rule": "choose_units",
+    "minimum": 6,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ANAT 101",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANAT 150",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANAT 151",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTH C1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ANTH C1001H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 123",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 130",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIOL 130H",
+        "units": 4,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 131",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIOL 131H",
+        "units": 4,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HEALTH 263",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HEALTH 263H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MICRO 102",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MICRO 150",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The rule reads 'A minimum of six (6) six units must be taken from two of the following three groups' (duplicated 'six' as printed). Read as at least 6 units in each of two of the three groups (Physical, Earth, Biological Sciences); the student chooses which two groups. Each group is recorded as a choose_units block with minimum 6; option_group left null because the choice is two of three groups, not one of several. Reviewer should check whether 6 units total across two groups was intended instead.",
+   "'Additional Units: Additional units must be selected from any of the above options to total a minimum of 18 units of major prep coursework.' These additional units come from the same three group lists, so no open elective units are recorded.",
+   "TOTAL CREDIT HOURS: 18.00 recorded as the major total in units.",
+   "The page names no general education pattern and prints no degree total.",
+   "Length of completion printed: 24 months total (4 semesters / 2 academic years, full-time at 12 units per semester).",
+   "Closed list is empty; every course recorded with catalog_addition true.",
+   "No careers named in the program text."
+  ]
+ },
+ "extracted_run": "46477364877",
+ "catalog_year": "2026-2027"
+}

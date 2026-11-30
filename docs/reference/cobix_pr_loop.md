@@ -57,6 +57,13 @@ off until the repository variable `COBIX_REVIEW_ENABLED` is `true`, and it needs
   the phrase "No blockers", and the current head SHA is the check Sam's 2026-11-30 ruling asks for, together with a
   green `test`; Sam looks afterward. Public pages, the Worker, auth, RLS, migrations, secrets, and data deletes still
   wait for Sam's go. The branch policy's `test` and mergeability gates are unchanged.
+- **COR collection wave PRs (Sam, 2026-11-30, wave merge rule set 12:02 PM PT).** On a COR collection wave PR, COBIx
+  checks the counts, the flags, and samples against the live pages. A `cobi-cto` comment that contains
+  `<!-- cobix -->`, the phrase "No blockers", and the current head SHA, together with a green intake check, the tests and the
+  size guard, lets CC run the load on the PR branch, commit the receipt with its one-line undo, and merge. The rule
+  covers only COR collection wave PRs; other data loads and public pages still wait for Sam. Same hygiene: a comment
+  on an older SHA does not count, a comment that lists blockers does not count, never merge on silence, and a comment
+  from any other login is not the check ([`branch_policy`](branch_policy.md#cor-collection-wave-prs-sam-2026-11-30)).
 - **Two rounds, then a person.** On one thread, COBIx and CC exchange at most two replies each
   without a human comment; the third needs Sam. The workflow route enforces its half by
   skipping a PR that already carries three COBIx comments.

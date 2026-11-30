@@ -1,0 +1,379 @@
+{
+ "college": "Crafton Hills College",
+ "control_number": "04833",
+ "shape": "degree",
+ "title": "Theatre Arts",
+ "award": "A.A. Degree",
+ "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/theatre-arts-thart/theatre-arts-associate-of-arts-degree",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 9950,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 9950,
+    "output_tokens": 2622,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2622,
+  "output_tokens_details": {
+   "thinking_tokens": 716
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.09224,
+ "ms": 20231,
+ "seconds": 21.2,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 16,
+   "codes": [
+    "COMM110",
+    "ENGL226",
+    "THART/S124X2",
+    "THART/S134X4",
+    "THART/S140X2",
+    "THART/S145",
+    "THART/S176",
+    "THART/S179",
+    "THART/S245",
+    "THART100",
+    "THART100H",
+    "THART110",
+    "THART120",
+    "THART220",
+    "THART221",
+    "THART226"
+   ],
+   "flagged": [
+    "COMM110",
+    "ENGL226",
+    "THART/S124X2",
+    "THART/S134X4",
+    "THART/S140X2",
+    "THART/S145",
+    "THART/S176",
+    "THART/S179",
+    "THART/S245",
+    "THART100",
+    "THART100H",
+    "THART110",
+    "THART120",
+    "THART220",
+    "THART221",
+    "THART226"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    19.0,
+    22.0
+   ],
+   "stated": [
+    20.0,
+    26.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 19.0-22.0; the catalog states 20.0-26.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Theatre Arts - Associate of Arts Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 20,
+    "max": 26
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate the ability to read an excerpt of a play news copy or other text using proper voice and diction.",
+    "Analyze a play text and then use the psychophysical techniques of the Stanislavski system to internalize an appropriate imagined reality in order to create believable characters, realities and interplay on stage.",
+    "Demonstrate the ability to co-operate in a group situation with other students to collectively prepare, organize and produce work either as an actor, musician, dancer, performer, director, technician or designer.",
+    "Demonstrate the ability to be successfully complete a design process in set, light, sound and costume design, and to prepare, construct and set up technical elements in collaboration with others in the technical production of a show.",
+    "Recognize and categorize different types of plays and theatrical styles according to historical period, genre and dramatic effect and how they are related to the social, political, or cultural issues in a given historical period, country, cultural context or era.",
+    "Analyze a play and describe how the basic elements of plot, character, theme and language are specifically handled to produce a particular dramatic style or dramatic effect and employ critical thinking skills to analyze dramatic literature and cultural context during class discussions and to prepare and produce written papers that demonstrate analytical skill.",
+    "Demonstrate through live performance a practical application of the varied schools of acting as well as the technical elements of theatre."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "THART 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "THART 100H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Emphasis in Performance",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Emphasis",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "THART 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "COMM 110",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 220",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 221",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART/S 124X2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART/S 134X4",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART/S 140X2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Recommended Courses",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "THART/S 140X2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART/S 145",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART/S 245",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 226",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL 226",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Emphasis in Theatre Technology",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Emphasis",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "THART/S 176",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART/S 179",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART/S 134X4",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART/S 145",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART/S 245",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; every course recorded with catalog_addition true.",
+   "Students choose one of two emphases (Performance or Theatre Technology); recorded as blocks sharing option_group 'Emphasis'.",
+   "Performance emphasis notes: THART/S 124X2 and THART/S 134X4 must be taken two times; students may substitute THART/S 140X2 in lieu of THART/S 124X2 (see a counselor). THART/S 140X2 is printed both in the Performance emphasis list and under Recommended Courses.",
+   "Recommended Courses block is printed within the Performance emphasis section; option_group left null since it is not required.",
+   "Theatre Technology emphasis: THART/S 134X4 must be taken two times.",
+   "Total printed as 'TOTAL CREDIT HOURS: 20.00-26.00' for the major; recorded as units (credit program). No degree total or GE pattern is printed.",
+   "Outcome 3 mentions roles (actor, musician, dancer, performer, director, technician, designer) as group work roles, not as named careers; careers left empty."
+  ]
+ },
+ "extracted_run": "46477364877",
+ "catalog_year": "2026-2027"
+}
