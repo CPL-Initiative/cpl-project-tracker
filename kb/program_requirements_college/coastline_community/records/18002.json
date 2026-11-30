@@ -5,11 +5,11 @@
  "title": "Liberal Studies (for Teaching)",
  "award": "A.A. Degree",
  "source_url": "https://catalog.cccd.edu/coastline/pathways/education/education/liberal-studies-for-teaching-aa/",
- "record_shape": 6,
+ "record_shape": 4,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 8579,
+  "input_tokens": 7454,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 8579,
-    "output_tokens": 4915,
+    "input_tokens": 7454,
+    "output_tokens": 5473,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,48 +30,38 @@
     "model": null
    }
   ],
-  "output_tokens": 4915,
+  "output_tokens": 5473,
   "output_tokens_details": {
-   "thinking_tokens": 1671
+   "thinking_tokens": 2122
   },
   "service_tier": "standard",
-  "inference_geo": "global",
-  "speed": "standard"
+  "inference_geo": "global"
  },
- "cost_usd": 0.13262,
- "ms": 35917,
- "seconds": 36.5,
+ "cost_usd": 0.13928,
+ "ms": 41407,
+ "seconds": 41.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 39,
+   "placed": 41,
    "listed": 41,
-   "share": 0.951,
-   "missing": [
-    "ENGLC140",
-    "HISTC170"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "ENGLC1002",
-    "HISTC1001"
-   ],
-   "flagged": [
-    "ENGLC1002",
-    "HISTC1001"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
    "pass": false,
-   "status": "incomplete",
+   "status": "unequal",
    "computed": [
     47.5,
     49.5
@@ -80,31 +70,8 @@
     47.5,
     48.5
    ],
-   "against": "program",
    "why": [
-    "a required course in 'History and Political Science' has no units"
-   ],
-   "pooled": [
-    {
-     "blocks": [
-      "History and Political Science",
-      "History and Political Science - Select one of the following"
-     ],
-     "figure": [
-      9.0,
-      9.0
-     ],
-     "minimum": false,
-     "parts": [
-      3.0,
-      3.0
-     ],
-     "read": [
-      9.0,
-      9.0
-     ],
-     "words": "History and Political Science prints a group total of 9 units over HIST C1001, POLS C1000 and one of GEOG C100/HIST C150/HIST C161; split into an 'all' block and a choose-1 block."
-    }
+    "the blocks sum to 47.5-49.5; the catalog states 47.5-48.5"
    ]
   },
   "repeated": {
@@ -126,9 +93,6 @@
    "not_verbatim": [],
    "pass": true
   },
-  "degree": {
-   "status": "read"
-  },
   "pass": false
  },
  "record": {
@@ -140,20 +104,7 @@
     "max": 48.5
    },
    "open_elective_units": null,
-   "degree_elective_units": {
-    "min": null,
-    "max": null
-   },
    "ge_pattern": "Local General Education or CalGETC pattern",
-   "degree_total": {
-    "min": 60,
-    "max": 60
-   },
-   "ge_units": {
-    "min": null,
-    "max": null
-   },
-   "electives_fill_degree": true,
    "outcomes": [
     "Apply knowledge, skills, experience, and feedback to make an informed choice to be employed or to continue study in the field of education.",
     "Document preliminary subject matter competency and ability to work effectively with students, teachers, parents, colleagues, and administrators in a school and classroom setting."
@@ -232,7 +183,7 @@
     ]
    },
    {
-    "name": "Natural Sciences - Physical Science",
+    "name": "Physical Science",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -271,9 +222,9 @@
     ]
    },
    {
-    "name": "Natural Sciences - Biological Science",
-    "rule": "choose_courses",
-    "minimum": 1,
+    "name": "Biological Science",
+    "rule": "all",
+    "minimum": null,
     "option_group": null,
     "stated": {
      "min": null,
@@ -296,9 +247,9 @@
     ]
    },
    {
-    "name": "Natural Sciences - Laboratory Activity",
-    "rule": "choose_courses",
-    "minimum": 1,
+    "name": "Laboratory Activity",
+    "rule": "all",
+    "minimum": null,
     "option_group": null,
     "stated": {
      "min": null,
@@ -321,7 +272,7 @@
     ]
    },
    {
-    "name": "Arts and Humanities - Arts",
+    "name": "Arts",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -347,7 +298,7 @@
     ]
    },
    {
-    "name": "Arts and Humanities - Humanities",
+    "name": "Humanities",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -364,11 +315,11 @@
       "catalog_addition": false
      },
      {
-      "code": "ENGL C1002",
+      "code": "ENGL C140",
       "units": null,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
+      "catalog_addition": false
      },
      {
       "code": "ENGL C150",
@@ -425,11 +376,11 @@
     },
     "courses": [
      {
-      "code": "HIST C1001",
+      "code": "HIST C170",
       "units": null,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": true
+      "catalog_addition": false
      },
      {
       "code": "POLS C1000",
@@ -441,7 +392,7 @@
     ]
    },
    {
-    "name": "History and Political Science - Select one of the following",
+    "name": "History and Political Science: Select one of the following",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -614,25 +565,19 @@
    }
   ],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "ENGL C140",
-    "why": "not in the text; catalog lists ENGL C1002 Introduction to Literature instead"
-   },
-   {
-    "code": "HIST C170",
-    "why": "not in the text; catalog lists HIST C1001 United States History to 1877 instead"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "Course units are mostly not printed beside courses in the requirements table; only CHEM C140 (3, closed list stores 4) and GEOL C106 (3, closed list stores 4) show units, recorded as printed.",
-   "Natural Sciences prints a group total of 7-8 units with 'One Course from each Area. One of the Courses must include a lab'; split into Physical Science, Biological Science and Laboratory Activity blocks. Whether the Laboratory Activity course is always required or only when no lab-inclusive course (e.g., BIOL C100C, GEOL C106) is chosen is ambiguous.",
-   "Arts and Humanities prints a group total of 6 units with 'Select at least one course from each area'; recorded as two choose-1 blocks. ENGL C1001 appears both in Language Studies (or PHIL C115) and in Humanities.",
-   "History and Political Science prints a group total of 9 units over HIST C1001, POLS C1000 and one of GEOG C100/HIST C150/HIST C161; split into an 'all' block and a choose-1 block.",
-   "Suggested Electives carry the note 'Select additional courses to complete at least 60 units'; MATH C104/C106 count there only if not used for the Mathematics requirement. GE units and elective units are printed as 'Varies'.",
-   "EDUC C200 is printed with title 'Introduction to Elementary Classroom Teaching' (closed list: The Teaching Profession)."
+   "The catalog prints units beside only two courses (CHEM C140: 3, GEOL C106: 3); the state file stores 4 for both. All other course units are left null because none are printed beside them.",
+   "Old course codes are printed in parentheses (COMM C1000 (COMM C110), ENGL C1000 (ENGL C100), ENGL C1001 (ENGL C102), POLS C1000 (POLS C180)); the current codes were recorded.",
+   "Natural Sciences prints a group total of 7-8 units with the rule 'One Course from each Area. One of the Courses must include a lab'. This was split into Physical Science, Biological Science and Laboratory Activity blocks. It is ambiguous whether the Laboratory Activity is required when BIOL C100C (lecture/lab) is chosen. The 7-8 total is not attached to any single sub-block.",
+   "Arts and Humanities prints a group total of 6 units with 'Select at least one course from each area'. The total was not attached to the Arts or Humanities sub-blocks.",
+   "History and Political Science prints a group total of 9 units covering the two required courses plus one selected course. The total was not attached to either sub-block.",
+   "ENGL C1001 appears both in Language Studies (or PHIL C115) and as a Humanities option. Whether one course can count twice is not stated.",
+   "MATH C104 and MATH C106 appear both in Mathematics and in Suggested Electives, the latter marked '*If not used as Mathematics requirement above'.",
+   "The Suggested Electives note reads 'Select additional courses to complete at least 60 units'. These do not count toward the 47.5-48.5 major total.",
+   "Printed titles differ from the state file for several courses: EDUC C200 is printed as 'Introduction to Elementary Classroom Teaching' (state: The Teaching Profession), HIST C170 as 'to 1877' (state: To 1876), ENGL C140 as 'Introduction to Literature' (state: Appreciation of Literature), and GEOL C105L as 'Geology Lab'.",
+   "The program learning outcomes are printed in the Overview for this A.A. degree."
   ]
  },
- "extracted_run": "46373735661",
- "catalog_year": "2026-2027"
+ "extracted_run": "38445051060"
 }
