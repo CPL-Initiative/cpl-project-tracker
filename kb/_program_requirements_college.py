@@ -2045,34 +2045,6 @@ def ncl_claims(own: dict[str, str], pages: list[dict]) -> dict[str, list[str]]:
     return out
 
 
-# The oracle is tested too (S758, the Southwestern #4001 lesson, raised as high as the self-test). A closed-list
-# program's own page is the page its record was filed from, and that filing can be wrong: Crafton Hills' Teacher
-# certificate (11766) was filed from the Master Teacher page, its Social Justice Studies A.A.-T (41675) from the
-# "Social Justice: Ethnic Studies" A.A.-T, Taft's pins named a parent department page, Southwestern's a department
-# index. When the self-test's lookup lands elsewhere, the false is checked against the pages before it counts: where
-# the filed page does not name the program by title and award (ncl_match: a sibling award, a department index or a
-# landing page never does) and the page the lookup found does, the oracle is the suspect, not the matcher. Such a
-# program is held out of the test (neither hit nor false) and listed as an oracle_suspect, with the found page as
-# the candidate own page, for a person to retarget; nothing is retargeted or filed by this check. A filed page that
-# names the program keeps its false.
-def ncl_oracle_suspect(prog: dict, pages: list[dict], own_stem: str, found_url: str | None) -> dict | None:
-    """Whether a self-test false is the oracle's error (above): the filed page (own_stem) does not name the program
-    by title and award, and the found page does. Returns {"control_number", "title", "award", "own_page", "own_h1",
-    "found_page", "found_h1", "why"} or None."""
-    own_pg = next((pg for pg in pages if own_stem in pg["keys"]), None)
-    found_pg = next((pg for pg in pages if page_stem(found_url) in pg["keys"]), None)
-    if own_pg is None or found_pg is None or own_pg is found_pg or not ncl_match(found_pg, prog):
-        return None
-    if ncl_match(own_pg, prog):
-        return None
-    why = ("the filed page is no program page (%s)" % (own_pg.get("refused") or "a landing or index page")
-           if not own_pg["program_page"] else "the filed page names another program or award")
-    return {"control_number": prog["control_number"], "title": prog.get("title"), "award": prog.get("award"),
-            "own_page": own_pg["pg"].get("url"), "own_h1": own_pg["pg"].get("h1") or own_pg["pg"].get("title"),
-            "found_page": found_pg["pg"].get("url"), "found_h1": found_pg["pg"].get("h1") or found_pg["pg"].get("title"),
-            "why": why}
-
-
 def ncl_self_test(programs: list[dict], pages: list[dict], own: dict[str, str], named: set[str] | None = None) -> dict:
     """The matcher tried on the college's closed-list programs, each looked up as if it had no list, three ways:
     (1) recall: against every page, the other closed-list programs' pages claimed; a hit comes back to its own
@@ -2121,6 +2093,34 @@ def ncl_self_test(programs: list[dict], pages: list[dict], own: dict[str, str], 
             "false_matches": (false + strict)[:20], "no_claims_matches": loose[:20],
             "searches": bool(n >= NCL_MIN_TESTED and hits / n >= NCL_FLOOR and not false and not strict),
             **({"oracle_suspects": len(suspects), "oracle_suspect_matches": suspects[:20]} if suspects else {})}
+
+
+# The oracle is tested too (S758, the Southwestern #4001 lesson, raised as high as the self-test). A closed-list
+# program's own page is the page its record was filed from, and that filing can be wrong: Crafton Hills' Teacher
+# certificate (11766) was filed from the Master Teacher page, its Social Justice Studies A.A.-T (41675) from the
+# "Social Justice: Ethnic Studies" A.A.-T, Taft's pins named a parent department page, Southwestern's a department
+# index. When the self-test's lookup lands elsewhere, the false is checked against the pages before it counts: where
+# the filed page does not name the program by title and award (ncl_match: a sibling award, a department index or a
+# landing page never does) and the page the lookup found does, the oracle is the suspect, not the matcher. Such a
+# program is held out of the test (neither hit nor false) and listed as an oracle_suspect, with the found page as
+# the candidate own page, for a person to retarget; nothing is retargeted or filed by this check. A filed page that
+# names the program keeps its false.
+def ncl_oracle_suspect(prog: dict, pages: list[dict], own_stem: str, found_url: str | None) -> dict | None:
+    """Whether a self-test false is the oracle's error (above): the filed page (own_stem) does not name the program
+    by title and award, and the found page does. Returns {"control_number", "title", "award", "own_page", "own_h1",
+    "found_page", "found_h1", "why"} or None."""
+    own_pg = next((pg for pg in pages if own_stem in pg["keys"]), None)
+    found_pg = next((pg for pg in pages if page_stem(found_url) in pg["keys"]), None)
+    if own_pg is None or found_pg is None or own_pg is found_pg or not ncl_match(found_pg, prog):
+        return None
+    if ncl_match(own_pg, prog):
+        return None
+    why = ("the filed page is no program page (%s)" % (own_pg.get("refused") or "a landing or index page")
+           if not own_pg["program_page"] else "the filed page names another program or award")
+    return {"control_number": prog["control_number"], "title": prog.get("title"), "award": prog.get("award"),
+            "own_page": own_pg["pg"].get("url"), "own_h1": own_pg["pg"].get("h1") or own_pg["pg"].get("title"),
+            "found_page": found_pg["pg"].get("url"), "found_h1": found_pg["pg"].get("h1") or found_pg["pg"].get("title"),
+            "why": why}
 
 
 def ncl_list_test(programs: list[dict], pages: list[dict], own: dict[str, str], lists: list[dict]) -> dict:
