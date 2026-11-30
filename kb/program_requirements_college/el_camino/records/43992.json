@@ -79,11 +79,11 @@
     "the blocks sum to 23.0-30.0; the catalog states 27.0-30.0"
    ],
    "degree": {
-    "pass": false,
-    "status": "unequal",
+    "pass": true,
+    "status": "equal",
     "computed": [
      47.0,
-     64.0
+     54.0
     ],
     "stated": [
      60.0,
@@ -92,12 +92,13 @@
     "against": "degree",
     "ge": [
      24.0,
-     34.0
+     24.0
     ],
-    "why": [
-     "the blocks and general education come to 47.0-64.0, past the 60.0-60.0 the catalog prints for the degree"
-    ],
-    "fill": null
+    "why": [],
+    "fill": [
+     6.0,
+     13.0
+    ]
    }
   },
   "repeated": {
@@ -154,7 +155,7 @@
    },
    "ge_units": {
     "min": 24,
-    "max": 34
+    "max": 24
    },
    "electives_fill_degree": true,
    "outcomes": [],
@@ -293,6 +294,20 @@
    "No program learning outcomes printed in the text."
   ]
  },
- "extracted_run": 45768189197,
- "read_run": "38631686677"
+ "extracted_run": 46326569714,
+ "read_run": 45768189197,
+ "reconciled": [
+  {
+   "field": "ge_units",
+   "was": {
+    "min": 24,
+    "max": 34
+   },
+   "now": {
+    "min": 24,
+    "max": 24
+   },
+   "words": "ECC GE: 24 units\n\nRequired for local degrees (AA and AS).\n\nCal-GETC: 34 units\n\nRequired for transfer degrees"
+  }
+ ]
 }

@@ -13,11 +13,11 @@
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.45,
+ "cost_usd_run": 0.0,
  "cost_usd_filed": 8.53,
  "cost_per_program": 0.0632,
- "extract_calls": 9,
+ "extract_calls": null,
  "extract_failed": [],
  "not_found": [],
- "run": "46322570435"
+ "run": "46326569714"
 }

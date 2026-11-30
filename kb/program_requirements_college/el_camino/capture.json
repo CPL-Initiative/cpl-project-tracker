@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 189,
  "with_closed_list": 135,
- "started": "2026-11-29T22:39:57Z",
+ "started": "2026-11-30T00:04:03Z",
  "acalog": {
   "base": "http://catalog.elcamino.edu",
   "start_status": 200,
@@ -1509,11 +1509,11 @@
   "yield_unjudged": 0,
   "yield_refused_passing": 0,
   "found_read": {
-   "tested": 99,
-   "right": 89,
+   "tested": 104,
+   "right": 93,
    "wrong": 5,
-   "not_found": 5,
-   "recall": 0.899,
+   "not_found": 6,
+   "recall": 0.894,
    "wrongs": [
     {
      "control_number": "19869",
@@ -1595,13 +1595,13 @@
    "oracle_errors_dropped": [],
    "clears": false,
    "reads": true,
-   "bar": 90,
+   "bar": 89,
    "filed": 24,
    "unfiled": {}
   }
  },
  "loads": 271,
- "seconds": 1437.9,
+ "seconds": 1422.0,
  "found": 159,
  "by_method": {
   "catalog_lookup": 24,
@@ -1652,133 +1652,10 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/el_camino",
-  "kept": 122,
+  "kept": 131,
   "kept_moved": 0,
-  "programs": 9,
+  "programs": 26,
   "list": [
-   {
-    "control_number": "02489",
-    "title": "Business Office Administration",
-    "award": "A.S. Degree",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3553&print",
-    "coverage": 0.154,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "15492",
-    "title": "Retail Management (WAFC)",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3550&print",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "19859",
-    "title": "Accounting - CPA Track",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3547&print",
-    "coverage": 0.25,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "19860",
-    "title": "Business Management",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3549&print",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "37191",
-    "title": "Business Information Worker",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3686&print",
-    "coverage": 0.429,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "39004",
-    "title": "ESL Listening and Speaking",
-    "award": "Noncredit program",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3703&print",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "40200",
-    "title": "Accounting - Tax Preparation",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3708&print",
-    "coverage": 0.4,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "40201",
-    "title": "Accounting Clerical",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3707&print",
-    "coverage": 0.333,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "40635",
-    "title": "Fundamentals of Construction",
-    "award": "Noncredit program",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3706&print",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   }
-  ],
-  "held_worse_window": [],
-  "held_no_gain": [
-   {
-    "control_number": "30301",
-    "title": "Refrigeration",
-    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3518&print",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
-    "control_number": "30302",
-    "title": "Air Conditioning",
-    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3518&print",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   }
-  ],
-  "held_opens_on_list": [],
-  "only": [
-   "02489",
-   "15492",
-   "19859",
-   "19860",
-   "37191",
-   "39004",
-   "40200",
-   "40201",
-   "40635"
-  ],
-  "not_named": [
    {
     "control_number": "02488",
     "title": "Real Estate",
@@ -2040,6 +1917,26 @@
     "was_method": "no_closed_list"
    }
   ],
+  "held_worse_window": [],
+  "held_no_gain": [
+   {
+    "control_number": "30301",
+    "title": "Refrigeration",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3518&print",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "30302",
+    "title": "Air Conditioning",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=3518&print",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_opens_on_list": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -2681,10 +2578,5 @@
    "url": "http://catalog.elcamino.edu/preview_program.php?catoid=13&poid=4034&print"
   }
  },
- "staged_from": {
-  "run": "46318964087",
-  "proof": "text sha256 of 159 programs",
-  "pages_loaded": 0
- },
- "run": "46322570435"
+ "run": "46326569714"
 }
