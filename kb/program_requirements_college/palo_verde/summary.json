@@ -2,19 +2,22 @@
  "college": "Palo Verde College",
  "programs": 69,
  "with_closed_list": 68,
- "found": 66,
- "extracted": 66,
+ "found": 67,
+ "extracted": 67,
  "errors": 0,
- "passed_machine_checks": 38,
+ "passed_machine_checks": 40,
  "failed": {
-  "coverage": 0,
+  "coverage": 1,
   "invented": 0,
-  "arithmetic": 28,
+  "arithmetic": 26,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 5.08,
- "cost_per_program": 0.077,
+ "cost_usd_run": 0.04,
+ "cost_usd_filed": 5.12,
+ "cost_per_program": 0.0764,
+ "extract_calls": 1,
+ "extract_failed": [],
  "not_found": [
   {
    "control_number": "09816",
@@ -40,8 +43,9 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   }
  ],
- "run": "39852997888"
+ "run": "46367340730"
 }
