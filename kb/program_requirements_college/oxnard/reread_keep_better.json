@@ -1,0 +1,457 @@
+{
+ "college": "Oxnard College",
+ "run": "46368782907",
+ "written": "2026-11-30T08:05:37Z",
+ "rule": "a checked live row restores, or is held where the base files none; then own program (a heading sharing a title word, or a generic heading on a page the address or the capture shows is the program's own; then heading_award_check), where a failing re-read is restored, or held where the base files none or the live row already holds this run; then a live row holding this run keeps its record and names no dispatch; then a supplied live run other than the filed record's is held for a person; then first difference decides: score.pass, passes_live, coverage.pass, none_placed false, higher share, arithmetic equal / unstated passing / unequal / unstated failing / incomplete; a tie keeps the re-read; no filed record keeps the new one (d-reread-keep-the-better-s683; COBIx on #3544 and #3547)",
+ "checked": [],
+ "live_runs": "not supplied",
+ "dispatch": [
+  {
+   "workflow": "program-requirements-college.yml",
+   "ref": "claude/s757n-stale-oxnard",
+   "inputs": {
+    "college": "Oxnard College",
+    "step": "reread",
+    "force": "46368782907"
+   },
+   "posts": 11,
+   "control_numbers": [
+    "06913",
+    "18407",
+    "22456",
+    "31924",
+    "35373",
+    "35482",
+    "40769",
+    "40770",
+    "40862",
+    "45829",
+    "46583"
+   ]
+  }
+ ],
+ "carried_runs": {},
+ "counts": {
+  "reread": 11,
+  "kept": 11,
+  "restored": 0,
+  "restored_filed_pass": 0,
+  "restored_not_own_program": 0,
+  "held_for_person": 0,
+  "held_checked": 0,
+  "held_live_run": 0,
+  "new": 0,
+  "already_live": 0,
+  "kept_on_own_page": 9,
+  "plain_reread_would_lose_pass": 0,
+  "kept_by_extraction_guard": 0,
+  "run_places_none_after": 0,
+  "folder_places_none_after": 2,
+  "records_after": 120,
+  "dropped_by_filing": 0,
+  "dropped_filed_passes": 0
+ },
+ "runs": {
+  "46368782907": {
+   "base": "origin/main",
+   "base_sha": "4a7574af604fc469f5fb3d1cd9188372b436eb40",
+   "decided": "2026-11-30T08:05:37Z",
+   "counts": {
+    "reread": 11,
+    "kept": 11,
+    "restored": 0,
+    "restored_filed_pass": 0,
+    "restored_not_own_program": 0,
+    "held_for_person": 0,
+    "held_checked": 0,
+    "held_live_run": 0,
+    "new": 0,
+    "already_live": 0,
+    "kept_on_own_page": 9,
+    "plain_reread_would_lose_pass": 0,
+    "kept_by_extraction_guard": 0,
+    "run_places_none_after": 0,
+    "folder_places_none_after": 2,
+    "records_after": 120,
+    "dropped_by_filing": 0,
+    "dropped_filed_passes": 0
+   },
+   "kept_by_extraction_guard": {},
+   "next_read_pays": [],
+   "dropped_by_filing": [],
+   "programs": [
+    {
+     "control_number": "06913",
+     "title": "Air Conditioning and Refrigeration",
+     "award": "A.S. Degree",
+     "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/air-conditioning-refrigeration/air-conditioning-refrigeration-as/",
+     "filed_source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/air-conditioning-refrigeration/air-conditioning-refrigeration-as/",
+     "filed_run": "39612119359",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 7,
+      "listed": 7,
+      "arithmetic": "equal"
+     },
+     "own_page": "the address's last segment 'air-conditioning-refrigeration-as' names the program",
+     "award_tail": "-as",
+     "shared_title": [
+      "22456"
+     ],
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.714,
+      "placed": 5,
+      "listed": 7,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.714)"
+    },
+    {
+     "control_number": "18407",
+     "title": "General Studies: Emphasis in Society, Human Behavior, and Culture",
+     "award": "A.A. Degree",
+     "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/general-studies/general-studies-emphasis-society-human-behavior-culture/",
+     "filed_source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/general-studies/general-studies-emphasis-society-human-behavior-culture/",
+     "filed_run": "38842203500",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 122,
+      "listed": 122,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.992,
+      "placed": 121,
+      "listed": 122,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.992)"
+    },
+    {
+     "control_number": "22456",
+     "title": "Air Conditioning and Refrigeration",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/air-conditioning-refrigeration/air-conditioning-refrigeration-coa/",
+     "filed_source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/air-conditioning-refrigeration/air-conditioning-refrigeration-coa/",
+     "filed_run": "39612119359",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 7,
+      "listed": 7,
+      "arithmetic": "equal"
+     },
+     "own_page": "the address's last segment 'air-conditioning-refrigeration-coa' names the program",
+     "award_tail": "-coa",
+     "shared_title": [
+      "06913"
+     ],
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.714,
+      "placed": 5,
+      "listed": 7,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.714)"
+    },
+    {
+     "control_number": "31924",
+     "title": "Early Childhood Education",
+     "award": "A.S. T Degree",
+     "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/early-childhood-education/early-childhood-education-ast/",
+     "filed_source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/early-childhood-education/early-childhood-education-ast/",
+     "filed_run": "38842203500",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 8,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "own_page": "the address's last segment 'early-childhood-education-ast' names the program",
+     "award_tail": "-ast",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.875,
+      "placed": 7,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.875)"
+    },
+    {
+     "control_number": "35373",
+     "title": "Child and Adolescent Development",
+     "award": "A.A- T Degree",
+     "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/child-adolescent-development/child-adolescent-development-aat/",
+     "filed_source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/child-adolescent-development/child-adolescent-development-aat/",
+     "filed_run": "38842203500",
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.963,
+      "placed": 26,
+      "listed": 27,
+      "arithmetic": "incomplete"
+     },
+     "own_page": "the address's last segment 'child-adolescent-development-aat' names the program",
+     "award_tail": "-aat",
+     "filed": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.926,
+      "placed": 25,
+      "listed": 27,
+      "arithmetic": "unequal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 0.963 against 0.926)"
+    },
+    {
+     "control_number": "35482",
+     "title": "Elementary Teacher Education",
+     "award": "A.A- T Degree",
+     "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/education/elementary-teacher-education-integrated-programs-aat/",
+     "filed_source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/education/elementary-teacher-education-integrated-programs-aat/",
+     "filed_run": "38842203500",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.821,
+      "placed": 23,
+      "listed": 28,
+      "arithmetic": "equal"
+     },
+     "own_page": "the capture's page title 'Elementary Teacher Education: Integrated Programs, Associate in Arts for Transfe' names the program",
+     "award_tail": "-aat",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.786,
+      "placed": 22,
+      "listed": 28,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 0.821 against 0.786)"
+    },
+    {
+     "control_number": "40769",
+     "title": "Early Childhood Studies",
+     "award": "A.S. Degree",
+     "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/early-childhood-education/early-childhood-studies-as/",
+     "filed_source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/early-childhood-education/early-childhood-studies-as/",
+     "filed_run": "38842203500",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 8,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "own_page": "the address's last segment 'early-childhood-studies-as' names the program",
+     "award_tail": "-as",
+     "shared_title": [
+      "40770"
+     ],
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.875,
+      "placed": 7,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.875)"
+    },
+    {
+     "control_number": "40770",
+     "title": "Early Childhood Studies",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/early-childhood-education/early-childhood-studies-coa/",
+     "filed_source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/early-childhood-education/early-childhood-studies-coa/",
+     "filed_run": "38842203500",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 8,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "own_page": "the address's last segment 'early-childhood-studies-coa' names the program",
+     "award_tail": "-coa",
+     "shared_title": [
+      "40769"
+     ],
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.875,
+      "placed": 7,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.875)"
+    },
+    {
+     "control_number": "40862",
+     "title": "Early Childhood Studies Associate Teacher",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/early-childhood-education/early-childhood-studies-associate-teacher-coa/",
+     "filed_source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/early-childhood-education/early-childhood-studies-associate-teacher-coa/",
+     "filed_run": "38842203500",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 4,
+      "listed": 4,
+      "arithmetic": "equal"
+     },
+     "own_page": "the address's last segment 'early-childhood-studies-associate-teacher-coa' names the program",
+     "award_tail": "-coa",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.75,
+      "placed": 3,
+      "listed": 4,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.75)"
+    },
+    {
+     "control_number": "45829",
+     "title": "Elementary Teacher Education: Integrated Programs",
+     "award": "A.A- T Degree",
+     "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/education/elementary-teacher-education-integrated-programs-aat/",
+     "filed_source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/education/elementary-teacher-education-integrated-programs-aat/",
+     "filed_run": "38842203500",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 24,
+      "listed": 24,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.958,
+      "placed": 23,
+      "listed": 24,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.958)"
+    },
+    {
+     "control_number": "46583",
+     "title": "Early Childhood Education Paraeducator",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/early-childhood-education/early-childhood-education-paraeducator-coa/",
+     "filed_source_url": "https://catalog.vcccd.edu/oxnard/programs-courses/early-childhood-education/early-childhood-education-paraeducator-coa/",
+     "filed_run": "38842203500",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 5,
+      "listed": 5,
+      "arithmetic": "equal"
+     },
+     "own_page": "the address's last segment 'early-childhood-education-paraeducator-coa' names the program",
+     "award_tail": "-coa",
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.8,
+      "placed": 4,
+      "listed": 5,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.8)"
+    }
+   ]
+  }
+ }
+}
