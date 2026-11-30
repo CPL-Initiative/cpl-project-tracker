@@ -964,14 +964,17 @@ def pair_readings(rows):
     return out
 
 
-def record_history(history, day, readings, pairs=None):
+def record_history(history, day, readings, pairs=None, pair_day=None):
+    """The routine counts go under `day` (the UTC day the stall test compares); the pairs under `pair_day`, the
+    Pacific day of the build (COB-30, Sam's note of 2026-11-30, item 4: a 10:26 PM PT build had written the next
+    day's row, so Curate read "Nov 30 today" with the evening before's figures). pair_day defaults to day."""
     days = dict(history.get("days") or {})
     days[day] = readings
     keep = sorted(days)[-HISTORY_KEEP_DAYS:]
     out = {"schema": 1, "days": {d: days[d] for d in keep}}
     P = dict(history.get("pairs") or {})
     if pairs is not None:
-        P[day] = pairs
+        P[pair_day or day] = pairs
     if P:
         out["pairs"] = {d: P[d] for d in sorted(P)[-HISTORY_KEEP_DAYS:]}
     # Series another writer owns ride along untouched: `outcomes` (stamp_outcomes, from each live read) and
@@ -979,6 +982,88 @@ def record_history(history, day, readings, pairs=None):
     for k in ("outcomes", "collected_first"):
         if history.get(k):
             out[k] = dict(history[k])
+    return out
+
+
+PACIFIC = None
+
+
+def pt_day(stamp):
+    """The Pacific calendar day (YYYY-MM-DD) of a stamp; None when the stamp cannot be read. The people's saves carry
+    UTC stamps with no zone and sometimes a trailing dot ("2026-11-27T15:02:58."), read as UTC."""
+    global PACIFIC
+    if PACIFIC is None:
+        from zoneinfo import ZoneInfo
+        PACIFIC = ZoneInfo("America/Los_Angeles")
+    t = _when(stamp.rstrip(".") if isinstance(stamp, str) else stamp)
+    return t.astimezone(PACIFIC).strftime("%Y-%m-%d") if t else None
+
+
+# ── Subject work after common subjects reached 247/247 (COB-30, Sam's note of 2026-11-30, item 3) ──
+# The common-subjects pair stays a completed reference. The work that goes on after it (a college's local subject
+# saved or folded into a common subject, a statewide filing of a code's discipline, a course saved to a common
+# subject) is credited as its own Curate unit, `subject_work`, on the Pacific day each save carries, read from the
+# daily sync of people's saves (kb/status/subject_decisions.json). Its remaining work is the held courses a decision
+# can still free (kb/status/held_subject_codes.json); the shell titles no decision releases are left out.
+# The pair: [saves since the subjects finished, saves plus the held courses still waiting, None]. The third place
+# stays empty: the Phase 1 widget shows no person-confirmed count.
+SUBJECT_DECISIONS = "kb/status/subject_decisions.json"
+HELD_SUBJECT_CODES = "kb/status/held_subject_codes.json"
+SUBJECT_WORK_KEY = "subject_work"
+SHELL_REASON = "shell_title_no_convention"
+
+
+def subjects_done_day(pairs):
+    """The first day of the latest unbroken run of days on which the common-subjects pair reads complete (settled
+    equal to its universe), or None while it is open. An earlier completion at a smaller universe (147/147 in early
+    November) does not count: the run that ends on the last day is the one at 247/247."""
+    start = None
+    for d in sorted(pairs):
+        s = (pairs[d] or {}).get("subjects")
+        done = isinstance(s, list) and len(s) >= 2 and isinstance(s[0], int) and isinstance(s[1], int) and s[1] > 0 and s[0] >= s[1]
+        if done and start is None:
+            start = d
+        elif not done:
+            start = None
+    return start
+
+
+def subject_save_days(root):
+    """The Pacific day of every saved subject decision: college saves, statewide filings and course saves."""
+    d = load_json(root, SUBJECT_DECISIONS)
+    out = []
+    for k in ("decisions", "statewide", "courses"):
+        for r in d.get(k) or []:
+            day = pt_day(r.get("at")) if isinstance(r, dict) else None
+            if day:
+                out.append(day)
+    return sorted(out)
+
+
+def held_waiting(root):
+    """The held courses a decision can still free: every held reason but the shell titles."""
+    t = (load_json(root, HELD_SUBJECT_CODES).get("totals") or {})
+    by = t.get("by_reason") or {}
+    return sum(v for k, v in by.items() if k != SHELL_REASON and isinstance(v, int) and not isinstance(v, bool))
+
+
+def stamp_subject_work(pairs, save_days, waiting, today):
+    """pairs with each day's subject_work pair from the subjects' completion day on. A day's settled count is the saves
+    dated after the completion day through that day, so a save is credited on its own day even when the sync reads it
+    a day later. A day's waiting count is kept as that day's build recorded it (only today's is read fresh), so a
+    held course freed is credited on the day the build saw it freed. Days before completion carry no pair."""
+    start = subjects_done_day(pairs)
+    out = {d: dict(v) for d, v in pairs.items()}
+    if start is None:
+        return out
+    for d in sorted(out):
+        if d < start:
+            out[d].pop(SUBJECT_WORK_KEY, None)
+            continue
+        n = sum(1 for s in save_days if start < s <= d)
+        old = out[d].get(SUBJECT_WORK_KEY)
+        w = waiting if d == today or not (isinstance(old, list) and len(old) >= 2 and isinstance(old[0], int) and isinstance(old[1], int)) else old[1] - old[0]
+        out[d][SUBJECT_WORK_KEY] = [n, n + max(0, w), None]
     return out
 
 
@@ -1379,7 +1464,12 @@ def build_with_history(root, now=None):
         building.append(row)
     queue = build_queue(rows)
     now = now or iso_now()
-    history = record_history(load_history(root), now[:10], routine_readings(rows), pair_readings(rows))
+    today = pt_day(now) or now[:10]
+    history = record_history(load_history(root), now[:10], routine_readings(rows), pair_readings(rows), pair_day=today)
+    try:
+        history["pairs"] = stamp_subject_work(history.get("pairs") or {}, subject_save_days(root), held_waiting(root), today)
+    except Exception as e:  # noqa: BLE001  (an unreadable saves or held file leaves the unit as the last build wrote it)
+        print("[commons_status] subject work not stamped: %s: %s" % (type(e).__name__, e), file=sys.stderr)
     queue["stalled"] = build_stalled(rows, history, now)
     dk = _safe(docket, root)
     bl = _safe(lambda r: batches(r, queue, dk if isinstance(dk, list) else []), root)
