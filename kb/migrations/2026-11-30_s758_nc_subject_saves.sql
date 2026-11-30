@@ -8,7 +8,7 @@
 -- Rule 10: INSERT only, ON CONFLICT (course_id, field) DO NOTHING, so a row a person saved first stands. One cohort,
 -- reviewer_email subjects-nc-s758@bot; reviewer_label is generated from it and reads the same cohort id.
 -- Steps 2a and 2b are the two guarded UPDATEs of a person's save: Cerritos AED's Short-term Vocational save, OLAD to
--- VOCE (Sam's approved list), and LA Pierce OLD, OLAD added beside the person's title (Sam in session, 2026-11-30, about 3:25 PM PT: "good to use olad on pierce").
+-- VOCE (Sam's approved list), and LA Pierce OLD, OLAD added beside the person's title (Sam in session, 2026-11-30: "good to use olad on pierce").
 -- Step 1 reads both before-images for the receipt. Cabrillo TEST files nothing and its person's save (not a
 -- subject) stands. Assumes kb_curation.value is text holding JSON (the sync reads it so).
 -- Privacy (Rule 10 a3): a college slug, a subject code and a common code per row, and the cohort id; no student or
@@ -30,7 +30,7 @@ returning k.course_id, k.value;
 
 -- Step 2b. Pierce OLD (expect 1 row; 0 means the save moved since 2026-11-26: stop and read it):
 update public.kb_curation k
-set value = (k.value::jsonb || jsonb_build_object('common_code', 'OLAD', 'revised', '{"by":"Sam","from":null,"kept":"the person''s local title Older Adults","on":"2026-11-30","source":"Sam in session, 2026-11-30, about 3:25 PM PT: \"good to use olad on pierce\"","to":"OLAD"}'::jsonb))::text
+set value = (k.value::jsonb || jsonb_build_object('common_code', 'OLAD', 'revised', '{"by":"Sam","from":null,"kept":"the person''s local title Older Adults","on":"2026-11-30","source":"Sam in session, 2026-11-30: \"good to use olad on pierce\"","to":"OLAD"}'::jsonb))::text
 where k.course_id = 'SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults' and k.field = 'subject_decision'
   and coalesce(k.value::jsonb->>'common_code', '') = '' and k.value::jsonb->>'local_title' = 'Older Adults'
   and not (k.value::jsonb ? 'revised')

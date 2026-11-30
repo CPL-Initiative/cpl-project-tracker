@@ -79,16 +79,16 @@ AED_FROM, AED_TO = "OLAD", "VOCE"
 # CSV rows that file nothing, each with Sam's words. The CSV stays as approved; the builder skips the row and the
 # flags file names the record for the Courses bot as a placeholder (not a real course: never counted or minted).
 EXCLUDED = {
-    ("cabrillo", "TEST"): "Sam in session, 2026-11-30, about 3:30 PM PT: \"test test is not a subject. flag and exclude "
+    ("cabrillo", "TEST"): "Sam in session, 2026-11-30: \"test test is not a subject. flag and exclude "
                           "it.\" The person's save (not a subject) stands untouched.",
 }
 # Approved keys a person saved first (kb/status/subject_decisions.json at 534cd288), left out of the INSERT. Pierce OLD
-# carries the person's title "Older Adults" and no code; Sam ruled in session (2026-11-30, about 3:25 PM PT, "good to
+# carries the person's title "Older Adults" and no code; Sam ruled in session (2026-11-30, "good to
 # use olad on pierce"), so a guarded UPDATE adds OLAD and keeps the title.
 PERSON_HELD = {"SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults"}
 PIERCE_KEY = "SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults"
 PIERCE_TITLE, PIERCE_TO = "Older Adults", "OLAD"
-PIERCE_RULING = "Sam in session, 2026-11-30, about 3:25 PM PT: \"good to use olad on pierce\""
+PIERCE_RULING = "Sam in session, 2026-11-30: \"good to use olad on pierce\""
 PIERCE_BEFORE = {"common_code": None, "local_title": "Older Adults", "who": "a reviewer", "at": "2026-11-26T17:06:54.",
                  "read_from": "kb/status/subject_decisions.json at 9153d04b"}
 AED_BEFORE = {"common_code": "OLAD", "local_title": "Adult Education", "who": "a reviewer", "at": "2026-11-22T14:22:11.",

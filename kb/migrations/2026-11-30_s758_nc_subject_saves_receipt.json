@@ -17,7 +17,7 @@
     "excluded": {
       "row": "Cabrillo College,TEST",
       "key_not_filed": "SUBJ:cabrillo|TEST|nc:short-term-vocational",
-      "why": "Sam in session, 2026-11-30, about 3:30 PM PT: \"test test is not a subject. flag and exclude it.\" A placeholder COCI record (test test, INDT M90CA); the person's save (not a subject) stands untouched.",
+      "why": "Sam in session, 2026-11-30: \"test test is not a subject. flag and exclude it.\" A placeholder COCI record (test test, INDT M90CA); the person's save (not a subject) stands untouched.",
       "flagged_in": "kb/reference/subjects_nc_saves_2026-11-30_mid_flags.csv (kind placeholder)"
     },
     "expected_rows_md5": "3df6db1f0ac60ea7074cff5c61ed3f34",
@@ -41,7 +41,7 @@
   "pierce": {
     "shape": "guarded UPDATE of one person's save (Rule 10 a2: before-value captured)",
     "course_id": "SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults",
-    "ruling": "Sam in session, 2026-11-30, about 3:25 PM PT: \"good to use olad on pierce\"",
+    "ruling": "Sam in session, 2026-11-30: \"good to use olad on pierce\"",
     "change": "value.common_code set to OLAD and value.revised {from: null, to: OLAD, by: Sam, on: 2026-11-30, source, kept} added; the person's local_title Older Adults kept",
     "guard": "value.common_code empty or absent, value.local_title = 'Older Adults', and no revised note",
     "before_value_committed": {"common_code": null, "local_title": "Older Adults", "who": "a reviewer", "at": "2026-11-26T17:06:54.", "read_from": "kb/status/subject_decisions.json at 9153d04b"},
