@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 317,
  "with_closed_list": 267,
- "started": "2026-11-22T12:50:47Z",
+ "started": "2026-11-30T21:21:53Z",
  "route": "site (a Coursedog catalog reads from its site; a PDF procedure step is set aside unless route=pdf)",
  "coursedog": {
   "root": "https://catalog.glendale.edu",
@@ -84,171 +84,31 @@
   "errors": [],
   "index_hrefs_used": 250,
   "miss_answers": {
-   "challenge 405": 42
+   "unreachable None": 1
   },
   "miss_pages": [
    {
-    "code": "AEITA-C",
-    "url": "https://catalog.glendale.edu/programs/AEITA-C/completion-requirements-zaZdl",
-    "status": 405,
-    "access": "challenge",
-    "final_url": "https://catalog.glendale.edu/programs/AEITA-C/completion-requirements-zaZdl",
-    "title": "Let's confirm you are human",
-    "h1": "Let's confirm you are human",
-    "error": null,
-    "text": "Let's confirm you are human Complete the security check before continuing. This step verifies that you are not a bot, which helps to protect your account and prevent spam. Begin Select language العربي",
-    "program_link_texts": [],
-    "clickables": [],
-    "tab_panels": []
-   },
-   {
-    "code": "AELC-C",
-    "url": "https://catalog.glendale.edu/programs/AELC-C/completion-requirements-zaZdl",
-    "status": 405,
-    "access": "challenge",
-    "final_url": "https://catalog.glendale.edu/programs/AELC-C/completion-requirements-zaZdl",
-    "title": "Let's confirm you are human",
-    "h1": "Let's confirm you are human",
-    "error": null,
-    "text": "Let's confirm you are human Complete the security check before continuing. This step verifies that you are not a bot, which helps to protect your account and prevent spam. Begin Select language العربي",
-    "program_link_texts": [],
-    "clickables": [],
-    "tab_panels": []
-   },
-   {
-    "code": "AEPPP-C",
-    "url": "https://catalog.glendale.edu/programs/AEPPP-C/completion-requirements-zaZdl",
-    "status": 405,
-    "access": "challenge",
-    "final_url": "https://catalog.glendale.edu/programs/AEPPP-C/completion-requirements-zaZdl",
-    "title": "Let's confirm you are human",
-    "h1": "Let's confirm you are human",
-    "error": null,
-    "text": "Let's confirm you are human Complete the security check before continuing. This step verifies that you are not a bot, which helps to protect your account and prevent spam. Begin Select language العربي",
-    "program_link_texts": [],
-    "clickables": [],
-    "tab_panels": []
-   },
-   {
-    "code": "AESTEM-C",
-    "url": "https://catalog.glendale.edu/programs/AESTEM-C/completion-requirements-zaZdl",
-    "status": 405,
-    "access": "challenge",
-    "final_url": "https://catalog.glendale.edu/programs/AESTEM-C/completion-requirements-zaZdl",
-    "title": "Let's confirm you are human",
-    "h1": "Let's confirm you are human",
-    "error": null,
-    "text": "Let's confirm you are human Complete the security check before continuing. This step verifies that you are not a bot, which helps to protect your account and prevent spam. Begin Select language العربي",
-    "program_link_texts": [],
-    "clickables": [],
-    "tab_panels": []
-   },
-   {
-    "code": "AEVPA-C",
-    "url": "https://catalog.glendale.edu/programs/AEVPA-C/completion-requirements-zaZdl",
-    "status": 405,
-    "access": "challenge",
-    "final_url": "https://catalog.glendale.edu/programs/AEVPA-C/completion-requirements-zaZdl",
-    "title": "Let's confirm you are human",
-    "h1": "Let's confirm you are human",
-    "error": null,
-    "text": "Let's confirm you are human Complete the security check before continuing. This step verifies that you are not a bot, which helps to protect your account and prevent spam. Begin Select language العربي",
+    "code": "FS-C",
+    "url": "https://catalog.glendale.edu/programs/FS-C",
+    "status": null,
+    "access": "unreachable",
+    "final_url": null,
+    "title": "",
+    "h1": "",
+    "error": "Page.goto: Timeout 30000ms exceeded.",
+    "text": "",
     "program_link_texts": [],
     "clickables": [],
     "tab_panels": []
    }
   ],
   "requisites_suffix": "completion-requirements-zaZdl",
-  "program_pages": 217,
+  "program_pages": 258,
   "direct": 0,
   "missed": [
-   "AEITA-C",
-   "AELC-C",
-   "AEPPP-C",
-   "AESTEM-C",
-   "AEVPA-C",
-   "AVGD-AS",
-   "AVGD-C",
-   "AA-T ANTHR",
-   "AD&D-AS",
-   "AD&D-C",
-   "COM2.0-AAT",
-   "CIS-AS",
-   "CIS-C",
-   "CN-CERT",
-   "CP-C",
-   "CS-AS",
-   "CS-C",
-   "CST-AS",
-   "CST-C",
-   "FTM-AA",
-   "FITS-C",
-   "FA-C",
-   "FLS-AA",
-   "FRENL - AA",
-   "GB-AS",
-   "GB-C",
-   "GO-AS",
-   "GO-C",
-   "PL-C",
-   "VAP-AA",
-   "PHOTO-AS",
-   "PHOTO-C",
-   "PSAST - AS",
-   "AS-T PHY",
-   "PIANO-C",
-   "PT-AS",
-   "PT-C",
-   "RN-AS",
-   "RN-C",
-   "RM-AS",
-   "SJGS-AAT",
-   "SOC-AAT"
+   "FS-C"
   ],
-  "challenged": [
-   "AEITA-C",
-   "AELC-C",
-   "AEPPP-C",
-   "AESTEM-C",
-   "AEVPA-C",
-   "AVGD-AS",
-   "AVGD-C",
-   "AA-T ANTHR",
-   "AD&D-AS",
-   "AD&D-C",
-   "COM2.0-AAT",
-   "CIS-AS",
-   "CIS-C",
-   "CN-CERT",
-   "CP-C",
-   "CS-AS",
-   "CS-C",
-   "CST-AS",
-   "CST-C",
-   "FTM-AA",
-   "FITS-C",
-   "FA-C",
-   "FLS-AA",
-   "FRENL - AA",
-   "GB-AS",
-   "GB-C",
-   "GO-AS",
-   "GO-C",
-   "PL-C",
-   "VAP-AA",
-   "PHOTO-AS",
-   "PHOTO-C",
-   "PSAST - AS",
-   "AS-T PHY",
-   "PIANO-C",
-   "PT-AS",
-   "PT-C",
-   "RN-AS",
-   "RN-C",
-   "RM-AS",
-   "SJGS-AAT",
-   "SOC-AAT"
-  ],
+  "challenged": [],
   "catalog": [
    {
     "code": "NCAC1",
@@ -346,31 +206,38 @@
    },
    {
     "code": "AEITA-C",
-    "name": "Advanced ESL: Industrial Technology & Aviation Pathway - Certificate of Achievement"
+    "name": "Advanced ESL: Industrial Technology & Aviation Pathway - Certificate of Achievement",
+    "control_number": "44485"
    },
    {
     "code": "AELC-C",
-    "name": "Advanced ESL: Language & Communication Pathway - Certificate of Achievement"
+    "name": "Advanced ESL: Language & Communication Pathway - Certificate of Achievement",
+    "control_number": "44486"
    },
    {
     "code": "AEPPP-C",
-    "name": "Advanced ESL: People, Power & Perspective Pathway - Certificate of Achievement"
+    "name": "Advanced ESL: People, Power & Perspective Pathway - Certificate of Achievement",
+    "control_number": "44487"
    },
    {
     "code": "AESTEM-C",
-    "name": "Advanced ESL: STEM Pathway - Certificate of Achievement"
+    "name": "Advanced ESL: STEM Pathway - Certificate of Achievement",
+    "control_number": "44488"
    },
    {
     "code": "AEVPA-C",
-    "name": "Advanced ESL: Visual & Performing Arts Pathway - Certificate of Achievement"
+    "name": "Advanced ESL: Visual & Performing Arts Pathway - Certificate of Achievement",
+    "control_number": "44489"
    },
    {
     "code": "AVGD-AS",
-    "name": "Animation, Visual Effects, and Game Design - Associate of Science"
+    "name": "Animation, Visual Effects, and Game Design - Associate of Science",
+    "control_number": "10412"
    },
    {
     "code": "AVGD-C",
-    "name": "Animation, Visual Effects, and Game Design - Certificate of Achievement"
+    "name": "Animation, Visual Effects, and Game Design - Certificate of Achievement",
+    "control_number": "21304"
    },
    {
     "code": "AA-T ANTHR",
@@ -378,11 +245,13 @@
    },
    {
     "code": "AD&D-AS",
-    "name": "Architectural Drafting & Design - Associate of Science"
+    "name": "Architectural Drafting & Design - Associate of Science",
+    "control_number": "02547"
    },
    {
     "code": "AD&D-C",
-    "name": "Architectural Drafting & Design - Certificate of Achievement"
+    "name": "Architectural Drafting & Design - Certificate of Achievement",
+    "control_number": "21299"
    },
    {
     "code": "ARMNL - AA",
@@ -561,39 +430,48 @@
    },
    {
     "code": "COM2.0-AAT",
-    "name": "Communication Studies 2.0 - Associate in Arts for Transfer"
+    "name": "Communication Studies 2.0 - Associate in Arts for Transfer",
+    "control_number": "44951"
    },
    {
     "code": "CIS-AS",
-    "name": "Computer Information Systems - Associate of Science"
+    "name": "Computer Information Systems - Associate of Science",
+    "control_number": "37960"
    },
    {
     "code": "CIS-C",
-    "name": "Computer Information Systems - Certificate of Achievement"
+    "name": "Computer Information Systems - Certificate of Achievement",
+    "control_number": "21305"
    },
    {
     "code": "CN-CERT",
-    "name": "Computer Networking - Certificate of Achievement"
+    "name": "Computer Networking - Certificate of Achievement",
+    "control_number": "41650"
    },
    {
     "code": "CP-C",
-    "name": "Computer Programmer - Certificate of Achievement"
+    "name": "Computer Programmer - Certificate of Achievement",
+    "control_number": "11161"
    },
    {
     "code": "CS-AS",
-    "name": "Computer Science - Associate of Science"
+    "name": "Computer Science - Associate of Science",
+    "control_number": "11159"
    },
    {
     "code": "CS-C",
-    "name": "Computer Science - Certificate of Achievement"
+    "name": "Computer Science - Certificate of Achievement",
+    "control_number": "21306"
    },
    {
     "code": "CST-AS",
-    "name": "Computer Software Technician - Associate of Science"
+    "name": "Computer Software Technician - Associate of Science",
+    "control_number": "11162"
    },
    {
     "code": "CST-C",
-    "name": "Computer Software Technician - Certificate of Achievement"
+    "name": "Computer Software Technician - Certificate of Achievement",
+    "control_number": "21307"
    },
    {
     "code": "CW - C",
@@ -818,7 +696,8 @@
    },
    {
     "code": "FTM-AA",
-    "name": "Film, Television and Media Arts - Associate of Arts"
+    "name": "Film, Television and Media Arts - Associate of Arts",
+    "control_number": "02612"
    },
    {
     "code": "FTEM-AST",
@@ -856,15 +735,18 @@
    },
    {
     "code": "FITS-C",
-    "name": "Fitness Specialist - Certificate of Achievement"
+    "name": "Fitness Specialist - Certificate of Achievement",
+    "control_number": "12574"
    },
    {
     "code": "FA-C",
-    "name": "Flight Attendant - Certificate of Achievement"
+    "name": "Flight Attendant - Certificate of Achievement",
+    "control_number": "02615"
    },
    {
     "code": "FLS-AA",
-    "name": "Foreign Languages - Associate of Arts"
+    "name": "Foreign Languages - Associate of Arts",
+    "control_number": "39406"
    },
    {
     "code": "FRENL - AA",
@@ -876,19 +758,23 @@
    },
    {
     "code": "GB-AS",
-    "name": "General Business - Associate of Science"
+    "name": "General Business - Associate of Science",
+    "control_number": "11143"
    },
    {
     "code": "GB-C",
-    "name": "General Business - Certificate of Achievement"
+    "name": "General Business - Certificate of Achievement",
+    "control_number": "19555"
    },
    {
     "code": "GO-AS",
-    "name": "General Office - Associate of Science"
+    "name": "General Office - Associate of Science",
+    "control_number": "02556"
    },
    {
     "code": "GO-C",
-    "name": "General Office - Certificate of Achievement"
+    "name": "General Office - Certificate of Achievement",
+    "control_number": "19567"
    },
    {
     "code": "NCGOAI",
@@ -1208,19 +1094,23 @@
    },
    {
     "code": "PL-C",
-    "name": "Photographic Lighting - Certificate of Achievement"
+    "name": "Photographic Lighting - Certificate of Achievement",
+    "control_number": "41825"
    },
    {
     "code": "VAP-AA",
-    "name": "Photography - Associate of Arts"
+    "name": "Photography - Associate of Arts",
+    "control_number": "12501"
    },
    {
     "code": "PHOTO-AS",
-    "name": "Photography - Associate of Science"
+    "name": "Photography - Associate of Science",
+    "control_number": "02575"
    },
    {
     "code": "PHOTO-C",
-    "name": "Photography - Certificate of Achievement"
+    "name": "Photography - Certificate of Achievement",
+    "control_number": "21318"
    },
    {
     "code": "PSAST - AS",
@@ -1244,15 +1134,18 @@
    },
    {
     "code": "PIANO-C",
-    "name": "Piano - Certificate of Achievement"
+    "name": "Piano - Certificate of Achievement",
+    "control_number": "44775"
    },
    {
     "code": "PT-AS",
-    "name": "Pilot Training - Associate of Science"
+    "name": "Pilot Training - Associate of Science",
+    "control_number": "02566"
    },
    {
     "code": "PT-C",
-    "name": "Pilot Training - Certificate of Achievement"
+    "name": "Pilot Training - Certificate of Achievement",
+    "control_number": "19580"
    },
    {
     "code": "POL S AAT",
@@ -1299,15 +1192,18 @@
    },
    {
     "code": "RN-AS",
-    "name": "Registered Nursing - Associate of Science"
+    "name": "Registered Nursing - Associate of Science",
+    "control_number": "02580"
    },
    {
     "code": "RN-C",
-    "name": "Registered Nursing - Certificate of Achievement"
+    "name": "Registered Nursing - Certificate of Achievement",
+    "control_number": "19573"
    },
    {
     "code": "RM-AS",
-    "name": "Restaurant Management - Associate of Science"
+    "name": "Restaurant Management - Associate of Science",
+    "control_number": "11194"
    },
    {
     "code": "RM-C",
@@ -1316,7 +1212,8 @@
    },
    {
     "code": "SJGS-AAT",
-    "name": "Social Justice: Gender Studies - Associate in Arts for Transfer"
+    "name": "Social Justice: Gender Studies - Associate in Arts for Transfer",
+    "control_number": "38717"
    },
    {
     "code": "SMM1-C",
@@ -1340,7 +1237,8 @@
    },
    {
     "code": "SOC-AAT",
-    "name": "Sociology - Associate in Arts for Transfer"
+    "name": "Sociology - Associate in Arts for Transfer",
+    "control_number": "30813"
    },
    {
     "code": "SPAN-AAT",
@@ -1470,46 +1368,51 @@
    }
   ]
  },
- "pages_read": 217,
+ "pages_read": 258,
  "pages_listed": 259,
- "pages_answered": 217,
+ "pages_answered": 258,
  "listing_failed": 0,
  "child_pages": 0,
  "banner_h1": null,
  "catalog_lookup": {
   "self_test": {
-   "tested": 200,
-   "hits": 196,
-   "recall": 0.98,
+   "tested": 239,
+   "hits": 234,
+   "recall": 0.979,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
-   "shared": 2,
+   "shared": 4,
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
+   "score": 98,
+   "sample": 1.0,
    "catalog_list": {
-    "tested": 202,
-    "on_list": 197,
+    "tested": 243,
+    "on_list": 237,
     "recall": 0.975,
     "missed": [
      "02557",
      "12570",
      "24356",
+     "30814",
      "31597",
      "32267"
     ],
-    "files_not_listed": true
+    "files_not_listed": true,
+    "score": 98,
+    "above_floor": true
    }
   },
   "programs": 50,
   "by_result": {
-   "not_matched": 41,
-   "found": 9
+   "not_matched": 38,
+   "found": 12
   },
-  "found": 9,
-  "found_active": 9,
-  "found_pages": 9,
+  "found": 12,
+  "found_active": 12,
+  "found_pages": 12,
   "found_programs": [
    {
     "control_number": "02565",
@@ -1521,7 +1424,21 @@
     "page_title": "ATAD-AS Program | Glendale Community College Catalog",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "02566",
+    "title": "Pilot Training",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://catalog.glendale.edu/programs/PT-AS/completion-requirements-zaZdl",
+    "h1": "Pilot Training - Associate of Science",
+    "page_title": "PT-AS Program | Glendale Community College Catalog",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "11192",
@@ -1533,7 +1450,21 @@
     "page_title": "CDSS-AS Program | Glendale Community College Catalog",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "11194",
+    "title": "Restaurant Management",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://catalog.glendale.edu/programs/RM-AS/completion-requirements-zaZdl",
+    "h1": "Restaurant Management - Associate of Science",
+    "page_title": "RM-AS Program | Glendale Community College Catalog",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "19557",
@@ -1545,7 +1476,8 @@
     "page_title": "ACCTG-C Program | Glendale Community College Catalog",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "19572",
@@ -1557,7 +1489,8 @@
     "page_title": "ART-C Program | Glendale Community College Catalog",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "19579",
@@ -1569,7 +1502,21 @@
     "page_title": "ATAD-C Program | Glendale Community College Catalog",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "19580",
+    "title": "Pilot Training",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://catalog.glendale.edu/programs/PT-C/completion-requirements-zaZdl",
+    "h1": "Pilot Training - Certificate of Achievement",
+    "page_title": "PT-C Program | Glendale Community College Catalog",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "21310",
@@ -1581,7 +1528,8 @@
     "page_title": "EET-C Program | Glendale Community College Catalog",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "21321",
@@ -1593,7 +1541,8 @@
     "page_title": "RM-C Program | Glendale Community College Catalog",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "39932",
@@ -1605,7 +1554,8 @@
     "page_title": "NCHC Program | Glendale Community College Catalog",
     "awards": [
      "noncredit"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "39933",
@@ -1617,7 +1567,8 @@
     "page_title": "NCMA Program | Glendale Community College Catalog",
     "awards": [
      "noncredit"
-    ]
+    ],
+    "filed": true
    }
   ],
   "other_programs": [
@@ -1628,14 +1579,6 @@
     "status": "Active",
     "result": "not_matched",
     "why": "absent_from_catalog_list"
-   },
-   {
-    "control_number": "02566",
-    "title": "Pilot Training",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
    },
    {
     "control_number": "02573",
@@ -1779,7 +1722,12 @@
     "award": "A.A. Degree",
     "status": "Active",
     "result": "not_matched",
-    "why": "no page read names it by title and award"
+    "why": "its page went to closed-list 39406 (Foreign Languages)",
+    "url": "https://catalog.glendale.edu/programs/FLS-AA/completion-requirements-zaZdl",
+    "h1": "Foreign Languages - Associate of Arts",
+    "awards": [
+     "aa"
+    ]
    },
    {
     "control_number": "11186",
@@ -1788,14 +1736,6 @@
     "status": "Active - Teachout Only",
     "result": "not_matched",
     "why": "absent_from_catalog_list"
-   },
-   {
-    "control_number": "11194",
-    "title": "Restaurant Management",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
    },
    {
     "control_number": "11195",
@@ -1860,14 +1800,6 @@
     "status": "Active",
     "result": "not_matched",
     "why": "absent_from_catalog_list"
-   },
-   {
-    "control_number": "19580",
-    "title": "Pilot Training",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
    },
    {
     "control_number": "21300",
@@ -1952,18 +1884,41 @@
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 163,
+   "right": 161,
+   "wrong": 0,
+   "not_found": 2,
+   "recall": 0.988,
+   "wrongs": [],
+   "not_read": 70,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 99,
+   "filed": 12,
+   "unfiled": {}
+  }
  },
- "loads": 478,
- "seconds": 3740.7,
- "found": 203,
+ "loads": 520,
+ "seconds": 4522.8,
+ "found": 256,
  "by_method": {
-  "no_closed_list": 50,
-  "not_found": 24,
-  "page_challenged": 40,
-  "sitemap_page": 203
+  "catalog_lookup": 12,
+  "no_closed_list": 38,
+  "not_found": 23,
+  "sitemap_page": 244
  },
  "shared_pages": {
+  "https://catalog.glendale.edu/programs/COM2.0-AAT/completion-requirements-zaZdl": [
+   "30814",
+   "44951"
+  ],
   "https://catalog.glendale.edu/programs/BA2.0-AST/completion-requirements-zaZdl": [
    "32267",
    "43038"
@@ -1980,53 +1935,26 @@
    "status": "Active - Teachout Only"
   },
   {
-   "control_number": "11155",
-   "title": "Mass Communications",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.glendale.edu/programs/MC-AS/completion-requirements-zaZdl",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.143,
-    "body": 0.143,
-    "content": 0.0,
-    "net": 3,
-    "listed": 21,
-    "why": "coarse net: the page's code tokens name 3 of 21 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1924,
-     "content": 350828,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "11163",
    "title": "Computer Support Technician",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "url": "https://catalog.glendale.edu/programs/ITTII%20-%20AS/completion-requirements-zaZdl",
+    "url": "https://catalog.glendale.edu/programs/CST-C/completion-requirements-zaZdl",
     "label": {
-     "award": 0,
+     "award": 1,
      "title": 0.667
     },
     "field": "innerText",
-    "coverage": 0.5,
-    "body": 0.5,
+    "coverage": 0.75,
+    "body": 0.75,
     "content": 0.0,
-    "net": 2,
+    "net": 3,
     "listed": 4,
     "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
-     "body": 1394,
-     "content": 350487,
+     "body": 1346,
+     "content": 351246,
      "tabs": 0
     },
     "tab_panels": []
@@ -2062,7 +1990,7 @@
     "error": null,
     "chars": {
      "body": 1424,
-     "content": 350506,
+     "content": 351321,
      "tabs": 0
     },
     "tab_panels": []
@@ -2107,7 +2035,7 @@
     "error": null,
     "chars": {
      "body": 1526,
-     "content": 350595,
+     "content": 351410,
      "tabs": 0
     },
     "tab_panels": []
@@ -2143,7 +2071,7 @@
     "error": null,
     "chars": {
      "body": 1899,
-     "content": 350803,
+     "content": 351618,
      "tabs": 0
     },
     "tab_panels": []
@@ -2179,7 +2107,7 @@
     "error": null,
     "chars": {
      "body": 1087,
-     "content": 350233,
+     "content": 351048,
      "tabs": 0
     },
     "tab_panels": []
@@ -2206,7 +2134,7 @@
     "error": null,
     "chars": {
      "body": 976,
-     "content": 350151,
+     "content": 350966,
      "tabs": 0
     },
     "tab_panels": []
@@ -2233,7 +2161,7 @@
     "error": null,
     "chars": {
      "body": 1022,
-     "content": 350199,
+     "content": 351014,
      "tabs": 0
     },
     "tab_panels": []
@@ -2260,7 +2188,7 @@
     "error": null,
     "chars": {
      "body": 1320,
-     "content": 350454,
+     "content": 351269,
      "tabs": 0
     },
     "tab_panels": []
@@ -2296,7 +2224,7 @@
     "error": null,
     "chars": {
      "body": 1473,
-     "content": 350516,
+     "content": 351331,
      "tabs": 0
     },
     "tab_panels": []
@@ -2332,7 +2260,7 @@
     "error": null,
     "chars": {
      "body": 1394,
-     "content": 350487,
+     "content": 351302,
      "tabs": 0
     },
     "tab_panels": []
@@ -2359,7 +2287,7 @@
     "error": null,
     "chars": {
      "body": 1394,
-     "content": 350487,
+     "content": 351302,
      "tabs": 0
     },
     "tab_panels": []
@@ -2386,7 +2314,7 @@
     "error": null,
     "chars": {
      "body": 1500,
-     "content": 350546,
+     "content": 351361,
      "tabs": 0
     },
     "tab_panels": []
@@ -2413,7 +2341,7 @@
     "error": null,
     "chars": {
      "body": 1440,
-     "content": 350495,
+     "content": 351310,
      "tabs": 0
     },
     "tab_panels": []
@@ -2440,7 +2368,7 @@
     "error": null,
     "chars": {
      "body": 1147,
-     "content": 350312,
+     "content": 351127,
      "tabs": 0
     },
     "tab_panels": []
@@ -2448,26 +2376,26 @@
    "status": "Active"
   },
   {
-   "control_number": "40847",
-   "title": "Certified Nursing Aide",
-   "award": "Noncredit program",
+   "control_number": "44571",
+   "title": "Film Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "url": "https://catalog.glendale.edu/programs/NCCNA/completion-requirements-zaZdl",
+    "url": "https://catalog.glendale.edu/programs/ASC-C/completion-requirements-zaZdl",
     "label": {
      "award": 1,
-     "title": 1.0
+     "title": 0.5
     },
     "field": "innerText",
     "coverage": 0.0,
     "body": 0.0,
     "content": 0.0,
     "net": 0,
-    "listed": 1,
-    "why": "coarse net: the page's code tokens name 0 of 1 listed courses",
+    "listed": 10,
+    "why": "coarse net: the page's code tokens name 0 of 10 listed courses",
     "error": null,
     "chars": {
-     "body": 942,
-     "content": 350135,
+     "body": 1694,
+     "content": 351515,
      "tabs": 0
     },
     "tab_panels": []
@@ -2476,286 +2404,18 @@
   }
  ],
  "page_claimed": [],
- "page_challenged": [
-  {
-   "control_number": "02547",
-   "title": "Architectural Drafting & Design",
-   "award": "A.S. Degree",
-   "code": "AD&D-AS"
-  },
-  {
-   "control_number": "02556",
-   "title": "General Office",
-   "award": "A.S. Degree",
-   "code": "GO-AS"
-  },
-  {
-   "control_number": "02575",
-   "title": "Photography",
-   "award": "A.S. Degree",
-   "code": "PHOTO-AS"
-  },
-  {
-   "control_number": "02580",
-   "title": "Registered Nursing",
-   "award": "A.S. Degree",
-   "code": "RN-AS"
-  },
-  {
-   "control_number": "02612",
-   "title": "Film, Television and Media Arts",
-   "award": "A.A. Degree",
-   "code": "FTM-AA"
-  },
-  {
-   "control_number": "02615",
-   "title": "Flight Attendant",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "FA-C"
-  },
-  {
-   "control_number": "10412",
-   "title": "Animation, Visual Effects, and Game Design",
-   "award": "A.S. Degree",
-   "code": "AVGD-AS"
-  },
-  {
-   "control_number": "11143",
-   "title": "General Business",
-   "award": "A.S. Degree",
-   "code": "GB-AS"
-  },
-  {
-   "control_number": "11159",
-   "title": "Computer Science",
-   "award": "A.S. Degree",
-   "code": "CS-AS"
-  },
-  {
-   "control_number": "11161",
-   "title": "Computer Programmer",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "CP-C"
-  },
-  {
-   "control_number": "11162",
-   "title": "Computer Software Technician",
-   "award": "A.S. Degree",
-   "code": "CST-AS"
-  },
-  {
-   "control_number": "12501",
-   "title": "Photography",
-   "award": "A.A. Degree",
-   "code": "VAP-AA"
-  },
-  {
-   "control_number": "12574",
-   "title": "Fitness Specialist",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "FITS-C"
-  },
-  {
-   "control_number": "19555",
-   "title": "General Business",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "GB-C"
-  },
-  {
-   "control_number": "19567",
-   "title": "General Office",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "GO-C"
-  },
-  {
-   "control_number": "19573",
-   "title": "Registered Nursing",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "code": "RN-C"
-  },
-  {
-   "control_number": "21299",
-   "title": "Architectural Drafting & Design",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "code": "AD&D-C"
-  },
-  {
-   "control_number": "21304",
-   "title": "Animation, Visual Effects, and Game Design",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "AVGD-C"
-  },
-  {
-   "control_number": "21305",
-   "title": "Computer Information Systems",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "code": "CIS-C"
-  },
-  {
-   "control_number": "21306",
-   "title": "Computer Science",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "code": "CS-C"
-  },
-  {
-   "control_number": "21307",
-   "title": "Computer Software Technician",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "CST-C"
-  },
-  {
-   "control_number": "21318",
-   "title": "Photography",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "PHOTO-C"
-  },
-  {
-   "control_number": "30813",
-   "title": "Sociology",
-   "award": "A.A- T Degree",
-   "code": "SOC-AAT"
-  },
-  {
-   "control_number": "30814",
-   "title": "Communication Studies",
-   "award": "A.A- T Degree",
-   "code": "COM2.0-AAT"
-  },
-  {
-   "control_number": "32199",
-   "title": "PHYSICS",
-   "award": "A.S. T Degree",
-   "code": "AS-T PHY"
-  },
-  {
-   "control_number": "32607",
-   "title": "Anthropology",
-   "award": "A.A- T Degree",
-   "code": "AA-T ANTHR"
-  },
-  {
-   "control_number": "36711",
-   "title": "French Language",
-   "award": "A.A. Degree",
-   "code": "FRENL - AA"
-  },
-  {
-   "control_number": "36725",
-   "title": "Physical Science - Astronomy",
-   "award": "A.S. Degree",
-   "code": "PSAST - AS"
-  },
-  {
-   "control_number": "37960",
-   "title": "Computer Information Systems",
-   "award": "A.S. Degree",
-   "code": "CIS-AS"
-  },
-  {
-   "control_number": "38717",
-   "title": "Social Justice: Gender Studies",
-   "award": "A.A- T Degree",
-   "code": "SJGS-AAT"
-  },
-  {
-   "control_number": "39406",
-   "title": "Foreign Languages",
-   "award": "A.A. Degree",
-   "code": "FLS-AA"
-  },
-  {
-   "control_number": "41650",
-   "title": "Computer Networking",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "CN-CERT"
-  },
-  {
-   "control_number": "41825",
-   "title": "Photographic Lighting",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "code": "PL-C"
-  },
-  {
-   "control_number": "44485",
-   "title": "Advanced ESL: Industrial Technology & Aviation Pathway",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "AEITA-C"
-  },
-  {
-   "control_number": "44486",
-   "title": "Advanced ESL: Language & Communication Pathway",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "AELC-C"
-  },
-  {
-   "control_number": "44487",
-   "title": "Advanced ESL: People, Power & Perspective Pathway",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "AEPPP-C"
-  },
-  {
-   "control_number": "44488",
-   "title": "Advanced ESL: STEM Pathway",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "AESTEM-C"
-  },
-  {
-   "control_number": "44489",
-   "title": "Advanced ESL: Visual & Performing Arts Pathway",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "code": "AEVPA-C"
-  },
-  {
-   "control_number": "44775",
-   "title": "Piano",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "code": "PIANO-C"
-  },
-  {
-   "control_number": "44951",
-   "title": "Communication Studies 2.0",
-   "award": "A.A- T Degree",
-   "code": "COM2.0-AAT"
-  }
- ],
+ "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 17,
-  "0.8-1.0": 39,
-  "1.0": 147
+  "0.5-0.8": 23,
+  "0.8-1.0": 46,
+  "1.0": 173
  },
  "would_extract": {
   "against": "kb/program_requirements_college/glendale_community",
-  "kept": 144,
+  "kept": 168,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 87,
   "list": [
-   {
-    "control_number": "38973",
-    "title": "Customer Service",
-    "award": "Noncredit program",
-    "url": "https://catalog.glendale.edu/programs/NCCS/completion-requirements-zaZdl",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   }
-  ],
-  "held_worse_window": [],
-  "held_no_gain": [
-   {
-    "control_number": "24356",
-    "title": "General Office Clerk I",
-    "award": "Noncredit program",
-    "url": "https://catalog.glendale.edu/programs/NCRFDC/completion-requirements-zaZdl",
-    "coverage": 0.667,
-    "was_coverage": 0.667
-   }
-  ],
-  "held_opens_on_list": [],
-  "only": [
-   "38973"
-  ],
-  "not_named": [
    {
     "control_number": "02548",
     "title": "Biological Sciences",
@@ -2807,6 +2467,26 @@
     "was_method": "sitemap_page"
    },
    {
+    "control_number": "02565",
+    "title": "Aviation Administration",
+    "award": "A.S. Degree",
+    "url": "https://catalog.glendale.edu/programs/ATAD-AS/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "02566",
+    "title": "Pilot Training",
+    "award": "A.S. Degree",
+    "url": "https://catalog.glendale.edu/programs/PT-AS/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
     "control_number": "02569",
     "title": "Welding",
     "award": "A.S. Degree",
@@ -2823,6 +2503,16 @@
     "url": "https://catalog.glendale.edu/programs/MUSIC-AS/completion-requirements-zaZdl",
     "coverage": 1.0,
     "was_url": "https://catalog.glendale.edu/programs/MUSIC-AS/completion-requirements-zaZdl",
+    "was_coverage": 1.0,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "02580",
+    "title": "Registered Nursing",
+    "award": "A.S. Degree",
+    "url": "https://catalog.glendale.edu/programs/RN-AS/completion-requirements-zaZdl",
+    "coverage": 1.0,
+    "was_url": "https://catalog.glendale.edu/programs/RN-AS/completion-requirements-zaZdl",
     "was_coverage": 1.0,
     "was_method": "sitemap_page"
    },
@@ -2887,6 +2577,56 @@
     "was_method": "sitemap_page"
    },
    {
+    "control_number": "10412",
+    "title": "Animation, Visual Effects, and Game Design",
+    "award": "A.S. Degree",
+    "url": "https://catalog.glendale.edu/programs/AVGD-AS/completion-requirements-zaZdl",
+    "coverage": 1.0,
+    "was_url": "https://catalog.glendale.edu/programs/AVGD-AS/completion-requirements-zaZdl",
+    "was_coverage": 1.0,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "11155",
+    "title": "Mass Communications",
+    "award": "A.S. Degree",
+    "url": "https://catalog.glendale.edu/programs/MC-AS/completion-requirements-zaZdl",
+    "coverage": 0.143,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "11159",
+    "title": "Computer Science",
+    "award": "A.S. Degree",
+    "url": "https://catalog.glendale.edu/programs/CS-AS/completion-requirements-zaZdl",
+    "coverage": 1.0,
+    "was_url": "https://catalog.glendale.edu/programs/CS-AS/completion-requirements-zaZdl",
+    "was_coverage": 1.0,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "11161",
+    "title": "Computer Programmer",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.glendale.edu/programs/CP-C/completion-requirements-zaZdl",
+    "coverage": 1.0,
+    "was_url": "https://catalog.glendale.edu/programs/CP-C/completion-requirements-zaZdl",
+    "was_coverage": 1.0,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "11162",
+    "title": "Computer Software Technician",
+    "award": "A.S. Degree",
+    "url": "https://catalog.glendale.edu/programs/CST-AS/completion-requirements-zaZdl",
+    "coverage": 1.0,
+    "was_url": "https://catalog.glendale.edu/programs/CST-AS/completion-requirements-zaZdl",
+    "was_coverage": 1.0,
+    "was_method": "sitemap_page"
+   },
+   {
     "control_number": "11175",
     "title": "Ceramics",
     "award": "A.S. Degree",
@@ -2937,6 +2677,16 @@
     "was_method": "sitemap_page"
    },
    {
+    "control_number": "11192",
+    "title": "Child Development: Site Supervisor",
+    "award": "A.S. Degree",
+    "url": "https://catalog.glendale.edu/programs/CDSS-AS/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
     "control_number": "11193",
     "title": "Dietetic Services Supervisor",
     "award": "A.S. Degree",
@@ -2945,6 +2695,16 @@
     "was_url": "https://catalog.glendale.edu/programs/DSS-AS/completion-requirements-zaZdl",
     "was_coverage": 1.0,
     "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "11194",
+    "title": "Restaurant Management",
+    "award": "A.S. Degree",
+    "url": "https://catalog.glendale.edu/programs/RM-AS/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
     "control_number": "12499",
@@ -3007,6 +2767,16 @@
     "was_method": "sitemap_page"
    },
    {
+    "control_number": "18640",
+    "title": "Liberal Arts: Social and Behavioral Sciences Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://catalog.glendale.edu/programs/SBS-AA/completion-requirements-zaZdl",
+    "coverage": 0.907,
+    "was_url": "https://catalog.glendale.edu/programs/SBS-AA/completion-requirements-zaZdl",
+    "was_coverage": 0.897,
+    "was_method": "sitemap_page"
+   },
+   {
     "control_number": "19111",
     "title": "Dance Teaching",
     "award": "A.S. Degree",
@@ -3015,6 +2785,66 @@
     "was_url": "https://catalog.glendale.edu/programs/DT-AS/completion-requirements-zaZdl",
     "was_coverage": 1.0,
     "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "19557",
+    "title": "Accounting",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://catalog.glendale.edu/programs/ACCTG-C/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19572",
+    "title": "Art",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.glendale.edu/programs/ART-C/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19579",
+    "title": "Aviation Administration",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.glendale.edu/programs/ATAD-C/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19580",
+    "title": "Pilot Training",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.glendale.edu/programs/PT-C/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "21305",
+    "title": "Computer Information Systems",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.glendale.edu/programs/CIS-C/completion-requirements-zaZdl",
+    "coverage": 0.579,
+    "was_url": "https://catalog.glendale.edu/programs/CIS-C/completion-requirements-zaZdl",
+    "was_coverage": 0.579,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "21310",
+    "title": "Electronics Technology Technician",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.glendale.edu/programs/EET-C/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
     "control_number": "21315",
@@ -3034,6 +2864,36 @@
     "coverage": 0.897,
     "was_url": "https://catalog.glendale.edu/programs/CS%26DT-C/completion-requirements-zaZdl",
     "was_coverage": 0.897,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "21321",
+    "title": "Restaurant Management",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.glendale.edu/programs/RM-C/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "30813",
+    "title": "Sociology",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.glendale.edu/programs/SOC-AAT/completion-requirements-zaZdl",
+    "coverage": 0.824,
+    "was_url": "https://catalog.glendale.edu/programs/SOC-AAT/completion-requirements-zaZdl",
+    "was_coverage": 0.804,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "30814",
+    "title": "Communication Studies",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.glendale.edu/programs/COM2.0-AAT/completion-requirements-zaZdl",
+    "coverage": 0.846,
+    "was_url": "https://catalog.glendale.edu/programs/COM2.0-AAT/completion-requirements-zaZdl",
+    "was_coverage": 0.846,
     "was_method": "sitemap_page"
    },
    {
@@ -3064,6 +2924,16 @@
     "coverage": 0.8,
     "was_url": "https://catalog.glendale.edu/programs/POL%20S%20AAT/completion-requirements-zaZdl",
     "was_coverage": 0.8,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "32462",
+    "title": "Psychology",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.glendale.edu/programs/PSYCH-%20AAT/completion-requirements-zaZdl",
+    "coverage": 0.774,
+    "was_url": "https://catalog.glendale.edu/programs/PSYCH-%20AAT/completion-requirements-zaZdl",
+    "was_coverage": 0.742,
     "was_method": "sitemap_page"
    },
    {
@@ -3207,6 +3077,16 @@
     "was_method": "sitemap_page"
    },
    {
+    "control_number": "37960",
+    "title": "Computer Information Systems",
+    "award": "A.S. Degree",
+    "url": "https://catalog.glendale.edu/programs/CIS-AS/completion-requirements-zaZdl",
+    "coverage": 0.579,
+    "was_url": "https://catalog.glendale.edu/programs/CIS-AS/completion-requirements-zaZdl",
+    "was_coverage": 0.579,
+    "was_method": "sitemap_page"
+   },
+   {
     "control_number": "38144",
     "title": "English: Creative Writing",
     "award": "A.A. Degree",
@@ -3215,6 +3095,16 @@
     "was_url": "https://catalog.glendale.edu/programs/ENG%3ACW-AA/completion-requirements-zaZdl",
     "was_coverage": 0.923,
     "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "38973",
+    "title": "Customer Service",
+    "award": "Noncredit program",
+    "url": "https://catalog.glendale.edu/programs/NCCS/completion-requirements-zaZdl",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
    },
    {
     "control_number": "39285",
@@ -3237,6 +3127,16 @@
     "was_method": "sitemap_page"
    },
    {
+    "control_number": "39406",
+    "title": "Foreign Languages",
+    "award": "A.A. Degree",
+    "url": "https://catalog.glendale.edu/programs/FLS-AA/completion-requirements-zaZdl",
+    "coverage": 1.0,
+    "was_url": "https://catalog.glendale.edu/programs/FLS-AA/completion-requirements-zaZdl",
+    "was_coverage": 1.0,
+    "was_method": "sitemap_page"
+   },
+   {
     "control_number": "39910",
     "title": "Sports Coaching",
     "award": "A.S. Degree",
@@ -3245,6 +3145,36 @@
     "was_url": "https://catalog.glendale.edu/programs/SPCO-AS/completion-requirements-zaZdl",
     "was_coverage": 1.0,
     "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "39932",
+    "title": "Home Caregiver",
+    "award": "Noncredit program",
+    "url": "https://catalog.glendale.edu/programs/NCHC/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "39933",
+    "title": "Medical Assistant",
+    "award": "Noncredit program",
+    "url": "https://catalog.glendale.edu/programs/NCMA/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "40847",
+    "title": "Certified Nursing Aide",
+    "award": "Noncredit program",
+    "url": "https://catalog.glendale.edu/programs/NCCNA/completion-requirements-zaZdl",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
    },
    {
     "control_number": "40863",
@@ -3297,6 +3227,16 @@
     "was_method": "sitemap_page"
    },
    {
+    "control_number": "44489",
+    "title": "Advanced ESL: Visual & Performing Arts Pathway",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.glendale.edu/programs/AEVPA-C/completion-requirements-zaZdl",
+    "coverage": 0.75,
+    "was_url": "https://catalog.glendale.edu/programs/AEVPA-C/completion-requirements-zaZdl",
+    "was_coverage": 0.75,
+    "was_method": "sitemap_page"
+   },
+   {
     "control_number": "44568",
     "title": "Documentary Film Production",
     "award": "A.A. Degree",
@@ -3317,6 +3257,26 @@
     "was_method": "sitemap_page"
    },
    {
+    "control_number": "44951",
+    "title": "Communication Studies 2.0",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.glendale.edu/programs/COM2.0-AAT/completion-requirements-zaZdl",
+    "coverage": 0.762,
+    "was_url": "https://catalog.glendale.edu/programs/COM2.0-AAT/completion-requirements-zaZdl",
+    "was_coverage": 0.762,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "45068",
+    "title": "Cal-GETC",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://catalog.glendale.edu/programs/CALGETC/completion-requirements-zaZdl",
+    "coverage": 0.942,
+    "was_url": "https://catalog.glendale.edu/programs/CALGETC/completion-requirements-zaZdl",
+    "was_coverage": 0.938,
+    "was_method": "sitemap_page"
+   },
+   {
     "control_number": "45150",
     "title": "Nutrition and Dietetics",
     "award": "A.S. T Degree",
@@ -3327,10 +3287,26 @@
     "was_method": "sitemap_page"
    }
   ],
+  "held_worse_window": [],
+  "held_no_gain": [
+   {
+    "control_number": "24356",
+    "title": "General Office Clerk I",
+    "award": "Noncredit program",
+    "url": "https://catalog.glendale.edu/programs/NCRFDC/completion-requirements-zaZdl",
+    "coverage": 0.667,
+    "was_coverage": 0.667
+   }
+  ],
+  "held_opens_on_list": [],
   "refused_passing": [],
   "forced_unbound": []
  },
  "fingerprints": {
+  "02547": {
+   "sha256": "59d8f6667d6cb4d93fede6e9918d9dde4b3c1c5f34dc54c69959968070895f51",
+   "url": "https://catalog.glendale.edu/programs/AD%26D-AS/completion-requirements-zaZdl"
+  },
   "02548": {
    "sha256": "93a83b765d2ccf696d70cf805ad8afb21e75e3115f41fd8aaac965879e65085b",
    "url": "https://catalog.glendale.edu/programs/BIO-AS/completion-requirements-zaZdl"
@@ -3359,9 +3335,21 @@
    "sha256": "3266d134ce2c12162ae8c65081f1944c5915932e035e54ff58f8a22b24884fbb",
    "url": "https://catalog.glendale.edu/programs/RE-AS/completion-requirements-zaZdl"
   },
+  "02556": {
+   "sha256": "2b4e6bb93f91737486f7c16f9d10409ac1711e278b30d79f65af323d459725c5",
+   "url": "https://catalog.glendale.edu/programs/GO-AS/completion-requirements-zaZdl"
+  },
   "02557": {
    "sha256": "699e311e3118b9a9aaadc912a14bef497ef41261133b9d37cff93956f8f57b1a",
    "url": "https://catalog.glendale.edu/programs/MC-C/completion-requirements-zaZdl"
+  },
+  "02565": {
+   "sha256": "f678f917041051de4a546afe1dae18b7e97934cecbeb96bb17fd8523d0a63320",
+   "url": "https://catalog.glendale.edu/programs/ATAD-AS/completion-requirements-zaZdl"
+  },
+  "02566": {
+   "sha256": "15d1bf85843fadb4db43a05519755c378daa8cda25a249c1b8a6bcf0dff6cf47",
+   "url": "https://catalog.glendale.edu/programs/PT-AS/completion-requirements-zaZdl"
   },
   "02569": {
    "sha256": "529311971dff1a9d04ba9afd2d11d59f881c4a0ad2f7591074deaa8915d47b54",
@@ -3378,6 +3366,14 @@
   "02572": {
    "sha256": "b125d5ad1e0a9068966d8c40b386ba352f72f9b7817c5937288f6b4a6f3c2330",
    "url": "https://catalog.glendale.edu/programs/MUSIC-AS/completion-requirements-zaZdl"
+  },
+  "02575": {
+   "sha256": "c2aaa30d0fd7e69f1469564a3081ce1d65dcb5a046e0373693de994cb03c2c1e",
+   "url": "https://catalog.glendale.edu/programs/PHOTO-AS/completion-requirements-zaZdl"
+  },
+  "02580": {
+   "sha256": "6f8cfb83fbc7da0342c01f65b614adae979d33a3a11546ec59515bd2fc196a0f",
+   "url": "https://catalog.glendale.edu/programs/RN-AS/completion-requirements-zaZdl"
   },
   "02587": {
    "sha256": "6692f434e66e9b8acfaba7cf52962f50dfa73ae97baf6ad37992511fb791462f",
@@ -3407,6 +3403,14 @@
    "sha256": "1dd552682c1caa4f6707f1596d997e456b7a6883053b432346d733ef301e54e9",
    "url": "https://catalog.glendale.edu/programs/MACH-AS/completion-requirements-zaZdl"
   },
+  "02612": {
+   "sha256": "1e240396c43b536d5d3697b61cf270c785245d3738a3e3adc934b15d1a836f19",
+   "url": "https://catalog.glendale.edu/programs/FTM-AA/completion-requirements-zaZdl"
+  },
+  "02615": {
+   "sha256": "c3fb8267eb02882d3ebd0b69fc8bcb0bbeac54a0b722f565232554b5ce6be203",
+   "url": "https://catalog.glendale.edu/programs/FA-C/completion-requirements-zaZdl"
+  },
   "09482": {
    "sha256": "4af6b6329e84f01f7833203762de9feb6f3a0083c5211d0ea70788000d13ffe7",
    "url": "https://catalog.glendale.edu/programs/EET-AS/completion-requirements-zaZdl"
@@ -3418,6 +3422,14 @@
   "10057": {
    "sha256": "379a5aae2edb299ded69c13c0de54f5e49024536ff7be8579d9ebac3423510f8",
    "url": "https://catalog.glendale.edu/programs/MUSIC-AA/completion-requirements-zaZdl"
+  },
+  "10412": {
+   "sha256": "75ed8d1eeb42951a2634e40febeb54884d4ea9fb0595f8ce973e9377dfe02251",
+   "url": "https://catalog.glendale.edu/programs/AVGD-AS/completion-requirements-zaZdl"
+  },
+  "11143": {
+   "sha256": "bb2f098aa41a2005515009fd5e109f70efe437101e19db2d302f1926d3a5392e",
+   "url": "https://catalog.glendale.edu/programs/GB-AS/completion-requirements-zaZdl"
   },
   "11144": {
    "sha256": "3287febc37d5c75a0869af69958aeb89b9d8542ba1e69a5bb728efa474b90e58",
@@ -3434,6 +3446,22 @@
   "11153": {
    "sha256": "c573be4e0688e937d8f31fe10597cfbd1ea7cc12a8078670693fdfcab00a86fe",
    "url": "https://catalog.glendale.edu/programs/ROC-C/completion-requirements-zaZdl"
+  },
+  "11155": {
+   "sha256": "85e48668def297fe2466c60199b7209118f739ebde71bab74dbf5c065de15fcc",
+   "url": "https://catalog.glendale.edu/programs/MC-AS/completion-requirements-zaZdl"
+  },
+  "11159": {
+   "sha256": "d164a3a5756f4e7e03efcd8a53922ad1755fa9f1476de0669829ede7b5dfeadc",
+   "url": "https://catalog.glendale.edu/programs/CS-AS/completion-requirements-zaZdl"
+  },
+  "11161": {
+   "sha256": "a0ff47441ac7f4799845b617adc42964e4add9cb4b32377faf3168ba322c2593",
+   "url": "https://catalog.glendale.edu/programs/CP-C/completion-requirements-zaZdl"
+  },
+  "11162": {
+   "sha256": "4d44ac91fd28c4bf40c2dd408bff638aec4f4c59386800c675830e50dc14b303",
+   "url": "https://catalog.glendale.edu/programs/CST-AS/completion-requirements-zaZdl"
   },
   "11175": {
    "sha256": "b4676befb58163d82c800c29cfedb7295c3d1aa1392aab8aa1576bda235cf85b",
@@ -3459,21 +3487,33 @@
    "sha256": "71048caa8565deeec7d2751ccc4c281a2b751535e58bbf76695c9bf6049d709a",
    "url": "https://catalog.glendale.edu/programs/CDMT-AS/completion-requirements-zaZdl"
   },
+  "11192": {
+   "sha256": "dd2e5f6cc63ef9f6dcfe328b160c114fa1881b127c2cbb138e1c2c6f6fa76eaf",
+   "url": "https://catalog.glendale.edu/programs/CDSS-AS/completion-requirements-zaZdl"
+  },
   "11193": {
    "sha256": "900228a86f75a18eda24534871f0b3aee8bf0c89e4effde6e6235371fa05f04f",
    "url": "https://catalog.glendale.edu/programs/DSS-AS/completion-requirements-zaZdl"
+  },
+  "11194": {
+   "sha256": "84a422a27a852fe6c749ded8d111cf3204e4cb78ee1c5afe5fadde51c8134a5e",
+   "url": "https://catalog.glendale.edu/programs/RM-AS/completion-requirements-zaZdl"
   },
   "12498": {
    "sha256": "553fc8f93ba5a8a1a0b883bc9cbb6f9e833d0021efd05e542ef1b5d59974d7c7",
    "url": "https://catalog.glendale.edu/programs/VA2D-AA/completion-requirements-zaZdl"
   },
   "12499": {
-   "sha256": "e3f4b29cf0a340a20cae6a53c1d29832f121c383a25dcc191015f2307f11ad12",
+   "sha256": "eb0902d6b62cfee9d3a2f24feae0263059225967fbc9998107a61e670cb6ce28",
    "url": "https://catalog.glendale.edu/programs/GRPHD-AA/completion-requirements-zaZdl"
   },
   "12500": {
    "sha256": "9a72bb69429ad1427fa0b1bb3fdf780a7d7fe7e0c83e5e3b9e7a10fd9f157c40",
    "url": "https://catalog.glendale.edu/programs/VA3D-AA/completion-requirements-zaZdl"
+  },
+  "12501": {
+   "sha256": "0286d11bb754e1c478b7664a67f2f8df23caea2489c05f68d20e24b00109c928",
+   "url": "https://catalog.glendale.edu/programs/VAP-AA/completion-requirements-zaZdl"
   },
   "12502": {
    "sha256": "5b3090dfa805540965b02e4b85923810aca8b3f27397ab3061f89605367462e3",
@@ -3486,6 +3526,10 @@
   "12570": {
    "sha256": "442b5a62c4b75e5b214b2c2785a1fb66f34731217119ebd2d5ad642981e0197b",
    "url": "https://catalog.glendale.edu/programs/TF-C/completion-requirements-zaZdl"
+  },
+  "12574": {
+   "sha256": "a2cf043945923c85dfad562cff86b8221b48fabfb94a879b5c6cc7676d8f3999",
+   "url": "https://catalog.glendale.edu/programs/FITS-C/completion-requirements-zaZdl"
   },
   "15584": {
    "sha256": "f0b47a58bc2af629cd49409fd8ef63e2f601b43123716e097e7178474be3a22a",
@@ -3539,6 +3583,14 @@
    "sha256": "4ffa8145d5304199500e687cda09baee13b6379072b506d53becec777345909e",
    "url": "https://catalog.glendale.edu/programs/USA-C/completion-requirements-zaZdl"
   },
+  "19555": {
+   "sha256": "443d5199cf304e40fbdfd1989ca7afdd09490d8e80bfe4ca863f906d9938a788",
+   "url": "https://catalog.glendale.edu/programs/GB-C/completion-requirements-zaZdl"
+  },
+  "19557": {
+   "sha256": "1e24be6f395d208993de097ae912c8fcf92bcb155166f6350ab6e2a58a04b286",
+   "url": "https://catalog.glendale.edu/programs/ACCTG-C/completion-requirements-zaZdl"
+  },
   "19558": {
    "sha256": "51d166e986a27d5694c9dc0420333e1d790a6d705693b559822ccb3bf2d54f4e",
    "url": "https://catalog.glendale.edu/programs/FP%26III-C/completion-requirements-zaZdl"
@@ -3575,6 +3627,10 @@
    "sha256": "eacec77f6c9f9734c2147bbfb7c1b406211efa44ced8c28f2683009c5875ca48",
    "url": "https://catalog.glendale.edu/programs/MRKTII-C/completion-requirements-zaZdl"
   },
+  "19567": {
+   "sha256": "7b8e46fd6e12d8715d1b8cfb59ef61b0ae0327c9bad0cbb3f8f5d43118c0cd04",
+   "url": "https://catalog.glendale.edu/programs/GO-C/completion-requirements-zaZdl"
+  },
   "19569": {
    "sha256": "3aca7a5ed9c254a977742bc87066d4d53a5516eed32d1a493ad2d735ecc343c5",
    "url": "https://catalog.glendale.edu/programs/ETCDD-C/completion-requirements-zaZdl"
@@ -3586,6 +3642,14 @@
   "19571": {
    "sha256": "5bb0ea6fdff8edf3894255dd15b9c53154e397536dde32101030999230b6ff41",
    "url": "https://catalog.glendale.edu/programs/MACH-C/completion-requirements-zaZdl"
+  },
+  "19572": {
+   "sha256": "e2171f65b850eb51df48afe15e6c6fac5cf07d7c61ba2020706d75d752d432d8",
+   "url": "https://catalog.glendale.edu/programs/ART-C/completion-requirements-zaZdl"
+  },
+  "19573": {
+   "sha256": "e69790da7ff65e5ab17be8fe256afd4cde54360b5e8e023bca25f705d4dc9084",
+   "url": "https://catalog.glendale.edu/programs/RN-C/completion-requirements-zaZdl"
   },
   "19574": {
    "sha256": "5b92d37b1b4e14a5e49e92fdae44f14615f4e3ba5f3e5913c5541269b4c11f60",
@@ -3603,13 +3667,45 @@
    "sha256": "ddf2fb0ad92f0f0e914e5a2af917816f1ad926fc24691d4ffcae9059f9e63ead",
    "url": "https://catalog.glendale.edu/programs/CDITT-C/completion-requirements-zaZdl"
   },
+  "19579": {
+   "sha256": "cd1e6ad03ae743333fb417520eea6a0afca75b95190160d0fecf0a7633b42a5b",
+   "url": "https://catalog.glendale.edu/programs/ATAD-C/completion-requirements-zaZdl"
+  },
+  "19580": {
+   "sha256": "5e354dd24a12cad03cfd8191a092ef836a54e10d22ffb1671f0f4dd84c65c2c5",
+   "url": "https://catalog.glendale.edu/programs/PT-C/completion-requirements-zaZdl"
+  },
   "19581": {
    "sha256": "46bbc244da31efad77abcd4658f0f24cb30be9fb3fc58cc485fb6b8f68e1a0da",
    "url": "https://catalog.glendale.edu/programs/FT-C/completion-requirements-zaZdl"
   },
+  "21299": {
+   "sha256": "e16f2abf4122d7f63c3ecd530ffd5bfa50de49324b05317068096dde6eb9057c",
+   "url": "https://catalog.glendale.edu/programs/AD%26D-C/completion-requirements-zaZdl"
+  },
+  "21304": {
+   "sha256": "483d42a40ba05cf1e4ab67388e83a16cfbbac4a1353557ab79018687fe8aee08",
+   "url": "https://catalog.glendale.edu/programs/AVGD-C/completion-requirements-zaZdl"
+  },
+  "21305": {
+   "sha256": "bf0ec26f2d7e6904caf93cb95481367eaf95abdc56d7fa4befa459da1d4fc8ef",
+   "url": "https://catalog.glendale.edu/programs/CIS-C/completion-requirements-zaZdl"
+  },
+  "21306": {
+   "sha256": "05b241ec36707c12ae237f0bd3caad8231c41d06c5da79c2569ce4a00e75eaf7",
+   "url": "https://catalog.glendale.edu/programs/CS-C/completion-requirements-zaZdl"
+  },
+  "21307": {
+   "sha256": "20088019691adb9ea79c5c667f0aa2b014aa2630b44fe4c64cd8997e77b52b77",
+   "url": "https://catalog.glendale.edu/programs/CST-C/completion-requirements-zaZdl"
+  },
   "21308": {
    "sha256": "073f64329a5bb683742a271e2a71c57c4267125fea635edf7d67305ad3d1c99a",
    "url": "https://catalog.glendale.edu/programs/WB-C/completion-requirements-zaZdl"
+  },
+  "21310": {
+   "sha256": "82ae4f0bf0f2cbadad0f168361ccdcaf193b7f74beca58cf8aadead32375528f",
+   "url": "https://catalog.glendale.edu/programs/EET-C/completion-requirements-zaZdl"
   },
   "21314": {
    "sha256": "ae623f0207680a438272d2b785c06a2c773d8b8d852b6152f88bfbaeff4e5747",
@@ -3623,13 +3719,21 @@
    "sha256": "4550a6032aba0e1e801f01038149cf7a4264dd163f2865e23f9f60a334fb8d05",
    "url": "https://catalog.glendale.edu/programs/CS%26DT-C/completion-requirements-zaZdl"
   },
+  "21318": {
+   "sha256": "5a5ee9450e67119dc5f400770583eb94870d5fd1f4623201dfd16502fe49dc6d",
+   "url": "https://catalog.glendale.edu/programs/PHOTO-C/completion-requirements-zaZdl"
+  },
   "21319": {
-   "sha256": "335d3e4f5538ffb2e131d1b73226725af324304d4edfcfd0d909480668dfca9e",
+   "sha256": "3575c023d6aad7a5bc2844f220a4034d3ff2149da6a05753fad3a209d612a764",
    "url": "https://catalog.glendale.edu/programs/GRPHD-C/completion-requirements-zaZdl"
   },
   "21320": {
    "sha256": "4517ae410e7b4938df63adc07828cf1427b9bcf82536af19c2053f56295c5da3",
    "url": "https://catalog.glendale.edu/programs/DSS-C/completion-requirements-zaZdl"
+  },
+  "21321": {
+   "sha256": "e3729da5f2b00283d2f64079635017dc23cdc5ee60b9e39eeb0509048315f3cf",
+   "url": "https://catalog.glendale.edu/programs/RM-C/completion-requirements-zaZdl"
   },
   "21323": {
    "sha256": "b521c21dfbaa8945501bce43ed6a3fddf72f8a7ce2781333b1bc0e69e3f9ec0e",
@@ -3671,6 +3775,14 @@
    "sha256": "9eba6dc3f6b531c6c7e19f93c15fbc3be1039d0a6b10e316e5db9bd1b5282edb",
    "url": "https://catalog.glendale.edu/programs/MATH-AST/completion-requirements-zaZdl"
   },
+  "30813": {
+   "sha256": "746a12382f26ca878b33723aa0c821bb0712cf9e41d8022cae54c269c86c5555",
+   "url": "https://catalog.glendale.edu/programs/SOC-AAT/completion-requirements-zaZdl"
+  },
+  "30814": {
+   "sha256": "cc3edd9c4e4b394dd47e582183cce5ff9cd00d46acb5470ccf6b6966cbb0759c",
+   "url": "https://catalog.glendale.edu/programs/COM2.0-AAT/completion-requirements-zaZdl"
+  },
   "31597": {
    "sha256": "562d9666cf3aff1250aa4bfd81dbdbe1181b0d5ef90ded70bafa3731528700bf",
    "url": "https://catalog.glendale.edu/programs/NCHSD/completion-requirements-zaZdl"
@@ -3686,6 +3798,10 @@
   "32178": {
    "sha256": "1b2d91f5b18cc231335cb30017e00f46931490af1b70911bc23de00ba09dbe3f",
    "url": "https://catalog.glendale.edu/programs/AA-T%20GEOG/completion-requirements-zaZdl"
+  },
+  "32199": {
+   "sha256": "e34d1db6484078639249493fb5a57b662949bcabe7470222dc09b19b8355d731",
+   "url": "https://catalog.glendale.edu/programs/AS-T%20PHY/completion-requirements-zaZdl"
   },
   "32234": {
    "sha256": "659d158aa91541768cb3aab493b96438b4d172ea0a0e74d507eed777e368439b",
@@ -3714,6 +3830,10 @@
   "32605": {
    "sha256": "4136c48294a8708938fd1f4a0e10968fdb4364a0b99ee8f4b2a0a0751816ea05",
    "url": "https://catalog.glendale.edu/programs/AA-T%20PHILO/completion-requirements-zaZdl"
+  },
+  "32607": {
+   "sha256": "2f3cf921119085fa1cc19704698a5106a55f227bf75d45323c35ab080fa309bd",
+   "url": "https://catalog.glendale.edu/programs/AA-T%20ANTHR/completion-requirements-zaZdl"
   },
   "32707": {
    "sha256": "70529a33b0b44e80b5cf45ef978badd1bffedb349211edc7553de815c8b65bea",
@@ -3823,6 +3943,10 @@
    "sha256": "bef0ed57ed9c6bc1c7cce3feb709664d88cc85e9eb8db470a7ff2cdd91fc9103",
    "url": "https://catalog.glendale.edu/programs/ARMNL%20-%20AA/completion-requirements-zaZdl"
   },
+  "36711": {
+   "sha256": "0b4e934c9cb132481e7fdf18bdc0e9899233c89b587ef5e4b238453ff7bf2ee3",
+   "url": "https://catalog.glendale.edu/programs/FRENL%20-%20AA/completion-requirements-zaZdl"
+  },
   "36712": {
    "sha256": "4f9b6b88370708f9ff0d494c573664642630db92fb0049ec1c09ae822624ea4a",
    "url": "https://catalog.glendale.edu/programs/ITALL%20-%20AA/completion-requirements-zaZdl"
@@ -3854,6 +3978,10 @@
   "36724": {
    "sha256": "4ab4cc4958d261d75940bd8806df7bae9a2bd0ebe68b7802c48d0d1898d70486",
    "url": "https://catalog.glendale.edu/programs/PSCHM%20-AS/completion-requirements-zaZdl"
+  },
+  "36725": {
+   "sha256": "25ad545779e54e394ee17f48e377115888e2c6e6c207e2a232f97d73be98c73e",
+   "url": "https://catalog.glendale.edu/programs/PSAST%20-%20AS/completion-requirements-zaZdl"
   },
   "36726": {
    "sha256": "eab41f4931749d8933c7af235aa13d51b634e7fcdaeddd3f3530a3f01b0b33c3",
@@ -3891,9 +4019,17 @@
    "sha256": "8237bcf23618e88605e6d488747e0ffd00bc7b566b30958c998fcb4f4bde63d1",
    "url": "https://catalog.glendale.edu/programs/ETE-AAT/completion-requirements-zaZdl"
   },
+  "37960": {
+   "sha256": "17d6494f2d81afcfff24b6e85282e8f0446099da1b7247bfeeb0bb6f0e02da8f",
+   "url": "https://catalog.glendale.edu/programs/CIS-AS/completion-requirements-zaZdl"
+  },
   "38144": {
    "sha256": "3d309acbcead1eb3d9093ba842d6d61dd0b514519159a363b7f96ef226f339c9",
    "url": "https://catalog.glendale.edu/programs/ENG%3ACW-AA/completion-requirements-zaZdl"
+  },
+  "38717": {
+   "sha256": "3136456d7454c2f39d4a20b8fe3d109e0d6e310303cd0e4bfa7513cf6684fb86",
+   "url": "https://catalog.glendale.edu/programs/SJGS-AAT/completion-requirements-zaZdl"
   },
   "38973": {
    "sha256": "16fb06e7618acd39f6caea031ecf1081c2e5697ce8c219f813c5bc19c8a07a0f",
@@ -3907,6 +4043,10 @@
    "sha256": "c994cdbc8da596ec7ab7342498b97cc88cd562cc3fbb755549a948fbf019cd42",
    "url": "https://catalog.glendale.edu/programs/SWHS-AAT/completion-requirements-zaZdl"
   },
+  "39406": {
+   "sha256": "f30f7e3ec737a2ab52860638fa359d511e7ea81a92eb959a9768f54fc798d83d",
+   "url": "https://catalog.glendale.edu/programs/FLS-AA/completion-requirements-zaZdl"
+  },
   "39905": {
    "sha256": "589aaf0656993c0d7a73278bac9ff94548b9da090f3b7002b7c4b0d3f92135f2",
    "url": "https://catalog.glendale.edu/programs/FITS-AS/completion-requirements-zaZdl"
@@ -3919,6 +4059,14 @@
    "sha256": "557e367b91b13a87682be18531e6c9a8c32ffb9109807204aaa73a658a241a7a",
    "url": "https://catalog.glendale.edu/programs/SPCO-C/completion-requirements-zaZdl"
   },
+  "39932": {
+   "sha256": "054452248230ec29c57b31f353a0f46a56469f71602f094fdf981bfb01839cb3",
+   "url": "https://catalog.glendale.edu/programs/NCHC/completion-requirements-zaZdl"
+  },
+  "39933": {
+   "sha256": "66c3e7d39c78b8aef638da6beace1808aa9334b87d6ea67ceeee0f42be48f6e6",
+   "url": "https://catalog.glendale.edu/programs/NCMA/completion-requirements-zaZdl"
+  },
   "40808": {
    "sha256": "786f1b156ec688148caf6582ba66d75b565db3502b277a5288de66857c7b12af",
    "url": "https://catalog.glendale.edu/programs/TK-C/completion-requirements-zaZdl"
@@ -3926,6 +4074,10 @@
   "40814": {
    "sha256": "c32bf76021a2ed0cd85e6e0403c82641e6be5813b5d14b1c916f8054549b7c57",
    "url": "https://catalog.glendale.edu/programs/GEOL-AST/completion-requirements-zaZdl"
+  },
+  "40847": {
+   "sha256": "eb9a011649e844e2e97f9f37d084708ac4f44d8de8dc8d57de0cc7c0ba474801",
+   "url": "https://catalog.glendale.edu/programs/NCCNA/completion-requirements-zaZdl"
   },
   "40863": {
    "sha256": "ae776acc9c3aeae9214c512f6392c402b91308b5d2262a10184b29edf41e4092",
@@ -3938,6 +4090,10 @@
   "41573": {
    "sha256": "091299fe1279c8221a15dbb60be88b732bdc1d66be9ba31d7df220c1e832e8ba",
    "url": "https://catalog.glendale.edu/programs/ITT-C/completion-requirements-zaZdl"
+  },
+  "41650": {
+   "sha256": "37b2be9f6be557b671a65e535dfe101615bb6270f4ce6309ff4cccc2aec2fb3b",
+   "url": "https://catalog.glendale.edu/programs/CN-CERT/completion-requirements-zaZdl"
   },
   "41651": {
    "sha256": "0aee7031daaa5fec2c5bf4666dbc028e9fd508d3aeb28125f7935c95dfdb4fa3",
@@ -3966,6 +4122,10 @@
   "41776": {
    "sha256": "a7313118d2dc8a5ed65be34a7b3c412ce7653c480b2cba9a8f51946463fa4ee8",
    "url": "https://catalog.glendale.edu/programs/BTRT-C/completion-requirements-zaZdl"
+  },
+  "41825": {
+   "sha256": "e157cebc52279dba6c7bf7ae90dcc6b8f5a62910aefd9559526901f9f1f725d9",
+   "url": "https://catalog.glendale.edu/programs/PL-C/completion-requirements-zaZdl"
   },
   "41826": {
    "sha256": "cf6216a809803ab07cb2aaa1a73215454ff9fe218ba1fe520aee5fbba778a737",
@@ -4015,6 +4175,26 @@
    "sha256": "d9ef9ad2fd03ed737fa98bf9cf9534a165d5f4d34ace9eef6c960e447d0c0d29",
    "url": "https://catalog.glendale.edu/programs/AEHWPS-C/completion-requirements-zaZdl"
   },
+  "44485": {
+   "sha256": "0139e045247d0207cfc4d2a032d0a4308d7a8ba03a80f02f4415b5b2b8d287d6",
+   "url": "https://catalog.glendale.edu/programs/AEITA-C/completion-requirements-zaZdl"
+  },
+  "44486": {
+   "sha256": "a52548e56aba50d54a6321cef01fe7e9c7e31c417da81faa346a63beff7acd7e",
+   "url": "https://catalog.glendale.edu/programs/AELC-C/completion-requirements-zaZdl"
+  },
+  "44487": {
+   "sha256": "6a4a300b6355ad6f2b27bf4083884bb6db3bd36afc3513dbc66737372439f90e",
+   "url": "https://catalog.glendale.edu/programs/AEPPP-C/completion-requirements-zaZdl"
+  },
+  "44488": {
+   "sha256": "eecb1835e0eefb9dcb4342f990994f97ffbdef2a4e6ad6d8f2ca4a08122bb30b",
+   "url": "https://catalog.glendale.edu/programs/AESTEM-C/completion-requirements-zaZdl"
+  },
+  "44489": {
+   "sha256": "56907e20147e756ec5a3875486e892957de20a38400759240e8c19ce68787fc5",
+   "url": "https://catalog.glendale.edu/programs/AEVPA-C/completion-requirements-zaZdl"
+  },
   "44568": {
    "sha256": "d68a1497549402644b7d89c1e688038f8cb2b0d063757c767ebb07b31f151b5c",
    "url": "https://catalog.glendale.edu/programs/DFP-AA/completion-requirements-zaZdl"
@@ -4026,10 +4206,6 @@
   "44570": {
    "sha256": "6827485be8328ced7f54981cc2f1ca9aae675dbae175321f2bca4bc58dc8b34b",
    "url": "https://catalog.glendale.edu/programs/FS-AA/completion-requirements-zaZdl"
-  },
-  "44571": {
-   "sha256": "68dd95dfb54d87bdd94629ae6b816c47294be3e9c0facd20d878b46831d371a5",
-   "url": "https://catalog.glendale.edu/programs/FS-C/completion-requirements-zaZdl"
   },
   "44572": {
    "sha256": "60b569fe693ef945c66c7e8d6f9085b24985160d7a0541d7aab3a832e43d6d96",
@@ -4046,6 +4222,14 @@
   "44774": {
    "sha256": "0c8d16c9f1c8cf7a5685cfaab2a1b89881e106c5878f89a9fcdb66aa221e49e7",
    "url": "https://catalog.glendale.edu/programs/MUSTH-C/completion-requirements-zaZdl"
+  },
+  "44775": {
+   "sha256": "a1498c36f6ad7ae85017923035303a4ae91b4247d33d2ffbf9155669abd883c8",
+   "url": "https://catalog.glendale.edu/programs/PIANO-C/completion-requirements-zaZdl"
+  },
+  "44951": {
+   "sha256": "cc3edd9c4e4b394dd47e582183cce5ff9cd00d46acb5470ccf6b6966cbb0759c",
+   "url": "https://catalog.glendale.edu/programs/COM2.0-AAT/completion-requirements-zaZdl"
   },
   "45057": {
    "sha256": "9d58e9380d00661e4c36fdb24a86f481b962e7d7cae50bbfeef5d8fac89a44a6",
@@ -4144,5 +4328,5 @@
    "url": "https://catalog.glendale.edu/programs/ENTG-C/completion-requirements-zaZdl"
   }
  },
- "run": "45017885023"
+ "run": "46512940647"
 }
