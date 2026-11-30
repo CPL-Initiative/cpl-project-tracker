@@ -559,14 +559,14 @@
     if (!Q.refs.length) return [p(["The daily series of the Commons references could not be read, so the date reads TBA."])];
     var out = [p(["Phase 1 of data curation settles the four common references: exhibit titles, course cards, credit-recommendation wordings and common subjects. "
       + "Subject work after common subjects reached 247 of 247 (saves, filings and held courses freed) counts toward each day’s curation as credit only; it does not set the date. "
-      + "A day’s curation counts what it settled and what a procedure set aside in bulk, so a rule, a reader fix or a new M-ID counts beside a person’s own edits. New work arriving is not taken off it. "
+      + "A day’s curation counts what it settled and what a procedure set aside in bulk, so a rule, a reader fix or a new M-ID counts the same as an edit. New work arriving is not taken off it. "
       + "Each reference finishes when its remaining work runs out at its last 7 days’ pace; the phase finishes with the last of them. "
       + "The date reads TBA when the series holds a count on fewer than " + MIN_DAYS + " of those days, or when an open reference curated nothing in them."])];
     out.push(el("ul", { cls: "cmf-curlist" }, Q.refs.map(function (r) {
       var name = r.name.charAt(0).toUpperCase() + r.name.slice(1);
       if (r.done) return el("li", { "data-ref": r.key, text: name + ": complete, " + fmt(r.settled) + " of " + fmt(r.of) + "." });
       return el("li", { "data-ref": r.key, text: name + ": " + fmt(r.settled) + " of " + fmt(r.of) + " settled, " + fmt(r.remaining) + " left. In the last 7 days "
-        + fmt(r.curated) + " were curated (" + fmt(r.person) + " by a person, " + fmt(r.bulk) + " by rules, reader fixes, new M-IDs or set-asides)"
+        + fmt(r.curated) + " were curated"
         + (r.dayN == null ? ", so it has no date yet." : ", about " + fmt(Math.round(r.pace)) + " a day: " + longDate(r.dayN) + ", estimated"
           + (r.stepDays === 1 ? "; that pace rests on one day’s step." : ".")) });
     })));

@@ -12,6 +12,7 @@
 //       today, and no point is drawn for today; read on the census day, they say today.
 //   (7) ⭐ COB-30's default for Sam: Curate's Nov 19 course-universe shrink is a counting-change day: drawn with an
 //       asterisk, out of the 30-day pace, the 7-day pace and the date.
+//   (9) ⭐ Sam, 2026-11-30: no "by a person" / "by rules" split of Curate renders; the totals stay.
 //   (8) ⭐ COB-30 item 5: 10px, weight 400, throughout the widget; the one bold is the table's ETA dates, and no rule
 //       with !important sets another size.
 // Run from repo root: `node tests/commons_phase1_widget.test.js` (or `npm test`).
@@ -161,6 +162,19 @@ function sidebarRows(x) {
   const trow = Array.from(t3.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[2].cells).map(txt);
   check("(7) ⭐ a 3-day subject_work series with no rise leaves the Curate date where the four references put it", trow[8] === qrow[8] && !/TBA/.test(trow[8]), [qrow[8], trow[8]]);
   check("(7) the curate axis never says today for a day that is not the PT day", !Array.from(q.d.querySelectorAll("#cmf-eta-curate .cmf-axis-x2 span")).map(txt).some((t) => /today/.test(t)) || pN === dnum(new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" })));
+
+  // (9) Sam, 2026-11-30, 2:56 PM PT: the widget drops the Curate split into "by a person" and "by rules"; the totals stay.
+  const SPLIT = /by a person|by rules|\bby hand\b|a person[’']s own edits/i;
+  const curM = (FRONT.match(/function curationMethod\(M\) \{[\s\S]*?\n  \}\n/) || [""])[0];
+  check("(9) ⭐ the Curate method text names no person/rules split, and still gives each reference's curated total",
+    curM.length > 0 && !SPLIT.test(curM) && /" were curated"/.test(curM), curM.slice(0, 200));
+  const seen = [txt(x.d.querySelector(".cmf-eta"))];
+  Array.from(x.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr th button")).forEach((b) => {
+    b.click(); const side = x.d.getElementById("cmf-line"); seen.push(txt(side));
+    const close = x.d.getElementById("cmf-line-close"); if (close) close.click();
+  });
+  check("(9) ⭐ no person/rules split renders in the widget or any of its sidebars", seen.length > 1 && seen.every((s) => !SPLIT.test(s)),
+    seen.map((s) => (s.match(SPLIT) || [""])[0]));
 
   // (8) the widget's type, from the stylesheet the page injects
   const css = Array.from(x.d.querySelectorAll("style")).map((s) => s.textContent).join("\n");
