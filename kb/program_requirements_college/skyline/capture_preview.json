@@ -1076,7 +1076,7 @@
  },
  "loads": 491,
  "seconds": 2687.0,
- "found": 103,
+ "found": 101,
  "by_method": {
   "catalog_lookup": 54,
   "link_search": 4,
@@ -1235,23 +1235,13 @@
   "against": "kb/program_requirements_college/skyline",
   "kept": 44,
   "kept_moved": 0,
-  "programs": 59,
+  "programs": 31,
   "list": [
    {
     "control_number": "05809",
     "title": "Accounting",
     "award": "A.S. Degree",
     "url": "https://catalog.skylinecollege.edu/current/programs/accounting-as.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "05811",
-    "title": "Computer Information Specialist",
-    "award": "A.S. Degree",
-    "url": "https://catalog.skylinecollege.edu/current/programs/computer-information-specialist-as.php",
     "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
@@ -1282,16 +1272,6 @@
     "title": "Music",
     "award": "A.A. Degree",
     "url": "https://catalog.skylinecollege.edu/current/programs/music-aa.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "05821",
-    "title": "Respiratory Therapy",
-    "award": "A.S. Degree",
-    "url": "https://catalog.skylinecollege.edu/current/programs/respiratory-therapy-as.php",
     "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
@@ -1342,36 +1322,6 @@
     "title": "Biotechnology",
     "award": "A.S. Degree",
     "url": "https://catalog.skylinecollege.edu/current/programs/biotechnology-as.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "07637",
-    "title": "Business Administration",
-    "award": "A.S. Degree",
-    "url": "https://catalog.skylinecollege.edu/current/programs/business-administration-as.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "07649",
-    "title": "Business Information Systems",
-    "award": "A.S. Degree",
-    "url": "https://catalog.skylinecollege.edu/current/programs/business-information-systems-as.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "07650",
-    "title": "Office Information Systems",
-    "award": "A.S. Degree",
-    "url": "https://catalog.skylinecollege.edu/current/programs/office-information-systems-as.php",
     "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
@@ -1478,26 +1428,6 @@
     "was_method": "no_closed_list"
    },
    {
-    "control_number": "10542",
-    "title": "General Merchandising",
-    "award": "A.S. Degree",
-    "url": "https://catalog.skylinecollege.edu/current/programs/general-merchandising-as.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "10543",
-    "title": "Image Consulting",
-    "award": "A.S. Degree",
-    "url": "https://catalog.skylinecollege.edu/current/programs/image-consulting-as.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
     "control_number": "10546",
     "title": "Dance",
     "award": "A.A. Degree",
@@ -1568,26 +1498,6 @@
     "was_method": "no_closed_list"
    },
    {
-    "control_number": "21489",
-    "title": "Administrative Assistant",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.skylinecollege.edu/current/programs/administrative-assistant-ca.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "21490",
-    "title": "Computer Information Specialist",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.skylinecollege.edu/current/programs/computer-information-specialist-ca.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
     "control_number": "21494",
     "title": "Journalism",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
@@ -1598,50 +1508,10 @@
     "was_method": "no_closed_list"
    },
    {
-    "control_number": "21496",
-    "title": "Business Information Systems",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.skylinecollege.edu/current/programs/business-information-systems-ca.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "21497",
-    "title": "Office Information Systems",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.skylinecollege.edu/current/programs/office-information-systems-ca.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
     "control_number": "21498",
     "title": "Network Engineering",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "url": "https://catalog.skylinecollege.edu/current/programs/network-engineering-ca.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "21503",
-    "title": "Image Consulting",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.skylinecollege.edu/current/programs/image-consulting-ca.php",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "21505",
-    "title": "General Merchandising",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.skylinecollege.edu/current/programs/general-merchandising-ca.php",
     "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
@@ -1672,6 +1542,174 @@
     "title": "Cosmetology",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "url": "https://catalog.skylinecollege.edu/current/programs/cosmetology-ca.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "05809",
+   "05817",
+   "05819",
+   "05820",
+   "05825",
+   "05830",
+   "05836",
+   "07634",
+   "07636",
+   "07651",
+   "07652",
+   "07653",
+   "07654",
+   "07656",
+   "07704",
+   "10526",
+   "10527",
+   "10528",
+   "10529",
+   "10546",
+   "14281",
+   "16217",
+   "16263",
+   "16712",
+   "21484",
+   "21485",
+   "21494",
+   "21498",
+   "21506",
+   "21507",
+   "21509"
+  ],
+  "not_named": [
+   {
+    "control_number": "05811",
+    "title": "Computer Information Specialist",
+    "award": "A.S. Degree",
+    "url": "https://catalog.skylinecollege.edu/current/programs/computer-information-specialist-as.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "05821",
+    "title": "Respiratory Therapy",
+    "award": "A.S. Degree",
+    "url": "https://catalog.skylinecollege.edu/current/programs/respiratory-therapy-as.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "07637",
+    "title": "Business Administration",
+    "award": "A.S. Degree",
+    "url": "https://catalog.skylinecollege.edu/current/programs/business-administration-as.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "07649",
+    "title": "Business Information Systems",
+    "award": "A.S. Degree",
+    "url": "https://catalog.skylinecollege.edu/current/programs/business-information-systems-as.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "07650",
+    "title": "Office Information Systems",
+    "award": "A.S. Degree",
+    "url": "https://catalog.skylinecollege.edu/current/programs/office-information-systems-as.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "10542",
+    "title": "General Merchandising",
+    "award": "A.S. Degree",
+    "url": "https://catalog.skylinecollege.edu/current/programs/general-merchandising-as.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "10543",
+    "title": "Image Consulting",
+    "award": "A.S. Degree",
+    "url": "https://catalog.skylinecollege.edu/current/programs/image-consulting-as.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "21489",
+    "title": "Administrative Assistant",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.skylinecollege.edu/current/programs/administrative-assistant-ca.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "21490",
+    "title": "Computer Information Specialist",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.skylinecollege.edu/current/programs/computer-information-specialist-ca.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "21496",
+    "title": "Business Information Systems",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.skylinecollege.edu/current/programs/business-information-systems-ca.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "21497",
+    "title": "Office Information Systems",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.skylinecollege.edu/current/programs/office-information-systems-ca.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "21503",
+    "title": "Image Consulting",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.skylinecollege.edu/current/programs/image-consulting-ca.php",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "21505",
+    "title": "General Merchandising",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.skylinecollege.edu/current/programs/general-merchandising-ca.php",
     "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
@@ -1738,16 +1776,6 @@
     "was_method": "no_closed_list"
    },
    {
-    "control_number": "32964",
-    "title": "Solar Technology and Business",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.skylinecollege.edu/current/programs/solar-technology-and-business-ca.php",
-    "coverage": 0.0,
-    "was_url": "https://catalog.skylinecollege.edu/current/programs/business-management-as.php",
-    "was_coverage": 0.5,
-    "was_method": "link_search"
-   },
-   {
     "control_number": "33043",
     "title": "Solar Technology and Business",
     "award": "A.S. Degree",
@@ -1808,16 +1836,6 @@
     "was_method": "no_closed_list"
    },
    {
-    "control_number": "45267",
-    "title": "Business Management",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.skylinecollege.edu/current/programs/business-management-ca.php",
-    "coverage": 0.783,
-    "was_url": "https://catalog.skylinecollege.edu/current/programs/business-management-as.php",
-    "was_coverage": 0.783,
-    "was_method": "link_search"
-   },
-   {
     "control_number": "45698",
     "title": "Engineering",
     "award": "A.S. Degree",
@@ -1828,9 +1846,6 @@
     "was_method": "sitemap_page"
    }
   ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -2059,10 +2074,6 @@
    "sha256": "09b62a3a300a9cc90a6c1b327a9fb618f79a476a49debd731a994e4777f981c8",
    "url": "https://catalog.skylinecollege.edu/current/programs/solar-installation-ca.php"
   },
-  "32964": {
-   "sha256": "1e357208e9c0742a2acae927e874a669d08c61503a5fbfa44c2c59a61e29d1cc",
-   "url": "https://catalog.skylinecollege.edu/current/programs/solar-technology-and-business-ca.php"
-  },
   "33043": {
    "sha256": "d5b9dc197331c34ab71632df64990de67c3f3c4974c7d2089f29ea5982a7dc99",
    "url": "https://catalog.skylinecollege.edu/current/programs/solar-technology-and-business-as.php"
@@ -2215,10 +2226,6 @@
    "sha256": "7c62dbade7b88c12b145c2627578f630b28f25b8373f32b11b36451c463179ba",
    "url": "https://catalog.skylinecollege.edu/current/programs/music-for-transfer-aa-t.php"
   },
-  "45267": {
-   "sha256": "7a4d790d2ad6e65a198e0cdacf74c7931ecef1e912c7d498a37792c62a600fef",
-   "url": "https://catalog.skylinecollege.edu/current/programs/business-management-ca.php"
-  },
   "45384": {
    "sha256": "1fb1bc1bd650a2e7820679f684e3b50a9ec8e96a11912d8c34ba7d19ea63d25a",
    "url": "https://catalog.skylinecollege.edu/current/programs/kinesiology-for-transfer-aa-t.php"
@@ -2248,5 +2255,14 @@
    "url": "https://catalog.skylinecollege.edu/current/programs/public-health-for-transfer-as-t.php"
   }
  },
- "run": "46512894584"
+ "refused_staged": [
+  "32964",
+  "45267"
+ ],
+ "staged_from": {
+  "run": "46512894584",
+  "proof": "text sha256 of 103 programs",
+  "pages_loaded": 0
+ },
+ "run": "46528219076"
 }
