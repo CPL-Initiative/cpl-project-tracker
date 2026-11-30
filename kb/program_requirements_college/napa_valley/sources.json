@@ -2436,12 +2436,29 @@
   "title": "Ethnic Studies",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.462,
+  "codes_found": [
+   "ENGL224",
+   "ENGL226",
+   "ETHS112",
+   "ETHS113",
+   "ETHS160",
+   "HUMA151"
+  ],
+  "source": {
+   "url": "https://catalog.napavalley.edu//areas-of-study/ethnic-studies/ethnic-studies-aa/",
+   "title": "Ethnic Studies: AA Degree | Napa Valley College",
+   "h1": "ETHNIC STUDIES: AA DEGREE",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 13,
-  "text_chars": 0
+  "text_chars": 4260,
+  "text_truncated": false
  },
  {
   "control_number": "36866",

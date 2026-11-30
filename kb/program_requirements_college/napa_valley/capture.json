@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 127,
  "with_closed_list": 111,
- "started": "2026-11-28T21:26:18Z",
+ "started": "2026-11-30T07:35:41Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.napavalley.edu/sitemap.xml",
@@ -26,8 +26,8 @@
  "banner_h1": null,
  "catalog_lookup": {
   "self_test": {
-   "tested": 94,
-   "hits": 91,
+   "tested": 95,
+   "hits": 92,
    "recall": 0.968,
    "false": 0,
    "false_off_own": 0,
@@ -36,6 +36,8 @@
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
+   "score": 97,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 16,
@@ -227,6 +229,7 @@
    "oracle_errors_dropped": [],
    "clears": true,
    "reads": true,
+   "bar": 93,
    "filed": 5,
    "unfiled": {
     "rule B": 1
@@ -234,14 +237,14 @@
   }
  },
  "loads": 201,
- "seconds": 943.6,
- "found": 108,
+ "seconds": 942.1,
+ "found": 109,
  "by_method": {
   "catalog_lookup": 5,
   "no_closed_list": 11,
-  "not_found": 7,
+  "not_found": 6,
   "page_claimed": 1,
-  "sitemap_page": 103
+  "sitemap_page": 104
  },
  "shared_pages": {
   "https://catalog.napavalley.edu//areas-of-study/mathematics/mathematics-2.0-as-t/": [
@@ -386,34 +389,6 @@
    "status": "Active"
   },
   {
-   "control_number": "36865",
-   "title": "Ethnic Studies",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://catalog.napavalley.edu//areas-of-study/ethnic-studies/ethnic-studies-aa/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.462,
-    "body": 0.462,
-    "content": 0.077,
-    "net": 6,
-    "listed": 13,
-    "why": "coverage 0.46 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 4740,
-     "content": 6215,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "37927",
    "title": "Mechanical Drafting and Design",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
@@ -454,59 +429,19 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/napa_valley",
-  "kept": 99,
+  "kept": 104,
   "kept_moved": 0,
-  "programs": 5,
+  "programs": 1,
   "list": [
    {
-    "control_number": "03707",
-    "title": "Administration of Justice",
-    "award": "A.S. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/administration-of-justice/administration-of-justice-as/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "18047",
-    "title": "EMT-P: Paramedic",
-    "award": "A.S. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/emergency-medical-services/emt-p-paramedic-as/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "18048",
-    "title": "EMT-P: Paramedic",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.napavalley.edu//areas-of-study/emergency-medical-services/emt-p-paramedic-certificate-of-achievement/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "19120",
-    "title": "Psychology",
+    "control_number": "36865",
+    "title": "Ethnic Studies",
     "award": "A.A. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/psychology/psychology-aa/",
-    "coverage": 0.0,
+    "url": "https://catalog.napavalley.edu//areas-of-study/ethnic-studies/ethnic-studies-aa/",
+    "coverage": 0.462,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "32306",
-    "title": "Political Science",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/political-science/political-science-aa-t/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "was_method": "not_found"
    }
   ],
   "held_worse_window": [],
@@ -522,11 +457,7 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "03707",
-   "18047",
-   "18048",
-   "19120",
-   "32306"
+   "36865"
   ],
   "not_named": [
    {
@@ -800,6 +731,10 @@
    "sha256": "06b008141df7518699c9dca9d86108cba80a340a20144ba71ff5a8ff1eeb4862",
    "url": "https://catalog.napavalley.edu//getting-your-degree/"
   },
+  "36865": {
+   "sha256": "44b03b589eae1a95549821559fa36fb0a07cce1a40614a8a54ee51d79cb71408",
+   "url": "https://catalog.napavalley.edu//areas-of-study/ethnic-studies/ethnic-studies-aa/"
+  },
   "36866": {
    "sha256": "3dd64229cc6d6544fa5561e9e1598779ef84adee87b5eabcc4faa8846513ab48",
    "url": "https://catalog.napavalley.edu//areas-of-study/addiction-studies/addiction-studies-certificate-of-achievement/"
@@ -997,5 +932,5 @@
    "url": "https://catalog.napavalley.edu//areas-of-study/respiratory-care/respiratory-care-bs/"
   }
  },
- "run": "46191503576"
+ "run": "46374790877"
 }

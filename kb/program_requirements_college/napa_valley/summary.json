@@ -2,10 +2,10 @@
  "college": "Napa Valley College",
  "programs": 127,
  "with_closed_list": 111,
- "found": 108,
- "extracted": 105,
+ "found": 109,
+ "extracted": 106,
  "errors": 0,
- "passed_machine_checks": 91,
+ "passed_machine_checks": 92,
  "failed": {
   "coverage": 5,
   "invented": 0,
@@ -13,10 +13,10 @@
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.3,
- "cost_usd_filed": 6.75,
- "cost_per_program": 0.0643,
- "extract_calls": 5,
+ "cost_usd_run": 0.07,
+ "cost_usd_filed": 6.83,
+ "cost_per_program": 0.0644,
+ "extract_calls": 1,
  "extract_failed": [],
  "not_found": [
   {
@@ -147,34 +147,6 @@
    "status": "Active"
   },
   {
-   "control_number": "36865",
-   "title": "Ethnic Studies",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://catalog.napavalley.edu//areas-of-study/ethnic-studies/ethnic-studies-aa/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.462,
-    "body": 0.462,
-    "content": 0.077,
-    "net": 6,
-    "listed": 13,
-    "why": "coverage 0.46 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 4740,
-     "content": 6215,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "37927",
    "title": "Mechanical Drafting and Design",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
@@ -193,5 +165,5 @@
    "status": "Active"
   }
  ],
- "run": "46191503576"
+ "run": "46374790877"
 }
