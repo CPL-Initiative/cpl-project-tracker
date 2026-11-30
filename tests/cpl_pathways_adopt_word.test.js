@@ -78,6 +78,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms || 30));
   check("(e) the panel lists that course's exhibits", rows.length === info.adopt.credentials.length + (info.consider || []).length, rows.length);
   check("(e) the panel names the course", !!panel && panel.textContent.indexOf(adoptCode) >= 0);
 
+  // The Student or public viewer shows no Adopt word on any card (COBIx on #4022: adopting is a college action).
+  T._roepView.who = "public";
+  T._renderRoepProgram(root, rec);
+  await wait(40);
+  check("(g) the Student or public viewer shows no Adopt word on any card", root.querySelectorAll(".cplpw-rmap .cplpw-rtile .cplpw-rtop > button.cplpw-rcadopt").length === 0);
+  T._roepView.who = "college";
+
   let failed = 0;
   for (const [name, ok, why] of results) {
     if (!ok) { failed++; console.log("FAIL " + name + (why !== undefined ? "  [" + (typeof why === "string" ? why : JSON.stringify(why)) + "]" : "")); }

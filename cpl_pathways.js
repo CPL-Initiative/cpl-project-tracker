@@ -3083,7 +3083,8 @@
     if (u) { var us = el("span", "u", u); us.title = u; open.appendChild(us); }
     top.appendChild(open);
     var adoptChip = roepAdoptChip(rec, c.code, info);
-    var adoptWord = adoptChip ? roepAdoptWord(c.code, adoptChip.firstChild) : null;
+    /* Adopting is a college action (COBIx on #4022): the word shows in the College viewer only; the sidebar chip stays as it was. */
+    var adoptWord = adoptChip && roepView.who === "college" ? roepAdoptWord(c.code, adoptChip.firstChild) : null;
     if (adoptWord) top.appendChild(adoptWord);
     var cpl = info.here ? cplControl(rec, c.code, info, info.title) : null;
     if (cpl) top.appendChild(cpl.button);
