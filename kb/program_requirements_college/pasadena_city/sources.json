@@ -1728,15 +1728,38 @@
   "title": "Fashion Assistant",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://curriculum.pasadena.edu/academic-programs/fashion/fashion-assistant-cert-achievement/",
+   "title": "Fashion Assistant – Certificate of Achievement | Pasadena City College Academic Catalog",
+   "h1": "2026-2027 ACADEMIC CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5945,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://curriculum.pasadena.edu/academic-programs/fashion/fashion-assistant-cert-achievement/",
+    "title": "Fashion Assistant – Certificate of Achievement | Pasadena City College Academic Catalog",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 106 of 119 closed-list programs on their own page, 0 on another program's and 4 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2018,15 +2041,38 @@
   "title": "Gender, Ethnicity and Multicultural Studies",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://curriculum.pasadena.edu/academic-programs/gender-ethnicity-multicultural-studies/gender-ethnicity-multicultural-studies-aa/",
+   "title": "Gender, Ethnicity, and Multicultural Studies – Associate in Arts Degree | Pasadena City College Academic Catalog",
+   "h1": "2026-2027 ACADEMIC CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 9020,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://curriculum.pasadena.edu/academic-programs/gender-ethnicity-multicultural-studies/gender-ethnicity-multicultural-studies-aa/",
+    "title": "Gender, Ethnicity, and Multicultural Studies – Associate in Arts Degree | Pasadena City College Academic Catalog",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 106 of 119 closed-list programs on their own page, 0 on another program's and 4 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -5519,15 +5565,38 @@
   "title": "TELEVISION AND RADIO - VIDEO POST PRODUCTION",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://curriculum.pasadena.edu/academic-programs/television-radio/television-radio-video-post-production-cert-achievement/",
+   "title": "Television and Radio – Video Post-Production – Certificate of Achievement | Pasadena City College Academic Catalog",
+   "h1": "2026-2027 ACADEMIC CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6649,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://curriculum.pasadena.edu/academic-programs/television-radio/television-radio-video-post-production-cert-achievement/",
+    "title": "Television and Radio – Video Post-Production – Certificate of Achievement | Pasadena City College Academic Catalog",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 106 of 119 closed-list programs on their own page, 0 on another program's and 4 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -6308,15 +6377,38 @@
   "title": "WORKPLACE READINESS",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/workplace-readiness-cert-completion/",
+   "title": "Workplace Readiness – Certificate of Completion | Pasadena City College Academic Catalog",
+   "h1": "2026-2027 ACADEMIC CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4199,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/workplace-readiness-cert-completion/",
+    "title": "Workplace Readiness – Certificate of Completion | Pasadena City College Academic Catalog",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 106 of 119 closed-list programs on their own page, 0 on another program's and 4 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -7091,15 +7183,38 @@
   "title": "ESLN INTERMEDIATE ORAL COMMUNICATION SKILLS",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-intermediate-oral-communication-skills-cert-competency/",
+   "title": "ESLN Intermediate Oral Communication Skills - Certificate of Competency | Pasadena City College Academic Catalog",
+   "h1": "2026-2027 ACADEMIC CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3816,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-intermediate-oral-communication-skills-cert-competency/",
+    "title": "ESLN Intermediate Oral Communication Skills - Certificate of Competency | Pasadena City College Academic Catalog",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 106 of 119 closed-list programs on their own page, 0 on another program's and 4 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -7369,15 +7484,38 @@
   "title": "COMPUTER SKILLS 2",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/computer-skills-2-cert-completion/",
+   "title": "Computer Skills 2 – Certificate of Completion | Pasadena City College Academic Catalog",
+   "h1": "2026-2027 ACADEMIC CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3820,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/computer-skills-2-cert-completion/",
+    "title": "Computer Skills 2 – Certificate of Completion | Pasadena City College Academic Catalog",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 106 of 119 closed-list programs on their own page, 0 on another program's and 4 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -10577,12 +10715,22 @@
   "title": "ESLN Advanced Condensed (Levels 4-5)",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-advanced-condensed-levels-4-5-cert-competency/",
+   "title": "ESLN Advanced Condensed (Levels 4–5) – Certificate of Competency | Pasadena City College Academic Catalog",
+   "h1": "2026-2027 ACADEMIC CATALOG",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 3719,
+  "text_truncated": false
  },
  {
   "control_number": "42197",
