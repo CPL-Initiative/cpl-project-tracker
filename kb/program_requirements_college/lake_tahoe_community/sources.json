@@ -513,12 +513,38 @@
   "title": "Culinary Arts: Wine Studies",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/culinary-arts-wine-studies-certificate-summer-2021",
+   "title": "Culinary Arts: Wine Studies Certificate",
+   "h1": "Culinary Arts: Wine Studies Certificate",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2209,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/culinary-arts-wine-studies-certificate-summer-2021",
+    "title": "Culinary Arts: Wine Studies Certificate",
+    "h1": "Culinary Arts: Wine Studies Certificate",
+    "awards": [
+     "certificate"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 91
+  }
  },
  {
   "control_number": "20039",

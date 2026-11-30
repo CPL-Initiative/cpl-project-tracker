@@ -2,19 +2,22 @@
  "college": "Lake Tahoe Community College",
  "programs": 87,
  "with_closed_list": 83,
- "found": 78,
- "extracted": 78,
+ "found": 79,
+ "extracted": 79,
  "errors": 0,
- "passed_machine_checks": 57,
+ "passed_machine_checks": 58,
  "failed": {
-  "coverage": 0,
+  "coverage": 1,
   "invented": 0,
-  "arithmetic": 21,
+  "arithmetic": 20,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 4.95,
- "cost_per_program": 0.0634,
+ "cost_usd_run": 0.05,
+ "cost_usd_filed": 5.0,
+ "cost_per_program": 0.0633,
+ "extract_calls": 1,
+ "extract_failed": [],
  "not_found": [
   {
    "control_number": "40529",
@@ -22,7 +25,8 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "40530",
@@ -30,7 +34,8 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "40531",
@@ -38,7 +43,8 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "45577",
@@ -46,8 +52,9 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   }
  ],
- "run": "38984692790"
+ "run": "46367321840"
 }
