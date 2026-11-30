@@ -287,3 +287,33 @@ deletes data; a public KB merge (`CPL-Initiative/cpl-knowledge-base`), or fundin
 A PR that mixes an internal Commons file with any public or unclear file is public. Generated `kb/status/**` updates
 riding along with a Commons UI change do not on their own make the PR public; a status rebuild that also changes a
 public page's data does.
+
+## COR collection wave PRs (Sam, 2026-11-30)
+
+Sam, 2026-11-30, in the afternoon note (Part 1, Build 0): *wave merge rule set 12:02 PM PT*. This is the data-load
+exception to the hold list ([`sam_rulings`](sam_rulings.md), `r-cor-wave-merge-on-cobix-check-sam-2026-11-30`). It
+sits beside the signed-in Commons rule above and borrows its comment hygiene.
+
+**When it starts.** No wave loads or merges until this rule's PR is on `main`. Sam merges the rule
+PR himself; it is not a wave PR, and the signed-in Commons rule does not cover it.
+
+**What it covers.** This rule covers only COR collection wave PRs: the PRs that bring one wave of course outline
+(COR) reads from the drop repo into the tracker and load them into `course_outcomes`. Other data loads and public
+pages still wait for Sam. Los Rios and eLumen data PRs still wait for Sam.
+
+**The rule.**
+
+1. Sam no longer approves COR collection wave PRs, and he no longer runs the load himself.
+2. A COR collection wave PR may load and merge once all of these hold: the intake check, the tests and the size guard
+   are green on the current head, and `cobi-cto` has posted a comment starting with `<!-- cobix -->` that says
+   "No blockers" and names the current head SHA.
+3. In that comment COBIx checks the counts, the flags, and samples against the live pages.
+4. Then the session runs the load on the PR branch, commits the receipt with its one-line undo, and merges (squash,
+   after the merge-read guard, as for any PR).
+5. Each wave gets a one-line summary in the morning brief. Sam can undo any wave from its receipt's undo line.
+
+**Comment hygiene, the same as the signed-in Commons rule.** A comment on an older SHA does not count. A comment that
+lists blockers does not count. Never merge on silence. A comment from any other login is not the check.
+
+The `test` check on the current head, merge on `clean` or `unstable`, the merge-read guard, and "never force-push
+`main`" are unchanged.

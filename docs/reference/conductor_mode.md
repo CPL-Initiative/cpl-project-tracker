@@ -150,6 +150,12 @@ at the top of each piece of work so Sam can change the dial before it runs.
   for Sam (the hold list in `CLAUDE.md`). A PR that touches only signed-in Commons pages may merge on a green `test` plus
   COBIx's check (a `cobi-cto` comment containing `<!-- cobix -->`, "No blockers", and the current head SHA); Sam looks
   afterward, with revert available.
+- A COR collection wave PR is the one data-load exception (Sam, 2026-11-30, wave merge rule set 12:02 PM PT): once the
+  intake check, the tests and the size guard are green and a `cobi-cto` comment containing `<!-- cobix -->`, "No
+  blockers", and the current head SHA is on it, the session runs the load on the PR branch, commits the receipt with its
+  one-line undo, and merges; each wave gets a one-line summary in the morning brief. Other data loads and public pages
+  still wait for Sam. No wave loads or merges until the rule's PR is on `main`
+  ([`branch_policy`](branch_policy.md#cor-collection-wave-prs-sam-2026-11-30)).
 
 ## COBIx (`docs/reference/cobix_pr_loop.md`)
 
