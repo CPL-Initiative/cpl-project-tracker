@@ -266,6 +266,7 @@ waits for Sam.
   `commons_eta_clock.js`, `commons_curation_eta.js`, `commons_gather.js`, `commons_handover.js`, `commons_ase.js`,
   `commons_program_records.js`, `commons_progress.js`
 - `csr_local_subjects.js` (the Local subjects list, signed-in)
+- `cpl_pathways.js` (CPL Pathways), only when the diff changes what the **College** viewer sees. A diff that changes the **Student or public** viewer (`roepView.who === "public"`, the Student "Explore CPL" side), the signed-out page, or the public card wording is public and waits for Sam (Sam, 2026-11-30, in session: "Changes that touch the Student or public viewer, or the public card wording, still wait for me."). If it is unclear which viewer a change reaches, it is public. Tests that cover only this file (`tests/cpl_pathways*.test.js`) are internal with it.
 - `kb/reference/cobi_area_bots.json` (the Priority List's area-bot config; signed-in only)
 - `.github/pages_allowlist.txt` only when the added or removed line is a Commons-only signed-in asset
 - `tests/commons_*.test.js`, `tests/csr_local_subjects*.js` / `tests/csr_local_subjects*.test.js`, and a11y targets in

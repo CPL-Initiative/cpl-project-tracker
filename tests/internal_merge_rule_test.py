@@ -61,6 +61,11 @@ for public in ("fact-sheet/**", "library/**", "sierra/**", "cloudflare-worker-pr
                "privacy.html", "CPL_Dashboard.html"):
     check(f"branch_policy.md lists {public} as public", public in policy)
 
+check("branch_policy.md: cpl_pathways.js is internal for the College viewer only",
+      "`cpl_pathways.js` (CPL Pathways), only when the diff changes what the **College** viewer sees" in policy
+      and "**Student or public** viewer" in policy and "waits for Sam" in policy)
+check("sam_rulings.md: the CPL Pathways row with its slug", "r-cpl-pathways-internal-merge-sam-2026-11-30" in rulings)
+
 bad = [n for n, ok in results if not ok]
 for n, ok in results:
     print(("PASS " if ok else "FAIL ") + n)
