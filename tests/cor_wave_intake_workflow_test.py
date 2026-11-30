@@ -75,6 +75,25 @@ check("no deploy key: deploy keys are disabled by org policy (Sam, 2026-11-30), 
 check("no set -x anywhere in the workflow, so no step traces a command near the token",
       not re.search(r"set -[a-wyz]*x", TEXT))
 
+# COBIx on #4013 (comment 7294771902): a refused receipt push loses nothing.
+LSTEPS = JOBS["load"]["steps"]
+up = [i for i, s in enumerate(LSTEPS) if str(s.get("uses", "")).startswith("actions/upload-artifact@")]
+rc = [i for i, s in enumerate(LSTEPS) if "Commit the receipts" in (s.get("name") or "")]
+check("load: an always() upload-artifact step keeps $RUNNER_TEMP/receipts/, after the receipt commit",
+      len(up) == 1 and len(rc) == 1 and up[0] > rc[0] and LSTEPS[up[0]].get("if") == "always()"
+      and LSTEPS[up[0]]["with"].get("path") == "${{ runner.temp }}/receipts/"
+      and "${{ github.run_id }}" in LSTEPS[up[0]]["with"].get("name", ""), up and LSTEPS[up[0]])
+rcrun = LSTEPS[rc[0]]["run"] if rc else ""
+check("load: a refused push to cor-wave/<wave> pushes the receipt commit to cor-wave-receipts/<wave>-<run>",
+      'if git push -q origin "HEAD:refs/heads/cor-wave/$WAVE"; then' in rcrun
+      and 'fallback="cor-wave-receipts/$WAVE-$GITHUB_RUN_ID"' in rcrun
+      and 'git push -q origin "HEAD:refs/heads/$fallback"' in rcrun
+      and 'echo "RECEIPT_BRANCH=$fallback" >> "$GITHUB_ENV"' in rcrun)
+check("load: the PR body the workflow writes names the fallback branch",
+      'os.environ.get("RECEIPT_BRANCH")' in runs("load") and 'is on branch `%s` instead' in runs("load"))
+check("dry: no upload or fallback branch (the receipts are the load's alone)",
+      "cor-wave-receipts/" not in runs("dry"))
+
 dry = runs("dry")
 DRY_CODE = "\n".join(ln for ln in dry.splitlines() if not ln.strip().startswith("#"))
 check("dry: the intake, the copy, both tests, a dry load of every folder, the size guard, in that order",
@@ -113,10 +132,10 @@ check("load: the service key is read at the load step alone; each folder loads w
       and TEXT.count("secrets.SUPABASE_SERVICE_KEY") == 1
       and '--host "$folder" --kind "$kind"; then' in lstep["run"] and "--dry" not in lstep["run"]
       and "exit 1" in lstep["run"])
-after = JOBS["load"]["steps"][li + 1:]
+after = [s for s in JOBS["load"]["steps"][li + 1:] if "uses" not in s]   # the receipts artifact is pinned below
 check("load: a receipts-only commit onto head_sha, a plain push, the PR body's counts and undo lines and the status "
       "on the receipt commit, even after a failure",
-      len(after) == 2 and all(s.get("if") == "always()" for s in after)
+      len(after) == 2 and len(JOBS["load"]["steps"][li + 1:]) == 3 and all(s.get("if") == "always()" for s in JOBS["load"]["steps"][li + 1:])
       and 'git checkout -q -f -B "cor-wave/$WAVE" "$HEAD_SHA"' in after[0]["run"]
       and 'git add kb/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json' in after[0]["run"]
       and "git add" in after[0]["run"] and after[0]["run"].count("git add") == 1

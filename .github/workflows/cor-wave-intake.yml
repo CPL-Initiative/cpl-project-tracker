@@ -277,9 +277,26 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add kb/receipts/course_outcomes_grok_*_"$GITHUB_RUN_ID".json
           git commit -q -m "Receipts: COR wave $WAVE load (run $GITHUB_RUN_ID), receipts only, after $HEAD_SHA"
-          # A plain push: if the branch moved past head_sha, it refuses and the receipts stay in this run's log.
-          git push -q origin "HEAD:refs/heads/cor-wave/$WAVE"
-          echo "RECEIPT_HEAD=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          # A plain push: if the branch moved past head_sha, it refuses. The receipt commit then goes to its own branch,
+          # cor-wave-receipts/<wave>-<run>, which the PR body names, and the receipts also stay in this run's artifact.
+          if git push -q origin "HEAD:refs/heads/cor-wave/$WAVE"; then
+            echo "RECEIPT_HEAD=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          else
+            fallback="cor-wave-receipts/$WAVE-$GITHUB_RUN_ID"
+            echo "the push to cor-wave/$WAVE was refused; pushing the receipt commit to $fallback"
+            git push -q origin "HEAD:refs/heads/$fallback"
+            echo "RECEIPT_BRANCH=$fallback" >> "$GITHUB_ENV"
+            echo "RECEIPT_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          fi
+
+      - name: Keep the receipts as this run's artifact, whatever the push did
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cor-wave-receipts-${{ inputs.wave }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/receipts/
+          if-no-files-found: ignore
+          retention-days: 90
 
       - name: Add the counts and undo lines to the PR body; write the status on the receipt commit
         if: always()
@@ -310,7 +327,12 @@ jobs:
           print("**Load, run [%s](%s)** of head `%s` (%s). The receipt commit `%s` after it is receipts only."
                 % (run, os.environ["RUN_URL"], os.environ["HEAD_SHA"],
                    "succeeded" if os.environ["LOAD_OUTCOME"] == "success" else "STOPPED: do not merge",
-                   os.environ.get("RECEIPT_HEAD") or "not pushed"))
+                   os.environ.get("RECEIPT_HEAD") or "not pushed to this branch"))
+          if os.environ.get("RECEIPT_BRANCH"):
+              print()
+              print("The push of the receipts to this branch was refused (it moved past head `%s`). The receipt commit `%s` "
+                    "is on branch `%s` instead, and the receipts are also this run's artifact."
+                    % (os.environ["HEAD_SHA"], os.environ.get("RECEIPT_COMMIT", ""), os.environ["RECEIPT_BRANCH"]))
           print()
           for path in sorted(glob.glob(os.path.join(folder, "course_outcomes_grok_*_%s.json" % run))):
               r = json.load(open(path))
