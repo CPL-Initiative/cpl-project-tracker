@@ -1,0 +1,212 @@
+{
+ "college": "Santa Barbara City College",
+ "control_number": "35508",
+ "shape": "noncredit",
+ "title": "Strategic Marketing",
+ "award": "Noncredit program",
+ "source_url": "https://catalog.sbcc.edu/sel/career-skills/strategic-marketing-certificate-completion/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6491,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6491,
+    "output_tokens": 1498,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1498,
+  "output_tokens_details": {
+   "thinking_tokens": 546
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05592,
+ "ms": 13671,
+ "seconds": 16.9,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 4,
+   "share": 0.0,
+   "missing": [
+    "MKTNC1",
+    "MKTNC2",
+    "MKTNC3",
+    "MKTNC4"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 4,
+   "codes": [
+    "MKTWNC1",
+    "MKTWNC2",
+    "MKTWNC3",
+    "MKTWNC4"
+   ],
+   "flagged": [
+    "MKTWNC1",
+    "MKTWNC2",
+    "MKTWNC3",
+    "MKTWNC4"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "unstated",
+   "computed": null,
+   "stated": null,
+   "against": null,
+   "why": [
+    "the catalog prints no total, no hours and no units"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Strategic Marketing, Certificate of Completion",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Properly develop social media profiles to engage in customer and organizational relationships to increase sales and profitability for organizations",
+    "Students develop skills which will give them opportunities to do strategic marketing development and immediate social media campaigns",
+    "Expand accuracy and fluency in marketing segment knowledge and theories to communicate necessary information to obtain or expand employment work or create a social media strategy for entrepreneurial expertise"
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Course List",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MKTW NC001",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MKTW NC002",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MKTW NC003",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MKTW NC004",
+      "units": 0,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "MKTNC001",
+    "why": "not in the text; catalog lists MKTW NC001 Marketing Fundamentals instead (different subject code and title)"
+   },
+   {
+    "code": "MKTNC002",
+    "why": "not in the text under this code; catalog lists MKTW NC002 Business Branding (same title, subject MKTW)"
+   },
+   {
+    "code": "MKTNC003",
+    "why": "not in the text; catalog lists MKTW NC003 Market Positioning instead (different subject code and title)"
+   },
+   {
+    "code": "MKTNC004",
+    "why": "not in the text; catalog lists MKTW NC004 Digital and Mobile Marketing instead (different subject code and title)"
+   }
+  ],
+  "notes": [
+   "The catalog prints subject MKTW (e.g., MKTW NC001) while the closed list uses MKT (MKTNC001); the numbers match position by position and MKTNC002/MKTW NC002 share the title Business Branding, so these may be renumbered/retitled versions of the same courses. Recorded as catalog additions; a reviewer should confirm whether they are the same courses.",
+   "This is a noncredit certificate, but the page prints no hours for the courses or the program; it prints only a Units column showing 0 for each course. Measure recorded as units with the printed 0s; no total stated, so total_units is null.",
+   "Outcomes taken from the page's Learning Outcomes tab for this certificate.",
+   "The page's description names no specific careers or job titles."
+  ]
+ },
+ "extracted_run": "46378974635",
+ "catalog_year": "2026-2027"
+}

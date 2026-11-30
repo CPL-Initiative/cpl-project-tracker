@@ -2,21 +2,21 @@
  "college": "Pasadena City College",
  "programs": 367,
  "with_closed_list": 318,
- "found": 299,
- "extracted": 299,
+ "found": 306,
+ "extracted": 306,
  "errors": 0,
  "passed_machine_checks": 255,
  "failed": {
-  "coverage": 1,
+  "coverage": 8,
   "invented": 0,
-  "arithmetic": 44,
+  "arithmetic": 45,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.09,
- "cost_usd_filed": 21.08,
- "cost_per_program": 0.0705,
- "extract_calls": 2,
+ "cost_usd_run": 0.42,
+ "cost_usd_filed": 21.51,
+ "cost_per_program": 0.0703,
+ "extract_calls": 7,
  "extract_failed": [],
  "not_found": [
   {
@@ -192,42 +192,6 @@
    "status": "Active"
   },
   {
-   "control_number": "42196",
-   "title": "ESLN Advanced Condensed (Levels 4-5)",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-advanced-condensed-levels-4-5-cert-competency/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3719,
-     "content": 31098,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Print",
-      147
-     ],
-     [
-      "Close this window",
-      65
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "42197",
    "title": "ESLN Beginning - Intermediate Condensed (Levels 1-3)",
    "award": "Noncredit program",
@@ -273,5 +237,5 @@
    "status": "Active"
   }
  ],
- "run": "45575677400"
+ "run": "46378934113"
 }

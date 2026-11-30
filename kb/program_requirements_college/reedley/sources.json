@@ -150,12 +150,39 @@
   "title": "Mechanized Agriculture",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3364",
+   "title": "Mechanized Agriculture, Associate in Science Degree",
+   "h1": "Mechanized Agriculture, Associate in Science Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4253,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3364",
+    "title": "Mechanized Agriculture, Associate in Science Degree",
+    "h1": "Mechanized Agriculture, Associate in Science Degree",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 176 of 183 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "01763",
@@ -243,7 +270,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.846,
+  "coverage": 1.0,
   "codes_found": [
    "CSCI1",
    "CSCI26",
@@ -252,6 +279,8 @@
    "CSCI45",
    "CSCI5",
    "CSCI58",
+   "MATH5A",
+   "MATH5B",
    "PHYS2A",
    "PHYS2B",
    "PHYS4A",
@@ -264,11 +293,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "computer science, associate in science degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 13,
-  "text_chars": 3391
+  "text_chars": 3391,
+  "text_truncated": false
  },
  {
   "control_number": "01768",
@@ -613,12 +647,14 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.818,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM1A",
    "CHEM1B",
    "CHEM3A",
    "CHEM8",
+   "MATH5A",
+   "MATH5B",
    "PHYS2A",
    "PHYS2B",
    "PHYS4A",
@@ -632,23 +668,55 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "physical science, associate in science degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 11,
-  "text_chars": 3105
+  "text_chars": 3253,
+  "text_truncated": false
  },
  {
   "control_number": "01790",
   "title": "Criminology-Law Enforcement",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3516/3261",
+   "title": "Criminology: Law Enforcement, Associate in Science Degree",
+   "h1": "Criminology: Law Enforcement, Associate in Science Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4625,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3516/3261",
+    "title": "Criminology: Law Enforcement, Associate in Science Degree",
+    "h1": "Criminology: Law Enforcement, Associate in Science Degree",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 176 of 183 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "01791",
@@ -709,12 +777,39 @@
   "title": "Accounting",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3634/3155",
+   "title": "Accounting, Associate in Science Degree",
+   "h1": "Accounting, Associate in Science Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 5035,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3634/3155",
+    "title": "Accounting, Associate in Science Degree",
+    "h1": "Accounting, Associate in Science Degree",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 176 of 183 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "09436",
@@ -757,12 +852,39 @@
   "title": "Criminology-Corrections",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3516/3258",
+   "title": "Criminology: Corrections, Associate in Science Degree",
+   "h1": "Criminology: Corrections, Associate in Science Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4617,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3516/3258",
+    "title": "Criminology: Corrections, Associate in Science Degree",
+    "h1": "Criminology: Corrections, Associate in Science Degree",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 176 of 183 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "12324",
@@ -770,7 +892,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.95,
+  "coverage": 1.0,
   "codes_found": [
    "BA39",
    "CSCI26",
@@ -787,6 +909,7 @@
    "MATH3A",
    "MATH45",
    "MATH4A",
+   "MATH5A",
    "PLS9",
    "PSYC42",
    "STAT7",
@@ -799,11 +922,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "forest surveying technology, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 20,
-  "text_chars": 3739
+  "text_chars": 3739,
+  "text_truncated": false
  },
  {
   "control_number": "12325",
@@ -960,12 +1088,39 @@
   "title": "Business Intern",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3245",
+   "title": "Business Intern, Certificate of Achievement",
+   "h1": "Business Intern, Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3249,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3512/3245",
+    "title": "Business Intern, Certificate of Achievement",
+    "h1": "Business Intern, Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 176 of 183 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "13809",
@@ -1121,7 +1276,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.821,
+  "coverage": 0.893,
   "codes_found": [
    "ARTHC1100",
    "ARTHC1200",
@@ -1131,6 +1286,8 @@
    "COMM25",
    "ECE2",
    "EDUC10",
+   "ENGL1B",
+   "ENGL1BH",
    "ENGLC1001",
    "ENGLC1001H",
    "GEOG6",
@@ -1154,11 +1311,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "liberal studies, associate in arts degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 28,
-  "text_chars": 4244
+  "text_chars": 4244,
+  "text_truncated": false
  },
  {
   "control_number": "16564",
@@ -1778,36 +1940,117 @@
   "title": "Environmental Horticulture",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3523/3301",
+   "title": "Environmental Horticulture, Certificate of Achievement",
+   "h1": "Environmental Horticulture, Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4669,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3523/3301",
+    "title": "Environmental Horticulture, Certificate of Achievement",
+    "h1": "Environmental Horticulture, Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 176 of 183 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "22686",
   "title": "Mechanized Agriculture",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3365",
+   "title": "Mechanized Agriculture, Certificate of Achievement",
+   "h1": "Mechanized Agriculture, Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4143,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3533/3365",
+    "title": "Mechanized Agriculture, Certificate of Achievement",
+    "h1": "Mechanized Agriculture, Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 176 of 183 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "22687",
   "title": "Accounting",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3634/3156",
+   "title": "Accounting, Certificate of Achievement",
+   "h1": "Accounting, Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3890,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3634/3156",
+    "title": "Accounting, Certificate of Achievement",
+    "h1": "Accounting, Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 176 of 183 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "22688",
@@ -1955,24 +2198,78 @@
   "title": "Criminology-Law Enforcement",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3516/3262",
+   "title": "Criminology: Law Enforcement, Certificate of Achievement",
+   "h1": "Criminology: Law Enforcement, Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4097,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3516/3262",
+    "title": "Criminology: Law Enforcement, Certificate of Achievement",
+    "h1": "Criminology: Law Enforcement, Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 176 of 183 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "22698",
   "title": "Criminology-Corrections",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3516/3260",
+   "title": "Criminology: Corrections, Certificate of Achievement",
+   "h1": "Criminology: Corrections, Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4098,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3516/3260",
+    "title": "Criminology: Corrections, Certificate of Achievement",
+    "h1": "Criminology: Corrections, Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 176 of 183 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "30431",
@@ -2250,10 +2547,12 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.75,
+  "coverage": 1.0,
   "codes_found": [
    "CSCI40",
    "MATH17",
+   "MATH5A",
+   "MATH5B",
    "MATH6",
    "PHYS4A",
    "STAT7",
@@ -2266,11 +2565,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "mathematics, associate in science for transfer degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 8,
-  "text_chars": 2873
+  "text_chars": 2994,
+  "text_truncated": false
  },
  {
   "control_number": "30831",
@@ -2380,12 +2684,39 @@
   "title": "Administration of Justice",
   "award": "A.S. T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3516/3259",
+   "title": "Administration of Justice, Associate in Science for Transfer Degree",
+   "h1": "Administration of Justice, Associate in Science for Transfer Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4326,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3516/3259",
+    "title": "Administration of Justice, Associate in Science for Transfer Degree",
+    "h1": "Administration of Justice, Associate in Science for Transfer Degree",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 176 of 183 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "31671",
@@ -2588,24 +2919,32 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.5,
+  "coverage": 1.0,
   "codes_found": [
+   "MATH5A",
+   "MATH5B",
+   "MATH6",
    "PHYS4A",
    "PHYS4B",
    "PHYS4C"
   ],
   "source": {
-   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3539/3406",
-   "title": "Physical Science, Associate in Science Degree",
-   "h1": "Physical Science, Associate in Science Degree",
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3520/3286",
+   "title": "Engineering: Mechanical, Aerospace, and Manufacturing, Certificate of Achievement",
+   "h1": "Engineering: Mechanical, Aerospace, and Manufacturing, Certificate of Achievement",
    "text_from": "innerText",
    "label": {
     "award": 0,
-    "title": 0.0
+    "title": 0.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 6,
-  "text_chars": 2698
+  "text_chars": 3321,
+  "text_truncated": false
  },
  {
   "control_number": "32695",
@@ -2758,7 +3097,7 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.941,
+  "coverage": 1.0,
   "codes_found": [
    "AGBS1",
    "AGBS28",
@@ -2772,6 +3111,7 @@
    "CHEM3A",
    "ECONC2002",
    "ECONC2002H",
+   "MATH5A",
    "PLS2",
    "PLS2L",
    "STAT7",
@@ -2784,11 +3124,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "agriculture business, associate in science for transfer degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 17,
-  "text_chars": 3537
+  "text_chars": 3537,
+  "text_truncated": false
  },
  {
   "control_number": "33530",
@@ -2829,7 +3174,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.867,
+  "coverage": 1.0,
   "codes_found": [
    "ACCTG4A",
    "ACCTG4B",
@@ -2841,6 +3186,8 @@
    "IS15",
    "IS47",
    "MATH17",
+   "MATH5A",
+   "MATH5B",
    "MATH6",
    "STAT7",
    "STATC1000"
@@ -2852,11 +3199,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "economics, associate in arts for transfer degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 15,
-  "text_chars": 3367
+  "text_chars": 3367,
+  "text_truncated": false
  },
  {
   "control_number": "33583",
@@ -2864,12 +3216,14 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.75,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM1A",
    "CHEM1B",
    "CHEM28B",
    "CHEM29B",
+   "MATH5A",
+   "MATH5B",
    "PHYS4A",
    "PHYS4B"
   ],
@@ -2880,11 +3234,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "chemistry, associate in science for transfer degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 8,
-  "text_chars": 3060
+  "text_chars": 3060,
+  "text_truncated": false
  },
  {
   "control_number": "33596",
@@ -3400,7 +3759,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.8,
+  "coverage": 0.88,
   "codes_found": [
    "BIOLC1001",
    "BIOLC1001L",
@@ -3408,6 +3767,8 @@
    "COMMC1000H",
    "ECE2",
    "EDUC10",
+   "ENGL1B",
+   "ENGL1BH",
    "ENGLC1000",
    "ENGLC1000H",
    "ENGLC1001",
@@ -3430,23 +3791,55 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "elementary teacher education, associate in arts for transfer degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 25,
-  "text_chars": 4236
+  "text_chars": 4306,
+  "text_truncated": false
  },
  {
   "control_number": "35919",
   "title": "Manufacturing 1",
   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3351",
+   "title": "Manufacturing 1, Certificate of Achievement",
+   "h1": "Manufacturing 1, Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3883,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3531/3351",
+    "title": "Manufacturing 1, Certificate of Achievement",
+    "h1": "Manufacturing 1, Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 176 of 183 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "35942",
@@ -4022,12 +4415,14 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.932,
+  "coverage": 0.977,
   "codes_found": [
    "ASL1",
    "ASL2",
    "ASL3",
    "ASL4",
+   "ENGL1B",
+   "ENGL1BH",
    "ENGL43A",
    "ENGL43B",
    "ENGL44A",
@@ -4073,11 +4468,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "philosophy, associate of arts for transfer degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 44,
-  "text_chars": 5325
+  "text_chars": 5325,
+  "text_truncated": false
  },
  {
   "control_number": "38739",
@@ -4470,8 +4870,10 @@
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.857,
+  "coverage": 1.0,
   "codes_found": [
+   "ENGL1B",
+   "ENGL1BH",
    "ENGL36",
    "ENGL41",
    "ENGL43A",
@@ -4492,11 +4894,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "literature, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 14,
-  "text_chars": 3292
+  "text_chars": 3433,
+  "text_truncated": false
  },
  {
   "control_number": "41199",
@@ -4504,7 +4911,7 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.923,
+  "coverage": 1.0,
   "codes_found": [
    "BIOL11A",
    "BIOL11B",
@@ -4512,6 +4919,7 @@
    "CHEM1A",
    "ECONC2001",
    "GEOL1",
+   "MATH5A",
    "PHYS2A",
    "PHYS2B",
    "PHYS4A",
@@ -4526,11 +4934,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "environmental science, associate in science for transfer degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 13,
-  "text_chars": 3269
+  "text_chars": 3269,
+  "text_truncated": false
  },
  {
   "control_number": "41474",
@@ -4596,7 +5009,7 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.9,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM1A",
    "CHEM3A",
@@ -4610,6 +5023,8 @@
    "ENGR8",
    "FOR17",
    "MATH17",
+   "MATH5A",
+   "MATH5B",
    "MATH6",
    "PHYS4A",
    "PHYS4B",
@@ -4624,11 +5039,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "engineering: civil, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 20,
-  "text_chars": 3737
+  "text_chars": 3737,
+  "text_truncated": false
  },
  {
   "control_number": "41849",
@@ -4636,7 +5056,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.9,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM1A",
    "CHEM3A",
@@ -4650,6 +5070,8 @@
    "ENGR8",
    "FOR17",
    "MATH17",
+   "MATH5A",
+   "MATH5B",
    "MATH6",
    "PHYS4A",
    "PHYS4B",
@@ -4664,11 +5086,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "engineering: civil, associate in science degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 20,
-  "text_chars": 3737
+  "text_chars": 3737,
+  "text_truncated": false
  },
  {
   "control_number": "41850",
@@ -4676,7 +5103,7 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.889,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM1A",
    "CHEM3A",
@@ -4690,6 +5117,8 @@
    "ENGR5",
    "ENGR6",
    "MATH17",
+   "MATH5A",
+   "MATH5B",
    "MATH6",
    "PHYS4A",
    "PHYS4B",
@@ -4702,11 +5131,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "engineering: computer, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 18,
-  "text_chars": 3640
+  "text_chars": 3640,
+  "text_truncated": false
  },
  {
   "control_number": "41852",
@@ -4714,7 +5148,7 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.867,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM1A",
    "CHEM3A",
@@ -4725,6 +5159,8 @@
    "ENGR5",
    "ENGR6",
    "MATH17",
+   "MATH5A",
+   "MATH5B",
    "MATH6",
    "PHYS4A",
    "PHYS4B",
@@ -4737,11 +5173,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "engineering: electrical, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 15,
-  "text_chars": 3433
+  "text_chars": 3433,
+  "text_truncated": false
  },
  {
   "control_number": "41853",
@@ -4749,7 +5190,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.889,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM1A",
    "CHEM3A",
@@ -4763,6 +5204,8 @@
    "ENGR5",
    "ENGR6",
    "MATH17",
+   "MATH5A",
+   "MATH5B",
    "MATH6",
    "PHYS4A",
    "PHYS4B",
@@ -4775,11 +5218,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "engineering: computer, associate in science degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 18,
-  "text_chars": 3640
+  "text_chars": 3640,
+  "text_truncated": false
  },
  {
   "control_number": "41854",
@@ -4787,7 +5235,7 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.875,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM1A",
    "CSCI40",
@@ -4799,6 +5247,8 @@
    "ENGR6",
    "ENGR8",
    "MATH17",
+   "MATH5A",
+   "MATH5B",
    "MATH6",
    "PHYS4A",
    "PHYS4B",
@@ -4811,11 +5261,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "engineering: mechanical, aerospace, and manufacturing, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 16,
-  "text_chars": 3436
+  "text_chars": 3436,
+  "text_truncated": false
  },
  {
   "control_number": "41855",
@@ -4823,7 +5278,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.867,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM1A",
    "CHEM3A",
@@ -4834,6 +5289,8 @@
    "ENGR5",
    "ENGR6",
    "MATH17",
+   "MATH5A",
+   "MATH5B",
    "MATH6",
    "PHYS4A",
    "PHYS4B",
@@ -4846,11 +5303,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "engineering: electrical, associate in science degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 15,
-  "text_chars": 3433
+  "text_chars": 3433,
+  "text_truncated": false
  },
  {
   "control_number": "41856",
@@ -4858,7 +5320,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.875,
+  "coverage": 1.0,
   "codes_found": [
    "CHEM1A",
    "CSCI40",
@@ -4870,6 +5332,8 @@
    "ENGR6",
    "ENGR8",
    "MATH17",
+   "MATH5A",
+   "MATH5B",
    "MATH6",
    "PHYS4A",
    "PHYS4B",
@@ -4882,11 +5346,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "engineering: mechanical, aerospace, and manufacturing, associate in science degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 16,
-  "text_chars": 3436
+  "text_chars": 3436,
+  "text_truncated": false
  },
  {
   "control_number": "42230",
@@ -5252,10 +5721,11 @@
   "award": "Noncredit program",
   "shape": "noncredit",
   "method": "sitemap_page",
-  "coverage": 0.667,
+  "coverage": 0.833,
   "codes_found": [
    "FOR308",
    "FOR333",
+   "NR305",
    "WLF310",
    "WLF311"
   ],
@@ -5266,11 +5736,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "forestry technician: fire suppression, certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 6,
-  "text_chars": 3064
+  "text_chars": 3064,
+  "text_truncated": false
  },
  {
   "control_number": "42457",
@@ -5600,12 +6075,22 @@
   "title": "Health Care Interpreter",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3527/3329",
+   "title": "Health Care Interpreter, Certificate of Completion",
+   "h1": "Health Care Interpreter, Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 3849,
+  "text_truncated": false
  },
  {
   "control_number": "43229",
@@ -5613,10 +6098,12 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.857,
+  "coverage": 1.0,
   "codes_found": [
    "ENGR10",
    "ENGR5",
+   "MATH5A",
+   "MATH5B",
    "MATH6",
    "PHYS4A",
    "PHYS4B",
@@ -5635,11 +6122,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "engineering: land surveying, associate in science degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 14,
-  "text_chars": 3288
+  "text_chars": 3288,
+  "text_truncated": false
  },
  {
   "control_number": "43326",

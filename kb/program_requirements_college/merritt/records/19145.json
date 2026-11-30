@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 15669,
-    "output_tokens": 10463,
+    "output_tokens": 10091,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 10463,
+  "output_tokens": 10091,
   "output_tokens_details": {
-   "thinking_tokens": 2576
+   "thinking_tokens": 2371
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.27194,
- "ms": 72056,
- "seconds": 72.6,
+ "cost_usd": 0.2645,
+ "ms": 69439,
+ "seconds": 70.3,
  "parts": null,
  "error": null,
  "score": {
@@ -112,25 +112,11 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false,
-  "gaps": [
-   {
-    "gap": "catalog_figures_differ",
-    "label": "The catalog's own figures do not add up: each list matches its printed figure, and the lists sum past the program's printed total.",
-    "words": "the printed list figures sum to 35-45, past the program's printed total 34"
-   }
-  ],
-  "confidence": {
-   "unit_arithmetic": 50,
-   "course_list_match": 100,
-   "ge_pattern": null,
-   "catalog_year": 100,
-   "source": 100
-  }
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Program Requirements",
+   "section_heading": "California General Education Transfer Curriculum (Cal-GETC) — Program Requirements",
    "measure": "units",
    "total_units": {
     "min": 34,
@@ -1369,17 +1355,16 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "This award is the Cal-GETC pattern itself, so its GE area courses are recorded as the award's blocks; ge_pattern left null because no separate GE pattern is named on top of the requirements.",
-   "Catalog prints codes with leading zeros (e.g., COMM 003, MATH 001, AFRAM 052); these were matched to the closed list's unpadded codes (COMM 3, MATH 1, AFRAM 52) and not flagged as additions.",
-   "Parent area totals printed but not recorded as blocks: Area 1 English Communication 9.0-10.0 (one each from 1A, 1B, 1C); Area 3 Arts and Humanities 6.0 (one from 3A and one from 3B); Area 5 Physical and Biological Sciences 7.0 (one from 5A and one from 5B, one with a lab or complete Area 5C).",
+   "This award is itself the Cal-GETC pattern, so its areas are recorded as blocks; ge_pattern left null to avoid counting the same units twice.",
+   "Parent area totals printed but not recorded as blocks: Area 1 9.0-10.0 (one course each from 1A, 1B, 1C), Area 3 6.0 (one from 3A and one from 3B), Area 5 7.0 (one from 5A and one from 5B, one with a lab or complete Area 5C).",
    "Area 4 requires two courses from two academic disciplines.",
-   "Area 5C may be satisfied by any (L) course in Area 5A or 5B instead of ANTHR 001L or GEOG 001L; ANTHR 001L clears lab with ANTHR 1, GEOG 001L with GEOG 1.",
-   "Cross-listed courses printed as separate rows were merged as alternatives with maximum credit of one course: AFRAM 018/M/LAT 032; AFRAM 019/ASAME 019/M/LAT 006/NATAM 019; AFRAM 038/ENVMT 012. AFRAM 038 row says 'same as ENVST 012' while the note and the separate row say ENVMT 12/ENVMT 012; ENVST 012 not recorded as a separate code.",
-   "PSYCH 012 is printed 'same as BIOL 027'; BIOL 027 recorded as an alternative (not in closed list).",
-   "Not in closed list: MATH 016A, AFRAM 008, AFRAM 027, POLS C1000, GEOL 001, BIOL 027.",
-   "Total Units: 34 printed at the bottom of requirements; recorded as total_units.",
-   "No program learning outcomes or careers appear in the text; the page text is cut off within the Program Description."
+   "Area 5C: the lab requirement may instead be met by any (L) course in Areas 5A or 5B; ANTHR 001L clears lab with ANTHR 1, GEOG 001L with GEOG 1.",
+   "Cross-listed courses (AFRAM 018/M/LAT 032; AFRAM 019/ASAME 019/M/LAT 006/NATAM 019; AFRAM 038/ENVMT 012; PSYCH 012/BIOL 027) are each recorded once with alternatives; the catalog limits credit to 1 course. AFRAM 038 is printed as 'same as ENVST 012' but the separate row and note name ENVMT 012.",
+   "BIOL 027 appears only in the 'same as' note for PSYCH 012 and is not on the closed list.",
+   "Catalog codes use leading zeros (e.g., CIS 011, MATH 001) and were matched to closed-list codes without them.",
+   "Program description is cut off; no program learning outcomes or career opportunities appear in the text provided."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "46373479335",
+ "catalog_year": "2026-2027"
 }

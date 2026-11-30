@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 69,
  "with_closed_list": 68,
- "started": "2026-10-22T20:58:06Z",
+ "started": "2026-11-30T06:21:24Z",
  "acalog": {
   "base": "https://catalog.paloverde.edu",
   "start_status": 200,
@@ -187,6 +187,7 @@
    {
     "url": "https://catalog.paloverde.edu/content.php?catoid=2&navoid=95",
     "access": "ok",
+    "status": 202,
     "title": "Programs - Palo Verde College",
     "links": 224,
     "sample": [
@@ -295,6 +296,7 @@
    {
     "url": "https://catalog.paloverde.edu/content.php?catoid=2&navoid=87",
     "access": "ok",
+    "status": 200,
     "title": "Requirements for Certificates, Degrees, and University Transfer - Palo Verde Col",
     "links": 139,
     "sample": [
@@ -401,15 +403,81 @@
     ]
    }
   ],
-  "program_pages": 96
+  "program_pages": 96,
+  "listing_failed": 0
  },
  "pages_read": 96,
+ "pages_listed": 96,
+ "pages_answered": 96,
+ "listing_failed": 0,
  "banner_h1": null,
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 61,
+   "hits": 60,
+   "recall": 0.984,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
+   "shared": 4,
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "score": 98,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 1,
+  "by_result": {
+   "found": 1
+  },
+  "found": 1,
+  "found_active": 1,
+  "found_pages": 1,
+  "found_programs": [
+   {
+    "control_number": "22482",
+    "title": "Automotive Technology",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=132&print",
+    "h1": "Automotive Technology, Certificate of Achievement",
+    "page_title": "Program: Automotive Technology, Certificate of Achievement - Palo Verde College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 40,
+   "right": 36,
+   "wrong": 0,
+   "not_found": 4,
+   "recall": 0.9,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 90,
+   "filed": 1,
+   "unfiled": {}
+  }
+ },
  "loads": 100,
- "seconds": 527.3,
- "found": 66,
+ "seconds": 513.7,
+ "found": 67,
  "by_method": {
-  "no_closed_list": 1,
+  "catalog_lookup": 1,
   "not_found": 1,
   "page_claimed": 1,
   "sitemap_page": 66
@@ -449,7 +517,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   }
  ],
  "page_claimed": [
@@ -460,9 +529,11 @@
    "pages": [
     "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=134&print",
     "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=117&print"
-   ]
+   ],
+   "status": "Active"
   }
  ],
+ "page_challenged": [],
  "coverage_bands": {
   "0.5-0.8": 0,
   "0.8-1.0": 5,
@@ -470,670 +541,305 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/palo_verde",
-  "kept": 0,
-  "programs": 66,
+  "kept": 66,
+  "kept_moved": 0,
+  "programs": 1,
   "list": [
    {
-    "control_number": "04442",
+    "control_number": "22482",
     "title": "Automotive Technology",
-    "award": "A.S. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=121&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/automotive-technology-associate-of-science-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "04451",
-    "title": "Criminal Justice",
-    "award": "A.S. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=127&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/criminal-justice-associate-of-science-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "04452",
-    "title": "Child Development",
-    "award": "A.S. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=125&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/child-development-associate-of-science-2025-2026-fall-2025fa",
-    "was_coverage": 0.955,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "09813",
-    "title": "Computer Information Systems",
-    "award": "A.S. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=126&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/computer-information-systems-associate-of-science-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "09815",
-    "title": "Welding Technology",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=154&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/welding-technology-certificate-of-achievement-2020-21-summer-2021su",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "09819",
-    "title": "Hazardous Materials Specialist",
-    "award": "A.S. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=129&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/hazardous-materials-specialist-associate-of-science-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "16369",
-    "title": "Building  Construction Technology",
-    "award": "A.S. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=123&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/building-construction-technology-associate-of-science-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "16691",
-    "title": "Alcohol and Drug Studies",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=131&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/alcohol-and-drug-studies-certificate-of-achievement-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "17998",
-    "title": "Liberal Arts with Emphasis in Arts and Humanities",
-    "award": "A.A. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=116&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/associate-of-arts-in-liberal-arts-emphasis-in-arts-and-humanities-2025-2026-fall-2025fa",
-    "was_coverage": 0.9,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "17999",
-    "title": "Liberal Arts with Emphasis in Social and Behavioral Sciences",
-    "award": "A.A. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=119&print",
-    "coverage": 0.968,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/associate-of-arts-in-liberal-arts-emphasis-in-social-and-behavior-science-2025-2026-fall-2025fa",
-    "was_coverage": 0.581,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18000",
-    "title": "Liberal Arts with Emphasis in Mathematics and Science",
-    "award": "A.A. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=118&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/associate-of-arts-in-liberal-arts-emphasis-in-mathematics-and-science-2025-2026-fall-2025fa",
-    "was_coverage": 0.867,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18045",
-    "title": "Liberal Arts with Emphasis in Business and Technology",
-    "award": "A.A. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=117&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/associate-of-arts-in-liberal-arts-emphasis-in-business-and-technology-2025-2026-fall-2025fa",
-    "was_coverage": 0.9,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "22479",
-    "title": "Business Management",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=134&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/business-literacy-certificate-of-career-preparation-2019-20-fall-2019fa",
-    "was_coverage": 0.824,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "22483",
-    "title": "Building Construction Technology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=133&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/building-construction-technology-certificate-of-achievement-2021-22-summer-2022su",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "22484",
-    "title": "Child Development-Teacher",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=135&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/child-development-teacher-2025-2026-fall-2025fa",
-    "was_coverage": 0.833,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "22485",
-    "title": "Criminal Justice",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=136&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/criminal-justice-certificate-of-achievement-2019-20-fall-2019fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30514",
-    "title": "Welding Technology",
-    "award": "A.S. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=130&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/welding-technology-associate-of-science-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30594",
-    "title": "Psychology",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=115&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/psychology-2025-2026-fall-2025fa",
-    "was_coverage": 0.812,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30710",
-    "title": "Sociology",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=105&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/aa-t-in-sociology-for-transfer-2025-2026-fall-2025fa",
-    "was_coverage": 0.875,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "32242",
-    "title": "Administration of Justice",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=106&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/as-t-administration-of-justice-for-transfer-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "32252",
-    "title": "Business Administration",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=108&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/business-management-2020-21-fall-2020fa",
-    "was_coverage": 0.625,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "32534",
-    "title": "Early Childhood Education",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=107&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/as-t-early-childhood-education-for-transfer-2025-2026-fall-2025fa",
-    "was_coverage": 0.875,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "33848",
-    "title": "Non-Credit English as a Second Language",
-    "award": "Noncredit program",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=186&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/english-as-a-second-language-non-credit-cert-of-completion-2019-20-fall-2019fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "39494",
-    "title": "NON-CREDIT English as a Second Language II",
-    "award": "Noncredit program",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=188&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/non-credit-english-as-a-second-language-ii-2020-21-fall-2020fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "39667",
-    "title": "English",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=111&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/english-2025-2026-fall-2025fa",
-    "was_coverage": 0.875,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "39852",
-    "title": "History",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=112&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/history-2025-2026-fall-2025fa",
-    "was_coverage": 0.833,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "39853",
-    "title": "Communication Studies",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=110&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/communication-studies-2-0-2025-2026-fall-2025fa",
-    "was_coverage": 0.7,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "40016",
-    "title": "Kinesiology",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=113&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/kinesiology-2025-2026-fall-2025fa",
-    "was_coverage": 0.938,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "40017",
-    "title": "Law, Public Policy, and Society",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=114&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/law-public-policy-and-society-2025-2026-fall-2025fa",
-    "was_coverage": 0.81,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "40020",
-    "title": "Child and Adolescent Development",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=109&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/child-and-adolescent-development-2025-2026-fall-2025fa",
-    "was_coverage": 0.882,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41189",
-    "title": "Fire Science Aircraft Rescue Firefighting Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=139&print",
-    "coverage": 0.986,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-aircraft-rescue-firefighting-certificate-2021-22-fall-2021fa",
-    "was_coverage": 0.986,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41208",
-    "title": "Fire Science Chief Officer Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=140&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-chief-officer-certificate-2020-21-summer-2021su",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41221",
-    "title": "Fire Science Company Officer Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=141&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-company-officer-certificate-2020-21-summer-2021su",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41222",
-    "title": "Fire Science Fire Apparatus Driver/Operator Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=142&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-fire-apparatus-driver-operator-certificate-2020-21-summer-2021su",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41223",
-    "title": "Fire Science Fire Command Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=143&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-fire-command-certificate-2020-21-spring-2021sp",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41224",
-    "title": "Fire Science Fire Investigator I Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=146&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-fire-investigator-i-certificate-2020-21-summer-2021su",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41225",
-    "title": "Fire Science Fire Inspector II Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=145&print",
-    "coverage": 0.986,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-fire-inspector-ii-certificate-2020-21-spring-2021sp",
-    "was_coverage": 0.986,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41226",
-    "title": "Fire Science Fire Inspector I Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=144&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-fire-inspector-i-certificate-2020-21-fall-2020fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41227",
-    "title": "Fire Science Hazardous Materials Specialist Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=147&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-hazardous-materials-specialist-certificate-2020-21-summer-2021su",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41241",
-    "title": "Fire Science Instructor Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=148&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-instructor-certificate-2020-21-summer-2021su",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41242",
-    "title": "Fire Science Technical Rescue Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=149&print",
-    "coverage": 0.986,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-technical-rescue-certificate-2020-21-summer-2021su",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41243",
-    "title": "Fire Science Technology Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=150&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-technology-certificate-2021-22-fall-2021fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41250",
-    "title": "Fire Science Water & Boat Rescue Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=151&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-water-boat-rescue-certificate-2021-22-fall-2021fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41260",
-    "title": "Fire Science Wildland Firefighting Cert",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=152&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-wildland-firefighting-certificate-2020-21-summer-2021su",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41266",
-    "title": "Fire Science Technology A.S.",
-    "award": "A.S. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=128&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fire-science-technology-associates-degree-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41693",
-    "title": "ADN",
-    "award": "A.S. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=120&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/adn-associate-degree-in-nursing-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "42787",
-    "title": "English as a Second Language",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=137&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/english-as-a-second-language-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43010",
-    "title": "Communication Studies 2.0",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=110&print",
-    "coverage": 1.0,
+    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=132&print",
+    "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "43196",
-    "title": "Business Administration 2.0",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=108&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/business-administration-2-0-2025-2026-fall-2025fa",
-    "was_coverage": 0.778,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43202",
-    "title": "Fast Track Vocational Nursing",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=138&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/fast-track-vocational-nursing-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43203",
-    "title": "High School Equivalency Program",
-    "award": "Noncredit program",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=187&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "45190",
-    "title": "Biological Sciences Associate of Science (Emphasis HealthScience)",
-    "award": "A.S. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=122&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/biological-sciences-associate-of-science-emphasis-health-science-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "45191",
-    "title": "Science Core for Nursing",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=153&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/science-core-for-nursing-certificate-of-achievement-2025-2026-fall-2025fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "45359",
-    "title": "California General Education Transfer Curriculum (Cal-GETC)",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=192&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "45376",
-    "title": "Alcohol and Drug Studies",
-    "award": "A.A. Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=193&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "45471",
-    "title": "Child Care",
-    "award": "Noncredit program",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=191&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "45472",
-    "title": "Developing Capable Youth",
-    "award": "Noncredit program",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=189&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "45473",
-    "title": "Arts - Early Childhood Education",
-    "award": "Noncredit program",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=190&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "45958",
-    "title": "American Sign Language",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=231&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/american-sign-language-certificate-of-career-preparation-2019-20-fall-2019fa",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "45959",
-    "title": "Umoja Scholars",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=232&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "46108",
-    "title": "Microsoft Word Specialist",
-    "award": "Noncredit program",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=233&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "46524",
-    "title": "Small Business",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=615&print",
-    "coverage": 1.0,
-    "was_url": "https://pvc.elumenapp.com/catalog/2025-2026/program/small-business-management-certificate-of-career-preparation-2019-20-fall-2019fa",
-    "was_coverage": 0.625,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46554",
-    "title": "Anthropology",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=616&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "46555",
-    "title": "Anthropology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=617&print",
-    "coverage": 0.9,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
-   {
-    "control_number": "46556",
-    "title": "Cross-Cultural Awareness",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=618&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
-   },
-   {
-    "control_number": "46557",
-    "title": "Emphasis on Studies of the Americas",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=619&print",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "page_claimed"
+    "was_method": "no_closed_list"
    }
-  ]
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "22482"
+  ],
+  "not_named": [],
+  "refused_passing": [],
+  "forced_unbound": []
  },
- "run": "39852997888"
+ "fingerprints": {
+  "04442": {
+   "sha256": "6a271f776e98b8405875f25dd866b7ead192f6544959083d02b04e4e4023b7ce",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=121&print"
+  },
+  "04451": {
+   "sha256": "4c551b391be161e5f59a5c827f0403affb5732da59c42648bc844244b23592ba",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=127&print"
+  },
+  "04452": {
+   "sha256": "1f88182d6dc7f4925e1e52a9363005b746a0208424bdcb4e68f94c25f7180b12",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=125&print"
+  },
+  "09813": {
+   "sha256": "b8cdaf4af5787a436f513077058e0b342b550fd699d41959a7312e6a4a97187a",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=126&print"
+  },
+  "09815": {
+   "sha256": "e52e543f8069b19caff26e6f65d82852a5a1d9d88cee30c928b849716b0c1300",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=154&print"
+  },
+  "09819": {
+   "sha256": "e05cc7cf9f4e286937038aa337a724d7b73e9842f5d5f8a820aa717e7661bfc3",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=129&print"
+  },
+  "16369": {
+   "sha256": "b91e3d4f4e73b1fa97a56c522743a6950a0366e95c9a9c64c7713a2c45d06b0c",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=123&print"
+  },
+  "16691": {
+   "sha256": "8285f3d02f8b91021072f5c1120e5815b88f60f3fe68334254b8deea1aaeb4e4",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=131&print"
+  },
+  "17998": {
+   "sha256": "e76b9eaa8150b6224dc6f7c0079c82e3989218ef59b65636c59e23e55d4a5a7d",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=116&print"
+  },
+  "17999": {
+   "sha256": "4f71ea8ed37c55cb1ce8055c557a116afe4b391f878266513fe08a19011835a3",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=119&print"
+  },
+  "18000": {
+   "sha256": "b2bdbd8a5ab6c0d1b80019acc994afd6cbe047903d39fdb6a0b173166a17b940",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=118&print"
+  },
+  "18045": {
+   "sha256": "aee61bd35f961f39951e32e5e378eca16a17cb99b0d946ab12416c017f19f63a",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=117&print"
+  },
+  "22479": {
+   "sha256": "74618bad1996f5c9dc1c1a166216e168c959d6a16ec5c1ba2635806f075fb009",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=134&print"
+  },
+  "22482": {
+   "sha256": "276ac9c5962af2ef35d77e47dc04bf0ef083a6df3963e2798ad41d4930ceaca3",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=132&print"
+  },
+  "22483": {
+   "sha256": "7ba92f20dcdc348a294ec1f58a1aeff5a7a2beea3b60121888a35174f7c2a8c7",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=133&print"
+  },
+  "22484": {
+   "sha256": "7b55bfa2a2885e7410a25390a90678ace7b319343b90c4cd8f52a4715b5d6f3b",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=135&print"
+  },
+  "22485": {
+   "sha256": "9a13e5369423b95ccd77688f2bf99fdb144b7c3bcae390a6957e1a93758549de",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=136&print"
+  },
+  "30514": {
+   "sha256": "625bda45fb6fa4ea65b9fc43ef267eabf98997bd695ca177e5eaad734676ab59",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=130&print"
+  },
+  "30594": {
+   "sha256": "68c1e61c4f187f771f8547f8f8ee89ccb2da2353dcd8be0adc9b54cd410adf77",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=115&print"
+  },
+  "30710": {
+   "sha256": "65ff748669a72c34e44a54aea61bcf08405666b48b2fcd3c725c737a8c824a71",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=105&print"
+  },
+  "32242": {
+   "sha256": "9c23703b9b1f8460016c799d8dff0d4360a5af59bec802b446772c72647185c3",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=106&print"
+  },
+  "32252": {
+   "sha256": "010fb4dde14cc0744800a8bbbb97c0ff1b0ca39e95feb8aa7441a9b35666c65e",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=108&print"
+  },
+  "32534": {
+   "sha256": "4fcc42dea0fca9a7681fa02a90d2a20f13d13a8809de6386e8e001083dc5b3ef",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=107&print"
+  },
+  "33848": {
+   "sha256": "56d4396016bc01a28c661b1f8b43b32e7b7e84c2e260ffe51f3024839a601181",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=186&print"
+  },
+  "39494": {
+   "sha256": "0da8211e540b420809099ae15a9a7a400ffafb76092bb4e90637c1a80038267a",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=188&print"
+  },
+  "39667": {
+   "sha256": "1f993ada5314948137732b78009d4321a1ef11a3a9f74ea884824b6188f7124d",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=111&print"
+  },
+  "39852": {
+   "sha256": "f0d4add2968e437df46b44329ad08f6187953800e05fe2eea1c2233b8c306b6f",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=112&print"
+  },
+  "39853": {
+   "sha256": "9d4c1ddb4753631ab3793ebbd62442a1a1e2cab188d1a532181f88ec2e21f336",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=110&print"
+  },
+  "40016": {
+   "sha256": "3a7a27d90ffb76915d58710a6ec60d5e1112cc0c3b5d80c05aad4913e23865e0",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=113&print"
+  },
+  "40017": {
+   "sha256": "bfa3fd8d8248f77f8f99d612a4dd564535d2ccedadb0f26f6840266bfa514671",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=114&print"
+  },
+  "40020": {
+   "sha256": "eaa799810d8a24a0701afb40dcb474561932c49248107d39b9fd86b29d908a1c",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=109&print"
+  },
+  "41189": {
+   "sha256": "36d27164357962034861e5502025489492d32f19480d040fcdfc8d3994c05d47",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=139&print"
+  },
+  "41208": {
+   "sha256": "6718b7e840771084821ec561f881889018963870dfa68dc88c0dad611d031369",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=140&print"
+  },
+  "41221": {
+   "sha256": "22ad03a790f0281040048af7390fd237dc74916ea6a1e1e5205b1be040b802f9",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=141&print"
+  },
+  "41222": {
+   "sha256": "df96e676ebafd18ef340e91b5663df8d54a482d6770a1dd58e6baf15534b7510",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=142&print"
+  },
+  "41223": {
+   "sha256": "33545d65f6005486eeb2cb3eb9c7a1dc1860e2441712f70d288b3372f2ba3298",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=143&print"
+  },
+  "41224": {
+   "sha256": "71df294af27357c732b76627b7254eb3cf718879153b099e2388d94ccc60b057",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=146&print"
+  },
+  "41225": {
+   "sha256": "5e7a69e95343924b3379a5f67f1bf16b8cd4005d6f97a3e523b09e538b641e46",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=145&print"
+  },
+  "41226": {
+   "sha256": "012b82350e0b101780cc5563310c307bb2a27c4af8e008907043f2726057b51f",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=144&print"
+  },
+  "41227": {
+   "sha256": "4899cc73f07e4279792b067ef75a56f4539c1d29f5a3b731b410d823ef28bb42",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=147&print"
+  },
+  "41241": {
+   "sha256": "d0b770e391722f5836e2508a373cbeec1988d8aae126dfebc0b74207c7f8a6b1",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=148&print"
+  },
+  "41242": {
+   "sha256": "da204d66369c8d1b2821c3b6748103a64cbb09ab582bb5a67169218b3cea8441",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=149&print"
+  },
+  "41243": {
+   "sha256": "8aa7da249f0395d7b5cfaff60fd76e5020bfcb81ebd5a22ace01ff65015ac840",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=150&print"
+  },
+  "41250": {
+   "sha256": "a43c419e6dbe1896dabf1a5985d2e096ff0c506e912100a18cb0d04a8fd1c775",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=151&print"
+  },
+  "41260": {
+   "sha256": "6a8e085d1652d4122f724686506a34b2d66b472db5b6614765f3af6514fc02e7",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=152&print"
+  },
+  "41266": {
+   "sha256": "5f7a17683e30cf707e161bfc12268c00dfa10a95a09e727734682d0027858b94",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=128&print"
+  },
+  "41693": {
+   "sha256": "997b6775584da1d58840b7d184d4d2e3638a06f6b05ce1ae16ff93dbdb401eca",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=120&print"
+  },
+  "42787": {
+   "sha256": "c9e66cbdf10d561927995eba0a5f193180c558d9b11a006a1c1de6a5d60382ac",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=137&print"
+  },
+  "43010": {
+   "sha256": "9d4c1ddb4753631ab3793ebbd62442a1a1e2cab188d1a532181f88ec2e21f336",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=110&print"
+  },
+  "43196": {
+   "sha256": "010fb4dde14cc0744800a8bbbb97c0ff1b0ca39e95feb8aa7441a9b35666c65e",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=108&print"
+  },
+  "43202": {
+   "sha256": "df22120e1e3b3f5a945d0cf95896b1750310f11d8967de196decca3d528ba30a",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=138&print"
+  },
+  "43203": {
+   "sha256": "063fa39c02115a79df8a38a59e3c05815a846726cdeb7608d422da8d832e8abe",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=187&print"
+  },
+  "45190": {
+   "sha256": "380a3d01958ce1f8e9846b76d6544c7c144b790b98f78bd1410b00b8fb45b59d",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=122&print"
+  },
+  "45191": {
+   "sha256": "339166f9cbeb7b3dcea4b4cf65549d6a77e15c08f449edfb9a75d217e6fabc9d",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=153&print"
+  },
+  "45359": {
+   "sha256": "4f01b5a2ae8948224f15c0ea6c4bc718a170028663136cc2f166ef50c159b07e",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=192&print"
+  },
+  "45376": {
+   "sha256": "c24f36c55e1ffaf85fe1ba560e17c05e74758de87d9fa8e87ca5a4ff2ce6eb76",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=193&print"
+  },
+  "45471": {
+   "sha256": "8483d06b2c543970c3a1a82a01dbcf4dc0274b6958987c63f2ebb50d89f0b2b6",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=191&print"
+  },
+  "45472": {
+   "sha256": "ed50a4c3fc3ae3f8ceb7f54964442a33f17d41ada5e504bd88602eb8beebc1e8",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=189&print"
+  },
+  "45473": {
+   "sha256": "61fb9b6adb7a7e65a892cfe2a42575962149c6883bc9af9c15542647aa4d2f6b",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=190&print"
+  },
+  "45958": {
+   "sha256": "266c5a3ca4db36e441f6ccf211006bffd4acf901976bfd3c15674d4c2bef1abe",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=231&print"
+  },
+  "45959": {
+   "sha256": "77dfb351e46fb6a6aad2173b3cf2b9d54ec8adbf453ccaf4c061daa9728bf847",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=232&print"
+  },
+  "46108": {
+   "sha256": "f16a282e212ef9145505e35ac8e451fae7a9a104f00948231a814b3f99df34d5",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=233&print"
+  },
+  "46524": {
+   "sha256": "7262a207f8a8ad31eb7a3697968a55ab62e7fa5423bf1082e39c2000f01cf164",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=615&print"
+  },
+  "46554": {
+   "sha256": "2bdd6b882b3213349ae756d97e7a0db39350e9db32e99b627bf1702ec09a80cf",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=616&print"
+  },
+  "46555": {
+   "sha256": "031d8bba8e65e418687c9f3789c394ab2fb581da78247a28db048d91631c4bbd",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=617&print"
+  },
+  "46556": {
+   "sha256": "bca30515b9a59815ac8eda6cf52607d5f2df2d43b16a51c87483478947e712b4",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=618&print"
+  },
+  "46557": {
+   "sha256": "5e10fe502dae7566deb47840dffebf44425ca7f38ca78c670bafc099b8cc72b6",
+   "url": "https://catalog.paloverde.edu/preview_program.php?catoid=2&poid=619&print"
+  }
+ },
+ "staged_from": {
+  "run": "46365607352",
+  "proof": "text sha256 of 67 programs",
+  "pages_loaded": 0
+ },
+ "run": "46367340730"
 }

@@ -2,19 +2,22 @@
  "college": "Oxnard College",
  "programs": 133,
  "with_closed_list": 132,
- "found": 120,
+ "found": 118,
  "extracted": 120,
  "errors": 0,
- "passed_machine_checks": 86,
+ "passed_machine_checks": 100,
  "failed": {
   "coverage": 5,
   "invented": 3,
-  "arithmetic": 32,
+  "arithmetic": 17,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 8.98,
+ "cost_usd_run": 0.88,
+ "cost_usd_filed": 8.98,
  "cost_per_program": 0.0748,
+ "extract_calls": 11,
+ "extract_failed": [],
  "not_found": [
   {
    "control_number": "07084",
@@ -57,7 +60,49 @@
       718
      ]
     ]
-   }
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "38036",
+   "title": "Social Justice Studies - Chicana/o Studies",
+   "award": "A.A- T Degree",
+   "near_miss": {
+    "url": "https://catalog.vcccd.edu/oxnard/programs-courses/social-justice-studies/social-justice-studies-ast/",
+    "label": {
+     "award": 1,
+     "title": 0.8
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.394,
+    "body": 0.0,
+    "content": 0.091,
+    "net": 13,
+    "listed": 33,
+    "why": "coarse net: the page's code tokens name 13 of 33 listed courses",
+    "error": null,
+    "chars": {
+     "body": 7318,
+     "content": 113258,
+     "tabs": 2832
+    },
+    "tab_panels": [
+     [
+      "Print Options",
+      343
+     ],
+     [
+      "REQUIREMENTS",
+      2446
+     ],
+     [
+      "PROGRAM STUDENT LEARNING OUTCOMES",
+      296
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "42311",
@@ -100,8 +145,50 @@
       1098
      ]
     ]
-   }
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "42422",
+   "title": "UCTP Physics",
+   "award": "A.S. T Degree",
+   "near_miss": {
+    "url": "https://catalog.vcccd.edu/oxnard/programs-courses/chemistry/chemistry-as-uctp/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.9,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 9,
+    "listed": 10,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 7341,
+     "content": 119394,
+     "tabs": 8677
+    },
+    "tab_panels": [
+     [
+      "Print Options",
+      343
+     ],
+     [
+      "REQUIREMENTS",
+      8291
+     ],
+     [
+      "PROGRAM STUDENT LEARNING OUTCOMES",
+      852
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
   }
  ],
- "run": "39612119359"
+ "run": "46368782907"
 }

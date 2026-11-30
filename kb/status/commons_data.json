@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-30T02:25:06Z",
+ "written_at": "2026-11-30T09:00:00Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -168,11 +168,11 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 19239,
-  "gap": 3096,
-  "with_gap": 117,
-  "cost_usd": 1347.21,
-  "passed_at_read": 16647,
+  "passing": 19326,
+  "gap": 3009,
+  "with_gap": 116,
+  "cost_usd": 1352.46,
+  "passed_at_read": 16701,
   "cost_receipts": 118,
   "spent_usd": 1254.88,
   "spent_runs": 285,
@@ -189,9 +189,9 @@
  },
  "census_check": {
   "universe": 22335,
-  "passing": 17042,
-  "gap": 3096,
-  "collected_with_gaps": 2197,
+  "passing": 17047,
+  "gap": 3009,
+  "collected_with_gaps": 2279,
   "discontinued": 0
  },
  "census_live": {
@@ -212,10 +212,10 @@
    "harvested": true,
    "slug": "allan_hancock",
    "programs": 226,
-   "passing": 154,
-   "gap": 72,
+   "passing": 164,
+   "gap": 62,
    "causes": {
-    "no_closed_list": 47,
+    "no_closed_list": 37,
     "page_not_found": 23,
     "places_none": 2
    },
@@ -237,9 +237,9 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-25T11:33:57Z",
+   "read_at": "2026-11-29T10:53:22Z",
    "read_kind": "capture",
-   "cost_usd": 12.42,
+   "cost_usd": 13.11,
    "passed_at_read": 139,
    "slo_queue": null,
    "scout": null,
@@ -249,13 +249,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 179,
-   "found": 157,
-   "extracted": 156,
+   "found": 168,
+   "extracted": 166,
    "errors": 0,
    "failed_checks": {
-    "coverage": 2,
+    "coverage": 12,
     "invented": 0,
-    "arithmetic": 17,
+    "arithmetic": 19,
     "repeated": 0,
     "outcomes": 0
    },
@@ -265,22 +265,22 @@
    "capture_root": "https://hancockcollege.curriqunet.com/catalog/iq/28553",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 6918.7,
-   "run": "45605429253",
+   "read_seconds": 7417.4,
+   "run": "46254428490",
    "levers": {
-    "program_course_file_check": 47,
+    "program_course_file_check": 37,
     "reader_page_search": 23,
     "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
-     "records": 156,
+     "records": 166,
      "models": {
-      "claude-opus-5-5": 156
+      "claude-opus-5-5": 166
      },
-     "run": "45605429253",
-     "at": "2026-11-25T11:33:57Z",
-     "cost_usd": 12.42,
+     "run": "46254428490",
+     "at": "2026-11-29T10:53:22Z",
+     "cost_usd": 13.11,
      "platform": "curriqunet"
     },
     "slo_read": {
@@ -290,7 +290,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/hancockcollege/read_44252776105_p3of3.json"
     },
-    "plo_programs": 150,
+    "plo_programs": 160,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -2003,10 +2003,10 @@
     "courseleaf"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-28T23:30:06Z",
+   "read_at": "2026-11-30T06:24:13Z",
    "read_kind": "capture",
-   "cost_usd": 8.93,
-   "passed_at_read": 127,
+   "cost_usd": 8.97,
+   "passed_at_read": 130,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -2021,8 +2021,8 @@
    "failed_checks": {
     "coverage": 20,
     "invented": 0,
-    "arithmetic": 32,
-    "repeated": 1,
+    "arithmetic": 29,
+    "repeated": 0,
     "outcomes": 0
    },
    "platform": "courseleaf",
@@ -2031,8 +2031,8 @@
    "capture_root": "https://catalog.cccd.edu/coastline/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1230.1,
-   "run": "46201815034",
+   "read_seconds": 1235.4,
+   "run": "46373735661",
    "levers": {
     "program_course_file_check": 7,
     "reader_page_search": 4,
@@ -2044,9 +2044,9 @@
      "models": {
       "claude-opus-5-5": 162
      },
-     "run": "46201815034",
-     "at": "2026-11-28T23:30:06Z",
-     "cost_usd": 8.93,
+     "run": "46373735661",
+     "at": "2026-11-30T06:24:13Z",
+     "cost_usd": 8.97,
      "platform": "courseleaf"
     },
     "slo_read": {
@@ -2181,10 +2181,10 @@
    "harvested": true,
    "slug": "college_of_marin",
    "programs": 155,
-   "passing": 92,
-   "gap": 63,
+   "passing": 104,
+   "gap": 51,
    "causes": {
-    "no_closed_list": 61,
+    "no_closed_list": 49,
     "page_not_found": 2
    },
    "census_causes": {
@@ -2205,10 +2205,10 @@
     "elumen_public_view"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-23T08:05:14Z",
+   "read_at": "2026-11-30T06:38:56Z",
    "read_kind": "capture",
-   "cost_usd": 6.13,
-   "passed_at_read": 82,
+   "cost_usd": 6.81,
+   "passed_at_read": 84,
    "slo_queue": {
     "state": "held",
     "why": "the eLumen catalog prints none (its course pages print the description only, 0 of 12); course outline reports on marin.elumenapp.com/public are untried (COBIx, #3211; Marin's SLO FAQ places course SLOs in the outline of record there). Waits on a reader for eLumen's public Course Outline Report, then a 12-page trial; Marin moves to Coursedog in mid-Fall 2026, so the eLumen source may not last",
@@ -2221,13 +2221,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 94,
-   "found": 89,
-   "extracted": 89,
+   "found": 101,
+   "extracted": 101,
    "errors": 0,
    "failed_checks": {
-    "coverage": 1,
+    "coverage": 12,
     "invented": 0,
-    "arithmetic": 6,
+    "arithmetic": 7,
     "repeated": 0,
     "outcomes": 0
    },
@@ -2237,21 +2237,21 @@
    "capture_root": "https://marin.elumenapp.com/catalog/current/home",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1132.3,
-   "run": "45135695869",
+   "read_seconds": 1138.2,
+   "run": "46371045074",
    "levers": {
-    "program_course_file_check": 61,
+    "program_course_file_check": 49,
     "reader_page_search": 2
    },
    "collection": {
     "program_reader": {
-     "records": 89,
+     "records": 101,
      "models": {
-      "claude-opus-5-5": 89
+      "claude-opus-5-5": 101
      },
-     "run": "45135695869",
-     "at": "2026-11-23T08:05:14Z",
-     "cost_usd": 6.13,
+     "run": "46371045074",
+     "at": "2026-11-30T06:38:56Z",
+     "cost_usd": 6.81,
      "platform": "elumen"
     },
     "slo_read": {
@@ -2261,7 +2261,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/elumen_marin/read_46312672023_p1of1.json"
     },
-    "plo_programs": 89,
+    "plo_programs": 101,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -3646,10 +3646,10 @@
    "outcomes_file": "kb/status/commons_data_programs/cypress.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-10-22T21:15:37Z",
+   "read_at": "2026-11-30T06:22:45Z",
    "read_kind": "capture",
-   "cost_usd": 18.14,
-   "passed_at_read": 240,
+   "cost_usd": 18.17,
+   "passed_at_read": 254,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -3658,13 +3658,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 282,
-   "found": 274,
+   "found": 270,
    "extracted": 274,
    "errors": 0,
    "failed_checks": {
-    "coverage": 6,
+    "coverage": 5,
     "invented": 0,
-    "arithmetic": 34,
+    "arithmetic": 20,
     "repeated": 0,
     "outcomes": 0
    },
@@ -3674,8 +3674,8 @@
    "capture_root": "https://catalog.nocccd.edu/cypress-college/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1911.6,
-   "run": "39853370754",
+   "read_seconds": 1961.0,
+   "run": "46370268608",
    "levers": {
     "reader_page_search": 5
    },
@@ -3685,9 +3685,9 @@
      "models": {
       "claude-opus-5-5": 274
      },
-     "run": "39853370754",
-     "at": "2026-10-22T21:15:37Z",
-     "cost_usd": 18.14,
+     "run": "46370268608",
+     "at": "2026-11-30T06:22:45Z",
+     "cost_usd": 18.17,
      "platform": "courseleaf"
     },
     "slo_read": null,
@@ -5015,10 +5015,10 @@
    "harvested": true,
    "slug": "grossmont",
    "programs": 187,
-   "passing": 146,
-   "gap": 41,
+   "passing": 149,
+   "gap": 38,
    "causes": {
-    "no_closed_list": 31,
+    "no_closed_list": 28,
     "page_not_found": 10
    },
    "census_causes": {
@@ -5037,9 +5037,9 @@
    "outcomes_file": "kb/status/commons_data_programs/grossmont.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-26T10:16:04Z",
+   "read_at": "2026-11-30T06:45:44Z",
    "read_kind": "capture",
-   "cost_usd": 11.03,
+   "cost_usd": 11.22,
    "passed_at_read": 126,
    "slo_queue": null,
    "scout": null,
@@ -5061,13 +5061,13 @@
     "why": "1 agree, 0 differ, 0 unreachable (record 30977 agreed later against the captured text); fewer than 5 records checked at this college"
    },
    "listed_closed": 154,
-   "found": 144,
-   "extracted": 144,
+   "found": 147,
+   "extracted": 147,
    "errors": 0,
    "failed_checks": {
-    "coverage": 7,
+    "coverage": 10,
     "invented": 5,
-    "arithmetic": 17,
+    "arithmetic": 18,
     "repeated": 0,
     "outcomes": 0
    },
@@ -5077,25 +5077,25 @@
    "capture_root": "https://catalog.gcccd.edu/grossmont/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 804.6,
-   "run": "45799536686",
+   "read_seconds": 802.6,
+   "run": "46371534361",
    "levers": {
-    "program_course_file_check": 31,
+    "program_course_file_check": 28,
     "reader_page_search": 10
    },
    "collection": {
     "program_reader": {
-     "records": 144,
+     "records": 147,
      "models": {
-      "claude-opus-5-5": 144
+      "claude-opus-5-5": 147
      },
-     "run": "45799536686",
-     "at": "2026-11-26T10:16:04Z",
-     "cost_usd": 11.03,
+     "run": "46371534361",
+     "at": "2026-11-30T06:45:44Z",
+     "cost_usd": 11.22,
      "platform": "courseleaf"
     },
     "slo_read": null,
-    "plo_programs": 141,
+    "plo_programs": 144,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -5407,10 +5407,10 @@
    "harvested": true,
    "slug": "lake_tahoe_community",
    "programs": 87,
-   "passing": 82,
-   "gap": 5,
+   "passing": 83,
+   "gap": 4,
    "causes": {
-    "no_closed_list": 4,
+    "no_closed_list": 3,
     "page_not_found": 1
    },
    "census_causes": {
@@ -5431,10 +5431,10 @@
     "elumen"
    ],
    "objectives_printed": false,
-   "read_at": "2026-10-17T00:06:04Z",
+   "read_at": "2026-11-30T06:20:50Z",
    "read_kind": "capture",
-   "cost_usd": 4.95,
-   "passed_at_read": 57,
+   "cost_usd": 5.0,
+   "passed_at_read": 58,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -5443,13 +5443,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 83,
-   "found": 78,
-   "extracted": 78,
+   "found": 79,
+   "extracted": 79,
    "errors": 0,
    "failed_checks": {
-    "coverage": 0,
+    "coverage": 1,
     "invented": 0,
-    "arithmetic": 21,
+    "arithmetic": 20,
     "repeated": 0,
     "outcomes": 0
    },
@@ -5459,21 +5459,21 @@
    "capture_root": "https://ltcc.elumenapp.com/catalog/2026-2027/about-this-catalog",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 770.2,
-   "run": "38984692790",
+   "read_seconds": 766.2,
+   "run": "46367321840",
    "levers": {
-    "program_course_file_check": 4,
+    "program_course_file_check": 3,
     "reader_page_search": 1
    },
    "collection": {
     "program_reader": {
-     "records": 78,
+     "records": 79,
      "models": {
-      "claude-opus-5-5": 78
+      "claude-opus-5-5": 79
      },
-     "run": "38984692790",
-     "at": "2026-10-17T00:06:04Z",
-     "cost_usd": 4.95,
+     "run": "46367321840",
+     "at": "2026-11-30T06:20:50Z",
+     "cost_usd": 5.0,
      "platform": "elumen"
     },
     "slo_read": {
@@ -5483,7 +5483,7 @@
      "source_kind": "catalog",
      "file": "kb/course_outcomes/ltcc/read_42346413202_p2of2.json"
     },
-    "plo_programs": 76,
+    "plo_programs": 77,
     "ppm_member": {
      "host": "programmap.ltcc.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -7127,10 +7127,10 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-10-16T16:53:10Z",
+   "read_at": "2026-11-30T06:20:55Z",
    "read_kind": "capture",
-   "cost_usd": 6.13,
-   "passed_at_read": 68,
+   "cost_usd": 6.12,
+   "passed_at_read": 72,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -7145,18 +7145,18 @@
    "failed_checks": {
     "coverage": 0,
     "invented": 0,
-    "arithmetic": 13,
+    "arithmetic": 9,
     "repeated": 0,
     "outcomes": 0
    },
    "platform": "curriqunet",
    "catalog_year": "2026-2027",
-   "catalog_url": "https://mc.curriqunet.com/catalog/iq/46097",
-   "capture_root": "https://mc.curriqunet.com/catalog/iq/46097",
+   "catalog_url": "https://mc.curriqunet.com/catalog/iq/48767",
+   "capture_root": "https://mc.curriqunet.com/catalog/iq/48767",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 3791.3,
-   "run": "38935152199",
+   "read_seconds": 3773.8,
+   "run": "46373479335",
    "levers": {
     "program_course_file_check": 2
    },
@@ -7166,9 +7166,9 @@
      "models": {
       "claude-opus-5-5": 81
      },
-     "run": "38935152199",
-     "at": "2026-10-16T16:53:10Z",
-     "cost_usd": 6.13,
+     "run": "46373479335",
+     "at": "2026-11-30T06:20:55Z",
+     "cost_usd": 6.12,
      "platform": "curriqunet"
     },
     "slo_read": {
@@ -7983,12 +7983,12 @@
    "harvested": true,
    "slug": "napa_valley",
    "programs": 127,
-   "passing": 108,
-   "gap": 19,
+   "passing": 109,
+   "gap": 18,
    "causes": {
     "found_not_extracted": 3,
     "no_closed_list": 8,
-    "page_not_found": 8
+    "page_not_found": 7
    },
    "census_causes": {
     "no_closed_list": 8,
@@ -8008,10 +8008,10 @@
     "elumen"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-28T21:26:18Z",
+   "read_at": "2026-11-30T07:35:41Z",
    "read_kind": "capture",
-   "cost_usd": 6.75,
-   "passed_at_read": 91,
+   "cost_usd": 6.83,
+   "passed_at_read": 92,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -8020,8 +8020,8 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 111,
-   "found": 108,
-   "extracted": 105,
+   "found": 109,
+   "extracted": 106,
    "errors": 0,
    "failed_checks": {
     "coverage": 5,
@@ -8036,22 +8036,22 @@
    "capture_root": "https://catalog.napavalley.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 943.6,
-   "run": "46191503576",
+   "read_seconds": 942.1,
+   "run": "46374790877",
    "levers": {
     "program_course_file_check": 8,
-    "reader_page_search": 8,
+    "reader_page_search": 7,
     "paid_read": 3
    },
    "collection": {
     "program_reader": {
-     "records": 105,
+     "records": 106,
      "models": {
-      "claude-opus-5-5": 105
+      "claude-opus-5-5": 106
      },
-     "run": "46191503576",
-     "at": "2026-11-28T21:26:18Z",
-     "cost_usd": 6.75,
+     "run": "46374790877",
+     "at": "2026-11-30T07:35:41Z",
+     "cost_usd": 6.83,
      "platform": "courseleaf"
     },
     "slo_read": {
@@ -8061,7 +8061,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/laccd/read_46277024152_p6of9.json"
     },
-    "plo_programs": 105,
+    "plo_programs": 106,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -8490,10 +8490,10 @@
    "outcomes_file": "kb/status/commons_data_programs/oxnard.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-10-21T13:57:35Z",
+   "read_at": "2026-11-30T06:22:00Z",
    "read_kind": "capture",
    "cost_usd": 8.98,
-   "passed_at_read": 86,
+   "passed_at_read": 100,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -8502,13 +8502,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 132,
-   "found": 120,
+   "found": 118,
    "extracted": 120,
    "errors": 0,
    "failed_checks": {
     "coverage": 5,
     "invented": 3,
-    "arithmetic": 32,
+    "arithmetic": 17,
     "repeated": 0,
     "outcomes": 0
    },
@@ -8518,8 +8518,8 @@
    "capture_root": "https://catalog.vcccd.edu/oxnard/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1299.0,
-   "run": "39612119359",
+   "read_seconds": 1386.9,
+   "run": "46368782907",
    "levers": {
     "reader_page_search": 9,
     "reader_page_assignment": 2,
@@ -8531,8 +8531,8 @@
      "models": {
       "claude-opus-5-5": 120
      },
-     "run": "39612119359",
-     "at": "2026-10-21T13:57:35Z",
+     "run": "46368782907",
+     "at": "2026-11-30T06:22:00Z",
      "cost_usd": 8.98,
      "platform": "courseleaf"
     },
@@ -8563,11 +8563,9 @@
    "harvested": true,
    "slug": "palo_verde",
    "programs": 69,
-   "passing": 68,
-   "gap": 1,
-   "causes": {
-    "no_closed_list": 1
-   },
+   "passing": 69,
+   "gap": 0,
+   "causes": {},
    "census_causes": {
     "no_closed_list": 1
    },
@@ -8582,10 +8580,10 @@
    "outcomes_file": "kb/status/commons_data_programs/palo_verde.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-10-22T20:58:06Z",
+   "read_at": "2026-11-30T06:21:24Z",
    "read_kind": "capture",
-   "cost_usd": 5.08,
-   "passed_at_read": 38,
+   "cost_usd": 5.12,
+   "passed_at_read": 40,
    "slo_queue": {
     "state": "held",
     "why": "its 2026-27 catalog moved to Acalog, where the read has no course page parser; its 2025-26 eLumen pages printed SLOs",
@@ -8598,13 +8596,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 68,
-   "found": 66,
-   "extracted": 66,
+   "found": 67,
+   "extracted": 67,
    "errors": 0,
    "failed_checks": {
-    "coverage": 0,
+    "coverage": 1,
     "invented": 0,
-    "arithmetic": 28,
+    "arithmetic": 26,
     "repeated": 0,
     "outcomes": 0
    },
@@ -8614,24 +8612,22 @@
    "capture_root": "https://catalog.paloverde.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 527.3,
-   "run": "39852997888",
-   "levers": {
-    "program_course_file_check": 1
-   },
+   "read_seconds": 513.7,
+   "run": "46367340730",
+   "levers": {},
    "collection": {
     "program_reader": {
-     "records": 66,
+     "records": 67,
      "models": {
-      "claude-opus-5-5": 66
+      "claude-opus-5-5": 67
      },
-     "run": "39852997888",
-     "at": "2026-10-22T20:58:06Z",
-     "cost_usd": 5.08,
+     "run": "46367340730",
+     "at": "2026-11-30T06:21:24Z",
+     "cost_usd": 5.12,
      "platform": "acalog"
     },
     "slo_read": null,
-    "plo_programs": 64,
+    "plo_programs": 65,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -8756,11 +8752,11 @@
    "harvested": true,
    "slug": "pasadena_city",
    "programs": 367,
-   "passing": 301,
-   "gap": 66,
+   "passing": 308,
+   "gap": 59,
    "causes": {
-    "no_closed_list": 49,
-    "page_not_found": 17
+    "no_closed_list": 43,
+    "page_not_found": 16
    },
    "census_causes": {
     "no_closed_list": 48,
@@ -8780,9 +8776,9 @@
    "outcomes_file": "kb/status/commons_data_programs/pasadena_city.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-25T08:45:31Z",
+   "read_at": "2026-11-30T07:26:20Z",
    "read_kind": "capture",
-   "cost_usd": 21.08,
+   "cost_usd": 21.51,
    "passed_at_read": 255,
    "slo_queue": null,
    "scout": null,
@@ -8792,13 +8788,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 318,
-   "found": 299,
-   "extracted": 299,
+   "found": 306,
+   "extracted": 306,
    "errors": 0,
    "failed_checks": {
-    "coverage": 1,
+    "coverage": 8,
     "invented": 0,
-    "arithmetic": 44,
+    "arithmetic": 45,
     "repeated": 0,
     "outcomes": 0
    },
@@ -8808,25 +8804,25 @@
    "capture_root": "https://curriculum.pasadena.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1985.8,
-   "run": "45575677400",
+   "read_seconds": 1945.2,
+   "run": "46378934113",
    "levers": {
-    "program_course_file_check": 49,
-    "reader_page_search": 17
+    "program_course_file_check": 43,
+    "reader_page_search": 16
    },
    "collection": {
     "program_reader": {
-     "records": 299,
+     "records": 306,
      "models": {
-      "claude-opus-5-5": 299
+      "claude-opus-5-5": 306
      },
-     "run": "45575677400",
-     "at": "2026-11-25T08:45:31Z",
-     "cost_usd": 21.08,
+     "run": "46378934113",
+     "at": "2026-11-30T07:26:20Z",
+     "cost_usd": 21.51,
      "platform": "courseleaf"
     },
     "slo_read": null,
-    "plo_programs": 292,
+    "plo_programs": 299,
     "ppm_member": {
      "host": "pasadena-city.programmapper.ws",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -8954,11 +8950,10 @@
    "harvested": true,
    "slug": "reedley",
    "programs": 213,
-   "passing": 197,
-   "gap": 16,
+   "passing": 210,
+   "gap": 3,
    "causes": {
-    "no_closed_list": 12,
-    "page_not_found": 4
+    "page_not_found": 3
    },
    "census_causes": {
     "no_closed_list": 12,
@@ -8978,10 +8973,10 @@
    "outcomes_file": "kb/status/commons_data_programs/reedley.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-10-21T14:22:23Z",
+   "read_at": "2026-11-30T06:20:57Z",
    "read_kind": "capture",
-   "cost_usd": 11.18,
-   "passed_at_read": 167,
+   "cost_usd": 11.93,
+   "passed_at_read": 181,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -8990,13 +8985,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 200,
-   "found": 196,
-   "extracted": 196,
+   "found": 207,
+   "extracted": 209,
    "errors": 0,
    "failed_checks": {
-    "coverage": 6,
+    "coverage": 19,
     "invented": 5,
-    "arithmetic": 24,
+    "arithmetic": 10,
     "repeated": 0,
     "outcomes": 0
    },
@@ -9006,25 +9001,24 @@
    "capture_root": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3100",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1422.2,
-   "run": "39616074283",
+   "read_seconds": 1429.3,
+   "run": "46368778147",
    "levers": {
-    "program_course_file_check": 12,
-    "reader_page_search": 4
+    "reader_page_search": 3
    },
    "collection": {
     "program_reader": {
-     "records": 196,
+     "records": 209,
      "models": {
-      "claude-opus-5-5": 196
+      "claude-opus-5-5": 209
      },
-     "run": "39616074283",
-     "at": "2026-10-21T14:22:23Z",
-     "cost_usd": 11.18,
+     "run": "46368778147",
+     "at": "2026-11-30T06:20:57Z",
+     "cost_usd": 11.93,
      "platform": "curriqunet"
     },
     "slo_read": null,
-    "plo_programs": 6,
+    "plo_programs": 17,
     "ppm_member": {
      "host": "programmap.reedleycollege.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -10039,12 +10033,12 @@
    "harvested": true,
    "slug": "san_jose_city",
    "programs": 125,
-   "passing": 81,
-   "gap": 44,
+   "passing": 88,
+   "gap": 37,
    "causes": {
     "found_not_extracted": 1,
-    "no_closed_list": 35,
-    "page_not_found": 6,
+    "no_closed_list": 31,
+    "page_not_found": 3,
     "places_none": 2
    },
    "census_causes": {
@@ -10065,9 +10059,9 @@
    "outcomes_file": "kb/status/commons_data_programs/san_jose_city.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-27T13:56:33Z",
+   "read_at": "2026-11-30T06:41:00Z",
    "read_kind": "capture",
-   "cost_usd": 6.65,
+   "cost_usd": 7.11,
    "passed_at_read": 64,
    "slo_queue": null,
    "scout": null,
@@ -10087,13 +10081,13 @@
     "why": "4 agree, 1 differ, 0 unreachable"
    },
    "listed_closed": 90,
-   "found": 84,
-   "extracted": 84,
+   "found": 91,
+   "extracted": 90,
    "errors": 0,
    "failed_checks": {
-    "coverage": 9,
-    "invented": 5,
-    "arithmetic": 13,
+    "coverage": 15,
+    "invented": 6,
+    "arithmetic": 14,
     "repeated": 1,
     "outcomes": 0
    },
@@ -10103,27 +10097,27 @@
    "capture_root": "https://catalog.sjcc.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1131.8,
-   "run": "46121988906",
+   "read_seconds": 1190.2,
+   "run": "46372535883",
    "levers": {
-    "program_course_file_check": 35,
-    "reader_page_search": 6,
+    "program_course_file_check": 31,
+    "reader_page_search": 3,
     "reader_page_assignment": 2,
     "paid_read": 1
    },
    "collection": {
     "program_reader": {
-     "records": 83,
+     "records": 90,
      "models": {
-      "claude-opus-5-5": 83
+      "claude-opus-5-5": 90
      },
-     "run": "46121988906",
-     "at": "2026-11-27T13:56:33Z",
-     "cost_usd": 6.65,
+     "run": "46372535883",
+     "at": "2026-11-30T06:41:00Z",
+     "cost_usd": 7.11,
      "platform": "courseleaf"
     },
     "slo_read": null,
-    "plo_programs": 78,
+    "plo_programs": 85,
     "ppm_member": {
      "host": "jaguarspot.sjcc.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -10248,11 +10242,11 @@
    "harvested": true,
    "slug": "santa_barbara_city",
    "programs": 319,
-   "passing": 255,
-   "gap": 64,
+   "passing": 275,
+   "gap": 44,
    "causes": {
-    "no_closed_list": 28,
-    "page_not_found": 36
+    "no_closed_list": 10,
+    "page_not_found": 34
    },
    "census_causes": {
     "no_closed_list": 26,
@@ -10272,10 +10266,10 @@
     "elumen_public_view"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-27T13:48:26Z",
+   "read_at": "2026-11-30T07:30:26Z",
    "read_kind": "capture",
-   "cost_usd": 18.21,
-   "passed_at_read": 237,
+   "cost_usd": 19.33,
+   "passed_at_read": 236,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -10284,13 +10278,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 287,
-   "found": 251,
-   "extracted": 251,
+   "found": 271,
+   "extracted": 271,
    "errors": 0,
    "failed_checks": {
-    "coverage": 1,
-    "invented": 0,
-    "arithmetic": 13,
+    "coverage": 21,
+    "invented": 1,
+    "arithmetic": 14,
     "repeated": 0,
     "outcomes": 0
    },
@@ -10300,21 +10294,21 @@
    "capture_root": "https://catalog.sbcc.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1862.6,
-   "run": "46010148668",
+   "read_seconds": 1809.7,
+   "run": "46378974635",
    "levers": {
-    "reader_page_search": 36,
-    "program_course_file_check": 28
+    "reader_page_search": 34,
+    "program_course_file_check": 10
    },
    "collection": {
     "program_reader": {
-     "records": 251,
+     "records": 271,
      "models": {
-      "claude-opus-5-5": 251
+      "claude-opus-5-5": 271
      },
-     "run": "46010148668",
-     "at": "2026-11-27T13:48:26Z",
-     "cost_usd": 18.21,
+     "run": "46378974635",
+     "at": "2026-11-30T07:30:26Z",
+     "cost_usd": 19.33,
      "platform": "courseleaf"
     },
     "slo_read": {
@@ -10324,7 +10318,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/elumen_bakersfield/read_46306454606_p2of2.json"
     },
-    "plo_programs": 251,
+    "plo_programs": 271,
     "ppm_member": {
      "host": "degree-map.sbcc.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -11081,10 +11075,10 @@
    "harvested": true,
    "slug": "southwestern",
    "programs": 272,
-   "passing": 211,
-   "gap": 61,
+   "passing": 223,
+   "gap": 49,
    "causes": {
-    "no_closed_list": 38,
+    "no_closed_list": 26,
     "page_not_found": 23
    },
    "census_causes": {
@@ -11105,9 +11099,9 @@
    "outcomes_file": "kb/status/commons_data_programs/southwestern.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-19T10:53:34Z",
+   "read_at": "2026-11-30T06:28:32Z",
    "read_kind": "capture",
-   "cost_usd": 13.38,
+   "cost_usd": 14.08,
    "passed_at_read": 190,
    "slo_queue": null,
    "scout": {
@@ -11125,13 +11119,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 233,
-   "found": 209,
-   "extracted": 209,
+   "found": 221,
+   "extracted": 221,
    "errors": 0,
    "failed_checks": {
-    "coverage": 5,
-    "invented": 3,
-    "arithmetic": 16,
+    "coverage": 17,
+    "invented": 2,
+    "arithmetic": 18,
     "repeated": 0,
     "outcomes": 1
    },
@@ -11141,25 +11135,25 @@
    "capture_root": "https://catalog.swccd.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 2210.5,
-   "run": "45567354959",
+   "read_seconds": 2243.6,
+   "run": "46373520837",
    "levers": {
-    "program_course_file_check": 38,
+    "program_course_file_check": 26,
     "reader_page_search": 23
    },
    "collection": {
     "program_reader": {
-     "records": 209,
+     "records": 221,
      "models": {
-      "claude-opus-5-5": 209
+      "claude-opus-5-5": 221
      },
-     "run": "45567354959",
-     "at": "2026-11-19T10:53:34Z",
-     "cost_usd": 13.38,
+     "run": "46373520837",
+     "at": "2026-11-30T06:28:32Z",
+     "cost_usd": 14.08,
      "platform": "courseleaf"
     },
     "slo_read": null,
-    "plo_programs": 170,
+    "plo_programs": 182,
     "ppm_member": null,
     "maps": {
      "held": 0,

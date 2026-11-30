@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7821,
-    "output_tokens": 1498,
+    "output_tokens": 1419,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,46 @@
     "model": null
    }
   ],
-  "output_tokens": 1498,
+  "output_tokens": 1419,
   "output_tokens_details": {
-   "thinking_tokens": 409
+   "thinking_tokens": 303
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06124,
- "ms": 12288,
- "seconds": 13.2,
+ "cost_usd": 0.05966,
+ "ms": 12308,
+ "seconds": 20.2,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 5,
+   "placed": 7,
    "listed": 7,
-   "share": 0.714,
-   "missing": [
-    "ACR11L",
-    "ACR21L"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "ACR15L",
+     "listed": "ACR11L",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "ACR25L",
+     "listed": "ACR21L",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 2,
-   "codes": [
-    "ACR15L",
-    "ACR25L"
-   ],
-   "flagged": [
-    "ACR15L",
-    "ACR25L"
-   ],
+   "count": 0,
+   "codes": [],
+   "flagged": [],
    "pass": true
   },
   "arithmetic": {
@@ -207,20 +210,22 @@
   "missing_explained": [
    {
     "code": "AC R011L",
-    "why": "not in the text; the catalog lists AC R015L (HVAC/Refrigeration II Lab) instead, possibly a renumbering"
+    "why": "not in the text; catalog lists AC R015L (HVAC/Refrigeration II Lab, 2 units) instead, possibly a renumbering"
    },
    {
     "code": "AC R021L",
-    "why": "not in the text; the catalog lists AC R025L (HVAC/R Electrical Systems II Lab) instead, possibly a renumbering"
+    "why": "not in the text; catalog lists AC R025L (HVAC/R Electrical Systems II Lab, 2 units) instead, possibly a renumbering"
    }
   ],
   "notes": [
-   "The page prints no explicit program heading in the extracted text; section_heading uses the requirements list's block heading 'Required Core Courses' under the REQUIREMENTS tab.",
-   "AC R191 is printed as 3 units in the requirements list, but 1-14 units in the Plan of Study and 1 unit in the state file; recorded as 3 per the requirements list.",
-   "The Plan of Study totals 25-38 units, which differs from the stated 'Total Required Major Units 27'; total_units recorded as 27.",
-   "AC R015L and AC R025L are not in the closed list (which has AC R011L and AC R021L with similar titles); reviewer should check whether these are renumbered courses.",
-   "The program student learning outcomes are printed on the page's outcomes tab for the program; recorded as applying to this certificate."
+   "The page text does not print the program title heading; section_heading uses the requirements list heading 'Required Core Courses' under the REQUIREMENTS tab.",
+   "'Total Required Major Units 27' recorded as total_units and as the block's stated total.",
+   "AC R191 is listed at 3 units in the requirements list, but the Plan of Study shows it as 1-14 units (plan total 25-38); the state file stores 1 unit. Recorded 3 units as printed in the requirements.",
+   "AC R015L and AC R025L are not in the closed list (catalog_addition true); the closed list instead names AC R011L and AC R021L with the same unit values, which may be prior codes for these labs. Reviewer should confirm.",
+   "Outcomes are printed in the page's program student learning outcomes tab for this program; recorded as applying to this certificate.",
+   "No careers are named in the provided text."
   ]
  },
- "extracted_run": "39612119359"
+ "extracted_run": "46368782907",
+ "catalog_year": "2026-2027"
 }

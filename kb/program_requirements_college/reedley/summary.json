@@ -2,45 +2,50 @@
  "college": "Reedley College",
  "programs": 213,
  "with_closed_list": 200,
- "found": 196,
- "extracted": 196,
+ "found": 207,
+ "extracted": 209,
  "errors": 0,
- "passed_machine_checks": 167,
+ "passed_machine_checks": 181,
  "failed": {
-  "coverage": 6,
+  "coverage": 19,
   "invented": 5,
-  "arithmetic": 24,
+  "arithmetic": 10,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 11.18,
- "cost_per_program": 0.057,
+ "cost_usd_run": 2.31,
+ "cost_usd_filed": 11.93,
+ "cost_per_program": 0.0571,
+ "extract_calls": 36,
+ "extract_failed": [],
  "not_found": [
   {
-   "control_number": "43050",
-   "title": "Health Care Interpreter",
-   "award": "Noncredit program",
+   "control_number": "30465",
+   "title": "Early Childhood Education: Assistant Teacher",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
    "near_miss": {
-    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3527/3329",
+    "url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3274",
     "label": {
-     "award": 1,
-     "title": 1.0
+     "award": 0,
+     "title": 0.6
     },
     "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
+    "coverage": 0.8,
+    "body": 0.8,
+    "content": 0.8,
+    "net": 4,
+    "listed": 5,
+    "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
-     "body": 3849,
-     "content": 3849,
+     "body": 4319,
+     "content": 4319,
      "tabs": 0
     },
-    "tab_panels": []
-   }
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Active"
   },
   {
    "control_number": "43594",
@@ -66,7 +71,8 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   },
   {
    "control_number": "43595",
@@ -74,8 +80,38 @@
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   }
  ],
- "run": "39616074283"
+ "run": "46368778147",
+ "kept_no_read": [
+  {
+   "control_number": "20762",
+   "title": "Early Childhood Education: Teacher",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "page_claimed",
+   "status": "Active",
+   "why": "its pages went to other programs",
+   "lost_pages": [
+    "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3271",
+    "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3275"
+   ],
+   "passing": true,
+   "filed_source_url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3269",
+   "filed_run": "39616074283"
+  },
+  {
+   "control_number": "30465",
+   "title": "Early Childhood Education: Assistant Teacher",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://reedley.curriqunet.com/catalog/alias/2026-2027-catalog/iq/3101/3519/3273",
+   "filed_run": "39616074283"
+  }
+ ]
 }

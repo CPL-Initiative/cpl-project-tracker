@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 175,
  "with_closed_list": 159,
- "started": "2026-11-28T23:30:06Z",
+ "started": "2026-11-30T06:24:13Z",
  "scope": "/coastline/",
  "sitemap": {
   "url": "https://catalog.cccd.edu/sitemap.xml",
@@ -50,6 +50,8 @@
     }
    ],
    "searches": true,
+   "score": 96,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 16,
@@ -250,12 +252,13 @@
    "oracle_errors_dropped": [],
    "clears": true,
    "reads": true,
+   "bar": 97,
    "filed": 8,
    "unfiled": {}
   }
  },
  "loads": 259,
- "seconds": 1230.1,
+ "seconds": 1235.4,
  "found": 152,
  "by_method": {
   "catalog_lookup": 8,
@@ -531,89 +534,89 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/coastline_community",
-  "kept": 122,
+  "kept": 130,
   "kept_moved": 0,
   "programs": 8,
   "list": [
    {
-    "control_number": "18214",
-    "title": "Economics",
+    "control_number": "18002",
+    "title": "Liberal Studies (for Teaching)",
     "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/economics/economics-aa/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "url": "https://catalog.cccd.edu/coastline/pathways/education/education/liberal-studies-for-teaching-aa/",
+    "coverage": 0.951,
+    "was_url": "https://catalog.cccd.edu/coastline/pathways/education/education/liberal-studies-for-teaching-aa/",
+    "was_coverage": 1.0,
+    "was_method": "sitemap_page"
    },
    {
-    "control_number": "18221",
-    "title": "Mathematics",
+    "control_number": "18215",
+    "title": "English",
     "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/mathematics/mathematics-aa/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "url": "https://catalog.cccd.edu/coastline/pathways/language-literature/english/english-aa/",
+    "coverage": 0.812,
+    "was_url": "https://catalog.cccd.edu/coastline/pathways/language-literature/english/english-aa/",
+    "was_coverage": 0.938,
+    "was_method": "sitemap_page"
    },
    {
-    "control_number": "18719",
-    "title": "Process Technology",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-associate-arts-degree/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "20364",
-    "title": "Process Technology",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/process-technology/process-technology-certificate-achievement/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "20386",
-    "title": "Accounting: General Accounting",
-    "award": "A.S. Degree",
-    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-as/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "20387",
-    "title": "General Accounting",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-general-coa/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "20390",
-    "title": "Accounting: Taxation",
-    "award": "A.S. Degree",
-    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/accounting/accounting-taxation-as/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "46330",
-    "title": "Cybersecurity Specialist (Applied)",
+    "control_number": "20356",
+    "title": "Management",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.cccd.edu/coastline/pathways/computer-cyber-sciences/cybersecurity/cybersecurity-specialist-applied-coa/",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-coa/",
+    "coverage": 0.9,
+    "was_url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-coa/",
+    "was_coverage": 0.967,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "23050",
+    "title": "Business Administration",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/",
+    "coverage": 0.727,
+    "was_url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/",
+    "was_coverage": 0.909,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "41633",
+    "title": "Nutrition and Dietetics",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/foods-nutrition/nutrition-dietetics-associate-science-degree-transfer/",
+    "coverage": 0.667,
+    "was_url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/foods-nutrition/nutrition-dietetics-associate-science-degree-transfer/",
+    "was_coverage": 0.583,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "41677",
+    "title": "Anthropology",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/anthropology/anthropology-aat/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/anthropology/anthropology-aat/",
+    "was_coverage": 0.952,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "43490",
+    "title": "Environmental Science",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/envs/environmental-science-ast/",
+    "coverage": 0.706,
+    "was_url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/envs/environmental-science-ast/",
+    "was_coverage": 0.647,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "46077",
+    "title": "Public Health",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/public-health-ast/",
+    "coverage": 0.889,
+    "was_url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/public-health-ast/",
+    "was_coverage": 0.833,
+    "was_method": "sitemap_page"
    }
   ],
   "held_worse_window": [
@@ -734,97 +737,16 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "18214",
-   "18221",
-   "18719",
-   "20364",
-   "20386",
-   "20387",
-   "20390",
-   "46330"
+   "18002",
+   "18215",
+   "20356",
+   "23050",
+   "41633",
+   "41677",
+   "43490",
+   "46077"
   ],
-  "not_named": [
-   {
-    "control_number": "18002",
-    "title": "Liberal Studies (for Teaching)",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/coastline/pathways/education/education/liberal-studies-for-teaching-aa/",
-    "coverage": 0.951,
-    "was_url": "https://catalog.cccd.edu/coastline/pathways/education/education/liberal-studies-for-teaching-aa/",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18215",
-    "title": "English",
-    "award": "A.A. Degree",
-    "url": "https://catalog.cccd.edu/coastline/pathways/language-literature/english/english-aa/",
-    "coverage": 0.812,
-    "was_url": "https://catalog.cccd.edu/coastline/pathways/language-literature/english/english-aa/",
-    "was_coverage": 0.938,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "20356",
-    "title": "Management",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-coa/",
-    "coverage": 0.9,
-    "was_url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-applied-coa/",
-    "was_coverage": 0.967,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "23050",
-    "title": "Business Administration",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/",
-    "coverage": 0.727,
-    "was_url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/",
-    "was_coverage": 0.909,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41633",
-    "title": "Nutrition and Dietetics",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/foods-nutrition/nutrition-dietetics-associate-science-degree-transfer/",
-    "coverage": 0.667,
-    "was_url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/foods-nutrition/nutrition-dietetics-associate-science-degree-transfer/",
-    "was_coverage": 0.583,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41677",
-    "title": "Anthropology",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/anthropology/anthropology-aat/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/anthropology/anthropology-aat/",
-    "was_coverage": 0.952,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43490",
-    "title": "Environmental Science",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/envs/environmental-science-ast/",
-    "coverage": 0.706,
-    "was_url": "https://catalog.cccd.edu/coastline/pathways/science-mathematics/envs/environmental-science-ast/",
-    "was_coverage": 0.647,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46077",
-    "title": "Public Health",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/public-health-ast/",
-    "coverage": 0.889,
-    "was_url": "https://catalog.cccd.edu/coastline/pathways/health-wellness/health/public-health-ast/",
-    "was_coverage": 0.833,
-    "was_method": "sitemap_page"
-   }
-  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1438,5 +1360,10 @@
    "url": "https://catalog.cccd.edu/coastline/pathways/law-safety/emergency-management/emergency-management-foundations-cos/"
   }
  },
- "run": "46201815034"
+ "staged_from": {
+  "run": "46365947219",
+  "proof": "text sha256 of 152 programs",
+  "pages_loaded": 0
+ },
+ "run": "46373735661"
 }

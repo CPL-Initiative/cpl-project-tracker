@@ -4,15 +4,38 @@
   "title": "Architecture",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-architecture-spring-2020-credit-noncredit",
+   "title": "A.S. in Architecture",
+   "h1": "A.S. in Architecture",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1885,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-architecture-spring-2020-credit-noncredit",
+    "title": "A.S. in Architecture",
+    "h1": "A.S. in Architecture",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88,
+   "below_floor": "the matcher found 79 of 89 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -20,15 +43,38 @@
   "title": "Biology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-biology-fall-2026-credit-noncredit",
+   "title": "A.S. in Biology",
+   "h1": "A.S. in Biology",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3001,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-biology-fall-2026-credit-noncredit",
+    "title": "A.S. in Biology",
+    "h1": "A.S. in Biology",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88,
+   "below_floor": "the matcher found 79 of 89 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -467,15 +513,38 @@
   "title": "Drama",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-drama-fall-2026-credit-noncredit",
+   "title": "A.A. in Drama",
+   "h1": "A.A. in Drama",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3708,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-drama-fall-2026-credit-noncredit",
+    "title": "A.A. in Drama",
+    "h1": "A.A. in Drama",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88,
+   "below_floor": "the matcher found 79 of 89 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -572,15 +641,38 @@
   "title": "French",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-french-fall-2026-credit-noncredit",
+   "title": "A.A. in French",
+   "h1": "A.A. in French",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1242,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-french-fall-2026-credit-noncredit",
+    "title": "A.A. in French",
+    "h1": "A.A. in French",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88,
+   "below_floor": "the matcher found 79 of 89 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -588,15 +680,38 @@
   "title": "Spanish",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-spanish-fall-2026-credit-noncredit",
+   "title": "A.A. in Spanish",
+   "h1": "A.A. in Spanish",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1927,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-spanish-fall-2026-credit-noncredit",
+    "title": "A.A. in Spanish",
+    "h1": "A.A. in Spanish",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88,
+   "below_floor": "the matcher found 79 of 89 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -636,15 +751,38 @@
   "title": "Dental Assisting: Registered",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-dental-assisting-registered-fall-2026-credit-noncredit",
+   "title": "A.S. in Dental Assisting, Registered",
+   "h1": "A.S. in Dental Assisting, Registered",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2914,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-dental-assisting-registered-fall-2026-credit-noncredit",
+    "title": "A.S. in Dental Assisting, Registered",
+    "h1": "A.S. in Dental Assisting, Registered",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88,
+   "below_floor": "the matcher found 79 of 89 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -700,15 +838,38 @@
   "title": "Geology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-geology-fall-2026-credit-noncredit",
+   "title": "A.S. in Geology",
+   "h1": "A.S. in Geology",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2115,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-geology-fall-2026-credit-noncredit",
+    "title": "A.S. in Geology",
+    "h1": "A.S. in Geology",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88,
+   "below_floor": "the matcher found 79 of 89 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -812,15 +973,38 @@
   "title": "Humanities",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-humanities-fall-2026-credit-noncredit",
+   "title": "A.A. in Humanities",
+   "h1": "A.A. in Humanities",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2979,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-humanities-fall-2026-credit-noncredit",
+    "title": "A.A. in Humanities",
+    "h1": "A.A. in Humanities",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88,
+   "below_floor": "the matcher found 79 of 89 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1928,15 +2112,38 @@
   "title": "Machine and Metals Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-in-machine-and-metals-technology-fall-2022-credit-noncredit",
+   "title": "Certificate of Achievement in Machine and Metals Technology",
+   "h1": "Certificate of Achievement in Machine and Metals Technology",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 990,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-in-machine-and-metals-technology-fall-2022-credit-noncredit",
+    "title": "Certificate of Achievement in Machine and Metals Technology",
+    "h1": "Certificate of Achievement in Machine and Metals Technology",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88,
+   "below_floor": "the matcher found 79 of 89 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2010,15 +2217,38 @@
   "title": "Dental Assisting: Registered",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-dental-assisting-registered-fall-2026-credit-noncredit",
+   "title": "Certificate of Achievement in Dental Assisting, Registered",
+   "h1": "Certificate of Achievement in Dental Assisting, Registered",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2057,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://marin.elumenapp.com/catalog/current/program/certificate-of-achievement-in-dental-assisting-registered-fall-2026-credit-noncredit",
+    "title": "Certificate of Achievement in Dental Assisting, Registered",
+    "h1": "Certificate of Achievement in Dental Assisting, Registered",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88,
+   "below_floor": "the matcher found 79 of 89 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2042,15 +2272,38 @@
   "title": "Administration of Justice",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-administration-of-justice-summer-2020-credit-noncredit",
+   "title": "Certificate of Achievement, Administration of Justice",
+   "h1": "Certificate of Achievement, Administration of Justice",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1672,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://marin.elumenapp.com/catalog/current/program,certificate-of-achievement-administration-of-justice-summer-2020-credit-noncredit",
+    "title": "Certificate of Achievement, Administration of Justice",
+    "h1": "Certificate of Achievement, Administration of Justice",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88,
+   "below_floor": "the matcher found 79 of 89 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2774,15 +3027,38 @@
   "title": "Italian",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-italian-fall-2023-credit-noncredit",
+   "title": "A.A. in Italian",
+   "h1": "A.A. in Italian",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1762,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 20 of 87 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://marin.elumenapp.com/catalog/current/program,a-a-in-italian-fall-2023-credit-noncredit",
+    "title": "A.A. in Italian",
+    "h1": "A.A. in Italian",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 88,
+   "below_floor": "the matcher found 79 of 89 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -4251,17 +4527,22 @@
    "PHYS207B"
   ],
   "source": {
-   "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-biology-fall-2026-credit-noncredit",
-   "title": "A.S. in Biology",
-   "h1": "A.S. in Biology",
+   "url": "https://marin.elumenapp.com/catalog/current/program,as-t-biology-fall-2025-credit-noncredit",
+   "title": "AS-T Biology",
+   "h1": "AS-T Biology",
    "text_from": "innerText",
    "label": {
     "award": 0,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "as-t biology",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 10,
-  "text_chars": 3001
+  "text_chars": 2711,
+  "text_truncated": false
  },
  {
   "control_number": "46223",

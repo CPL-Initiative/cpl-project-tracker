@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 319,
  "with_closed_list": 287,
- "started": "2026-11-27T13:48:26Z",
+ "started": "2026-11-30T07:30:26Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.sbcc.edu/sitemap.xml",
@@ -26,9 +26,9 @@
  "banner_h1": "Santa Barbara City College",
  "catalog_lookup": {
   "self_test": {
-   "tested": 241,
-   "hits": 223,
-   "recall": 0.925,
+   "tested": 243,
+   "hits": 230,
+   "recall": 0.947,
    "false": 0,
    "false_off_own": 3,
    "false_no_claims": 3,
@@ -80,121 +80,316 @@
     }
    ],
    "searches": false,
+   "score": 93,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 32,
   "by_result": {
-   "not_searched": 31,
-   "not_matched": 1
+   "found": 19,
+   "not_matched": 13
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 19,
+  "found_active": 19,
+  "found_pages": 19,
+  "found_programs": [
    {
     "control_number": "05910",
     "title": "Real Estate",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sbcc.edu/academic-departments/business-administration/real-estate-as/",
+    "h1": "",
+    "page_title": "Real Estate, Associate of Science (AS) < CourseLeaf",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "05917",
     "title": "Drafting/CAD",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sbcc.edu/academic-departments/drafting-cad/drafting-cad-as/",
+    "h1": "",
+    "page_title": "Drafting/CAD, Associate of Science (AS) < CourseLeaf",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "05921",
     "title": "Commercial Music",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "08573",
-    "title": "Physical Education: Athletic/Personal Fitness Training",
-    "award": "A.A. Degree",
-    "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sbcc.edu/academic-departments/music/commercial-music-certificate-achievement/",
+    "h1": "",
+    "page_title": "Commercial Music, Certificate of Achievement (C) < CourseLeaf",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "08590",
     "title": "Chicano Studies",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sbcc.edu/academic-departments/american-ethnic-studies/chicano-studies-aa/",
+    "h1": "",
+    "page_title": "Chicano Studies, Associate of Arts (AA) < CourseLeaf",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "08591",
     "title": "Native American Studies",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sbcc.edu/academic-departments/american-ethnic-studies/native-american-studies-aa/",
+    "h1": "",
+    "page_title": "Native American Studies, Associate of Arts (AA) < CourseLeaf",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "11351",
     "title": "International Business",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "15173",
-    "title": "Law &Society: Criminal Justice",
-    "award": "A.A. Degree",
-    "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "18380",
-    "title": "CSU General Education Breadth",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "18381",
-    "title": "IGETC-UC",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sbcc.edu/academic-departments/international-business/international-business-as/",
+    "h1": "",
+    "page_title": "International Business, Associate of Science (AS) < CourseLeaf",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "19658",
     "title": "Liberal Arts and Sciences: Science & Mathematics Emphasis",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.sbcc.edu/academic-departments/liberal-arts-sciences/liberal-arts-sciences-aa-science-mathematics-emphasis/",
+    "h1": "",
+    "page_title": "Liberal Arts and Sciences, Associate of Arts (AA): Science and Mathematics Emphasis < CourseLeaf",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "35494",
+    "title": "Research Specialist",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/research-specialist-certificate-completion/",
+    "h1": "",
+    "page_title": "Research Specialist, Certificate of Completion < CourseLeaf",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "35511",
+    "title": "ESL Level 4",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level4-certificate-competency/",
+    "h1": "",
+    "page_title": "ESL Level 4, Certificate of Competency < CourseLeaf",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "35512",
+    "title": "ESL Level 2",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level2-certificate-competency/",
+    "h1": "",
+    "page_title": "ESL Level 2, Certificate of Competency < CourseLeaf",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "35513",
+    "title": "ESL Level 3",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level3-certificate-competency/",
+    "h1": "",
+    "page_title": "ESL Level 3, Certificate of Competency < CourseLeaf",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "35514",
+    "title": "ESL Literacy",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-literacy-certificate-competency/",
+    "h1": "",
+    "page_title": "ESL Literacy, Certificate of Competency < CourseLeaf",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "36181",
+    "title": "Windows Server Administration",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/windows-server-administration-certificate-completion/",
+    "h1": "",
+    "page_title": "Windows Server Administration, Certificate of Completion < CourseLeaf",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "36182",
+    "title": "VMware vSphere Install, Configure, Manage",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/vmware-vsphere-install-configure-manage-certificate-completion/",
+    "h1": "",
+    "page_title": "VMware vSphere Install, Configure, Manage, Certificate of Completion < CourseLeaf",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "36205",
+    "title": "Windows Desktop Administration",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/windows-desktop-administration-certificate-completion/",
+    "h1": "",
+    "page_title": "Windows Desktop Administration, Certificate of Completion < CourseLeaf",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "36395",
+    "title": "Office Computer Applications Essentials (Bilingual)",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-essential-bilingual-certificate-completion/",
+    "h1": "",
+    "page_title": "Office Computer Applications Essential (Bilingual), Certificate of Completion < CourseLeaf",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
+   },
+   {
+    "control_number": "36396",
+    "title": "Fundamentals of Graphic and Web Design (Bilingual)",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/fundamentals-of-graphic-and-web-design-bilingual-certificate-completion/",
+    "h1": "",
+    "page_title": "Fundamentals of Graphic and Web Design (Bilingual), Certificate of Completion < CourseLeaf",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "36832",
+    "title": "Office Computer Applications (Bilingual)",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-bilingual-certificate-completion/",
+    "h1": "",
+    "page_title": "Office Computer Applications (Bilingual), Certificate of Completion < CourseLeaf",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "38681",
+    "title": "Leader for Diversity, Equity, and Inclusion",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/leader-for-diversity-equity-and-inclusion-certificate-completion/",
+    "h1": "",
+    "page_title": "Leader for Diversity, Equity, and Inclusion, Certificate of Completion < CourseLeaf",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "08573",
+    "title": "Physical Education: Athletic/Personal Fitness Training",
+    "award": "A.A. Degree",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "15173",
+    "title": "Law &Society: Criminal Justice",
+    "award": "A.A. Degree",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18380",
+    "title": "CSU General Education Breadth",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18381",
+    "title": "IGETC-UC",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "19794",
     "title": "Honors: Humanities/Social Sciences",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "19795",
     "title": "Honors: Sciences/Mathematics",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "30730",
@@ -209,158 +404,100 @@
     "title": "Elementary Teacher Education",
     "award": "A.A- T Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "32407",
     "title": "ESL Beginning Low Certificate of Completion",
     "award": null,
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "32517",
     "title": "Intermediate Low ESL Certificate of Completion",
     "award": null,
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "32757",
     "title": "ESL Beginning High Certificate of Completion",
     "award": null,
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "35241",
     "title": "Biology",
     "award": "A.S. T Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "35494",
-    "title": "Research Specialist",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "35511",
-    "title": "ESL Level 4",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "35512",
-    "title": "ESL Level 2",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "35513",
-    "title": "ESL Level 3",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "35514",
-    "title": "ESL Literacy",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "36181",
-    "title": "Windows Server Administration",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "36182",
-    "title": "VMware vSphere Install, Configure, Manage",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "36205",
-    "title": "Windows Desktop Administration",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "36395",
-    "title": "Office Computer Applications Essentials (Bilingual)",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "36396",
-    "title": "Fundamentals of Graphic and Web Design (Bilingual)",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "36832",
-    "title": "Office Computer Applications (Bilingual)",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "38681",
-    "title": "Leader for Diversity, Equity, and Inclusion",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "two pages name it: https://catalog.sbcc.edu/academic-departments/biological-sciences/biological-sciences-as-t/, https://catalog.sbcc.edu/academic-departments/biological-sciences/biology-as-t/"
    },
    {
     "control_number": "45037",
     "title": "California General Education Transfer Curriculum (Cal-GETC)",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 158,
+   "right": 146,
+   "wrong": 1,
+   "not_found": 11,
+   "recall": 0.924,
+   "wrongs": [
+    {
+     "control_number": "21704",
+     "title": "Early Childhood Education",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://catalog.sbcc.edu/academic-departments/early-childhood-education/early-childhood-education-certificate-achievement/",
+     "read_from": "https://catalog.sbcc.edu/academic-departments/early-childhood-education/associate-child-care-teacher-certificate-achievement/"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "21704",
+     "title": "Early Childhood Education",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://catalog.sbcc.edu/academic-departments/early-childhood-education/early-childhood-education-certificate-achievement/",
+     "read_from": "https://catalog.sbcc.edu/academic-departments/early-childhood-education/associate-child-care-teacher-certificate-achievement/"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 92,
+   "filed": 18,
+   "unfiled": {
+    "rule A": 1
+   }
+  }
  },
  "loads": 378,
- "seconds": 1862.6,
- "found": 251,
+ "seconds": 1809.7,
+ "found": 271,
  "by_method": {
-  "no_closed_list": 32,
-  "not_found": 21,
+  "catalog_lookup": 18,
+  "no_closed_list": 14,
+  "not_found": 19,
   "page_claimed": 15,
-  "sitemap_page": 251
+  "sitemap_page": 253
  },
  "shared_pages": {
   "https://catalog.sbcc.edu/academic-departments/culinary-arts-hotel-management/culinary-arts-professional-as/": [
@@ -684,70 +821,6 @@
    "status": "Active"
   },
   {
-   "control_number": "35508",
-   "title": "Strategic Marketing",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.sbcc.edu/sel/career-skills/strategic-marketing-certificate-completion/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 4,
-    "why": "coarse net: the page's code tokens name 0 of 4 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1270,
-     "content": 16856,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      490
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36839",
-   "title": "Green Documents: Documents for the Environment",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.sbcc.edu/sel/career-skills/green-documents-documents-for-the-environment-nc-completion/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1353,
-     "content": 16768,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      314
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "36970",
    "title": "Secondary Education/Bi-lingual/Biliterate GED Preparation",
    "award": "Noncredit program",
@@ -979,8 +1052,209 @@
   "against": "kb/program_requirements_college/santa_barbara_city",
   "kept": 249,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 20,
+  "list": [
+   {
+    "control_number": "05910",
+    "title": "Real Estate",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sbcc.edu/academic-departments/business-administration/real-estate-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "05917",
+    "title": "Drafting/CAD",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sbcc.edu/academic-departments/drafting-cad/drafting-cad-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "05921",
+    "title": "Commercial Music",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://catalog.sbcc.edu/academic-departments/music/commercial-music-certificate-achievement/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "08590",
+    "title": "Chicano Studies",
+    "award": "A.A. Degree",
+    "url": "https://catalog.sbcc.edu/academic-departments/american-ethnic-studies/chicano-studies-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "08591",
+    "title": "Native American Studies",
+    "award": "A.A. Degree",
+    "url": "https://catalog.sbcc.edu/academic-departments/american-ethnic-studies/native-american-studies-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "11351",
+    "title": "International Business",
+    "award": "A.S. Degree",
+    "url": "https://catalog.sbcc.edu/academic-departments/international-business/international-business-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19658",
+    "title": "Liberal Arts and Sciences: Science & Mathematics Emphasis",
+    "award": "A.A. Degree",
+    "url": "https://catalog.sbcc.edu/academic-departments/liberal-arts-sciences/liberal-arts-sciences-aa-science-mathematics-emphasis/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "35494",
+    "title": "Research Specialist",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/research-specialist-certificate-completion/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "35508",
+    "title": "Strategic Marketing",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/strategic-marketing-certificate-completion/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "35511",
+    "title": "ESL Level 4",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level4-certificate-competency/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "35512",
+    "title": "ESL Level 2",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level2-certificate-competency/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "35513",
+    "title": "ESL Level 3",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level3-certificate-competency/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "35514",
+    "title": "ESL Literacy",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-literacy-certificate-competency/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "36181",
+    "title": "Windows Server Administration",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/windows-server-administration-certificate-completion/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "36182",
+    "title": "VMware vSphere Install, Configure, Manage",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/vmware-vsphere-install-configure-manage-certificate-completion/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "36205",
+    "title": "Windows Desktop Administration",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/windows-desktop-administration-certificate-completion/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "36396",
+    "title": "Fundamentals of Graphic and Web Design (Bilingual)",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/fundamentals-of-graphic-and-web-design-bilingual-certificate-completion/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "36832",
+    "title": "Office Computer Applications (Bilingual)",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-bilingual-certificate-completion/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "36839",
+    "title": "Green Documents: Documents for the Environment",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/green-documents-documents-for-the-environment-nc-completion/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "38681",
+    "title": "Leader for Diversity, Equity, and Inclusion",
+    "award": "Noncredit program",
+    "url": "https://catalog.sbcc.edu/sel/career-skills/leader-for-diversity-equity-and-inclusion-certificate-completion/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
   "held_worse_window": [
    {
     "control_number": "32629",
@@ -1002,6 +1276,29 @@
    }
   ],
   "held_opens_on_list": [],
+  "only": [
+   "05910",
+   "05917",
+   "05921",
+   "08590",
+   "08591",
+   "11351",
+   "19658",
+   "35494",
+   "35508",
+   "35511",
+   "35512",
+   "35513",
+   "35514",
+   "36181",
+   "36182",
+   "36205",
+   "36396",
+   "36832",
+   "36839",
+   "38681"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1034,6 +1331,10 @@
    "sha256": "4dabb31c154a40f43c450cab7b41fc53c3ecc8e357384f65192b304226076218",
    "url": "https://catalog.sbcc.edu/academic-departments/marketing/marketing-as/"
   },
+  "05910": {
+   "sha256": "4f4793501bf051435597cb02b37d90b6131676c2cf3ffb916a53daa1b1f2e060",
+   "url": "https://catalog.sbcc.edu/academic-departments/business-administration/real-estate-as/"
+  },
   "05911": {
    "sha256": "0f9c4ee8bdaf9c746b21b127bac2000b34ad11f82caa77927744a00b7f3178e8",
    "url": "https://catalog.sbcc.edu/academic-departments/computer-applications-office-management/computer-applications-office-management-as-office-management-emphasis/"
@@ -1050,6 +1351,10 @@
    "sha256": "e50f9d70b72f492ff4c5ae5be26566d4228fd28900f3bee0d77bcb5d2bfadbaf",
    "url": "https://catalog.sbcc.edu/academic-departments/automotive-service-technology/automotive-service-technology-associate-science-as/"
   },
+  "05917": {
+   "sha256": "09b9a4af4facde6554ca76bb39074e5a93cb62d0dfab1e9ae4105cdce11473ab",
+   "url": "https://catalog.sbcc.edu/academic-departments/drafting-cad/drafting-cad-as/"
+  },
   "05919": {
    "sha256": "a121f71400e06a1d2c01bc9d5ea005542e1bc220ec69d21d9142be66d011a9b9",
    "url": "https://catalog.sbcc.edu/academic-departments/art/art-aa-studio-emphasis/"
@@ -1057,6 +1362,10 @@
   "05920": {
    "sha256": "c2c45120382211e77ab0ca17ef26279cb9e4b4bcfbb4c4c42b8dc37af9202690",
    "url": "https://catalog.sbcc.edu/academic-departments/music/music-aa/"
+  },
+  "05921": {
+   "sha256": "6c7bb4e4a9e7e6413261d730423710638d65bf6a67fe67b96be768abd8621266",
+   "url": "https://catalog.sbcc.edu/academic-departments/music/commercial-music-certificate-achievement/"
   },
   "05922": {
    "sha256": "cf2b15eb965bd52a9e1c1491f18c3418c4c38a7ad6e647907d59654b0e07dbe9",
@@ -1190,6 +1499,14 @@
    "sha256": "b0de88e431c13bf0c3540f489c1dd7ac48ae116a804a9f864e7ff07b0dfa208c",
    "url": "https://catalog.sbcc.edu/academic-departments/american-ethnic-studies/black-studies-aa/"
   },
+  "08590": {
+   "sha256": "79d3ccc4267c918d6a373c384756cd60c3004e7eea13c9bf1fc7d0ccf3db06f8",
+   "url": "https://catalog.sbcc.edu/academic-departments/american-ethnic-studies/chicano-studies-aa/"
+  },
+  "08591": {
+   "sha256": "56fd8070dc376194ff6921c861df18f850d408c73c66189cb81253cc92a52a6d",
+   "url": "https://catalog.sbcc.edu/academic-departments/american-ethnic-studies/native-american-studies-aa/"
+  },
   "09879": {
    "sha256": "d4ac3b9434969b0ee1b9ce07979134c0aaf0653212d870425461825ae6312f5d",
    "url": "https://catalog.sbcc.edu/academic-departments/health-information-technology-cancer-information/health-information-technology-as/"
@@ -1241,6 +1558,10 @@
   "10905": {
    "sha256": "3b5704133e0c75a9284ea84e91c03b8fb9812ecb42f567ea146837d32826ca0e",
    "url": "https://catalog.sbcc.edu/academic-departments/multimedia-arts-technologies/media-arts-aa/"
+  },
+  "11351": {
+   "sha256": "ddbb51088f14e62ce5a2f292be97003fcc94f33c47f6845c055d6fbb6da75324",
+   "url": "https://catalog.sbcc.edu/academic-departments/international-business/international-business-as/"
   },
   "11730": {
    "sha256": "11e68f50867be486b649fe9aed39f4e81ca0efb0ad13aae122d9ad1abdcf63f3",
@@ -1305,6 +1626,10 @@
   "19657": {
    "sha256": "f9f46b1803a0fc747edaeb3d9d7010d2fef54681d36a643801434a6cba330caf",
    "url": "https://catalog.sbcc.edu/academic-departments/liberal-arts-sciences/liberal-arts-sciences-aa-humanities-emphasis/"
+  },
+  "19658": {
+   "sha256": "e96502f9673b7cb48a56271f5be11263d9357e05626e87de44c7e4e5b0d02d05",
+   "url": "https://catalog.sbcc.edu/academic-departments/liberal-arts-sciences/liberal-arts-sciences-aa-science-mathematics-emphasis/"
   },
   "19659": {
    "sha256": "e387a541e13c751b07b6d607ad86b050a3da6b582c391fc208b5b584568ee57b",
@@ -1558,9 +1883,17 @@
    "sha256": "386e446d0310f35901a7c56f561f6a61355fce080f87de0f5bc8d7c79a4e9f71",
    "url": "https://catalog.sbcc.edu/sel/career-skills/sales-techniques-certificate-completion/"
   },
+  "35494": {
+   "sha256": "049433298f910e76e403ff88fe8e71225f7c7acbc2d675f7a3fcbbd5fe213221",
+   "url": "https://catalog.sbcc.edu/sel/career-skills/research-specialist-certificate-completion/"
+  },
   "35497": {
    "sha256": "c074cbf51cc4c31e0706de2448c6f3169c5719361de20246db34482507c99587",
    "url": "https://catalog.sbcc.edu/sel/career-skills/non-credit-construction-module-certificate-completion/"
+  },
+  "35508": {
+   "sha256": "c932edd30a98ce7104775526e321de596d5e13a348e5d407c158eca1283add79",
+   "url": "https://catalog.sbcc.edu/sel/career-skills/strategic-marketing-certificate-completion/"
   },
   "35509": {
    "sha256": "87db48a5dcbfce613bac990c468dcafbf31f0ec5e394b7a45d227d6a9acc1390",
@@ -1569,6 +1902,22 @@
   "35510": {
    "sha256": "e51823c5ff7bcdcbf02e2196fcbc3b7d6a57f15d38d58b008bf1452ebcb3d47d",
    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level1-certificate-competency/"
+  },
+  "35511": {
+   "sha256": "53f1114ca31297c30aae13d1188cc14a70f5683a6a8ce318671196b0ea7a2278",
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level4-certificate-competency/"
+  },
+  "35512": {
+   "sha256": "854151a2e792e92a84e72c9d02ebba76a202dd46a4e080427b3cbe0f10857428",
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level2-certificate-competency/"
+  },
+  "35513": {
+   "sha256": "5923ba7598b5d369e8e5355d3e38c43f681f8b98b8762b2c866d3da8ea63fd63",
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level3-certificate-competency/"
+  },
+  "35514": {
+   "sha256": "0a816b9f007efd7c07301c877c604fc7b4b2f6fab1535c8d0e11b2417d958f2b",
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-literacy-certificate-competency/"
   },
   "35520": {
    "sha256": "8434334169bdceda4d5ee08e55a8368ce10a32d5536eb60f81bd9f8acaba41a6",
@@ -1642,6 +1991,14 @@
    "sha256": "ee84b606d19b8ad54a81f7bab12040c3fe39873142ac28230f1eb915572761b4",
    "url": "https://catalog.sbcc.edu/sel/career-skills/emerging-leaders-certificate-completion/"
   },
+  "36181": {
+   "sha256": "cec1f2a2885810f3bba297cbeffcc7797e81da5dd02c8b850e564b2c357de863",
+   "url": "https://catalog.sbcc.edu/sel/career-skills/windows-server-administration-certificate-completion/"
+  },
+  "36182": {
+   "sha256": "336a4bc07c34f6f6fe08f5e1715c55892ee8a92165bb0c6e2d4d7a34d0c6750f",
+   "url": "https://catalog.sbcc.edu/sel/career-skills/vmware-vsphere-install-configure-manage-certificate-completion/"
+  },
   "36183": {
    "sha256": "5342bf7307af162cef3c88f073c062201e2fed6b4e466fd402d5e63d76010d8e",
    "url": "https://catalog.sbcc.edu/sel/career-skills/thrive-and-survive-in-the-workplace-certificate-completion/"
@@ -1662,6 +2019,10 @@
    "sha256": "142318d52a153475f0459167826596fdbcbec064d3efdbb7e32aa4c848d69edd",
    "url": "https://catalog.sbcc.edu/sel/career-skills/fundamental-computer-skills-bilingual-certificate-completion/"
   },
+  "36205": {
+   "sha256": "05bfeafa3bc72102b9b2d870d34066cf91bece9c659cc57214785542caaa7c2e",
+   "url": "https://catalog.sbcc.edu/sel/career-skills/windows-desktop-administration-certificate-completion/"
+  },
   "36206": {
    "sha256": "8c1ac16ad4966879905f74f436f0a3271d2f4fffc3edd62676d962283311ddba",
    "url": "https://catalog.sbcc.edu/sel/career-skills/quickbooks-basics-for-small-business-nc-completion/"
@@ -1669,6 +2030,10 @@
   "36207": {
    "sha256": "615bf9621deb0e57b78e29389c5f2bd0cae88dbe8e81b1097322c19a1920cc1a",
    "url": "https://catalog.sbcc.edu/sel/career-skills/visual-basic-for-applications-fundamentals-certificate-completion/"
+  },
+  "36396": {
+   "sha256": "c71db2a40aeb8c584efcae4e27291ece5d0866056b96e55f4c18421cbe300ff2",
+   "url": "https://catalog.sbcc.edu/sel/career-skills/fundamentals-of-graphic-and-web-design-bilingual-certificate-completion/"
   },
   "36397": {
    "sha256": "7f2b58376ddb0d773172e47131a3c4ed3451830fd813f030801c9047e63e6173",
@@ -1681,6 +2046,14 @@
   "36674": {
    "sha256": "b87580671c0bd306919adfd90e645054d2ebeb53dad1506c4a0b9f4e8b6d0980",
    "url": "https://catalog.sbcc.edu/sel/career-skills/global-trends-in-human-resources-certificate-completion/"
+  },
+  "36832": {
+   "sha256": "549a8040a7eba645a0d8c954362b62c02b23b9bbb7937ad17e528410738811b0",
+   "url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-bilingual-certificate-completion/"
+  },
+  "36839": {
+   "sha256": "418d180aaa5dc3dcfa8a0927a21678a9ee35fd942d70c79ca166048c4f8d27de",
+   "url": "https://catalog.sbcc.edu/sel/career-skills/green-documents-documents-for-the-environment-nc-completion/"
   },
   "36840": {
    "sha256": "d257e3d75116a72d1efcb77d9c9546df5d81d696508732b7bd415301c3d56ddb",
@@ -1761,6 +2134,10 @@
   "38595": {
    "sha256": "c744af2811e949abf8075f056581af84e4243adf892099315f481253da37a4eb",
    "url": "https://catalog.sbcc.edu/academic-departments/biological-sciences/nutrition-dietetics-as-t/"
+  },
+  "38681": {
+   "sha256": "c3b7904c9cf2954ef3bb85d9a6ccaff206e50ffea81684a4ef8ee02e5df2707b",
+   "url": "https://catalog.sbcc.edu/sel/career-skills/leader-for-diversity-equity-and-inclusion-certificate-completion/"
   },
   "38713": {
    "sha256": "b9de199bf502d5ab7c6544e8dccff50adc3b779cbb46866a5371d29dd362aa50",
@@ -2011,5 +2388,10 @@
    "url": "https://catalog.sbcc.edu/academic-departments/modern-languages/spanish-for-non-heritage-speakers-certificate-achievement/"
   }
  },
- "run": "46010148668"
+ "staged_from": {
+  "run": "46374101779",
+  "proof": "text sha256 of 271 programs",
+  "pages_loaded": 0
+ },
+ "run": "46378974635"
 }

@@ -259,7 +259,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 1.0,
+  "coverage": 0.951,
   "codes_found": [
    "BIOLC100",
    "BIOLC100C",
@@ -274,7 +274,6 @@
    "EDUCC210",
    "ENGLC1000",
    "ENGLC1001",
-   "ENGLC140",
    "ENGLC143",
    "ENGLC150",
    "ENGLC155",
@@ -290,7 +289,6 @@
    "HISTC123",
    "HISTC150",
    "HISTC161",
-   "HISTC170",
    "HLTHC100",
    "MATHC104",
    "MATHC106",
@@ -310,11 +308,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "liberal studies (for teaching), associate of arts degree",
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 41,
-  "text_chars": 5480
+  "text_chars": 5419,
+  "text_truncated": false
  },
  {
   "control_number": "18049",
@@ -760,16 +763,14 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.938,
+  "coverage": 0.812,
   "codes_found": [
    "BUSC139",
    "ENGLC1001",
-   "ENGLC101",
    "ENGLC128",
    "ENGLC129",
    "ENGLC133",
    "ENGLC136",
-   "ENGLC140",
    "ENGLC143",
    "ENGLC150",
    "ENGLC155",
@@ -785,11 +786,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "english, associate of arts degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 16,
-  "text_chars": 3499
+  "text_chars": 3475,
+  "text_truncated": false
  },
  {
   "control_number": "18216",
@@ -1315,7 +1321,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.967,
+  "coverage": 0.9,
   "codes_found": [
    "ACCTC100",
    "ACCTC101",
@@ -1341,8 +1347,6 @@
    "CMSTC150",
    "COMMC1000",
    "CYBRC101",
-   "ECONC170",
-   "ECONC175",
    "MGMTC100",
    "MGMTC115",
    "PHILC140"
@@ -1354,11 +1358,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "management, associate of science degree management, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 30,
-  "text_chars": 4348
+  "text_chars": 4338,
+  "text_truncated": false
  },
  {
   "control_number": "20357",
@@ -2308,7 +2317,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.909,
+  "coverage": 0.727,
   "codes_found": [
    "ACCTC116",
    "BUSC100",
@@ -2317,9 +2326,7 @@
    "BUSC118",
    "BUSC150",
    "BUSC283",
-   "BUSC284",
-   "ECONC170",
-   "ECONC175"
+   "BUSC284"
   ],
   "source": {
    "url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/management-certificate-achievement/",
@@ -2328,11 +2335,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 0.5
+    "title": 0.5,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 11,
-  "text_chars": 4348
+  "text_chars": 4338,
+  "text_truncated": false
  },
  {
   "control_number": "30255",
@@ -4091,10 +4103,11 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.583,
+  "coverage": 0.667,
   "codes_found": [
    "BIOLC100",
    "BIOLC100C",
+   "BIOLC100L",
    "BIOLC220",
    "BIOLC225",
    "PSYCC1000",
@@ -4108,11 +4121,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "nutrition and dietetics, associate in science degree for transfer",
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 12,
-  "text_chars": 3313
+  "text_chars": 3310,
+  "text_truncated": false
  },
  {
   "control_number": "41639",
@@ -4180,7 +4198,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.952,
+  "coverage": 1.0,
   "codes_found": [
    "ANTHC100",
    "ANTHC120",
@@ -4195,6 +4213,7 @@
    "FNC177",
    "GEOGC155",
    "GEOLC105",
+   "GEOLC105L",
    "GEOLC106",
    "HISTC115",
    "HISTC123",
@@ -4210,11 +4229,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "anthropology anthropology, associate in arts degree for transfer",
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 21,
-  "text_chars": 3713
+  "text_chars": 3713,
+  "text_truncated": false
  },
  {
   "control_number": "41727",
@@ -4834,12 +4858,13 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.647,
+  "coverage": 0.706,
   "codes_found": [
    "BIOLC180",
    "BIOLC185",
    "ENVSC100",
    "GEOLC105",
+   "GEOLC105L",
    "MATHC140",
    "MATHC180",
    "PHYSC120",
@@ -4855,11 +4880,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "environmental science environmental science, associate in science degree for transfer",
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 17,
-  "text_chars": 3384
+  "text_chars": 3407,
+  "text_truncated": false
  },
  {
   "control_number": "43622",
@@ -5628,11 +5658,12 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.833,
+  "coverage": 0.889,
   "codes_found": [
    "ANTHC100",
    "BIOLC100",
    "BIOLC100C",
+   "BIOLC100L",
    "BIOLC210",
    "BIOLC220",
    "BIOLC225",
@@ -5653,11 +5684,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "public health, associate in science degree for transfer",
+    "section_fit": 0.667,
+    "exact": 0
    }
   },
   "listed": 18,
-  "text_chars": 3381
+  "text_chars": 3378,
+  "text_truncated": false
  },
  {
   "control_number": "46330",

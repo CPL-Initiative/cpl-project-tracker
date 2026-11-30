@@ -49,10 +49,12 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.714,
+  "coverage": 1.0,
   "codes_found": [
+   "ACR11L",
    "ACR15",
    "ACR191",
+   "ACR21L",
    "ACR25",
    "ACR35",
    "ACR45"
@@ -64,11 +66,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "air conditioning and refrigeration, associate in science",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 7,
-  "text_chars": 5838
+  "text_chars": 5838,
+  "text_truncated": false
  },
  {
   "control_number": "06915",
@@ -600,7 +607,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.992,
+  "coverage": 1.0,
   "codes_found": [
    "ADSR101",
    "ADSR104",
@@ -638,6 +645,7 @@
    "COMMR110",
    "COMMR113",
    "DANCR100",
+   "ECER102",
    "ECER106",
    "ECER107",
    "ECER108",
@@ -731,11 +739,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 0,
-    "title": 1.0
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 122,
-  "text_chars": 9832
+  "text_chars": 9832,
+  "text_truncated": false
  },
  {
   "control_number": "18408",
@@ -954,10 +967,12 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.714,
+  "coverage": 1.0,
   "codes_found": [
+   "ACR11L",
    "ACR15",
    "ACR191",
+   "ACR21L",
    "ACR25",
    "ACR35",
    "ACR45"
@@ -969,11 +984,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "air conditioning and refrigeration, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 7,
-  "text_chars": 4402
+  "text_chars": 4402,
+  "text_truncated": false
  },
  {
   "control_number": "22458",
@@ -1533,9 +1553,10 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.875,
+  "coverage": 1.0,
   "codes_found": [
    "ECER100",
+   "ECER102",
    "ECER103",
    "ECER106",
    "ECER107",
@@ -1550,11 +1571,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "early childhood education, associate in science for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 8,
-  "text_chars": 4404
+  "text_chars": 4404,
+  "text_truncated": false
  },
  {
   "control_number": "31938",
@@ -2426,13 +2452,14 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.926,
+  "coverage": 0.963,
   "codes_found": [
    "ANTHR102",
    "ANTHR102H",
    "ARTR140",
    "BIOLC1001",
    "BIOLC1001H",
+   "ECER102",
    "ECER103",
    "ECER106",
    "ECER107",
@@ -2461,11 +2488,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "child and adolescent development, associate in arts for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 27,
-  "text_chars": 5206
+  "text_chars": 5248,
+  "text_truncated": false
  },
  {
   "control_number": "35482",
@@ -2473,13 +2505,14 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.786,
+  "coverage": 0.821,
   "codes_found": [
    "ARTR101",
    "ARTR140",
    "BIOLC1001",
    "BIOLC1001H",
    "BIOLC1001L",
+   "ECER102",
    "EDUR122",
    "EDUR124",
    "ENGLC1000",
@@ -2505,11 +2538,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "elementary teacher education: integrated programs, associate in arts for transfer",
+    "section_fit": 0.75,
+    "exact": 0
    }
   },
   "listed": 28,
-  "text_chars": 5655
+  "text_chars": 5655,
+  "text_truncated": false
  },
  {
   "control_number": "35595",
@@ -3582,9 +3620,10 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.875,
+  "coverage": 1.0,
   "codes_found": [
    "ECER100",
+   "ECER102",
    "ECER103",
    "ECER106",
    "ECER107",
@@ -3599,11 +3638,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "early childhood studies, associate in science",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 8,
-  "text_chars": 5865
+  "text_chars": 5865,
+  "text_truncated": false
  },
  {
   "control_number": "40770",
@@ -3611,9 +3655,10 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.875,
+  "coverage": 1.0,
   "codes_found": [
    "ECER100",
+   "ECER102",
    "ECER103",
    "ECER106",
    "ECER107",
@@ -3628,11 +3673,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "early childhood studies, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 8,
-  "text_chars": 4406
+  "text_chars": 4406,
+  "text_truncated": false
  },
  {
   "control_number": "40862",
@@ -3640,9 +3690,10 @@
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.75,
+  "coverage": 1.0,
   "codes_found": [
    "ECER100",
+   "ECER102",
    "ECER106",
    "ECER111"
   ],
@@ -3653,11 +3704,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "early childhood studies associate teacher, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 4,
-  "text_chars": 4233
+  "text_chars": 4233,
+  "text_truncated": false
  },
  {
   "control_number": "41263",
@@ -4483,7 +4539,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.958,
+  "coverage": 1.0,
   "codes_found": [
    "ARTR101",
    "ARTR140",
@@ -4491,6 +4547,7 @@
    "BIOLC1001H",
    "BIOLC1001L",
    "COMMC1000",
+   "ECER102",
    "EDUR122",
    "EDUR124",
    "ENGLC1000",
@@ -4516,11 +4573,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "elementary teacher education: integrated programs, associate in arts for transfer",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 24,
-  "text_chars": 5655
+  "text_chars": 5655,
+  "text_truncated": false
  },
  {
   "control_number": "45830",
@@ -4742,8 +4804,9 @@
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.8,
+  "coverage": 1.0,
   "codes_found": [
+   "ECER102",
    "ECER103",
    "ECER106",
    "ECER108",
@@ -4756,11 +4819,16 @@
    "text_from": "innerText+tabs",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "early childhood education paraeducator, certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 5,
-  "text_chars": 3964
+  "text_chars": 4006,
+  "text_truncated": false
  },
  {
   "control_number": "46585",

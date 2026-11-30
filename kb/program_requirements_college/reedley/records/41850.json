@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7816,
-    "output_tokens": 1909,
+    "output_tokens": 2044,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,44 +30,49 @@
     "model": null
    }
   ],
-  "output_tokens": 1909,
+  "output_tokens": 2044,
   "output_tokens_details": {
-   "thinking_tokens": 533
+   "thinking_tokens": 626
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06944,
- "ms": 15257,
- "seconds": 15.8,
+ "cost_usd": 0.07214,
+ "ms": 16381,
+ "seconds": 16.8,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 16,
+   "placed": 18,
    "listed": 18,
-   "share": 0.889,
-   "missing": [
-    "MATH5A",
-    "MATH5B"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "MATHC2210",
+     "listed": "MATH5A",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "MATHC2220",
+     "listed": "MATH5B",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 3,
+   "count": 1,
    "codes": [
-    "ENGR40",
-    "MATHC2210",
-    "MATHC2220"
+    "ENGR40"
    ],
    "flagged": [
-    "ENGR40",
-    "MATHC2210",
-    "MATHC2220"
+    "ENGR40"
    ],
    "pass": true
   },
@@ -137,7 +142,7 @@
   },
   "blocks": [
    {
-    "name": "Required Courses",
+    "name": "Required courses",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -221,7 +226,7 @@
       "alternatives": [
        {
         "code": "ENGR 40",
-        "units": 4,
+        "units": null,
         "catalog_addition": true
        }
       ],
@@ -295,20 +300,22 @@
   "missing_explained": [
    {
     "code": "MATH 5A",
-    "why": "not in the text; catalog lists MATH C2210 Calculus I: Early Transcendentals in its place"
+    "why": "not in the text; catalog prints MATH C2210 Calculus I: Early Transcendentals in its place"
    },
    {
     "code": "MATH 5B",
-    "why": "not in the text; catalog lists MATH C2220 Calculus II: Early Transcendentals in its place"
+    "why": "not in the text; catalog prints MATH C2220 Calculus II: Early Transcendentals in its place"
    }
   ],
   "notes": [
-   "The extracted text prints no section heading, award description, outcomes or careers; section_heading uses the program title.",
-   "The required block has no printed name; 'Required Courses' is a descriptive label. Its courses sum to 27 units, which with the 16-18 unit 'Select four courses' block matches the printed Total 43.0-45.0.",
-   "MATH C2210 and MATH C2220 appear to be common-course-numbered replacements for closed-list MATH 5A and MATH 5B.",
-   "CSCI 40 is printed '( same as ENGR 40 )'; ENGR 40 recorded as a cross-listed alternative with catalog_addition true and assumed 4 units (no units printed beside it).",
-   "In the choose-four block, 'CHEM 1A or 3A' (4.0-5.0) and 'CSCI 12 or ENGR 12' (4.0) each count as one choice."
+   "The extracted text prints no section heading or award name; section_heading uses the program title. The page is assumed to show only this certificate's requirements.",
+   "The first block of required courses has no printed name; 'Required courses' is a label supplied by the reviewer. Its courses sum to 27 units, which with the 16-18 units of the 'Select four courses' block matches the printed Total 43.0-45.0.",
+   "CSCI 40 is printed as 'CSCI 40 ( same as ENGR 40 )'; ENGR 40 is recorded as a cross-listed alternative with no units printed and is not in the closed list.",
+   "'CHEM 1A or 3A' (4.0-5.0) and 'CSCI 12 or ENGR 12' (4.0) are each recorded as one choice within the 'Select four courses' block.",
+   "MATH C2210 and MATH C2220 appear to be common-course-numbering replacements for closed-list MATH 5A and MATH 5B.",
+   "No program learning outcomes or careers are printed in the text."
   ]
  },
- "extracted_run": "38843477136"
+ "extracted_run": "46368778147",
+ "catalog_year": "2026-2027"
 }

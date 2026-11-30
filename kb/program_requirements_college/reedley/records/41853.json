@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 7791,
-    "output_tokens": 1774,
+    "output_tokens": 1860,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,44 +30,49 @@
     "model": null
    }
   ],
-  "output_tokens": 1774,
+  "output_tokens": 1860,
   "output_tokens_details": {
-   "thinking_tokens": 462
+   "thinking_tokens": 521
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06664,
- "ms": 13714,
- "seconds": 14.0,
+ "cost_usd": 0.06836,
+ "ms": 14778,
+ "seconds": 15.0,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 16,
+   "placed": 18,
    "listed": 18,
-   "share": 0.889,
-   "missing": [
-    "MATH5A",
-    "MATH5B"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "MATHC2210",
+     "listed": "MATH5A",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "MATHC2220",
+     "listed": "MATH5B",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 3,
+   "count": 1,
    "codes": [
-    "ENGR40",
-    "MATHC2210",
-    "MATHC2220"
+    "ENGR40"
    ],
    "flagged": [
-    "ENGR40",
-    "MATHC2210",
-    "MATHC2220"
+    "ENGR40"
    ],
    "pass": true
   },
@@ -114,7 +119,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Engineering: Computer, A.S. Degree",
+   "section_heading": "Engineering: Computer A.S. Degree",
    "measure": "units",
    "total_units": {
     "min": 43,
@@ -140,7 +145,7 @@
   },
   "blocks": [
    {
-    "name": "Required courses",
+    "name": "Required Courses",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -224,7 +229,7 @@
       "alternatives": [
        {
         "code": "ENGR 40",
-        "units": 4,
+        "units": null,
         "catalog_addition": true
        }
       ],
@@ -298,19 +303,21 @@
   "missing_explained": [
    {
     "code": "MATH 5A",
-    "why": "not in the text; catalog lists MATH C2210 Calculus I: Early Transcendentals in its place"
+    "why": "not in the text; catalog lists MATH C2210 Calculus I: Early Transcendentals instead"
    },
    {
     "code": "MATH 5B",
-    "why": "not in the text; catalog lists MATH C2220 Calculus II: Early Transcendentals in its place"
+    "why": "not in the text; catalog lists MATH C2220 Calculus II: Early Transcendentals instead"
    }
   ],
   "notes": [
-   "The catalog text prints no section heading; section_heading is composed from the program title and award.",
-   "The first block has no printed name; 'Required courses' is a label supplied for it. Its courses sum to 27 units, and 27 + 16-18 matches the printed Total 43.0-45.0, so CHEM 1A or 3A and CSCI 12 or ENGR 12 are read as options within 'Select four courses'.",
-   "CSCI 40 is printed '( same as ENGR 40 )'; ENGR 40 is recorded as a cross-listed alternative with catalog_addition true.",
-   "No program learning outcomes, careers, general education pattern or degree total are printed in the text."
+   "The extracted text prints no section heading; the heading recorded is built from the program title and award.",
+   "The first, unnamed list of courses has no printed block name or rule; it is read as required courses. Its units sum to 27, and with 16-18 from 'Select four courses' this matches the printed 'Total : 43.0- 45.0'.",
+   "CSCI 40 is printed '( same as ENGR 40 )'; ENGR 40 is recorded as a cross-listed alternative with no units of its own printed. It is not in the closed list.",
+   "MATH C2210 and MATH C2220 (common course numbering) appear to replace closed-list MATH 5A and MATH 5B.",
+   "No program learning outcomes, careers, GE pattern or degree total appear in the extracted text."
   ]
  },
- "extracted_run": "38843477136"
+ "extracted_run": "46368778147",
+ "catalog_year": "2026-2027"
 }

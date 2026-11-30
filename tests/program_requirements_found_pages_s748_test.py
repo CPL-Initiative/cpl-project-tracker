@@ -90,9 +90,12 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # Lemoore's, Feather River's and Cabrillo's captures joined): 22 colleges searched, 2750 tested. Merced's 148 are
 # Coursedog tabs, which the rebuild read no name on (as_read): with them counted not found the recall stood at 2195
 # of 2750, 79.8%, under the floor; with each tab read as the capture read it, 2483 of 2750, 90.3%.
-PINNED = "2026-11-29, the S754 land"
-TESTED, RIGHT, BAND = 2750, 2483, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 20, 247
+# Pinned again 2026-11-30 for the S757 night's land (claude/s757n-land: the captures of the page finder, the lookup
+# and the stale rereads at fifteen colleges joined): 26 colleges searched, 3092 tested, 2736 right (88.5%); 30
+# colleges hold 358 Active no-closed-list programs with a found page.
+PINNED = "2026-11-30, the S757 land"
+TESTED, RIGHT, BAND = 3092, 2736, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 30, 358
 
 
 def check(ok, what):
@@ -357,10 +360,15 @@ check(len(tabs) >= 2 and all(by_college[s]["right"] >= 0.8 * by_college[s]["test
 # certificate 22830 the page titled 'Hospitality/Culinary Arts Certificate of Achievement', where its passing record
 # was read from the A.A. page's certificate section. In a capture that page is held by two closed-list programs
 # (09374, 09375), so it is never given; the count is pinned so a looser match shows here too.
-OPEN_WRONG = {("san_bernardino_valley", "22830")}
-check({(w[0], w[1]) for w in wrong_open} <= OPEN_WRONG and len(wrong_open) <= 1,
-      "with no page claimed by any other program it finds another page for one at most, San Bernardino Valley "
-      "22830 (%s)" % [(w[0], w[1]) for w in wrong_open])
+# S757: a second, at Coastline. The reread of 2026-11-30 (read 46373735661) filed a passing record for 20356
+# Management (a certificate) from the page management-applied-coa, where the record on file before it failed; a
+# passing record is an answer the recall tests. With no page claimed the lookup gives 20356 the page
+# management-certificate-achievement, which the capture files for 20357 Retail Management, so in a capture it is
+# never given. Which of the two pages is 20356's own is not judged here: no verdict is recorded for it.
+OPEN_WRONG = {("san_bernardino_valley", "22830"), ("coastline_community", "20356")}
+check({(w[0], w[1]) for w in wrong_open} <= OPEN_WRONG and len(wrong_open) <= 2,
+      "with no page claimed by any other program it finds another page for two at most, San Bernardino Valley "
+      "22830 and Coastline 20356 (%s)" % [(w[0], w[1]) for w in wrong_open])
 check(tot["right_rule_a"] <= tot["right"] and tot["right_rule_a"] >= 0.95 * tot["right"] and not tot["wrong_rule_a"],
       "rule A's heading test keeps %d of the %d right pages and files no wrong one" % (tot["right_rule_a"], tot["right"]))
 

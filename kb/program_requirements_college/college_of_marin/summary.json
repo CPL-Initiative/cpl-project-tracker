@@ -2,21 +2,21 @@
  "college": "College of Marin",
  "programs": 155,
  "with_closed_list": 94,
- "found": 89,
- "extracted": 89,
+ "found": 101,
+ "extracted": 101,
  "errors": 0,
- "passed_machine_checks": 82,
+ "passed_machine_checks": 84,
  "failed": {
-  "coverage": 1,
+  "coverage": 12,
   "invented": 0,
-  "arithmetic": 6,
+  "arithmetic": 7,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.0,
- "cost_usd_filed": 6.13,
- "cost_per_program": 0.0688,
- "extract_calls": null,
+ "cost_usd_run": 0.77,
+ "cost_usd_filed": 6.81,
+ "cost_per_program": 0.0674,
+ "extract_calls": 13,
  "extract_failed": [],
  "not_found": [
   {
@@ -47,5 +47,5 @@
    "status": "Active"
   }
  ],
- "run": "45135695869"
+ "run": "46371045074"
 }

@@ -58,15 +58,15 @@
   },
   "program_titles": {
    "one or mixed": {
-    "right": 1059,
-    "asked": 1915,
-    "share": 0.553,
-    "score": 55
+    "right": 1069,
+    "asked": 1922,
+    "share": 0.556,
+    "score": 56
    },
    "several agree": {
-    "right": 679,
-    "asked": 1073,
-    "share": 0.633,
+    "right": 684,
+    "asked": 1079,
+    "share": 0.634,
     "score": 63
    }
   },
@@ -2251,11 +2251,11 @@
        },
        {
         "title": "Auto Collision 1: Detail Technician",
-        "confidence": 55,
+        "confidence": 56,
         "from": [
          "program_titles"
         ],
-        "why": "program titles: 1 of 7 programs (one or mixed, right 55% of the time)."
+        "why": "program titles: 1 of 7 programs (one or mixed, right 56% of the time)."
        },
        {
         "title": "Automotive Collision Repair",
@@ -3447,11 +3447,11 @@
        },
        {
         "title": "ESL Milestone - Language Arts, Oral Communication",
-        "confidence": 55,
+        "confidence": 56,
         "from": [
          "program_titles"
         ],
-        "why": "program titles: 1 of 2 programs (one or mixed, right 55% of the time)."
+        "why": "program titles: 1 of 2 programs (one or mixed, right 56% of the time)."
        }
       ],
       "search": {
@@ -8372,11 +8372,11 @@
        },
        {
         "title": "Aircraft Power Plant Technician",
-        "confidence": 55,
+        "confidence": 56,
         "from": [
          "program_titles"
         ],
-        "why": "program titles: 1 of 3 programs (one or mixed, right 55% of the time)."
+        "why": "program titles: 1 of 3 programs (one or mixed, right 56% of the time)."
        }
       ],
       "search": {

@@ -5,17 +5,17 @@
  "found": 152,
  "extracted": 162,
  "errors": 0,
- "passed_machine_checks": 127,
+ "passed_machine_checks": 130,
  "failed": {
   "coverage": 20,
   "invented": 0,
-  "arithmetic": 32,
-  "repeated": 1,
+  "arithmetic": 29,
+  "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.41,
- "cost_usd_filed": 8.93,
- "cost_per_program": 0.0551,
+ "cost_usd_run": 0.73,
+ "cost_usd_filed": 8.97,
+ "cost_per_program": 0.0553,
  "extract_calls": 8,
  "extract_failed": [],
  "not_found": [
@@ -179,5 +179,57 @@
    "status": "Active - Teachout Only"
   }
  ],
- "run": "46201815034"
+ "run": "46373735661",
+ "kept_no_read": [
+  {
+   "control_number": "03724",
+   "title": "Supervision",
+   "award": "A.A. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "no page read names the program",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-applied-as/",
+   "filed_run": "38445051060"
+  },
+  {
+   "control_number": "11459",
+   "title": "Entrepreneurship & Small Business Management",
+   "award": "A.A. Degree",
+   "method": "page_claimed",
+   "status": "Active",
+   "why": "its pages went to other programs",
+   "lost_pages": [
+    "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/"
+   ],
+   "passing": false,
+   "filed_source_url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/management/supply-chain-management-associate-science-degree/",
+   "filed_run": "38445051060"
+  },
+  {
+   "control_number": "18054",
+   "title": "Physical Education and Health",
+   "award": "A.A. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "no page read names the program",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://catalog.cccd.edu/coastline/general-education/associate-degree/",
+   "filed_run": "38445051060"
+  },
+  {
+   "control_number": "20353",
+   "title": "Supervision",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "no page read names the program",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://catalog.cccd.edu/coastline/pathways/business-operations-management/business/business-applied-as/",
+   "filed_run": "38445051060"
+  }
+ ]
 }

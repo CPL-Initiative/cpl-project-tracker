@@ -287,15 +287,38 @@
   "title": "Real Estate",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/academic-departments/business-administration/real-estate-as/",
+   "title": "Real Estate, Associate of Science (AS) < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3067,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/academic-departments/business-administration/real-estate-as/",
+    "title": "Real Estate, Associate of Science (AS) < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -589,15 +612,38 @@
   "title": "Drafting/CAD",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/academic-departments/drafting-cad/drafting-cad-as/",
+   "title": "Drafting/CAD, Associate of Science (AS) < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3383,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/academic-departments/drafting-cad/drafting-cad-as/",
+    "title": "Drafting/CAD, Associate of Science (AS) < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -739,15 +785,38 @@
   "title": "Commercial Music",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/academic-departments/music/commercial-music-certificate-achievement/",
+   "title": "Commercial Music, Certificate of Achievement (C) < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2711,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/academic-departments/music/commercial-music-certificate-achievement/",
+    "title": "Commercial Music, Certificate of Achievement (C) < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2449,15 +2518,38 @@
   "title": "Chicano Studies",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/academic-departments/american-ethnic-studies/chicano-studies-aa/",
+   "title": "Chicano Studies, Associate of Arts (AA) < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3262,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/academic-departments/american-ethnic-studies/chicano-studies-aa/",
+    "title": "Chicano Studies, Associate of Arts (AA) < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2465,15 +2557,38 @@
   "title": "Native American Studies",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/academic-departments/american-ethnic-studies/native-american-studies-aa/",
+   "title": "Native American Studies, Associate of Arts (AA) < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2977,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/academic-departments/american-ethnic-studies/native-american-studies-aa/",
+    "title": "Native American Studies, Associate of Arts (AA) < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -3063,15 +3178,38 @@
   "title": "International Business",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/academic-departments/international-business/international-business-as/",
+   "title": "International Business, Associate of Science (AS) < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4369,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/academic-departments/international-business/international-business-as/",
+    "title": "International Business, Associate of Science (AS) < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -4120,15 +4258,38 @@
   "title": "Liberal Arts and Sciences: Science & Mathematics Emphasis",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/academic-departments/liberal-arts-sciences/liberal-arts-sciences-aa-science-mathematics-emphasis/",
+   "title": "Liberal Arts and Sciences, Associate of Arts (AA): Science and Mathematics Emphasis < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 8482,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/academic-departments/liberal-arts-sciences/liberal-arts-sciences-aa-science-mathematics-emphasis/",
+    "title": "Liberal Arts and Sciences, Associate of Arts (AA): Science and Mathematics Emphasis < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -7886,15 +8047,38 @@
   "title": "Research Specialist",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/career-skills/research-specialist-certificate-completion/",
+   "title": "Research Specialist, Certificate of Completion < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1748,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/sel/career-skills/research-specialist-certificate-completion/",
+    "title": "Research Specialist, Certificate of Completion < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -7931,12 +8115,22 @@
   "title": "Strategic Marketing",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/career-skills/strategic-marketing-certificate-completion/",
+   "title": "Strategic Marketing, Certificate of Completion < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 4,
-  "text_chars": 0
+  "text_chars": 1820,
+  "text_truncated": false
  },
  {
   "control_number": "35509",
@@ -7999,15 +8193,38 @@
   "title": "ESL Level 4",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level4-certificate-competency/",
+   "title": "ESL Level 4, Certificate of Competency < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2251,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level4-certificate-competency/",
+    "title": "ESL Level 4, Certificate of Competency < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -8015,15 +8232,38 @@
   "title": "ESL Level 2",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level2-certificate-competency/",
+   "title": "ESL Level 2, Certificate of Competency < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1871,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level2-certificate-competency/",
+    "title": "ESL Level 2, Certificate of Competency < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -8031,15 +8271,38 @@
   "title": "ESL Level 3",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level3-certificate-competency/",
+   "title": "ESL Level 3, Certificate of Competency < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1959,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-level3-certificate-competency/",
+    "title": "ESL Level 3, Certificate of Competency < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -8047,15 +8310,38 @@
   "title": "ESL Literacy",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-literacy-certificate-competency/",
+   "title": "ESL Literacy, Certificate of Competency < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1559,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/sel/esl-noncredit/esl-literacy-certificate-competency/",
+    "title": "ESL Literacy, Certificate of Competency < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -8790,15 +9076,38 @@
   "title": "Windows Server Administration",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/career-skills/windows-server-administration-certificate-completion/",
+   "title": "Windows Server Administration, Certificate of Completion < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1674,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/sel/career-skills/windows-server-administration-certificate-completion/",
+    "title": "Windows Server Administration, Certificate of Completion < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -8806,15 +9115,38 @@
   "title": "VMware vSphere Install, Configure, Manage",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/career-skills/vmware-vsphere-install-configure-manage-certificate-completion/",
+   "title": "VMware vSphere Install, Configure, Manage, Certificate of Completion < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1611,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/sel/career-skills/vmware-vsphere-install-configure-manage-certificate-completion/",
+    "title": "VMware vSphere Install, Configure, Manage, Certificate of Completion < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -8966,15 +9298,38 @@
   "title": "Windows Desktop Administration",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/career-skills/windows-desktop-administration-certificate-completion/",
+   "title": "Windows Desktop Administration, Certificate of Completion < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1618,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/sel/career-skills/windows-desktop-administration-certificate-completion/",
+    "title": "Windows Desktop Administration, Certificate of Completion < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -9053,15 +9408,38 @@
   "title": "Fundamentals of Graphic and Web Design (Bilingual)",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/career-skills/fundamentals-of-graphic-and-web-design-bilingual-certificate-completion/",
+   "title": "Fundamentals of Graphic and Web Design (Bilingual), Certificate of Completion < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1610,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/sel/career-skills/fundamentals-of-graphic-and-web-design-bilingual-certificate-completion/",
+    "title": "Fundamentals of Graphic and Web Design (Bilingual), Certificate of Completion < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -9303,15 +9681,38 @@
   "title": "Office Computer Applications (Bilingual)",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-bilingual-certificate-completion/",
+   "title": "Office Computer Applications (Bilingual), Certificate of Completion < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2174,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/sel/career-skills/office-computer-applications-bilingual-certificate-completion/",
+    "title": "Office Computer Applications (Bilingual), Certificate of Completion < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -9319,12 +9720,22 @@
   "title": "Green Documents: Documents for the Environment",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/career-skills/green-documents-documents-for-the-environment-nc-completion/",
+   "title": "Green Documents: Documents for the Environment, Certificate of Completion < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 1727,
+  "text_truncated": false
  },
  {
   "control_number": "36840",
@@ -10130,15 +10541,38 @@
   "title": "Leader for Diversity, Equity, and Inclusion",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.sbcc.edu/sel/career-skills/leader-for-diversity-equity-and-inclusion-certificate-completion/",
+   "title": "Leader for Diversity, Equity, and Inclusion, Certificate of Completion < CourseLeaf",
+   "h1": "Santa Barbara City College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1769,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 223 of 241 closed-list programs on their own page, 0 on another program's and 3 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.sbcc.edu/sel/career-skills/leader-for-diversity-equity-and-inclusion-certificate-completion/",
+    "title": "Leader for Diversity, Equity, and Inclusion, Certificate of Completion < CourseLeaf",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 93,
+   "below_floor": "the matcher found 230 of 243 closed-list programs on their own page, 0 on another program's and 3 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {

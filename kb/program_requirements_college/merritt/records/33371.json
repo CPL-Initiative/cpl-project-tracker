@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 10044,
-    "output_tokens": 4298,
+    "output_tokens": 4167,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 4298,
+  "output_tokens": 4167,
   "output_tokens_details": {
-   "thinking_tokens": 1259
+   "thinking_tokens": 1158
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.12614,
- "ms": 30696,
- "seconds": 31.5,
+ "cost_usd": 0.12352,
+ "ms": 30755,
+ "seconds": 31.6,
  "parts": null,
  "error": null,
  "score": {
@@ -158,7 +158,7 @@
   },
   "blocks": [
    {
-    "name": "Required Courses: Select 18 Major Requirement Units from at least 3 different disciplines",
+    "name": "Select 18 Major Requirement Units from at least 3 different disciplines",
     "rule": "choose_units",
     "minimum": 18,
     "option_group": null,
@@ -252,6 +252,11 @@
         "code": "ASAME 019",
         "units": null,
         "catalog_addition": true
+       },
+       {
+        "code": "M/LAT 006",
+        "units": 3,
+        "catalog_addition": false
        },
        {
         "code": "NATAM 019",
@@ -471,13 +476,6 @@
       "catalog_addition": false
      },
      {
-      "code": "M/LAT 006",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "M/LAT 012",
       "units": 3,
       "units_max": null,
@@ -580,13 +578,15 @@
   "course_outcomes": [],
   "missing_explained": [],
   "notes": [
-   "The 18 major units must come from at least 3 different disciplines; this constraint is not captured by the block structure.",
-   "Cross-listed 'same as' courses (M/LAT 032, ASAME 019, NATAM 019, ENVST 012, BIOL 027) are recorded as alternatives with catalog_addition true; units are not printed beside them so they are null.",
-   "AFRAM 019 and M/LAT 006 are printed as separate rows but the catalog states they are the same course (credit: 1 course); both are kept as separate entries as printed.",
-   "Page prints Major Requirement Units 18, General Education Units 21, Elective Units 21, Total Units 60; the 21 elective units are recorded as degree_elective_units. No GE pattern is named.",
-   "Catalog text is truncated in the Program Description; no career opportunities or program learning outcomes appear in the provided text.",
-   "Several courses are marked '( Historical )' in the catalog (e.g., ADJUS 022, ADJUS 025, ADJUS 063, CHDEV 051, CHDEV 053, COMM 010, COMM 019, COSER 029, ENVMT 002, PSYCH 012, PSYCH 028, SOC 001); reviewer may wish to confirm they are still offered."
+   "Block heading 'Required Courses: 18.0' with rule 'Select 18 Major Requirement Units from at least 3 different disciplines'; the 3-discipline constraint is not captured by the rule field.",
+   "M/LAT 006 is printed as its own row as well as cross-listed with AFRAM 019 ('AFRAM 19 is the same as ASAME 19, M/LAT 6, & NATAM 19; credit: 1 course'); recorded once as an alternative of AFRAM 019 to avoid double-listing.",
+   "Cross-listed 'same as' courses (M/LAT 032, ASAME 019, NATAM 019, ENVST 012, BIOL 027) recorded as alternatives with catalog_addition true; their units are not printed beside them.",
+   "AFRAM 030 is printed in the list but not in the closed list (catalog_addition true).",
+   "Summary prints Major Requirement Units 18, General Education Units 21, Elective Units 21, Total Units 60; electives recorded in degree_elective_units. No GE pattern is named.",
+   "Several listed courses are marked '( Historical )' in the catalog.",
+   "Text is cut off in the Program Description; no program learning outcomes or careers appear in the supplied text."
   ]
  },
- "extracted_run": "38935152199"
+ "extracted_run": "46373479335",
+ "catalog_year": "2026-2027"
 }

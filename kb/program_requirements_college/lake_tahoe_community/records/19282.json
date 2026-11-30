@@ -1,0 +1,251 @@
+{
+ "college": "Lake Tahoe Community College",
+ "control_number": "19282",
+ "shape": "certificate",
+ "title": "Culinary Arts: Wine Studies",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://ltcc.elumenapp.com/catalog/2026-2027/program/culinary-arts-wine-studies-certificate-summer-2021",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6598,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6598,
+    "output_tokens": 1357,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1357,
+  "output_tokens_details": {
+   "thinking_tokens": 392
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05353,
+ "ms": 12089,
+ "seconds": 12.7,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 8,
+   "codes": [
+    "CUL101",
+    "CUL102",
+    "CUL104",
+    "CUL106",
+    "CUL120",
+    "CUL125",
+    "CUL128",
+    "CUL226"
+   ],
+   "flagged": [
+    "CUL101",
+    "CUL102",
+    "CUL104",
+    "CUL106",
+    "CUL120",
+    "CUL125",
+    "CUL128",
+    "CUL226"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    27.0,
+    31.5
+   ],
+   "stated": [
+    27.0,
+    27.5
+   ],
+   "against": "program",
+   "why": [],
+   "meets": true
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Culinary Arts: Wine Studies Certificate",
+   "measure": "units",
+   "total_units": {
+    "min": 27,
+    "max": 27.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Utilize a knife to fabricate a variety of food products for the purpose of preparing the foods for cooking and consumption.",
+    "Prepare soups, salads, meats, grains, vegetables, and potatoes.",
+    "Practice the principles of sanitation and food safety to prevent the spread of food-borne illness.",
+    "Experience and evaluate the sensory aspects of wine."
+   ],
+   "careers": [
+    "Culinary Arts industry"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Complete all of the following",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 23,
+     "max": 23
+    },
+    "courses": [
+     {
+      "code": "CUL101",
+      "units": 2.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CUL102",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CUL120",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CUL125",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CUL128",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CUL226",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Complete at least one of the following rules",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 8.5
+    },
+    "courses": [
+     {
+      "code": "CUL104",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CUL106",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The closed list is empty; every course is recorded with catalog_addition true.",
+   "The second block prints a total of 4-8.5, which would allow both courses. The program total of 27-27.5 matches the 23-unit core plus one course (4 or 4.5).",
+   "The description says students must also complete the Short-Term Departmental Certificate to finish this certificate. That requirement is not listed as courses in this section.",
+   "The program description appears to be shared across several culinary certificates of achievement. The first three learning outcomes are general culinary outcomes; they were recorded as printed for this award.",
+   "The career entry 'Culinary Arts industry' is taken from 'lead to employment within the Culinary Arts industry'. A reviewer should confirm it counts as a career field."
+  ]
+ },
+ "extracted_run": "46367321840",
+ "catalog_year": "2026-2027"
+}

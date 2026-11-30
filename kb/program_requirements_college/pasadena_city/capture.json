@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 367,
  "with_closed_list": 318,
- "started": "2026-11-25T08:45:31Z",
+ "started": "2026-11-30T07:26:20Z",
  "scope": null,
  "sitemap": {
   "url": "https://curriculum.pasadena.edu/sitemap.xml",
@@ -36,9 +36,9 @@
  },
  "catalog_lookup": {
   "self_test": {
-   "tested": 118,
-   "hits": 105,
-   "recall": 0.89,
+   "tested": 119,
+   "hits": 106,
+   "recall": 0.891,
    "false": 0,
    "false_off_own": 4,
    "false_no_claims": 4,
@@ -104,422 +104,608 @@
     }
    ],
    "searches": false,
+   "score": 86,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 49,
   "by_result": {
-   "not_searched": 49
+   "not_matched": 40,
+   "found": 9
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
-   {
-    "control_number": "03104",
-    "title": "ACCOUNTING - CERTIFIED BOOKKEEPER",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03140",
-    "title": "NURSING - VOCATIONAL NURSING",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03148",
-    "title": "Fashion",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03150",
-    "title": "Paralegal Studies",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "03172",
-    "title": "Cosmetology",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "09345",
-    "title": "ELECTRICAL TECHNOLOGY",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "09361",
-    "title": "MEDICAL ASSISTING - MEDICAL OFFICE ADMINISTRATION",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "09362",
-    "title": "MEDICAL ASSISTING - MEDICAL INSURANCE BILLER",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "10335",
-    "title": "Applied Arts Divisional Major",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "11544",
-    "title": "CHDV: Preschool Music Education",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "14689",
-    "title": "AUTOMOTIVE TECHNOLOGY - POWERTRAIN TECHNICIAN",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "15431",
-    "title": "Construction Welding",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "15432",
-    "title": "Gas Tungsten & Gas Metal Welding",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
+  "found": 9,
+  "found_active": 9,
+  "found_pages": 9,
+  "found_programs": [
    {
     "control_number": "16371",
     "title": "Fashion Assistant",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://curriculum.pasadena.edu/academic-programs/fashion/fashion-assistant-cert-achievement/",
+    "h1": "",
+    "page_title": "Fashion Assistant – Certificate of Achievement | Pasadena City College Academic Catalog",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "19240",
     "title": "Communication Arts",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "19241",
-    "title": "Engineering and Technology",
-    "award": "A.A. Degree",
-    "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://curriculum.pasadena.edu/academic-programs/communication-studies/communication-arts-aa/",
+    "h1": "",
+    "page_title": "Communication Arts – Associate in Arts Degree | Pasadena City College Academic Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "19243",
     "title": "Gender, Ethnicity and Multicultural Studies",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://curriculum.pasadena.edu/academic-programs/gender-ethnicity-multicultural-studies/gender-ethnicity-multicultural-studies-aa/",
+    "h1": "",
+    "page_title": "Gender, Ethnicity, and Multicultural Studies – Associate in Arts Degree | Pasadena City College Academic Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "19245",
     "title": "Music",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22579",
-    "title": "ACCOUNTING - CERTIFIED BOOKKEEPER",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22595",
-    "title": "VIDEO PRODUCTION",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22604",
-    "title": "ELECTRICAL TECHNOLOGY",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22619",
-    "title": "Construction Welding",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22620",
-    "title": "Gas Tungsten & Gas Metal Welding",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22632",
-    "title": "MEDICAL ASSISTING - MEDICAL INSURANCE BILLER",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22636",
-    "title": "NURSING - VOCATIONAL NURSING",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22640",
-    "title": "Fashion",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22644",
-    "title": "CHDV: Preschool Music Education",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22650",
-    "title": "Paralegal Studies",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22653",
-    "title": "Cosmetology",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "24043",
-    "title": "Business Office Systems Program",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://curriculum.pasadena.edu/academic-programs/music/music-aa/",
+    "h1": "",
+    "page_title": "Music – Associate in Arts Degree | Pasadena City College Academic Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "31586",
     "title": "TELEVISION AND RADIO - VIDEO POST PRODUCTION",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://curriculum.pasadena.edu/academic-programs/television-radio/television-radio-video-post-production-cert-achievement/",
+    "h1": "",
+    "page_title": "Television and Radio – Video Post-Production – Certificate of Achievement | Pasadena City College Academic Catalog",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "32020",
     "title": "ARCHITECTURE",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "32764",
-    "title": "Certificate of Completion in Secondary Education",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33406",
-    "title": "BASIC WORKFORCE READINESS FOR DEVELOPMENTALLY DISABLED ADULTS",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33408",
-    "title": "FAMILY HOME CHILD CARE PROVIDER",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33409",
-    "title": "FAMILY HOME CHILD CARE PROVIDER - BI",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33410",
-    "title": "GENERAL EDUCATION DIPLOMA",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33411",
-    "title": "GENERAL EDUCATION DIPLOMA - BILINGUAL",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33414",
-    "title": "INTRODUCTION TO STARTING A SMALL BUSINESS - BI",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33415",
-    "title": "VESL GREEN CONSTRUCTION",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://curriculum.pasadena.edu/academic-programs/architecture/architecture-aa/",
+    "h1": "",
+    "page_title": "Architecture – Associate in Arts Degree | Pasadena City College Academic Catalog",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "33419",
     "title": "WORKPLACE READINESS",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33558",
-    "title": "INTRODUCTION TO STARTING A SMALL BUSINESS",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33559",
-    "title": "INTRODUCTION TO MEDICAL INTERPRETATION AND TRANSLATION",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33695",
-    "title": "CHILD CARE PROVIDER",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33696",
-    "title": "INTRODUCTION TO LEGAL INTERPRETATION AND TRANSLATION",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33738",
-    "title": "COMPUTER KEYBOARDING",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "33740",
-    "title": "COMPUTER SKILLS",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/workplace-readiness-cert-completion/",
+    "h1": "",
+    "page_title": "Workplace Readiness – Certificate of Completion | Pasadena City College Academic Catalog",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
    },
    {
     "control_number": "35860",
     "title": "ESLN INTERMEDIATE ORAL COMMUNICATION SKILLS",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-intermediate-oral-communication-skills-cert-competency/",
+    "h1": "",
+    "page_title": "ESLN Intermediate Oral Communication Skills - Certificate of Competency | Pasadena City College Academic Catalog",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
    },
    {
     "control_number": "36194",
     "title": "COMPUTER SKILLS 2",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 105 of 118 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/computer-skills-2-cert-completion/",
+    "h1": "",
+    "page_title": "Computer Skills 2 – Certificate of Completion | Pasadena City College Academic Catalog",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "03104",
+    "title": "ACCOUNTING - CERTIFIED BOOKKEEPER",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 22579 (ACCOUNTING - CERTIFIED BOOKKEEPER)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/accounting/accounting-certified-bookkeeper-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "03140",
+    "title": "NURSING - VOCATIONAL NURSING",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 22636 (NURSING - VOCATIONAL NURSING)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/nursing/nursing-vn-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "03148",
+    "title": "Fashion",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "03150",
+    "title": "Paralegal Studies",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 22650 (Paralegal Studies)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/legal-studies/paralegal-studies-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "03172",
+    "title": "Cosmetology",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 22653 (Cosmetology)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/cosmetology/cosmetology-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "09345",
+    "title": "ELECTRICAL TECHNOLOGY",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 22604 (ELECTRICAL TECHNOLOGY)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/electrical-electronic-technology/electrical-technology-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "09361",
+    "title": "MEDICAL ASSISTING - MEDICAL OFFICE ADMINISTRATION",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "09362",
+    "title": "MEDICAL ASSISTING - MEDICAL INSURANCE BILLER",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "10335",
+    "title": "Applied Arts Divisional Major",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11544",
+    "title": "CHDV: Preschool Music Education",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "14689",
+    "title": "AUTOMOTIVE TECHNOLOGY - POWERTRAIN TECHNICIAN",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 22613 (Automotive Technology - Powertrain Technician)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/automotive-technology/automotive-technology-powertrain-technician-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "15431",
+    "title": "Construction Welding",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 22619 (Construction Welding)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/welding/construction-welding-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "15432",
+    "title": "Gas Tungsten & Gas Metal Welding",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 22620 (Gas Tungsten & Gas Metal Welding)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/welding/gas-tungsten-gas-metal-welding-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "19241",
+    "title": "Engineering and Technology",
+    "award": "A.A. Degree",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22579",
+    "title": "ACCOUNTING - CERTIFIED BOOKKEEPER",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 03104 (ACCOUNTING - CERTIFIED BOOKKEEPER)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/accounting/accounting-certified-bookkeeper-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "22595",
+    "title": "VIDEO PRODUCTION",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 09338 (VIDEO PRODUCTION)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/television-radio/video-production-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "22604",
+    "title": "ELECTRICAL TECHNOLOGY",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 09345 (ELECTRICAL TECHNOLOGY)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/electrical-electronic-technology/electrical-technology-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "22619",
+    "title": "Construction Welding",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 15431 (Construction Welding)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/welding/construction-welding-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "22620",
+    "title": "Gas Tungsten & Gas Metal Welding",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 15432 (Gas Tungsten & Gas Metal Welding)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/welding/gas-tungsten-gas-metal-welding-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "22632",
+    "title": "MEDICAL ASSISTING - MEDICAL INSURANCE BILLER",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22636",
+    "title": "NURSING - VOCATIONAL NURSING",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 03140 (NURSING - VOCATIONAL NURSING)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/nursing/nursing-vn-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "22640",
+    "title": "Fashion",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22644",
+    "title": "CHDV: Preschool Music Education",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22650",
+    "title": "Paralegal Studies",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 03150 (Paralegal Studies)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/legal-studies/paralegal-studies-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "22653",
+    "title": "Cosmetology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "page_shared_by_awards 03172 (Cosmetology)",
+    "url": "https://curriculum.pasadena.edu/academic-programs/cosmetology/cosmetology-as-cert-achievement/",
+    "h1": "",
+    "awards": [
+     "as",
+     "coa"
+    ]
+   },
+   {
+    "control_number": "24043",
+    "title": "Business Office Systems Program",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "32764",
+    "title": "Certificate of Completion in Secondary Education",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33406",
+    "title": "BASIC WORKFORCE READINESS FOR DEVELOPMENTALLY DISABLED ADULTS",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33408",
+    "title": "FAMILY HOME CHILD CARE PROVIDER",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33409",
+    "title": "FAMILY HOME CHILD CARE PROVIDER - BI",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33410",
+    "title": "GENERAL EDUCATION DIPLOMA",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33411",
+    "title": "GENERAL EDUCATION DIPLOMA - BILINGUAL",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33414",
+    "title": "INTRODUCTION TO STARTING A SMALL BUSINESS - BI",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33415",
+    "title": "VESL GREEN CONSTRUCTION",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33558",
+    "title": "INTRODUCTION TO STARTING A SMALL BUSINESS",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33559",
+    "title": "INTRODUCTION TO MEDICAL INTERPRETATION AND TRANSLATION",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33695",
+    "title": "CHILD CARE PROVIDER",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33696",
+    "title": "INTRODUCTION TO LEGAL INTERPRETATION AND TRANSLATION",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33738",
+    "title": "COMPUTER KEYBOARDING",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "33740",
+    "title": "COMPUTER SKILLS",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 249,
+   "right": 71,
+   "wrong": 1,
+   "not_found": 177,
+   "recall": 0.285,
+   "wrongs": [
+    {
+     "control_number": "41027",
+     "title": "Geographic Information Systems",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://curriculum.pasadena.edu/academic-programs/geography/geotech-gis-occupational-skills-cert/",
+     "read_from": "https://curriculum.pasadena.edu/academic-programs/geography/geographic-information-systems-and-technology-as-certificate-of-achievement/"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "41027",
+     "title": "Geographic Information Systems",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://curriculum.pasadena.edu/academic-programs/geography/geotech-gis-occupational-skills-cert/",
+     "read_from": "https://curriculum.pasadena.edu/academic-programs/geography/geographic-information-systems-and-technology-as-certificate-of-achievement/"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 29,
+   "filed": 6,
+   "unfiled": {
+    "rule B": 3
+   }
+  }
  },
  "loads": 404,
- "seconds": 1985.8,
- "found": 299,
+ "seconds": 1945.2,
+ "found": 306,
  "by_method": {
-  "no_closed_list": 49,
-  "not_found": 10,
+  "catalog_lookup": 6,
+  "no_closed_list": 43,
+  "not_found": 9,
   "page_claimed": 9,
-  "sitemap_page": 299
+  "sitemap_page": 300
  },
  "shared_pages": {
   "https://curriculum.pasadena.edu/academic-programs/business-administration/business-administration-financial-investments-as-cert-achievement/": [
@@ -1052,42 +1238,6 @@
    "status": "Active"
   },
   {
-   "control_number": "42196",
-   "title": "ESLN Advanced Condensed (Levels 4-5)",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-advanced-condensed-levels-4-5-cert-competency/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3719,
-     "content": 31098,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Print",
-      147
-     ],
-     [
-      "Close this window",
-      65
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "42197",
    "title": "ESLN Beginning - Intermediate Condensed (Levels 1-3)",
    "award": "Noncredit program",
@@ -1233,37 +1383,92 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/pasadena_city",
-  "kept": 297,
+  "kept": 299,
   "kept_moved": 0,
-  "programs": 2,
+  "programs": 7,
   "list": [
    {
-    "control_number": "33404",
-    "title": "ADULT BASIC EDUCATION",
-    "award": "Noncredit program",
-    "url": "https://curriculum.pasadena.edu/noncredit-division/elementary-secondary-basic-skills/adult-basic-education-cert-competency/",
-    "coverage": 1.0,
-    "was_url": "https://curriculum.pasadena.edu/noncredit-courses/abe/",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "control_number": "16371",
+    "title": "Fashion Assistant",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://curriculum.pasadena.edu/academic-programs/fashion/fashion-assistant-cert-achievement/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "33699",
-    "title": "PERSONAL CARE ATTENDANT",
-    "award": null,
-    "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/personal-care-attendant-cert-completion/",
-    "coverage": 1.0,
-    "was_url": "https://curriculum.pasadena.edu/noncredit-courses/pcan/",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "control_number": "19243",
+    "title": "Gender, Ethnicity and Multicultural Studies",
+    "award": "A.A. Degree",
+    "url": "https://curriculum.pasadena.edu/academic-programs/gender-ethnicity-multicultural-studies/gender-ethnicity-multicultural-studies-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "31586",
+    "title": "TELEVISION AND RADIO - VIDEO POST PRODUCTION",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://curriculum.pasadena.edu/academic-programs/television-radio/television-radio-video-post-production-cert-achievement/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "33419",
+    "title": "WORKPLACE READINESS",
+    "award": "Noncredit program",
+    "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/workplace-readiness-cert-completion/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "35860",
+    "title": "ESLN INTERMEDIATE ORAL COMMUNICATION SKILLS",
+    "award": "Noncredit program",
+    "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-intermediate-oral-communication-skills-cert-competency/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "36194",
+    "title": "COMPUTER SKILLS 2",
+    "award": "Noncredit program",
+    "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/computer-skills-2-cert-completion/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "42196",
+    "title": "ESLN Advanced Condensed (Levels 4-5)",
+    "award": "Noncredit program",
+    "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-advanced-condensed-levels-4-5-cert-competency/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "33404",
-   "33699"
+   "16371",
+   "19243",
+   "31586",
+   "33419",
+   "35860",
+   "36194",
+   "42196"
   ],
   "not_named": [],
   "refused_passing": [],
@@ -1438,6 +1643,10 @@
    "sha256": "5596a389f9dc5d38668c0c8386acb71b539d8eb0f075144557d0900b3b98d789",
    "url": "https://curriculum.pasadena.edu/academic-programs/automotive-technology/automotive-technology-engine-performance-technician-ase-cert-achievement/"
   },
+  "16371": {
+   "sha256": "aea266cb68c6f496862ce2e1f7474f63c524731c641bd9ea69424539738f7616",
+   "url": "https://curriculum.pasadena.edu/academic-programs/fashion/fashion-assistant-cert-achievement/"
+  },
   "16605": {
    "sha256": "5653fa9a337047550428c201219047440bb15df0fc862a42dfb73e1433c9aa2b",
    "url": "https://curriculum.pasadena.edu/academic-programs/biological-technology/biological-technology-laboratory-assistant-cert-achievement/"
@@ -1457,6 +1666,10 @@
   "19242": {
    "sha256": "188476e3ba9b857307bc3fa9f3e01cb2c645d79c713438b7d1383d6b6d37ca54",
    "url": "https://curriculum.pasadena.edu/academic-programs/english/english-literature-aa/"
+  },
+  "19243": {
+   "sha256": "13e74cb44c93d61622b01c10f2dc0e88f09461d57980534b5cb9d625192d9486",
+   "url": "https://curriculum.pasadena.edu/academic-programs/gender-ethnicity-multicultural-studies/gender-ethnicity-multicultural-studies-aa/"
   },
   "19244": {
    "sha256": "28c1042c1b427c36d545ba1280db54883a9e955cfcf2db1a33e96f4f6fb4f44d",
@@ -1742,6 +1955,10 @@
    "sha256": "42c43fb8f586eea49b7228a5959edfcf9c38e3a37cac402c8a4386362cad2e18",
    "url": "https://curriculum.pasadena.edu/academic-programs/english/english-aat/"
   },
+  "31586": {
+   "sha256": "74682c3feafaa787b1219d5b796b048a9db3f05be4c6289c13d97dbb6d3087d1",
+   "url": "https://curriculum.pasadena.edu/academic-programs/television-radio/television-radio-video-post-production-cert-achievement/"
+  },
   "31599": {
    "sha256": "473e0f30b709b9121498662c6fc9af35b73dfd1cf85fc114eb77ab37a207550d",
    "url": "https://curriculum.pasadena.edu/noncredit-courses/ahsd/"
@@ -1805,6 +2022,10 @@
   "33418": {
    "sha256": "8d2f604fc6b67ee9570699f4206f3bc4500d6f4cdb3e766cc0c4ffbc2d9603eb",
    "url": "https://curriculum.pasadena.edu/noncredit-division/vocational-english-second-language/vesl-health-care-cert-competency/"
+  },
+  "33419": {
+   "sha256": "1ed4b3b5d2fc4051ed4a6b2d1c9a91f613c1ac35421f6c98fcd1ae1fc4bff529",
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/workplace-readiness-cert-completion/"
   },
   "33544": {
    "sha256": "0d98b7e9ea79150eeb0c56c80af38f07fdb52ad20637735bed9e3a4ea443eccf",
@@ -1878,6 +2099,10 @@
    "sha256": "629d625876dd55a60733965ecdcfd3a25e76e2d3cf1152e0bd7b90cea37f321e",
    "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-advanced-oral-communication-skills-cert-competency/"
   },
+  "35860": {
+   "sha256": "cd97e61c7e9f309e3a38e15757e9fb0cc2e933b80690fdbceccfd40d8429ecbf",
+   "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-intermediate-oral-communication-skills-cert-competency/"
+  },
   "35861": {
    "sha256": "2750d8139291ad0f2421b0a92dcf1aa150b6748227d421887cea420be059fa80",
    "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-intermediate-written-communication-skills-cert-competency/"
@@ -1909,6 +2134,10 @@
   "36087": {
    "sha256": "2d1577565debbc3c780e8247b08e322176c9213ccaa9283559851715838361bf",
    "url": "https://curriculum.pasadena.edu/academic-programs/computer-information-systems/computer-information-systems--computer-retail-sales-support-as-cert-achievement/"
+  },
+  "36194": {
+   "sha256": "0ddd0ca0a121b61af6ad031aee54f10216214fc113da1f43aee5fbb67086b833",
+   "url": "https://curriculum.pasadena.edu/noncredit-division/short-term-career-technical-education/computer-skills-2-cert-completion/"
   },
   "36203": {
    "sha256": "465e735a385029e8e6f073b39dca2900f5ee307745fc551e7194015ee7780702",
@@ -2258,6 +2487,10 @@
    "sha256": "0e7d0f806b05036e660426652a800ebd81039a43d3b540c5eec347ab1814a5de",
    "url": "https://curriculum.pasadena.edu/noncredit-division/education-persons-substantial-disabilities/career-exploration-and-planning-for-students-with-developmental-differences-cert-completion/"
   },
+  "42196": {
+   "sha256": "ddd16cda83742bb44f4ac51c07256af8f6f358c16f5014fac5ffe537c5e9c132",
+   "url": "https://curriculum.pasadena.edu/noncredit-division/english-second-language/esln-advanced-condensed-levels-4-5-cert-competency/"
+  },
   "42198": {
    "sha256": "74c0bea3b2bfeaafc5e041299d7aaa884c3ef6e17d210a8664b03aaf3e0c2209",
    "url": "https://curriculum.pasadena.edu/noncredit-division/education-persons-substantial-disabilities/job-seach-and-application-process-for-students-with-developmental-differences-cert-completion/"
@@ -2467,5 +2700,10 @@
    "url": "https://curriculum.pasadena.edu/academic-programs/kinesiology/personal-training-as-cert-achievement/"
   }
  },
- "run": "45575677400"
+ "staged_from": {
+  "run": "46373587444",
+  "proof": "text sha256 of 306 programs",
+  "pages_loaded": 0
+ },
+ "run": "46378934113"
 }
