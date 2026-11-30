@@ -122,6 +122,7 @@ function sidebarRows(x) {
   const ax2 = Array.from(t2.d.querySelectorAll("#cmf-eta-collect .cmf-axis-x2 span")).map(txt), th2 = txt(t2.d.querySelectorAll(".cmf-eta .cmf-stat thead th")[2]);
   check("(6) on the census day the axis and the column say today", ax2.indexOf(shortDay(lastN) + " today") >= 0 && th2 === "Today" && /from today's census/.test(txt(t2.d.querySelector(".cmf-eta .cmf-stat caption"))), [ax2, th2]);
 
+  const CUR_KEYS = ["exhibit", "course", "cr", "subjects", "subject_work"];   // the widget's CUR_REFS
   // (7) a fixture of the committed pairs through Nov 30, so Nov 19 sits inside the 30-day window on every data day
   const HP = JSON.parse(JSON.stringify(HIST)); Object.keys(HP.pairs).forEach((k) => { if (k > "2026-11-30") delete HP.pairs[k]; });
   const pk = Object.keys(HP.pairs).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort(), pN = dnum(pk[pk.length - 1]);
@@ -129,12 +130,12 @@ function sidebarRows(x) {
   let s30 = 0, cnt = 0, nov19 = 0;
   for (let n = pN - 29; n <= pN; n++) {
     let any = false;
-    ["exhibit", "course", "cr", "subjects"].forEach((k) => { const a = pv(n - 1, k), b = pv(n, k); if (!a || !b) return; any = true;
+    CUR_KEYS.forEach((k) => { const a = pv(n - 1, k), b = pv(n, k); if (!a || !b) return; any = true;
       const c = Math.max(0, (b[0] - a[0]) + Math.max(0, a[1] - b[1]));
       if (n === dnum("2026-11-19") && k === "course") nov19 = c; else s30 += c; });
     if (any) cnt++;
   }
-  const last = HP.pairs[pk[pk.length - 1]], left = ["exhibit", "course", "cr", "subjects"].reduce((s, k) => s + (last[k] ? Math.max(0, last[k][1] - last[k][0]) : 0), 0);
+  const last = HP.pairs[pk[pk.length - 1]], left = CUR_KEYS.reduce((s, k) => s + (last[k] ? Math.max(0, last[k][1] - last[k][0]) : 0), 0);
   const dateN = pN + Math.ceil(left / (s30 / cnt));
   const q = load({ "kb/status/commons_history.json": HP }); await q.M.boot(); await settle();
   const qrow = Array.from(q.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[2].cells).map(txt);
@@ -143,6 +144,17 @@ function sidebarRows(x) {
   q.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[2].querySelector("th button").click();
   const qside = q.d.getElementById("cmf-line"), q19 = Array.from(qside.querySelectorAll(".cmf-table tbody tr")).map((r) => Array.from(r.cells).map(txt)).filter((c) => c[0] === "Nov 19")[0];
   check("(7) ⭐ Nov 19 is drawn whole and asterisked, named a counting change", q19 && /^[\d,]+\* \(/.test(q19[1]) && /counting change/.test(q19[1]) && q.d.querySelectorAll("#cmf-eta-curate .cmf-star").length === 1, q19);
+  // COB-30 item 3: the subject_work pair the builder stamps is a Curate unit: its rise is the day's curation, its
+  // remaining (held courses still waiting) joins Left.
+  const HS = JSON.parse(JSON.stringify(HP)), pk1 = pk[pk.length - 2], pk2 = pk[pk.length - 1];
+  HS.pairs[pk1].subject_work = [10, 67, null]; HS.pairs[pk2].subject_work = [13, 70, null];
+  const s3 = load({ "kb/status/commons_history.json": HS }); await s3.M.boot(); await settle();
+  const srow = Array.from(s3.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[2].cells).map(txt);
+  const num = (t) => +String(t).replace(/[^\d]/g, "");
+  const a1 = HP.pairs[pk1].subject_work, a2 = HP.pairs[pk2].subject_work;
+  const hpRise = a1 && a2 ? Math.max(0, (a2[0] - a1[0]) + Math.max(0, a1[1] - a2[1])) : 0, hpLeft = a2 ? Math.max(0, a2[1] - a2[0]) : 0;
+  check("(7) ⭐ subject work after 247/247 is a Curate unit: three saves on the last day are that day's curation, its waiting courses join Left",
+    num(srow[2]) === num(qrow[2]) - hpRise + 3 && num(srow[6]) === num(qrow[6]) - hpLeft + 57, [qrow[2], srow[2], qrow[6], srow[6]]);
   check("(7) the curate axis never says today for a day that is not the PT day", !Array.from(q.d.querySelectorAll("#cmf-eta-curate .cmf-axis-x2 span")).map(txt).some((t) => /today/.test(t)) || pN === dnum(new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" })));
 
   // (8) the widget's type, from the stylesheet the page injects

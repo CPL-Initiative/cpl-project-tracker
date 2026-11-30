@@ -198,7 +198,10 @@
      it. Each reference's date is its remaining work at its 7-day pace; the phase date is the latest. A window with a
      count on fewer than MIN_DAYS days, or an open reference with no pace, reads TBA. */
   var CUR_REFS = [{ key: "exhibit", name: "exhibit titles" }, { key: "course", name: "course cards" },
-    { key: "cr", name: "credit-recommendation wordings" }, { key: "subjects", name: "common subjects" }];
+    { key: "cr", name: "credit-recommendation wordings" }, { key: "subjects", name: "common subjects" },
+    /* COB-30 item 3: the subject work after common subjects reached 247/247 (saves and filings on their own day, held
+       courses freed), stamped by kb/_build_commons_status.py as `subject_work`; a day without the pair reads none. */
+    { key: "subject_work", name: "subject work" }];
   /* Curate's counting-change days (COB-30, Sam's note of 2026-11-30, the default he left standing): a day a
      reference's universe shrank because what it counts changed, not because anything was curated. Collect's rule
      days already work this way: the day is drawn, asterisked, and stays out of the pace, the trend and the date. The
