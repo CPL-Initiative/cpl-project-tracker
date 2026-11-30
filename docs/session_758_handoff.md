@@ -28,7 +28,7 @@ Spend: not available; 2026-11-30T06:12Z to 2026-11-30T09:05Z.
 The built-in GitHub MCP server was retired mid-run (about 08:00Z: "use `gh api`"), and the repo's
 `merge_read_guard.py` refuses a `gh` merge. The conductor did not route around the guard
 (`d-merge-guard-not-routed-around-s757n`). Green and unmerged: **#4000** (head `65d31350`, `test` success) and **the
-land PR, #4001** (head `ea2d924a`, fifteen colleges, 101 new and 39 replaced by the receipts; its lints were still running at sign-off, nothing failed: read `test` on the head before merging). The guard needs a path that accepts a `gh api` merge after a `gh api`
+land PR, #4001** (head `ea2d924a`, fifteen colleges, 101 new and 39 replaced by the receipts; `test` success on that head at 09:43Z). The guard needs a path that accepts a `gh api` merge after a `gh api`
 read of the thread, or a plain session merges them. A worker's paid `gh api` dispatch (Irvine Valley) was also denied by
 the permission check and not routed around (`d-irvine-denied-dispatch-not-relayed-s757n`). Sam was notified. A block is
 a block (`r-a-block-is-a-block-sam-2026-11-21`): it is the conductor's and Sam's to clear.
