@@ -53,13 +53,48 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   let x = load("#commons/subjects/held");
   await x.M.boot(); await settle();
   let d = x.d;
-  check("(1) ⭐ #commons/subjects/held opens the held codes", txt(d.getElementById("csb-h")) === "Local subject codes the M-ID mint holds on" && d.querySelector(".cmf-card") === null);
+  check("(1) ⭐ #commons/subjects/held opens the held codes", txt(d.getElementById("csb-h")) === "Pick a common subject code" && d.querySelector(".cmf-card") === null);
   check("(1) ⭐ the view reports its address", x.w.CPL_COMMONS_SUBJECTS.address() === "commons/subjects/held" && x.w.location.hash === "#commons/subjects/held");
   const rows = Array.from(d.querySelectorAll(".csb-held tbody tr"));
   const order = rows.map((r) => r.getAttribute("data-code"));
-  check("(2) ⭐ the codes rank by held courses, descending", JSON.stringify(order) === JSON.stringify(["TUTR", "CD", "HUSV"]));
-  check("(2) each row shows the count it releases", rows.map((r) => txt(r.children[1])).join(",") === "6,2,1");
-  check("(2) the totals are on the page", /9 courses the M-ID mint holds wait on 3 local subject codes \(4 college-and-code pairs\)/.test(txt(d.querySelector(".csb-note"))));
+  check("(2) ⭐ the codes rank by the courses a decision frees, descending", JSON.stringify(order) === JSON.stringify(["TUTR", "CD", "HUSV"]));
+  check("(2) each row shows the count it holds, and what a decision frees", rows.map((r) => r.children[1].firstChild.textContent).join(",") === "6,2,1"
+    && /A decision frees 6\./.test(txt(rows[0].children[1])));
+  /* S756 (Sam, 2026-11-29): the view leads with the ask, then the full held count. */
+  const ask = d.getElementById("csb-held-ask"), notes = Array.from(d.querySelectorAll(".csb-note"));
+  check("(2) ⭐ the view's first sentence is the ask: the codes a decision frees and the courses it frees, one save a code at a college",
+    ask && notes[0] === ask && /^3 local codes need a common subject code; a decision frees 9 courses for an M-ID\. One save is for one local code at one college\./.test(txt(ask)), txt(ask));
+  check("(2) the full held count follows the ask", /^In all, 9 courses the M-ID mint holds wait on 3 local subject codes \(4 college-and-code pairs\)/.test(txt(d.getElementById("csb-held-note")))
+    && notes.indexOf(d.getElementById("csb-held-note")) > notes.indexOf(ask));
+  /* A code whose held courses are all shell titles frees nothing, so it never leads (SHELL_HOLD in commons_front.js). */
+  const shellFix = JSON.parse(JSON.stringify(FILES["kb/status/held_subject_codes.json"]));
+  shellFix.codes.forEach((c) => { if (c.code === "TUTR") c.by_reason = { shell_title_no_convention: 6 }; });
+  shellFix.totals.by_reason = { no_route_gives_a_subj4: 3, shell_title_no_convention: 6 };
+  const sx = load("#commons/subjects/held", { "kb/status/held_subject_codes.json": shellFix });
+  await sx.M.boot(); await settle();
+  const srows = Array.from(sx.d.querySelectorAll(".csb-held tbody tr")).map((r) => r.getAttribute("data-code"));
+  check("(2) ⭐ the first row is the first code a decision frees, never a shell-only code; shell-only codes come last",
+    JSON.stringify(srows) === JSON.stringify(["CD", "HUSV", "TUTR"]), JSON.stringify(srows));
+  check("(2) ⭐ with the shell titles held, the ask carries only what a decision frees (2 codes, 3 courses)",
+    /^2 local codes need a common subject code; a decision frees 3 courses for an M-ID\./.test(txt(sx.d.getElementById("csb-held-ask"))), txt(sx.d.getElementById("csb-held-ask")));
+  check("(2) a shell-only row says a decision frees none", /Shell titles only: a decision frees none\./.test(txt(sx.d.querySelector('.csb-held tbody tr[data-code="TUTR"]'))));
+  /* Sam, 2026-11-29: the job's note says Start with the same row the held view leads with, code and college alike.
+     Pinned on the shell fixture and on today's committed held file. */
+  async function sameFirst(files, label) {
+    const v = load("#commons/subjects/held", files);
+    await v.M.boot(); await settle();
+    const row = v.d.querySelector(".csb-held tbody tr");
+    const code = row && row.querySelector("th").firstChild.textContent, college = row && (/^(.*?) [\d,]+$/.exec(txt(row.children[2]).split("; ")[0]) || [])[1];
+    const f = load("#commons", files);
+    await f.M.boot(); await settle();
+    const li = f.d.querySelector('#cmf-jobs-list > li[data-job="held"]');
+    if (li) li.querySelector(".cmf-job-pick").dispatchEvent(new f.w.MouseEvent("click", { bubbles: true, cancelable: true }));
+    const start = (/Start with: First row a decision frees: (\S+) at ([^.]+)\./.exec(txt(f.d.getElementById("cmf-note"))) || []);
+    check("(2) ⭐ the job's note starts with the held view's first row, same code and college (" + label + ": " + code + " at " + college + ")",
+      !!code && !!college && start[1] === code && start[2] === college);
+  }
+  await sameFirst({ "kb/status/held_subject_codes.json": shellFix }, "shell fixture");
+  await sameFirst({ "kb/status/held_subject_codes.json": JSON.parse(fs.readFileSync("kb/status/held_subject_codes.json", "utf8")) }, "committed file");
   const tutr = rows[0];
   check("(2) the colleges using a code carry their counts", txt(tutr.children[2]) === "Alpha College 4; Beta College 2");
   check("(2) the printed name shows under the code", /Tutoring/.test(txt(tutr.querySelector("th .csb-sub"))));
@@ -89,8 +124,10 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   x = load("#commons");
   await x.M.boot(); await settle();
   const card = x.d.querySelector('.cmf-card[data-key="subjects"]');
-  const fig = card && Array.from(card.querySelectorAll(".cmf-body a")).find((a) => /courses the M-ID mint holds/.test(txt(a)) && !a.hasAttribute("data-onpage"));   /* a quick link (S718) jumps within the card */
-  check("(3) ⭐ the card's figure opens what it counts", fig && fig.getAttribute("href") === "#commons/subjects/held" && /^9 courses/.test(txt(fig)));
+  /* S756: the link reads the job's name, the view's own title, with the held count beside it. */
+  const fig = card && card.querySelector("#cmf-subj-held a");
+  check("(3) ⭐ the card's line opens what it counts, under the job's name", fig && fig.getAttribute("href") === "#commons/subjects/held" && txt(fig) === "Pick a common subject code"
+    && /^Pick a common subject code: 9 held courses sit under 3 local subject codes\./.test(txt(card.querySelector("#cmf-subj-held"))), fig && txt(card.querySelector("#cmf-subj-held")));
   check("(3) the card names the codes and what a decision releases", /sit under 3 local subject codes\. A common subject code decision releases \d+ of them/.test(txt(card)), txt(card).slice(0, 600));
   check("(3) the card's link row opens the held codes", Array.from(card.querySelectorAll(".cmf-links a")).some((a) => a.getAttribute("href") === "#commons/subjects/held"));
 

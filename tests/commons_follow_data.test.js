@@ -96,8 +96,8 @@ const monthDay = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { mon
 
   // (4) the Los Angeles district line
   const la = INTEG.integrations.filter((i) => i.id === "laccd_outline_library")[0];
-  check("(4) the registry holds the Los Angeles district's outline library with its address and status",
-    la && la.status === "in progress" && la.url === "https://portalapi-laccd.elumenapp.com/public/courses" && la.colleges === 9);
+  check("(4) the registry holds the Los Angeles district's outline library with its address and status (live: pull request 3985 loaded it)",
+    la && la.status === "live" && la.url === "https://portalapi-laccd.elumenapp.com/public/courses" && la.colleges === 9);
   check("(4) ⭐ its words render on the Courses data and Interconnectivity cards, and the district request never does",
     card("courses-data").indexOf(la.page) >= 0 && card("interconnect").indexOf(la.page) >= 0 && !/district request/.test(page) && !/district request/.test(SRC));
   check("(4) the Interconnectivity card links the district's public library", !!d.querySelector('.cmf-card[data-key="interconnect"] a[href="' + la.url + '"]'));

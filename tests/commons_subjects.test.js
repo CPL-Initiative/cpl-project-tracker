@@ -11,10 +11,9 @@
 //   (5) a press on a college moves the address, and the view reports it (every view has an address);
 //   (6) the tables carry th scope, a labeled scrolling region, and the view stores nothing;
 //   (8b) ⭐ Sam, 2026-11-25: a recommendation draws CPL_COMMONS.confBar from its 0-100 confidence, never a level word;
-//   (12) S718 (Sam, 2026-11-23: "add a short bulleted set of quick links to prioritized action needed ... we can default
-//       display the cards collapsed all but the tops sections"): ⭐ the card's top section carries the quick links, each
-//       with its live count and a target that exists; Collect, Curate and Connect start folded behind a button with
-//       aria-expanded; a quick link opens the folded stage it points into, scrolls there and focuses the check.
+//   (12) S756 (Sam, 2026-11-29: "the cards can summarize where we are with them"): ⭐ the card holds no quick links;
+//       Collect, Curate and Connect start folded behind a button with aria-expanded; the titles check's Where to act
+//       link reads the job's name.
 // The fixture (tests/fixtures/local_subject_titles_fixture.json) stands in for the live file, so these hold whatever
 // catalogs are filed later.
 //
@@ -97,25 +96,18 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
     stages.join(",") === "Collect,Curate,Connect" && checks.join("|") === "1. Each college’s own subject titles|2. A common code at 90 or better for every local code|3. No course held for want of a code|4. Re-mint scopes ready"
     && first.querySelectorAll(".cmf-act").length === 4 && Array.from(first.querySelectorAll(".cmf-act")).every((p) => /^Where to act:/.test(txt(p)) && p.querySelector("a")), stages + " " + checks);
   /* (11) the quick links and the folded stages (S718) */
-  const quick = first.querySelector("#cmf-subj-quick");
-  const ql = quick ? Array.from(quick.querySelectorAll("a[data-onpage]")) : [];
-  check("(12) ⭐ the quick links sit at the top of the card, before the Why list and the stages", quick && first.querySelector(".cmf-body").firstElementChild === quick && ql.length >= 2 && ql.length <= 5);
-  check("(12) ⭐ each quick link carries its live count and points to a check that exists", ql.every((l) => /^[\d,]+ /.test(txt(l)) && first.querySelector("#" + l.getAttribute("data-onpage") + ".cmf-check"))
-    && ql.some((l) => txt(l) === "3 titles to check" && l.getAttribute("data-onpage") === "cmf-subj-check-1"), ql.map(txt).join(" | "));
+  /* S756 (Sam, 2026-11-29: "the cards can summarize where we are with them"): the card holds no quick links; the Jobs
+     sidebar holds the one ranked list. The stages still start folded, and a Where to act link to a job's own view
+     reads the job's name. */
+  check("(12) ⭐ the card holds no quick links: it summarizes, the Jobs list ranks", !first.querySelector("#cmf-subj-quick, .cmf-quick"));
   const sb = Array.from(first.querySelectorAll("button.cmf-stage-b"));
   check("(12) ⭐ Collect, Curate and Connect start folded, each behind a button with aria-expanded", sb.length === 3 && sb.every((b) => b.getAttribute("aria-expanded") === "false"
-    && d.getElementById(b.getAttribute("aria-controls")).hasAttribute("hidden")) && !first.querySelector("#cmf-subj-quick").closest("[hidden]"));
-  x.w.Element.prototype.scrollIntoView = function () { x.w.scrolledTo = this.id; };
-  const toTitles = ql.find((l) => l.getAttribute("data-onpage") === "cmf-subj-check-1");
-  toTitles.dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 }));
+    && d.getElementById(b.getAttribute("aria-controls")).hasAttribute("hidden")));
   const collectB = sb.find((b) => txt(b) === "Collect");
-  check("(12) ⭐ a quick link opens its stage, scrolls to its check and focuses it", collectB.getAttribute("aria-expanded") === "true" && !d.getElementById("cmf-subj-stage-collect").hasAttribute("hidden")
-    && d.activeElement && d.activeElement.tagName === "A" && d.getElementById("cmf-subj-check-1").querySelector(".cmf-act").contains(d.activeElement)
-    && d.activeElement.classList.contains("cmf-hl"));
-  check("(12) ⭐ S722, Sam: a quick link drops you on a link, never bare text, and highlights it (titles to check lands on that list's link)",
-    toTitles.getAttribute("data-onpage-to") === d.activeElement.getAttribute("href") && d.activeElement.getAttribute("href") === "#commons/subjects/disagree");
-  d.activeElement.dispatchEvent(new x.w.FocusEvent("blur"));
-  check("(12) the highlight leaves with the focus", !d.querySelector(".cmf-hl"));
+  collectB.click();
+  check("(12) the stage word opens it", collectB.getAttribute("aria-expanded") === "true" && !d.getElementById("cmf-subj-stage-collect").hasAttribute("hidden"));
+  const toTitles = Array.from(d.querySelectorAll("#cmf-subj-check-1 .cmf-act a")).find((l) => l.getAttribute("href") === "#commons/subjects/disagree");
+  check("(12) ⭐ the titles check's Where to act link reads the job's name, Subject titles to check", toTitles && txt(toTitles) === "Subject titles to check", toTitles && txt(toTitles));
   collectB.click();
   check("(12) the stage word folds it again", collectB.getAttribute("aria-expanded") === "false" && d.getElementById("cmf-subj-stage-collect").hasAttribute("hidden"));
   check("the card's link row opens the list", Array.from(first.querySelectorAll(".cmf-links a")).some((l) => l.getAttribute("href") === "#commons/subjects"));

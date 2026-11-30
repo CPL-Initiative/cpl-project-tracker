@@ -104,13 +104,13 @@ function withHunt() { const d = JSON.parse(JSON.stringify(FILES["kb/status/commo
   await settle();
   menu.w.dispatchEvent(new menu.w.CustomEvent("cpl-tab-activated", { detail: { tab: "program-requirements" } })); await settle();
   check("(9) ⭐ the same tab opened from the side menu carries none", !menu.d.getElementById("cpl-back-needs"));
-  // Needs you still says Back to Needs you
+  // The Jobs list says Back to Jobs (S756)
   const ny = load("#commons");
   await ny.M.boot(); await settle();
-  const dec = ny.d.querySelector('#cmf-needs a[href="#commons/details/decisions"]');
+  const dec = ny.d.querySelector('#cmf-jobs a[href="#commons/details/decisions"]');
   dec.dispatchEvent(new ny.w.MouseEvent("click", { bubbles: true, cancelable: true }));
   await go(ny, "#commons/details/decisions");
-  check("(9) a view Needs you opened keeps going back to Needs you", txt(back(ny, "commons")) === "Back to Needs you");
+  check("(9) a view the Jobs list opened keeps going back to Jobs", txt(back(ny, "commons")) === "Back to Jobs");
 
   // ── (10) collapse all but the college rows ──
   const c = load("#collect");

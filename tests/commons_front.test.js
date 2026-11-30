@@ -68,8 +68,9 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   check("⭐ the bare #commons draws the CPL Commons front page", txt(d.querySelector("#cmf-h")) === "CPL Commons");
   check("Sam's lede, exactly", /^Workspace to collect, curate, and connect common datasets: catalogs with program and course requirements, PLOs, SLOs, objectives, and attributes; CPL credentials and exhibits with credit recommendations and skills; and connections to the related datasets and platforms needed to clarify paths, in one integrated statewide view\.$/.test(txt(d.querySelector(".cmf .cmn-lede"))));
   const order = Array.from(d.querySelectorAll(".cmf > *")).map((n) => n.className.split(" ")[0]);
-  check("top to bottom: header, the widget, Needs you, the groups, Building, More collection detail, the scorecard line",
-    order.join(",") === "cmn-top,cmf-eta,cmf-needs,cmf-groups,cmf-planrow,cmf-line,cmf-line,cmf-line");
+  check("top to bottom: header, the widget, the groups, Building, More collection detail, the scorecard line (S756: Needs you is off the page)",
+    order.join(",") === "cmn-top,cmf-eta,cmf-groups,cmf-planrow,cmf-line,cmf-line,cmf-line");
+  check("⭐ the Jobs sidebar sits beside the page, first in reading order (S756)", !!d.querySelector(".cmf-page > aside#cmf-jobs:first-child + .cmf-main > .cmf") && !d.getElementById("cmf-needs"));
   check("no Pierce and no transcribed units on the page", !/Pierce|transcribed/i.test(txt(d.querySelector(".cmf"))));
   const keys = Array.from(d.querySelectorAll(".cmf-card")).map((c) => c.getAttribute("data-key"));
   check("⭐ eleven cards with their fold keys, in Collect / Curate / Connect order, then the Plan (Sam, 2026-11-21, items 4, 5 and 8)", keys.join(",") === "colleges,programs,courses-data,cdc,subjects,courses,exhibit,credentials,cr,interconnect,plan");

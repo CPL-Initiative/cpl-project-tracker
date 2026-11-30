@@ -468,11 +468,11 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
   await x.M.boot(); await settle();
   panel = x.d.querySelector("#cho-panel");
   check("(11) ⭐ a direct arrival opens that course's panel on the front page",
-    panel && !panel.hasAttribute("hidden") && txt(panel.querySelector("#cho-panel-h")).indexOf(COURSES[3].course) === 0 && !!x.d.querySelector("#cmf-needs"), panel ? txt(panel.querySelector("#cho-panel-h")) : "no panel");
-  check("(11) no Back to Needs you link shows over the front page", !x.d.querySelector("#cpl-back-needs"));
+    panel && !panel.hasAttribute("hidden") && txt(panel.querySelector("#cho-panel-h")).indexOf(COURSES[3].course) === 0 && !!x.d.querySelector("#cmf-jobs"), panel ? txt(panel.querySelector("#cho-panel-h")) : "no panel");
+  check("(11) no Back to Jobs link shows over the front page", !x.d.querySelector("#cpl-back-needs"));
   x = load("#commons/course/NOT-A-COURSE");
   await x.M.boot(); await settle();
-  check("(11) an address that names no course draws the front page with no panel", !!x.d.querySelector("#cmf-needs") && (!x.d.querySelector("#cho-panel") || x.d.querySelector("#cho-panel").hasAttribute("hidden")));
+  check("(11) an address that names no course draws the front page with no panel", !!x.d.querySelector("#cmf-jobs") && (!x.d.querySelector("#cho-panel") || x.d.querySelector("#cho-panel").hasAttribute("hidden")));
 
   // ── (13) the module's CSS ──
   const css = HO_SRC.slice(HO_SRC.indexOf("var CSS = ["), HO_SRC.indexOf("function ensureCss"));
