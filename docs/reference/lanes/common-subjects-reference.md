@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -115,24 +115,15 @@ Their record moved verbatim to [`docs/common_subject_code_tab_lessons.md`](../..
 
 The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-25`, `p-subject-title-carries-its-source-sam-2026-11-25`, the runners' title hunt #3832, the 0-100 rescore, the apply #3853 with its restore file): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S749)*. **NEXT:** file common subjects for the 35 held and the 50 under 90 (`kb/subject_title_hunt/20261125_stray_codes_a_person_picks.md`), then rerun the dry run for the rest.
 
-**RULED (Sam, 2026-11-26) `r-schedule-tool-first-for-subject-titles-sam-2026-11-26`: read each college's class schedule
-search for local subject titles before guessing.** *"note the strategy for our cpl queue and commons collections to
-search each college's website for their schedule tool, which is almost always listed by subject and title."* A
-college's schedule search (PeopleSoft class search, Banner dynamic schedule, Colleague Self-Service) lists every
-subject code it schedules beside the title it prints, so it is the second source after the catalog's subject index,
-and ahead of any guess. **LIVE (#3894, S736): LACCD's schedule titles.** The district's PeopleSoft class search
-answers one select-subject lookup per term (216 subjects, term 2268) for all nine colleges; a runner read it and
-titled 171 of the 212 codes with no printed title (`f-laccd-schedule-subject-lookup-s736`). 87 schedule titles differ
-from the catalog's, and the catalog stands. The filer takes the rule `schedule`, which `kb/_file_subject_headings.py
---check` accepts. 41 LACCD codes stay untitled; a course description costs one page load per class and is not read.
-Riverside's Colleague is the only other schedule system on file; no other college's schedule has been read
-([`data_sources`](../data_sources.md)). A session's network refuses those hosts, so the reads run on the runners.
+**RULED (Sam, 2026-11-26) `r-schedule-tool-first-for-subject-titles-sam-2026-11-26`: read each college's class schedule search for local subject titles before guessing.** LACCD's schedule titles are live (#3894, S736: 171 of 212 untitled codes titled; `f-laccd-schedule-subject-lookup-s736`); no other college's schedule has been read. The paragraph verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S758)*.
 
 ## NEXT
 
 **LIVE (S744 to S746): the campus letter fold, the Chabot glue fold and COBIx's subject-parse bundle** (`kb/coci_campus_letter.py`; **RULED** `r-folds-take-the-colleges-own-codes-sam-2026-11-28`): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S756)*.
 
-**LIVE (S749, Sam's plain session of 2026-11-28): titles, folds, COBI's picks and Sam's alignment.** #3947 filed COBIx's Nov 27-28 titles, Sam's 103 folds through `kb/coci_subject_folds.py` (LA Southwest ENG to ENGL held: engineering courses) and COBI's COCI-read titles file; Sam's names replace the filed headings (`r-cobi-coci-titles-file-and-sam-names-win-sam-2026-11-28`). Untitled codes: 1,032 to 137. #3949 files COBI's common-subject picks from `kb/subject_title_hunt/*common_picks*.csv`: a person's save, then the pick, then a statewide filing, then the map (**DECIDED** `d-cobi-common-picks-csv-precedence-s749`); the page shows the 0-100 bar and *Picked by COBI*. #3952 files Sam's alignment from COBIx's #3951 (`r-common-subject-alignment-rulings-sam-2026-11-28`): 56 minted codes (`kb/_apply_minted_codes_s749.py`, receipt `kb/receipts/minted_codes_s749.json`; **DECIDED** `d-minted-codes-applied-held-s749`), ASAM and AFAM added, per-language codes valid under Foreign Languages through the FLNG chips file, 83 wrapper titles `not_a_subject`, 1,662 of 1,663 picks apply. HMEN stays: Sam named it on 2026-11-22 in a memory ruling that no curation row carries (**PITFALL** `p-person-settled-lives-in-memory-too-s749`; [`methodology-a-person-named-value-can-live-in-a-memory-ruling`](../../kb-notes/methodology-a-person-named-value-can-live-in-a-memory-ruling.md)). **DECIDED** `d-person-folds-read-from-retired-or-fix-s749`. #3948: the final CIP Taxonomy of September 2026 (`kb/reference/cip_taxonomy_2026-09.pdf`, `kb/_parse_cip_taxonomy.py`) is the CTE authority (**DECIDED** `d-cip-taxonomy-sept-2026-authority-s749`): 5 codes change category (42.2804, 43.0102, 43.0406, 45.0199, 50.0301; COBIx's figure of about 245 was measured against the raw workbook tab), and no MQ discipline's category moves.
+**LIVE (S749, #3947 to #3952): titles, folds, COBI's picks and Sam's alignment** (untitled codes 1,032 to 137; 56 minted codes; HMEN stands on a memory ruling, `p-person-settled-lives-in-memory-too-s749`; the September 2026 CIP Taxonomy is the CTE authority): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S758)*.
+
+**OPEN, Sam merges (S758, Sam's notes of 8:12 AM and 12:05 PM PT, 2026-11-30): the noncredit saves, then the rule families.** **#4010** (`5ea60e71`) files Sam's approved list, `kb/reference/subjects_nc_saves_2026-11-30.csv` (377 rows, 2,053 noncredit courses, 75 colleges; VOCE 121, BSKL 113, OLAD 66, ESLN 25, DSPN 18, CTZN 13, PARN 11, HLSN 5, HMEN 5), keyed `SUBJ:<slug>|<code>|nc:<category slug>`, the band always the row's own COCI category, no TOP read, no M-ID reminted (flags in `..._mid_flags.csv`; 37 replace a credit common). 376 rows file as 374 keys; a 373-row INSERT-only `kb_curation` cohort `subjects-nc-s758@bot` plus two guarded updates of a person's save: Cerritos AED's Short-term Vocational band OLAD to VOCE, and Los Angeles Pierce `OLD` takes OLAD keeping its title *Older Adults* (Sam: *"good to use olad on pierce"*, `r-pierce-old-takes-olad-sam-2026-11-30`). **Cabrillo `TEST` is excluded** and flagged as a placeholder, never counted or minted (Sam: *"test test is not a subject. flag and exclude it."*, `r-cabrillo-test-not-a-subject-sam-2026-11-30`). Nothing is applied until Sam runs `kb/migrations/2026-11-30_s758_nc_subject_saves.sql` and commits its receipt. **#4008** (`d05a0b04`), the four rule families in `kb/reference/subject_rule_families.json` (`cpr-nc-voce`, `art-family`, `film-studies-ftve`, `nc-clear-cut-mq`; score 90, source `family_rule`), rebases on #4010 once it lands: the morning guard empties 125 statewide filings (a college save or `_deliberately_unmapped` beats a statewide filing); counts drift from the note (Art 52 against 60, noncredit 458 against 462), each explained in its body; 1,435 Courses flags, no remint. `commons_subjects.js` has no label for `family_rule` yet.
 
 **The re-mint for the new joins** (`r-full-remint-for-new-joins-sam-2026-11-28`; Sam on the dry run's defaults, *"fine on defaults"*, `r-remint-dryrun-defaults-sam-2026-11-28`). The dry run (#3955, `kb/_alignment_remint_dryrun.py`) moves 346 M-IDs: NUTR to FDNT 320, AERO to MILS 9 (Fresno's Air Force ROTC), PHTC to PHOT 4, PUBR to PREL 1, TOUR to TRVL 12. The apply, #3958, merged at 18:51Z on 2026-11-28 (the rollback aborts when person rows sit on new ids).
 
@@ -143,7 +134,7 @@ Riverside's Colleague is the only other schedule system on file; no other colleg
 **NEXT (S749), in order:**
 1. **After #3958:** confirm 1,663 picks apply, 0 refused, on the next dashboard build. Not blocking: SkyView's leftover *Dietetics/Nutritional Science* island; stale `_machine_cluster_members` and `current_home` fields.
 2. **COBIx's #3956** (titles for the 137 untitled, Sam's rulings, folds, chips): Sky files it.
-3. **The rest of COBIx's list:** display chips (FLNG, WEXP, AGRI, ETHS, VOCE, CDCP) and the noncredit flag; noncredit picks (refused today); 33 duplicate college and code keys; CIP-family headers on Subjects; course-level moves (BUS to MRKT, MGMT, ACCT and the rest).
+3. **The rest of COBIx's list:** display chips (FLNG, WEXP, AGRI, ETHS, VOCE, CDCP) and the noncredit flag; noncredit picks (#4010, then #4008, above); 33 duplicate college and code keys; CIP-family headers on Subjects; course-level moves (BUS to MRKT, MGMT, ACCT and the rest).
 4. Then the S744 list.
 
 **NEXT (S744), in order:**
