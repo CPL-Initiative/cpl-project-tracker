@@ -87,7 +87,7 @@
         ]
       },
       {
-        "matcher": "mcp__github__issue_read|mcp__github__pull_request_read",
+        "matcher": "mcp__github__issue_read|mcp__github__pull_request_read|Bash",
         "hooks": [
           {
             "type": "command",
