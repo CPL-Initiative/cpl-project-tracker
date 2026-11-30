@@ -1,0 +1,5861 @@
+{
+ "colleges": {
+  "allan_hancock": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 139,
+    "recall": 0.933,
+    "searches": true,
+    "shared": 4,
+    "tested": 149
+   },
+   "college": "Allan Hancock College",
+   "conversion": {
+    "converted": 51,
+    "found_right": 45,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 47,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 47,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 131,
+    "recall": 0.923,
+    "searches": true,
+    "shared": 10,
+    "tested": 142
+   },
+   "platform": "curriqunet",
+   "right": 133,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 133,
+    "recall": 0.924,
+    "score": 92,
+    "searches": true,
+    "shared": 8,
+    "tested": 144
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 134,
+    "recall": 0.905,
+    "searches": true,
+    "shared": 8,
+    "tested": 148
+   },
+   "unsearched": 47,
+   "verdict": "on",
+   "why": "133 of 144 on their own page, none wrong",
+   "wrong": 0
+  },
+  "american_river": {
+   "as_filed": null,
+   "college": "American River College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 3,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 3,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 3,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "antelope_valley": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 116,
+    "recall": 0.617,
+    "searches": false,
+    "shared": 6,
+    "tested": 188
+   },
+   "college": "Antelope Valley College",
+   "conversion": {
+    "converted": 41,
+    "found_right": 33,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 1,
+    "not_searched": 1
+   },
+   "ncl": 2,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 29,
+    "false_off_own": 0,
+    "hits": 87,
+    "recall": 0.465,
+    "searches": false,
+    "shared": 7,
+    "tested": 187
+   },
+   "platform": "elumen",
+   "right": 178,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 178,
+    "recall": 0.952,
+    "score": 95,
+    "searches": true,
+    "shared": 7,
+    "tested": 187
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 178,
+    "recall": 0.952,
+    "searches": true,
+    "shared": 8,
+    "tested": 187
+   },
+   "unsearched": 1,
+   "verdict": "on",
+   "why": "178 of 187 on their own page, none wrong",
+   "wrong": 0
+  },
+  "bakersfield": {
+   "as_filed": {
+    "false": 1,
+    "false_no_claims": 1,
+    "false_off_own": 1,
+    "hits": 212,
+    "recall": 0.955,
+    "searches": false,
+    "shared": 6,
+    "tested": 222
+   },
+   "college": "Bakersfield College",
+   "conversion": {
+    "converted": 76,
+    "found_right": 72,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 8,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 8,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 212,
+    "recall": 0.955,
+    "searches": true,
+    "shared": 6,
+    "tested": 222
+   },
+   "platform": "elumen",
+   "right": 214,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 214,
+    "recall": 0.964,
+    "score": 96,
+    "searches": true,
+    "shared": 6,
+    "tested": 222
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 215,
+    "recall": 0.956,
+    "searches": true,
+    "shared": 6,
+    "tested": 225
+   },
+   "unsearched": 8,
+   "verdict": "on",
+   "why": "214 of 222 on their own page, none wrong",
+   "wrong": 0
+  },
+  "barstow_community": {
+   "as_filed": null,
+   "college": "Barstow Community College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 0,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 0,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "berkeley_city": {
+   "as_filed": null,
+   "college": "Berkeley City College",
+   "conversion": {
+    "converted": 25,
+    "found_right": 25,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 2,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 2,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 65,
+    "recall": 1.0,
+    "searches": true,
+    "shared": 4,
+    "tested": 65
+   },
+   "platform": "curriqunet",
+   "right": 71,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 71,
+    "recall": 1.0,
+    "score": 100,
+    "searches": true,
+    "shared": 4,
+    "tested": 71
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 71,
+    "recall": 1.0,
+    "searches": true,
+    "shared": 8,
+    "tested": 71
+   },
+   "unsearched": 2,
+   "verdict": "on",
+   "why": "71 of 71 on their own page, none wrong",
+   "wrong": 0
+  },
+  "butte": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 7,
+    "false_off_own": 7,
+    "hits": 141,
+    "recall": 0.887,
+    "searches": false,
+    "shared": 6,
+    "tested": 159
+   },
+   "college": "Butte College",
+   "conversion": {
+    "converted": 55,
+    "found_right": 54,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 24
+   },
+   "ncl": 24,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 155,
+    "recall": 0.987,
+    "searches": true,
+    "shared": 8,
+    "tested": 157
+   },
+   "platform": "curriqunet",
+   "right": 161,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 161,
+    "recall": 0.976,
+    "score": 98,
+    "searches": true,
+    "shared": 0,
+    "tested": 165
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 161,
+    "recall": 0.976,
+    "searches": true,
+    "shared": 0,
+    "tested": 165
+   },
+   "unsearched": 24,
+   "verdict": "on",
+   "why": "161 of 165 on their own page, none wrong",
+   "wrong": 0
+  },
+  "ca_ada": {
+   "as_filed": null,
+   "college": "Ca\u00f1ada College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 52,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 52,
+   "nov28": null,
+   "platform": "custom_html",
+   "route": "pdf",
+   "unsearched": 52,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "cabrillo": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 264,
+    "recall": 0.996,
+    "searches": true,
+    "shared": 10,
+    "tested": 265
+   },
+   "college": "Cabrillo College",
+   "conversion": {
+    "converted": 90,
+    "found_right": 88,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 9,
+    "found": 1,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 1,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 256,
+    "recall": 1.0,
+    "searches": true,
+    "shared": 13,
+    "tested": 256
+   },
+   "platform": "elumen",
+   "right": 259,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 259,
+    "recall": 1.0,
+    "score": 100,
+    "searches": true,
+    "shared": 10,
+    "tested": 259
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 259,
+    "recall": 1.0,
+    "searches": true,
+    "shared": 10,
+    "tested": 259
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "259 of 259 on their own page, none wrong",
+   "wrong": 0
+  },
+  "calbright_credit": {
+   "as_filed": null,
+   "college": "Calbright College Credit",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 1,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 1,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 1,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "cerritos": {
+   "as_filed": {
+    "false": 1,
+    "false_no_claims": 1,
+    "false_off_own": 1,
+    "hits": 142,
+    "recall": 0.54,
+    "searches": false,
+    "shared": 6,
+    "tested": 263
+   },
+   "college": "Cerritos College",
+   "conversion": {
+    "converted": 75,
+    "found_right": 50,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 2,
+    "not_searched": 2
+   },
+   "ncl": 4,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 145,
+    "recall": 0.551,
+    "searches": false,
+    "shared": 5,
+    "tested": 263
+   },
+   "platform": "courseleaf",
+   "right": 153,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 153,
+    "recall": 0.582,
+    "score": 58,
+    "searches": false,
+    "shared": 6,
+    "tested": 263
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 153,
+    "recall": 0.515,
+    "searches": false,
+    "shared": 6,
+    "tested": 297
+   },
+   "unsearched": 2,
+   "verdict": "off",
+   "why": "153 of 263 on their own page, under 80%",
+   "wrong": 0
+  },
+  "cerro_coso_community": {
+   "as_filed": null,
+   "college": "Cerro Coso Community College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 6,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 6,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 6,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "chabot": {
+   "as_filed": null,
+   "college": "Chabot College",
+   "conversion": {
+    "converted": 77,
+    "found_right": 74,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 4,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 4,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 2,
+    "false_off_own": 0,
+    "hits": 221,
+    "recall": 0.965,
+    "searches": true,
+    "shared": 2,
+    "tested": 229
+   },
+   "platform": "curriqunet",
+   "right": 221,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 2,
+    "false_off_own": 0,
+    "hits": 221,
+    "recall": 0.965,
+    "score": 97,
+    "searches": true,
+    "shared": 2,
+    "tested": 229
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 2,
+    "false_off_own": 0,
+    "hits": 221,
+    "recall": 0.957,
+    "searches": true,
+    "shared": 2,
+    "tested": 231
+   },
+   "unsearched": 4,
+   "verdict": "on",
+   "why": "221 of 229 on their own page, none wrong",
+   "wrong": 0
+  },
+  "chaffey": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 2,
+    "false_off_own": 2,
+    "hits": 179,
+    "recall": 0.942,
+    "searches": false,
+    "shared": 2,
+    "tested": 190
+   },
+   "college": "Chaffey College",
+   "conversion": {
+    "converted": 64,
+    "found_right": 60,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 1,
+    "not_searched": 2
+   },
+   "ncl": 3,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 181,
+    "recall": 0.953,
+    "searches": true,
+    "shared": 2,
+    "tested": 190
+   },
+   "platform": "curriqunet",
+   "right": 181,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 181,
+    "recall": 0.953,
+    "score": 95,
+    "searches": true,
+    "shared": 2,
+    "tested": 190
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 181,
+    "recall": 0.953,
+    "searches": true,
+    "shared": 2,
+    "tested": 190
+   },
+   "unsearched": 2,
+   "verdict": "on",
+   "why": "181 of 190 on their own page, none wrong",
+   "wrong": 0
+  },
+  "citrus": {
+   "as_filed": {
+    "false": 2,
+    "false_no_claims": 2,
+    "false_off_own": 2,
+    "hits": 172,
+    "recall": 0.983,
+    "searches": false,
+    "shared": 0,
+    "tested": 175
+   },
+   "college": "Citrus College",
+   "conversion": {
+    "converted": 49,
+    "found_right": 49,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 8
+   },
+   "held": "plain session",
+   "ncl": 8,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 167,
+    "recall": 0.971,
+    "searches": true,
+    "shared": 0,
+    "tested": 172
+   },
+   "platform": "courseleaf",
+   "right": 172,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 172,
+    "recall": 0.983,
+    "score": 98,
+    "searches": true,
+    "shared": 0,
+    "tested": 175
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 172,
+    "recall": 0.972,
+    "searches": true,
+    "shared": 0,
+    "tested": 177
+   },
+   "unsearched": 8,
+   "verdict": "on",
+   "why": "172 of 175 on their own page, none wrong",
+   "wrong": 0
+  },
+  "city_of_san_francisco": {
+   "as_filed": null,
+   "college": "City College of San Francisco",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 46,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 46,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 46,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "clovis_community": {
+   "as_filed": null,
+   "college": "Clovis Community College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 8,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 8,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 8,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "coalinga": {
+   "as_filed": null,
+   "college": "Coalinga College",
+   "conversion": {
+    "converted": 2,
+    "found_right": 2,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 6,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 6,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 43,
+    "recall": 0.782,
+    "searches": false,
+    "shared": 0,
+    "tested": 55
+   },
+   "platform": "custom_html",
+   "right": 46,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 46,
+    "recall": 0.836,
+    "score": 84,
+    "searches": true,
+    "shared": 0,
+    "tested": 55
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 46,
+    "recall": 0.836,
+    "searches": true,
+    "shared": 0,
+    "tested": 55
+   },
+   "unsearched": 6,
+   "verdict": "on",
+   "why": "46 of 55 on their own page, none wrong",
+   "wrong": 0
+  },
+  "coastline_community": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 131,
+    "recall": 0.963,
+    "searches": true,
+    "shared": 8,
+    "tested": 136
+   },
+   "college": "Coastline Community College",
+   "conversion": {
+    "converted": 48,
+    "found_right": 45,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 8,
+    "found": 0,
+    "no_answer": 8,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 8,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 2,
+    "false_off_own": 0,
+    "hits": 131,
+    "recall": 0.949,
+    "searches": true,
+    "shared": 8,
+    "tested": 138
+   },
+   "platform": "courseleaf",
+   "right": 131,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 131,
+    "recall": 0.963,
+    "score": 96,
+    "searches": true,
+    "shared": 10,
+    "tested": 136
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 131,
+    "recall": 0.923,
+    "searches": true,
+    "shared": 12,
+    "tested": 142
+   },
+   "unsearched": 8,
+   "verdict": "on",
+   "why": "131 of 136 on their own page, none wrong",
+   "wrong": 0
+  },
+  "college_of_alameda": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 51,
+    "recall": 0.927,
+    "searches": true,
+    "shared": 0,
+    "tested": 55
+   },
+   "college": "College of Alameda",
+   "conversion": {
+    "converted": 19,
+    "found_right": 18,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 12,
+    "no_answer": 0,
+    "not_matched": 5,
+    "not_searched": 0
+   },
+   "held": "off tonight",
+   "ncl": 17,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 51,
+    "recall": 0.927,
+    "searches": true,
+    "shared": 0,
+    "tested": 55
+   },
+   "platform": "curriqunet",
+   "right": 51,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 51,
+    "recall": 0.927,
+    "score": 93,
+    "searches": true,
+    "shared": 0,
+    "tested": 55
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 51,
+    "recall": 0.864,
+    "searches": true,
+    "shared": 0,
+    "tested": 59
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "51 of 55 on their own page, none wrong",
+   "wrong": 0
+  },
+  "college_of_marin": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 1,
+    "hits": 20,
+    "recall": 0.23,
+    "searches": false,
+    "shared": 2,
+    "tested": 87
+   },
+   "college": "College of Marin",
+   "conversion": {
+    "converted": 14,
+    "found_right": 13,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 61
+   },
+   "ncl": 61,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 21,
+    "recall": 0.241,
+    "searches": false,
+    "shared": 2,
+    "tested": 87
+   },
+   "platform": "elumen",
+   "right": 76,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 76,
+    "recall": 0.874,
+    "score": 87,
+    "searches": true,
+    "shared": 2,
+    "tested": 87
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 76,
+    "recall": 0.874,
+    "searches": true,
+    "shared": 2,
+    "tested": 87
+   },
+   "unsearched": 61,
+   "verdict": "on",
+   "why": "76 of 87 on their own page, none wrong",
+   "wrong": 0
+  },
+  "college_of_san_mateo": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 46,
+    "recall": 0.902,
+    "searches": true,
+    "shared": 4,
+    "tested": 51
+   },
+   "college": "College of San Mateo",
+   "conversion": {
+    "converted": 18,
+    "found_right": 17,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 2,
+    "found": 19,
+    "no_answer": 0,
+    "not_matched": 13,
+    "not_searched": 0
+   },
+   "held": "off tonight",
+   "ncl": 32,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 44,
+    "recall": 0.917,
+    "searches": true,
+    "shared": 5,
+    "tested": 48
+   },
+   "platform": "custom_html",
+   "right": 46,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 46,
+    "recall": 0.902,
+    "score": 90,
+    "searches": true,
+    "shared": 4,
+    "tested": 51
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 48,
+    "recall": 0.889,
+    "searches": true,
+    "shared": 4,
+    "tested": 54
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "46 of 51 on their own page, none wrong",
+   "wrong": 0
+  },
+  "college_of_the_canyons": {
+   "as_filed": null,
+   "college": "College of the Canyons",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 19,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 19,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 19,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "college_of_the_desert": {
+   "as_filed": null,
+   "college": "College of the Desert",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 9,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 9,
+   "nov28": null,
+   "platform": "courseleaf",
+   "route": "pdf",
+   "unsearched": 9,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "college_of_the_redwoods": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 51,
+    "recall": 0.739,
+    "searches": false,
+    "shared": 4,
+    "tested": 69
+   },
+   "college": "College of the Redwoods",
+   "conversion": {
+    "converted": 9,
+    "found_right": 8,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 3,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 3,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 4,
+    "false_off_own": 0,
+    "hits": 49,
+    "recall": 0.71,
+    "searches": false,
+    "shared": 4,
+    "tested": 69
+   },
+   "platform": "elumen",
+   "right": 66,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 66,
+    "recall": 0.957,
+    "score": 96,
+    "searches": true,
+    "shared": 4,
+    "tested": 69
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 66,
+    "recall": 0.957,
+    "searches": true,
+    "shared": 4,
+    "tested": 69
+   },
+   "unsearched": 3,
+   "verdict": "on",
+   "why": "66 of 69 on their own page, none wrong",
+   "wrong": 0
+  },
+  "college_of_the_sequoias": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 118,
+    "recall": 0.983,
+    "searches": true,
+    "shared": 0,
+    "tested": 120
+   },
+   "college": "College of the Sequoias",
+   "conversion": {
+    "converted": 40,
+    "found_right": 39,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 0,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 116,
+    "recall": 0.983,
+    "searches": true,
+    "shared": 0,
+    "tested": 118
+   },
+   "platform": "courseleaf",
+   "right": 118,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 118,
+    "recall": 0.983,
+    "score": 98,
+    "searches": true,
+    "shared": 0,
+    "tested": 120
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 122,
+    "recall": 0.984,
+    "searches": true,
+    "shared": 2,
+    "tested": 124
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "118 of 120 on their own page, none wrong",
+   "wrong": 0
+  },
+  "college_of_the_siskiyous": {
+   "as_filed": null,
+   "college": "College of the Siskiyous",
+   "conversion": {
+    "converted": 12,
+    "found_right": 9,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 3,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 3,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 53,
+    "recall": 0.768,
+    "searches": false,
+    "shared": 4,
+    "tested": 69
+   },
+   "platform": "elumen",
+   "right": 63,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 63,
+    "recall": 0.913,
+    "score": 91,
+    "searches": true,
+    "shared": 4,
+    "tested": 69
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 63,
+    "recall": 0.913,
+    "searches": true,
+    "shared": 4,
+    "tested": 69
+   },
+   "unsearched": 3,
+   "verdict": "on",
+   "why": "63 of 69 on their own page, none wrong",
+   "wrong": 0
+  },
+  "columbia": {
+   "as_filed": null,
+   "college": "Columbia College",
+   "conversion": {
+    "converted": 18,
+    "found_right": 17,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 1,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 1,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 80,
+    "recall": 0.976,
+    "searches": true,
+    "shared": 0,
+    "tested": 82
+   },
+   "platform": "elumen",
+   "right": 80,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 80,
+    "recall": 0.976,
+    "score": 98,
+    "searches": true,
+    "shared": 0,
+    "tested": 82
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 80,
+    "recall": 0.976,
+    "searches": true,
+    "shared": 0,
+    "tested": 82
+   },
+   "unsearched": 1,
+   "verdict": "on",
+   "why": "80 of 82 on their own page, none wrong",
+   "wrong": 0
+  },
+  "compton": {
+   "as_filed": null,
+   "college": "Compton College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 1,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 1,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 1,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "contra_costa": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 5,
+    "false_off_own": 5,
+    "hits": 44,
+    "recall": 0.463,
+    "searches": false,
+    "shared": 2,
+    "tested": 95
+   },
+   "college": "Contra Costa College",
+   "conversion": {
+    "converted": 0,
+    "found_right": 0,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 26
+   },
+   "ncl": 26,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 49,
+    "recall": 0.51,
+    "searches": false,
+    "shared": 0,
+    "tested": 96
+   },
+   "platform": "elumen",
+   "right": 49,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 49,
+    "recall": 0.516,
+    "score": 52,
+    "searches": false,
+    "shared": 2,
+    "tested": 95
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 49,
+    "recall": 0.516,
+    "searches": false,
+    "shared": 2,
+    "tested": 95
+   },
+   "unsearched": 26,
+   "verdict": "off",
+   "why": "49 of 95 on their own page, under 80%",
+   "wrong": 0
+  },
+  "copper_mountain": {
+   "as_filed": null,
+   "college": "Copper Mountain College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 11,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 11,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 11,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "cosumnes_river": {
+   "as_filed": null,
+   "college": "Cosumnes River College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 7,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 7,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 7,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "crafton_hills": {
+   "as_filed": {
+    "false": 2,
+    "false_no_claims": 2,
+    "false_off_own": 2,
+    "hits": 60,
+    "recall": 0.938,
+    "searches": false,
+    "shared": 10,
+    "tested": 64
+   },
+   "college": "Crafton Hills College",
+   "conversion": {
+    "converted": 25,
+    "found_right": 19,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 1,
+    "not_searched": 38
+   },
+   "ncl": 39,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 60,
+    "recall": 0.938,
+    "searches": true,
+    "shared": 10,
+    "tested": 64
+   },
+   "platform": "smartcatalog",
+   "right": 61,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 61,
+    "recall": 0.953,
+    "score": 95,
+    "searches": true,
+    "shared": 10,
+    "tested": 64
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 61,
+    "recall": 0.924,
+    "searches": true,
+    "shared": 10,
+    "tested": 66
+   },
+   "unsearched": 38,
+   "verdict": "on",
+   "why": "61 of 64 on their own page, none wrong",
+   "wrong": 0
+  },
+  "cuesta": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 2,
+    "false_off_own": 2,
+    "hits": 174,
+    "recall": 0.989,
+    "searches": false,
+    "shared": 6,
+    "tested": 176
+   },
+   "college": "Cuesta College",
+   "conversion": {
+    "converted": 61,
+    "found_right": 61,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 8,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 8,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 172,
+    "recall": 1.0,
+    "searches": true,
+    "shared": 10,
+    "tested": 172
+   },
+   "platform": "curriqunet",
+   "right": 176,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 176,
+    "recall": 1.0,
+    "score": 100,
+    "searches": true,
+    "shared": 6,
+    "tested": 176
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 176,
+    "recall": 0.994,
+    "searches": true,
+    "shared": 6,
+    "tested": 177
+   },
+   "unsearched": 8,
+   "verdict": "on",
+   "why": "176 of 176 on their own page, none wrong",
+   "wrong": 0
+  },
+  "cuyamaca": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 2,
+    "false_off_own": 2,
+    "hits": 72,
+    "recall": 0.837,
+    "searches": false,
+    "shared": 92,
+    "tested": 86
+   },
+   "college": "Cuyamaca College",
+   "conversion": {
+    "converted": 56,
+    "found_right": 25,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 0,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 79,
+    "recall": 0.963,
+    "searches": true,
+    "shared": 96,
+    "tested": 82
+   },
+   "platform": "courseleaf",
+   "right": 85,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 85,
+    "recall": 0.988,
+    "score": 99,
+    "searches": true,
+    "shared": 92,
+    "tested": 86
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 85,
+    "recall": 0.966,
+    "searches": true,
+    "shared": 92,
+    "tested": 88
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "85 of 86 on their own page, none wrong",
+   "wrong": 0
+  },
+  "cypress": {
+   "as_filed": null,
+   "college": "Cypress College",
+   "conversion": {
+    "converted": 86,
+    "found_right": 77,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 0,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 234,
+    "recall": 0.911,
+    "searches": true,
+    "shared": 4,
+    "tested": 257
+   },
+   "platform": "courseleaf",
+   "right": 238,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 238,
+    "recall": 0.926,
+    "score": 93,
+    "searches": true,
+    "shared": 4,
+    "tested": 257
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 249,
+    "recall": 0.922,
+    "searches": true,
+    "shared": 4,
+    "tested": 270
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "238 of 257 on their own page, none wrong",
+   "wrong": 0
+  },
+  "de_anza": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 175,
+    "recall": 0.774,
+    "searches": false,
+    "shared": 16,
+    "tested": 226
+   },
+   "college": "De Anza College",
+   "conversion": {
+    "converted": 81,
+    "found_right": 66,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 5,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 5,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 175,
+    "recall": 0.774,
+    "searches": false,
+    "shared": 16,
+    "tested": 226
+   },
+   "platform": "elumen",
+   "right": 202,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 202,
+    "recall": 0.894,
+    "score": 89,
+    "searches": true,
+    "shared": 16,
+    "tested": 226
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 202,
+    "recall": 0.894,
+    "searches": true,
+    "shared": 16,
+    "tested": 226
+   },
+   "unsearched": 5,
+   "verdict": "on",
+   "why": "202 of 226 on their own page, none wrong",
+   "wrong": 0
+  },
+  "diablo_valley": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 195,
+    "recall": 0.961,
+    "searches": true,
+    "shared": 10,
+    "tested": 203
+   },
+   "college": "Diablo Valley College",
+   "conversion": {
+    "converted": 71,
+    "found_right": 64,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 20,
+    "no_answer": 0,
+    "not_matched": 3,
+    "not_searched": 0
+   },
+   "held": "plain session",
+   "ncl": 23,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 195,
+    "recall": 0.961,
+    "searches": true,
+    "shared": 10,
+    "tested": 203
+   },
+   "platform": "elumen",
+   "right": 195,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 195,
+    "recall": 0.961,
+    "score": 96,
+    "searches": true,
+    "shared": 10,
+    "tested": 203
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 195,
+    "recall": 0.956,
+    "searches": true,
+    "shared": 10,
+    "tested": 204
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "195 of 203 on their own page, none wrong",
+   "wrong": 0
+  },
+  "east_los_angeles": {
+   "as_filed": null,
+   "college": "East Los Angeles College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 87,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 87,
+   "nov28": null,
+   "platform": "custom_html",
+   "route": "pdf",
+   "unsearched": 87,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "el_camino": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 1,
+    "hits": 111,
+    "recall": 0.933,
+    "searches": false,
+    "shared": 16,
+    "tested": 119
+   },
+   "college": "El Camino College",
+   "conversion": {
+    "converted": 44,
+    "found_right": 39,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 24,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 30,
+    "not_searched": 0
+   },
+   "held": "plain session",
+   "ncl": 30,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 96,
+    "recall": 0.941,
+    "searches": true,
+    "shared": 22,
+    "tested": 102
+   },
+   "platform": "acalog",
+   "right": 116,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 116,
+    "recall": 0.943,
+    "score": 94,
+    "searches": true,
+    "shared": 12,
+    "tested": 123
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 116,
+    "recall": 0.943,
+    "searches": true,
+    "shared": 12,
+    "tested": 123
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "116 of 123 on their own page, none wrong",
+   "wrong": 0
+  },
+  "evergreen_valley": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 1,
+    "hits": 81,
+    "recall": 0.942,
+    "searches": false,
+    "shared": 2,
+    "tested": 86
+   },
+   "college": "Evergreen Valley College",
+   "conversion": {
+    "converted": 30,
+    "found_right": 26,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 1
+   },
+   "ncl": 1,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 66,
+    "recall": 0.892,
+    "searches": true,
+    "shared": 4,
+    "tested": 74
+   },
+   "platform": "courseleaf",
+   "right": 84,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 84,
+    "recall": 0.966,
+    "score": 97,
+    "searches": true,
+    "shared": 2,
+    "tested": 87
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 84,
+    "recall": 0.966,
+    "searches": true,
+    "shared": 2,
+    "tested": 87
+   },
+   "unsearched": 1,
+   "verdict": "on",
+   "why": "84 of 87 on their own page, none wrong",
+   "wrong": 0
+  },
+  "feather_river": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 37,
+    "recall": 0.881,
+    "searches": true,
+    "shared": 2,
+    "tested": 42
+   },
+   "college": "Feather River College",
+   "conversion": {
+    "converted": 15,
+    "found_right": 12,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 6,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 7,
+    "not_searched": 0
+   },
+   "ncl": 7,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 37,
+    "recall": 0.881,
+    "searches": true,
+    "shared": 2,
+    "tested": 42
+   },
+   "platform": "curriqunet",
+   "right": 37,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 37,
+    "recall": 0.881,
+    "score": 88,
+    "searches": true,
+    "shared": 2,
+    "tested": 42
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 37,
+    "recall": 0.881,
+    "searches": true,
+    "shared": 2,
+    "tested": 42
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "37 of 42 on their own page, none wrong",
+   "wrong": 0
+  },
+  "folsom_lake": {
+   "as_filed": null,
+   "college": "Folsom Lake College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 0,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 0,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "foothill": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 42,
+    "recall": 0.636,
+    "searches": false,
+    "shared": 63,
+    "tested": 66
+   },
+   "college": "Foothill College",
+   "conversion": {
+    "converted": 16,
+    "found_right": 14,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 19
+   },
+   "ncl": 19,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 40,
+    "recall": 0.606,
+    "searches": false,
+    "shared": 63,
+    "tested": 66
+   },
+   "platform": "courseleaf",
+   "right": 59,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 59,
+    "recall": 0.894,
+    "score": 89,
+    "searches": true,
+    "shared": 63,
+    "tested": 66
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 59,
+    "recall": 0.894,
+    "searches": true,
+    "shared": 103,
+    "tested": 66
+   },
+   "unsearched": 19,
+   "verdict": "on",
+   "why": "59 of 66 on their own page, none wrong",
+   "wrong": 0
+  },
+  "fresno_city": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 1,
+    "hits": 166,
+    "recall": 0.869,
+    "searches": false,
+    "shared": 34,
+    "tested": 191
+   },
+   "college": "Fresno City College",
+   "conversion": {
+    "converted": 75,
+    "found_right": 57,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 1,
+    "not_searched": 14
+   },
+   "ncl": 15,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 138,
+    "recall": 0.868,
+    "searches": true,
+    "shared": 72,
+    "tested": 159
+   },
+   "platform": "curriqunet",
+   "right": 167,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 167,
+    "recall": 0.874,
+    "score": 87,
+    "searches": true,
+    "shared": 34,
+    "tested": 191
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 167,
+    "recall": 0.874,
+    "searches": true,
+    "shared": 34,
+    "tested": 191
+   },
+   "unsearched": 14,
+   "verdict": "on",
+   "why": "167 of 191 on their own page, none wrong",
+   "wrong": 0
+  },
+  "fullerton": {
+   "as_filed": {
+    "false": 1,
+    "false_no_claims": 3,
+    "false_off_own": 2,
+    "hits": 287,
+    "recall": 0.944,
+    "searches": false,
+    "shared": 12,
+    "tested": 304
+   },
+   "college": "Fullerton College",
+   "conversion": {
+    "converted": 105,
+    "found_right": 97,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 6
+   },
+   "ncl": 6,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 283,
+    "recall": 0.946,
+    "searches": true,
+    "shared": 14,
+    "tested": 299
+   },
+   "platform": "courseleaf",
+   "right": 291,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 291,
+    "recall": 0.957,
+    "score": 96,
+    "searches": true,
+    "shared": 12,
+    "tested": 304
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 291,
+    "recall": 0.957,
+    "searches": true,
+    "shared": 12,
+    "tested": 304
+   },
+   "unsearched": 6,
+   "verdict": "on",
+   "why": "291 of 304 on their own page, none wrong",
+   "wrong": 0
+  },
+  "gavilan": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 86,
+    "recall": 0.925,
+    "searches": true,
+    "shared": 11,
+    "tested": 93
+   },
+   "college": "Gavilan College",
+   "conversion": {
+    "converted": 35,
+    "found_right": 30,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 12,
+    "no_answer": 0,
+    "not_matched": 3,
+    "not_searched": 0
+   },
+   "held": "off tonight",
+   "ncl": 15,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 85,
+    "recall": 0.924,
+    "searches": true,
+    "shared": 11,
+    "tested": 92
+   },
+   "platform": "curriqunet",
+   "right": 86,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 86,
+    "recall": 0.935,
+    "score": 93,
+    "searches": true,
+    "shared": 11,
+    "tested": 92
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 86,
+    "recall": 0.935,
+    "searches": true,
+    "shared": 11,
+    "tested": 92
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "86 of 92 on their own page, none wrong",
+   "wrong": 0
+  },
+  "glendale_community": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 232,
+    "recall": 0.979,
+    "searches": true,
+    "shared": 4,
+    "tested": 237
+   },
+   "college": "Glendale Community College",
+   "conversion": {
+    "converted": 78,
+    "found_right": 76,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 12,
+    "no_answer": 0,
+    "not_matched": 38,
+    "not_searched": 0
+   },
+   "held": "off tonight",
+   "ncl": 50,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 231,
+    "recall": 0.975,
+    "searches": true,
+    "shared": 4,
+    "tested": 237
+   },
+   "platform": "coursedog",
+   "right": 231,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 231,
+    "recall": 0.975,
+    "score": 97,
+    "searches": true,
+    "shared": 4,
+    "tested": 237
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 232,
+    "recall": 0.975,
+    "searches": true,
+    "shared": 4,
+    "tested": 238
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "231 of 237 on their own page, none wrong",
+   "wrong": 0
+  },
+  "golden_west": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 114,
+    "recall": 0.95,
+    "searches": true,
+    "shared": 12,
+    "tested": 120
+   },
+   "college": "Golden West College",
+   "conversion": {
+    "converted": 43,
+    "found_right": 42,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 4,
+    "found": 0,
+    "no_answer": 25,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 25,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 113,
+    "recall": 0.942,
+    "searches": true,
+    "shared": 12,
+    "tested": 120
+   },
+   "platform": "courseleaf",
+   "right": 114,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 114,
+    "recall": 0.95,
+    "score": 95,
+    "searches": true,
+    "shared": 14,
+    "tested": 120
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 114,
+    "recall": 0.927,
+    "searches": true,
+    "shared": 14,
+    "tested": 123
+   },
+   "unsearched": 25,
+   "verdict": "on",
+   "why": "114 of 120 on their own page, none wrong",
+   "wrong": 0
+  },
+  "grossmont": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 63,
+    "recall": 0.778,
+    "searches": false,
+    "shared": 61,
+    "tested": 81
+   },
+   "college": "Grossmont College",
+   "conversion": {
+    "converted": 46,
+    "found_right": 21,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 2,
+    "not_searched": 31
+   },
+   "ncl": 33,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 63,
+    "recall": 0.797,
+    "searches": false,
+    "shared": 63,
+    "tested": 79
+   },
+   "platform": "courseleaf",
+   "right": 70,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 70,
+    "recall": 0.864,
+    "score": 86,
+    "searches": true,
+    "shared": 61,
+    "tested": 81
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 70,
+    "recall": 0.843,
+    "searches": true,
+    "shared": 61,
+    "tested": 83
+   },
+   "unsearched": 31,
+   "verdict": "on",
+   "why": "70 of 81 on their own page, none wrong",
+   "wrong": 0
+  },
+  "hartnell": {
+   "as_filed": null,
+   "college": "Hartnell College",
+   "conversion": {
+    "converted": 10,
+    "found_right": 10,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 7,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "held": "plain session",
+   "ncl": 7,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 80,
+    "recall": 0.909,
+    "searches": true,
+    "shared": 4,
+    "tested": 88
+   },
+   "platform": "coursedog",
+   "right": 80,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 80,
+    "recall": 0.909,
+    "score": 91,
+    "searches": true,
+    "shared": 4,
+    "tested": 88
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 80,
+    "recall": 0.889,
+    "searches": true,
+    "shared": 4,
+    "tested": 90
+   },
+   "unsearched": 7,
+   "verdict": "on",
+   "why": "80 of 88 on their own page, none wrong",
+   "wrong": 0
+  },
+  "imperial_valley": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 57,
+    "recall": 0.463,
+    "searches": false,
+    "shared": 2,
+    "tested": 123
+   },
+   "college": "Imperial Valley College",
+   "conversion": {
+    "converted": 42,
+    "found_right": 39,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 1,
+    "not_searched": 6
+   },
+   "ncl": 7,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 57,
+    "recall": 0.467,
+    "searches": false,
+    "shared": 4,
+    "tested": 122
+   },
+   "platform": "curriqunet",
+   "right": 113,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 113,
+    "recall": 0.919,
+    "score": 92,
+    "searches": true,
+    "shared": 2,
+    "tested": 123
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 113,
+    "recall": 0.919,
+    "searches": true,
+    "shared": 2,
+    "tested": 123
+   },
+   "unsearched": 6,
+   "verdict": "on",
+   "why": "113 of 123 on their own page, none wrong",
+   "wrong": 0
+  },
+  "irvine_valley": {
+   "as_filed": null,
+   "college": "Irvine Valley College",
+   "conversion": {
+    "converted": 48,
+    "found_right": 42,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 25,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 25,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 126,
+    "recall": 0.94,
+    "searches": true,
+    "shared": 10,
+    "tested": 134
+   },
+   "platform": "curriqunet",
+   "right": 126,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 126,
+    "recall": 0.94,
+    "score": 94,
+    "searches": true,
+    "shared": 10,
+    "tested": 134
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 126,
+    "recall": 0.94,
+    "searches": true,
+    "shared": 10,
+    "tested": 134
+   },
+   "unsearched": 25,
+   "verdict": "on",
+   "why": "126 of 134 on their own page, none wrong",
+   "wrong": 0
+  },
+  "lake_tahoe_community": {
+   "as_filed": null,
+   "college": "Lake Tahoe Community College",
+   "conversion": {
+    "converted": 19,
+    "found_right": 17,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 4,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 4,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 52,
+    "recall": 0.667,
+    "searches": false,
+    "shared": 0,
+    "tested": 78
+   },
+   "platform": "elumen",
+   "right": 71,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 71,
+    "recall": 0.91,
+    "score": 91,
+    "searches": true,
+    "shared": 0,
+    "tested": 78
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 71,
+    "recall": 0.91,
+    "searches": true,
+    "shared": 0,
+    "tested": 78
+   },
+   "unsearched": 4,
+   "verdict": "on",
+   "why": "71 of 78 on their own page, none wrong",
+   "wrong": 0
+  },
+  "laney": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 147,
+    "recall": 0.967,
+    "searches": true,
+    "shared": 4,
+    "tested": 152
+   },
+   "college": "Laney College",
+   "conversion": {
+    "converted": 52,
+    "found_right": 49,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 0,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 141,
+    "recall": 0.966,
+    "searches": true,
+    "shared": 4,
+    "tested": 146
+   },
+   "platform": "curriqunet",
+   "right": 149,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 149,
+    "recall": 0.98,
+    "score": 98,
+    "searches": true,
+    "shared": 4,
+    "tested": 152
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 149,
+    "recall": 0.98,
+    "searches": true,
+    "shared": 4,
+    "tested": 152
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "149 of 152 on their own page, none wrong",
+   "wrong": 0
+  },
+  "las_positas": {
+   "as_filed": {
+    "false": 1,
+    "false_no_claims": 1,
+    "false_off_own": 1,
+    "hits": 173,
+    "recall": 0.896,
+    "searches": false,
+    "shared": 2,
+    "tested": 193
+   },
+   "college": "Las Positas College",
+   "conversion": {
+    "converted": 65,
+    "found_right": 63,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 1,
+    "not_searched": 2
+   },
+   "ncl": 3,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 173,
+    "recall": 0.896,
+    "searches": true,
+    "shared": 2,
+    "tested": 193
+   },
+   "platform": "curriqunet",
+   "right": 189,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 189,
+    "recall": 0.979,
+    "score": 98,
+    "searches": true,
+    "shared": 2,
+    "tested": 193
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 189,
+    "recall": 0.979,
+    "searches": true,
+    "shared": 2,
+    "tested": 193
+   },
+   "unsearched": 2,
+   "verdict": "on",
+   "why": "189 of 193 on their own page, none wrong",
+   "wrong": 0
+  },
+  "lassen": {
+   "as_filed": null,
+   "college": "Lassen College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 5,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 5,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 5,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "lemoore": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 55,
+    "recall": 0.887,
+    "searches": true,
+    "shared": 6,
+    "tested": 62
+   },
+   "college": "Lemoore College",
+   "conversion": {
+    "converted": 15,
+    "found_right": 12,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 3,
+    "found": 1,
+    "no_answer": 0,
+    "not_matched": 4,
+    "not_searched": 0
+   },
+   "ncl": 5,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 52,
+    "recall": 0.881,
+    "searches": true,
+    "shared": 8,
+    "tested": 59
+   },
+   "platform": "elumen",
+   "right": 54,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 54,
+    "recall": 0.885,
+    "score": 89,
+    "searches": true,
+    "shared": 6,
+    "tested": 61
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 54,
+    "recall": 0.871,
+    "searches": true,
+    "shared": 6,
+    "tested": 62
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "54 of 61 on their own page, none wrong",
+   "wrong": 0
+  },
+  "long_beach_city": {
+   "as_filed": null,
+   "college": "Long Beach City College",
+   "conversion": {
+    "converted": 117,
+    "found_right": 110,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 6,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 6,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 320,
+    "recall": 0.97,
+    "searches": true,
+    "shared": 28,
+    "tested": 330
+   },
+   "platform": "courseleaf",
+   "right": 320,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 320,
+    "recall": 0.97,
+    "score": 97,
+    "searches": true,
+    "shared": 28,
+    "tested": 330
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 320,
+    "recall": 0.955,
+    "searches": true,
+    "shared": 33,
+    "tested": 335
+   },
+   "unsearched": 6,
+   "verdict": "on",
+   "why": "320 of 330 on their own page, none wrong",
+   "wrong": 0
+  },
+  "los_angeles_city": {
+   "as_filed": null,
+   "college": "Los Angeles City College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 2,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 2,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 2,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "los_angeles_harbor": {
+   "as_filed": null,
+   "college": "Los Angeles Harbor College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 3,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 3,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 3,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "los_angeles_mission": {
+   "as_filed": null,
+   "college": "Los Angeles Mission College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 20,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 20,
+   "nov28": null,
+   "platform": "custom_html",
+   "route": "pdf",
+   "unsearched": 20,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "los_angeles_pierce": {
+   "as_filed": null,
+   "college": "Los Angeles Pierce College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 12,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 12,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 12,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "los_angeles_southwest": {
+   "as_filed": null,
+   "college": "Los Angeles Southwest College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 40,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 40,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 40,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "los_angeles_trade_technical": {
+   "as_filed": null,
+   "college": "Los Angeles Trade Technical College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 23,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 23,
+   "nov28": null,
+   "platform": "custom_html",
+   "route": "pdf",
+   "unsearched": 23,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "los_angeles_valley": {
+   "as_filed": null,
+   "college": "Los Angeles Valley College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 5,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 5,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 5,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "los_medanos": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 75,
+    "recall": 0.882,
+    "searches": true,
+    "shared": 0,
+    "tested": 85
+   },
+   "college": "Los Medanos College",
+   "conversion": {
+    "converted": 29,
+    "found_right": 27,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 3,
+    "found": 0,
+    "no_answer": 3,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "held": "plain session",
+   "ncl": 3,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 71,
+    "recall": 0.866,
+    "searches": true,
+    "shared": 0,
+    "tested": 82
+   },
+   "platform": "elumen",
+   "right": 76,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 76,
+    "recall": 0.894,
+    "score": 89,
+    "searches": true,
+    "shared": 0,
+    "tested": 85
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 76,
+    "recall": 0.884,
+    "searches": true,
+    "shared": 0,
+    "tested": 86
+   },
+   "unsearched": 3,
+   "verdict": "on",
+   "why": "76 of 85 on their own page, none wrong",
+   "wrong": 0
+  },
+  "madera": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "searches": false,
+    "shared": 6,
+    "tested": 99
+   },
+   "college": "Madera College",
+   "conversion": {
+    "converted": 35,
+    "found_right": 0,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 0,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "searches": false,
+    "shared": 22,
+    "tested": 83
+   },
+   "platform": "curriqunet",
+   "right": 0,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "score": 0,
+    "searches": false,
+    "shared": 6,
+    "tested": 99
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "searches": false,
+    "shared": 6,
+    "tested": 100
+   },
+   "unsearched": 0,
+   "verdict": "off",
+   "why": "0 of 99 on their own page, under 80%",
+   "wrong": 0
+  },
+  "mendocino": {
+   "as_filed": null,
+   "college": "Mendocino College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 2,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 2,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 2,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "merced": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 152,
+    "recall": 0.921,
+    "searches": true,
+    "shared": 0,
+    "tested": 165
+   },
+   "college": "Merced College",
+   "conversion": {
+    "converted": 55,
+    "found_right": 48,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 7,
+    "found": 0,
+    "no_answer": 3,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 3,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 75,
+    "recall": 0.481,
+    "searches": false,
+    "shared": 6,
+    "tested": 156
+   },
+   "platform": "coursedog",
+   "right": 148,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 148,
+    "recall": 0.925,
+    "score": 92,
+    "searches": true,
+    "shared": 7,
+    "tested": 160
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 148,
+    "recall": 0.925,
+    "searches": true,
+    "shared": 8,
+    "tested": 160
+   },
+   "unsearched": 3,
+   "verdict": "on",
+   "why": "148 of 160 on their own page, none wrong",
+   "wrong": 0
+  },
+  "merritt": {
+   "as_filed": null,
+   "college": "Merritt College",
+   "conversion": {
+    "converted": 27,
+    "found_right": 23,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 2,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 2,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 8,
+    "recall": 0.099,
+    "searches": false,
+    "shared": 0,
+    "tested": 81
+   },
+   "platform": "curriqunet",
+   "right": 76,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 76,
+    "recall": 0.938,
+    "score": 94,
+    "searches": true,
+    "shared": 0,
+    "tested": 81
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 76,
+    "recall": 0.938,
+    "searches": true,
+    "shared": 0,
+    "tested": 81
+   },
+   "unsearched": 2,
+   "verdict": "on",
+   "why": "76 of 81 on their own page, none wrong",
+   "wrong": 0
+  },
+  "miracosta": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "searches": false,
+    "shared": 40,
+    "tested": 14
+   },
+   "college": "MiraCosta College",
+   "conversion": {
+    "converted": 0,
+    "found_right": 0,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 1,
+    "not_searched": 25
+   },
+   "ncl": 26,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "searches": false,
+    "shared": 40,
+    "tested": 14
+   },
+   "platform": "courseleaf",
+   "right": 0,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "score": 0,
+    "searches": false,
+    "shared": 40,
+    "tested": 14
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "searches": false,
+    "shared": 117,
+    "tested": 20
+   },
+   "unsearched": 25,
+   "verdict": "off",
+   "why": "0 of 14 on their own page, under 80%",
+   "wrong": 0
+  },
+  "mission": {
+   "as_filed": null,
+   "college": "Mission College",
+   "conversion": {
+    "converted": 10,
+    "found_right": 8,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 11,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "held": "plain session",
+   "ncl": 11,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 4,
+    "false_off_own": 0,
+    "hits": 72,
+    "recall": 0.706,
+    "searches": false,
+    "shared": 6,
+    "tested": 102
+   },
+   "platform": "elumen",
+   "right": 94,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 4,
+    "false_off_own": 0,
+    "hits": 94,
+    "recall": 0.922,
+    "score": 92,
+    "searches": true,
+    "shared": 6,
+    "tested": 102
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 4,
+    "false_off_own": 0,
+    "hits": 94,
+    "recall": 0.922,
+    "searches": true,
+    "shared": 6,
+    "tested": 102
+   },
+   "unsearched": 11,
+   "verdict": "on",
+   "why": "94 of 102 on their own page, none wrong",
+   "wrong": 0
+  },
+  "modesto_junior": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 1,
+    "hits": 150,
+    "recall": 0.806,
+    "searches": false,
+    "shared": 2,
+    "tested": 186
+   },
+   "college": "Modesto Junior College",
+   "conversion": {
+    "converted": 56,
+    "found_right": 52,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 3
+   },
+   "ncl": 3,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 151,
+    "recall": 0.812,
+    "searches": true,
+    "shared": 2,
+    "tested": 186
+   },
+   "platform": "elumen",
+   "right": 159,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 159,
+    "recall": 0.855,
+    "score": 85,
+    "searches": true,
+    "shared": 2,
+    "tested": 186
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 159,
+    "recall": 0.855,
+    "searches": true,
+    "shared": 2,
+    "tested": 186
+   },
+   "unsearched": 3,
+   "verdict": "on",
+   "why": "159 of 186 on their own page, none wrong",
+   "wrong": 0
+  },
+  "monterey_peninsula": {
+   "as_filed": null,
+   "college": "Monterey Peninsula College",
+   "conversion": {
+    "converted": 68,
+    "found_right": 66,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 1,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 1,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 196,
+    "recall": 0.97,
+    "searches": true,
+    "shared": 2,
+    "tested": 202
+   },
+   "platform": "courseleaf",
+   "right": 196,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 196,
+    "recall": 0.97,
+    "score": 97,
+    "searches": true,
+    "shared": 2,
+    "tested": 202
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 196,
+    "recall": 0.966,
+    "searches": true,
+    "shared": 2,
+    "tested": 203
+   },
+   "unsearched": 1,
+   "verdict": "on",
+   "why": "196 of 202 on their own page, none wrong",
+   "wrong": 0
+  },
+  "moorpark": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 4,
+    "false_off_own": 4,
+    "hits": 113,
+    "recall": 0.89,
+    "searches": false,
+    "shared": 10,
+    "tested": 127
+   },
+   "college": "Moorpark College",
+   "conversion": {
+    "converted": 45,
+    "found_right": 39,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 1,
+    "not_searched": 5
+   },
+   "ncl": 6,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 118,
+    "recall": 0.952,
+    "searches": true,
+    "shared": 12,
+    "tested": 124
+   },
+   "platform": "courseleaf",
+   "right": 121,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 121,
+    "recall": 0.953,
+    "score": 95,
+    "searches": true,
+    "shared": 10,
+    "tested": 127
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 121,
+    "recall": 0.938,
+    "searches": true,
+    "shared": 10,
+    "tested": 129
+   },
+   "unsearched": 5,
+   "verdict": "on",
+   "why": "121 of 127 on their own page, none wrong",
+   "wrong": 0
+  },
+  "moreno_valley": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 67,
+    "recall": 0.788,
+    "searches": false,
+    "shared": 54,
+    "tested": 85
+   },
+   "college": "Moreno Valley College",
+   "conversion": {
+    "converted": 46,
+    "found_right": 27,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 1,
+    "not_searched": 4
+   },
+   "ncl": 5,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 66,
+    "recall": 0.767,
+    "searches": false,
+    "shared": 54,
+    "tested": 86
+   },
+   "platform": "curriqunet",
+   "right": 81,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 81,
+    "recall": 0.953,
+    "score": 95,
+    "searches": true,
+    "shared": 54,
+    "tested": 85
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 81,
+    "recall": 0.953,
+    "searches": true,
+    "shared": 54,
+    "tested": 85
+   },
+   "unsearched": 4,
+   "verdict": "on",
+   "why": "81 of 85 on their own page, none wrong",
+   "wrong": 0
+  },
+  "mt_san_antonio": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 5,
+    "false_off_own": 5,
+    "hits": 231,
+    "recall": 0.679,
+    "searches": false,
+    "shared": 25,
+    "tested": 340
+   },
+   "college": "Mt. San Antonio College",
+   "conversion": {
+    "converted": 121,
+    "found_right": 101,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 41
+   },
+   "ncl": 41,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 283,
+    "recall": 0.832,
+    "searches": true,
+    "shared": 26,
+    "tested": 340
+   },
+   "platform": "courseleaf",
+   "right": 302,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 302,
+    "recall": 0.883,
+    "score": 88,
+    "searches": true,
+    "shared": 23,
+    "tested": 342
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 312,
+    "recall": 0.876,
+    "searches": true,
+    "shared": 30,
+    "tested": 356
+   },
+   "unsearched": 41,
+   "verdict": "on",
+   "why": "302 of 342 on their own page, none wrong",
+   "wrong": 0
+  },
+  "mt_san_jacinto": {
+   "as_filed": null,
+   "college": "Mt. San Jacinto College",
+   "conversion": {
+    "converted": 38,
+    "found_right": 34,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 22,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 22,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 98,
+    "recall": 0.925,
+    "searches": true,
+    "shared": 8,
+    "tested": 106
+   },
+   "platform": "courseleaf",
+   "right": 98,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 98,
+    "recall": 0.925,
+    "score": 92,
+    "searches": true,
+    "shared": 8,
+    "tested": 106
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 98,
+    "recall": 0.907,
+    "searches": true,
+    "shared": 8,
+    "tested": 108
+   },
+   "unsearched": 22,
+   "verdict": "on",
+   "why": "98 of 106 on their own page, none wrong",
+   "wrong": 0
+  },
+  "napa_valley": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 91,
+    "recall": 0.968,
+    "searches": true,
+    "shared": 6,
+    "tested": 94
+   },
+   "college": "Napa Valley College",
+   "conversion": {
+    "converted": 34,
+    "found_right": 30,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 5,
+    "found": 1,
+    "no_answer": 0,
+    "not_matched": 10,
+    "not_searched": 0
+   },
+   "ncl": 11,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 85,
+    "recall": 0.955,
+    "searches": true,
+    "shared": 6,
+    "tested": 89
+   },
+   "platform": "courseleaf",
+   "right": 91,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 91,
+    "recall": 0.968,
+    "score": 97,
+    "searches": true,
+    "shared": 6,
+    "tested": 94
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 91,
+    "recall": 0.938,
+    "searches": true,
+    "shared": 6,
+    "tested": 97
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "91 of 94 on their own page, none wrong",
+   "wrong": 0
+  },
+  "norco": {
+   "as_filed": {
+    "false": 1,
+    "false_no_claims": 2,
+    "false_off_own": 2,
+    "hits": 31,
+    "recall": 0.463,
+    "searches": false,
+    "shared": 76,
+    "tested": 67
+   },
+   "college": "Norco College",
+   "conversion": {
+    "converted": 49,
+    "found_right": 23,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 1,
+    "not_searched": 10
+   },
+   "ncl": 11,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 36,
+    "recall": 0.5,
+    "searches": false,
+    "shared": 76,
+    "tested": 72
+   },
+   "platform": "curriqunet",
+   "right": 66,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 66,
+    "recall": 0.93,
+    "score": 93,
+    "searches": true,
+    "shared": 76,
+    "tested": 71
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 66,
+    "recall": 0.93,
+    "searches": true,
+    "shared": 76,
+    "tested": 71
+   },
+   "unsearched": 10,
+   "verdict": "on",
+   "why": "66 of 71 on their own page, none wrong",
+   "wrong": 0
+  },
+  "north_orange_continuing_education": {
+   "as_filed": null,
+   "college": "North Orange Continuing Education",
+   "conversion": {
+    "converted": 0,
+    "found_right": 0,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 8,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 8,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 70,
+    "recall": 0.909,
+    "searches": true,
+    "shared": 1,
+    "tested": 77
+   },
+   "platform": "courseleaf",
+   "right": 70,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 70,
+    "recall": 0.909,
+    "score": 91,
+    "searches": true,
+    "shared": 1,
+    "tested": 77
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 70,
+    "recall": 0.875,
+    "searches": true,
+    "shared": 2,
+    "tested": 80
+   },
+   "unsearched": 8,
+   "verdict": "on",
+   "why": "70 of 77 on their own page, none wrong",
+   "wrong": 0
+  },
+  "ohlone": {
+   "as_filed": null,
+   "college": "Ohlone College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 25,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 25,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 25,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "orange_coast": {
+   "as_filed": {
+    "false": 1,
+    "false_no_claims": 1,
+    "false_off_own": 1,
+    "hits": 241,
+    "recall": 0.931,
+    "searches": false,
+    "shared": 10,
+    "tested": 259
+   },
+   "college": "Orange Coast College",
+   "conversion": {
+    "converted": 88,
+    "found_right": 76,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 27
+   },
+   "ncl": 27,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 234,
+    "recall": 0.921,
+    "searches": true,
+    "shared": 16,
+    "tested": 254
+   },
+   "platform": "courseleaf",
+   "right": 242,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 242,
+    "recall": 0.934,
+    "score": 93,
+    "searches": true,
+    "shared": 10,
+    "tested": 259
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 1,
+    "false_off_own": 0,
+    "hits": 242,
+    "recall": 0.927,
+    "searches": true,
+    "shared": 10,
+    "tested": 261
+   },
+   "unsearched": 27,
+   "verdict": "on",
+   "why": "242 of 259 on their own page, none wrong",
+   "wrong": 0
+  },
+  "oxnard": {
+   "as_filed": null,
+   "college": "Oxnard College",
+   "conversion": {
+    "converted": 39,
+    "found_right": 36,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 1,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 1,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 107,
+    "recall": 0.991,
+    "searches": true,
+    "shared": 10,
+    "tested": 108
+   },
+   "platform": "courseleaf",
+   "right": 107,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 107,
+    "recall": 0.991,
+    "score": 99,
+    "searches": true,
+    "shared": 10,
+    "tested": 108
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 107,
+    "recall": 0.991,
+    "searches": true,
+    "shared": 12,
+    "tested": 108
+   },
+   "unsearched": 1,
+   "verdict": "on",
+   "why": "107 of 108 on their own page, none wrong",
+   "wrong": 0
+  },
+  "palo_verde": {
+   "as_filed": null,
+   "college": "Palo Verde College",
+   "conversion": {
+    "converted": 17,
+    "found_right": 14,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 1,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 1,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 46,
+    "recall": 0.754,
+    "searches": false,
+    "shared": 4,
+    "tested": 61
+   },
+   "platform": "acalog",
+   "right": 60,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 60,
+    "recall": 0.984,
+    "score": 98,
+    "searches": true,
+    "shared": 4,
+    "tested": 61
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 60,
+    "recall": 0.968,
+    "searches": true,
+    "shared": 4,
+    "tested": 62
+   },
+   "unsearched": 1,
+   "verdict": "on",
+   "why": "60 of 61 on their own page, none wrong",
+   "wrong": 0
+  },
+  "palomar": {
+   "as_filed": null,
+   "college": "Palomar College",
+   "conversion": {
+    "converted": 94,
+    "found_right": 37,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 11,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 11,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 98,
+    "recall": 0.754,
+    "searches": false,
+    "shared": 150,
+    "tested": 130
+   },
+   "platform": "curriqunet",
+   "right": 120,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 120,
+    "recall": 0.923,
+    "score": 92,
+    "searches": true,
+    "shared": 150,
+    "tested": 130
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 120,
+    "recall": 0.909,
+    "searches": true,
+    "shared": 150,
+    "tested": 132
+   },
+   "unsearched": 11,
+   "verdict": "on",
+   "why": "120 of 130 on their own page, none wrong",
+   "wrong": 0
+  },
+  "pasadena_city": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 4,
+    "false_off_own": 4,
+    "hits": 105,
+    "recall": 0.89,
+    "searches": false,
+    "shared": 181,
+    "tested": 118
+   },
+   "college": "Pasadena City College",
+   "conversion": {
+    "converted": 99,
+    "found_right": 33,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 49
+   },
+   "ncl": 49,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 108,
+    "recall": 0.923,
+    "searches": true,
+    "shared": 179,
+    "tested": 117
+   },
+   "platform": "courseleaf",
+   "right": 109,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 109,
+    "recall": 0.924,
+    "score": 92,
+    "searches": true,
+    "shared": 181,
+    "tested": 118
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 109,
+    "recall": 0.924,
+    "searches": true,
+    "shared": 181,
+    "tested": 118
+   },
+   "unsearched": 49,
+   "verdict": "on",
+   "why": "109 of 118 on their own page, none wrong",
+   "wrong": 0
+  },
+  "porterville": {
+   "as_filed": null,
+   "college": "Porterville College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 6,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 6,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 6,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "reedley": {
+   "as_filed": null,
+   "college": "Reedley College",
+   "conversion": {
+    "converted": 64,
+    "found_right": 59,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 13,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 13,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 175,
+    "recall": 0.962,
+    "searches": true,
+    "shared": 9,
+    "tested": 182
+   },
+   "platform": "curriqunet",
+   "right": 175,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 175,
+    "recall": 0.962,
+    "score": 96,
+    "searches": true,
+    "shared": 9,
+    "tested": 182
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 175,
+    "recall": 0.941,
+    "searches": true,
+    "shared": 10,
+    "tested": 186
+   },
+   "unsearched": 13,
+   "verdict": "on",
+   "why": "175 of 182 on their own page, none wrong",
+   "wrong": 0
+  },
+  "rio_hondo": {
+   "as_filed": {
+    "false": 6,
+    "false_no_claims": 9,
+    "false_off_own": 9,
+    "hits": 207,
+    "recall": 0.737,
+    "searches": false,
+    "shared": 6,
+    "tested": 281
+   },
+   "college": "Rio Hondo College",
+   "conversion": {
+    "converted": 96,
+    "found_right": 93,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 20
+   },
+   "ncl": 20,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 209,
+    "recall": 0.746,
+    "searches": false,
+    "shared": 6,
+    "tested": 280
+   },
+   "platform": "curriqunet",
+   "right": 270,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 270,
+    "recall": 0.961,
+    "score": 96,
+    "searches": true,
+    "shared": 6,
+    "tested": 281
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 270,
+    "recall": 0.957,
+    "searches": true,
+    "shared": 6,
+    "tested": 282
+   },
+   "unsearched": 20,
+   "verdict": "on",
+   "why": "270 of 281 on their own page, none wrong",
+   "wrong": 0
+  },
+  "riverside_city": {
+   "as_filed": {
+    "false": 1,
+    "false_no_claims": 2,
+    "false_off_own": 2,
+    "hits": 136,
+    "recall": 0.951,
+    "searches": false,
+    "shared": 96,
+    "tested": 143
+   },
+   "college": "Riverside City College",
+   "conversion": {
+    "converted": 81,
+    "found_right": 49,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 1,
+    "not_searched": 5
+   },
+   "ncl": 6,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 135,
+    "recall": 0.951,
+    "searches": true,
+    "shared": 102,
+    "tested": 142
+   },
+   "platform": "curriqunet",
+   "right": 139,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 139,
+    "recall": 0.959,
+    "score": 96,
+    "searches": true,
+    "shared": 98,
+    "tested": 145
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 139,
+    "recall": 0.959,
+    "searches": true,
+    "shared": 98,
+    "tested": 145
+   },
+   "unsearched": 5,
+   "verdict": "on",
+   "why": "139 of 145 on their own page, none wrong",
+   "wrong": 0
+  },
+  "sacramento_city": {
+   "as_filed": null,
+   "college": "Sacramento City College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 20,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 20,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 20,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "saddleback": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 266,
+    "recall": 0.866,
+    "searches": true,
+    "shared": 4,
+    "tested": 307
+   },
+   "college": "Saddleback College",
+   "conversion": {
+    "converted": 104,
+    "found_right": 86,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 1,
+    "no_answer": 0,
+    "not_matched": 13,
+    "not_searched": 0
+   },
+   "held": "off tonight",
+   "ncl": 14,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 260,
+    "recall": 0.864,
+    "searches": true,
+    "shared": 10,
+    "tested": 301
+   },
+   "platform": "curriqunet",
+   "right": 260,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 260,
+    "recall": 0.864,
+    "score": 86,
+    "searches": true,
+    "shared": 10,
+    "tested": 301
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 260,
+    "recall": 0.864,
+    "searches": true,
+    "shared": 20,
+    "tested": 301
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "260 of 301 on their own page, none wrong",
+   "wrong": 0
+  },
+  "san_bernardino_valley": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 179,
+    "recall": 0.899,
+    "searches": true,
+    "shared": 22,
+    "tested": 199
+   },
+   "college": "San Bernardino Valley College",
+   "conversion": {
+    "converted": 74,
+    "found_right": 64,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 4,
+    "not_searched": 0
+   },
+   "ncl": 4,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 152,
+    "recall": 0.864,
+    "searches": true,
+    "shared": 44,
+    "tested": 176
+   },
+   "platform": "courseleaf",
+   "right": 180,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 180,
+    "recall": 0.905,
+    "score": 90,
+    "searches": true,
+    "shared": 22,
+    "tested": 199
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 180,
+    "recall": 0.9,
+    "searches": true,
+    "shared": 27,
+    "tested": 200
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "180 of 199 on their own page, none wrong",
+   "wrong": 0
+  },
+  "san_diego_city": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 1,
+    "recall": 0.006,
+    "searches": false,
+    "shared": 7,
+    "tested": 158
+   },
+   "college": "San Diego City College",
+   "conversion": {
+    "converted": 56,
+    "found_right": 51,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 12,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 12,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 1,
+    "recall": 0.006,
+    "searches": false,
+    "shared": 7,
+    "tested": 159
+   },
+   "platform": "curriqunet",
+   "right": 155,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 155,
+    "recall": 0.975,
+    "score": 97,
+    "searches": true,
+    "shared": 7,
+    "tested": 159
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 155,
+    "recall": 0.957,
+    "searches": true,
+    "shared": 9,
+    "tested": 162
+   },
+   "unsearched": 12,
+   "verdict": "on",
+   "why": "155 of 159 on their own page, none wrong",
+   "wrong": 0
+  },
+  "san_diego_mesa": {
+   "as_filed": null,
+   "college": "San Diego Mesa College",
+   "conversion": {
+    "converted": 58,
+    "found_right": 54,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 18,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 18,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 4,
+    "recall": 0.025,
+    "searches": false,
+    "shared": 14,
+    "tested": 160
+   },
+   "platform": "curriqunet",
+   "right": 154,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 154,
+    "recall": 0.963,
+    "score": 96,
+    "searches": true,
+    "shared": 14,
+    "tested": 160
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 154,
+    "recall": 0.945,
+    "searches": true,
+    "shared": 14,
+    "tested": 163
+   },
+   "unsearched": 18,
+   "verdict": "on",
+   "why": "154 of 160 on their own page, none wrong",
+   "wrong": 0
+  },
+  "san_diego_miramar": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 112,
+    "recall": 0.966,
+    "searches": true,
+    "shared": 4,
+    "tested": 116
+   },
+   "college": "San Diego Miramar College",
+   "conversion": {
+    "converted": 40,
+    "found_right": 39,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 2,
+    "found": 0,
+    "no_answer": 20,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 20,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "searches": false,
+    "shared": 4,
+    "tested": 115
+   },
+   "platform": "curriqunet",
+   "right": 111,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 111,
+    "recall": 0.965,
+    "score": 97,
+    "searches": true,
+    "shared": 4,
+    "tested": 115
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 111,
+    "recall": 0.957,
+    "searches": true,
+    "shared": 4,
+    "tested": 116
+   },
+   "unsearched": 20,
+   "verdict": "on",
+   "why": "111 of 115 on their own page, none wrong",
+   "wrong": 0
+  },
+  "san_diego_of_continuing_education": {
+   "as_filed": null,
+   "college": "San Diego College of Continuing Education",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 24,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 24,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 24,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "san_joaquin_delta": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 216,
+    "recall": 0.969,
+    "searches": true,
+    "shared": 2,
+    "tested": 223
+   },
+   "college": "San Joaquin Delta College",
+   "conversion": {
+    "converted": 58,
+    "found_right": 54,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 3,
+    "found": 11,
+    "no_answer": 0,
+    "not_matched": 4,
+    "not_searched": 0
+   },
+   "held": "off tonight",
+   "ncl": 15,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 194,
+    "recall": 0.97,
+    "searches": true,
+    "shared": 2,
+    "tested": 200
+   },
+   "platform": "acalog",
+   "right": 220,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 220,
+    "recall": 0.973,
+    "score": 97,
+    "searches": true,
+    "shared": 2,
+    "tested": 226
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 220,
+    "recall": 0.973,
+    "searches": true,
+    "shared": 2,
+    "tested": 226
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "220 of 226 on their own page, none wrong",
+   "wrong": 0
+  },
+  "san_jose_city": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 2,
+    "false_off_own": 2,
+    "hits": 51,
+    "recall": 0.654,
+    "searches": false,
+    "shared": 4,
+    "tested": 78
+   },
+   "college": "San Jose City College",
+   "conversion": {
+    "converted": 27,
+    "found_right": 22,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 35
+   },
+   "ncl": 35,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 52,
+    "recall": 0.684,
+    "searches": false,
+    "shared": 4,
+    "tested": 76
+   },
+   "platform": "courseleaf",
+   "right": 67,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 67,
+    "recall": 0.859,
+    "score": 86,
+    "searches": true,
+    "shared": 4,
+    "tested": 78
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 67,
+    "recall": 0.859,
+    "searches": true,
+    "shared": 6,
+    "tested": 78
+   },
+   "unsearched": 35,
+   "verdict": "on",
+   "why": "67 of 78 on their own page, none wrong",
+   "wrong": 0
+  },
+  "santa_ana": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 186,
+    "recall": 0.552,
+    "searches": false,
+    "shared": 11,
+    "tested": 337
+   },
+   "college": "Santa Ana College",
+   "conversion": {
+    "converted": 115,
+    "found_right": 108,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 11,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 11,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 185,
+    "recall": 0.551,
+    "searches": false,
+    "shared": 11,
+    "tested": 336
+   },
+   "platform": "curriqunet",
+   "right": 327,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 327,
+    "recall": 0.965,
+    "score": 96,
+    "searches": true,
+    "shared": 8,
+    "tested": 339
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 327,
+    "recall": 0.965,
+    "searches": true,
+    "shared": 8,
+    "tested": 339
+   },
+   "unsearched": 11,
+   "verdict": "on",
+   "why": "327 of 339 on their own page, none wrong",
+   "wrong": 0
+  },
+  "santa_barbara_city": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 3,
+    "false_off_own": 3,
+    "hits": 223,
+    "recall": 0.925,
+    "searches": false,
+    "shared": 10,
+    "tested": 241
+   },
+   "college": "Santa Barbara City College",
+   "conversion": {
+    "converted": 83,
+    "found_right": 80,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 1,
+    "not_searched": 31
+   },
+   "ncl": 32,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 224,
+    "recall": 0.937,
+    "searches": true,
+    "shared": 10,
+    "tested": 239
+   },
+   "platform": "courseleaf",
+   "right": 233,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 233,
+    "recall": 0.959,
+    "score": 96,
+    "searches": true,
+    "shared": 8,
+    "tested": 243
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 233,
+    "recall": 0.959,
+    "searches": true,
+    "shared": 8,
+    "tested": 243
+   },
+   "unsearched": 31,
+   "verdict": "on",
+   "why": "233 of 243 on their own page, none wrong",
+   "wrong": 0
+  },
+  "santa_monica": {
+   "as_filed": null,
+   "college": "Santa Monica College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 16,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 16,
+   "nov28": null,
+   "platform": "custom_html",
+   "route": "pdf",
+   "unsearched": 16,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "santa_rosa_junior": {
+   "as_filed": null,
+   "college": "Santa Rosa Junior College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 4,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 4,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 4,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "santiago_canyon": {
+   "as_filed": null,
+   "college": "Santiago Canyon College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 30,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 30,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 30,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "shasta": {
+   "as_filed": null,
+   "college": "Shasta College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 13,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 13,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 13,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "sierra": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "searches": false,
+    "shared": 42,
+    "tested": 19
+   },
+   "college": "Sierra College",
+   "conversion": {
+    "converted": 0,
+    "found_right": 0,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 65
+   },
+   "ncl": 65,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "searches": false,
+    "shared": 42,
+    "tested": 19
+   },
+   "platform": "courseleaf",
+   "right": 0,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "score": 0,
+    "searches": false,
+    "shared": 42,
+    "tested": 19
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 0,
+    "recall": 0.0,
+    "searches": false,
+    "shared": 81,
+    "tested": 24
+   },
+   "unsearched": 65,
+   "verdict": "off",
+   "why": "0 of 19 on their own page, under 80%",
+   "wrong": 0
+  },
+  "skyline": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 27,
+    "recall": 0.9,
+    "searches": true,
+    "shared": 9,
+    "tested": 30
+   },
+   "college": "Skyline College",
+   "conversion": {
+    "converted": 12,
+    "found_right": 9,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 55,
+    "no_answer": 0,
+    "not_matched": 31,
+    "not_searched": 0
+   },
+   "held": "off tonight",
+   "ncl": 86,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 23,
+    "recall": 0.92,
+    "searches": true,
+    "shared": 12,
+    "tested": 25
+   },
+   "platform": "custom_html",
+   "right": 28,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 28,
+    "recall": 0.966,
+    "score": 97,
+    "searches": true,
+    "shared": 9,
+    "tested": 29
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 32,
+    "recall": 0.889,
+    "searches": true,
+    "shared": 12,
+    "tested": 36
+   },
+   "unsearched": 0,
+   "verdict": "on",
+   "why": "28 of 29 on their own page, none wrong",
+   "wrong": 0
+  },
+  "solano_community": {
+   "as_filed": null,
+   "college": "Solano Community College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 8,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 8,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 8,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "southwestern": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 3,
+    "false_off_own": 3,
+    "hits": 160,
+    "recall": 0.796,
+    "searches": false,
+    "shared": 6,
+    "tested": 201
+   },
+   "college": "Southwestern College",
+   "conversion": {
+    "converted": 63,
+    "found_right": 62,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 39
+   },
+   "ncl": 39,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 158,
+    "recall": 0.84,
+    "searches": true,
+    "shared": 8,
+    "tested": 188
+   },
+   "platform": "courseleaf",
+   "right": 185,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 185,
+    "recall": 0.92,
+    "score": 92,
+    "searches": true,
+    "shared": 6,
+    "tested": 201
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 185,
+    "recall": 0.911,
+    "searches": true,
+    "shared": 6,
+    "tested": 203
+   },
+   "unsearched": 39,
+   "verdict": "on",
+   "why": "185 of 201 on their own page, none wrong",
+   "wrong": 0
+  },
+  "taft": {
+   "as_filed": {
+    "false": 2,
+    "false_no_claims": 2,
+    "false_off_own": 2,
+    "hits": 46,
+    "recall": 0.807,
+    "searches": false,
+    "shared": 0,
+    "tested": 57
+   },
+   "college": "Taft College",
+   "conversion": {
+    "converted": 19,
+    "found_right": 17,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 9,
+    "found": 0,
+    "no_answer": 8,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "held": "plain session",
+   "ncl": 8,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 39,
+    "recall": 0.696,
+    "searches": false,
+    "shared": 0,
+    "tested": 56
+   },
+   "platform": "smartcatalog",
+   "right": 47,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 47,
+    "recall": 0.825,
+    "score": 82,
+    "searches": true,
+    "shared": 0,
+    "tested": 57
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 47,
+    "recall": 0.797,
+    "searches": false,
+    "shared": 0,
+    "tested": 59
+   },
+   "unsearched": 8,
+   "verdict": "on",
+   "why": "47 of 57 on their own page, none wrong",
+   "wrong": 0
+  },
+  "ventura": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 5,
+    "false_off_own": 5,
+    "hits": 148,
+    "recall": 0.919,
+    "searches": false,
+    "shared": 12,
+    "tested": 161
+   },
+   "college": "Ventura College",
+   "conversion": {
+    "converted": 58,
+    "found_right": 55,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 6
+   },
+   "ncl": 6,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 155,
+    "recall": 0.975,
+    "searches": true,
+    "shared": 12,
+    "tested": 159
+   },
+   "platform": "courseleaf",
+   "right": 159,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 159,
+    "recall": 0.988,
+    "score": 99,
+    "searches": true,
+    "shared": 12,
+    "tested": 161
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 159,
+    "recall": 0.981,
+    "searches": true,
+    "shared": 12,
+    "tested": 162
+   },
+   "unsearched": 6,
+   "verdict": "on",
+   "why": "159 of 161 on their own page, none wrong",
+   "wrong": 0
+  },
+  "victor_valley": {
+   "as_filed": {
+    "false": 1,
+    "false_no_claims": 1,
+    "false_off_own": 1,
+    "hits": 153,
+    "recall": 0.939,
+    "searches": false,
+    "shared": 6,
+    "tested": 163
+   },
+   "college": "Victor Valley College",
+   "conversion": {
+    "converted": 56,
+    "found_right": 50,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 0,
+    "not_matched": 0,
+    "not_searched": 18
+   },
+   "ncl": 18,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 154,
+    "recall": 0.922,
+    "searches": true,
+    "shared": 6,
+    "tested": 167
+   },
+   "platform": "courseleaf",
+   "right": 153,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 153,
+    "recall": 0.939,
+    "score": 94,
+    "searches": true,
+    "shared": 6,
+    "tested": 163
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 153,
+    "recall": 0.939,
+    "searches": true,
+    "shared": 6,
+    "tested": 163
+   },
+   "unsearched": 18,
+   "verdict": "on",
+   "why": "153 of 163 on their own page, none wrong",
+   "wrong": 0
+  },
+  "west_los_angeles": {
+   "as_filed": null,
+   "college": "West Los Angeles College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 17,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 17,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 17,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "west_valley": {
+   "as_filed": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 127,
+    "recall": 0.977,
+    "searches": true,
+    "shared": 6,
+    "tested": 130
+   },
+   "college": "West Valley College",
+   "conversion": {
+    "converted": 46,
+    "found_right": 44,
+    "found_wrong": 0
+   },
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 3,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 3,
+   "nov28": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 127,
+    "recall": 0.977,
+    "searches": true,
+    "shared": 6,
+    "tested": 130
+   },
+   "platform": "custom_html",
+   "right": 127,
+   "route": "site",
+   "today": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 127,
+    "recall": 0.977,
+    "score": 98,
+    "searches": true,
+    "shared": 6,
+    "tested": 130
+   },
+   "today_unselected": {
+    "false": 0,
+    "false_no_claims": 0,
+    "false_off_own": 0,
+    "hits": 127,
+    "recall": 0.977,
+    "searches": true,
+    "shared": 6,
+    "tested": 130
+   },
+   "unsearched": 3,
+   "verdict": "on",
+   "why": "127 of 130 on their own page, none wrong",
+   "wrong": 0
+  },
+  "woodland_community": {
+   "as_filed": null,
+   "college": "Woodland Community College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 4,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 4,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 4,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  },
+  "yuba": {
+   "as_filed": null,
+   "college": "Yuba College",
+   "filed": {
+    "filed_found": 0,
+    "found": 0,
+    "no_answer": 10,
+    "not_matched": 0,
+    "not_searched": 0
+   },
+   "ncl": 10,
+   "nov28": null,
+   "platform": "pdf",
+   "route": "pdf",
+   "unsearched": 10,
+   "verdict": "off",
+   "why": "PDF route: not looked up in this slice"
+  }
+ },
+ "floor": 0.8,
+ "min_tested": 10,
+ "nov28_census": {
+  "colleges_searched": 54,
+  "file": "kb/status/harvest_ncl_lookup_census.json",
+  "ncl_not_searched": 989
+ },
+ "statewide": {
+  "colleges": 118,
+  "conversion_right": 3406,
+  "conversion_wrong": 0,
+  "ncl": 1799,
+  "ncl_at_off_site_route": 121,
+  "ncl_at_on": 1139,
+  "ncl_at_pdf_route": 539,
+  "newly_on_since_nov28": [
+   "antelope_valley",
+   "coalinga",
+   "college_of_marin",
+   "college_of_the_redwoods",
+   "college_of_the_siskiyous",
+   "de_anza",
+   "foothill",
+   "grossmont",
+   "imperial_valley",
+   "lake_tahoe_community",
+   "merced",
+   "merritt",
+   "mission",
+   "moreno_valley",
+   "norco",
+   "palo_verde",
+   "palomar",
+   "rio_hondo",
+   "san_diego_city",
+   "san_diego_mesa",
+   "san_diego_miramar",
+   "san_jose_city",
+   "santa_ana",
+   "taft"
+  ],
+  "nov28_unsearched_opened": 311,
+  "nov28_unsearched_opened_free_tonight": 292,
+  "off": [
+   "cerritos",
+   "contra_costa",
+   "madera",
+   "miracosta",
+   "sierra"
+  ],
+  "off_site_route": 5,
+  "on": 78,
+  "on_and_free_tonight": 64,
+  "on_but_held": [
+   "citrus",
+   "college_of_alameda",
+   "college_of_san_mateo",
+   "diablo_valley",
+   "el_camino",
+   "gavilan",
+   "glendale_community",
+   "hartnell",
+   "los_medanos",
+   "mission",
+   "saddleback",
+   "san_joaquin_delta",
+   "skyline",
+   "taft"
+  ],
+  "pdf_route": 35,
+  "right": 10787,
+  "site_route": 83,
+  "tested": 11443,
+  "unsearched_filed": 1473,
+  "unsearched_filed_at_on": 816,
+  "unsearched_filed_at_on_free_tonight": 779,
+  "unselected_wrong_at_on": 0,
+  "wrong": 0,
+  "wrong_anywhere": 0
+ },
+ "written_for": "Sam's work order of 2026-11-28, item 2 (S757 night); committed captures only, no site contacted"
+}
