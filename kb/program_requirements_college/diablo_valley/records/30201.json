@@ -1,0 +1,412 @@
+{
+ "college": "Diablo Valley College",
+ "control_number": "30201",
+ "shape": "degree",
+ "title": "Life Science",
+ "award": "A.S. Degree",
+ "source_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-life-science-fall-2026",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7150,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7150,
+    "output_tokens": 2741,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2741,
+  "output_tokens_details": {
+   "thinking_tokens": 758
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.08342,
+ "ms": 24484,
+ "seconds": 24.7,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 21,
+   "codes": [
+    "BIOL117",
+    "BIOL119",
+    "BIOL120",
+    "BIOL126",
+    "BIOL130",
+    "BIOL131",
+    "BIOL139",
+    "BIOL140",
+    "BIOL146",
+    "BIOL161",
+    "BIOL162",
+    "BIOL170",
+    "BIOL171",
+    "BIOLC1000",
+    "CHEM107",
+    "CHEM109",
+    "CHEM120",
+    "HORT148L",
+    "NUTRI160",
+    "OCEAN101",
+    "OCEAN102"
+   ],
+   "flagged": [
+    "BIOL117",
+    "BIOL119",
+    "BIOL120",
+    "BIOL126",
+    "BIOL130",
+    "BIOL131",
+    "BIOL139",
+    "BIOL140",
+    "BIOL146",
+    "BIOL161",
+    "BIOL162",
+    "BIOL170",
+    "BIOL171",
+    "BIOLC1000",
+    "CHEM107",
+    "CHEM109",
+    "CHEM120",
+    "HORT148L",
+    "NUTRI160",
+    "OCEAN101",
+    "OCEAN102"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    20.0,
+    26.0
+   ],
+   "stated": [
+    20.0,
+    20.0
+   ],
+   "against": "program",
+   "why": [],
+   "meets": true
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 7,
+   "courses": 0,
+   "count": 7,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "A.S. in Life Science",
+   "measure": "units",
+   "total_units": {
+    "min": 20,
+    "max": 20
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "DVC General Education",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "understand and apply the scientific method of inquiry.",
+    "explain, illustrate and analyze chemical bonds and reactions.",
+    "discuss the mechanisms and evidence for the theory of evolution.",
+    "understand the molecular aspects of cell biology/genetics (Cellular Biology emphasis)",
+    "discuss interactions of organisms in communities (Field Studies emphasis)",
+    "demonstrate knowledge of the structure and function of the human body (Health emphasis).",
+    "demonstrate the proper use and care for common laboratory equipment, lab skills and techniques."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "major requirements",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": "Biology foundation",
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "BIOLC1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL117",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "or both",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Biology foundation",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOL130",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL131",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "plus at least 4 units from:",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 4
+    },
+    "courses": [
+     {
+      "code": "CHEM107",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM109",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM120",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "plus at least 12 units from the following areas of specialization; with at least three units from each area:",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "BIOL119",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL130",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL146",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL126",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL131",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL161",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL162",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL170",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL171",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HORT148L",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "OCEAN101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "OCEAN102",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL120",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL139",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL140",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NUTRI160",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; every course recorded with catalog_addition true.",
+   "The first major requirement (Total 4) reads: BIOLC1000 or BIOL117, 'or both' BIOL130 and BIOL131. Recorded as two blocks in option_group 'Biology foundation': choose one of BIOLC1000/BIOL117, or complete both BIOL130 and BIOL131. The printed Total 4 is placed on the first option block.",
+   "The 12-unit specialization block requires at least three units from each of three areas: Cellular Biology (BIOL119, BIOL130, BIOL146), Field Studies (BIOL126, BIOL131, BIOL161, BIOL162, BIOL170, BIOL171, HORT148L, OCEAN101, OCEAN102), and Health (BIOL120, BIOL139, BIOL140, NUTRI160). Recorded as one choose_units 12 block; reviewer may wish to model per-area minimums.",
+   "BIOL130 and BIOL131 appear both in the biology foundation option and in the specialization areas; the catalog does not state whether a course may count in both places.",
+   "total_units 20 is the major total printed ('Life Science (Total 20)'); no degree total including GE is printed.",
+   "ge_pattern recorded as DVC General Education, which the text says students must complete; the text also advises transfer students to select Cal-GETC.",
+   "Program learning outcomes are printed for the program page and recorded as this award's outcomes."
+  ]
+ },
+ "extracted_run": "46520468806",
+ "catalog_year": "2026-2027"
+}

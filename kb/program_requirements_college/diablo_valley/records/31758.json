@@ -1,0 +1,224 @@
+{
+ "college": "Diablo Valley College",
+ "control_number": "31758",
+ "shape": "degree",
+ "title": "Italian",
+ "award": "A.A. Degree",
+ "source_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-italian-fall-2026",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6707,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6707,
+    "output_tokens": 1232,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1232,
+  "output_tokens_details": {
+   "thinking_tokens": 275
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05147,
+ "ms": 10098,
+ "seconds": 10.3,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 6,
+   "codes": [
+    "ITAL120",
+    "ITAL121",
+    "ITAL220",
+    "ITAL221",
+    "ITAL230",
+    "ITAL231"
+   ],
+   "flagged": [
+    "ITAL120",
+    "ITAL121",
+    "ITAL220",
+    "ITAL221",
+    "ITAL230",
+    "ITAL231"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    20.0,
+    20.0
+   ],
+   "stated": [
+    20.0,
+    20.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "A.A. in Italian",
+   "measure": "units",
+   "total_units": {
+    "min": 20,
+    "max": 20
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC or DVC General Education",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "communicate verbally in the target language with accurate pronunciation in meaningful situations present in both informal and formal contexts.",
+    "effectively apply rules of grammar and syntax in tandem with appropriate vocabulary in written and oral communication.",
+    "demonstrate auditory comprehension of instruction, authentic content, and purposeful conversations in the target language.",
+    "discuss, describe, and infer information from authentic texts in the target language.",
+    "demonstrate cultural appreciation by making (comparative) connections, on both an individual and societal level, between the target cultures and students’ own cultures.",
+    "create (write or present) narratives and/or arguments that demonstrate cohesive critical thinking in the target language."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Italian",
+    "rule": "choose_units",
+    "minimum": 20,
+    "option_group": null,
+    "stated": {
+     "min": 20,
+     "max": 20
+    },
+    "courses": [
+     {
+      "code": "ITAL120",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ITAL121",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ITAL220",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ITAL221",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ITAL230",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ITAL231",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; every course recorded with catalog_addition true.",
+   "The 20 printed ('Total 20', 'Complete the following number of credits: 20') is the major's total, not a degree total with GE; degree_total left null.",
+   "Description gives two paths: students with no prior Italian take ITAL120, ITAL121, ITAL220, ITAL221 (20 units); students with prior knowledge may start at ITAL121 and add ITAL230 and ITAL231 for 21 units.",
+   "GE: the page advises Cal-GETC for transfer students and DVC General Education for non-transfer students; no GE units printed.",
+   "Description mentions 'a broad range of international and domestic career opportunities and professions' but names no specific career, so careers is empty.",
+   "The Program Learning Outcomes are printed without a lead-in sentence; recorded as printed (lowercase starts)."
+  ]
+ },
+ "extracted_run": "46520468806",
+ "catalog_year": "2026-2027"
+}
