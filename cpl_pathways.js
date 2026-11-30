@@ -1427,7 +1427,19 @@
     ".cplpw-rcpl[aria-expanded=\"true\"] .cplpw-mapptr { transform:translate(0.1em, 0.02em) rotate(150deg); }",
     ".cplpw-rcpl[aria-expanded=\"true\"][data-opens=\"side\"] .cplpw-mapptr { transform:translate(0.05em, 0.04em) rotate(60deg); }",
     "@media (prefers-reduced-motion: reduce) { .cplpw-rcpl .cplpw-mapptr { transition:none; } }",
-    ".cplpw-rcode:focus-visible, .cplpw-rcpl:focus-visible, .cplpw-rgo:focus-visible, .cplpw-cside-close:focus-visible, .cplpw-gbar-close:focus-visible, .cplpw-cside-grip:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
+    /* The Adopt word (Sam, 2026-11-30): an underlined word, 24px tall, beside any CPL control. On a card that carries
+       it, the code keeps its full width and the units take what is left; a card too narrow for all three trims the
+       word last, never below its 24px target. */
+    ".cplpw-rcadopt { flex:0 1 auto; min-width:24px; overflow:hidden; margin-left:auto; min-height:24px; font:inherit; font-size:13px; font-weight:600; background:none; border:0; padding:0 2px; cursor:pointer; white-space:nowrap; color: var(--seal-blue-text); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }",
+    ".cplpw-rtop:has(> .cplpw-rcadopt) { gap:6px; }",
+    ".cplpw-rtop:has(> .cplpw-rcadopt) > .cplpw-rcode { flex:1 1 auto; min-width:min-content; gap:6px; }",
+    ".cplpw-rtop:has(> .cplpw-rcadopt) > .cplpw-rcode .u { contain:inline-size; flex:1 1 0; }",
+    ".cplpw-rcadopt + .cplpw-rcpl { padding-left:0; }",
+    /* A narrow card (a fork's side-by-side options): the code trims as it does on every narrow card, to its 24px. */
+    ".cplpw-rtile:has(> .cplpw-rtop > .cplpw-rcadopt) { container-type:inline-size; }",
+    "@container (max-width: 180px) { .cplpw-rtop:has(> .cplpw-rcadopt) > .cplpw-rcode { min-width:24px; } }",
+    ".cplpw-rcadopt:hover { text-decoration-thickness:2px; }",
+    ".cplpw-rcode:focus-visible, .cplpw-rcadopt:focus-visible, .cplpw-rcpl:focus-visible, .cplpw-rgo:focus-visible, .cplpw-cside-close:focus-visible, .cplpw-gbar-close:focus-visible, .cplpw-cside-grip:focus-visible { outline:3px solid var(--focus-ring, var(--cobalt)); outline-offset:2px; }",
     ".cplpw-rtip { position:absolute; z-index:4; top:2.6rem; left:12px; right:12px; background: var(--seal-blue); color: var(--on-seal-blue); border-radius:8px; padding:10px 12px; font-size:13px; line-height:1.4; box-shadow:0 6px 18px color-mix(in srgb, var(--seal-blue) 25%, transparent); display:flex; flex-direction:column; gap:4px; white-space:normal; }",
     ".cplpw-rtip[hidden] { display:none; }",
     ".cplpw-rtip ul { list-style:none; margin:0; padding:0; display:grid; gap:4px; }",
@@ -3021,10 +3033,31 @@
     return box;
   }
 
+  /* The Adopt word on the card's top row (Sam, 2026-11-30: the chip goes back on the card, as #3412 item 4 had it).
+     The compact cards (2026-11-27) had moved the chip into the hidden region with no ruling. The word opens the same
+     adopt_panel.js side panel as the full chip, which stays in the course sidebar with its longer label. */
+  function roepAdoptWord(code, full) {
+    var P = window.CPL_ADOPT_PANEL, c = full && full._cpladp;
+    if (!P || !c) return null;
+    var b = el("button", "cplpw-rcadopt", "Adopt");
+    b.type = "button";
+    b.setAttribute("aria-haspopup", "dialog");
+    b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-controls", "cplpw-panel");
+    // The full chip's label names a granting college once the Credential Catalog is read (relabelAll), so the word
+    // takes its name and tooltip from it again whenever a reader reaches it.
+    function name() { b.setAttribute("aria-label", "Adopt CPL for " + code + ": " + full.textContent); b.title = full.textContent; }
+    name();
+    b.addEventListener("focus", name);
+    b.addEventListener("mouseenter", name);
+    b.addEventListener("click", function () { name(); P.open(b, c.m, c.opts); });
+    return b;
+  }
+
   /* A course card (Sam's compact cards, 2026-11-27: "OK, let's go with that"). Every card is one size and two rows:
-     the course code (a button that opens the course sidebar) with its units, and the CPL control on courses with CPL
-     here; then the title, clamped to two lines, with any alternative's code after it. The card's other details sit
-     in its hidden region (.cplpw-rmore), which moves into the sidebar while the sidebar is open. */
+     the course code (a button that opens the course sidebar) with its units, the Adopt word on courses with something
+     to adopt, and the CPL control on courses with CPL here; then the title, clamped to two lines, with any
+     alternative's code after it. The card's other details sit in its hidden region (.cplpw-rmore), which moves into the sidebar while the sidebar is open. */
   function roepTile(rec, c, b) {
     var courses = rec.display.courses || {};
     var m = roepMeasure(rec);
@@ -3049,6 +3082,10 @@
     open.appendChild(el("span", "code", c.code));
     if (u) { var us = el("span", "u", u); us.title = u; open.appendChild(us); }
     top.appendChild(open);
+    var adoptChip = roepAdoptChip(rec, c.code, info);
+    /* Adopting is a college action (COBIx on #4022): the word shows in the College viewer only; the sidebar chip stays as it was. */
+    var adoptWord = adoptChip && roepView.who === "college" ? roepAdoptWord(c.code, adoptChip.firstChild) : null;
+    if (adoptWord) top.appendChild(adoptWord);
     var cpl = info.here ? cplControl(rec, c.code, info, info.title) : null;
     if (cpl) top.appendChild(cpl.button);
     li.appendChild(top);
@@ -3065,7 +3102,6 @@
       if (k.kind === "here") return;
       more.appendChild(el("span", "cplpw-rmark lead", [el("b", null, k.label), k.text]));
     });
-    var adoptChip = roepAdoptChip(rec, c.code, info);
     if (adoptChip) more.appendChild(adoptChip);
     more.appendChild(outcomeSlot(rec.college, c.code, info.title, roepPrintedOutcomes(rec, c.code)));
     /* A paired alternative (S683, #3508): alternatives sharing one "together" label are one option taken
