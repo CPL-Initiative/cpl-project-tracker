@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 328,
  "with_closed_list": 301,
- "started": "2026-11-27T14:03:42Z",
+ "started": "2026-11-30T17:14:20Z",
  "scope": "/orange-coast/",
  "sitemap": {
   "url": "https://catalog.cccd.edu/sitemap.xml",
@@ -49,276 +49,366 @@
  "catalog_lookup": {
   "self_test": {
    "tested": 259,
-   "hits": 241,
-   "recall": 0.931,
-   "false": 1,
-   "false_off_own": 1,
-   "false_no_claims": 1,
+   "hits": 242,
+   "recall": 0.934,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
    "shared": 10,
-   "false_matches": [
-    {
-     "control_number": "32235",
-     "title": "Mathematics",
-     "page": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/mathematics/mathematics-associate-science-degree-transfer-ast/"
-    },
-    {
-     "control_number": "32235",
-     "title": "Mathematics",
-     "award": "A.S. T Degree",
-     "page": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/mathematics/mathematics-associate-science-degree-transfer-ast/",
-     "h1": ""
-    }
-   ],
-   "no_claims_matches": [
-    {
-     "control_number": "32235",
-     "title": "Mathematics",
-     "award": "A.S. T Degree",
-     "page": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/mathematics/mathematics-associate-science-degree-transfer-ast/",
-     "h1": ""
-    }
-   ],
-   "searches": false,
+   "held_out": 1,
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "score": 93,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 27,
   "by_result": {
-   "not_searched": 27
+   "found": 14,
+   "not_matched": 13
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 14,
+  "found_active": 14,
+  "found_pages": 14,
+  "found_programs": [
    {
     "control_number": "03962",
     "title": "General Marketing",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-associate-science-degree/",
+    "h1": "",
+    "page_title": "General Marketing, Associate in Science Degree < Orange Coast College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "03979",
     "title": "Construction Technology: Construction Technology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-associate-science-degree/",
+    "h1": "",
+    "page_title": "Construction Technology, Associate in Science Degree < Orange Coast College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "03988",
     "title": "Music",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree/",
+    "h1": "",
+    "page_title": "Music, Associate in Arts Degree < Orange Coast College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "03991",
     "title": "Theatre Arts",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/theatre-arts/theatre-arts-associate-arts-degree/",
+    "h1": "",
+    "page_title": "Theatre Arts, Associate in Arts Degree < Orange Coast College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "03995",
     "title": "Photography: Still",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-associate-science-degree/",
+    "h1": "",
+    "page_title": "Photography-Still, Associate in Science Degree < Orange Coast College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "03998",
     "title": "Foreign Languages",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/foreign-languages/foreign-languages-associate-arts-degree/",
+    "h1": "",
+    "page_title": "Foreign Languages, Associate in Arts Degree < Orange Coast College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "04026",
     "title": "Chemistry",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "04030",
-    "title": "Early Childhood Education: Infant & Toddler",
-    "award": "A.S. Degree",
-    "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/chemistry/chemistry-associate-science-degree/",
+    "h1": "",
+    "page_title": "Chemistry, Associate in Science Degree < Orange Coast College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "04040",
     "title": "Liberal Arts",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "08634",
-    "title": "Manufacturing Technology: CNC Machine Operator",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "08635",
-    "title": "Manufacturing Technology: CNC Machine Programmer",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "08641",
-    "title": "Music: MIDI Applications",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "08648",
-    "title": "Photography",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "08662",
-    "title": "Food and Nutrition",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "11641",
-    "title": "Early Childhood Education: Preschool Teacher",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/liberal-arts/liberal-arts-associate-arts-degree/",
+    "h1": "",
+    "page_title": "Liberal Arts, Associate in Arts Degree < Orange Coast College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "14409",
     "title": "Architecture",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/architecture-associate-science-degree/",
+    "h1": "",
+    "page_title": "Architecture, Associate in Science Degree < Orange Coast College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "14411",
     "title": "Journalism",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/journalism/journalism-associate-arts-degree/",
+    "h1": "",
+    "page_title": "Journalism, Associate in Arts Degree < Orange Coast College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "22376",
     "title": "General Marketing",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-certificate-achievement/",
+    "h1": "",
+    "page_title": "General Marketing, Certificate of Achievement < Orange Coast College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "22380",
     "title": "Real Estate Broker",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/real-estate/real-estate-broker-certificate-achievement/",
+    "h1": "",
+    "page_title": "Real Estate-Broker, Certificate of Achievement < Orange Coast College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "22395",
     "title": "Construction Technology: Construction Technology",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22396",
-    "title": "Construction Technology: Master Construction Specialist",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22423",
-    "title": "Early Childhood Education: Preschool Teacher",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22425",
-    "title": "Early Childhood Education: Infant & Toddler",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "22433",
-    "title": "Hotel Management: Room Operations Specialist",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "35944",
-    "title": "Math Skills Development",
-    "award": "Noncredit program",
-    "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "37914",
-    "title": "Associate Preschool Teacher",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-certificate-achievement/",
+    "h1": "",
+    "page_title": "Construction Technology, Certificate of Achievement < Orange Coast College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "44129",
     "title": "Digital Communication Fundamentals",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 241 of 259 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/computer-high-technology/digital-communication-fundamentals-certificate-completion/",
+    "h1": "",
+    "page_title": "Digital Communication Fundamentals, Certificate of Completion < Orange Coast College",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "04030",
+    "title": "Early Childhood Education: Infant & Toddler",
+    "award": "A.S. Degree",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "08634",
+    "title": "Manufacturing Technology: CNC Machine Operator",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "08635",
+    "title": "Manufacturing Technology: CNC Machine Programmer",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "08641",
+    "title": "Music: MIDI Applications",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "08648",
+    "title": "Photography",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "08662",
+    "title": "Food and Nutrition",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11641",
+    "title": "Early Childhood Education: Preschool Teacher",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22396",
+    "title": "Construction Technology: Master Construction Specialist",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22423",
+    "title": "Early Childhood Education: Preschool Teacher",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22425",
+    "title": "Early Childhood Education: Infant & Toddler",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "22433",
+    "title": "Hotel Management: Room Operations Specialist",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "35944",
+    "title": "Math Skills Development",
+    "award": "Noncredit program",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "37914",
+    "title": "Associate Preschool Teacher",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 236,
+   "right": 216,
+   "wrong": 1,
+   "not_found": 19,
+   "recall": 0.915,
+   "wrongs": [
+    {
+     "control_number": "41022",
+     "title": "CNC Programmer",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-programmer-coa/",
+     "read_from": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-programmer-certificate-achievement/"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "41022",
+     "title": "CNC Programmer",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-programmer-coa/",
+     "read_from": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-programmer-certificate-achievement/"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 92,
+   "filed": 14,
+   "unfiled": {}
+  }
  },
  "loads": 481,
- "seconds": 2270.9,
- "found": 271,
+ "seconds": 2319.0,
+ "found": 285,
  "by_method": {
-  "no_closed_list": 27,
-  "not_found": 9,
+  "catalog_lookup": 14,
+  "no_closed_list": 13,
+  "not_found": 8,
   "page_claimed": 21,
-  "sitemap_page": 271
+  "sitemap_page": 272
  },
  "shared_pages": {
   "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/cnc-machine-programmer-certificate-achievement/": [
@@ -447,43 +537,6 @@
      [
       "PROGRAM SEQUENCE",
       1089
-     ]
-    ],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "18998",
-   "title": "Professional Mariner",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/professional-mariner/professional-mariner-certificate-achievement/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.189,
-    "body": 0.0,
-    "content": 0.038,
-    "net": 10,
-    "listed": 53,
-    "why": "coarse net: the page's code tokens name 10 of 53 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2330,
-     "content": 6479,
-     "tabs": 1742
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      970
-     ],
-     [
-      "PROGRAM SEQUENCE",
-      726
      ]
     ],
     "page_checks": true
@@ -852,19 +905,149 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/orange_coast",
-  "kept": 266,
+  "kept": 268,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 14,
   "list": [
    {
-    "control_number": "08663",
-    "title": "Food and Beverage Management",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/food-beverage-management/food-beverage-management-coa/",
-    "coverage": 0.6,
-    "was_url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/food-beverage-management/food-beverage-management-advanced-coa/",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "control_number": "03962",
+    "title": "General Marketing",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-associate-science-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "03979",
+    "title": "Construction Technology: Construction Technology",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-associate-science-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "03988",
+    "title": "Music",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "03991",
+    "title": "Theatre Arts",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/theatre-arts/theatre-arts-associate-arts-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "03995",
+    "title": "Photography: Still",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-associate-science-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "03998",
+    "title": "Foreign Languages",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/foreign-languages/foreign-languages-associate-arts-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04026",
+    "title": "Chemistry",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/chemistry/chemistry-associate-science-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04040",
+    "title": "Liberal Arts",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/liberal-arts/liberal-arts-associate-arts-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "14409",
+    "title": "Architecture",
+    "award": "A.S. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/architecture-associate-science-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "14411",
+    "title": "Journalism",
+    "award": "A.A. Degree",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/journalism/journalism-associate-arts-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "22376",
+    "title": "General Marketing",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-certificate-achievement/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "22380",
+    "title": "Real Estate Broker",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/real-estate/real-estate-broker-certificate-achievement/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "22395",
+    "title": "Construction Technology: Construction Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-certificate-achievement/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "44129",
+    "title": "Digital Communication Fundamentals",
+    "award": "Noncredit program",
+    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/computer-high-technology/digital-communication-fundamentals-certificate-completion/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
   ],
   "held_worse_window": [
@@ -887,14 +1070,6 @@
   ],
   "held_no_gain": [
    {
-    "control_number": "08626",
-    "title": "Powerplant",
-    "award": "A.S. Degree",
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-maintenance-technology/powerplant-associate-science-degree/",
-    "coverage": 1.0,
-    "was_coverage": 1.0
-   },
-   {
     "control_number": "38293",
     "title": "ESL Support for Freshman Composition",
     "award": "Noncredit program",
@@ -905,8 +1080,20 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "08626",
-   "08663"
+   "03962",
+   "03979",
+   "03988",
+   "03991",
+   "03995",
+   "03998",
+   "04026",
+   "04040",
+   "14409",
+   "14411",
+   "22376",
+   "22380",
+   "22395",
+   "44129"
   ],
   "not_named": [],
   "refused_passing": [],
@@ -932,6 +1119,10 @@
   "03961": {
    "sha256": "db2424e22a4ee192232fe263bc8349e05a6f80e8cec416aee19818ad773a44e3",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/management/management-leadership-studies-associate-science-degree/"
+  },
+  "03962": {
+   "sha256": "92c866aebd31268830f6a82d2a8f385e8315a26d322b87e3b4c42fb73841b810",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-associate-science-degree/"
   },
   "03966": {
    "sha256": "961ee8840d59a077e42e280e4807b8e83d7af77ece22d437d8d07209bfab8a9e",
@@ -965,6 +1156,10 @@
    "sha256": "cd1923362216154143bc0eeb8cd505ed202efef703d80094b085eef10846510f",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-science/aviation-science-associate-science-degree/"
   },
+  "03979": {
+   "sha256": "703c3e7d3c7d332204f41372eb3d2166862a3fcee96d58a81f77cc9e5d4517ff",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-associate-science-degree/"
+  },
   "03981": {
    "sha256": "cea6f92d789042709573f61a2e093fec3e3d19ababb1e8defac6e8f7c6445286",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/manufacturing-technology/machinist-associate-science-degree/"
@@ -973,17 +1168,33 @@
    "sha256": "4e01d70f69d2661f7f957972fcfa25144f37a4cf6db6dd39d62b4e428a78cbda",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/welding-technology/welding-technology-associate-science-degree/"
   },
+  "03988": {
+   "sha256": "f789fa9f41e925e11777004463d588c9d21e8b84d1f568424e739d85a4361fd3",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/music-associate-arts-degree/"
+  },
   "03990": {
    "sha256": "9e6cc37ede0f904ae849b277f7d5e4224c2b08921d6d0a4e1570e59bef1253ea",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/music/business-employee-associate-arts-degree/"
+  },
+  "03991": {
+   "sha256": "d1ccaabc69221320b76df611173c14f073525677746864ab63bb71c7a6746514",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/theatre-arts/theatre-arts-associate-arts-degree/"
   },
   "03993": {
    "sha256": "46b3f88b844b9c4a106eefe01dd3a3e9b4747f55a1a384093f3ec6bb423fd61c",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/dance/dance-associate-arts-degree/"
   },
+  "03995": {
+   "sha256": "0c521fb8f0695e1632dc65934ba8c16014c36870399a8919ec8f1dfb15f95243",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/photography/photography-still-associate-science-degree/"
+  },
   "03997": {
    "sha256": "ec06688253f87c97d5ba493781c655753661fdce4ec3fc0acb466047dacb7e09",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/digital-media-arts-design/graphic-design-associate-science-degree/"
+  },
+  "03998": {
+   "sha256": "eb1f36a54eff564c3f3a70ced25ab54a0d1598d72bb8adc551c6ff7eb6f7eed4",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/foreign-languages/foreign-languages-associate-arts-degree/"
   },
   "04005": {
    "sha256": "f062049237a375f4aff7032b818f5d86bc45c86a080a75a3de11ed825a538767",
@@ -1025,9 +1236,17 @@
    "sha256": "ffd3ae80771ad8f6dd9b664a6ee1fc07158bb9fc68b95336fd9783b1dcb5ab41",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/religious-studies/religious-studies-associate-arts-degree/"
   },
+  "04026": {
+   "sha256": "cf94da0ac83d1a552bbb019b54a4949d714a866b767321dd0b9216d5c98c9df9",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/chemistry/chemistry-associate-science-degree/"
+  },
   "04032": {
    "sha256": "f6be630c0afdd054b0aae148fd4d659c68fe70abc1f945b2940d060bc4fcdb3e",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/social-science-humanities/anthropology/anthropology-associate-arts-degree/"
+  },
+  "04040": {
+   "sha256": "094cdc2c1d06532f5b9bbe0dc06568d04d7677d9a9c42e60cdd93f993830b84c",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/liberal-arts/liberal-arts-associate-arts-degree/"
   },
   "04043": {
    "sha256": "52a45926575d2aa80382339345cb04698c3fd85bfa4d23ba099d2e6629e563bc",
@@ -1124,6 +1343,14 @@
   "12159": {
    "sha256": "100736994a3c4c5839ba6e5f7ff6a6372ed6143d82c1b1c4f6f3bb581e24c63e",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/careers-healthcare/speech-language-pathology-assistant/speech-language-pathology-assistant-associate-science-degree/"
+  },
+  "14409": {
+   "sha256": "4d6e6bf0c860c8e049a4e58802cc002b6ed50f8916a70c7173ff99ed7ae263cb",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/architectural-technology/architecture-associate-science-degree/"
+  },
+  "14411": {
+   "sha256": "08e827ec443c8a0967aba4bc75a3fcd331e101c78b4094649c3a894db93437a0",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/language-communication/journalism/journalism-associate-arts-degree/"
   },
   "14412": {
    "sha256": "3b99b93794f010eae422249c9cd3fd80a4f6088618c01328e451b1124ee12fd1",
@@ -1293,6 +1520,14 @@
    "sha256": "8d8244805d159c09eec7e9ebd48c557289bd4a42a93f24d4ea7049dbd065140c",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/international-business-certificate-achievement/"
   },
+  "22376": {
+   "sha256": "e9cf95aa30242cc0200c6e512ee719082a86ebfd0fbb2493eff976870e24dd6f",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/marketing/general-marketing-certificate-achievement/"
+  },
+  "22380": {
+   "sha256": "4235035c950a563a9d17ee97f605fdf30824d2537767cbe61ca39ff18b26f6f6",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/business-management-entrepreneurship/real-estate/real-estate-broker-certificate-achievement/"
+  },
   "22383": {
    "sha256": "1a7c86b150de74fe98fa1bd0e03fc0baec859fc98ffbda785afa79b382a5c5da",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/film-television/film-television-certificate-achievement/"
@@ -1324,6 +1559,10 @@
   "22394": {
    "sha256": "3e30a0217d204c35d8a7f8f09f667fae200ce924f521021237d4b40d29765e43",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/aviation-maintenance-technology/powerplant-certificate-achievement/"
+  },
+  "22395": {
+   "sha256": "514869b258f24bc6e303e3c98d5f3269f2f41906bbbbc44c5e524585327a6e00",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/industrial-technology/construction-technology/construction-technology-certificate-achievement/"
   },
   "22400": {
    "sha256": "013fe2944c26d95d4c3dae10815a318e884a664668f83b7df914de591cb05832",
@@ -1977,6 +2216,10 @@
    "sha256": "e30a06f43747dfa12fa5f643d5ea0562b1c8a2d6983193f08fd86c3e9ca11c96",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/visual-arts-design-performing-arts/fashion/fashion-styling-visual-display-as-degree/"
   },
+  "44129": {
+   "sha256": "dabef80c66409dc3f5337c792499dfa4361776bf2a2c8d0343f0913195c66c38",
+   "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/computer-high-technology/digital-communication-fundamentals-certificate-completion/"
+  },
   "44130": {
    "sha256": "8fd10683f5dd8a5ee3ad027f18a279fa0b1f56a1e56cb1e37424b9d367a2a2d1",
    "url": "https://catalog.cccd.edu/orange-coast/pathways/find-pathway/noncredit-certificate-programs/computer-high-technology/microsoft-office-applications-I-certificate-completion/"
@@ -1998,10 +2241,13 @@
    "url": "https://catalog.cccd.edu/orange-coast/pathways/teaching-education/child-development-education/elementary-teacher-education-integrated-programs-aat/"
   }
  },
+ "refused_staged": [
+  "18998"
+ ],
  "staged_from": {
-  "run": "45999669017",
-  "proof": "text sha256 of 271 programs",
+  "run": "46470835591",
+  "proof": "text sha256 of 286 programs",
   "pages_loaded": 0
  },
- "run": "46122364368"
+ "run": "46481236800"
 }
