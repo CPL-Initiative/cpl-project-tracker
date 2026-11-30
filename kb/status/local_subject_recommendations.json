@@ -58,15 +58,15 @@
   },
   "program_titles": {
    "one or mixed": {
-    "right": 1069,
-    "asked": 1922,
+    "right": 1067,
+    "asked": 1920,
     "share": 0.556,
     "score": 56
    },
    "several agree": {
-    "right": 684,
-    "asked": 1079,
-    "share": 0.634,
+    "right": 688,
+    "asked": 1084,
+    "share": 0.635,
     "score": 63
    }
   },
@@ -2208,7 +2208,7 @@
       "title": "Air Conditioning and Refrigeration",
       "confidence": 81,
       "from": "program_titles",
-      "why": "program titles: 2 of 11 programs (several agree, right 63% of the time); course joins: 1 of 3 joined courses (few or mixed, right 49% of the time). The sources agree.",
+      "why": "program titles: 2 of 11 programs (several agree, right 64% of the time); course joins: 1 of 3 joined courses (few or mixed, right 49% of the time). The sources agree.",
       "also": [],
       "candidates": [
        {
@@ -2218,7 +2218,7 @@
          "program_titles",
          "course_joins"
         ],
-        "why": "program titles: 2 of 11 programs (several agree, right 63% of the time); course joins: 1 of 3 joined courses (few or mixed, right 49% of the time)."
+        "why": "program titles: 2 of 11 programs (several agree, right 64% of the time); course joins: 1 of 3 joined courses (few or mixed, right 49% of the time)."
        }
       ]
      }
@@ -2667,7 +2667,7 @@
       "title": "Addiction Studies Counseling",
       "confidence": 63,
       "from": "program_titles",
-      "why": "program titles: 2 of 2 programs (several agree, right 63% of the time). Another source reads differently.",
+      "why": "program titles: 2 of 2 programs (several agree, right 64% of the time). Another source reads differently.",
       "also": [
        {
         "title": "Alcohol/Drug Studies",
@@ -2681,7 +2681,7 @@
         "from": [
          "program_titles"
         ],
-        "why": "program titles: 2 of 2 programs (several agree, right 63% of the time)."
+        "why": "program titles: 2 of 2 programs (several agree, right 64% of the time)."
        },
        {
         "title": "Alcohol/Drug Studies",
@@ -2700,7 +2700,7 @@
       "title": "Computer Science and Information Systems",
       "confidence": 92,
       "from": "program_titles",
-      "why": "program titles: 2 of 18 programs (several agree, right 63% of the time); sibling: code CSIS at the same college (same letters, right 100% of the time); course joins: 9 of 24 joined courses (few or mixed, right 49% of the time). The sources agree.",
+      "why": "program titles: 2 of 18 programs (several agree, right 64% of the time); sibling: code CSIS at the same college (same letters, right 100% of the time); course joins: 9 of 24 joined courses (few or mixed, right 49% of the time). The sources agree.",
       "also": [],
       "candidates": [
        {
@@ -2711,7 +2711,7 @@
          "sibling",
          "course_joins"
         ],
-        "why": "program titles: 2 of 18 programs (several agree, right 63% of the time); sibling: code CSIS at the same college (same letters, right 100% of the time); course joins: 9 of 24 joined courses (few or mixed, right 49% of the time)."
+        "why": "program titles: 2 of 18 programs (several agree, right 64% of the time); sibling: code CSIS at the same college (same letters, right 100% of the time); course joins: 9 of 24 joined courses (few or mixed, right 49% of the time)."
        }
       ]
      }

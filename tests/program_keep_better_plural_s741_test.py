@@ -85,6 +85,11 @@ EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1812,)
 # Manufacturing 1 on the page the capture names for 32018 Physics, an Engineering: Mechanical, Aerospace, and
 # Manufacturing certificate page (32018's filed record was read from another page and is unchanged).
 EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1835,)
+# S758 (the seven falses: Chabot's three found pages, Crafton Hills' and Orange Coast's reads) moves three and drops
+# one, net two: Chabot 42050 Automotive Technology on 20652's newly filed page; Orange Coast 08648 Photography on
+# 03995 Photography: Still; Crafton Hills 11766 Teacher on 11767 Master Teacher's page, where 11767 on 11766's left
+# with the retarget (11766 now files the Teacher page, which prints no "Master").
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1837,)
 WRONG =[("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
 # The 2.0 degree's page Coastline's reconcile entry pins for 43057 (site_pages), where paid read 46119872022 filed it.
 COAST_PIN = ("https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"

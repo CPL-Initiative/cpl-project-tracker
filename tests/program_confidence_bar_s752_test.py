@@ -196,7 +196,7 @@ _real = {k: getattr(C, k) for k in ("ncl_pages", "ncl_self_test", "ncl_claims", 
 _low = {"tested": 4, "hits": 2, "false": 1, "false_off_own": 0, "searches": False}
 try:
     C.ncl_pages = lambda pages, college=None, year=None: []
-    C.ncl_self_test = lambda programs, feats, own, named=None: dict(_low)
+    C.ncl_self_test = lambda programs, feats, own, named=None, held_out=None: dict(_low)
     C.ncl_claims = lambda own, feats: {}
     C.ncl_answer = lambda prog, feats, claimed, programs: {"result": "found", "page": {"url": "https://c.edu/p.php"}}
     progs = [{"control_number": "L1", "title": "Viticulture", "award": "A.S.", "closed_list": []},

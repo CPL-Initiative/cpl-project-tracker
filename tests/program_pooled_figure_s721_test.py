@@ -120,10 +120,11 @@ check(set(W.REVIEWED_S720J) == {cn for (c, cn), v in W.HELD_ANSWERS.items() if c
 # that the hand reading lacks, no record fired on without a hand answer, and the misses pinned.
 every = W.every_record()
 scan = W.live_scan(every)
-# S731's reading (POOLED_S731, kb/_program_piles_s731_pooled.py) adds 18 hand-held records, every one firing.
-check(scan["read"] == len(W.POOLS_HELD) == 73 and scan["fired"] == 56,
-      "the scan reads the 73 hand-held records, 56 of them firing (%d, %d)" % (scan["read"], scan["fired"]))
-check(scan["right"] == 73 and not scan["wrong"], "the live recall: %d right, wrong %s" % (scan["right"], scan["wrong"]))
+# S731's reading (POOLED_S731, kb/_program_piles_s731_pooled.py) adds 18 hand-held records, every one firing; S758's
+# Crafton Hills read adds three more (17041, 17042, 18678), each a real 18-unit pool over its groups.
+check(scan["read"] == len(W.POOLS_HELD) == 76 and scan["fired"] == 59,
+      "the scan reads the 76 hand-held records, 59 of them firing (%d, %d)" % (scan["read"], scan["fired"]))
+check(scan["right"] == 76 and not scan["wrong"], "the live recall: %d right, wrong %s" % (scan["right"], scan["wrong"]))
 check({tuple(m) for m in scan["missed"]} == W.POOLS_MISSED, "the misses are the four pinned: %s" % scan["missed"])
 flips = W.live_flips(every)
 with open(FIXTURE, encoding="utf-8") as fh:

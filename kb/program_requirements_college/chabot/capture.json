@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 248,
  "with_closed_list": 244,
- "started": "2026-10-16T03:03:31Z",
+ "started": "2026-11-30T06:21:14Z",
  "curriqunet": {
   "catalog": 2114,
   "view_prefix": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/",
@@ -20,18 +20,1442 @@
   "entries": 771,
   "stopped_at_cap": false,
   "same_title_entries": 483,
-  "entries_read": 288
+  "group_ends": {
+   "pages": 46,
+   "lines": 65
+  },
+  "entries_read": 288,
+  "twin_ids": {
+   "6174": [
+    5517,
+    4101
+   ],
+   "6175": [
+    5521,
+    4105
+   ],
+   "6154": [
+    5545,
+    4149
+   ],
+   "6169": [
+    5549,
+    4161
+   ],
+   "6087": [
+    5233,
+    4165
+   ],
+   "6152": [
+    5553,
+    4169
+   ],
+   "6088": [
+    5237,
+    4173
+   ],
+   "6153": [
+    5093,
+    4177
+   ],
+   "6163": [
+    5561,
+    4193
+   ],
+   "6165": [
+    5605,
+    4277
+   ],
+   "6166": [
+    5665,
+    4373
+   ],
+   "6157": [
+    5669,
+    4377
+   ],
+   "6089": [
+    5333,
+    4509
+   ],
+   "6155": [
+    5125,
+    4513
+   ],
+   "6156": [
+    5729,
+    4517
+   ],
+   "6170": [
+    5337,
+    4521
+   ],
+   "6171": [
+    5341,
+    4525
+   ],
+   "6167": [
+    5345,
+    4529
+   ],
+   "6172": [
+    5349,
+    4533
+   ],
+   "6173": [
+    5353,
+    4537
+   ],
+   "6090": [
+    5373,
+    4581
+   ],
+   "6158": [
+    5753,
+    4585
+   ],
+   "6161": [
+    5757,
+    4589
+   ],
+   "6159": [
+    5793,
+    4661
+   ],
+   "6162": [
+    5821,
+    4709
+   ],
+   "6160": [
+    5825,
+    4721
+   ],
+   "6092": [
+    5149,
+    4785
+   ],
+   "6164": [
+    5849,
+    4789
+   ],
+   "6093": [
+    5433,
+    4793
+   ],
+   "6094": [
+    5449,
+    4837
+   ],
+   "6095": [
+    5205,
+    5029
+   ],
+   "6544": [
+    5953,
+    5041
+   ],
+   "6096": [
+    5505,
+    5061
+   ],
+   "6098": [
+    5213,
+    4093
+   ],
+   "6177": [
+    5513,
+    4097
+   ],
+   "6099": [
+    5221,
+    4117
+   ],
+   "6181": [
+    5525,
+    4121
+   ],
+   "6178": [
+    5609,
+    4281
+   ],
+   "6100": [
+    5257,
+    4285
+   ],
+   "6182": [
+    5613,
+    4289
+   ],
+   "6183": [
+    5101,
+    4293
+   ],
+   "6101": [
+    5273,
+    4357
+   ],
+   "6186": [
+    5653,
+    4353
+   ],
+   "6187": [
+    5113,
+    4413
+   ],
+   "6179": [
+    5713,
+    4473
+   ],
+   "6102": [
+    5317,
+    4477
+   ],
+   "6196": [
+    5761,
+    4593
+   ],
+   "6197": [
+    5773,
+    4617
+   ],
+   "6191": [
+    5809,
+    4689
+   ],
+   "6188": [
+    5797,
+    4677
+   ],
+   "6189": [
+    5801,
+    4681
+   ],
+   "6190": [
+    5805,
+    4685
+   ],
+   "6104": [
+    5837,
+    4753
+   ],
+   "6184": [
+    5841,
+    4757
+   ],
+   "6198": [
+    5885,
+    4897
+   ],
+   "6105": [
+    5469,
+    4913
+   ],
+   "6201": [
+    5893,
+    4917
+   ],
+   "6202": [
+    5897,
+    4921
+   ],
+   "6192": [
+    5901,
+    4925
+   ],
+   "6185": [
+    5913,
+    4941
+   ],
+   "6199": [
+    5909,
+    4937
+   ],
+   "6200": [
+    5925,
+    4961
+   ],
+   "6195": [
+    5489,
+    4997
+   ],
+   "6194": [
+    5929,
+    5001
+   ],
+   "6548": [
+    5541,
+    4145
+   ],
+   "6110": [
+    5625,
+    4313
+   ],
+   "6107": [
+    5105,
+    4317
+   ],
+   "6206": [
+    5657,
+    4361
+   ],
+   "6208": [
+    5121,
+    4461
+   ],
+   "6518": [
+    5309,
+    4465
+   ],
+   "6209": [
+    5365,
+    4561
+   ],
+   "6210": [
+    5745,
+    4565
+   ],
+   "6203": [
+    5813,
+    4697
+   ],
+   "6211": [
+    5817,
+    4705
+   ],
+   "6109": [
+    5417,
+    4761
+   ],
+   "6204": [
+    5865,
+    4825
+   ],
+   "6205": [
+    5889,
+    4905
+   ],
+   "6207": [
+    5465,
+    4909
+   ],
+   "6212": [
+    5493,
+    5005
+   ],
+   "6213": [
+    5201,
+    5009
+   ],
+   "6214": [
+    5933,
+    5013
+   ],
+   "6556": [
+    5941,
+    5025
+   ],
+   "6560": [
+    4089
+   ],
+   "6217": [
+    5249,
+    4261
+   ],
+   "6218": [
+    5601,
+    4265
+   ],
+   "6116": [
+    5277,
+    4365
+   ],
+   "6215": [
+    5661,
+    4369
+   ],
+   "6558": [
+    5765,
+    4597
+   ],
+   "6117": [
+    5141,
+    4717
+   ],
+   "6220": [
+    5409,
+    4741
+   ],
+   "6118": [
+    5425,
+    4773
+   ],
+   "6219": [
+    5845,
+    4777
+   ],
+   "6119": [
+    5441,
+    4805
+   ],
+   "6120": [
+    5153,
+    4809
+   ],
+   "6224": [
+    5529,
+    4125
+   ],
+   "6126": [
+    5225,
+    4133
+   ],
+   "6221": [
+    5533,
+    4137
+   ],
+   "6225": [
+    5565,
+    4197
+   ],
+   "6227": [
+    5569,
+    4205
+   ],
+   "6229": [
+    5573,
+    4213
+   ],
+   "6595": [
+    5577,
+    4221
+   ],
+   "6231": [
+    5581,
+    4225
+   ],
+   "6233": [
+    5585,
+    4233
+   ],
+   "6234": [
+    5241,
+    4237
+   ],
+   "6235": [
+    5589,
+    4241
+   ],
+   "6238": [
+    5633,
+    7106,
+    4325
+   ],
+   "6246": [
+    5641,
+    4333
+   ],
+   "6570": [
+    5269,
+    7107,
+    4345
+   ],
+   "6571": [
+    5649,
+    7108,
+    4349
+   ],
+   "6572": [
+    5289,
+    7109,
+    4421
+   ],
+   "6573": [
+    5697,
+    7110,
+    4425
+   ],
+   "6574": [
+    5293,
+    7111,
+    4429
+   ],
+   "6575": [
+    5701,
+    7112,
+    4433
+   ],
+   "6127": [
+    5297,
+    4437
+   ],
+   "6244": [
+    5717,
+    4493
+   ],
+   "6245": [
+    5721,
+    4497
+   ],
+   "6576": [
+    7113
+   ],
+   "6237": [
+    5377,
+    7114,
+    4601
+   ],
+   "6239": [
+    5769,
+    7115,
+    4605
+   ],
+   "6240": [
+    5777,
+    4629
+   ],
+   "6250": [
+    5789,
+    4653
+   ],
+   "6128": [
+    5413,
+    4745
+   ],
+   "6247": [
+    5833,
+    4749
+   ],
+   "6248": [
+    5437,
+    4801
+   ],
+   "6577": [
+    5853,
+    7116,
+    4813
+   ],
+   "6578": [
+    5453,
+    7118,
+    4849
+   ],
+   "6579": [
+    5873,
+    7117,
+    4853
+   ],
+   "6580": [
+    5457,
+    7120,
+    4857
+   ],
+   "6581": [
+    5877,
+    7119,
+    4861
+   ],
+   "6582": [
+    5461,
+    7122,
+    4873
+   ],
+   "6223": [
+    5881,
+    7121,
+    4877
+   ],
+   "6583": [
+    5473,
+    7124,
+    4929
+   ],
+   "6584": [
+    5905,
+    7123,
+    4933
+   ],
+   "6585": [
+    5477,
+    7126,
+    4945
+   ],
+   "6586": [
+    5917,
+    7125,
+    4949
+   ],
+   "6587": [
+    5481,
+    7128,
+    4953
+   ],
+   "6588": [
+    5921,
+    7127,
+    4957
+   ],
+   "6589": [
+    5497,
+    7130,
+    5017
+   ],
+   "6590": [
+    5937,
+    7129,
+    5021
+   ],
+   "6242": [
+    5957,
+    5045
+   ],
+   "6592": [
+    5961,
+    7131,
+    5057
+   ],
+   "6591": [
+    5501,
+    7132,
+    5053
+   ],
+   "6249": [
+    5965,
+    5069
+   ],
+   "6251": [
+    5969,
+    5073
+   ],
+   "6129": [
+    5509,
+    5077
+   ],
+   "6130": [
+    5217,
+    4109
+   ],
+   "6252": [
+    5085,
+    4113
+   ],
+   "6253": [
+    5629,
+    4321
+   ],
+   "6131": [
+    5301,
+    4445
+   ],
+   "6255": [
+    5705,
+    4449
+   ],
+   "6256": [
+    5733,
+    4541
+   ],
+   "6257": [
+    5357,
+    4545
+   ],
+   "6258": [
+    5737,
+    4549
+   ],
+   "6132": [
+    5361,
+    4553
+   ],
+   "6259": [
+    5741,
+    4557
+   ],
+   "6254": [
+    5829,
+    4725
+   ],
+   "6561": [
+    5429,
+    4781
+   ],
+   "6133": [
+    5857,
+    4817
+   ],
+   "6138": [
+    5253,
+    4269
+   ],
+   "6265": [
+    5097,
+    4273
+   ],
+   "6134": [
+    5261,
+    4305
+   ],
+   "6263": [
+    5637,
+    4329
+   ],
+   "6135": [
+    5265,
+    4341
+   ],
+   "6137": [
+    5305,
+    4453
+   ],
+   "6264": [
+    5709,
+    4457
+   ],
+   "6260": [
+    5749,
+    4569
+   ],
+   "6261": [
+    5369,
+    4573
+   ],
+   "6262": [
+    5129,
+    4577
+   ],
+   "6139": [
+    5421,
+    4765
+   ],
+   "6266": [
+    5145,
+    4769
+   ],
+   "6140": [
+    5161,
+    4845
+   ],
+   "6143": [
+    5537,
+    4141
+   ],
+   "6141": [
+    5229,
+    4153
+   ],
+   "6267": [
+    5089,
+    4157
+   ],
+   "6281": [
+    5557,
+    4189
+   ],
+   "6567": [
+    5593,
+    4249
+   ],
+   "6290": [
+    5597,
+    4253
+   ],
+   "6293": [
+    5245,
+    4257
+   ],
+   "6568": [
+    5617,
+    4297
+   ],
+   "6282": [
+    5621,
+    4309
+   ],
+   "6269": [
+    5673,
+    4385
+   ],
+   "6270": [
+    5677,
+    4389
+   ],
+   "6142": [
+    5281,
+    4393
+   ],
+   "6271": [
+    5681,
+    4397
+   ],
+   "6272": [
+    5685,
+    4401
+   ],
+   "6279": [
+    5109,
+    4381
+   ],
+   "6273": [
+    5285,
+    4405
+   ],
+   "6274": [
+    5689,
+    4409
+   ],
+   "6275": [
+    5693,
+    4417
+   ],
+   "6280": [
+    5117,
+    4441
+   ],
+   "6283": [
+    5329,
+    4501
+   ],
+   "6276": [
+    5725,
+    4505
+   ],
+   "6144": [
+    5133,
+    4613
+   ],
+   "6146": [
+    5385,
+    4625
+   ],
+   "6145": [
+    5381,
+    4621
+   ],
+   "6277": [
+    5781,
+    4641
+   ],
+   "6566": [
+    5397,
+    4693
+   ],
+   "6289": [
+    5137,
+    4713
+   ],
+   "6147": [
+    5445,
+    4829
+   ],
+   "6148": [
+    5165,
+    4865
+   ],
+   "6149": [
+    5169,
+    4901
+   ],
+   "6284": [
+    5173,
+    4965
+   ],
+   "6285": [
+    5177,
+    4969
+   ],
+   "6286": [
+    5181,
+    4973
+   ],
+   "6287": [
+    5185,
+    4977
+   ],
+   "6288": [
+    5189,
+    4981
+   ],
+   "6294": [
+    5485,
+    4985
+   ],
+   "6150": [
+    5197,
+    4993
+   ],
+   "6151": [
+    5973,
+    5081
+   ],
+   "5157": [
+    4833
+   ],
+   "5193": [
+    4989
+   ],
+   "5209": [
+    5065
+   ],
+   "5313": [
+    4469
+   ],
+   "5321": [
+    4481
+   ],
+   "5325": [
+    4485
+   ],
+   "5389": [
+    4645
+   ],
+   "5393": [
+    4657
+   ],
+   "5401": [
+    4729
+   ],
+   "5405": [
+    4733
+   ],
+   "5645": [
+    4337
+   ],
+   "5785": [
+    4649
+   ],
+   "5861": [
+    4821
+   ],
+   "5869": [
+    4841
+   ],
+   "5945": [
+    5033
+   ],
+   "5949": [
+    5037
+   ],
+   "5977": [
+    4129
+   ],
+   "5981": [
+    4181
+   ],
+   "5985": [
+    4185
+   ],
+   "5989": [
+    4201
+   ],
+   "5993": [
+    4209
+   ],
+   "5997": [
+    4217
+   ],
+   "6001": [
+    4229
+   ],
+   "6005": [
+    4245
+   ],
+   "6009": [
+    4301
+   ],
+   "6013": [
+    4489
+   ],
+   "6017": [
+    4609
+   ],
+   "6021": [
+    4633
+   ],
+   "6025": [
+    4637
+   ],
+   "6029": [
+    4665
+   ],
+   "6033": [
+    4669
+   ],
+   "6037": [
+    4673
+   ],
+   "6041": [
+    4701
+   ],
+   "6045": [
+    4737
+   ],
+   "6049": [
+    4797
+   ],
+   "6053": [
+    4869
+   ],
+   "6057": [
+    4881
+   ],
+   "6061": [
+    4885
+   ],
+   "6065": [
+    4889
+   ],
+   "6069": [
+    4893
+   ],
+   "6073": [
+    5049
+   ]
+  },
+  "failed_calls": 0
  },
  "pages_read": 288,
+ "pages_listed": 288,
+ "pages_answered": 288,
+ "listing_failed": 0,
  "banner_h1": null,
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 229,
+   "hits": 195,
+   "recall": 0.852,
+   "false": 4,
+   "false_off_own": 31,
+   "false_no_claims": 31,
+   "shared": 2,
+   "false_matches": [
+    {
+     "control_number": "01080",
+     "title": "Photography",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5869"
+    },
+    {
+     "control_number": "13596",
+     "title": "Pathway to Sports Injury Care",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5861"
+    },
+    {
+     "control_number": "40799",
+     "title": "Tax Preparer",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5945"
+    },
+    {
+     "control_number": "41087",
+     "title": "Philosophy",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5157"
+    },
+    {
+     "control_number": "01060",
+     "title": "Interior Design",
+     "award": "A.S. Degree",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5393",
+     "h1": "Interior Design (AS) - Associate in Science"
+    },
+    {
+     "control_number": "01080",
+     "title": "Photography",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5869",
+     "h1": "Photography - Certificate of Achievement"
+    },
+    {
+     "control_number": "13596",
+     "title": "Pathway to Sports Injury Care",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5861",
+     "h1": "Pathway to Sports Injury Care - Certificate of Achievement"
+    },
+    {
+     "control_number": "35731",
+     "title": "Information Technology (COA)",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6193",
+     "h1": "Information Technology - Certificate of Achievement"
+    },
+    {
+     "control_number": "37172",
+     "title": "Information Technology",
+     "award": "A.S. Degree",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5389",
+     "h1": "Information Technology   (AS) - Associate in Science"
+    },
+    {
+     "control_number": "37811",
+     "title": "ASE Test Preparation",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/5981",
+     "h1": "ASE Test Preparation - Certificate of Completion (noncredit)"
+    },
+    {
+     "control_number": "38004",
+     "title": "ASE Under Car Test Preparation",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/5985",
+     "h1": "ASE Under Car Test Preparation - Certificate of Completion (noncredit)"
+    },
+    {
+     "control_number": "39040",
+     "title": "Preparation for Academic ESL",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6057",
+     "h1": "Preparation for Academic ESL - Certificate of Competency (noncredit)"
+    },
+    {
+     "control_number": "39041",
+     "title": "Preparation for BSTEM Math",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6061",
+     "h1": "Preparation for BSTEM Math - Certificate of Competency (noncredit)"
+    },
+    {
+     "control_number": "39042",
+     "title": "Preparation for Statistics and Liberal Arts Math",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6065",
+     "h1": "Preparation for Statistics and Liberal Arts Math - Certificate of Competency (noncredit)"
+    },
+    {
+     "control_number": "40554",
+     "title": "Non-Credit Preparation for English Composition",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6049",
+     "h1": "Non-credit Preparation for English Composition - Certificate of Competency (noncredit)"
+    },
+    {
+     "control_number": "40799",
+     "title": "Tax Preparer",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5945",
+     "h1": "Tax Preparer - Certificate of Achievement"
+    },
+    {
+     "control_number": "41087",
+     "title": "Philosophy",
+     "award": "A.A- T Degree",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5157",
+     "h1": "Philosophy - Associate in Arts for Transfer"
+    },
+    {
+     "control_number": "41907",
+     "title": "Careers in Education",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6009",
+     "h1": "Careers in Education - Certificate of Completion (noncredit)"
+    },
+    {
+     "control_number": "41908",
+     "title": "Intermediate ESL Oral Communication",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6033",
+     "h1": "Intermediate ESL Oral Communication - Certificate of Competency (noncredit)"
+    },
+    {
+     "control_number": "41909",
+     "title": "Intermediate ESL Reading and Writing",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6037",
+     "h1": "Intermediate ESL Reading and Writing - Certificate of Competency (noncredit)"
+    }
+   ],
+   "no_claims_matches": [
+    {
+     "control_number": "01060",
+     "title": "Interior Design",
+     "award": "A.S. Degree",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5393",
+     "h1": "Interior Design (AS) - Associate in Science"
+    },
+    {
+     "control_number": "01080",
+     "title": "Photography",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5869",
+     "h1": "Photography - Certificate of Achievement"
+    },
+    {
+     "control_number": "13596",
+     "title": "Pathway to Sports Injury Care",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5861",
+     "h1": "Pathway to Sports Injury Care - Certificate of Achievement"
+    },
+    {
+     "control_number": "35731",
+     "title": "Information Technology (COA)",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6193",
+     "h1": "Information Technology - Certificate of Achievement"
+    },
+    {
+     "control_number": "37172",
+     "title": "Information Technology",
+     "award": "A.S. Degree",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5389",
+     "h1": "Information Technology   (AS) - Associate in Science"
+    },
+    {
+     "control_number": "37811",
+     "title": "ASE Test Preparation",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/5981",
+     "h1": "ASE Test Preparation - Certificate of Completion (noncredit)"
+    },
+    {
+     "control_number": "38004",
+     "title": "ASE Under Car Test Preparation",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/5985",
+     "h1": "ASE Under Car Test Preparation - Certificate of Completion (noncredit)"
+    },
+    {
+     "control_number": "39040",
+     "title": "Preparation for Academic ESL",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6057",
+     "h1": "Preparation for Academic ESL - Certificate of Competency (noncredit)"
+    },
+    {
+     "control_number": "39041",
+     "title": "Preparation for BSTEM Math",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6061",
+     "h1": "Preparation for BSTEM Math - Certificate of Competency (noncredit)"
+    },
+    {
+     "control_number": "39042",
+     "title": "Preparation for Statistics and Liberal Arts Math",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6065",
+     "h1": "Preparation for Statistics and Liberal Arts Math - Certificate of Competency (noncredit)"
+    },
+    {
+     "control_number": "40554",
+     "title": "Non-Credit Preparation for English Composition",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6049",
+     "h1": "Non-credit Preparation for English Composition - Certificate of Competency (noncredit)"
+    },
+    {
+     "control_number": "40799",
+     "title": "Tax Preparer",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5945",
+     "h1": "Tax Preparer - Certificate of Achievement"
+    },
+    {
+     "control_number": "41087",
+     "title": "Philosophy",
+     "award": "A.A- T Degree",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5157",
+     "h1": "Philosophy - Associate in Arts for Transfer"
+    },
+    {
+     "control_number": "41907",
+     "title": "Careers in Education",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6009",
+     "h1": "Careers in Education - Certificate of Completion (noncredit)"
+    },
+    {
+     "control_number": "41908",
+     "title": "Intermediate ESL Oral Communication",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6033",
+     "h1": "Intermediate ESL Oral Communication - Certificate of Competency (noncredit)"
+    },
+    {
+     "control_number": "41909",
+     "title": "Intermediate ESL Reading and Writing",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6037",
+     "h1": "Intermediate ESL Reading and Writing - Certificate of Competency (noncredit)"
+    },
+    {
+     "control_number": "41915",
+     "title": "Hybrid and Alternative Fuel Vehicles",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6021",
+     "h1": "Hybrid and Alternative Fuel Vehicles - Certificate of Completion (noncredit)"
+    },
+    {
+     "control_number": "41916",
+     "title": "Technology-Based Automotive Systems",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6073",
+     "h1": "Technology-Based Automotive Systems - Certificate of Completion (noncredit)"
+    },
+    {
+     "control_number": "41917",
+     "title": "Automotive Technology",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6005",
+     "h1": "Automotive Technology - Certificate of Completion (noncredit)"
+    },
+    {
+     "control_number": "41918",
+     "title": "Automotive Electrical and Body Electronics Technology",
+     "award": "Noncredit program",
+     "page": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/5993",
+     "h1": "Automotive Electrical and Body Electronics Technology - Certificate of Completion (noncredit)"
+    }
+   ],
+   "searches": false,
+   "score": 70,
+   "sample": 1.0,
+   "catalog_list": null
+  },
+  "programs": 4,
+  "by_result": {
+   "not_matched": 1,
+   "found": 3
+  },
+  "found": 3,
+  "found_active": 3,
+  "found_pages": 3,
+  "found_programs": [
+   {
+    "control_number": "20652",
+    "title": "Automotive Technology, Automotive Maintenance Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6595",
+    "h1": "Automotive Maintenance Technology - Certificate of Achievement",
+    "page_title": "Automotive Maintenance Technology - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "37699",
+    "title": "Harmony & Musicianship",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6161",
+    "h1": "Harmony & Musicianship - Certificate of Achievement",
+    "page_title": "Harmony & Musicianship - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "42129",
+    "title": "Electrician, Inside Wireman Technology",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6574",
+    "h1": "Electrician, Inside Wireman Technology - Associate in Science",
+    "page_title": "Electrician, Inside Wireman Technology - Associate in Science",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "11259",
+    "title": "Automotive Technology: Maintenance Training",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 210,
+   "right": 177,
+   "wrong": 4,
+   "not_found": 29,
+   "recall": 0.843,
+   "wrongs": [
+    {
+     "control_number": "01080",
+     "title": "Photography",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5869",
+     "read_from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6168"
+    },
+    {
+     "control_number": "13596",
+     "title": "Pathway to Sports Injury Care",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5861",
+     "read_from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6216"
+    },
+    {
+     "control_number": "40799",
+     "title": "Tax Preparer",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5945",
+     "read_from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6180"
+    },
+    {
+     "control_number": "41087",
+     "title": "Philosophy",
+     "award": "A.A- T Degree",
+     "found": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5157",
+     "read_from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6292"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "01080",
+     "title": "Photography",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5869",
+     "read_from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6168"
+    },
+    {
+     "control_number": "13596",
+     "title": "Pathway to Sports Injury Care",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5861",
+     "read_from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6216"
+    },
+    {
+     "control_number": "40799",
+     "title": "Tax Preparer",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5945",
+     "read_from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6180"
+    },
+    {
+     "control_number": "41087",
+     "title": "Philosophy",
+     "award": "A.A- T Degree",
+     "found": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5157",
+     "read_from": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6292"
+    }
+   ],
+   "raw_wrong": 4,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 84,
+   "filed": 3,
+   "unfiled": {}
+  }
+ },
  "loads": 1174,
- "seconds": 5559.5,
- "found": 233,
+ "seconds": 5791.1,
+ "found": 234,
  "by_method": {
-  "no_closed_list": 4,
-  "not_found": 3,
+  "catalog_lookup": 3,
+  "no_closed_list": 1,
+  "not_found": 5,
   "page_claimed": 8,
-  "sitemap_page": 233
+  "sitemap_page": 231
  },
  "shared_pages": {
   "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/7073": [
@@ -40,6 +1464,16 @@
   ]
  },
  "not_found": [
+  {
+   "control_number": "46101",
+   "title": "ESL Independent Study",
+   "award": "Noncredit program",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Approved"
+  },
   {
    "control_number": "46102",
    "title": "High Intermediate ESL",
@@ -64,7 +1498,36 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Approved"
+  },
+  {
+   "control_number": "46104",
+   "title": "Preparation for Health Sciences",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6217",
+    "label": {
+     "award": 0,
+     "title": 0.667
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 6,
+    "why": "coarse net: the page's code tokens name 0 of 6 listed courses",
+    "error": null,
+    "chars": {
+     "body": 3456,
+     "content": 3456,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Approved"
   },
   {
    "control_number": "46409",
@@ -72,7 +1535,8 @@
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Approved"
   },
   {
    "control_number": "46504",
@@ -80,7 +1544,8 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Approved"
   }
  ],
  "page_claimed": [
@@ -92,16 +1557,17 @@
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6107",
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5401",
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6205"
-   ]
+   ],
+   "status": "Active - Teachout Only"
   },
   {
    "control_number": "09661",
    "title": "Spanish",
    "award": "A.A. Degree",
    "pages": [
-    "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5401",
-    "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6568"
-   ]
+    "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5401"
+   ],
+   "status": "Active"
   },
   {
    "control_number": "32521",
@@ -112,19 +1578,19 @@
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6287",
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6288",
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5401",
-    "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6568",
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6282",
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6283"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "37697",
    "title": "Spanish",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "pages": [
-    "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6568",
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5401"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "40569",
@@ -133,7 +1599,8 @@
    "pages": [
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5401",
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6096"
-   ]
+   ],
+   "status": "Approved"
   },
   {
    "control_number": "40798",
@@ -142,7 +1609,8 @@
    "pages": [
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6096",
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5401"
-   ]
+   ],
+   "status": "Active"
   },
   {
    "control_number": "46306",
@@ -150,7 +1618,8 @@
    "award": "A.S. Degree",
    "pages": [
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6577"
-   ]
+   ],
+   "status": "Approved"
   },
   {
    "control_number": "46307",
@@ -158,2350 +1627,1007 @@
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "pages": [
     "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5401"
-   ]
+   ],
+   "status": "Approved"
   }
  ],
+ "page_challenged": [],
  "coverage_bands": {
-  "0.5-0.8": 15,
+  "0.5-0.8": 13,
   "0.8-1.0": 15,
   "1.0": 203
  },
  "would_extract": {
-  "against": null,
-  "kept": 0,
-  "programs": 233,
+  "against": "kb/program_requirements_college/chabot",
+  "kept": 231,
+  "kept_moved": 0,
+  "programs": 3,
   "list": [
    {
-    "control_number": "01060",
-    "title": "Interior Design",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6091",
-    "coverage": 0.923,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01061",
-    "title": "Biology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6138",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01064",
-    "title": "Marketing",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6184",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01065",
-    "title": "Administrative Assistant",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6181",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01066",
-    "title": "Mass Communications",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6109",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01068",
-    "title": "Radio and Television Broadcasting",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6207",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01070",
-    "title": "Automotive Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6234",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01075",
-    "title": "Machine Tool Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6128",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01080",
-    "title": "Photography",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6168",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01081",
-    "title": "Nursing",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6119",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01082",
-    "title": "Medical Assisting",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6219",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01084",
-    "title": "Dental Hygiene",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6116",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01088",
-    "title": "Mathematics",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6139",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01090",
-    "title": "Chemistry",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6134",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01091",
-    "title": "Administration of Justice",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6130",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01092",
-    "title": "Early Childhood Development",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6142",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01093",
-    "title": "Fire Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6259",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01094",
-    "title": "Social Science",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6294",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "01098",
-    "title": "Graphic Design",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6158",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "09636",
-    "title": "Biological Sciences: Emphasis Health Science",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6217",
-    "coverage": 0.833,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "09637",
-    "title": "Business",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6100",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "09638",
-    "title": "Real Estate",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6105",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "09645",
-    "title": "Automotive Chassis Technology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6225",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "09653",
-    "title": "Humanities",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6146",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "09654",
-    "title": "Numerical Control",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6248",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "09656",
-    "title": "Software Specialist",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6195",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "09658",
-    "title": "French",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6209",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "09778",
-    "title": "Computer Science",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6135",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "09802",
-    "title": "International Studies",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6566",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "09803",
-    "title": "Behavioral Science",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6293",
-    "coverage": 0.933,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "10020",
-    "title": "Architecture",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6087",
-    "coverage": 0.9,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "11252",
-    "title": "Machinist",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6247",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "13596",
-    "title": "Pathway to Sports Injury Care",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6216",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "14046",
-    "title": "Health Information Coding",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6558",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "16618",
-    "title": "Human Services",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6145",
-    "coverage": 0.824,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "16760",
-    "title": "Geography",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6261",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "16859",
-    "title": "English (Emphasis in Literature)",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5313",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "18675",
-    "title": "Liberal Arts",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5401",
-    "coverage": 0.989,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "18739",
-    "title": "Engineering",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6137",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "19286",
-    "title": "Theater Arts",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6096",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "19293",
-    "title": "Early Childhood Intervention Assistant",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6274",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "19294",
-    "title": "Early Childhood Intervention",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6273",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "20643",
-    "title": "Accounting Technician",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6177",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "20644",
-    "title": "Management",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6104",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "20646",
-    "title": "Real Estate Broker",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6202",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "20648",
-    "title": "Software Specialist",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6194",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "20655",
-    "title": "Tool Maker",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6249",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "20656",
-    "title": "Computer Numerical Control Programmer",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6246",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "20657",
-    "title": "Welding Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6129",
-    "coverage": 0.769,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "20658",
-    "title": "Medical Assisting",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6118",
-    "coverage": 0.857,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "20659",
-    "title": "Interior Design (Residential)",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6159",
-    "coverage": 0.923,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "20660",
-    "title": "Early Childhood Development (Teacher)",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6272",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "20661",
-    "title": "Fire Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6132",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "22934",
-    "title": "Human Resources Assistant",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6197",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "22935",
-    "title": "Small Business Management",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6200",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "22936",
-    "title": "Bookkeeping",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6178",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "22937",
-    "title": "Business Administration",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6182",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "22961",
-    "title": "Health Care Administrator",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6196",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "30180",
-    "title": "Electronic Systems Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6127",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "30181",
-    "title": "ESYS: Industrial Electronic Technology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6245",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "30182",
-    "title": "ESYS: Consumer Technology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6244",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "30828",
-    "title": "Sociology",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6150",
-    "coverage": 0.882,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "31249",
-    "title": "Mathematics",
-    "award": "A.S. T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6266",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "31250",
-    "title": "Early Childhood Education",
-    "award": "A.S. T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6279",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "31287",
-    "title": "Political Science",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6148",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "31881",
-    "title": "Environmental Studies",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5325",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "31890",
-    "title": "Anthropology",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6141",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "32004",
-    "title": "Journalism",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6289",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "32013",
-    "title": "Administration of Justice",
-    "award": "A.S. T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6252",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "32046",
-    "title": "Psychology",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6149",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "32047",
-    "title": "Studio Arts",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6095",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "32053",
-    "title": "Theatre Arts",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5209",
-    "coverage": 0.667,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "32060",
-    "title": "Music",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6092",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "32061",
-    "title": "Kinesiology",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6117",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "32076",
-    "title": "Architecture Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6152",
-    "coverage": 0.917,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "32327",
-    "title": "Entrepreneurship",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6102",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "32429",
-    "title": "Art History",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6088",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "32677",
-    "title": "English",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6208",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "32736",
-    "title": "Anthropology",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6267",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "33111",
-    "title": "Hybrid and Alternative Fuel Vehicles",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6240",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "33192",
-    "title": "Automotive Service Consulting",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6233",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "33274",
-    "title": "Economics",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6187",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "35242",
-    "title": "Biology",
-    "award": "A.S. T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6265",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "35731",
-    "title": "Information Technology (COA)",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5785",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "36033",
-    "title": "Advanced Manufacturing Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6126",
-    "coverage": 0.72,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "36329",
-    "title": "Women's Studies",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6151",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "36330",
-    "title": "Advanced Manufacturing Technology",
+    "control_number": "20652",
+    "title": "Automotive Technology, Automotive Maintenance Technology",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6221",
-    "coverage": 1.0,
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6595",
+    "coverage": 0.0,
     "was_url": null,
-    "was_coverage": null,
-    "was_method": null
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "36701",
-    "title": "Social Justice Studies: Ethnic Studies",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6288",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37171",
-    "title": "Accounting",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6098",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37172",
-    "title": "Information Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6103",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37428",
-    "title": "Environmental Science",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5321",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37557",
-    "title": "Geography",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6262",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37627",
-    "title": "Public Health Science",
-    "award": "A.S. T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/7073",
-    "coverage": 0.5,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37680",
-    "title": "Ethnic Studies",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6283",
-    "coverage": 0.75,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37681",
-    "title": "Fine Art Painting and Drawing",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6171",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37682",
-    "title": "Fine Art Studio Foundations",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6173",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37683",
-    "title": "Fine Art Ceramics",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6170",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37686",
-    "title": "Fine Art Sculpture",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6172",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37695",
-    "title": "French",
+    "control_number": "37699",
+    "title": "Harmony & Musicianship",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6210",
-    "coverage": 1.0,
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6161",
+    "coverage": 0.0,
     "was_url": null,
-    "was_coverage": null,
-    "was_method": null
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "37696",
-    "title": "Japanese",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6211",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37811",
-    "title": "ASE Test Preparation",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6593",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37910",
-    "title": "History",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6144",
-    "coverage": 0.816,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "37912",
-    "title": "Social Work And Human Services",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5193",
-    "coverage": 0.955,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38004",
-    "title": "ASE Under Car Test Preparation",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6594",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38098",
-    "title": "Family Child Care Entrepreneur",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6276",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38270",
-    "title": "Kitchen and Bath Design",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6160",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38438",
-    "title": "Early Childhood Administration",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6269",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38439",
-    "title": "Infant/Toddler Specialist",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6277",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38440",
-    "title": "Early Childhood Development (Associate Teacher)",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6271",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38504",
-    "title": "Early Childhood Curriculum Specialist/Transitional Kindergarten",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6270",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38714",
-    "title": "International Entrepreneur – Japanese",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6189",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38761",
-    "title": "International Entrepreneur – French",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6188",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38762",
-    "title": "International Entrepreneur – Spanish",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6190",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38785",
-    "title": "Graphic Design",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6090",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38840",
-    "title": "Social Justice: Chicana/o Studies",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6287",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38845",
-    "title": "Persuasive and Rhetorical Communication",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6204",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38846",
-    "title": "Public Speaking and Forensics",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6205",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38864",
-    "title": "Social Justice: Asian American Studies",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6286",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38865",
-    "title": "Social Justice: African American Studies",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6285",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38917",
-    "title": "Interpersonal Communication",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6203",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38918",
-    "title": "Chinese",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6110",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38919",
-    "title": "Student Support Leadership (Emphasis in Tutoring)",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6556",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38932",
-    "title": "Fine Art Photography",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6167",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38933",
-    "title": "Asian American Studies",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6281",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "38971",
-    "title": "Paralegal Studies",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6133",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39040",
-    "title": "Preparation for Academic ESL",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6557",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39041",
-    "title": "Preparation for BSTEM Math",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6564",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39042",
-    "title": "Preparation for Statistics and Liberal Arts Math",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6565",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39250",
-    "title": "Animation",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6154",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39273",
-    "title": "International Entrepreneur - Chinese",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6191",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39274",
-    "title": "Filmmaking",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6156",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39276",
-    "title": "Digital Media Arts",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6157",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39281",
-    "title": "Film and Animation",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6089",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39284",
-    "title": "Nutrition and Dietetics",
-    "award": "A.S. T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6120",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39291",
-    "title": "Physics",
-    "award": "A.S. T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6140",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39296",
-    "title": "Chicanx and Latinx Studies",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6282",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39297",
-    "title": "Dental Radiation Safety",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6215",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39342",
-    "title": "Fire Prevention Inspector",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6258",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39346",
-    "title": "Fire Prevention Inspector",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6257",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39695",
-    "title": "Computational Design",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6263",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39716",
-    "title": "Technical Design Drafting",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5949",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39720",
-    "title": "Fire Fighter Academy",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6256",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39729",
-    "title": "LVN-RN",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6220",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "39816",
-    "title": "Africana and African American Studies",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6143",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "40245",
-    "title": "Film, Television, and Electronic Media",
-    "award": "A.S. T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6155",
-    "coverage": 0.944,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "40315",
-    "title": "English (Emphasis in Creative Writing)",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6518",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "40554",
-    "title": "Non-Credit Preparation for English Composition",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6555",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "40570",
-    "title": "Acting Level 1",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6174",
-    "coverage": 0.5,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "40578",
-    "title": "Educational Aide",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6275",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "40718",
-    "title": "Philosophy",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6147",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "40797",
-    "title": "Technology-Based Automotive Systems",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6242",
-    "coverage": 0.714,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "40799",
-    "title": "Tax Preparer",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6180",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "40840",
-    "title": "Administrative Assistant",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6099",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "40877",
-    "title": "Music Production",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6164",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "40927",
-    "title": "Audio Recording",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6163",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41009",
-    "title": "Music Technology & Production",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6093",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41075",
-    "title": "Law Enforcement",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6254",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41086",
-    "title": "Art History",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6153",
-    "coverage": 0.917,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41087",
-    "title": "Philosophy",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6292",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41330",
-    "title": "Behavioral Health",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6290",
-    "coverage": 0.857,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41414",
-    "title": "Business Administration 2.0",
-    "award": "A.S. T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6183",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41684",
-    "title": "Biological Sciences: Health Science Fundamentals",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6218",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41690",
-    "title": "Jazz Studies",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6162",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41798",
-    "title": "Applied Ceramics",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6169",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41871",
-    "title": "Liberal Arts and Sciences: Science, Math and Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5405",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41907",
-    "title": "Careers in Education",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6268",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41908",
-    "title": "Intermediate ESL Oral Communication",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6552",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41909",
-    "title": "Intermediate ESL Reading and Writing",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6553",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41915",
-    "title": "Hybrid and Alternative Fuel Vehicles",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6241",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41916",
-    "title": "Technology-Based Automotive Systems",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6243",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41917",
-    "title": "Automotive Technology",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6236",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41918",
-    "title": "Automotive Electrical and Body Electronics Technology",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6228",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41919",
-    "title": "Automotive Chassis Technology",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6226",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41920",
-    "title": "Automotive Engine Performance",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6230",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41941",
-    "title": "Automotive Powertrain Technology",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6232",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41942",
-    "title": "Intermediate ESL",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6551",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41943",
-    "title": "Low-Intermediate ESL",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6554",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41996",
-    "title": "Black & White Darkroom Photography",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6165",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "41999",
-    "title": "Digital Imaging",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6166",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42001",
-    "title": "Photography",
-    "award": "A.A. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6094",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42038",
-    "title": "Automotive Electrical and Body Electronics Technology",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6227",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42050",
-    "title": "Automotive Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6235",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42051",
-    "title": "Automotive Powertrain Technology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6231",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42052",
-    "title": "Automotive Engine Performance",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6229",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42061",
-    "title": "Introduction to Infant/Toddler Care",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6278",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42082",
-    "title": "Industrial Electronic Technology",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6222",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42095",
-    "title": "Community and Organizational Leadership in the Justice System",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6253",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42104",
+    "control_number": "42129",
     "title": "Electrician, Inside Wireman Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6575",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42110",
-    "title": "Sprinkler Fitter Technology",
     "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6589",
-    "coverage": 1.0,
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6574",
+    "coverage": 0.0,
     "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42111",
-    "title": "Precision Manufacturing",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6582",
-    "coverage": 0.5,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42112",
-    "title": "Precision Manufacturing",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6223",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42133",
-    "title": "Sprinkler Fitter Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6590",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "42528",
-    "title": "Community Health Worker",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6238",
-    "coverage": 0.625,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43360",
-    "title": "Sheet Metal Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6588",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43545",
-    "title": "Construction Electronic Systems Technology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6571",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43546",
-    "title": "Pipefitting Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6579",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43547",
-    "title": "Roofing and Waterproofing Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6586",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43548",
-    "title": "Telecommunications Technology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6592",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43566",
-    "title": "Electrical Construction",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6573",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43852",
-    "title": "Plumbing Technology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6581",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43955",
-    "title": "Telecommunications Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6591",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43956",
-    "title": "Sheet Metal Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6587",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43957",
-    "title": "Roofing and Waterproofing Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6585",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43958",
-    "title": "Pipefitting Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6578",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43959",
-    "title": "Electrical Construction",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6572",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "43960",
-    "title": "Construction Electronic Systems Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6570",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44016",
-    "title": "Preparation for STEM Chemistry",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6562",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44058",
-    "title": "ESL Composition",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6549",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44083",
-    "title": "High Beginning Writing Skills",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6550",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44176",
-    "title": "Engineering Technologist",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6264",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44177",
-    "title": "Heavy Duty Coach Mechanic",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6239",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44178",
-    "title": "Heavy Duty Coach Mechanic",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6237",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44286",
-    "title": "Residential Sprinkler Fitter Technology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6584",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44356",
-    "title": "Residential Sprinkler Fitter Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6583",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44460",
-    "title": "Plumbing Technology",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6580",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44490",
-    "title": "Social Justice Studies, Gender Studies",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6284",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44597",
-    "title": "Communication Studies 2.0",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6107",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44791",
-    "title": "Modern Policing",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6561",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44800",
-    "title": "Construction Management",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6101",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44850",
-    "title": "American Sign Language",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6548",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44914",
-    "title": "Construction Management",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6186",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "44939",
-    "title": "Optical Technology",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6577",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "45029",
-    "title": "Cal-GETC",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6568",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "45139",
-    "title": "Emergency Medical Services",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6255",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "45143",
-    "title": "Emergency Medical Services",
-    "award": "A.S. Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6131",
-    "coverage": 0.765,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "45175",
-    "title": "Advanced Diagnosis",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6224",
-    "coverage": 0.545,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "45213",
-    "title": "Advanced Diagnosis",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6569",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "45407",
-    "title": "Medical Assisting - Administrative",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6559",
-    "coverage": 0.75,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "45417",
-    "title": "Fire and Life Safety Technician",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6576",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "45650",
-    "title": "Elementary Teacher Education: Integrated Programs",
-    "award": "A.A- T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/7074",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "46083",
-    "title": "Public Health",
-    "award": "A.S. T Degree",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/7073",
-    "coverage": 0.765,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "46101",
-    "title": "ESL Independent Study",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6013",
-    "coverage": 0.667,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
-   },
-   {
-    "control_number": "46104",
-    "title": "Preparation for Health Sciences",
-    "award": "Noncredit program",
-    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6065",
-    "coverage": 0.5,
-    "was_url": null,
-    "was_coverage": null,
-    "was_method": null
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
-  ]
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "20652",
+   "37699",
+   "42129"
+  ],
+  "not_named": [],
+  "refused_passing": [],
+  "forced_unbound": []
  },
- "run": "38843479215"
+ "fingerprints": {
+  "01060": {
+   "sha256": "03f8617eb50cc036d6b39395e52e674eec94430146c5910ef791c44bf80fdbd7",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6091"
+  },
+  "01061": {
+   "sha256": "10ddce58593fdae7694af601050399a20fe9c194a07524001d538d810a7a6f4a",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6138"
+  },
+  "01064": {
+   "sha256": "c056f7d9321465560f2652f7a2833dbd5ed64a275e051308efc33e5877560f63",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6184"
+  },
+  "01065": {
+   "sha256": "0eeb59cbb583889e62788ac3212e6dc4d3504610a8058a939318a2d88acb95b7",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6181"
+  },
+  "01066": {
+   "sha256": "ce7621fea71ffc6509db5ded92d3c06f3516bfb649422181aff58c923dedd42e",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6109"
+  },
+  "01068": {
+   "sha256": "7fc278f7a9be63316289b548aa53800af1619db9ee816e053b4cf536b70b1622",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6207"
+  },
+  "01070": {
+   "sha256": "0f81d487f9e53562497a727a755f9743d3e3fa95936e8ca5d52fcba013c71291",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6234"
+  },
+  "01075": {
+   "sha256": "c2553851b7e3233086e5605c827e8a43061b104c6b323132c3305853be498ab4",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6128"
+  },
+  "01080": {
+   "sha256": "4e054679564956104129e6a7463b75ad4e2663530bf8a7d9a3485609758aab4b",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6168"
+  },
+  "01081": {
+   "sha256": "d1a5ae513131edaa835ba3724f4732c705aed919356414969103bb5a42b6d31b",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6119"
+  },
+  "01082": {
+   "sha256": "ad533a932d1c4efba83a2fd760519d95ba099b43267af934d1f21ed2df895952",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6219"
+  },
+  "01084": {
+   "sha256": "eb21a2078e146d729105ed77e2e497f0a8d72f5edae53603c65c8cfd57e0be9d",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6116"
+  },
+  "01088": {
+   "sha256": "d378875694ebe0238099fdda82772781c9158a8dfd5b7220620f80785492efcc",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6139"
+  },
+  "01090": {
+   "sha256": "03aeb4a716e2526ee93773533c3de416c91413900a574fa8e924d7bbe727641b",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6134"
+  },
+  "01091": {
+   "sha256": "609620cce48d95c35a2591a7374a79421d39f043cccedb1f17a77a358f5f7ce8",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6130"
+  },
+  "01092": {
+   "sha256": "5d818a7234299997b837728136df080b556f23ddec98545143be29810375cf86",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6142"
+  },
+  "01093": {
+   "sha256": "a023f878005182f3378650514f7fe74fe2bc4debff8a23363f2b6ee144600b76",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6259"
+  },
+  "01094": {
+   "sha256": "837f790c9d78f5c01d0f21eb76977d7ef902afdc827f2095c77c1bf254996ee4",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6294"
+  },
+  "01098": {
+   "sha256": "38fa93411d6e0600709a4508842895d527320693c37be30fbe266037f16410f6",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6158"
+  },
+  "09636": {
+   "sha256": "a2055f9072d5ee94979d9d7111a0587f01ed58e8ae657f9f0a74974a0e79d998",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6217"
+  },
+  "09637": {
+   "sha256": "9eb9a859bc99853a55f3b1156a754e33275fabcf9e86916b7cf8722a946bb932",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6100"
+  },
+  "09638": {
+   "sha256": "757bde5b9c3f20f0b298bd215a7dd18e10b53084e511fe883017e7e152c4e043",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6105"
+  },
+  "09645": {
+   "sha256": "1c563a94d38805189cad5b506573b5c3782e99d612a850970877138cdfa1a7cf",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6225"
+  },
+  "09653": {
+   "sha256": "53b3ca13c099cfe64ceddc14f8150f33a26b2c14c6e55227648f41e8d2609abf",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6146"
+  },
+  "09654": {
+   "sha256": "fc52e6b3610a48eae7d384ba641f3fdbf9b969b1d259d3826ad1fa05aad3b1af",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6248"
+  },
+  "09656": {
+   "sha256": "0c3368d0170ecd5bfda865d33b4c05a7f08b2944c3643030cb8bebccfb2a7390",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6195"
+  },
+  "09658": {
+   "sha256": "605416b1b09ffcc661a0369e6b6534683fb35ef99b31a9330fd75f22d61426cd",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6209"
+  },
+  "09778": {
+   "sha256": "92750635f051b67d2adf49adba511485ca7f5918f4db35ab06e93e57cb41750a",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6135"
+  },
+  "09802": {
+   "sha256": "d44cff994f31eed061c2eef38e9fa4587eadddf0f7a5da5cb08baa89cfdc24ad",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6566"
+  },
+  "09803": {
+   "sha256": "d2fb9ba6490363870978cac21f92043d51071698c61d9e8e9463e313b7f459b9",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6293"
+  },
+  "10020": {
+   "sha256": "2cbb602e8768fa63430f45fa0e46e0ee4091e28ea5e9f804fe972e5ade75f5cd",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6087"
+  },
+  "11252": {
+   "sha256": "6fec73e8ec3f8142c90cc4e9f7f991092af9e6c8594abe4564e4645cf79fc3e4",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6247"
+  },
+  "13596": {
+   "sha256": "bc2347cd65584f5455963e5ceefee45b4c2bf6de53a917fb2e539e06c2bcdabd",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6216"
+  },
+  "14046": {
+   "sha256": "515c20b4b2bb3338cfd29d8c657f90d73c97037259722da9b92f038c4ac2a303",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6558"
+  },
+  "16618": {
+   "sha256": "a2c470f6deac5cf21d15267a3ea8f61bbca9b5c902e31c98bf7bb1d7d0e03dda",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6145"
+  },
+  "16760": {
+   "sha256": "3656a4cfec702b34bbfd427956ea933612551571bffd907c3f2d0aa4343665e5",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6261"
+  },
+  "16859": {
+   "sha256": "86fdedbf8a52fcbdd4c2ae65bbac5a29165a6ae084f8bb831df1b001177d5eb6",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5313"
+  },
+  "18675": {
+   "sha256": "19ff0ce331aa79f01119348a33a9cd63e9bbcbbef8a668eb93225bf213cab5bf",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5401"
+  },
+  "18739": {
+   "sha256": "6db65c140268a677066c3675c7b498ab8fc6091c6962a8c06ec1bde5f52e9109",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6137"
+  },
+  "19286": {
+   "sha256": "124a13c9ea5d11c25117ad9c8ae8e9f1f6bbebffee40723a7d858a244e886a73",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6096"
+  },
+  "19293": {
+   "sha256": "a088291fbf86607ae7d409d89ff2de39a99688377b2e50380ce75ecc479300b7",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6274"
+  },
+  "19294": {
+   "sha256": "707e5cb67d7137335dd9ef6123eeb9834f106f840b51bd3847f11d26d78163cf",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6273"
+  },
+  "20643": {
+   "sha256": "48c6abe2e745ad94651553233aa3f4c7563a36dcfa1c4857a11bf1b40a09f4bd",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6177"
+  },
+  "20644": {
+   "sha256": "772114ead7bbf98774a9dc7a69fe94f4b2667df9682a4df316bf405f7e3f0d36",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6104"
+  },
+  "20646": {
+   "sha256": "4aa3cca420ebd7743ae97ae485a00bdb553093a26b340b6e180b6b7ed958973e",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6202"
+  },
+  "20648": {
+   "sha256": "e56991399c3f7925e5a2dbce55f20d53902919b355bbc63af40ec6f2e3e91b57",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6194"
+  },
+  "20652": {
+   "sha256": "08a8088bb17e1db00d73accf5684406d882c48affb8c3d2d6145967c07dc6429",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6595"
+  },
+  "20655": {
+   "sha256": "05898580ba9cc653f0342efa36249b2efe94a6e1c91a3c6c439828291534bc3f",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6249"
+  },
+  "20656": {
+   "sha256": "9dfac9b8f686d51b24bed08731646b96cb36d3e279c5307c4b4b8ab99b2e9a4b",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6246"
+  },
+  "20657": {
+   "sha256": "8460a7f871dcac113202fd3d7e5458d695e1c9e53ddd2da8602caceeedb8666c",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6129"
+  },
+  "20658": {
+   "sha256": "e8a641134fcec5e1a5874f2fc12d82a33e9d4bfaf7aa5ce3acdc0ff8d33ed312",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6118"
+  },
+  "20659": {
+   "sha256": "96c104a991876ed0b6237211eb4e2b6f40afea12761941aa1c1f2f7cc7c75ccf",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6159"
+  },
+  "20660": {
+   "sha256": "2e76ee9dfc3dcb8ac79c9802317234dfe5f95120b2f16b3af3957db0c780e7cd",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6272"
+  },
+  "20661": {
+   "sha256": "94a2e00afbd9272b90ba26306695e442970ad7ad97b2fc6a7c84a7c8febdc4a6",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6132"
+  },
+  "22934": {
+   "sha256": "ce4a26a6f29b4f0c407266068c49209dc61eae5512ee102f287c14dac18aaa46",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6197"
+  },
+  "22935": {
+   "sha256": "39abb8413fe15fd627b0a3db576c152fca5712ce3a7593d316ff3fc20f237932",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6200"
+  },
+  "22936": {
+   "sha256": "da3557be867afe6329fbf1c059bf9b8fcfb5c101562bc26383f50984af660d8e",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6178"
+  },
+  "22937": {
+   "sha256": "9616fcb822b8a8de4dfb97f8470441451b7d24c49477809014d4f353ac4ba870",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6182"
+  },
+  "22961": {
+   "sha256": "969a4eda9670c325ebd4817d02e4cf8d73dde422da711a7e1486b4e166b733cb",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6196"
+  },
+  "30180": {
+   "sha256": "51e85d6ce172caa2551575e75371454fb412e7422a9b2aa7ac0e6ecfd5f356f9",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6127"
+  },
+  "30181": {
+   "sha256": "b1c89c868bfc3bedff8fcf20378e82552f4e29247163e71a34a208d9d06b469f",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6245"
+  },
+  "30182": {
+   "sha256": "5b4cfcd7876ff0e8922cc343cbed1af68807cf4bc2b4039c8e9bed9c6f53aaa7",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6244"
+  },
+  "30828": {
+   "sha256": "dfbb98cde29d0192feb37728c562bcf66d1edd6bf868a69a0c177d3f725d382e",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6150"
+  },
+  "31249": {
+   "sha256": "206f745bc75900ea0eee4c248d32a64e78f039fc9513186c111265db08d54f48",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6266"
+  },
+  "31250": {
+   "sha256": "711b593c66ce9d3b23c79ccc969fb46fc5a72dccda895bb13d6e45414f98dff5",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6279"
+  },
+  "31287": {
+   "sha256": "0f598691ab04648c220629bf0270a5242c607b1387bd6e43acd395a06ffb455e",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6148"
+  },
+  "31881": {
+   "sha256": "d7acc59d5730d327d86aa33cbace207fee5e68c702b6812cfc09fc407298bdc5",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5325"
+  },
+  "31890": {
+   "sha256": "ec174de9cb450f2f84d032fbe9bd32635d3c1ee952b38219436989bd031edb0a",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6141"
+  },
+  "32004": {
+   "sha256": "041a00ba071f95e6aed396e2ef7755cb9dab64f99c4bc60825f28ca2c0f691ad",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6289"
+  },
+  "32013": {
+   "sha256": "62bdd18518ccd5b883a6e2296943b301545d790468fd17f31e5a0ac9de26ba08",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6252"
+  },
+  "32046": {
+   "sha256": "32a40da6d4d6a302bce1d1d90207543482bff0aa41a84d603de6dd70fcd63616",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6149"
+  },
+  "32047": {
+   "sha256": "679d81e3452c35ec1a8dac37a9d55557eecd1c8e526a56fd8d259415a335f964",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6095"
+  },
+  "32053": {
+   "sha256": "1f3f5a72db4342c48b433dd9e0c75d6211189fdc84f5060321684e32f4e67bf0",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5209"
+  },
+  "32060": {
+   "sha256": "d3fc87d63271c68d407a087472b6cd46a5777b0367fa4c4dc5a10f4bc593131b",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6092"
+  },
+  "32061": {
+   "sha256": "4f10646d93571af31cf5b76eee0c46ef9aa30257dda9777b53411bc62c92cd32",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6117"
+  },
+  "32076": {
+   "sha256": "c760f5a9c8ed869abc94f4765c791793d0c1f61e6eba08050fbed918cb36cbfb",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6152"
+  },
+  "32327": {
+   "sha256": "cacf80df2bd24d2afab1173c4d1ff1ee40e5a5b0d600f51be75600fb655caafe",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6102"
+  },
+  "32429": {
+   "sha256": "2515d7730f917b285d1a6b059c9daeb43b6cf1e43f450179bb3e7c71149e0f28",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6088"
+  },
+  "32677": {
+   "sha256": "d102852033a3cba1d4c0e6445f42187df11c0654245ab6de18d2b796bdc4f7fa",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6208"
+  },
+  "32736": {
+   "sha256": "f9a4d45fd2fb036a943daba132d2e40f6df2efca454e0877aeb4c6a40c96d6a1",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6267"
+  },
+  "33111": {
+   "sha256": "8d9bdc68b2349ef145f2ecfc463f476dadcb1c46c86bacd1fdb2259b58e54111",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6240"
+  },
+  "33192": {
+   "sha256": "a3f8b620df749a2765c33df1484e106a89da92b70da4e357a02f69b4b8e28fbb",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6233"
+  },
+  "33274": {
+   "sha256": "644727c85e53951ac39f20eb24329133e7f8f3a1067bb37e24f1313d86860faa",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6187"
+  },
+  "35242": {
+   "sha256": "0906e0013df9af2dd9d7afbae5f996d69072e8d5bad46588fc484bf103f2b866",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6265"
+  },
+  "35731": {
+   "sha256": "2571a9025e943e88a0c5a68e5c3853ce90ee0ba9ae1df30bf074d6cb46f6afb9",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5785"
+  },
+  "36033": {
+   "sha256": "b9c0474ad5715da93dbf0153d8eda9ef3aff03eef9f43afe27c52b628fada5b5",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6126"
+  },
+  "36329": {
+   "sha256": "eb99c6942f90a7565d666732e3537950909b020a874dd7734798fc164dc87010",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6151"
+  },
+  "36330": {
+   "sha256": "123cc4d1308ffff5faeedec3f1c931976b1f3de57df67eb609f711cff852b891",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6221"
+  },
+  "36701": {
+   "sha256": "c3d0f3f17d9e9e84f000057318fb474a8a927335a64d932f1a6ea1a87c204cc0",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6288"
+  },
+  "37171": {
+   "sha256": "8dba5c47bacd413f252b5f4181a87ef51ec44d9c5b5be6e99c7d39098465ee82",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6098"
+  },
+  "37172": {
+   "sha256": "c89dc9987f8194c5485f4e8b8593aa9ed90434637d228b3e1eee82bce4016993",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6103"
+  },
+  "37428": {
+   "sha256": "55c03c938eadd6b993ac3233b0ac324cddd340d18a1d5c200cd1212f77b0d23c",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5321"
+  },
+  "37557": {
+   "sha256": "1a25d03129290f905e64e37f06ef8bb915f0bdd6df5d3ccb9d238a89b53bb0fe",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6262"
+  },
+  "37627": {
+   "sha256": "251e184365bc1faa59c1c517e6315f169a5ae67a2696639490871d50e7ed059c",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/7073"
+  },
+  "37680": {
+   "sha256": "24bc9d92c5568fbac89ea61dedafcf33eace90ff7ae905b309250c02ecd0d948",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6283"
+  },
+  "37681": {
+   "sha256": "7d13ffc0ffaf66ec3baa02554973e1c1adbcee9b22c249a56cea21f087799b66",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6171"
+  },
+  "37682": {
+   "sha256": "ee9eec9e1c6f90d2c4feeb209a5ef6c53791a63f076974d0037b638b1ac58880",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6173"
+  },
+  "37683": {
+   "sha256": "f90e969c95e5df621e70f9b3844ba5048a9c927f975b8c86c89b2ae03d2ac8b0",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6170"
+  },
+  "37686": {
+   "sha256": "ba06b6231438a8d2efb670bd256cc87afbf221d2204ac9724a1ca81a5322ebe6",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6172"
+  },
+  "37695": {
+   "sha256": "f300e2997d10d881349f735ce38851f879780a481b18f89231a125449cd41d5a",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6210"
+  },
+  "37696": {
+   "sha256": "bc6345fd1c978dee62002fc6db9bd7b6d9d2befa11b3e30a2d9c7f7bd186fb33",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6211"
+  },
+  "37699": {
+   "sha256": "e2484d67b588db44bab22cbad88ec53b1e16b862917f189b28fca0e8917af88f",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6161"
+  },
+  "37811": {
+   "sha256": "674f13fa35f7d8274182d8dd0b88213efc6d4547ca35cdaa91fe50c2525c87da",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6593"
+  },
+  "37910": {
+   "sha256": "c05fdbef7607cc67dc8190f95836f03348afbd58df5f2f19b73b4ab98bef03d1",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6144"
+  },
+  "37912": {
+   "sha256": "446d9cfc697e121de21e0f14669bb924e20d904e5efe3b9cad8ca9b3d1b44c97",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5193"
+  },
+  "38004": {
+   "sha256": "c4239830ef7ad83251ed561ed0551635df33fe3c262fa0e3f454ad1130622da4",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6594"
+  },
+  "38098": {
+   "sha256": "32304806648872ae81fb4d7a58920a13c24997bd414eec8fc5ff46a50da00313",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6276"
+  },
+  "38270": {
+   "sha256": "1f2f3066327aec6fd7920ed56a411dea6320f3e0b57fe5606528be54cd15b667",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6160"
+  },
+  "38438": {
+   "sha256": "45c14a281f7b9d041ce4cadc83e736650663be640ddd041e6423b78d977f0ef3",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6269"
+  },
+  "38439": {
+   "sha256": "cfa924c8f9d4d66f32c885daefb80d7da2ea4a67a202d4320dae1c66482d3f8b",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6277"
+  },
+  "38440": {
+   "sha256": "41bcba70b32f8fe7008568f92d54ae6901d390e30fd29c893d480e58354e76f3",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6271"
+  },
+  "38504": {
+   "sha256": "fb6232e87306f6bb4e13d452842d4b0e847d87bb2e8c5c4f15f5a9c7d2c0a3bf",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6270"
+  },
+  "38714": {
+   "sha256": "e48600daa7088a7ad4aaf1910dda9df3397247f3d3077cac450cc6cc930f4b3e",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6189"
+  },
+  "38761": {
+   "sha256": "2830bd459f6136c8cb718ee1c043d438eb10746e5c422d06b44e4b67550f20ee",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6188"
+  },
+  "38762": {
+   "sha256": "abb0c30f033c050f6229609f0a0c2089653984a6cf8b2679abdefb478dd7722a",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6190"
+  },
+  "38785": {
+   "sha256": "a601a120d17048c331bcbfcafe84808a47e6fa2162176e9e4243b21189ac7b70",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6090"
+  },
+  "38840": {
+   "sha256": "3481b7c4c8bf2ea0bae4438218ef9119e396fb81be20d27a8a6805572d5ad6d1",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6287"
+  },
+  "38845": {
+   "sha256": "ae2f0a74cefd8a8dff695c4d50ff36832339ea214b3c1b246f9c9830fd272222",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6204"
+  },
+  "38846": {
+   "sha256": "8ea0729696d0ffcea9310e952c1502eedc60e7f9255ae362d12aa2aa099c5f08",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6205"
+  },
+  "38864": {
+   "sha256": "09b9efd42a4c123a64f4f13f0d5065bf4933b2c8aeb67e12f007ecf20b0e6d59",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6286"
+  },
+  "38865": {
+   "sha256": "095c8ad7376f7b7ac473133690b0f4e55d9ef7743780015bc5c08f4927bb76d6",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6285"
+  },
+  "38917": {
+   "sha256": "8b790030c0544397ec6b440f962a9eb3c6e68a0374bb4c9d7b711a39a65fa4d4",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6203"
+  },
+  "38918": {
+   "sha256": "8f62a664250f5a6e4b340f1471bd18c6bfb38357ed2bc02f16a64685c95dd612",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6110"
+  },
+  "38919": {
+   "sha256": "409c68a8516150870cdee1862582b830553b46b83ec1c36c036e1cbfc438e9dc",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6556"
+  },
+  "38932": {
+   "sha256": "ad197306a587851478449e1286c3d88a99f9bb42e959322852cbdb1ffa07b341",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6167"
+  },
+  "38933": {
+   "sha256": "9adcf1a83e16831c1e7d60cef013db86f205963f83239da9fefc363966302446",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6281"
+  },
+  "38971": {
+   "sha256": "edb4c8c1c2b782180d695c0ec78ea2addb0e398932db46abc363c53f24deca49",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6133"
+  },
+  "39040": {
+   "sha256": "fd65046f5565cd7a37cc6c5708c011407b5a7d3dad529310ced19804897f1508",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6557"
+  },
+  "39041": {
+   "sha256": "6ce87e3dba5bf695db3deee08ca90b68b38c3a0a3c364e95373d452904d4e08a",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6564"
+  },
+  "39042": {
+   "sha256": "393a8b54226456d442c1ee907ef189340d4d9ba7d0590551f374e99f9fc8e8bd",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6565"
+  },
+  "39250": {
+   "sha256": "4952dd34da74ddf0ea01d4f49ee7163b42a4af4ab1428b159365020dad509f66",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6154"
+  },
+  "39273": {
+   "sha256": "facf4203486da07c81d2154e6c209ddfb026bcd016181d60d4a93dd66edaaddb",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6191"
+  },
+  "39274": {
+   "sha256": "8f88be95aeb7d29b6a7a6d96ff982c563089fc16a1ed0cad70f601b6eea3eaae",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6156"
+  },
+  "39276": {
+   "sha256": "5df245e13c3459d2aff332410dd19534783247b4e1fcc9cefd6dad862afaaf12",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6157"
+  },
+  "39281": {
+   "sha256": "ce5036ca21ee8a65ca95ffc387e09f372058b6165cab59c5ef6910df7b420563",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6089"
+  },
+  "39284": {
+   "sha256": "1ff866eff9d80ceab41e477cae7c90b7b0cd3c65a80381482bc180c4dfdc30d3",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6120"
+  },
+  "39291": {
+   "sha256": "20fb2ef1870d339efed16ea4c1b610a0f3c3287a7fc7cf10dfee1b0117f0c111",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6140"
+  },
+  "39296": {
+   "sha256": "82040e6ddd29cc1e935f8ff744f7105de92f09e874db56333480879531a65d11",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6282"
+  },
+  "39297": {
+   "sha256": "7cd72ea1c3ee0b36736e50d76a2651067920620d9471aa80cde5632841e50ec4",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6215"
+  },
+  "39342": {
+   "sha256": "a1b8dbc112ef33afd4a9cfdab1b761411428b9098c6646849a26a00fbc7f128c",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6258"
+  },
+  "39346": {
+   "sha256": "ea87364b3207f6bb1a9bc3d2aab509d4079dc350e46f9f057498e4b873acda95",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6257"
+  },
+  "39695": {
+   "sha256": "08b7456fb5b2f05e140387f83288da73064ba434cd382370b6a5225af21f5026",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6263"
+  },
+  "39716": {
+   "sha256": "a488531b082bb15de7253ef1e68add38fcf308a088b4d7f274949f9283c7af81",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5949"
+  },
+  "39720": {
+   "sha256": "2a52751fbffbc4d11c427fa2213b830f43a96db995a4801ec06c72aef62631bc",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6256"
+  },
+  "39729": {
+   "sha256": "5d1743bb44618e2b15032d90d9aa822ccc0b7c0b938f6d591a84b83820355103",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6220"
+  },
+  "39816": {
+   "sha256": "27606c5273ffae51ab30479b93830896d6be05f835687a52099f3ccdf7491ea5",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6143"
+  },
+  "40245": {
+   "sha256": "15734a4cda5e60ba33e72592c75b9a9593cd1089f4dc6f0be794e6b927177892",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6155"
+  },
+  "40315": {
+   "sha256": "9ccf63ca6cafc4386cd6e68eeefb49384eb5b2e47f67f6dfe88600b52f31948c",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6518"
+  },
+  "40554": {
+   "sha256": "828cb10cd1864d3acc194891aa42f372461c4bb2af2e68cece0f18a3523b1898",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6555"
+  },
+  "40570": {
+   "sha256": "8ed6040a34efb8d0adf5e721863145ac434299bbfd1f255d6119a03ec5ffc05e",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6174"
+  },
+  "40578": {
+   "sha256": "cb896c363f66e1fd821b6465262e36ee452ea540f0f1d61ae071a32ef855a5b7",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6275"
+  },
+  "40718": {
+   "sha256": "e967ac70d0038261e6bc2e0b946b60689c47bedec7773114a267862612e0a899",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6147"
+  },
+  "40797": {
+   "sha256": "a9f683b6ff34dad4fd23cb830ea1f3834e84258f67964028bdbf2eb5494c7b21",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6242"
+  },
+  "40799": {
+   "sha256": "b9b8f0af0c2bc6d468360b182478e047ac621c44d3cc1cd757a074b028b06ff0",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6180"
+  },
+  "40840": {
+   "sha256": "8984ea7e694e4f49c834b084e569718ab4457cf451255628f710a508700e2659",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6099"
+  },
+  "40877": {
+   "sha256": "b4160c386c66b753c0b9cf93fec571ef76d833dbade68d7763c8e378fc0b38cb",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6164"
+  },
+  "40927": {
+   "sha256": "3caecfe09e43b7f7d518621893c06de0d92ca23f959ec526a7f10a659202466d",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6163"
+  },
+  "41009": {
+   "sha256": "40e6ea7367050b0d4410f7dac0b4024c25ceda8e63ca429010d69b04b7da6cd6",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6093"
+  },
+  "41075": {
+   "sha256": "a0f13024c38032817ffc9304e73e7ec643a0c0d06c16f6b8d038bbe7f1e9dc27",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6254"
+  },
+  "41086": {
+   "sha256": "4519081e671e60634cd2212f638bd441a51fbb207c7454b92c5a2bdca26df68b",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6153"
+  },
+  "41087": {
+   "sha256": "f7f3e75a65cfccbdacfa991b047851ab98b2ce4a3c0f349350b1fafad5aa3301",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6292"
+  },
+  "41330": {
+   "sha256": "1018c7176142448c2d5f0c32d176e44a3aa74d1ac45a3893795b770f5359a8b3",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6290"
+  },
+  "41414": {
+   "sha256": "80b61cf419e908691e3aab39b313360f8afb3e4abc7b62780fd5c8aa6d57251a",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6183"
+  },
+  "41684": {
+   "sha256": "94f79bf2cbbdf44126edaac3f9521398884f2adc0dc8bc800ec3204f6c6c074b",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6218"
+  },
+  "41690": {
+   "sha256": "b3fd8468ec7194d6004872f8b6ab605213d598b1d44ee8927d64e81b2e096125",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6162"
+  },
+  "41798": {
+   "sha256": "3a3b2da0f512795db9abebde05396ca5c325c7cf04cefc56a2e4d25e5b8d76ba",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6169"
+  },
+  "41871": {
+   "sha256": "a8d14518cfde9d90b228cd7b9d67f91b8a06bb141606c7fddcb5eced1b19d700",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4081/5405"
+  },
+  "41907": {
+   "sha256": "c1a92ee470cc11ae941fffa567231dd920541036fa9803082fd1c00335657a02",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6268"
+  },
+  "41908": {
+   "sha256": "edc91b394a2100275b8b7efa4f2a4a6576dd39bccfeb49106cbd64c162981bde",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6552"
+  },
+  "41909": {
+   "sha256": "840b0d669843766daacf441c241471080b0d22447c7438b9140d2fcdab492089",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6553"
+  },
+  "41915": {
+   "sha256": "111459237c80f53776f20a75dd4189faad0df7e66d15594bbb59afbb544b33a5",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6241"
+  },
+  "41916": {
+   "sha256": "b49b1181d36b55e0e0513c7ac87cfe575b6ee92a24a210e7c699a053b50d5ea8",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6243"
+  },
+  "41917": {
+   "sha256": "6b71e1257eb01afb6c674528905857b4a694193fc859b115ec05e283e546c459",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6236"
+  },
+  "41918": {
+   "sha256": "e04465034a90f35f37f7d9fe9f725f14ca4544fc46086bf9ba30e36d9071b253",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6228"
+  },
+  "41919": {
+   "sha256": "bdb3e93a5a05e8a948b80aa101555220dcd13a8f843d63d448e1fc9fbf430b42",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6226"
+  },
+  "41920": {
+   "sha256": "197e84f82e90b384ea63edbc9955c71cccdde4cd665f19a6f7a0a1d2c3f78ace",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6230"
+  },
+  "41941": {
+   "sha256": "2ed8734354e21bb2cf5c1fca87e94ed936153b2f68e298b39c584ba1038c1006",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6232"
+  },
+  "41942": {
+   "sha256": "c96c4ac075516c0364224c353ea5c863b5576bd93725483e9b71a6455fc6db24",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6551"
+  },
+  "41943": {
+   "sha256": "29f1c8f21761c5c1b53ba967b4f1dc426328145aecd13890182581f307ce13a5",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6554"
+  },
+  "41996": {
+   "sha256": "960254c168496935b9adccd3e3ffb1e85eb9e162560ebf1df7c12c3ed384ddcc",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6165"
+  },
+  "41999": {
+   "sha256": "12851eeb67f6a569d4bd7a4b5890f86891f40fca4c048b8349582ce948942cb6",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6166"
+  },
+  "42001": {
+   "sha256": "f1040cf3e7f282d77bdace66bb9920cfe28ea1cdbbaf92cdfa549e1deb614e05",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6094"
+  },
+  "42038": {
+   "sha256": "6ee3d9a3adb0d532f9ef0a915b388e775c7e042006ee5560c118f3a4b8f52975",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6227"
+  },
+  "42050": {
+   "sha256": "a94640be807732f6d22b0d91f8da39bf51919312d6a481287d21641ac3b22f73",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6235"
+  },
+  "42051": {
+   "sha256": "71238b8fca71490cbdd6a215f9483fb6f8285e5b0539e048f150d0e6d6566bbe",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6231"
+  },
+  "42052": {
+   "sha256": "af0b2e2d23c9c8e2c891969dabdbe9739ec5727fe0e08f01ddb8753ea3b4a33e",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6229"
+  },
+  "42061": {
+   "sha256": "52480e5bd6b697468f6f4cd2be682d05082b9a44094d9904ef900b0374e56db6",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6278"
+  },
+  "42082": {
+   "sha256": "f3e9ef1993d142a9f57a63914391e250f0f40387a104c0e12452704f538fb514",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6222"
+  },
+  "42095": {
+   "sha256": "57a5ddbf8dcdcc4e830cfe00cac16e174ed934665c4180dd2aa7b08e46100a5f",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6253"
+  },
+  "42104": {
+   "sha256": "d535a8b694d9ef7da107a25c6c54f1c0f6810eca99cd807290a6cf6a009f568c",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6575"
+  },
+  "42110": {
+   "sha256": "b1cc1367e3b3e4f7fc0c8af92e48c65e69656e123e883020a3215d5ee761a5ee",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6589"
+  },
+  "42111": {
+   "sha256": "ae8217f2746cc4ae01257ba4155d3aee40fc2d7162a1604da2585080ee290c3e",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6582"
+  },
+  "42112": {
+   "sha256": "e76a7ea7c9dac3fc2f81543a3b6dab8b8cc53ba9cb6379f9ebb05eb5cda58039",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6223"
+  },
+  "42129": {
+   "sha256": "265e1266a77772bedd98cbb80dd9d63625ab16953fe857f6dd5965a170279c2c",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6574"
+  },
+  "42133": {
+   "sha256": "5fae575421c43f4f9f74c11bd0a5b2b9213d76572ef0979da0a3e965d886fd49",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6590"
+  },
+  "42528": {
+   "sha256": "8198726b0a72aef371eab43ce6987ca00111e890761818e8e3b9b301d4d1cdae",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6238"
+  },
+  "43360": {
+   "sha256": "e6d56e9572162a26b1a1e0631d0a22d3ebfb21822d7d58dc071f29eb1003d81f",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6588"
+  },
+  "43545": {
+   "sha256": "abb19f33a0016483959fa37497e4a75264537d8cb11ec27dfe20b763d74297ee",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6571"
+  },
+  "43546": {
+   "sha256": "86d752fc1ec8a9631354ecc7f3f64053e1bdaf9faefaebd3f1607872081f2a29",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6579"
+  },
+  "43547": {
+   "sha256": "30c7a1c221990c9f73da0c871c0d85bbaf2c1265599fe85f0227e1fc93496682",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6586"
+  },
+  "43548": {
+   "sha256": "7d62255c2645fae964e0df936e59cbbd0c210f4eeb71b59dd4768728ae4de458",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6592"
+  },
+  "43566": {
+   "sha256": "c8b707135292ede0ec33baea9753a0d1e97d677ad95de38075de2af0f2be48cb",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6573"
+  },
+  "43852": {
+   "sha256": "c7841ee61b086ec32b5c76df81f1d5e3ef264fc726540b94e0a69c7ccee1b071",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6581"
+  },
+  "43955": {
+   "sha256": "09e4dda6812d22289f90775dc07acfcb27937cea3178b3d044df1b46b28061a0",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6591"
+  },
+  "43956": {
+   "sha256": "3520989129fec6fc3b99a98a97cb31a05836ceff2d1a3d7c2546d4739c0bee8d",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6587"
+  },
+  "43957": {
+   "sha256": "29420d011d198fd39b3767ba2fe15bd38b880d094cfb81cc1caea6cc5fcb4d3b",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6585"
+  },
+  "43958": {
+   "sha256": "222f9df0c982d7ef5a80f7eb6a03ce7de531e311dc47df1921624456659dcbde",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6578"
+  },
+  "43959": {
+   "sha256": "2809426616247cd723cc0c3426c4d852d47f078d8271931b4545fc60d34136ab",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6572"
+  },
+  "43960": {
+   "sha256": "9636de72aa322011989f1ce7a9dec571928f0c647c9c269b082ae638c0d5807a",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6570"
+  },
+  "44016": {
+   "sha256": "d1848b468157ebb0a64da60ef6437c48f81ae2c9a0dbfc661a694f5697afaf0c",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6562"
+  },
+  "44058": {
+   "sha256": "9660136508369084be46e329b23c2f7b411761b390f528b3efed5342dcdb2bfa",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6549"
+  },
+  "44083": {
+   "sha256": "b69a852e287505b4dca47cfbca6b78a0aa07ec5c391eade7122d54a31973a164",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6550"
+  },
+  "44176": {
+   "sha256": "42fd3c9c4bd28baee374ebd8b3ef37dfb4224aa059a9f4e370f34bb8a7d30d32",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6264"
+  },
+  "44177": {
+   "sha256": "bbd2bfd87acbace31e0a98ef01c7d40fbf22c9b19dbdd6fc0328bd56b7ab4858",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6239"
+  },
+  "44178": {
+   "sha256": "c37f641049170a71f44c27b23644ab44a5829ba9ec71f5f32648f20b2fe07a0d",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6237"
+  },
+  "44286": {
+   "sha256": "5f03e2e0151c80fef3c88a3684bae4c04abf7e47d66c363faac09e0e341e3d9a",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6584"
+  },
+  "44356": {
+   "sha256": "fbcf938ef377c692e56af517d4cda916d36622d314fe160d440b259b0e23a278",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6583"
+  },
+  "44460": {
+   "sha256": "54dcb93d0a0f9ad64e162ac891a8890bfd40bbfba963689fa4531efeb7d5bd90",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6580"
+  },
+  "44490": {
+   "sha256": "82b25e4062e08f4888e4e645daec4583fd2f1a79c31662df4615813ba8bfd032",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6284"
+  },
+  "44597": {
+   "sha256": "9c9f5a0f4a07a0e9335672f2e9ee9d022a4a04e401bd42ff63f2225d0e9fe522",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6107"
+  },
+  "44791": {
+   "sha256": "bdc9253a103195f208bd660d1fded6c80a56b130ce22c7dbb2e26ea1f8025381",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6561"
+  },
+  "44800": {
+   "sha256": "cdf45b0faa65ee63dcfd44fc0564bb505ab13d8d0c4265e39243248ba85d77d4",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6101"
+  },
+  "44850": {
+   "sha256": "0997ee45d40b5e34475e900db033985a02f4254a38743470cb9df1f2c85856b9",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6548"
+  },
+  "44914": {
+   "sha256": "f75a3325c8ba3b6ae5c47e6a9e6936ad56815278dd47431755a4632351776533",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6186"
+  },
+  "44939": {
+   "sha256": "e70243eaf19c846452ca7da28b97621e5ebc54e04f4ee04581631bfc508dea8b",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6577"
+  },
+  "45029": {
+   "sha256": "b93de44117668231d2e1472cb119974b8834a2ea256382194a7369525b370b73",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6568"
+  },
+  "45139": {
+   "sha256": "d98028402396a8f6937388880dd4a7f20b904781cbc60e86e2e983407e55ab4c",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6255"
+  },
+  "45143": {
+   "sha256": "abb896660ec3b0bd0737765a09fb323fc46ded8d5eb56eea7a954b51d4404ab7",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6131"
+  },
+  "45175": {
+   "sha256": "7299ec1148e27ac2180b59bae48631833b2d6b588f40878cb110e549fd86fa13",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6224"
+  },
+  "45213": {
+   "sha256": "bd75c11b3cd27e290b77d4cf3bb8ce2f161035935f0afe2ec2695eb12e8de115",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6569"
+  },
+  "45407": {
+   "sha256": "dae6bb9a6d3a57d9d01b1fbfe804fd1807fe31ff5d494c07852a56454ef6438a",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6559"
+  },
+  "45417": {
+   "sha256": "716c78e66bbdb48604239fbe3bded21580bbf05b3c3beb36b65a2aa6cd3df7e6",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6576"
+  },
+  "45650": {
+   "sha256": "95c992832151701495a3eca722130a4416713104287796e59fcf08b9881c1f61",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/7074"
+  },
+  "46083": {
+   "sha256": "251e184365bc1faa59c1c517e6315f169a5ae67a2696639490871d50e7ed059c",
+   "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/7073"
+  }
+ },
+ "staged_from": {
+  "run": "46365584956",
+  "proof": "text sha256 of 234 programs",
+  "pages_loaded": 0
+ },
+ "run": "46377927773"
 }
