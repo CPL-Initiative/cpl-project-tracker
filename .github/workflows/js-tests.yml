@@ -3084,6 +3084,9 @@ jobs:
         with:
           node-version: '20'
       - run: npm install
+      # The builders check_generated.sh runs import openpyxl, pypdf and yaml; without them every one reads STALE
+      # (S761: #4050's fast job, the first fast run, failed on exactly that). The same three the lints job installs.
+      - run: pip install --quiet openpyxl pypdf pyyaml
       - name: Pick the tests that touch the changed files
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
