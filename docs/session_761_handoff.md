@@ -19,6 +19,19 @@ pipeline did not move); 10's live write and 12 (`kb/status/**`) are the conducto
 
 Spend: not available; 2026-12-01T13:44Z to 2026-12-01T17:14Z.
 
+## First, before anything else: the fast job from #4043 fails every fast-mode PR (S760, 17:25Z)
+
+#4050 (this checkpoint) is the first PR to run in fast mode, and its `fast` job failed on two faults that are not
+its own:
+1. **The fast job installs no Python packages.** `lints` runs `pip install --quiet openpyxl pypdf pyyaml`; `fast` does
+   not, so every builder that imports openpyxl reads STALE in its `check_generated.sh` step. Fix: add that step to
+   the `fast` job in `.github/workflows/js-tests.yml` (a `.github/` PR runs the full set, so it tests itself).
+2. **`tests/program_requirements.test.js` (25b) fails when run directly** (`node tests/...`, locally on Node 22 and in
+   the fast job on Node 20) yet passes in the `suite` shards through `tests/run.js` (main green at 178154d0). The
+   fast job runs files directly. Find what run.js gives the test that a direct run lacks, or fix the test's timing.
+Land that fix PR first; then merge `main` into #4050 and it reruns. #4047 and #4048 ran the full set (they touch
+`.github/`), so they are unaffected.
+
 ## Open with the standing block
 
 1. **No COBIx watcher** (`d-cobix-watcher-stopped-on-sam-word-s714`). Read a PR's whole thread before you merge it:
