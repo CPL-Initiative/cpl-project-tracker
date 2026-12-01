@@ -584,6 +584,13 @@ against, and the toggle history are in
     the morning brief. The COR-wave rule now governs only how a wave loads; the merge follows the every-tracker-PR rule.
     No wave loads or merges until this rule's PR is on `main`. Full rule:
     [`branch_policy`](docs/reference/branch_policy.md#cor-collection-wave-prs-sam-2026-11-30).
+  - **Fast set on a PR, full set on main; COBIx carries over a main-only merge; a red main is a stop (in session,
+    2026-12-01).** A PR's `test` runs the fast set (the tests that touch its changed files plus the data checks,
+    `scripts/ci_fast_select.py`); the full 13 jobs run on `main` after the merge. COBIx's "No blockers" carries to a
+    head that only merged `main` (`scripts/pr_change_same.py`), and such a head reruns nothing, so never merge `main`
+    into a PR just to keep it current. `cobix-merge.yml` merges on the green `test` and the check once `MERGE_BOT_TOKEN`
+    is set. While `main`'s JS tests are red, fix `main` first (label the fix `fixes-main`), before any new load PR.
+    No merge queue yet: it would block the bot pushes to `main` ([`branch_policy`](docs/reference/branch_policy.md#fast-set-full-set-and-the-cobix-merge-in-session-2026-12-01)).
   - **The `test` check must have succeeded on the current head before you
     merge (Sam's E ruling, amended to doctrine-level 2026-08-30).** GitHub
     cannot make it a required check without rejecting the cron's direct

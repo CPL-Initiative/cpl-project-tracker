@@ -46,6 +46,7 @@ permissions:
   contents: write
   pull-requests: write
   statuses: write
+  actions: read
 
 concurrency:
   group: cor-wave-intake-${{ inputs.wave }}
@@ -70,6 +71,21 @@ jobs:
           [[ "$WAVE" =~ ^w[0-9]+[a-z]?$ ]] || { echo "wave '$WAVE' is not w<n> or w<n><letter>"; exit 1; }
           [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "mode=dry runs on main, not $GITHUB_REF"; exit 1; }
           [ "$HAS_TOKEN" = "true" ] || { echo "the repository secret COR_DROPS_TOKEN is not set"; exit 1; }
+
+      # A red main is a stop (S759, 2026-12-01, in session: "While main's JS tests are red, the next queue run fixes
+      # main first, before opening new load PRs"). A dry run opens a wave's load PR, so it refuses while main's last
+      # full JS tests run failed; the load of a wave PR already open is not held here.
+      - name: Refuse while main's JS tests are red
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/js-tests.yml/runs?branch=main&status=completed&per_page=10" \
+                   --jq '[.workflow_runs[] | select(.event != "pull_request")][0] | "\(.conclusion) \(.head_sha) \(.html_url)"')
+          echo "main's last full JS tests run: $last"
+          case "$last" in
+            failure*) echo "::error::main's JS tests are red ($last). Fix main first, then open the wave."; exit 1 ;;
+          esac
 
       - uses: actions/checkout@v7
 

@@ -41,6 +41,10 @@ on:
   pull_request:
   push:
     branches: [main]
+  # GitHub's merge queue (S759, 2026-12-01: "Add `merge_group` as a trigger to the JS tests workflow so the queue
+  # runs it"). The queue itself is not on: a ruleset that requires checks rejects every bot push to main (GH013,
+  # 2026-08-30), and fifteen workflows push there. The trigger waits for that ruleset; a merge_group run is full.
+  merge_group:
   # The suite on main (Sky and COBIx, 2026-11-11, #3111 lesson 3). A push made
   # with the built-in token starts no workflow, so the nightly's own commits and
   # every other bot commit reached main untested: on 2026-11-11 the nightly
@@ -97,6 +101,13 @@ jobs:
       actions: read
     outputs:
       decision: ${{ steps.gate.outputs.decision }}
+      # The fast/full split (S759, 2026-12-01, in session): "Every push runs a fast set: gate, the lints that match
+      # the changed paths, and the suites that touch the changed files. The full 13-job set runs only in the merge
+      # queue." full: every lint and every shard (push to main, merge_group, dispatch, the schedule and the nightly;
+      # a pull request whose change reaches the harness, per scripts/ci_fast_select.py). fast: the `fast` job alone,
+      # the tests that touch the changed files plus the data checks. carry: a new head that only merged main into a
+      # head whose `test` passed ("Stop restarting CI when a PR only merges main"); nothing runs and `test` passes.
+      mode: ${{ steps.gate.outputs.mode }}
     steps:
       # The gate reads two trees and runs one script, so it checks out only
       # scripts/ and fetches no other file contents (Sam, 2026-10-29: "our shard
@@ -108,6 +119,33 @@ jobs:
         with:
           filter: blob:none
           sparse-checkout: scripts
+      - name: Decide the mode (full, fast or carry)
+        id: mode
+        env:
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action || '' }}
+          BEFORE: ${{ github.event.before || '' }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=full
+          if [ "$EVENT" = pull_request ]; then
+            prior=""
+            if [ "$ACTION" = synchronize ] && [ -n "$BEFORE" ]; then
+              prior=$(gh api "repos/$GITHUB_REPOSITORY/commits/$BEFORE/check-runs?check_name=test" \
+                        --jq '[.check_runs[] | select(.conclusion == "success")] | length' 2>/dev/null || echo 0)
+            fi
+            if [ "${prior:-0}" -gt 0 ] && python3 scripts/pr_change_same.py "$GITHUB_REPOSITORY" main "$BEFORE" "$HEAD_SHA"; then
+              echo "the new head only merged main into $BEFORE, whose test passed"
+              mode=carry
+            else
+              git fetch --no-tags --depth=1 origin "$BASE_SHA"
+              mode=$(git diff --name-only --no-renames "$BASE_SHA" HEAD | python3 scripts/ci_fast_select.py --mode-only)
+            fi
+          fi
+          echo "mode: $mode"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
       # The E gate (Sam, 2026-08-29: "option 2!"): skip the jsdom suite alone
       # when the whole diff is docs-shaped. The decision is a SKIP-LIST, not a
       # run-list — measured 2026-08-30, the suite reads .js/.html/.json/.css/
@@ -124,8 +162,11 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
           EVENT: ${{ github.event_name }}
           GH_TOKEN: ${{ github.token }}
+          MODE: ${{ steps.mode.outputs.mode }}
         run: |
-          if [ "$EVENT" = schedule ] || [ "$EVENT" = workflow_run ]; then
+          if [ "$MODE" != full ]; then
+            decision=skip
+          elif [ "$EVENT" = schedule ] || [ "$EVENT" = workflow_run ]; then
             n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow js-tests.yml --commit "$GITHUB_SHA" \
                   --status success --limit 5 --json databaseId -q 'length' 2>/dev/null || echo "")
             if [ -n "$n" ] && [ "$n" -gt 0 ]; then
@@ -143,6 +184,7 @@ jobs:
           fi
           echo "JS suite decision: $decision"
           echo "decision=$decision" >> "$GITHUB_OUTPUT"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
 
   suite:
     needs: gate
@@ -195,6 +237,8 @@ jobs:
 
   lints:
     needs: gate
+    # The full set only (S759, 2026-12-01): a pull request in fast or carry mode runs the `fast` job instead.
+    if: needs.gate.outputs.mode == 'full'
     # Four shards (S722, 2026-11-24; Sam: "do we need to do lints check on the whole code base every time?"): one
     # runner ran 303 steps in series, 19.7 min on run 45391022587. Every step past the setup carries
     # `if: matrix.shard == N`, balanced by measured time (about 5 min each); a step's own condition stays beside it.
@@ -2690,6 +2734,13 @@ jobs:
       - name: JS-suite gate lint (scripts/js_suite_gate.sh)
         if: matrix.shard == 3
         run: python3 tests/js_suite_gate_test.py
+      # The fast set's selection and the main-only-merge check; the COBIx merge decision (S759, 2026-12-01).
+      - name: Fast-set selection and the main-only-merge check
+        if: matrix.shard == 3
+        run: python3 tests/ci_fast_select_test.py
+      - name: COBIx merge decision and its workflow
+        if: matrix.shard == 3
+        run: python3 tests/cobix_merge_test.py
       # The lints shards (S722): the matrix, the setup every shard runs, one shard per step.
       - name: Lints shards (tests/lints_shards_test.py)
         if: matrix.shard == 3
@@ -2986,6 +3037,56 @@ jobs:
         if: matrix.shard == 5
         run: python3 tests/partner_crosswalk_test.py
 
+  fast:
+    # The fast set (S759, 2026-12-01, in session): "Every push runs a fast set: gate, the lints that match the changed
+    # paths, and the suites that touch the changed files ... PRs that only add data, receipts, or records under kb/
+    # get just the fast set plus the data checks." scripts/ci_fast_select.py picks every tests/*_test.py and
+    # tests/*.test.js that is a changed file or names one (by path, a code file's basename or module, a record
+    # folder); scripts/check_generated.sh is the data checks (CI's generator --check steps). The full 13-job set
+    # runs on main after the merge, and in the merge queue once it is on.
+    needs: gate
+    if: needs.gate.outputs.mode == 'fast'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+      - run: npm install
+      - name: Pick the tests that touch the changed files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git diff --name-only --no-renames "$BASE_SHA" HEAD > "$RUNNER_TEMP/changed.txt"
+          python3 scripts/ci_fast_select.py < "$RUNNER_TEMP/changed.txt" > "$RUNNER_TEMP/fast.json"
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(d['why'], '(data only)' if d['data_only'] else ''); [print('  ' + t) for t in d['py'] + d['js']]" "$RUNNER_TEMP/fast.json"
+      - name: The selected python tests
+        run: |
+          ok=true
+          for t in $(python3 -c "import json,sys; print(' '.join(json.load(open(sys.argv[1]))['py']))" "$RUNNER_TEMP/fast.json"); do
+            echo "::group::$t"; python3 "$t" || { echo "::error::$t failed"; ok=false; }; echo "::endgroup::"
+          done
+          $ok
+      - name: The selected jsdom tests (four at once, as tests/run.js runs them)
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -c "import json,sys; print('\n'.join(json.load(open(sys.argv[1]))['js']))" "$RUNNER_TEMP/fast.json" > "$RUNNER_TEMP/js.txt"
+          : > "$RUNNER_TEMP/js_failed.txt"
+          grep . "$RUNNER_TEMP/js.txt" | xargs -r -P4 -I{} sh -c 'node "{}" > "$RUNNER_TEMP/$(basename {}).log" 2>&1 || echo "{}" >> "$RUNNER_TEMP/js_failed.txt"'
+          if [ -s "$RUNNER_TEMP/js_failed.txt" ]; then
+            while read -r t; do echo "::group::$t"; cat "$RUNNER_TEMP/$(basename "$t").log"; echo "::endgroup::"; echo "::error::$t failed"; done < "$RUNNER_TEMP/js_failed.txt"
+            exit 1
+          fi
+          echo "$(grep -c . "$RUNNER_TEMP/js.txt" || true) jsdom file(s) passed"
+      - name: The data checks (generated files current)
+        if: ${{ !cancelled() }}
+        # A fresh checkout holds nothing to stage, so the check reads the PR's tree as committed.
+        run: bash scripts/check_generated.sh
+
   test:
     # The one check the merge doctrine polls (CLAUDE.md branch policy). It
     # needs every other job and runs on `!cancelled()` rather than the bare
@@ -2993,7 +3094,7 @@ jobs:
     # skipped by default, and a skipped required check never reports. The
     # only run it does not report on is a superseded commit the concurrency
     # group canceled — the same run the single job before it did not finish.
-    needs: [gate, suite, lints]
+    needs: [gate, suite, lints, fast]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
@@ -3003,10 +3104,24 @@ jobs:
           DECISION: ${{ needs.gate.outputs.decision }}
           SUITE: ${{ needs.suite.result }}
           LINTS: ${{ needs.lints.result }}
+          MODE: ${{ needs.gate.outputs.mode }}
+          FAST: ${{ needs.fast.result }}
         run: |
-          echo "gate=$GATE decision=$DECISION suite=$SUITE lints=$LINTS"
+          echo "gate=$GATE mode=$MODE decision=$DECISION suite=$SUITE lints=$LINTS fast=$FAST"
           ok=true
           [ "$GATE" = success ] || { echo "::error::the gate job did not succeed ($GATE)"; ok=false; }
+          # fast: the fast job alone; carry: nothing runs (a main-only merge onto a head whose test passed).
+          case "$MODE" in
+            fast)
+              [ "$FAST" = success ] || { echo "::error::the fast set did not succeed ($FAST)"; ok=false; }
+              [ "$LINTS:$SUITE" = skipped:skipped ] || { echo "::error::fast mode ran the full set ($LINTS, $SUITE)"; ok=false; }
+              $ok; exit $? ;;
+            carry)
+              [ "$LINTS:$SUITE:$FAST" = skipped:skipped:skipped ] || { echo "::error::carry mode ran a job"; ok=false; }
+              echo "carry: this head only merged main into a head whose test passed"; $ok; exit $? ;;
+            full) ;;
+            *) echo "::error::the gate named no mode ('$MODE')"; ok=false ;;
+          esac
           [ "$LINTS" = success ] || { echo "::error::the lints job did not succeed ($LINTS)"; ok=false; }
           case "$DECISION:$SUITE" in
             run:success) echo "suite: every shard passed" ;;

@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""The fast set's selection and the main-only-merge check (S759, 2026-12-01).
+
+Guards: a harness or CI change runs the full set; a code file selects the tests that read it; a data-only PR under
+kb/ is data_only and a shared folder (kb/status, kb/receipts, ...) does not pull in every test that names it; a test
+file that changed is itself selected; and two heads carry the same change only when their own files match blob for
+blob (a merge of main that touched the PR's file, a capped compare or a failed one never counts as the same).
+"""
+import os
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "scripts"))
+import ci_fast_select as S  # noqa: E402
+import pr_change_same as P  # noqa: E402
+
+results = []
+
+
+def check(name, ok, extra=""):
+    results.append(bool(ok))
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok else "  " + str(extra)))
+
+
+with tempfile.TemporaryDirectory() as root:
+    os.makedirs(os.path.join(root, "tests"))
+    files = {
+        "tests/a_reads_widget.test.js": 'fs.readFileSync("commons_front.js")',
+        "tests/b_imports_loader_test.py": "import _course_outcomes_load as L",
+        "tests/c_reads_status_test.py": 'open("kb/status/local_subject_titles.json")',
+        "tests/d_globs_outcomes_test.py": 'glob("kb/course_outcomes/rccd/read_*.json")',
+        "tests/e_unrelated.test.js": "nothing here",
+        "tests/_helper.py": "commons_front.js",
+    }
+    for p, t in files.items():
+        open(os.path.join(root, p), "w").write(t)
+    sel = lambda paths: S.select(paths, root)  # noqa: E731
+    check("the harness or CI reaches every test: full", S.mode(["tests/run.js"]) == "full"
+          and S.mode(["tests/lib/shard.js"]) == "full" and S.mode(["package.json"]) == "full"
+          and S.mode(["scripts/check_generated.sh"]) == "full" and sel(["kb/x.json", "package-lock.json"])["mode"] == "full")
+    check("an empty diff reads full (it could not be measured)", S.mode([]) == "full" and sel([])["mode"] == "full")
+    r = sel(["commons_front.js"])
+    check("a code file selects the tests that read it, and no helper or unrelated test",
+          r["mode"] == "fast" and r["js"] == ["tests/a_reads_widget.test.js"] and r["py"] == [] and not r["data_only"], r)
+    r = sel(["kb/_course_outcomes_load.py"])
+    check("a kb module selects the tests that import it by name", r["py"] == ["tests/b_imports_loader_test.py"], r)
+    r = sel(["kb/receipts/x_2026-12-01.json", "kb/migrations/y_receipt.json"])
+    check("a receipts-only PR is data_only and selects nothing (the data checks run beside it)",
+          r["mode"] == "fast" and r["data_only"] and r["py"] == [] and r["js"] == [], r)
+    r = sel(["kb/status/held_subject_codes.json"])
+    check("a shared folder is never matched by folder, only by the file's own path", r["py"] == [], r)
+    r = sel(["kb/status/local_subject_titles.json"])
+    check("a status file selects the test that reads it by path", r["py"] == ["tests/c_reads_status_test.py"], r)
+    r = sel(["kb/course_outcomes/rccd/read_123_p1of1.json"])
+    check("a record folder selects the test that globs it", r["py"] == ["tests/d_globs_outcomes_test.py"] and r["data_only"], r)
+    r = sel(["tests/e_unrelated.test.js"])
+    check("a changed test file is itself selected", r["js"] == ["tests/e_unrelated.test.js"], r)
+    check("a .github workflow change is fast (its readers are selected), never full",
+          S.mode([".github/workflows/js-tests.yml"]) == "fast")
+
+F = lambda *t: [{"filename": a, "status": b, "sha": c} for a, b, c in t]  # noqa: E731
+mine = F(("kb/x.py", "modified", "1" * 40), ("tests/x_test.py", "added", "2" * 40))
+check("same change: the same files, statuses and blobs", P.same(mine, list(reversed(mine))))
+check("different: a merge of main that touched the PR's own file changes its blob",
+      not P.same(mine, F(("kb/x.py", "modified", "3" * 40), ("tests/x_test.py", "added", "2" * 40))))
+check("different: a file added or dropped", not P.same(mine, mine[:1]))
+check("different: a failed compare or one at the API's 300-file cap",
+      not P.same(None, mine) and not P.same(mine, None) and not P.same(F(*[("f%d" % i, "added", "a" * 40) for i in range(300)]) , F(*[("f%d" % i, "added", "a" * 40) for i in range(300)])))
+check("different: an empty change", not P.same([], []))
+
+print("ci_fast_select_test.py: %d/%d checks passed" % (sum(results), len(results)))
+sys.exit(0 if all(results) else 1)

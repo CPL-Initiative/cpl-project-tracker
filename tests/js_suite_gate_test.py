@@ -166,8 +166,23 @@ check("skip branch is conditioned on the gate decision (beside its lints shard s
 fanin = job_block("test")
 check("a job named `test` exists (the check the merge doctrine polls)",
       fanin is not None)
-check("`test` needs the gate, the shards and the lints",
-      fanin is not None and re.search(r"needs:\s*\[gate, suite, lints\]", fanin))
+check("`test` needs the gate, the shards, the lints and the fast set",
+      fanin is not None and re.search(r"needs:\s*\[gate, suite, lints, fast\]", fanin))
+# The fast/full split (S759, 2026-12-01): the lints and the shards run only in full mode, the `fast` job only in
+# fast mode, and nothing in carry mode (a head that only merged main into a head whose test passed). The fan-in
+# reads the mode, so a fast run never passes without its fast job and a full run never passes without its lints.
+lints = job_block("lints")
+fast = job_block("fast")
+check("the lints run only in full mode", lints is not None and "if: needs.gate.outputs.mode == 'full'" in lints)
+check("a `fast` job runs only in fast mode", fast is not None and "if: needs.gate.outputs.mode == 'fast'" in fast)
+check("the fast job picks its tests with scripts/ci_fast_select.py and runs the data checks",
+      fast is not None and "scripts/ci_fast_select.py" in fast and "scripts/check_generated.sh" in fast)
+check("the gate names a mode and carries a main-only merge through scripts/pr_change_same.py",
+      "mode: ${{ steps.gate.outputs.mode }}" in yaml_only and "scripts/pr_change_same.py" in yaml_only)
+check("the fan-in reads the mode and the fast job's result, and a full run still needs the lints",
+      fanin is not None and all(s in fanin for s in ("needs.gate.outputs.mode", "needs.fast.result", "fast)", "carry)", "full)"))
+      and fanin.index('[ "$LINTS" = success ]') > fanin.index("full)"))
+check("the merge queue triggers the workflow (merge_group)", re.search(r"^  merge_group:", yaml_only, re.M) is not None)
 check("`test` runs on !cancelled(), so it reports when a need failed or was skipped",
       fanin is not None and "if: ${{ !cancelled() }}" in fanin)
 check("no other `if:` on the `test` job (a skipped required check never reports)",
