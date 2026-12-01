@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-01T08:54:31Z",
+ "written_at": "2026-12-01T09:47:42Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -168,11 +168,11 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 19387,
-  "gap": 2948,
+  "passing": 19404,
+  "gap": 2931,
   "with_gap": 116,
-  "cost_usd": 1356.9,
-  "passed_at_read": 16718,
+  "cost_usd": 1357.71,
+  "passed_at_read": 16721,
   "cost_receipts": 118,
   "spent_usd": 1267.4,
   "spent_runs": 304,
@@ -190,8 +190,8 @@
  "census_check": {
   "universe": 22335,
   "passing": 17047,
-  "gap": 2948,
-  "collected_with_gaps": 2340,
+  "gap": 2931,
+  "collected_with_gaps": 2357,
   "discontinued": 0
  },
  "census_live": {
@@ -4512,10 +4512,10 @@
    "harvested": true,
    "slug": "fresno_city",
    "programs": 266,
-   "passing": 226,
-   "gap": 40,
+   "passing": 231,
+   "gap": 35,
    "causes": {
-    "no_closed_list": 14,
+    "no_closed_list": 9,
     "page_not_found": 26
    },
    "census_causes": {
@@ -4534,9 +4534,9 @@
    "outcomes_file": "kb/status/commons_data_programs/fresno_city.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-20T06:26:14Z",
+   "read_at": "2026-12-01T08:45:15Z",
    "read_kind": "capture",
-   "cost_usd": 13.55,
+   "cost_usd": 13.87,
    "passed_at_read": 219,
    "slo_queue": null,
    "scout": {
@@ -4554,11 +4554,11 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 251,
-   "found": 225,
-   "extracted": 225,
+   "found": 231,
+   "extracted": 230,
    "errors": 0,
    "failed_checks": {
-    "coverage": 0,
+    "coverage": 5,
     "invented": 0,
     "arithmetic": 6,
     "repeated": 0,
@@ -4570,25 +4570,25 @@
    "capture_root": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-catalog-cover",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 2300.8,
-   "run": "44692355661",
+   "read_seconds": 2296.2,
+   "run": "46616779514",
    "levers": {
     "reader_page_search": 26,
-    "program_course_file_check": 14
+    "program_course_file_check": 9
    },
    "collection": {
     "program_reader": {
-     "records": 225,
+     "records": 230,
      "models": {
-      "claude-opus-5-5": 225
+      "claude-opus-5-5": 230
      },
-     "run": "44692355661",
-     "at": "2026-11-20T06:26:14Z",
-     "cost_usd": 13.55,
+     "run": "46616779514",
+     "at": "2026-12-01T08:45:15Z",
+     "cost_usd": 13.87,
      "platform": "curriqunet"
     },
     "slo_read": null,
-    "plo_programs": 223,
+    "plo_programs": 228,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -8084,10 +8084,10 @@
    "harvested": true,
    "slug": "norco",
    "programs": 161,
-   "passing": 149,
-   "gap": 12,
+   "passing": 154,
+   "gap": 7,
    "causes": {
-    "no_closed_list": 9,
+    "no_closed_list": 4,
     "page_not_found": 3
    },
    "census_causes": {
@@ -8108,9 +8108,9 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-27T07:53:57Z",
+   "read_at": "2026-12-01T09:28:03Z",
    "read_kind": "capture",
-   "cost_usd": 10.13,
+   "cost_usd": 10.33,
    "passed_at_read": 140,
    "slo_queue": null,
    "scout": null,
@@ -8120,11 +8120,11 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 150,
-   "found": 147,
-   "extracted": 147,
+   "found": 152,
+   "extracted": 152,
    "errors": 0,
    "failed_checks": {
-    "coverage": 0,
+    "coverage": 5,
     "invented": 0,
     "arithmetic": 7,
     "repeated": 0,
@@ -8136,21 +8136,21 @@
    "capture_root": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5358",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 906.5,
-   "run": "45964327019",
+   "read_seconds": 926.7,
+   "run": "46619426553",
    "levers": {
-    "program_course_file_check": 9,
+    "program_course_file_check": 4,
     "reader_page_search": 3
    },
    "collection": {
     "program_reader": {
-     "records": 147,
+     "records": 152,
      "models": {
-      "claude-opus-5-5": 147
+      "claude-opus-5-5": 152
      },
-     "run": "45964327019",
-     "at": "2026-11-27T07:53:57Z",
-     "cost_usd": 10.13,
+     "run": "46619426553",
+     "at": "2026-12-01T09:28:03Z",
+     "cost_usd": 10.33,
      "platform": "curriqunet"
     },
     "slo_read": {
@@ -8160,7 +8160,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/rccd/read_43532407553_p4of4.json"
     },
-    "plo_programs": 145,
+    "plo_programs": 150,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -9036,10 +9036,10 @@
    "harvested": true,
    "slug": "rio_hondo",
    "programs": 321,
-   "passing": 291,
-   "gap": 30,
+   "passing": 298,
+   "gap": 23,
    "causes": {
-    "no_closed_list": 19,
+    "no_closed_list": 12,
     "page_not_found": 11
    },
    "census_causes": {
@@ -9060,10 +9060,10 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-20T07:09:20Z",
+   "read_at": "2026-12-01T07:16:59Z",
    "read_kind": "capture",
-   "cost_usd": 18.55,
-   "passed_at_read": 276,
+   "cost_usd": 18.84,
+   "passed_at_read": 279,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -9072,13 +9072,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 301,
-   "found": 288,
-   "extracted": 288,
+   "found": 295,
+   "extracted": 295,
    "errors": 0,
    "failed_checks": {
-    "coverage": 1,
+    "coverage": 8,
     "invented": 0,
-    "arithmetic": 11,
+    "arithmetic": 8,
     "repeated": 0,
     "outcomes": 0
    },
@@ -9088,21 +9088,21 @@
    "capture_root": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22177",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 7420.4,
-   "run": "44688858512",
+   "read_seconds": 7306.2,
+   "run": "46616626590",
    "levers": {
-    "program_course_file_check": 19,
+    "program_course_file_check": 12,
     "reader_page_search": 11
    },
    "collection": {
     "program_reader": {
-     "records": 288,
+     "records": 295,
      "models": {
-      "claude-opus-5-5": 288
+      "claude-opus-5-5": 295
      },
-     "run": "44688858512",
-     "at": "2026-11-20T07:09:20Z",
-     "cost_usd": 18.55,
+     "run": "46616626590",
+     "at": "2026-12-01T07:16:59Z",
+     "cost_usd": 18.84,
      "platform": "curriqunet"
     },
     "slo_read": {
