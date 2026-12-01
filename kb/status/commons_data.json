@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-30T18:18:13Z",
+ "written_at": "2026-12-01T07:12:05Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -171,8 +171,8 @@
   "passing": 19369,
   "gap": 2966,
   "with_gap": 116,
-  "cost_usd": 1355.74,
-  "passed_at_read": 16718,
+  "cost_usd": 1355.75,
+  "passed_at_read": 16730,
   "cost_receipts": 118,
   "spent_usd": 1254.88,
   "spent_runs": 285,
@@ -5933,10 +5933,10 @@
    "outcomes_file": "kb/status/commons_data_programs/long_beach_city.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-10-23T03:00:28Z",
+   "read_at": "2026-11-30T06:23:46Z",
    "read_kind": "capture",
-   "cost_usd": 19.18,
-   "passed_at_read": 317,
+   "cost_usd": 19.19,
+   "passed_at_read": 329,
    "slo_queue": {
     "state": "none",
     "why": "its CourseLeaf course entries print no SLOs",
@@ -5949,13 +5949,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 385,
-   "found": 368,
+   "found": 354,
    "extracted": 368,
    "errors": 0,
    "failed_checks": {
     "coverage": 19,
     "invented": 0,
-    "arithmetic": 51,
+    "arithmetic": 39,
     "repeated": 0,
     "outcomes": 0
    },
@@ -5965,8 +5965,8 @@
    "capture_root": "https://lbcc-public.courseleaf.com/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 10701.5,
-   "run": "39891611701",
+   "read_seconds": 13040.6,
+   "run": "46592079970",
    "levers": {
     "reader_page_search": 16,
     "program_course_file_check": 6,
@@ -5978,9 +5978,9 @@
      "models": {
       "claude-opus-5-5": 368
      },
-     "run": "39891611701",
-     "at": "2026-10-23T03:00:28Z",
-     "cost_usd": 19.18,
+     "run": "46592079970",
+     "at": "2026-11-30T06:23:46Z",
+     "cost_usd": 19.19,
      "platform": "courseleaf"
     },
     "slo_read": null,
