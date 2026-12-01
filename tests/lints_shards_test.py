@@ -4,8 +4,10 @@ time?"). One runner took 19.7 min for 303 steps in series; each shard now runs a
 
 WHAT THIS GUARDS:
   (1) the matrix is shards 1 to 4 with fail-fast off, so one shard's failure never hides another's;
-  (2) the setup steps (checkout, node, npm install, the pip line) run on every shard, and the pip line installs every
-      package a later step installs for itself (openpyxl, pypdf, pyyaml), so no step leans on one that ran elsewhere;
+  (2) the setup steps (checkout, node, npm install, the pip line, and since S760 the Commons data build) run on every
+      shard, and the pip line installs every package a later step installs for itself (openpyxl, pypdf, pyyaml), so
+      no step leans on one that ran elsewhere; the build comes fifth, before any step reads the Commons data, because
+      main builds it and a PR never commits it (Sam, 2026-12-01);
   (3) every other step names exactly one shard, and a step's own condition stays beside the shard's;
   (4) every shard carries at least one step (balanced by measured time, so the counts differ: one shard may hold a
       single long step);
@@ -37,18 +39,21 @@ SHARDS = [1, 2, 3, 4, 5, 6]   # S737: six shards, each about 330 s of steps (fou
 steps = job["steps"]
 check("(1) the matrix is shards 1 to %d, fail-fast off" % len(SHARDS),
       job.get("strategy", {}).get("matrix", {}).get("shard") == SHARDS and job["strategy"].get("fail-fast") is False)
-setup = steps[:4]
-check("(2) the four setup steps run on every shard", all("if" not in s for s in setup)
+SETUP = 5   # checkout, node, npm install, the pip line, the Commons data build (S760)
+setup = steps[:SETUP]
+check("(2) the five setup steps run on every shard", all("if" not in s for s in setup)
       and setup[0].get("uses", "").startswith("actions/checkout") and setup[2].get("run") == "npm install", setup)
+check("(2) the fifth builds the Commons data from the tree, uncommitted, before any step",
+      str(setup[4].get("run", "")).strip() == "python3 kb/_build_commons_data_status.py --quiet", setup[4])
 pip = setup[3].get("run", "")
 wanted = set()
-for s in steps[4:]:
+for s in steps[SETUP:]:
     for m in re.finditer(r"pip install --quiet ([^\n]+)", s.get("run") or ""):
         wanted.update(m.group(1).split())
 check("(2) the setup pip line installs every package a later step installs", wanted <= set(pip.split()[3:]),
       sorted(wanted - set(pip.split()[3:])))
 bad, per = [], {k: 0 for k in SHARDS}
-for s in steps[4:]:
+for s in steps[SETUP:]:
     c = str(s.get("if", ""))
     m = re.findall(r"matrix\.shard == (\d)", c)
     if len(m) != 1 or not c.startswith("matrix.shard == ") or int(m[0]) not in per:

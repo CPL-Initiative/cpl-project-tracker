@@ -39,11 +39,11 @@ const html = fs.readFileSync(path.join(ROOT, "funding-model/index.html"), "utf8"
 const dom = new JSDOM(html);
 const tails = Array.from(dom.window.document.querySelectorAll("#toc-list li.toc-tail a")).map((a) => a.getAttribute("href"));
 // The guidance memo leads the tail (Sam, 2026-10-21), a placeholder with no href
-// since 2026-10-28 until the CO publishes it, and its Word file is gone. The
+// from 2026-10-28 until the CO published it as ESS 26-75 on 2026-12-01 (Sam, S760), and its Word file is gone. The
 // narrated cut followed the introduction (Sheet 136 card 1, 2026-10-27) until Sam, 2026-10-29:
 // "delete video link to version without narration on the public page".
-check("(d) the memo (TBA, no link), the narrated video, office hours, landing page, then the training video",
-  tails.length === 5 && tails[0] === null && /funding_in_motion_n2\.html\?full=1$/.test(tails[1]) &&
+check("(d) the published CO memo (ESS 26-75), the narrated video, office hours, landing page, then the training video",
+  tails.length === 5 && /^https:\/\/www\.cccco\.edu\/.*ess-26-75-[^/]*\.pdf$/.test(tails[0] || "") && /funding_in_motion_n2\.html\?full=1$/.test(tails[1]) &&
   tails[2] === "https://map.rccd.edu/get-involved/" &&
   tails[3] === "https://map.rccd.edu/cpllandingpages/" && tails[4] === "../prototype/landing_page_video/");
 // The training video plays from this site, so no ads and no suggested videos
