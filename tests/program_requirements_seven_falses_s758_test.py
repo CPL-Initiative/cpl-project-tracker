@@ -96,11 +96,16 @@ own = {"1": C.page_stem(B + "accounting-as/"), "2": C.page_stem(B + "math-dept/"
        "4": C.page_stem(B + "biology-as/"), "5": C.page_stem(B + "chemistry-as/")}
 bare = C.ncl_self_test(progs, pages, own)
 held = C.ncl_self_test(progs, pages, own, None, {"2"})
-check(bare["false"] + bare["false_off_own"] >= 1 and any(m["control_number"] == "2" for m in bare["false_matches"]),
-      "2 untested hold: the program with no page of its own scores false on its successor's page (%s)" % bare)
+# Since #4019 the oracle is tested too: a program filed from a page that does not name it (here a department page),
+# found on a page that does, is an oracle suspect rather than a false. Untested, program 2 lands on its successor's
+# page either way, as a false or as a suspect whose candidate is the successor: the hold keeps both out.
+bare_two = [m for m in bare["false_matches"] + bare.get("oracle_suspect_matches", []) if m["control_number"] == "2"]
+check(bool(bare_two) and all("math-ast" in (m.get("page") or m.get("found_page") or "") for m in bare_two),
+      "2 untested hold: the program with no page of its own lands on its successor's page (%s)" % bare)
 check(held["false"] == 0 and held["false_off_own"] == 0 and held.get("held_out") == 1
-      and held["tested"] == bare["tested"] - 1,
-      "2 held: the program is not tested, counted held_out, and nothing else moves (%s)" % held)
+      and not held.get("oracle_suspects")
+      and held["tested"] == bare["tested"] + bare.get("oracle_suspects", 0) - 1,
+      "2 held: the program is not tested, counted held_out, never a suspect, and nothing else moves (%s)" % held)
 check("held_out" not in bare, "2 a self-test that holds nothing carries no held_out key")
 
 # ── 3. Orange Coast 32235: held, never retargeted to the 46863 page ──────────────────────────────

@@ -377,8 +377,8 @@ function byId(items) {
     const box = lines[0].querySelector(".mtq-col-list");
     check("college items: the list groups by program and lists every item",
       box.querySelectorAll("h4").length === 2 && box.querySelectorAll("li").length === 3);
-    check("college items: a program no person has checked says so", /not yet confirmed/.test(box.querySelectorAll("h4")[0].textContent) &&
-      !/not yet confirmed/.test(box.querySelectorAll("h4")[1].textContent));
+    check("college items: provenance only where a person checked; no not-yet mark (S758, call 3)", !/not yet confirmed|checked record/.test(box.querySelectorAll("h4")[0].textContent) &&
+      /checked record/.test(box.querySelectorAll("h4")[1].textContent));
     check("college items: a title is escaped", !box.querySelector("b") && /Welding <b>/.test(box.querySelectorAll("h4")[0].textContent));
     lines[0].open = false; lines[0].dispatchEvent(new w.Event("toggle"));
     lines[0].open = true; lines[0].dispatchEvent(new w.Event("toggle"));

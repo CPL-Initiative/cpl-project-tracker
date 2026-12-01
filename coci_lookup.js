@@ -1549,7 +1549,8 @@
     out.push(el("p", { "class": "ccl-cc-name" }, [c.title || mid]));
     out.push(h.meta([c.disc ? c.disc + (DSRC_WORDS[c.dsrc] ? ", " + DSRC_WORDS[c.dsrc] : "") : "No discipline yet", c.credit, units,
       c.conf == null ? "" : "Confidence " + Number(c.conf).toFixed(2),
-      ccVerified(c) ? "Confirmed" + (c.reviewed_by ? " by " + c.reviewed_by : "") + (c.reviewed_at ? " on " + c.reviewed_at : "") : "Not confirmed by a person"]));
+      // Provenance only when a person saved; otherwise the confidence above is the state (Sam, 2026-11-30, call 3; S758).
+      ccVerified(c) ? "Confirmed" + (c.reviewed_by ? " by " + c.reviewed_by : "") + (c.reviewed_at ? " on " + c.reviewed_at : "") : ""]));
     var saved = [];
     if (live.unified_title && live.unified_title.value !== c.title) saved.push("the name " + live.unified_title.value);
     if (live.discipline && live.discipline.value !== c.disc) saved.push("the discipline " + live.discipline.value);
@@ -2436,10 +2437,8 @@
           r("Its discipline confirmed by a seed or a curator", free("seed_untouched_discipline")),
           r("TOP agrees with its discipline", free("top_discipline_disagreement"))] },
         { q: "Do its courses agree?", rows: [r("Units agree, or the range is stated", free("unit_anomaly")),
-          { label: "Ready: scores 0.85 or better, so faculty can review it", n: typeof F.ready === "number" ? F.ready : null, href: sky },
-          // Confirmed by a person (Sam, Sheet 160, 2026-11-03): an attribute a card gains when a person's save in
-          // SkyView or COBI names it, or places a course into it (S565), counted beside ready and never in its place.
-          { label: "Confirmed by a person in SkyView or COBI", n: typeof F.confirmed === "number" ? F.confirmed : null, href: sky }] }
+          // No row counts a person's confirms (Sam, 2026-11-30; S758): facts.confirmed stays a back-end score input.
+          { label: "Ready: scores 0.85 or better, so faculty can review it", n: typeof F.ready === "number" ? F.ready : null, href: sky }] }
       ],
       of: total, ofWords: "common-course cards the auditor scores",
       foot: "The reference is staging: AI-assisted, not yet faculty-published."

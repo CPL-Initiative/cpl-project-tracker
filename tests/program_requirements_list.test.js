@@ -176,7 +176,7 @@ function words(d, re) { return Array.from(d.querySelectorAll("button")).find((b)
   cell(t.d, rowOf(t.d, "Accounting"), "Record").querySelector("button").click(); await settle();
   drawer = t.d.querySelector(".prl-drawer");
   check("(7) the Record drawer names the checks in words", !!drawer && /Units: they differ from the printed total/.test(txt(drawer))
-    && /Courses: every listed course placed/.test(txt(drawer)) && /Not yet confirmed by a person/.test(txt(drawer)), txt(drawer));
+    && /Courses: every listed course placed/.test(txt(drawer)) && !/Not yet confirmed/.test(txt(drawer)), txt(drawer));
   check("(7) ⭐ the Record drawer says the title opens its panel; nothing sends it to Program records (S574)",
     /Its title opens its panel/.test(txt(drawer)) && !Array.from(drawer.querySelectorAll("button")).some((b) => /Program records/.test(txt(b))), txt(drawer));
   cell(t.d, rowOf(t.d, "Art History"), "Record").querySelector("button").click(); await settle();
