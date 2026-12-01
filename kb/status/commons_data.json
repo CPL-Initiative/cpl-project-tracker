@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-30T18:18:13Z",
+ "written_at": "2026-12-01T06:34:08Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -168,11 +168,11 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 19369,
-  "gap": 2966,
+  "passing": 19380,
+  "gap": 2955,
   "with_gap": 116,
-  "cost_usd": 1355.74,
-  "passed_at_read": 16718,
+  "cost_usd": 1356.32,
+  "passed_at_read": 16727,
   "cost_receipts": 118,
   "spent_usd": 1254.88,
   "spent_runs": 285,
@@ -190,8 +190,8 @@
  "census_check": {
   "universe": 22335,
   "passing": 17047,
-  "gap": 2966,
-  "collected_with_gaps": 2322,
+  "gap": 2955,
+  "collected_with_gaps": 2333,
   "discontinued": 0
  },
  "census_live": {
@@ -5306,10 +5306,10 @@
    "harvested": true,
    "slug": "irvine_valley",
    "programs": 171,
-   "passing": 147,
-   "gap": 24,
+   "passing": 158,
+   "gap": 13,
    "causes": {
-    "no_closed_list": 22,
+    "no_closed_list": 11,
     "page_not_found": 2
    },
    "census_causes": {
@@ -5330,10 +5330,10 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-10-21T03:38:56Z",
+   "read_at": "2026-11-30T06:20:50Z",
    "read_kind": "capture",
-   "cost_usd": 11.02,
-   "passed_at_read": 122,
+   "cost_usd": 11.6,
+   "passed_at_read": 131,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -5342,13 +5342,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 146,
-   "found": 144,
-   "extracted": 144,
+   "found": 155,
+   "extracted": 155,
    "errors": 0,
    "failed_checks": {
-    "coverage": 3,
+    "coverage": 13,
     "invented": 1,
-    "arithmetic": 19,
+    "arithmetic": 11,
     "repeated": 0,
     "outcomes": 1
    },
@@ -5358,21 +5358,21 @@
    "capture_root": "https://irvine.curriqunet.com/Catalog/iq/48953",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 4520.7,
-   "run": "39539599944",
+   "read_seconds": 4875.7,
+   "run": "46590378324",
    "levers": {
-    "program_course_file_check": 22,
+    "program_course_file_check": 11,
     "reader_page_search": 2
    },
    "collection": {
     "program_reader": {
-     "records": 144,
+     "records": 155,
      "models": {
-      "claude-opus-5-5": 144
+      "claude-opus-5-5": 155
      },
-     "run": "39539599944",
-     "at": "2026-10-21T03:38:56Z",
-     "cost_usd": 11.02,
+     "run": "46590378324",
+     "at": "2026-11-30T06:20:50Z",
+     "cost_usd": 11.6,
      "platform": "curriqunet"
     },
     "slo_read": {
@@ -5382,7 +5382,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/saddleback/read_44913397609_p2of2.json"
     },
-    "plo_programs": 103,
+    "plo_programs": 106,
     "ppm_member": null,
     "maps": {
      "held": 1,
