@@ -44,3 +44,20 @@ Saddleback, West Valley, Napa 11495, El Camino's 24, Delta's 3 and 11; Mission (
   written: the Pierce row says the #4010 migration is not applied (#4030 applied it), the read-ranking row says the
   loader still ranks by run number (#4027 fixed it), and the COR-wave row predates the every-PR rule.
 - #4032 updated from `main` once (head `5609da91`) and COBIx asked for its check at 06:18Z.
+
+## Cheap piles (worker s759-cheap, reported 07:40Z)
+
+- **Los Medanos' four units gaps are gaps noted; nothing changed.** 01531, 30466, 32029 and 32030 are local degrees
+  whose pages print "Units: 60.0" and the major (24, 29, 18, 18 to 20) with no general education figure and no
+  electives rule; S602's read of the catalog's own pages gives "at least 24 units", so no printed figure reaches 60
+  (`d-list-minimum-units-refused-s748` applies). The worker could not open the page text (the run artifact and the
+  catalog host are refused from a session), so this rests on the records' notes and S602's read. 32029 also fails
+  coverage on POLS and PSYC.
+- **#4035** (`9843a7f2`): the stale parked tags, with the guard test ported from `claude/s757n-pins-parked`.
+- **#4036** (`64c6d804`): the spend figures rebuilt from committed run accounts; three Nov 29 rows (Delta $0.82 and
+  $0.37, El Camino $0.45) were added by hand from their PRs' summaries, which COBIx was asked to weigh.
+- **Page counts were not refreshed:** no census run exists on or after Nov 30; they need `harvest-gap-census.yml` on `main`.
+
+Spend (estimate, extraction runs' committed accounts only): Nov 28 $0.91; Nov 29 $8.02; Nov 30 $14.14 ($11.83 on
+`main`, $2.31 on unmerged branches); Dec 1 not counted. All collection; curation and infrastructure have no committed
+account. It leaves out every session's own model use and billing totals.
