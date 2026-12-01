@@ -78,8 +78,16 @@ file's own read-back sorts by `en_US` and gives `3ab63c3f...`, a sort difference
 1. **Fix main (`fixes-main`):** `tests/commons_front.test.js`, `tests/commons_phase1_widget.test.js` (3 cases) and
    `tests/commons_page_clarity.test.js` read the live Collect series and went red at the 07:59Z census. Pin each to a
    committed fixture, all in one PR (a pair of test-fix PRs can deadlock).
-2. **#4043 to Sam** (the merge machinery); once merged, Sam adds the secret `MERGE_BOT_TOKEN`. CLAUDE.md is 64,942
-   bytes on that branch against a 60,000 budget; further cuts touch lint-pinned sections, Sam's call.
+2. **#4043, COBIx's re-review of 13:36Z (`Verdict: Blockers`)**, head `d3a70d24`. Blocker 1 (the deleted `gh()` and
+   `pages()`) is fixed with an end-to-end `main()` test. Still open: (2) read the file `.apply` names at the head and
+   run the hard stops and nets on its full text, rollback files included; (3) the over-count stop: each write followed
+   by `GET DIAGNOSTICS n = ROW_COUNT` and `RAISE EXCEPTION` past the declared N, in one transaction, required at merge
+   and enforced in `scripts/supabase_migrate.py`, which also refuses DROP TABLE, DROP SCHEMA and TRUNCATE; (4) strip
+   comments, match quoted, aliased and ONLY targets, MERGE, ON CONFLICT DO UPDATE, EXECUTE and DROP COLUMN, require a
+   backup named for the table written, fail closed on function calls; (5) `supabase-migrate.yml` applies only when
+   `commits/{sha}/pulls` shows a merged PR into main. Notes: a verdict line in a code fence, `full_ok` needs all six
+   lints and the suite, `cobix_pr_loop.md` points at the `Verdict:` line. COBIx does not merge it: it goes to Sam,
+   who then adds `MERGE_BOT_TOKEN`. CLAUDE.md (65,018 bytes) waits: Sam, "let .md go for now and we can clean up later."
 3. **#4008:** merge `main` once it is green, then COBIx's re-check on the new head.
 4. **The found-pages pass** (handoff 759 item 3; harvest lane) and **the COR collection**: the first `mode=load` is
    unblocked by #4027 once `main` is green; the w0 dry test, then waves. Los Rios' Nov 28 SLO load and the eLumen guest
@@ -108,7 +116,6 @@ receipt's md5 read-back.
 
 ## Let go (at sign-off)
 
-S759 holds the PR subscription on #4043 and the check-in `trig_01FQMA5hCoDyEcMjnDnQ3fEs` (13:44Z). No artifact watch.
-Drop each at sign-off; resubscribe only to the PRs you keep.
+S759 dropped its subscription on #4043 and its check-in at sign-off; it holds nothing. Subscribe to #4043 and #4044.
 
 Opening line: *Greetings, you are SkyFulmar (Session 760), see SkyPetrel's handoff — `docs/session_760_handoff.md` — let's keep rolling with our queue.*
