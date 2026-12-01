@@ -153,7 +153,11 @@ jobs:
               prior=$(gh api "repos/$GITHUB_REPOSITORY/commits/$BEFORE/check-runs?check_name=test" \
                         --jq '[.check_runs[] | select(.conclusion == "success")] | length' 2>/dev/null || echo 0)
             fi
-            if [ "$FIXES_MAIN" = true ]; then
+            if [ ! -f scripts/ci_fast_select.py ] || [ ! -f scripts/pr_change_same.py ]; then
+              # main's checkout predates the fast set (the PR that brings it in): the full set, as before.
+              echo "main has no fast-set scripts yet: the full set"
+              mode=full
+            elif [ "$FIXES_MAIN" = true ]; then
               # A fix for a red main runs the full set, so its `test` answers for main (COBIx on #4043, finding 2).
               echo "labeled fixes-main: the full set"
               mode=full

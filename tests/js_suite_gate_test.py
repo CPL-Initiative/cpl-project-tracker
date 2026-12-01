@@ -182,6 +182,8 @@ check("the gate names a mode and carries a main-only merge through scripts/pr_ch
 check("the fan-in reads the mode and the fast job's result, and a full run still needs the lints",
       fanin is not None and all(s in fanin for s in ("needs.gate.outputs.mode", "needs.fast.result", "fast)", "carry)", "full)"))
       and fanin.index('[ "$LINTS" = success ]') > fanin.index("full)"))
+check("the gate falls back to full when main's checkout has no fast-set scripts (the rollout PR)",
+      "[ ! -f scripts/ci_fast_select.py ]" in yaml_only)
 check("the merge queue triggers the workflow (merge_group)", re.search(r"^  merge_group:", yaml_only, re.M) is not None)
 check("`test` runs on !cancelled(), so it reports when a need failed or was skipped",
       fanin is not None and "if: ${{ !cancelled() }}" in fanin)
