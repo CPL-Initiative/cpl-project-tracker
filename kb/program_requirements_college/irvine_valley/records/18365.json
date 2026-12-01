@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 14944,
+  "input_tokens": 14964,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 14944,
-    "output_tokens": 8689,
+    "input_tokens": 14964,
+    "output_tokens": 8348,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,25 +30,25 @@
     "model": null
    }
   ],
-  "output_tokens": 8689,
+  "output_tokens": 8348,
   "output_tokens_details": {
-   "thinking_tokens": 2420
+   "thinking_tokens": 2140
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.23356,
- "ms": 61075,
- "seconds": 61.6,
+ "cost_usd": 0.22682,
+ "ms": 59093,
+ "seconds": 59.3,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 96,
+   "placed": 97,
    "listed": 113,
-   "share": 0.85,
+   "share": 0.858,
    "missing": [
     "ECONC2001",
     "ECONC2001H",
@@ -64,16 +64,22 @@
     "PS17",
     "PS4",
     "PSYC167",
-    "SOC15",
     "SOCIC1000",
     "SOCIC1000H"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "SOCI15",
+     "listed": "SOC15",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 34,
+   "count": 33,
    "codes": [
     "AJ168A",
     "AJ168B",
@@ -107,8 +113,7 @@
     "PSYC126",
     "PSYC167A",
     "SOC1",
-    "SOC1H",
-    "SOCI15"
+    "SOC1H"
    ],
    "flagged": [
     "AJ168A",
@@ -143,8 +148,7 @@
     "PSYC126",
     "PSYC167A",
     "SOC1",
-    "SOC1H",
-    "SOCI15"
+    "SOC1H"
    ],
    "pass": true
   },
@@ -1120,19 +1124,19 @@
   "missing_explained": [
    {
     "code": "ECON C2001",
-    "why": "not in the text; catalog prints archived ECON 1 instead"
+    "why": "not in the text; catalog prints archived ECON 1"
    },
    {
     "code": "ECON C2001H",
-    "why": "not in the text; catalog prints archived ECON 1H instead"
+    "why": "not in the text; catalog prints archived ECON 1H"
    },
    {
     "code": "ECON C2002",
-    "why": "not in the text; catalog prints archived ECON 2 instead"
+    "why": "not in the text; catalog prints archived ECON 2"
    },
    {
     "code": "ECON C2002H",
-    "why": "not in the text; catalog prints archived ECON 2H instead"
+    "why": "not in the text; catalog prints archived ECON 2H"
    },
    {
     "code": "HIST 33",
@@ -1140,11 +1144,11 @@
    },
    {
     "code": "HIST C1001",
-    "why": "not in the text"
+    "why": "not in the text; catalog prints archived HIST 20"
    },
    {
     "code": "HIST C1002",
-    "why": "not in the text"
+    "why": "not in the text; catalog prints archived HIST 21"
    },
    {
     "code": "PS 4",
@@ -1176,7 +1180,7 @@
    },
    {
     "code": "SOC 15",
-    "why": "not in the text; catalog prints SOCI 15 (recorded as alternative to HD 15)"
+    "why": "not in the text; catalog prints SOCI 15 (same as HD 15)"
    },
    {
     "code": "SOCIC1000",
@@ -1188,14 +1192,15 @@
    }
   ],
   "notes": [
-   "The requirement is a single pool: 'Complete a minimum of 18 units from the following courses, with at least one course taken in three different disciplines.' Recorded as one choose_units block of 18; the discipline subheadings (Administration of Justice, Anthropology, Economics, Gender Studies, Geography, History, Human Development, Political Science, Psychology, Sociology) each print 'Units: 0.0' and are not separate requirements. The three-discipline distribution rule is not captured in block structure.",
-   "Cross-listed courses printed under more than one discipline (HD 7/PSYC 7, HD 15/SOCI 15, PSYC 30/SOC 30, HIST 41/POLS 41) are listed once with the cross-list as an alternative; honors twins recorded as alternatives.",
-   "Several listed courses are marked Archive in the catalog (e.g., ECON 1, ECON 1H, ECON 2, ECON 2H, ECON 20H, HIST 20, HIST 21, HIST 25, POLS 41, PS 7, HD 110, HD 120, HD 150, PSYC 20, PSYC 100, PSYC 126, SOC 30); recorded as printed.",
-   "HD 181 printed with 3.3 units (closed list 3); recorded as printed.",
-   "Catalog uses POLS prefix where the closed list uses PS, SOC 1/1H where the closed list has SOCIC1000/SOCIC1000H, and SOCI 15 where the closed list has SOC 15; these were recorded as catalog additions and the closed-list codes listed as missing.",
-   "A 'Learning Outcome(s):' heading is printed but no outcomes follow it; outcomes left empty.",
-   "Career entry 'social sciences' taken from 'prepare students for careers and/or higher education in the social sciences'."
+   "The single requirement is 'Complete a minimum of 18 units from the following courses, with at least one course taken in three different disciplines.' Courses are printed under discipline subheadings (Administration of Justice, Anthropology, Economics, Gender Studies, Geography, History, Human Development, Political Science, Psychology, Sociology), each showing 'Units: 0.0'; recorded as one choose_units block of 18 in catalog order. The three-discipline distribution rule is not captured structurally.",
+   "Cross-listed courses printed under more than one discipline (HD 7/PSYC 7, HD 15/SOCI 15, PSYC 30/SOC 30, HIST 41/POLS 41, POLS 5/PHIL 5) are recorded once with the cross-listed code as an alternative; honors twins recorded as alternatives.",
+   "Several listed courses are marked '( Archive )' in the catalog (e.g., ECON 1, 1H, 2, 2H, 20H, HIST 20, 21, 25, POLS 41, PS 7, HD 110, 120, 150, PSYC 20, 100, 126, SOC 30) but are still printed in the list; reviewer may check whether they remain valid choices.",
+   "HD 181 is printed with 3.3 units, recorded as printed.",
+   "Catalog prints a 'Learning Outcome(s):' heading but no outcomes under it; outcomes left empty.",
+   "No general education pattern or degree total is printed on the page; only the 18-unit major total.",
+   "Career field taken from the summary: 'prepare students for careers and/or higher education in the social sciences'."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "46590378324",
+ "catalog_year": "2026-2027"
 }

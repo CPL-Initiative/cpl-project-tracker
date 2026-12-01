@@ -3113,6 +3113,9 @@ jobs:
         with:
           node-version: '20'
       - run: npm install
+      # The builders check_generated.sh runs import openpyxl, pypdf and yaml; without them every one reads STALE
+      # (S761: #4050's fast job, the first fast run, failed on exactly that). The same three the lints job installs.
+      - run: pip install --quiet openpyxl pypdf pyyaml
       # The Commons data is main's to build and a PR never commits it (Sam, S760, 2026-12-01), so the fast set builds
       # it from this tree, uncommitted, before any test. When the build moves it, its readers join the selection
       # below, as a committed change to it once selected them.

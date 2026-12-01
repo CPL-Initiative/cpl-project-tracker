@@ -42,12 +42,39 @@
   "title": "Fine Arts",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51409",
+   "title": "Fine Arts - A.A. Degree",
+   "h1": "Fine Arts - A.A. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2702,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51409",
+    "title": "Fine Arts - A.A. Degree",
+    "h1": "Fine Arts - A.A. Degree",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 60,
+   "below_floor": "the matcher found 104 of 134 closed-list programs on their own page, 1 on another program's and 22 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "04130",
@@ -114,24 +141,78 @@
   "title": "American History",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51492",
+   "title": "American History - A.A. Degree",
+   "h1": "American History - A.A. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3938,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51492",
+    "title": "American History - A.A. Degree",
+    "h1": "American History - A.A. Degree",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 60,
+   "below_floor": "the matcher found 104 of 134 closed-list programs on their own page, 1 on another program's and 22 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "04147",
   "title": "Child Development",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51470",
+   "title": "Child Development - A.S. Degree",
+   "h1": "Child Development - A.S. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2960,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51470",
+    "title": "Child Development - A.S. Degree",
+    "h1": "Child Development - A.S. Degree",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 60,
+   "below_floor": "the matcher found 104 of 134 closed-list programs on their own page, 1 on another program's and 22 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "04149",
@@ -180,7 +261,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.889,
+  "coverage": 1.0,
   "codes_found": [
    "CIM1121",
    "CIM201A",
@@ -189,6 +270,7 @@
    "MGT102",
    "MGT104",
    "MGT125",
+   "MGT203",
    "MGT68"
   ],
   "source": {
@@ -198,11 +280,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "supervision - a.s. degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 2310
+  "text_chars": 2310,
+  "text_truncated": false
  },
  {
   "control_number": "04162",
@@ -276,12 +363,39 @@
   "title": "Philosophy",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51367",
+   "title": "Philosophy - A.A. Degree",
+   "h1": "Philosophy - A.A. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1587,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51367",
+    "title": "Philosophy - A.A. Degree",
+    "h1": "Philosophy - A.A. Degree",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 60,
+   "below_floor": "the matcher found 104 of 134 closed-list programs on their own page, 1 on another program's and 22 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "04168",
@@ -1048,12 +1162,39 @@
   "title": "European History",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51413",
+   "title": "European History - A.A. Degree",
+   "h1": "European History - A.A. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 4541,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51413",
+    "title": "European History - A.A. Degree",
+    "h1": "European History - A.A. Degree",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 60,
+   "below_floor": "the matcher found 104 of 134 closed-list programs on their own page, 1 on another program's and 22 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "10292",
@@ -1189,12 +1330,39 @@
   "title": "Design Model Making & Rapid Prototyping",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51446",
+   "title": "Design Model Making and Rapid Prototyping - A.S. Degree",
+   "h1": "Design Model Making and Rapid Prototyping - A.S. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1718,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51446",
+    "title": "Design Model Making and Rapid Prototyping - A.S. Degree",
+    "h1": "Design Model Making and Rapid Prototyping - A.S. Degree",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 60,
+   "below_floor": "the matcher found 104 of 134 closed-list programs on their own page, 1 on another program's and 22 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "16848",
@@ -1417,7 +1585,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.768,
+  "coverage": 0.838,
   "codes_found": [
    "ASL15",
    "ASL21",
@@ -1463,6 +1631,13 @@
    "HUM3",
    "HUM4",
    "HUM50",
+   "HUM70",
+   "HUM71",
+   "HUM71H",
+   "HUM72",
+   "HUM72H",
+   "HUM73",
+   "HUM75",
    "JA1",
    "JA10",
    "JA1H",
@@ -1503,11 +1678,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "emphasis in humanities  - a.a. degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 99,
-  "text_chars": 8812
+  "text_chars": 8812,
+  "text_truncated": false
  },
  {
   "control_number": "18364",
@@ -1515,26 +1695,18 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.657,
+  "coverage": 0.586,
   "codes_found": [
    "BIO10",
-   "BIO103",
-   "BIO104",
-   "BIO105",
-   "BIO14",
-   "BIO16",
-   "BIO2",
    "BIO21",
+   "BIO3",
    "BIO4",
-   "BIO5",
    "BIO61",
-   "BIO7",
    "BIO71",
    "BIO72",
    "BIO82",
    "BIO83",
    "BIOT70",
-   "BIOT70L",
    "CHEM12A",
    "CHEM12B",
    "CHEM1A",
@@ -1554,9 +1726,12 @@
    "GEOL3",
    "GEOL61",
    "MATH24",
-   "MATH24H",
    "MATH26",
    "MATH4A",
+   "MATHC2210",
+   "MATHC2210H",
+   "MATHC2220",
+   "MATHC2220H",
    "MS20",
    "PHYS2A",
    "PHYS2B",
@@ -1571,11 +1746,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "emphasis in natural sciences - a.s. degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 70,
-  "text_chars": 7453
+  "text_chars": 7868,
+  "text_truncated": false
  },
  {
   "control_number": "18365",
@@ -1583,7 +1763,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.85,
+  "coverage": 0.858,
   "codes_found": [
    "AJ105",
    "AJ106",
@@ -1676,6 +1856,7 @@
    "PSYCC1000",
    "PSYCC1000H",
    "SOC10",
+   "SOC15",
    "SOC19",
    "SOC2",
    "SOC20",
@@ -1689,11 +1870,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "emphasis in social and behavioral sciences - a.a. degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 113,
-  "text_chars": 12080
+  "text_chars": 12150,
+  "text_truncated": false
  },
  {
   "control_number": "18480",
@@ -1773,7 +1959,7 @@
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.889,
+  "coverage": 1.0,
   "codes_found": [
    "CIM1121",
    "CIM201A",
@@ -1782,6 +1968,7 @@
    "MGT102",
    "MGT104",
    "MGT125",
+   "MGT203",
    "MGT68"
   ],
   "source": {
@@ -1791,11 +1978,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "supervision - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 2354
+  "text_chars": 2354,
+  "text_truncated": false
  },
  {
   "control_number": "20826",
@@ -1834,24 +2026,78 @@
   "title": "Design Model Making & Rapid Prototyping",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51445",
+   "title": "Design Model Making and Rapid Prototyping - Certificate of Achievement",
+   "h1": "Design Model Making and Rapid Prototyping - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1712,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51445",
+    "title": "Design Model Making and Rapid Prototyping - Certificate of Achievement",
+    "h1": "Design Model Making and Rapid Prototyping - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 60,
+   "below_floor": "the matcher found 104 of 134 closed-list programs on their own page, 1 on another program's and 22 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "20843",
   "title": "Child Development",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51469",
+   "title": "Child Development - Certificate of Achievement",
+   "h1": "Child Development - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3005,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51469",
+    "title": "Child Development - Certificate of Achievement",
+    "h1": "Child Development - Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 60,
+   "below_floor": "the matcher found 104 of 134 closed-list programs on their own page, 1 on another program's and 22 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "20845",
@@ -2121,7 +2367,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.875,
+  "coverage": 0.906,
   "codes_found": [
    "ECON10",
    "ECON10H",
@@ -2150,6 +2396,7 @@
    "PSYC9",
    "PSYCC1000",
    "PSYCC1000H",
+   "SOC30",
    "STATC1000"
   ],
   "source": {
@@ -2159,11 +2406,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "psychology for transfer - aa-t",
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 32,
-  "text_chars": 4526
+  "text_chars": 4806,
+  "text_truncated": false
  },
  {
   "control_number": "31359",
@@ -2781,7 +3033,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.778,
+  "coverage": 0.889,
   "codes_found": [
    "CIM1121",
    "CIM1122",
@@ -2789,7 +3041,8 @@
    "CIM201A",
    "CIM201B",
    "CIM2102",
-   "MGT104"
+   "MGT104",
+   "MGT203"
   ],
   "source": {
    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51496",
@@ -2798,11 +3051,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "administrative assistant - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 2481
+  "text_chars": 2544,
+  "text_truncated": false
  },
  {
   "control_number": "33852",
@@ -2841,7 +3099,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.778,
+  "coverage": 0.889,
   "codes_found": [
    "CIM1121",
    "CIM1122",
@@ -2849,7 +3107,8 @@
    "CIM201A",
    "CIM201B",
    "CIM2102",
-   "MGT104"
+   "MGT104",
+   "MGT203"
   ],
   "source": {
    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51497",
@@ -2858,11 +3117,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "administrative assistant - a.s. degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 2475
+  "text_chars": 2475,
+  "text_truncated": false
  },
  {
   "control_number": "33862",
@@ -3011,12 +3275,39 @@
   "title": "ADULT ENGLISH AS A SECOND LANGUAGE -BEGINNING",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51494",
+   "title": "Adult English as a Second Language: Beginning - Certificate of Competency",
+   "h1": "Adult English as a Second Language: Beginning - Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1636,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51494",
+    "title": "Adult English as a Second Language: Beginning - Certificate of Competency",
+    "h1": "Adult English as a Second Language: Beginning - Certificate of Competency",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 60,
+   "below_floor": "the matcher found 104 of 134 closed-list programs on their own page, 1 on another program's and 22 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "35144",
@@ -3047,12 +3338,39 @@
   "title": "ADULT ENGLISH AS A SECOND LANGUAGE - ADVANCED",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51495",
+   "title": "Adult English as a Second Language: Advanced - Certificate of Competency",
+   "h1": "Adult English as a Second Language: Advanced - Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1575,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51495",
+    "title": "Adult English as a Second Language: Advanced - Certificate of Competency",
+    "h1": "Adult English as a Second Language: Advanced - Certificate of Competency",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 60,
+   "below_floor": "the matcher found 104 of 134 closed-list programs on their own page, 1 on another program's and 22 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "35184",
@@ -3158,7 +3476,7 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.744,
+  "coverage": 0.769,
   "codes_found": [
    "ACCT1A",
    "ACCT1B",
@@ -3183,6 +3501,7 @@
    "MGT12A",
    "MGT12AH",
    "MGT135",
+   "MGT203",
    "RE170",
    "RE172",
    "RE175",
@@ -3197,11 +3516,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "as",
+    "section_line": "real estate - a.s. degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 39,
-  "text_chars": 4594
+  "text_chars": 4874,
+  "text_truncated": false
  },
  {
   "control_number": "36638",
@@ -3290,11 +3614,17 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.5,
+  "coverage": 0.929,
   "codes_found": [
    "DMA51",
    "DMA70",
    "DMA75",
+   "HUM70",
+   "HUM71",
+   "HUM71H",
+   "HUM72",
+   "HUM72H",
+   "HUM73",
    "JA23",
    "JRNL41",
    "TA1",
@@ -3307,11 +3637,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "film and digital media - a.a. degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 14,
-  "text_chars": 2932
+  "text_chars": 3072,
+  "text_truncated": false
  },
  {
   "control_number": "38268",
@@ -3319,7 +3654,7 @@
   "award": "A.A. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.622,
+  "coverage": 0.636,
   "codes_found": [
    "ANTH2",
    "ANTH2H",
@@ -3329,6 +3664,7 @@
    "ART80",
    "ARTH20",
    "ARTH4",
+   "BIO3",
    "CHEM3",
    "COMM2",
    "COMM3",
@@ -3407,6 +3743,7 @@
    "PSYC7",
    "PSYCC1000",
    "PSYCC1000H",
+   "SOC15",
    "TA20",
    "TA22",
    "TA27"
@@ -3418,11 +3755,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "emphasis in liberal studies - a.a. degree",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 143,
-  "text_chars": 10502
+  "text_chars": 11622,
+  "text_truncated": false
  },
  {
   "control_number": "38308",
@@ -3479,7 +3821,7 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.743,
+  "coverage": 0.771,
   "codes_found": [
    "ACCT1A",
    "ACCT1B",
@@ -3502,6 +3844,7 @@
    "MGT12A",
    "MGT12AH",
    "MGT135",
+   "MGT203",
    "RE170",
    "RE172",
    "RE175",
@@ -3515,11 +3858,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "real estate success - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 35,
-  "text_chars": 4404
+  "text_chars": 4404,
+  "text_truncated": false
  },
  {
   "control_number": "38509",
@@ -4139,12 +4487,39 @@
   "title": "Intro to Computers",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51660",
+   "title": "Intro to Computers - Certificate of Completion",
+   "h1": "Intro to Computers - Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1586,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51660",
+    "title": "Intro to Computers - Certificate of Completion",
+    "h1": "Intro to Computers - Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 60,
+   "below_floor": "the matcher found 104 of 134 closed-list programs on their own page, 1 on another program's and 22 off their own page (the old floor: 80% of at least 10, none false)"
+  }
  },
  {
   "control_number": "43818",
@@ -5087,7 +5462,7 @@
   "award": "A.S. T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.923,
+  "coverage": 1.0,
   "codes_found": [
    "HD101",
    "HD110",
@@ -5100,7 +5475,8 @@
    "HD30",
    "HD4",
    "HD7",
-   "PSYC7"
+   "PSYC7",
+   "SOC15"
   ],
   "source": {
    "url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51438",
@@ -5109,11 +5485,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "early childhood education for transfer - as-t",
+    "section_fit": 0.75,
+    "exact": 0
    }
   },
   "listed": 13,
-  "text_chars": 2961
+  "text_chars": 3031,
+  "text_truncated": false
  },
  {
   "control_number": "45864",
@@ -5121,10 +5502,11 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.829,
+  "coverage": 0.886,
   "codes_found": [
    "ANTH2",
    "ANTH2H",
+   "BIO3",
    "ECON10",
    "ECON10H",
    "HD10",
@@ -5149,6 +5531,7 @@
    "PSYCC1000",
    "PSYCC1000H",
    "SOC10",
+   "SOC15",
    "SOC20",
    "SOC20H",
    "STATC1000"
@@ -5160,11 +5543,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "child and adolescent development for transfer - aa-t",
+    "section_fit": 0.75,
+    "exact": 0
    }
   },
   "listed": 35,
-  "text_chars": 4880
+  "text_chars": 5090,
+  "text_truncated": false
  },
  {
   "control_number": "45868",
@@ -5217,7 +5605,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.762,
+  "coverage": 0.81,
   "codes_found": [
    "ECON10",
    "ECON10H",
@@ -5228,6 +5616,7 @@
    "PSYC10",
    "PSYC10H",
    "PSYC30",
+   "SOC15",
    "SOC19",
    "SOC2",
    "SOC20",
@@ -5243,11 +5632,16 @@
    "text_from": "innerText",
    "label": {
     "award": 1,
-    "title": 1.0
+    "title": 1.0,
+    "section": "adt",
+    "section_line": "sociology for transfer - aa-t",
+    "section_fit": 0.5,
+    "exact": 0
    }
   },
   "listed": 21,
-  "text_chars": 3569
+  "text_chars": 3655,
+  "text_truncated": false
  },
  {
   "control_number": "45871",
