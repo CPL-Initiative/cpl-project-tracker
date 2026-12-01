@@ -445,3 +445,20 @@ so loading them is a data feed. Measurements:
 ⭐ Sam's MAP-Generated sentence prints verbatim. ⭐ Two level axes, neither
 derived. ⚠️ Confidence is agreement BETWEEN colleges. ⭐ A reviewer may add a
 skill and take one out — staged, nothing written.
+
+
+## Moved from CLAUDE.md (S760, 2026-12-01)
+
+Verbatim, as `CLAUDE.md` carried it until S760 trimmed it under its 60,000-byte budget. `CLAUDE.md` keeps the
+short rule and a link here.
+
+### SkyView's naming as CLAUDE.md carried it
+
+- **SkyView, not "Atlas" (Sam, 2026-08-24; tightened 2026-09-05).** The CCR curation
+  prototype is **SkyView**, and **when Sam says it he means the map alone, filling the
+  window** — the canvas you pan, search and drag on, one row of controls, nothing else
+  painted. The map with panes below is **the comprehensive view**, one Views-menu click
+  away and never the default; the discipline and subject tables and the ESL card are the
+  **workspace** (*Disciplines and subjects* tab). Verify such an ask against the screen,
+  not the code (`methodology-verify-an-ask-against-what-the-reader-sees`). Files keep
+  `ccr_atlas_*` paths; the user-facing name is what changed.
