@@ -44,6 +44,9 @@ import re
 import sys
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _outcome_read_order import row_rank  # noqa: E402
+
 OUT = "library/adopt/adopt_align.json"
 URL = os.environ.get("SUPABASE_URL", "https://hvuwhnbuahrtptokpqfh.supabase.co").rstrip("/")
 PAGE = 1000
@@ -105,7 +108,7 @@ def read_outcomes(key):
     rows, start = [], 0
     while True:
         req = urllib.request.Request(
-            URL + "/rest/v1/course_outcomes?select=college,course_code,course_title,kind,outcomes,read_run&kind=eq.slo&order=id",
+            URL + "/rest/v1/course_outcomes?select=college,course_code,course_title,kind,outcomes,read_run,loaded_at&kind=eq.slo&order=id",
             headers={"apikey": key, "Authorization": "Bearer " + key, "Range-Unit": "items",
                      "Range": "%d-%d" % (start, start + PAGE - 1)})
         with urllib.request.urlopen(req, timeout=120) as r:
@@ -128,7 +131,8 @@ def index_outcomes(rows):
         if not k[1]:
             continue
         old = by.get(k)
-        if old is None or (r.get("read_run") or 0) >= (old.get("read_run") or 0):
+        # The newer read wins by its date (kb/_outcome_read_order.py; Sam, 2026-11-30); a tie keeps the later row.
+        if old is None or row_rank(r) >= row_rank(old):
             by[k] = r
     for r in by.values():
         outs = []

@@ -1,0 +1,19 @@
+{
+ "expect": "is listed twice",
+ "ops": [
+  {
+   "op": "append",
+   "file": "manifest.json",
+   "path": [
+    "folders"
+   ],
+   "value": {
+    "slug": "columbia",
+    "kind": "objective",
+    "bot": "b",
+    "rows": 1,
+    "hard_stops": 0
+   }
+  }
+ ]
+}

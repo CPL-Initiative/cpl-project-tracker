@@ -1056,3 +1056,27 @@ moves courses in the Local subjects sidebar, #3851), then rerun the dry run for 
 - **Sam's three intents and two rules are recorded, not applied** (#3991, `kb/cte_remint/intents_2026-11-29.json`; rules `r-cte-remint-both-needs-vocational-top-sam-2026-11-29` and `r-cte-remint-nc-leaves-credit-mid-sam-2026-11-29`, rows in `cpl_memory`).
 - **The CTE remint 200, rebuilt on COBIx's recipe, matched his exactly:** pool 7,358, cut at 13 colleges; 97 M-IDs hold 236 N/E courses (full pair 22 M-IDs and 32 courses, partial 25/112, band mix 22/47, not in the file 28/45).
 - **The state course list's M-ID column is stale for some M-IDs.** The first rebuild read it and FCSH M1020 showed 2 courses; the membership file holds 35. Read memberships from `unified_courses_members.js`.
+
+## Moved from the lane (S758)
+
+**LIVE (S749, Sam's plain session of 2026-11-28): titles, folds, COBI's picks and Sam's alignment.** #3947 filed COBIx's Nov 27-28 titles, Sam's 103 folds through `kb/coci_subject_folds.py` (LA Southwest ENG to ENGL held: engineering courses) and COBI's COCI-read titles file; Sam's names replace the filed headings (`r-cobi-coci-titles-file-and-sam-names-win-sam-2026-11-28`). Untitled codes: 1,032 to 137. #3949 files COBI's common-subject picks from `kb/subject_title_hunt/*common_picks*.csv`: a person's save, then the pick, then a statewide filing, then the map (**DECIDED** `d-cobi-common-picks-csv-precedence-s749`); the page shows the 0-100 bar and *Picked by COBI*. #3952 files Sam's alignment from COBIx's #3951 (`r-common-subject-alignment-rulings-sam-2026-11-28`): 56 minted codes (`kb/_apply_minted_codes_s749.py`, receipt `kb/receipts/minted_codes_s749.json`; **DECIDED** `d-minted-codes-applied-held-s749`), ASAM and AFAM added, per-language codes valid under Foreign Languages through the FLNG chips file, 83 wrapper titles `not_a_subject`, 1,662 of 1,663 picks apply. HMEN stays: Sam named it on 2026-11-22 in a memory ruling that no curation row carries (**PITFALL** `p-person-settled-lives-in-memory-too-s749`; [`methodology-a-person-named-value-can-live-in-a-memory-ruling`](../../kb-notes/methodology-a-person-named-value-can-live-in-a-memory-ruling.md)). **DECIDED** `d-person-folds-read-from-retired-or-fix-s749`. #3948: the final CIP Taxonomy of September 2026 (`kb/reference/cip_taxonomy_2026-09.pdf`, `kb/_parse_cip_taxonomy.py`) is the CTE authority (**DECIDED** `d-cip-taxonomy-sept-2026-authority-s749`): 5 codes change category (42.2804, 43.0102, 43.0406, 45.0199, 50.0301; COBIx's figure of about 245 was measured against the raw workbook tab), and no MQ discipline's category moves.
+
+**RULED (Sam, 2026-11-26) `r-schedule-tool-first-for-subject-titles-sam-2026-11-26`: read each college's class schedule
+search for local subject titles before guessing.** *"note the strategy for our cpl queue and commons collections to
+search each college's website for their schedule tool, which is almost always listed by subject and title."* A
+college's schedule search (PeopleSoft class search, Banner dynamic schedule, Colleague Self-Service) lists every
+subject code it schedules beside the title it prints, so it is the second source after the catalog's subject index,
+and ahead of any guess. **LIVE (#3894, S736): LACCD's schedule titles.** The district's PeopleSoft class search
+answers one select-subject lookup per term (216 subjects, term 2268) for all nine colleges; a runner read it and
+titled 171 of the 212 codes with no printed title (`f-laccd-schedule-subject-lookup-s736`). 87 schedule titles differ
+from the catalog's, and the catalog stands. The filer takes the rule `schedule`, which `kb/_file_subject_headings.py
+--check` accepts. 41 LACCD codes stay untitled; a course description costs one page load per class and is not read.
+Riverside's Colleague is the only other schedule system on file; no other college's schedule has been read
+([`data_sources`](../data_sources.md)). A session's network refuses those hosts, so the reads run on the runners.
+
+## S758 (SkyShearwater, 2026-11-30): the noncredit saves and the rule families
+
+- **Ship the approved list byte for byte.** A first rebuild from `main` gave 403 rows where Sam approved 377; #4010 files COBIx's posted CSV unchanged and pins the 104 unapproved rows absent.
+- **A person's save is updated only under a guard.** Cerritos AED and Los Angeles Pierce `OLD` change a person's row, so each update reads its before-image, checks it, notes the revision and carries its own rollback line.
+- **A placeholder is not a subject.** Cabrillo `TEST` ("test test", one course) is flagged for the Courses bot and excluded, on Sam's word.
+- **A guard that is right can still move a lot.** #4008's statewide-filing guard empties 125 filings on unmapped codes; it says so first in its body, and it waits for #4010 so its *in the 377* column reads true.

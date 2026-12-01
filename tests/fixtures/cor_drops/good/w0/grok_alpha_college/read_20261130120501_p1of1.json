@@ -1,0 +1,108 @@
+{
+ "run": "20261130120501",
+ "part": 1,
+ "of": 1,
+ "slugs": "alpha_college",
+ "complete": true,
+ "system": "curriqunet",
+ "source_kind": "course_outline",
+ "collects": [
+  "slo",
+  "objective"
+ ],
+ "host": "cor.example.edu",
+ "wanted": 3,
+ "slice": 3,
+ "at": "2026-11-30T20:00:00Z",
+ "read_by": "fixture bot 01",
+ "rows": [
+  {
+   "code": "BIO 2",
+   "title": "Genetics",
+   "control_number": null,
+   "report": "https://cor.example.edu/BIO2",
+   "status": 200,
+   "shape": "list",
+   "heading": "Student Learning Outcomes",
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [
+    "Explain inheritance.",
+    "Use a Punnett square."
+   ],
+   "fingerprint": "ea1a4aa735337a5691eb80cad3d182c1",
+   "objectives": [
+    "Describe meiosis."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "9749ac6f392db33e1feb66cbe30a67ab",
+   "named_by": [
+    "alpha_college"
+   ],
+   "confidence": 90,
+   "flags": [],
+   "why_none": null,
+   "match": "code_title",
+   "coci_title": "Genetics"
+  },
+  {
+   "code": "BIO 3",
+   "title": "Ecology",
+   "control_number": null,
+   "report": "https://cor.example.edu/BIO3",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [
+    "Name three biomes."
+   ],
+   "objectives_heading": "Course Objectives",
+   "objectives_lead": null,
+   "objectives_fingerprint": "67c8862d1a54bd10c178a583cbe5e17e",
+   "named_by": [
+    "alpha_college"
+   ],
+   "confidence": 30,
+   "flags": [
+    "no_code_match",
+    "missing_slos"
+   ],
+   "why_none": null,
+   "match": "none",
+   "coci_title": null
+  },
+  {
+   "code": "BIO 9",
+   "title": null,
+   "control_number": null,
+   "report": "https://cor.example.edu/BIO9",
+   "status": 200,
+   "shape": "none",
+   "heading": null,
+   "lead": null,
+   "maps_to": null,
+   "outcomes": [],
+   "fingerprint": null,
+   "objectives": [],
+   "objectives_heading": null,
+   "objectives_lead": null,
+   "objectives_fingerprint": null,
+   "named_by": [
+    "alpha_college"
+   ],
+   "confidence": 0,
+   "flags": [
+    "missing_slos",
+    "missing_objectives"
+   ],
+   "why_none": "the outline prints no SLOs and no objectives",
+   "match": "none",
+   "coci_title": null
+  }
+ ]
+}

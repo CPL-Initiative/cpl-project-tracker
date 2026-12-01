@@ -132,7 +132,7 @@ async function openPanel(t, title, re) {
     check("(1) ⭐ the panel names the common course as the reference holds it", /Its common course: ENGL M1001\s*College Composition/.test(p), p.slice(0, 300));
     check("(1) its discipline and where it came from", /English, from its subject code/.test(p));
     check("(1) the units it joins", /3 to 4 units/.test(p));
-    check("(1) whether a person confirmed it", /Not confirmed by a person/.test(p));
+    check("(1) an unconfirmed card shows its confidence and no not-yet line (S758, call 3)", /Confidence/.test(p) && !/Not confirmed by a person/.test(p) && !/Confirmed by/.test(p));
     check("(1) SkyView stays one word away", !!Array.from(panel(t.d).querySelectorAll("a")).find((a) => /Open ENGL M1001 in SkyView/.test(txt(a))));
     await openPanel(t, "Freshman Composition", /Freshman Composition/);
     await openPanel(t, "Tool and Equipment Applications", /Confidence/);
@@ -205,7 +205,7 @@ async function openPanel(t, title, re) {
     await openPanel(t, "College Composition", /Confidence/);
     pword(t.d, /^Confirm English$/).click(); await until(() => /Not saved/.test(txt(panel(t.d))));
     check("(5) ⭐ a refused save says so, with the server's answer", /Not saved: the server answered 403/.test(txt(panel(t.d))));
-    check("(5) …and the card still reads unconfirmed", /Not confirmed by a person/.test(txt(panel(t.d))));
+    check("(5) …and the card still carries no provenance", !/Confirmed by|Not confirmed by a person/.test(txt(panel(t.d))));
   }
   {
     const t = tab({ live: [{ field: "unified_title", value: "Composition One", reviewer_email: "x@rccd.edu", reviewed_at: "2026-11-04" }] });

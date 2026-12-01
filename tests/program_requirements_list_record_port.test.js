@@ -8,7 +8,7 @@
 //   (5) a signed-in reviewer gets Your reading's Confirm and Needs a fix: Confirm posts the one write, the state line
 //       says so, and the Confirmed by a person count moves without a new build;
 //   (6) a visitor gets the reviewers' sign-in, and a sign-in whose read failed says Confirm is left out;
-//   (7) Waiting on your reading is offered to a reviewer only, and #program-requirements/list/waiting and /checked open
+//   (7) Machine checks only (the waiting filter) is offered to a reviewer only, and #program-requirements/list/waiting and /checked open
 //       those filters;
 //   (8) the careers, the source line and the notes for the reading procedure fold below;
 //   (9) no raw hex and no glyph in the panel's code;
@@ -184,8 +184,8 @@ const btn = (root, re) => Array.from(root.querySelectorAll("button")).find((b) =
   check("(8) the notes for the reading procedure fold, one each", /Notes for the reading procedure \(1\)/.test(txt(p.querySelector("details.prl-pn-notes")))
     && /Read from the 2026 addendum/.test(txt(p.querySelector("details.prl-pn-notes"))));
   const fl = Array.from(t.d.querySelectorAll(".prl-filters button, .prl-filters span")).map(txt);
-  check("(7) a visitor sees Confirmed by a person, not Waiting on your reading", fl.some((x) => /^Confirmed by a person \(0\)$/.test(x))
-    && !fl.some((x) => /^Waiting/.test(x)), fl.join("|"));
+  check("(7) a visitor sees Confirmed by a person, not Machine checks only", fl.some((x) => /^Confirmed by a person \(0\)$/.test(x))
+    && !fl.some((x) => /^Machine checks only|^Waiting/.test(x)), fl.join("|"));
 
   // ── a light record ──
   const tl = tab({ commons: COMMONS_DOC });
@@ -204,11 +204,11 @@ const btn = (root, re) => Array.from(root.querySelectorAll("button")).find((b) =
   } });
   await settle();
   const flr = Array.from(tr.d.querySelectorAll(".prl-filters button, .prl-filters span")).map(txt);
-  check("(7) ⭐ a reviewer is offered Waiting on your reading, with its count", flr[1] === "Waiting on your reading (3)", flr.join("|"));
+  check("(7) ⭐ a reviewer is offered Machine checks only, with its count (S758)", flr[1] === "Machine checks only (3)", flr.join("|"));
   titleBtn(tr.d, "Welding Technology").click(); await settle();
   p = pnl(tr.d);
   check("(5) ⭐ a reviewer gets Your reading's Confirm and Needs a fix, and the state line", !!btn(p, /^Confirm$/) && !!btn(p, /^Needs a fix$/)
-    && /Waiting on your reading/.test(txt(p.querySelector(".prl-acts .prh-state"))));
+    && /Machine checks only/.test(txt(p.querySelector(".prl-acts .prh-state"))));
   // (16) Check alignment beside Confirm and Needs a fix (Sam, 2026-11-04: "We could use that feature on all our commons list views").
   const al = btn(p, /^Check alignment$/), alHint = () => txt(p.querySelector(".prh-verdict .prh-align"));
   check("(16) Your reading offers Check alignment, named for the program", !!al && al.getAttribute("aria-label") === "Check the alignment of Welding Technology");
@@ -251,7 +251,7 @@ const btn = (root, re) => Array.from(root.querySelectorAll("button")).find((b) =
     txt(p.querySelector(".prh-verdict")));
   btn(p, /^Close$/).click(); await settle();
   const flr2 = Array.from(tr.d.querySelectorAll(".prl-filters button, .prl-filters span")).map(txt);
-  check("(5) the Confirmed and Waiting counts move without a new build", flr2.indexOf("Confirmed by a person (1)") >= 0 && flr2[1] === "Waiting on your reading (2)", flr2.join("|"));
+  check("(5) the Confirmed and Waiting counts move without a new build", flr2.indexOf("Confirmed by a person (1)") >= 0 && flr2[1] === "Machine checks only (2)", flr2.join("|"));
 
   const te = tab({ commons: COMMONS_DOC, records: rich(JSON.parse(JSON.stringify(RECORDS))), reviewError: true });
   await settle();

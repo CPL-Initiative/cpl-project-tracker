@@ -510,10 +510,8 @@
       var bar = el("i"); bar.style.width = (Math.round(c.pct * 10) / 10) + "%"; meter.appendChild(bar);
       figure.appendChild(meter);
     }
-    // Confirmed by a person, the second pair: counted beside the first, never in its place (Sheet 160; S565).
-    var also = (Array.isArray(c.row.pair) ? c.row.pair : [])[1];
-    if (!c.unread && also && typeof also.n === "number")
-      figure.appendChild(el("p", { cls: "cmn-card-also", text: fmt(also.n) + (also.words ? " " + also.words : "") }));
+    /* A card draws its first pair only. A person's confirm is a score input on the back end, never a count on the
+       front (Sam, 2026-11-30, 6:45 AM PT ruling; S758), so a second pair a status file still carries is not drawn. */
     var lines = el("div", { cls: "cmn-card-lines" });
     if (c.open.length) {
       var ask = el("p", { cls: "cmn-card-ask" }, [el("span", { cls: "cmn-card-label cmn-card-label-ask", text: "Your decision " }), callNode(c.open[0])]);
@@ -636,6 +634,7 @@
   /* The confidence count (Sam, 2026-11-04, S573): what a person did with each procedure's work afterward. */
   var CONF_UNIT = { exhibit: "titles the procedures placed", subjects: "picks the nightly confirm settled", cr: "groups a rung 1 to 4 rule folded" };
   function procName(n) { n = String(n || "").replace(/-/g, " "); return n === "classifier" ? "the classifier" : n; }
+  function rate(n, of) { return of ? Math.round(100 * (n || 0) / of) + "%" : "0%"; }
   function confidenceSection(list) {
     if (!Array.isArray(list) || !list.length) return null;
     var fold = el("details", { cls: "cmn-fold", id: "cmn-conf-fold" }, [el("summary", { cls: "cmn-fold-word", text: "Show each procedure's count" })]);
@@ -649,19 +648,23 @@
       if (c.error || !c.total) { fold.appendChild(el("div", { cls: "cmn-conf-ref" }, [head, el("p", { cls: "cmn-unread", text: "Could not be read" })])); return; }
       var t = c.total;
       var wide = typeof t.widened === "number";   /* a count that separates a result a person widened (the CR rungs) */
+      /* Rates of the sample already reviewed lead (Sam, 2026-11-30, 11:59 AM PT, call 4); how many were reviewed
+         follows as the sample's size, never as a progress line. */
       var line = t.looked
-        ? "A person has looked at " + fmt(t.looked) + " of " + fmt(t.placed) + ": " + fmt(t.kept) + " kept, " + fmt(t.renamed) + " renamed with their family, " + fmt(t.moved) + " moved elsewhere."
-          + (wide ? " " + fmt(t.widened) + " kept with wordings a person added, which the rule had left in another group." : "")
-        : "No person has looked at any of the " + fmt(t.placed) + " yet.";
+        ? "Of the reviewed sample of " + fmt(t.looked) + ": " + rate(t.kept, t.looked) + " kept, " + rate(t.renamed, t.looked) + " renamed with their family, "
+          + rate(t.moved, t.looked) + " moved elsewhere."
+          + (wide ? " " + rate(t.widened, t.looked) + " kept with wordings a person added, which the rule had left in another group." : "")
+        : "No reviewed sample to rate.";
       var extra = [];
       if (t.by_procedure) extra.push(fmt(t.by_procedure) + " later revised by another procedure");
       if (t.left) extra.push(fmt(t.left) + " left the reference");
-      var cols = ["Procedure", "Placed", "A person looked", "Kept"].concat(wide ? ["Kept, wordings added"] : [], ["Renamed with its family", "Moved elsewhere", "Not looked at yet"]);
+      var cols = ["Procedure", "Kept"].concat(wide ? ["Kept, wordings added"] : [], ["Renamed with its family", "Moved elsewhere", "Reviewed sample", "Placed"]);
       var table = el("table", { cls: "cmn-conf-table" }, [
         el("thead", null, [el("tr", null, cols.map(function (h) { return el("th", { scope: "col", text: h }); }))]),
         el("tbody", null, (c.procedures || []).map(function (p) {
           return el("tr", null, [el("th", { scope: "row", text: procName(p.name) })].concat(
-            [p.placed, p.looked, p.kept].concat(wide ? [p.widened] : [], [p.renamed, p.moved, p.untouched]).map(function (n) { return el("td", { text: fmt(n || 0) }); })));
+            [p.kept].concat(wide ? [p.widened] : [], [p.renamed, p.moved]).map(function (n) { return el("td", { text: p.looked ? rate(n, p.looked) : "None reviewed" }); })
+              .concat([p.looked, p.placed].map(function (n) { return el("td", { text: fmt(n || 0) }); }))));
         }))
       ]);
       fold.appendChild(el("div", { cls: "cmn-conf-ref" }, [head, el("p", { cls: "cmn-conf-line", text: line + (extra.length ? " " + capFirst(extra.join("; ")) + "." : "") }),
@@ -944,24 +947,6 @@
     if (list.some(function (b) { return b.kind === "case"; })) counts.push(readRulings());
     return Promise.all(counts).then(redrawBatch);
   }
-  /* The learning line: what people did with the procedures' work, from the confidence count, with the table one
-     word away. It reports what people saw, never that the unchecked results are right. */
-  function learningLine(list) {
-    var ex = Array.isArray(list) ? list.filter(function (c) { return c.ref === "exhibit" && c.total; })[0] : null;
-    if (!ex) return null;
-    var t = ex.total;
-    var word = el("button", { cls: "cmn-word", type: "button", text: "How far to trust the procedures" });
-    word.addEventListener("click", function () {
-      var f = document.getElementById("cmn-conf-fold"), sec = document.getElementById("cmn-conf");
-      if (f) f.open = true;
-      if (sec && sec.scrollIntoView) sec.scrollIntoView({ block: "start" });
-    });
-    return el("p", { cls: "cmn-learn" }, [
-      "The procedures placed ", el("strong", { text: fmt(t.placed) }), " exhibit titles. A person checked ", el("strong", { text: fmt(t.looked) }),
-      " and moved ", el("strong", { text: fmt(t.moved) }), " elsewhere. The rest are unchecked, not proven. ", word
-    ]);
-  }
-
   /* The first view's filter word (All, Needs you, Building): it lasts the visit and is never stored. An address
      names it (#commons/needs, #commons/build); the bare #commons is All. */
   var SHOWS = ["all", "needs", "build"];
@@ -1179,13 +1164,11 @@
     cards.forEach(function (c) { byKey[c.key] = c; c.open.forEach(function (call) { if (call.title) openTitles[call.title] = true; }); });
     decisions(data, S).open.forEach(function (x) { if (byKey[x.key]) waiting.push({ card: byKey[x.key], call: x.call }); });
 
-    /* the one small batch, then what people did with the procedures' work */
+    /* the one small batch */
     lastOpenTitles = openTitles;
     var batch = batchSection(data, openTitles);
     if (batch) wrap.appendChild(batch);
     batchRefresh = function () { return refreshBatches(data, openTitles); };
-    var learn = learningLine(data && data.confidence);
-    if (learn) wrap.appendChild(learn);
 
     /* the decisions waiting on Sam, next */
     if (waiting.length) {
@@ -1202,8 +1185,6 @@
     /* the one queue: what waits on a person, by reason, and what the routines carry */
     var queue = queueSection(data && data.queue);
     if (queue) wrap.appendChild(queue);
-    var conf = confidenceSection(data && data.confidence);
-    if (conf) wrap.appendChild(conf);
 
     /* the filter words: the visit's, never remembered (show lives at module scope, read from the address) */
     var grid = el("div", { cls: "cmn-grid", id: "cmn-cards" });
@@ -1219,9 +1200,13 @@
     wrap.appendChild(grid);
 
     /* the details: the rows, one word away */
-    var details = el("section", { cls: "cmn-details", id: "cmn-details", "aria-label": "Details: the rows, their known issues, settled procedures, Decision Sheet Library and last run" });
+    var details = el("section", { cls: "cmn-details", id: "cmn-details", "aria-label": "Details: the rows, their known issues, settled procedures, Decision Sheet Library, last run and how far to trust the procedures" });
     details.hidden = true;
     var list = renderRows(details, data, S, now);
+    /* How far to trust the procedures is a team table, off the first view (Sam, 2026-11-30, 11:59 AM PT, call 4):
+       it sits in the details, one word away. */
+    var conf = confidenceSection(data && data.confidence);
+    if (conf) details.appendChild(conf);
     function openDetails(key) {
       details.hidden = false;
       detailsBtn.setAttribute("aria-expanded", "true");
@@ -1492,14 +1477,11 @@
     ".cmn-process-row { margin:4px 0 0; color:var(--cmn-ink-2); font-size:.92rem; }",
     ".cmn-process[disabled] { color:var(--cmn-muted); cursor:not-allowed; }",
     ".cmn-start { color:var(--cmn-link); font-weight:700; font-size:1.1rem; text-decoration:underline; text-underline-offset:3px; display:inline-block; min-height:24px; line-height:24px; }",
-    ".cmn-learn { margin:0; color:var(--cmn-ink-2); }",
-    ".cmn-learn strong { color:var(--cmn-heading); }",
     ".cmn-fold > summary { list-style:none; }",
     ".cmn-fold > summary::-webkit-details-marker { display:none; }",
     ".cmn-fold > summary { cursor:pointer; color:var(--cmn-link); text-decoration:underline; text-underline-offset:3px; min-height:24px; line-height:24px; }",
     ".cmn-fold[open] > summary { margin-bottom:12px; }",
     ".cmn-card-what { margin:0; color:var(--cmn-muted); font-size:.92rem; line-height:1.45; }",
-    ".cmn-card-also { margin:0; color:var(--cmn-ink-2); font-size:.92rem; font-variant-numeric:tabular-nums; }",
     ".cmn-card-figure { display:grid; gap:6px; }",
     ".cmn-card-n { margin:0; font-size:.95rem; color:var(--cmn-ink-2); font-variant-numeric:tabular-nums; }",
     ".cmn-card-big { font-family:var(--cmn-serif); font-size:1.9rem; font-weight:700; color:var(--cmn-title); letter-spacing:-0.02em; }",
@@ -1619,7 +1601,7 @@
   window.CPL_COMMONS = {
     boot: boot, render: render, load: load, ensureCss: ensureCss, cardModel: cardModel, sortCards: sortCards,
     machineState: machineState, sessionState: sessionState, cadenceWords: cadenceWords, fmt: fmt,
-    queueSection: queueSection, REASONS: REASONS, confidenceSection: confidenceSection, nextBatchSection: nextBatchSection, batchSection: batchSection, caseSection: caseSection, saveRuling: saveRuling, runProcessor: runProcessor, PROCESS: PROCESS, batchList: batchList, countDecided: countDecided, BATCH: BATCH, learningLine: learningLine,
+    queueSection: queueSection, REASONS: REASONS, confidenceSection: confidenceSection, nextBatchSection: nextBatchSection, batchSection: batchSection, caseSection: caseSection, saveRuling: saveRuling, runProcessor: runProcessor, PROCESS: PROCESS, batchList: batchList, countDecided: countDecided, BATCH: BATCH,
     ROOT_ID: ROOT_ID, STATUS_URL: STATUS_URL, ORDER_KEY: ORDER_KEY, FOLD_KEY: FOLD_KEY, FRONT_FOLD_KEY: FRONT_FOLD_KEY, showFront: showFront, CSS: CSS, TOKENS: TOKENS, CARDS: CARDS, TITLE: TITLE,
     decisions: decisions, renderDecisions: renderDecisions, FIRST: FIRST, confBar: confBar
   };

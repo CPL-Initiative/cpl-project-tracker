@@ -184,7 +184,7 @@
       else h.line("The map does not name " + r.ut + ".");
       if (r.how === "moved") h.line("A person confirmed it under " + r.conf.value + (r.conf.at ? " on " + day(r.conf.at) : "") + ", and the map files it under " + r.disc + " since.");
       else if (r.conf) h.line((r.how === "filed" ? "Filed under " + r.conf.value + " by " : "Confirmed by ") + r.conf.by + (r.conf.at ? ", " + day(r.conf.at) : "") + ".");
-      else if (r.disc) h.line("No person has confirmed the filing yet.");
+      /* With no person's save, the map's filing above is the whole state: no not-yet line (Sam, 2026-11-30, call 3). */
       if (r.mostlyElsewhere) h.line("Only " + fmt(r.inMap) + " of its " + plural(r.n, "course", "courses") + " land in the map's discipline.");
       if (r.note) h.line("Note" + (r.noteBy ? " (" + r.noteBy + ")" : "") + ": " + r.note);
       var sg = suggestOf(r);
@@ -448,7 +448,7 @@
             + "A code's Courses opens its courses beside the list, where a signed-in reviewer moves one or several to another common subject." }));
           if (st.mapErr) { wrap.appendChild(api.el("p", { cls: "cs-caution", role: "alert", text: "The subject map could not be read (" + st.mapErr + ")." })); return false; }
           if (!st.map) { wrap.appendChild(api.el("p", { cls: "cs-quiet", text: "Reading the subject map…" })); return false; }
-          if (st.ovErr) wrap.appendChild(api.el("p", { cls: "cs-caution", role: "alert", text: "The confirmations could not be read (" + st.ovErr + "); every code reads as no one has confirmed it." }));
+          if (st.ovErr) wrap.appendChild(api.el("p", { cls: "cs-caution", role: "alert", text: "The confirmations could not be read (" + st.ovErr + "); every code shows the map's filing alone." }));
           if (!host.session()) wrap.appendChild(api.el("p", { cls: "cs-lede" }, ["You are not signed in. The list reads; a save asks for a sign-in, which sits on the Reference view. ",
             api.word("Go to the Reference view", function () { host.signIn(); })]));
           return true;

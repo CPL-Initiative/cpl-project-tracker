@@ -1,0 +1,13 @@
+{
+ "expect": "the loader skips an unfinished read",
+ "ops": [
+  {
+   "op": "set",
+   "file": "grok_columbia/read_20261130120502_p1of1.json",
+   "path": [
+    "complete"
+   ],
+   "value": false
+  }
+ ]
+}

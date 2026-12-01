@@ -93,9 +93,12 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # Pinned again 2026-11-30 for the S757 night's land (claude/s757n-land: the captures of the page finder, the lookup
 # and the stale rereads at fifteen colleges joined): 26 colleges searched, 3092 tested, 2736 right (88.5%); 30
 # colleges hold 358 Active no-closed-list programs with a found page.
-PINNED = "2026-11-30, the S757 land"
-TESTED, RIGHT, BAND = 3092, 2736, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 30, 358
+# Pinned again 2026-11-30 for S758's seven falses (claude/s758-seven-falses: Crafton Hills' and Orange Coast's
+# fresh captures, 46470831286 and 46470835591, and their paid reads joined): 28 colleges searched, 3391 tested, 3004
+# right (88.6%), wrong 0; 33 colleges hold 402 Active no-closed-list programs with a found page.
+PINNED = "2026-11-30, S758's seven falses"
+TESTED, RIGHT, BAND = 3391, 3004, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 33, 402
 
 
 def check(ok, what):
