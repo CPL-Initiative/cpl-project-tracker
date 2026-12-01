@@ -277,9 +277,13 @@ RESOLVED_BY_RETARGET_S758 = [("crafton_hills", "11766", "11767")]
 for slug, holder, taker in RESOLVED_BY_RETARGET_S758:
     srcj = {s["control_number"]: s for s in json.load(open(os.path.join(
         ROOT, "kb", "program_requirements_college", slug, "sources.json")))}
+    # S759: capture 46590726828 bound the pin, so the filed source is the Teacher page itself (source.pinned) and the
+    # hand retarget's mark is gone; either mark shows 11766 off Master Teacher's page.
     check("master-teacher" not in ((srcj[holder].get("source") or {}).get("url") or "")
-          and (srcj[holder].get("source") or {}).get("retargeted"),
-          "%s %s is retargeted off the page the lookup gave to %s (S758)" % (slug, holder, taker))
+          and ((srcj[holder].get("source") or {}).get("retargeted")
+               or (srcj[holder].get("source") or {}).get("pinned") is True),
+          "%s %s is retargeted off the page the lookup gave to %s, or read from its own page under its pin (S758, "
+          "S759)" % (slug, holder, taker))
 # Filed in S759 (the found-page pass, 2026-12-01): three more leave the yield the way S754's two did. Each holder
 # stays page_claimed and the taker is read from the page the lookup found for it, with its record filed: Gavilan
 # 21277 Business, General (run 46524199888; 33048 held its page), Skyline 10529 Automotive Advanced Engine

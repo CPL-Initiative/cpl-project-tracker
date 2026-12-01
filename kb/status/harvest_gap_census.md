@@ -1,14 +1,14 @@
 # Harvest gap census
 
-Written by `kb/_harvest_gap_census.py` (2026-12-01 07:59Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
+Written by `kb/_harvest_gap_census.py` (2026-12-01 20:34Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
 
-Universe 20282 · passing 15739 · without a passing record 2471.
+Universe 20282 · passing 15739 · without a passing record 2450.
 
 Of the passing, 54 counts as passing on the tab; the scorer's own test fails (listed in the JSON, not counted as gaps).
 
-Collected with a named gap, out of the gap: 2072 (catalog_figures_differ 22, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, ge_figures_other_pattern 1, ge_units_not_read 137, heading_not_in_text 5, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, lists_not_closed 46, lists_past_their_figure 19, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, section_cut_off 20, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_within_printed_range 14, waived_course_counted 8).
+Collected with a named gap, out of the gap: 2093 (catalog_figures_differ 22, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, ge_figures_other_pattern 1, ge_units_not_read 137, heading_not_in_text 5, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, lists_not_closed 46, lists_past_their_figure 19, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, section_cut_off 20, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_within_printed_range 14, waived_course_counted 8).
 
-Their public flags (Sam, 2026-11-28: no hard gates; one record may carry several): catalog_figures_differ 22, close_match_verify 18, college_named 72, course_added 94, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, found_page 245, ge_figures_other_pattern 1, ge_pattern_certificate 135, ge_units_not_read 137, heading_not_in_text 5, heading_not_title 2, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, label_not_title_award 17, list_incomplete 121, listed_twice 22, lists_not_closed 46, lists_past_their_figure 19, lookup_below_floor 101, low_page_coverage 6, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_state_course_list 245, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, places_none_of_list 29, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, retired_replaced_by_cal_getc 7, section_cut_off 20, small_sample 2, text_truncated 144, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_dont_add_up 837, units_within_printed_range 14, waived_course_counted 8.
+Their public flags (Sam, 2026-11-28: no hard gates; one record may carry several): catalog_figures_differ 22, close_match_verify 18, college_named 71, course_added 94, degree_electives_not_printed 4, degree_summary_ge_none 16, degree_within_map_range 4, double_count_noted 2, entry_path_range 1, figure_within_variable_units 16, found_page 266, ge_figures_other_pattern 1, ge_pattern_certificate 135, ge_units_not_read 137, heading_not_in_text 5, heading_not_title 2, hours_total_differs 13, hours_total_not_read 32, hours_within_printed_range 7, label_not_title_award 18, list_incomplete 121, listed_twice 22, lists_not_closed 46, lists_past_their_figure 19, lookup_below_floor 119, low_page_coverage 6, nested_award_not_read 4, no_hours_read 54, no_own_page_total 1, no_state_course_list 266, no_units_read 23, noted_figures_differ 63, noted_no_total 18, noted_section_cut_off 26, noted_total_cut_off 2, noted_unit_floor 4, one_option_of_shared_page 6, option_lists_read_apart 11, pair_read_as_alternatives 17, places_none_of_list 30, pool_figure_not_read 24, prerequisites_counted 7, repeat_read_once 12, required_list_outside_total 5, retired_replaced_by_cal_getc 7, section_cut_off 20, small_sample 2, text_truncated 145, total_differs 28, total_not_printed 9, unit_line_not_read 14, units_dont_add_up 839, units_within_printed_range 14, waived_course_counted 8.
 
 Read by the harvest but outside the universe: Active - Teachout Only 630, Approved 1423.
 
@@ -16,13 +16,13 @@ Named gap, 142 programs: "General-education pattern certificate. It has no fixed
 
 Named gap, 22 programs: "The state lists this program twice. The other listing has the course list."
 
-Of those without a passing record, 72 are named as a gap in their college's own file, with no live row (extraction_error 2, found_not_extracted 8, places_none 62): no further read is owed.
+Of those without a passing record, 71 are named as a gap in their college's own file, with no live row (extraction_error 2, found_not_extracted 8, places_none 61): no further read is owed.
 
 ## By cause
 
 | Cause | Programs |
 |---|---:|
-| no closed list in the Program Course File | 1354 |
+| no closed list in the Program Course File | 1333 |
 | page not found | 1022 |
 | page found, never extracted | 2 |
 | extracted, places none of its courses | 48 |
@@ -33,7 +33,7 @@ Of those without a passing record, 72 are named as a gap in their college's own 
 
 | # | Lever | Where | Programs | Free or paid | Estimate |
 |---:|---|---|---:|---|---:|
-| 1 | the Program Course File lists no course for it: program-course-fetch.yml, or none exists | statewide | 1354 | free |  |
+| 1 | the Program Course File lists no course for it: program-course-fetch.yml, or none exists | statewide | 1333 | free |  |
 | 2 | a reader change finds the program's page (a free page read first) | City College of San Francisco | 51 | free |  |
 | 3 | a reader change finds the program's page (a free page read first) | Ohlone College | 34 | free |  |
 | 4 | a reader change finds the program's page (a free page read first) | Mt. San Antonio College | 28 | free |  |
@@ -75,6 +75,7 @@ Of those without a passing record, 72 are named as a gap in their college's own 
 | 9 | College of the Canyons | 45284 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
 | 9 | Cypress College | 21106 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
 | 9 | Golden West College | 18416 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
+| 9 | Victor Valley College | 04967 | units_dont_add_up, places_none_of_list, label_not_title_award, text_truncated |
 | 10 | Coastline Community College | 03724 | units_dont_add_up, places_none_of_list, label_not_title_award |
 | 10 | Coastline Community College | 18054 | units_dont_add_up, places_none_of_list, label_not_title_award |
 | 10 | Coastline Community College | 18216 | units_dont_add_up, places_none_of_list, label_not_title_award |
@@ -87,7 +88,6 @@ Of those without a passing record, 72 are named as a gap in their college's own 
 | 10 | Golden West College | 19381 | units_dont_add_up, places_none_of_list, label_not_title_award |
 | 10 | Golden West College | 21355 | units_dont_add_up, places_none_of_list, label_not_title_award |
 | 10 | Golden West College | 42940 | units_dont_add_up, places_none_of_list, label_not_title_award |
-| 10 | Grossmont College | 21402 | units_dont_add_up, places_none_of_list, list_incomplete |
 
 ## Next wave: one college per catalog host
 

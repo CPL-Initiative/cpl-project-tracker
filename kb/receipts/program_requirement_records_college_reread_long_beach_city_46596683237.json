@@ -1,0 +1,215 @@
+{
+ "college": "Long Beach City College",
+ "reread_run": "46596683237",
+ "function": "program_requirement_records_college_reread",
+ "extracted_run": "46592079970",
+ "at": "2026-12-01T07:14:41Z",
+ "posted": 2,
+ "batches": 1,
+ "skipped": [
+  {
+   "control_number": "08835",
+   "why": "places none of its listed courses (another program's page)"
+  },
+  {
+   "control_number": "11314",
+   "why": "places none of its listed courses (another program's page)"
+  },
+  {
+   "control_number": "12778",
+   "why": "places none of its listed courses (another program's page)"
+  },
+  {
+   "control_number": "12779",
+   "why": "places none of its listed courses (another program's page)"
+  },
+  {
+   "control_number": "20751",
+   "why": "places none of its listed courses (another program's page)"
+  },
+  {
+   "control_number": "20888",
+   "why": "places none of its listed courses (another program's page)"
+  }
+ ],
+ "error": null,
+ "replaced": 2,
+ "absent": 0,
+ "held": 0,
+ "kept": 0,
+ "carried": 0,
+ "replaced_keys": [
+  "45849",
+  "45949"
+ ],
+ "absent_keys": [],
+ "held_keys": [],
+ "kept_keys": [],
+ "carried_keys": [],
+ "machine_pass": 2,
+ "rollback": "update public.program_requirement_records r set program_title = b.program_title, award = b.award, catalog_year = b.catalog_year, source_url = b.source_url, measure = b.measure, total_min = b.total_min, total_max = b.total_max, record = b.record, checks = b.checks, extracted_run = b.extracted_run, checked = false, checked_by = null, checked_at = null from jsonb_to_recordset(<before>) as b(control_number text, program_title text, award text, catalog_year text, source_url text, measure text, total_min numeric, total_max numeric, record jsonb, checks jsonb, extracted_run bigint) where r.college = 'Long Beach City College' and r.control_number = b.control_number and r.checked = false and r.extracted_run = 46592079970;  -- <before> is this receipt's before, as a jsonb literal",
+ "before": [
+  {
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "checks": {
+    "listed": 7,
+    "placed": 5,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "REQUIRED COURSES",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "NUTR 20",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NUTR 21",
+        "units": 4,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NUTR 26",
+        "units": 1,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NUTR 32",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "NUTR 256",
+        "units": 2,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AI 40",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       },
+       {
+        "code": "AI 45",
+        "units": 3,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "units",
+     "outcomes": [
+      "Utilize nutrition software and AI tools (e.g., ESHA, ChatGPT) to analyze dietary data and generate evidence-based nutrition recommendations.",
+      "Apply ethical and culturally responsive practices to develop and deliver digital nutrition education using telehealth platforms and technology-based communication tools."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 19,
+      "min": 19
+     },
+     "section_heading": "Nutrition and Technology - Certificate of Achievement",
+     "open_elective_units": null
+    }
+   },
+   "measure": "units",
+   "total_max": 19,
+   "total_min": 19,
+   "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/nutrition-technology-certificate-achievement/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38152016534,
+   "program_title": "Nutrition and Technology",
+   "control_number": "45849"
+  },
+  {
+   "award": "Noncredit program",
+   "checks": {
+    "listed": 2,
+    "placed": 1,
+    "coverage": true,
+    "invented": true,
+    "arithmetic": "equal"
+   },
+   "record": {
+    "blocks": [
+     {
+      "name": "REQUIRED COURSES",
+      "rule": "all",
+      "stated": {
+       "max": null,
+       "min": null
+      },
+      "courses": [
+       {
+        "code": "AI 640",
+        "units": 54,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": false
+       },
+       {
+        "code": "AI 645",
+        "units": 54,
+        "units_max": null,
+        "alternatives": [],
+        "catalog_addition": true
+       }
+      ],
+      "minimum": null,
+      "option_group": null
+     }
+    ],
+    "program": {
+     "careers": [],
+     "measure": "hours",
+     "outcomes": [
+      "Explain the fundamental concepts of Artificial Intelligence and Machine Learning in business, healthcare, education, and creative industries.",
+      "Identify and apply AI-powered tools to improve workplace efficiency and decision-making.",
+      "Evaluate ethical concerns in AI applications related to data privacy, automation, and algorithmic bias."
+     ],
+     "ge_pattern": null,
+     "total_units": {
+      "max": 108,
+      "min": 108
+     },
+     "section_heading": "AI Literacy - Certificate of Completion",
+     "open_elective_units": null
+    }
+   },
+   "measure": "hours",
+   "total_max": 108,
+   "total_min": 108,
+   "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/artificial-intelligence/ai-literacy-certificate-completion/",
+   "catalog_year": "2026-2027",
+   "extracted_run": 38152016534,
+   "program_title": "AI Literacy",
+   "control_number": "45949"
+  }
+ ]
+}
