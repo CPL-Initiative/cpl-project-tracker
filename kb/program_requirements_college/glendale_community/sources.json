@@ -380,12 +380,23 @@
   "title": "Aviation Administration",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.glendale.edu/programs/ATAD-AS/completion-requirements-zaZdl",
+   "title": "ATAD-AS Program | Glendale Community College Catalog",
+   "h1": "Glendale Community College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1861,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -398,7 +409,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -406,12 +418,23 @@
   "title": "Pilot Training",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.glendale.edu/programs/PT-AS/completion-requirements-zaZdl",
+   "title": "PT-AS Program | Glendale Community College Catalog",
+   "h1": "Glendale Community College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1139,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -424,7 +447,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -2129,12 +2153,23 @@
   "title": "Child Development: Site Supervisor",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.glendale.edu/programs/CDSS-AS/completion-requirements-zaZdl",
+   "title": "CDSS-AS Program | Glendale Community College Catalog",
+   "h1": "Glendale Community College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1675,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -2147,7 +2182,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -2188,12 +2224,23 @@
   "title": "Restaurant Management",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.glendale.edu/programs/RM-AS/completion-requirements-zaZdl",
+   "title": "RM-AS Program | Glendale Community College Catalog",
+   "h1": "Glendale Community College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1492,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -2206,7 +2253,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -3467,12 +3515,23 @@
   "title": "Accounting",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.glendale.edu/programs/ACCTG-C/completion-requirements-zaZdl",
+   "title": "ACCTG-C Program | Glendale Community College Catalog",
+   "h1": "Glendale Community College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 952,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3485,7 +3544,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -3965,12 +4025,23 @@
   "title": "Art",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.glendale.edu/programs/ART-C/completion-requirements-zaZdl",
+   "title": "ART-C Program | Glendale Community College Catalog",
+   "h1": "Glendale Community College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1700,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3983,7 +4054,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -4186,12 +4258,23 @@
   "title": "Aviation Administration",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.glendale.edu/programs/ATAD-C/completion-requirements-zaZdl",
+   "title": "ATAD-C Program | Glendale Community College Catalog",
+   "h1": "Glendale Community College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1836,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -4204,7 +4287,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -4212,12 +4296,23 @@
   "title": "Pilot Training",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.glendale.edu/programs/PT-C/completion-requirements-zaZdl",
+   "title": "PT-C Program | Glendale Community College Catalog",
+   "h1": "Glendale Community College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1114,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -4230,7 +4325,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -4572,12 +4668,23 @@
   "title": "Electronics Technology Technician",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.glendale.edu/programs/EET-C/completion-requirements-zaZdl",
+   "title": "EET-C Program | Glendale Community College Catalog",
+   "h1": "Glendale Community College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1291,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -4590,7 +4697,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -4906,12 +5014,23 @@
   "title": "Restaurant Management",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.glendale.edu/programs/RM-C/completion-requirements-zaZdl",
+   "title": "RM-C Program | Glendale Community College Catalog",
+   "h1": "Glendale Community College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1463,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -4924,7 +5043,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -8328,12 +8448,23 @@
   "title": "Home Caregiver",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.glendale.edu/programs/NCHC/completion-requirements-zaZdl",
+   "title": "NCHC Program | Glendale Community College Catalog",
+   "h1": "Glendale Community College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 887,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -8346,7 +8477,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 98
   }
  },
  {
@@ -8354,12 +8486,23 @@
   "title": "Medical Assistant",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.glendale.edu/programs/NCMA/completion-requirements-zaZdl",
+   "title": "NCMA Program | Glendale Community College Catalog",
+   "h1": "Glendale Community College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1044,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -8372,7 +8515,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 98
   }
  },
  {
