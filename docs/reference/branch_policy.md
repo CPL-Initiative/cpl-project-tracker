@@ -240,9 +240,12 @@ The safety nets every data write carries:
 
 **Where each net runs (Sam, S760, 2026-12-01).** The merge bot reads no SQL. `scripts/cobix_merge.py` leaves alone
 any PR that touches `kb/migrations/` (the `.apply` pointer, a rollback file, or a rename out of there), and a session
-merges it by hand once `test` is green and COBIx's `Verdict: No blockers on <head>` is on it. The nets run where the
-migration applies, in `supabase-migrate.yml`: one transaction, the affected rows backed up first, and a rollback when
-the rows touched differ from the declared count or the migration drops or truncates a table. COBIx's re-review of
+merges it by hand once `test` is green and COBIx's `Verdict: No blockers on <head>` is on it. The nets move to where
+the migration applies, the runner `supabase-migrate.yml` calls, in #4045 (not yet merged): one transaction, the
+affected rows backed up first, and a rollback when the rows touched differ from the declared count or the migration
+drops or truncates a table. **Until #4045 merges, the runner has none of them:** a hand-merged migration that deletes
+or overwrites carries its own backup copy, `-- declared-rows:` count and raise, and COBIx checks them in review.
+COBIx's re-review of
 `7642af79` showed why: a diff scan cannot see the file `.apply` points at, nor a quoted, aliased or dynamic write. The
 bot still holds the funding pages (`cpl_funding_public.html`, `funding-model/`) and the `funding-to-colleges` label.
 

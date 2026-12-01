@@ -16,8 +16,8 @@ A PR merges (squash, pinned to its head SHA) when every one of these holds:
   - no funding figures published to colleges (the funding-to-colleges label, or the public funding pages), the one
     act that waits for Sam (2026-12-01, 5:17 AM PT); no `hold` label;
   - it touches nothing under kb/migrations/ (`.apply` and rollback files included, a rename out of there too). The bot
-    reads no SQL: a session merges a migration PR by hand after COBIx's No blockers, and the safety nets run where
-    the migration applies, in supabase-migrate.yml (Sam, S760, 2026-12-01);
+    reads no SQL: a session merges a migration PR by hand after COBIx's No blockers (Sam, S760, 2026-12-01). The
+    runner's safety nets are #4045; until it merges, the migration carries its own backup, declared count and raise;
   - main's last full `JS tests` run succeeded (cancelled or timed out is not green), or the PR carries `fixes-main`
     and a full-mode `test` (all six lints shards) passed on its head.
 Anything else leaves the PR alone and says why. It reads every comment page before it decides.
@@ -53,9 +53,10 @@ MERGEABLE = {"clean", "unstable"}
 FUNDING_LABEL = "funding-to-colleges"
 FUNDING_PUBLIC = ("cpl_funding_public.html", "funding-model/")
 # Sam, S760 (2026-12-01): the bot reads no SQL. Any PR that touches kb/migrations/ (the `.apply` pointer included) is
-# left for a session to merge by hand after COBIx's No blockers; the safety nets (one transaction, a backup first, the
-# declared row count, no DROP or TRUNCATE) run in supabase-migrate.yml at apply. COBIx's re-review of 7642af79 showed
-# a diff scan cannot see what `.apply` points at, nor quoted, aliased or dynamic writes.
+# left for a session to merge by hand after COBIx's No blockers. The safety nets (one transaction, a backup first, the
+# declared row count, no DROP or TRUNCATE) move to the apply runner in #4045, not built on this PR; until then a
+# migration that deletes or overwrites carries its own, and COBIx checks them in review. COBIx's re-review of 7642af79
+# showed a diff scan cannot see what `.apply` points at, nor quoted, aliased or dynamic writes.
 MIGRATIONS = "kb/migrations/"
 # `test` in full mode runs every lints shard; a fixes-main PR merges on a red main only when all of them succeeded on
 # its head. The count is js-tests.yml's lints matrix (tests/cobix_merge_test.py pins the two together).
@@ -110,8 +111,8 @@ def held_path(files: list[dict]) -> str | None:
             if name.startswith(FUNDING_PUBLIC) or name in FUNDING_PUBLIC:
                 return "it changes %s, funding figures published to colleges, which wait for Sam" % name
             if name.startswith(MIGRATIONS) or os.path.basename(name) == ".apply":
-                return ("it touches %s: a migration PR is merged by hand after COBIx's No blockers, and its safety "
-                        "nets run at apply" % name)
+                return ("it touches %s: a migration PR is merged by hand after COBIx's No blockers, its safety nets "
+                        "checked in review" % name)
     return None
 
 
