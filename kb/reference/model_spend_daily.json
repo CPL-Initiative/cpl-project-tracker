@@ -97,7 +97,8 @@
   "2026-11-27": 2.72,
   "2026-11-28": 0.91,
   "2026-11-29": 8.02,
-  "2026-11-30": 14.37
+  "2026-11-30": 14.37,
+  "2026-12-01": 0.17
  },
  "runner_runs": {
   "38322747831": {
@@ -1644,6 +1645,11 @@
    "college": "long_beach_city",
    "usd": 0.15,
    "day": "2026-11-30"
+  },
+  "46594911879": {
+   "college": "crafton_hills",
+   "usd": 0.17,
+   "day": "2026-12-01"
   }
  },
  "runner_since": "2026-11-17",
@@ -1674,9 +1680,9 @@
    "sessions": 5,
    "not_available": 0,
    "tags": {
-    "curation": 136.0,
+    "collection": 256.0,
     "infrastructure": 109.9,
-    "collection": 256.0
+    "curation": 136.0
    },
    "untagged_usd": 0.0,
    "estimate_usd": 288.0
