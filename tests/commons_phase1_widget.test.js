@@ -123,9 +123,12 @@ function sidebarRows(x) {
   const ax2 = Array.from(t2.d.querySelectorAll("#cmf-eta-collect .cmf-axis-x2 span")).map(txt), th2 = txt(t2.d.querySelectorAll(".cmf-eta .cmf-stat thead th")[2]);
   check("(6) on the census day the axis and the column say today", ax2.indexOf(shortDay(lastN) + " today") >= 0 && th2 === "Today" && /from today's census/.test(txt(t2.d.querySelector(".cmf-eta .cmf-stat caption"))), [ax2, th2]);
 
-  const CUR_KEYS = ["exhibit", "course", "cr", "subjects", "subject_work"];   // the widget's CUR_REFS
-  // (7) a fixture of the committed pairs through Nov 30, so Nov 19 sits inside the 30-day window on every data day
-  const HP = JSON.parse(JSON.stringify(HIST)); Object.keys(HP.pairs).forEach((k) => { if (k > "2026-11-30") delete HP.pairs[k]; });
+  // The widget's CUR_REFS less subject_work, which is credit only (Sam, 2026-11-30, 1:55 PM PT): it never joins the
+  // pace behind the date or Left, so the expected date reads the four dated references alone.
+  const CUR_KEYS = ["exhibit", "course", "cr", "subjects"];
+  // (7) a pinned fixture of the pairs through Nov 30 (tests/fixtures), so Nov 19 sits inside the 30-day window and a
+  // daily run that restamps a past day (2026-12-01 stamped subject_work back to Nov 28) cannot move the expectation
+  const HP = JSON.parse(JSON.stringify(HIST)); HP.pairs = J("tests/fixtures/commons_history_pairs_2026-11-30.json").pairs;
   const pk = Object.keys(HP.pairs).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort(), pN = dnum(pk[pk.length - 1]);
   const pv = (n, k) => { const r = HP.pairs[new Date(n * 86400000).toISOString().slice(0, 10)]; return r && r[k]; };
   let s30 = 0, cnt = 0, nov19 = 0;
@@ -186,6 +189,17 @@ function sidebarRows(x) {
     inWidget.some((r) => /^\.cmf-eta\.cmf-eta-two, \.cmf-eta\.cmf-eta-two \*$/.test(r.sel) && /font-size:10px !important/.test(r.body)) && sizes.length > 0 && sizes.every((s) => s === "10px"), sizes);
   check("(8) ⭐ weight 400 throughout; the one bold is the table's ETA dates", inWidget.some((r) => /^\.cmf-eta\.cmf-eta-two, \.cmf-eta\.cmf-eta-two \*$/.test(r.sel) && /font-weight:400 !important/.test(r.body))
     && bolds.length === 1 && /td\.cmf-eta-cell/.test(bolds[0]), bolds);
+
+  // (10) a day the census missed (2026-12-01 was written with no Nov 30): the day is no figure, the next day carries
+  // the rise since the last count, and the 7-day pace and its line still draw (COBIx on #3371)
+  const GAP = JSON.parse(JSON.stringify(PR)), gapDay = new Date((lastN - 1) * 86400000).toISOString().slice(0, 10);
+  GAP.headline = GAP.headline.filter((h) => h.day !== gapDay);
+  const g = load({ "kb/status/program-requirements.json": GAP }); await g.M.boot(); await settle();
+  const gStat = Array.from(g.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[0].cells).map(txt), gRows = sidebarRows(g);
+  const gPrev = GAP.headline[GAP.headline.length - 2], gLast = GAP.headline[GAP.headline.length - 1];
+  check("(10) ⭐ a missed census day never blanks the 7-day pace or its line", /^[\d,]+\/d$/.test(gStat[3]) && !!g.d.querySelector("#cmf-eta-collect .cmf-plot line.cmf-l-pace7"), gStat[3]);
+  check("(10) the missed day reads no count, and the next day's Complete is the rise since the last count",
+    gRows.length === 30 && gRows[28].Day === shortDay(lastN - 1) && gRows[28].Drawn === "no count" && gRows[29].Complete === fmt(Math.max(0, gLast.complete - gPrev.complete)), [gRows[28], gRows[29]]);
 
   let fail = 0;
   results.forEach(([n, ok, info]) => { console.log((ok ? "ok   " : "FAIL ") + n + (ok || info === undefined ? "" : "\n       " + JSON.stringify(info))); if (!ok) fail++; });
