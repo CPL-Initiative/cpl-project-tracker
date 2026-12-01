@@ -7,8 +7,11 @@ name: Supabase migrate
 # deploy already uses), records it in supabase_migrations.schema_migrations, and
 # writes a receipt this job commits to the branch that ran.
 #
-# Runs when a claude/** push changes kb/migrations/.apply (file=..., name=...) to
-# something main does not hold (the gate job), never on a merge commit.
+# Runs on main only, after the PR that changes kb/migrations/.apply (file=..., name=...) merges, when that push
+# changed the trigger (the gate job). Never on a push to a claude/** branch (Sam, 2026-12-01, 5:17 AM PT: a
+# migration applies only from main, after the PR merges). The PR merges on a green `test` and COBIx's No blockers,
+# like every tracker PR; the migration carries its own safety nets (docs/reference/branch_policy.md, *Data writes:
+# the safety nets*): a backup copy before any delete or overwrite, an undo line, and the hard stops.
 #
 # APPROVAL: none, by Sam's ruling (2026-10-13: "Build the runner with or without my
 # approvals"; reaffirmed 2026-11-10, when he withdrew a same-day ask for an approval step:
@@ -17,7 +20,7 @@ name: Supabase migrate
 # apply runs as soon as the gate passes. Do not add a reviewer or an approval step.
 on:
   push:
-    branches: ['claude/**']
+    branches: [main]
     paths:
       - 'kb/migrations/.apply'
 
@@ -30,20 +33,20 @@ concurrency:
 
 jobs:
   gate:
-    # Runs the work only when the pushed trigger file differs from main's: a merge
-    # of main carries every trigger file main holds (S376). To apply the same file
-    # again, change a line in the trigger.
-    if: github.actor != 'github-actions[bot]' && !startsWith(github.event.head_commit.message, 'Merge')
+    # Runs the work only when this push changed the trigger file (main's commit against its parent). To apply the
+    # same file again, change a line in the trigger.
+    if: github.actor != 'github-actions[bot]' 
     runs-on: ubuntu-latest
     outputs:
       go: ${{ steps.diff.outputs.go }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
       - id: diff
         run: |
-          git fetch -q --depth=1 origin main
-          if git diff --quiet FETCH_HEAD -- kb/migrations/.apply; then
-            echo "go=0" >> "$GITHUB_OUTPUT"; echo "kb/migrations/.apply matches main's: nothing to run."
+          if git diff --quiet HEAD^ HEAD -- kb/migrations/.apply; then
+            echo "go=0" >> "$GITHUB_OUTPUT"; echo "this push did not change kb/migrations/.apply: nothing to run."
           else
             echo "go=1" >> "$GITHUB_OUTPUT"
           fi

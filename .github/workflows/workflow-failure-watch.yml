@@ -18,6 +18,7 @@ on:
     types: [completed]
     workflows:
       - "CER procedures"
+      - "COBIx merge"
       - "COCI offerings sync (Sierra catalog)"
       - "CPL News harvest"
       - "CPL college landing pages (sync)"

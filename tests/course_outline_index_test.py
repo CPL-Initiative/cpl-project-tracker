@@ -116,13 +116,17 @@ for wf in sorted(glob.glob(os.path.join(ROOT, ".github", "workflows", "*.yml")))
     jobs = text.split("\njobs:\n", 1)[1]
     names = _re.findall(r"^  ([a-z_-]+):\s*$", jobs, _re.M)
     others = [n for n in names if n != "gate"]
+    # A workflow that runs on main only (supabase-migrate.yml since #4043: a migration applies only after its PR
+    # merges) cannot diff against main; its gate is that this push changed the trigger since its parent commit.
+    main_only = bool(_re.search(r"push:\s*\n\s*branches: \[main\]", text))
+    diffed = (("fetch-depth: 2" in jobs and ("git diff --quiet HEAD^ HEAD -- %s" % trigger) in jobs) if main_only else
+              ("git fetch -q --depth=1 origin main" in jobs and ("git diff --quiet FETCH_HEAD -- %s" % trigger) in jobs))
     gated[os.path.basename(wf)] = (
         "gate" in names
-        and "git fetch -q --depth=1 origin main" in jobs
-        and ("git diff --quiet FETCH_HEAD -- %s" % trigger) in jobs
+        and diffed
         and all(_re.search(r"^  %s:\s*\n(?:    .*\n)*?    needs: \[?[^\n]*\bgate\b" % n, jobs, _re.M) for n in others)
         and jobs.count("needs.gate.outputs.go == '1'") >= 1)
-check("6 every workflow a kb/ trigger file starts runs only when the pushed file differs from main's",
+check("6 every workflow a kb/ trigger file starts runs only when the pushed file differs from main's (on main, from its parent)",
       {"course-outline-census.yml", "course-outline-index.yml"} <= set(gated) and all(gated.values()), gated)
 
 src = open(os.path.join(ROOT, "kb", "_course_outline_index.py")).read()

@@ -252,8 +252,8 @@ nobody finds; `unreferenced_offload` flags any that stop being.
    or the revoke breaks the cron. (c) The
    sandbox cannot reach `*.supabase.co` — all Supabase access goes through the
    MCP tools; when `apply_migration` times out, a committed file goes through
-   `supabase-migrate.yml` (`kb/migrations/.apply`; Sam, Sheet 74), which applies at once, with
-   no approval step (Sam, 2026-10-13, reaffirmed 2026-11-10). Worked examples:
+   `supabase-migrate.yml` (`kb/migrations/.apply`; Sam, Sheet 74), which applies only from `main`, after the PR
+   merges, never on a push to a `claude/**` branch (Sam, 2026-12-01), with no approval step. Worked examples:
    `docs/kb-notes/playbook-trail-crew-method-magic-audit.md`.
 
 ## Naming & terminology (Sam's conventions — honor in all output)
@@ -413,8 +413,8 @@ first day.** Do the remembering for them.
   with your collaboration to pick a side when ambiguity is the current state, run with it, and I will see how it
   looks when I can see it in action."* File an ask only for an act that is irreversible, an external send, a
   go-live, a touch of student or staff data, or a delete of college- or person-entered data. Beside those, the
-  standing holds: a public KB merge (for a tracker PR, only a migration apply, a delete of college- or person-entered
-  data and funding figures wait for Sam; a go-live and data or memory writes merge on COBIx's check, below), funding figures published to colleges, the program's name or identity, who
+  standing holds: a public KB merge (for a tracker PR, only funding figures for colleges wait for Sam; the rest merges
+  on COBIx's check, below), funding figures published to colleges, the program's name or identity, who
   does what on the team, a cost above a standing limit, reversing a dated ruling of his, and a call a lane marks as
   his. Decide everything else, record it in `cpl_memory` and the lane, and reverse it if he reacts. A COBI-made
   write or delete with a rollback receipt (course_outcomes loads, M-IDs, CERs, memory rows) is not an ask. A
@@ -436,7 +436,7 @@ first day.** Do the remembering for them.
     on *Always allow* for months; the app asks per call above the session, and no repo setting clears it. Check a
     write by the runner's committed receipt, not a live read; batch the reads that remain into one call; and while a
     prompt waits, take work that does not need it. `apply_migration` stays off the committed allow-list: migrations
-    go through `supabase-migrate.yml` with a rollback receipt.
+    go through `supabase-migrate.yml` with a rollback receipt, and get no *Fine* card (Sam, 2026-12-01).
   - **A real ask is plain:** one question in full sentences, no coined labels or bare ids, one real example (a
     program, an M-ID course, an exhibit), the default already chosen, what changes otherwise, and two chips:
     *Fine* or *Change it*.
@@ -561,52 +561,19 @@ against, and the toggle history are in
   Manual artifact commits only when the workflow itself is broken.
 - **Always watch PRs.** Subscribe to activity and follow through — fixing
   small/clear issues, asking when ambiguous — until merged or closed.
-- **Auto-merge authorization (Sam, trust-expanded 2026-05-30).** Claude sessions
-  merge **every** PR they open, as soon as the gates below are met. **Sam's
-  review is not a gate** — do not wait for him to review, and do not wait for an
-  explicit "merge" go-ahead. There is no carve-out for architecturally
-  significant PRs: the real safety mechanisms live inside the workstream
-  (dry-runs, in-script apply gates, `workflow_dispatch`), not at the merge button.
-  - **Every tracker PR (Sam, 2026-11-30, 1:55 PM PT, relayed by COBIx on #4011 and #4014; confirmed in session).**
-    Any PR in this repo may merge once `test` has succeeded on the current head and a `cobi-cto` comment containing
-    `<!-- cobix -->` says "No blockers" and names the current head SHA. An older SHA, a comment listing blockers, or
-    another login is not the check; never merge on silence. A data load still commits its receipt with a one-line
-    undo, and the morning brief lists every merge. Only three acts still wait for Sam (his words, "COBIx's three"):
-    a migration apply (a committed `kb/migrations/.apply`), a delete of college- or person-entered data, and funding
-    figures published to colleges. Everything else merges on the green `test` and COBIx's check: data loads, live
-    `kb_curation` and `cpl_memory` writes, and a public page's first go-live. Tracker PRs only;
-    the public KB repo is outside it. It supersedes
-    the signed-in Commons rule (8:12 AM PT) in scope for the merge. Full rule:
-    [`branch_policy`](docs/reference/branch_policy.md#every-tracker-pr-sam-2026-11-30).
-  - **COR collection wave PRs (Sam, 2026-11-30, wave merge rule set 12:02 PM PT).** Once the intake check, `test` and
-    the size guard are green and a `cobi-cto` comment with `<!-- cobix -->`, "No blockers" and the current head SHA is
-    on the PR: load on the PR branch, commit the receipt with its one-line undo, merge, and give each wave one line in
-    the morning brief. The COR-wave rule now governs only how a wave loads; the merge follows the every-tracker-PR rule.
-    No wave loads or merges until this rule's PR is on `main`. Full rule:
-    [`branch_policy`](docs/reference/branch_policy.md#cor-collection-wave-prs-sam-2026-11-30).
-  - **The `test` check must have succeeded on the current head before you
-    merge (Sam's E ruling, amended to doctrine-level 2026-08-30).** GitHub
-    cannot make it a required check without rejecting the cron's direct
-    pushes (measured; `branch_policy`), so the requirement is doctrine: poll
-    `get_check_runs` on the head until `test` (from `js-tests.yml`) reports
-    success — a docs-only diff finishes in ~2.5 min, a code diff ~11 — and
-    never merge past a pending or failing `test`. A failing `test` on your
-    PR is yours to fix. Waiting for it is the one sanctioned merge wait.
-  - **Beyond `test`, merge on `clean` or `unstable`.** `unstable` from any
-    other non-required check still merges — do not wait for it to flip to
-    `clean`. Only `blocked`, `dirty` (conflict) or `behind` gate beyond that.
-  - **Poll CI via the MCP `github` tools, not `curl`** (the sandbox cannot reach
-    `api.github.com`), and **a `check_suite.completed` wake is not a green
-    light** — it routinely names a superseded `head_sha`, so always re-read
-    `get_check_runs` on the current head. When to hold, and why never to park
-    in draft: [`branch_policy`](docs/reference/branch_policy.md).
-  - **Method: squash and merge** (`mcp__github__merge_pull_request`,
-    `merge_method: "squash"`).
-  - **Branches auto-delete on merge.** Never run `git push origin --delete` from
-    a session — the token 403s; GitHub handles it.
-  - **Never force-push `main`** (Rule 5 — Pages serves from it).
-  - The session-end handoff still notes any architecturally-significant PR that
-    landed, even though no pre-merge pause happened.
+- **Merge every PR you open on its gates; Sam's review is not a gate (2026-05-30).** A tracker PR merges once `test`
+  succeeded on its current head and the newest `cobi-cto` `<!-- cobix -->` comment says "No blockers" and names the
+  current head SHA, or a head the current one only merged `main` into; never on silence, an older head's own change, or
+  another login. It supersedes the signed-in Commons rule in scope for the merge. Squash; branches auto-delete (never `git push origin --delete`); never force-push `main`. Beyond `test`,
+  merge on `clean` or `unstable`. The rule's wording, the COR-wave rule, the fast set and the COBIx merge workflow:
+  [`branch_policy`](docs/reference/branch_policy.md#every-tracker-pr-sam-2026-11-30).
+- **Only funding figures published to colleges wait for Sam (Sam, 2026-12-01, 5:17 AM PT).** A migration apply and a
+  delete of college- or person-entered data merge on the check like everything else, behind the safety nets: every
+  delete or overwrite first copies the affected rows into a backup table, the receipt's undo line restores them, a
+  dropped or truncated table or more rows than the PR declares is a hard stop, and the morning brief lists any change
+  to people's saves ([`branch_policy`](docs/reference/branch_policy.md#data-writes-the-safety-nets-sam-2026-12-01)).
+  Tracker PRs only; the public KB repo is outside it.
+- **A red `main` is a stop:** fix `main` first (label the fix `fixes-main`), before any new load PR.
 
 ## Presentation rules — every view we ship
 
