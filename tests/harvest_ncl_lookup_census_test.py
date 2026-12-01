@@ -274,9 +274,13 @@ RESOLVED_BY_RETARGET_S758 = [("crafton_hills", "11766", "11767")]
 for slug, holder, taker in RESOLVED_BY_RETARGET_S758:
     srcj = {s["control_number"]: s for s in json.load(open(os.path.join(
         ROOT, "kb", "program_requirements_college", slug, "sources.json")))}
+    # S759: capture 46590726828 bound the pin, so the filed source is the Teacher page itself (source.pinned) and the
+    # hand retarget's mark is gone; either mark shows 11766 off Master Teacher's page.
     check("master-teacher" not in ((srcj[holder].get("source") or {}).get("url") or "")
-          and (srcj[holder].get("source") or {}).get("retargeted"),
-          "%s %s is retargeted off the page the lookup gave to %s (S758)" % (slug, holder, taker))
+          and ((srcj[holder].get("source") or {}).get("retargeted")
+               or (srcj[holder].get("source") or {}).get("pinned") is True),
+          "%s %s is retargeted off the page the lookup gave to %s, or read from its own page under its pin (S758, "
+          "S759)" % (slug, holder, taker))
 expected = sorted((set(YIELDS_S668) | set(YIELDS_S753)) - set(RESOLVED_BY_CLAIM_S676) - set(RESOLVED_BY_NOT_FOUND_S677)
                   - set(RESOLVED_BY_CLAIM_S754) - set(RESOLVED_BY_FILING_S757) - set(RESOLVED_BY_RETARGET_S758))
 moved = sorted((y["college"], y["holder"], y["taker"]) for y in sw["yield_list"])

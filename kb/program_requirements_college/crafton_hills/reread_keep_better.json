@@ -1,0 +1,139 @@
+{
+ "college": "Crafton Hills College",
+ "run": "46594911879",
+ "written": "2026-12-01T07:14:34Z",
+ "rule": "a checked live row restores, or is held where the base files none; then own program (a heading sharing a title word, or a generic heading on a page the address or the capture shows is the program's own; then heading_award_check), where a failing re-read is restored, or held where the base files none or the live row already holds this run; then a live row holding this run keeps its record and names no dispatch; then a supplied live run other than the filed record's is held for a person; then first difference decides: score.pass, passes_live, coverage.pass, none_placed false, higher share, arithmetic equal / unstated passing / unequal / unstated failing / incomplete; a tie keeps the re-read; no filed record keeps the new one (d-reread-keep-the-better-s683; COBIx on #3544 and #3547)",
+ "checked": [],
+ "live_runs": "not supplied",
+ "dispatch": [
+  {
+   "workflow": "program-requirements-college.yml",
+   "ref": "claude/s759-stale-craftonhills",
+   "inputs": {
+    "college": "Crafton Hills College",
+    "step": "reread",
+    "force": "46594911879"
+   },
+   "posts": 1,
+   "control_numbers": [
+    "11766"
+   ]
+  }
+ ],
+ "carried_runs": {},
+ "counts": {
+  "reread": 2,
+  "kept": 1,
+  "restored": 1,
+  "restored_filed_pass": 1,
+  "restored_not_own_program": 0,
+  "held_for_person": 0,
+  "held_checked": 0,
+  "held_live_run": 0,
+  "new": 0,
+  "already_live": 0,
+  "kept_on_own_page": 0,
+  "plain_reread_would_lose_pass": 1,
+  "kept_by_extraction_guard": 0,
+  "run_places_none_after": 0,
+  "folder_places_none_after": 0,
+  "records_after": 102,
+  "dropped_by_filing": 0,
+  "dropped_filed_passes": 0
+ },
+ "runs": {
+  "46594911879": {
+   "base": "origin/main",
+   "base_sha": "677eddae9d59a7f3231fe0128a4fff89dc3c0665",
+   "decided": "2026-12-01T07:14:34Z",
+   "counts": {
+    "reread": 2,
+    "kept": 1,
+    "restored": 1,
+    "restored_filed_pass": 1,
+    "restored_not_own_program": 0,
+    "held_for_person": 0,
+    "held_checked": 0,
+    "held_live_run": 0,
+    "new": 0,
+    "already_live": 0,
+    "kept_on_own_page": 0,
+    "plain_reread_would_lose_pass": 1,
+    "kept_by_extraction_guard": 0,
+    "run_places_none_after": 0,
+    "folder_places_none_after": 0,
+    "records_after": 102,
+    "dropped_by_filing": 0,
+    "dropped_filed_passes": 0
+   },
+   "kept_by_extraction_guard": {},
+   "next_read_pays": [],
+   "dropped_by_filing": [],
+   "programs": [
+    {
+     "control_number": "11766",
+     "title": "Teacher",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/teacher-certificate-of-achievement",
+     "filed_source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/teacher-certificate-of-achievement",
+     "filed_run": "44090908924",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.875,
+      "placed": 7,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": 0.875,
+      "placed": 7,
+      "listed": 8,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read holds score.pass and the filed record does not"
+    },
+    {
+     "control_number": "41675",
+     "title": "Social Justice Studies",
+     "award": "A.A- T Degree",
+     "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci/social-justice-studies-associate-in-arts-for-transfer-degree-aa-t",
+     "filed_source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci/social-justice-studies-associate-in-arts-for-transfer-degree-aa-t",
+     "filed_run": "39093935031",
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": 0.955,
+      "placed": 21,
+      "listed": 22,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.773,
+      "placed": 17,
+      "listed": 22,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": true,
+     "outcome": "restored",
+     "why": "the filed record holds score.pass and the re-read does not",
+     "next_read_held": "held_no_gain"
+    }
+   ]
+  }
+ }
+}
