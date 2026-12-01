@@ -1,0 +1,285 @@
+{
+ "college": "Skyline College",
+ "control_number": "21506",
+ "shape": "certificate",
+ "title": "Early Childhood Education",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://catalog.skylinecollege.edu/current/programs/early-childhood-education-ca.php",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7603,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7603,
+    "output_tokens": 1686,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1686,
+  "output_tokens_details": {
+   "thinking_tokens": 523
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.06413,
+ "ms": 14325,
+ "seconds": 15.4,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 12,
+   "codes": [
+    "CDEV901",
+    "CDEVC1000",
+    "ECE210",
+    "ECE211",
+    "ECE212",
+    "ECE272",
+    "ECE314",
+    "ECE333",
+    "ECE366",
+    "ECE670",
+    "ECE966",
+    "PSYC201"
+   ],
+   "flagged": [
+    "CDEV901",
+    "CDEVC1000",
+    "ECE210",
+    "ECE211",
+    "ECE212",
+    "ECE272",
+    "ECE314",
+    "ECE333",
+    "ECE366",
+    "ECE670",
+    "ECE966",
+    "PSYC201"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    24.0
+   ],
+   "stated": [
+    24.0,
+    24.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 4,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Early Childhood Education Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Analyze major developmental milestones and various theoretical frameworks that relate to early care and education to demonstrate an understanding of the importance of the early years as well as the many influences on development",
+    "Identify best teaching and care practices and the components of early childhood settings, curriculum, and teaching strategies to increase child growth and competence.",
+    "Assess the interrelationship of child, family, and community and how educational, political, socioeconomic factors directly impact the lives of children and families."
+   ],
+   "careers": [
+    "Preschool Teacher",
+    "After School Teacher",
+    "ParaProfessional",
+    "Parent Educator"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 24,
+     "max": 24
+    },
+    "courses": [
+     {
+      "code": "ECE. 210",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CDEV C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CDEV 901",
+        "units": 3,
+        "catalog_addition": true
+       },
+       {
+        "code": "PSYC 201",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 211",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 212",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 272",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 314",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 333",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 366",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ECE 966",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Recommended",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ECE 670",
+      "units": null,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The 'Total Required Units: 24' line is recorded as both the certificate total and the Required Courses block total.",
+   "ECE 966 is not in the requirements table. It is added as an alternative to ECE. 366 because the program requirements text says the practicum may be 'ECE 366 or 966' for the Certificate of Achievement in Early Childhood Education. No units are printed for ECE 966. A reviewer should confirm this.",
+   "ECE 670 (Cooperative Education in ECE) is 'strongly recommended' in the program overview with no units printed, so it is recorded as recommended.",
+   "ECE 367 is named only as the practicum for the Early Childhood Special Education certificate and is not placed.",
+   "The Program Learning Outcomes are printed on the certificate page and are recorded for this award.",
+   "The award title gives '18 or greater semester units', while the catalog prints 24 total required units."
+  ]
+ },
+ "extracted_run": "46590587809",
+ "catalog_year": "2026-2027"
+}

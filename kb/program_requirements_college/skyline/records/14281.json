@@ -1,0 +1,1416 @@
+{
+ "college": "Skyline College",
+ "control_number": "14281",
+ "shape": "degree",
+ "title": "Physical Education",
+ "award": "A.A. Degree",
+ "source_url": "https://catalog.skylinecollege.edu/current/programs/physical-education-aa.php",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 11220,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 11220,
+    "output_tokens": 8357,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 8357,
+  "output_tokens_details": {
+   "thinking_tokens": 1235
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.21202,
+ "ms": 56318,
+ "seconds": 56.6,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 135,
+   "codes": [
+    "ADAP358",
+    "ADAP359",
+    "BIOL130",
+    "BIOL250",
+    "COMB1051",
+    "COMB1052",
+    "COMB1053",
+    "COMB301",
+    "COMB302",
+    "COMB4011",
+    "COMB4012",
+    "COMB4013",
+    "COMB4014",
+    "DANC1211",
+    "DANC1212",
+    "DANC1213",
+    "DANC1214",
+    "DANC1301",
+    "DANC1302",
+    "DANC1303",
+    "DANC1304",
+    "DANC1401",
+    "DANC1402",
+    "DANC1403",
+    "DANC1404",
+    "DANC3301",
+    "DANC3302",
+    "DANC3303",
+    "DANC3304",
+    "DANC3501",
+    "DANC3502",
+    "DANC3503",
+    "DANC3504",
+    "FITN106",
+    "FITN107",
+    "FITN1121",
+    "FITN1122",
+    "FITN1123",
+    "FITN1124",
+    "FITN1161",
+    "FITN1162",
+    "FITN1163",
+    "FITN1164",
+    "FITN1991",
+    "FITN1992",
+    "FITN2011",
+    "FITN2012",
+    "FITN2013",
+    "FITN2014",
+    "FITN2191",
+    "FITN2192",
+    "FITN2193",
+    "FITN2194",
+    "FITN3011",
+    "FITN3012",
+    "FITN3013",
+    "FITN3014",
+    "FITN3041",
+    "FITN3042",
+    "FITN3043",
+    "FITN3044",
+    "FITN3051",
+    "FITN3052",
+    "FITN3053",
+    "FITN3054",
+    "FITN3321",
+    "FITN3322",
+    "FITN3323",
+    "FITN3324",
+    "FITN3341",
+    "FITN3342",
+    "FITN3343",
+    "FITN3344",
+    "FITN3351",
+    "FITN3352",
+    "FITN3353",
+    "FITN3354",
+    "INDV1011",
+    "INDV1012",
+    "INDV1013",
+    "INDV1014",
+    "INDV2511",
+    "INDV2512",
+    "INDV2513",
+    "INDV2514",
+    "KINE101",
+    "KINE135",
+    "KINE136",
+    "KINE305",
+    "KINE330",
+    "KINE510",
+    "PE105",
+    "PSYCC1000",
+    "TEAM105",
+    "TEAM1111",
+    "TEAM1112",
+    "TEAM1113",
+    "TEAM1114",
+    "TEAM112",
+    "TEAM116",
+    "TEAM1321",
+    "TEAM1322",
+    "TEAM1323",
+    "TEAM1324",
+    "TEAM1411",
+    "TEAM1412",
+    "TEAM1413",
+    "TEAM1414",
+    "TEAM1481",
+    "TEAM1482",
+    "TEAM1483",
+    "TEAM1484",
+    "TEAM188",
+    "TEAM189",
+    "TEAM190",
+    "TEAM191",
+    "TEAM192",
+    "TEAM193",
+    "TEAM194",
+    "TEAM195",
+    "TEAM196",
+    "TEAM197",
+    "TEAM198",
+    "TEAM199",
+    "TEAM201",
+    "TEAM203",
+    "VARS100",
+    "VARS110",
+    "VARS150",
+    "VARS200",
+    "VARS300",
+    "VARS340",
+    "VARS342",
+    "VARS360",
+    "VARS390"
+   ],
+   "flagged": [
+    "ADAP358",
+    "ADAP359",
+    "BIOL130",
+    "BIOL250",
+    "COMB1051",
+    "COMB1052",
+    "COMB1053",
+    "COMB301",
+    "COMB302",
+    "COMB4011",
+    "COMB4012",
+    "COMB4013",
+    "COMB4014",
+    "DANC1211",
+    "DANC1212",
+    "DANC1213",
+    "DANC1214",
+    "DANC1301",
+    "DANC1302",
+    "DANC1303",
+    "DANC1304",
+    "DANC1401",
+    "DANC1402",
+    "DANC1403",
+    "DANC1404",
+    "DANC3301",
+    "DANC3302",
+    "DANC3303",
+    "DANC3304",
+    "DANC3501",
+    "DANC3502",
+    "DANC3503",
+    "DANC3504",
+    "FITN106",
+    "FITN107",
+    "FITN1121",
+    "FITN1122",
+    "FITN1123",
+    "FITN1124",
+    "FITN1161",
+    "FITN1162",
+    "FITN1163",
+    "FITN1164",
+    "FITN1991",
+    "FITN1992",
+    "FITN2011",
+    "FITN2012",
+    "FITN2013",
+    "FITN2014",
+    "FITN2191",
+    "FITN2192",
+    "FITN2193",
+    "FITN2194",
+    "FITN3011",
+    "FITN3012",
+    "FITN3013",
+    "FITN3014",
+    "FITN3041",
+    "FITN3042",
+    "FITN3043",
+    "FITN3044",
+    "FITN3051",
+    "FITN3052",
+    "FITN3053",
+    "FITN3054",
+    "FITN3321",
+    "FITN3322",
+    "FITN3323",
+    "FITN3324",
+    "FITN3341",
+    "FITN3342",
+    "FITN3343",
+    "FITN3344",
+    "FITN3351",
+    "FITN3352",
+    "FITN3353",
+    "FITN3354",
+    "INDV1011",
+    "INDV1012",
+    "INDV1013",
+    "INDV1014",
+    "INDV2511",
+    "INDV2512",
+    "INDV2513",
+    "INDV2514",
+    "KINE101",
+    "KINE135",
+    "KINE136",
+    "KINE305",
+    "KINE330",
+    "KINE510",
+    "PE105",
+    "PSYCC1000",
+    "TEAM105",
+    "TEAM1111",
+    "TEAM1112",
+    "TEAM1113",
+    "TEAM1114",
+    "TEAM112",
+    "TEAM116",
+    "TEAM1321",
+    "TEAM1322",
+    "TEAM1323",
+    "TEAM1324",
+    "TEAM1411",
+    "TEAM1412",
+    "TEAM1413",
+    "TEAM1414",
+    "TEAM1481",
+    "TEAM1482",
+    "TEAM1483",
+    "TEAM1484",
+    "TEAM188",
+    "TEAM189",
+    "TEAM190",
+    "TEAM191",
+    "TEAM192",
+    "TEAM193",
+    "TEAM194",
+    "TEAM195",
+    "TEAM196",
+    "TEAM197",
+    "TEAM198",
+    "TEAM199",
+    "TEAM201",
+    "TEAM203",
+    "VARS100",
+    "VARS110",
+    "VARS150",
+    "VARS200",
+    "VARS300",
+    "VARS340",
+    "VARS342",
+    "VARS360",
+    "VARS390"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    19.0,
+    19.0
+   ],
+   "stated": [
+    19.0,
+    19.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 11,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Physical Education Associate in Arts Degree Program",
+   "measure": "units",
+   "total_units": {
+    "min": 19,
+    "max": 19
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Demonstrate increased muscular strength and endurance, or in the presence of a degenerative disease process, demonstrate either maintained or slowed degradation of muscular strength and endurance in areas where given the \"normal\" course of the disease, decreased muscle strength and endurance would be expected.",
+    "Demonstrate the fundamental skills, knowledge, etiquette, and vocabulary used in the practice and performance of the sub-division of physical education, such as; Adaptive PE, Combatives, Dance, Individual Sports, Kinesiology, Team Sports, Varsity Sports.",
+    "Identify and assess their current fitness level; alter or modify specific wellness or fitness practices in order to improve body composition/flexibility/cardiovascular fitness/muscular endurance/muscular strength.",
+    "Identify risk factors for heart disease and stroke, and apply general fitness/wellness principles to minimize risk.",
+    "Demonstrate an understanding of the historical, social and psychological aspects of activity, exercise, and sport in the context of society.",
+    "Recognize the importance, and demonstrate, participating in regular physical activity for at least 30 minutes per day."
+   ],
+   "careers": [
+    "Teaching/Coaching (K-12, Community College, University, Professional)",
+    "Adaptive Physical Education",
+    "Athletic Training",
+    "Exercise Science and Fitness",
+    "Athletic and Sports Management",
+    "Sports Psychology",
+    "Sports Information",
+    "Sports Marketing",
+    "Youth Sports Camp/Sports Program Management",
+    "Fitness Center Management",
+    "Personal Training"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 16,
+     "max": 16
+    },
+    "courses": [
+     {
+      "code": "BIOL 130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 250",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KINE 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KINE 305",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus a minimum of 1 unit from each of 3 different areas from the following",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ADAP 358",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ADAP 359",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMB 105.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMB 105.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMB 105.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMB 301",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMB 302",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMB 401.1",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMB 401.2",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMB 401.3",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMB 401.4",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 121.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 121.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 121.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 121.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 130.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 130.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 130.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 130.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 140.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 140.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 140.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 140.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 330.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 330.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 330.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 330.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 350.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 350.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 350.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "DANC 350.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 106",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 107",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 112.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 112.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 112.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 112.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 116.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 116.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 116.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 116.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 199.1",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 199.2",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 201.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 201.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 201.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 201.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 219.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 219.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 219.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 219.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 301.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 301.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 301.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 301.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 304.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 304.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 304.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 304.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 305.1",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 305.2",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 305.3",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 305.4",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 332.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 332.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 332.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 332.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 334.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 334.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 334.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 334.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 335.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 335.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 335.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "FITN 335.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INDV 101.1",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INDV 101.2",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INDV 101.3",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INDV 101.4",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INDV 251.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INDV 251.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INDV 251.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "INDV 251.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KINE 135",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KINE 136",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KINE 305",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KINE 330",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "KINE 510",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "P.E. 105",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 105",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 111.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 111.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 111.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 111.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 112",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 116",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 132.1",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 132.2",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 132.3",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 132.4",
+      "units": 0.5,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 141.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 141.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 141.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 141.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 148.1",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 148.2",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 148.3",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 148.4",
+      "units": 0.5,
+      "units_max": 1,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 188",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 189",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 190",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 191",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 192",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 193",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 194",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 195",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 196",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 197",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 198",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 199",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 201",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "TEAM 203",
+      "units": 1.5,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "VARS 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "VARS 110",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "VARS 150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "VARS 200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "VARS 300",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "VARS 340",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "VARS 342",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "VARS 360",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "VARS 390",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The closed list is empty; every course is recorded with catalog_addition true.",
+   "The activity block requires a minimum of 1 unit from each of 3 different areas. The areas are: Adaptive Physical Education (ADAP), Combatives (COMB), Dance (DANC), Fitness (FITN), Individual Sports (INDV), Kinesiology (KINE), Physical Education (P.E.) and Team Sports (TEAM), plus Varsity Sports (VARS). These were recorded as one choose_units block of 3 units; the per-area constraint is not captured structurally.",
+   "KINE 305 is printed both in the required core and under the Kinesiology area of the activity list. A reviewer should check whether it can count in both places.",
+   "Total Required Major Units: 19 (core 16 + 3) recorded as total_units. The page says general education and electives as needed to meet the minimum 60 units required for the Associate degree. That is a generic degree minimum, so degree_total is null and electives_fill_degree is true.",
+   "No GE pattern is named on the page; it only refers to the AA/AS Degree Requirements.",
+   "Careers were taken from the Career Opportunities heading. The Program Overview repeats the same careers in lowercase; duplicates were not added. 'Exercise Science and Fitness, Athletic and Sports Management' was split at the comma into two entries."
+  ]
+ },
+ "extracted_run": "46590587809",
+ "catalog_year": "2026-2027"
+}

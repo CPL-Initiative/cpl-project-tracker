@@ -1,0 +1,252 @@
+{
+ "college": "Skyline College",
+ "control_number": "07654",
+ "shape": "degree",
+ "title": "Early Childhood Education",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.skylinecollege.edu/current/programs/early-childhood-education-as.php",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7953,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7953,
+    "output_tokens": 1884,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1884,
+  "output_tokens_details": {
+   "thinking_tokens": 725
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.06949,
+ "ms": 16213,
+ "seconds": 17.2,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 9,
+   "codes": [
+    "CDEVC1000",
+    "ECE210",
+    "ECE211",
+    "ECE212",
+    "ECE272",
+    "ECE314",
+    "ECE333",
+    "ECE366",
+    "PSYC201"
+   ],
+   "flagged": [
+    "CDEVC1000",
+    "ECE210",
+    "ECE211",
+    "ECE212",
+    "ECE272",
+    "ECE314",
+    "ECE333",
+    "ECE366",
+    "PSYC201"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    24.0
+   ],
+   "stated": [
+    24.0,
+    24.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 2,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Early Childhood Education Associate in Science Degree Program",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 24
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Analyze major developmental milestones and various theoretical frameworks that relate to early care and education to demonstrate an understanding of the importance of the early years as well as the many influences on development",
+    "Identify best teaching and care practices and the components of early childhood settings, curriculum, and teaching strategies to increase child growth and competence.",
+    "Assess the interrelationship of child, family, and community and how educational, political, socioeconomic factors directly impact the lives of children and families."
+   ],
+   "careers": [
+    "working with preschool aged children",
+    "teachers working in child care and development programs"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CDEV C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PSYC 201",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 210",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 211",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 212",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 272",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 314",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 333",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE. 366",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The closed list is empty; every course is recorded with catalog_addition true.",
+   "The Program Learning Outcomes appear on the A.S. page as the program's outcomes list; recorded for this award.",
+   "The prose under Program Requirements says students earning an Associate Degree must pass ECE 366 or 966 as the practicum. The requirements table lists only ECE. 366, so ECE 966 was not added as an alternative. A reviewer should check whether ECE 966 should be an alternative to ECE. 366.",
+   "The specialization lists (Children with Special Needs: ECE. 260, 263, 242; Infant/Toddler Care: ECE. 223, 225, 242) are described as Child Development Permit Master Teacher guidance. They are not degree requirements, so they are not placed in blocks.",
+   "The 24-unit total was recorded from 'Total Required Major Units: 24'. The block's stated total is left null because that figure is the major total.",
+   "The page says 'required General Education coursework and electives as needed to meet the minimum 60 units required for the Associate degree'. That is a generic minimum, so degree_total is null and electives_fill_degree is true.",
+   "No named GE pattern is given, only a reference to the AA/AS Degree Requirements, so ge_pattern is null.",
+   "The page notes that a grade of C or better is required in all major courses."
+  ]
+ },
+ "extracted_run": "46590587809",
+ "catalog_year": "2026-2027"
+}

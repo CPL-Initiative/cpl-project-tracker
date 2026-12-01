@@ -1,0 +1,464 @@
+{
+ "college": "Skyline College",
+ "control_number": "07704",
+ "shape": "degree",
+ "title": "Automotive Technician",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.skylinecollege.edu/current/programs/automotive-technician-as.php",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8331,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 8331,
+    "output_tokens": 2682,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2682,
+  "output_tokens_details": {
+   "thinking_tokens": 537
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.08696,
+ "ms": 20691,
+ "seconds": 21.2,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 32,
+   "codes": [
+    "AUTO5091",
+    "AUTO510",
+    "AUTO520",
+    "AUTO521",
+    "AUTO522",
+    "AUTO523",
+    "AUTO524",
+    "AUTO525",
+    "AUTO526",
+    "AUTO529",
+    "AUTO532",
+    "AUTO665S2",
+    "AUTO739",
+    "AUTO758",
+    "AUTO765",
+    "AUTO768",
+    "AUTO786",
+    "AUTO793",
+    "AUTO824",
+    "AUTO825",
+    "AUTO839",
+    "AUTO858",
+    "AUTO865",
+    "AUTO868",
+    "AUTO893",
+    "AUTO910",
+    "AUTO920",
+    "AUTO921",
+    "AUTO922",
+    "AUTO923",
+    "AUTO926",
+    "AUTO932"
+   ],
+   "flagged": [
+    "AUTO5091",
+    "AUTO510",
+    "AUTO520",
+    "AUTO521",
+    "AUTO522",
+    "AUTO523",
+    "AUTO524",
+    "AUTO525",
+    "AUTO526",
+    "AUTO529",
+    "AUTO532",
+    "AUTO665S2",
+    "AUTO739",
+    "AUTO758",
+    "AUTO765",
+    "AUTO768",
+    "AUTO786",
+    "AUTO793",
+    "AUTO824",
+    "AUTO825",
+    "AUTO839",
+    "AUTO858",
+    "AUTO865",
+    "AUTO868",
+    "AUTO893",
+    "AUTO910",
+    "AUTO920",
+    "AUTO921",
+    "AUTO922",
+    "AUTO923",
+    "AUTO926",
+    "AUTO932"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    39.0,
+    41.0
+   ],
+   "stated": [
+    41.5,
+    42.0
+   ],
+   "against": "program",
+   "why": [],
+   "fill": [
+    0.5,
+    3.0
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 8,
+   "courses": 0,
+   "count": 8,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 2,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Automotive Technician Associate in Science Degree Program",
+   "measure": "units",
+   "total_units": {
+    "min": 41.5,
+    "max": 42
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": true,
+   "outcomes": [
+    "Successfully pass 3 out of 8 Automotive Service Excellence (ASE) Education Foundation exams.",
+    "Apply theories, principles, and concepts to address skills learned that would apply to the ASE Educational Foundation Certified areas of the Automotive Technology Program.",
+    "Exhibit strong and effective written and oral communication skills.",
+    "Exhibit strong electrical and mechanical analytical diagnostic skills.",
+    "Recognize the importance of and practice ethical behavior in a professional work setting, both within the workforce and within the community.",
+    "Successfully complete 100% of P-1 ASE Educational Foundation specific tasks.",
+    "Successfully complete 95% of the P-2 ASE Educational Foundation specific tasks.",
+    "Successfully complete 65% of the P-3 ASE Educational Foundation specific tasks."
+   ],
+   "careers": [
+    "Automotive apprenticeship",
+    "entry level automotive technician"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AUTO 758",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 858",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 793",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 893",
+        "units": 2,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 520",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 920",
+        "units": 4.5,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 521",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 921",
+        "units": 4.5,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 522",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 922",
+        "units": 4.5,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 523",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 923",
+        "units": 4.5,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 526",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 926",
+        "units": 4.5,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 529",
+      "units": 4.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 509.1",
+        "units": 2.5,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus a minimum of 9 units from the following:",
+    "rule": "choose_units",
+    "minimum": 9,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AUTO 510",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 910",
+        "units": 4,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 524",
+      "units": 3.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 824",
+        "units": 3.5,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 525",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 825",
+        "units": 1.5,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 739",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 839",
+        "units": 1,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 765",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 865",
+        "units": 0.5,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 768",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 868",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 786",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 665S2",
+        "units": 1.5,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 532",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "AUTO 932",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; every course recorded with catalog_addition true.",
+   "AUTO 529 (Modern Engine Design, 4.5 units) is printed with 'OR AUTO 509.1 Automotive Fundamentals for High School I 2.5 units' as its alternative, which looks unusual (non-apprenticeship pairing, different units); reviewer should verify.",
+   "AUTO 786 Automotive Air Conditioning Systems (2 units) is printed with 'OR AUTO 665S2 Light Duty Diesel 1.5 units', an unrelated pairing; recorded as printed.",
+   "Core courses sum to 32 units (with AUTO 529) plus 9 elective units = 41, while the catalog states Total Required Major Units 41.5 - 42; the stated range presumably reflects overshoot of the 9-unit minimum. Recorded as printed, not computed.",
+   "The page states 'required General Education coursework and electives as needed to meet the minimum 60 units required for the Associate degree'; this generic minimum is not recorded as degree_total, and no GE pattern is named (refers to AA/AS Degree Requirements), so ge_pattern is null; electives_fill_degree set true.",
+   "The Related Degrees list shows 'Automotive Technology 60 units' for the AS; this names a differently titled program and is not used as this award's degree total.",
+   "Program Learning Outcomes appear on the program page for this AS degree and are recorded as printed."
+  ]
+ },
+ "extracted_run": "46590587809",
+ "catalog_year": "2026-2027"
+}
