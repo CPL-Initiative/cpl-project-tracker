@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-30T18:18:13Z",
+ "written_at": "2026-12-01T07:19:54Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -168,11 +168,11 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 19369,
-  "gap": 2966,
+  "passing": 19450,
+  "gap": 2885,
   "with_gap": 116,
-  "cost_usd": 1355.74,
-  "passed_at_read": 16718,
+  "cost_usd": 1361.0,
+  "passed_at_read": 16733,
   "cost_receipts": 118,
   "spent_usd": 1254.88,
   "spent_runs": 285,
@@ -190,8 +190,8 @@
  "census_check": {
   "universe": 22335,
   "passing": 17047,
-  "gap": 2966,
-  "collected_with_gaps": 2322,
+  "gap": 2885,
+  "collected_with_gaps": 2403,
   "discontinued": 0
  },
  "census_live": {
@@ -2082,10 +2082,10 @@
    "harvested": true,
    "slug": "college_of_alameda",
    "programs": 85,
-   "passing": 60,
-   "gap": 25,
+   "passing": 71,
+   "gap": 14,
    "causes": {
-    "no_closed_list": 17,
+    "no_closed_list": 6,
     "page_not_found": 8
    },
    "census_causes": {
@@ -2106,9 +2106,9 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-28T07:47:53Z",
+   "read_at": "2026-11-30T21:08:32Z",
    "read_kind": "capture",
-   "cost_usd": 4.05,
+   "cost_usd": 4.78,
    "passed_at_read": 36,
    "slo_queue": null,
    "scout": null,
@@ -2118,13 +2118,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 68,
-   "found": 59,
-   "extracted": 59,
+   "found": 71,
+   "extracted": 70,
    "errors": 0,
    "failed_checks": {
-    "coverage": 3,
+    "coverage": 14,
     "invented": 3,
-    "arithmetic": 20,
+    "arithmetic": 23,
     "repeated": 0,
     "outcomes": 0
    },
@@ -2134,21 +2134,21 @@
    "capture_root": "https://coa.curriqunet.com/catalog/iq/47367",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 2211.3,
-   "run": "46122729926",
+   "read_seconds": 1105.3,
+   "run": "46524205332",
    "levers": {
-    "program_course_file_check": 17,
-    "reader_page_search": 8
+    "reader_page_search": 8,
+    "program_course_file_check": 6
    },
    "collection": {
     "program_reader": {
-     "records": 59,
+     "records": 70,
      "models": {
-      "claude-opus-5-5": 59
+      "claude-opus-5-5": 70
      },
-     "run": "46122729926",
-     "at": "2026-11-28T07:47:53Z",
-     "cost_usd": 4.05,
+     "run": "46524205332",
+     "at": "2026-11-30T21:08:32Z",
+     "cost_usd": 4.78,
      "platform": "curriqunet"
     },
     "slo_read": {
@@ -2158,7 +2158,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/lan/read_45031089800_p5of5.json"
     },
-    "plo_programs": 59,
+    "plo_programs": 69,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -3821,10 +3821,10 @@
    "harvested": true,
    "slug": "diablo_valley",
    "programs": 267,
-   "passing": 220,
-   "gap": 47,
+   "passing": 240,
+   "gap": 27,
    "causes": {
-    "no_closed_list": 22,
+    "no_closed_list": 2,
     "page_not_found": 25
    },
    "census_causes": {
@@ -3845,9 +3845,9 @@
     "elumen"
    ],
    "objectives_printed": false,
-   "read_at": "2026-11-20T12:38:11Z",
+   "read_at": "2026-11-30T21:09:13Z",
    "read_kind": "capture",
-   "cost_usd": 13.92,
+   "cost_usd": 15.02,
    "passed_at_read": 200,
    "slo_queue": null,
    "scout": null,
@@ -3867,11 +3867,11 @@
     "why": "5 agree, 0 differ, 0 unreachable"
    },
    "listed_closed": 244,
-   "found": 214,
-   "extracted": 214,
+   "found": 234,
+   "extracted": 234,
    "errors": 0,
    "failed_checks": {
-    "coverage": 3,
+    "coverage": 23,
     "invented": 2,
     "arithmetic": 11,
     "repeated": 0,
@@ -3883,21 +3883,21 @@
    "capture_root": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/generalinformation",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1552.6,
-   "run": "44745889555",
+   "read_seconds": 1543.5,
+   "run": "46520468806",
    "levers": {
     "reader_page_search": 25,
-    "program_course_file_check": 22
+    "program_course_file_check": 2
    },
    "collection": {
     "program_reader": {
-     "records": 214,
+     "records": 234,
      "models": {
-      "claude-opus-5-5": 214
+      "claude-opus-5-5": 234
      },
-     "run": "44745889555",
-     "at": "2026-11-20T12:38:11Z",
-     "cost_usd": 13.92,
+     "run": "46520468806",
+     "at": "2026-11-30T21:09:13Z",
+     "cost_usd": 15.02,
      "platform": "elumen"
     },
     "slo_read": {
@@ -3907,7 +3907,7 @@
      "source_kind": "catalog",
      "file": "kb/course_outcomes/dvc/read_44252382792_p3of3.json"
     },
-    "plo_programs": 214,
+    "plo_programs": 234,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -4709,11 +4709,11 @@
    "harvested": true,
    "slug": "gavilan",
    "programs": 135,
-   "passing": 104,
-   "gap": 31,
+   "passing": 111,
+   "gap": 24,
    "causes": {
-    "no_closed_list": 15,
-    "page_not_found": 15,
+    "no_closed_list": 7,
+    "page_not_found": 16,
     "places_none": 1
    },
    "census_causes": {
@@ -4734,10 +4734,10 @@
    "outcomes_file": "kb/status/commons_data_programs/gavilan.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-17T13:16:49Z",
+   "read_at": "2026-11-30T21:12:31Z",
    "read_kind": "capture",
-   "cost_usd": 7.35,
-   "passed_at_read": 82,
+   "cost_usd": 7.83,
+   "passed_at_read": 83,
    "slo_queue": null,
    "scout": null,
    "spot_check": null,
@@ -4746,11 +4746,11 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 120,
-   "found": 103,
-   "extracted": 103,
+   "found": 111,
+   "extracted": 111,
    "errors": 0,
    "failed_checks": {
-    "coverage": 1,
+    "coverage": 9,
     "invented": 0,
     "arithmetic": 21,
     "repeated": 0,
@@ -4762,26 +4762,26 @@
    "capture_root": "https://gavilan.curriqunet.com/catalog/alias/2026-2027catalog",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 862.5,
-   "run": "44090922437",
+   "read_seconds": 1031.7,
+   "run": "46524199888",
    "levers": {
-    "program_course_file_check": 15,
-    "reader_page_search": 15,
+    "reader_page_search": 16,
+    "program_course_file_check": 7,
     "reader_page_assignment": 1
    },
    "collection": {
     "program_reader": {
-     "records": 103,
+     "records": 110,
      "models": {
-      "claude-opus-5-5": 103
+      "claude-opus-5-5": 110
      },
-     "run": "44090922437",
-     "at": "2026-11-17T13:16:49Z",
-     "cost_usd": 7.35,
+     "run": "46524199888",
+     "at": "2026-11-30T21:12:31Z",
+     "cost_usd": 7.83,
      "platform": "curriqunet"
     },
     "slo_read": null,
-    "plo_programs": 100,
+    "plo_programs": 104,
     "ppm_member": {
      "host": "gavilan.programmapper.com",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"
@@ -4807,10 +4807,10 @@
    "harvested": true,
    "slug": "glendale_community",
    "programs": 317,
-   "passing": 245,
-   "gap": 72,
+   "passing": 257,
+   "gap": 60,
    "causes": {
-    "no_closed_list": 49,
+    "no_closed_list": 37,
     "page_not_found": 23
    },
    "census_causes": {
@@ -4829,10 +4829,10 @@
    "outcomes_file": "kb/status/commons_data_programs/glendale_community.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-21T14:45:01Z",
+   "read_at": "2026-11-30T21:21:53Z",
    "read_kind": "capture",
-   "cost_usd": 16.04,
-   "passed_at_read": 219,
+   "cost_usd": 16.6,
+   "passed_at_read": 233,
    "slo_queue": null,
    "scout": {
     "recommendation": "capture",
@@ -4849,13 +4849,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 267,
-   "found": 242,
-   "extracted": 242,
+   "found": 256,
+   "extracted": 254,
    "errors": 0,
    "failed_checks": {
-    "coverage": 3,
-    "invented": 3,
-    "arithmetic": 20,
+    "coverage": 12,
+    "invented": 1,
+    "arithmetic": 9,
     "repeated": 0,
     "outcomes": 0
    },
@@ -4865,21 +4865,21 @@
    "capture_root": "https://catalog.glendale.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 4365.1,
-   "run": "44915445658",
+   "read_seconds": 4522.8,
+   "run": "46591171456",
    "levers": {
-    "program_course_file_check": 49,
+    "program_course_file_check": 37,
     "reader_page_search": 23
    },
    "collection": {
     "program_reader": {
-     "records": 242,
+     "records": 254,
      "models": {
-      "claude-opus-5-5": 242
+      "claude-opus-5-5": 254
      },
-     "run": "44915445658",
-     "at": "2026-11-21T14:45:01Z",
-     "cost_usd": 16.04,
+     "run": "46591171456",
+     "at": "2026-11-30T21:21:53Z",
+     "cost_usd": 16.6,
      "platform": "coursedog"
     },
     "slo_read": null,
@@ -10862,10 +10862,10 @@
    "harvested": true,
    "slug": "skyline",
    "programs": 144,
-   "passing": 50,
-   "gap": 94,
+   "passing": 81,
+   "gap": 63,
    "causes": {
-    "no_closed_list": 82,
+    "no_closed_list": 51,
     "page_not_found": 10,
     "places_none": 2
    },
@@ -10885,9 +10885,9 @@
    "outcomes_file": "kb/status/commons_data_programs/skyline.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-26T10:06:29Z",
+   "read_at": "2026-12-01T06:28:36Z",
    "read_kind": "capture",
-   "cost_usd": 3.46,
+   "cost_usd": 5.85,
    "passed_at_read": 42,
    "slo_queue": null,
    "scout": {
@@ -10905,13 +10905,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 58,
-   "found": 45,
-   "extracted": 48,
+   "found": 103,
+   "extracted": 79,
    "errors": 0,
    "failed_checks": {
-    "coverage": 5,
+    "coverage": 36,
     "invented": 0,
-    "arithmetic": 6,
+    "arithmetic": 8,
     "repeated": 0,
     "outcomes": 0
    },
@@ -10921,26 +10921,26 @@
    "capture_root": "https://catalog.skylinecollege.edu/current/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 2646.0,
-   "run": "45798037585",
+   "read_seconds": 2637.8,
+   "run": "46590587809",
    "levers": {
-    "program_course_file_check": 82,
+    "program_course_file_check": 51,
     "reader_page_search": 10,
     "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
-     "records": 48,
+     "records": 79,
      "models": {
-      "claude-opus-5-5": 48
+      "claude-opus-5-5": 79
      },
-     "run": "45798037585",
-     "at": "2026-11-26T10:06:29Z",
-     "cost_usd": 3.46,
+     "run": "46590587809",
+     "at": "2026-12-01T06:28:36Z",
+     "cost_usd": 5.85,
      "platform": "custom_html"
     },
     "slo_read": null,
-    "plo_programs": 40,
+    "plo_programs": 70,
     "ppm_member": {
      "host": "programmapper.skylinecollege.edu",
      "by": "programmapper.org/ppm-schools, copied 2026-10-21"

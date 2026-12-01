@@ -148,7 +148,9 @@ check([(y["holder"], y["taker"], y["applied"], y["holder_passes_live"]) for y in
       "a yield already applied counts as a yield: its holder filed page_claimed, named by the capture's account, the "
       "taker's took_from, or both: %r" % [both["yields"], by_acct["yields"], by_took["yields"]])
 # The same on Skyline's committed read, put in the state a filing of the yield leaves: 46296 and 32337 page_claimed,
-# the takers' answers naming them. The pages are gone from the field, and the census still counts both.
+# the takers' answers naming them. The pages are gone from the field, and the census still counts both. Since S759
+# (the fresh read 46590587809) the committed read is past that state: both takers are read from their found pages.
+# The takers go back to no_closed_list here, the state between the filing of a yield and the taker's own read.
 SKY = os.path.join(C.COLLEGE_DIR, "skyline")
 with open(os.path.join(SKY, "sources.json")) as fh:
     sky_src = json.load(fh)
@@ -156,8 +158,9 @@ with open(os.path.join(SKY, "capture.json")) as fh:
     sky_cap = json.load(fh)
 sky_pages = {x["control_number"]: (x.get("source") or {}).get("url") for x in sky_src}
 sky_after = [dict(x, method="page_claimed", source=None) if x["control_number"] in ("46296", "32337") else
-             dict(x, catalog_lookup={"result": "found", "took_from": {"10546": "46296", "10529": "32337"}[x["control_number"]],
-                                     "page": {"url": sky_pages[{"10546": "46296", "10529": "32337"}[x["control_number"]]]}})
+             dict(x, method="no_closed_list",
+                  catalog_lookup={"result": "found", "took_from": {"10546": "46296", "10529": "32337"}[x["control_number"]],
+                                  "page": {"url": sky_pages[{"10546": "46296", "10529": "32337"}[x["control_number"]]]}})
              if x["control_number"] in ("10546", "10529") else x for x in sky_src]
 sky_applied = N.college_census(sky_after, sky_cap, SKY)
 check(sorted((y["holder"], y["taker"], y["applied"]) for y in sky_applied["yields"])
@@ -277,13 +280,29 @@ for slug, holder, taker in RESOLVED_BY_RETARGET_S758:
     check("master-teacher" not in ((srcj[holder].get("source") or {}).get("url") or "")
           and (srcj[holder].get("source") or {}).get("retargeted"),
           "%s %s is retargeted off the page the lookup gave to %s (S758)" % (slug, holder, taker))
+# Filed in S759 (the found-page pass, 2026-12-01): three more leave the yield the way S754's two did. Each holder
+# stays page_claimed and the taker is read from the page the lookup found for it, with its record filed: Gavilan
+# 21277 Business, General (run 46524199888; 33048 held its page), Skyline 10529 Automotive Advanced Engine
+# Performance Technology (32337) and 10546 Dance A.A. (46296), both in the fresh read 46590587809.
+RESOLVED_BY_FILING_S759 = [("gavilan", "33048", "21277"), ("skyline", "32337", "10529"), ("skyline", "46296", "10546")]
+for slug, holder, taker in RESOLVED_BY_FILING_S759:
+    folder = os.path.join(ROOT, "kb", "program_requirements_college", slug)
+    capj = json.load(open(os.path.join(folder, "capture.json")))
+    claimed = {p.get("control_number") for p in capj.get("page_claimed") or []}
+    found = {p.get("control_number"): p for p in (capj.get("catalog_lookup") or {}).get("found_programs") or []}
+    rec = os.path.join(folder, "records", taker + ".json")
+    check(holder in claimed and taker in found and os.path.exists(rec)
+          and found[taker].get("url") == json.load(open(rec)).get("source_url"),
+          "%s %s stays page_claimed and %s holds the page the lookup found for it, with its record filed from it "
+          "(S759)" % (slug, holder, taker))
 expected = sorted((set(YIELDS_S668) | set(YIELDS_S753)) - set(RESOLVED_BY_CLAIM_S676) - set(RESOLVED_BY_NOT_FOUND_S677)
-                  - set(RESOLVED_BY_CLAIM_S754) - set(RESOLVED_BY_FILING_S757) - set(RESOLVED_BY_RETARGET_S758))
+                  - set(RESOLVED_BY_CLAIM_S754) - set(RESOLVED_BY_FILING_S757) - set(RESOLVED_BY_RETARGET_S758)
+                  - set(RESOLVED_BY_FILING_S759))
 moved = sorted((y["college"], y["holder"], y["taker"]) for y in sw["yield_list"])
 check(moved == expected and sw["yields"] == len(expected) and sw["yields_passing_moved"] == 0,
-      "the census yields exactly the 13 judged in S668 less the 3 resolved by a page claim in S676, Chaffey 18435 (S677) and the 2 resolved by a page claim in S754, plus the 4 judged in S753 less Marin's, filed in S757, Skyline's Dance "
-      "A.A. and Automotive Advanced Engine Performance Technology among them, whether a filing has applied them yet "
-      "or not: %r" % moved)
+      "the census yields exactly the 13 judged in S668 less the 3 resolved by a page claim in S676, Chaffey 18435 (S677) and the 2 resolved by a page claim in S754, plus the 4 judged in S753 less Marin's, filed in S757, and less "
+      "Gavilan's Business, General and Skyline's Dance A.A. and Automotive Advanced Engine Performance Technology, "
+      "filed in S759, whether a filing has applied the rest yet or not: %r" % moved)
 
 # ── S753 (lane 2, the matcher's fixes): each pattern that held a college under the floor, on a fixture, its limit, and
 # the committed census: every college a fix opened passes on merit, none that passed is lost, no false match anywhere.

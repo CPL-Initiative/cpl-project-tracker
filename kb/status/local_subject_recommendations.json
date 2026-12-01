@@ -58,16 +58,16 @@
   },
   "program_titles": {
    "one or mixed": {
-    "right": 1067,
-    "asked": 1920,
-    "share": 0.556,
+    "right": 1072,
+    "asked": 1921,
+    "share": 0.558,
     "score": 56
    },
    "several agree": {
-    "right": 688,
-    "asked": 1084,
+    "right": 696,
+    "asked": 1096,
     "share": 0.635,
-    "score": 63
+    "score": 64
    }
   },
   "sibling": {
@@ -1613,14 +1613,14 @@
      "code": "AC/R",
      "title": {
       "title": "Air Conditioning and Refrigeration",
-      "confidence": 81,
+      "confidence": 82,
       "from": "program_titles",
       "why": "program titles: 2 of 11 programs (several agree, right 64% of the time); course joins: 1 of 3 joined courses (few or mixed, right 49% of the time). The sources agree.",
       "also": [],
       "candidates": [
        {
         "title": "Air Conditioning and Refrigeration",
-        "confidence": 81,
+        "confidence": 82,
         "from": [
          "program_titles",
          "course_joins"
@@ -1946,7 +1946,7 @@
      "code": "AD ST",
      "title": {
       "title": "Addiction Studies Counseling",
-      "confidence": 63,
+      "confidence": 64,
       "from": "program_titles",
       "why": "program titles: 2 of 2 programs (several agree, right 64% of the time). Another source reads differently.",
       "also": [
@@ -1958,7 +1958,7 @@
       "candidates": [
        {
         "title": "Addiction Studies Counseling",
-        "confidence": 63,
+        "confidence": 64,
         "from": [
          "program_titles"
         ],
