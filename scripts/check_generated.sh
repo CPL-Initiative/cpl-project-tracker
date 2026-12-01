@@ -21,11 +21,28 @@ run() {
   printf '%-46s ' "$1"
   if out=$(eval "$2" 2>&1); then echo "ok"; else echo "STALE"; echo "$out" | tail -4 | sed 's/^/    /'; fail=1; fi
 }
-# A report line that never fails the gate. The dependency map is its one user (Sam, 2026-11-18).
+# A report line that never fails the gate: the dependency map (Sam, 2026-11-18) and the Commons data (S760).
 report() {
   printf '%-46s ' "$1"
   if eval "$2" >/dev/null 2>&1; then echo "ok"; else echo "$3"; fi
 }
+# The Commons data is main's to build (Sam, S760, 2026-12-01: "Stop committing commons_data.json in PRs. Rebuild it
+# on main in a job that runs after each merge, and have the PR checks build it but not commit it."). A branch whose
+# commits or index change kb/status/commons_data.json or kb/status/commons_data_programs/ against its merge base
+# with origin/main fails here, with the fix. Without origin/main, or with no merge base in a shallow clone, it passes:
+# js-tests.yml's gate fails such a pull request in CI. It runs first, before any check below touches the index.
+commons_data_left_to_main() {
+  git rev-parse -q --verify origin/main >/dev/null || return 0
+  local mb hit
+  mb=$(git merge-base origin/main HEAD 2>/dev/null) || return 0
+  hit=$(git diff --cached --name-only "$mb" -- kb/status/commons_data.json kb/status/commons_data_programs)
+  [ -z "$hit" ] && return 0
+  echo "$(echo "$hit" | wc -l) Commons data file(s) changed on this branch; .github/workflows/commons-data-main.yml builds them after each merge"
+  echo "fix: git fetch origin main && git merge origin/main, then (a conflict on these files included)"
+  echo "  git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs"
+  return 1
+}
+run "Commons data left to main" "commons_data_left_to_main"
 # The kb/status checks are the slow ones (mid_readiness ~25s, statewide_subject_codes ~20s, alone), so they start
 # here in the background and their lines print last, in this order. Every one is a --check: it writes nothing.
 st=$(mktemp -d); trap 'rm -rf "$st"' EXIT
@@ -49,8 +66,7 @@ srun "status: subject_courses/"                  "python3 kb/_build_subject_cour
 srun "status: stray_code_rescore"                "python3 kb/_stray_code_rescore.py --check"   # reads the subject-title CSVs (S749)
 srun "status: mq_view.json"                       "python3 kb/_mq_view.py --check"
 srun "status: csr_proposed_codes.json"            "python3 kb/_csr_propose_codes.py --check"
-# The harvest's committed-file builds.
-srun "status: commons_data.json"                  "python3 kb/_build_commons_data_status.py --check --quiet"
+# The harvest's committed-file builds. commons_data.json is a report line below: main builds it (S760).
 srun "status: program_discontinued.json"          "python3 kb/_program_discontinued.py --check"
 srun "status: program_ladders/"                   "python3 kb/_build_program_ladders.py --check"
 srun "status: program_certs/"                     "python3 kb/_build_program_certs.py --check"
@@ -64,6 +80,11 @@ run "docs index + catalogs"   "python3 kb/_build_docs_index.py --check"
 # leaves both map files as main has them; do not run the builder or commit its output.
 report "dependency map"       "python3 kb/_build_dependency_map.py --check" \
   "behind this tree (notice only: the main job rebuilds it within the hour; do not commit it)"
+# The Commons data, with its per-college sidecars, is a report line too (Sam, S760, 2026-12-01).
+# .github/workflows/commons-data-main.yml rebuilds it after each merge, and js-tests.yml builds it in the runner
+# before the tests that read it. A PR leaves both paths as main has them; the guard at the top fails one that does not.
+report "status: commons_data.json"   "python3 kb/_build_commons_data_status.py --check --quiet" \
+  "behind this tree (notice only: the main job rebuilds it after each merge; do not commit it)"
 run "re-mint blast radius"    "python3 kb/_build_remint_blast_radius.py --check"
 run "docs corpus lint"        "python3 tests/docs_audit_test.py"
 run "docs index builder"      "python3 tests/docs_index_build_test.py"
@@ -148,4 +169,4 @@ if [ "$fail" -ne 0 ]; then
   echo "  _subject_sources.py, _mq_view.py, _csr_propose_codes.py"
   exit 1
 fi
-echo "All generated files are current (the dependency map is the main job's to rebuild)."
+echo "All generated files are current (the dependency map and the Commons data are main's jobs to rebuild)."

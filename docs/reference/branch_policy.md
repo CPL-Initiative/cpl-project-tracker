@@ -44,6 +44,20 @@ related:
   post-merge dispatch is now the DEFAULT: merge the code-only PR, dispatch
   the workflow, let the runner publish artifacts. Manual artifact commits
   only when the workflow itself is broken.
+- **The Commons data is built on main, never in a PR (Sam, S760, 2026-12-01):** *"Stop committing
+  commons_data.json in PRs. Rebuild it on main in a job that runs after each merge, and have the PR checks
+  build it but not commit it. That ends the conflict chain between #4037, #4040 and #4041."* Every load PR
+  rebuilt `kb/status/commons_data.json` and its sidecars under `kb/status/commons_data_programs/`, so each
+  merge made the other open load PRs conflict. `.github/workflows/commons-data-main.yml` now rebuilds both
+  after each push to main and commits them when they changed (written_at aside), resetting onto a newer main
+  and rebuilding after a lost push, never forcing; it holds while a Harvest gap census run on main is filing
+  those files and runs again when the census ends. `js-tests.yml` builds them in the runner, uncommitted,
+  before the suite shards, every lints shard and the fast set, and its gate fails a pull request that changes
+  either path. `scripts/check_generated.sh` reports them on a notice line and fails a branch that commits
+  them, with the fix: merge `origin/main`, then
+  `git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs`.
+  The dependency map follows the same rule (Sam, 2026-11-18). Pinned by
+  `tests/commons_data_main_built_test.py`.
 - **Sam's one-time repo toggles — ALL SET 2026-06-11:** ① **Allow
   auto-merge** ✅ (a session can `enable_pr_auto_merge` after marking ready);
   ② **Automatically delete head branches** ✅ (the post-merge 403 branch
