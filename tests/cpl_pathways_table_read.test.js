@@ -184,7 +184,7 @@ function pickRecord(w, root, title) {
     const card = root.querySelector(".cplpw-rprog");
     check("(c) the record renders", !!card && /Table Program Two/.test(card.textContent));
     check("(c) the row's checked wins over the build's copy (built checked, row unchecked)",
-      !!card && /Not yet confirmed/.test(card.textContent) && !/Checked record/.test(card.textContent), card && card.textContent.slice(0, 200));
+      !!card && /Confidence \d+ of 100/.test(card.textContent) && !/Not yet confirmed|Checked record/.test(card.textContent), card && card.textContent.slice(0, 200));
     // opening it again reads nothing
     const n = f.calls.length;
     pickRecord(w, root, "Table Program One");

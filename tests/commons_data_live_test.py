@@ -507,8 +507,23 @@ check("(7) the push keeps the one concurrency group", wf.get("concurrency", {}).
 # S678 (COBIx's item 1b): dispatch-only let the live counts go unread from Nov 13 to 17, so it also runs on one daily
 # schedule; a schedule runs on main, where the keyed job is allowed, and passes no input (accept_active_shift stays off).
 _on = wf.get(True) or wf.get("on") or {}
-check("(7) the workflow runs on dispatch and one daily schedule", sorted(_on.keys()) == ["schedule", "workflow_dispatch"]
+check("(7) the workflow runs on dispatch, one daily schedule and a land of records on main", sorted(_on.keys()) == ["push", "schedule", "workflow_dispatch"]
       and [c.get("cron") for c in _on["schedule"]] == ["47 17 * * *"])
+# COB-30 item 2 (Sam's note of 2026-11-30): a land of records reaching main restamps the census, the headline's day and
+# collected_first; only main, only the records paths, and the nightly stays.
+_push = _on.get("push") or {}
+check("(7) ⭐ a push runs the census only on main and only when records change", _push.get("branches") == ["main"]
+      and _push.get("paths") == ["kb/program_requirements_college/*/records/**"] and not _push.get("tags"), _push)
+_steps_txt = json.dumps(steps)
+check("(7) ⭐ a land's run restamps the headline's day and collected_first, and says it was a land in its commit",
+      "queue_status.py --headline-from-census" in _steps_txt and "_collected_first_listed.py" in _steps_txt
+      and "github.event_name == 'push'" in wf_text and "a land of records" in wf_text)
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import queue_status as _QS  # noqa: E402
+_rerun = _QS.add_headline([{"day": "2026-11-29", "active": 1, "complete": 5, "colleges": 2, "counting_change": "a rule"},
+                           {"day": "2026-11-30", "active": 1, "complete": 6, "colleges": 2}], "2026-11-30", 1, 9, 2, gaps_noted=3)
+check("(7) ⭐ a land's rerun replaces its own day's headline row and adds no counting-change day",
+      [r["day"] for r in _rerun] == ["2026-11-29", "2026-11-30"] and _rerun[-1]["complete"] == 9 and "counting_change" not in _rerun[-1], _rerun)
 inp = ((wf.get(True) or wf.get("on") or {})["workflow_dispatch"] or {}).get("inputs", {}).get("accept_active_shift") or {}
 builder_step = steps[bi[0]]
 check("(7) ⭐ accept_active_shift is a boolean dispatch input, default false, reaching the builder through env and logged",

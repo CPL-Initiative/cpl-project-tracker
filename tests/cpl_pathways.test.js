@@ -622,8 +622,10 @@ check("boot lazy-loads the current-course catalog", /loadScript\("cpl_coci_cours
     !!col && col.value === "" && /Every college, every program/.test(root.textContent) && !!root.querySelector("#cplpw-list") && !root.querySelector(".cplpw-stagebanner"));
   check("the select lists each pathway's college", ["Cerritos College", "Foothill College", "Crafton Hills"].every(c => Array.from(col.options).some(o => o.value === c)));
   DRIVE.chooseCollege(w, root, "Foothill College");
-  check("a college shows its head, six figure cards and its List",
-    /Foothill College/.test(root.querySelector(".cplpw-h").textContent) && root.querySelectorAll(".cplpw-card").length === 6 &&
+  // Five cards: the Confirmed card is dropped, since a person's confirm is never a count on the front (Sam, 2026-11-30,
+  // call 3; S758). The List keeps its Confirmed filter as provenance.
+  check("a college shows its head, five figure cards (no Confirmed card) and its List",
+    /Foothill College/.test(root.querySelector(".cplpw-h").textContent) && root.querySelectorAll(".cplpw-card").length === 5 &&
     DRIVE.listTitles(root).join("|") === "Respiratory Care");
   check("directory row carries current and adoptable CPL courses (1 here, 1 more by adoption)", (function () {
     var tr = DRIVE.titleButtons(root)[0].closest("tr"); var t = tr ? tr.textContent : "";
