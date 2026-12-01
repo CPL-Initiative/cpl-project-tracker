@@ -2,19 +2,22 @@
  "college": "Irvine Valley College",
  "programs": 171,
  "with_closed_list": 146,
- "found": 144,
- "extracted": 144,
+ "found": 155,
+ "extracted": 155,
  "errors": 0,
- "passed_machine_checks": 122,
+ "passed_machine_checks": 131,
  "failed": {
-  "coverage": 3,
+  "coverage": 13,
   "invented": 1,
-  "arithmetic": 19,
+  "arithmetic": 11,
   "repeated": 0,
   "outcomes": 1
  },
- "cost_usd": 11.02,
- "cost_per_program": 0.0766,
+ "cost_usd_run": 2.39,
+ "cost_usd_filed": 11.6,
+ "cost_per_program": 0.0748,
+ "extract_calls": 26,
+ "extract_failed": [],
  "not_found": [
   {
    "control_number": "32814",
@@ -40,8 +43,9 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
   }
  ],
- "run": "39539599944"
+ "run": "46590378324"
 }
