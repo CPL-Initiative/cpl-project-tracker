@@ -6,7 +6,7 @@
   "the outcomes comparison ran on the current reads, and no strong or partial split waits on an answer"
  ],
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-11-30 06:19",
+  "members": "unified_courses_members.js generated 2026-12-01 02:37",
   "courses": "kb/status/subject_courses/<slug>.json",
   "decisions": "kb/status/subject_decisions.json",
   "subject_map": "kb/reference/subject_discipline_map.json",
@@ -613,7 +613,7 @@
      "held_members": {},
      "codes": {
       "ELEC": 1,
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "splits along code",
      "outcomes": null,
@@ -630,7 +630,7 @@
       "call below Confident": 2
      },
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -890,7 +890,7 @@
       "no noncredit category": 1
      },
      "codes": {
-      "OLAD": 3
+      "VOCE": 3
      },
      "shape": "one code",
      "outcomes": null,
@@ -918,7 +918,7 @@
      "settled": 3,
      "held_members": {},
      "codes": {
-      "OLAD": 2,
+      "VOCE": 2,
       "HVAC": 1
      },
      "shape": "splits along code",
@@ -991,7 +991,7 @@
       "category has no common code": 1
      },
      "codes": {
-      "OLAD": 2
+      "VOCE": 2
      },
      "shape": "one code",
      "outcomes": null,
@@ -1272,7 +1272,7 @@
      "settled": 2,
      "held_members": {},
      "codes": {
-      "OLAD": 1,
+      "VOCE": 1,
       "ELEC": 1
      },
      "shape": "splits along code",
@@ -1305,7 +1305,7 @@
       "call below Confident": 1
      },
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -1421,7 +1421,7 @@
      "settled": 2,
      "held_members": {},
      "codes": {
-      "OLAD": 1,
+      "VOCE": 1,
       "ELEC": 1
      },
      "shape": "splits along code",
@@ -1502,7 +1502,7 @@
      "settled": 2,
      "held_members": {},
      "codes": {
-      "OLAD": 2
+      "VOCE": 2
      },
      "shape": "one code",
      "outcomes": null,
@@ -1550,7 +1550,7 @@
       "no noncredit category": 1
      },
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -1572,7 +1572,7 @@
      "settled": 2,
      "held_members": {},
      "codes": {
-      "OLAD": 2
+      "VOCE": 2
      },
      "shape": "one code",
      "outcomes": null,
@@ -1626,7 +1626,7 @@
      "settled": 3,
      "held_members": {},
      "codes": {
-      "OLAD": 3
+      "VOCE": 3
      },
      "shape": "one code",
      "outcomes": null,
@@ -1752,7 +1752,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -1797,7 +1797,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -1864,7 +1864,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -1945,7 +1945,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2012,7 +2012,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2086,7 +2086,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2101,7 +2101,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2116,7 +2116,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2131,7 +2131,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2146,7 +2146,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2161,7 +2161,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2176,7 +2176,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2191,7 +2191,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2206,7 +2206,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2287,7 +2287,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2369,7 +2369,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2384,7 +2384,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2421,7 +2421,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2436,7 +2436,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2473,7 +2473,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2488,7 +2488,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2599,7 +2599,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2636,7 +2636,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2651,7 +2651,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2666,7 +2666,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2681,7 +2681,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2696,7 +2696,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
@@ -2741,7 +2741,7 @@
      "settled": 1,
      "held_members": {},
      "codes": {
-      "OLAD": 1
+      "VOCE": 1
      },
      "shape": "one code",
      "outcomes": null,
