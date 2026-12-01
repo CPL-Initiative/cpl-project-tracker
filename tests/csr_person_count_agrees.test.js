@@ -1,4 +1,4 @@
-// The Commons' "confirmed by a person" count and the Subjects List's "Confirmed by a person" filter count the same MQ
+// Formerly the Commons' person pair (pair[1], gone since S758) against the Subjects List's "Confirmed by a person" filter count the same MQ
 // disciplines (#3555). The nightly click-through of Nov 26 and 27, 2026 found the Commons at 137 and the List at 138:
 // the Commons builder (kb/_build_commons_status.py, row_subjects) counted a discipline confirmed only when its source
 // was curator_override, while the List (isConfirmed in canonical_subj4.js) counts any four-letter code with a review
@@ -51,12 +51,13 @@ const countOf = (s) => { const m = /\((\d[\d,]*)\)$/.exec(s); return m ? Number(
   const row = built(SEED);
   const t = H.boot({ seed: SEED, hash: "#canonical-subj4/list/person" });
   await H.settle(); await H.settle();
-  const person = row.pair[1];
+  // The row writes one pair since S758 (Sam, 2026-11-30): no builder person pair to compare, so the List's own
+  // filter and its rows are the check.
   const word = filterWord(t, /^Confirmed by a person/);
-  check("(1) ⭐ the builder's person count equals the List's Confirmed by a person filter", person.n === countOf(word) && person.n === 2,
-    "builder " + person.n + ", List " + word);
+  check("(1) ⭐ the List's Confirmed by a person filter counts the two a person picked", countOf(word) === 2, "List " + word);
   check("(1) and the List's rows on that filter are the same disciplines", t.titles().sort().join("|") === "Cabinet Making|Flight Attendant Training", t.titles().join("|"));
-  check("(1) the person pair still opens that filter", person.open === "#canonical-subj4/list/person", person.open);
+  check("(1) the row writes its first pair alone, with no person pair (S758)", row.pair.length === 1, JSON.stringify(row.pair));
+  check("(1) the filter's count equals its rows", countOf(word) === t.titles().length, word + " vs " + t.titles().length);
   const conf = filterWord(t, /^Confirmed \(/);
   check("(1) the builder's confirmed count equals the List's Confirmed filter", row.facts.confirmed === countOf(conf) && row.facts.confirmed === 4,
     "builder " + row.facts.confirmed + ", List " + conf);
@@ -66,12 +67,10 @@ const countOf = (s) => { const m = /\((\d[\d,]*)\)$/.exec(s); return m ? Number(
 
   // ── (3) the committed files ──
   const seed = JSON.parse(fs.readFileSync("kb/discipline_canonical_subj4.json", "utf8"));
-  const CM = JSON.parse(fs.readFileSync("kb/status/commons.json", "utf8"));
-  const subj = CM.rows.find((r) => r.key === "subjects");
   const c = H.boot({ seed: seed, hash: "#canonical-subj4/list/person" });
   await H.settle(); await H.settle();
   const cw = filterWord(c, /^Confirmed by a person/);
-  check("(3) ⭐ the committed Commons file's person count equals the List's filter on the committed seed",
-    !!subj && subj.pair[1].n === countOf(cw), "Commons " + (subj && subj.pair[1].n) + ", List " + cw);
+  check("(3) ⭐ on the committed seed, the List's Confirmed by a person filter count equals its rows",
+    countOf(cw) !== null && countOf(cw) === c.titles().length, "List " + cw + ", rows " + c.titles().length);
   H.report(results);
 })().catch((e) => { console.error(e); process.exit(1); });

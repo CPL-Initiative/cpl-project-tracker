@@ -73,13 +73,35 @@ check({(e["slug"], e["cn"]) for e in built["programs"] if e["verdict"] == "RETIR
 # ── 2. which rows pin ──
 P = [e for e in built["programs"] if e["action"] == "pin"]
 by_action = built["actions"]
-check(by_action == {"already_read": 9, "ge_pattern_collected": 2, "listed_twice": 18, "not_in_catalog": 28,
-                    "pin": 56, "retire": 7},
-      "56 pins (49 EXACT, 7 CLOSE); 9 already read from their page, 18 on a page another program holds, 2 GE "
-      "patterns, 7 retired, 28 not listed: %r"
+check(by_action == {"already_read": 9, "ge_pattern_collected": 2, "held_parent_page": 2, "listed_twice": 18,
+                    "not_in_catalog": 28, "pin": 54, "retire": 7},
+      "54 pins (49 EXACT, 5 CLOSE); 9 already read from their page, 18 on a page another program holds, 2 on a "
+      "parent page (Taft, S758), 2 GE patterns, 7 retired, 28 not listed: %r"
       % by_action)
-check(sum(1 for e in P if e["verdict"] == "EXACT") == 49 and sum(1 for e in P if e["verdict"] == "CLOSE") == 7,
+check(sum(1 for e in P if e["verdict"] == "EXACT") == 49 and sum(1 for e in P if e["verdict"] == "CLOSE") == 5,
       "the pins are EXACT and CLOSE rows alone")
+# S758 (Sam's afternoon note, Part 5 item 3): a parent or department index is never pinned as the program's page.
+held = {e["cn"]: e for e in built["programs"] if e["action"] == "held_parent_page"}
+check(set(held) == {"46197", "46319"} and all(e["slug"] == "taft" and "pin" not in e and "holder" not in e
+                                               and e.get("child_candidate") for e in held.values()),
+      "Taft 46197 and 46319 are held on their parent pages: no pin, no listed_twice holder, a child candidate named")
+check("stale or renamed" in held["46197"].get("state_title_note", ""),
+      "46197's stale or renamed state title is recorded")
+# Part 5 item 2: the shape and the note the reads carry.
+by_cn = {(e["slug"], e["cn"]): e for e in built["programs"]}
+check(by_cn[("mission", "18067")].get("shape") == "ge_pointer" and by_cn[("mission", "18067")]["action"] == "pin",
+      "Mission 18067 is pinned with the GE-pointer shape")
+check(by_cn[("hartnell", "19518")]["pin"].get("note", "").startswith("list unverified"),
+      "Hartnell 19518's pin carries the list-unverified note")
+READY = {"citrus": {"11234", "11240", "31430", "31431", "36543", "44410", "44462", "46167"},
+         "diablo_valley": {"12143", "12144", "18918", "31151", "39371", "39430", "43757", "46431"},
+         "los_medanos": {"36611", "36616", "38619", "39636", "39637", "42909", "45774"}, "mission": {"06325"}}
+ready = [by_cn[(s_, c)] for s_, cs in READY.items() for c in cs]
+check(len(ready) == 24 and all(e["action"] == "pin" for e in ready)
+      and sum(e["verdict"] == "EXACT" for e in ready) == 20 and sum(e["verdict"] == "CLOSE" for e in ready) == 4,
+      "the note's 24 ready pins are pinned: 20 EXACT, 4 CLOSE")
+check(by_cn[("diablo_valley", "39430")]["pin"].get("printed_title") == "Photography",
+      "DVC 39430 binds on the heading as printed (Photography), the state's typo kept on the record")
 check(all(e["url"] and e["url"].startswith(("http://", "https://")) for e in P)
       and all(e["pin"]["round"] == CR.ROUND_ID and e["pin"]["url"] == e["url"] for e in P),
       "each pin names its row's catalog address and the round")

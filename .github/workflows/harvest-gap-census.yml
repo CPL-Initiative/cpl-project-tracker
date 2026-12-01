@@ -23,6 +23,16 @@ on:
   # A schedule runs on the default branch, so the live-counts job runs too.
   schedule:
     - cron: '47 17 * * *'
+  # A land of records reaching main restamps the same day (COB-30, Sam's note of 2026-11-30, item 2): the census, the
+  # headline's day and collected_first run again, so the Phase 1 Dates widget shows the land without waiting for
+  # the next 9:47 AM PT run. The nightly stays the official live census. A rerun replaces its day's headline row and
+  # keeps any counting_change mark on it (scripts/queue_status.py add_headline), so a land never adds a rule day and
+  # never moves the pace by a counting change. A push made with the workflow token (this job's own commit) starts
+  # no run, so the census never retriggers itself.
+  push:
+    branches: [main]
+    paths:
+      - 'kb/program_requirements_college/*/records/**'
   workflow_dispatch:
     inputs:
       # COBIx, 6857150335 on #3232: the Commons live counts compare a read's Active programs with the last good
@@ -158,7 +168,7 @@ jobs:
           # Each cause's programs, one file per college (S649); -A files a college's file removed as well as written.
           if [ -d kb/status/commons_data_programs ]; then git add -A kb/status/commons_data_programs; fi
           if git diff --cached --quiet; then echo "nothing to file"; exit 0; fi
-          git commit -m "Harvest gap census (run ${{ github.run_id }})"
+          git commit -m "Harvest gap census (run ${{ github.run_id }}${{ github.event_name == 'push' && ', a land of records' || '' }})"
           for i in 1 2 3 4; do
             git push origin "HEAD:${{ github.ref_name }}" && exit 0
             sleep $((i * 5)); git pull --rebase origin "${{ github.ref_name }}"

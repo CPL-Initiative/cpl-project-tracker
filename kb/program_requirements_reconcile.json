@@ -1129,6 +1129,15 @@
    ]
   },
   "Orange Coast College": {
+   "added_programs_why": "S758 (Sam, afternoon note of 2026-11-30, part 3): add Mathematics 2.0, control number 46863, to the harvest; keep Mathematics 32235 a named gap (named_gaps_s727.json, successor_printed), held out of the lookup's false-0 rule and never retargeted to 46863's page. The harvest's read of the state's programs does not list 46863, so this entry adds it (kb/_program_requirements_college.py with_added_programs) with no closed list, and the catalog lookup reads it from its own page. Reversible by deleting the entry.",
+   "added_programs": {
+    "46863": {
+     "title": "Mathematics 2.0",
+     "award": "A.S. T Degree",
+     "url": "https://catalog.cccd.edu/orange-coast/pathways/math-science-engineering/mathematics/mathematics-associate-science-degree-transfer-ast/",
+     "evidence": "The page prints Control Number 46863, Mathematics 2.0, Associate in Science Degree for Transfer, with a calculus core (MATH A180, A185, A280, A285)."
+    }
+   },
    "why": "Orange Coast's degree pages print their totals on the REQUIREMENTS tab, which the reading took the major from and often left the rest of (S395: 41 associate-degree records named the degree total and the OCC AS GE pattern but no units for it). College page read 38752570705 (Management and Leadership Studies A.S., 03961, and Accounting A.S.) reads the tab's textContent: \"Total Major Units36 - 37 OCC AS General Education 1,2up to 21 Transferable electives as needed to satisfy unit requirementsvaries Total Minimum Degree Units - OCC AS GE60\", footnote 1 \"Some program major units may also meet GE requirements\" and footnote 2 \"Cal-GETC pattern (up to 34 units) may be substituted\". So the 60 is a minimum and electives make it up. \"Up to 21\" is a maximum: a major course may also meet GE, so the step sets the GE units' max to 21 and leaves its min unstated (the scorer reads the span as 21, the most the pattern asks, and the electives make up the rest of the 60). S396 SkyJacaranda, 2026-10-16. S639 (harvest side session), 2026-11-12: of 80 failing filed records, 51 were degrees reading incomplete, and 62 of the 80 still carried the S395 extraction (38670927724): read before these steps existed, and last reconciled by 38843379313 on the visible text alone, without the hidden REQUIREMENTS tab. A capture-view page read of eight failing pages (college page read 43134559539, kb/college_reads/orange_coast_degree_totals.json) printed the tab as the capture now reads it (innerText plus tabs) and four wordings the steps missed. (1) Accounting A.S. 03960: 'OCC AS General Education 1,2<tab>Up to 21', a capital U the step's 'up to 21' never matched. (2) Film & Television A.A. 03967: 'Program Major Units<tab>29', 'OCC AA General Education and Multicultural Requirements 2,3,4<tab>Up to 27', 'Degree-applicable electives to satisfy unit requirement<tab>Varies', 'Total Minimum Degree Units - OCC AA GE<tab>60', footnote 'Some program major units may also meet GE requirements'. (3) Airframe & Powerplant A.S. 03977 and 08626: 'Total Major Units<tab>63', 'OCC AS General Education 1<tab>21', 'Total Units<tab>84', with no 'up to' and no minimum: the GE is 21 and the 84 exact. Radiologic Technology A.S. 04008: 'Total Program Units<tab>67.5', 'General Education Breadth for AS Degree: 21 units 2, 3<tab>18.0' (footnote 2: 'subtotal has double-counted units removed'), 'Total Units<tab>85.5'. (4) Journalism AA-T 32179: 'Total Major Units<tab>19-21', 'California General Education Transfer Curriculum (Cal-GETC) 1<tab>up to 34', 'Transferable electives as needed to satisfy unit requirement<tab>Varies', 'Total Degree Units<tab>60'. So the steps read Up or up; Program Major Units and Total Program Units beside Total Major Units; OCC AA GE beside OCC AS GE; the A.A.'s 'up to 27' as a maximum the way the A.S.'s 'up to 21' is read (local A.A. only); an exact 21 and the figure the GE Breadth line prints; a transfer degree's 'up to 34' as a maximum (transfer only); and a 'Total Units' or 'Total Degree Units' line as the degree total only on the line after the GE line (or after the electives line that follows it): a prerequisite list prints its own 'Total Units 9.5' (Radiologic Technology) and the PROGRAM SEQUENCE tab a sequence's 'Total Units 60-61' (Accounting). The electives step now reads local degrees only: a transfer degree's 60 is made up by transferable electives already (Sheet 81 card 2), and the flag would hold three passing AA-T and AS-T records whose span holds the 60 (32231, 32804, 35503) to the electives branch, which fails a span the 60 sits inside. Every figure is one the page prints; none is summed. Reversible by restoring this entry's S396 steps.",
    "awards": "associate",
    "steps": [
@@ -2706,7 +2715,272 @@
      "evidence": "Hybrid, Electric, and Alternative Fuels Certificate of Achievement 43993: its own page, linked from Programs of Study as 'Hybrid, Electric, and Alternative Fuels Certificate of Achievement' (college page read 45772237973) and read as the capture reads it (run 45772822110): the heading 'Hybrid, Electric, and Alternative Fuels Certificate of Achievement', 'Required Core: 18 units' and 'Total Units: 18'. The filed capture handed it the degree's page 'Hybrid, Electric, and Alternative Fuels, AS' (poid 3729), so its record placed none of its courses. The Certificate of Accomplishment of nearly the same name (poid 3684) is another award."
     }
    },
-   "site_pages_why": "S739 (the pooled reading's next; the gap census's reader_page_assignment lever): El Camino's catalog gives each of these four certificates a page of its own, and the capture handed each its sister degree's page, which prints the degree alone. Each is pinned to its own page; a pin binds only where the capture reads that page and its heading prints the title with its award, and a refused pin reads the program from no page. The capture's Acalog road does not read site_pages yet (kb/_program_requirements_college.py sets site_pins for curriQunet, eLumen and the sitemap roads alone): read 45773663927 (only= the four, extract 1) filed no site_pins account, bound each certificate to its degree page as before and sent none, at $0. The pins bind once the Acalog road reads them, a reader change with its own second reader; until then they move nothing. Reversible by deleting this entry. S741 (lane 2's cheap piles): the Photography certificate 19883 is the same case (the capture bound it to 'Photography, AS', poid 3639); page read 45953358884 followed Programs of Study to its own page, poid 3640, and it is pinned there."
+   "site_pages_why": "S739 (the pooled reading's next; the gap census's reader_page_assignment lever): El Camino's catalog gives each of these four certificates a page of its own, and the capture handed each its sister degree's page, which prints the degree alone. Each is pinned to its own page; a pin binds only where the capture reads that page and its heading prints the title with its award, and a refused pin reads the program from no page. The capture's Acalog road does not read site_pages yet (kb/_program_requirements_college.py sets site_pins for curriQunet, eLumen and the sitemap roads alone): read 45773663927 (only= the four, extract 1) filed no site_pins account, bound each certificate to its degree page as before and sent none, at $0. The pins bind once the Acalog road reads them, a reader change with its own second reader; until then they move nothing. Reversible by deleting this entry. S741 (lane 2's cheap piles): the Photography certificate 19883 is the same case (the capture bound it to 'Photography, AS', poid 3639); page read 45953358884 followed Programs of Study to its own page, poid 3640, and it is pinned there.",
+   "course_renumbers": {
+    "BUS 101": "BUS 25",
+    "BUS 107": "BUS 27",
+    "BUS 108": "BUS 28",
+    "BUS 109": "BUS 29",
+    "BUS 110": "BUS 14",
+    "BUS 119": "BUS 19",
+    "BUS 120": "BUS 20",
+    "BUS 121": "BUS 21",
+    "BUS 122": "BUS 22",
+    "BUS 126": "BUS 11",
+    "BUS 150": "BUS 1A",
+    "BUS 151": "BUS 1B",
+    "BUS 152": "BUS 2A",
+    "BUS 153": "BUS 2B",
+    "BUS 157": "BUS 4",
+    "BUS 160": "BUS 5A",
+    "BUS 165A": "BUS 3",
+    "NESL 51A": "ESL 41A",
+    "NESL 51B": "ESL 41B",
+    "NESL 51C": "ESL 41C"
+   },
+   "course_renumbers_cited": [
+    {
+     "printed": "BUS 101",
+     "file": "BUS 25",
+     "title": "Introduction to Business",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 02489, 19860 (extraction-time text, runs 46322570435) print BUS 101 Introduction to Business at 3.0 units where the state's file lists BUS 25 Introduction to Business at 3.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 107",
+     "file": "BUS 27",
+     "title": "Effective English for Business",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 02489 (extraction-time text, runs 46322570435) print BUS 107 Effective English for Business at 3.0 units where the state's file lists BUS 27 Effective English for Business at 3.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 108",
+     "file": "BUS 28",
+     "title": "Written Business Communications",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 02489, 19860, 37191 (extraction-time text, runs 46322570435) print BUS 108 Written Business Communications at 3.0 units where the state's file lists BUS 28 Written Business Communications at 3.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 109",
+     "file": "BUS 29",
+     "title": "Oral Business Communications",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 02489, 19860, 37191 (extraction-time text, runs 46322570435) print BUS 109 Oral Business Communications at 3.0 units where the state's file lists BUS 29 Oral Business Communications at 3.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 110",
+     "file": "BUS 14",
+     "title": "Marketing",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 15492 (extraction-time text, runs 46322570435) print BUS 110 Marketing at 3.0 units where the state's file lists BUS 14 Marketing at 3.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 119",
+     "file": "BUS 19",
+     "title": "Principles of Retailing Management",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 15492 (extraction-time text, runs 46322570435) print BUS 119 Principles of Retailing Management at 3.0 units where the state's file lists BUS 19 Principles of Retailing Management at 3.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 120",
+     "file": "BUS 20",
+     "title": "Business Management",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 02489, 15492, 19860 (extraction-time text, runs 46322570435) print BUS 120 Business Management at 3.0 units where the state's file lists BUS 20 Business Management at 3.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 121",
+     "file": "BUS 21",
+     "title": "Human Resources Management",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 02489, 15492, 19860 (extraction-time text, runs 46322570435) print BUS 121 Human Resources Management at 3.0 units where the state's file lists BUS 21 Human Resources Management at 3.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 122",
+     "file": "BUS 22",
+     "title": "Human Relations in Organizations",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 02489, 15492, 19860, 37191 (extraction-time text, runs 46322570435) print BUS 122 Human Relations in Organizations at 3.0 units where the state's file lists BUS 22 Human Relations in Organizations at 3.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 126",
+     "file": "BUS 11",
+     "title": "Accounting for Small Business",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 02489 (extraction-time text, runs 46322570435) print BUS 126 Accounting for Small Business at 3.0 units where the state's file lists BUS 11 Accounting for Small Business at 3.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 150",
+     "file": "BUS 1A",
+     "title": "Financial Accounting",
+     "units": 4.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 15492, 19859, 40200, 40201 (extraction-time text, runs 46322570435) print BUS 150 Financial Accounting at 4.0 units where the state's file lists BUS 1A Financial Accounting at 4.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 151",
+     "file": "BUS 1B",
+     "title": "Managerial Accounting",
+     "units": 4.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 19859 (extraction-time text, runs 46322570435) print BUS 151 Managerial Accounting at 4.0 units where the state's file lists BUS 1B Managerial Accounting at 4.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 152",
+     "file": "BUS 2A",
+     "title": "Intermediate Accounting",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 19859 (extraction-time text, runs 46322570435) print BUS 152 Intermediate Accounting I at 3.0 units where the state's file lists BUS 2A Intermediate Accounting at 3.0 units; the title and units agree once the catalog's ordinal or its 'Noncredit' prefix is set aside. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 153",
+     "file": "BUS 2B",
+     "title": "Intermediate Accounting",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 19859 (extraction-time text, runs 46322570435) print BUS 153 Intermediate Accounting II at 3.0 units where the state's file lists BUS 2B Intermediate Accounting at 3.0 units; the title and units agree once the catalog's ordinal or its 'Noncredit' prefix is set aside. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 157",
+     "file": "BUS 4",
+     "title": "Cost Accounting",
+     "units": 3.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 19859 (extraction-time text, runs 46322570435) print BUS 157 Cost Accounting at 3.0 units where the state's file lists BUS 4 Cost Accounting at 3.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 160",
+     "file": "BUS 5A",
+     "title": "Income Tax Accounting",
+     "units": 4.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 19859, 40200 (extraction-time text, runs 46322570435) print BUS 160 Income Tax Accounting at 4.0 units where the state's file lists BUS 5A Income Tax Accounting at 4.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "BUS 165A",
+     "file": "BUS 3",
+     "title": "QuickBooks",
+     "units": 2.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 40200, 40201 (extraction-time text, runs 46322570435) print BUS 165A QuickBooks at 2.0 units where the state's file lists BUS 3 QuickBooks at 2.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "NESL 51A",
+     "file": "ESL 41A",
+     "title": "Introduction to English in Conversation",
+     "units": 0.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 39004 (extraction-time text, runs 46322570435) print NESL 51A Introduction to English in Conversation at 0.0 units where the state's file lists ESL 41A Introduction to English in Conversation at 0.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "NESL 51B",
+     "file": "ESL 41B",
+     "title": "Intermediate Listening, Speaking, and Pronunciation",
+     "units": 0.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 39004 (extraction-time text, runs 46322570435) print NESL 51B Intermediate Listening, Speaking and Pronunciation at 0.0 units where the state's file lists ESL 41B Intermediate Listening, Speaking, and Pronunciation at 0.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    },
+    {
+     "printed": "NESL 51C",
+     "file": "ESL 41C",
+     "title": "Advanced Listening, Speaking, and Pronunciation",
+     "units": 0.0,
+     "session": "S758",
+     "date": "2026-11-30",
+     "catalog_sources": [
+      "filed_record"
+     ],
+     "evidence": "The filed records 39004 (extraction-time text, runs 46322570435) print NESL 51C Noncredit Advanced Listening, Speaking and Pronunciation at 0.0 units where the state's file lists ESL 41C Advanced Listening, Speaking, and Pronunciation at 0.0 units; the title and units agree. Not confirmed live: the catalog answered HTTP 500 to COBIx's re-fetch (Sam's afternoon note, 2026-11-30, Part 5 item 5), and S758's sandbox could not reach it; a live re-fetch confirms the pair before any reread."
+    }
+   ],
+   "course_renumbers_why": "S758 (Sam's afternoon note, 2026-11-30, Part 5 item 5): El Camino renumbered its business and noncredit ESL courses (BUS 1A is BUS 150, ESL 41A is NESL 51A), and 8 of its 9 pinned records read the new codes, so low_page_coverage and places_none_of_list were raised on pages that list the same courses. Each pair is derived from the filed records' own missing_explained text and kept only where the state's title and units agree with the catalog's. Held, titles differ: BUS 145 Keyboarding I for BUS 60A Microcomputer Keyboarding; BUS 146 Keyboarding II for BUS 60B Microcomputer Keyboarding II and Document Processing. 40635 Fundamentals of Construction is no renumber: its page printed 'Required Courses:' with nothing under it and 'Total Units: 0'. Guard: tests/program_renumbers_s758_elcamino_test.py. Reversible by deleting these three keys."
   },
   "East Los Angeles College": {
    "why": "S644, the harvest's NEXT 5. East Los Angeles's degrees say electives fill the degree without the word elective, so the scorer's electives guard fails them: transfer pages print 'COMPLETE ADDITIONAL CSU UNITS, IF NEEDED, TO REACH 60 CSU TRANSFERABLE UNITS' (quoted by the readings of 32154, 32980, 33382, 37923, 42672 and 45935; 31017 and 35720 quote it in mixed case), local pages 'COMPLETE ADDITIONAL DEGREE-APPLICABLE UNITS, IF NEEDED, TO REACH 60 UNITS.' (43649, 37956; 35309 and 41132 quote 'Complete additional degree applicable units, if needed, to reach 60 units'). Diagnosis docs/harvest_wave3_diagnoses_s639.md, East Los Angeles causes 1 and 3. The first three steps file the sentence as electives_fill_words, which the guard (electives_named) accepts where the text prints it. They read only from the record's own heading onward (before: end of text, so the heading scope of kb/_program_requirements_reconcile.py applies, as Glendale's steps use it): a capture is a page window that can hold the program before it, whose sentence is not this record's (review of #3193; 32170 reads pages 359-360 after Social Work's section). A record whose heading the window does not print takes no sentence. The fourth gives a transfer degree that names Cal-GETC and no units the 34 the ADT paragraph of the same section prints, 'Cal-GETC ... (34 semester/45 quarter units)' (quoted by the readings of 31017, 32154, 32170, 33013, 33382, 41231 and 43632; 41097's reading saw it on page 130 and left ge_units empty), only where the record names the pattern and the degree total (only_with ge_pattern and degree_total), so a record that passes without a pattern, or holds its major alone, is never given units. Measured on the filed records by kb/_program_requirements_readings_measure.py: 20 records fail on the guard and 19 pass once it is answered (the readings of 10 quote a sentence word for word, the rest paraphrase it; the 9 that do not quote it move only if the reconcile run finds the sentence after their own heading); with the fourth step, and its guard answered, 41097 passes as overlap and 35720 stays unequal (59-65 against 60). No passing record moves. Session decision for Sam to revise (d-electives-fill-words-s644); reversible by deleting this entry. S714 (lane 2's cheap piles, page reads 45173124249 and 45173349853): the steps read from the record's plan line where the reader completed its heading from the description (own_heading_end: the page prints 'Associate in Arts in · Journalism for Transfer · (Academic Plan E032980G)', the reading 'Associate in Arts in Journalism for Transfer Degree (Academic Plan E032980G)'); two local degrees are held from the sentence by name; a local degree's own double-counting note files ge_overlap, its own high-unit waiver takes the waived 6 units off its 27 of general education; a course printed to be completed twice counts twice; two printed codes are renamed to the file's rows. The college-wide 'associate' gate moved onto each step, so the repeat step also reads certificates.",
@@ -3444,6 +3718,29 @@
     }
    ]
   },
+  "Chabot College": {
+   "why": "S758: no reconcile step; the entry names four programs' own pages (site_pages).",
+   "steps": [],
+   "site_pages_why": "S758 (the seven lookup falses): the title-and-award lookup's live self-test found these programs on their own pages and scored them false, because the closed-list search had filed another page as theirs. Each pin binds the program to the page COBIx checked live, so the next capture reads it from there and its self-test counts it as its own. Reversible by deleting these pins. Chabot's catalog prints each of the four twice, once under node 6084 with a misprinted award in its title, and the closed-list search filed the 6084 copy.",
+   "site_pages": {
+    "01080": {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5869",
+     "evidence": "Photography 01080 (Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units): same program, the identical 18-course list; the 6084 copy's title misprints 'Achivement'. The filed page was https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6168. COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)."
+    },
+    "13596": {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5861",
+     "evidence": "Pathway to Sports Injury Care 13596 (Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units): same program, identical requirements; the 6084 copy's title prints 'Certificate for Achievement'. The filed page was https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6216. COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)."
+    },
+    "40799": {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4082/5945",
+     "evidence": "Tax Preparer 40799 (Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units): same program, the identical BUS 3A-93 list; the 6084 copy's title misprints 'Achievemenet'. The filed page was https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6180. COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)."
+    },
+    "41087": {
+     "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4080/5157",
+     "evidence": "Philosophy 41087 (A.A- T Degree): same program, the identical 25-course list; the 6084 copy's title prints 'Associate for Arts'; the local A.A. is 40718. The filed page was https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6292. COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)."
+    }
+   }
+  },
   "Crafton Hills College": {
    "why": "S652 SkyAvocet, 2026-11-14, issue #3299 slice C (catalog-first collection; Sam's go relayed by COBIx): the catalog prints SOCI n where the state's Program Course File lists SOC n, the same number and title in every case kb/_prefix_alias_census.py could title (SOCI for SOC, 4 courses), with no number naming two different courses at the college. Evidence and the held pairs: kb/program_requirements_reconcile_out/prefix_aliases_2026-11-14/plan.json.",
    "prefix_aliases": {
@@ -3470,7 +3767,18 @@
      "plan": "kb/program_requirements_reconcile_out/prefix_aliases_2026-11-14/plan.json"
     }
    ],
-   "steps": []
+   "steps": [],
+   "site_pages_why": "S758 (the seven lookup falses): the title-and-award lookup's live self-test found these programs on their own pages and scored them false, because the closed-list search had filed another page as theirs. Each pin binds the program to the page COBIx checked live, so the next capture reads it from there and its self-test counts it as its own. Reversible by deleting these pins. Both records are reread from the pinned page, keep-better first.",
+   "site_pages": {
+    "11766": {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/teacher-certificate-of-achievement",
+     "evidence": "Teacher 11766 (Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units): the filed page is Master Teacher's (36-37 units); Teacher is 25.00 units, the 16-to-fewer-than-30 award; 11767 Master Teacher is another program; reread from this page. The filed page was https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/master-teacher-certificate-of-achievement. COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)."
+    },
+    "41675": {
+     "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci/social-justice-studies-associate-in-arts-for-transfer-degree-aa-t",
+     "evidence": "Social Justice Studies 41675 (A.A- T Degree): the filed page is the 'Social Justice: Ethnic Studies' AA-T; the official title is Social Justice Studies; the course inventory overlaps, the core grouping does not; reread from this page. The filed page was https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/ethnic-studies-eths/associate-in-art-in-social-justice-ethnic-studies-for-transfer-aat-degree. COBIx's check of the live pages (2026-11-30, origin/main b6061f79f); Sam approved the note 2026-11-30 08:45 PT (S758)."
+    }
+   }
   },
   "Diablo Valley College": {
    "why": "S652 SkyAvocet, 2026-11-14, issue #3299 slice C (catalog-first collection; Sam's go relayed by COBIx): the catalog prints BIOL n where the state's Program Course File lists BIOSC n, the same number and title in every case kb/_prefix_alias_census.py could title (BIOL for BIOSC, 14 courses), with no number naming two different courses at the college. Evidence and the held pairs: kb/program_requirements_reconcile_out/prefix_aliases_2026-11-14/plan.json.",

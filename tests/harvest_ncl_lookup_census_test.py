@@ -267,8 +267,18 @@ for slug, holder, taker in RESOLVED_BY_FILING_S757:
           and (h.get("score") or {}).get("pass") is True,
           "%s %s holds the page the lookup found for it, with its record filed from it, and %s passes on a page of "
           "its own (S757)" % (slug, taker, holder))
+# Retargeted in S758 (COBIx's live check, 2026-11-30): Crafton Hills 11766 Teacher was filed on Master Teacher's
+# page, the page the lookup gave back to 11767 Master Teacher. Its source now names the Teacher page (a site_pages
+# pin binds it), so 11766 holds no page of 11767's and the yield has no holder.
+RESOLVED_BY_RETARGET_S758 = [("crafton_hills", "11766", "11767")]
+for slug, holder, taker in RESOLVED_BY_RETARGET_S758:
+    srcj = {s["control_number"]: s for s in json.load(open(os.path.join(
+        ROOT, "kb", "program_requirements_college", slug, "sources.json")))}
+    check("master-teacher" not in ((srcj[holder].get("source") or {}).get("url") or "")
+          and (srcj[holder].get("source") or {}).get("retargeted"),
+          "%s %s is retargeted off the page the lookup gave to %s (S758)" % (slug, holder, taker))
 expected = sorted((set(YIELDS_S668) | set(YIELDS_S753)) - set(RESOLVED_BY_CLAIM_S676) - set(RESOLVED_BY_NOT_FOUND_S677)
-                  - set(RESOLVED_BY_CLAIM_S754) - set(RESOLVED_BY_FILING_S757))
+                  - set(RESOLVED_BY_CLAIM_S754) - set(RESOLVED_BY_FILING_S757) - set(RESOLVED_BY_RETARGET_S758))
 moved = sorted((y["college"], y["holder"], y["taker"]) for y in sw["yield_list"])
 check(moved == expected and sw["yields"] == len(expected) and sw["yields_passing_moved"] == 0,
       "the census yields exactly the 13 judged in S668 less the 3 resolved by a page claim in S676, Chaffey 18435 (S677) and the 2 resolved by a page claim in S754, plus the 4 judged in S753 less Marin's, filed in S757, Skyline's Dance "

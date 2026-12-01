@@ -1,29 +1,29 @@
 {
  "_about": "Snapshot-tier metrics for the public CPL Fact Sheet (fact-sheet/). Sourced from the same MAP Custom Reporting Module exhibit data as COBI's headline KPI cards, so the two never diverge. Refreshed by the daily dashboard cron.",
- "_as_of": "2026-11-30T06:18:41.845Z",
+ "_as_of": "2026-12-01T02:36:47.541Z",
  "credit_recommendations": {
-  "total": "17,551",
-  "ccc": "1,506",
-  "local": "16,045",
+  "total": "17,577",
+  "ccc": "1,510",
+  "local": "16,067",
   "by_type": [
-   "Standardized Assessment: 8,164",
-   "Industry Certification: 6,188",
-   "Credit By Exam: 2,468",
+   "Standardized Assessment: 8,160",
+   "Industry Certification: 6,206",
+   "Credit By Exam: 2,476",
    "Portfolio Review: 469",
-   "Military: 160"
+   "Military: 164"
   ]
  },
  "map_exhibits": {
-  "total": "2,700",
+  "total": "2,711",
   "ccc": "162",
-  "local": "2,538",
+  "local": "2,549",
   "originating_colleges": "91"
  },
  "statewide_exhibits": {
   "total": "162",
   "program_areas": "12",
-  "distinct_credit_recs": "1,294",
-  "adoptions": "1,493",
+  "distinct_credit_recs": "1,298",
+  "adoptions": "1,497",
   "adopting_colleges": "69",
   "by_sector": [
    {
@@ -50,8 +50,8 @@
    {
     "sector": "Computer Information Systems",
     "exhibits": 14,
-    "credit_recs": 127,
-    "adoptions": 132,
+    "credit_recs": 131,
+    "adoptions": 136,
     "could_adopt": 74
    },
    {
@@ -130,6 +130,6 @@
  },
  "veteran_sprint": {
   "star_colleges": "72",
-  "basic_training_colleges": "91 Colleges"
+  "basic_training_colleges": "92 Colleges"
  }
 }

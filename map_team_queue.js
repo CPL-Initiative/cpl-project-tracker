@@ -665,7 +665,7 @@
         if (last !== null) h += "</ul>";
         last = r.control_number;
         var meta = [r.award, r.control_number ? "control number " + r.control_number : "",
-                    r.catalog_year ? r.catalog_year + " catalog" : "", r.checked ? "" : "not yet confirmed"]
+                    r.catalog_year ? r.catalog_year + " catalog" : "", r.checked ? "checked record" : ""]   // provenance only (S758, call 3)
           .filter(Boolean).join(", ");
         h += "<h4>" + esc(r.program_title || r.control_number) + (meta ? ' <span class="m">(' + esc(meta) + ")</span>" : "")
           + "</h4><ul>";

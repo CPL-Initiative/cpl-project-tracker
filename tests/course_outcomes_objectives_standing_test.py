@@ -178,7 +178,7 @@ def _():
     tmp = tempfile.mkdtemp(prefix="never_load_")
     try:
         os.makedirs(os.path.join(tmp, "example.edu"))
-        head = {"run": 44535960153, "part": 1, "of": 1, "slugs": "feather_river", "complete": True,
+        head = {"at": "2026-11-01T00:00:00Z", "run": 44535960153, "part": 1, "of": 1, "slugs": "feather_river", "complete": True,
                 "system": "elumen", "rows": [{"code": "ADMJ 102", "status": 200, "outcomes": ["x"]}]}
         json.dump(head, open(os.path.join(tmp, "example.edu", "read_44535960153_p1of1.json"), "w"))
         json.dump({"never_load": {"44535960153": "table headers as SLOs"}}, open(os.path.join(tmp, "queue.json"), "w"))
@@ -189,11 +189,25 @@ def _():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def guarded(reads):
+    """The reads the two objectives GUARDs hold to their bar: every host but a COR collection wave's grok_<slug>
+    folder. A wave is bar-and-flag (Sam, 2026-11-30 afternoon note, Part 1: no hard gates on content), so one college
+    whose outlines print few objectives never refuses the wave; its objectives share is reported per college in the
+    wave PR's counts table instead (scripts/cor_drop_intake.py counts_md; COBIx on #4013, item 2)."""
+    return {k: v for k, v in reads.items() if not k[0].startswith("grok_")}
+
+
+@check("the objectives GUARDs skip grok_ hosts (a COR wave reports its objectives share, never fails on it)")
+def _():
+    reads = {("grok_foothill", "foothill"): [], ("rccd", "riverside_city"): []}
+    assert list(guarded(reads)) == [("rccd", "riverside_city")], guarded(reads)
+
+
 @check("GUARD: a filed read that holds SLOs files objectives too, or the reread plan names why none exist")
 def _():
     named = {s for step in PLAN["order"] for s in step["slugs"]}
     named |= {r["slug"] for r in PLAN["not_reread"]} | {r["slug"] for r in PLAN["held"]}
-    reads = newest_reads()
+    reads = guarded(newest_reads())
     assert len(reads) >= 19, len(reads)
     bad = []
     for (host, slug), docs in sorted(reads.items()):
@@ -218,7 +232,7 @@ def _():
 
 @check("GUARD: a read the objectives reader ran on a system that prints them files objectives on most SLO pages")
 def _():
-    for (host, slug), docs in sorted(newest_reads().items()):
+    for (host, slug), docs in sorted(guarded(newest_reads()).items()):
         if read.OBJECTIVES_BY_SYSTEM.get(docs[0].get("system"), {}).get("printed") is not True:
             continue
         rows = [r for d in docs for r in d["rows"]]
@@ -579,7 +593,7 @@ def _():
         for p in old:
             shutil.copy(p, dst)
         d = json.load(open(old[0]))
-        d.update(run="99999999999", part=1, of=1, slugs="moreno_valley,norco,riverside_city",
+        d.update(run="99999999999", at="2099-01-01T00:00:00Z", part=1, of=1, slugs="moreno_valley,norco,riverside_city",
                  summary={"outcomes": 7}, rows=[])
         json.dump(d, open(os.path.join(dst, "read_99999999999_p1of1.json"), "w"))
         got = cs.building_outcomes(tmp)

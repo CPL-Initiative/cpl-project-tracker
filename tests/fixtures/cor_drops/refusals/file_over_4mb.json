@@ -1,0 +1,16 @@
+{
+ "expect": "each file stays under 4 MB",
+ "ops": [
+  {
+   "op": "set",
+   "file": "grok_columbia/read_20261130120502_p1of1.json",
+   "path": [
+    "host"
+   ],
+   "repeat": [
+    "x",
+    4200000
+   ]
+  }
+ ]
+}

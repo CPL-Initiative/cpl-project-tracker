@@ -1,0 +1,361 @@
+{
+ "college": "Crafton Hills College",
+ "control_number": "04832",
+ "shape": "degree",
+ "title": "Music",
+ "award": "A.A. Degree",
+ "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/music-music/music-associate-of-arts-degree",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 9595,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 9595,
+    "output_tokens": 2274,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2274,
+  "output_tokens_details": {
+   "thinking_tokens": 479
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.08386,
+ "ms": 17592,
+ "seconds": 18.5,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 17,
+   "codes": [
+    "MUSIC101",
+    "MUSIC102",
+    "MUSIC120",
+    "MUSIC120H",
+    "MUSIC132",
+    "MUSIC133",
+    "MUSIC135",
+    "MUSIC136",
+    "MUSIC141X4",
+    "MUSIC150X4",
+    "MUSIC174X4",
+    "MUSIC201",
+    "MUSIC202",
+    "MUSIC232",
+    "MUSIC233",
+    "MUSIC235",
+    "MUSIC236"
+   ],
+   "flagged": [
+    "MUSIC101",
+    "MUSIC102",
+    "MUSIC120",
+    "MUSIC120H",
+    "MUSIC132",
+    "MUSIC133",
+    "MUSIC135",
+    "MUSIC136",
+    "MUSIC141X4",
+    "MUSIC150X4",
+    "MUSIC174X4",
+    "MUSIC201",
+    "MUSIC202",
+    "MUSIC232",
+    "MUSIC233",
+    "MUSIC235",
+    "MUSIC236"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    33.5,
+    35.5
+   ],
+   "stated": [
+    35.0,
+    37.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 33.5-35.5; the catalog states 35.0-37.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Music - Associate of Arts Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 35,
+    "max": 37
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate the ability to read and write standard notation: Given a piece of music in standard notation, demonstrate the ability to read and perform, ability to construct a Baroque style 4 voice harmonic progression.",
+    "Perform at a College Level: Demonstrate through jury, ensemble performance, or recital the ability to play a piece from the body of Western Classical Literature.",
+    "Demonstrate the basic ability to analyze music: Given a Bach chorale (or similar), demonstrate the ability to analyze harmonic concepts.",
+    "Identify historical and cultural events and persons within Western music: Demonstrate (through exam, portfolio or project) a general knowledge of composers, dates, time periods, and instrument histories from the Middle Ages through 21st Century.",
+    "Sight sing and dictate melodic and harmonic progressions: Demonstrate through proficiency exam the ability to sigh sing tonal melodies and intervals to the octave.",
+    "Perform proficiently on the piano: Demonstrate the ability to play Major and minor scales, chords, arpeggios and Common Practice Era literature on the piano."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Theory and Music History Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MUSIC 101",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 102",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MUSIC 120H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 201",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 202",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Students must complete four semesters of class piano",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MUSIC 135",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 136",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 235",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 236",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Students must complete at least four (4) courses from the following",
+    "rule": "choose_courses",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MUSIC 132",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 133",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 150X4",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 174X4",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 232",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 233",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Students must complete four (4) semesters of applied music",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "MUSIC 141X4",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; every course recorded with catalog_addition true.",
+   "Total printed as 'TOTAL CREDIT HOURS: 35.00-37.00'; read as the major's total in units (credit hours), not noncredit hours.",
+   "MUSIC 141X4 (0.50 units) must be taken four times to total 2 units; recorded once at its printed 0.50 units.",
+   "Piano students may waive some or all of the class piano units (MUSIC 135/136/235/236) by proof of proficiency, as determined by faculty.",
+   "Choose-four block: MUSIC 150X4 and MUSIC 174X4 appear to be repeatable (X4); the printed 35-37 range does not exactly match a simple sum of the blocks (19 + 8 + 4-8 + 2 = 33-37). Reviewer may check how repeats of ensemble courses count.",
+   "No general education pattern or degree total printed on this page; outcomes are printed for this degree ('A student receiving a degree in this field'). Outcome text copied verbatim, including the typo 'sigh sing'.",
+   "No careers named in the section."
+  ]
+ },
+ "extracted_run": "46477364877",
+ "catalog_year": "2026-2027"
+}

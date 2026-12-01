@@ -1,0 +1,15 @@
+{
+ "expect": "as a string",
+ "ops": [
+  {
+   "op": "set",
+   "file": "grok_columbia/read_20261130120502_p1of1.json",
+   "path": [
+    "slugs"
+   ],
+   "value": [
+    "columbia"
+   ]
+  }
+ ]
+}

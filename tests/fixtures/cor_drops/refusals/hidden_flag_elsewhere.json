@@ -1,0 +1,15 @@
+{
+ "expect": "objectives_hidden_in_template is allowed only at columbia and contra_costa",
+ "ops": [
+  {
+   "op": "append",
+   "file": "grok_alpha_college/read_20261130120501_p1of1.json",
+   "path": [
+    "rows",
+    0,
+    "flags"
+   ],
+   "value": "objectives_hidden_in_template"
+  }
+ ]
+}

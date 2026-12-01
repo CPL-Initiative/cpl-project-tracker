@@ -34,7 +34,8 @@ for slug, want in SLUGS.items():
     gaps = json.load(open(os.path.join(folder, name)))
     cap = json.load(open(os.path.join(folder, "capture.json")))
     no_page = {n["control_number"] for n in cap.get("not_found") or []} | \
-              {n["control_number"] for n in cap.get("page_claimed") or []}
+              {n["control_number"] for n in cap.get("page_claimed") or []} | \
+              set(cap.get("refused_staged") or [])   # S758: a sources_from read stages a refused program here (stage_held)
     cns = [p["control_number"] for p in gaps["programs"]]
     check(len(cns) == len(set(cns)) == want, "%s: %d programs, once each" % (slug, want))
     check(gaps.get("capture") and (gaps.get("page_read") or gaps.get("page_reads")) and gaps.get("written"),

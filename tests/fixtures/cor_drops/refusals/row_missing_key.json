@@ -1,0 +1,14 @@
+{
+ "expect": "missing coci_title",
+ "ops": [
+  {
+   "op": "del",
+   "file": "grok_alpha_college/read_20261130120501_p1of1.json",
+   "path": [
+    "rows",
+    0,
+    "coci_title"
+   ]
+  }
+ ]
+}

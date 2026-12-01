@@ -1,0 +1,12 @@
+{
+ "expect": "head key missing: read_by",
+ "ops": [
+  {
+   "op": "del",
+   "file": "grok_columbia/read_20261130120502_p1of1.json",
+   "path": [
+    "read_by"
+   ]
+  }
+ ]
+}

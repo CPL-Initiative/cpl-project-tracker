@@ -273,7 +273,7 @@ committed = json.load(open(os.path.join(ROOT, "kb", "course_outcomes", "queue.js
 with tempfile.TemporaryDirectory() as tmp:
     os.makedirs(os.path.join(tmp, "mtsac"))
     for run in ("44695707506", "44695707507"):
-        json.dump({"run": run, "slugs": "mt_san_antonio", "part": 1, "of": 5, "complete": True, "rows": []},
+        json.dump({"at": "2026-11-01T00:00:00Z", "run": run, "slugs": "mt_san_antonio", "part": 1, "of": 5, "complete": True, "rows": []},
                   open(os.path.join(tmp, "mtsac", "read_%s_p1of5.json" % run), "w"))
     json.dump({"colleges": {}, "never_load": {"44695707506": "x", "44695707507": "x"}},
               open(os.path.join(tmp, "queue.json"), "w"))

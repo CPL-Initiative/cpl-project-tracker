@@ -5,7 +5,7 @@
 // full width"; on the recommended box, "would be cool" past two; then "build it into CPL Pathways--looks terrific!"
 // Mock: https://claude.ai/artifact/BRUR7BRD4LxVFauQ23NahP. Guards:
 //   - the index read asks for each program's counts (a second read, by key), so the whole state's figures need no per-college read;
-//   - no college: the statewide head, six cards (Credentials second), and one List naming each program's college;
+//   - no college: the statewide head, five cards (Credentials second; no Confirmed card, S758), and one List naming each program's college;
 //   - the wording is "CPL here", never "carry"; the tab is full width;
 //   - the Credentials card and the Programs | Credentials switch show the Catalog's credentials, statewide or scoped;
 //   - a college's recommended credentials: the strongest four, then Show all N in place, and back;
@@ -73,7 +73,7 @@ function load(opts) {
   const root = t.root;
   check("no college: every college, every program", txt(root.querySelector(".cplpw-h")) === "Every college, every program");
   const cards = [...root.querySelectorAll(".cplpw-card")];
-  check("six cards, Credentials second", cards.length === 6 && txt(cards[1].querySelector(".cplpw-card-l")) === "Credentials",
+  check("five cards, Credentials second (no Confirmed card, S758)", cards.length === 5 && txt(cards[1].querySelector(".cplpw-card-l")) === "Credentials",
     cards.map((c) => txt(c.querySelector(".cplpw-card-l"))).join(" | "));
   check("the Credentials card counts the credentials that earn credit somewhere", txt(cards[1].querySelector(".cplpw-card-n")) === "8");
   check("the CPL here card says what it counts in plain words", /a student can already earn at least one course through credit for prior learning/.test(txt(cards[2])));
