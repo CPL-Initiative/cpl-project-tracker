@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-30T20:40:10Z",
+ "written_at": "2026-12-01T02:43:19Z",
  "rows": [
   {
    "key": "requirements",
@@ -19,18 +19,10 @@
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
-    },
-    {
-     "n": 33,
-     "of": 20282,
-     "words": "confirmed by a person, 29 of them complete",
-     "open": "#program-requirements/list",
-     "error": null
     }
    ],
    "tests": [
-    "machine-checked",
-    "confirmed by a person"
+    "machine-checked"
    ],
    "issues": [
     {
@@ -99,22 +91,14 @@
    "pair": [
     {
      "n": 3227,
-     "of": 6257,
-     "words": "titles carry a review stamp (1,582 a person's, 1,645 a cohort's); 2,973 credentials, 2,577 of 3,347 records stamped",
+     "of": 6269,
+     "words": "titles carry a review stamp, counting 12 titles MAP carries with no entry yet; 2,973 credentials, 2,577 of 3,347 records stamped",
      "open": "#exhibits/list"
-    },
-    {
-     "n": 1582,
-     "of": 6257,
-     "words": "confirmed by a person",
-     "open": "#exhibits/list",
-     "error": null
     }
    ],
    "tests": [
     "curator-stamped",
-    "procedure-settled",
-    "confirmed by a person"
+    "procedure-settled"
    ],
    "issues": [
     {
@@ -126,7 +110,7 @@
      "error": null
     },
     {
-     "n": 812,
+     "n": 814,
      "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
      "owner": "a curator",
      "carry": "keep_call",
@@ -163,7 +147,7 @@
    },
    "facts": {
     "titles": 6257,
-    "backlog": 0,
+    "backlog": 12,
     "stamped": 3227,
     "person": 1582,
     "cohort": 1645,
@@ -173,9 +157,9 @@
     "records_stamped": 2577,
     "saved_at": "2026-11-25T18:16:01Z",
     "fold_at": "2026-11-28T18:57:19Z",
-    "map_titles": 5445,
-    "unclassified": 0,
-    "left_map": 812,
+    "map_titles": 5455,
+    "unclassified": 12,
+    "left_map": 814,
     "below_80": 1117,
     "below_60": 235,
     "no_subject": 600,
@@ -220,18 +204,10 @@
      "of": 15871,
      "words": "cards the auditor scores 0.85 or better; 9,680 at needs review, 2,184 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
-    },
-    {
-     "n": 296,
-     "of": 15871,
-     "words": "confirmed by a person, 145 of them ready; a person also confirmed 350 cards now kept for the record and left out of the counts (350 merged)",
-     "open": "#coci-lookup/courses",
-     "error": null
     }
    ],
    "tests": [
-    "scored by the auditor",
-    "confirmed by a person"
+    "scored by the auditor"
    ],
    "issues": [
     {
@@ -285,7 +261,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-11-30T06:23:56+00:00",
+    "at": "2026-12-01T02:40:54+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -338,21 +314,13 @@
     {
      "n": 491,
      "of": 2344,
-     "words": "wordings resolve to a settled reference (411 by a rung 1 to 4 rule, 80 more by a curator); 6,143 of 9,377 articulations; the curator count holds the decisions saved through Nov 19, 2026, and decisions saved on the tab since then join it once they are copied here",
+     "words": "wordings resolve to a settled reference; 6,143 of 9,377 articulations",
      "open": "#cr-reference/list"
-    },
-    {
-     "n": 139,
-     "of": 2344,
-     "words": "confirmed by a person, 139 of them settled",
-     "open": "#cr-reference/list",
-     "error": null
     }
    ],
    "tests": [
     "rule-settled",
-    "curator-decided",
-    "confirmed by a person"
+    "curator-decided"
    ],
    "issues": [
     {
@@ -371,11 +339,14 @@
     },
     {
      "words": "0 hours reads as noncredit; a range names the group"
+    },
+    {
+     "words": "Of the settled wordings, 411 are placed by a rung 1 to 4 rule and 80 more by a curator; the curator count holds the decisions saved through Nov 19, 2026, and decisions saved on the tab since then join it once they are copied here"
     }
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-11-30T06:26:09+00:00",
+    "at": "2026-11-30T06:26:09Z",
     "every_hours": null
    },
    "facts": {
@@ -448,22 +419,14 @@
     {
      "n": 247,
      "of": 247,
-     "words": "MQ disciplines with courses carry a settled Common SUBJ: confirmed (by a person, or by the nightly procedure where the code is the authority's own), on the authority rule, in no collision (137 by a person, 110 by the nightly procedure or a session cohort)",
+     "words": "MQ disciplines with courses carry a settled Common SUBJ: confirmed, on the authority rule, in no collision",
      "open": "#canonical-subj4/list"
-    },
-    {
-     "n": 137,
-     "of": 247,
-     "words": "confirmed by a person, 137 of them settled",
-     "open": "#canonical-subj4/list/person",
-     "error": null
     }
    ],
    "tests": [
     "confirmed",
     "authority rule",
-    "collision-free",
-    "confirmed by a person"
+    "collision-free"
    ],
    "issues": [
     {
@@ -502,7 +465,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-11-30T06:18:53Z",
+    "at": "2026-12-01T02:36:59Z",
     "every_hours": 24
    },
    "facts": {
@@ -515,7 +478,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-11-30",
+    "scanned_at": "2026-12-01",
     "procedures_on": 6
    },
    "sources": [
@@ -761,7 +724,7 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 812,
+      "n": 814,
       "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
       "owner": "a curator",
       "open": "#exhibits/list/left"
@@ -822,12 +785,23 @@
     "open": "#exhibits"
    },
    {
+    "ref": "requirements",
+    "title": "Program Requirements",
+    "kind": "not_shrinking",
+    "n": 1865,
+    "was": 1841,
+    "since": "2026-11-24",
+    "words": "active programs whose record fails a check",
+    "owner": "the college's reading procedure",
+    "open": "#program-requirements/list/fail"
+   },
+   {
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
     "kind": "not_shrinking",
     "n": 600,
     "was": 597,
-    "since": "2026-11-23",
+    "since": "2026-11-24",
     "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "the subject fill, then a curator (kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj"
@@ -1098,7 +1072,7 @@
   "eleven": 37,
   "max": 32,
   "lines": 4239,
-  "at": "2026-11-30T06:20:12+00:00",
+  "at": "2026-12-01T02:38:09+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
