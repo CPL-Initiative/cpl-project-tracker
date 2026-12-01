@@ -62,7 +62,7 @@ check("holds: the verdict names a SHA that is not one of the PR's commits",
       not d(comments=[C(V("c" * 40))], carried=lambda s: True)[0])
 check("holds: a head in another repository", not d(pr=PR(head={"sha": H, "repo": {"full_name": "x/y"}}))[0])
 # Sam, S760 (2026-12-01): the bot reads no SQL. Any PR touching kb/migrations/ is merged by hand after COBIx's
-# No blockers; the safety nets run in supabase-migrate.yml at apply.
+# No blockers; the safety nets run in scripts/supabase_migrate.py at apply (#4045).
 SQL = lambda name, body: {"filename": name, "status": "added", "patch": "\n".join("+" + l for l in body.split("\n"))}  # noqa: E731
 for label, f in (("the .apply pointer alone", {"filename": "kb/migrations/.apply", "status": "modified", "patch": "+file=x.sql"}),
                  ("a migration with its nets", SQL("kb/migrations/x.sql", "-- declared-rows: 3\ndelete from t where id in (1,2,3);")),

@@ -227,25 +227,26 @@ merges, never on a push to a `claude/**` branch (`supabase-migrate.yml` runs on 
 `kb/migrations/.apply`).
 
 The safety nets every data write carries:
-- **A backup copy first.** Every delete or overwrite copies the affected rows into a backup table
-  (`<table>_backup_<cohort>`) before it touches them, in the same migration.
-- **A declared row count.** The migration states `-- declared-rows: N` and stops itself (raise) when the statement
-  touches more rows than that.
+- **A backup copy first.** The runner copies every row a declared table has updated or deleted into
+  `<table>_backup_m<version>` before the row changes (a trigger it adds for the one transaction).
+- **A declared row count.** The migration names each table it writes and the rows it touches there in all,
+  `-- declared-rows: <schema.table> <N>`; the runner rolls the whole migration back when a count differs, or when a
+  table the header does not name was written.
 - **An undo line.** The receipt carries the line that restores the rows from the backup table (and, for an insert,
   the cohort delete), per [`data_write_rollback`](data_write_rollback.md).
-- **The hard stops**, never merged on the check: dropping or truncating a table (`DROP TABLE`, `DROP SCHEMA`,
-  `TRUNCATE` outside a rollback file), or touching more rows than the PR declares.
+- **The hard stops**, rolled back at apply whatever the review said: dropping or truncating a table that existed
+  before the migration (`DROP TABLE`, `DROP SCHEMA`, `TRUNCATE`, also from dynamic SQL or a function), or a table
+  rewrite the header does not name.
 - **The morning brief lists any change to people's saves** (a guarded update or delete of a person's or college's
   row), with its receipt and undo line.
 
 **Where each net runs (Sam, S760, 2026-12-01).** The merge bot reads no SQL. `scripts/cobix_merge.py` leaves alone
 any PR that touches `kb/migrations/` (the `.apply` pointer, a rollback file, or a rename out of there), and a session
-merges it by hand once `test` is green and COBIx's `Verdict: No blockers on <head>` is on it. The nets move to where
-the migration applies, the runner `supabase-migrate.yml` calls, in #4045 (not yet merged): one transaction, the
-affected rows backed up first, and a rollback when the rows touched differ from the declared count or the migration
-drops or truncates a table. **Until #4045 merges, the runner has none of them:** a hand-merged migration that deletes
-or overwrites carries its own backup copy, `-- declared-rows:` count and raise, and COBIx checks them in review.
-COBIx's re-review of
+merges it by hand once `test` is green and COBIx's `Verdict: No blockers on <head>` is on it. The nets run where the
+migration applies, in `scripts/supabase_migrate.py`, the step `supabase-migrate.yml` runs (#4045): one transaction,
+the affected rows backed up first, and a rollback when the rows touched differ from the declared count or the
+migration drops or truncates a table. A migration that writes rows names each table and its count in a
+`-- declared-rows: <schema.table> <N>` line ([`data_write_rollback`](data_write_rollback.md)). COBIx's re-review of
 `7642af79` showed why: a diff scan cannot see the file `.apply` points at, nor a quoted, aliased or dynamic write. The
 bot still holds the funding pages (`cpl_funding_public.html`, `funding-model/`) and the `funding-to-colleges` label.
 
