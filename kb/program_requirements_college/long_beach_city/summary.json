@@ -2,27 +2,495 @@
  "college": "Long Beach City College",
  "programs": 391,
  "with_closed_list": 385,
- "found": 368,
+ "found": 354,
  "extracted": 368,
  "errors": 0,
- "passed_machine_checks": 317,
+ "passed_machine_checks": 329,
  "failed": {
   "coverage": 19,
   "invented": 0,
-  "arithmetic": 51,
+  "arithmetic": 39,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 19.18,
+ "cost_usd_run": 0.15,
+ "cost_usd_filed": 19.19,
  "cost_per_program": 0.0521,
+ "extract_calls": 3,
+ "extract_failed": [],
  "not_found": [
+  {
+   "control_number": "02659",
+   "title": "Drafting -- Architectural (Occupational Program)",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "08831",
+   "title": "Film",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/film-production/film-production-certificate-achievement/",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.545,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 11,
+    "listed": 11,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 7747,
+     "content": 118813,
+     "tabs": 865
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      837
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "08832",
+   "title": "Foreign Languages",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/world-languages/french-aa/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.292,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 24,
+    "listed": 24,
+    "why": "coverage 0.29 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8522,
+     "content": 119467,
+     "tabs": 1090
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      1062
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "08835",
+   "title": "Floral Design",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-design-technology-certificate-achievement/",
+    "label": {
+     "award": 0,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 14,
+    "listed": 14,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 7994,
+     "content": 118341,
+     "tabs": 433
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      405
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "08837",
+   "title": "Fashion Merchandising",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/fashion-merchandising/fashion-merchandising-as/",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 1.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 9,
+    "listed": 9,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 7869,
+     "content": 119189,
+     "tabs": 1229
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      1201
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "11311",
+   "title": "Journalism- Public Relations",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "12778",
+   "title": "Advanced Transportation Technology--Alternative Fuels",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-transportation/advanced-transportation-technology-as/",
+    "label": {
+     "award": 1,
+     "title": 0.6
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 1,
+    "listed": 1,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8105,
+     "content": 119123,
+     "tabs": 1080
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      1052
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "12779",
+   "title": "Advanced Transportation Technology--Electric Vehicles",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-transportation/advanced-transportation-technology-as/",
+    "label": {
+     "award": 1,
+     "title": 0.6
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 1,
+    "listed": 1,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8105,
+     "content": 119123,
+     "tabs": 1080
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      1052
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "14898",
+   "title": "Drafting Architectural -- Core Skills",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-technology-core-skills-certificate-achievement/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.833,
+    "net": 5,
+    "listed": 6,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8058,
+     "content": 118365,
+     "tabs": 391
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      363
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "19426",
+   "title": "Metal Fabrication Technology Advanced Skills",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-technology-core-skills-certificate-achievement/",
+    "label": {
+     "award": 1,
+     "title": 0.6
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 9,
+    "listed": 9,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8058,
+     "content": 118365,
+     "tabs": 391
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      363
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "20751",
+   "title": "Floral Design",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-design-technology-certificate-achievement/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 14,
+    "listed": 14,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 7994,
+     "content": 118341,
+     "tabs": 433
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      405
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "20888",
+   "title": "Digital Design and Publication",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/digital-media-arts/digital-media-graphic-design-certificate-achievement/",
+    "label": {
+     "award": 1,
+     "title": 0.667
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 2,
+    "listed": 2,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 7785,
+     "content": 118353,
+     "tabs": 607
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      579
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "20915",
+   "title": "Drafting Architectural- Advanced Skills",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/advanced-manufacturing/advanced-manufacturing-technology-core-skills-certificate-achievement/",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.973,
+    "net": 36,
+    "listed": 37,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8058,
+     "content": 118365,
+     "tabs": 391
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      363
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "35183",
+   "title": "Business Information Worker",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/business-information-worker/business-digital-literacy-certificate-accomplishment/",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 18,
+    "listed": 18,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 8024,
+     "content": 117641,
+     "tabs": 165
+    },
+    "tab_panels": [
+     [
+      "Program Requirements",
+      137
+     ],
+     [
+      "Close this window",
+      101
+     ]
+    ],
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
   {
    "control_number": "43258",
    "title": "Barbering",
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Approved"
   },
   {
    "control_number": "43837",
@@ -30,8 +498,9 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
   }
  ],
- "run": "39891611701"
+ "run": "46592079970"
 }

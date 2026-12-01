@@ -1,0 +1,141 @@
+{
+ "college": "Long Beach City College",
+ "run": "46592079970",
+ "written": "2026-12-01T07:10:32Z",
+ "rule": "a checked live row restores, or is held where the base files none; then own program (a heading sharing a title word, or a generic heading on a page the address or the capture shows is the program's own; then heading_award_check), where a failing re-read is restored, or held where the base files none or the live row already holds this run; then a live row holding this run keeps its record and names no dispatch; then a supplied live run other than the filed record's is held for a person; then first difference decides: score.pass, passes_live, coverage.pass, none_placed false, higher share, arithmetic equal / unstated passing / unequal / unstated failing / incomplete; a tie keeps the re-read; no filed record keeps the new one (d-reread-keep-the-better-s683; COBIx on #3544 and #3547)",
+ "checked": [],
+ "live_runs": "not supplied",
+ "dispatch": [
+  {
+   "workflow": "program-requirements-college.yml",
+   "ref": "claude/s759-stale-longbeach",
+   "inputs": {
+    "college": "Long Beach City College",
+    "step": "reread",
+    "force": "46592079970"
+   },
+   "posts": 2,
+   "control_numbers": [
+    "45849",
+    "45949"
+   ]
+  }
+ ],
+ "carried_runs": {},
+ "counts": {
+  "reread": 2,
+  "kept": 2,
+  "restored": 0,
+  "restored_filed_pass": 0,
+  "restored_not_own_program": 0,
+  "held_for_person": 0,
+  "held_checked": 0,
+  "held_live_run": 0,
+  "new": 0,
+  "already_live": 0,
+  "kept_on_own_page": 0,
+  "plain_reread_would_lose_pass": 0,
+  "kept_by_extraction_guard": 1,
+  "run_places_none_after": 0,
+  "folder_places_none_after": 19,
+  "records_after": 368,
+  "dropped_by_filing": 0,
+  "dropped_filed_passes": 0
+ },
+ "runs": {
+  "46592079970": {
+   "base": "origin/main",
+   "base_sha": "677eddae9d59a7f3231fe0128a4fff89dc3c0665",
+   "decided": "2026-12-01T07:10:32Z",
+   "counts": {
+    "reread": 2,
+    "kept": 2,
+    "restored": 0,
+    "restored_filed_pass": 0,
+    "restored_not_own_program": 0,
+    "held_for_person": 0,
+    "held_checked": 0,
+    "held_live_run": 0,
+    "new": 0,
+    "already_live": 0,
+    "kept_on_own_page": 0,
+    "plain_reread_would_lose_pass": 0,
+    "kept_by_extraction_guard": 1,
+    "run_places_none_after": 0,
+    "folder_places_none_after": 19,
+    "records_after": 368,
+    "dropped_by_filing": 0,
+    "dropped_filed_passes": 0
+   },
+   "kept_by_extraction_guard": {
+    "46279": "passes_less"
+   },
+   "next_read_pays": [],
+   "dropped_by_filing": [],
+   "programs": [
+    {
+     "control_number": "45849",
+     "title": "Nutrition and Technology",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/nutrition-technology-certificate-achievement/",
+     "filed_source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/nutrition-dietetics/nutrition-technology-certificate-achievement/",
+     "filed_run": "38152016534",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 7,
+      "listed": 7,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.714,
+      "placed": 5,
+      "listed": 7,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.714)"
+    },
+    {
+     "control_number": "45949",
+     "title": "AI Literacy",
+     "award": "Noncredit program",
+     "source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/artificial-intelligence/ai-literacy-certificate-completion/",
+     "filed_source_url": "https://lbcc-public.courseleaf.com//degrees-certificates/artificial-intelligence/ai-literacy-certificate-completion/",
+     "filed_run": "38152016534",
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 1.0,
+      "placed": 2,
+      "listed": 2,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.5,
+      "placed": 1,
+      "listed": 2,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 1.0 against 0.5)"
+    }
+   ]
+  }
+ }
+}
