@@ -19,6 +19,10 @@ KB-structure or README change), 7 (the pipeline did not move), 10 (the conductor
 
 Spend: not available; 2026-12-01T00:03Z to 2026-12-01T13:30Z.
 
+**Folded in (S760):** the routine's own S759 checkpoint, #4034 (the 06:12Z run), is merged into this one: its harvest
+lane and lessons, its archive block and `kb/receipts/cpl_memory_s759_rows_2026-12-01.sql` (8 rows, live since 12:40Z).
+#4034 is closed as superseded; its handoff draft is not kept.
+
 ## Open with the standing block
 
 1. **No COBIx watcher** (`d-cobix-watcher-stopped-on-sam-word-s714`). Read a PR's whole thread (`gh api ... --paginate`) before you merge it.
