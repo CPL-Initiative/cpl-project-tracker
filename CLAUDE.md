@@ -21,15 +21,9 @@ That single test decides where anything goes:
   pointer per lane and the state lives in
   [`docs/reference/lanes/`](docs/reference/lanes/).
 
-**Doctrine must never be relocated into `cpl_memory`.** Its briefing budget
-is 17,951 chars against ~85,500 of verified rows — **about 21% fits** — so a
-rule placed there can be present and silently unread, which is strictly worse
-than a large `CLAUDE.md` that at least loads completely.
-
-**The pointer is the safety mechanism, not a courtesy.** A pulled store you
-were never told exists is the same as no store — the failure Rule 8 was written
-for, where a session re-derived three settled facts already written down. When
-you move something out of this file, leave the line that says it is out there.
+**Doctrine never moves into `cpl_memory`** (its briefing holds about a fifth of the rows), and **a pulled store
+needs its pointer**: when you move something out of this file, leave the line that says where it went
+([`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s760-2026-12-01)).
 
 Deep reference offloaded: `docs/reference/` — pipeline_reference ·
 kb_build_status · mid_lifecycle · troubleshooting · obsidian_vault_wiring ·
@@ -116,29 +110,12 @@ nobody finds; `unreferenced_offload` flags any that stop being.
    order, never iterated within a map) and the one era guard; import them, never
    copy them — `tests/alias_chain_single_source_test.py` fails a copy.
 
-   **TOP caveat — standing rule (2026-07-16).** TOP codes are faculty-entered
-   in COCI during local curriculum approval with **no data-entry gatekeeper**,
-   so they are notoriously unreliable (~52% of consolidated M-IDs are
-   TOP-mixed). **Never use TOP for gatekeeping or a primary determination**
-   (discipline / SUBJ4 / identity / membership / merge / split). TOP is a
-   **last-in-line corroborator** — usable only when a *second* independent
-   signal agrees (the two-signals-agree gate) — or a **fuzzy search/filter**
-   aid. A discipline inferred from TOP (`discipline_source` `top_code`/
-   `top_division`) **displays** (⚙ badge) but is **held out of the
-   canonical-SUBJ4 fold + its modal vote until corroborated** by `subject_map`
-   or a curator (Sam's "gate identity, keep display" ruling). The only places
-   TOP is authoritative by definition: the **CTE flag** (`_join_cte_from_top`)
-   and the **CIP↔TOP crosswalk** (TOP is the subject there). Full doctrine +
-   the 24%-of-rows blast radius:
-   [`docs/kb-notes/methodology-top-is-a-last-in-line-signal.md`](docs/kb-notes/methodology-top-is-a-last-in-line-signal.md).
-   **TOP→CIP** (fall 2026) is the exit from TOP. A **program** CIP is reliable
-   (Sam, 2026-09-25) but labels the program, not its courses — never vote a
-   course's field from its programs; course CIP corroborates until it fills in.
-
-   **Units never split an identity (Sam, 2026-09-27).** A merge or a mint that
-   joins records whose units differ keeps one identity and shows the range it
-   joins (*Orienteering (1–3 units)*), for M-IDs and credit recommendations alike:
-   [`mid_lifecycle`](docs/reference/mid_lifecycle.md).
+   **TOP (2026-07-16).** Faculty enter TOP codes with no gatekeeper. **Never use TOP for gatekeeping** or a primary
+   determination (discipline, SUBJ4, identity, membership, merge, split); it is a **last-in-line corroborator**,
+   only when a second independent signal agrees, or a fuzzy search aid. A program CIP labels the program, never its courses. **Units never split an identity
+   (Sam, 2026-09-27):** a merge or mint keeps one identity and shows the range it joins. Detail:
+   [`mid_lifecycle`](docs/reference/mid_lifecycle.md#moved-from-claudemd-s760-2026-12-01) and
+   [`methodology-top-is-a-last-in-line-signal`](docs/kb-notes/methodology-top-is-a-last-in-line-signal.md).
 
 8. **READ the memory table BEFORE you work.** The very first thing a session
    does on a workstream, before reading the handoff and before touching code:
@@ -180,12 +157,9 @@ nobody finds; `unreferenced_offload` flags any that stop being.
    the run wrote no re-mint or data receipt; the command names its set, and the
    handoff says it was light and names what it skipped (Sam, Sheet 109, 2026-10-21).
 
-   **The usual checkpoint edit is the lane file, not the §11 row.** §11's
-   table is a pointer index; each lane's state lives in
-   [`docs/reference/lanes/<lane>.md`](docs/reference/lanes/). A checkpoint that
-   updates only the row leaves the lane files to go stale — that is the
-   failure mode. Deep memory lives in `docs/reference/`: update those, and do
-   **not** re-inflate this file. **Session-narrative budget:** a session's §11
+   **The usual checkpoint edit is the lane file, not the §11 row** (a row-only
+   checkpoint leaves the lanes stale); deep memory lives in `docs/reference/`,
+   and this file is never re-inflated. **Session-narrative budget:** a session's §11
    subsection is ≤ ~10 lines, **at most 2** kept inline; move older ones verbatim
    to `docs/roadmap_archive.md`.
 
@@ -289,76 +263,21 @@ nobody finds; `unreferenced_offload` flags any that stop being.
 - **Remediate with [`/a11y-pass`](.claude/commands/a11y-pass.md) (Sam, 2026-09-09).**
   Triage first: **findings are not problems** — and group by the color pair, not
   the selector, or the biggest fault sorts to the bottom as many small ones.
-- **SkyView, not "Atlas" (Sam, 2026-08-24; tightened 2026-09-05).** The CCR curation
-  prototype is **SkyView**, and **when Sam says it he means the map alone, filling the
-  window** — the canvas you pan, search and drag on, one row of controls, nothing else
-  painted. The map with panes below is **the comprehensive view**, one Views-menu click
-  away and never the default; the discipline and subject tables and the ESL card are the
-  **workspace** (*Disciplines and subjects* tab). Verify such an ask against the screen,
-  not the code (`methodology-verify-an-ask-against-what-the-reader-sees`). Files keep
-  `ccr_atlas_*` paths; the user-facing name is what changed.
-- **Funding vocabulary — CCC norms, not business norms (Sam, 2026-08-31 to
-  09-28; his words, dates and the guards:
-  [`funding_vocabulary`](docs/reference/funding_vocabulary.md)).** Say
-  **funding**, never "money" or "pool" (identifiers and the name "one-pool"
-  stay); the per-institution figure is the **max award**. *Allocated* when the
-  CO awards it, *expended* when a college spends it: check the subject.
-  *Restricted* (not "fenced"), *redirect* (not "absorb"), *brought up to the
-  minimum* (not "topped up"); never "double count" or "on its face". Never the
-  concept of advances or a not-yet-live data feed, anywhere rendered; an
-  unmeasured metric shows **TBA**, never "no data yet". No *draw*, *unspent*,
-  *the dollars*, or a college *earning* funding (a student earning credit
-  stays): a measure **counts toward** funding, a college **qualifies for** its
-  award, the result is **demonstrated**, the rest is **remaining**; award cells
-  say *qualifying*. Prose only, never identifiers. `cpl_funding_calm` enforces.
-- **House voice — write outward artifacts the way the CO writes (Sam,
-  2026-09-01).** He shared his VC of Academic Affairs' letter to CSU as the
-  standard: *"the word choice and tone provide an extensive example of the tone
-  and vocabulary and sentence variety I would like to see in our artifacts."*
-  **Scope: letters, memos, board/legislative materials, college-facing
-  communications, public explainer prose, report narrative, deck narration.**
-  Not lane files, handoffs, commits or code comments — those are deliberately
-  dense, and register follows audience.
-  - **Concede before you argue**, stating the other position at full strength;
-    **preserve their authority explicitly** (what is not ours to decide);
-    **State it positively — no "it is this, not that" (Sam, 2026-09-16).**
-    *"I don't like the practice the saying, 'it's this, not that' Just make
-    positive, active voice declarations."* The contrastive frame makes the reader
-    hold a wrong idea in mind to discard it, and it spends a sentence on what you
-    are not saying. Declare the thing. A genuine misreading may still be closed
-    off, once, where the reader would otherwise land on it; the ban is on the
-    reflex. Scope matches the mannerly-language rule: outward
-    artifacts **and replies to Sam in session**. Keep the **student as
-    the subject** of the problem; **anchor claims to a named instrument** rather
-    than asserting them; **vary sentence length and let a short declarative
-    land** after a long qualified one; put the **ask last, and make it small**.
-  - **No business register** — never *leverage · utilize · robust · deep dive ·
-    synergy · operationalize · impactful*. Reach for *invite · partnership ·
-    shared aim · complement · warrant · examine together · practical first step*.
-  - **No bold, bullets or glyphs in outward prose.** The argument carries itself.
-  - **Mannerly language points at the writer (Sam, 2026-09-08).** *"no
-    mannerly language, avoiding adjective phrases, metaphors, and redundant
-    asides. Mannerly language is irritating because it seeks to draw attention
-    to the writer rather than the reader… the reader is not impressed and looks
-    for a way out."* Cut adjective phrases, metaphors, asides, and any sentence
-    whose job is to show the writing. **The test is who the sentence points at.**
-    Scope is wider than the rest of this section: it covers explainers **and
-    replies to Sam in session**.
-  - **Active voice, and name the actor (Sam, 2026-09-09).** He asked for
-    revisions that use *"active voice, avoidance of adjective phrases and
-    asides, and plain language or language consistent with the terminology used
-    in the T5 revision."* A passive that hides the model as the actor is the
-    common failure on funding prose (*"is measured"*, *"are then applied"*,
-    *"is produced by"*) — say **the model measures / applies / produces**. Say
-    **model**, not *engine*. And prefer the regulation's own words over an
-    invented gloss: *units of credit for prior learning*, not a metaphor like
-    *currency*. **Applies to all suggested revisions, not just outward prose.**
-  - **A voice, not a template** — copying its shapes onto a piece with no
-    concession to make produces parody, and length is not seriousness. Moves +
-    exemplars + before/after:
-    [`reference-cccco-house-voice`](docs/kb-notes/reference-cccco-house-voice.md);
-    exemplars in `CPLBrain/04-projects/cpl-initiative/resources/`. Mechanical
-    floor linted by `house_voice` in `kb/_docs_audit.py`.
+- **SkyView, not "Atlas" (Sam, 2026-08-24; tightened 2026-09-05).** When Sam says SkyView he means the map alone,
+  filling the window; the map with panes below is the comprehensive view, never the default. Files keep
+  `ccr_atlas_*` paths. The views and the workspace: [`skyview_invariants`](docs/reference/skyview_invariants.md).
+- **Funding vocabulary — CCC norms (Sam, 2026-08-31 to 09-28).** Say **funding** (never "money" or "pool"), the
+  **max award**, *allocated* by the CO and *expended* by a college; a measure **counts toward** funding, a college
+  **qualifies for** its award, and an unmeasured metric shows **TBA**. Prose only, never identifiers. The full word
+  list: [`funding_vocabulary`](docs/reference/funding_vocabulary.md); `cpl_funding_calm` enforces.
+- **House voice (Sam, 2026-09-01 to 09-16).** Letters, memos, board and legislative materials, college-facing
+  communications, public explainer prose, report narrative and deck narration take the CO's voice; lane files,
+  handoffs, commits and code comments stay dense. In that prose **and in replies to Sam in session**: state it
+  positively (never *"it's this, not that"*), use active voice and name the actor (*the model measures*), and cut
+  adjective phrases, metaphors and asides. Outward prose also concedes before it argues, keeps the student as the
+  subject, uses no business register (*leverage · utilize · robust*) and no bold, bullets or glyphs, and puts a small
+  ask last. His words, the moves and exemplars: [`house_voice`](docs/reference/house_voice.md); `house_voice` in
+  `kb/_docs_audit.py` lints the floor.
 - **"Activities" = activities and their projects.** When Sam says
   "Activities" he generally means both the workplan activities and the
   projects under them. The sidebar label is **Activities**; the tab hash stays
@@ -384,9 +303,7 @@ first day.** Do the remembering for them.
   stay informed and syncd."* Check all three are present before working; if
   any is missing, say which in one line and ask whether to continue without
   it. The driver may be a teammate on day one — do the remembering for them.
-  (A session with no repo attached loads no CLAUDE.md at all; the backstop
-  there is per-machine: `scripts/install-three-repo-check.ps1` installs a
-  one-time user-level check line. Human-facing:
+  (No repo attached, no CLAUDE.md: `scripts/install-three-repo-check.ps1`; for people,
   `docs/working_with_claude_code.md` §12.)
 - **Their domain knowledge outranks your inference.** They live in MAP daily.
   When a team member contradicts something derived, believe them and record the
@@ -461,31 +378,16 @@ first day.** Do the remembering for them.
 - **Record a data source when you find one (Sam, 2026-11-04):** *"document them when they are discovered, see how
   they could be plugged in and how we might get the connections made."* Its entry and four steps:
   [`data_sources`](docs/reference/data_sources.md).
-- **Capture unplanned substance on the fly (Sam, 2026-08-30).** His important
-  statements are never planned — *"just comes out of our interactions and I
-  don't think to say specifically braindump."* When Sam or a team member says
-  something substantive unasked — a decision rationale, a vision, a lesson, a
-  failure or success story — capture their words verbatim with who/when,
-  unprompted, and say in one line that you did (veto stays with them). Where:
-  the `CPLBrain` vault's braindump pipeline when the vault is attached (its
-  `CLAUDE.md` + the `braindump` skill carry the mechanics); otherwise a
-  `cpl_memory` row plus the lane/lessons doc. The test: would the words be
-  worth re-reading in six months? Routine task talk never qualifies.
-- **Call the effort level.** At the top of a
-  substantive piece of work, say in one line whether it warrants ultracode /
-  multi-agent fan-out and why — don't make the user guess a dial they have no
-  way to calibrate. **The governing test is whether a hit is cheap to verify**
-  (Sam's refinement, 2026-08-08, from *"sometimes better to be lucky than smart"*):
-  fan-out is **manufactured luck** — more draws raise the odds one lands — and luck
-  only pays when you can recognize the hit. A bug reproduces; a suppressed cell
-  either is or isn't recoverable by subtraction; **fan out there** (the usual
-  shape of MISS-risk: many files, audits, unknown-size discovery). A definition or
-  a naming call has nothing to score candidates against, so **stay single-threaded
-  and think harder** (WRONG-risk). A majority among agents is not evidence — it
-  regresses toward the most common intuition, which is what fails on a
-  counter-intuitive problem (*too many cooks… chasing our tails endlessly*).
-  Before either, **check whether this repo has already answered it**: the best
-  catches of recent sessions came from re-reading a committed note. Human-facing version:
+- **Capture unplanned substance on the fly (Sam, 2026-08-30):** *"just comes out of our interactions and I don't
+  think to say specifically braindump."* When Sam or a teammate says something substantive unasked (a rationale, a
+  vision, a lesson), capture the words verbatim with who and when, and say so in one line (veto stays with them):
+  the vault's `braindump` skill when `CPLBrain` is attached, else a `cpl_memory` row and the lane. The test: worth
+  re-reading in six months? Routine task talk never qualifies.
+- **Call the effort level.** At the top of substantive work, say in one line whether it warrants fan-out and why.
+  The test is whether a hit is cheap to verify: fan out where a bug reproduces or an audit can be scored (MISS-risk);
+  stay single-threaded on a definition or a naming call (WRONG-risk), since a majority of agents is not evidence.
+  First check whether this repo already answered it. Sam's words:
+  [`doctrine_provenance`](docs/reference/doctrine_provenance.md#moved-from-claudemd-s760-2026-12-01); for people,
   `docs/working_with_claude_code.md` §9.
 - **Explain approval requests in plain language.** Before a write that touches
   shared ground, say what changes and who else sees it — don't assume a new user
@@ -520,10 +422,8 @@ first day.** Do the remembering for them.
   Fewer screenshots, tail long logs: tool output fills the context too.
 - **Say what you can't do, early.** No Teams/email sending (drafts only, a human
   presses send), no MAP writes (read-only system of record), no unattached
-  repos. Other sessions are visible when the session holds `list_sessions`
-  (`list_events`, `send_message`); without it, read the open PRs and `main`'s
-  commits since the handoff ([`scheduled_sessions`](docs/reference/scheduled_sessions.md)).
-  Say which one you had. Agree one writer per file.
+  repos. Say whether you could see other sessions (`list_sessions`, or the
+  fallback above). Agree one writer per file.
 - **Sign off with the exact opening line Sam pastes into the next session (Sam,
   2026-08-13; the template is his, ruled 2026-09-03).** At the end of a session —
   or anything that looks like the end (a checkpoint, a "thanks, that's it", a long
@@ -731,8 +631,7 @@ Read that before a UI rework, a First Light artifact, or a table layout.
 - **Tabs never remember a filter or a chosen college across visits (Sam, 2026-10-21).**
   *"It would be best if tabs didn't remember the previously filtered objects."* A pick lasts
   the visit; a hand-off between tabs is read once and cleared. Column widths, the theme and
-  section folds are not filters. The public funding page forgets its institution too
-  (Sheet 111 card 2, reversing his call 9).
+  section folds are not filters; the public funding page forgets its institution too.
 - **Every view has an address (asked in session, 2026-11-04).** A view inside a tab opens from
   `#<tab>/<view>` (`CPL_SESSION.arrival`) and reports itself (`viewAddress`), so a sign-in link returns
   to it; nothing is stored. A new tab with views joins `tests/every_view_has_an_address.test.js`.
@@ -745,44 +644,25 @@ https://cpl-initiative.github.io/cpl-project-tracker/
 
 ## Obsidian vault wiring
 
-**Moved to [`docs/reference/obsidian_vault_wiring.md`](docs/reference/obsidian_vault_wiring.md)**.
-Read it before vault-sync, exclusion, or the sparse-checkout fix. A checkpoint
-writes the vault, never the public KB. Three doc lanes — KB notes, lessons,
-handoffs: [`docs/INDEX.md`](docs/INDEX.md).
-
-**LLM wiki.** `CPLBrain` (`samueltlee/CPLBrain#671`), beside the COG vault.
-Read root `index.md` first, or `/wiki-query`. Promote a settled decision or
-fact with `/wiki-ingest`.
-
----
+[`obsidian_vault_wiring`](docs/reference/obsidian_vault_wiring.md): vault sync, exclusion, the sparse-checkout fix.
+A checkpoint writes the vault, never the public KB. Doc lanes: [`docs/INDEX.md`](docs/INDEX.md). **LLM wiki:**
+`CPLBrain` root `index.md` first, or `/wiki-query`; promote a settled fact with `/wiki-ingest`.
 
 ## Pipeline Reference
 
-**Moved to [`docs/reference/pipeline_reference.md`](docs/reference/pipeline_reference.md)**.
-
-Read it before: touching `excel_to_dashboard.py` or the daily workflow (§5–6);
-adding/moving tabs or nav (§7b); working on CPL Assistant (§7c) or TMC Builder
-(§7d); **any Supabase schema/RLS/write work (§8 — table inventory + gating)**;
-EACR identity (§9); C-ID/CCN conventions (§10).
+[`pipeline_reference`](docs/reference/pipeline_reference.md), before touching `excel_to_dashboard.py` or the daily
+workflow (§5–6), tabs or nav (§7b), CPL Assistant (§7c), TMC Builder (§7d), **any Supabase schema, RLS or write
+work (§8)**, EACR identity (§9), or C-ID/CCN conventions (§10).
 
 ## Knowledge Base & Unified Courses Curation — Build Status
 
-**Moved to [`docs/reference/kb_build_status.md`](docs/reference/kb_build_status.md)**.
-
-Read it before KB/unified-courses curation work, the CCR worklists, or citing
-build-phase history (the phase narrative, counts, artifact locations).
+[`kb_build_status`](docs/reference/kb_build_status.md), before KB or unified-courses curation, the CCR worklists, or
+citing build-phase history.
 
 ## 11. M-ID Lifecycle, Model Curriculum (MC), and the CID/CIDx Pathway
 
-M-IDs are staging points in a pipeline toward ASCCC C-ID approval; the auditor at
-`kb/_row_audit.py` depends on this framing.
-
-**Lifecycle/MC/CIDx prose + the Session-25 strategic roadmap and archived
-session narratives moved to
-[`docs/reference/mid_lifecycle.md`](docs/reference/mid_lifecycle.md)**
-(2026-07-10 pare-down). Read it before: re-mints, MC/TMC terminology calls,
-Trust-Card auditor work, or CID/CIDx pathway decisions. The live Roadmap table
-stays here.
+M-IDs are staging points toward ASCCC C-ID approval (`kb/_row_audit.py` depends on it). Lifecycle, MC/TMC terms,
+the Trust-Card auditor and the CID/CIDx pathway: [`mid_lifecycle`](docs/reference/mid_lifecycle.md).
 
 ### Roadmap
 
@@ -795,14 +675,8 @@ stays here.
 > the lane's *state* changes. **Do not re-inflate a cell** — that is how §11
 > became 90 KB of a 151 KB always-loaded file.
 >
-> **A lane file states current truth, not a log.** When a finding contradicts
-> it, **delete the superseded text**; never prefix `*Prior:*`. The cost of
-> stacking is not bloat but contradiction, and no reading order fixes one
-> inside a single document. `stacked_roadmap_cell` guards both surfaces.
->
-> **Retiring a lane: do not grep for it** — `lane_retirement_signal` already
-> ran that test and names the candidates; hand-grepping has been wrong every
-> time. [`lanes/README.md`](docs/reference/lanes/README.md).
+> **A lane file states current truth, not a log;** `stacked_roadmap_cell` guards both surfaces, and
+> `lane_retirement_signal` names the lanes to retire: [`lanes/README.md`](docs/reference/lanes/README.md).
 
 > **Anything waiting on Sam is a card on the standing sheet**
 > ([Sheet 200](https://claude.ai/artifact/5ShC7pGgNuz9bJUhkdsc8Y), 2026-11-15; one card waits on Sam). An answer
@@ -812,26 +686,26 @@ stays here.
 |---|---|---|
 | 1c | More audit rules in `kb/_row_audit.py` — **9 of 10 landed**; `cluster_title_drift` still queued. | in progress — [lane state](docs/reference/lanes/audit-rules.md) |
 | **Excel→Supabase Phase 2-4** | Retire the master `.xlsx`; Supabase is the record. | 🔨 in progress · open work — [lane state](docs/reference/lanes/excel-to-supabase.md) |
-| **NC / Learning Partners** | Noncredit + not-for-credit + adult-school + ROP + HS-Cx + apprenticeship CPL — the thinking doc, the six modes, and the COBI register tab. | ✅ live · open work — [lane state](docs/reference/lanes/nc-learning-partners.md) |
+| **NC / Learning Partners** | Noncredit, not-for-credit, adult-school, ROP, HS-Cx and apprenticeship CPL: the six modes and the COBI register tab. | ✅ live · open work — [lane state](docs/reference/lanes/nc-learning-partners.md) |
 | **MAP Users / student contact** | Every college landing page routes a student's CPL request to a real person. MAP routes on `primary_contact_email`. | ✅ live · open work — [lane state](docs/reference/lanes/map-users-student-contact.md) |
-| **Partner crosswalks** | "Which of the occupations we train for can our students already get college credit for, and where?" — plus the college-facing half: "and what can THIS college carry?" | ✅ live · open work — [lane state](docs/reference/lanes/partner-crosswalks.md) |
-| **Governance & team enablement** | Decision rights (who decides what), acceptance standards per input, and which cadences actually run — plus onboarding as the team grows past Sam. | ✅ live · open work — [lane state](docs/reference/lanes/governance-team-enablement.md) |
+| **Partner crosswalks** | Which occupations we train for already earn college credit, and where; and what one college can carry. | ✅ live · open work — [lane state](docs/reference/lanes/partner-crosswalks.md) |
+| **Governance & team enablement** | Decision rights, acceptance standards per input, the cadences that run, and onboarding as the team grows. | ✅ live · open work — [lane state](docs/reference/lanes/governance-team-enablement.md) |
 | **Sierra retrieval + corpus** | Sierra answers credential questions off the CURATED layer, not the raw freehand titles colleges typed into MAP. | ✅ live · open work — [lane state](docs/reference/lanes/sierra-retrieval-corpus.md) |
 | **Sierra's page redesign** | A cleaner public Sierra after america.gov: First Light's paintings, the audience chips, one conversation. | ✅ live · open work — [lane state](docs/reference/lanes/sierra-page-redesign.md) |
 | **Sierra: false absences + the statewide flag** | Why Sierra says "none" when there is plenty, and why she disagreed with the Fact Sheet. | ✅ live · open work — [lane state](docs/reference/lanes/sierra-false-absences.md) |
-| **Local course ↔ CR alignment** | "Which of MY courses should I articulate against this credit recommendation, and how did other colleges do it?" — so faculty don't guess. | ✅ live · open work — [lane state](docs/reference/lanes/local-course-cr-alignment.md) |
-| **Common CR Reference** | A canonical vocabulary of credit recommendations — what the CER did for freehand credential titles, for the freehand recommendation text. | ✅ live · open work — [lane state](docs/reference/lanes/common-cr-reference.md) |
+| **Local course ↔ CR alignment** | Which of a college's courses to articulate against a credit recommendation, and how other colleges did it. | ✅ live · open work — [lane state](docs/reference/lanes/local-course-cr-alignment.md) |
+| **Common CR Reference** | A canonical vocabulary for freehand credit-recommendation text, as the CER is for credential titles. | ✅ live · open work — [lane state](docs/reference/lanes/common-cr-reference.md) |
 | **Military (ACE) CR Reference** | The same vocabulary question for the 98% of MAP's CR rows from ACE-reviewed military training. | ✅ live · open work — [lane state](docs/reference/lanes/military-ace-cr-reference.md) |
-| **College CR evidence ("we approved it, but we have no CR")** | A college names courses it will award for a CPL type but holds no credit recommendation, and MAP needs one before an articulation exists. | ✅ live · open work — [lane state](docs/reference/lanes/college-cr-evidence.md) |
+| **College CR evidence ("we approved it, but we have no CR")** | A college names courses for a CPL type but holds no credit recommendation; MAP needs one first. | ✅ live · open work — [lane state](docs/reference/lanes/college-cr-evidence.md) |
 | **Disposition grain / student detail** | What a college has ACTED on, not just what credit exists. | ✅ live — [lane state](docs/reference/lanes/disposition-grain-student-detail.md) |
 | **CPL clean-up worklist** | What to fix in the CPL data, in what order, and who fixes it. | ✅ live · open work — [lane state](docs/reference/lanes/cpl-cleanup-worklist.md) |
 | **$50k / ESS 25-82 tab** | Turn the three outcome checkmarks into where-you-are, where-you-should-be and how-to-get-there, so colleges award real CPL in MAP. | 🔨 in progress · open work — [lane state](docs/reference/lanes/ess-25-82-tab.md) |
 | **Implementation Funding tab / the $35M model** | The priorities, their shares and factors, what counts toward each, and the college-by-college allocation. | ✅ live · open work — [lane state](docs/reference/lanes/implementation-funding.md) |
-| **CSM Workspace** | The team's queue per college: requests to review, follow-ups and acceptances, over the funding tab's state; to reach MAP onboarding and the activity cards. | ✅ live · open work — [lane state](docs/reference/lanes/csm-workspace.md) |
-| **My College (college action page) / MAP-team queue** | One page where a college gets its stats, opportunities and to-dos, drawn inside CPL Pathways' college view since S448; the same engine runs the MAP team's backlog. | ✅ live · open work — [lane state](docs/reference/lanes/my-college-action-page.md) |
+| **CSM Workspace** | The team's per-college queue: requests to review, follow-ups and acceptances, over the funding tab's state. | ✅ live · open work — [lane state](docs/reference/lanes/csm-workspace.md) |
+| **My College (college action page) / MAP-team queue** | A college's stats, opportunities and to-dos inside CPL Pathways' college view; the same engine runs the MAP team's backlog. | ✅ live · open work — [lane state](docs/reference/lanes/my-college-action-page.md) |
 | **College & district identity** | Every college and district name variant resolving to MAP's `college_id` and the CCCCO MIS district code. | ✅ live · open work — [lane state](docs/reference/lanes/college-district-identity.md) |
 | **Admin tab / the side menu as data** | One place to manage the COBI side menu (order, grouping, naming, who sees what) beside what protects each tab. | ✅ live · open work — [lane state](docs/reference/lanes/admin-tab-side-menu.md) |
-| **Noncredit CIP categories** | Which of the CO's ten noncredit CIP categories a program belongs to — and what that means for CDCP eligibility and funding. | 🔨 in progress · open work — [lane state](docs/reference/lanes/noncredit-cip-categories.md) |
+| **Noncredit CIP categories** | Which of the CO's ten noncredit CIP categories a program belongs to, and what that means for CDCP and funding. | 🔨 in progress · open work — [lane state](docs/reference/lanes/noncredit-cip-categories.md) |
 | **Reviewer session lifetime & scope** | What "signed in" means, how long it lasts, and which browser tab has it. | ✅ live · open work — [lane state](docs/reference/lanes/reviewer-session-lifetime.md) |
 | **Org & phrase scope / auth model** | Which sites exist, which phrase opens which, and whether shared phrases survive at all. | 🔨 in progress · open work — [lane state](docs/reference/lanes/org-phrase-scope-auth.md) |
 | **CER procedures / the simpler CER tab** | Sam adds a rule in plain words; the nightly run applies the rules, then the classifier; Sam sees only the exceptions. | ✅ live · open work — [lane state](docs/reference/lanes/cer-procedures.md) |
@@ -839,16 +713,16 @@ stays here.
 | **GR register / CO policy & regulation review** | Every CO priority area's regulatory and Ed. Code revisions under consideration, with the artifacts informing them. | ✅ live · open work — [lane state](docs/reference/lanes/gr-register.md) |
 | **Public/private repo split** | Separate the public views (Sierra, Fact Sheet, veteran map, landing pages) from COBI and the methodology. | 🔨 in progress · open work — [lane state](docs/reference/lanes/public-private-repo-split.md) |
 | **MAP Custom Reports (3 new) / ITPI automation** | Wire the three new MAP Custom Reports, load them, keep them fresh. | ✅ live · open work — [lane state](docs/reference/lanes/map-custom-reports.md) |
-| **Discipline cross-listing** | Nest, alias, or let a course carry two homes — the 1,210 rows whose colleges disagree about discipline. Sam's 12-item sheet. | 🔨 in progress · open work — [lane state](docs/reference/lanes/discipline-crosslist.md) |
-| **SkyView / the CCR curation interface** | An interactive view of the Common Course Reference: common courses by discipline, their local courses, and moving a course where it belongs. | ✅ live · open work — [lane state](docs/reference/lanes/skyview-ccr-interface.md) |
+| **Discipline cross-listing** | Nest, alias, or give a course two homes: the 1,210 rows whose colleges disagree about discipline. | 🔨 in progress · open work — [lane state](docs/reference/lanes/discipline-crosslist.md) |
+| **SkyView / the CCR curation interface** | Common courses by discipline, their local courses, and moving a course where it belongs. | ✅ live · open work — [lane state](docs/reference/lanes/skyview-ccr-interface.md) |
 | **ESL packaging (the first fold)** | Collapse the ESL discipline to comprehensives + carve-outs — the proof that packaging reaches the target. | ✅ live · open work — [lane state](docs/reference/lanes/esl-packaging.md) |
 | **Title 5 §55050 → Ed. Code Article 9** | A regulation that does not implement the statute it operates under — and the amendment package that fixes it. | ✅ live · open work — [lane state](docs/reference/lanes/t5-55050-article-9.md) |
 | **COBI dark mode / the one theme control** | One header control setting every tab's and window's theme, and the token layer under it; carries the a11y remediation pass. | ✅ live · open work — [lane state](docs/reference/lanes/cobi-dark-mode.md) |
 | **Memory tab / Autogenerate + the Briefing** | Drafting a memory row from a typed topic, reading entries back, and curating them. | ✅ live · open work — [lane state](docs/reference/lanes/memory-tab.md) |
-| **Annual Workplan Goals / add, move, count** | The one editor of the workplan's structure: add, move and target sub-activities, and say what each number counts, wired to the Activities tab and reports. | 🔨 in progress · open work — [lane state](docs/reference/lanes/workplan-annual-goals.md) |
+| **Annual Workplan Goals / add, move, count** | The one editor of the workplan's structure: add, move and target sub-activities, and say what each number counts. | 🔨 in progress · open work — [lane state](docs/reference/lanes/workplan-annual-goals.md) |
 | **Program requirements harvest** | Each program's required, list-choice and elective courses at 115 colleges, so CPL units saved can be shown. | 🔨 in progress · the catalog sweep — [lane state](docs/reference/lanes/program-requirements-harvest.md) |
 | **The CPL Commons** | Every common reference under one tracking system; the first view a card per reference. | ✅ live · open work — [lane state](docs/reference/lanes/commons.md) |
-| **Common Subjects Reference (CSR)** | One Common SUBJ per MQ discipline, the key every M-ID is minted under; the Commons' dash with a card per step, a procedure per card, a daily scan. | ✅ live · open work — [lane state](docs/reference/lanes/common-subjects-reference.md) |
+| **Common Subjects Reference (CSR)** | One Common SUBJ per MQ discipline, the key every M-ID is minted under; the Commons' dash and a daily scan. | ✅ live · open work — [lane state](docs/reference/lanes/common-subjects-reference.md) |
 | **CTDL and the partner exchange** | Credential Engine and WestEd plug into COBI through one exchange; COBI's records carry their CTDL identity. | 🔨 seed drafted, waits on Malone · open work — [lane state](docs/reference/lanes/ctdl-partner-exchange.md) |
 | **Repo size** | Bulky generated data out of the tree into the private bucket, and a size limit on every PR. | 🔨 in progress · open work — [lane state](docs/reference/lanes/repo-size.md) |
 | Parked | Seven parked phases with no lane file (1b, PR-D, 2, 4, 5, 6, 7). | parked — [the rows](docs/reference/mid_lifecycle.md#parked-roadmap-rows) |

@@ -55,3 +55,20 @@ A lane that has shipped and is stable — **no NEXT, no NEEDS SAM, no BLOCKED in
 its own text** — moves verbatim to
 [`docs/reference/finished_workstreams.md`](../finished_workstreams.md) and its
 row leaves §11's table.
+
+
+## Moved from CLAUDE.md (S760, 2026-12-01)
+
+Verbatim, as `CLAUDE.md` carried it until S760 trimmed it under its 60,000-byte budget. `CLAUDE.md` keeps the
+short rule and a link here.
+
+### The lane-file and retirement notes as CLAUDE.md carried them
+
+> **A lane file states current truth, not a log.** When a finding contradicts
+> it, **delete the superseded text**; never prefix `*Prior:*`. The cost of
+> stacking is not bloat but contradiction, and no reading order fixes one
+> inside a single document. `stacked_roadmap_cell` guards both surfaces.
+>
+> **Retiring a lane: do not grep for it** — `lane_retirement_signal` already
+> ran that test and names the candidates; hand-grepping has been wrong every
+> time. [`lanes/README.md`](docs/reference/lanes/README.md).
