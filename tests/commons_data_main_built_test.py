@@ -21,6 +21,7 @@ Failure modes this file guards:
 3. THE PR CHECKS STOP BUILDING IT. Pinned: the suite shards, every lints shard and the fast job build it from the
    tree before any test, and the fast job hands its readers to the selection when the build moves it.
 4. A FAILED RUN GOES UNSEEN. Pinned: workflow-failure-watch.yml lists the workflow by its name.
+5. PAGES SERVES A STALE COPY. Pinned: pages.yml redeploys on the workflow's completion, from main's tip.
 
 Run from repo root: python3 tests/commons_data_main_built_test.py
 """
@@ -417,6 +418,17 @@ watch = yaml.safe_load(read(os.path.join(WF, "workflow-failure-watch.yml")))
 won = watch.get("on", watch.get(True)) or {}
 check("workflow-failure-watch.yml lists \"Commons data on main\" by its name",
       "Commons data on main" in ((won.get("workflow_run") or {}).get("workflows") or []))
+
+# ── 5. Pages serves what the main job commits ─────────────────────────────────
+# The job pushes with GITHUB_TOKEN, which starts no push workflow, so Pages redeploys on its workflow_run; without
+# it the live Commons tab reads the merge commit's stale copy until the next daily deploy (COBIx on #4047).
+pages = yaml.safe_load(read(os.path.join(WF, "pages.yml")))
+pon = pages.get("on", pages.get(True)) or {}
+check("pages.yml redeploys when \"Commons data on main\" completes",
+      "Commons data on main" in ((pon.get("workflow_run") or {}).get("workflows") or []))
+check("pages.yml's checkout takes no fixed ref, so a workflow_run deploy reads main's tip with the job's commit",
+      all(not (st.get("with") or {}).get("ref") for j in (pages.get("jobs") or {}).values()
+          for st in (j.get("steps") or []) if str(st.get("uses", "")).startswith("actions/checkout")))
 
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:
