@@ -562,9 +562,9 @@ against, and the toggle history are in
 - **Always watch PRs.** Subscribe to activity and follow through — fixing
   small/clear issues, asking when ambiguous — until merged or closed.
 - **Merge every PR you open on its gates; Sam's review is not a gate (2026-05-30).** A tracker PR merges once `test`
-  succeeded on its current head and the newest `cobi-cto` `<!-- cobix -->` comment says "No blockers" and names that
-  head, or a head the current one only merged `main` into; never on silence, an older head's own change, or another
-  login. Squash; branches auto-delete (never `git push origin --delete`); never force-push `main`. Beyond `test`,
+  succeeded on its current head and the newest `cobi-cto` `<!-- cobix -->` comment says "No blockers" and names the
+  current head SHA, or a head the current one only merged `main` into; never on silence, an older head's own change, or
+  another login. It supersedes the signed-in Commons rule in scope for the merge. Squash; branches auto-delete (never `git push origin --delete`); never force-push `main`. Beyond `test`,
   merge on `clean` or `unstable`. The rule's wording, the COR-wave rule, the fast set and the COBIx merge workflow:
   [`branch_policy`](docs/reference/branch_policy.md#every-tracker-pr-sam-2026-11-30).
 - **Only funding figures published to colleges wait for Sam (Sam, 2026-12-01, 5:17 AM PT).** A migration apply and a
