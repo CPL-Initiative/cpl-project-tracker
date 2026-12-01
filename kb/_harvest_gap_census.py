@@ -52,6 +52,12 @@ GE-pattern certificate, a program the state lists twice, and a program its colle
 the gap noted (record false, flags, a bar from kb/_program_confidence_bar.py no_record) and leave the gap; each keeps
 its cause, sub-cause and lever, and the named_gaps and college_named_gaps summaries count them where they now sit.
 
+THE MACHINE VALUE, ON PURPOSE (S758; Sam, 2026-11-30, call 1). The census calls B.assess and B.from_checks with no
+confirm, so its bars and its worst-first triage are the machine's own value. A person's confirm raises the bar only
+where a record is shown (kb/_build_roep_display.py, B.with_confirm); the census does not count it. A checked record can
+therefore read higher on the display than in the census, and that difference is intended. The college load
+(kb/_program_requirements_college.py) writes the machine bar the same way.
+
 Writes no table. Workflow: .github/workflows/harvest-gap-census.yml (dispatch only, anon only).
 Guard: tests/harvest_gap_census_test.py.
 """

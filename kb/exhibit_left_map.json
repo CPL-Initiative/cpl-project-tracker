@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-11-30T06:24:09+00:00",
+  "audit": "2026-12-01T02:41:03+00:00",
   "unified_titles": 6257
  },
  "rule": {
@@ -19,15 +19,15 @@
   "twin": "a title still in MAP with the same wording once spaces and punctuation are ignored, or already under the same canonical title, or a longer form of the same wording; a noncredit title is never a twin of an industry title"
  },
  "counts": {
-  "titles": 812,
+  "titles": 814,
   "credentials": 579,
   "nothing_points": 366,
-  "still_used": 446,
+  "still_used": 448,
   "reviewed": 112,
   "nothing_points_with_twin": 214,
   "nothing_points_no_twin": 52,
   "nothing_points_no_twin_only_local": 44,
-  "with_twin": 538
+  "with_twin": 540
  },
  "titles": {
   "\tFTECH 323X Fire Service In-Service Training/Command & Control - Internship/Apprenticeship": {
@@ -1504,6 +1504,21 @@
    "reviewed": false,
    "only_local": false
   },
+  "AP Physics 1: Algebra based": {
+   "canonical": "AP Physics 1: Algebra-Based",
+   "type": "Standardized Assessment",
+   "group": "cert",
+   "used": true,
+   "where": [
+    "course-credit listing"
+   ],
+   "twin": {
+    "title": "AP - Physics 1: Algebra-Based",
+    "how": "the same wording"
+   },
+   "reviewed": false,
+   "only_local": false
+  },
   "AP Physics 1: Algebra-Based - Score of 3 - HISTORICAL Type 2": {
    "canonical": "AP Physics 1: Algebra-Based",
    "type": "CPL type not recorded",
@@ -1513,6 +1528,21 @@
    "twin": {
     "title": "AP - Physics 1",
     "how": "already under the same title"
+   },
+   "reviewed": false,
+   "only_local": false
+  },
+  "AP Physics 2: Algebra based": {
+   "canonical": "AP Physics 2: Algebra-Based",
+   "type": "Standardized Assessment",
+   "group": "cert",
+   "used": true,
+   "where": [
+    "course-credit listing"
+   ],
+   "twin": {
+    "title": "AP - Physics 2: Algebra-Based",
+    "how": "the same wording"
    },
    "reviewed": false,
    "only_local": false

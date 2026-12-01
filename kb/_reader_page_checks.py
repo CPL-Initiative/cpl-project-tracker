@@ -63,6 +63,7 @@ SWITCH_ABC = "CPL_READER_PAGE_CHECKS"     # "0" turns rules A to C off; any othe
 SWITCH_D = "CPL_RULE_D_NOT_PRINTED"       # "1" turns rule D on; off by default
 MARK = "page_checks"                      # the program dict's key capture() sets
 PIN_HEADING = "site_pin_heading"          # set on the copy site_pinned() tests: the pinned page's heading names it
+PIN_TITLE_ONLY = "site_pin_title_only"    # ...by its title alone, printing no other award (Sam, 2026-11-29; S758)
 OWN_PARTS = "own_parts"                   # a page's got: the entry's text page by page, where the reader joined an
 #                                           entry with its own child pages (cq_page): [{"title", "text", "child"}]
 OWN_REST_SHARE = 1.0                      # the share of the listed courses an entry's pages other than a descriptions
@@ -629,6 +630,7 @@ def site_page(pg: dict, program: dict, text: str, found: dict, field: str) -> tu
             text, found, field = both, fb, "innerText+tabs"
     lines = [pg.get("h1") or got.get("h1") or "", (pg.get("title") or got.get("title") or "").split("|")[0],
              _slug_words(pg.get("url"))] + (text or "").split("\n")
-    if heading_line(lines, program.get("title"), program.get("award")) < 0:
+    award = None if program.get(PIN_TITLE_ONLY) else program.get("award")
+    if heading_line(lines, program.get("title"), award) < 0:
         return None, "rule A: the page does not print the program's title with its award"
     return (text, found, field), None

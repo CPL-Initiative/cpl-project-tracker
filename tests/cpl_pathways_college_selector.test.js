@@ -10,7 +10,7 @@
 //       once each; the Pathway select and its search box are retired;
 //   (b) ⭐ with no college chosen the page shows every college (Sam, 2026-11-06: "a lazy load of the whole state when CPL
 //       Pathways opens...until you narrow down to a college"): its head, the figure cards, the List, no pathway open;
-//   (c) a college shows its head, six figure cards (Credentials second, Sam 2026-11-06) and a List of every pathway it has (featured maps, baccalaureates,
+//   (c) a college shows its head, five figure cards (Credentials second, Sam 2026-11-06) and a List of every pathway it has (featured maps, baccalaureates,
 //       catalog records) and no other college's;
 //   (d) the List's finder and filter words narrow it; a figure card sets its filter and says it is pressed;
 //   (e) ⭐ a title opens its pathway at full width; Back returns to the List with its filter and finder as left;
@@ -57,15 +57,15 @@ check("(a) the Pathway select, its search box and Clear are retired",
 
 // ── (b) ──
 check("(b) ⭐ no college: every college, with its cards and List, and no pathway open",
-  (root.querySelector(".cplpw-h") || {}).textContent === "Every college, every program" && root.querySelectorAll(".cplpw-card").length === 6
+  (root.querySelector(".cplpw-h") || {}).textContent === "Every college, every program" && root.querySelectorAll(".cplpw-card").length === 5
   && !!root.querySelector("#cplpw-list") && !root.querySelector(".cplpw-path") && !/Choose a college to see its pathways/.test(root.textContent));
 
 // ── (c) ──
 DRIVE.chooseCollege(w, root, MT);
 const mt = DRIVE.listTitles(root);
 check("(c) the college's head names it", (root.querySelector(".cplpw-h") || {}).textContent === MT);
-check("(c) six figure cards, the first counting its pathways",
-  root.querySelectorAll(".cplpw-card").length === 6 && root.querySelector(".cplpw-card-n").textContent === String(own(MT).length));
+check("(c) five figure cards (no Confirmed card, S758), the first counting its pathways",
+  root.querySelectorAll(".cplpw-card").length === 5 && root.querySelector(".cplpw-card-n").textContent === String(own(MT).length));
 check("(c) the List holds every pathway the college has", mt.length === own(MT).length && mt.length > 0, mt.length + " vs " + own(MT).length);
 check("(c) and no other college's", !mt.some((t) => /Field Ironworkers/.test(t)));
 DRIVE.chooseCollege(w, root, "Cerritos College");
@@ -74,7 +74,7 @@ check("(c) Cerritos lists its featured maps and its catalog records",
   cer.includes("Field Ironworkers, high school to career") && cer.includes("Apprenticeship: Field Ironworkers"), cer.join(" | "));
 check("(c) every card counts programs and sets a List filter (Sam's call 1, 2026-11-06)",
   JSON.stringify([...root.querySelectorAll(".cplpw-card")].map((b) => b.getAttribute("data-filter") + ":" + b.hasAttribute("aria-pressed")))
-    === JSON.stringify([":true", "creds:true", "here:true", "adopt:true", "consider:true", "conf:true"]));
+    === JSON.stringify([":true", "creds:true", "here:true", "adopt:true", "consider:true"]));
 check("(c) the five filter words carry counts", /Certificates \(\d+\)/.test(root.textContent) && /Course maps \(\d+\)/.test(root.textContent));
 
 // ── (d) ──
@@ -83,11 +83,14 @@ check("(d) the finder is labeled", find && /Find a pathway/.test(find.getAttribu
 find.value = "ironworker"; find.dispatchEvent(new w.Event("input", { bubbles: true }));
 const hits = DRIVE.listTitles(root);
 check("(d) the finder narrows the List", hits.length > 0 && hits.length < cer.length && hits.every((t) => /ironworker/i.test(t)), hits.join(" | "));
-const confCard = [...root.querySelectorAll(".cplpw-card")].find((b) => /Confirmed/.test(b.textContent));
+// No Confirmed card (S758): a person's confirm is never a count on the front; the List keeps its Confirmed filter.
+check("(d) no figure card counts a person's confirms", ![...root.querySelectorAll(".cplpw-card")].some((b) => /Confirmed/.test(b.textContent))
+  && /Confirmed \(\d+\)/.test(root.querySelector("#cplpwl-filters").textContent));
+const confCard = root.querySelector('.cplpw-card[data-filter="here"]');
 confCard.click();
 check("(d) a figure card sets its filter and reads pressed",
-  root.querySelector('.cplpw-card[data-filter="conf"]').getAttribute("aria-pressed") === "true" &&
-  !!root.querySelector('#cplpwl-filters [aria-current="true"]') && /Confirmed/.test(root.querySelector('#cplpwl-filters [aria-current="true"]').textContent));
+  root.querySelector('.cplpw-card[data-filter="here"]').getAttribute("aria-pressed") === "true" &&
+  !!root.querySelector('#cplpwl-filters [aria-current="true"]') && /CPL here/.test(root.querySelector('#cplpwl-filters [aria-current="true"]').textContent));
 const narrowed = DRIVE.listTitles(root);
 
 // ── (e) ──

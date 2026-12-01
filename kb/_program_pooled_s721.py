@@ -310,6 +310,10 @@ def on_live_run(filed: dict) -> bool:
 _M, _V = MODESTO, "Ventura College"
 POOLS_HELD = {
     ("Clovis Community College", "33489"): {18}, ("College of the Sequoias", "35415"): {18},
+    # S758: Crafton Hills' found pages (paid read 46477364877) print "Additional units must be selected from any of the
+    # above options to total a minimum of 18 units" over the groups: Multiple Sciences, Social Science, Humanities.
+    ("Crafton Hills College", "17041"): {18}, ("Crafton Hills College", "17042"): {18},
+    ("Crafton Hills College", "18678"): {18},
     ("Cuyamaca College", "18629"): {18}, ("Cuyamaca College", "18631"): {18}, ("Cuyamaca College", "18635"): {18},
     ("El Camino College", "02513"): {18}, ("El Camino College", "02515"): {18}, ("El Camino College", "02517"): {18},
     ("Fullerton College", "18163"): {18}, ("Golden West College", "19461"): {18},

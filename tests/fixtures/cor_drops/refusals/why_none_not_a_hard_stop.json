@@ -1,0 +1,15 @@
+{
+ "expect": "none of the four hard stops",
+ "ops": [
+  {
+   "op": "set",
+   "file": "grok_alpha_college/read_20261130120501_p1of1.json",
+   "path": [
+    "rows",
+    1,
+    "why_none"
+   ],
+   "value": "looked thin"
+  }
+ ]
+}

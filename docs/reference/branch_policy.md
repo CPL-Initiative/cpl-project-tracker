@@ -217,7 +217,55 @@ read once you are at the merge button.*
     cannot do the `test` wait for you. Call it (or merge manually) only
     AFTER `test` reports success on the current head.
 
+## Every tracker PR (Sam, 2026-11-30)
+
+Sam's rule of 1:55 PM PT on 2026-11-30, as COBIx relayed it on #4014 and #4011 the same day: *"Merge path: under
+Sam's 1:55 PM PT rule, every tracker PR merges on green tests plus a cobi-cto "No blockers" comment naming its
+current head, once that rule is recorded on main."* Sam confirmed it in session, the afternoon of 2026-11-30: *"yes, that was my
+ruling"* ([`sam_rulings`](sam_rulings.md), `r-every-tracker-pr-merges-on-cobix-check-sam-2026-11-30`). Asked which
+acts still wait for him, he answered in session the same afternoon: *"COBIx's three"*.
+
+**What it covers.** Every PR in `CPL-Initiative/cpl-project-tracker`, whatever files it changes. It widens the signed-in
+Commons rule below from signed-in Commons pages to every tracker PR, and it supersedes that rule in scope for the merge
+itself; the Commons section stays as the record of the morning's rule and its file lists. The COR-wave rule now governs
+only how a wave loads (its section is below).
+
+**The rule.** A tracker PR may merge once both hold:
+
+1. `test` has succeeded on the current head, and
+2. a comment from the GitHub login `cobi-cto` contains the marker `<!-- cobix -->`, says "No blockers", and names the
+   current head SHA (the full SHA or its short form).
+
+**Two parts that ride with every merge.** A PR that carries a data load still commits its receipt with a one-line undo.
+The morning brief lists every merge.
+
+**Comment hygiene, the same as the signed-in Commons rule.** A comment on an older SHA does not count. A comment that
+lists blockers does not count. Never merge on silence. A comment from any other login is not the check, Sam's
+`## COBIx` relays included. After a new push, wait for a new comment that names the new head.
+
+**What it does not change.** Squash, merge on `clean` or `unstable`, the merge-read guard (a `gh api` read of the
+thread in the last 3 minutes, then one `gh api -X PUT .../pulls/N/merge`), and "never force-push `main`" are unchanged.
+
+**Only three acts still wait for Sam ("COBIx's three").** Once `test` is green and COBIx's check names the current
+head, only these still wait for Sam's go:
+
+1. a migration apply (a committed `kb/migrations/.apply`, which `supabase-migrate.yml` applies on merge);
+2. a delete of college- or person-entered data;
+3. funding figures published to colleges.
+
+**Everything else merges on the green `test` and COBIx's check:** data loads (the receipt with its one-line undo, listed
+in the morning brief), live `kb_curation` and `cpl_memory` writes, and a public page's first go-live.
+
+**This rule's own PR.** Sam merges this rule's PR himself (in session, the afternoon of 2026-11-30: *"i will merge
+4024"*).
+
+**Tracker PRs only.** The rule covers PRs in this repo. The public KB repo (`CPL-Initiative/cpl-knowledge-base`) is
+outside it, and a public KB merge stays a hold.
+
 ## Signed-in Commons pages (Sam, 2026-11-30)
+
+*Superseded in scope for the merge itself by the every-tracker-PR rule above (Sam, 2026-11-30, 1:55 PM PT). This
+section stays as the record of the morning's rule; its file lists still say which pages are public.*
 
 Sam, 2026-11-30, 8:12 AM PT, in session, approving the three items of the day's note: *"do all 3"*. This is the
 merge rule of the three ([`sam_rulings`](sam_rulings.md), `r-internal-commons-merge-on-cobix-check-sam-2026-11-30`).
@@ -287,3 +335,35 @@ deletes data; a public KB merge (`CPL-Initiative/cpl-knowledge-base`), or fundin
 A PR that mixes an internal Commons file with any public or unclear file is public. Generated `kb/status/**` updates
 riding along with a Commons UI change do not on their own make the PR public; a status rebuild that also changes a
 public page's data does.
+
+## COR collection wave PRs (Sam, 2026-11-30)
+
+Sam, 2026-11-30, in the afternoon note (Part 1, Build 0): *wave merge rule set 12:02 PM PT*. It now governs only how
+a COR wave loads ([`sam_rulings`](sam_rulings.md), `r-cor-wave-merge-on-cobix-check-sam-2026-11-30`); the merge follows
+the every-tracker-PR rule above. It
+sits beside the signed-in Commons rule above and borrows its comment hygiene.
+
+**When it starts.** No wave loads or merges until this rule's PR is on `main`. Sam merges the rule
+PR himself; it is not a wave PR, and the signed-in Commons rule does not cover it.
+
+**What it covers.** This rule covers only COR collection wave PRs: the PRs that bring one wave of course outline
+(COR) reads from the drop repo into the tracker and load them into `course_outcomes`. The COR-wave rule now governs
+only how a wave loads: load on the PR branch, commit the receipt with its one-line undo, and give the wave one line in
+the morning brief. Other data PRs, Los Rios and eLumen included, merge under the every-tracker-PR rule above.
+
+**The rule.**
+
+1. Sam no longer approves COR collection wave PRs, and he no longer runs the load himself.
+2. A COR collection wave PR may load and merge once all of these hold: the intake check, the tests and the size guard
+   are green on the current head, and `cobi-cto` has posted a comment starting with `<!-- cobix -->` that says
+   "No blockers" and names the current head SHA.
+3. In that comment COBIx checks the counts, the flags, and samples against the live pages.
+4. Then the session runs the load on the PR branch, commits the receipt with its one-line undo, and merges (squash,
+   after the merge-read guard, as for any PR).
+5. Each wave gets a one-line summary in the morning brief. Sam can undo any wave from its receipt's undo line.
+
+**Comment hygiene, the same as the signed-in Commons rule.** A comment on an older SHA does not count. A comment that
+lists blockers does not count. Never merge on silence. A comment from any other login is not the check.
+
+The `test` check on the current head, merge on `clean` or `unstable`, the merge-read guard, and "never force-push
+`main`" are unchanged.

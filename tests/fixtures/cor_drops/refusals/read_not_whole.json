@@ -1,0 +1,18 @@
+{
+ "expect": "is not whole",
+ "ops": [
+  {
+   "op": "set",
+   "file": "grok_columbia/read_20261130120502_p1of1.json",
+   "path": [
+    "of"
+   ],
+   "value": 2
+  },
+  {
+   "op": "rename",
+   "from": "grok_columbia/read_20261130120502_p1of1.json",
+   "to": "grok_columbia/read_20261130120502_p1of2.json"
+  }
+ ]
+}

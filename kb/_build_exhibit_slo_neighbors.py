@@ -42,6 +42,9 @@ import sys
 import urllib.request
 from collections import Counter, defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _outcome_read_order import newest_runs  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ADOPT = ROOT / "kb" / "exhibits_adoption.json"
 AI_SORT = ROOT / "kb" / "exhibits_ai_sort.json"
@@ -268,7 +271,7 @@ def fetch_outcomes():
     key = os.environ.get("SUPABASE_SERVICE_KEY")
     if not key:
         return None
-    endpoint = f"{URL}/rest/v1/course_outcomes?select=college,course_code,read_run,outcomes&kind=eq.slo&order=id.asc"
+    endpoint = f"{URL}/rest/v1/course_outcomes?select=college,course_code,read_run,loaded_at,outcomes&kind=eq.slo&order=id.asc"
     rows, start, page = [], 0, 1000
     while True:
         req = urllib.request.Request(endpoint, headers={
@@ -291,14 +294,13 @@ def _run(r):
 
 
 def course_texts(rows):
-    """(college, key) -> (the SLO text, its distinct lines): the newest read_run per course, lines trimmed, distinct,
+    """(college, key) -> (the SLO text, its distinct lines): the newest read per course (by date), lines trimmed, distinct,
     in order, joined by a space (the test's array_agg(distinct trim(e) order by trim(e)))."""
-    newest = {}
-    for r in rows:
+    # The newer read wins by its date, never by the run number's size (kb/_outcome_read_order.py; Sam, 2026-11-30).
+    def group(r):
         k = (str(r.get("college") or "").strip(), course_key(r.get("course_code")))
-        run = _run(r)
-        if k[1] and run >= newest.get(k, -1):
-            newest[k] = run
+        return k if k[1] else None
+    newest = newest_runs(rows, group)
     lines = defaultdict(set)
     for r in rows:
         k = (str(r.get("college") or "").strip(), course_key(r.get("course_code")))

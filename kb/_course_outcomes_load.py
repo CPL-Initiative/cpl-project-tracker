@@ -34,6 +34,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _outcome_read_order import read_ranks  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "course_outcomes")
 RECEIPTS = os.path.join(HERE, "receipts")
@@ -262,6 +265,7 @@ def read_files(host: str, slugs: list[str] | None = None) -> list[str]:
     # 44535960153 and Mt. San Antonio's 44695707506 filed table headers and a course listing as SLOs).
     queue = os.path.join(OUT_DIR, "queue.json")
     void = {str(k) for k in (json.load(open(queue)).get("never_load") or {})} if os.path.exists(queue) else set()
+    ranks = read_ranks(_heads(host))
     for path in glob.glob(os.path.join(OUT_DIR, host, "read_*_p*of*.json")):
         d = json.load(open(path))
         if not d.get("complete") or str(d.get("run")) in void:
@@ -270,15 +274,18 @@ def read_files(host: str, slugs: list[str] | None = None) -> list[str]:
             continue
         # A slice is one college set's part of one read: the Coast district files three colleges under cccd, so a
         # newer Coastline slice must never stand in for Golden West's (S670).
+        # The newer read wins by its date (`at`), never by the run number's size: a 14-digit Grok run must not
+        # outrank a later tracker reread (Sam, 2026-11-30; kb/_outcome_read_order.py).
         key = (_slug_set(d), d["part"], d["of"])
-        if key not in best or int(d["run"]) > int(best[key][0]):
-            best[key] = (d["run"], path)
-    # A college set re-read in a different number of parts: its newest run's split is the one that counts, so an
+        rank = ranks[str(d["run"])]
+        if key not in best or rank > best[key][0]:
+            best[key] = (rank, path)
+    # A college set re-read in a different number of parts: its newest read's split is the one that counts, so an
     # older split's parts never stand beside the new ones (COBIx on #3420, S670).
     newest_of: dict[frozenset, tuple] = {}
-    for (sset, _part, of), (run, _path) in best.items():
-        if sset not in newest_of or int(run) > int(newest_of[sset][0]):
-            newest_of[sset] = (run, of)
+    for (sset, _part, of), (rank, _path) in best.items():
+        if sset not in newest_of or rank > newest_of[sset][0]:
+            newest_of[sset] = (rank, of)
     best = {k: v for k, v in best.items() if k[2] == newest_of[k[0]][1]}
     return [p for _, p in sorted(best.values(), key=lambda x: x[1])]
 
@@ -288,7 +295,7 @@ def _heads(host: str) -> list[tuple[str, dict]]:
     out = []
     for path in glob.glob(os.path.join(OUT_DIR, host, "read_*_p*of*.json")):
         d = json.load(open(path))
-        out.append((path, {k: d.get(k) for k in ("run", "part", "of", "slugs", "complete")}))
+        out.append((path, {k: d.get(k) for k in ("run", "part", "of", "slugs", "complete", "at")}))
     return out
 
 
@@ -308,17 +315,21 @@ def whole_run_problem(host: str, slugs: list[str] | None, paths: list[str]) -> s
     slice for an unfinished part, and the load would post objectives for only some of the courses."""
     want = set(slugs or [])
     newest: dict[frozenset, tuple] = {}
-    for path, d in _heads(host):
+    heads = _heads(host)
+    ranks = read_ranks(heads)
+    for path, d in heads:
         key = _slug_set(d)
         if want and not (want & key):
             continue
-        run = int(d["run"])
-        if key not in newest or run > newest[key][0]:
-            newest[key] = (run, int(d["of"]), {})
-        if run == newest[key][0]:
+        # The newest read by its date, as read_files ranks it (kb/_outcome_read_order.py).
+        rank = ranks[str(d["run"])]
+        if key not in newest or rank > newest[key][0]:
+            newest[key] = (rank, int(d["of"]), {})
+        if rank == newest[key][0]:
             newest[key][2][int(d["part"])] = (bool(d.get("complete")), int(d["of"]), path)
     chosen = {os.path.abspath(p) for p in paths}
-    for key, (run, of, parts) in sorted(newest.items(), key=lambda kv: sorted(kv[0])):
+    for key, (rank, of, parts) in sorted(newest.items(), key=lambda kv: sorted(kv[0])):
+        run = rank[1]
         for i in range(1, of + 1):
             got = parts.get(i)
             if not got or not got[0] or got[1] != of:

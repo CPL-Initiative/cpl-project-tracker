@@ -1,0 +1,10 @@
+{
+ "expect": "not a read file",
+ "ops": [
+  {
+   "op": "write",
+   "file": "grok_columbia/notes.json",
+   "text": "{}"
+  }
+ ]
+}

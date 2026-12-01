@@ -1,0 +1,9 @@
+{
+ "expect": "the manifest lists this folder and the wave does not hold it",
+ "ops": [
+  {
+   "op": "remove",
+   "file": "grok_columbia"
+  }
+ ]
+}

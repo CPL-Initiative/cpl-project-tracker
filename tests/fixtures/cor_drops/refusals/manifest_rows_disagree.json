@@ -1,0 +1,15 @@
+{
+ "expect": "holds 3 rows; the manifest says 99",
+ "ops": [
+  {
+   "op": "set",
+   "file": "manifest.json",
+   "path": [
+    "folders",
+    0,
+    "rows"
+   ],
+   "value": 99
+  }
+ ]
+}

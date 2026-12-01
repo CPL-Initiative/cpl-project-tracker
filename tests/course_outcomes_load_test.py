@@ -154,7 +154,7 @@ def _():
         os.makedirs(os.path.join(tmp, "saddleback"))
         base = json.load(open(IVC_TRIAL))
         for run, slugs in (("101", "saddleback"), ("102", "irvine_valley")):
-            json.dump(dict(base, run=run, slugs=slugs, part=1, of=1, complete=True),
+            json.dump(dict(base, at="2026-11-01T00:00:00Z", run=run, slugs=slugs, part=1, of=1, complete=True),
                       open(os.path.join(tmp, "saddleback", "read_%s_p1of1.json" % run), "w"))
         load.OUT_DIR = tmp
         why = load.shared_folder_problem("saddleback", [])
@@ -403,7 +403,7 @@ def _():
     tmp = tempfile.mkdtemp(prefix="co_slices_")
     os.makedirs(os.path.join(tmp, "h"))
     def put(run, part, of, slugs, complete=True):
-        json.dump({"run": str(run), "part": part, "of": of, "slugs": slugs, "complete": complete, "rows": []},
+        json.dump({"at": "2026-11-01T00:00:00Z", "run": str(run), "part": part, "of": of, "slugs": slugs, "complete": complete, "rows": []},
                   open(os.path.join(tmp, "h", "read_%d_p%dof%d.json" % (run, part, of)), "w"))
     put(100, 1, 3, "a"); put(100, 2, 3, "a"); put(100, 3, 3, "a")  # a's first read, 3 parts
     put(300, 1, 2, "a"); put(300, 2, 2, "a")                        # a re-read in 2 parts
