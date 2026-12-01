@@ -34,3 +34,13 @@ shared data. $40 per college per run on the estimate; about $750 for the day.
 Not worked tonight: the brief's repo slimming and the COR waves (the routine's cost rules keep tooling out of a
 conductor run, and the brief holds the first wave load behind slimming item 1); conversion 7's label flag; San Mateo,
 Saddleback, West Valley, Napa 11495, El Camino's 24, Delta's 3 and 11; Mission (needs its 2026-27 catalog link).
+
+## Done by the conductor
+
+- **Memory receipts applied (06:55Z, `execute_sql`, each as committed):** `cpl_memory_s758_seven_falses_rows` (4 rows and
+  the guarded update: `d-chabot-load-held-s757n` is superseded by `d-chabot-load-cleared-s758`; before-values `proposed`,
+  null), `cpl_memory_s758_rows` (7), `cpl_memory_s758_every_pr_rule`, `cpl_memory_s758_cor_wave_rule`,
+  `cpl_memory_s758_merge_rule` (1 each). Each file's ROLLBACK comment is the undo. Three summaries are dated as
+  written: the Pierce row says the #4010 migration is not applied (#4030 applied it), the read-ranking row says the
+  loader still ranks by run number (#4027 fixed it), and the COR-wave row predates the every-PR rule.
+- #4032 updated from `main` once (head `5609da91`) and COBIx asked for its check at 06:18Z.
