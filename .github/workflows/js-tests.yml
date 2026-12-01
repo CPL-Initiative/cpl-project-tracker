@@ -479,6 +479,12 @@ jobs:
       - name: COBI common-subject picks (kb/subject_decisions.py)
         if: matrix.shard == 5
         run: python3 tests/subject_common_picks_test.py
+      # Sam's Subjects rule families (2026-11-30): a save, Sam's curation and _deliberately_unmapped beat a family; a
+      # family beats a COBI pick, a filing and the map; a filing never beats an unmapped code; the note's fixtures hold
+      # and its documented misses are not applied. Pure stdlib.
+      - name: Subject rule families (kb/subject_rule_families.py, kb/subject_decisions.py)
+        if: matrix.shard == 5
+        run: python3 tests/subject_rule_families_test.py
       # Noncredit subject decisions, one per COCI noncredit category (#3655): an nc:<slug> decision changes only that
       # category's noncredit courses at that college, never a credit course and never a mint route; an unknown slug is
       # refused and listed; the sync accepts credit, whole and nc:<a listed slug>. Pure stdlib.

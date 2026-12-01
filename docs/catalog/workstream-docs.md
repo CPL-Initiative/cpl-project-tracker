@@ -15,7 +15,7 @@ related:
 
 Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` that is not a lessons doc or a session handoff.
 
-114 document(s).
+115 document(s).
 
 | Title | File | Created | Updated |
 |---|---|---|---|
@@ -32,6 +32,7 @@ Scopes, plans, specs, briefs and workstream handoffs — everything in `docs/` t
 | [CIP Review — progress dashboard, editing access, and COCI submission (design note)](../cip_submission_access_plan.md) | `cip_submission_access_plan.md` | 2026-07-18 |  |
 | [CIP workstream handoff → next session](../cip_crosswalk_handoff.md) | `cip_crosswalk_handoff.md` | 2026-07-20 |  |
 | [CIS ↔ CS Convergence — Scope (decision pending)](../cis_cs_convergence_scope.md) | `cis_cs_convergence_scope.md` | 2026-06-10 |  |
+| [Clear-cut noncredit codes the nc-clear-cut-mq rule decides, for Sam to scan](../subject_rule_families_nc_clear_cut_2026-11-30.md) | `subject_rule_families_nc_clear_cut_2026-11-30.md` | 2026-11-30 |  |
 | [COBI Activities reorg — handoff (continue from SkyPlan)](../activity_reorg_handoff.md) | `activity_reorg_handoff.md` | 2026-07-21 |  |
 | [COBI Activities Tab reorg — scope, crosswalk & migration plan](../activity_reorg_scope.md) | `activity_reorg_scope.md` | 2026-07-21 |  |
 | [COBI Memory tab + MAP Data Quality — lane handoff](../cobi_memory_tab_handoff.md) | `cobi_memory_tab_handoff.md` | 2026-07-26 |  |
