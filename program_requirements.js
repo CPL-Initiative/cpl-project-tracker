@@ -1870,8 +1870,19 @@
         text: "The courses' learning outcomes could not be read (" + (err && err.message || "no answer") + ")." }));
     });
   }
+  // The newer read wins by its date, never by the run number's size (Sam, 2026-11-30, r-cor-read-ranking-newer-read-wins-
+  // sam-2026-11-30): a 14-digit Grok run must not outrank a later tracker reread. The table keeps no read date, so the
+  // row's loaded_at stands for it; the run number breaks a tie. Returns the read_run of the newest read among rows.
+  function newestReadRun(rows) {
+    var best = null;
+    rows.forEach(function (r) {
+      var t = Date.parse(r.loaded_at || ""), k = [isNaN(t) ? -Infinity : t, Number(r.read_run) || 0];
+      if (!best || k[0] > best[0] || (k[0] === best[0] && k[1] > best[1])) best = k;
+    });
+    return best ? best[1] : 0;
+  }
   function currentOutcomes(rows) {
-    var top = rows.reduce(function (m, r) { return Math.max(m, Number(r.read_run) || 0); }, 0), seen = {};
+    var top = newestReadRun(rows), seen = {};
     return rows.filter(function (r) {
       if ((Number(r.read_run) || 0) !== top || seen[r.fingerprint]) return false;
       seen[r.fingerprint] = true;
@@ -1899,7 +1910,7 @@
     openDialog(p, code, info, [body], "the learning outcomes", opener);
     var url = REST + "/course_outcomes?select=" + OUTCOME_SELECT + "&kind=eq.slo&college=eq." + encodeURIComponent(p.college) +
       "&course_code=in.(" + codes.map(function (c) { return encodeURIComponent('"' + c.replace(/"/g, "") + '"'); }).join(",") + ")" +
-      "&order=read_run.desc,id.desc";
+      "&order=loaded_at.desc,id.desc";
     getJson(url).then(function (rows) {
       var cur = currentOutcomes(rows || []);
       body.textContent = "";

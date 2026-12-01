@@ -2818,6 +2818,12 @@ jobs:
       - name: Course outcomes load (rows, fingerprint, receipt, insert-only)
         if: matrix.shard == 4
         run: python3 tests/course_outcomes_load_test.py
+      # The newer read wins by its date, never by the run number's size (Sam, 2026-11-30): a 14-digit Grok run must
+      # not outrank a later tracker reread, in the loader or in the builders that pick a course's newest read.
+      # Made-up records, no network. Pure-stdlib python.
+      - name: Outcome read order (the newer read wins by date)
+        if: matrix.shard == 4
+        run: python3 tests/outcome_read_order_test.py
       # The eLumen roads (Sam, 2026-11-28 and 2026-11-29): LACCD's public outline library and the eLumen public
       # view. No staff field, email or guest token is filed, no outline is dropped, the join reads its confidence,
       # and the load takes the read. Made-up records, no network. Pure-stdlib python.
