@@ -35,8 +35,14 @@ jobs:
   gate:
     # Runs the work only when this push changed the trigger file (main's commit against its parent). To apply the
     # same file again, change a line in the trigger.
-    if: github.actor != 'github-actions[bot]' 
+    # And only when the commit came from a merged PR into main (COBIx on #4043, S760, 2026-12-01): an admin's or a
+    # write-access direct push of `.apply` to main has no PR, no `test` and no COBIx check, so it applies nothing and
+    # the run fails, which the workflow failure watch turns into an issue.
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
       go: ${{ steps.diff.outputs.go }}
     steps:
@@ -44,12 +50,21 @@ jobs:
         with:
           fetch-depth: 2
       - id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet HEAD^ HEAD -- kb/migrations/.apply; then
             echo "go=0" >> "$GITHUB_OUTPUT"; echo "this push did not change kb/migrations/.apply: nothing to run."
-          else
-            echo "go=1" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          merged=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" \
+                     --jq '[.[] | select(.merged_at != null and .base.ref == "main")] | length')
+          if [ "${merged:-0}" -lt 1 ]; then
+            echo "go=0" >> "$GITHUB_OUTPUT"
+            echo "::error::$GITHUB_SHA changes kb/migrations/.apply but came from no merged PR into main: nothing applied."
+            exit 1
+          fi
+          echo "go=1" >> "$GITHUB_OUTPUT"
 
   apply:
     needs: gate
