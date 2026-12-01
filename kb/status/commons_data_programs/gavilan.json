@@ -1,12 +1,12 @@
-{"schema":1,"college":"Gavilan College","slug":"gavilan","basis":"live","census_at":"2026-12-01 20:46Z","correction_rules":false,"programs":[
+{"schema":1,"college":"Gavilan College","slug":"gavilan","basis":"live","census_at":"2026-12-01 22:02Z","correction_rules":false,"programs":[
 {"cn":"33290","title":"Anthropology","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"06111","title":"Biological Science","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"06143","title":"Law Enforcement","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"21295","title":"Law Enforcement","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18457","title":"Liberal Arts: Computer Science & Information Systems","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18461","title":"Liberal Arts: Expressive Arts","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18456","title":"Liberal Arts: Natural Science","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"18454","title":"Liberal Arts: Social Science-Cultural & Historical","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"cn":"06111","title":"Biological Science","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":"https://gavilan.curriqunet.com/catalog/iq/4089/4096/4156"},
 {"cn":"42771","title":"Construction Management","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"21284","title":"CSIS: Programming for the Internet","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"42890","title":"Cybersecurity","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},

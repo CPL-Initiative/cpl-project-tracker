@@ -1,6 +1,6 @@
 # Harvest gap census
 
-Written by `kb/_harvest_gap_census.py` (2026-12-01 20:46Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
+Written by `kb/_harvest_gap_census.py` (2026-12-01 22:02Z, live). Every active program without a passing record, each with one cause and one lever. Counts are a snapshot; rerun `harvest-gap-census.yml` for today's.
 
 Universe 20282 · passing 15739 · without a passing record 2450.
 
@@ -22,8 +22,8 @@ Of those without a passing record, 71 are named as a gap in their college's own 
 
 | Cause | Programs |
 |---|---:|
-| no closed list in the Program Course File | 1333 |
-| page not found | 1022 |
+| no closed list in the Program Course File | 1330 |
+| page not found | 1025 |
 | page found, never extracted | 2 |
 | extracted, places none of its courses | 48 |
 | extracted, not loaded | 41 |
@@ -33,17 +33,17 @@ Of those without a passing record, 71 are named as a gap in their college's own 
 
 | # | Lever | Where | Programs | Free or paid | Estimate |
 |---:|---|---|---:|---|---:|
-| 1 | the Program Course File lists no course for it: program-course-fetch.yml, or none exists | statewide | 1333 | free |  |
+| 1 | the Program Course File lists no course for it: program-course-fetch.yml, or none exists | statewide | 1330 | free |  |
 | 2 | a reader change finds the program's page (a free page read first) | City College of San Francisco | 51 | free |  |
 | 3 | a reader change finds the program's page (a free page read first) | Ohlone College | 34 | free |  |
 | 4 | a reader change finds the program's page (a free page read first) | Mt. San Antonio College | 28 | free |  |
 | 5 | a reader change finds the program's page (a free page read first) | Orange Coast College | 27 | free |  |
 | 6 | a reader change finds the program's page (a free page read first) | Fresno City College | 26 | free |  |
 | 7 | a reader change finds the program's page (a free page read first) | Santa Barbara City College | 26 | free |  |
-| 8 | the saved record fails: a team session writes correction rules from the catalog's own wording, rescores the record, then loads it into the database | Crafton Hills College | 26 | free |  |
-| 9 | a reader change finds the program's page (a free page read first) | Saddleback College | 25 | free |  |
-| 10 | a reader change finds the program's page (a free page read first) | El Camino College | 24 | free |  |
-| 11 | a reader change finds the program's page (a free page read first) | Victor Valley College | 24 | free |  |
+| 8 | a reader change finds the program's page (a free page read first) | Victor Valley College | 26 | free |  |
+| 9 | the saved record fails: a team session writes correction rules from the catalog's own wording, rescores the record, then loads it into the database | Crafton Hills College | 26 | free |  |
+| 10 | a reader change finds the program's page (a free page read first) | Saddleback College | 25 | free |  |
+| 11 | a reader change finds the program's page (a free page read first) | El Camino College | 24 | free |  |
 | 12 | a reader change hands it its own page, then extraction | College of the Desert | 23 | paid | $1.83 |
 | 13 | a reader change finds the program's page (a free page read first) | Allan Hancock College | 23 | free |  |
 | 14 | a reader change finds the program's page (a free page read first) | Southwestern College | 23 | free |  |
