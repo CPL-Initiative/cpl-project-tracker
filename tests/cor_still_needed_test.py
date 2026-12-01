@@ -44,14 +44,24 @@ check("group counts and course sums match their rows", all(g["count"] == len(g["
                                                           for g in out["groups"]))
 
 by = {g["id"]: g for g in out["groups"]}
-check("blocked rows carry the census access that put them there", all(r.get("access") in COR.BLOCKED for r in by["blocked"]["colleges"]))
+check("blocked rows carry the census access that put them there, and none has SLOs loaded (S761)",
+      all(r.get("access") in COR.BLOCKED and not r["slo"] for r in by["blocked"]["colleges"]))
 check("A: SLOs on file and no registry link", all(r["slo"] and not r["link"] for r in by["on_file_no_link"]["colleges"]))
-check("K: SLOs on file and a registry link", all(r["slo"] and r["link"] for r in by["on_file"]["colleges"]))
+# S761: "Nothing needed for SLOs now" is the scheduler's done test (gap 0, or the outline prints none), never a bare count.
+check("K: SLOs on every Active-program course with a link, or the outline prints none",
+      all((r["slo"] and r["link"] and r.get("gap") == 0) or str(r.get("note", "")).startswith("SLOs: the outline prints none.")
+          for r in by["on_file"]["colleges"]), [r["college"] for r in by["on_file"]["colleges"]])
+check("L: SLOs on file with a link and a gap, the gap on the row",
+      all(r["slo"] and r["link"] and r.get("gap", 0) > 0 and "still without SLOs" in r.get("note", "") for r in by["on_file_gap"]["colleges"]))
+check("S761: a college with SLOs loaded sits in an on-file group or in the group a person holds",
+      all(g["id"] in ("on_file", "on_file_no_link", "on_file_gap") + COR.KEEP_WHEN_LOADED for g in out["groups"] for r in g["colleges"] if r["slo"]))
 check("J: a link and no SLOs", all(r["link"] and not r["slo"] for r in by["no_slos_link"]["colleges"]))
 check("I: no link and no SLOs", all(not r["link"] and not r["slo"] for r in by["none_found"]["colleges"]))
 hosts = {r["college"]: r["cor_url"] for r in out["proposed_registry"] if "outcomes read" in r.get("source", "")}
-check("A's proposed registry links are each college's own read host, one per A college",
-      sorted(hosts) == sorted(r["college"] for r in by["on_file_no_link"]["colleges"]) and all(u.startswith("https://") for u in hosts.values()), hosts)
+named = {r["college"] for r in (ROUTES.get("proposed_registry") or {}).get("rows", []) if r.get("cor_url")}
+a_cols = {r["college"] for r in by["on_file_no_link"]["colleges"]}
+check("A's proposed registry links are each college's own read host, or the link a person named, one per A college",
+      set(hosts) == a_cols - named and not (set(hosts) & named) and all(u.startswith("https://") for u in hosts.values()), hosts)
 
 # A broken routes file: one college twice, one that is not a college.
 tmp = tempfile.mkdtemp()

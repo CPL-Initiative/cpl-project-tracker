@@ -2960,6 +2960,15 @@ jobs:
       - name: Next SLO colleges (the order, the trial gate, the verdicts)
         if: matrix.shard == 5 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/next_slo_colleges_test.py
+      # Loaded records outrank stale notes (S761; Sam, 2026-12-01: "Load, don't hold"): the folded course key, misfiled
+      # rows left out of every loaded count, the precedence rule, and COR still needed's done test. Fixtures only.
+      - name: Loaded outranks notes (kb/course_key.py, kb/loaded_outranks_notes.py)
+        if: matrix.shard == 5
+        run: python3 tests/loaded_outranks_notes_test.py
+      # The batch delete by flag (S761): a dry run by default, a backup first, the two misfiled flags refused.
+      - name: course_outcomes_delete_by_flag (the migration, read statically)
+        if: matrix.shard == 5
+        run: python3 tests/course_outcomes_delete_by_flag_sql_test.py
       # One browser install for every workflow (2026-11-11, the runners' DNS fault): a workflow that writes
       # `playwright install` itself fails here, so the next fix lands in scripts/install_browser.sh alone.
       - name: Browser install has one source

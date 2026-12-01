@@ -31,7 +31,7 @@ leaves the runner and none is written to a file.
   order, UNIQUE_KEY) and only the columns in COLUMN_READS:
     coci_college_programs   college, control_number, status    (Active, Active - Teachout Only, Approved)
     coci_program_courses    college, program_control_number, course_code
-    course_outcomes         college, course_code, kind, loaded_at
+    course_outcomes         college, course_code, kind, loaded_at, flags
 
 THE RULES, each the repo's own and never restated:
   passing   the census's rule, the Program Requirements tab's count: _program_requirements_score.counts_passing_on_tab
@@ -41,8 +41,11 @@ THE RULES, each the repo's own and never restated:
   PLOs      a record whose record.program.outcomes is present and not an empty list (the mock's "Active programs
             whose record.program.outcomes is non-empty", COBIx on #3215).
   courses   the distinct course codes on a college's Active programs (coci_program_courses joined in memory to the
-            Active control numbers), compared as upper case with spaces and hyphens removed; "SLO courses on
-            Active programs" is the same set met by course_outcomes' codes of kind slo.
+            Active control numbers), compared on kb/course_key.py's key (upper case, spaces and hyphens removed,
+            leading zeros folded where the fold is unambiguous at the college; S761); "SLO courses on Active
+            programs" is the same set met by course_outcomes' keys of kind slo. A row flagged misfiled
+            (kb/loaded_outranks_notes.py MISFILED_FLAGS: tenant_college_differs, control_number_conflict) is left
+            out of every outcomes count, so a course another college's outline was filed under never reads loaded.
   colleges  the identity crosswalk, through the builder's own Resolver: a college's COCI spellings (Calbright's and
             the continuing-education campuses' " Credit" twins) count once, programs deduplicated by control
             number; a name the crosswalk does not hold is listed in "unmatched", with no figures.
@@ -79,6 +82,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import _program_requirements_dated_reads as DR  # noqa: E402  (its Range pager and page read, never restated)
 import _program_requirements_score as S  # noqa: E402  (the tab's passing statuses)
+import course_key as CK  # noqa: E402  (the one course key, S761)
+import loaded_outranks_notes as LO  # noqa: E402  (misfiled rows never count as loaded, S761)
 from _program_requirements_pilot import SUPABASE_URL  # noqa: E402
 
 SCHEMA = 1
@@ -95,7 +100,7 @@ PEOPLE = {"program_requirement_records": ("checked_by",), "program_source_regist
 COLUMN_READS = {
     "coci_college_programs": ("college", "control_number", "status"),
     "coci_program_courses": ("college", "program_control_number", "course_code"),
-    "course_outcomes": ("college", "course_code", "kind", "loaded_at"),
+    "course_outcomes": ("college", "course_code", "kind", "loaded_at", "flags"),
 }
 
 # Each figure's table, in the block.
@@ -103,7 +108,8 @@ TABLES = {
     "programs": "coci_college_programs (status Active, Active - Teachout Only, Approved; distinct control numbers)",
     "records": "program_requirement_records (counts by HEAD; by status through the college's control numbers)",
     "program_courses": "coci_program_courses (distinct course codes on Active programs)",
-    "outcomes": "course_outcomes (distinct course codes, kind slo or objective)",
+    "outcomes": "course_outcomes (distinct course keys, kind slo or objective; rows flagged tenant_college_differs or "
+                "control_number_conflict left out)",
     "registry": "program_source_registry (counts by HEAD, read as booleans)",
 }
 
@@ -111,7 +117,8 @@ RULE = {
     "passing": "coverage and invented true, arithmetic %s: the census's rule (_program_requirements_score."
                "counts_passing_on_tab), the Program Requirements tab's count" % " or ".join(S.TAB_PASSING),
     "plos": "record.program.outcomes present and not an empty list",
-    "courses": "distinct course codes on the college's Active programs (upper case, spaces and hyphens removed)",
+    "courses": "distinct course keys on the college's Active programs (upper case, spaces and hyphens removed, leading "
+               "zeros folded where unambiguous at the college: kb/course_key.py)",
     "registry": "catalog link = catalog_url held; course-outline link = cms_public_view held; sequence source = "
                 "sequence_source ppm or program_map_page; sequence checked = any recorded value but unknown",
 }
@@ -265,8 +272,8 @@ def in_list(values) -> str:
 
 
 def code_key(code) -> str | None:
-    c = re.sub(r"[\s\-]+", "", str(code or "")).upper()
-    return c or None
+    """The raw key (kb/course_key.py raw_key); read() folds it per college through course_key.Keyer."""
+    return CK.raw_key(code)
 
 
 PASSING_QS = "checks->>coverage=eq.true&checks->>invented=eq.true&checks->>arithmetic=" + in_list(S.TAB_PASSING)
@@ -282,7 +289,7 @@ UNIQUE_KEY = {"course_outcomes": ("id",),
 PROGRAMS_QS = "select=college,control_number,status&status=%s&order=college,control_number,status" % in_list(STATUSES)
 COURSES_QS = ("select=college,program_control_number,course_code"
               "&order=college,program_control_number,course_control_number")
-OUTCOMES_QS = "select=college,course_code,kind,loaded_at&order=college,course_code,kind,loaded_at,id"
+OUTCOMES_QS = "select=college,course_code,kind,loaded_at,flags&order=college,course_code,kind,loaded_at,id"
 # The program records' load days, for the ETA clock's cost per CRE (S678; Sam: one program record is 15 CRE): the
 # table holds a person, so these are HEAD counts alone (the guard's rule): one per UTC day of the last BY_DAY_DAYS.
 BY_DAY_DAYS = 35
@@ -340,7 +347,7 @@ def read(src, resolve) -> dict:
         return colleges.setdefault(cid, {
             "names": [], "_cns": {k: set() for k in STATUSES.values()}, "_courses": set(), "_slo": set(), "_obj": set(),
             "programs": {}, "records": {"total": 0, "checked": 0},
-            "program_courses": {"rows": 0, "active_courses": 0},
+            "program_courses": {"rows": 0, "active_courses": 0, "key_collisions": 0},
             "outcomes": {"slo_courses": 0, "slo_courses_on_active": 0, "slo_loaded_at": None,
                          "objective_courses": 0, "objective_courses_on_active": 0, "objective_loaded_at": None},
             "registry": {k: False for k in REGISTRY_QS}})
@@ -405,7 +412,7 @@ def read(src, resolve) -> dict:
             out_unmatched.add(r.get("college"))
             continue
         kind = r.get("kind")
-        if kind not in ("slo", "objective"):
+        if kind not in ("slo", "objective") or not LO.counts_toward_loaded(r.get("flags")):
             continue
         e = entry(cid)
         k = code_key(r.get("course_code"))
@@ -423,6 +430,9 @@ def read(src, resolve) -> dict:
             for suffix in ("", "_passing", "_with_plos"):
                 e["records"].setdefault(st + suffix, 0)
         courses, slo, obj = e.pop("_courses"), e.pop("_slo"), e.pop("_obj")
+        keyer = CK.Keyer(courses, slo | obj)   # one source each: an ambiguous fold keeps both raw keys
+        courses, slo, obj = ({keyer.key(k) for k in x} for x in (courses, slo, obj))
+        e["program_courses"]["key_collisions"] = len(keyer.ambiguous)   # folded keys left unfolded (a count only)
         e["program_courses"]["active_courses"] = len(courses)
         e["outcomes"].update({"slo_courses": len(slo), "slo_courses_on_active": len(slo & courses),
                               "objective_courses": len(obj), "objective_courses_on_active": len(obj & courses)})

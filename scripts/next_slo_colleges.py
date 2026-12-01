@@ -18,12 +18,25 @@ It reads committed files only, so it runs offline in a session:
   kb/course_outline_index/index_*.json curriQunet course indexes, by host
   kb/course_outcomes/                  filed reads and trials; queue.json, the verdicts the
                                        nightly step records (a host that prints none)
-  kb/receipts/course_outcomes_*.json   loads: a college a receipt names is done
+  kb/receipts/course_outcomes_*.json   loads: a college a receipt names has rows loaded
+  kb/status/commons_data.json          the live counts: SLO courses on Active programs of the
+                                       courses on Active programs, misfiled rows left out, on
+                                       kb/course_key.py's key (the "live" block)
+  kb/course_outcomes/*_recall.json     a page census whose every page prints no SLO heading
+                                       (SDCCE's): the outline prints none
 
-Each college gets one state, in this order: done, a verdict from queue.json, load (a
-complete read is filed and not loaded), reading (part of a read is filed), reindex, read,
-trial, index, or skip with the census's reason. The read is pages only: no model call,
-no cost beyond a runner's minutes.
+LOADED OUTRANKS A NOTE (S761; Sam, 2026-12-01: "Load, don't hold"). A load receipt means done
+only when the live Active-program gap is 0, or the census says the outline prints no SLOs
+(slo_standing(), which kb/_cor_still_needed.py imports for its "Nothing needed for SLOs now"
+group, so the page and the scheduler share one definition). A receipt with a gap lists the
+college in state gap with its gap, the gaps ranked largest first after the colleges with no
+rows yet; --next still takes one college a night. A queue.json verdict holds a college only
+when no read of it is filed: once a read is filed, the files outrank the note.
+
+Each college gets one state, in this order: done, gap (loaded, Active courses left), a verdict
+from queue.json (no read filed), load (a complete read is filed and not loaded), reading (part
+of a read is filed), reindex, read, trial, index, or skip with the census's reason. The read
+is pages only: no model call, no cost beyond a runner's minutes.
 
 Usage, from the repo root:
   python3 scripts/next_slo_colleges.py            the queue, most articulations first
@@ -49,7 +62,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KB = os.path.join(ROOT, "kb")
 PAGES_PER_PART = 400        # a slice of about 40 minutes at the census's 3 s between loads
 TRIAL_PAGES = 12
-ACTIONS = ("load", "reading", "reindex", "read", "trial", "index")
+ACTIONS = ("load", "reading", "reindex", "read", "trial", "index", "gap")
 VERDICTS = {"none", "held", "parser"}
 CCCD = "catalog.cccd.edu"
 
@@ -167,6 +180,48 @@ def indexes(root=KB):
     return out
 
 
+def live_counts(root=KB):
+    """Harvest slug -> the college's live counts (kb/status/commons_data.json's "live" block), and the read time."""
+    path = os.path.join(root, "status", "commons_data.json")
+    if not os.path.exists(path):
+        return {}, None
+    d = _json(path)
+    live = d.get("live") or {}
+    lc = live.get("colleges") or {}
+    out = {}
+    for c in d.get("colleges") or []:
+        if c.get("slug") and str(c.get("id")) in lc:
+            out[c["slug"]] = lc[str(c["id"])]
+    return out, live.get("read_at")
+
+
+def prints_no_slos(root=KB):
+    """Slug -> the page census (kb/course_outcomes/*_recall.json) whose every page prints no SLO: the outline prints
+    none (SDCCE: none of 12 pages prints an SLO heading). Read from the census, never a list kept here."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(root, "course_outcomes", "*_recall.json"))):
+        d = _json(path)
+        pages = [v for v in (d.get("pages") or {}).values() if isinstance(v, dict)]
+        if pages and all(v.get("slo") == 0 for v in pages):
+            for s in str(d.get("slugs") or "").split(","):
+                if s.strip():
+                    out[s.strip()] = os.path.relpath(path, os.path.dirname(root))
+    return out
+
+
+def slo_standing(lv, prints_none=None):
+    """One college's SLO standing from its live counts block: have (SLO courses on Active programs), of (courses on
+    Active programs), gap, objectives, prints_none (the census file, or None) and done: the gap is 0, or the outline
+    prints no SLOs. None when the block holds no count. The scheduler and the COR still needed page share this."""
+    pc, oc = (lv or {}).get("program_courses") or {}, (lv or {}).get("outcomes") or {}
+    of, have = pc.get("active_courses"), oc.get("slo_courses_on_active")
+    if of is None or have is None:
+        return None
+    gap = max(0, of - have)
+    return {"have": have, "of": of, "gap": gap, "objectives": oc.get("objective_courses_on_active") or 0,
+            "prints_none": prints_none, "done": gap == 0 or bool(prints_none)}
+
+
 def ledger(root=KB):
     path = os.path.join(root, "course_outcomes", "queue.json")
     return (_json(path).get("colleges") or {}) if os.path.exists(path) else {}
@@ -243,6 +298,8 @@ def queue(root=KB):
     idx = indexes(root)
     notes = ledger(root)
     record_codes = _record_codes(root)
+    live, read_at = live_counts(root)
+    none_printed = prints_no_slos(root)
     out = []
     for name, n in arts.items():
         folder = folders.get(name)
@@ -251,9 +308,27 @@ def queue(root=KB):
                "courses": len(record_codes([slug])[slug]) if slug else 0, "trigger": None}
         out.append(row)
         if name in done:
-            row.update(state="done", why="course_outcomes holds its rows (a load receipt names it)")
+            st = slo_standing(live.get(slug), none_printed.get(slug))
+            if st is None:
+                row.update(state="done", why="course_outcomes holds its rows (a load receipt names it); the live "
+                           "counts hold no Active-program figure to test its gap")
+            elif st["done"]:
+                row.update(state="done", why=("course_outcomes holds its rows; the outline prints no SLOs (%s); "
+                                              "objectives on %d of %d Active-program courses" % (st["prints_none"], st["objectives"], st["of"]))
+                           if st["prints_none"] else "course_outcomes holds SLOs on all %d Active-program courses" % st["of"])
+            else:
+                row.update(state="gap", gap=st["gap"], trigger=None,
+                           why="loaded: SLOs on %d of %d Active-program courses, %d left (live count %s)"
+                           % (st["have"], st["of"], st["gap"], read_at or "undated"))
+                kind, where = route_of(name, folder, cen) if folder and row["courses"] else (None, "no course codes")
+                if kind == "catalog":
+                    row["trigger"] = trigger("read", slug, row["courses"])
+                elif kind == "index" and slug in ((idx.get(where) or {}).get("coverage") or {}):
+                    row["trigger"] = trigger("read", slug, row["courses"], index=idx[where]["path"])
+                else:
+                    row["why"] += "; no reread to offer: " + (where if kind is None else "no course index for %s names it" % where)
             continue
-        if slug in notes:
+        if slug in notes and not reads.get(slug):
             v = notes[slug]
             row.update(state=v.get("state"), why="%s (%s, %s)" % (v.get("why"), v.get("by"), v.get("on")))
             continue
@@ -312,6 +387,15 @@ def queue(root=KB):
     return out, census_file
 
 
+def todo(rows, skip=()):
+    """The actions, in order: the colleges with no rows yet by articulations (Sam, 2026-11-01), then the loaded
+    colleges with a gap, largest gap first (those with a reread to offer before those without)."""
+    act = [r for r in rows if r["state"] in ACTIONS and r["slug"] not in skip]
+    first = [r for r in act if r["state"] != "gap"]
+    gaps = sorted((r for r in act if r["state"] == "gap"), key=lambda r: (r["trigger"] is None, -r["gap"], r["college"]))
+    return first + gaps
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--all", action="store_true", help="every college, with its state and reason")
@@ -323,12 +407,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
     rows, census_file = queue()
     skip = {x.strip() for x in a.skip.split(",") if x.strip()}
-    todo = [r for r in rows if r["state"] in ACTIONS and r["slug"] not in skip]
+    todo_rows = todo(rows, skip)
     if a.json:
-        print(json.dumps({"census": census_file, "queue": todo, "all": rows if a.all else None}, indent=1))
+        print(json.dumps({"census": census_file, "queue": todo_rows, "all": rows if a.all else None}, indent=1))
         return 0
     if a.next or a.college:
-        pick = [r for r in rows if r["slug"] == a.college] if a.college else todo[:1]
+        pick = [r for r in rows if r["slug"] == a.college] if a.college else todo_rows[:1]
         if not pick:
             print("no harvest folder is named %s" % a.college if a.college else
                   "The queue is empty: every college is done, has a verdict, or has no route (step 11's stop rule).")
@@ -342,7 +426,7 @@ def main(argv=None):
             for line in lines:
                 print("  " + line)
         return 0
-    show = rows if a.all else todo[:a.top]
+    show = rows if a.all else todo_rows[:a.top]
     for i, r in enumerate(show, 1):
         print("%3d. %-36s %4d  %-8s %s" % (i, r["college"][:36], r["articulations"], r["state"], r["why"] or ""))
     counts = {}
