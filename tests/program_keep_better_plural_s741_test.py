@@ -90,6 +90,11 @@ EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1835,)
 # 03995 Photography: Still; Crafton Hills 11766 Teacher on 11767 Master Teacher's page, where 11767 on 11766's left
 # with the retarget (11766 now files the Teacher page, which prints no "Master").
 EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1837,)
+# S759 (the found-page pass at Skyline and Diablo Valley, 2026-12-01) files three more of the same class, a title
+# inside a longer title: Skyline 10528 Automotive Engine Performance Technology on 10529 Automotive Advanced Engine
+# Performance Technology's newly filed page, and 45698 Engineering on 16712 Network Engineering's; Diablo Valley
+# 08011 Early Childhood Education: Teacher on 12315 Early Childhood Education: Master Teacher's.
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1840,)
 WRONG =[("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
 # The 2.0 degree's page Coastline's reconcile entry pins for 43057 (site_pages), where paid read 46119872022 filed it.
 COAST_PIN = ("https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"

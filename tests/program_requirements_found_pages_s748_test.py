@@ -164,9 +164,11 @@ SKY = "Skyline College"
 src = {s["control_number"]: s for s in load("skyline", "sources.json")}
 filed = src["05809"]
 ANSWER = filed["catalog_lookup"]
-check(filed["method"] == "no_closed_list" and filed["source"] is None and not filed.get("listed")
+# Until S759 the filed capture found the page and filed no source for it (method no_closed_list). The fresh read of
+# 2026-12-01 (run 46590587809) files the found page as the source, which is what this fixture models below.
+check(filed["method"] == "catalog_lookup" and filed["source"]["url"] == ANSWER["page"]["url"] and not filed.get("listed")
       and ANSWER["result"] == "found" and ANSWER["page"]["url"].endswith("/programs/accounting-as.php"),
-      "the filed capture found 05809's page and filed no source for it")
+      "the filed capture found 05809's page and files it as the source, with no listed course")
 PROG = {"control_number": "05809", "title": filed["title"], "award": filed["award"], "shape": filed["shape"],
         "status": "Active", "closed_list": [], "load_id": None}
 REG = {"catalog_url": "https://catalog.skylinecollege.edu/current/", "catalog_year": "2026-2027",
