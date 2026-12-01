@@ -5090,7 +5090,10 @@
       "tests/cpl_funding_metric_pin.test.js",
       "cpl_funding_performance.js",
       "tests/csr_quarterly_probe_test.py",
-      "kb/reference/csr_quarterly_baseline.json"
+      "kb/reference/csr_quarterly_baseline.json",
+      "tests/commons_front.test.js",
+      "tests/commons_phase1_widget.test.js",
+      "tests/commons_page_clarity.test.js"
      ],
      "path": "docs/kb-notes/methodology-a-test-that-pins-a-generated-figure-fails-on-a-data-refresh.md",
      "status": "published",
@@ -5102,7 +5105,7 @@
      ],
      "title": "A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect",
      "type": "methodology",
-     "updated": "2026-11-24"
+     "updated": "2026-12-01"
     },
     {
      "created": "2026-08-07",
@@ -12176,7 +12179,7 @@
   },
   {
    "blurb": "Workstream scratchpads. A dated section is appended at every checkpoint.",
-   "count": 95,
+   "count": 96,
    "docs": [
     {
      "created": "2026-08-14",
@@ -12391,6 +12394,29 @@
       "lessons"
      ],
      "title": "CER v2 \u2014 the triage-first single-surface redesign (+ MAP Export)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-01",
+     "governs": [
+      ".github/workflows/js-tests.yml",
+      ".github/workflows/supabase-migrate.yml",
+      "docs/reference/branch_policy.md",
+      "kb/_outcome_read_order.py"
+     ],
+     "path": "docs/ci_merge_lessons.md",
+     "status": null,
+     "tags": [
+      "lessons",
+      "ci",
+      "merge",
+      "branch-policy",
+      "cobix",
+      "testing",
+      "migrations"
+     ],
+     "title": "CI and merge machinery \u2014 Decisions & Lessons",
      "type": null,
      "updated": ""
     },
@@ -16739,7 +16765,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-11-30"
+     "updated": "2026-12-01"
     },
     {
      "created": "2026-08-28",
@@ -17066,7 +17092,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-11-30"
+     "updated": "2026-12-01"
     },
     {
      "created": "2026-08-28",
@@ -17208,7 +17234,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-11-30"
+     "updated": "2026-12-01"
     },
     {
      "created": "2026-08-28",
@@ -17734,8 +17760,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 709,
+   "count": 710,
    "docs": [
+    {
+     "created": "2026-12-01",
+     "governs": [],
+     "n": 760,
+     "path": "docs/session_760_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 760 handoff (from S759 SkyPetrel, 2026-12-01: the read ranking, the 377 saves applied, the merge machinery, a red main)",
+     "type": null,
+     "updated": "2026-12-01"
+    },
     {
      "created": "2026-11-30",
      "governs": [],
@@ -29434,5 +29474,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1612
+ "total": 1614
 }
