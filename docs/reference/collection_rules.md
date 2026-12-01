@@ -11,6 +11,10 @@ Why: stale notes, hand-kept lists, typed-in figures and over-strict rules hid da
 blockers to Sam (Dec 1, 2026). The rules are in CLAUDE.md "Collection rules"; this file is the checklists.
 Areas: Courses, Programs, Subjects, Exhibits, Common CRs, Commons Clarity, Viz, Connect, Cobi.
 
+## Two rules the code enforces (kept here, not in CLAUDE.md)
+- **Misfiled rows are kept, not counted.** A row flagged `tenant_college_differs` or `control_number_conflict` is left out of every loaded count.
+- **One course key.** Uppercase, spaces and hyphens removed, leading zeros folded where the match is one to one (`ACCT 1` is `ACCT 001`). SQL, scheduler and pages share it.
+
 ## Before a load
 - [ ] Count what is already loaded for this college and dataset (live, Active programs), and what the file holds.
 - [ ] Every row gets a bare snake_case flag and a 0-100 confidence (keep a row's own). One filter on the flag removes the batch.

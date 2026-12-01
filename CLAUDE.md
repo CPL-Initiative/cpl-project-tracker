@@ -239,10 +239,9 @@ Apply to catalogs, programs, courses, SLOs, objectives, credentials, skills, CRs
 - **Load, don't hold.** Collected data loads now with a bare snake_case flag and a 0-100 confidence, so one filter on the flag removes the batch. Only hard stops skip a row. A stale queue row, verdict or note never hides it.
 - **Live counts beat notes.** "Done", "nothing needed" and "none loaded" come from live Active-program coverage, never a hand-kept list, a committed snapshot, or "a receipt names this college". A dated note with no recorded outcome reads "outcome not recorded".
 - **Nothing drops silently.** A loader counts and prints every skip with its reason; a row it cannot place is kept and flagged.
-- **Misfiled rows are kept, not counted.** A row flagged `tenant_college_differs` or `control_number_conflict` is left out of every loaded count.
+- **Done means live.** A data PR is not done when it merges. Its apply step runs, and one live SELECT, recorded on the receipt, shows the rows.
 - **No typed-in figures.** A number on a page is computed from data, or says "as of" with its source.
 - **Fix a wrong rule at its source,** not its mistakes one by one. A hold built for one case is re-tested where it fires.
-- **One course key.** Uppercase, spaces and hyphens removed, leading zeros folded where the match is one to one (`ACCT 1` is `ACCT 001`). SQL, scheduler and pages share it.
 - **Sweep before a big kickoff.** One pass rechecks another's findings; report only, before any PR.
 Detail: [`docs/reference/collection_rules.md`](docs/reference/collection_rules.md).
 
