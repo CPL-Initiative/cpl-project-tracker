@@ -1,7 +1,7 @@
 ---
 title: When every merge conflicts a generated file, land the work as one wave pull request, not a chain
 created: 2026-11-18
-updated: 2026-11-21
+updated: 2026-12-01
 tags: [methodology, merging, generated-files, ci, conductor]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -16,6 +16,7 @@ artifacts:
   - kb/migrations/.apply
   - kb/_build_commons_status.py
   - kb/_build_commons_data_status.py
+  - .github/workflows/commons-data-main.yml
 ---
 
 # When every merge conflicts a generated file, land the work as one wave pull request, not a chain
@@ -69,6 +70,28 @@ the first merges, as they did in S697.
    `tests/commons_status_build_test.py` and `tests/commons_data_status_build_test.py`; in S697 the second test found
    `commons_data.json` and the college sidecars stale where `check_generated.sh` had passed
    (`p-check-generated-misses-commons-data-s697`).
+
+## The fix: build the file on main (S760, 2026-12-01)
+
+The wave and the rebuild round treat the symptom: each merge still conflicts every other open PR that carries the
+file. On 2026-12-01 the load PRs serialized on `commons_data.json` and its college sidecars: #4036 conflicted #4037,
+#4040 and #4041; #4037 then conflicted #4040 and #4041. Sam's ask: *"Stop committing commons_data.json in PRs. Rebuild
+it on main in a job that runs after each merge, and have the PR checks build it but not commit it."*
+
+1. **Main builds it.** A workflow on each push to `main` (and after each census) rebuilds the file from the committed
+   inputs and commits only a real change, so a timestamp alone never makes a commit. It defers while a census run
+   on `main` is still writing the same files, and on a rejected push it resets to the new `main`, rebuilds and retries; it never
+   force-pushes (#4047, `.github/workflows/commons-data-main.yml`).
+2. **A PR builds it and never commits it.** The test jobs build it before any test, so every test that reads it sees
+   the PR's own inputs. The gate fails a PR whose diff carries the file and prints the fix: merge `origin/main`, then
+   `git checkout --no-overlay origin/main -- <the files>`.
+3. **The generated-file check reads it as a notice,** like the dependency map, and a guard fails a branch whose own
+   commits touch it.
+4. **A PR already carrying the file restores `main`'s copy once,** then merges without conflicting. The merge that
+   restores it changes the diff, so the reviewer's verdict on the earlier head does not carry over.
+
+The same move took the dependency map out of PRs on 2026-11-18. Any file that every PR of a kind rewrites, and that
+can be rebuilt from committed inputs, belongs on `main`.
 
 ## When it does not apply
 
