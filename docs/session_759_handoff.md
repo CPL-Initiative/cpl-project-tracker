@@ -80,6 +80,11 @@ branches into one data PR on the check. San Mateo's 18 (rule B), Saddleback, Nap
 
 1. **Must land before the first COR `mode=load`: the read ranking** (Sam's ruling, 1:55 PM PT 2026-11-30): Grok and
    tracker rows rank by read date, so the newer read wins. `kb/_course_outcomes_load.py` still ranks by `int(run)`.
+   **#4027 (S759) makes the fix:** the loader ranks a read by its slices' `at`; the readers rank `course_outcomes` rows
+   by `loaded_at`, the run breaking a tie, because the table keeps no read date (`d-read-order-loaded-at-stands-for-read-date-s759`).
+   **Follow-up, waits for Sam (a migration apply):** a real `read_at` column on `course_outcomes`, filled from each
+   read's `at`, with the readers then ranking by it. `loaded_at` matches read order only while reads load in the
+   order they were read.
 2. #4010: merge on the check, run `kb/migrations/2026-11-30_s758_nc_subject_saves.sql` by hand, commit the receipt with
    its undo line, then rebase #4008. Crafton Hills 11766 and 41675 rereads after #4011.
 3. Finish the found-page pass (above).
