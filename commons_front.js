@@ -339,7 +339,12 @@
     var slo7 = ocLast != null && PRG().windows ? PRG().windows(sloMap, ocLast) : null;
     var two = [], seenRule = false;
     for (var tn = lastN - DAYS + 1; tn <= lastN; tn++) {
-      var a = hd[tn], b = hd[tn - 1], cRise = a && b ? Math.max(0, a.complete - b.complete) : null;
+      /* A day's rise is against the closest earlier day that has a count, within 7 days (the pace rule's own reach,
+         commons_program_records.js): a day the census missed is no figure, and the next day carries the rise since
+         the last count, so a missed day never blanks the 7-day pace (COBIx on #3371; the Dec 1 census had no Nov 30). */
+      var a = hd[tn], b = null;
+      for (var bk = tn - 1; a && !b && bk >= tn - 7; bk--) b = hd[bk] || null;
+      var cRise = a && b ? Math.max(0, a.complete - b.complete) : null;
       var gA = a ? (typeof a.gaps_noted === "number" ? a.gaps_noted : 0) : null, gB = b ? (typeof b.gaps_noted === "number" ? b.gaps_noted : 0) : null;
       /* A rule day is one the headline marks counting_change (Nov 28, Nov 29), never any day the gap-noted count rose:
          a program collected with a gap on an ordinary day is collection, and stays in the pace. */
@@ -358,7 +363,7 @@
       if (rule) seenRule = true;
     }
     var w7 = 0, w7ok = R.fromN != null;
-    if (w7ok) for (var wn = R.fromN + 1; wn <= lastN; wn++) { var tw = two.filter(function (q) { return q.n === wn; })[0]; if (!tw || tw.vp == null) { w7ok = false; break; } w7 += tw.vp; }
+    if (w7ok) for (var wn = R.fromN + 1; wn <= lastN; wn++) { var tw = two.filter(function (q) { return q.n === wn; })[0]; if (tw && !hd[wn]) continue; if (!tw || tw.vp == null) { w7ok = false; break; } w7 += tw.vp; }
     var pace7 = w7ok ? w7 / (lastN - R.fromN) : null, projDoneN = pace7 > 0 ? lastN + Math.ceil(R.left / pace7) : null;
     var days = [];
     for (var n = lastN - DAYS + 1; n <= lastN; n++) {
