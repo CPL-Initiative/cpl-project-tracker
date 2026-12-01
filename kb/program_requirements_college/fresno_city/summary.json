@@ -2,21 +2,21 @@
  "college": "Fresno City College",
  "programs": 266,
  "with_closed_list": 251,
- "found": 225,
- "extracted": 225,
+ "found": 231,
+ "extracted": 230,
  "errors": 0,
  "passed_machine_checks": 219,
  "failed": {
-  "coverage": 0,
+  "coverage": 5,
   "invented": 0,
   "arithmetic": 6,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.76,
- "cost_usd_filed": 13.55,
- "cost_per_program": 0.0602,
- "extract_calls": 14,
+ "cost_usd_run": 0.32,
+ "cost_usd_filed": 13.87,
+ "cost_per_program": 0.0603,
+ "extract_calls": 5,
  "extract_failed": [],
  "not_found": [
   {
@@ -42,7 +42,8 @@
      "content": 3136,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -69,7 +70,8 @@
      "content": 1270,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -96,7 +98,8 @@
      "content": 688,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -123,7 +126,8 @@
      "content": 1932,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -150,7 +154,8 @@
      "content": 1014,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -177,34 +182,8 @@
      "content": 2092,
      "tabs": 0
     },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "30874",
-   "title": "Maintenance Mechanic",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Maintenance-Mechanic-CTC-Programs/6920",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1916,
-     "content": 1916,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -231,7 +210,8 @@
      "content": 1249,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -285,7 +265,8 @@
      "content": 2306,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -339,7 +320,8 @@
      "content": 1468,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -348,7 +330,8 @@
    "title": "Electromechanical 1",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -357,7 +340,8 @@
    "title": "Electromechanical 2",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -438,7 +422,8 @@
      "content": 1214,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -506,5 +491,5 @@
    "status": "Active"
   }
  ],
- "run": "44692355661"
+ "run": "46616779514"
 }

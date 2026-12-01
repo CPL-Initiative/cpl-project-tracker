@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 266,
  "with_closed_list": 251,
- "started": "2026-11-20T06:26:14Z",
+ "started": "2026-12-01T08:45:15Z",
  "curriqunet": {
   "catalog": 1758,
   "view_prefix": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/",
@@ -20,6 +20,10 @@
   "entries": 304,
   "stopped_at_cap": false,
   "same_title_entries": 0,
+  "group_ends": {
+   "pages": 0,
+   "lines": 0
+  },
   "entries_read": 304,
   "twin_ids": {},
   "failed_calls": 0
@@ -31,13 +35,13 @@
  "banner_h1": null,
  "catalog_lookup": {
   "self_test": {
-   "tested": 191,
-   "hits": 166,
-   "recall": 0.869,
+   "tested": 168,
+   "hits": 145,
+   "recall": 0.863,
    "false": 0,
    "false_off_own": 1,
    "false_no_claims": 1,
-   "shared": 34,
+   "shared": 58,
    "false_matches": [
     {
      "control_number": "11027",
@@ -57,129 +61,163 @@
     }
    ],
    "searches": false,
+   "score": 86,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 15,
   "by_result": {
-   "not_searched": 14,
-   "not_matched": 1
+   "not_matched": 9,
+   "found": 6
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
-   {
-    "control_number": "17156",
-    "title": "Cisco CCNA Preparation",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "30992",
-    "title": "Clerical Training",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "30993",
-    "title": "Automotive Mechanics",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "30994",
-    "title": "Industrial Training",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "30995",
-    "title": "Automotive Collision Repair",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
+  "found": 6,
+  "found_active": 6,
+  "found_pages": 6,
+  "found_programs": [
    {
     "control_number": "31292",
     "title": "Theatre Arts",
     "award": "A.A- T Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Theatre-Arts-Programs/6788",
+    "h1": "Theatre Arts for Transfer, Associate in Arts - Major #5445",
+    "page_title": "Theatre Arts for Transfer, Associate in Arts - Major #5445",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
    },
    {
     "control_number": "32872",
     "title": "Studio Arts",
     "award": "A.A- T Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Art-Programs/6511",
+    "h1": "Studio Arts for Transfer, Associate in Arts - Major #5250",
+    "page_title": "Studio Arts for Transfer, Associate in Arts - Major #5250",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
    },
    {
     "control_number": "32881",
     "title": "Anthropology",
     "award": "A.A- T Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Anthropology-Programs/6498",
+    "h1": "Anthropology for Transfer, Associate in Arts - Major #7150",
+    "page_title": "Anthropology for Transfer, Associate in Arts - Major #7150",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
    },
    {
     "control_number": "38967",
     "title": "Geography",
     "award": "A.A- T Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "40560",
-    "title": "RETA-CARO Certification Ready",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "40684",
-    "title": "Residential Construction",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "41131",
-    "title": "LiUNA Laborers' Construction",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Geography-Programs/6680",
+    "h1": "Geography for Transfer, Associate in Arts - Major #6072",
+    "page_title": "Geography for Transfer, Associate in Arts - Major #6072",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
    },
    {
     "control_number": "44252",
     "title": "Dental Hygiene",
     "award": "Baccalaureate of Science (B.S.) Degree.",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Dental-Hygiene-Programs/7071",
+    "h1": "Dental Hygiene, Bachelor of Science - Major #7001",
+    "page_title": "Dental Hygiene, Bachelor of Science - Major #7001",
+    "awards": [
+     "bs"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "44573",
     "title": "MC3 Pre-Apprenticeship",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Pre-Apprenticeship-Programs/7074",
+    "h1": "MC3 Pre-Apprenticeship, Certificate of Completion - Major #9241",
+    "page_title": "MC3 Pre-Apprenticeship, Certificate of Completion - Major #9241",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "17156",
+    "title": "Cisco CCNA Preparation",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "30992",
+    "title": "Clerical Training",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "30993",
+    "title": "Automotive Mechanics",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "30994",
+    "title": "Industrial Training",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "30995",
+    "title": "Automotive Collision Repair",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "40560",
+    "title": "RETA-CARO Certification Ready",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "40684",
+    "title": "Residential Construction",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "41131",
+    "title": "LiUNA Laborers' Construction",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "45362",
@@ -192,18 +230,208 @@
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 219,
+   "right": 173,
+   "wrong": 11,
+   "not_found": 35,
+   "recall": 0.79,
+   "wrongs": [
+    {
+     "control_number": "19814",
+     "title": "Early Intervention Assistant",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6585",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6584"
+    },
+    {
+     "control_number": "21200",
+     "title": "Marketing, Retail Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6737",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6736"
+    },
+    {
+     "control_number": "21217",
+     "title": "Web Developer",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6606",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6607"
+    },
+    {
+     "control_number": "21219",
+     "title": "Electrical Systems Technology",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Electrical-Systems-Technology-Programs/6640",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Electrical-Systems-Technology-Programs/6639"
+    },
+    {
+     "control_number": "21235",
+     "title": "Professional Photography",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Photography-Programs/6765",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Photography-Programs/6764"
+    },
+    {
+     "control_number": "21236",
+     "title": "Graphic Design",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Graphic-Communications-Programs/6683",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Graphic-Communications-Programs/6682"
+    },
+    {
+     "control_number": "21246",
+     "title": "Alcoholism and Drug Abuse Counseling Option",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Human-Services-Programs/6705",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Human-Services-Programs/6704"
+    },
+    {
+     "control_number": "37439",
+     "title": "Engineering: Electrical",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6654",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6653"
+    },
+    {
+     "control_number": "37578",
+     "title": "Engineering: Civil",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6650",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6649"
+    },
+    {
+     "control_number": "37579",
+     "title": "Engineering: Mechanical, Aerospace, and Manufacturing",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6656",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6655"
+    },
+    {
+     "control_number": "44281",
+     "title": "Computer Science",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Science-Programs/7092",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Science-Programs/7091"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "19814",
+     "title": "Early Intervention Assistant",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6585",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6584"
+    },
+    {
+     "control_number": "21200",
+     "title": "Marketing, Retail Management",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6737",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6736"
+    },
+    {
+     "control_number": "21217",
+     "title": "Web Developer",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6606",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6607"
+    },
+    {
+     "control_number": "21219",
+     "title": "Electrical Systems Technology",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Electrical-Systems-Technology-Programs/6640",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Electrical-Systems-Technology-Programs/6639"
+    },
+    {
+     "control_number": "21235",
+     "title": "Professional Photography",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Photography-Programs/6765",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Photography-Programs/6764"
+    },
+    {
+     "control_number": "21236",
+     "title": "Graphic Design",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Graphic-Communications-Programs/6683",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Graphic-Communications-Programs/6682"
+    },
+    {
+     "control_number": "21246",
+     "title": "Alcoholism and Drug Abuse Counseling Option",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Human-Services-Programs/6705",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Human-Services-Programs/6704"
+    },
+    {
+     "control_number": "37439",
+     "title": "Engineering: Electrical",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6654",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6653"
+    },
+    {
+     "control_number": "37578",
+     "title": "Engineering: Civil",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6650",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6649"
+    },
+    {
+     "control_number": "37579",
+     "title": "Engineering: Mechanical, Aerospace, and Manufacturing",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6656",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6655"
+    },
+    {
+     "control_number": "44281",
+     "title": "Computer Science",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Science-Programs/7092",
+     "read_from": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Science-Programs/7091"
+    }
+   ],
+   "raw_wrong": 11,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 79,
+   "filed": 5,
+   "unfiled": {
+    "rule B": 1
+   }
+  }
  },
  "loads": 477,
- "seconds": 2300.8,
- "found": 225,
+ "seconds": 2296.2,
+ "found": 231,
  "by_method": {
-  "no_closed_list": 15,
-  "not_found": 20,
+  "catalog_lookup": 5,
+  "no_closed_list": 10,
+  "not_found": 19,
   "page_claimed": 6,
-  "sitemap_page": 225
+  "sitemap_page": 226
  },
  "shared_pages": {
+  "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Library-Technology-Programs/6723": [
+   "01658",
+   "21244"
+  ],
+  "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Accounting-Programs/6483": [
+   "01660",
+   "21198"
+  ],
+  "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6732": [
+   "01664",
+   "21201"
+  ],
   "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business---Technology-Programs/6554": [
    "01669",
    "21209"
@@ -212,9 +440,17 @@
    "01680",
    "21219"
   ],
+  "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6518": [
+   "01687",
+   "21222"
+  ],
   "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Collision-Repair-Technology-Programs/6514": [
    "01688",
    "21223"
+  ],
+  "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Aided-Manufacturing-Programs/6595": [
+   "01698",
+   "21226"
   ],
   "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Photography-Programs/6764": [
    "01709",
@@ -224,9 +460,21 @@
    "01710",
    "21236"
   ],
+  "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Food-and-Nutrition-Programs/6672": [
+   "01724",
+   "21241"
+  ],
   "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Human-Services-Programs/6707": [
    "01737",
    "21245"
+  ],
+  "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Recreation-Leadership-Programs/6782": [
+   "01740",
+   "38902"
+  ],
+  "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Fire-Technology-Programs/6666": [
+   "01741",
+   "21251"
   ],
   "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business---Technology-Programs/6552": [
    "10985",
@@ -236,9 +484,17 @@
    "10999",
    "21228"
   ],
+  "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Music-Programs/6750": [
+   "11005",
+   "21232"
+  ],
   "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Human-Services-Programs/6704": [
    "11019",
    "21246"
+  ],
+  "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Architecture-Programs/6501": [
+   "11031",
+   "21197"
   ],
   "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6736": [
    "12215",
@@ -267,6 +523,14 @@
   "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6655": [
    "37406",
    "37579"
+  ],
+  "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6523": [
+   "38351",
+   "38357"
+  ],
+  "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Graphic-Communications-Programs/6688": [
+   "40409",
+   "40410"
   ],
   "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Science-Programs/7091": [
    "44281",
@@ -297,7 +561,8 @@
      "content": 3136,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -324,7 +589,8 @@
      "content": 1270,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -351,7 +617,8 @@
      "content": 688,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -378,7 +645,8 @@
      "content": 1932,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -405,7 +673,8 @@
      "content": 1014,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -432,34 +701,8 @@
      "content": 2092,
      "tabs": 0
     },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "30874",
-   "title": "Maintenance Mechanic",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Maintenance-Mechanic-CTC-Programs/6920",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 0 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1916,
-     "content": 1916,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -486,7 +729,8 @@
      "content": 1249,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -540,7 +784,8 @@
      "content": 2306,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -594,7 +839,8 @@
      "content": 1468,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -603,7 +849,8 @@
    "title": "Electromechanical 1",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -612,7 +859,8 @@
    "title": "Electromechanical 2",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -693,7 +941,8 @@
      "content": 1214,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -829,154 +1078,180 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/fresno_city",
-  "kept": 211,
+  "kept": 213,
   "kept_moved": 0,
-  "programs": 14,
+  "programs": 5,
   "list": [
+   {
+    "control_number": "31292",
+    "title": "Theatre Arts",
+    "award": "A.A- T Degree",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Theatre-Arts-Programs/6788",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "32872",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Art-Programs/6511",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "32881",
+    "title": "Anthropology",
+    "award": "A.A- T Degree",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Anthropology-Programs/6498",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "38967",
+    "title": "Geography",
+    "award": "A.A- T Degree",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Geography-Programs/6680",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "44573",
+    "title": "MC3 Pre-Apprenticeship",
+    "award": "Noncredit program",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Pre-Apprenticeship-Programs/7074",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [
    {
     "control_number": "21197",
     "title": "Architecture",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Architecture-Programs/6502",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Architecture-Programs/6501",
     "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Architecture-Programs/6501",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_coverage": 1.0
    },
    {
     "control_number": "21198",
     "title": "Accounting",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Accounting-Programs/6484",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Accounting-Programs/6483",
     "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Accounting-Programs/6483",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_coverage": 1.0
    },
    {
     "control_number": "21201",
     "title": "Marketing",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6733",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6732",
     "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6732",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_coverage": 1.0
    },
    {
     "control_number": "21222",
     "title": "Automotive Technology",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6519",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6518",
     "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6518",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_coverage": 1.0
    },
    {
     "control_number": "21226",
     "title": "Computer Aided Manufacturing",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Aided-Manufacturing-Programs/6596",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Aided-Manufacturing-Programs/6595",
     "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Aided-Manufacturing-Programs/6595",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_coverage": 1.0
    },
    {
     "control_number": "21232",
     "title": "Commercial Music",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Music-Programs/6751",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Music-Programs/6750",
     "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Music-Programs/6750",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_coverage": 1.0
    },
    {
     "control_number": "21241",
     "title": "Food and Nutrition",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Food-and-Nutrition-Programs/6673",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Food-and-Nutrition-Programs/6672",
     "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Food-and-Nutrition-Programs/6672",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_coverage": 1.0
    },
    {
     "control_number": "21244",
     "title": "Library Technology",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Library-Technology-Programs/6724",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Library-Technology-Programs/6723",
     "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Library-Technology-Programs/6723",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_coverage": 1.0
    },
    {
     "control_number": "21251",
     "title": "Fire Technology",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Fire-Technology-Programs/6667",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Fire-Technology-Programs/6666",
     "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Fire-Technology-Programs/6666",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_coverage": 1.0
    },
    {
     "control_number": "38351",
     "title": "Diesel Technology",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6524",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6523",
     "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6523",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_coverage": 1.0
    },
    {
     "control_number": "38902",
     "title": "Recreation Leadership",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Recreation-Leadership-Programs/6783",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Recreation-Leadership-Programs/6782",
     "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Recreation-Leadership-Programs/6782",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_coverage": 1.0
    },
    {
     "control_number": "40409",
     "title": "Video Production",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Graphic-Communications-Programs/6689",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Graphic-Communications-Programs/6688",
     "coverage": 0.882,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Graphic-Communications-Programs/6688",
-    "was_coverage": 0.882,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46181",
-    "title": "Physics 2.0",
-    "award": "A.S. T Degree",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/7121/7125",
-    "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6652",
-    "was_coverage": 0.9,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46239",
-    "title": "Mathematics 2.0",
-    "award": "A.S. T Degree",
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/7120/7123",
-    "coverage": 1.0,
-    "was_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Engineering-Programs/6654",
-    "was_coverage": 0.778,
-    "was_method": "sitemap_page"
+    "was_coverage": 0.882
    }
   ],
-  "held_worse_window": [],
-  "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "31292",
+   "32872",
+   "32881",
+   "38967",
+   "44573"
+  ],
+  "not_named": [
+   {
+    "control_number": "30874",
+    "title": "Maintenance Mechanic",
+    "award": "Noncredit program",
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Maintenance-Mechanic-CTC-Programs/6920",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   }
+  ],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1142,7 +1417,7 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6532"
   },
   "10999": {
-   "sha256": "de4ec47260f798d6fe08d0dccbd84f60054bdf69efaf4c83f3a144c666e6c21a",
+   "sha256": "7d415298dd0124fa491ccfa9646a7d1084ab353f767e2dffd3cb5a62a0b05dec",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Welding-Technology-Programs/6793"
   },
   "11002": {
@@ -1302,12 +1577,12 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6584"
   },
   "21197": {
-   "sha256": "8ac5e4cfb7559499bcf5f7d46791455597b8586507cdc03f5eaae68003b1b00a",
-   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Architecture-Programs/6502"
+   "sha256": "9b21a1f4ade33b8ad33b10e1e11fa0468aed81aa5984fe4a1cf038537a2bc3a0",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Architecture-Programs/6501"
   },
   "21198": {
-   "sha256": "4eeb5f55a8d74cbcf16146afadb1f3d95ee8649cf288bd78047078d6da118580",
-   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Accounting-Programs/6484"
+   "sha256": "4215515470d06dded8782ef1cff152627ab86f46923668eab72f46f7e263d054",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Accounting-Programs/6483"
   },
   "21199": {
    "sha256": "4e0d616794409c2951cd0b182e67ce3c88d6e28e3cc660d7d503ab1d8f1c4bfe",
@@ -1318,8 +1593,8 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6736"
   },
   "21201": {
-   "sha256": "b1b66127b29ef00a73fcb03af6909160ea59a2482cdb1d1dad642cb3353384ae",
-   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6733"
+   "sha256": "0f225403a01d152a8b90f4976360189c9147343983170631d0d55a3b16d285c6",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6732"
   },
   "21205": {
    "sha256": "50c3b50b55588b5ef0c5a150a6cedb7e920fa732b3cc7beeee5d58239fc760b9",
@@ -1346,8 +1621,8 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Electrical-Systems-Technology-Programs/6639"
   },
   "21222": {
-   "sha256": "82b0972aa813c5a91082cbededfa1a25fbad4bf433a1d25934d3c47b01806522",
-   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6519"
+   "sha256": "b74fc350375b310e23473147402501557061ee4057bd669084fcda71aa88fc6e",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6518"
   },
   "21223": {
    "sha256": "fe432cd897a2e4eb32d3b1c8b92597676dc728acb585be0f1755105f2909e576",
@@ -1358,11 +1633,11 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Construction-Programs/6609"
   },
   "21226": {
-   "sha256": "af1280879f161cf3af4f95e1d3df7d61bd2acc9b0d11da156a29aad133429299",
-   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Aided-Manufacturing-Programs/6596"
+   "sha256": "2dec546caddabe4c6c9a0bb6003e00e8af4ad8c5a41e290d110c2784745c73dd",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Aided-Manufacturing-Programs/6595"
   },
   "21228": {
-   "sha256": "de4ec47260f798d6fe08d0dccbd84f60054bdf69efaf4c83f3a144c666e6c21a",
+   "sha256": "7d415298dd0124fa491ccfa9646a7d1084ab353f767e2dffd3cb5a62a0b05dec",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Welding-Technology-Programs/6793"
   },
   "21231": {
@@ -1370,8 +1645,8 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Art-Programs/6512"
   },
   "21232": {
-   "sha256": "17c57c1c4b6ccf1f20d13ab94c59cd7518c6617ef9bc606c03f2f358081c1e94",
-   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Music-Programs/6751"
+   "sha256": "27b6522c78d9387d56790cd543cc0ca843b44494c6c248663a44047b7facf993",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Music-Programs/6750"
   },
   "21235": {
    "sha256": "2d3b246ac8351d8bacd01864511f1de0b78c9ec06f2e4d4c6b7690e1f01f1956",
@@ -1386,12 +1661,12 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Marketing-Programs/6735"
   },
   "21241": {
-   "sha256": "59243804c0780048cd8195ba6d7fb21c145e5b60c716f69b38d3354c547c4d6a",
-   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Food-and-Nutrition-Programs/6673"
+   "sha256": "9eb698095417291476f894032fba95ddd7d0a895e306d6d9e8051ae0563bd124",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Food-and-Nutrition-Programs/6672"
   },
   "21244": {
-   "sha256": "b3281ef148865e7242f161e2ae69901df7b400a6b798e12dcc8c2dc1a2fbbba9",
-   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Library-Technology-Programs/6724"
+   "sha256": "84a48af02458a138dfc122ca3577090d55cd64f38433bf57ac44b57c83a166be",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Library-Technology-Programs/6723"
   },
   "21245": {
    "sha256": "9ec605e8d77a5d4a18e088f5b0ae85b04109602669753f6a7556b412379b8b8b",
@@ -1402,8 +1677,8 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Human-Services-Programs/6704"
   },
   "21251": {
-   "sha256": "9f5a02ee71e493e2a4101ed9bbec0147ccdf5efb064d547df79a6e8406803d12",
-   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Fire-Technology-Programs/6667"
+   "sha256": "b441a5c7fe0f9ec6628977b43b10ec1d7ea720f9fc0dd0bcbdb90d50a2a3484d",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Fire-Technology-Programs/6666"
   },
   "30212": {
    "sha256": "9d0956daba0f76d2492d7b3b7f323fd94d34c6f207911bb7bd1d231d0fbdfa45",
@@ -1417,6 +1692,10 @@
    "sha256": "0df2b41d3fac1f03fb9b16bb19332e2d49bb930196b4fc0d5f97972c1def33ef",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Psychology-Programs/6780"
   },
+  "30874": {
+   "sha256": "abdbcf1b5501f48ac4fe331231eed933699cfaf5d9d87169b79801b6930202b9",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Maintenance-Mechanic-CTC-Programs/6920"
+  },
   "31177": {
    "sha256": "61fa31f217b5e6b9b0f7c4a21cff7fbcc0c5763d3df4fcfa2f79941d231dd56d",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6581"
@@ -1424,6 +1703,10 @@
   "31230": {
    "sha256": "235a10a0a6df8dbd4a3d62954d512441572ca54fab3beae492ab69fba32e3a2b",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Health-Information-Technology-Programs/6699"
+  },
+  "31292": {
+   "sha256": "f50b9efd7e613950fdf6282ec693856eb117524f4efd309c5a327eba77dfe87e",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Theatre-Arts-Programs/6788"
   },
   "31863": {
    "sha256": "e8abdd91ce60c83d4f95adc4cbfef08263f4bbde831d934cfbc4b0a562d7f041",
@@ -1460,6 +1743,14 @@
   "32871": {
    "sha256": "de2135dd895518dc10de74e84666ece95e3f7336254a92b54670ab909347e9dd",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Spanish-Programs/6786"
+  },
+  "32872": {
+   "sha256": "d15b38f50b50e6d80fb41ea302ed5612013bca7465285c0738298ff15f97fa72",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Art-Programs/6511"
+  },
+  "32881": {
+   "sha256": "ac9b5712cabb5cd1943f4a7cfc2df3dcd58ae68ca8a73c2bf3c543e6a30e709d",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Anthropology-Programs/6498"
   },
   "33306": {
    "sha256": "32c844e4f187c7f5674288749755ef30e61a1315f2e5dbcc359ff92bed3fb172",
@@ -1570,8 +1861,8 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6599"
   },
   "38351": {
-   "sha256": "dec0b41b2719865719400aabe6a2d235f0df7fb33ad3a691c7dd73548cf22664",
-   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6524"
+   "sha256": "af7b4d9c7364a3dc581d62961049075d4cf68282442d231e261caa2c2fe8983a",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Automotive-Technology-Programs/6523"
   },
   "38357": {
    "sha256": "af7b4d9c7364a3dc581d62961049075d4cf68282442d231e261caa2c2fe8983a",
@@ -1606,8 +1897,12 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Law-Programs/6718"
   },
   "38902": {
-   "sha256": "276ca49dbeec448d5e2c885d9e8dfbe765d77b2f8d505b791f85415a20158f31",
-   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Recreation-Leadership-Programs/6783"
+   "sha256": "4f9f6f57a77aae5ab0489d12c2cdb7a50dcaf66e578105dc0f7b8317fc8b1625",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Recreation-Leadership-Programs/6782"
+  },
+  "38967": {
+   "sha256": "dea5c768c1d0ed2d778cf2f4b844ae797c3430b9396610c0c59ff523011391fa",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Geography-Programs/6680"
   },
   "39111": {
    "sha256": "24a3d592e4610597d01622abd0db5efd26c59287c743398d874e5d2d9b8d5295",
@@ -1626,8 +1921,8 @@
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Honors-Programs/6703"
   },
   "40409": {
-   "sha256": "33beedce36a7533324521dde1ad1ce6344044f42b1c777a0c4b54589b86a52b4",
-   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Graphic-Communications-Programs/6689"
+   "sha256": "11fd7e2d5e685b374923523e1b547aa270a23cf7bc046419b0e265f8b572efb3",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Graphic-Communications-Programs/6688"
   },
   "40410": {
    "sha256": "11fd7e2d5e685b374923523e1b547aa270a23cf7bc046419b0e265f8b572efb3",
@@ -1789,6 +2084,10 @@
    "sha256": "84771f982dc9768b31f8489138b5aa02c2a80ef11a8400e13b38f3f0fe42ff03",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Agriculture-Programs/7081"
   },
+  "44573": {
+   "sha256": "b65ebd929903e162523c4abc8df51a73494adb7f541bc30851b6608b12967697",
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Pre-Apprenticeship-Programs/7074"
+  },
   "44602": {
    "sha256": "ecb9f364d6818292fc0b3d596717878b927c993aa546c4ed060fd82b4ba2c1a7",
    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Photography-Programs/7083"
@@ -1883,9 +2182,9 @@
   }
  },
  "staged_from": {
-  "run": "44687668669",
-  "proof": "text sha256 of 225 programs",
+  "run": "46609656200",
+  "proof": "text sha256 of 231 programs",
   "pages_loaded": 0
  },
- "run": "44692355661"
+ "run": "46616779514"
 }

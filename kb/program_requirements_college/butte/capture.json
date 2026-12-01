@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 192,
  "with_closed_list": 168,
- "started": "2026-11-27T12:30:47Z",
+ "started": "2026-12-01T06:24:19Z",
  "curriqunet": {
   "catalog": 14,
   "view_prefix": "https://butte.curriqunet.com/catalog/iq/",
@@ -706,19 +706,61 @@
  "catalog_lookup": {
   "self_test": {
    "tested": 159,
-   "hits": 141,
-   "recall": 0.887,
+   "hits": 150,
+   "recall": 0.943,
    "false": 0,
-   "false_off_own": 7,
-   "false_no_claims": 7,
+   "false_off_own": 13,
+   "false_no_claims": 13,
    "shared": 6,
    "false_matches": [
+    {
+     "control_number": "01313",
+     "title": "Business Information Worker",
+     "award": "A.S. Degree",
+     "page": "https://butte.curriqunet.com/catalog/iq/25398/28092/28233",
+     "h1": "Certificate in Business Information Worker"
+    },
+    {
+     "control_number": "01314",
+     "title": "Legal Office Administration",
+     "award": "A.S. Degree",
+     "page": "https://butte.curriqunet.com/catalog/iq/25398/28092/28236",
+     "h1": "Certificate in Legal Office Administration"
+    },
+    {
+     "control_number": "01315",
+     "title": "Medical Office Administration",
+     "award": "A.S. Degree",
+     "page": "https://butte.curriqunet.com/catalog/iq/25398/28092/27512",
+     "h1": "Certificate in Medical Office Administration"
+    },
     {
      "control_number": "17970",
      "title": "Law Enforcement Academy - Basic/Fish and Wildlife Emphasis",
      "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
      "page": "https://butte.curriqunet.com/catalog/iq/25399/28163/28033/27977",
      "h1": "Law Enforcement Academy-Basic/Fish & Wildlife (Certificate of Achievement)"
+    },
+    {
+     "control_number": "19989",
+     "title": "Business Information Worker",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://butte.curriqunet.com/catalog/iq/25398/28092/28233",
+     "h1": "Certificate in Business Information Worker"
+    },
+    {
+     "control_number": "19990",
+     "title": "Legal Office Administration",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://butte.curriqunet.com/catalog/iq/25398/28092/28236",
+     "h1": "Certificate in Legal Office Administration"
+    },
+    {
+     "control_number": "19991",
+     "title": "Medical Office Administration",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://butte.curriqunet.com/catalog/iq/25398/28092/27512",
+     "h1": "Certificate in Medical Office Administration"
     },
     {
      "control_number": "31284",
@@ -765,11 +807,53 @@
    ],
    "no_claims_matches": [
     {
+     "control_number": "01313",
+     "title": "Business Information Worker",
+     "award": "A.S. Degree",
+     "page": "https://butte.curriqunet.com/catalog/iq/25398/28092/28233",
+     "h1": "Certificate in Business Information Worker"
+    },
+    {
+     "control_number": "01314",
+     "title": "Legal Office Administration",
+     "award": "A.S. Degree",
+     "page": "https://butte.curriqunet.com/catalog/iq/25398/28092/28236",
+     "h1": "Certificate in Legal Office Administration"
+    },
+    {
+     "control_number": "01315",
+     "title": "Medical Office Administration",
+     "award": "A.S. Degree",
+     "page": "https://butte.curriqunet.com/catalog/iq/25398/28092/27512",
+     "h1": "Certificate in Medical Office Administration"
+    },
+    {
      "control_number": "17970",
      "title": "Law Enforcement Academy - Basic/Fish and Wildlife Emphasis",
      "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
      "page": "https://butte.curriqunet.com/catalog/iq/25399/28163/28033/27977",
      "h1": "Law Enforcement Academy-Basic/Fish & Wildlife (Certificate of Achievement)"
+    },
+    {
+     "control_number": "19989",
+     "title": "Business Information Worker",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://butte.curriqunet.com/catalog/iq/25398/28092/28233",
+     "h1": "Certificate in Business Information Worker"
+    },
+    {
+     "control_number": "19990",
+     "title": "Legal Office Administration",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://butte.curriqunet.com/catalog/iq/25398/28092/28236",
+     "h1": "Certificate in Legal Office Administration"
+    },
+    {
+     "control_number": "19991",
+     "title": "Medical Office Administration",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://butte.curriqunet.com/catalog/iq/25398/28092/27512",
+     "h1": "Certificate in Medical Office Administration"
     },
     {
      "control_number": "31284",
@@ -815,219 +899,321 @@
     }
    ],
    "searches": false,
+   "score": 86,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 24,
   "by_result": {
-   "not_searched": 24
+   "found": 13,
+   "not_matched": 11
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 13,
+  "found_active": 13,
+  "found_pages": 13,
+  "found_programs": [
    {
     "control_number": "01301",
     "title": "Agriculture Business",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "01320",
-    "title": "General Physical Education",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "01321",
-    "title": "Engineering",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28076/28184",
+    "h1": "AS Degree in Agriculture Business",
+    "page_title": "AS Degree in Agriculture Business",
+    "awards": [
+     "as"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "01324",
     "title": "Drafting and CAD Technology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28106/28274",
+    "h1": "AS Degree in Drafting and CAD Technology",
+    "page_title": "AS Degree in Drafting and CAD Technology",
+    "awards": [
+     "as"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "01334",
     "title": "Photography",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "01339",
-    "title": "LVN to ADN",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28160/28327",
+    "h1": "AS Degree in Photography",
+    "page_title": "AS Degree in Photography",
+    "awards": [
+     "as"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "01340",
     "title": "Licensed Vocational Nursing",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28156/28322",
+    "h1": "AS Degree in Licensed Vocational Nursing",
+    "page_title": "AS Degree in Licensed Vocational Nursing",
+    "awards": [
+     "as"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "01342",
     "title": "Respiratory Care",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "01343",
-    "title": "Emergency Medical Technology/Paramedic",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28174/28339",
+    "h1": "AS Degree in Respiratory Care",
+    "page_title": "AS Degree in Respiratory Care",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "01349",
     "title": "Early Childhood Education",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28096/28253",
+    "h1": "Certificate in Early Childhood Education",
+    "page_title": "Certificate in Early Childhood Education",
+    "awards": [],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
    },
    {
     "control_number": "01356",
     "title": "Physical Science",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "01357",
-    "title": "Physics",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "01363",
-    "title": "Social and Behavioral Science",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28162/28333",
+    "h1": "AS Degree in Physical Science",
+    "page_title": "AS Degree in Physical Science",
+    "awards": [
+     "as"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "01372",
     "title": "Liberal Studies",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "07259",
-    "title": "Natural Resources",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28112/28280",
+    "h1": "AA Degree in Liberal Studies",
+    "page_title": "AA Degree in Liberal Studies",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "11122",
     "title": "Small Business/Entrepreneurship",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28090/28250",
+    "h1": "AS Degree in Small Business/Entrepreneurship",
+    "page_title": "AS Degree in Small Business/Entrepreneurship",
+    "awards": [
+     "as"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "11126",
     "title": "Physical Education: Exercise Physiology",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28142/28362",
+    "h1": "AA Degree in Physical Education: Exercise Physiology",
+    "page_title": "AA Degree in Physical Education: Exercise Physiology",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "11133",
     "title": "Liberal Studies: Bilingual Pattern",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "11137",
-    "title": "Agriculture and Natural Resources",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25399/28169/28007/27725",
+    "h1": "Liberal Studies: Bilingual Pattern (AA Degree)",
+    "page_title": "Liberal Studies: Bilingual Pattern (AA Degree)",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "11138",
     "title": "Computer Science",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "11139",
-    "title": "Dietetics and Food Administration",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "17935",
-    "title": "Law Enforcement",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "18988",
-    "title": "Law Enforcement: Fish & Wildlife",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28100/28266",
+    "h1": "AS Degree in Computer Science",
+    "page_title": "AS Degree in Computer Science",
+    "awards": [
+     "as"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "19042",
     "title": "Communication Studies",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 141 of 159 closed-list programs on their own page, 0 on another program's and 7 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28098/28256",
+    "h1": "AA Degree in Communication Studies",
+    "page_title": "AA Degree in Communication Studies",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "01320",
+    "title": "General Physical Education",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "01321",
+    "title": "Engineering",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "01339",
+    "title": "LVN to ADN",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "01343",
+    "title": "Emergency Medical Technology/Paramedic",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "01357",
+    "title": "Physics",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "01363",
+    "title": "Social and Behavioral Science",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "07259",
+    "title": "Natural Resources",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11137",
+    "title": "Agriculture and Natural Resources",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "11139",
+    "title": "Dietetics and Food Administration",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "17935",
+    "title": "Law Enforcement",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "18988",
+    "title": "Law Enforcement: Fish & Wildlife",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 154,
+   "right": 145,
+   "wrong": 0,
+   "not_found": 9,
+   "recall": 0.942,
+   "wrongs": [],
+   "not_read": 2,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 94,
+   "filed": 1,
+   "unfiled": {
+    "rule B": 11,
+    "rule A": 1
+   }
+  }
  },
  "loads": 1171,
- "seconds": 5518.7,
- "found": 165,
+ "seconds": 5624.4,
+ "found": 166,
  "by_method": {
-  "no_closed_list": 24,
+  "catalog_lookup": 1,
+  "no_closed_list": 23,
   "not_found": 2,
   "page_claimed": 1,
   "sitemap_page": 165
@@ -1121,19 +1307,19 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/butte",
-  "kept": 161,
+  "kept": 162,
   "kept_moved": 0,
   "programs": 1,
   "list": [
    {
-    "control_number": "14583",
-    "title": "Registered Nursing",
+    "control_number": "01342",
+    "title": "Respiratory Care",
     "award": "A.S. Degree",
-    "url": "https://butte.curriqunet.com/catalog/iq/25398/28156/28324",
-    "coverage": 1.0,
-    "was_url": "https://butte.curriqunet.com/Catalog//iq/25398/28156/28380",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "url": "https://butte.curriqunet.com/catalog/iq/25398/28174/28339",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
   ],
   "held_worse_window": [
@@ -1166,7 +1352,7 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "14583"
+   "01342"
   ],
   "not_named": [],
   "refused_passing": [],
@@ -1236,6 +1422,10 @@
   "01329": {
    "sha256": "0dbb2856ff048f3571c6079c1c30a00a6515fda71686da04f2001db7b79a4815",
    "url": "https://butte.curriqunet.com/catalog/iq/25398/28084/28222"
+  },
+  "01342": {
+   "sha256": "fbd2a756904fc0ae5b5c74fa1a2f48a4b51632ee35661eb4fa8c74e36c5864fd",
+   "url": "https://butte.curriqunet.com/catalog/iq/25398/28174/28339"
   },
   "01348": {
    "sha256": "c40058d90634a4a83c25b079678cc05e4b0463c0771cead2b3b4e48d76a06bf8",
@@ -1835,9 +2025,9 @@
   }
  },
  "staged_from": {
-  "run": "45999110725",
-  "proof": "text sha256 of 165 programs",
+  "run": "46590039250",
+  "proof": "text sha256 of 166 programs",
   "pages_loaded": 0
  },
- "run": "46012628995"
+ "run": "46602910919"
 }

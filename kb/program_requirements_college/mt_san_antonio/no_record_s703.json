@@ -1,7 +1,7 @@
 {
- "_readme": "S703 (worker levers for SkyDovekie), census lever 9 (Mt. San Antonio College, page not found, 28). Capture 44744647809 read these programs as not_found or page_claimed. Free page read 45029764686 printed each near-miss page, each claimed program's first candidate and an index page. Each program is filed here as a named gap with one reason. The state's lists were not read in this session (the coci_program_courses read goes to the conductor). No model call, no Supabase write.",
+ "_readme": "S703 (worker levers for SkyDovekie), census lever 9 (Mt. San Antonio College, page not found, 28). Capture 44744647809 read these programs as not_found or page_claimed. Free page read 45029764686 printed each near-miss page, each claimed program's first candidate and an index page. Each program is filed here as a named gap with one reason. The state's lists were not read in this session (the coci_program_courses read goes to the conductor). No model call, no Supabase write. S759 (2026-12-01): 24284 Computer Systems Technology left this file. Capture 46590016735 binds it to its own page, so the filed capture no longer reads it with no page; it has no record yet and waits for a read. 27 programs remain.",
  "college": "Mt. San Antonio College",
- "written": "2026-11-22T13:57:44Z",
+ "written": "2026-12-01T09:41:46Z",
  "capture": "44744647809",
  "page_read": "45029764686",
  "reasons": {
@@ -180,19 +180,6 @@
    "held_by": "33309",
    "held_by_title": "Landscape Constructions",
    "why": "The page is 33309 Landscape Constructions's, a program the state lists beside this one, which holds it."
-  },
-  {
-   "control_number": "24284",
-   "title": "Computer Systems Technology",
-   "award": "Noncredit program",
-   "capture_method": "not_found",
-   "page": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-computer-systems-technology/",
-   "page_title": "Computer Systems Technology",
-   "coarse_net": "0 of 1",
-   "page_coverage": 0.0,
-   "reason": "own_page_coverage_low",
-   "page_prints": [],
-   "why": "The page is the program's own (its title), and it prints few of the state's listed courses."
   },
   {
    "control_number": "24342",

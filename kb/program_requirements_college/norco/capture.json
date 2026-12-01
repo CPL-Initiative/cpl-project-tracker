@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 161,
  "with_closed_list": 150,
- "started": "2026-11-27T07:53:57Z",
+ "started": "2026-12-01T09:28:03Z",
  "curriqunet": {
   "catalog": 116,
   "view_prefix": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/",
@@ -309,18 +309,13 @@
  "catalog_lookup": {
   "self_test": {
    "tested": 67,
-   "hits": 31,
-   "recall": 0.463,
-   "false": 1,
+   "hits": 60,
+   "recall": 0.896,
+   "false": 0,
    "false_off_own": 2,
    "false_no_claims": 2,
    "shared": 76,
    "false_matches": [
-    {
-     "control_number": "30055",
-     "title": "Business Administration: General Business Concentration",
-     "page": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5569/5271"
-    },
     {
      "control_number": "30055",
      "title": "Business Administration: General Business Concentration",
@@ -353,57 +348,144 @@
     }
    ],
    "searches": false,
+   "score": 87,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 11,
   "by_result": {
-   "not_searched": 10,
-   "not_matched": 1
+   "not_matched": 5,
+   "found": 6
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
+  "found": 6,
+  "found_active": 6,
+  "found_pages": 6,
+  "found_programs": [
+   {
+    "control_number": "30100",
+    "title": "Early Childhood Intervention Assistant",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5173",
+    "h1": "Early Childhood Intervention Assistant - Associate of Science Degree and Certificate of Achievement - NAS601/C/NCE601",
+    "page_title": "Early Childhood Intervention Assistant - Associate of Science Degree and Certificate of Achievement - NAS601/C/NCE601",
+    "awards": [
+     "as",
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
+   },
+   {
+    "control_number": "32821",
+    "title": "Pre-Engineering",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5221",
+    "h1": "Pre-Engineering - Associate of Science Degree - NAS763, NAS765 (CaI-GETC)",
+    "page_title": "Pre-Engineering - Associate of Science Degree - NAS763, NAS765 (CaI-GETC)",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "38743",
+    "title": "Computerized Numerical Control Operator",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5160",
+    "h1": "Computerized Numerical Control Operator - Certificate of Completion - NCC8019",
+    "page_title": "Computerized Numerical Control Operator - Certificate of Completion - NCC8019",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "38816",
+    "title": "Financial Literacy",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5193",
+    "h1": "Financial Literacy - Certificate of Competency - NCC8015",
+    "page_title": "Financial Literacy - Certificate of Competency - NCC8015",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "40293",
+    "title": "Beginning American College English",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5142",
+    "h1": "Beginning American College English - Certificate of Competency - NCC8028",
+    "page_title": "Beginning American College English - Certificate of Competency - NCC8028",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "42716",
+    "title": "Noncredit Essential Fusion 360",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5215",
+    "h1": "Non-Credit Essential Fusion 360 - Certificate of Completion - NCC8045",
+    "page_title": "Non-Credit Essential Fusion 360 - Certificate of Completion - NCC8045",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   }
+  ],
   "other_programs": [
    {
     "control_number": "30096",
     "title": "Construction Technology",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "page_shared_by_awards 30097 (Construction Technology)",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5162",
+    "h1": "Construction Technology - Associate of Science Degree and Certificate of Achievement - NAS532/C/NCE532",
+    "awards": [
+     "as",
+     "coa"
+    ]
    },
    {
     "control_number": "30097",
     "title": "Construction Technology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "30100",
-    "title": "Early Childhood Intervention Assistant",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "page_shared_by_awards 30096 (Construction Technology)",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5162",
+    "h1": "Construction Technology - Associate of Science Degree and Certificate of Achievement - NAS532/C/NCE532",
+    "awards": [
+     "as",
+     "coa"
+    ]
    },
    {
     "control_number": "30101",
     "title": "Early Childhood Intervention Assistant",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "30111",
     "title": "CSU General Education",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "30112",
@@ -412,57 +494,39 @@
     "status": "Active",
     "result": "not_matched",
     "why": "title_has_no_words"
-   },
-   {
-    "control_number": "32821",
-    "title": "Pre-Engineering",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "38743",
-    "title": "Computerized Numerical Control Operator",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "38816",
-    "title": "Financial Literacy",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "40293",
-    "title": "Beginning American College English",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "42716",
-    "title": "Noncredit Essential Fusion 360",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 136,
+   "right": 55,
+   "wrong": 0,
+   "not_found": 81,
+   "recall": 0.404,
+   "wrongs": [],
+   "not_read": 4,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 40,
+   "filed": 5,
+   "unfiled": {
+    "rule A": 1
+   }
+  }
  },
  "loads": 197,
- "seconds": 906.5,
- "found": 147,
+ "seconds": 926.7,
+ "found": 152,
  "by_method": {
-  "no_closed_list": 11,
+  "catalog_lookup": 5,
+  "no_closed_list": 6,
   "not_found": 2,
   "page_claimed": 1,
   "sitemap_page": 147
@@ -698,24 +762,68 @@
   "against": "kb/program_requirements_college/norco",
   "kept": 147,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 5,
+  "list": [
+   {
+    "control_number": "32821",
+    "title": "Pre-Engineering",
+    "award": "A.S. Degree",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5221",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "38743",
+    "title": "Computerized Numerical Control Operator",
+    "award": "Noncredit program",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5160",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "38816",
+    "title": "Financial Literacy",
+    "award": "Noncredit program",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5193",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "40293",
+    "title": "Beginning American College English",
+    "award": "Noncredit program",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5142",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "42716",
+    "title": "Noncredit Essential Fusion 360",
+    "award": "Noncredit program",
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5215",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "30061",
-   "30091",
-   "32830",
-   "33751",
-   "33854",
-   "37311",
-   "39998",
-   "40064",
-   "40079",
-   "41680",
-   "44792",
-   "44961"
+   "32821",
+   "38743",
+   "38816",
+   "40293",
+   "42716"
   ],
   "not_named": [],
   "refused_passing": [],
@@ -934,6 +1042,10 @@
    "sha256": "132601d5b6c38b93313e7ecfc721e4aacd303b32d79eea2b6df67171a8b162f7",
    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5135"
   },
+  "32821": {
+   "sha256": "9d646f85e1b7c496b36287b821ee50f61c0f0226e9f14c5305fe5daaf095392d",
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5221"
+  },
   "32830": {
    "sha256": "c853c347f134a03b7b29e93bc3db14ead01cdb4630e5d92a4009c37d97597310",
    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5218"
@@ -1038,6 +1150,10 @@
    "sha256": "adb7e24bc5cbc3c485658672174091d035e191a8055339899afe410fda732b48",
    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5131"
   },
+  "38743": {
+   "sha256": "9aa903a73d3715af0caba79ab801dba4e4d4b7ab6f406c574ab2102305b6f806",
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5160"
+  },
   "38807": {
    "sha256": "f711a891dfa3277e35e016afa7d329370f1b3658ab0283b2f3c0c7782208accc",
    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5165"
@@ -1057,6 +1173,10 @@
   "38815": {
    "sha256": "470e2e158766274c0c04d9c03d976981cdd950311fbd024a85752d13f4b717d6",
    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5176"
+  },
+  "38816": {
+   "sha256": "3c544850f56a5e8d2bc9ef022d1306ec071ad16f837776f6f583561bac2ddf6b",
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5193"
   },
   "38817": {
    "sha256": "49a4b1da765b1064a6efebf8d0c1dad405634ad2035ef837948d81bd3aa03c7f",
@@ -1138,6 +1258,10 @@
    "sha256": "2b6bf52fb70e3236a9a3d3c4a016c03c26ed66e8b9c39b1c0f406b6db09e15d5",
    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5130"
   },
+  "40293": {
+   "sha256": "6550c868f9e21192343037a5a2532c28fa9cf00f6ac996054552868f612b8e47",
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5142"
+  },
   "40294": {
    "sha256": "7e20b81bc5d4040423eed5b98018c65616fbedb95f0feb2b3023a489df9d5d41",
    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5134"
@@ -1173,6 +1297,10 @@
   "42715": {
    "sha256": "602d1b96a074b1dd94bd2dcc821e91d0cb847162cf975c9323a1473f67feaec5",
    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5570/5344"
+  },
+  "42716": {
+   "sha256": "19a67d7014d973089a9004fce9293fb0367ca833f1cb62dcac511839fa934236",
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5215"
   },
   "42717": {
    "sha256": "a1c7eeff18145d20b534dd4ab3f9f268d6e6014f9a3f4527d8d8fd24391b7d39",
@@ -1312,9 +1440,9 @@
   }
  },
  "staged_from": {
-  "run": "45961548900",
-  "proof": "text sha256 of 147 programs",
+  "run": "46616565302",
+  "proof": "text sha256 of 152 programs",
   "pages_loaded": 0
  },
- "run": "45964327019"
+ "run": "46619426553"
 }

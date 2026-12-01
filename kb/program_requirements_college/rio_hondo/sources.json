@@ -5621,15 +5621,38 @@
   "title": "Integrated Math II",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24004",
+   "title": "INTEGRATED MATH II - Noncredit Certificate of Competency",
+   "h1": "INTEGRATED MATH II - Noncredit Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 630,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 207 of 281 closed-list programs on their own page, 6 on another program's and 9 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24004",
+    "title": "INTEGRATED MATH II - Noncredit Certificate of Competency",
+    "h1": "INTEGRATED MATH II - Noncredit Certificate of Competency",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 91,
+   "below_floor": "the matcher found 263 of 279 closed-list programs on their own page, 0 on another program's and 9 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -5637,15 +5660,38 @@
   "title": "Integrated Math III",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24005",
+   "title": "INTEGRATED MATH III - Noncredit Certificate of Competency",
+   "h1": "INTEGRATED MATH III - Noncredit Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 636,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 207 of 281 closed-list programs on their own page, 6 on another program's and 9 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24005",
+    "title": "INTEGRATED MATH III - Noncredit Certificate of Competency",
+    "h1": "INTEGRATED MATH III - Noncredit Certificate of Competency",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 91,
+   "below_floor": "the matcher found 263 of 279 closed-list programs on their own page, 0 on another program's and 9 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -6127,15 +6173,38 @@
   "title": "Career Exploration: Graphic Design",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23994",
+   "title": "CAREER EXPLORATION: GRAPHIC DESIGN - Noncredit Certificate of Completion",
+   "h1": "CAREER EXPLORATION: GRAPHIC DESIGN - Noncredit Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 907,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 207 of 281 closed-list programs on their own page, 6 on another program's and 9 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/23994",
+    "title": "CAREER EXPLORATION: GRAPHIC DESIGN - Noncredit Certificate of Completion",
+    "h1": "CAREER EXPLORATION: GRAPHIC DESIGN - Noncredit Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 91,
+   "below_floor": "the matcher found 263 of 279 closed-list programs on their own page, 0 on another program's and 9 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -6323,15 +6392,38 @@
   "title": "Real Estate Principles and Appraisal",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24013",
+   "title": "REAL ESTATE PRINCIPLES AND APPRAISAL - Noncredit Certificate of Completion",
+   "h1": "REAL ESTATE PRINCIPLES AND APPRAISAL - Noncredit Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 910,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 207 of 281 closed-list programs on their own page, 6 on another program's and 9 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24013",
+    "title": "REAL ESTATE PRINCIPLES AND APPRAISAL - Noncredit Certificate of Completion",
+    "h1": "REAL ESTATE PRINCIPLES AND APPRAISAL - Noncredit Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 91,
+   "below_floor": "the matcher found 263 of 279 closed-list programs on their own page, 0 on another program's and 9 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -6339,15 +6431,38 @@
   "title": "Real Estate Practice and Finance",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24012",
+   "title": "REAL ESTATE PRACTICE AND FINANCE - Noncredit Certificate of Completion",
+   "h1": "REAL ESTATE PRACTICE AND FINANCE - Noncredit Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 889,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 207 of 281 closed-list programs on their own page, 6 on another program's and 9 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24012",
+    "title": "REAL ESTATE PRACTICE AND FINANCE - Noncredit Certificate of Completion",
+    "h1": "REAL ESTATE PRACTICE AND FINANCE - Noncredit Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 91,
+   "below_floor": "the matcher found 263 of 279 closed-list programs on their own page, 0 on another program's and 9 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -9297,15 +9412,38 @@
   "title": "Public Safety I",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24010",
+   "title": "PUBLIC SAFETY I - Noncredit Certificate of Completion",
+   "h1": "PUBLIC SAFETY I - Noncredit Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 910,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 207 of 281 closed-list programs on their own page, 6 on another program's and 9 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24010",
+    "title": "PUBLIC SAFETY I - Noncredit Certificate of Completion",
+    "h1": "PUBLIC SAFETY I - Noncredit Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 91,
+   "below_floor": "the matcher found 263 of 279 closed-list programs on their own page, 0 on another program's and 9 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -9313,15 +9451,38 @@
   "title": "Public Safety II",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24011",
+   "title": "PUBLIC SAFETY II - Noncredit Certificate of Completion",
+   "h1": "PUBLIC SAFETY II - Noncredit Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1086,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 207 of 281 closed-list programs on their own page, 6 on another program's and 9 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://riohondo.curriqunet.com/catalog/alias/riohondocatalog/iq/22175/23987/24011",
+    "title": "PUBLIC SAFETY II - Noncredit Certificate of Completion",
+    "h1": "PUBLIC SAFETY II - Noncredit Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 91,
+   "below_floor": "the matcher found 263 of 279 closed-list programs on their own page, 0 on another program's and 9 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {

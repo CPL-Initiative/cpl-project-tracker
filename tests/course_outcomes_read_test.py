@@ -183,7 +183,11 @@ def _():
 def _():
     idx = json.load(open(os.path.join(ROOT, "kb", "course_outline_index", "index_38313849383.json")))
     courses = reader.wanted_courses(idx, ["riverside_city", "moreno_valley", "norco"])
-    assert len(courses) == idx["wanted_with_outline"], (len(courses), idx["wanted_with_outline"])
+    # The index counted 1,605 wanted courses when it was built (2026-10-12). A record filed since may name a course
+    # the index already holds an outline for: S759's lookup read filed five Norco programs with no closed list, and
+    # they name six noncredit courses (DFT 862 and 863, MAN 856 and 857, PDS 816 and 817), 1,611 in all. The count
+    # never falls below the index's own; the slices below cover whatever the records want, once each.
+    assert len(courses) >= idx["wanted_with_outline"], (len(courses), idx["wanted_with_outline"])
     of = 4
     seen = [c["code"] for part in range(1, of + 1) for i, c in enumerate(courses) if i % of == part - 1]
     assert sorted(seen) == sorted(c["code"] for c in courses) and len(seen) == len(set(seen))
