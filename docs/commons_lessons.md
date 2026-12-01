@@ -777,7 +777,7 @@ applied.
 ## S761 (SkyKittiwake, Sam's plain session, 2026-12-01): the hidden-blockers sweep, lessons 11 to 23
 
 Sky's sweep before PR 1 (#4056, `kb/reports/hidden_blockers_sky_sweep_2026-12-01.md`) and COBIx's review of it
-produced the single checklist, `CPLBrain/raw/2026-12-01-cobix-consolidated-agreed-changes.md` (the vault). The kickoff's ten lessons stand
+produced the single checklist, `CPLBrain/04-projects/cpl-initiative/resources/20261201_cobix_consolidated_agreed_changes.md` (the vault). The kickoff's ten lessons stand
 there (section 6); these thirteen are new, each with its example. The CI lessons of the same run:
 [`ci_merge_lessons`](ci_merge_lessons.md), *S761*.
 

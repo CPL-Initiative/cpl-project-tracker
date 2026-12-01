@@ -59,7 +59,7 @@ Open PRs: #4061, #4057 and this checkpoint's.
 
 ## Read in order
 
-1. `CPLBrain/raw/2026-12-01-cobix-consolidated-agreed-changes.md` (the vault) (COBIx's single checklist; where a note differs, it is
+1. `CPLBrain/04-projects/cpl-initiative/resources/20261201_cobix_consolidated_agreed_changes.md` (the vault) (COBIx's single checklist; where a note differs, it is
    right). 2. `docs/reference/lanes/commons.md`, *OPEN (S761)*. 3. `docs/ci_merge_lessons.md`, *S761*.
 4. `docs/commons_lessons.md`, *S761* (lessons 11 to 23).
 
