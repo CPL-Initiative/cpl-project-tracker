@@ -1863,6 +1863,12 @@ jobs:
       - name: Service-key readers run in the live-counts environment or are listed
         if: matrix.shard == 3
         run: python3 tests/service_key_environment_test.py
+      # The COR wave workflow keeps Sam's shape (S758, Part 1 Build 2): dispatch only, cor-wave/<wave> branches, a dry
+      # run with no database call, a load that stops at its first error and commits its receipts, and no merge.
+      # PyYAML, as the step above.
+      - name: COR wave workflow shape
+        if: matrix.shard == 3
+        run: python3 tests/cor_wave_intake_workflow_test.py
       # The Docket (#2963 step 2): the cases file carries no email and names its register row, and the
       # ruling reader acts only on an open case's offered choice.
       - name: Docket cases and the ruling reader
