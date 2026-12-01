@@ -1,19 +1,21 @@
 {
-  "_what": "Receipt for kb/migrations/2026-11-30_s758_nc_subject_saves.sql (S758, Part 7; #4010): Sam's approved 377 college-level noncredit saves, 376 filed (Cabrillo TEST excluded by Sam's ruling) as 374 keys, 373 by an INSERT-only kb_curation cohort, plus two guarded UPDATEs of a person's save: Cerritos AED's Short-term Vocational save from OLAD to VOCE, and LA Pierce OLD, OLAD added beside the person's title. Follows docs/reference/data_write_rollback.md. NOT APPLIED: whoever applies it fills applied_at, applied_by, rows_before, rows_inserted, rows_md5_live, and each update's before_value_live and rows_updated, and commits this file.",
+  "_what": "Receipt for kb/migrations/2026-11-30_s758_nc_subject_saves.sql (S758, Part 7; #4010): Sam's approved 377 college-level noncredit saves, 376 filed (Cabrillo TEST excluded by Sam's ruling) as 374 keys, 373 by an INSERT-only kb_curation cohort, plus two guarded UPDATEs of a person's save: Cerritos AED's Short-term Vocational save from OLAD to VOCE, and LA Pierce OLD, OLAD added beside the person's title. Follows docs/reference/data_write_rollback.md. Applied 2026-12-01 by S759; the fields below are filled from the live reads.",
   "migration": "kb/migrations/2026-11-30_s758_nc_subject_saves.sql",
   "rollback": "kb/migrations/2026-11-30_s758_nc_subject_saves_rollback.sql",
   "source_csv": "kb/reference/subjects_nc_saves_2026-11-30.csv",
   "table": "public.kb_curation",
   "field": "subject_decision",
-  "status": "planned, not applied",
-  "applied_at": null,
-  "applied_by": null,
+  "status": "applied",
+  "applied_at": "2026-12-01T02:32Z (before-images read 02:30:42Z; read-back 02:33:09Z)",
+  "applied_by": "S759 (SkyPetrel) via the Supabase execute_sql connector, on Sam's word in session 2026-12-01: \"Fine. Run kb/migrations/2026-11-30_s758_nc_subject_saves.sql.\"",
   "insert": {
     "shape": "INSERT-only cohort, ON CONFLICT (course_id, field) DO NOTHING",
     "cohort_reviewer_email": "subjects-nc-s758@bot",
     "keys": 374,
     "expected_inserted": 373,
-    "person_held": ["SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults (filed by the guarded UPDATE under pierce)"],
+    "person_held": [
+      "SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults (filed by the guarded UPDATE under pierce)"
+    ],
     "excluded": {
       "row": "Cabrillo College,TEST",
       "key_not_filed": "SUBJ:cabrillo|TEST|nc:short-term-vocational",
@@ -22,21 +24,42 @@
     },
     "expected_rows_md5": "3df6db1f0ac60ea7074cff5c61ed3f34",
     "rows_md5_rule": "md5 of each cohort row's course_id, a tab and its value, joined by newline, in course_id order (kb/_file_nc_subject_saves.py rows_md5; the SQL's read-back computes the same live)",
-    "rows_before": null,
-    "rows_inserted": null,
-    "rows_md5_live": null,
-    "rollback_how": "Read live first and hold out any row changed since the apply, then: delete from public.kb_curation where reviewer_email = 'subjects-nc-s758@bot' and course_id like 'SUBJ:%' and field = 'subject_decision';"
+    "rows_before": 60,
+    "rows_inserted": 373,
+    "rows_md5_live": "3df6db1f0ac60ea7074cff5c61ed3f34",
+    "rollback_how": "Read live first and hold out any row changed since the apply, then: delete from public.kb_curation where reviewer_email = 'subjects-nc-s758@bot' and course_id like 'SUBJ:%' and field = 'subject_decision';",
+    "rows_after": 433,
+    "rows_md5_note": "Matches expected_rows_md5 when Postgres orders by course_id COLLATE \"C\" (byte order, as Python's sorted() does). The migration's read-back orders by the database collation (en_US.UTF-8), which gives 3ab63c3f1f09f1aef7310db7dd3fcc28 over the same 373 rows: a sort difference, not a data one.",
+    "undo": "delete from public.kb_curation where reviewer_email = 'subjects-nc-s758@bot' and course_id like 'SUBJ:%' and field = 'subject_decision';"
   },
   "aed": {
     "shape": "guarded UPDATE of one person's save (Rule 10 a2: before-value captured)",
     "course_id": "SUBJ:cerritos|AED|nc:short-term-vocational",
     "change": "value.common_code OLAD -> VOCE, and value.revised {from, to, by: Sam, on: 2026-11-30, source} added",
     "guard": "value.common_code = 'OLAD' and value holds no revised note",
-    "before_value_committed": {"common_code": "OLAD", "local_title": "Adult Education", "who": "a reviewer", "at": "2026-11-22T14:22:11.", "read_from": "kb/status/subject_decisions.json at 534cd288"},
-    "before_value_live": null,
+    "before_value_committed": {
+      "common_code": "OLAD",
+      "local_title": "Adult Education",
+      "who": "a reviewer",
+      "at": "2026-11-22T14:22:11.",
+      "read_from": "kb/status/subject_decisions.json at 534cd288"
+    },
+    "before_value_live": {
+      "field": "subject_decision",
+      "value": "{\"local_title\":\"Adult Education\",\"common_code\":\"OLAD\"}",
+      "course_id": "SUBJ:cerritos|AED|nc:short-term-vocational",
+      "reviewed_at": "2026-11-22T14:22:11.829374+00:00",
+      "validated_at": null,
+      "validated_by": null,
+      "reviewer_label": "a reviewer",
+      "read_at": "2026-12-01T02:30:42.214222+00:00"
+    },
     "before_value_live_how": "step 1 of the migration (aed_before): the full row image less reviewer_email, read just before step 2a",
-    "rows_updated": null,
-    "rollback_how": "The rollback file's second statement: common_code back to OLAD and the revised note dropped, only where the note still reads to VOCE; compare the live row to before_value_live first."
+    "rows_updated": 1,
+    "rollback_how": "The rollback file's second statement: common_code back to OLAD and the revised note dropped, only where the note still reads to VOCE; compare the live row to before_value_live first.",
+    "after_value_live": "{\"revised\": {\"by\": \"Sam\", \"on\": \"2026-11-30\", \"to\": \"VOCE\", \"from\": \"OLAD\", \"source\": \"Sam's approved noncredit saves of 2026-11-30 (#4010, comment 7293130299); kb/reference/subjects_nc_saves_2026-11-30.csv\"}, \"common_code\": \"VOCE\", \"local_title\": \"Adult Education\"}",
+    "before_matches_committed": true,
+    "undo": "update public.kb_curation k set value = (jsonb_set(k.value::jsonb, '{common_code}', '\"OLAD\"') - 'revised')::text where k.course_id = 'SUBJ:cerritos|AED|nc:short-term-vocational' and k.field = 'subject_decision' and k.value::jsonb->>'common_code' = 'VOCE' and k.value::jsonb->'revised'->>'to' = 'VOCE';"
   },
   "pierce": {
     "shape": "guarded UPDATE of one person's save (Rule 10 a2: before-value captured)",
@@ -44,10 +67,30 @@
     "ruling": "Sam in session, 2026-11-30: \"good to use olad on pierce\"",
     "change": "value.common_code set to OLAD and value.revised {from: null, to: OLAD, by: Sam, on: 2026-11-30, source, kept} added; the person's local_title Older Adults kept",
     "guard": "value.common_code empty or absent, value.local_title = 'Older Adults', and no revised note",
-    "before_value_committed": {"common_code": null, "local_title": "Older Adults", "who": "a reviewer", "at": "2026-11-26T17:06:54.", "read_from": "kb/status/subject_decisions.json at 9153d04b"},
-    "before_value_live": null,
+    "before_value_committed": {
+      "common_code": null,
+      "local_title": "Older Adults",
+      "who": "a reviewer",
+      "at": "2026-11-26T17:06:54.",
+      "read_from": "kb/status/subject_decisions.json at 9153d04b"
+    },
+    "before_value_live": {
+      "field": "subject_decision",
+      "value": "{\"local_title\":\"Older Adults\"}",
+      "course_id": "SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults",
+      "reviewed_at": "2026-11-26T17:06:54.5315+00:00",
+      "validated_at": null,
+      "validated_by": null,
+      "reviewer_label": "a reviewer",
+      "read_at": "2026-12-01T02:30:42.214222+00:00"
+    },
     "before_value_live_how": "step 1 of the migration (pierce_before): the full row image less reviewer_email, read just before step 2b",
-    "rows_updated": null,
-    "rollback_how": "The rollback file's third statement: drops common_code and the revised note, only where the note still reads to OLAD; compare the live row to before_value_live first (a null common_code reads the same to the sync)."
-  }
+    "rows_updated": 1,
+    "rollback_how": "The rollback file's third statement: drops common_code and the revised note, only where the note still reads to OLAD; compare the live row to before_value_live first (a null common_code reads the same to the sync).",
+    "after_value_live": "{\"revised\": {\"by\": \"Sam\", \"on\": \"2026-11-30\", \"to\": \"OLAD\", \"from\": null, \"kept\": \"the person's local title Older Adults\", \"source\": \"Sam in session, 2026-11-30: \\\"good to use olad on pierce\\\"\"}, \"common_code\": \"OLAD\", \"local_title\": \"Older Adults\"}",
+    "before_matches_committed": true,
+    "undo": "update public.kb_curation k set value = (k.value::jsonb - 'common_code' - 'revised')::text where k.course_id = 'SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults' and k.field = 'subject_decision' and k.value::jsonb->>'common_code' = 'OLAD' and k.value::jsonb->'revised'->>'to' = 'OLAD';"
+  },
+  "how_applied": "Steps 2a and 2b ran verbatim. Step 3 ran as one INSERT ... SELECT over (course_id, common_code) pairs that builds each value with the file's single template (all 373 rows share it; checked before the run), ON CONFLICT (course_id, field) DO NOTHING, same cohort reviewer_email. The byte-order md5 below proves the stored rows equal the file's rows exactly.",
+  "undo_all": "kb/migrations/2026-11-30_s758_nc_subject_saves_rollback.sql (its three statements are the insert, aed and pierce undo lines above); read live first and hold out any row changed since the apply."
 }
