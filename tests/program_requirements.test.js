@@ -622,18 +622,19 @@ block("(8)", function () {
   const { root, M } = progressReady(20, null, extraRecords());
   const txt = root.textContent;
   const steps = root.querySelectorAll(".prh-pg-steps > li");
-  check("(8) five milestones", steps.length === 5 && M.MILESTONES.length === 5);
+  check("(8) four milestones: Read the pilot is retired, its done state was a person's confirm (S758)",
+    steps.length === 4 && M.MILESTONES.length === 4 && !/Read the pilot|confirmed by a person/.test(root.querySelector(".prh-pg-steps").textContent));
   const here = root.querySelector('.prh-pg-steps > li[aria-current="step"]');
   check("(8) You are here sits on the first milestone with anything left: Read program maps",
     !!here && /Read program maps/.test(here.textContent) && /You are here/.test(here.textContent) &&
     root.querySelectorAll('[aria-current="step"]').length === 1, here && here.textContent);
   check("(8) the milestones before it read Done, with their dates",
-    /Done · Oct 4 census/.test(steps[0].textContent) && /Done · Oct 4/.test(steps[1].textContent), steps[0].textContent);
+    /Done · Oct 4 census/.test(steps[0].textContent), steps[0].textContent);
   check("(8) the one after it is the next milestone, the rest later",
-    /Next milestone/.test(steps[3].textContent) && /Later/.test(steps[4].textContent));
+    /Next milestone/.test(steps[2].textContent) && /Later/.test(steps[3].textContent));
   check("(8) the facts count from the reads", /4 of 4 colleges/.test(steps[0].textContent) &&
-    /1 of 3 published maps settled/.test(here.textContent) && /2 of 4 written/.test(steps[3].textContent) &&
-    /20 of 20,282 complete/.test(steps[4].textContent) && /20 programs confirmed by a person/.test(steps[1].textContent),
+    /1 of 3 published maps settled/.test(here.textContent) && /2 of 4 written/.test(steps[2].textContent) &&
+    /20 of 20,282 complete/.test(steps[3].textContent),
     Array.prototype.map.call(steps, function (s) { return s.textContent; }).join(" | "));
   const left = root.querySelector(".prh-pg-left");
   check("(8) what is left before the next milestone: the maps and the addenda, never a record waiting on a person",
@@ -703,12 +704,11 @@ block("(8)", function () {
   check("(8) records with no display build wait for the next one, by count",
     /20 records carry a display build, the newest 8292780f6cd5; 2 wait for the next build\./.test(fig.textContent) && fig.classList.contains("prh-pg-going"), fig.textContent);
 
-  // Fewer than the pilot's twenty checked: You are here moves back to Read the pilot.
+  // How many a person checked moves no milestone (S758): with 12 checked, You are here stays on Read program maps.
   const early = progressReady(12);
   const h2 = early.root.querySelector('[aria-current="step"]');
-  check("(8) with 12 checked, You are here is Read the pilot, and Read program maps is next",
-    !!h2 && /Read the pilot/.test(h2.textContent) && /8 pilot programs to check/.test(early.root.querySelector(".prh-pg-left").textContent) &&
-    /Next milestone/.test(early.root.querySelectorAll(".prh-pg-steps > li")[2].textContent));
+  check("(8) with 12 checked, You are here stays on Read program maps; no milestone waits on a person's confirm",
+    !!h2 && /Read program maps/.test(h2.textContent) && !/pilot programs to check/.test(early.root.querySelector(".prh-pg-left").textContent));
 });
 
 block("(8b)", function () {
@@ -731,7 +731,7 @@ block("(8b)", function () {
   check("(8b) an unknown count keeps the milestone open and is named, never zero",
     /Catalog addenda to read \(could not be read\)/.test(left) && !/\b0 catalog addenda/.test(left), left);
   check("(8b) Every program says its count could not be read",
-    /Could not be read/.test(root.querySelectorAll(".prh-pg-steps > li")[4].textContent));
+    /Could not be read/.test(root.querySelectorAll(".prh-pg-steps > li")[3].textContent));
   check("(8b) the side column says where its words come from", /could not be read/.test(root.querySelector(".prh-pg-side").textContent) &&
     !root.querySelector(".prh-pg-side .prh-pg-call"));
 });
@@ -1118,7 +1118,7 @@ block("(12)", function () {
     // Side by side's card; the List's panel carries the same box (program_requirements_list_record_port (5)).
     const card = cardAt(r, "Art, Irvine Valley College");
     check("(12) the unchecked record a reviewer may read opens side by side", !!card);
-    check("(12) it is waiting on a person, said in words", card && card.querySelector(".prh-state.prh-state-waiting").textContent === "Waiting on your reading");
+    check("(12) an unread record shows its machine state in words, never a not-yet line (S758)", card && card.querySelector(".prh-state.prh-state-waiting").textContent === "Machine checks only");
     const box = card.querySelector(".prh-verdict");
     check("(12) each record ends with Your reading, Confirm and Needs a fix", box && /Your reading/.test(box.textContent) &&
       box.querySelectorAll("button")[0].textContent === "Confirm" && box.querySelectorAll("button")[1].textContent === "Needs a fix");
@@ -1169,7 +1169,7 @@ block("(12b)", function () {
       return tick().then(tick).then(function () { return [card.querySelector(".prh-said").textContent, card.querySelector(".prh-state").textContent]; });
     });
   })).then(function (got) {
-    check("(12b) a refusal says so and leaves the record waiting", /^Not saved\. Your account is not on the reviewer list/.test(got[0][0]) && got[0][1] === "Waiting on your reading", got[0].join(" | "));
+    check("(12b) a refusal says so and leaves the record waiting", /^Not saved\. Your account is not on the reviewer list/.test(got[0][0]) && got[0][1] === "Machine checks only", got[0].join(" | "));
     check("(12b) a stale fingerprint asks for a reload", /^Not saved\. The record changed since this page read it/.test(got[1][0]), got[1][0]);
   });
 });
@@ -1207,8 +1207,8 @@ block("(13)", function () {
   check("(13) the Phase 2 card says how many courses it placed", /12 of 12 placed/.test(cardOf(M, w, CERR).textContent));
   // The public reads every record (Sam, Open Asks Sheet 67, 2026-10-12); one no person has
   // checked says so in Sam's words, and a checked one carries no mark.
-  check("(13) signed out, an unchecked record says Not yet confirmed", stateOf(CERR) === "Not yet confirmed", stateOf(CERR));
-  check("(13) signed out, a checked record carries no mark", stateOf(IRONWORKER) === "", stateOf(IRONWORKER));
+  check("(13) signed out, an unchecked record carries no not-yet line (Sam, 2026-11-30, call 3; S758)", stateOf(CERR) === "", stateOf(CERR));
+  check("(13) signed out, a checked record names its provenance", stateOf(IRONWORKER) === "Confirmed by a person", stateOf(IRONWORKER));
   M.closeSplit();
 });
 
@@ -1246,7 +1246,7 @@ block("(14)", function () {
     card = r.root.querySelector('details[data-sec="progress:call:0"]');
     const recs = card.querySelectorAll(".prh-callrec");
     const art = recs[0];
-    check("(14) signed in, each record carries its state in its summary", /Waiting on your reading/.test(art.querySelector("summary").textContent) &&
+    check("(14) signed in, each record carries its state in its summary", /Machine checks only/.test(art.querySelector("summary").textContent) &&
       /Checked by Sam/.test(recs[1].querySelector("summary").textContent));
     check("(14) each record opens to its catalog page and Confirm and Needs a fix",
       !!art.querySelector('a[href="https://example.org/art"]') && !!art.querySelector(".prh-verdict") &&
@@ -2175,9 +2175,9 @@ block("(24h)", function () {
     r.M.goTo(r.M.TO.waiting);
     return r.M._idle();
   }).then(function () {
-    /* S574: the waiting count opens the List on Waiting on your reading, every college; the List's own first-waiting
+    /* S574: the waiting count opens the List on Machine checks only (formerly Waiting on your reading), every college; the List's own first-waiting
        word and its order are guarded in program_requirements_list_record_port (11). */
-    check("(24h) the waiting list spans every college, whatever is picked: the List on Waiting on your reading",
+    check("(24h) the waiting list spans every college, whatever is picked: the List on Machine checks only",
       r.M._state.view === "list" && r.M._state.ls.f === "waiting" && r.M._state.pick.length === 0,
       JSON.stringify({ v: r.M._state.view, f: (r.M._state.ls || {}).f, pick: r.M._state.pick }));
   });

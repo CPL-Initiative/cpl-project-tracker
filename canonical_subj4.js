@@ -1167,9 +1167,8 @@
       fact: function (x) { return fmtN(x.onAuthority) + " on an authority code, " + fmtN(x.chips) + " show a chip"; },
       when: function () { return "the recode, Sep 3"; },
       left: function (x) { return [[x.missed, "missed alignment", "missed alignments", TO.chip]]; } },
-    { id: "confirmed", title: "Every pick confirmed",
-      fact: function (x) { return fmtN(x.confirmed) + " of " + fmtN(x.total) + " by a person"; },
-      left: function (x) { return [[x.unconfirmed, "pick to confirm", "picks to confirm", TO.confirm]]; } },
+    /* "Every pick confirmed" is retired: its done state was a person's confirm, a score input and never a milestone
+       (Sam, 2026-11-30; S758). A pick on the data's modal code still counts as needing review in the attention list. */
     { id: "checks", title: "The checks pass", needs: ["scan"],
       fact: function (x) { return plural(x.askable, "finding needs", "findings need") + " a judgment"; },
       left: function (x) {
@@ -1272,21 +1271,8 @@
       open: function () { return ["Open SkyView's disciplines", TO.skyviewDisciplines]; },
       answer: function () { return ["Answer on the cross-list sheet", TO.crosslistSheet]; },
       more: function () { return ["Procedure", procTarget("cross_listings")]; } },
-    { id: "confirmation", title: "Confirmation",
-      status: function (x) { return x.unconfirmed ? "going" : "done"; },
-      what: function (x) {
-        return fmtN(x.confirmed) + " of " + fmtN(x.total) + " picks confirmed by a person" + (x.cohort ? " or a session cohort (" + fmtN(x.cohort) + ")" : "") +
-          "; " + fmtN(x.unconfirmed) + " wait, " + fmtN(x.unconfirmedAuthority) + " of them on the authority's own code.";
-      },
-      meter: function (x) { return [x.confirmed, x.total, "confirmed"]; },
-      foot: function (x) {
-        return x.procOn("confirmation")
-          ? "The nightly procedure confirms a pick on the authority's own code under csr-confirm-authority@bot (Sam, Sheet 99, 2026-10-19); " +
-            fmtN(x.cohort) + " picks carry a procedure's or a session cohort's stamp."
-          : "The cohort confirm of authority-coded picks is proposed, a card for " + x.decider + ".";
-      },
-      open: function (x) { return ["Open the " + fmtN(x.unconfirmed) + " waiting", TO.confirm]; },
-      more: function () { return ["Procedure", procTarget("confirmation")]; } },
+    /* The Confirmation part and its meter are retired with the milestone (Sam, 2026-11-30; S758): how many picks a
+       person confirmed is a back-end score input, never a progress meter. */
     { id: "checks", title: "The daily scan and Jev's sitting", needs: ["scan"],
       status: function (x) { return x.askable ? "going" : "done"; },
       what: function (x) {
@@ -1572,7 +1558,6 @@
     var open = calls.filter(function (c) { return !(c.answer && c.answer.words); });
     var first = function (t) { var m = String(t || "").trim().match(/^[^.]*\.(?=\s|$)/); return m ? m[0] : String(t || "").trim(); };
     var recently = Q && Array.isArray(Q.changes) && Q.changes[0] && Q.changes[0].text ? "Recently: " + first(Q.changes[0].text) : "";
-    var split = fmtN(x.person) + " confirmed by a person, " + fmtN(x.cohort) + " by the nightly procedure or a session cohort.";
     var items = [
       { n: x.unconfirmed, words: x.unconfirmed === 1 ? "MQ discipline on the data's modal code, unconfirmed." : "MQ disciplines on the data's modal code, unconfirmed.",
         action: { words: "Confirm them", go: go(TO.confirm) } },
@@ -1607,9 +1592,7 @@
         // subjects common view"; "and how the MQs determine the subject codes needed").
         { words: "What a Common SUBJ is", href: "prototype/common_subj_explainer.html" }].filter(Boolean),
       progress: { n: x.settled, of: total, short: "settled", words: "MQ disciplines with courses carry a settled Common SUBJ",
-        // Confirmed by a person, beside settled (Sheet 160; Sam, S565, 2026-11-03: all five references).
-        confirmed: { n: x.person, done: x.personSettled, doneWords: "settled" },
-        recently: [recently, split].filter(Boolean).join(" "),
+        recently: recently,
         calls: Q ? (open.length ? (open.length === 1 ? "One decision waits on " : fmtN(open.length) + " decisions wait on ") + x.decider + "."
           : "No decisions wait on " + x.decider + ".") : "" },
       attention: { items: items, empty: "Nothing in the reference waits on a person.",
