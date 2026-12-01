@@ -265,6 +265,17 @@
   var SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2dXdobmJ1YWhydHB0b2twcWZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1NzI0ODEsImV4cCI6MjA5MTE0ODQ4MX0.p0q-93iTM0GkF2z8_q7Vvl1tsX9SFGMM-W7Wdx7WfmM";
   var OUTCOME_SOURCE = { course_outline: "the course outline of record", catalog: "the catalog's course page" };
   var outcomeCache = {};
+  // The newer read wins by its date, never by the run number's size (Sam, 2026-11-30, r-cor-read-ranking-newer-read-wins-
+  // sam-2026-11-30): a 14-digit Grok run must not outrank a later tracker reread. The table keeps no read date, so the
+  // row's loaded_at stands for it; the run number breaks a tie. Returns the read_run of the newest read among rows.
+  function newestReadRun(rows) {
+    var best = null;
+    rows.forEach(function (r) {
+      var t = Date.parse(r.loaded_at || ""), k = [isNaN(t) ? -Infinity : t, Number(r.read_run) || 0];
+      if (!best || k[0] > best[0] || (k[0] === best[0] && k[1] > best[1])) best = k;
+    });
+    return best ? best[1] : 0;
+  }
   function withOutcomes(college, subj, num, cb) {
     var codes = [subj + " " + num, subj + num, subj + "-" + num];
     var key = college + "|" + codes[0];
@@ -272,14 +283,14 @@
       var url = REST + "/course_outcomes?select=course_code,heading,lead,outcomes,maps_to,shape,fingerprint," +
         "source_url,source_kind,source_system,read_run,loaded_at&kind=eq.slo&college=eq." + encodeURIComponent(college) +
         "&course_code=in.(" + codes.map(function (c) { return encodeURIComponent('"' + c.replace(/"/g, "") + '"'); }).join(",") + ")" +
-        "&order=read_run.desc,id.desc";
+        "&order=loaded_at.desc,id.desc";
       outcomeCache[key] = Promise.resolve().then(function () {
         return fetch(url, { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON } });
       }).then(function (res) {
         if (!res.ok) throw new Error("course_outcomes answered " + res.status);
         return res.json();
       }).then(function (rows) {
-        var top = (rows || []).reduce(function (m, o) { return Math.max(m, Number(o.read_run) || 0); }, 0), seen = {};
+        var top = newestReadRun(rows || []), seen = {};
         return (rows || []).filter(function (o) {
           if ((Number(o.read_run) || 0) !== top || seen[o.fingerprint]) return false;
           seen[o.fingerprint] = true;
@@ -1538,7 +1549,8 @@
     out.push(el("p", { "class": "ccl-cc-name" }, [c.title || mid]));
     out.push(h.meta([c.disc ? c.disc + (DSRC_WORDS[c.dsrc] ? ", " + DSRC_WORDS[c.dsrc] : "") : "No discipline yet", c.credit, units,
       c.conf == null ? "" : "Confidence " + Number(c.conf).toFixed(2),
-      ccVerified(c) ? "Confirmed" + (c.reviewed_by ? " by " + c.reviewed_by : "") + (c.reviewed_at ? " on " + c.reviewed_at : "") : "Not confirmed by a person"]));
+      // Provenance only when a person saved; otherwise the confidence above is the state (Sam, 2026-11-30, call 3; S758).
+      ccVerified(c) ? "Confirmed" + (c.reviewed_by ? " by " + c.reviewed_by : "") + (c.reviewed_at ? " on " + c.reviewed_at : "") : ""]));
     var saved = [];
     if (live.unified_title && live.unified_title.value !== c.title) saved.push("the name " + live.unified_title.value);
     if (live.discipline && live.discipline.value !== c.disc) saved.push("the discipline " + live.discipline.value);
@@ -2425,10 +2437,8 @@
           r("Its discipline confirmed by a seed or a curator", free("seed_untouched_discipline")),
           r("TOP agrees with its discipline", free("top_discipline_disagreement"))] },
         { q: "Do its courses agree?", rows: [r("Units agree, or the range is stated", free("unit_anomaly")),
-          { label: "Ready: scores 0.85 or better, so faculty can review it", n: typeof F.ready === "number" ? F.ready : null, href: sky },
-          // Confirmed by a person (Sam, Sheet 160, 2026-11-03): an attribute a card gains when a person's save in
-          // SkyView or COBI names it, or places a course into it (S565), counted beside ready and never in its place.
-          { label: "Confirmed by a person in SkyView or COBI", n: typeof F.confirmed === "number" ? F.confirmed : null, href: sky }] }
+          // No row counts a person's confirms (Sam, 2026-11-30; S758): facts.confirmed stays a back-end score input.
+          { label: "Ready: scores 0.85 or better, so faculty can review it", n: typeof F.ready === "number" ? F.ready : null, href: sky }] }
       ],
       of: total, ofWords: "common-course cards the auditor scores",
       foot: "The reference is staging: AI-assisted, not yet faculty-published."

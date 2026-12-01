@@ -1,0 +1,13 @@
+{
+ "expect": "no description or page text in a drop",
+ "ops": [
+  {
+   "op": "set",
+   "file": "grok_columbia/read_20261130120502_p1of1.json",
+   "path": [
+    "description"
+   ],
+   "value": "A course about writing."
+  }
+ ]
+}

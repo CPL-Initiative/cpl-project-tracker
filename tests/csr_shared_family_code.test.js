@@ -101,8 +101,8 @@ setTimeout(function () {
     // Settled is confirmed less every owner of a collided code: Cosmetology, Welding, Welding Technology and
     // Machining (whose umbrella declares WELD) leave 4 of the 8 confirmed; Agricultural Business stays.
     check("the headline counts Agricultural Business as settled: 8 confirmed (7 by a person, 1 by the cohort), less the four confirmed owners of a collided code, is 4 of 9: " + pair.join(","), pair.join(",") === "9,4");
-    const conf = Array.prototype.filter.call(cards, function (c) { return txt(c.querySelector("h4")) === "Confirmation"; })[0];
-    check("the confirmation card counts the cohort's pick beside a person's", /8 of 9 picks confirmed by a person or a session cohort \(1\)/.test(txt(conf.querySelector(".prh-pg-what"))));
+    // The Confirmation card is retired (S758): a person's confirm is a score input, never a progress meter.
+    check("no Confirmation card counts a person's picks", !Array.prototype.some.call(cards, function (c) { return txt(c.querySelector("h4")) === "Confirmation"; }));
     check("no glyph in the rendered Progress text", !/[☀-➿⬀-⯿\u{1f300}-\u{1faff}]/u.test(txt(pg)));
   } catch (e) {
     check("no exception while checking: " + (e && e.stack || e), false);

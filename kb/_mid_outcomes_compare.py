@@ -69,6 +69,7 @@ from collections import Counter, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+from _outcome_read_order import newest_runs  # noqa: E402
 
 from _suggest_unclassified import load_js, norm_college, split_code  # noqa: E402
 from _college_identity_latest import latest_crosswalk_path  # noqa: E402
@@ -271,7 +272,7 @@ def outcome_rows_live(get_page=None, env=None):
         raise SystemExit("--source live needs SUPABASE_ANON_KEY (the public anon key; a read-only GET). "
                          "It does not fall back to the committed reads.")
     get_page = get_page or _get_page
-    endpoint = (URL + "/rest/v1/course_outcomes?select=college,course_code,course_title,kind,outcomes,read_run,"
+    endpoint = (URL + "/rest/v1/course_outcomes?select=college,course_code,course_title,kind,outcomes,read_run,loaded_at,"
                 "source_url&order=id.asc")
     rows, start, page, total = [], 0, 1000, None
     while True:
@@ -291,14 +292,8 @@ def outcome_rows_live(get_page=None, env=None):
         # every M-ID Not enough text and read as a finding (COBIx on #3165, 2026-11-12).
         raise SystemExit("course_outcomes returned zero rows: nothing to compare, and no report is written. "
                          "Check the table and its anon grant before rerunning.")
-    newest = {}
-    for r in rows:
-        k = (r.get("college"), r.get("course_code"), r.get("kind"))
-        try:
-            run = int(r.get("read_run") or 0)
-        except (TypeError, ValueError):
-            run = 0
-        newest[k] = max(newest.get(k, -1), run)
+    # The newer read wins by its date, never by the run number's size (kb/_outcome_read_order.py; Sam, 2026-11-30).
+    newest = newest_runs(rows, lambda r: (r.get("college"), r.get("course_code"), r.get("kind")))
     keep = []
     for r in rows:
         try:

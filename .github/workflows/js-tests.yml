@@ -284,6 +284,24 @@ jobs:
       - name: Internal-merge rule doctrine
         if: matrix.shard == 1
         run: python3 tests/internal_merge_rule_test.py
+      # Sam's approved noncredit subject saves of 2026-11-30: 377 rows, the four special keys, Cerritos AED,
+      # none of the 104 unapproved rows, no TOP read, and the SQL current with its CSV (S758, Part 7).
+      - name: Noncredit subject saves (2026-11-30)
+        if: matrix.shard == 1
+        run: python3 tests/nc_subject_saves_test.py
+      # The COR drop intake (S758; Sam, 2026-11-30, Part 1 Build 1): a well-formed wave passes, each broken
+      # fixture is refused with its reason, and the four hard stops stay the eLumen reader's words. Pure-stdlib python.
+      - name: COR drop intake (one good wave, one fixture per refusal)
+        if: matrix.shard == 1
+        run: python3 tests/cor_drop_intake_test.py
+      # The COR-wave merge rule keeps its COBIx check, its scope and its load-receipt-merge order (Sam, 2026-11-30, 12:02 PM PT).
+      - name: COR-wave merge rule doctrine
+        if: matrix.shard == 1
+        run: python3 tests/cor_wave_merge_rule_test.py
+      # The every-tracker-PR merge rule keeps its COBIx check, its hygiene, its tracker-only scope and its ask-test carve-outs (Sam, 2026-11-30, 1:55 PM PT).
+      - name: Every-PR merge rule doctrine
+        if: matrix.shard == 1
+        run: python3 tests/every_pr_merge_rule_test.py
       # First Light contrast lint (Session 49) — verifies the live :root in
       # both HTMLs matches the blessed spec (prototype v1.6) and measures AA
       # on worst-case backdrops. Pure-stdlib python; part of this same
@@ -711,6 +729,11 @@ jobs:
       - name: Program requirements site pins (S720)
         if: matrix.shard == 4
         run: python3 tests/program_requirements_site_pins_s720_test.py
+      # S758: the pin check per Sam's 2026-11-29 ruling: a heading need not print the award, the site's leading
+      # name is cut, and a sibling-award or department page still refuses (Crafton Hills 11766, 41675). Pure stdlib.
+      - name: Program requirements pin check (S758)
+        if: matrix.shard == 4
+        run: python3 tests/program_requirements_pin_check_s758_test.py
       # S721: site_pages pins load on the eLumen and curriQunet roads; Antelope Valley's and Redwoods' pins bind on
       # their own pages, a heading with its award on the line under it binds (self-recall on Redwoods' 71 pages), and
       # the named gaps and forced re-reads cover the rest of the lever. Pure stdlib.
@@ -1183,6 +1206,11 @@ jobs:
       - name: Course renumbers S740 at Shasta and Los Angeles Trade-Technical (cited pairs, the fresh score)
         if: matrix.shard == 5
         run: python3 tests/program_renumbers_s740_test.py
+      # S758: El Camino's renumbered BUS and noncredit ESL courses, each pair derived from the filed records' text
+      # and the state's title and units; what a fresh score moves with them read; 40635 stays an empty list.
+      - name: Course renumbers S758 at El Camino (derived pairs, the fresh score)
+        if: matrix.shard == 5
+        run: python3 tests/program_renumbers_s758_elcamino_test.py
       # S740 at Cabrillo (s740d): the 13 records s720b held, read again by key: 7 collected with named gaps (no new
       # kind), 6 held (four on a reconcile wording rule, one on no proved live run, one with no kind).
       - name: Cheap piles S740 at Cabrillo (the earlier holds, named gaps, the plan)
@@ -1301,6 +1329,11 @@ jobs:
       - name: Found pages, round 2 (S750, the request, the scorer at zero listed, the measured opt-in)
         if: matrix.shard == 5
         run: python3 tests/program_requirements_found_pages_s750_test.py
+      # The self-test tests its oracle (S758, the Southwestern #4001 lesson): a filed page that does not name the
+      # program, beside a found page that does, is an oracle suspect, never a false. Pure stdlib.
+      - name: Harvest lookup self-test oracle suspects
+        if: matrix.shard == 4
+        run: python3 tests/program_requirements_oracle_suspect_s758_test.py
       # S752 (Sam, 2026-11-28, r-no-hard-gates-confidence-bars-sam-2026-11-28): every harvest gate becomes a 0-100
       # confidence bar plus a public flag; what stays hard (a known-wrong page, rule B) is still refused.
       # S752: the no_state_course_list rule (a found page whose state lists no course, collected with the gap named).
@@ -1310,6 +1343,10 @@ jobs:
       - name: No hard gates, the confidence bar and its flags (S752)
         if: matrix.shard == 5
         run: python3 tests/program_confidence_bar_s752_test.py
+      # S758 (Sam, 2026-11-30, call 1): a person's confirm raises the bar; its absence never lowers it.
+      - name: A confirm raises the confidence bar, never lowers it (S758)
+        if: matrix.shard == 5
+        run: python3 tests/program_confidence_confirm_s758_test.py
       # S753 (COBIx's procedure note, Sam 2026-11-29): only HARD_RULES may keep a record out of collection; a
       # refusal, a load skip or a check field outside the stated lists fails here.
       - name: No hard gates, guarded (S753)
@@ -1511,6 +1548,11 @@ jobs:
       - name: Harvest no-closed-list lookup census (recall and false matches)
         if: matrix.shard == 4 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/harvest_ncl_lookup_census_test.py
+      # The seven lookup falses (S758): six oracle retargets with their pins, and a successor_printed gap held out of
+      # the self-test (Orange Coast 32235). Pure stdlib plus the college reader's own imports.
+      - name: Program requirements seven lookup falses (retargets and the held gap)
+        if: matrix.shard == 4
+        run: python3 tests/program_requirements_seven_falses_s758_test.py
       - name: Program requirements dated reads (the SQL's aggregate in Python, verify first)
         if: matrix.shard == 3
         run: python3 tests/program_requirements_dated_reads_test.py
@@ -1826,6 +1868,12 @@ jobs:
       - name: Service-key readers run in the live-counts environment or are listed
         if: matrix.shard == 3
         run: python3 tests/service_key_environment_test.py
+      # The COR wave workflow keeps Sam's shape (S758, Part 1 Build 2): dispatch only, cor-wave/<wave> branches, a dry
+      # run with no database call, a load that stops at its first error and commits its receipts, and no merge.
+      # PyYAML, as the step above.
+      - name: COR wave workflow shape
+        if: matrix.shard == 3
+        run: python3 tests/cor_wave_intake_workflow_test.py
       # The Docket (#2963 step 2): the cases file carries no email and names its register row, and the
       # ruling reader acts only on an open case's offered choice.
       - name: Docket cases and the ruling reader
@@ -2770,6 +2818,12 @@ jobs:
       - name: Course outcomes load (rows, fingerprint, receipt, insert-only)
         if: matrix.shard == 4
         run: python3 tests/course_outcomes_load_test.py
+      # The newer read wins by its date, never by the run number's size (Sam, 2026-11-30): a 14-digit Grok run must
+      # not outrank a later tracker reread, in the loader or in the builders that pick a course's newest read.
+      # Made-up records, no network. Pure-stdlib python.
+      - name: Outcome read order (the newer read wins by date)
+        if: matrix.shard == 4
+        run: python3 tests/outcome_read_order_test.py
       # The eLumen roads (Sam, 2026-11-28 and 2026-11-29): LACCD's public outline library and the eLumen public
       # view. No staff field, email or guest token is filed, no outline is dropped, the join reads its confidence,
       # and the load takes the read. Made-up records, no network. Pure-stdlib python.

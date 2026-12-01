@@ -1,0 +1,15 @@
+{
+ "expect": "columbia ENGL 2 is already filed with objectives",
+ "ops": [
+  {
+   "op": "set",
+   "file": "grok_columbia/read_20261130120502_p1of1.json",
+   "path": [
+    "rows",
+    0,
+    "code"
+   ],
+   "value": "ENGL 2"
+  }
+ ]
+}

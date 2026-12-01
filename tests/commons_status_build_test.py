@@ -84,9 +84,9 @@ check("Exhibits: credentials with no Common SUBJ is a routine count from the sub
 ex_ = [r for r in rows if r.get("key") == "exhibit"][0]
 _f = ex_.get("facts") or {}
 _audit = json.load(open(os.path.join(ROOT, "kb", "exhibit_audit", "latest.json"), encoding="utf-8"))["stats"]
-check("Exhibits: the universe is the larger of the reference's titles and the audit's titles plus its backlog, never their sum, in both pairs",
+check("Exhibits: the universe is the larger of the reference's titles and the audit's titles plus its backlog, never their sum",
       _f.get("backlog") == (_audit.get("unclassified_in_map") or 0)
-      and ex_["pair"][0]["of"] == max(_f["titles"], (_audit.get("total_raw_titles") or 0) + _f["backlog"]) == ex_["pair"][1]["of"],
+      and ex_["pair"][0]["of"] == max(_f["titles"], (_audit.get("total_raw_titles") or 0) + _f["backlog"]),
       (_f.get("titles"), _f.get("backlog"), ex_["pair"][0]["of"]))
 import re as _re
 _hist = json.load(open(os.path.join(ROOT, "kb", "status", "commons_history.json"), encoding="utf-8")).get("pairs", {})
@@ -162,7 +162,7 @@ crf = cr.get("facts") or {}
 # settled reference of every wording, a rule's placements and a curator's beyond them summing to it.
 check("CR: settled wordings of every wording first, opening the List (Sam, 2026-11-03)",
       cr["pair"][0]["n"] == crf.get("settled") and cr["pair"][0]["of"] == crf.get("wordings")
-      and cr["pair"][0]["open"] == "#cr-reference/list" and cr["links"][0]["href"] == "#cr-reference/list" and cr["tests"] == ["rule-settled", "curator-decided", "confirmed by a person"])
+      and cr["pair"][0]["open"] == "#cr-reference/list" and cr["links"][0]["href"] == "#cr-reference/list" and cr["tests"] == ["rule-settled", "curator-decided"])
 check("CR: a rule's wordings and a curator's beyond them sum to the settled count, the rest unsettled",
       crf.get("rule_wordings") + crf.get("curator_only") == crf.get("settled")
       and crf.get("settled") + crf.get("unsettled") == crf.get("wordings")
@@ -189,8 +189,9 @@ with tempfile.TemporaryDirectory() as fx:
     check("CR fixture: a rule settles a1 and a2; a decision b1 and the folded c1, not the split-out b2 or the deferred d1",
           fxr["rule_wordings"] == 2 and fxr["curator_only"] == 2 and fxr["settled"] == 4 and fxr["unsettled"] == 3, fxr)
     fxw = B.row_cr(fx)
-    check("CR fixture ⭐: with no live sync committed, the card says which saves it counts, in words (#3510 B4)",
-          fxw["facts"]["decisions_through"] == "Oct 20, 2026" and "saved through Oct 20, 2026" in fxw["pair"][0]["words"], fxw["pair"][0]["words"])
+    notes = lambda r: " ".join(w.get("words") or "" for w in r["procedures"])
+    check("CR fixture ⭐: with no live sync committed, the card's method note says which saves it counts, in words (#3510 B4; S758)",
+          fxw["facts"]["decisions_through"] == "Oct 20, 2026" and "saved through Oct 20, 2026" in notes(fxw), notes(fxw))
     # #3447 item 2 (#3510 B4): a decision saved on the tab lands in the live table only; its synced row moves the count.
     os.makedirs(os.path.join(fx, "kb", "status"), exist_ok=True)
     with open(os.path.join(fx, B.CR_LIVE), "w") as f:
@@ -201,7 +202,7 @@ with tempfile.TemporaryDirectory() as fx:
     check("CR fixture ⭐: a live decision synced from cr_reference_decisions settles its wordings and moves the unsettled count (3 to 1)",
           live["facts"]["settled"] == 6 and live["facts"]["unsettled"] == 1 and live["issues"][0]["n"] == 1, live["facts"])
     check("CR fixture: once the live rows are synced, the 'saved through' words leave the card",
-          live["facts"]["decisions_through"] is None and "saved through" not in live["pair"][0]["words"], live["pair"][0]["words"])
+          live["facts"]["decisions_through"] is None and "saved through" not in live["pair"][0]["words"] + notes(live), notes(live))
     check("CR fixture: the row names the synced file among its sources", B.CR_LIVE in (live.get("sources") or []), live.get("sources"))
     # COBIx on #3517 finding 3: the sync keeps only its allowlisted columns; a row carrying who saved it fails the read.
     with open(os.path.join(fx, B.CR_LIVE), "w") as f:
@@ -221,10 +222,10 @@ check("Subjects: a person's and a cohort's confirmations sum to the confirmed co
 check("Subjects: settled is the confirmed count less the collisions, and the pair carries it",
       sub.get("settled") == rows[4]["pair"][0]["n"] and sub.get("settled") <= sub.get("confirmed") and rows[4]["pair"][0]["of"] == sub.get("disciplines"))
 check("Subjects: the pair's words say MQ disciplines and name the three tests", "MQ disciplines" in rows[4]["pair"][0]["words"]
-      and rows[4]["tests"] == ["confirmed", "authority rule", "collision-free", "confirmed by a person"])
+      and rows[4]["tests"] == ["confirmed", "authority rule", "collision-free"])
 check("Subjects: the card and its counts open the List (Sam, 2026-11-03), every issue the tab's own list",
       rows[4]["links"][0]["href"] == "#canonical-subj4/list" and rows[4]["pair"][0]["open"] == "#canonical-subj4/list"
-      and rows[4]["pair"][1]["open"] == "#canonical-subj4/list/person"
+      and len(rows[4]["pair"]) == 1
       # S574: an issue opens its job filtered; the stray identity codes are courses' identities, so the Courses List's.
       and all((i.get("open") or "").startswith("#canonical-subj4/") or i.get("open") == "#coci-lookup/list/stray" for i in rows[4]["issues"]))
 # A collision issue is listed only while a collision exists (the AGAB re-key of 2026-10-19 closed the one, S427):
@@ -270,17 +271,18 @@ if os.path.exists(os.path.join(ROOT, "kb", "csr_procedures.json")):
                   if not w["words"].startswith("Counted from"))  # the timing line (S561) names no procedure
           and rows[4]["procedures"][-1]["words"].startswith("Counted from the picks"))
 
-# ── Confirmed by a person on all five (Sheet 160; Sam, S565, 2026-11-03: "yes to both, build them for all four") ──
-check("confirmed: every row carries a second pair, a person's confirmations over the first pair's denominator",
-      all(len(r["pair"]) == 2 and r["pair"][1]["words"].startswith("confirmed by a person") and r["pair"][1]["of"] == r["pair"][0]["of"]
-          and "confirmed by a person" in r["tests"] for r in rows), [(r["key"], r["pair"]) for r in rows])
-check("confirmed: never more than its denominator, and its complete share never more than it",
-      all(r["pair"][1]["n"] is None or r["pair"][1]["n"] <= r["pair"][1]["of"] for r in rows))
-check("confirmed: CR counts the wordings a curator's decision names, all of them settled",
-      cr["pair"][1]["n"] == crf.get("curator_wordings") == crf.get("confirmed") and crf.get("confirmed_settled") == crf.get("confirmed"))
-check("confirmed: Subjects counts a person's confirmations, a cohort's left out",
-      rows[4]["pair"][1]["n"] == rows[4]["facts"]["person"] and rows[4]["facts"]["person_settled"] <= rows[4]["facts"]["person"])
-check("confirmed: Exhibit counts a person's title stamps", rows[1]["pair"][1]["n"] == rows[1]["facts"]["person"])
+# ── One pair per row (Sam, 2026-11-30, 6:45 AM PT ruling; S758): a person's confirm is a back-end score input ──
+check("S758: every row writes its first pair alone; no pair or test counts a person's confirmations",
+      all(len(r["pair"]) == 1 and "confirmed by a person" not in r["tests"]
+          and not re.search(r"by a person|a person's|a cohort's|session cohort", r["pair"][0].get("words") or "") for r in rows),
+      [(r["key"], r["pair"]) for r in rows])
+check("S758: the confirmed counts stay in facts for the score",
+      cr["facts"].get("confirmed") == crf.get("curator_wordings") and rows[4]["facts"]["person"] + rows[4]["facts"]["cohort"] == rows[4]["facts"]["confirmed"]
+      and "person" in rows[1]["facts"] and "confirmed" in rows[0]["facts"])
+check("S758: the CR's rule and curator split sits in a method note, never the big figure's words",
+      "by a curator" not in cr["pair"][0]["words"]
+      and any(("%s more by a curator" % format(crf.get("curator_only"), ",")) in (w.get("words") or "") for w in cr["procedures"]),
+      (cr["pair"][0]["words"], cr["procedures"]))
 with tempfile.TemporaryDirectory() as tmp:
     os.makedirs(os.path.join(tmp, "kb"))
     with open(os.path.join(tmp, "kb", "coci_curation.json"), "w") as f:
@@ -296,10 +298,6 @@ with tempfile.TemporaryDirectory() as tmp:
     # X rows count once, ready when either is; the merged card itself (nc) counts on its target.
     check("confirmed: Course counts the card a save is keyed on and the card it places a course into, once per card, "
           "a flagged card and a cohort never", cf == {"confirmed": 2, "ready": 1, "kept": {"merged": 1}}, cf)
-    # A person's confirmation a flag keeps out of the denominator stays in the words (S683 second reader).
-    cw = B.confirmed_pair(cf["confirmed"], 10, cf["ready"], "ready", "#t", None, cf["kept"])["words"]
-    check("confirmed: the pair names the person-confirmed cards a flag keeps out, by kind",
-          cw.endswith("a person also confirmed 1 card now kept for the record and left out of the counts (1 merged)"), cw)
 import importlib.util as _iu
 _sp = _iu.spec_from_file_location("sync_checked", os.path.join(ROOT, "kb", "_sync_program_checked.py"))
 SC = _iu.module_from_spec(_sp); _sp.loader.exec_module(SC)
@@ -309,8 +307,8 @@ check("Pathways sync: a person's checks only, no address, college and number and
                 {"college": "C", "control_number": "9", "checked_by": "trial@bot", "checked_at": None}])
       == [["A", "01", "2026-10-10"], ["B", "2", "2026-10-04"]])
 req = rows[0]
-check("Pathways: the confirmed pair reads the synced checks, and its complete share is a subset",
-      req["pair"][1]["n"] == req["facts"]["confirmed"] and req["facts"]["confirmed_complete"] <= req["facts"]["confirmed"])
+check("Pathways: facts read the synced checks, and the complete share is a subset (no pair carries them, S758)",
+      req["facts"]["confirmed"] is not None and req["facts"]["confirmed_complete"] <= req["facts"]["confirmed"] and len(req["pair"]) == 1)
 
 # ── the S343 rule: a source that cannot be read is null with its error, never a zero ──
 with tempfile.TemporaryDirectory() as empty:
@@ -553,6 +551,59 @@ check("the outcomes series survives the day's history and gains one entry a read
 check("the committed history carries the outcomes series, whole numbers by day",
       hist_file and isinstance(hist_file.get("outcomes"), dict) and len(hist_file["outcomes"]) >= 8
       and all(re.match(r"^\d{4}-\d{2}-\d{2}$", d) and len(v) == 3 and all(isinstance(x, int) for x in v) for d, v in hist_file["outcomes"].items()))
+
+# ── COB-30 item 4: the pairs are stamped on the Pacific day of the build ──
+check("a 10:26 PM PT build is the Pacific day it ran, never the next UTC day",
+      B.pt_day("2026-11-30T06:26:00Z") == "2026-11-29" and B.pt_day("2026-11-30T16:00:00Z") == "2026-11-30"
+      and B.pt_day("2026-11-27T15:02:58.") == "2026-11-27" and B.pt_day("not a stamp") is None)
+_ph = B.record_history({"days": {}}, "2026-11-30", {}, {"exhibit": [1, 2, None]}, pair_day="2026-11-29")
+check("record_history files the routines under the UTC day and the pairs under the Pacific day",
+      list(_ph["days"]) == ["2026-11-30"] and list(_ph["pairs"]) == ["2026-11-29"], _ph)
+_d0, _h0 = B.build_with_history(ROOT, now="2026-11-30T06:26:00Z")
+check("a build at 10:26 PM PT on Nov 29 writes the Nov 29 pairs row and no Nov 30 row it did not already hold",
+      "2026-11-29" in _h0["pairs"] and {k: v for k, v in (_h0["pairs"].get("2026-11-30") or {}).items() if k != "subject_work"}
+      == {k: v for k, v in ((hist_file or {}).get("pairs", {}).get("2026-11-30") or {}).items() if k != "subject_work"}, sorted(_h0["pairs"])[-3:])
+
+# ── COB-30 item 3: subject work after common subjects reached 247/247, credited on the save's own day ──
+_sp = {"2026-11-26": {"subjects": [151, 246, 1]}, "2026-11-27": {"subjects": [151, 246, 1]}, "2026-11-28": {"subjects": [247, 247, 1]},
+       "2026-11-29": {"subjects": [247, 247, 1]}, "2026-11-30": {"subjects": [247, 247, 1], "subject_work": [0, 57, None]}}
+check("the completion day is the start of the run at 247/247, never an earlier completion at a smaller universe",
+      B.subjects_done_day(dict(_sp, **{"2026-11-01": {"subjects": [147, 147, 1]}, "2026-11-02": {"subjects": [147, 247, 1]}})) == "2026-11-28"
+      and B.subjects_done_day({"2026-11-01": {"subjects": [1, 2, 0]}}) is None)
+_sw = B.stamp_subject_work(_sp, ["2026-11-24", "2026-11-27", "2026-11-29", "2026-11-29", "2026-11-30"], 50, "2026-12-01")
+check("a save counts on its own day after completion; saves before completion (the 247/247 work) never do",
+      [(_sw[d].get("subject_work") or [None])[0] for d in sorted(_sw)] == [None, None, 0, 2, 3], {d: _sw[d].get("subject_work") for d in sorted(_sw)})
+check("a past day keeps the waiting count its build recorded; the remaining work is the held courses still waiting",
+      _sw["2026-11-30"]["subject_work"] == [3, 60, None] and _sw["2026-11-29"]["subject_work"] == [2, 52, None], _sw["2026-11-30"])
+_sw2 = B.stamp_subject_work(dict(_sw, **{"2026-12-01": {"subjects": [247, 247, 1]}}), ["2026-11-29", "2026-12-01"], 40, "2026-12-01")
+check("a freed held course is credited the day the build sees it freed: the universe falls on that day alone",
+      _sw2["2026-12-01"]["subject_work"] == [2, 42, None] and _sw2["2026-11-30"]["subject_work"][1] - _sw2["2026-11-30"]["subject_work"][0] == 57, _sw2["2026-12-01"])
+# COBIx on #4015: saves on the completion day count when stamped after the filing that made 247/247.
+_cd = [("2026-11-28", "2026-11-28T17:00:00Z", "decisions"),    # before the 247th filing: part of reaching 247
+       ("2026-11-28", "2026-11-28T18:00:00Z", "statewide"),    # the 247th filing
+       ("2026-11-28", "2026-11-28T19:30:00Z", "decisions"),    # after it: subject work
+       ("2026-11-28", "2026-11-28T20:00:00Z", "courses"),      # after it: subject work
+       ("2026-11-29", "2026-11-29T18:00:00Z", "statewide")]    # the next day: subject work, filing or not
+_swc = B.stamp_subject_work(_sp, _cd, 57, "2026-11-30")
+check("on the completion day only the saves stamped after the 247th count; the next day's all count",
+      B.completion_moment(_cd, "2026-11-28") == "2026-11-28T18:00:00Z"
+      and [_swc[d]["subject_work"][0] for d in ("2026-11-28", "2026-11-29", "2026-11-30")] == [2, 3, 3],
+      {d: _swc[d].get("subject_work") for d in sorted(_swc)})
+_swn = B.stamp_subject_work(_sp, [("2026-11-28", "2026-11-28T19:30:00Z", "decisions")], 57, "2026-11-30")
+check("with no filing on the completion day to place the 247th, that day's saves all count",
+      B.completion_moment([("2026-11-28", "2026-11-28T19:30:00Z", "decisions")], "2026-11-28") is None and _swn["2026-11-28"]["subject_work"][0] == 1)
+_four = ("exhibit", "course", "cr", "subjects")
+_hp = (hist_file or {}).get("pairs") or {}
+_st = B.stamp_subject_work(_hp, B.subject_saves(ROOT), B.held_waiting(ROOT), "2026-11-30")
+check("stamping subject_work leaves the four references' pairs unchanged on every day",
+      set(_st) == set(_hp) and all({k: (_st[d] or {}).get(k) for k in _four} == {k: (_hp[d] or {}).get(k) for k in _four} for d in _hp)
+      and all(set(_st[d]) - set(_hp[d]) <= {"subject_work"} for d in _hp))
+check("the builder says the unit is credit only, out of the Curate date",
+      "CREDIT ONLY" in open(os.path.join(ROOT, "kb", "_build_commons_status.py"), encoding="utf-8").read())
+check("the waiting count leaves out the shell titles no decision releases",
+      B.held_waiting(ROOT) == sum(v for k, v in (json.load(open(os.path.join(ROOT, B.HELD_SUBJECT_CODES), encoding="utf-8"))["totals"]["by_reason"]).items() if k != "shell_title_no_convention"))
+check("the unit's third place stays empty: no person-confirmed count rides on it",
+      all(v.get("subject_work") is None or v["subject_work"][2] is None for v in _h0["pairs"].values()))
 
 failed = [n for n, ok in results if not ok]
 print("\n%d/%d checks passed" % (len(results) - len(failed), len(results)))

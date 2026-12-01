@@ -1,0 +1,9 @@
+{
+ "expect": "no wave folder",
+ "ops": [
+  {
+   "op": "wave",
+   "value": "w9"
+  }
+ ]
+}

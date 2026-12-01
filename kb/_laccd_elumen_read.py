@@ -720,8 +720,9 @@ def laccd_main(a, run: str) -> int:
 #
 # These are outline-of-record reads (source_kind course_outline, source_system elumen_public_view), distinct from
 # the catalog-printed eLumen SLOs already loaded (source_kind catalog, source_system elumen). The load is insert-only,
-# so a course read both ways keeps both rows, each with its provenance; this road's read_run is newer, and every
-# reader takes the newest read_run per college, course and kind, so the outline of record wins.
+# so a course read both ways keeps both rows, each with its provenance; every reader takes the newest read per
+# college, course and kind by its date, never by the run number's size (kb/_outcome_read_order.py: loaded_at, the run
+# breaking a tie), so the outline of record wins when it loads after the catalog row.
 GUEST_API_HOST = "api-prod.elumenapp.com"
 GUEST_API = "https://" + GUEST_API_HOST
 GUEST_PATHS = ("/api/authenticate", "/program/api/departments", "/curriculum/api/courses/v2", "/robots.txt")

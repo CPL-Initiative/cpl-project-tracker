@@ -98,14 +98,14 @@ def filed_answers(sources: list[dict]) -> dict:
     return out
 
 
-def unselected(sources: list[dict], capture: dict) -> dict:
+def unselected(sources: list[dict], capture: dict, folder: str | None = None) -> dict:
     """The self-test with no selection by label (named=None): every closed-list program whose filed page is read."""
     programs = [{"control_number": s["control_number"], "title": s.get("title") or "", "award": s.get("award"),
                  "closed_list": [] if s.get("method") == "no_closed_list" else [{}]} for s in sources]
     own = {s["control_number"]: C.page_stem(s["source"]["url"]) for s in sources
            if (s.get("source") or {}).get("url") and s.get("method") in N.FOUND_METHODS}
     pages = C.ncl_pages(N.pages_of(sources, capture), capture.get("college"), capture.get("catalog_year"))
-    return C.ncl_self_test(programs, pages, own, None)
+    return C.ncl_self_test(programs, pages, own, None, C.ncl_held_out(folder))
 
 
 def table(base: str = C.COLLEGE_DIR, nov28_path: str = NOV28, census: dict | None = None) -> dict:
@@ -135,8 +135,9 @@ def table(base: str = C.COLLEGE_DIR, nov28_path: str = NOV28, census: dict | Non
         b = (before.get("colleges") or {}).get(slug) or {}
         row["nov28"] = {k: b.get(k) for k in KEEP if k in b} or None
         if row["route"] == "site":
-            row["today"] = dict({k: c.get(k) for k in KEEP}, score=B.self_test_factor(c))
-            u = unselected(sources, capture)
+            row["today"] = dict({k: c.get(k) for k in KEEP + ("held_out",) if k in KEEP or c.get(k)},
+                                score=B.self_test_factor(c))
+            u = unselected(sources, capture, d)
             row["today_unselected"] = {k: u.get(k) for k in KEEP}
             row["conversion"] = {k: c["conversion"][k] for k in ("converted", "found_right", "found_wrong")}
             row["right"] = c["hits"]

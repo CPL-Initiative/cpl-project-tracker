@@ -1,0 +1,10 @@
+{
+ "expect": "not a grok_<slug> folder",
+ "ops": [
+  {
+   "op": "write",
+   "file": "notes.txt",
+   "text": "x"
+  }
+ ]
+}
