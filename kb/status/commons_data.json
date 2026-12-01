@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-01T07:59:50Z",
+ "written_at": "2026-12-01T08:54:31Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -168,10 +168,10 @@
   "harvested": 118,
   "unread": 0,
   "programs": 22335,
-  "passing": 19369,
-  "gap": 2966,
+  "passing": 19387,
+  "gap": 2948,
   "with_gap": 116,
-  "cost_usd": 1355.74,
+  "cost_usd": 1356.9,
   "passed_at_read": 16718,
   "cost_receipts": 118,
   "spent_usd": 1267.4,
@@ -190,8 +190,8 @@
  "census_check": {
   "universe": 22335,
   "passing": 17047,
-  "gap": 2966,
-  "collected_with_gaps": 2322,
+  "gap": 2948,
+  "collected_with_gaps": 2340,
   "discontinued": 0
  },
  "census_live": {
@@ -810,10 +810,10 @@
    "harvested": true,
    "slug": "butte",
    "programs": 192,
-   "passing": 166,
-   "gap": 26,
+   "passing": 167,
+   "gap": 25,
    "causes": {
-    "no_closed_list": 24,
+    "no_closed_list": 23,
     "page_not_found": 2
    },
    "census_causes": {
@@ -832,9 +832,9 @@
    "outcomes_file": "kb/status/commons_data_programs/butte.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-27T12:30:47Z",
+   "read_at": "2026-12-01T06:24:19Z",
    "read_kind": "capture",
-   "cost_usd": 10.69,
+   "cost_usd": 10.8,
    "passed_at_read": 156,
    "slo_queue": null,
    "scout": null,
@@ -844,13 +844,13 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 168,
-   "found": 165,
-   "extracted": 165,
+   "found": 166,
+   "extracted": 166,
    "errors": 0,
    "failed_checks": {
-    "coverage": 0,
+    "coverage": 1,
     "invented": 0,
-    "arithmetic": 9,
+    "arithmetic": 10,
     "repeated": 0,
     "outcomes": 0
    },
@@ -860,25 +860,25 @@
    "capture_root": "https://butte.curriqunet.com/Catalog/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 5518.7,
-   "run": "46012628995",
+   "read_seconds": 5624.4,
+   "run": "46602910919",
    "levers": {
-    "program_course_file_check": 24,
+    "program_course_file_check": 23,
     "reader_page_search": 2
    },
    "collection": {
     "program_reader": {
-     "records": 165,
+     "records": 166,
      "models": {
-      "claude-opus-5-5": 165
+      "claude-opus-5-5": 166
      },
-     "run": "46012628995",
-     "at": "2026-11-27T12:30:47Z",
-     "cost_usd": 10.69,
+     "run": "46602910919",
+     "at": "2026-12-01T06:24:19Z",
+     "cost_usd": 10.8,
      "platform": "curriqunet"
     },
     "slo_read": null,
-    "plo_programs": 165,
+    "plo_programs": 166,
     "ppm_member": null,
     "maps": {
      "held": 0,
@@ -7788,10 +7788,10 @@
    "harvested": true,
    "slug": "mt_san_antonio",
    "programs": 469,
-   "passing": 387,
-   "gap": 82,
+   "passing": 401,
+   "gap": 68,
    "causes": {
-    "no_closed_list": 38,
+    "no_closed_list": 24,
     "page_not_found": 42,
     "places_none": 2
    },
@@ -7813,9 +7813,9 @@
     "other"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-28T08:15:31Z",
+   "read_at": "2026-12-01T06:24:20Z",
    "read_kind": "capture",
-   "cost_usd": 22.09,
+   "cost_usd": 22.89,
    "passed_at_read": 372,
    "slo_queue": null,
    "scout": null,
@@ -7825,11 +7825,11 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 428,
-   "found": 386,
-   "extracted": 386,
+   "found": 402,
+   "extracted": 400,
    "errors": 0,
    "failed_checks": {
-    "coverage": 0,
+    "coverage": 14,
     "invented": 0,
     "arithmetic": 14,
     "repeated": 0,
@@ -7841,22 +7841,22 @@
    "capture_root": "https://catalog.mtsac.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 2875.8,
-   "run": "46124747415",
+   "read_seconds": 3051.8,
+   "run": "46597165747",
    "levers": {
     "reader_page_search": 42,
-    "program_course_file_check": 38,
+    "program_course_file_check": 24,
     "reader_page_assignment": 2
    },
    "collection": {
     "program_reader": {
-     "records": 386,
+     "records": 400,
      "models": {
-      "claude-opus-5-5": 386
+      "claude-opus-5-5": 400
      },
-     "run": "46124747415",
-     "at": "2026-11-28T08:15:31Z",
-     "cost_usd": 22.09,
+     "run": "46597165747",
+     "at": "2026-12-01T06:24:20Z",
+     "cost_usd": 22.89,
      "platform": "courseleaf"
     },
     "slo_read": {
@@ -7866,7 +7866,7 @@
      "source_kind": "course_outline",
      "file": "kb/course_outcomes/mtsac/read_44710704435_p5of5.json"
     },
-    "plo_programs": 263,
+    "plo_programs": 276,
     "ppm_member": null,
     "maps": {
      "held": 2,
@@ -11355,11 +11355,11 @@
    "harvested": true,
    "slug": "victor_valley",
    "programs": 219,
-   "passing": 171,
-   "gap": 48,
+   "passing": 174,
+   "gap": 45,
    "causes": {
-    "no_closed_list": 18,
-    "page_not_found": 30
+    "no_closed_list": 13,
+    "page_not_found": 32
    },
    "census_causes": {
     "no_closed_list": 14,
@@ -11377,9 +11377,9 @@
    "outcomes_file": "kb/status/commons_data_programs/victor_valley.outcomes.json",
    "outline_system": null,
    "objectives_printed": null,
-   "read_at": "2026-11-19T11:34:59Z",
+   "read_at": "2026-12-01T08:14:36Z",
    "read_kind": "capture",
-   "cost_usd": 9.66,
+   "cost_usd": 9.91,
    "passed_at_read": 142,
    "slo_queue": null,
    "scout": null,
@@ -11389,11 +11389,11 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 201,
-   "found": 169,
-   "extracted": 169,
+   "found": 184,
+   "extracted": 174,
    "errors": 0,
    "failed_checks": {
-    "coverage": 2,
+    "coverage": 7,
     "invented": 0,
     "arithmetic": 26,
     "repeated": 1,
@@ -11405,21 +11405,21 @@
    "capture_root": "https://catalog.vvc.edu/",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1714.7,
-   "run": "44515659606",
+   "read_seconds": 1752.7,
+   "run": "46609716954",
    "levers": {
-    "reader_page_search": 30,
-    "program_course_file_check": 18
+    "reader_page_search": 32,
+    "program_course_file_check": 13
    },
    "collection": {
     "program_reader": {
-     "records": 169,
+     "records": 172,
      "models": {
-      "claude-opus-5-5": 169
+      "claude-opus-5-5": 172
      },
-     "run": "44515659606",
-     "at": "2026-11-19T11:34:59Z",
-     "cost_usd": 9.66,
+     "run": "46609716954",
+     "at": "2026-12-01T08:14:36Z",
+     "cost_usd": 9.91,
      "platform": "courseleaf"
     },
     "slo_read": null,
