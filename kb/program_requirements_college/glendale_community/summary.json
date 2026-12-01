@@ -2,21 +2,21 @@
  "college": "Glendale Community College",
  "programs": 317,
  "with_closed_list": 267,
- "found": 242,
- "extracted": 242,
+ "found": 256,
+ "extracted": 254,
  "errors": 0,
- "passed_machine_checks": 219,
+ "passed_machine_checks": 233,
  "failed": {
-  "coverage": 3,
-  "invented": 3,
-  "arithmetic": 20,
+  "coverage": 12,
+  "invented": 1,
+  "arithmetic": 9,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.0,
- "cost_usd_filed": 16.04,
- "cost_per_program": 0.0663,
- "extract_calls": null,
+ "cost_usd_run": 0.55,
+ "cost_usd_filed": 16.6,
+ "cost_per_program": 0.0653,
+ "extract_calls": 12,
  "extract_failed": [],
  "not_found": [
   {
@@ -27,33 +27,6 @@
     "why": "no page read names the program"
    },
    "status": "Active - Teachout Only"
-  },
-  {
-   "control_number": "11155",
-   "title": "Mass Communications",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.glendale.edu/programs/MC-AS/completion-requirements-zaZdl",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.143,
-    "body": 0.143,
-    "content": 0.0,
-    "net": 3,
-    "listed": 21,
-    "why": "coarse net: the page's code tokens name 3 of 21 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1924,
-     "content": 350828,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
   },
   {
    "control_number": "11163",
@@ -75,7 +48,7 @@
     "error": null,
     "chars": {
      "body": 1346,
-     "content": 350431,
+     "content": 351246,
      "tabs": 0
     },
     "tab_panels": []
@@ -111,7 +84,7 @@
     "error": null,
     "chars": {
      "body": 1424,
-     "content": 350506,
+     "content": 351321,
      "tabs": 0
     },
     "tab_panels": []
@@ -156,7 +129,7 @@
     "error": null,
     "chars": {
      "body": 1526,
-     "content": 350595,
+     "content": 351410,
      "tabs": 0
     },
     "tab_panels": []
@@ -192,7 +165,7 @@
     "error": null,
     "chars": {
      "body": 1899,
-     "content": 350803,
+     "content": 351618,
      "tabs": 0
     },
     "tab_panels": []
@@ -219,16 +192,16 @@
      "title": 0.5
     },
     "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
+    "coverage": 0.667,
+    "body": 0.667,
+    "content": 0.167,
+    "net": 5,
     "listed": 6,
-    "why": "coarse net: the page's code tokens name 0 of 6 listed courses",
+    "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
      "body": 1087,
-     "content": 350233,
+     "content": 351048,
      "tabs": 0
     },
     "tab_panels": []
@@ -255,7 +228,7 @@
     "error": null,
     "chars": {
      "body": 976,
-     "content": 350151,
+     "content": 350966,
      "tabs": 0
     },
     "tab_panels": []
@@ -282,7 +255,7 @@
     "error": null,
     "chars": {
      "body": 1022,
-     "content": 350199,
+     "content": 351014,
      "tabs": 0
     },
     "tab_panels": []
@@ -309,7 +282,7 @@
     "error": null,
     "chars": {
      "body": 1320,
-     "content": 350454,
+     "content": 351269,
      "tabs": 0
     },
     "tab_panels": []
@@ -345,7 +318,7 @@
     "error": null,
     "chars": {
      "body": 1473,
-     "content": 350516,
+     "content": 351331,
      "tabs": 0
     },
     "tab_panels": []
@@ -381,7 +354,7 @@
     "error": null,
     "chars": {
      "body": 1394,
-     "content": 350487,
+     "content": 351302,
      "tabs": 0
     },
     "tab_panels": []
@@ -408,7 +381,7 @@
     "error": null,
     "chars": {
      "body": 1394,
-     "content": 350487,
+     "content": 351302,
      "tabs": 0
     },
     "tab_panels": []
@@ -435,7 +408,7 @@
     "error": null,
     "chars": {
      "body": 1500,
-     "content": 350546,
+     "content": 351361,
      "tabs": 0
     },
     "tab_panels": []
@@ -462,34 +435,7 @@
     "error": null,
     "chars": {
      "body": 1440,
-     "content": 350495,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "38973",
-   "title": "Customer Service",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.glendale.edu/programs/NCCS/completion-requirements-zaZdl",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 4,
-    "why": "coarse net: the page's code tokens name 0 of 4 listed courses",
-    "error": null,
-    "chars": {
-     "body": 945,
-     "content": 350126,
+     "content": 351310,
      "tabs": 0
     },
     "tab_panels": []
@@ -516,7 +462,7 @@
     "error": null,
     "chars": {
      "body": 1147,
-     "content": 350312,
+     "content": 351127,
      "tabs": 0
     },
     "tab_panels": []
@@ -524,26 +470,26 @@
    "status": "Active"
   },
   {
-   "control_number": "40847",
-   "title": "Certified Nursing Aide",
-   "award": "Noncredit program",
+   "control_number": "44571",
+   "title": "Film Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "url": "https://catalog.glendale.edu/programs/NCCNA/completion-requirements-zaZdl",
+    "url": "https://catalog.glendale.edu/programs/ASC-C/completion-requirements-zaZdl",
     "label": {
      "award": 1,
-     "title": 1.0
+     "title": 0.5
     },
     "field": "innerText",
     "coverage": 0.0,
     "body": 0.0,
     "content": 0.0,
     "net": 0,
-    "listed": 1,
-    "why": "coarse net: the page's code tokens name 0 of 1 listed courses",
+    "listed": 10,
+    "why": "coarse net: the page's code tokens name 0 of 10 listed courses",
     "error": null,
     "chars": {
-     "body": 942,
-     "content": 350135,
+     "body": 1694,
+     "content": 351515,
      "tabs": 0
     },
     "tab_panels": []
@@ -551,7 +497,21 @@
    "status": "Active"
   }
  ],
- "run": "44915445658",
+ "run": "46591171456",
+ "kept_no_read": [
+  {
+   "control_number": "44571",
+   "title": "Film Studies",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coarse net: the page's code tokens name 0 of 10 listed courses",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://catalog.glendale.edu/programs/FS-C/completion-requirements-zaZdl",
+   "filed_run": "43415972509"
+  }
+ ],
  "held_wrong_tab": [
   {
    "control_number": "12571",

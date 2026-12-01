@@ -1,0 +1,255 @@
+{
+ "college": "Diablo Valley College",
+ "control_number": "08011",
+ "shape": "certificate",
+ "title": "Early Childhood Education: Teacher",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-early-childhood-education-teacher-spring-2020",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6722,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6722,
+    "output_tokens": 1493,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1493,
+  "output_tokens_details": {
+   "thinking_tokens": 356
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05675,
+ "ms": 13175,
+ "seconds": 14.0,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 9,
+   "codes": [
+    "ECE123",
+    "ECE124",
+    "ECE125",
+    "ECE126",
+    "ECE128",
+    "ECE130",
+    "ECE144",
+    "ECE249",
+    "ECE250"
+   ],
+   "flagged": [
+    "ECE123",
+    "ECE124",
+    "ECE125",
+    "ECE126",
+    "ECE128",
+    "ECE130",
+    "ECE144",
+    "ECE249",
+    "ECE250"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    45.0,
+    45.0
+   ],
+   "stated": [
+    45.0,
+    45.0
+   ],
+   "against": "program",
+   "why": [],
+   "ge_included": [
+    16.0,
+    16.0
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 10,
+   "courses": 0,
+   "count": 10,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in Early Childhood Education - Teacher",
+   "measure": "units",
+   "total_units": {
+    "min": 45,
+    "max": 45
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": 16,
+    "max": 16
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "identify developmentally appropriate activities for infants, toddlers and preschool age children.",
+    "analyze the psychological, physical and cognitive influences on child development.",
+    "apply the professional code of ethics.",
+    "evaluate strategies to maximize the health, safety and nutrition of children in early childhood education programs.",
+    "create a developmentally appropriate integrated curriculum.",
+    "assess how socializing agents impact the lives of children and families.",
+    "apply the principles of anti-bias pedagogy.",
+    "apply observation and assessments to create appropriate environments.",
+    "apply positive guidance skills with young children.",
+    "apply constructivist theory and intentional teaching methodologies to teacher child interactions."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Complete all of the following required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 29,
+     "max": 29
+    },
+    "courses": [
+     {
+      "code": "ECE123",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE124",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE125",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE126",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE128",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE130",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE144",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE249",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ECE250",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The certificate's printed total of 45 units includes 29 units of required ECE courses plus at least 16 units of general education courses. There must be at least 3 units in each of four areas: English, Math/Science, Humanities and Social Sciences. Only one of English 116, 117, 117A or 118 may count, History courses may not count for Humanities, ECE courses may not count for Social Sciences, and CLEP/AP exams may not be used. The 16 GE units are recorded in ge_units; no named GE pattern is given, so ge_pattern is null.",
+   "The GE courses are not placed in a block because they are general education. The English course codes mentioned in the GE rule (English 116, 117, 117A, 118) are restrictions, not program courses.",
+   "The closed list is empty, so every course is marked catalog_addition true.",
+   "No specific career or job title is named. The text refers only to the teacher level of the Child Development Permit Matrix and to work in federal and state funded programs, so careers is left empty.",
+   "Course codes are recorded as printed, without a space (e.g., ECE123)."
+  ]
+ },
+ "extracted_run": "46520468806",
+ "catalog_year": "2026-2027"
+}

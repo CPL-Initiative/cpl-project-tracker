@@ -235,7 +235,16 @@ WORDS_ELSEWHERE = {("East Los Angeles College", "33382"): "the printed program h
                    ("Palo Verde College", "32242"): "the first program outcome appears truncated",
                    ("Porterville College", "06773"): "the section heading is not printed (text begins mid-section)",
                    # The S720 second reader: a hedge, every listed course placed, so no row is missing behind it.
-                   ("Cypress College", "37246"): "\"a 4-unit course may be missing from the list\", a hedge"}
+                   ("Cypress College", "37246"): "\"a 4-unit course may be missing from the list\", a hedge",
+                   # S759 (the found-page pass, read 46590587809): Skyline 07651 Spanish A.A., read from its own found
+                   # page. The state lists no course for it, so no listed course can be explained as missing and the
+                   # scorer's rule (window_cut: a cut counts only behind a missing listed course) reads its note as a
+                   # hedge. NOT read by hand against the page: the catalog's host is outside the session's network.
+                   # Its 13 listed units against the printed 18 to 19 pass through the fill; a person's check of the
+                   # page, or a guard for a found page's fill, is the follow-up (#4040).
+                   ("Skyline College", "07651"): "\"part of the requirements (for example an elective list) may be "
+                                                 "missing from the extracted text\", a hedge on a found page with no "
+                                                 "state list; the page itself not yet read by hand"}
 # S731 (kb/_program_piles_s731_pooled.py): the pooled reading takes Porterville 06773's 18 over Groups I and II, so
 # its major adds up with no fill and it leaves this population (it keeps s721c's gap,
 # d-porterville-06773-keeps-s721c-gap-s731).

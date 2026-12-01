@@ -1,0 +1,219 @@
+{
+ "college": "Diablo Valley College",
+ "control_number": "15712",
+ "shape": "certificate",
+ "title": "Italian",
+ "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+ "source_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-italian-spring-2021",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6435,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6435,
+    "output_tokens": 1042,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1042,
+  "output_tokens_details": {
+   "thinking_tokens": 211
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.04658,
+ "ms": 9990,
+ "seconds": 10.8,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 6,
+   "codes": [
+    "ITAL120",
+    "ITAL121",
+    "ITAL220",
+    "ITAL221",
+    "ITAL230",
+    "ITAL231"
+   ],
+   "flagged": [
+    "ITAL120",
+    "ITAL121",
+    "ITAL220",
+    "ITAL221",
+    "ITAL230",
+    "ITAL231"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    13.0,
+    13.0
+   ],
+   "stated": [
+    13.0,
+    13.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 6,
+   "courses": 0,
+   "count": 6,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Achievement in Italian",
+   "measure": "units",
+   "total_units": {
+    "min": 13,
+    "max": 13
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "communicate verbally in the target language with accurate pronunciation in meaningful situations present in both informal and formal contexts.",
+    "effectively apply rules of grammar and syntax in tandem with appropriate vocabulary in written and oral communication.",
+    "demonstrate auditory comprehension of instruction, authentic content, and purposeful conversations in the target language.",
+    "discuss, describe, and infer information from authentic texts in the target language.",
+    "demonstrate cultural appreciation by making (comparative) connections, on both an individual and societal level, between the target cultures and students’ own cultures.",
+    "create (write or present) narratives and/or arguments that demonstrate cohesive critical thinking in the target language."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Certificate of Achievement Italian",
+    "rule": "choose_units",
+    "minimum": 13,
+    "option_group": null,
+    "stated": {
+     "min": 13,
+     "max": 13
+    },
+    "courses": [
+     {
+      "code": "ITAL120",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ITAL121",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ITAL220",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ITAL221",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ITAL230",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ITAL231",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The award name given says 18 or more semester units, but the catalog states the certificate requires at least 13 units (Total 13).",
+   "Read as choose_units: the text says 'completion of at least 13 units from the following list of courses', although the list prints under 'Complete the following number of credits: 13' without an explicit choose heading.",
+   "The page names 'potential employers' only generically; no specific career is named, so careers is empty.",
+   "The closed list is empty, so every course is recorded with catalog_addition true."
+  ]
+ },
+ "extracted_run": "46520468806",
+ "catalog_year": "2026-2027"
+}

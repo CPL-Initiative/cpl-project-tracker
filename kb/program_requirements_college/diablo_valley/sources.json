@@ -493,12 +493,23 @@
   "title": "Library Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-library-technology-fall-2026",
+   "title": "A.S. in Library Technology",
+   "h1": "A.S. in Library Technology",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3943,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -511,7 +522,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -553,12 +565,23 @@
   "title": "Administration of Justice",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-administration-of-justice-fall-2020",
+   "title": "A.S. in Administration of Justice",
+   "h1": "A.S. in Administration of Justice",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2211,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -571,7 +594,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -697,12 +721,23 @@
   "title": "Early Childhood Education: Teacher",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-early-childhood-education-teacher-spring-2020",
+   "title": "Certificate of Achievement in Early Childhood Education - Teacher",
+   "h1": "Certificate of Achievement in Early Childhood Education - Teacher",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2691,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -715,7 +750,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -883,12 +919,23 @@
   "title": "Early Childhood Education: Master Teacher",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-early-childhood-education-master-teacher-fall-2026",
+   "title": "Certificate of Achievement in Early Childhood Education - Master Teacher",
+   "h1": "Certificate of Achievement in Early Childhood Education - Master Teacher",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5549,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -901,7 +948,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -1257,12 +1305,23 @@
   "title": "German",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-german-spring-2021",
+   "title": "Certificate of Achievement in German",
+   "h1": "Certificate of Achievement in German",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1987,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1275,7 +1334,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -1283,12 +1343,23 @@
   "title": "Italian",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-italian-spring-2021",
+   "title": "Certificate of Achievement in Italian",
+   "h1": "Certificate of Achievement in Italian",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1971,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1301,7 +1372,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -1309,12 +1381,23 @@
   "title": "Japanese",
   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-japanese-spring-2021",
+   "title": "Certificate of Achievement in Japanese",
+   "h1": "Certificate of Achievement in Japanese",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2339,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1327,7 +1410,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -1335,12 +1419,23 @@
   "title": "Mandarin Chinese",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-mandarin-chinese-spring-2020",
+   "title": "Certificate of Achievement in Mandarin Chinese",
+   "h1": "Certificate of Achievement in Mandarin Chinese",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1997,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1353,7 +1448,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -1361,12 +1457,23 @@
   "title": "Russian",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-russian-spring-2021",
+   "title": "Certificate of Achievement in Russian",
+   "h1": "Certificate of Achievement in Russian",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1950,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1379,7 +1486,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -2241,12 +2349,23 @@
   "title": "Administration of Justice",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-administration-of-justice-fall-2020",
+   "title": "Certificate of Achievement in Administration of Justice",
+   "h1": "Certificate of Achievement in Administration of Justice",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2187,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -2259,7 +2378,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -2267,12 +2387,23 @@
   "title": "Early Childhood Education: Basic",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-early-childhood-education-basic-spring-2020",
+   "title": "Certificate of Achievement in Early Childhood Education - Basic",
+   "h1": "Certificate of Achievement in Early Childhood Education - Basic",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2220,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -2285,7 +2416,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -2466,12 +2598,23 @@
   "title": "Communication Studies",
   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-communication-studies-fall-2025",
+   "title": "Certificate of Achievement in Communication Studies",
+   "h1": "Certificate of Achievement in Communication Studies",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1553,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -2484,7 +2627,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -2543,12 +2687,23 @@
   "title": "General Business",
   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-general-business-spring-2020",
+   "title": "Certificate of Achievement in General Business",
+   "h1": "Certificate of Achievement in General Business",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1443,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -2561,7 +2716,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -2744,12 +2900,23 @@
   "title": "Library Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-library-technology-fall-2026",
+   "title": "Certificate of Achievement in Library Technology",
+   "h1": "Certificate of Achievement in Library Technology",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3337,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -2762,7 +2929,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -3108,12 +3276,23 @@
   "title": "Life Science",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-life-science-fall-2026",
+   "title": "A.S. in Life Science",
+   "h1": "A.S. in Life Science",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3743,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3126,7 +3305,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -3134,12 +3314,23 @@
   "title": "Biology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-biology-fall-2026",
+   "title": "A.S. in Biology",
+   "h1": "A.S. in Biology",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1899,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3152,7 +3343,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -3556,12 +3748,23 @@
   "title": "Computer Science - Program Design",
   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-computer-science-program-design-spring-2020",
+   "title": "Certificate of Achievement in Computer Science - Program Design",
+   "h1": "Certificate of Achievement in Computer Science - Program Design",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 931,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3574,7 +3777,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -3635,12 +3839,23 @@
   "title": "Computer Science- Advanced C++ Programming",
   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-computer-science-advanced-c-programming-spring-2020",
+   "title": "Certificate of Achievement in Computer Science - Advanced C++ Programming",
+   "h1": "Certificate of Achievement in Computer Science - Advanced C++ Programming",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 928,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -3653,7 +3868,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -4465,12 +4681,23 @@
   "title": "Italian",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-italian-fall-2026",
+   "title": "A.A. in Italian",
+   "h1": "A.A. in Italian",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2943,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -4483,7 +4710,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {
@@ -4522,12 +4750,23 @@
   "title": "French",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-french-fall-2026",
+   "title": "A.A. in French",
+   "h1": "A.A. in French",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2922,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -4540,7 +4779,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 96
   }
  },
  {

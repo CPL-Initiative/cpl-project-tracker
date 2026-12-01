@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 267,
  "with_closed_list": 244,
- "started": "2026-11-20T12:38:11Z",
+ "started": "2026-11-30T21:09:13Z",
  "elumen": {
   "catalog": "DVC2026-2027Catalog",
   "read": "publish/content",
@@ -35,18 +35,62 @@
  "pages_answered": 262,
  "listing_failed": 0,
  "banner_h1": null,
+ "site_pins": {
+  "12143": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-animation-fall-2020",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "12144": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-motion-graphics-fall-2024",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "18918": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-art-digital-media-fall-2026",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "31151": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-plumbing-fall-2026",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "39371": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-competency-in-skills-for-success-in-science-math-and-engineering-pathways-noncredit-fall-2025",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "39430": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-photography-fall-2026",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "43757": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-completion-college-student-success-fall-2024",
+   "bound": false,
+   "why": "the pinned page was not read"
+  },
+  "46431": {
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/uc-7-course-pattern-fall-2026",
+   "bound": false,
+   "why": "the pinned page was not read"
+  }
+ },
  "catalog_lookup": {
   "self_test": {
-   "tested": 203,
-   "hits": 195,
+   "tested": 205,
+   "hits": 197,
    "recall": 0.961,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
-   "shared": 10,
+   "shared": 8,
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
+   "score": 96,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 23,
@@ -68,7 +112,8 @@
     "page_title": "A.S. in Library Technology",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "01512",
@@ -80,7 +125,8 @@
     "page_title": "A.S. in Administration of Justice",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "08011",
@@ -92,7 +138,8 @@
     "page_title": "Certificate of Achievement in Early Childhood Education - Teacher",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "12315",
@@ -104,7 +151,8 @@
     "page_title": "Certificate of Achievement in Early Childhood Education - Master Teacher",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "15711",
@@ -116,7 +164,8 @@
     "page_title": "Certificate of Achievement in German",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "15712",
@@ -128,7 +177,8 @@
     "page_title": "Certificate of Achievement in Italian",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "15713",
@@ -140,7 +190,8 @@
     "page_title": "Certificate of Achievement in Japanese",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "15714",
@@ -152,7 +203,8 @@
     "page_title": "Certificate of Achievement in Mandarin Chinese",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "15715",
@@ -164,7 +216,8 @@
     "page_title": "Certificate of Achievement in Russian",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "18943",
@@ -176,7 +229,8 @@
     "page_title": "Certificate of Achievement in Administration of Justice",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "18944",
@@ -188,7 +242,8 @@
     "page_title": "Certificate of Achievement in Early Childhood Education - Basic",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "19707",
@@ -200,7 +255,8 @@
     "page_title": "Certificate of Achievement in Communication Studies",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "19767",
@@ -212,7 +268,8 @@
     "page_title": "Certificate of Achievement in General Business",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "20925",
@@ -224,7 +281,8 @@
     "page_title": "Certificate of Achievement in Library Technology",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "30201",
@@ -236,7 +294,8 @@
     "page_title": "A.S. in Life Science",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "30218",
@@ -248,7 +307,8 @@
     "page_title": "A.S. in Biology",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "30611",
@@ -260,7 +320,8 @@
     "page_title": "Certificate of Achievement in Computer Science - Program Design",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "30614",
@@ -272,7 +333,8 @@
     "page_title": "Certificate of Achievement in Computer Science - Advanced C++ Programming",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "31758",
@@ -284,7 +346,8 @@
     "page_title": "A.A. in Italian",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "31760",
@@ -296,7 +359,8 @@
     "page_title": "A.A. in French",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": true
    }
   ],
   "other_programs": [
@@ -327,22 +391,68 @@
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 200,
+   "right": 189,
+   "wrong": 2,
+   "not_found": 9,
+   "recall": 0.945,
+   "wrongs": [
+    {
+     "control_number": "12142",
+     "title": "Web Design",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-web-design-fall-2023",
+     "read_from": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-interaction-design-for-web-and-mobile-platforms-fall-2026"
+    },
+    {
+     "control_number": "12908",
+     "title": "Computer Science",
+     "award": "A.S. Degree",
+     "found": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-computer-science-fall-2023",
+     "read_from": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-computer-science-for-transfer-fall-2025"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "12142",
+     "title": "Web Design",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "found": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-web-design-fall-2023",
+     "read_from": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-interaction-design-for-web-and-mobile-platforms-fall-2026"
+    },
+    {
+     "control_number": "12908",
+     "title": "Computer Science",
+     "award": "A.S. Degree",
+     "found": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-computer-science-fall-2023",
+     "read_from": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-computer-science-for-transfer-fall-2025"
+    }
+   ],
+   "raw_wrong": 2,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 94,
+   "filed": 20,
+   "unfiled": {}
+  }
  },
  "loads": 347,
- "seconds": 1552.6,
- "found": 214,
+ "seconds": 1543.5,
+ "found": 234,
  "by_method": {
-  "no_closed_list": 23,
-  "not_found": 11,
-  "page_claimed": 19,
+  "catalog_lookup": 20,
+  "no_closed_list": 3,
+  "not_found": 16,
+  "page_claimed": 14,
   "sitemap_page": 214
  },
  "shared_pages": {
-  "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-interaction-design-for-web-and-mobile-platforms-fall-2026": [
-   "12142",
-   "39114"
-  ],
   "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-computer-science-for-transfer-fall-2025": [
    "12908",
    "45625"
@@ -390,6 +500,26 @@
    "status": "Active - Teachout Only"
   },
   {
+   "control_number": "12143",
+   "title": "Art Digital Media 3D Modeling & Animation",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-animation-fall-2020",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "12144",
+   "title": "Art Digital Media Motion Graphics",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-motion-graphics-fall-2024",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
+  },
+  {
    "control_number": "18369",
    "title": "CSU General Education Breadth",
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
@@ -397,6 +527,26 @@
     "why": "no page read names the program"
    },
    "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "18918",
+   "title": "Art Digital Media",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-art-digital-media-fall-2026",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "31151",
+   "title": "Plumbing",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-plumbing-fall-2026",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
   },
   {
    "control_number": "31489",
@@ -430,7 +580,18 @@
    "title": "Skills for Success in Science, Math, and Engineering Pathways",
    "award": "Noncredit program",
    "near_miss": {
-    "why": "no page read names the program"
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-competency-in-skills-for-success-in-science-math-and-engineering-pathways-noncredit-fall-2025",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "39430",
+   "title": "Photograpny",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-photography-fall-2026",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
    },
    "status": "Active"
   },
@@ -457,25 +618,8 @@
    "title": "College Student Success",
    "award": "Noncredit program",
    "near_miss": {
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-competency-in-skills-for-college-success-fall-2023",
-    "label": {
-     "award": 1,
-     "title": 0.667
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 5,
-    "why": "coarse net: the page's code tokens name 0 of 5 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2592,
-     "content": 2592,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-completion-college-student-success-fall-2024",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
    },
    "status": "Active"
   },
@@ -493,7 +637,8 @@
    "title": "UC 7 Course Pattern",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/uc-7-course-pattern-fall-2026",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
    },
    "status": "Active"
   }
@@ -520,29 +665,6 @@
     "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-information-and-communication-technology-fall-2025",
     "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-network-technology-fundamentals-spring-2020",
     "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-information-and-communication-technology-fall-2026"
-   ],
-   "status": "Active"
-  },
-  {
-   "control_number": "12143",
-   "title": "Art Digital Media 3D Modeling & Animation",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "pages": [
-    "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-digital-media-fall-2026"
-   ],
-   "status": "Active"
-  },
-  {
-   "control_number": "12144",
-   "title": "Art Digital Media Motion Graphics",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "pages": [
-    "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-digital-media-fall-2026",
-    "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-graphic-design-spring-2020",
-    "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-interaction-design-for-web-and-mobile-platforms-fall-2026",
-    "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-a-in-studio-arts-fall-2026",
-    "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-a-in-graphic-design-fall-2026",
-    "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-a-in-interaction-design-for-web-and-mobile-platforms-fall-2026"
    ],
    "status": "Active"
   },
@@ -597,15 +719,6 @@
    "status": "Active"
   },
   {
-   "control_number": "18918",
-   "title": "Art Digital Media",
-   "award": "A.A. Degree",
-   "pages": [
-    "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-digital-media-fall-2026"
-   ],
-   "status": "Active"
-  },
-  {
    "control_number": "19771",
    "title": "Restaurant Management",
    "award": "A.S. Degree",
@@ -638,15 +751,6 @@
    "status": "Active"
   },
   {
-   "control_number": "31151",
-   "title": "Plumbing",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "pages": [
-    "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-plumbing-fall-2026"
-   ],
-   "status": "Active"
-  },
-  {
    "control_number": "31526",
    "title": "Dance",
    "award": "A.A. Degree",
@@ -674,15 +778,6 @@
    "status": "Active - Teachout Only"
   },
   {
-   "control_number": "39430",
-   "title": "Photograpny",
-   "award": "A.A. Degree",
-   "pages": [
-    "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-photography-spring-2022"
-   ],
-   "status": "Active"
-  },
-  {
    "control_number": "41237",
    "title": "Landscape Design Entrepreneurship",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
@@ -705,314 +800,246 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/diablo_valley",
-  "kept": 184,
+  "kept": 213,
   "kept_moved": 0,
-  "programs": 30,
+  "programs": 20,
   "list": [
    {
-    "control_number": "01493",
-    "title": "Dental Hygiene",
+    "control_number": "01503",
+    "title": "Library Technology",
     "award": "A.S. Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-dental-hygiene-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-dental-hygiene-fall-2026",
-    "was_coverage": 0.902,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "14592",
-    "title": "Fitness Instruction",
-    "award": "A.S. Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-fitness-instruction-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-fitness-instruction-fall-2026",
-    "was_coverage": 0.759,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "14697",
-    "title": "Geographic Information Systems,Global Positioning Systems",
-    "award": "A.S. Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-geographic-information-systems-global-positioning-system-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-geographic-information-systems-global-positioning-system-fall-2026",
-    "was_coverage": 0.857,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "15302",
-    "title": "Sports Medicine/Athletic Training",
-    "award": "A.S. Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-sports-medicine-athletic-training-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-sports-medicine-athletic-training-fall-2026",
-    "was_coverage": 0.818,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18885",
-    "title": "Public Health",
-    "award": "A.S. Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-public-health-for-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-public-health-for-transfer-fall-2026",
-    "was_coverage": 0.7,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "18891",
-    "title": "Physical Geography",
-    "award": "A.S. Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-physical-geography-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-physical-geography-fall-2026",
-    "was_coverage": 0.909,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "21141",
-    "title": "Business - Transfer",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-business-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-business-transfer-fall-2026",
-    "was_coverage": 0.8,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "21155",
-    "title": "Geographic Information Systems, Global Positioning Systems",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-geographic-information-systems-global-positioning-system-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-geographic-information-systems-global-positioning-system-fall-2026",
-    "was_coverage": 0.867,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30220",
-    "title": "Environmental Science",
-    "award": "A.S. Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-environmental-science-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-environmental-science-fall-2026",
-    "was_coverage": 0.85,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30221",
-    "title": "Allied Health Fundamentals",
-    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-allied-health-fundamentals-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-allied-health-fundamentals-fall-2026",
-    "was_coverage": 0.571,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30222",
-    "title": "Allied Health",
-    "award": "A.S. Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-allied-health-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-allied-health-fall-2026",
-    "was_coverage": 0.5,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30223",
-    "title": "Allied Health",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-allied-health-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-allied-health-fall-2026",
-    "was_coverage": 0.5,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30737",
-    "title": "Psychology",
-    "award": "A.A- T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-psychology-for-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-psychology-for-transfer-fall-2026",
-    "was_coverage": 0.9,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "30966",
-    "title": "Natural Science",
-    "award": "A.S. Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-natural-science-fall-2026",
-    "coverage": 0.982,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-natural-science-fall-2026",
-    "was_coverage": 0.691,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31799",
-    "title": "History",
-    "award": "A.A- T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-history-for-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-history-for-transfer-fall-2026",
-    "was_coverage": 0.882,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31818",
-    "title": "Journalism",
-    "award": "A.A- T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-journalism-for-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-journalism-for-transfer-fall-2026",
-    "was_coverage": 0.846,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31914",
-    "title": "Political Science",
-    "award": "A.A- T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-political-science-for-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-political-science-for-transfer-fall-2026",
-    "was_coverage": 0.889,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "32287",
-    "title": "Sports and Recreation Management",
-    "award": "A.S. Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-sport-and-recreation-management-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-sport-and-recreation-management-fall-2026",
-    "was_coverage": 0.962,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "33292",
-    "title": "Economics",
-    "award": "A.A- T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-economics-for-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-economics-for-transfer-fall-2026",
-    "was_coverage": 0.857,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "33651",
-    "title": "Kinesiology",
-    "award": "A.A- T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-kinesiology-for-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-kinesiology-for-transfer-fall-2026",
-    "was_coverage": 0.959,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "33770",
-    "title": "Nutrition and Dietetics",
-    "award": "A.S. T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-nutrition-and-dietetics-for-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-nutrition-and-dietetics-for-transfer-fall-2026",
-    "was_coverage": 0.692,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "33771",
-    "title": "Biology",
-    "award": "A.S. T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-biology-for-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-biology-for-transfer-fall-2026",
-    "was_coverage": 0.733,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "35567",
-    "title": "Elementary Teacher Education",
-    "award": "A.A- T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/associate-in-art-in-elementary-teacher-education-integrated-programs-for-transfer-fall-2026",
-    "coverage": 0.542,
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-library-technology-fall-2026",
+    "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "not_found"
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "37558",
-    "title": "Environmental Science",
-    "award": "A.S. T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-environmental-science-for-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-environmental-science-for-transfer-fall-2026",
-    "was_coverage": 0.75,
-    "was_method": "sitemap_page"
+    "control_number": "01512",
+    "title": "Administration of Justice",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-administration-of-justice-fall-2020",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "38419",
-    "title": "Hospitality Management",
-    "award": "A.S. T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-hospitality-management-for-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-hospitality-management-for-transfer-fall-2026",
-    "was_coverage": 0.9,
-    "was_method": "sitemap_page"
+    "control_number": "08011",
+    "title": "Early Childhood Education: Teacher",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-early-childhood-education-teacher-spring-2020",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "38488",
-    "title": "Agriculture Plant Science",
-    "award": "A.S. T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-agriculture-plant-science-for-transfer-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-agriculture-plant-science-for-transfer-fall-2026",
-    "was_coverage": 0.889,
-    "was_method": "sitemap_page"
+    "control_number": "12315",
+    "title": "Early Childhood Education: Master Teacher",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-early-childhood-education-master-teacher-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "39775",
-    "title": "Drone Technology",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-drone-technology-fall-2026",
-    "coverage": 0.846,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-drone-technology-fall-2026",
-    "was_coverage": 0.769,
-    "was_method": "sitemap_page"
+    "control_number": "15711",
+    "title": "German",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-german-spring-2021",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "41577",
-    "title": "Business Administration 2.0",
-    "award": "A.S. T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-business-administration-for-transfer-2-0-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-business-administration-for-transfer-2-0-fall-2026",
-    "was_coverage": 0.818,
-    "was_method": "sitemap_page"
+    "control_number": "15712",
+    "title": "Italian",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-italian-spring-2021",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "44445",
-    "title": "Public Health",
-    "award": "A.S. T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-public-health-for-transfer-fall-2026",
-    "coverage": 0.923,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-public-health-for-transfer-fall-2026",
-    "was_coverage": 0.692,
-    "was_method": "sitemap_page"
+    "control_number": "15713",
+    "title": "Japanese",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-japanese-spring-2021",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "45512",
-    "title": "Law, Public Policy, and Society",
-    "award": "A.A- T Degree",
-    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-law-public-policy-and-society-for-transfer-fall-2026",
-    "coverage": 0.977,
-    "was_url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-law-public-policy-and-society-for-transfer-fall-2026",
-    "was_coverage": 0.884,
-    "was_method": "sitemap_page"
+    "control_number": "15714",
+    "title": "Mandarin Chinese",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-mandarin-chinese-spring-2020",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "15715",
+    "title": "Russian",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-russian-spring-2021",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18943",
+    "title": "Administration of Justice",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-administration-of-justice-fall-2020",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18944",
+    "title": "Early Childhood Education: Basic",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-early-childhood-education-basic-spring-2020",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19707",
+    "title": "Communication Studies",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-communication-studies-fall-2025",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19767",
+    "title": "General Business",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-general-business-spring-2020",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "20925",
+    "title": "Library Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-library-technology-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "30201",
+    "title": "Life Science",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-life-science-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "30218",
+    "title": "Biology",
+    "award": "A.S. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-biology-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "30611",
+    "title": "Computer Science - Program Design",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-computer-science-program-design-spring-2020",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "30614",
+    "title": "Computer Science- Advanced C++ Programming",
+    "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-computer-science-advanced-c-programming-spring-2020",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "31758",
+    "title": "Italian",
+    "award": "A.A. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-italian-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "31760",
+    "title": "French",
+    "award": "A.A. Degree",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-french-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
   ],
   "held_worse_window": [],
-  "held_no_gain": [],
+  "held_no_gain": [
+   {
+    "control_number": "12142",
+    "title": "Web Design",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-web-design-fall-2023",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   }
+  ],
   "held_opens_on_list": [],
+  "only": [
+   "01503",
+   "01512",
+   "08011",
+   "12315",
+   "15711",
+   "15712",
+   "15713",
+   "15714",
+   "15715",
+   "18943",
+   "18944",
+   "19707",
+   "19767",
+   "20925",
+   "30201",
+   "30218",
+   "30611",
+   "30614",
+   "31758",
+   "31760"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1065,9 +1092,17 @@
    "sha256": "c457a2fac429cb7459435407d839f0170cc3b316e98d2aa36f23535efc8ba3db",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-early-childhood-education-fall-2025"
   },
+  "01503": {
+   "sha256": "d9f23b5262962467c4c5ebb1445de4ece599b4d8cf9f5e42b24a5b71ecfe3140",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-s-in-library-technology-fall-2026"
+  },
   "01511": {
    "sha256": "38115b21141c61562746953086d6b313684de0a229fd8e0846c5ec1f9ad1050d",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-addiction-counseling-fall-2023"
+  },
+  "01512": {
+   "sha256": "256df226c75ff533364e6e24571e9f4641289ffe1b62e34b0f1839aefbe09710",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-administration-of-justice-fall-2020"
   },
   "01521": {
    "sha256": "bd29e7149abb2a934538a24fe3da64c50a7888909f8be98e71ee8e7cca9c0051",
@@ -1081,6 +1116,10 @@
    "sha256": "618c908070d7d18aed4ca96a1a21ed338be397758c7466134099d82f807dc7f3",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-construction-and-supervision-superintendency-fall-2025"
   },
+  "08011": {
+   "sha256": "9031b4eee86a8aedf6610ffeb8fa19434ca36ec8f766aa18188b906335b65760",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-early-childhood-education-teacher-spring-2020"
+  },
   "08014": {
    "sha256": "ad5b387386a0e8d3f89d8cf00b3364b5d68c1bac1d0e84e1cb36dc279600ac9a",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-baking-and-pastry-fall-2025"
@@ -1090,8 +1129,12 @@
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-digital-media-fall-2026"
   },
   "12142": {
-   "sha256": "28c52dd0ac69fb9d10478370124b507159b6ba55b1afecafec996e99f2ab080a",
-   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-interaction-design-for-web-and-mobile-platforms-fall-2026"
+   "sha256": "53078373d1904d08ea184cb1620189079a9d196667ccce274e839f442e3be9ee",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-web-design-fall-2023"
+  },
+  "12315": {
+   "sha256": "bfb44218da1e6e6f66ab32ffe46e8eb32ee2c3799c2be70507a7d294bd239dcc",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-early-childhood-education-master-teacher-fall-2026"
   },
   "12316": {
    "sha256": "af05b9cc3e0754a82b5c2bf455df11aa160f8287be6caca04377baf4069a82c3",
@@ -1124,6 +1167,26 @@
   "15710": {
    "sha256": "583f9b843ba74723fcde532df1dd83c011e2ac36d6cf005838e4845e052f6a53",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-french-fall-2023"
+  },
+  "15711": {
+   "sha256": "bbbda794525abb883f68adeb00c36601ee0abb926e78b9e88cba8c6cdde85de9",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-german-spring-2021"
+  },
+  "15712": {
+   "sha256": "43eefdcbe9a7c2b8ac542e1d0d00eb27a666b67823fd0edebb1910b3b6f56b2c",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-italian-spring-2021"
+  },
+  "15713": {
+   "sha256": "dec56b0721007f50d5982658be94843134cb1b14f3de465cf72920a678acb185",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-japanese-spring-2021"
+  },
+  "15714": {
+   "sha256": "857dd953d5f87e9bee8caeb974b54242d3ac8c6f0700223a8147d02497bf0703",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-mandarin-chinese-spring-2020"
+  },
+  "15715": {
+   "sha256": "b66b00c13311f50abd49190fe0cc6b7d0b79bf890aee60048b62b577e7904f85",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-russian-spring-2021"
   },
   "15716": {
    "sha256": "448dd4762b87cbc136995ff72c6839062c3c01fccac25fdd3d33f0ccee13cf3d",
@@ -1209,6 +1272,14 @@
    "sha256": "3b80c5316ee726502477d98039585c77585cb2cfd146e8e272e049bcfebe9a9f",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-computer-information-systems-project-management-fall-2026"
   },
+  "18943": {
+   "sha256": "655a84df9838679298fd7b2e73d6b6c62fde073b86efc96cab836516aa89c2c1",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-administration-of-justice-fall-2020"
+  },
+  "18944": {
+   "sha256": "611314cda6754b75905383b08caf7fee3521aa3d861df3c7023803f14a8d029c",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-early-childhood-education-basic-spring-2020"
+  },
   "19698": {
    "sha256": "ad940bfb9b7d276a37a52851233701ea3ae023dbc74e84b8b49af4ad7deaf02a",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-accounting-fall-2026"
@@ -1225,9 +1296,17 @@
    "sha256": "e9c04f6e273961eca2f9ef1f916560a6831c5e1642a16a5cea1dd25d41cac4e6",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-business-marketing-fall-2026"
   },
+  "19707": {
+   "sha256": "dec0e66dd24d4ebd4194f0d31a3cd3df9e977a16396c79011882a19f1e79a6c4",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-communication-studies-fall-2025"
+  },
   "19761": {
    "sha256": "840f684c0df426098545353b1e64e2a4b826d35fc4cc1308af01b4b82123fe86",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-business-fall-2026"
+  },
+  "19767": {
+   "sha256": "77aea0b74a14ea480cb8b1dc3a0bf55a90600a8ccba8d131cd020c5054c71201",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-general-business-spring-2020"
   },
   "19768": {
    "sha256": "d130ed084020bd8ba2e6cba9cfae26e127ca50825f9e7882d6303be7625782ce",
@@ -1244,6 +1323,10 @@
   "20923": {
    "sha256": "db62ad84e8bb075e616ac2eb038e9e80d1a006ca5729848d9e28d5206ec73c1d",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-civil-design-drafting-technology-fall-2025"
+  },
+  "20925": {
+   "sha256": "a02dd0a5920534155f1dd7aeceb724208b9d77531d467a271bdb7706f5346294",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-library-technology-fall-2026"
   },
   "21141": {
    "sha256": "a9c64220ca6b791797f3f586fe665191e3c468f588293b0009b01141dbab150e",
@@ -1280,6 +1363,14 @@
   "21155": {
    "sha256": "e62c4b82f0507abab9c8cded7e0ce81c40c699241df0390091d6fdbcdbb62352",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/certificate-of-achievement-in-geographic-information-systems-global-positioning-system-fall-2026"
+  },
+  "30201": {
+   "sha256": "bd3f4f5e380958e04447db980b20aa665047e672470cd3e4059c6716e99223c8",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-life-science-fall-2026"
+  },
+  "30218": {
+   "sha256": "edf9995d34a75279271579064e063b92f7c55049a624672fa50f29234b53b2a6",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-s-in-biology-fall-2026"
   },
   "30219": {
    "sha256": "d0b06350f03e4aa03b1832962b5ff368de475b5cf8df4408cc7babc1695d0101",
@@ -1321,6 +1412,10 @@
    "sha256": "05f2384030c2754c4f64912f068a431d47efb9931d3f06641a6a9bd00672cd2f",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-computer-science-computer-architecture-spring-2020"
   },
+  "30611": {
+   "sha256": "1d85dbd746e022dbcbfcc10768745cc39e3121dd5b3613b3ccaccb63ec2161fc",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-computer-science-program-design-spring-2020"
+  },
   "30612": {
    "sha256": "bb8c4d642b9a277fcbb145f1f1a3126d6ff7e2e23753202a5c1d2dc3c73a6d1d",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-computer-science-advanced-java-programming-spring-2020"
@@ -1328,6 +1423,10 @@
   "30613": {
    "sha256": "1aee4fd0a31027abdfe1fbfeec15143889372ed810a7737f778a01d9bbe71fec",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-computer-science-mobile-and-enterprise-java-programming-spring-2020"
+  },
+  "30614": {
+   "sha256": "5cf94a2ea53109af1c86992d2944be6bbb4b2b1cb99bb86f2b0311b5c96b870f",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,certificate-of-achievement-in-computer-science-advanced-c-programming-spring-2020"
   },
   "30734": {
    "sha256": "4789312e4e272ec5e68f2fa30bae4a0ce0e9c62883eadd168b6281aa9871ed89",
@@ -1409,9 +1508,17 @@
    "sha256": "15befd4b9300fcd6977491b3d58c2fbac188c822704f0dde4ed601b0521c9868",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program,a-a-in-mandarin-chinese-fall-2026"
   },
+  "31758": {
+   "sha256": "8c763f842c158395e6d5bbe66856665c740ec96065ddd045c6bf1fd182c93018",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-italian-fall-2026"
+  },
   "31759": {
    "sha256": "5b93a3e7609c272bc1b4ca416ef586ec5442d823a76eed93b8ea69f857326468",
    "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-spanish-fall-2026"
+  },
+  "31760": {
+   "sha256": "ee1efedd40a390fdc01a280858f7d15c17aa6e8634c71359372a1d237307f8ff",
+   "url": "https://dvc.elumenapp.com/catalog/DVC2026-2027Catalog/program/a-a-in-french-fall-2026"
   },
   "31764": {
    "sha256": "cd3251afbdad7c68a14bfe863fc96bb68e8b3d98fc1fdb886e88be951f851ee9",
@@ -1875,9 +1982,9 @@
   }
  },
  "staged_from": {
-  "run": "44737349116",
-  "proof": "text sha256 of 214 programs",
+  "run": "46512903502",
+  "proof": "text sha256 of 234 programs",
   "pages_loaded": 0
  },
- "run": "44745889555"
+ "run": "46520468806"
 }
