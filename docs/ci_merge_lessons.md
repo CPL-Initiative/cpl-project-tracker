@@ -1,13 +1,16 @@
 ---
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
-prs: [4011, 4027, 4028, 4032, 4043]
+prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
   - .github/workflows/js-tests.yml
   - .github/workflows/supabase-migrate.yml
   - docs/reference/branch_policy.md
   - kb/_outcome_read_order.py
+  - scripts/supabase_migrate.py
+  - scripts/cobix_merge.py
+  - .github/workflows/cobix-merge.yml
 related:
   - "[[docs/reference/branch_policy]]"
   - "[[docs/test_suite_speed_lessons]]"
@@ -54,3 +57,64 @@ COBIx routes this PR to Sam once a head is clean. #4043 moves merge-rule prose o
   (`d-read-order-loaded-at-stands-for-read-date-s759`).
 - **Postgres `en_US` collation is not byte order**, so an md5 over an ordered aggregate differs by sort alone. Sort with
   `collate "C"` in a receipt's read-back.
+
+## S760 (SkyFulmar, 2026-12-01, 13:44Z on): main green, the machinery on main, the Commons data moves to main
+
+Sam's plain session. The routine's 06:12Z run hit its seven-day usage limit and went idle, so S760 adopted its PRs.
+
+**What landed.** #4042 fixed main: the census for Nov 30 ran 14 hours late (07:54Z on Dec 1), so the series had no Nov
+30 row, and `commons_front.js` took each day's rise against the calendar day before. The live widget read `TBA/d`;
+the fix takes the rise against the closest earlier day with a count, within 7 days, and reads 93/d. #4045 put the
+safety nets in the migrate runner (`scripts/supabase_migrate.py`: one transaction per file, `-- declared-rows:
+<schema.table> <N>` per table, a BEFORE UPDATE OR DELETE trigger copying rows into `<table>_backup_m<version>`,
+`pg_stat_xact_user_tables` counts that must match, a dropped or truncated pre-existing table rolled back; 53 checks
+against a real Postgres in CI). #4043 merged on Sam's go: the fast set on PRs, the full set on main, `cobix-merge.yml`
+(merges on a green `test` and an anchored `Verdict: No blockers on <head>`, skips any PR touching `kb/migrations/`,
+full mode needs all six lints, a red main is a stop); the bot runs dry until Sam adds `MERGE_BOT_TOKEN`. #4046 took
+CLAUDE.md from 67,408 to 57,197 bytes on main (rarely used detail moved verbatim to reference docs; a test pins that
+the size check flags and never blocks). Also merged: #4044 (the S759 checkpoint, with the routine's #4034 folded in and
+closed), #4036 (the spend ledger), #4035 (parked mentions), #4008 (subjects rule families), #4037 (Irvine Valley).
+Open at checkpoint: #4047 (the Commons data built on main) and #4048 (`supabase-migrate.yml` applies only a commit
+that `commits/{sha}/pulls` shows in a PR merged into main), both green and waiting on COBIx.
+
+**Sam's decisions (verified_by Sam).**
+1. #4043's scope, in session: restore the `gh` helpers with an end-to-end dry-run test; take the SQL parsing out of
+   `cobix_merge.py`, so the bot skips PRs touching `kb/migrations/` or `.apply` and a session merges those by hand
+   after COBIx's No blockers; the full set needs all six lints; `cobix_pr_loop.md` points at the verdict line.
+   Follow-ups: the nets in the migrate runner (#4045), and a CLAUDE.md cleanup under 60,000 bytes where the size check
+   flags but never blocks (#4046). Check the live widget before changing a test pin; fix main first.
+2. Mark #4044, #4045 and #4046 ready; #4038 and #4039 after #4037; rebase #4044 only if its spend hunk collides with
+   #4036 (it did not: a local merge and both builders agreed).
+3. *"Stop committing commons_data.json in PRs. Rebuild it on main in a job that runs after each merge, and have the PR
+   checks build it but not commit it."* Also cancel-in-progress concurrency on PR workflows. Relayed: *"merge #4043 as
+   soon as test passes and COBIx has cleared its newest head"*, done.
+
+**Session decisions (recorded, his to revise).** Main's JS-test runs stay uncancellable: `js-tests.yml` and
+`secret-scan.yml` already cancel an outdated PR run per PR number, and a canceled main run would make the red-main
+check read GitHub's `cancelled` conclusion and could stall merges. The main-built set includes the 230 per-college sidecars in
+`kb/status/commons_data_programs/`, which conflicted too. #4045 merged before #4043, so #4043's wording was flipped to
+"the nets are built". The load PRs wait for #4047 rather than take another rebuild round.
+
+**Lessons.**
+
+- **A red test on a data day can be a real page fault.** S759 read the three red Commons tests as pins on live data;
+  the live widget showed `TBA/d`, so the page was wrong, and #4042 fixed `commons_front.js` and added two checks that
+  take a day out of the series. Read the live view before re-pinning a test.
+- **A generated file every load PR rewrites serializes the PRs.** Each merge conflicted the rest: #4036 conflicted
+  #4037, #4040 and #4041; #4037 then conflicted #4040 and #4041. Building the file on main after each merge (#4047)
+  removes the conflict instead of re-running the rebuild round per PR
+  ([`methodology-chain-prs-when-every-merge-conflicts-a-generated-file`](kb-notes/methodology-chain-prs-when-every-merge-conflicts-a-generated-file.md), *S760*).
+- **A COBIx verdict carries over only a pure merge of main.** A merge that also rebuilds a generated file changes the
+  diff, so it needs a fresh verdict (COBIx said so on #4037).
+- **An in-process stub of a module function hides its deletion.** #4043's tests stubbed `gh()` and `pages()` in
+  process, so deleting them left the suite green. Run the script as a subprocess with a fake `gh` on `PATH`; the
+  end-to-end dry-run test failed under the mutation that deletes them.
+- **The merge-read guard counts only a literal-path `--paginate` read** of a PR's comments or reviews, made in an earlier
+  Bash call within 3 minutes of the merge (`scripts/merge_read_guard.py`). A path built from a variable, or the read and
+  the merge in one command line, does not stamp.
+- **A workflow triggered only on main cannot diff against main.** Its gate compares `HEAD^..HEAD`;
+  `course_outline_index` check 6 now accepts that.
+- **The nets' first live test is the first real apply.** The repo's Supabase guard blocks CREATE, DO and DROP through
+  `execute_sql`, so no live probe ran; the runner fails closed.
+- **The runner pool's weight is main's full runs.** GitHub ran 17 queued runs at once on 2026-12-01; each merge starts
+  one full set on main, so a burst of merges queues behind itself.

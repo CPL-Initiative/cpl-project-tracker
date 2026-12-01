@@ -447,3 +447,37 @@ From *NEXT, in order*, items (2) to (4) as they stood: (2) **Clear the merge blo
 **S758's posts** (SkyShearwater, Sam's plain session of 2026-11-30; his notes of 8:45 AM and 12:05 PM PT). **#4007 merged (Sam, 21:28Z): the seven lookup falses were the oracle's.** Chabot 01080, 13596, 40799, 41087 and Crafton Hills 11766, 41675 retargeted and pinned (`d-seven-falses-retargets-s758`); Chabot's found pages loaded, 5 inserted with 46101 and 46104 (`d-chabot-load-cleared-s758`); paid reads Crafton Hills 26 ($2.14), Orange Coast 14 ($0.97); Orange Coast 32235 held `successor_printed` (`d-orange-coast-32235-held-s758`) and 46863 Mathematics 2.0 added through reconcile `added_programs`. **On the check (#4024):** **#4011** the pin check (`baa985a1`): an EXACT or CLOSE pin that binds with page text files without the award wording in its heading (Sam, Nov 29); COBIx: no blockers; its minor (`site_title_head()` cuts too broadly) goes in the next reader PR. **#4019** (merged) the oracle fix: a self-test's false is tested against the live page, and a parent or department index is never the program page. **#4020** the ready pins and the Taft hold (`15528850`; COBIx: no blockers): 24 pins (20 EXACT: Citrus 8, Diablo Valley 6 and 39430, Los Medanos 4, Mission 06325; 4 CLOSE) are recorded, not filed: each files at its college's paid read; Mission's pins sit on the catalog/24-25 path, so re-read before that capture; Mission 18067's `shape: ge_pointer` is a note for a person only; Taft 46197 and 46319 point at parent pages and are not filed (46197 looks like a duplicate of 16725; 46319 may be discontinued); Hartnell 19518 needs the CourseDog requirements payload. **#4021** (merged) El Camino's crosswalk: 20 renumbered-course pairs (BUS 1A to BUS 150, ESL 41A to NESL 51A) in its reconcile entry, each cited; not verified live (the catalog answers HTTP 500); 40635 may be a real empty list.
 
 **IN FLIGHT (S758): Part 5 item 1, the 108 found pages with a real course list** (one extract-and-flag pass; `no_state_course_list` stays a flag). Branches `claude/s758-found-<college>`. Paid: Diablo Valley 46520468806 done (20 programs, about $2.00); Gavilan redispatched for 8 (18456, 18457, 18461, 33290 dropped, no text); Alameda for 11 (09013 dropped); Lemoore 33017 has no text; Skyline's 31 dispatched (21491 had no text; the 20 *N/A* pages are listed in COBIx's comment on #4020); Glendale's capture 46512940647 was still running: its paid extract takes found pages on its list less the no-text ones. Out of the pass: San Mateo's 18 (refused by rule B, Sam's hard rule), Saddleback (its repeat window), Napa 11495 (narrative only), El Camino's 24 and Delta's 3 (not fetchable), Delta's 11 rule-B pages.
+
+## Moved from lanes/commons.md (S760 checkpoint, 2026-12-01)
+
+Retired by S760 (SkyFulmar): RED MAIN cleared by #4042; the S680 rule and its NEXT are replaced by #4047; two paragraphs moved to keep the lane under 20,000 bytes (#4023 is closed). As they stood:
+
+**RED MAIN (since the 07:59Z census, 2026-12-01): three Commons tests read the live Collect series** (`tests/commons_front.test.js`, `tests/commons_phase1_widget.test.js` three cases, `tests/commons_page_clarity.test.js`), so each census day moves their expectations. **NEXT (first, label `fixes-main`):** pin each to a committed fixture, in one PR (a pair of test-fix PRs can deadlock, each red on the other's failure). Lessons: [`ci_merge_lessons`](../../ci_merge_lessons.md).
+
+From the S680 paragraph's tail: **RULE (stands):** a PR that changes what the Commons data reads rebuilds `commons_data.json` in the same PR. **NEXT:** add that check to `scripts/check_generated.sh`; Sam's billing paste after Nov 15;
+
+**LIVE (#4004, merged by Sam 2026-11-30, `c8e2a2f2`): the Priority List** (Sam's note of 2026-11-30): the Jobs sidebar renamed; Write a Bot Prompt with the area bots in `kb/reference/cobi_area_bots.json`; a Detailed View bottom bar; the row panel beside the list. With both side panels open the list becomes the 56px number rail under a 1360px content width (bar floor 560); the Open-bot link is drawn only for `grokbot://app/v1/agent` and a UUID id, otherwise the paste line stays. Guard `tests/commons_priority_list.test.js`.
+
+**LIVE (#4022, S758): CPL Pathways' Adopt word** on a catalog-record course card's top row, opening `adopt_panel.js`; Moreno Valley 30165 is not verified (Sam looks live). **#4023** (College-viewer-only set) stays open with COBIx's blocker (its public-viewer carve-out contradicts #4024); the session recommends closing it. The S758 paragraph verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S759 checkpoint)*.
+
+## Moved from lanes/program-requirements-harvest (S760 checkpoint, 2026-12-01)
+
+Retired by S760 (SkyFulmar): #4035, #4036, #4037 and #4008 merged, #4042 fixed main, #4011 and #4020 had merged at S759. As they stood:
+
+From NEXT (2): (2) **Merges on the check, one at a time** (merge `main` in and rerun the `kb/status` builders before each; each needs COBIx's "No blockers" on its final head; the data PRs conflict with each other): main's red fix (`claude/s759-main-red-census`), then #4040, #4041, #4037, #4038, #4039 (a reader checks its two loosened S758 tests first), #4035, #4036, #4008; #4011 and #4020 as their threads stand.
+
+From NEXT (5): (5) **The stale parked mentions are in #4035** with the parked guard test; then **Cosumnes River's `set` step:**
+
+## Moved from lanes/common-subjects-reference (S760 checkpoint, 2026-12-01)
+
+Retired by S760 (SkyFulmar): #4008 merged (`04cce3c2`). As they stood:
+
+Heading: **OPEN (S759): #4008, the four rule families**
+
+NEXT: **NEXT:** once main is green, merge main once more and take COBIx's re-check on the new head; `commons_subjects.js` has no label for `family_rule` yet.
+
+From item 3: noncredit picks (#4010, then #4008, above);
+
+## Moved from docs/INDEX.md Update history (S760 checkpoint)
+
+- 2026-11-29 (S753 SkyAuk, Sam's plain session, light checkpoint): #3970 (Adult Education CPL Starting Points gains 422 college noncredit rows, a who-teaches-it filter, the CPL chip and 68 split credentials; its check passed, the listing waits on Sam's press); #3971 open (the confidence bars). Lanes `nc-learning-partners`, `library`; handoff 754.

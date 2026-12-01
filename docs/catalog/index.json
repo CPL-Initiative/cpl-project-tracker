@@ -10137,7 +10137,8 @@
       "scripts/check_generated.sh",
       "kb/migrations/.apply",
       "kb/_build_commons_status.py",
-      "kb/_build_commons_data_status.py"
+      "kb/_build_commons_data_status.py",
+      ".github/workflows/commons-data-main.yml"
      ],
      "path": "docs/kb-notes/methodology-chain-prs-when-every-merge-conflicts-a-generated-file.md",
      "status": "published",
@@ -10150,7 +10151,7 @@
      ],
      "title": "When every merge conflicts a generated file, land the work as one wave pull request, not a chain",
      "type": "methodology",
-     "updated": "2026-11-21"
+     "updated": "2026-12-01"
     },
     {
      "created": "2026-08-28",
@@ -12403,7 +12404,10 @@
       ".github/workflows/js-tests.yml",
       ".github/workflows/supabase-migrate.yml",
       "docs/reference/branch_policy.md",
-      "kb/_outcome_read_order.py"
+      "kb/_outcome_read_order.py",
+      "scripts/supabase_migrate.py",
+      "scripts/cobix_merge.py",
+      ".github/workflows/cobix-merge.yml"
      ],
      "path": "docs/ci_merge_lessons.md",
      "status": null,
@@ -17774,8 +17778,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 710,
+   "count": 711,
    "docs": [
+    {
+     "created": "2026-12-01",
+     "governs": [],
+     "n": 761,
+     "path": "docs/session_761_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 761 handoff (from S760 SkyFulmar, 2026-12-01: main green, the merge machinery on main, the Commons data moves to main)",
+     "type": null,
+     "updated": "2026-12-01"
+    },
     {
      "created": "2026-12-01",
      "governs": [],
@@ -29488,5 +29506,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1615
+ "total": 1616
 }

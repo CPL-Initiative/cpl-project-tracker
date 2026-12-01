@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 115 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 78 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 710 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1615** | |
+| Session handoffs | 711 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1616** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-01 (S760 SkyFulmar, Sam's plain session, full checkpoint): #4042 (main green: a missed census day no longer blanks the widget's pace), #4044, #4045 (the migrate runner's nets), #4036, #4035, #4008, #4043 (fast set, merge bot, red-main stop), #4037, #4046 (CLAUDE.md 57,197 bytes) merged; #4047 (the Commons data built on main) and #4048 open, S759's four load PRs waiting on #4047. Lanes `commons`, `program-requirements-harvest`, `common-subjects-reference`; `ci_merge_lessons` (*S760*); an *S760* section in the chain-PRs KB note; memory draft `kb/receipts/cpl_memory_s760_rows_2026-12-01.sql` (14); handoff 761 (SkyKittiwake).
 - 2026-12-01 (S759 SkyPetrel, full checkpoint): #4027 the COR read ranking, #4010's 377 noncredit saves applied (receipt #4030), #4011, #4028 merged; #4043 the merge machinery open for Sam; main red on three Commons tests. Lanes `commons` and `common-subjects-reference`, the subjects lessons, new `ci_merge_lessons`, the pinned-figure KB note's fifth instance, handoff 760 (SkyFulmar).
 - 2026-11-30 (S758 SkyShearwater, Sam's plain session, conductor, full checkpoint with named skips): #4004, #4006, #4007 (the seven falses), #4009, #4024, #4012, #4016, #4018, #4019, #4021 merged; eleven PRs open with their merge rules; lanes program-requirements-harvest, common-subjects-reference and commons compacted under 20,000 bytes; memory draft `kb/receipts/cpl_memory_s758_rows_2026-11-30.sql` (7); handoff `docs/session_759_handoff.md` (SkyPetrel). KB notes: none.
 - 2026-11-30 (S757 daytime SkyPuffin, Sam's plain Commons session, light checkpoint): #3992 (the Jobs sidebar replaces Needs you), #3997 (fix it as high up as you can), #3998 (`24ba43575`; the College Collections ETA in one unit, `counting_change` days dashed, one writer for `outcomes`, `collected_first` stamped from every census, Sam's Phase 1 Dates widget); El Camino and San Joaquin Delta rereads; the routine's #4001, #4000, #3999 and #3383 merged by Sam. KB notes: none. Section added to `docs/session_758_handoff.md`.
@@ -131,5 +132,4 @@ Authoritative external sources we've cached:
 - 2026-11-30 (S756 SkyTern, Sam's plain session, full checkpoint): #3989 (the Subjects course panel, a file for every college), #3990 (Bakersfield's eLumen guest load, 3,110 rows), #3991 (Sam's CTE remint intents, recorded, not applied), #3987 (San Joaquin Delta landed, 19 records for $1.19); #3992 (the Jobs sidebar) held for Sam; El Camino's 9 pins and four more eLumen tenants loaded on branches. Lanes commons, program-requirements-harvest and common-subjects-reference compacted under 20,000 bytes.
 - 2026-11-29 (S755 SkyAuk, Sam's plain session, full checkpoint): #3976 (Needs you counts the 57 held courses a decision frees; the census writes the clock's headline day), #3978 (Commons constants read committed files), #3979/#3980/#3985 (the eLumen reader, the `course_outcomes` confidence migration, the LA district's 9,833 outlines, 19,187 rows at 9 colleges), #3981 (COR still needed), #3982 to #3984 and #3986 (the blocked-120 pins, low-coverage binds); #3987 open (Delta, 14 records). Handoff 756; lanes commons and program-requirements-harvest (both compacted under 20 KB) and common-subjects-reference; lessons *S755* (commons lessons compacted); KB note `methodology-a-figure-that-promises-a-release-counts-only-what-it-releases`.
 - 2026-11-29 (S754 SkyGannet, the CPL Queue routine's 06:12Z collection run, conductor, light checkpoint): #3969 (`f9a97815`; 15 records, display build `ec5874a88566` carrying bars and flags to every displayed program) merged; 71 new records live from pins, stale rereads and the first found-page wave for about $5.69. Handoff 755, the harvest lane (compacted under 20 KB; S750's posts moved), its lessons (*S754*), 10 memory rows drafted. Skipped: `kb/status/**`, the vault note.
-- 2026-11-29 (S753 SkyAuk, Sam's plain session, light checkpoint): #3970 (Adult Education CPL Starting Points gains 422 college noncredit rows, a who-teaches-it filter, the CPL chip and 68 split credentials; its check passed, the listing waits on Sam's press); #3971 open (the confidence bars). Lanes `nc-learning-partners`, `library`; handoff 754.
 
