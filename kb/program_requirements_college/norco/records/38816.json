@@ -1,0 +1,182 @@
+{
+ "college": "Norco College",
+ "control_number": "38816",
+ "shape": "noncredit",
+ "title": "Financial Literacy",
+ "award": "Noncredit program",
+ "source_url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5193",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6104,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6104,
+    "output_tokens": 617,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 617,
+  "output_tokens_details": {
+   "thinking_tokens": 112
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.03676,
+ "ms": 6353,
+ "seconds": 7.4,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 2,
+   "codes": [
+    "PDS816",
+    "PDS817"
+   ],
+   "flagged": [
+    "PDS816",
+    "PDS817"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    27.0,
+    27.0
+   ],
+   "stated": [
+    27.0,
+    27.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Financial Literacy - Certificate of Competency - NCC8015",
+   "measure": "hours",
+   "total_units": {
+    "min": 27,
+    "max": 27
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Create a personal budget of income and expenses.",
+    "Explain how credit works and how to use credit responsibly.",
+    "Describe available banking and loan services.",
+    "Develop long-term and short-term financial goals."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 27,
+     "max": 27
+    },
+    "courses": [
+     {
+      "code": "PDS-816",
+      "units": 18,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PDS-817",
+      "units": 9,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Program is counted in hours; course and total figures are hours (Total: 27.00).",
+   "Both courses are marked '( Historical )' in the catalog, which may mean they are inactive or retired; a reviewer should check whether the program is still current for 2026-2027.",
+   "The heading says 'Certificate of Competency' but the description says 'Certificate of Completion'.",
+   "The closed list is empty, so every course is recorded with catalog_addition true.",
+   "The text names no careers."
+  ]
+ },
+ "extracted_run": "46619426553",
+ "catalog_year": "2026-2027"
+}
