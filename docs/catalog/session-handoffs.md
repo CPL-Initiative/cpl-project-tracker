@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-709 document(s).
+710 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 760 | [Session 760 handoff (from S759 SkyPetrel: Sam's evening session of 2026-11-30 and the routine's 06:12Z run of 2026-12-01: 131 rows in nine open PRs, main red)](../session_760_handoff.md) | 2026-12-01 |
 | 759 | [Session 759 handoff (from S758 SkyShearwater, Sam's plain session of 2026-11-30: the seven falses, the merge rules, fifteen open PRs)](../session_759_handoff.md) | 2026-11-30 |
 | 758 | [Session 758 handoff (from the CPL Queue routine's 06:12Z run of 2026-11-30, S757 night: 96 records, 39 rereads, the lookup's self-test, the merge block)](../session_758_handoff.md) | 2026-11-30 |
 | 757 | [Session 757 handoff (from SkyTern, S756, Sam's plain session of 2026-11-29: the eLumen guest road, Delta landed, El Camino's pins, the Jobs sidebar held)](../session_757_handoff.md) | 2026-11-30 |
