@@ -4,12 +4,23 @@
   "title": "Biological Science",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4156",
+   "title": "Biological Science - A.S. Degree",
+   "h1": "Biological Science - A.S. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2191,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -22,7 +33,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -382,12 +394,23 @@
   "title": "Mathematics",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4139/3991",
+   "title": "Mathematics - A.S. Degree",
+   "h1": "Mathematics - A.S. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1942,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -400,7 +423,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -589,12 +613,23 @@
   "title": "Health Science",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4136/4194",
+   "title": "Health Science - A.S. Degree",
+   "h1": "Health Science - A.S. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1832,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -607,7 +642,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -955,12 +991,23 @@
   "title": "School Age Child Care",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4099/4124",
+   "title": "School Age Child Care - Certificate of Achievement",
+   "h1": "School Age Child Care - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1949,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -973,7 +1020,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -1301,12 +1349,23 @@
   "title": "Liberal Arts: Administration of Justice",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4091/3980",
+   "title": "Liberal Arts: Administration of Justice Emphasis - A.A. Degree",
+   "h1": "Liberal Arts: Administration of Justice Emphasis - A.A. Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1779,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1319,7 +1378,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -1458,12 +1518,23 @@
   "title": "Early Intervention Assistant",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4099/4123",
+   "title": "Early Intervention Assistant - Certificate of Achievement",
+   "h1": "Early Intervention Assistant - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2005,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1476,7 +1547,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -1484,12 +1556,23 @@
   "title": "Biotechnology",
   "award": "Certificate of Achievement: 12 to fewer than 18 semester(or 18 to fewer than 27 ",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4096/4206",
+   "title": "Biotechnology - Certificate of Achievement",
+   "h1": "Biotechnology - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1116,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1502,7 +1585,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 93
   }
  },
  {
@@ -1510,12 +1594,23 @@
   "title": "Business, General",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://gavilan.curriqunet.com/catalog/iq/4089/4097/4118",
+   "title": "General Business - Certificate of Achievement",
+   "h1": "General Business - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2336,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1529,7 +1624,8 @@
     "title_share": 1.0,
     "heading_share": 1.0
    },
-   "took_from": "33048"
+   "took_from": "33048",
+   "self_test_score": 93
   }
  },
  {
