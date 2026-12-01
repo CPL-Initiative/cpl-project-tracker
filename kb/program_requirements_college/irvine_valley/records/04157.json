@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 6968,
-    "output_tokens": 2374,
+    "output_tokens": 2137,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,34 +30,39 @@
     "model": null
    }
   ],
-  "output_tokens": 2374,
+  "output_tokens": 2137,
   "output_tokens_details": {
-   "thinking_tokens": 859
+   "thinking_tokens": 679
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07535,
- "ms": 19687,
- "seconds": 20.8,
+ "cost_usd": 0.07061,
+ "ms": 17328,
+ "seconds": 20.5,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 8,
+   "placed": 9,
    "listed": 9,
-   "share": 0.889,
-   "missing": [
-    "MGT203"
-   ],
+   "share": 1.0,
+   "missing": [],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "MGT103",
+     "listed": "MGT203",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 13,
+   "count": 12,
    "codes": [
     "ACCT114",
     "ACCT1A",
@@ -65,7 +70,6 @@
     "CIM1122",
     "CIM114",
     "ECON1",
-    "MGT103",
     "MGT12A",
     "MGT168A",
     "MGT168B",
@@ -80,7 +84,6 @@
     "CIM1122",
     "CIM114",
     "ECON1",
-    "MGT103",
     "MGT12A",
     "MGT168A",
     "MGT168B",
@@ -254,8 +257,8 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
+     "min": 0,
+     "max": 0
     },
     "courses": [
      {
@@ -342,17 +345,18 @@
   "missing_explained": [
    {
     "code": "MGT 203",
-    "why": "not in the text; the catalog lists MGT 103 Business English instead, possibly a renumbering"
+    "why": "not in the text; catalog prints MGT 103 Business English instead (likely renumbered)"
    }
   ],
   "notes": [
-   "The catalog prints 'Units: 0.0' for the Recommended electives block; stated left null since recommended courses do not count toward the total.",
-   "Cross-listings printed: CIM 112.1 (same as ACCT 112), MGT 217 (same as CIM 217), CIM 112.2 (same as ACCT 112). Both CIM 112.1 and CIM 112.2 are shown as same as ACCT 112, which looks like a catalog error; cross-listed codes were not added as alternatives.",
-   "MGT 1 and MGT 217 are marked Archive in the catalog, as are several recommended electives (ACCT 114, ACCT 215, CIM 114, ECON 1).",
-   "A stray '3.0' appears after MGT 68 before the MGT 102 OR COMM C1000 row; read as the units for that or-pair.",
-   "Closed list names MGT 203 Business English; catalog prints MGT 103 Business English, recorded as a catalog addition.",
-   "No general education pattern, degree total, or program learning outcomes are printed on this page."
+   "Catalog prints 'MGT 103 Business English' where the closed list has MGT 203 Business English; recorded MGT 103 as a catalog addition.",
+   "Cross-listings printed: CIM 112.1 'same as ACCT 112', CIM 112.2 'same as ACCT 112' (same cross-listed code for both, likely a catalog error), MGT 217 'same as CIM 217'. Cross-listed codes not recorded as alternatives.",
+   "A stray '3.0' appears after MGT 68 with no course attached; ignored.",
+   "MGT 1, MGT 217, ACCT 114, ACCT 215, CIM 114 and ECON 1 are marked 'Archive' in the catalog.",
+   "No general education pattern or 60-unit degree total printed; only the 18-unit major total.",
+   "No program learning outcomes printed in the text."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "46590378324",
+ "catalog_year": "2026-2027"
 }

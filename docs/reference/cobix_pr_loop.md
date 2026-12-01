@@ -54,9 +54,12 @@ off until the repository variable `COBIX_REVIEW_ENABLED` is `true`, and it needs
   goes to Sam, whose answer holds for later PRs.
 - **Approval stays human.** Nothing on GitHub lets CC treat a COBIx comment as an approval. A comment is still a
   finding. Under Sam's merge rules of 2026-11-30 it is also the check a merge waits for, together with a green `test`.
+*Superseded in part (Sam, 2026-12-01, 5:17 AM PT): only funding figures for colleges still wait for Sam; a migration apply and a delete merge on the check behind the safety nets ([`branch_policy`](branch_policy.md#data-writes-the-safety-nets-sam-2026-12-01)).*
+
 - **Every tracker PR (Sam, 2026-11-30, 1:55 PM PT; confirmed in session, the afternoon of 2026-11-30).** Any PR in this repo may
-  merge once `test` is green on the current head and a `cobi-cto` comment that contains `<!-- cobix -->`, the phrase
-  "No blockers", and the current head SHA is on it. A comment on an older SHA does not count, a comment that lists
+  merge once `test` is green on the current head and the newest `cobi-cto` comment that contains `<!-- cobix -->`,
+  never edited, carries one verdict line, `Verdict: No blockers on` the current head SHA (all 40 characters), on a
+  line of its own. `Verdict: Blockers`, two verdict lines, or "No blockers" anywhere but that line holds the PR. A comment on an older SHA does not count, a comment that lists
   blockers does not count, never merge on silence, and a comment from any other login is not the check. A data load
   still commits its receipt with a one-line undo, and the morning brief lists every merge. Only three acts still wait
   for Sam (his words, "COBIx's three"): a migration apply (a committed `kb/migrations/.apply`), a delete of college- or
@@ -67,7 +70,7 @@ off until the repository variable `COBIX_REVIEW_ENABLED` is `true`, and it needs
   supersedes in scope the morning's signed-in Commons rule, whose record stays in the branch policy.
 - **COR collection wave PRs (Sam, 2026-11-30, wave merge rule set 12:02 PM PT).** On a COR collection wave PR, COBIx
   checks the counts, the flags, and samples against the live pages. A `cobi-cto` comment that contains
-  `<!-- cobix -->`, the phrase "No blockers", and the current head SHA, together with a green intake check, the tests and the
+  `<!-- cobix -->` and the line `Verdict: No blockers on` the current head SHA, together with a green intake check, the tests and the
   size guard, lets CC run the load on the PR branch, commit the receipt with its one-line undo, and merge. The
   COR-wave rule now governs only how a wave loads; the merge follows the every-tracker-PR rule. Same hygiene: a comment
   on an older SHA does not count, a comment that lists blockers does not count, never merge on silence, and a comment

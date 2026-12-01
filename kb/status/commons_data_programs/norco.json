@@ -1,13 +1,13 @@
 {"schema":1,"college":"Norco College","slug":"norco","basis":"live","census_at":"2026-12-01 07:59Z","correction_rules":true,"programs":[
-{"cn":"40293","title":"Beginning American College English","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5142"},
-{"cn":"38743","title":"Computerized Numerical Control Operator","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5160"},
+{"cn":"40293","title":"Beginning American College English","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"cn":"38743","title":"Computerized Numerical Control Operator","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30096","title":"Construction Technology","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30097","title":"Construction Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30100","title":"Early Childhood Intervention Assistant","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30101","title":"Early Childhood Intervention Assistant","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"38816","title":"Financial Literacy","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5193"},
-{"cn":"42716","title":"Noncredit Essential Fusion 360","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5215"},
-{"cn":"32821","title":"Pre-Engineering","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5221"},
+{"cn":"38816","title":"Financial Literacy","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"cn":"42716","title":"Noncredit Essential Fusion 360","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"cn":"32821","title":"Pre-Engineering","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"30056","title":"Business Administration: General Business Concentration","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"31317","title":"Game Art: Environments and Vehicles","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"37169","title":"Kinesiology","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null}

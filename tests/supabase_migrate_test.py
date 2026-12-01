@@ -122,6 +122,16 @@ if os.path.exists(rows_sql):
     check(M.RECEIPT_LINE.search(src) and len([ln for ln in src.splitlines() if M.RECEIPT_NEAR.search(ln)]) == 1,
           "the Honors rows migration names its check receipt once, in the exact form")
 
+# COBIx on #4043 (S760): the workflow applies only a commit that came from a merged PR into main, never a direct push.
+_wf = open(os.path.join(ROOT, ".github", "workflows", "supabase-migrate.yml"), encoding="utf-8").read()
+_gate = _wf[_wf.index("\n  gate:"):_wf.index("\n  apply:")]
+check("commits/$GITHUB_SHA/pulls" in _gate and 'select(.merged_at != null and .base.ref == "main")' in _gate
+      and "pull-requests: read" in _gate and _gate.index("merged_at") < _gate.index('echo "go=1"'),
+      "a push of .apply applies only when its commit came from a merged PR into main (a direct push applies nothing)")
+_on = _wf[_wf.index("\non:"):_wf.index("\npermissions:")]
+check("branches: [main]" in _on and "claude/**" not in _on,
+      "the workflow runs on main only, never on a claude/** push")
+
 # The safety nets (Sam, S760, 2026-12-01): one transaction, a backup first, the declared count, no drop or truncate.
 rows, rw, why = M.declarations("-- declared-rows: public.kb_curation 373\n-- declared-rows: course_outcomes 2\n-- rewrites: public.t\nselect 1;")
 check(why is None and rows == {("public", "kb_curation"): 373, ("public", "course_outcomes"): 2} and rw == {("public", "t")},

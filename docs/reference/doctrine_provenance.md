@@ -208,3 +208,40 @@ The same incident is told in [`/a11y-pass`](../../.claude/commands/a11y-pass.md)
 > carry sequence. ⚠️ **RULED, not pending — do not sweep them**; none is an
 > emoji. Clearing one repeats the `⇄` error: a mark Sam chose in July, removed
 > on a plain-words reading, caught only by its own test.
+
+
+## Moved from CLAUDE.md (S760, 2026-12-01)
+
+Verbatim, as `CLAUDE.md` carried it until S760 trimmed it under its 60,000-byte budget. `CLAUDE.md` keeps the
+short rule and a link here.
+
+### Call the effort level, as CLAUDE.md carried it
+
+- **Call the effort level.** At the top of a
+  substantive piece of work, say in one line whether it warrants ultracode /
+  multi-agent fan-out and why — don't make the user guess a dial they have no
+  way to calibrate. **The governing test is whether a hit is cheap to verify**
+  (Sam's refinement, 2026-08-08, from *"sometimes better to be lucky than smart"*):
+  fan-out is **manufactured luck** — more draws raise the odds one lands — and luck
+  only pays when you can recognize the hit. A bug reproduces; a suppressed cell
+  either is or isn't recoverable by subtraction; **fan out there** (the usual
+  shape of MISS-risk: many files, audits, unknown-size discovery). A definition or
+  a naming call has nothing to score candidates against, so **stay single-threaded
+  and think harder** (WRONG-risk). A majority among agents is not evidence — it
+  regresses toward the most common intuition, which is what fails on a
+  counter-intuitive problem (*too many cooks… chasing our tails endlessly*).
+  Before either, **check whether this repo has already answered it**: the best
+  catches of recent sessions came from re-reading a committed note. Human-facing version:
+  `docs/working_with_claude_code.md` §9.
+
+### The pointer rule and the cpl_memory budget, as CLAUDE.md carried them
+
+**Doctrine must never be relocated into `cpl_memory`.** Its briefing budget
+is 17,951 chars against ~85,500 of verified rows — **about 21% fits** — so a
+rule placed there can be present and silently unread, which is strictly worse
+than a large `CLAUDE.md` that at least loads completely.
+
+**The pointer is the safety mechanism, not a courtesy.** A pulled store you
+were never told exists is the same as no store — the failure Rule 8 was written
+for, where a session re-derived three settled facts already written down. When
+you move something out of this file, leave the line that says it is out there.
