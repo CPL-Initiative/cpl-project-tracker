@@ -2,7 +2,7 @@
  "college": "Crafton Hills College",
  "programs": 118,
  "with_closed_list": 79,
- "found": 100,
+ "found": 102,
  "extracted": 102,
  "errors": 0,
  "passed_machine_checks": 63,
@@ -13,22 +13,12 @@
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 2.14,
- "cost_usd_filed": 8.14,
- "cost_per_program": 0.0798,
- "extract_calls": 26,
+ "cost_usd_run": 0.17,
+ "cost_usd_filed": 8.1,
+ "cost_per_program": 0.0794,
+ "extract_calls": 2,
  "extract_failed": [],
  "not_found": [
-  {
-   "control_number": "11766",
-   "title": "Teacher",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/teacher-certificate-of-achievement",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Crafton Hills College\\xa0-\\xa0Teacher Certificate of Achievement') does not print the program's title with its award"
-   },
-   "status": "Active"
-  },
   {
    "control_number": "30347",
    "title": "Japanese",
@@ -37,43 +27,7 @@
     "why": "no page read names the program"
    },
    "status": "Active - Teachout Only"
-  },
-  {
-   "control_number": "41675",
-   "title": "Social Justice Studies",
-   "award": "A.A- T Degree",
-   "near_miss": {
-    "url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci/social-justice-studies-associate-in-arts-for-transfer-degree-aa-t",
-    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Crafton Hills College\\xa0-\\xa0Associate in Arts in Social Justice Studies for Transfer (AA-T) Degree') does not print the program's title with its award"
-   },
-   "status": "Active"
   }
  ],
- "run": "46477364877",
- "kept_no_read": [
-  {
-   "control_number": "11766",
-   "title": "Teacher",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "method": "not_found",
-   "status": "Active",
-   "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Crafton Hills College\\xa0-\\xa0Teacher Certificate of Achievement') does not print the program's title with its award",
-   "lost_pages": [],
-   "passing": false,
-   "filed_source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/teacher-certificate-of-achievement",
-   "filed_run": "44090908924"
-  },
-  {
-   "control_number": "41675",
-   "title": "Social Justice Studies",
-   "award": "A.A- T Degree",
-   "method": "not_found",
-   "status": "Active",
-   "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Crafton Hills College\\xa0-\\xa0Associate in Arts in Social Justice Studies for Transfer (AA-T) Degree') does not print the program's title with its award",
-   "lost_pages": [],
-   "passing": true,
-   "filed_source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci/social-justice-studies-associate-in-arts-for-transfer-degree-aa-t",
-   "filed_run": "39093935031"
-  }
- ]
+ "run": "46594911879"
 }

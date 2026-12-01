@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 7426,
+  "input_tokens": 7061,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 7426,
-    "output_tokens": 2854,
+    "input_tokens": 7061,
+    "output_tokens": 1587,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,17 +30,17 @@
     "model": null
    }
   ],
-  "output_tokens": 2854,
+  "output_tokens": 1587,
   "output_tokens_details": {
-   "thinking_tokens": 981
+   "thinking_tokens": 539
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.08678,
- "ms": 23968,
- "seconds": 24.9,
+ "cost_usd": 0.05998,
+ "ms": 14027,
+ "seconds": 18.1,
  "parts": null,
  "error": null,
  "score": {
@@ -52,9 +52,7 @@
    "missing": [
     "CD115"
    ],
-   "unexplained": [
-    "CD115"
-   ],
+   "unexplained": [],
    "none_placed": false,
    "course_id": [
     {
@@ -63,58 +61,33 @@
      "matched_by": "course_id"
     }
    ],
-   "pass": false
+   "pass": true
   },
   "invented": {
-   "count": 14,
+   "count": 2,
    "codes": [
-    "ASL101",
-    "ASL101H",
-    "CDEV100",
     "CDEV115",
-    "CDEV133",
-    "CDEV134",
-    "CDEV137",
-    "CDEV185",
-    "CDEV186",
-    "CDEV244",
-    "CDEV270",
-    "CDEVC1000H",
-    "ENGL155",
-    "ENGL155H"
+    "CDEVC1000H"
    ],
    "flagged": [
-    "ASL101",
-    "ASL101H",
-    "CDEV100",
-    "CDEV133",
-    "CDEV134",
-    "CDEV137",
-    "CDEV185",
-    "CDEV186",
-    "CDEV244",
-    "CDEV270",
-    "CDEVC1000H",
-    "ENGL155",
-    "ENGL155H"
+    "CDEV115",
+    "CDEVC1000H"
    ],
-   "pass": false
+   "pass": true
   },
   "arithmetic": {
    "pass": true,
    "status": "equal",
    "computed": [
-    36.0,
-    36.0
+    25.0,
+    25.0
    ],
    "stated": [
-    36.0,
-    37.0
+    25.0,
+    25.0
    ],
    "against": "program",
-   "why": [],
-   "short_high": true,
-   "rescored": "Sam's ruling of 2026-11-17, short high end"
+   "why": []
   },
   "repeated": {
    "codes": [],
@@ -138,15 +111,15 @@
   "degree": {
    "status": "n/a"
   },
-  "pass": false
+  "pass": true
  },
  "record": {
   "program": {
-   "section_heading": "Master Teacher Certificate of Achievement",
+   "section_heading": "Teacher Certificate of Achievement",
    "measure": "units",
    "total_units": {
-    "min": 36,
-    "max": 37
+    "min": 25,
+    "max": 25
    },
    "open_elective_units": null,
    "degree_elective_units": {
@@ -165,7 +138,7 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Exceed the Title 22 requirements for Teacher level employment in private sector programs",
-    "Meet Title 5 requirements for Teacher level employment in funded programs when adding 16 specified units of General Education",
+    "Meet Title 5 requirements for teacher level employment in funded programs when adding 16 specified units of General Education",
     "Design, implement and evaluate environments that support positive developmental play and learning",
     "Design, implement and evaluate activities that support positive developmental plan and learning outcomes for young children"
    ],
@@ -173,7 +146,7 @@
   },
   "blocks": [
    {
-    "name": "Required Courses",
+    "name": "Required Courses:",
     "rule": "all",
     "minimum": null,
     "option_group": null,
@@ -203,6 +176,13 @@
       "catalog_addition": false
      },
      {
+      "code": "CDEV 115",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
       "code": "CDEV 126",
       "units": 3,
       "units_max": null,
@@ -217,157 +197,6 @@
       "catalog_addition": false
      },
      {
-      "code": "CDEV 205",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CDEV 270",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Language and Literacy Specialization",
-    "rule": "choose_units",
-    "minimum": 6,
-    "option_group": "Specialization",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CDEV 134",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ENGL 155",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ENGL 155H",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Infant/Toddler Specialization",
-    "rule": "choose_units",
-    "minimum": 6,
-    "option_group": "Specialization",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CDEV 185",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CDEV 186",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Special Needs Specialization",
-    "rule": "choose_units",
-    "minimum": 6,
-    "option_group": "Specialization",
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CDEV 244",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "ASL 101",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ASL 101H",
-        "units": 4,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": true
-     }
-    ]
-   },
-   {
-    "name": "Additional units not included in selected specialization",
-    "rule": "choose_units",
-    "minimum": 12,
-    "option_group": null,
-    "stated": {
-     "min": null,
-     "max": null
-    },
-    "courses": [
-     {
-      "code": "CDEV 100",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CDEV 115",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "CDEV 133",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CDEV 134",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CDEV 137",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
       "code": "CDEV 182",
       "units": 3,
       "units_max": null,
@@ -375,15 +204,8 @@
       "catalog_addition": false
      },
      {
-      "code": "CDEV 185",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
-     },
-     {
-      "code": "CDEV 186",
-      "units": 3,
+      "code": "CDEV 205",
+      "units": 4,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
@@ -394,30 +216,29 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
-     },
-     {
-      "code": "CDEV 244",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": true
      }
     ]
    }
   ],
   "course_outcomes": [],
-  "missing_explained": [],
+  "missing_explained": [
+   {
+    "code": "CD 115",
+    "why": "not in the text under subject CD; catalog prints CDEV 115 Health, Safety and Nutrition (same title and units), likely the same course renamed"
+   },
+   {
+    "code": "CD 205",
+    "why": "not in the text under subject CD; catalog prints CDEV 205 Child Development Practicum (same title and units), likely the same course renamed"
+   }
+  ],
   "notes": [
-   "The source page is the Master Teacher Certificate of Achievement (36.00-37.00 units), while the program is named 'Teacher' with an award level of 16 to fewer than 30 semester units; the page may not be the right award. Reviewer should verify.",
-   "Closed-list CD 115 and CD 205 were matched to the catalog's CDEV 115 (Health, Safety and Nutrition) and CDEV 205 (Child Development Practicum), assuming a subject-code change; titles and units agree.",
-   "Specialization rule: 'at least six (6) units from one of the following areas of specialization'; each area recorded as a choose_units 6 block in option_group 'Specialization'.",
-   "The 12 additional units must not include courses counted in the selected specialization.",
-   "The outcomes list is printed for 'a certificate in this field' on this page; recorded as this award's outcomes.",
-   "Outcomes mention 'Teacher level employment' but no career list is printed; careers left empty.",
-   "Length of completion line says 15 months / 3 semesters / 2 academic years, which appears internally inconsistent."
+   "Catalog prints 'TOTAL CREDIT HOURS: 25.00' and 'Completion of the following 25.00 units'; recorded as total_units 25 in units (credit program).",
+   "CDEV 115 and CDEV 205 marked as catalog additions because the closed list stores them as CD 115 and CD 205; titles and units match, so a reviewer should confirm they are the same courses.",
+   "CDEV C1000 matched to closed-list CDEVC1000; honors twin CDEV C1000H is not in the closed list.",
+   "Outcomes copied as printed, including 'positive developmental plan and learning outcomes' (likely a typo for 'play').",
+   "Outcomes mention 'Teacher level employment' but no explicit career list is named; careers left empty."
   ]
  },
- "extracted_run": "44090908924",
- "catalog_year": "2026-2027",
- "page_moved_from": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/child-development-cdev/master-teacher-certificate-of-achievement"
+ "extracted_run": "46594911879",
+ "catalog_year": "2026-2027"
 }

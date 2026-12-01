@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 8506,
+  "input_tokens": 8482,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 8506,
-    "output_tokens": 4302,
+    "input_tokens": 8482,
+    "output_tokens": 3794,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,63 +30,52 @@
     "model": null
    }
   ],
-  "output_tokens": 4302,
+  "output_tokens": 3794,
   "output_tokens_details": {
-   "thinking_tokens": 1538
+   "thinking_tokens": 1193
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.12006,
- "ms": 32735,
- "seconds": 33.2,
+ "cost_usd": 0.10981,
+ "ms": 29681,
+ "seconds": 30.5,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 17,
+   "placed": 21,
    "listed": 22,
-   "share": 0.773,
+   "share": 0.955,
    "missing": [
-    "ANTHRO107",
-    "SOC106",
-    "SOC132",
-    "SOC141",
-    "SOC141H"
+    "ANTHRO107"
    ],
-   "unexplained": [],
+   "unexplained": [
+    "ANTHRO107"
+   ],
    "none_placed": false,
-   "pass": true
+   "pass": false
   },
   "invented": {
-   "count": 10,
+   "count": 6,
    "codes": [
     "ANTH107",
     "ETHS132H",
     "ETHS141H",
-    "SOCI106",
-    "SOCI132",
     "SOCI132H",
-    "SOCI141",
-    "SOCI141H",
     "STATC1000",
     "STATC1000H"
    ],
    "flagged": [
-    "ANTH107",
     "ETHS132H",
     "ETHS141H",
-    "SOCI106",
-    "SOCI132",
     "SOCI132H",
-    "SOCI141",
-    "SOCI141H",
     "STATC1000",
     "STATC1000H"
    ],
-   "pass": true
+   "pass": false
   },
   "arithmetic": {
    "pass": true,
@@ -100,11 +89,8 @@
     19.0
    ],
    "against": "program",
-   "why": [
-    "the blocks sum to 18.0-21.0; the catalog states 18.0-19.0"
-   ],
-   "meets": true,
-   "rescored": "Open Asks Sheet 120 card 1"
+   "why": [],
+   "meets": true
   },
   "repeated": {
    "codes": [],
@@ -131,11 +117,11 @@
     "the record names no degree total and no general education units"
    ]
   },
-  "pass": true
+  "pass": false
  },
  "record": {
   "program": {
-   "section_heading": "Associate in Art in Social Justice: Ethnic Studies for Transfer (AA-T) Degree",
+   "section_heading": "Associate in Arts in Social Justice Studies for Transfer (AA-T) Degree",
    "measure": "units",
    "total_units": {
     "min": 18,
@@ -146,7 +132,7 @@
     "min": null,
     "max": null
    },
-   "ge_pattern": "Cal-GETC",
+   "ge_pattern": "CAL-GETC",
    "degree_total": {
     "min": null,
     "max": null
@@ -157,9 +143,9 @@
    },
    "electives_fill_degree": false,
    "outcomes": [
-    "Demonstrate knowledge and understanding of the histories and experiences of racial/ethnic groups within the U.S. and their contributions to the development of U.S. society.",
+    "Demonstrate knowledge and understanding of the histories and experiences of selected U.S. racial/ethnic groups and their contributions to the development of U.S. society.",
     "Identify issues such as gender, race, class, ethnicity, and nationality as they intersect with the social justice issues of racism, sexism, classism, and other oppressive structures within society.",
-    "Comprehend social justice as a basic human right and understand that all people, no matter what their age, race, ethnicity, class, gender, sexual orientation or ability, deserve equal economic and social rights and opportunities."
+    "Comprehend social justice as a basic human right and understand the all people, no matter what their age, race, ethnicity, class, gender, sexual orientation or ability deserve equal economic and social rights and opportunities."
    ],
    "careers": []
   },
@@ -170,31 +156,24 @@
     "minimum": null,
     "option_group": null,
     "stated": {
-     "min": null,
-     "max": null
+     "min": 9,
+     "max": 9
     },
     "courses": [
      {
-      "code": "SOCI 145",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ETHS 141",
+      "code": "SOCI 141",
       "units": 3,
       "units_max": null,
       "alternatives": [
        {
-        "code": "SOCI 141",
-        "units": 3,
-        "catalog_addition": true
-       },
-       {
         "code": "SOCI 141H",
         "units": 3,
-        "catalog_addition": true
+        "catalog_addition": false
+       },
+       {
+        "code": "ETHS 141",
+        "units": 3,
+        "catalog_addition": false
        },
        {
         "code": "ETHS 141H",
@@ -203,11 +182,18 @@
        }
       ],
       "catalog_addition": false
+     },
+     {
+      "code": "SOCI 145",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
      }
     ]
    },
    {
-    "name": "Select one course from the following",
+    "name": "Required Core Courses (AND one of the following)",
     "rule": "choose_courses",
     "minimum": 1,
     "option_group": null,
@@ -217,27 +203,14 @@
     },
     "courses": [
      {
-      "code": "ETHS 106",
+      "code": "ANTH 107",
       "units": 3,
       "units_max": null,
       "alternatives": [
        {
-        "code": "SOCI 106",
+        "code": "ETHS 107",
         "units": 3,
-        "catalog_addition": true
-       }
-      ],
-      "catalog_addition": false
-     },
-     {
-      "code": "ETHS 107",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [
-       {
-        "code": "ANTH 107",
-        "units": 3,
-        "catalog_addition": true
+        "catalog_addition": false
        },
        {
         "code": "HIST 107",
@@ -248,26 +221,10 @@
       "catalog_addition": false
      },
      {
-      "code": "ETHS 132",
+      "code": "COMM 174",
       "units": 3,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "ETHS 132H",
-        "units": 3,
-        "catalog_addition": true
-       },
-       {
-        "code": "SOCI 132",
-        "units": 3,
-        "catalog_addition": true
-       },
-       {
-        "code": "SOCI 132H",
-        "units": 3,
-        "catalog_addition": true
-       }
-      ],
+      "alternatives": [],
       "catalog_addition": false
      },
      {
@@ -284,16 +241,45 @@
       "catalog_addition": false
      },
      {
-      "code": "COMM 174",
+      "code": "SOCI 106",
       "units": 3,
       "units_max": null,
-      "alternatives": [],
+      "alternatives": [
+       {
+        "code": "ETHS 106",
+        "units": 3,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": false
+     },
+     {
+      "code": "SOCI 132",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETHS 132",
+        "units": 3,
+        "catalog_addition": false
+       },
+       {
+        "code": "ETHS 132H",
+        "units": 3,
+        "catalog_addition": true
+       },
+       {
+        "code": "SOCI 132H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
       "catalog_addition": false
      }
     ]
    },
    {
-    "name": "Required Major Courses",
+    "name": "Required List A Courses",
     "rule": "choose_courses",
     "minimum": 3,
     "option_group": null,
@@ -303,14 +289,14 @@
     },
     "courses": [
      {
-      "code": "ETHS 107",
+      "code": "ANTH 107",
       "units": 3,
       "units_max": null,
       "alternatives": [
        {
-        "code": "ANTH 107",
+        "code": "ETHS 107",
         "units": 3,
-        "catalog_addition": true
+        "catalog_addition": false
        },
        {
         "code": "HIST 107",
@@ -322,6 +308,20 @@
      },
      {
       "code": "HIST 150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ART 113",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "ASL 115",
       "units": 3,
       "units_max": null,
       "alternatives": [],
@@ -354,44 +354,37 @@
       "catalog_addition": false
      },
      {
-      "code": "ART 113",
+      "code": "SOCI 105",
       "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
      },
      {
-      "code": "ASL 115",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "ETHS 106",
+      "code": "SOCI 106",
       "units": 3,
       "units_max": null,
       "alternatives": [
        {
-        "code": "SOCI 106",
+        "code": "ETHS 106",
         "units": 3,
-        "catalog_addition": true
+        "catalog_addition": false
        }
       ],
       "catalog_addition": false
      },
      {
-      "code": "ETHS 132",
+      "code": "SOCI 132",
       "units": 3,
       "units_max": null,
       "alternatives": [
        {
-        "code": "ETHS 132H",
+        "code": "ETHS 132",
         "units": 3,
-        "catalog_addition": true
+        "catalog_addition": false
        },
        {
-        "code": "SOCI 132",
+        "code": "ETHS 132H",
         "units": 3,
         "catalog_addition": true
        },
@@ -401,13 +394,6 @@
         "catalog_addition": true
        }
       ],
-      "catalog_addition": false
-     },
-     {
-      "code": "SOCI 105",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
       "catalog_addition": false
      },
      {
@@ -448,38 +434,17 @@
    }
   ],
   "course_outcomes": [],
-  "missing_explained": [
-   {
-    "code": "ANTHRO 107",
-    "why": "catalog prints this course as ANTH 107 (different prefix); recorded as catalog addition alternative to ETHS 107"
-   },
-   {
-    "code": "SOC 106",
-    "why": "catalog prints SOCI 106 (different prefix); recorded as catalog addition alternative to ETHS 106"
-   },
-   {
-    "code": "SOC 132",
-    "why": "catalog prints SOCI 132 (different prefix); recorded as catalog addition alternative to ETHS 132"
-   },
-   {
-    "code": "SOC 141",
-    "why": "catalog prints SOCI 141 (different prefix); recorded as catalog addition alternative to ETHS 141"
-   },
-   {
-    "code": "SOC 141H",
-    "why": "catalog prints SOCI 141H (different prefix); recorded as catalog addition alternative to ETHS 141"
-   }
-  ],
+  "missing_explained": [],
   "notes": [
-   "Required Major Courses: students complete three courses from at least two of five areas (Area 1 History and Government: ETHS/ANTH/HIST 107, HIST 150; Area 2 Arts and Humanities: ETHS/ANTH/HIST 107, ENGL 160/160H, ENGL 163/ETHS 163, ART 113, ASL 115; Area 3 Social Science: ETHS/ANTH/HIST 107, ETHS/SOCI 106, ETHS/SOCI 132(H), SOCI 105; Area 4 Quantitative Reasoning and Research Methods: STAT C1000/C1000H, PSYC 120, PSYC 201, only one course from Area 4 may be used; Area 5 Major Preparation: ETHS/ANTH/HIST 107, ETHS/SOCI 132(H), ENGL 160/160H, COMM 174, SOCI/ETHS 106). Recorded as one choose-3 block listing each course once; area distribution and Area 4 limit are not captured structurally.",
-   "Several courses (e.g., ETHS 107, ETHS 106, ETHS 132, ENGL 160, COMM 174) appear both in the 'Select one course' core list and the major areas; presumably a course cannot count twice — reviewer should confirm.",
-   "Closed list uses prefixes ANTHRO and SOC while catalog prints ANTH and SOCI; ANTH/SOCI codes marked as catalog additions except SOCI 105 and SOCI 145, and ASL 115, which match closed-list codes SOCI105, SOCI145, ASL115 apart from spacing.",
-   "Catalog labels the total 'TOTAL CREDIT HOURS: 18.00-19.00'; these are credit units, so measure is units.",
-   "A 'Career and Academic Pathways' heading appears with no content beneath it; no careers named (text names only transfer fields of study).",
-   "Program learning outcomes printed for the degree ('A student receiving a degree in this field will be able to')."
+   "Catalog codes use the SOCI and ANTH subjects (SOCI 141, SOCI 141H, SOCI 106, SOCI 132, ANTH 107) while the closed list stores SOC 141, SOC 141H, SOC 106, SOC 132 and ANTHRO 107; these were matched as the same courses by number and title. ASL 115, SOCI 105 and SOCI 145 match closed-list entries printed without a space (ASL115, SOCI105, SOCI145).",
+   "The Required Core Courses total of 9.00 covers SOCI 141 (or alternatives), SOCI 145, and one course from the 'AND ... OR ...' list, recorded as a separate choose-1 block.",
+   "List A rule: 'Students must complete three (3) courses from at least two (2) of the following areas'. Areas: 1 History & Government (ANTH/ETHS/HIST 107, HIST 150); 2 Arts & Humanities (ANTH/ETHS/HIST 107, ART 113, ASL 115, ENGL 160/160H, ENGL 163/ETHS 163); 3 Social Science (ANTH/ETHS/HIST 107, SOCI 105, SOCI/ETHS 106, SOCI/ETHS 132/132H); 4 Quantitative Reasoning & Research Methods (STAT C1000/C1000H, PSYC 120, PSYC 201); 5 Major Preparation (ANTH/ETHS/HIST 107, COMM 174, ENGL 160/160H, ETHS/SOCI 132/132H, SOCI/ETHS 106). Courses repeated across areas are listed once in the List A block; the two-area distribution constraint is not captured by the block rule.",
+   "Several courses appear both in the core choice list and in List A; the catalog does not state whether a course used in the core may also count in List A (presumably not).",
+   "Total printed as 'TOTAL CREDIT HOURS: 18.00-19.00'; recorded as units. No degree total or GE unit count is printed; CAL-GETC is named as the required GE pattern.",
+   "Length of completion stated as 24 months (4 semesters, full-time at 12 units per semester).",
+   "The description names transfer fields of study (e.g., race/ethnic studies, sociology) but no careers, so careers is empty."
   ]
  },
- "extracted_run": "39093935031",
- "catalog_year": "2026-2027",
- "page_moved_from": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/ethnic-studies-eths/associate-in-art-in-social-justice-ethnic-studies-for-transfer-aat-degree"
+ "extracted_run": "46594911879",
+ "catalog_year": "2026-2027"
 }
