@@ -1,2 +1,2 @@
-file=kb/migrations/2026-11-29_course_outcomes_confidence.sql
-name=s755_course_outcomes_confidence
+file=kb/migrations/2026-12-01_s761_course_outcomes_flags.sql
+name=s761_course_outcomes_flags

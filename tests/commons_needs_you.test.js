@@ -390,6 +390,44 @@ const count = (hay, needle) => hay.split(needle).length - 1;
   check("(6) the shared module is published and loaded before both pages", /^publish commons_program_records\.js$/m.test(fs.readFileSync(".github/pages_allowlist.txt", "utf8"))
     && /need\("commons_program_records\.js", "CPL_PROGRAM_RECORDS"\)/.test(COMMONS) && /\["commons_program_records\.js", "CPL_PROGRAM_RECORDS"\]/.test(DATA));
 
+  // ── (7) loaded outranks a note (S761; Sam, 2026-12-01: "Load, don't hold"), fixtures only ──
+  const od = new JSDOM('<!doctype html><html><head></head><body><div id="root"></div></body></html>', { url: "https://example.org/index.html#collect", runScripts: "dangerously" });
+  const ow = od.window;
+  ow.fetch = () => Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
+  ow.scrollTo = () => {};
+  ow.eval(DATA);
+  const OD = ow.CPL_COMMONS_DATA;
+  const oc = (id, name, q) => ({ id: id, name: name, district: "A CCD", kind: "college", harvested: true, slug: "c" + id, programs: 10, passing: 10, gap: 0, causes: {},
+    read_at: "2026-11-30T00:00:00Z", read_kind: "capture", cost_usd: null, passed_at_read: null, slo_queue: q || null, scout: null, spot_check: null, confidence: null });
+  const oheld = { state: "held", why: "the eLumen catalog prints none", on: "2026-11-18", by: "S680" };
+  const olive = (of, slo, obj) => ({ programs: { active: 5 }, records: {}, program_courses: { active_courses: of }, registry: {},
+    outcomes: { slo_courses: slo, slo_courses_on_active: slo, objective_courses: obj, objective_courses_on_active: obj } });
+  const OFIX = { schema: 1, written_at: "2026-12-01T22:00:00Z", rule: { age_days: { fresh: 7, recent: 30 } }, fields: {}, tba: {},
+    statewide: { colleges: 4, harvested: 4, programs: 40, passing: 40, gap: 0 },
+    colleges: [oc(1, "Held Loaded College", oheld), oc(2, "Held Empty College", oheld), oc(3, "Done College"),
+      oc(4, "Cerritos Like College", { state: "none", why: "its CourseLeaf course entries print no SLOs", on: "2026-10-14", by: "S387" })],
+    live: { basis: "live", state: "read", read_at: "2026-12-01T21:56:57Z", tables: {}, colleges: {
+      1: olive(620, 612, 613), 2: olive(400, 0, 0), 3: olive(300, 300, 300),
+      /* Cerritos: its one loaded row is East LA's PUBSERV 155, flagged tenant_college_differs, so the live read counts 0. */
+      4: olive(1345, 0, 0) } },
+    overall: { basis: "live", state: "read", read_at: "2026-12-01T21:56:57Z", colleges: {} } };
+  const OM = OD.model(OFIX), ocol = (id) => OM.colleges.filter((c) => c.id === id)[0];
+  check("(7) ⭐ held queue plus loaded courses is progress; held plus 0 loaded is stuck; every Active course loaded is done",
+    OD.outlineState(OM, ocol(1)) === "progress" && OD.outlineState(OM, ocol(2)) === "stuck" && OD.outlineState(OM, ocol(3)) === "done",
+    [1, 2, 3].map((i) => OD.outlineState(OM, ocol(i))).join(","));
+  check("(7) ⭐ a Cerritos whose only row is misfiled (counted 0 by the live read) stays stuck", OD.outlineState(OM, ocol(4)) === "stuck");
+  check("(7) ⭐ SLO read waiting counts only a queue row with nothing loaded",
+    OD.filterOf("slo").test(ocol(2), OM) && OD.filterOf("slo").test(ocol(4), OM) && !OD.filterOf("slo").test(ocol(1), OM) && !OD.filterOf("slo").test(ocol(3), OM));
+  OD._reset();
+  const oroot = ow.document.getElementById("root");
+  OD.render(oroot, OM, "all", new Date("2026-12-01T22:00:00Z"));
+  const orow = (id) => { const w = oroot.querySelector('[data-expand="' + id + '"]'); if (w) w.click(); return ow.document.getElementById("cdd-more-" + id); };
+  const t1 = txt(orow(1)), line1 = txt(oroot.querySelector('[data-expand="1"]').closest("tr"));
+  check("(7) ⭐ with counts on the card: no paused, held or has-nothing-to-read; the old verdict to review, with its date and session",
+    t1 && !/paused|has nothing to read|SLO read held/i.test(t1 + " " + line1) && /loaded; old verdict to review \(Nov 18, 2026, S680\)/.test(t1) && /612 of 620/.test(t1), t1.slice(0, 300));
+  const t2 = txt(orow(2));
+  check("(7) with nothing loaded the queue's own words stand (SLO read paused)", /SLO read paused/.test(t2), t2.slice(0, 200));
+
   // ── the plain words ──
   const page = txt(f.d.querySelector(".cmf"));
   check("plain words: no discipline-in-doubt file on main, no Backfill fix, no off-site link on the Jobs list but Ask COBI", !/discipline-in-doubt file|on main|Backfill fix/.test(txt(needs)) && Array.from(needs.querySelectorAll('a[href^="http"]')).every(offSite));

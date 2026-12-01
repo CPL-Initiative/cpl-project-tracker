@@ -16644,7 +16644,7 @@
   },
   {
    "blurb": "Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build-status pare-downs, and one file per \u00a711 roadmap lane under `reference/lanes/`. PULL \u2014 read the one lane you are working.",
-   "count": 78,
+   "count": 79,
    "docs": [
     {
      "created": "2026-08-28",
@@ -17318,6 +17318,20 @@
      "status": null,
      "tags": [],
      "title": "COBIx on pull requests: the review loop without Sam in the middle",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-01",
+     "governs": [],
+     "path": "docs/reference/collection_rules.md",
+     "status": "internal",
+     "tags": [
+      "reference",
+      "collection",
+      "commons"
+     ],
+     "title": "Collection rules \u2014 checklists for every Commons area bot",
      "type": null,
      "updated": ""
     },
@@ -29506,5 +29520,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1616
+ "total": 1617
 }

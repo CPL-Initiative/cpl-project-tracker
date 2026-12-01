@@ -195,7 +195,7 @@ check("(4) records by status: Active 4, passing 2 (equal and unstated), with PLO
        ah["records"]["teachout_passing"], ah["records"]["approved"], ah["records"]["approved_passing"]) == (4, 2, 2, 1, 1, 0), ah["records"])
 check("(4) every record and the person-confirmed ones are counts", (ah["records"]["total"], ah["records"]["checked"]) == (6, 1))
 check("(4) courses on Active programs are distinct codes (ACCT 101 on two programs, ACCT-102 spelled with a hyphen)",
-      ah["program_courses"] == {"rows": 5, "active_courses": 3}, ah["program_courses"])
+      ah["program_courses"] == {"rows": 5, "active_courses": 3, "key_collisions": 0}, ah["program_courses"])
 check("(4) SLO courses: 3 read, 2 on Active programs; objectives 1; another kind is not counted; the newest load per kind",
       (ah["outcomes"]["slo_courses"], ah["outcomes"]["slo_courses_on_active"], ah["outcomes"]["objective_courses"],
        ah["outcomes"]["slo_loaded_at"], ah["outcomes"]["objective_loaded_at"]) == (3, 2, 1, "2026-11-03T00:00:00Z", "2026-11-04T00:00:00Z"),

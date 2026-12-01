@@ -1215,7 +1215,7 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
         if cid is None:
             unmatched.append({"file": SLO_QUEUE, "name": slug})
             continue
-        slo[cid] = {"state": v.get("state"), "why": v.get("why"), "on": v.get("on")}
+        slo[cid] = {"state": v.get("state"), "why": v.get("why"), "on": v.get("on"), "by": v.get("by")}
 
     scouts = {}
     for path in sorted(glob.glob(os.path.join(root, SCOUTS))):
@@ -1273,7 +1273,8 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
         "cost_usd": round(math.fsum(c["cost_usd"] for c in costed), 2),  # math.fsum: the same on 3.11 and 3.12
         "passed_at_read": sum(c["passed_at_read"] for c in costed), "cost_receipts": len(costed),
         **spent_block(root),
-        "slo_waiting": len(slo), "scouted": len(scouts),
+        "slo_waiting": None,   # set below from the live counts (S761)
+        "scouted": len(scouts),
         "scout_barrier": sum(1 for v in scouts.values() if (v.get("challenge") or "none") != "none" or v.get("recommendation") == "blocked"),
         "spot_checked": len(spot),
         "confidence": {lv: sum(1 for c in colleges if c["confidence"] and c["confidence"]["level"] == lv)
@@ -1301,15 +1302,23 @@ def build(root: str, live_path: str | None = None, previous: dict | None = None,
     census_card = {"basis": "live" if on else None, "at": (on[0]["census_basis"] or {}).get("at") if on else None,
                    "colleges": len(on), "programs": sum(c["census_programs"] for c in on),
                    "passing": sum(c["census_passing"] for c in on), "gap": sum(c["census_gap"] for c in on)}
+    # S761 (Sam, 2026-12-01: "Load, don't hold"): an SLO read waits only where a queue row holds the college and
+    # nothing is loaded on its Active programs (kb/loaded_outranks_notes.py); a queue row beside loaded courses is an
+    # old verdict to review, not a wait. Without a live count the row counts as waiting, as before.
+    import loaded_outranks_notes as LO  # noqa: E402
+    statewide["slo_waiting"] = sum(
+        1 for c in colleges if c["slo_queue"] and LO.nothing_loaded(
+            *((((lcol.get(str(c["id"])) or {}).get("outcomes") or {}).get(k)) for k in ("slo_courses_on_active", "objective_courses_on_active"))))
+    written_at = iso_now()
     import _cor_still_needed as COR  # noqa: E402  (COR still needed, S755: every college by what its COR needs)
-    cor_needed = COR.status(root, colleges, live, outcomes)
+    cor_needed = COR.status(root, colleges, live, outcomes, today=written_at[:10])
     dictionary, apis = parse_dictionary(root)
     tba = dict(TBA if not spot else {k: v for k, v in TBA.items() if k != "confidence"}, **outcome_reasons(outcome_hosts(root)))
     if live.get("state") == "read":
         tba = {k: v for k, v in tba.items() if k not in ("overall", "teachout_approved")}
     return {
         "schema": SCHEMA,
-        "written_at": iso_now(),
+        "written_at": written_at,
         "sources": {"universe": os.path.relpath(cw_path, root), "harvest": COLLEGE_DIR + "/<slug>/", "census": "kb/_harvest_gap_census.py (committed-files functions)",
                     "programs": PROGRAMS_DIR + "/<slug>.json (each cause's programs)", "slo_queue": SLO_QUEUE, "scouts": SCOUTS, "spot_checks": SPOT_CHECKS, "spot_check_comments": SPOT_README},
         "rule": dict(RULE, causes=census_words()["causes"], levers=census_words()["levers"]), "fields": FIELDS,

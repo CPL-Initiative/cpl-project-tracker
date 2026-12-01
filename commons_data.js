@@ -77,6 +77,16 @@
   }
   /* The SLO read queue's state in words (COBIx on #3510, A5): "held" is an insider word, said as paused. */
   function sloState(st) { return st === "held" ? "paused" : st === "none" ? "has nothing to read" : String(st || ""); }
+  /* Loaded outranks a note (S761; Sam, 2026-12-01: "Load, don't hold"; kb/loaded_outranks_notes.py): the live counts of
+     SLO and objective courses on the college's Active programs, misfiled rows already left out by the live read. A queue
+     row speaks for a college only while nothing is loaded; beside loaded courses it is an old verdict to review. */
+  function outlineCounts(M, c) {
+    var lv = liveOf(M, c), pc = (lv && lv.program_courses) || {}, oc = (lv && lv.outcomes) || {};
+    return { of: pc.active_courses, slo: oc.slo_courses_on_active || 0, obj: oc.objective_courses_on_active || 0, live: !!lv };
+  }
+  function loadedOn(M, c) { var n = outlineCounts(M, c); return n.slo > 0 || n.obj > 0; }
+  /* A date-only "on" is read at noon UTC, so the Pacific day stays the day the note was written. */
+  function oldVerdict(q) { return "loaded; old verdict to review (" + [q.on ? day(/^\d{4}-\d\d-\d\d$/.test(q.on) ? q.on + "T12:00:00Z" : q.on) : "", q.by].filter(Boolean).join(", ") + ")"; }
   function costPer(c) { return c.cost_usd != null && c.passed_at_read ? c.cost_usd / c.passed_at_read : null; }
   /* A stamp in Pacific time with its hour; a bare date (the SLO queue's "on") is a calendar day and is shown as one. */
   function when(v) {
@@ -118,7 +128,7 @@
     recent: { word: "Collected within a month", test: function (c, M) { return ageOf(c, M) === "recent"; } },
     stale: { word: "Collected more than a month ago", test: function (c, M) { return ageOf(c, M) === "stale"; } },
     gaps: { word: "Programs still to pass", test: function (c) { return c.harvested && prOf(c).gap > 0; } },
-    slo: { word: "SLO read waiting", test: function (c) { return !!c.slo_queue; } },
+    slo: { word: "SLO read waiting", test: function (c, M) { return !!c.slo_queue && !loadedOn(M || VIEW.M, c); } },
     scouted: { word: "Scouted for a wave", test: function (c) { return !!c.scout; } },
     noncredit: { word: "Continuing education", test: function (c) { return c.kind === "continuing_education"; } },
     strong: { word: "Confidence strong", test: function (c) { return level(c) === "strong"; } },
@@ -150,14 +160,16 @@
     var P = prOf(c);
     return P.gap === 0 ? "done" : "progress";
   }
-  /* A college's course outline state, from the database count: done when SLOs and objectives sit on every course in
-     its Active programs; stuck when its SLO read has nothing to read or is paused (the file's own reason is the fix). */
+  /* A college's course outline state, from the database count, loaded counts first (S761; the same rule as
+     kb/loaded_outranks_notes.py state()): done when SLOs and objectives sit on every course in its Active programs;
+     progress when any are loaded; stuck only when nothing is loaded and its SLO read has nothing to read or is paused
+     (the file's own reason is the fix). */
   function outlineState(M, c) {
     if (!c) return "";
-    var q = c.slo_queue;
+    var n = outlineCounts(M, c), q = c.slo_queue;
+    if (n.of > 0 && n.slo >= n.of && n.obj >= n.of) return "done";
+    if (n.slo > 0 || n.obj > 0) return "progress";
     if (q && (q.state === "none" || q.state === "held")) return "stuck";
-    var lv = liveOf(M, c), pc = (lv && lv.program_courses) || {}, oc = (lv && lv.outcomes) || {};
-    if (pc.active_courses > 0 && oc.slo_courses_on_active >= pc.active_courses && oc.objective_courses_on_active >= pc.active_courses) return "done";
     return "progress";
   }
   /* The fix a stuck college waits on, in the file's own words. */
@@ -301,7 +313,7 @@
         : { v: "TBA", l: "Collection freshness", d: "The file gives no freshness thresholds (rule.age_days), so no capture's age is read.", tba: true },
       ny && n("reread") ? { f: "reread", v: fmt(n("reread")), l: "Needs a " + yearWords(ny) + " re-read", d: "Collected, but the committed capture read an earlier catalog year." } : null,
       slosTile(M),
-      { f: "slo", v: fmt(n("slo")), l: "Student learning outcome (SLO) read waiting", d: "Colleges whose public pages print no SLOs, or whose SLO read is paused or waiting on a reader." },
+      { f: "slo", v: fmt(n("slo")), l: "Student learning outcome (SLO) read waiting", d: "Colleges with no SLOs or objectives loaded on their Active programs whose SLO read has a queue verdict: the pages print none, the read is paused, or it waits on a reader." },
       { f: "scouted", v: fmt(n("scouted")), l: "Scouted for a wave", d: "Colleges whose catalog host was checked ahead of a collection wave, " + fmt(S.scout_barrier) + " with an access barrier. Not a completeness score." },
       cp == null ? { v: "TBA", l: "Read cost per passing program", d: "No committed read receipt carries a cost yet.", tba: true }
         : { v: "$" + cp.toFixed(3), l: "Read cost per passing program", d: costWords(S) },
@@ -573,7 +585,7 @@
       c.read_kind === "capture_preview" ? el("span", { cls: "cdd-of", text: "Read on a pull request branch" }) : null] : [el("span", { cls: "cdd-quiet", text: "Not yet" })]);
     var cp = costPer(c);
     var flags = [];
-    if (c.slo_queue) flags.push("SLO read " + sloState(c.slo_queue.state));
+    if (c.slo_queue) flags.push(loadedOn(M, c) ? "SLOs " + oldVerdict(c.slo_queue) : "SLO read " + sloState(c.slo_queue.state));
     if (c.scout) flags.push("Scouted: " + String(c.scout.recommendation || "").replace(/_/g, " ") + (c.scout.challenge && c.scout.challenge !== "none" ? ", " + c.scout.challenge : ""));
     var open = String(S.open) === String(c.id);
     var word = el("button", { type: "button", cls: "cmn-word cdd-name", "data-expand": String(c.id), "aria-expanded": open ? "true" : "false",
@@ -739,7 +751,12 @@
     L.push(pr);
 
     var slo = { key: "slo", group: "Collected", label: "Course student learning outcomes (SLOs)", held: !!c.slo_queue, src: "kb/course_outcomes/queue.json", tba: lv ? "" : gone || tbaOf(M, "slo") };
-    if (c.slo_queue) {
+    if (c.slo_queue && lv && loadedOn(M, c)) {
+      /* Live counts on the card outrank the queue row (S761): no paused or held word beside loaded courses. */
+      slo.state = "SLOs " + oldVerdict(c.slo_queue);
+      slo.note = c.slo_queue.why ? "The old verdict said: " + c.slo_queue.why : "";
+      if (c.slo_queue.on) slo.stamp = { at: c.slo_queue.on, kind: "old verdict" };
+    } else if (c.slo_queue) {
       slo.state = "SLO read " + sloState(c.slo_queue.state);
       slo.note = c.slo_queue.why || "";
       if (c.slo_queue.on) slo.stamp = { at: c.slo_queue.on, kind: "queued" };
@@ -819,7 +836,7 @@
     });
     if (c.scout && ((c.scout.challenge && c.scout.challenge !== "none") || c.scout.recommendation === "blocked"))
       G.push("Source scout: " + words(c.scout.challenge && c.scout.challenge !== "none" ? c.scout.challenge : c.scout.recommendation) + " (recommends " + words(c.scout.recommendation) + ")");
-    if (c.slo_queue) G.push("Course SLOs, SLO read " + sloState(c.slo_queue.state) + (c.slo_queue.why ? ": " + c.slo_queue.why : ""));
+    if (c.slo_queue && !loadedOn(M, c)) G.push("Course SLOs, SLO read " + sloState(c.slo_queue.state) + (c.slo_queue.why ? ": " + c.slo_queue.why : ""));
     var sp = c.spot_check;
     if (sp && sp.held) G.push("Display held: " + sp.differs + " spot-checked records differ from the catalog");
     else if (sp && sp.differs === 1) G.push("One spot-checked record differs from the catalog");
@@ -1718,7 +1735,7 @@
     var H = C.headline || {};
     sec.appendChild(el("p", { cls: "cdd-sortline", id: "cdd-cor-sum", text: "SLOs are on file for " + fmt(H.slo_on_active) + " and objectives for " + fmt(H.obj_on_active) + " of the " + fmt(H.active) + " courses in Active programs, "
       + liveWords(M) + ". Course SLOs are on file at " + fmt(H.slo_colleges) + " of " + fmt(H.colleges) + " colleges, and objectives at " + fmt(H.obj_colleges) + ". "
-      + "A college's SLO count can include courses outside Active programs, so the rows do not add up to those figures. Hand over a COR file or link on a college's row." }));
+      + "Each row counts the courses on the college's Active programs, from the same database count. Hand over a COR file or link on a college's row." }));
     var nav = el("ul", { cls: "cdd-cor-nav", "aria-label": "The groups" });
     C.groups.forEach(function (g) {
       if (!g.count) return;
@@ -1740,20 +1757,20 @@
       var body = el("tbody", null, g.colleges.map(function (r) {
         var c = byId(M, r.id), w = c ? el("button", { type: "button", cls: "cmn-word cdd-name", "data-cor-college": r.slug || String(r.id), text: r.college }) : el("span", { text: r.college });
         if (c) w.addEventListener("click", function () { openPanel(c.id, null); });
-        var what = [r.note || "", r.route ? "Route: " + r.route + (r.confidence != null ? " (confidence " + r.confidence + " of 100)." : ".") : ""].filter(Boolean).join(" ");
+        var what = [r.figures || "", r.note || "", r.route ? "Route: " + r.route + (r.confidence != null ? " (confidence " + r.confidence + " of 100)." : ".") : ""].filter(Boolean).join(" ");
         var hw = c ? handoverWord(M, r.college, "Hand over a COR") : null;
         return el("tr", { "data-cor-row": r.college }, [
           el("th", { scope: "row", "data-label": "College" }, [w, r.system ? el("span", { cls: "cdd-dist", text: r.system }) : null]),
           el("td", { "data-label": "Courses in Active programs", cls: "cdd-num", text: r.courses == null ? "TBA" : fmt(r.courses) }),
-          el("td", { "data-label": "Courses with SLOs", cls: "cdd-num", text: fmt(r.slo) }),
-          el("td", { "data-label": "Courses with objectives", cls: "cdd-num", text: fmt(r.obj) }),
+          el("td", { "data-label": "Active courses with SLOs", cls: "cdd-num", text: fmt(r.slo) }),
+          el("td", { "data-label": "Active courses with objectives", cls: "cdd-num", text: fmt(r.obj) }),
           el("td", { "data-label": "What is known", cls: "cdd-of" }, [what, r.url && isHttp(r.url) ? el("span", { cls: "cdd-dist", text: r.url }) : null,
             hw ? el("span", { cls: "cdd-dsword" }, [hw]) : null])]);
       }));
       var table = el("table", { cls: "cdd-table cdd-cor-table" }, [
         el("caption", { cls: "cdd-sr", text: g.title + ": each college, its courses in Active programs, its courses with SLOs and with objectives, and what is known" }),
         el("colgroup", null, [el("col", { cls: "cdd-c-cc" }), el("col", { cls: "cdd-c-cn" }), el("col", { cls: "cdd-c-cn" }), el("col", { cls: "cdd-c-cn" }), el("col", { cls: "cdd-c-cw" })]),
-        el("thead", null, [el("tr", null, ["College", "Courses in Active programs", "Courses with SLOs", "Courses with objectives", "What is known"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
+        el("thead", null, [el("tr", null, ["College", "Courses in Active programs", "Active courses with SLOs", "Active courses with objectives", "What is known"].map(function (h) { return el("th", { scope: "col", text: h }); }))]), body]);
       gs.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": g.title, tabindex: "0" }, [table]));
       sec.appendChild(gs);
     });

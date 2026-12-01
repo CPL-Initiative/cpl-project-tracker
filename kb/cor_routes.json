@@ -14,7 +14,7 @@
         { "college": "Fullerton College", "note": "North Orange district; Sam is trying it himself.", "source": "Sam, 2026-11-29 spec, G", "on": "2026-11-29" },
         { "college": "North Orange Continuing Education", "note": "North Orange district; Sam is trying it himself.", "source": "Sam, 2026-11-29 spec, G", "on": "2026-11-29" } ] },
     { "id": "laccd", "letter": "B", "title": "The Los Angeles district's COR library",
-      "next": "Load the district library's reader (built and merged in pull request 3979). The library answers plain reads with no sign-in and needs no district request.",
+      "next": "COBI reads the district library with the reader merged in pull request 3979; the library answers plain reads with no sign-in and needs no district request. A college with SLOs loaded moves to the on-file groups, its remaining gap on its row.",
       "url": "https://portalapi-laccd.elumenapp.com/public/courses",
       "colleges": [
         { "college": "East Los Angeles College", "source": "Sam, 2026-11-29 spec, B; kb/cdc_integrations.json laccd_outline_library", "on": "2026-11-29" },
@@ -27,7 +27,7 @@
         { "college": "Los Angeles Valley College", "source": "Sam, 2026-11-29 spec, B", "on": "2026-11-29" },
         { "college": "West Los Angeles College", "source": "Sam, 2026-11-29 spec, B", "on": "2026-11-29" } ] },
     { "id": "elumen_live", "letter": "C", "title": "eLumen, live catalogs: COBI collects as Sam's delegate",
-      "next": "COBI reads each college's eLumen pages with eLumen's guest sign-in, as Sam's delegate; no other bot may. None of these has SLOs loaded yet.",
+      "next": "COBI reads each college's eLumen pages with eLumen's guest sign-in, as Sam's delegate; no other bot may. A college with SLOs loaded moves to the on-file groups, its remaining gap on its row.",
       "colleges": [
         { "college": "Bakersfield College", "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/about-bc", "source": "Sam, 2026-11-29 spec, C", "on": "2026-11-29" },
         { "college": "West Valley College", "url": "https://westvalley.elumenapp.com/public/", "source": "Sam, 2026-11-29 spec, C", "on": "2026-11-29" },
@@ -65,7 +65,7 @@
         { "college": "Cosumnes River College", "source": "Sam, 2026-11-29 spec, D", "on": "2026-11-29" },
         { "college": "Folsom Lake College", "source": "Sam, 2026-11-29 spec, D", "on": "2026-11-29" } ] },
     { "id": "cor_found", "letter": "E", "title": "A public COR found, reader not loaded",
-      "next": "Record each route in the registry from its trial, then load the reader. The registry still reads not found for these.",
+      "next": "Record each route in the registry from its trial, then run a reader over it, one pull request per route. The registry still reads not found for these.",
       "colleges": [
         { "college": "Long Beach City College", "cor_system": "courseleaf", "route": "CourseLeaf public CORs, lbcc-public.courseleaf.com/courses/{code}/", "confidence": 85, "source": "Sam, 2026-11-29 spec, E; COBI's trial of November 28", "on": "2026-11-28" },
         { "college": "Foothill College", "cor_system": "courseleaf", "route": "CourseLeaf CORs, catalog.foothill.edu/course-outlines/{CODE}/", "confidence": 95, "source": "Sam, 2026-11-29 spec, E", "on": "2026-11-28" },
