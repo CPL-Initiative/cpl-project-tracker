@@ -1,7 +1,7 @@
 {
  "_what": "Daily model spend by UTC day, pasted by hand from billing (no billing credentials live in the repo). api: Claude Console API totals. topups: Claude Code auto-reload top-ups on the day credit was bought, which can lag use by a day. notes: a word on a day. partial: a day not yet over when pasted.",
  "_source": "Sam, pasted in session S661, 2026-11-15 (the Commons ETA clock mock, #3360)",
- "updated": "2026-11-29",
+ "updated": "2026-12-01",
  "api": {
   "2026-10-17": 527.31,
   "2026-10-18": 68.63,
@@ -96,7 +96,8 @@
   "2026-11-26": 1.93,
   "2026-11-27": 2.72,
   "2026-11-28": 0.91,
-  "2026-11-29": 5.69
+  "2026-11-29": 8.02,
+  "2026-11-30": 11.83
  },
  "runner_runs": {
   "38322747831": {
@@ -1514,15 +1515,125 @@
    "usd": 0.64,
    "day": "2026-11-29"
   },
+  "46254428490": {
+   "college": "allan_hancock",
+   "usd": 0.69,
+   "day": "2026-11-29"
+  },
   "46256358412": {
    "college": "merced",
    "usd": 0.84,
+   "day": "2026-11-29"
+  },
+  "46297780396": {
+   "college": "san_joaquin_delta",
+   "usd": 0.82,
+   "day": "2026-11-29"
+  },
+  "46310511808": {
+   "college": "san_joaquin_delta",
+   "usd": 0.37,
    "day": "2026-11-29"
   },
   "46313940813": {
    "college": "san_joaquin_delta",
    "usd": 0.0,
    "day": "2026-11-29"
+  },
+  "46322570435": {
+   "college": "el_camino",
+   "usd": 0.45,
+   "day": "2026-11-29"
+  },
+  "46326569714": {
+   "college": "el_camino",
+   "usd": 0.0,
+   "day": "2026-11-30"
+  },
+  "46367321840": {
+   "college": "lake_tahoe_community",
+   "usd": 0.05,
+   "day": "2026-11-30"
+  },
+  "46367340730": {
+   "college": "palo_verde",
+   "usd": 0.04,
+   "day": "2026-11-30"
+  },
+  "46368778147": {
+   "college": "reedley",
+   "usd": 2.31,
+   "day": "2026-11-30"
+  },
+  "46368782907": {
+   "college": "oxnard",
+   "usd": 0.88,
+   "day": "2026-11-30"
+  },
+  "46370268608": {
+   "college": "cypress",
+   "usd": 0.07,
+   "day": "2026-11-30"
+  },
+  "46371045074": {
+   "college": "college_of_marin",
+   "usd": 0.77,
+   "day": "2026-11-30"
+  },
+  "46371534361": {
+   "college": "grossmont",
+   "usd": 0.19,
+   "day": "2026-11-30"
+  },
+  "46372535883": {
+   "college": "san_jose_city",
+   "usd": 0.52,
+   "day": "2026-11-30"
+  },
+  "46373479335": {
+   "college": "merritt",
+   "usd": 0.47,
+   "day": "2026-11-30"
+  },
+  "46373520837": {
+   "college": "southwestern",
+   "usd": 0.91,
+   "day": "2026-11-30"
+  },
+  "46373735661": {
+   "college": "coastline_community",
+   "usd": 0.73,
+   "day": "2026-11-30"
+  },
+  "46374790877": {
+   "college": "napa_valley",
+   "usd": 0.07,
+   "day": "2026-11-30"
+  },
+  "46377927773": {
+   "college": "chabot",
+   "usd": 0.17,
+   "day": "2026-11-30"
+  },
+  "46378934113": {
+   "college": "pasadena_city",
+   "usd": 0.42,
+   "day": "2026-11-30"
+  },
+  "46378974635": {
+   "college": "santa_barbara_city",
+   "usd": 1.12,
+   "day": "2026-11-30"
+  },
+  "46477364877": {
+   "college": "crafton_hills",
+   "usd": 2.14,
+   "day": "2026-11-30"
+  },
+  "46481236800": {
+   "college": "orange_coast",
+   "usd": 0.97,
+   "day": "2026-11-30"
   }
  },
  "runner_since": "2026-11-17",

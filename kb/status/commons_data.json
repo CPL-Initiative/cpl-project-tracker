@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-30T18:18:13Z",
+ "written_at": "2026-12-01T06:43:26Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -174,8 +174,8 @@
   "cost_usd": 1355.74,
   "passed_at_read": 16718,
   "cost_receipts": 118,
-  "spent_usd": 1254.88,
-  "spent_runs": 285,
+  "spent_usd": 1269.04,
+  "spent_runs": 307,
   "spent_since": "2026-11-17",
   "slo_waiting": 8,
   "scouted": 11,
