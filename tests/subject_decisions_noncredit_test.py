@@ -164,7 +164,9 @@ changed = sorted(k for k in after if [x for i, x in enumerate(after[k]) if i != 
 listed = sorted(k for k in after if after[k][NCD])
 # The rows that already list a person's noncredit decision in the committed file (live saves the daily sync carries,
 # such as Sam's Cerritos AED of 2026-11-22) list it here too; only the injected rows may be added beside them.
-real = sorted({(d["college"], d["code"]) for d in committed.get("decisions") or [] if str(d.get("band", "")).startswith("nc:")})
+# A live save on a code the titles file has no row for (Hartnell HSE among the 377 of 2026-11-30) has no row to list.
+real = sorted({(d["college"], d["code"]) for d in committed.get("decisions") or [] if str(d.get("band", "")).startswith("nc:")}
+              & set(after))
 # The injected Pierce OLD decision adds one applied decision only while no live save holds the same key: a person
 # saved that very key on 2026-11-26 (synced by the daily run of 2026-11-27), and the committed titles already count it.
 _PIERCE = "SUBJ:los_angeles_pierce|OLD|nc:courses-for-older-adults"
@@ -209,9 +211,15 @@ finally:
     os.rmdir(tmp)
 rec = {(c["slug"], r["code"]): r for c in rb["colleges"] for r in c["rows"]}
 old_rec = {(c["slug"], r["code"]): r for c in json.load(open(os.path.join(ROOT, R.OUT), encoding="utf-8"))["colleges"] for r in c["rows"]}
+# Since the 377 saves of 2026-11-30 synced (S759), Pierce OLD is decided live, so the committed recommendations may
+# already leave it out; and El Camino NENG is among the 377. "Stand where nobody did" reads every row no save names.
+_decided = {(d["college"], d["code"]) for d in (committed.get("decisions") or []) + NC_DECS}
+_free = [k for k in old_rec if k not in _decided]
 check("(3) ⭐ the recommendations stop for the part a person decided, and stand where nobody did",
-      ("los_angeles_pierce", "OLD") in old_rec and ("los_angeles_pierce", "OLD") not in rec
-      and rec.get(("el_camino", "NENG")) == old_rec.get(("el_camino", "NENG")))
+      (("los_angeles_pierce", "OLD") in old_rec or _PIERCE in {d.get("key") for d in committed.get("decisions") or []})
+      and ("los_angeles_pierce", "OLD") not in rec
+      and bool(_free) and all(rec.get(k) == old_rec[k] for k in _free),
+      json.dumps([k for k in _free if rec.get(k) != old_rec[k]][:6]))
 
 # ── (4) the mint ─────────────────────────────────────────────────────────────
 inp0 = pmf.fixture()

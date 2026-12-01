@@ -123,9 +123,12 @@ function sidebarRows(x) {
   const ax2 = Array.from(t2.d.querySelectorAll("#cmf-eta-collect .cmf-axis-x2 span")).map(txt), th2 = txt(t2.d.querySelectorAll(".cmf-eta .cmf-stat thead th")[2]);
   check("(6) on the census day the axis and the column say today", ax2.indexOf(shortDay(lastN) + " today") >= 0 && th2 === "Today" && /from today's census/.test(txt(t2.d.querySelector(".cmf-eta .cmf-stat caption"))), [ax2, th2]);
 
-  const CUR_KEYS = ["exhibit", "course", "cr", "subjects", "subject_work"];   // the widget's CUR_REFS
-  // (7) a fixture of the committed pairs through Nov 30, so Nov 19 sits inside the 30-day window on every data day
-  const HP = JSON.parse(JSON.stringify(HIST)); Object.keys(HP.pairs).forEach((k) => { if (k > "2026-11-30") delete HP.pairs[k]; });
+  // The widget's CUR_REFS less subject_work, which is credit only (Sam, 2026-11-30, 1:55 PM PT): it never joins the
+  // pace behind the date or Left, so the expected date reads the four dated references alone.
+  const CUR_KEYS = ["exhibit", "course", "cr", "subjects"];
+  // (7) a pinned fixture of the pairs through Nov 30 (tests/fixtures), so Nov 19 sits inside the 30-day window and a
+  // daily run that restamps a past day (2026-12-01 stamped subject_work back to Nov 28) cannot move the expectation
+  const HP = JSON.parse(JSON.stringify(HIST)); HP.pairs = J("tests/fixtures/commons_history_pairs_2026-11-30.json").pairs;
   const pk = Object.keys(HP.pairs).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort(), pN = dnum(pk[pk.length - 1]);
   const pv = (n, k) => { const r = HP.pairs[new Date(n * 86400000).toISOString().slice(0, 10)]; return r && r[k]; };
   let s30 = 0, cnt = 0, nov19 = 0;
