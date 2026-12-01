@@ -126,6 +126,10 @@ for v in "${CPL_VAULT_ROOT:-}" ../CPLBrain ../COG-second-brain; do
 done
 if [ -n "$SHEETS" ]; then
   run "open-asks sheet coverage" "CPL_TRACKER_ROOT=\"$PWD\" python3 \"$SHEETS/_build_open_asks_decision_sheet.py\" --check >/dev/null"
+elif [ "${CPL_VAULT_CHECKED_ELSEWHERE:-}" = 1 ]; then
+  # CI's fast job sets this (S761): a GitHub runner holds only the tracker, and the vault's own CI
+  # (CPLBrain decision-sheets.yml) runs this coverage check. Everywhere else a missing vault still fails.
+  printf '%-46s %s\n' "open-asks sheet coverage" "notice only: the vault's own CI checks it (CPL_VAULT_CHECKED_ELSEWHERE=1)"
 else
   printf '%-46s %s\n' "open-asks sheet coverage" "NOT RUN: the vault is not beside the tracker (attach CPLBrain, or set CPL_VAULT_ROOT)"
   fail=1

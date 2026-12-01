@@ -2766,6 +2766,10 @@ jobs:
       - name: Fast-set selection and the main-only-merge check
         if: matrix.shard == 3
         run: python3 tests/ci_fast_select_test.py
+      # The fast job's data checks on a runner with no vault: a notice there, a failure everywhere else (S761, #4050).
+      - name: check_generated.sh's vault line in CI
+        if: matrix.shard == 3
+        run: python3 tests/check_generated_vault_absent_test.py
       - name: COBIx merge decision and its workflow
         if: matrix.shard == 3
         run: python3 tests/cobix_merge_test.py
@@ -3115,7 +3119,10 @@ jobs:
           echo "$(grep -c . "$RUNNER_TEMP/js.txt" || true) jsdom file(s) passed"
       - name: The data checks (generated files current)
         if: ${{ !cancelled() }}
-        # A fresh checkout holds nothing to stage, so the check reads the PR's tree as committed.
+        # A fresh checkout holds nothing to stage, so the check reads the PR's tree as committed. The runner holds
+        # no vault, so the open-asks coverage line is a notice here; the vault's own CI runs it (S761: #4050).
+        env:
+          CPL_VAULT_CHECKED_ELSEWHERE: 1
         run: bash scripts/check_generated.sh
 
   test:
