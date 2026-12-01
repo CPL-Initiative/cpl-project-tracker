@@ -2,21 +2,21 @@
  "college": "Norco College",
  "programs": 161,
  "with_closed_list": 150,
- "found": 147,
- "extracted": 147,
+ "found": 152,
+ "extracted": 152,
  "errors": 0,
  "passed_machine_checks": 140,
  "failed": {
-  "coverage": 0,
+  "coverage": 5,
   "invented": 0,
   "arithmetic": 7,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 1.16,
- "cost_usd_filed": 10.13,
- "cost_per_program": 0.0689,
- "extract_calls": 12,
+ "cost_usd_run": 0.2,
+ "cost_usd_filed": 10.33,
+ "cost_per_program": 0.068,
+ "extract_calls": 5,
  "extract_failed": [],
  "not_found": [
   {
@@ -75,5 +75,5 @@
    "status": "Active"
   }
  ],
- "run": "45964327019"
+ "run": "46619426553"
 }

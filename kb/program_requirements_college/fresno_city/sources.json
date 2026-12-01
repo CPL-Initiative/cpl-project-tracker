@@ -4679,15 +4679,38 @@
   "title": "Theatre Arts",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Theatre-Arts-Programs/6788",
+   "title": "Theatre Arts for Transfer, Associate in Arts - Major #5445",
+   "h1": "Theatre Arts for Transfer, Associate in Arts - Major #5445",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1889,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Theatre-Arts-Programs/6788",
+    "title": "Theatre Arts for Transfer, Associate in Arts - Major #5445",
+    "h1": "Theatre Arts for Transfer, Associate in Arts - Major #5445",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 145 of 168 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -5060,15 +5083,38 @@
   "title": "Studio Arts",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Art-Programs/6511",
+   "title": "Studio Arts for Transfer, Associate in Arts - Major #5250",
+   "h1": "Studio Arts for Transfer, Associate in Arts - Major #5250",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3899,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Art-Programs/6511",
+    "title": "Studio Arts for Transfer, Associate in Arts - Major #5250",
+    "h1": "Studio Arts for Transfer, Associate in Arts - Major #5250",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 145 of 168 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -5076,15 +5122,38 @@
   "title": "Anthropology",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Anthropology-Programs/6498",
+   "title": "Anthropology for Transfer, Associate in Arts - Major #7150",
+   "h1": "Anthropology for Transfer, Associate in Arts - Major #7150",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3633,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Anthropology-Programs/6498",
+    "title": "Anthropology for Transfer, Associate in Arts - Major #7150",
+    "h1": "Anthropology for Transfer, Associate in Arts - Major #7150",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 145 of 168 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -6660,15 +6729,38 @@
   "title": "Geography",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Geography-Programs/6680",
+   "title": "Geography for Transfer, Associate in Arts - Major #6072",
+   "h1": "Geography for Transfer, Associate in Arts - Major #6072",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3035,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Geography-Programs/6680",
+    "title": "Geography for Transfer, Associate in Arts - Major #6072",
+    "h1": "Geography for Transfer, Associate in Arts - Major #6072",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 145 of 168 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -8469,15 +8561,38 @@
   "title": "MC3 Pre-Apprenticeship",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Pre-Apprenticeship-Programs/7074",
+   "title": "MC3 Pre-Apprenticeship, Certificate of Completion - Major #9241",
+   "h1": "MC3 Pre-Apprenticeship, Certificate of Completion - Major #9241",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1258,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 166 of 191 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Pre-Apprenticeship-Programs/7074",
+    "title": "MC3 Pre-Apprenticeship, Certificate of Completion - Major #9241",
+    "h1": "MC3 Pre-Apprenticeship, Certificate of Completion - Major #9241",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 145 of 168 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {

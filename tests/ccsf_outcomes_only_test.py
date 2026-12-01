@@ -562,9 +562,11 @@ for slug, name in (("saddleback", sbh["index"]), ("rio_hondo", "index_4488223971
         read.variant_mix, read.folded_pair = _vm, _fp
     drops[slug] = {"wanted": len(kept), "variant": sorted(by_variant), "folded": sorted(every - kept - by_variant)}
 check("7 no code Saddleback's or Rio Hondo's records want drops to the honors-or-lab rule; the folded-code rule drops "
-      "Rio Hondo's HOND 045 alone (Saddleback 1,301 wanted, Rio Hondo 946)",
+      "Rio Hondo's HOND 045 alone (Saddleback 1,301 wanted, Rio Hondo 956)",
+      # Rio Hondo 946 to 956 (S759): the lookup read filed seven noncredit programs with no closed list, and they
+      # name ten courses the index holds an outline for (NART 291 to 294, NBAS 016 to 019, NBIZ 038 and 039).
       drops == {"saddleback": {"wanted": 1301, "variant": [], "folded": []},
-                "rio_hondo": {"wanted": 946, "variant": [], "folded": ["HOND 045"]}}, drops)
+                "rio_hondo": {"wanted": 956, "variant": [], "folded": ["HOND 045"]}}, drops)
 
 failed = [r for r in results if not r[1]]
 for name, ok, why in results:

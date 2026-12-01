@@ -3120,15 +3120,38 @@
   "title": "Pre-Engineering",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5221",
+   "title": "Pre-Engineering - Associate of Science Degree - NAS763, NAS765 (CaI-GETC)",
+   "h1": "Pre-Engineering - Associate of Science Degree - NAS763, NAS765 (CaI-GETC)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2008,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5221",
+    "title": "Pre-Engineering - Associate of Science Degree - NAS763, NAS765 (CaI-GETC)",
+    "h1": "Pre-Engineering - Associate of Science Degree - NAS763, NAS765 (CaI-GETC)",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 87,
+   "below_floor": "the matcher found 60 of 67 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -4199,15 +4222,38 @@
   "title": "Computerized Numerical Control Operator",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5160",
+   "title": "Computerized Numerical Control Operator - Certificate of Completion - NCC8019",
+   "h1": "Computerized Numerical Control Operator - Certificate of Completion - NCC8019",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1116,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5160",
+    "title": "Computerized Numerical Control Operator - Certificate of Completion - NCC8019",
+    "h1": "Computerized Numerical Control Operator - Certificate of Completion - NCC8019",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 87,
+   "below_floor": "the matcher found 60 of 67 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -4360,15 +4406,38 @@
   "title": "Financial Literacy",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5193",
+   "title": "Financial Literacy - Certificate of Competency - NCC8015",
+   "h1": "Financial Literacy - Certificate of Competency - NCC8015",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1074,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5193",
+    "title": "Financial Literacy - Certificate of Competency - NCC8015",
+    "h1": "Financial Literacy - Certificate of Competency - NCC8015",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 87,
+   "below_floor": "the matcher found 60 of 67 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -5031,15 +5100,38 @@
   "title": "Beginning American College English",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5142",
+   "title": "Beginning American College English - Certificate of Competency - NCC8028",
+   "h1": "Beginning American College English - Certificate of Competency - NCC8028",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1194,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5142",
+    "title": "Beginning American College English - Certificate of Competency - NCC8028",
+    "h1": "Beginning American College English - Certificate of Competency - NCC8028",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 87,
+   "below_floor": "the matcher found 60 of 67 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -5379,15 +5471,38 @@
   "title": "Noncredit Essential Fusion 360",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5215",
+   "title": "Non-Credit Essential Fusion 360 - Certificate of Completion - NCC8045",
+   "h1": "Non-Credit Essential Fusion 360 - Certificate of Completion - NCC8045",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 0.75
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1201,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 31 of 67 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://rccd.curriqunet.com/catalog/alias/nc-catalog/iq/5367/5467/5215",
+    "title": "Non-Credit Essential Fusion 360 - Certificate of Completion - NCC8045",
+    "h1": "Non-Credit Essential Fusion 360 - Certificate of Completion - NCC8045",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 87,
+   "below_floor": "the matcher found 60 of 67 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {

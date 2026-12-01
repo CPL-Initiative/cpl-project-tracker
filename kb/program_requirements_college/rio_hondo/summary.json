@@ -2,21 +2,21 @@
  "college": "Rio Hondo College",
  "programs": 321,
  "with_closed_list": 301,
- "found": 288,
- "extracted": 288,
+ "found": 295,
+ "extracted": 295,
  "errors": 0,
- "passed_machine_checks": 276,
+ "passed_machine_checks": 279,
  "failed": {
-  "coverage": 1,
+  "coverage": 8,
   "invented": 0,
-  "arithmetic": 11,
+  "arithmetic": 8,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.05,
- "cost_usd_filed": 18.55,
- "cost_per_program": 0.0644,
- "extract_calls": 1,
+ "cost_usd_run": 0.28,
+ "cost_usd_filed": 18.84,
+ "cost_per_program": 0.0639,
+ "extract_calls": 7,
  "extract_failed": [],
  "not_found": [
   {
@@ -38,11 +38,12 @@
     "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
-     "body": 19130,
-     "content": 19130,
+     "body": 19200,
+     "content": 19200,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -69,7 +70,8 @@
      "content": 9093,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -146,11 +148,12 @@
     "why": "a candidate, lost to a program the page names more fully",
     "error": null,
     "chars": {
-     "body": 9639,
-     "content": 9639,
+     "body": 9779,
+     "content": 9779,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -209,5 +212,5 @@
    "status": "Active"
   }
  ],
- "run": "44688858512"
+ "run": "46616626590"
 }

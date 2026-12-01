@@ -2,21 +2,21 @@
  "college": "Mt. San Antonio College",
  "programs": 469,
  "with_closed_list": 428,
- "found": 386,
- "extracted": 386,
+ "found": 402,
+ "extracted": 400,
  "errors": 0,
  "passed_machine_checks": 372,
  "failed": {
-  "coverage": 0,
+  "coverage": 14,
   "invented": 0,
   "arithmetic": 14,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.0,
- "cost_usd_filed": 22.09,
+ "cost_usd_run": 0.79,
+ "cost_usd_filed": 22.89,
  "cost_per_program": 0.0572,
- "extract_calls": null,
+ "extract_calls": 14,
  "extract_failed": [],
  "not_found": [
   {
@@ -322,38 +322,6 @@
    "status": "Active"
   },
   {
-   "control_number": "24284",
-   "title": "Computer Systems Technology",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-computer-systems-technology/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 1,
-    "why": "coarse net: the page's code tokens name 0 of 1 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3280,
-     "content": 50907,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Program Learning Outcomes",
-      363
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "24342",
    "title": "Interior Landscaping",
    "award": null,
@@ -641,38 +609,6 @@
    "status": "Active"
   },
   {
-   "control_number": "43754",
-   "title": "Registered Behavior Technician",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.mtsac.edu/programs/noncredit-programs/programsaz/vocational-programs/voc-registered-behavior-technician/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 0.0,
-    "net": 1,
-    "listed": 3,
-    "why": "coarse net: the page's code tokens name 1 of 3 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3484,
-     "content": 51350,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Program Learning Outcomes",
-      556
-     ]
-    ]
-   },
-   "status": "Approved"
-  },
-  {
    "control_number": "43777",
    "title": "Digital Media Specialist",
    "award": "Noncredit program",
@@ -709,5 +645,5 @@
    "status": "Approved"
   }
  ],
- "run": "46124747415"
+ "run": "46597165747"
 }
