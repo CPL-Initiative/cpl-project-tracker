@@ -262,16 +262,34 @@ select (select count(*) from act) active, (select count(*) from c) complete,
 
 # The whole harvest's counts, in one read (the Progress view's "The whole harvest" band). Programs
 # and courses are COCI's active ones; a record counts when it is an active program's.
-# A course is one (college, code key) and an SLO matches on that key: the code uppercased with its spaces
-# and hyphens removed, so "ANTH C141" and "ANTHC 141" are one course (d-course-key-normalized-s648; the
-# Commons data dashboard's code_key in kb/_commons_data_live.py reads the same key). An empty key is no course.
-COURSE_KEY_SQL = "upper(regexp_replace(%s, '[\\s-]+', '', 'g'))"
+# A course is one (college, course key) and an SLO matches on that key: kb/course_key.py's key, the code
+# uppercased with its spaces and hyphens removed and its leading zeros folded where the fold is unambiguous at
+# the college (S761, superseding d-course-key-normalized-s648: Solano's ACCT 1 and its outline's ACCT 001 are
+# one course; where two distinct codes in one source fold to one key, both keep the raw key). The Commons data
+# dashboard (kb/_commons_data_live.py) and the SLO scheduler's gap read the same key. An empty key is no course.
+# An outline row flagged misfiled (tenant_college_differs, control_number_conflict; kb/loaded_outranks_notes.py)
+# never counts as an SLO.
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import course_key as CK  # noqa: E402  (the one course key, S761)
+import loaded_outranks_notes as LO  # noqa: E402  (the misfiled flags, S761)
+COURSE_KEY_SQL = CK.COURSE_KEY_SQL
+FOLD_SQL = CK.FOLD_SQL
+MISFILED_SQL = "array[%s]::text[]" % ", ".join("'%s'" % f for f in LO.MISFILED_FLAGS)
 HARVEST_SQL = """with act as (select college, control_number from coci_college_programs where status = 'Active'),
 rec as (select r.record, r.checks, r.display from program_requirement_records r
         join act a on a.college = r.college and a.control_number = r.control_number),
-crs as (select distinct pc.college, """ + COURSE_KEY_SQL % "pc.course_code" + """ code_key from coci_program_courses pc
+pcr as (select distinct pc.college, """ + COURSE_KEY_SQL % "pc.course_code" + """ raw from coci_program_courses pc
         join act a on a.college = pc.college and a.control_number = pc.program_control_number
-        where """ + COURSE_KEY_SQL % "coalesce(pc.course_code, '')" + """ <> '')
+        where """ + COURSE_KEY_SQL % "coalesce(pc.course_code, '')" + """ <> ''),
+ocr as (select distinct o.college, o.kind, """ + COURSE_KEY_SQL % "o.course_code" + """ raw from course_outcomes o
+        where o.kind in ('slo', 'objective') and """ + COURSE_KEY_SQL % "coalesce(o.course_code, '')" + """ <> ''
+          and not (coalesce(o.flags, '{}'::text[]) && """ + MISFILED_SQL + """)),
+amb as (select college, """ + FOLD_SQL % "raw" + """ f from pcr group by 1, 2 having count(*) > 1
+        union select college, """ + FOLD_SQL % "raw" + """ f from (select distinct college, raw from ocr) x group by 1, 2 having count(*) > 1),
+crs as (select distinct p.college, case when m.f is null then """ + FOLD_SQL % "p.raw" + """ else p.raw end code_key
+        from pcr p left join amb m on m.college = p.college and m.f = """ + FOLD_SQL % "p.raw" + """),
+slo as (select distinct o.college, case when m.f is null then """ + FOLD_SQL % "o.raw" + """ else o.raw end code_key
+        from ocr o left join amb m on m.college = o.college and m.f = """ + FOLD_SQL % "o.raw" + """ where o.kind = 'slo')
 select (select count(*) from program_source_registry) colleges,
   (select count(*) from program_source_registry where catalog_url is not null) catalog_links,
   (select count(*) from program_source_registry where cor_access is not null) cms_links,
@@ -282,9 +300,7 @@ select (select count(*) from program_source_registry) colleges,
   (select count(*) from rec where record->'program' ? 'outcomes') plo_read,
   (select count(*) from rec where record->'program' ? 'careers') careers_read,
   (select count(*) from crs) program_courses,
-  (select count(*) from crs c where exists (select 1 from course_outcomes o
-      where o.college = c.college and """ + COURSE_KEY_SQL % "o.course_code" + """ = c.code_key
-        and o.kind = 'slo')) slo_courses;"""
+  (select count(*) from crs c join slo s on s.college = c.college and s.code_key = c.code_key) slo_courses;"""
 HARVEST_KEYS = ("colleges", "catalog_links", "cms_links", "ppm_links", "active_programs", "roep_programs",
                 "coci_compared", "plo_read", "careers_read", "program_courses", "slo_courses")
 WHOLE_PARTS = {"links": ("catalog", "cms", "ppm"), "roep": None, "coci": None,

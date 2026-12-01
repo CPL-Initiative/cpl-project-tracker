@@ -33,7 +33,8 @@ Allow-Once storm) ·
 [doctrine_provenance](docs/reference/doctrine_provenance.md) (the incidents
 behind these rules) · cobix_pr_loop ·
 [credential_watch_agent](docs/reference/credential_watch_agent.md) (the
-industry-credential watch) · [roep_display_structured_fields_design](docs/reference/roep_display_structured_fields_design.md) · `lanes/`.
+industry-credential watch) · [roep_display_structured_fields_design](docs/reference/roep_display_structured_fields_design.md)
+· [collection_rules](docs/reference/collection_rules.md) (the checklists behind the Collection rules) · `lanes/`.
 
 **Skills** (`.claude/skills/`) are pull-side too, fired by their own
 `description`, not by a pointer: **consult-doctrine** (what this repo
@@ -229,6 +230,21 @@ nobody finds; `unreferenced_offload` flags any that stop being.
    `supabase-migrate.yml` (`kb/migrations/.apply`; Sam, Sheet 74), which applies only from `main`, after the PR
    merges, never on a push to a `claude/**` branch (Sam, 2026-12-01), with no approval step. Worked examples:
    `docs/kb-notes/playbook-trail-crew-method-magic-audit.md`.
+
+### Collection rules, every dataset (Sam, 2026-12-01)
+
+Apply to catalogs, programs, courses, SLOs, objectives, credentials, skills, CRs and subjects, for every session and queue worker.
+
+- **Show me first.** Before a blocker, hold or question reaches Sam, open 2 or 3 real records or pages and confirm it is real. Put those examples in the ask, with your recommendation and one or two options. A false one is fixed, never queued.
+- **Load, don't hold.** Collected data loads now with a bare snake_case flag and a 0-100 confidence, so one filter on the flag removes the batch. Only hard stops skip a row. A stale queue row, verdict or note never hides it.
+- **Live counts beat notes.** "Done", "nothing needed" and "none loaded" come from live Active-program coverage, never a hand-kept list, a committed snapshot, or "a receipt names this college". A dated note with no recorded outcome reads "outcome not recorded".
+- **Nothing drops silently.** A loader counts and prints every skip with its reason; a row it cannot place is kept and flagged.
+- **Misfiled rows are kept, not counted.** A row flagged `tenant_college_differs` or `control_number_conflict` is left out of every loaded count.
+- **No typed-in figures.** A number on a page is computed from data, or says "as of" with its source.
+- **Fix a wrong rule at its source,** not its mistakes one by one. A hold built for one case is re-tested where it fires.
+- **One course key.** Uppercase, spaces and hyphens removed, leading zeros folded where the match is one to one (`ACCT 1` is `ACCT 001`). SQL, scheduler and pages share it.
+- **Sweep before a big kickoff.** One pass rechecks another's findings; report only, before any PR.
+Detail: [`docs/reference/collection_rules.md`](docs/reference/collection_rules.md).
 
 ## Naming & terminology (Sam's conventions — honor in all output)
 

@@ -10,6 +10,11 @@ census found SLOs on; a filed read left unloaded; the queue out of articulation 
 narrow recheck census hiding the wide census before it; and a verdict in queue.json that
 names no college or no reason.
 
+S761 (Sam, 2026-12-01: "Load, don't hold"; PR 1 of COBIx's stale-notes plan): a load receipt
+is done only when the live Active-program gap is 0 or the census says the outline prints no
+SLOs; a receipt with a gap is listed with its gap, ranked by gap; a queue.json verdict never
+holds a college whose read is filed.
+
 Run from repo root: python3 tests/next_slo_colleges_test.py
 """
 import json
@@ -42,6 +47,16 @@ def college(root, slug, name, url, codes, elumen=None):
     write(root, "program_requirements_college/%s/capture.json" % slug, cap)
     write(root, "program_requirements_college/%s/records/1.json" % slug,
           {"college": name, "record": {"blocks": [{"courses": [{"code": c} for c in codes]}]}})
+
+
+def live(root, by_slug, read_at="2026-12-01T21:56:57Z"):
+    """kb/status/commons_data.json's live block: slug -> (Active-program courses, SLO courses on them, objectives)."""
+    cols, lc = [], {}
+    for i, (slug, (of, have, obj)) in enumerate(sorted(by_slug.items()), 1):
+        cols.append({"id": i, "slug": slug, "name": slug})
+        lc[str(i)] = {"program_courses": {"active_courses": of},
+                      "outcomes": {"slo_courses_on_active": have, "objective_courses_on_active": obj}}
+    write(root, "status/commons_data.json", {"colleges": cols, "live": {"read_at": read_at, "colleges": lc}})
 
 
 def codes(n, subj="ABC"):
@@ -84,6 +99,7 @@ def fixture(root):
                           {"id": 4, "title": "All Fields", "comparison": False, "read": False}]})
     write(root, "receipts/course_outcomes_cccd_9.json",
           {"host": "cccd", "inserted_keys": [{"id": 1, "college": "Loaded", "course_code": "ABC 1"}]})
+    live(root, {"loaded": (5, 5, 0)})
     write(root, "course_outcomes/queue.json", {"colleges": {
         "quiet": {"state": "none", "on": "2026-11-01", "by": "S0", "source": "trial 1", "why": "prints none"}}})
 
@@ -106,7 +122,8 @@ with tempfile.TemporaryDirectory() as root:
 
     check("the list runs in articulation order",
           [r["articulations"] for r in rows] == sorted((r["articulations"] for r in rows), reverse=True))
-    check("a college a load receipt names is done", by["Loaded"]["state"] == "done", by["Loaded"])
+    check("a college a load receipt names, with SLOs on every Active-program course, is done",
+          by["Loaded"]["state"] == "done", by["Loaded"])
     check("a host a load proved reads in full, no trial",
           by["Coast Two"]["state"] == "read"
           and by["Coast Two"]["trigger"] == ("kb/course_outcomes/.run", ["catalog=coast_two", "parts=3"]),
@@ -137,6 +154,41 @@ with tempfile.TemporaryDirectory() as root:
     check("a complete read not yet loaded is the load, on its host folder",
           by["Done Read"]["state"] == "load" and by["Done Read"]["trigger"] == ("kb/course_outcomes/.load", ["host=eld"]),
           by["Done Read"])
+
+    # S761: a receipt is done only at a zero live gap; a receipt with a gap is listed with it, ranked by gap.
+    write(root, "receipts/course_outcomes_elumen_31.json", {"host": "eld", "inserted_keys": [
+        {"id": 2, "college": "Elpass", "course_code": "ABC 1"}, {"id": 3, "college": "Eltrial", "course_code": "ABC 1"}]})
+    live(root, {"loaded": (5, 5, 0), "elpass": (30, 18, 4), "eltrial": (30, 2, 0)})
+    rows = M.queue(root)[0]
+    by = {r["college"]: r for r in rows}
+    check("⭐ GUARD: a receipt with a live gap is listed in state gap with its gap, never done",
+          by["Elpass"]["state"] == "gap" and by["Elpass"]["gap"] == 12 and "18 of 30" in by["Elpass"]["why"]
+          and by["Eltrial"]["state"] == "gap" and by["Eltrial"]["gap"] == 28, (by["Elpass"], by["Eltrial"]))
+    check("a gap row on a catalog route offers the reread",
+          by["Elpass"]["trigger"] == ("kb/course_outcomes/.run", ["catalog=elpass", "parts=1"]), by["Elpass"])
+    tq = M.todo(rows)
+    gaps = [r["college"] for r in tq if r["state"] == "gap"]
+    check("the gaps come after the colleges with no rows yet, largest gap first",
+          gaps == ["Eltrial", "Elpass"] and all(r["state"] != "gap" for r in tq[:len(tq) - len(gaps)]), [r["college"] for r in tq])
+    check("--next still takes one college", len(tq[:1]) == 1)
+    # The census says the outline prints no SLOs: done whatever the SLO gap, its objectives named.
+    write(root, "course_outcomes/sdcce_like_recall.json", {"slugs": "eltrial", "pages": {
+        "AUTO %d" % i: {"slo": 0, "objective": 3} for i in range(12)}})
+    et = {r["college"]: r for r in M.queue(root)[0]}["Eltrial"]
+    check("a college whose outline prints no SLOs (its page census) is done, its objectives named",
+          et["state"] == "done" and "prints no SLOs" in et["why"] and "0 of 30" in et["why"], et)
+    os.remove(os.path.join(root, "course_outcomes", "sdcce_like_recall.json"))
+    os.remove(os.path.join(root, "receipts", "course_outcomes_elumen_31.json"))
+    live(root, {"loaded": (5, 5, 0)})
+
+    # S761: a queue.json verdict never holds a college whose read is filed (the files outrank the note).
+    write(root, "course_outcomes/queue.json", {"colleges": {
+        "quiet": {"state": "none", "on": "2026-11-01", "by": "S0", "source": "trial 1", "why": "prints none"},
+        "done_read": {"state": "held", "on": "2026-11-18", "by": "S0", "source": "trial 2", "why": "prints none"}}})
+    dr = {r["college"]: r for r in M.queue(root)[0]}["Done Read"]
+    check("⭐ GUARD: a queue row does not block a college with a filed read", dr["state"] == "load" and "22" in dr["why"], dr)
+    write(root, "course_outcomes/queue.json", {"colleges": {
+        "quiet": {"state": "none", "on": "2026-11-01", "by": "S0", "source": "trial 1", "why": "prints none"}}})
 
     # S689 (the second reader on #3586): a full read queue.json's never_load names is never the load, with no verdict
     # row holding the college, even when it filed complete; a newer read beside it still is.
@@ -219,8 +271,21 @@ check("GUARD: Feather River's read 44535960153 never loads, its reason named, an
       and "44535960153" not in (M.filed()[0].get("feather_river") or {}), sorted(void))
 rows, census_file = M.queue()
 check("the repo's queue reads a census", bool(census_file))
-check("every college course_outcomes holds is done, never queued",
-      all(r["state"] == "done" for r in rows if r["college"] in M.loaded()[0]))
+# S761 (addendum 1, item 3): the hard gate "every college course_outcomes holds is done" is gone on purpose. A college
+# with loaded rows is done only when its live Active-program gap is 0 or its outline prints no SLOs; otherwise it is
+# listed in state gap with that gap.
+_live, _ = M.live_counts()
+_none = M.prints_no_slos()
+_slug = {r["college"]: r["slug"] for r in rows}
+_bad = []
+for r in rows:
+    if r["college"] not in M.loaded()[0]:
+        continue
+    st = M.slo_standing(_live.get(_slug[r["college"]]), _none.get(_slug[r["college"]]))
+    ok = (r["state"] == "done" and (st is None or st["done"])) or (r["state"] == "gap" and st and not st["done"] and r["gap"] == st["gap"] > 0)
+    if not ok:
+        _bad.append((r["college"], r["state"], st))
+check("every college course_outcomes holds is done only at a zero live gap, else listed with its gap", not _bad, _bad[:5])
 check("every queued college has a slug and course codes",
       all(r["slug"] and r["courses"] for r in rows if r["state"] in M.ACTIONS))
 
