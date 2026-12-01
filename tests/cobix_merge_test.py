@@ -3,7 +3,7 @@
 
 Guards: a PR merges only on a green `test` and the newest cobi-cto <!-- cobix --> "No blockers" naming its head, or a
 head it only merged main into; a later comment with blockers, another login, an unmarked comment or a named SHA the
-PR's own files moved past all hold it; a migration apply, a `hold` label and a red main (without `fixes-main`) hold
+PR's own files moved past all hold it; any file under kb/migrations/ (a hand merge), a `hold` label and a red main (without `fixes-main`) hold
 it; and the workflow merges only with MERGE_BOT_TOKEN, triggers only on cobi-cto's comments, and runs main's code.
 """
 import os
@@ -57,25 +57,22 @@ check("holds: the verdict names a commit the head's own change moved past", not 
 check("holds: the verdict names a SHA that is not one of the PR's commits",
       not d(comments=[C(V("c" * 40))], carried=lambda s: True)[0])
 check("holds: a head in another repository", not d(pr=PR(head={"sha": H, "repo": {"full_name": "x/y"}}))[0])
-# Sam, 2026-12-01, 5:17 AM PT: only funding figures for colleges wait for him; a migration apply and a delete merge on
-# the check behind the safety nets, and the hard stops never merge on the check.
+# Sam, S760 (2026-12-01): the bot reads no SQL. Any PR touching kb/migrations/ is merged by hand after COBIx's
+# No blockers; the safety nets run in supabase-migrate.yml at apply.
 SQL = lambda name, body: {"filename": name, "status": "added", "patch": "\n".join("+" + l for l in body.split("\n"))}  # noqa: E731
-SAFE = "-- declared-rows: 3\ncreate table kb_curation_backup_s1 as select * from kb_curation where id in (1,2,3);\ndelete from kb_curation where id in (1,2,3);"
-check("merges: a migration apply and a delete with its declared rows and backup copy",
-      d(files=[{"filename": "kb/migrations/.apply", "status": "modified", "patch": "+file=x.sql"}, SQL("kb/migrations/x.sql", SAFE)])[0])
-check("holds: a migration that deletes or overwrites rows without a declared row count, or without a backup copy",
-      not d(files=[SQL("kb/migrations/x.sql", "create table t_backup as select 1;\ndelete from kb_curation where id=1;")])[0]
-      and not d(files=[SQL("kb/migrations/x.sql", "-- declared-rows: 1\nupdate public.kb_curation set value='{}' where id=1;")])[0])
-check("holds, a hard stop: an added DROP TABLE, DROP SCHEMA or TRUNCATE outside a rollback",
-      all(not d(files=[SQL("kb/migrations/x.sql", q)])[0] for q in ("drop table x;", "DROP SCHEMA s;", "truncate course_outcomes;")))
-check("merges: a rollback file that drops its backup table",
-      d(files=[SQL("kb/migrations/x_rollback.sql", "drop table kb_curation_backup_s1;")])[0])
+for label, f in (("the .apply pointer alone", {"filename": "kb/migrations/.apply", "status": "modified", "patch": "+file=x.sql"}),
+                 ("a migration with its nets", SQL("kb/migrations/x.sql", "-- declared-rows: 3\ndelete from t where id in (1,2,3);")),
+                 ("a rollback file", SQL("kb/migrations/x_rollback.sql", "drop table kb_curation_backup_s1;")),
+                 ("a .sql file GitHub shows no patch for", {"filename": "kb/migrations/big.sql", "status": "added"}),
+                 ("a file renamed out of kb/migrations/", {"filename": "kb/x.sql", "previous_filename": "kb/migrations/x.sql", "status": "renamed"})):
+    got = d(files=[f])
+    check("leaves a migration PR for a hand merge: %s" % label, not got[0] and "by hand" in got[1], got)
+check("the bot reads no SQL: a statement outside kb/migrations/ is not its business",
+      d(files=[SQL("scripts/x.sql", "drop table x;")])[0] and not hasattr(M, "HARD_STOP") and not hasattr(M, "held_write"))
 check("holds: funding figures published to colleges (the label, or the public funding pages)",
       not d(pr=PR(labels=[{"name": "funding-to-colleges"}]))[0]
       and not d(files=[{"filename": "cpl_funding_public.html", "status": "modified", "patch": "+x"}])[0]
       and not d(files=[{"filename": "funding-model/index.html", "status": "modified", "patch": "+x"}])[0])
-check("holds: a .sql file GitHub shows no patch for (its hard stops cannot be read)",
-      not d(files=[{"filename": "kb/big.sql", "status": "added"}])[0])
 check("merges: a removed harvested file or receipt (no longer a hold)",
       d(files=[{"filename": "kb/receipts/a.json", "status": "removed"}])[0])
 check("holds: a reviewer's latest review requests changes; a later approval clears it",
@@ -85,6 +82,15 @@ check("holds: the hold label", not d(pr=PR(labels=[{"name": "hold"}]))[0])
 check("holds on a red main: no fixes-main label, or fixes-main without a full-mode test on the head",
       not d(red=True)[0] and not d(pr=PR(labels=[{"name": "fixes-main"}]), red=True)[0])
 check("merges on a red main: fixes-main and a full-mode test passed", d(pr=PR(labels=[{"name": "fixes-main"}]), red=True, full=True)[0])
+LINT = lambda ns, bad=(): [{"name": "lints (%d)" % i, "conclusion": "failure" if i in bad else "success"} for i in ns]  # noqa: E731
+check("full mode is all six lints shards green: one, or five, is not; a red sixth is not",
+      M.lints_all_green(LINT(range(1, 7))) and not M.lints_all_green(LINT([1])) and not M.lints_all_green(LINT(range(1, 6)))
+      and not M.lints_all_green(LINT(range(1, 7), bad=(6,))))
+import re as _re  # noqa: E402
+_js = open(os.path.join(HERE, "..", ".github", "workflows", "js-tests.yml"), encoding="utf-8").read()
+_lints = _js[_js.index("\n  lints:"):]
+_m = _re.search(r"matrix:\s*\n\s*shard: \[([\d, ]+)\]", _lints)
+check("LINT_SHARDS is js-tests.yml's lints matrix", _m and len(_m.group(1).split(",")) == M.LINT_SHARDS, _m and _m.group(1))
 check("holds: a draft, a closed PR, another base, or GitHub reading it blocked, dirty or behind",
       not any(d(pr=PR(**k))[0] for k in ({"draft": True}, {"state": "closed"}, {"base": {"ref": "x", "repo": REPO}},
                                           {"mergeable_state": "blocked"}, {"mergeable_state": "dirty"},
@@ -96,7 +102,8 @@ HEADX = "d" * 40
 FAKE = {
     "repos/R/pulls?state=open&base=main&per_page=100&page=1": [{"number": 7, "draft": False}],
     "repos/R/pulls/7": dict(PR(), head={"sha": HEADX, "repo": {"full_name": "R"}}, base={"ref": "main", "repo": {"full_name": "R"}}),
-    "repos/R/commits/%s/check-runs?per_page=100" % HEADX: {"check_runs": [{"name": "test", "conclusion": "success", "app": {"slug": "github-actions"}}]},
+    "repos/R/commits/%s/check-runs?per_page=100" % HEADX: {"check_runs": [{"name": "test", "conclusion": "success", "app": {"slug": "github-actions"}}]
+                                                             + [dict(c, app={"slug": "github-actions"}) for c in LINT(range(1, 7))]},
     "repos/R/issues/7/comments?per_page=100&page=1": [C(V(HEADX))],
     "repos/R/pulls/7/reviews?per_page=100&page=1": [],
     "repos/R/pulls/7/files?per_page=100&page=1": [{"filename": "kb/x.json", "status": "added", "patch": "+{}"}],
@@ -116,8 +123,38 @@ with contextlib.redirect_stdout(out):
     M.main(["R", "7"])
 check("main() merges a cleared PR, squash, pinned to its head",
       any(c[:3] == ("-X", "PUT", "repos/R/pulls/7/merge") and "sha=" + HEADX in c for c in calls), out.getvalue())
-check("prose naming a statement is not a hard stop",
+check("prose naming a statement does not hold a PR",
       d(files=[{"filename": "docs/x.md", "status": "added", "patch": "+never DROP TABLE"}])[0])
+
+# Sam, S760: the script itself, end to end, as a subprocess in dry-run mode. The stub is a `gh` executable on PATH, so
+# the real gh() and pages() run (an in-process stub of M.gh would hide a deleted gh(), the fault COBIx found at 69e02e1a).
+import json, subprocess, tempfile  # noqa: E401,E402
+with tempfile.TemporaryDirectory() as tmp:
+    fx, log = os.path.join(tmp, "fixtures.json"), os.path.join(tmp, "calls.log")
+    FAKE["repos/R/pulls?state=open&base=main&per_page=100&page=1"] = [{"number": 7, "draft": False}, {"number": 8, "draft": False}]
+    FAKE["repos/R/pulls/8"] = dict(FAKE["repos/R/pulls/7"], number=8)
+    for k in ("issues/%d/comments", "pulls/%d/reviews", "pulls/%d/commits"):
+        FAKE["repos/R/" + (k % 8) + "?per_page=100&page=1"] = FAKE["repos/R/" + (k % 7) + "?per_page=100&page=1"]
+    FAKE["repos/R/pulls/8/files?per_page=100&page=1"] = [{"filename": "kb/migrations/.apply", "status": "modified", "patch": "+file=x.sql"}]
+    json.dump(FAKE, open(fx, "w"))
+    gh_bin = os.path.join(tmp, "gh")
+    with open(gh_bin, "w") as g:
+        g.write("#!/usr/bin/env python3\nimport json, os, sys\n"
+                "a = sys.argv[1:]\nopen(os.environ['FAKE_GH_LOG'], 'a').write(json.dumps(a) + '\\n')\n"
+                "assert a[0] == 'api', a\n"
+                "if '-X' in a: print(json.dumps({'merged': True})); sys.exit(0)\n"
+                "fx = json.load(open(os.environ['FAKE_GH_FIXTURES']))\n"
+                "if a[-1] not in fx: sys.stderr.write('no fixture ' + a[-1]); sys.exit(1)\n"
+                "print(json.dumps(fx[a[-1]]))\n")
+    os.chmod(gh_bin, 0o755)
+    env = dict(os.environ, PATH=tmp + os.pathsep + os.environ.get("PATH", ""), FAKE_GH_FIXTURES=fx, FAKE_GH_LOG=log)
+    r = subprocess.run([sys.executable, os.path.join(HERE, "..", "scripts", "cobix_merge.py"), "R", "--dry"],
+                       capture_output=True, text=True, env=env)
+    sent = [json.loads(l) for l in open(log)] if os.path.exists(log) else []
+    check("the script runs end to end as a subprocess, dry: #7 would merge, #8 (a migration) is left for a hand merge",
+          r.returncode == 0 and "#7 would merge" in r.stdout and "#8 left alone" in r.stdout and "by hand" in r.stdout
+          and "not decided" not in r.stdout, (r.returncode, r.stdout, r.stderr[-300:]))
+    check("the dry run sends no write: every gh call is a GET", sent and not any("-X" in a for a in sent), sent[-3:])
 
 wf = open(os.path.join(HERE, "..", ".github", "workflows", "cobix-merge.yml"), encoding="utf-8").read()
 code = "\n".join(l for l in wf.splitlines() if not l.lstrip().startswith("#"))

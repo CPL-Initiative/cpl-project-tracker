@@ -14,11 +14,12 @@ A PR merges (squash, pinned to its head SHA) when every one of these holds:
     (the newer head only merged main; scripts/pr_change_same.py);
   - its head is in this repository; no reviewer's latest review requests changes;
   - no funding figures published to colleges (the funding-to-colleges label, or the public funding pages), the one
-    act that waits for Sam (2026-12-01, 5:17 AM PT); no hard stop (an added DROP TABLE, DROP SCHEMA or TRUNCATE
-    outside a rollback); a migration that deletes or overwrites rows declares its row count and copies them into a
-    *_backup table first; no `hold` label;
+    act that waits for Sam (2026-12-01, 5:17 AM PT); no `hold` label;
+  - it touches nothing under kb/migrations/ (`.apply` and rollback files included, a rename out of there too). The bot
+    reads no SQL: a session merges a migration PR by hand after COBIx's No blockers, and the safety nets run where
+    the migration applies, in supabase-migrate.yml (Sam, S760, 2026-12-01);
   - main's last full `JS tests` run succeeded (cancelled or timed out is not green), or the PR carries `fixes-main`
-    and a full-mode `test` (every lints shard) passed on its head.
+    and a full-mode `test` (all six lints shards) passed on its head.
 Anything else leaves the PR alone and says why. It reads every comment page before it decides.
 
 It merges only with a token that starts the push workflows on main (secret MERGE_BOT_TOKEN). A merge made with the
@@ -50,12 +51,14 @@ MERGEABLE = {"clean", "unstable"}
 # everything else, behind the safety nets (docs/reference/branch_policy.md, *Data writes: the safety nets*).
 FUNDING_LABEL = "funding-to-colleges"
 FUNDING_PUBLIC = ("cpl_funding_public.html", "funding-model/")
-# The hard stops: never merged on the check, whatever COBIx says.
-HARD_STOP = re.compile(r"\b(drop\s+(table|schema)|truncate)\b", re.I)
-# A migration that deletes or overwrites rows carries its safety nets: a declared row count and a backup copy.
-WRITES = re.compile(r"\b(delete\s+from|update\s+[\w.]+\s+set)\b", re.I)
-DECLARED = re.compile(r"^\s*--\s*declared-rows:\s*\d+\s*$", re.M | re.I)
-BACKUP = re.compile(r"\b(insert\s+into|create\s+table)\s+[\w.]*_backup\w*\b", re.I)
+# Sam, S760 (2026-12-01): the bot reads no SQL. Any PR that touches kb/migrations/ (the `.apply` pointer included) is
+# left for a session to merge by hand after COBIx's No blockers; the safety nets (one transaction, a backup first, the
+# declared row count, no DROP or TRUNCATE) run in supabase-migrate.yml at apply. COBIx's re-review of 7642af79 showed
+# a diff scan cannot see what `.apply` points at, nor quoted, aliased or dynamic writes.
+MIGRATIONS = "kb/migrations/"
+# `test` in full mode runs every lints shard; a fixes-main PR merges on a red main only when all of them succeeded on
+# its head. The count is js-tests.yml's lints matrix (tests/cobix_merge_test.py pins the two together).
+LINT_SHARDS = 6
 
 
 def gh(*args):
@@ -95,28 +98,18 @@ def cobix_verdict(comments: list[dict]) -> tuple[str | None, str]:
     return sha, "COBIx: No blockers on %s" % sha[:8]
 
 
-def held_write(files: list[dict]) -> str | None:
-    """A hard stop (an added DROP TABLE, DROP SCHEMA or TRUNCATE outside a rollback file), funding figures for
-    colleges, or a migration that deletes or overwrites rows without its declared row count and backup copy."""
+def held_path(files: list[dict]) -> str | None:
+    """Why the bot leaves the PR to a person or a session, read from file names alone: funding figures for colleges
+    (Sam's one hold), or anything under kb/migrations/ (merged by hand after COBIx's No blockers)."""
     for f in files:
-        name = f.get("filename") or ""
-        if name.startswith(FUNDING_PUBLIC) or name in FUNDING_PUBLIC:
-            return "it changes %s, funding figures published to colleges, which wait for Sam" % name
-        patch = f.get("patch")
-        rollback = "rollback" in name
-        if patch is None and name.endswith(".sql"):
-            return "GitHub shows no patch for %s, so its hard stops cannot be read" % name
-        added = "\n".join(l[1:] for l in (patch or "").splitlines() if l.startswith("+") and not l.startswith("+++"))
-        if not name.endswith((".sql", ".py", ".sh", ".js", ".yml", ".yaml")):
-            continue                                  # prose that names a statement is not one
-        if not rollback and HARD_STOP.search(added):
-            return "a hard stop: it adds `%s` in %s" % (HARD_STOP.search(added).group(0), name)
-        if (name.startswith("kb/migrations/") and name.endswith(".sql") and not rollback
-                and "proof" not in name and WRITES.search(added)):
-            if not DECLARED.search(added):
-                return "%s deletes or overwrites rows without a `-- declared-rows: N` line" % name
-            if not BACKUP.search(added):
-                return "%s deletes or overwrites rows without first copying them into a *_backup table" % name
+        for name in (f.get("filename") or "", f.get("previous_filename") or ""):
+            if not name:
+                continue
+            if name.startswith(FUNDING_PUBLIC) or name in FUNDING_PUBLIC:
+                return "it changes %s, funding figures published to colleges, which wait for Sam" % name
+            if name.startswith(MIGRATIONS) or os.path.basename(name) == ".apply":
+                return ("it touches %s: a migration PR is merged by hand after COBIx's No blockers, and its safety "
+                        "nets run at apply" % name)
     return None
 
 
@@ -134,7 +127,7 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
            reviews: list[dict] = (), commits: list[str] = (), full_ok: bool = False) -> tuple[bool, str]:
     """Whether to merge, and why. `files` are pulls/N/files entries (or bare names); `carried(sha)` says whether the
     head only merged main after `sha`; `commits` are the PR's commit SHAs; `full_ok` says a full-mode `test` (every
-    lints shard) passed on the head."""
+    lints shard, all six) passed on the head."""
     files = [f if isinstance(f, dict) else {"filename": f} for f in files]
     if pr.get("state") != "open" or pr.get("draft"):
         return False, "not an open ready PR"
@@ -149,7 +142,7 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
         return False, "labeled hold"
     if FUNDING_LABEL in labels:
         return False, "labeled %s: funding figures published to colleges wait for Sam" % FUNDING_LABEL
-    held = held_write(files)
+    held = held_path(files)
     if held:
         return False, held
     asked = changes_requested(list(reviews))
@@ -174,6 +167,13 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
     return False, why + ", and the head changed the PR's own files since"
 
 
+def lints_all_green(runs: list[dict]) -> bool:
+    """Every one of the six `lints (N)` shards succeeded on the head (a full-mode run). One green shard, or five, is
+    not the full set (COBIx's note on 7642af79)."""
+    green = {c.get("name") for c in runs if c.get("conclusion") == "success"}
+    return all("lints (%d)" % i in green for i in range(1, LINT_SHARDS + 1))
+
+
 def main_is_red(repo: str) -> bool:
     runs = gh("repos/%s/actions/workflows/js-tests.yml/runs?branch=main&status=completed&per_page=10" % repo)
     for r in (runs or {}).get("workflow_runs", []):
@@ -188,7 +188,7 @@ def run(repo: str, number: int, dry: bool) -> str:
     runs = (gh("repos/%s/commits/%s/check-runs?per_page=100" % (repo, head)) or {}).get("check_runs", [])
     ours = [c for c in runs if (c.get("app") or {}).get("slug") == "github-actions"]
     test_ok = any(c.get("name") == "test" and c.get("conclusion") == "success" for c in ours)
-    full_ok = test_ok and any((c.get("name") or "").startswith("lints (") and c.get("conclusion") == "success" for c in ours)
+    full_ok = test_ok and lints_all_green(ours)
     comments = pages("repos/%s/issues/%d/comments" % (repo, number))
     reviews = pages("repos/%s/pulls/%d/reviews" % (repo, number))   # read to the last page before any merge
     files = pages("repos/%s/pulls/%d/files" % (repo, number))

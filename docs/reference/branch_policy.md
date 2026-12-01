@@ -238,10 +238,13 @@ The safety nets every data write carries:
 - **The morning brief lists any change to people's saves** (a guarded update or delete of a person's or college's
   row), with its receipt and undo line.
 
-`scripts/cobix_merge.py` holds what it can read in a diff: the funding pages (`cpl_funding_public.html`,
-`funding-model/`) and the `funding-to-colleges` label; an added `DROP TABLE`, `DROP SCHEMA` or `TRUNCATE` outside a
-rollback; and a `kb/migrations/*.sql` that deletes or overwrites rows without its `-- declared-rows:` line or its
-`*_backup` copy. The row-count stop runs inside the migration itself, at apply.
+**Where each net runs (Sam, S760, 2026-12-01).** The merge bot reads no SQL. `scripts/cobix_merge.py` leaves alone
+any PR that touches `kb/migrations/` (the `.apply` pointer, a rollback file, or a rename out of there), and a session
+merges it by hand once `test` is green and COBIx's `Verdict: No blockers on <head>` is on it. The nets run where the
+migration applies, in `supabase-migrate.yml`: one transaction, the affected rows backed up first, and a rollback when
+the rows touched differ from the declared count or the migration drops or truncates a table. COBIx's re-review of
+`7642af79` showed why: a diff scan cannot see the file `.apply` points at, nor a quoted, aliased or dynamic write. The
+bot still holds the funding pages (`cpl_funding_public.html`, `funding-model/`) and the `funding-to-colleges` label.
 
 ## Fast set, full set and the COBIx merge (in session, 2026-12-01)
 
@@ -269,10 +272,10 @@ push and the full set in the queue; no CI restart for a main-only merge; a red m
   Actions `test` check succeeded on the head; the newest cobi-cto (a User) `<!-- cobix -->` comment, never edited,
   carries one anchored line `Verdict: No blockers on <40-hex>` naming the head or one of the PR's commits the head
   only merged main into (`Verdict: Blockers` or no verdict line holds it); no reviewer's latest review requests
-  changes; no `hold` label; no funding figures for colleges and no hard stop, and a data-writing migration carries its
-  declared row count and backup copy ([the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). While
-  main's last full JS tests run is anything but a success, only a `fixes-main` PR merges, and only after a full-mode
-  `test` on its head. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
+  changes; no `hold` label; no funding figures for colleges; nothing under `kb/migrations/`, which a session merges
+  by hand ([the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). While main's last full JS tests run is
+  anything but a success, only a `fixes-main` PR merges, and only after a full-mode `test` on its head: `test` and
+  all six `lints (N)` shards green. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no
   workflow, and about thirty start on a push to main (`course-outcomes-load` on `.load` and `supabase-migrate` on
   `.apply` among them). Without the secret it posts what it would do and merges nothing.
