@@ -69,10 +69,18 @@ for (slug, college), progs in sorted(RETARGETS.items()):
         s = src.get(cn) or {}
         so = s.get("source") or {}
         rec = load(slug, os.path.join("records", cn + ".json"))
-        check(so.get("url") == new and (so.get("retargeted") or {}).get("from") == old,
-              "1 %s %s: the filed source names the checked page, retargeted from the old one (%s)" % (slug, cn, so.get("url")))
-        check(rec.get("source_url") == new and rec.get("page_moved_from") == old,
-              "1 %s %s: the record reads from the checked page, page_moved_from the old (%s)" % (slug, cn, rec.get("source_url")))
+        # S759: once a capture binds the pin, the source it files is the page itself (source.pinned) and carries no
+        # retargeted mark; a record a paid read then extracts from that page carries no page_moved_from either
+        # (Crafton Hills, capture 46590726828 and read 46594911879). A source that names the page with neither mark,
+        # or a record on the page with no page_moved_from and no bound pin under it, still fails.
+        bound = so.get("pinned") is True
+        check(so.get("url") == new and ((so.get("retargeted") or {}).get("from") == old or bound),
+              "1 %s %s: the filed source names the checked page, retargeted from the old one or read from it under "
+              "its pin (%s)" % (slug, cn, so.get("url")))
+        check(rec.get("source_url") == new
+              and (rec.get("page_moved_from") == old or (bound and "page_moved_from" not in rec)),
+              "1 %s %s: the record reads from the checked page, page_moved_from the old or extracted from the pinned "
+              "page (%s)" % (slug, cn, rec.get("source_url")))
         check((pins.get(cn) or {}).get("url") == new,
               "1 %s %s: a site_pages pin binds the checked page (%s)" % (college, cn, (pins.get(cn) or {}).get("url")))
 

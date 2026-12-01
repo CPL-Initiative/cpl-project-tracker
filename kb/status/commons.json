@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-01T02:43:19Z",
+ "written_at": "2026-12-01T07:16:16Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15725,
+     "n": 15726,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,7 +26,7 @@
    ],
    "issues": [
     {
-     "n": 1865,
+     "n": 1864,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
@@ -55,13 +55,13 @@
    ],
    "machine": {
     "what": "the last college read",
-    "at": "2026-11-30T17:14:26Z",
+    "at": "2026-12-01T06:29:38Z",
     "every_hours": null
    },
    "facts": {
     "active": 20282,
-    "complete": 15725,
-    "failing": 1865,
+    "complete": 15726,
+    "failing": 1864,
     "unread": 2692,
     "records": 19199,
     "colleges": 118,
@@ -346,7 +346,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-11-30T06:26:09Z",
+    "at": "2026-11-30T06:26:09+00:00",
     "every_hours": null
    },
    "facts": {
@@ -744,7 +744,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1865,
+    "n": 1864,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -788,7 +788,7 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 1865,
+    "n": 1864,
     "was": 1841,
     "since": "2026-11-24",
     "words": "active programs whose record fails a check",

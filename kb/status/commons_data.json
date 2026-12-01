@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-11-30T18:18:13Z",
+ "written_at": "2026-12-01T07:16:31Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -171,7 +171,7 @@
   "passing": 19369,
   "gap": 2966,
   "with_gap": 116,
-  "cost_usd": 1355.74,
+  "cost_usd": 1355.7,
   "passed_at_read": 16718,
   "cost_receipts": 118,
   "spent_usd": 1254.88,
@@ -189,9 +189,9 @@
  },
  "census_check": {
   "universe": 22335,
-  "passing": 17047,
+  "passing": 17048,
   "gap": 2966,
-  "collected_with_gaps": 2322,
+  "collected_with_gaps": 2321,
   "discontinued": 0
  },
  "census_live": {
@@ -3359,9 +3359,9 @@
     "curriqunet"
    ],
    "objectives_printed": null,
-   "read_at": "2026-11-30T17:14:26Z",
+   "read_at": "2026-12-01T06:29:38Z",
    "read_kind": "capture",
-   "cost_usd": 8.14,
+   "cost_usd": 8.1,
    "passed_at_read": 63,
    "slo_queue": null,
    "scout": null,
@@ -3371,7 +3371,7 @@
     "why": "machine checks only; no spot-check yet"
    },
    "listed_closed": 79,
-   "found": 100,
+   "found": 102,
    "extracted": 102,
    "errors": 0,
    "failed_checks": {
@@ -3387,8 +3387,8 @@
    "capture_root": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog",
    "catalog_now": null,
    "catalog_checks": null,
-   "read_seconds": 1261.2,
-   "run": "46477364877",
+   "read_seconds": 1172.3,
+   "run": "46594911879",
    "levers": {
     "program_course_file_check": 11,
     "reader_page_search": 3
@@ -3399,9 +3399,9 @@
      "models": {
       "claude-opus-5-5": 102
      },
-     "run": "46477364877",
-     "at": "2026-11-30T17:14:26Z",
-     "cost_usd": 8.14,
+     "run": "46594911879",
+     "at": "2026-12-01T06:29:38Z",
+     "cost_usd": 8.1,
      "platform": "smartcatalog"
     },
     "slo_read": {
