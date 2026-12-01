@@ -12864,8 +12864,10 @@
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.714,
+  "coverage": 1.0,
   "codes_found": [
+   "COSA55",
+   "COSA60",
    "NUTR20",
    "NUTR21",
    "NUTR256",
@@ -12882,11 +12884,13 @@
     "title": 1.0,
     "section": "coa",
     "section_line": "nutrition and technology -​ certificate of achievement",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 7,
-  "text_chars": 2766
+  "text_chars": 2766,
+  "text_truncated": false
  },
  {
   "control_number": "45850",
@@ -13009,9 +13013,10 @@
   "award": "Noncredit program",
   "shape": "noncredit",
   "method": "sitemap_page",
-  "coverage": 0.5,
+  "coverage": 1.0,
   "codes_found": [
-   "AI640"
+   "AI640",
+   "COSA660"
   ],
   "source": {
    "url": "https://lbcc-public.courseleaf.com//degrees-certificates/artificial-intelligence/ai-literacy-certificate-completion/",
@@ -13021,13 +13026,15 @@
    "label": {
     "award": 1,
     "title": 1.0,
-    "section": null,
-    "section_line": null,
-    "section_fit": 0.0
+    "section": "noncredit",
+    "section_line": "ai literacy -​ certificate of accomplishment ai literacy -​ certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 2,
-  "text_chars": 2601
+  "text_chars": 2601,
+  "text_truncated": false
  },
  {
   "control_number": "46002",
@@ -13341,12 +13348,14 @@
   "award": "A.S. Degree",
   "shape": "degree",
   "method": "sitemap_page",
-  "coverage": 0.778,
+  "coverage": 1.0,
   "codes_found": [
    "AI60",
    "AI65",
    "AI70",
    "AI80",
+   "COSA55",
+   "COSA60",
    "COSN250",
    "COSP38",
    "CS31"
@@ -13361,11 +13370,13 @@
     "title": 1.0,
     "section": "as",
     "section_line": "artificial intelligence for digital transformation -​ associate in science",
-    "section_fit": 1.0
+    "section_fit": 1.0,
+    "exact": 0
    }
   },
   "listed": 9,
-  "text_chars": 3146
+  "text_chars": 3228,
+  "text_truncated": false
  },
  {
   "control_number": "46290",
