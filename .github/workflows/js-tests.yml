@@ -170,6 +170,20 @@ jobs:
           fi
           echo "mode: $mode"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      # The Commons data is main's to build (Sam, S760, 2026-12-01: "Stop committing commons_data.json in PRs. Rebuild
+      # it on main in a job that runs after each merge, and have the PR checks build it but not commit it."). A pull
+      # request that changes kb/status/commons_data.json or a file under kb/status/commons_data_programs/ fails here
+      # in every mode; commons-data-main.yml commits both after the merge, and the jobs below build them in the runner.
+      - name: No pull request commits the Commons data (main builds it)
+        if: github.event_name == 'pull_request'
+        run: |
+          hits=$(grep -E '^kb/status/commons_data\.json$|^kb/status/commons_data_programs/' "$RUNNER_TEMP/changed.txt" || true)
+          if [ -n "$hits" ]; then
+            echo "$hits" | head -5
+            echo "::error::This pull request changes $(echo "$hits" | wc -l) Commons data file(s); .github/workflows/commons-data-main.yml builds them on main after each merge. Fix: git fetch origin main && git merge origin/main, then git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs, and commit."
+            exit 1
+          fi
+          echo "ok: this pull request leaves the Commons data to main"
       # The E gate (Sam, 2026-08-29: "option 2!"): skip the jsdom suite alone
       # when the whole diff is docs-shaped. The decision is a SKIP-LIST, not a
       # run-list — measured 2026-08-30, the suite reads .js/.html/.json/.css/
@@ -247,6 +261,11 @@ jobs:
         with:
           node-version: '20'
       - run: npm install
+      # The Commons data is main's to build and a PR never commits it (Sam, S760, 2026-12-01), so each shard builds
+      # kb/status/commons_data.json and its sidecars from this tree, uncommitted, before any test reads them. The
+      # builder reads no kb/receipts/, which this checkout omits. commons-data-main.yml commits them on main.
+      - name: Build the Commons data from this tree (main commits it; a PR never does)
+        run: python3 kb/_build_commons_data_status.py --quiet
       # `tests/run.js` runs its files CONCURRENTLY, each in its own process. It
       # sizes the pool from measured peak RSS and the runner's RAM — 4 on a
       # 16 GB ubuntu-latest — and that cap is what bounds one machine. Each
@@ -286,6 +305,10 @@ jobs:
       # installed once, here, for all of them (COBIx #2927 item 4: nine steps
       # each installed it). A new step that needs it adds nothing.
       - run: pip install --quiet openpyxl pypdf pyyaml
+      # The fifth setup step, on every shard (S760): the Commons data built from this tree, uncommitted, before any
+      # step reads it. Main builds and commits it (commons-data-main.yml); a PR never does (Sam, 2026-12-01).
+      - name: Build the Commons data from this tree (main commits it; a PR never does)
+        run: python3 kb/_build_commons_data_status.py --quiet
       # The ONE suite input a docs-shaped diff can still change is
       # docs/catalog/** — regenerated beside the docs index on most docs PRs,
       # and read by exactly one test file. Run that file even when the suite
@@ -452,6 +475,12 @@ jobs:
       - name: check_generated.sh covers every kb/status file
         if: matrix.shard == 5
         run: python3 tests/check_generated_covers_status_test.py
+      # The Commons data is built on main after each merge and never committed by a PR (Sam, S760, 2026-12-01): the
+      # main job's triggers, paths and push loop (run in scratch repos), check_generated.sh's notice and guard, this
+      # workflow's gate and build steps, and the failure watch. PyYAML and git, about 2 s.
+      - name: Commons data built on main, never committed by a PR
+        if: matrix.shard == 5
+        run: python3 tests/commons_data_main_built_test.py
       # The Commons' Subjects card (S694): local subject titles from the printed catalogs beside the state list,
       # codes compared exactly, one-sided codes kept for the curator, byte-identical reruns. Pure stdlib.
       - name: Local subject titles (kb/_build_local_subject_titles.py)
@@ -3091,12 +3120,22 @@ jobs:
       # The builders check_generated.sh runs import openpyxl, pypdf and yaml; without them every one reads STALE
       # (S761: #4050's fast job, the first fast run, failed on exactly that). The same three the lints job installs.
       - run: pip install --quiet openpyxl pypdf pyyaml
+      # The Commons data is main's to build and a PR never commits it (Sam, S760, 2026-12-01), so the fast set builds
+      # it from this tree, uncommitted, before any test. When the build moves it, its readers join the selection
+      # below, as a committed change to it once selected them.
+      - name: Build the Commons data from this tree (main commits it; a PR never does)
+        run: |
+          if ! python3 kb/_build_commons_data_status.py --check --quiet; then
+            echo kb/status/commons_data.json > "$RUNNER_TEMP/commons_data_moved.txt"
+          fi
+          python3 kb/_build_commons_data_status.py --quiet
       - name: Pick the tests that touch the changed files
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
           git diff --name-only --no-renames "$BASE_SHA" HEAD > "$RUNNER_TEMP/changed.txt"
+          if [ -f "$RUNNER_TEMP/commons_data_moved.txt" ]; then cat "$RUNNER_TEMP/commons_data_moved.txt" >> "$RUNNER_TEMP/changed.txt"; fi
           python3 scripts/ci_fast_select.py < "$RUNNER_TEMP/changed.txt" > "$RUNNER_TEMP/fast.json"
           python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(d['why'], '(data only)' if d['data_only'] else ''); [print('  ' + t) for t in d['py'] + d['js']]" "$RUNNER_TEMP/fast.json"
       - name: The selected python tests

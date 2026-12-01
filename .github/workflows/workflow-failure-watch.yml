@@ -26,6 +26,7 @@ on:
       - "CSR quarterly (compare)"
       - "CodeQL"
       - "College contacts harvest"
+      - "Commons data on main"
       - "Commons hand-over pickup"
       - "Credential catalog sync (Sierra)"
       - "Daily CPL Dashboard"
