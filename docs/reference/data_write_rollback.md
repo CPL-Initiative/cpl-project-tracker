@@ -104,6 +104,10 @@ a person makes between the dry run and the apply rolls a whole `ON CONFLICT DO N
   `over_declared_max`), never to the live table: the BEFORE trigger counts the rows that would insert and returns
   NULL for each one past N. A person or a bot promotes them later by a normal reviewed load with its own counts. Until
   `kb/migrations/2026-12-01_s761_load_overflow.sql` is applied, a load that goes past its max rolls back whole.
+- **A computed load orders by its key.** An `INSERT ... SELECT` under `max` ends its SELECT with `ORDER BY` the
+  conflict key, so which rows load and which go to `load_overflow` is reproducible (COBIx on #4061).
+- **A table the file creates is filled by a second file.** The nets back up and count only tables that existed before
+  the file, so a declared count on a table the same file creates fails at the apply; the lint below fails it at review.
 - **Before merge.** `tests/migration_declared_rows_test.py` (a lints step) counts the literal VALUES rows per table on
   the runner's own blanking: over a `max` fails, as a wrong header; different from an exact N fails in a file that
   only inserts. An INSERT ... SELECT is computed: it declares `max` and names its dry-run receipt

@@ -390,6 +390,24 @@ else:
         "update c set title = 'gone' where subj = 'MATH';", False,
         "max: a file that also updates is refused before it runs", lambda db: cnt(db, "select title from c") == "x")
 
+    # Two `max` loads on one session (a pooled connection): the second finds no report table left by the first.
+    seq[0] += 1
+    db2 = "nets%d" % seq[0]
+    psql("postgres", "drop database if exists %s" % db2)
+    psql("postgres", "create database %s" % db2)
+    psql(db2, SETUP)
+    psql(db2, OVERFLOW_SQL)
+    two = []
+    for i, k in enumerate(("S1", "S2")):
+        body = "-- declared-rows: public.c 1 max\ninsert into c values ('%s', 'A', 's') on conflict (subj, college) do nothing;" % k
+        r, rw2, _w = M.declarations(body)
+        kk = M.insert_only(body, M.max_tables(body))[0]
+        two.append(M.wrap(body, r, rw2, "2026120112000%d" % i, kk, "test_load_%d" % i, "kb/migrations/x%d.sql" % i))
+    rc2, out2, err2 = psql(db2, "\n".join(two))
+    check(rc2 == 0 and cnt(db2, "select count(*) from c where subj in ('S1','S2')") == "2",
+          "two max loads back to back on one session both commit (the report table is dropped first)%s"
+          % ("" if rc2 == 0 else ": " + err2[-200:]))
+
 if failures:
     print("FAIL: %d" % len(failures))
     sys.exit(1)

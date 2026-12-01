@@ -422,6 +422,15 @@ def count_lint(sql: str) -> list:
         return [why]
     maxes = max_tables(sql)
     out = list(static_overflow(sql))
+    # A table the file creates has no rows to back up, and the nets do not count it, so a declared count on it fails
+    # at the apply (the backup's `like` finds no table). Say so at review (COBIx on #4061): fill it in a second file.
+    made = {(m.group(1) or "public", m.group(2))
+            for m in re.finditer(r"\bcreate\s+table\s+(?:if\s+not\s+exists\s+)?(?:\"?(\w+)\"?\.)?\"?(\w+)\"?",
+                                 _code(sql or "").lower())}
+    for t in sorted(rows):
+        if tuple(t) in made:
+            out.append("%s.%s is created by this file: a declared count on it fails at the apply; create it here and "
+                       "fill it in a second file" % tuple(t))
     if maxes:
         why = insert_only(sql, maxes)[1]
         if why:
@@ -499,7 +508,10 @@ begin
   return new;
 end $mig_load$;"""
 
-REPORT = """create temp table _mig_report as
+# A temp table lasts for the session, and the report is read after commit, so the next load on a pooled connection
+# would find it (COBIx on #4061): drop it first, inside the transaction.
+REPORT = """drop table if exists pg_temp._mig_report;
+create temp table _mig_report as
 with p as (select tbl, key, reason, seq, row_number() over (partition by tbl, key order by seq) rn
            from _mig_load where kind = 'proposed'),
      i as (select tbl, key, row_number() over (partition by tbl, key order by seq) rn

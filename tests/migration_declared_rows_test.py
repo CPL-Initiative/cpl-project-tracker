@@ -34,6 +34,11 @@ INS = "insert into public.s (code, title) values %s on conflict (code) do nothin
 VALS = lambda k: ", ".join("('C%d', 'it''s (%d); x')" % (i, i) for i in range(k))  # noqa: E731
 
 ok = "-- declared-rows: public.s 3 max\n" + INS % VALS(3)
+made = M.count_lint("-- declared-rows: public.newt 2 max\ncreate table newt (code text primary key);\n"
+                    "insert into public.newt (code) values ('a'), ('b') on conflict (code) do nothing;")
+check(made and "created by this file" in made[0], "a declared count on a table the same file creates fails at review")
+check(M.count_lint("-- declared-rows: public.s 2 max\ncreate table public.other (x int);\n" + INS % VALS(2)) == [],
+      "creating some other table beside a declared load is fine")
 check(M.count_lint(ok) == [], "a `max` file listing exactly its max passes (parentheses and a semicolon in a string aside)")
 check(M.count_lint("-- declared-rows: public.s 3 max\n" + INS % VALS(2)) == [], "a `max` file listing fewer than its max passes")
 over = M.count_lint("-- declared-rows: public.s 3 max\n" + INS % VALS(4))
