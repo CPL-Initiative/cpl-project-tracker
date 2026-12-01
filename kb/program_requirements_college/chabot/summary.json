@@ -2,20 +2,33 @@
  "college": "Chabot College",
  "programs": 248,
  "with_closed_list": 244,
- "found": 233,
- "extracted": 233,
+ "found": 234,
+ "extracted": 236,
  "errors": 0,
- "passed_machine_checks": 201,
+ "passed_machine_checks": 210,
  "failed": {
-  "coverage": 2,
+  "coverage": 5,
   "invented": 0,
-  "arithmetic": 30,
+  "arithmetic": 21,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 15.83,
- "cost_per_program": 0.068,
+ "cost_usd_run": 0.17,
+ "cost_usd_filed": 16.01,
+ "cost_per_program": 0.0678,
+ "extract_calls": 3,
+ "extract_failed": [],
  "not_found": [
+  {
+   "control_number": "46101",
+   "title": "ESL Independent Study",
+   "award": "Noncredit program",
+   "near_miss": {
+    "why": "no page read names the program",
+    "page_checks": true
+   },
+   "status": "Approved"
+  },
   {
    "control_number": "46102",
    "title": "High Intermediate ESL",
@@ -40,7 +53,36 @@
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Approved"
+  },
+  {
+   "control_number": "46104",
+   "title": "Preparation for Health Sciences",
+   "award": "Noncredit program",
+   "near_miss": {
+    "url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6217",
+    "label": {
+     "award": 0,
+     "title": 0.667
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 6,
+    "why": "coarse net: the page's code tokens name 0 of 6 listed courses",
+    "error": null,
+    "chars": {
+     "body": 3456,
+     "content": 3456,
+     "tabs": 0
+    },
+    "tab_panels": [],
+    "page_checks": true
+   },
+   "status": "Approved"
   },
   {
    "control_number": "46409",
@@ -48,7 +90,8 @@
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Approved"
   },
   {
    "control_number": "46504",
@@ -56,8 +99,35 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Approved"
   }
  ],
- "run": "38843479215"
+ "run": "46377927773",
+ "kept_no_read": [
+  {
+   "control_number": "46101",
+   "title": "ESL Independent Study",
+   "award": "Noncredit program",
+   "method": "not_found",
+   "status": "Approved",
+   "why": "no page read names the program",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6013",
+   "filed_run": "38843479215"
+  },
+  {
+   "control_number": "46104",
+   "title": "Preparation for Health Sciences",
+   "award": "Noncredit program",
+   "method": "not_found",
+   "status": "Approved",
+   "why": "coarse net: the page's code tokens name 0 of 6 listed courses",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/4083/6065",
+   "filed_run": "38843479215"
+  }
+ ]
 }

@@ -62,11 +62,11 @@ check("(2) it says the MAP team follows up, and who keeps the records",
 check("(2) it is marked Beta draft, as the harvest is (Sam, 2026-10-04)", sec && /Beta draft/.test(sec.body));
 check("(2) the text is escaped", sec && /Business &lt;Administration&gt; 2\.0/.test(sec.body) && !/<Administration>/.test(sec.body));
 check("(2) each program names its award, control number and catalog year",
-  sec && /\(A\.S\. Degree, control number 35030, 2026-2027 catalog\)/.test(sec.body));
+  sec && /\(A\.S\. Degree, control number 35030, 2026-2027 catalog, checked record\)/.test(sec.body));
 // Every record is public since Sam's Open Asks Sheet 67 (2026-10-12): one no person has
 // checked says so in Sam's words, and a checked one carries no mark.
-check("(2) an unchecked record says not yet confirmed", sec && /control number 41496, 2026-2027 catalog, not yet confirmed\)/.test(sec.body));
-check("(2) a checked record carries no mark", sec && !/control number 35030[^)]*not yet confirmed/.test(sec.body));
+check("(2) an unchecked record carries no not-yet mark (S758, call 3)", sec && /control number 41496, 2026-2027 catalog\)/.test(sec.body) && !/not yet confirmed/.test(sec.body));
+check("(2) a checked record names its provenance", sec && /control number 35030[^)]*checked record\)/.test(sec.body));
 check("(2) the read selects checked, so the mark can be drawn",
   /program_record_college_items\?college=eq\.[^;]*select=[^"]*\bchecked\b/.test(fs.readFileSync("college_briefing.js", "utf8")));
 check("(2) no emoji or symbol stands in for a word (the glyph rule)",

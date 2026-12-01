@@ -1,0 +1,15 @@
+{
+ "expect": "holds 1 hard stops; the manifest says 0",
+ "ops": [
+  {
+   "op": "set",
+   "file": "manifest.json",
+   "path": [
+    "folders",
+    0,
+    "hard_stops"
+   ],
+   "value": 0
+  }
+ ]
+}

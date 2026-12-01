@@ -1,0 +1,9 @@
+{
+ "expect": "the wave has no manifest",
+ "ops": [
+  {
+   "op": "remove",
+   "file": "manifest.json"
+  }
+ ]
+}

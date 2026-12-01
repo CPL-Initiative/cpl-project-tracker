@@ -136,8 +136,8 @@ function needsOutlines(x) { return x.d.querySelectorAll("#cmf-outline-list a[dat
   let e1 = exhibit(x);
   check("(E2) ⭐ a save moves the card at once: 31 of 50 reviewed, 19 unstamped, 2 held",
     e1.big === "31 of 50" && num(e1.stamp) === 31 && e1.unstamped === 19 && e1.held === 2, JSON.stringify(e1));
-  check("(E2) ⭐ the held link equals the titles Jobs list says are still to name, and the stamp line names the person's save",
-    e1.held === needsHeld(x) && /11 carry a person’s stamp/.test(e1.line) && /holds 1 held title a person named since the last nightly build/.test(e1.line), needsHeld(x) + " | " + e1.line);
+  check("(E2) ⭐ the held link equals the titles Jobs list says are still to name, and the stamp line names the save with no person or cohort split (S758)",
+    e1.held === needsHeld(x) && !/person’s stamp|review group/.test(e1.line) && /holds 1 held title a person named since the last nightly build/.test(e1.line), needsHeld(x) + " | " + e1.line);
   ex.saves = [];
   await comeBack(x);
   let e2 = exhibit(x);

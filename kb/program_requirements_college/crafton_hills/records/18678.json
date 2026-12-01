@@ -1,0 +1,705 @@
+{
+ "college": "Crafton Hills College",
+ "control_number": "18678",
+ "shape": "degree",
+ "title": "Humanities",
+ "award": "A.A. Degree",
+ "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/multidisciplinary-studies/humanities-associate-of-arts-degree",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 10029,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 10029,
+    "output_tokens": 2949,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2949,
+  "output_tokens_details": {
+   "thinking_tokens": 306
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.0991,
+ "ms": 22143,
+ "seconds": 22.6,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 56,
+   "codes": [
+    "ANTH110",
+    "ART105",
+    "ARTHC1100",
+    "ARTHC1100H",
+    "ARTHC1200",
+    "ARTHC1200H",
+    "ENGL108",
+    "ENGL109",
+    "ENGL150",
+    "ENGL155",
+    "ENGL155H",
+    "ENGL160",
+    "ENGL160H",
+    "ENGL163",
+    "ENGL170",
+    "ENGL175",
+    "ENGL250",
+    "ENGL260",
+    "ENGL261",
+    "ENGL270",
+    "ENGL271",
+    "ENGL275",
+    "ENGL280",
+    "ENGL281",
+    "ETHS163",
+    "HIST135",
+    "HIST170",
+    "HIST170H",
+    "HIST171",
+    "HIST171H",
+    "HUM101",
+    "HUM102",
+    "HUM140",
+    "MUSIC103",
+    "MUSIC103H",
+    "MUSIC120",
+    "MUSIC120H",
+    "MUSIC134",
+    "PHIL101",
+    "PHIL101H",
+    "PHIL105",
+    "PHIL105H",
+    "RELIG100",
+    "RELIG100H",
+    "RELIG101",
+    "RELIG101H",
+    "RELIG110",
+    "RELIG113",
+    "RELIG135",
+    "RELIG150",
+    "RELIG175",
+    "RELIG176",
+    "THART100",
+    "THART100H",
+    "THART108",
+    "THART109"
+   ],
+   "flagged": [
+    "ANTH110",
+    "ART105",
+    "ARTHC1100",
+    "ARTHC1100H",
+    "ARTHC1200",
+    "ARTHC1200H",
+    "ENGL108",
+    "ENGL109",
+    "ENGL150",
+    "ENGL155",
+    "ENGL155H",
+    "ENGL160",
+    "ENGL160H",
+    "ENGL163",
+    "ENGL170",
+    "ENGL175",
+    "ENGL250",
+    "ENGL260",
+    "ENGL261",
+    "ENGL270",
+    "ENGL271",
+    "ENGL275",
+    "ENGL280",
+    "ENGL281",
+    "ETHS163",
+    "HIST135",
+    "HIST170",
+    "HIST170H",
+    "HIST171",
+    "HIST171H",
+    "HUM101",
+    "HUM102",
+    "HUM140",
+    "MUSIC103",
+    "MUSIC103H",
+    "MUSIC120",
+    "MUSIC120H",
+    "MUSIC134",
+    "PHIL101",
+    "PHIL101H",
+    "PHIL105",
+    "PHIL105H",
+    "RELIG100",
+    "RELIG100H",
+    "RELIG101",
+    "RELIG101H",
+    "RELIG110",
+    "RELIG113",
+    "RELIG135",
+    "RELIG150",
+    "RELIG175",
+    "RELIG176",
+    "THART100",
+    "THART100H",
+    "THART108",
+    "THART109"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [],
+   "pooled": [
+    {
+     "blocks": "all",
+     "figure": [
+      18.0,
+      18.0
+     ],
+     "minimum": true,
+     "parts": [
+      12.0,
+      12.0
+     ],
+     "read": [
+      18.0,
+      18.0
+     ],
+     "words": "'Additional Units': additional units must be selected from any of the four groups to total a minimum of 18 units; this is not a separate block since the courses come from the listed groups, so open_elective_units is null."
+    }
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Humanities - Associate of Arts Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Identify the impact of art and architecture on culture.",
+    "Recognize the major cultural contributions of the Renaissance.",
+    "Comprehend the dynamic intersection of art and culture throughout history."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "History and Civilization",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "HIST 170",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HIST 170H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 171",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HIST 171H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUM 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUM 102",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Philosophy and Religion",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "PHIL 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHIL 101H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHIL 105H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "RELIG 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "RELIG 100H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "RELIG 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "RELIG 101H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "RELIG 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ANTH 110",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "RELIG 135",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "HIST 135",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "RELIG 175",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL 175",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "RELIG 113",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RELIG 176",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "RELIG 150",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Fine Arts",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ARTH C1100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ARTH C1100H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTH C1200",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ARTH C1200H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ART 105",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 170",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUM 140",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 103",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MUSIC 103H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 120",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "MUSIC 120H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "MUSIC 134",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "THART 100",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "THART 100H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Literature",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "ENGL 108",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "THART 108",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 109",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "THART 109",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 155",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL 155H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 160",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGL 160H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 163",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETHS 163",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 250",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 260",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 261",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 270",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 271",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 275",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 280",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 281",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; every course and alternative is recorded as a catalog addition.",
+   "The catalog requires a minimum of 3 units from each of the four groups (printed as 'A minimum of three (3) three units'), recorded as choose_units with minimum 3 per block.",
+   "'Additional Units': additional units must be selected from any of the four groups to total a minimum of 18 units; this is not a separate block since the courses come from the listed groups, so open_elective_units is null. Total 18 recorded from 'TOTAL CREDIT HOURS: 18.00'.",
+   "No general education pattern or degree total is printed on the page.",
+   "The description names transfer majors (history, English, philosophy, religious studies) rather than careers, so careers is empty."
+  ]
+ },
+ "extracted_run": "46477364877",
+ "catalog_year": "2026-2027"
+}

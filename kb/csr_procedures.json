@@ -158,6 +158,8 @@
     },
     {
       "id": "confirmation",
+      "card": false,
+      "card_note": "Back end only since 2026-11-30 (Sam, 11:59 AM PT, call 3: no person-confirmed done state on the front end; checks stay on the back end). Its Confirmation card and meter are retired; the procedure still runs.",
       "name": "A person confirms each pick; a procedure may confirm the authority's own",
       "kind": "rule",
       "on": true,

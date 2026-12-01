@@ -16724,7 +16724,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-11-29"
+     "updated": "2026-11-30"
     },
     {
      "created": "2026-08-28",
@@ -17719,8 +17719,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 708,
+   "count": 709,
    "docs": [
+    {
+     "created": "2026-11-30",
+     "governs": [],
+     "n": 759,
+     "path": "docs/session_759_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 759 handoff (from S758 SkyShearwater, Sam's plain session of 2026-11-30: the seven falses, the merge rules, fifteen open PRs)",
+     "type": null,
+     "updated": "2026-11-30"
+    },
     {
      "created": "2026-11-30",
      "governs": [],
@@ -29405,5 +29419,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1610
+ "total": 1611
 }

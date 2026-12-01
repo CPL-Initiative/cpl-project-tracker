@@ -1,29 +1,94 @@
 {
  "_about": "Identity-anchored title suggestions for the CER unclassified-triage worklist (kb/_suggest_unclassified.py). Precedence per skill Rule 5c: CCN > C-ID > (M-ID once stable) > modal local course title; plus CareerOneStop authority matches when the registry is synced. One-click FILL chips — the curator always confirms; never auto-applied. `aligned` names each title's aligned course: the course its exhibit's credit recommendation names, as CCN > C-ID > M-ID > the college's course title (Sam, 2026-10-30); exam brands keep their names.",
- "_generated_at": "2026-11-26T06:22:21Z",
- "count": 0,
- "suggestions": {},
+ "_generated_at": "2026-12-01T02:41:24Z",
+ "count": 2,
+ "suggestions": {
+  "FIRETEC 1: Emergency Services HSA": [
+   {
+    "kind": "course",
+    "title": "Principles of Emergency Services",
+    "code": "FIRETEC 1",
+    "share": 1.0,
+    "colleges": 1,
+    "scoped": true
+   }
+  ],
+  "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA": [
+   {
+    "kind": "course",
+    "title": "Principles of Fire and Emergency Services Safety & Survival",
+    "code": "FIRETEC 9",
+    "share": 1.0,
+    "colleges": 1,
+    "scoped": true
+   }
+  ]
+ },
  "aligned": {
-  "Spanish Literature for Bilinguals Examiantion": {
+  "Adult Nursing Laboratory Military CPL": {
    "kind": "course",
-   "id": "SPAN M10FL",
-   "title": "INTRODUCTION TO LITERATURE FOR BILINGUALS",
-   "code": "SPAN 221",
+   "id": "NRSR M10IB",
+   "title": "Adult Nursing Laboratory",
+   "code": "ADN 221L",
    "college": "Southwestern College"
   },
-  "ACE CR - Network Fundamentals": {
-   "kind": "cid",
-   "id": "ITIS 150",
-   "title": "Computer Network Fundamentals",
-   "code": "CIT 012",
-   "college": "Mission College"
-  },
-  "Community Health Worker Certificate-Code Tenderloin": {
+  "DRE Real Estate Salesperson License (Post Jan. 2024)": {
    "kind": "mid",
-   "id": "HLTH M1084",
-   "title": "Community Health Worker Skills",
-   "code": "HLTH 59",
-   "college": "City College of San Francisco"
+   "id": "REAL M1040",
+   "title": "Real Estate Principles",
+   "code": "RE 102",
+   "college": "Santiago Canyon College",
+   "ambiguous": [
+    "REAL M1013",
+    "REAL M1014",
+    "REAL M1022",
+    "REAL M1032",
+    "REAL M1038",
+    "REAL M1040",
+    "REAL M1044"
+   ]
+  },
+  "FIRETEC 1: Emergency Services HSA": {
+   "kind": "mid",
+   "id": "FIRE M1311",
+   "title": "Principles of Emergency Services",
+   "code": "FIRETEC 1",
+   "college": "Chaffey College"
+  },
+  "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA": {
+   "kind": "mid",
+   "id": "FIRE M1308",
+   "title": "Principles of Fire and Emergency Services Safety and Survival",
+   "code": "FIRETEC 9",
+   "college": "Chaffey College"
+  },
+  "Credit by Exam: Elementary American Sign Language I": {
+   "kind": "mid",
+   "id": "SLNA M1017",
+   "title": "Elementary American Sign Language 1",
+   "code": "ASL 1",
+   "college": "Chaffey College"
+  },
+  "Linux Operating System and Apache Web Server - CompTIA": {
+   "kind": "mid",
+   "id": "ITIS M1529",
+   "title": "Linux Operating System and Apache Web Server",
+   "code": "CIS 109",
+   "college": "Southwestern College"
+  },
+  "Hazardous Waste & Emergency Response": {
+   "kind": "mid",
+   "id": "ENVS M1052",
+   "title": "Safety and Emergency Response",
+   "code": "EHMT 230",
+   "college": "Southwestern College"
+  },
+  "Adult Nursing Military": {
+   "kind": "course",
+   "id": "NRSR M10IC",
+   "title": "ADULT NURSING",
+   "code": "ADN 221",
+   "college": "Southwestern College"
   }
  }
 }

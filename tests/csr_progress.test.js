@@ -9,7 +9,7 @@
 //   - the views: Progress opens by default, the switch is underlined words (the Reference table retired into the List), the table
 //     and its toolbar hide under Progress; the last view is remembered;
 //   - the context from the fixture: the headline pair (settled = confirmed less the
-//     collisions), the five milestones with You are here on the confirmations, eight cards
+//     collisions), the four milestones with You are here on the checks, seven cards
 //     in the ruled order, the procedures from the real store under the cards, the findings;
 //   - a count opens the Reference view with exactly its filter, a waiting pick the List's Open filter (the Commons' step 3), the
 //     address routes a filter and a view, the SUBJ check opens from its card;
@@ -189,18 +189,18 @@ setTimeout(function () {
     check("the run status reads the run log: S425 SkyMadrone, one call waiting on Sam", /S425 SkyMadrone/.test(meta) && /1 call waiting on Sam/.test(meta));
     // ── the milestones ──
     const steps = Array.prototype.map.call(pg.querySelectorAll(".prh-pg-step"), function (li) { return [txt(li.querySelector("h4")), li.className]; });
-    check("five milestones in order", steps.map(function (s) { return s[0]; }).join("|") === "A code for every MQ discipline|The authority's codes adopted|Every pick confirmed|The checks pass|Self-maintaining");
-    check("the first two are done, You are here is the confirmations, the checks are next",
-      /prh-pg-done/.test(steps[0][1]) && /prh-pg-done/.test(steps[1][1]) && /prh-pg-here/.test(steps[2][1]) && /prh-pg-next/.test(steps[3][1]) && /prh-pg-later/.test(steps[4][1]));
+    check("four milestones in order: Every pick confirmed is retired (S758)", steps.map(function (s) { return s[0]; }).join("|") === "A code for every MQ discipline|The authority's codes adopted|The checks pass|Self-maintaining");
+    check("the first two are done, You are here is the checks, self-maintaining is next",
+      /prh-pg-done/.test(steps[0][1]) && /prh-pg-done/.test(steps[1][1]) && /prh-pg-here/.test(steps[2][1]) && /prh-pg-next/.test(steps[3][1]));
     check("the done milestones name their day", /the fold, Jun 12/.test(txt(pg.querySelectorAll(".prh-pg-step")[0])) && /the recode, Sep 3/.test(txt(pg.querySelectorAll(".prh-pg-step")[1])));
-    check("2 picks to confirm are left before the next milestone", /2 picks to confirm/.test(txt(pg.querySelector(".prh-pg-left"))));
+    check("no pick waiting on a person's confirm is left before a milestone", !/picks? to confirm/.test(txt(pg.querySelector(".prh-pg-left"))));
     // ── the cards ──
     const cards = pg.querySelectorAll(".prh-pg-part");
-    check("eight cards, one per step, in order", cards.length === 8 && Array.prototype.map.call(cards, function (c) { return txt(c.querySelector("h4")); }).join("|") ===
-      "The MQ discipline list|The C-ID and CCN subject tables|The authority's code sets the Common SUBJ|Every M-ID carries its discipline's code|One code, one MQ discipline|Umbrellas, fan-ins and cross-listed courses|Confirmation|The daily scan and Jev's sitting");
+    check("seven cards, one per step, in order; the Confirmation card is retired (S758)", cards.length === 7 && Array.prototype.map.call(cards, function (c) { return txt(c.querySelector("h4")); }).join("|") ===
+      "The MQ discipline list|The C-ID and CCN subject tables|The authority's code sets the Common SUBJ|Every M-ID carries its discipline's code|One code, one MQ discipline|Umbrellas, fan-ins and cross-listed courses|The daily scan and Jev's sitting");
     const words = Array.prototype.map.call(cards, function (c) { return txt(c.querySelector(".prh-pg-status")); });
-    check("the statuses: the lists in progress, the authority rule done, the identity codes in progress, the collision in progress, the confirmations in progress, the scan in progress",
-      words.join("|") === "In progress|In progress|Done|In progress|In progress|In progress|In progress|In progress");
+    check("the statuses: the lists in progress, the authority rule done, the identity codes in progress, the collision in progress, the scan in progress",
+      words.join("|") === "In progress|In progress|Done|In progress|In progress|In progress|In progress");
     check("the MQ card counts the handbook's 14, the 11 with courses and the 3 with none", /14 MQ disciplines in the handbook's index \(read Jul 10\); 11 carry courses on the map and every one carries a Common SUBJ; 3 carry none\./.test(txt(cards[0].querySelector(".prh-pg-what"))));
     check("the tables card counts 5 C-ID codes (one from a descriptor ending in X) and 3 CCN codes, 1 in both (PSYC is not PSY), CCN adding PSYC and STAT; CCN wins on Psychology",
       /5 C-ID subject codes \(5 descriptors\) and 3 CCN codes \(3 courses\), both read May 20; 1 code is in both, CCN adds PSYC, STAT\./.test(txt(cards[1].querySelector(".prh-pg-what"))) &&
@@ -210,8 +210,8 @@ setTimeout(function () {
     check("the one-code card names the AUTB collision, the two codes shared by design (FTVE's fan-in, the umbrellas' AGAB), and Auto Body's row off its code",
       /1 code on two MQ disciplines \(AUTB\); 2 codes are shared by design; 1 discipline carries rows off their code\./.test(txt(cards[4].querySelector(".prh-pg-what"))));
     check("the cross-listing card counts 4 umbrellas with 4 codes beside their own, 1 fan-in family, 1 ruled pair", /4 umbrella disciplines carry 4 codes beside their own; 1 fan-in family folds 1 alternate names, and 1 pair shares one code by ruling/.test(txt(cards[5].querySelector(".prh-pg-what"))));
-    check("the confirmation card: 9 of 11 by a person, 2 wait, 1 on the authority's own code; the nightly procedure named in the foot", /9 of 11 picks confirmed by a person; 2 wait, 1 of them on the authority's own code\./.test(txt(cards[6].querySelector(".prh-pg-what"))) && /The nightly procedure confirms a pick on the authority's own code under csr-confirm-authority@bot/.test(txt(cards[6].querySelector(".prh-pg-foot"))));
-    check("the scan card: 6 findings, 2 need a judgment, 2 unconfirmed, 1 aligned", /The scan of Oct 19: 6 findings; 2 need a judgment \(1 a code on two MQ disciplines, 1 a weak mnemonic\), 2 are the unconfirmed picks, 1 confirm an alignment\./.test(txt(cards[7].querySelector(".prh-pg-what"))));
+    check("no card counts the picks a person confirmed (S758)", !Array.prototype.some.call(cards, function (c) { return /confirmed by a person/.test(txt(c)); }));
+    check("the scan card: 6 findings, 2 need a judgment, 2 unconfirmed, 1 aligned", /The scan of Oct 19: 6 findings; 2 need a judgment \(1 a code on two MQ disciplines, 1 a weak mnemonic\), 2 are the unconfirmed picks, 1 confirm an alignment\./.test(txt(cards[6].querySelector(".prh-pg-what"))));
     check("every card carries its Procedure word", Array.prototype.every.call(cards, function (c) { return Array.prototype.some.call(c.querySelectorAll(".prh-pg-more"), function (b) { return txt(b) === "Procedure"; }); }));
     check("the cross-listing card's answer leads to the cross-list sheet", /claude\.ai\/artifact\/BizNPAbrucq6hWARVzTQBp/.test((cards[5].querySelector(".prh-pg-answer") || {}).href || ""));
     // ── the side column ──
@@ -223,13 +223,6 @@ setTimeout(function () {
     const findSec = pg.querySelector('details[data-sec="progress:findings"]');
     check("the findings section lists the 2 needing a judgment, not the unconfirmed or the aligned", findSec && findSec.querySelectorAll(".cs-findings li").length === 2 && /2 findings/.test(txt(findSec.querySelector(".cs-sec-meta"))));
     // ── a count opens its list (the Commons' step 3) ──
-    const openWaiting = Array.prototype.filter.call(cards[6].querySelectorAll(".prh-pg-open"), function (b) { return /Open the 2 waiting/.test(txt(b)); })[0];
-    check("the confirmation card's count is a word", !!openWaiting);
-    openWaiting.click();
-    // A pick waiting for a person opens where it can be confirmed (Sam, 2026-11-03): the List's Open filter, whose
-    // rows carry Confirm this pick. The Reference box saves only a changed code, so it had nothing to press.
-    const lsEl = d.getElementById("cs-list");
-    check("it opens the List on its Open filter", M._state.view === "list" && M._state.ls && M._state.ls.f === "open" && !lsEl.hidden && d.getElementById("cs-progress").hidden);
     // The List's rows and their Confirm this pick are tests/csr_list.test.js (12): this suite loads no List engine.
     // The Reference view's filter addresses open the List on the filter that carries them (2026-11-04).
     w.location.hash = "#canonical-subj4/pre_seeded";
@@ -283,13 +276,11 @@ setTimeout(function () {
     const d4 = t4.d, M4 = t4.w.CPL_CANONICAL_SUBJ4, pg4 = d4.getElementById("cs-progress");
     const page = pg4.querySelector(".cs-pg-page");
     check("page: drawn first when commons_page.js is in", !!page && pg4.firstElementChild === page);
-    check("page: a person's confirmations sit under the bar, with the settled share (S565)",
-      spaced(page.querySelector(".cs-pg-confirmed")) === x4c(M4) && M4.progressContext(new Date()).personSettled <= M4.progressContext(new Date()).person);
+    check("page: no count of a person's confirmations sits under the bar (S758)", !page.querySelector(".cs-pg-confirmed") && !/confirmed by a person/.test(spaced(page.querySelector("[aria-label=Progress]"))));
     check("page: the headline is the settled MQ disciplines over every one with courses (8 of 11)",
       /8 of 11 MQ disciplines with courses carry a settled Common SUBJ/.test(spaced(page.querySelector("[aria-label=Progress]"))));
     const x4 = M4.progressContext(new Date());
-    check("page: the stamp split reads the context's person and cohort counts",
-      spaced(page).indexOf(x4.person + " confirmed by a person, " + x4.cohort + " by the nightly procedure or a session cohort.") >= 0 && x4.person + x4.cohort === 9);
+    check("page: no person or cohort split of the stamps (S758)", spaced(page).indexOf("by the nightly procedure or a session cohort") < 0 && x4.person + x4.cohort === 9);
     const qs = Array.prototype.slice.call(page.querySelectorAll(".cs-pg-groups > section"));
     check("page: three questions that fit a code", qs.map(function (q) { return txt(q.querySelector("h3")); }).join(" | ") ===
       "What is it called? | Whose code is it? | How does it reach the courses?");

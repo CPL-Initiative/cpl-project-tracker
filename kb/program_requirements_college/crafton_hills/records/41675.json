@@ -4,7 +4,7 @@
  "shape": "adt",
  "title": "Social Justice Studies",
  "award": "A.A- T Degree",
- "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/ethnic-studies-eths/associate-in-art-in-social-justice-ethnic-studies-for-transfer-aat-degree",
+ "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/sociology-soci/social-justice-studies-associate-in-arts-for-transfer-degree-aa-t",
  "record_shape": 6,
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
@@ -480,5 +480,6 @@
   ]
  },
  "extracted_run": "39093935031",
- "catalog_year": "2026-2027"
+ "catalog_year": "2026-2027",
+ "page_moved_from": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/ethnic-studies-eths/associate-in-art-in-social-justice-ethnic-studies-for-transfer-aat-degree"
 }

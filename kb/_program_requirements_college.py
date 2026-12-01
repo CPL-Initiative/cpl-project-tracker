@@ -152,12 +152,37 @@ def college_programs(college: str) -> list[dict]:
     conf = R.load_steps().get(college) or {}
     programs = with_renumbers(group_programs(progs, rows), R.course_renumbers(college),
                               conf.get("prefix_aliases"))
+    programs = with_added_programs(programs, conf.get("added_programs"))
     if conf.get("tabs_with_prose"):
         # The college's pages may name every course in an Overview sentence and keep the course
         # list and its total in a hidden tab (Victor Valley's EMS certificates, S639; best_text).
         for p in programs:
             p["tabs_with_prose"] = True
     return programs
+
+
+ADDED_STATUS = "Added (catalog)"
+
+
+def with_added_programs(programs: list[dict], added: dict | None) -> list[dict]:
+    """The state's programs, and each program a reconcile entry adds to the harvest (added_programs, {control number:
+    {title, award, url, why}}) that the state's read does not already hold. An added program carries no closed list
+    (the state's file lists no course for it), so the catalog lookup reads it from its own page like any other
+    program without one (method catalog_lookup, S748). The state's row wins wherever it lists the control number.
+
+    WHY (S758; Sam, afternoon note of 2026-11-30, part 3): Orange Coast's 2026-27 catalog prints Mathematics 2.0,
+    control number 46863, and the harvest's read of the state's programs does not list it. Sam: add 46863, keep 32235
+    (Mathematics) a named gap (named_gaps_s727.json, successor_printed), never retargeted to 46863's page. Reversible
+    by deleting the entry."""
+    have = {str(p["control_number"]) for p in programs}
+    out = list(programs)
+    for cn, a in sorted((added or {}).items()):
+        if str(cn) in have or not isinstance(a, dict):
+            continue
+        out.append({"control_number": str(cn), "title": a.get("title") or "", "award": a.get("award"),
+                    "status": ADDED_STATUS, "top_code": a.get("top_code"), "shape": shape_of(a.get("award")),
+                    "closed_list": [], "load_id": None, "added": True})
+    return sorted(out, key=lambda p: p["control_number"])
 
 
 def with_renumbers(programs: list[dict], renumbers: dict, aliases: dict | None = None) -> list[dict]:
@@ -533,7 +558,7 @@ def on_elumen(page: dict) -> bool:
 
 def _page_heads(page: dict) -> list[str]:
     """A page's heading and its title before the site's name, as site_heading_names() reads them."""
-    title0 = TITLE_SPLIT.split(page.get("title") or (page.get("got") or {}).get("title") or "")[0].strip()
+    title0 = site_title_head(page)
     return [x for x in ((page.get("h1") or "").strip(), title0) if x]
 
 
@@ -2045,7 +2070,32 @@ def ncl_claims(own: dict[str, str], pages: list[dict]) -> dict[str, list[str]]:
     return out
 
 
-def ncl_self_test(programs: list[dict], pages: list[dict], own: dict[str, str], named: set[str] | None = None) -> dict:
+# A program a named-gaps file holds as successor_printed (its catalog prints no page for it, and the page under its
+# title and award prints another program's control number) has no own page to be found on, so the self-test does
+# not test it: the matcher finding its title on the successor's page is no false match (S758: Orange Coast 32235,
+# whose only page prints Mathematics 2.0, control number 46863). It keeps its filed page's claim; only the test
+# leaves it out, and the self-test counts it as held_out.
+NCL_HELD_REASONS = ("successor_printed",)
+
+
+def ncl_held_out(folder: str | None) -> set[str]:
+    """The control numbers the college's named-gaps files (<folder>/named_gaps_*.json) hold for a reason in
+    NCL_HELD_REASONS; empty with no folder or no file."""
+    out: set[str] = set()
+    for path in sorted(glob.glob(os.path.join(folder, "named_gaps_*.json"))) if folder else []:
+        try:
+            with open(path) as fh:
+                gaps = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        for g in (gaps.get("programs") or []) if isinstance(gaps, dict) else []:
+            if isinstance(g, dict) and g.get("reason") in NCL_HELD_REASONS and g.get("control_number"):
+                out.add(str(g["control_number"]))
+    return out
+
+
+def ncl_self_test(programs: list[dict], pages: list[dict], own: dict[str, str], named: set[str] | None = None,
+                  held_out: set[str] | None = None) -> dict:
     """The matcher tried on the college's closed-list programs, each looked up as if it had no list, three ways:
     (1) recall: against every page, the other closed-list programs' pages claimed; a hit comes back to its own
     page, a false match lands on another; (2) the strict false match (the #3300 review): against every page but
@@ -2053,36 +2103,79 @@ def ncl_self_test(programs: list[dict], pages: list[dict], own: dict[str, str], 
     unclaimed page would let through). own: {control number: page_stem() of its own page}. Tested: a program whose
     page is among `pages` (ncl_page), which the closed-list search's own label says names it (`named`; None
     tests all), and which no other closed-list program shares (counted as shared). A college is searched when at
-    least NCL_MIN_TESTED are tested, recall reaches NCL_FLOOR, and neither false measure finds one."""
+    least NCL_MIN_TESTED are tested, recall reaches NCL_FLOOR, and neither false measure finds one. held_out:
+    control numbers left untested (ncl_held_out), counted as held_out; their pages stay claimed."""
     keys = {k for pg in pages for k in pg["keys"]}
     own = {cn: s for cn, s in own.items() if s in keys}
+    suspects: list[dict] = []
     claimed = ncl_claims(own, pages)
-    hits, false, strict, loose, shared, tested = 0, [], [], [], 0, 0
+    hits, false, strict, loose, shared, tested, held = 0, [], [], [], 0, 0, 0
     for prog in programs:
         cn = prog["control_number"]
         if cn not in own or (named is not None and cn not in named):
+            continue
+        if held_out and cn in held_out:
+            held += 1
             continue
         if len(claimed.get(own[cn], ())) > 1:
             shared += 1
             continue
         tested += 1
         ans = ncl_answer(prog, pages, claimed, programs)
+        others = [pg for pg in pages if own[cn] not in pg["keys"]]
+        off_own = ncl_answer(prog, others, claimed, programs)
+        sus = next((x for a in (ans, off_own) if a["result"] == "found" and cn not in claimed.get(
+            page_stem(a["page"]["url"]), ()) for x in [ncl_oracle_suspect(prog, pages, own[cn], a["page"]["url"])]
+            if x), None)
+        if sus:
+            tested -= 1             # the oracle is in question: neither a hit nor a false (ncl_oracle_suspect)
+            suspects.append(sus)
+            continue
         if ans["result"] == "found":
             if cn in claimed.get(page_stem(ans["page"]["url"]), ()):
                 hits += 1
             else:
                 false.append({"control_number": cn, "title": prog.get("title"), "page": ans["page"]["url"]})
-        others = [pg for pg in pages if own[cn] not in pg["keys"]]
         for out, cl in ((strict, claimed), (loose, {})):
-            a = ncl_answer(prog, others, cl, programs)
+            a = off_own if cl else ncl_answer(prog, others, cl, programs)
             if a["result"] == "found":
                 out.append({"control_number": cn, "title": prog.get("title"), "award": prog.get("award"),
                             "page": a["page"]["url"], "h1": a["page"].get("h1")})
     n = tested
+    extra = {"held_out": held} if held else {}
     return {"tested": n, "hits": hits, "recall": round(hits / n, 3) if n else None, "false": len(false),
-            "false_off_own": len(strict), "false_no_claims": len(loose), "shared": shared,
+            "false_off_own": len(strict), "false_no_claims": len(loose), "shared": shared, **extra,
             "false_matches": (false + strict)[:20], "no_claims_matches": loose[:20],
-            "searches": bool(n >= NCL_MIN_TESTED and hits / n >= NCL_FLOOR and not false and not strict)}
+            "searches": bool(n >= NCL_MIN_TESTED and hits / n >= NCL_FLOOR and not false and not strict),
+            **({"oracle_suspects": len(suspects), "oracle_suspect_matches": suspects[:20]} if suspects else {})}
+
+
+# The oracle is tested too (S758, the Southwestern #4001 lesson, raised as high as the self-test). A closed-list
+# program's own page is the page its record was filed from, and that filing can be wrong: Crafton Hills' Teacher
+# certificate (11766) was filed from the Master Teacher page, its Social Justice Studies A.A.-T (41675) from the
+# "Social Justice: Ethnic Studies" A.A.-T, Taft's pins named a parent department page, Southwestern's a department
+# index. When the self-test's lookup lands elsewhere, the false is checked against the pages before it counts: where
+# the filed page does not name the program by title and award (ncl_match: a sibling award, a department index or a
+# landing page never does) and the page the lookup found does, the oracle is the suspect, not the matcher. Such a
+# program is held out of the test (neither hit nor false) and listed as an oracle_suspect, with the found page as
+# the candidate own page, for a person to retarget; nothing is retargeted or filed by this check. A filed page that
+# names the program keeps its false.
+def ncl_oracle_suspect(prog: dict, pages: list[dict], own_stem: str, found_url: str | None) -> dict | None:
+    """Whether a self-test false is the oracle's error (above): the filed page (own_stem) does not name the program
+    by title and award, and the found page does. Returns {"control_number", "title", "award", "own_page", "own_h1",
+    "found_page", "found_h1", "why"} or None."""
+    own_pg = next((pg for pg in pages if own_stem in pg["keys"]), None)
+    found_pg = next((pg for pg in pages if page_stem(found_url) in pg["keys"]), None)
+    if own_pg is None or found_pg is None or own_pg is found_pg or not ncl_match(found_pg, prog):
+        return None
+    if ncl_match(own_pg, prog):
+        return None
+    why = ("the filed page is no program page (%s)" % (own_pg.get("refused") or "a landing or index page")
+           if not own_pg["program_page"] else "the filed page names another program or award")
+    return {"control_number": prog["control_number"], "title": prog.get("title"), "award": prog.get("award"),
+            "own_page": own_pg["pg"].get("url"), "own_h1": own_pg["pg"].get("h1") or own_pg["pg"].get("title"),
+            "found_page": found_pg["pg"].get("url"), "found_h1": found_pg["pg"].get("h1") or found_pg["pg"].get("title"),
+            "why": why}
 
 
 def ncl_list_test(programs: list[dict], pages: list[dict], own: dict[str, str], lists: list[dict]) -> dict:
@@ -2209,7 +2302,7 @@ def ncl_yield(prog: dict, pages: list[dict], claimed: dict[str, list[str]], ever
 def ncl_lookup(programs: list[dict], pages: list[dict], own: dict[str, str], listed: list[dict] | None = None,
                named: set[str] | None = None, college: str | None = None,
                catalog_year: str | None = None, filed=None,
-               yielded: set | None = None) -> tuple[dict[str, dict], dict]:
+               yielded: set | None = None, held_out: set[str] | None = None) -> tuple[dict[str, dict], dict]:
     """({control number: answer} for each no-closed-list program, the self-test). An answer is found (with
     the page); not_matched with the reason (title_has_no_words for a title of decorations alone;
     absent_from_catalog_list where no page read names the program, the capture holds the catalog's own list,
@@ -2224,10 +2317,11 @@ def ncl_lookup(programs: list[dict], pages: list[dict], own: dict[str, str], lis
     number): a closed-list program's filed record, or None; given, a found answer may take its page from the
     closed-list program holding it (ncl_yield, S668), naming it as took_from, and one that may not names why
     (yield_held: the holder, unjudged or refused_passing, and why); not given, no page moves. yielded: the filed
-    capture's yields (ncl_filed_yields), which stand without the holder's record."""
+    capture's yields (ncl_filed_yields), which stand without the holder's record. held_out: the programs the
+    self-test leaves untested (ncl_held_out, S758)."""
     import _program_confidence_bar as B
     feats = ncl_pages(pages, college, catalog_year)
-    test = ncl_self_test(programs, feats, own, named)
+    test = ncl_self_test(programs, feats, own, named, held_out)
     test["score"] = B.self_test_factor(test)
     test["sample"] = B.sample_discount(test.get("tested"), NCL_MIN_TESTED)
     claimed = ncl_claims(own, feats)
@@ -6299,6 +6393,78 @@ def _page_key(url: str | None) -> str:
     return "%s://%s%s%s" % (u.scheme, (u.hostname or "").lower(), u.path.rstrip("/"), "?" + u.query if u.query else "")
 
 
+# A page title that opens with the site's name and a dash ("Crafton Hills College - Teacher Certificate of
+# Achievement", SmartCatalog, S758): the name is the site's, never the program's, and rule A reads every word before
+# the title as a sister program's (HEADING_FILLER), so the pin to 11766's own page was refused (run 46470831286).
+# Only a name that ends in "College" or opens with "College of" is cut, and only where a title follows it.
+SITE_NAME_LEAD = re.compile(r"^\s*(?:(?:[A-Z][\w.'&]*\s+){0,5}College|College\s+of(?:\s+[Tt]he)?(?:\s+[A-Z][\w.'&]*){1,4})"
+                            r"\s*[-\u2013\u2014]\s+(?=\S)")
+
+
+def site_title_head(pg: dict) -> str:
+    """A page's title as a heading: the part before the site's name where the name closes it (TITLE_SPLIT: a bar, or
+    Orange Coast's angle bracket), less the site's name where the name opens it (SITE_NAME_LEAD)."""
+    t = TITLE_SPLIT.split(pg.get("title") or (pg.get("got") or {}).get("title") or "", 1)[0].strip()
+    return SITE_NAME_LEAD.sub("", t, count=1).strip()
+
+
+# Sam, 2026-11-29 (r-delta-unlock-sendable-joins-sam-2026-11-29): an EXACT or CLOSE pin that binds with page text is
+# filed; label.award == 1 is not asked for. A pinned page's heading must still print every word of the program's
+# title (rule A without its award), and the page must name no other award of that title: a heading that prints a
+# sibling award ("Teacher, Associate in Science" for the certificate), an award line under a title-alone heading that
+# prints another (Redwoods 13559 on its A.S. page, S721), or a department page whose lines print the title with its
+# other awards (the Southwestern #4001 lesson: a department index is the wrong page) refuses it. SITE_PIN_TITLE_ONLY
+# lets a test measure the check as it stood before.
+SITE_PIN_TITLE_ONLY = True
+
+
+def site_heading_title_only(pg: dict, program: dict) -> tuple[bool, str]:
+    """(whether the page's own heading prints the program's title, its award left out, and the page names no other
+    award of it (site_other_award); the heading tested). Read only where site_heading_names() refuses the heading."""
+    if not SITE_PIN_TITLE_ONLY:
+        return False, ""
+    h1 = pg.get("h1") if "h1" in pg else (pg.get("got") or {}).get("h1")
+    title0 = "" if AC_PROGRAM.search(pg.get("url") or "") else site_title_head(pg)
+    heads = [x for x in ((h1 or "").strip(), title0) if x]
+    for head in heads:
+        if RC.heading_line([head], program.get("title"), None) < 0:
+            continue
+        if site_other_award(pg, heads, program):
+            return False, head
+        return True, head
+    return False, ""
+
+
+def site_other_award(pg: dict, heads: list[str], program: dict) -> bool:
+    """Whether the page names an award of the program's title other than its own: on a heading, on a line of the page
+    that prints the title the way a heading does (rule A's test, its award left out), or on the award-only line under
+    either (site_award_line's shape). A line that prints the program's own award names no other."""
+    title, own = program.get("title"), RC.award_pattern(program.get("award"))
+    body = pg.get("body") if "body" in pg else (pg.get("got") or {}).get("body")
+    lines = [ln.strip() for ln in (body or "").split("\n") if ln.strip()]
+    looked = list(heads)
+    for j, ln in enumerate(lines):
+        if RC.heading_line([ln], title, None) >= 0:
+            looked.append(ln)
+            if j + 1 < len(lines):
+                looked.append(lines[j + 1])
+    for x in looked:
+        if own is not None and own.search(x):
+            continue
+        for rx in RC.AWARD_WORDS.values():
+            if not rx.search(x):
+                continue
+            if x in heads or RC.heading_line([x], title, None) >= 0 or site_award_only(x, rx):
+                return True
+    return False
+
+
+def site_award_only(line: str, rx: re.Pattern) -> bool:
+    """Whether a line prints an award and nothing else (the award's words, a credits figure)."""
+    rest = SITE_AWARD_FIGURE.sub(" ", rx.sub(" ", line))
+    return set(re.findall(r"[a-z]+", rest.lower())) <= SITE_AWARD_REST | {"certificate", "achievement"}
+
+
 def site_heading_names(pg: dict, program: dict) -> tuple[bool, str]:
     """(whether the page's own heading prints the program's title with its award, the heading tested). The heading
     is the page's h1 as the capture holds it, which drop_banner_h1() blanks where the catalog prints one banner on
@@ -6310,7 +6476,7 @@ def site_heading_names(pg: dict, program: dict) -> tuple[bool, str]:
     Self-recall on San Bernardino Valley's filed sources: tests/program_requirements_site_pins_s720_test.py; on
     Orange Coast's: tests/program_requirements_lever_pins_s727_test.py."""
     h1 = pg.get("h1") if "h1" in pg else (pg.get("got") or {}).get("h1")
-    title0 = TITLE_SPLIT.split(pg.get("title") or (pg.get("got") or {}).get("title") or "", 1)[0].strip()
+    title0 = site_title_head(pg)
     if AC_PROGRAM.search(pg.get("url") or ""):
         # An Acalog program page's title opens with the catalog's page-type label and closes with the college's name
         # ("Degree & Certificate: Journalism, AA-T - El Camino College"), so the label's word "Certificate" stood
@@ -6401,7 +6567,7 @@ def site_heading_plural(pg: dict, program: dict, programs: list | None = None) -
     if not SITE_PLURAL_ON or not title or programs is None:
         return None, ""
     h1 = pg.get("h1") if "h1" in pg else (pg.get("got") or {}).get("h1")
-    title0 = TITLE_SPLIT.split(pg.get("title") or (pg.get("got") or {}).get("title") or "", 1)[0].strip()
+    title0 = site_title_head(pg)
     if AC_PROGRAM.search(pg.get("url") or ""):
         title0 = ""           # an Acalog page's heading is its h1 alone (site_heading_names)
     want = K.page_words(title)
@@ -6521,12 +6687,25 @@ def site_pinned(programs: list[dict], pages: list[dict], pins: dict[str, dict],
             # A second reading (S742), only where the first shows nothing: a title word and its plural are one word.
             as_printed, plural_head = site_heading_plural(pg, prog, programs)
             named, head = bool(as_printed), (plural_head or head)
+        title_only = False
         if not named:
-            out[cn] = {"why": "the pinned page's heading (%r) does not print the program's title with its award"
-                              % head}
+            # A third (Sam, 2026-11-29; S758): the heading prints the title (a round pin's printed title where it
+            # names one) and no other award; the award's own words are not asked for.
+            for t in [prog.get("title")] + ([pin["printed_title"]] if pin_printed(pin) else []):
+                ok, alone = site_heading_title_only(pg, dict(prog, title=t))
+                if ok:
+                    named, head, title_only = True, alone, True
+                    as_printed = t if t != prog.get("title") else None
+                    break
+        if not named:
+            out[cn] = {"why": "the pinned page's heading (%r) does not print the program's title, or prints another "
+                              "award" % head}
             continue
         # Its heading names it, so rule B's general-education check stands aside for this page (RC.PIN_HEADING, S721).
         prog = dict(prog, **{RC.PIN_HEADING: True})
+        if title_only:
+            # Rule A on the page (RC.site_page) asks the same of it: the title, its award left out.
+            prog[RC.PIN_TITLE_ONLY] = True
         if as_printed:
             # The page is read under the title as its heading prints it, so rule A (RC.site_page) and the label read
             # the same word the heading test did; the source and the record keep the state's title.
@@ -6907,7 +7086,8 @@ def capture(college: str, out_dir: str, limit: int = 0) -> int:
             answers, test = ncl_lookup(programs, pages, own,
                                        ncl_listed_names(report.get("coursedog")) if platform == "coursedog" else None,
                                        ncl_named(recs), college, reg.get("catalog_year"),
-                                       filed=ncl_filed_records(folder), yielded=ncl_filed_yields(folder))
+                                       filed=ncl_filed_records(folder), yielded=ncl_filed_yields(folder),
+                                       held_out=ncl_held_out(folder))
             # A page a no-closed-list program took back (ncl_yield, S668): its holder is read from no page now.
             took = {a["took_from"]: cn for cn, a in answers.items() if a.get("took_from")}
             by_cn = {p["control_number"]: p for p in programs}

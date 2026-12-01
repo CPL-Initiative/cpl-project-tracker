@@ -1,11 +1,11 @@
 {
-  "scraped_at": "2026-11-30T06:18:42.165416+00:00",
+  "scraped_at": "2026-12-01T02:36:47.814720+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 32746,
+    "jst": 32781,
     "star_colleges": 72
   },
   "computed_star_colleges": 72,
@@ -27,7 +27,7 @@
     },
     "City College of San Francisco": {
       "vets": 1326,
-      "jst": 1850,
+      "jst": 1851,
       "star": true
     },
     "San Diego Mesa College": {
@@ -52,7 +52,7 @@
     },
     "Bakersfield College": {
       "vets": 431,
-      "jst": 609,
+      "jst": 611,
       "star": true
     },
     "Norco College": {
@@ -87,7 +87,7 @@
     },
     "Riverside City College": {
       "vets": 1508,
-      "jst": 914,
+      "jst": 915,
       "star": false
     },
     "El Camino College": {
@@ -180,6 +180,11 @@
       "jst": 535,
       "star": true
     },
+    "Mission College": {
+      "vets": 167,
+      "jst": 174,
+      "star": true
+    },
     "San Joaquin Delta College": {
       "vets": 258,
       "jst": 495,
@@ -193,11 +198,6 @@
     "Los Angeles Trade Technical College": {
       "vets": 310,
       "jst": 478,
-      "star": true
-    },
-    "Mission College": {
-      "vets": 167,
-      "jst": 174,
       "star": true
     },
     "East Los Angeles College": {
@@ -227,7 +227,7 @@
     },
     "Fullerton College": {
       "vets": 306,
-      "jst": 563,
+      "jst": 564,
       "star": true
     },
     "Ventura College": {
@@ -240,14 +240,14 @@
       "jst": 350,
       "star": true
     },
+    "Golden West College": {
+      "vets": 227,
+      "jst": 175,
+      "star": true
+    },
     "Evergreen Valley College": {
       "vets": 92,
       "jst": 141,
-      "star": true
-    },
-    "Golden West College": {
-      "vets": 227,
-      "jst": 171,
       "star": true
     },
     "Solano Community College": {
@@ -402,12 +402,12 @@
     },
     "American River College": {
       "vets": 311,
-      "jst": 89,
+      "jst": 85,
       "star": false
     },
     "Columbia College": {
       "vets": 43,
-      "jst": 27,
+      "jst": 28,
       "star": false
     },
     "Madera College": {
@@ -427,7 +427,7 @@
     },
     "Cuesta College": {
       "vets": 208,
-      "jst": 185,
+      "jst": 186,
       "star": true
     },
     "Los Medanos College": {
@@ -460,6 +460,11 @@
       "jst": 8,
       "star": false
     },
+    "Chabot College": {
+      "vets": 293,
+      "jst": 69,
+      "star": false
+    },
     "Moorpark College": {
       "vets": 204,
       "jst": 237,
@@ -468,6 +473,11 @@
     "Monterey Peninsula College": {
       "vets": 269,
       "jst": 136,
+      "star": false
+    },
+    "Contra Costa College": {
+      "vets": 36,
+      "jst": 1,
       "star": false
     },
     "MiraCosta College": {
@@ -487,12 +497,12 @@
     },
     "Ohlone College": {
       "vets": 56,
-      "jst": 134,
+      "jst": 137,
       "star": true
     },
     "Sacramento City College": {
       "vets": 233,
-      "jst": 124,
+      "jst": 125,
       "star": false
     },
     "Butte College": {
@@ -510,14 +520,9 @@
       "jst": 86,
       "star": true
     },
-    "Chabot College": {
-      "vets": 293,
-      "jst": 64,
-      "star": false
-    },
     "Gavilan College": {
       "vets": 269,
-      "jst": 46,
+      "jst": 65,
       "star": false
     },
     "College of the Siskiyous": {
@@ -550,11 +555,6 @@
       "jst": 1,
       "star": false
     },
-    "Contra Costa College": {
-      "vets": 36,
-      "jst": 1,
-      "star": false
-    },
     "Los Angeles Southwest College": {
       "vets": 67,
       "jst": 0,
@@ -575,13 +575,13 @@
       "jst": 0,
       "star": false
     },
-    "Cosumnes River College": {
-      "vets": 138,
+    "Folsom Lake College": {
+      "vets": 80,
       "jst": 0,
       "star": false
     },
-    "Folsom Lake College": {
-      "vets": 80,
+    "Cosumnes River College": {
+      "vets": 138,
       "jst": 0,
       "star": false
     },

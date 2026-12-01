@@ -7,6 +7,14 @@
 //   (4) ⭐ only a day the headline marks counting_change is a rule day: a program collected with a gap on an ordinary day
 //       is collection, in the pace, never starred.
 //   (5) the date is the program-records date, and Need is what is left over the days to it.
+//   (6) ⭐ COB-30 item 1: "today" is the PT day the page is read on. Read the morning after the last census, the Collect
+//       axis and the Today column name the last census's stamp, the screen-reader caption says the census has not run
+//       today, and no point is drawn for today; read on the census day, they say today.
+//   (7) ⭐ COB-30's default for Sam: Curate's Nov 19 course-universe shrink is a counting-change day: drawn with an
+//       asterisk, out of the 30-day pace, the 7-day pace and the date.
+//   (9) ⭐ Sam, 2026-11-30: no "by a person" / "by rules" split of Curate renders; the totals stay.
+//   (8) ⭐ COB-30 item 5: 10px, weight 400, throughout the widget; the one bold is the table's ETA dates, and no rule
+//       with !important sets another size.
 // Run from repo root: `node tests/commons_phase1_widget.test.js` (or `npm test`).
 "use strict";
 const fs = require("fs");
@@ -31,6 +39,7 @@ function load(over) {
   w.Element.prototype.scrollIntoView = function () {};
   w.HTMLCanvasElement.prototype.getContext = function () { return null; };
   w.CPL_SESSION = { get: () => null, isFresh: () => true, authHeaders: (x) => x || {} };
+  if (over && typeof over.__now === "number") w.Date.now = () => over.__now;   // the moment the page is read
   w.fetch = function (url) {
     const u = String(url).split("?")[0];
     if (over && over[u]) return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(over[u]))) });
@@ -96,6 +105,87 @@ function sidebarRows(x) {
   const y = load({ "kb/status/program-requirements.json": PR2, "kb/status/commons_history.json": H2 }); await y.M.boot(); await settle();
   const r2 = sidebarRows(y).filter((r) => r.Day === shortDay(lastN + 1))[0], s2 = Array.from(y.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[0].cells).map(txt);
   check("(4) ⭐ an ordinary day's gap-collected programs are collection: drawn whole, never starred", r2 && r2.Drawn === "45" && r2["Named gap"] === "40" && !(r2["Bar rule"] || "") && s2[2] === "45", [r2, s2[2]]);
+
+  // (6) the morning after the last census (8 AM PT the next day), then the census day itself (noon PT)
+  const D0 = J("kb/status/commons_data.json"), at = Date.parse(String((D0.census_live || {}).at || (D0.live || {}).read_at).trim().replace(" ", "T"));
+  const pt = (ms, o) => new Date(ms).toLocaleString("en-US", Object.assign({ timeZone: "America/Los_Angeles" }, o));
+  const stampWords = "last census " + pt(at, { month: "short", day: "numeric" }) + ", " + pt(at, { hour: "numeric", minute: "2-digit" }) + " PT";
+  const s1 = load({ __now: (lastN + 1) * 86400000 + 16 * 3600000 }); await s1.M.boot(); await settle();
+  const ax1 = Array.from(s1.d.querySelectorAll("#cmf-eta-collect .cmf-axis-x2 span")).map(txt), th1 = Array.from(s1.d.querySelectorAll(".cmf-eta .cmf-stat thead th"));
+  const cap1 = txt(s1.d.querySelector(".cmf-eta .cmf-stat caption")), rows1 = sidebarRows(s1);
+  check("(6) ⭐ the morning after: the Collect axis names the last census's stamp, never today", ax1.indexOf(stampWords) >= 0 && !ax1.some((t) => /today/.test(t)), [ax1, stampWords]);
+  check("(6) ⭐ the morning after: the Today column reads as of the census day, its stamp in the header's title",
+    txt(th1[2]) === "As of " + shortDay(lastN) && th1[2].getAttribute("title") === stampWords, [txt(th1[2]), th1[2].getAttribute("title")]);
+  check("(6) ⭐ the caption names the stamp and says the census has not run today (no hard-coded day)",
+    /the census has not run today/.test(cap1) && cap1.indexOf(pt(at, { hour: "numeric", minute: "2-digit" }) + " PT") >= 0 && !/November 29's figure/.test(FRONT), cap1);
+  check("(6) ⭐ no point is invented for today: the Programs line still ends on the census day", rows1.length === 30 && rows1[rows1.length - 1].Day === shortDay(lastN), rows1.slice(-1));
+  const t2 = load({ __now: lastN * 86400000 + 20 * 3600000 }); await t2.M.boot(); await settle();
+  const ax2 = Array.from(t2.d.querySelectorAll("#cmf-eta-collect .cmf-axis-x2 span")).map(txt), th2 = txt(t2.d.querySelectorAll(".cmf-eta .cmf-stat thead th")[2]);
+  check("(6) on the census day the axis and the column say today", ax2.indexOf(shortDay(lastN) + " today") >= 0 && th2 === "Today" && /from today's census/.test(txt(t2.d.querySelector(".cmf-eta .cmf-stat caption"))), [ax2, th2]);
+
+  const CUR_KEYS = ["exhibit", "course", "cr", "subjects", "subject_work"];   // the widget's CUR_REFS
+  // (7) a fixture of the committed pairs through Nov 30, so Nov 19 sits inside the 30-day window on every data day
+  const HP = JSON.parse(JSON.stringify(HIST)); Object.keys(HP.pairs).forEach((k) => { if (k > "2026-11-30") delete HP.pairs[k]; });
+  const pk = Object.keys(HP.pairs).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort(), pN = dnum(pk[pk.length - 1]);
+  const pv = (n, k) => { const r = HP.pairs[new Date(n * 86400000).toISOString().slice(0, 10)]; return r && r[k]; };
+  let s30 = 0, cnt = 0, nov19 = 0;
+  for (let n = pN - 29; n <= pN; n++) {
+    let any = false;
+    CUR_KEYS.forEach((k) => { const a = pv(n - 1, k), b = pv(n, k); if (!a || !b) return; any = true;
+      const c = Math.max(0, (b[0] - a[0]) + Math.max(0, a[1] - b[1]));
+      if (n === dnum("2026-11-19") && k === "course") nov19 = c; else s30 += c; });
+    if (any) cnt++;
+  }
+  const last = HP.pairs[pk[pk.length - 1]], left = CUR_KEYS.reduce((s, k) => s + (last[k] ? Math.max(0, last[k][1] - last[k][0]) : 0), 0);
+  const dateN = pN + Math.ceil(left / (s30 / cnt));
+  const q = load({ "kb/status/commons_history.json": HP }); await q.M.boot(); await settle();
+  const qrow = Array.from(q.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[2].cells).map(txt);
+  const longD = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  check("(7) ⭐ the Curate date leaves Nov 19's " + fmt(nov19) + " course-universe shrink out of the pace (" + longD(dateN) + ")", nov19 > 0 && qrow[8] === longD(dateN), [qrow[8], longD(dateN)]);
+  q.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[2].querySelector("th button").click();
+  const qside = q.d.getElementById("cmf-line"), q19 = Array.from(qside.querySelectorAll(".cmf-table tbody tr")).map((r) => Array.from(r.cells).map(txt)).filter((c) => c[0] === "Nov 19")[0];
+  check("(7) ⭐ Nov 19 is drawn whole and asterisked, named a counting change", q19 && /^[\d,]+\* \(/.test(q19[1]) && /counting change/.test(q19[1]) && q.d.querySelectorAll("#cmf-eta-curate .cmf-star").length === 1, q19);
+  // COB-30 item 3: the subject_work pair the builder stamps is a Curate unit: its rise is the day's curation, its
+  // remaining (held courses still waiting) joins Left.
+  const HS = JSON.parse(JSON.stringify(HP)), pk1 = pk[pk.length - 2], pk2 = pk[pk.length - 1];
+  HS.pairs[pk1].subject_work = [10, 67, null]; HS.pairs[pk2].subject_work = [13, 70, null];
+  const s3 = load({ "kb/status/commons_history.json": HS }); await s3.M.boot(); await settle();
+  const srow = Array.from(s3.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[2].cells).map(txt);
+  const num = (t) => +String(t).replace(/[^\d]/g, "");
+  const a1 = HP.pairs[pk1].subject_work, a2 = HP.pairs[pk2].subject_work;
+  const hpRise = a1 && a2 ? Math.max(0, (a2[0] - a1[0]) + Math.max(0, a1[1] - a2[1])) : 0, hpLeft = a2 ? Math.max(0, a2[1] - a2[0]) : 0;
+  check("(7) ⭐ subject work after 247/247 is credit only: three saves on the last day add to that day's curation, its waiting courses never join Left, the date stays",
+    num(srow[2]) === num(qrow[2]) - hpRise + 3 && num(srow[6]) === num(qrow[6]) && srow[8] === qrow[8], [qrow[2], srow[2], qrow[6], srow[6], qrow[8], srow[8]]);
+  // COBIx on #4014: a 3-day subject_work series with no rise leaves the date where the four references put it (no TBA).
+  const HT = JSON.parse(JSON.stringify(HP)); pk.slice(-3).forEach((k) => { HT.pairs[k].subject_work = [0, 57, null]; });
+  const t3 = load({ "kb/status/commons_history.json": HT }); await t3.M.boot(); await settle();
+  const trow = Array.from(t3.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[2].cells).map(txt);
+  check("(7) ⭐ a 3-day subject_work series with no rise leaves the Curate date where the four references put it", trow[8] === qrow[8] && !/TBA/.test(trow[8]), [qrow[8], trow[8]]);
+  check("(7) the curate axis never says today for a day that is not the PT day", !Array.from(q.d.querySelectorAll("#cmf-eta-curate .cmf-axis-x2 span")).map(txt).some((t) => /today/.test(t)) || pN === dnum(new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" })));
+
+  // (9) Sam, 2026-11-30, 2:56 PM PT: the widget drops the Curate split into "by a person" and "by rules"; the totals stay.
+  const SPLIT = /by a person|by rules|\bby hand\b|a person[’']s own edits/i;
+  const curM = (FRONT.match(/function curationMethod\(M\) \{[\s\S]*?\n  \}\n/) || [""])[0];
+  check("(9) ⭐ the Curate method text names no person/rules split, and still gives each reference's curated total",
+    curM.length > 0 && !SPLIT.test(curM) && /" were curated"/.test(curM), curM.slice(0, 200));
+  const seen = [txt(x.d.querySelector(".cmf-eta"))];
+  Array.from(x.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr th button")).forEach((b) => {
+    b.click(); const side = x.d.getElementById("cmf-line"); seen.push(txt(side));
+    const close = x.d.getElementById("cmf-line-close"); if (close) close.click();
+  });
+  check("(9) ⭐ no person/rules split renders in the widget or any of its sidebars", seen.length > 1 && seen.every((s) => !SPLIT.test(s)),
+    seen.map((s) => (s.match(SPLIT) || [""])[0]));
+
+  // (8) the widget's type, from the stylesheet the page injects
+  const css = Array.from(x.d.querySelectorAll("style")).map((s) => s.textContent).join("\n");
+  const rules = css.split("}").map((r) => r.split("{")).filter((r) => r.length === 2).map((r) => ({ sel: r[0].trim(), body: r[1] }));
+  const inWidget = rules.filter((r) => /cmf-eta-two/.test(r.sel));
+  const sizes = inWidget.filter((r) => /font-size:[^;]*!important/.test(r.body)).map((r) => (r.body.match(/font-size:\s*([^;!]+)/) || [])[1].trim());
+  const bolds = inWidget.filter((r) => /font-weight:\s*(?!400)[^;]*!important/.test(r.body)).map((r) => r.sel);
+  check("(8) ⭐ a 10px catch-all over the whole widget, and every !important size in it is 10px",
+    inWidget.some((r) => /^\.cmf-eta\.cmf-eta-two, \.cmf-eta\.cmf-eta-two \*$/.test(r.sel) && /font-size:10px !important/.test(r.body)) && sizes.length > 0 && sizes.every((s) => s === "10px"), sizes);
+  check("(8) ⭐ weight 400 throughout; the one bold is the table's ETA dates", inWidget.some((r) => /^\.cmf-eta\.cmf-eta-two, \.cmf-eta\.cmf-eta-two \*$/.test(r.sel) && /font-weight:400 !important/.test(r.body))
+    && bolds.length === 1 && /td\.cmf-eta-cell/.test(bolds[0]), bolds);
 
   let fail = 0;
   results.forEach(([n, ok, info]) => { console.log((ok ? "ok   " : "FAIL ") + n + (ok || info === undefined ? "" : "\n       " + JSON.stringify(info))); if (!ok) fail++; });

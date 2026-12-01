@@ -2,21 +2,21 @@
  "college": "Orange Coast College",
  "programs": 328,
  "with_closed_list": 301,
- "found": 271,
- "extracted": 271,
+ "found": 285,
+ "extracted": 285,
  "errors": 0,
- "passed_machine_checks": 230,
+ "passed_machine_checks": 231,
  "failed": {
-  "coverage": 6,
+  "coverage": 19,
   "invented": 0,
-  "arithmetic": 33,
+  "arithmetic": 35,
   "repeated": 0,
   "outcomes": 8
  },
- "cost_usd_run": 0.13,
- "cost_usd_filed": 19.73,
- "cost_per_program": 0.0728,
- "extract_calls": 2,
+ "cost_usd_run": 0.97,
+ "cost_usd_filed": 20.69,
+ "cost_per_program": 0.0726,
+ "extract_calls": 14,
  "extract_failed": [],
  "not_found": [
   {
@@ -130,43 +130,6 @@
    "status": "Active"
   },
   {
-   "control_number": "18998",
-   "title": "Professional Mariner",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.cccd.edu/orange-coast/pathways/hospitality-food-tourism/professional-mariner/professional-mariner-certificate-achievement/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.189,
-    "body": 0.0,
-    "content": 0.038,
-    "net": 10,
-    "listed": 53,
-    "why": "coarse net: the page's code tokens name 10 of 53 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2330,
-     "content": 6479,
-     "tabs": 1742
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      970
-     ],
-     [
-      "PROGRAM SEQUENCE",
-      726
-     ]
-    ],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "22424",
    "title": "Early Childhood Administration",
    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
@@ -267,5 +230,5 @@
    "status": "Active - Teachout Only"
   }
  ],
- "run": "46122364368"
+ "run": "46481236800"
 }
