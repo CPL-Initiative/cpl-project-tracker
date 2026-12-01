@@ -38,7 +38,7 @@ as `CrsId` and shows 3 such pairs (HORT 96V at college 551, OBT 50 at 731, VOCED
 
 Filed by the conductor from the SELECT above.
 
-Read 2026-12-01 at about 23:05 UTC: **85 pairs at 17 colleges.** Every pair is one code printed two ways at the
+Read 2026-12-01 at about 23:05 UTC: **85 pairs at 15 colleges.** Every pair is one code printed two ways at the
 same college, padded and unpadded (`AMT066` and `AMT66`), so most are likely one course listed twice in the Program
 Course File, not two courses. They stay unfolded, the safe side, until a college's own catalog says otherwise. The same
 read found 14 `course_outcomes` rows flagged `tenant_college_differs` and none flagged `control_number_conflict`.
