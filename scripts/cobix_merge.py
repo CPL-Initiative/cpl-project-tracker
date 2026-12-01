@@ -58,6 +58,23 @@ DECLARED = re.compile(r"^\s*--\s*declared-rows:\s*\d+\s*$", re.M | re.I)
 BACKUP = re.compile(r"\b(insert\s+into|create\s+table)\s+[\w.]*_backup\w*\b", re.I)
 
 
+def gh(*args):
+    r = subprocess.run(["gh", "api", *args], capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError("gh api %s: %s" % (" ".join(args), (r.stderr or r.stdout).strip()[:300]))
+    return json.loads(r.stdout or "null")
+
+
+def pages(path):
+    out, n = [], 1
+    while True:
+        got = gh("%s%sper_page=100&page=%d" % (path, "&" if "?" in path else "?", n))
+        out += got or []
+        if not got or len(got) < 100:
+            return out
+        n += 1
+
+
 def cobix_verdict(comments: list[dict]) -> tuple[str | None, str]:
     """(the SHA COBIx cleared, why) from the newest cobi-cto comment that carries the mark and a verdict line.
     The comment must be a User's, never edited (any writer can edit it), and its verdict line must be the anchored
@@ -90,6 +107,8 @@ def held_write(files: list[dict]) -> str | None:
         if patch is None and name.endswith(".sql"):
             return "GitHub shows no patch for %s, so its hard stops cannot be read" % name
         added = "\n".join(l[1:] for l in (patch or "").splitlines() if l.startswith("+") and not l.startswith("+++"))
+        if not name.endswith((".sql", ".py", ".sh", ".js", ".yml", ".yaml")):
+            continue                                  # prose that names a statement is not one
         if not rollback and HARD_STOP.search(added):
             return "a hard stop: it adds `%s` in %s" % (HARD_STOP.search(added).group(0), name)
         if (name.startswith("kb/migrations/") and name.endswith(".sql") and not rollback

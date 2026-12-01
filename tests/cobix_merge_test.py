@@ -91,6 +91,34 @@ check("holds: a draft, a closed PR, another base, or GitHub reading it blocked, 
                                           {"mergeable_state": "behind"})))
 check("merges on unstable (a non-required check red)", d(pr=PR(mergeable_state="unstable"))[0])
 
+# COBIx on #4043 (re-review, blocker 1): run() and main() end to end with `gh` stubbed, so a missing helper fails here.
+HEADX = "d" * 40
+FAKE = {
+    "repos/R/pulls?state=open&base=main&per_page=100&page=1": [{"number": 7, "draft": False}],
+    "repos/R/pulls/7": dict(PR(), head={"sha": HEADX, "repo": {"full_name": "R"}}, base={"ref": "main", "repo": {"full_name": "R"}}),
+    "repos/R/commits/%s/check-runs?per_page=100" % HEADX: {"check_runs": [{"name": "test", "conclusion": "success", "app": {"slug": "github-actions"}}]},
+    "repos/R/issues/7/comments?per_page=100&page=1": [C(V(HEADX))],
+    "repos/R/pulls/7/reviews?per_page=100&page=1": [],
+    "repos/R/pulls/7/files?per_page=100&page=1": [{"filename": "kb/x.json", "status": "added", "patch": "+{}"}],
+    "repos/R/pulls/7/commits?per_page=100&page=1": [{"sha": HEADX}],
+    "repos/R/actions/workflows/js-tests.yml/runs?branch=main&status=completed&per_page=10": {"workflow_runs": [{"event": "push", "conclusion": "success"}]},
+}
+calls = []
+M.gh = lambda *a: (calls.append(a), FAKE.get(a[-1]) if a[0] != "-X" else {"merged": True})[1]
+import io, contextlib  # noqa: E401,E402
+out = io.StringIO()
+with contextlib.redirect_stdout(out):
+    M.main(["R", "--dry"])
+check("main() sweeps the open PRs and decides each end to end (dry: no merge call)",
+      "#7 would merge" in out.getvalue() and not any(c[0] == "-X" for c in calls), out.getvalue())
+out = io.StringIO()
+with contextlib.redirect_stdout(out):
+    M.main(["R", "7"])
+check("main() merges a cleared PR, squash, pinned to its head",
+      any(c[:3] == ("-X", "PUT", "repos/R/pulls/7/merge") and "sha=" + HEADX in c for c in calls), out.getvalue())
+check("prose naming a statement is not a hard stop",
+      d(files=[{"filename": "docs/x.md", "status": "added", "patch": "+never DROP TABLE"}])[0])
+
 wf = open(os.path.join(HERE, "..", ".github", "workflows", "cobix-merge.yml"), encoding="utf-8").read()
 code = "\n".join(l for l in wf.splitlines() if not l.lstrip().startswith("#"))
 check("the workflow merges only with MERGE_BOT_TOKEN, and otherwise runs --dry",
