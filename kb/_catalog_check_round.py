@@ -158,6 +158,47 @@ HELD = {
     ("glendale_community", "30561"): "16972",
 }
 
+# Rows whose page is a parent or department index, never the program's own page (Sam's afternoon note, 2026-11-30,
+# Part 5 item 3; the Southwestern #4001 lesson). COBIx's CLOSE verdict named the index; a pin there would bind a page
+# that lists the award and prints no requirements table for it. Each is held with no pin until its own child page
+# is found and bound (a binding check, never a blind filing), or the program is recorded discontinued or retitled.
+# child_candidate is a child page the committed Taft capture already read, with the program that holds it as its
+# filed source; it is a candidate only. No "holder" key: the gap census must not collect these as listed_twice.
+TAFT = "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/"
+PARENT_HELD = {
+    ("taft", "46197"): {
+        "why": "the pinned page is the Occupational Safety and Health parent page: it lists the A.S. and two "
+               "certificates and prints no A.S. requirements table",
+        "state_title_note": "stale or renamed state title: the state's file says Environmental Health and Safety; the "
+                            "catalog prints Occupational Safety and Health (also seen as Occupational / Industrial "
+                            "Health and Safety)",
+        "child_candidate": TAFT + "occupational-safety-and-health/occupational-safety-and-health-associate-in-science",
+        "child_holder": "16725",
+        "child_note": "the A.S. child page is already 16725's (Occupational Safety and Health) filed source; 46197 "
+                      "is likely a renamed listing of that program, which a person confirms before anything moves",
+    },
+    ("taft", "46319"): {
+        "why": "the pinned page is Liberal Arts with an Area of Emphasis, the parent of eight emphases, none named "
+               "Pre-Nursing or Pre-Dental Hygiene",
+        "child_candidate": TAFT + "liberal-arts-with-an-area-of-emphasis/"
+                                  "liberal-arts-area-of-emphasis-allied-health-associate-in-arts",
+        "child_holder": "30009",
+        "child_note": "the nearest child is the Allied Health emphasis, 30009's filed source; no child names "
+                      "Pre-Nursing, so the program may be discontinued or retitled",
+    },
+}
+# Notes a pinned row carries for the read that files it (Part 5 item 2). Mission 18067's page is the right program,
+# and its requirements point at a general education area: "N units from GE area X" is a real requirement, never a
+# missing list. Hartnell 19518's heading checks out; the fetched Coursedog HTML showed no course list, which proves
+# nothing: the read takes the requirements payload (cd_site_pins binds the Requisites tab) or the PDF.
+SHAPES = {("mission", "18067"): "ge_pointer"}
+NOTES = {
+    ("mission", "18067"): "GE-pointer shape: the requirements point at Cal-GETC Area 3 and print no major list; "
+                          "count N units from the GE area as the requirement",
+    ("hartnell", "19518"): "list unverified: the heading checks out, and the fetched Coursedog HTML showed no "
+                           "course list; read the requirements payload or the PDF, never the overview",
+}
+
 # The heading each pinned page prints, where COBIx's catalog_title carries a note beside it.
 HEADINGS = {
     "18025": "Computer Network Technician Certificate of Achievement",
@@ -249,6 +290,8 @@ def action_of(verdict: str, key: tuple) -> tuple[str, str | None]:
         return "ge_pattern_collected", "a GE pattern with no course list, collected as ge_pattern_certificate"
     if key in ALREADY_READ:
         return "already_read", ALREADY_READ[key]
+    if key in PARENT_HELD:
+        return "held_parent_page", PARENT_HELD[key]["why"]
     if key in HELD:
         return "listed_twice", ("the page is program %s's filed source at the college: filed listed_twice, the "
                                 "holder named, never pinned or dropped" % HELD[key])
@@ -290,8 +333,16 @@ def build(rows: list[dict] | None = None) -> dict:
             e["recommendation"] = NOT_LISTED_LETTER
         if action == "listed_twice":
             e["holder"] = HELD[key]
+        if action == "held_parent_page":
+            e.update({k: v for k, v in PARENT_HELD[key].items() if k != "why"})
+        if key in SHAPES:
+            e["shape"] = SHAPES[key]
+        if key in NOTES:
+            e["note"] = NOTES[key]
         if action == "pin":
             e["pin"] = pin_of(e)
+            if key in NOTES:
+                e["pin"]["note"] = NOTES[key]
         out.append(e)
     totals: dict = {}
     for e in out:

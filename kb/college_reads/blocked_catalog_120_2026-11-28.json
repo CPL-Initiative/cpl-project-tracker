@@ -46,9 +46,10 @@
  "actions": {
   "already_read": 9,
   "ge_pattern_collected": 2,
+  "held_parent_page": 2,
   "listed_twice": 18,
   "not_in_catalog": 28,
-  "pin": 56,
+  "pin": 54,
   "retire": 7
  },
  "programs": [
@@ -1239,12 +1240,15 @@
    "action": "pin",
    "catalog_heading": "Liberal Arts: Arts and Humanities AA",
    "printed_title": "Liberal Arts: Arts and Humanities",
+   "shape": "ge_pointer",
+   "note": "GE-pointer shape: the requirements point at Cal-GETC Area 3 and print no major list; count N units from the GE area as the requirement",
    "pin": {
     "url": "https://mission.elumenapp.com/catalog/24-25/program/liberal-arts-arts-and-humanities-aa-2025fa",
     "evidence": "Liberal Arts: Arts & Humanities A.A. Degree 18067: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, high bar). The heading prints 'Liberal Arts: Arts and Humanities AA'.",
     "catalog_check": "exact",
     "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Liberal Arts: Arts and Humanities"
+    "printed_title": "Liberal Arts: Arts and Humanities",
+    "note": "GE-pointer shape: the requirements point at Cal-GETC Area 3 and print no major list; count N units from the GE area as the requirement"
    }
   },
   {
@@ -1414,11 +1418,13 @@
    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.SPA",
    "action": "pin",
    "catalog_heading": "Spanish - AA",
+   "note": "list unverified: the heading checks out, and the fetched Coursedog HTML showed no course list; read the requirements payload or the PDF, never the overview",
    "pin": {
     "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.SPA",
     "evidence": "Spanish A.A. Degree 19518: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, high bar). The heading prints 'Spanish - AA'.",
     "catalog_check": "exact",
-    "round": "blocked-catalog-120-2026-11-28"
+    "round": "blocked-catalog-120-2026-11-28",
+    "note": "list unverified: the heading checks out, and the fetched Coursedog HTML showed no course list; read the requirements payload or the PDF, never the overview"
    }
   },
   {
@@ -2136,17 +2142,14 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Occupational Safety and Health (no Environmental Health and Safety)",
    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/occupational-safety-and-health",
-   "action": "pin",
+   "action": "held_parent_page",
+   "why_no_pin": "the pinned page is the Occupational Safety and Health parent page: it lists the A.S. and two certificates and prints no A.S. requirements table",
    "catalog_heading": "Occupational Safety and Health, AS",
-   "printed_title": "Occupational Safety and Health",
    "bar": 40,
-   "pin": {
-    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/occupational-safety-and-health",
-    "evidence": "Environmental Health and Safety A.S. Degree 46197: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Occupational Safety and Health, AS'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Occupational Safety and Health"
-   }
+   "state_title_note": "stale or renamed state title: the state's file says Environmental Health and Safety; the catalog prints Occupational Safety and Health (also seen as Occupational / Industrial Health and Safety)",
+   "child_candidate": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/occupational-safety-and-health/occupational-safety-and-health-associate-in-science",
+   "child_holder": "16725",
+   "child_note": "the A.S. child page is already 16725's (Occupational Safety and Health) filed source; 46197 is likely a renamed listing of that program, which a person confirms before anything moves"
   },
   {
    "college": "Taft College",
@@ -2159,17 +2162,13 @@
    "call": "file, low bar, flag \"close match, verify\"",
    "catalog_title": "Liberal Arts with an Area of Emphasis (no Pre-Nursing/Pre-Dental Hygiene emphasis seen)",
    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis",
-   "action": "pin",
+   "action": "held_parent_page",
+   "why_no_pin": "the pinned page is Liberal Arts with an Area of Emphasis, the parent of eight emphases, none named Pre-Nursing or Pre-Dental Hygiene",
    "catalog_heading": "Liberal Arts with an Area of Emphasis, AA",
-   "printed_title": "Liberal Arts with an Area of Emphasis",
    "bar": 20,
-   "pin": {
-    "url": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis",
-    "evidence": "Liberal Arts Pre-Nursing / Pre-Dental Hygiene A.A. Degree 46319: its own page in the college's 2026-27 catalog, read live by COBIx (blocked-catalog-120-2026-11-28, kb/college_reads/blocked_catalog_120_2026-11-28.json; Sam's call: file, low bar, flag \"close match, verify\"). The heading prints 'Liberal Arts with an Area of Emphasis, AA'.",
-    "catalog_check": "close",
-    "round": "blocked-catalog-120-2026-11-28",
-    "printed_title": "Liberal Arts with an Area of Emphasis"
-   }
+   "child_candidate": "https://taftcollege.smartcatalogiq.com/en/2026-2027/2026-2027-catalog/degrees-and-certificates/liberal-arts-with-an-area-of-emphasis/liberal-arts-area-of-emphasis-allied-health-associate-in-arts",
+   "child_holder": "30009",
+   "child_note": "the nearest child is the Allied Health emphasis, 30009's filed source; no child names Pre-Nursing, so the program may be discontinued or retitled"
   },
   {
    "college": "Palo Verde College",
