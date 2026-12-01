@@ -90,8 +90,14 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   // (1) one model, figures agree
   const PR = FILES["kb/status/program-requirements.json"].headline.filter((r) => typeof r.complete === "number");
   const last = PR[PR.length - 1], lastN = dnum(last.day);
-  const at = (n) => { for (let i = 0; i < 8; i++) { const r = PR.find((h) => dnum(h.day) === n - i); if (r) return r.complete; } return null; };
-  const pace = (at(lastN) - at(lastN - 7)) / 7, left = last.active - x.F.ASKED.cociOnly - last.complete - (last.gaps_noted || 0); // gaps noted count as collected (r-eta-gaps-noted-count-collected-sam-2026-11-28)
+  /* The pace rule, restated from the committed series so no day's figure is pinned (commons_program_records.js): the
+     7-day net rise in collected (complete plus gaps noted), a counting_change day adding its rise in complete alone,
+     each window ending on the closest earlier day with a count and divided by the days it really spans. Before
+     2026-12-01 this read complete alone over a flat 7, which held only while every gap-noted rise fell on a rule day. */
+  const col = (h) => h.complete + (h.gaps_noted || 0), paced = {};
+  PR.forEach((h, i) => { paced[dnum(h.day)] = i ? paced[dnum(PR[i - 1].day)] + (h.counting_change ? h.complete - PR[i - 1].complete : col(h) - col(PR[i - 1])) : col(h); });
+  let fromN = null; for (let k = lastN - 7; k >= lastN - 14 && fromN == null; k--) if (paced[k] != null) fromN = k;
+  const pace = (paced[lastN] - paced[fromN]) / (lastN - fromN), left = last.active - x.F.ASKED.cociOnly - last.complete - (last.gaps_noted || 0); // gaps noted count as collected (r-eta-gaps-noted-count-collected-sam-2026-11-28)
   const want = longDate(lastN + Math.ceil(left / pace));
   /* Sam's compact Phase 1 Dates widget (2026-11-29, #3998): the dates are the stat table's ETA cells, the one bold. */
   const short = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -122,8 +128,11 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   check("⭐ the Programs row opens its sidebar in the Jobs slot, thirty daily rows ending on the last headline day", side && txt(side.querySelector("h2")) === "Programs" && d.getElementById("cmf-jobs").hasAttribute("hidden")
     && rows.length === 30 && txt(rows[29].querySelector("th")) === new Date(lastN * 86400000).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" }), rows.length);
   const byDay = {}; PR.forEach((h) => { byDay[dnum(h.day)] = h.complete; });
-  const rise = byDay[lastN] != null && byDay[lastN - 1] != null ? fmt(Math.max(0, byDay[lastN] - byDay[lastN - 1])) : "no count";
-  check("each day's Complete is the day's rise in complete", rows.length && txt(rows[29].querySelectorAll("td")[1]) === rise);
+  /* The rise is against the closest earlier day with a count, within 7 days: a day the census missed (Nov 30, 2026) is
+     no figure, and the next day carries the rise since the last count. */
+  let prevN = null; for (let k = lastN - 1; k >= lastN - 7 && prevN == null; k--) if (byDay[k] != null) prevN = k;
+  const rise = prevN != null ? fmt(Math.max(0, byDay[lastN] - byDay[prevN])) : "";
+  check("each day's Complete is the day's rise in complete since the last day with a count", rows.length && txt(rows[29].querySelectorAll("td")[1]) === rise, [txt(rows[29]), rise]);
   d.getElementById("cmf-line-close").click();
   check("Close removes the sidebar and the Jobs panel returns", !d.getElementById("cmf-line") && !d.getElementById("cmf-jobs").hasAttribute("hidden"));
 
