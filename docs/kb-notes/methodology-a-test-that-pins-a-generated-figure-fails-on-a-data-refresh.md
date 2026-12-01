@@ -1,7 +1,7 @@
 ---
 title: A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect
 created: 2026-09-17
-updated: 2026-11-24
+updated: 2026-12-01
 tags: [methodology, testing, funding, daily-pipeline]
 kb-status: published
 obsidian-folder: cpl-project-tracker/kb-notes
@@ -15,6 +15,9 @@ artifacts:
   - cpl_funding_performance.js (regenerated daily)
   - tests/csr_quarterly_probe_test.py
   - kb/reference/csr_quarterly_baseline.json
+  - tests/commons_front.test.js
+  - tests/commons_phase1_widget.test.js
+  - tests/commons_page_clarity.test.js
 ---
 
 # A test that pins a figure from a regenerated artifact fails on a data refresh, not on a defect
@@ -149,3 +152,15 @@ bytes), and the test failed on the correct change. The rewrite asserts the relat
 sha256 equal the ones the committed handbook file records in its `_source`. A re-baseline that leaves the two apart
 still fails, and the next edition's re-baseline passes when the handbook file moves with it. **A committed value a
 person or session is expected to update is pinned to the file it must agree with, never to its current literal.**
+
+## A fifth instance: three Commons tests on a census day (2026-12-01, S759)
+
+`tests/commons_front.test.js`, `tests/commons_phase1_widget.test.js` (three cases) and `tests/commons_page_clarity.test.js`
+read the live, committed Collect series that the harvest gap census rewrites each morning. The 07:59Z census turned
+`main` red without a code change, the third data-day break that day (#4028 and #4032 fixed the two before it). The
+fix is the rule above, stated for a series: **a test pins its own fixture, a small committed copy of the series shaped
+like the real one, and the live series is read only by a test that asserts shape, never a figure.** Two lessons ride
+with it. A fix split across two PRs can deadlock, each red on the failure the other fixes; put the fixes for one red
+`main` in one PR. And a red `main` is a stop for new load PRs (Sam, 2026-12-01), so a figure pinned to live data
+blocks the data work itself, which is the strongest reason to pin a fixture.
+
