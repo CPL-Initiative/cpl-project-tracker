@@ -61,3 +61,20 @@ Saddleback, West Valley, Napa 11495, El Camino's 24, Delta's 3 and 11; Mission (
 Spend (estimate, extraction runs' committed accounts only): Nov 28 $0.91; Nov 29 $8.02; Nov 30 $14.14 ($11.83 on
 `main`, $2.31 on unmerged branches); Dec 1 not counted. All collection; curation and infrastructure have no committed
 account. It leaves out every session's own model use and billing totals.
+
+## Stale rereads (worker s759-stale, reported 08:00Z; counts confirmed live by the conductor at 08:02Z)
+
+| College | PR | Head | Paid | Result |
+|---|---|---|---|---|
+| Irvine Valley | #4037 | `c6201b61` | $2.39 (read 46590378324, 26 programs) | 11 new loaded (receipt `..._college_irvine_valley_46591738792.json`), 13 replaced (`..._reread_irvine_valley_46592113244.json`); keep-better restored 18364; 16 of 171 still missing |
+| Long Beach City | #4038 | `dbda274d` | $0.15 (read 46592079970, 3) | 2 replaced, 45849 and 45949 (`..._reread_long_beach_city_46596683237.json`); 02686 not sent: its capture address is the catalog's home page; 23 of 391 missing |
+| Crafton Hills | #4039 | `2bf7b736` | $0.17 (read 46594911879, 2) | 11766 replaced (`..._reread_crafton_hills_46598395206.json`); **41675 held**: its own-page read fails coverage (ANTH 107 against ANTHRO 107), the filed record from the sibling page passes and keep-better kept it; the read is at `kb/program_requirements_college/crafton_hills/held_for_person/41675.json` |
+
+For the next reader of #4039: the read used `force=11766,41675` because S758's retarget made both read as already
+filed (the reason is in the PR), and the PR loosens two S758 tests that pinned the hand-retarget marks: check that
+change before the merge. Keep-better ran from the receipts' before-rows, with no live read. The 26 Crafton Hills
+found-page records of #4007 have no load receipt on `main`. The three PRs rewrite the same `kb/status/` files and will
+conflict with each other: merge one, then merge `main` into the next and regenerate.
+
+Glendale: the routine's work order of Nov 28 keeps Glendale off; the Nov 30 brief, written later, asks for its paid
+extract, and the found-pages worker ran it under the brief (12 records, live).
