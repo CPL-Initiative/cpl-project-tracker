@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 11446,
+  "input_tokens": 11595,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 11446,
-    "output_tokens": 6443,
+    "input_tokens": 11595,
+    "output_tokens": 7009,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,36 +30,43 @@
     "model": null
    }
   ],
-  "output_tokens": 6443,
+  "output_tokens": 7009,
   "output_tokens_details": {
-   "thinking_tokens": 2107
+   "thinking_tokens": 2103
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.17464,
- "ms": 48224,
- "seconds": 48.8,
+ "cost_usd": 0.18656,
+ "ms": 50856,
+ "seconds": 51.1,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 46,
+   "placed": 41,
    "listed": 70,
-   "share": 0.657,
+   "share": 0.586,
    "missing": [
     "BIO102",
+    "BIO103",
+    "BIO104",
+    "BIO105",
     "BIO109",
+    "BIO14",
     "BIO15",
+    "BIO16",
     "BIO19",
     "BIO19H",
-    "BIO3",
+    "BIO2",
     "BIO30",
     "BIO43",
     "BIO44",
+    "BIO5",
     "BIO55",
+    "BIO7",
     "BIOL80A",
     "BIOL80AH",
     "BIOL80B",
@@ -68,71 +75,98 @@
     "BIOLC1001H",
     "BIOLC1001L",
     "BIOT277",
+    "BIOT70L",
     "GEOL170",
     "GEOL186",
-    "MATHC2210",
-    "MATHC2210H",
-    "MATHC2220",
-    "MATHC2220H"
+    "MATH24H"
    ],
    "unexplained": [
     "BIO15",
     "BIO19",
     "BIO19H",
-    "BIO3",
     "BIO30",
     "BIO43",
     "BIO44",
     "BIO55"
    ],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "BIOL3",
+     "listed": "BIO3",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": false
   },
   "invented": {
-   "count": 24,
+   "count": 35,
    "codes": [
     "BIO1",
+    "BIO11",
+    "BIO12",
     "BIO1H",
     "BIO1L",
     "BIO62",
+    "BIO63",
+    "BIO64",
+    "BIO65",
     "BIO69",
+    "BIO73",
     "BIO80",
     "BIO80H",
     "BIO81",
     "BIO81H",
     "BIOL15",
+    "BIOL167A",
+    "BIOL167D",
     "BIOL19",
     "BIOL19H",
-    "BIOL3",
     "BIOL30",
     "BIOL43",
     "BIOL44",
     "BIOL55",
+    "BIOT168A",
+    "BIOT173",
+    "BIOT176",
     "BIOT77",
+    "CHEM3",
+    "GEOG15",
+    "GEOL167A",
     "GEOL60",
+    "GEOL65",
     "GEOL66",
-    "MATH3A",
-    "MATH3AH",
-    "MATH3B",
-    "MATH3BH"
+    "GEOL69"
    ],
    "flagged": [
     "BIO1",
+    "BIO11",
+    "BIO12",
     "BIO1H",
     "BIO1L",
     "BIO62",
+    "BIO63",
+    "BIO64",
+    "BIO65",
     "BIO69",
+    "BIO73",
     "BIO80",
     "BIO80H",
     "BIO81",
     "BIO81H",
+    "BIOL167A",
+    "BIOL167D",
+    "BIOT168A",
+    "BIOT173",
+    "BIOT176",
     "BIOT77",
+    "CHEM3",
+    "GEOG15",
+    "GEOL167A",
     "GEOL60",
+    "GEOL65",
     "GEOL66",
-    "MATH3A",
-    "MATH3AH",
-    "MATH3B",
-    "MATH3BH"
+    "GEOL69"
    ],
    "pass": false
   },
@@ -155,9 +189,9 @@
    "pass": true
   },
   "outcomes": {
-   "program": 2,
+   "program": 3,
    "courses": 0,
-   "count": 2,
+   "count": 3,
    "not_verbatim": [],
    "why": [],
    "heading_printed": true,
@@ -202,7 +236,8 @@
    "electives_fill_degree": false,
    "outcomes": [
     "Demonstrate comprehension of chemical and biological reality by understanding how fundamental natural science principles underlie the huge variety of natural phenomena and their interconnectedness.",
-    "Apply the scientific method to a concept/lab/current situation by demonstrating the ability to ask a relevant question, create a hypothesis that addresses the question, gather data using either experimentation and or observation, interpret the data and form a conclusion."
+    "Apply the scientific method to a concept/lab/current situation by demonstrating the ability to ask a relevant question, create a hypothesis that addresses the question, gather data using either experimentation and or observation, interpret the data and form a conclusion.",
+    "Demonstrate knowledge of form, function, mechanism, organization, scale, hierarchy, diversity and evolution pertaining to the natural scie"
    ],
    "careers": [
     "natural sciences"
@@ -240,8 +275,8 @@
       "catalog_addition": true
      },
      {
-      "code": "BIO 2",
-      "units": 4,
+      "code": "BIOL 15",
+      "units": 5,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -254,15 +289,8 @@
       "catalog_addition": false
      },
      {
-      "code": "BIO 5",
-      "units": 4,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIO 7",
-      "units": 3,
+      "code": "BIO 4",
+      "units": 2,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -275,18 +303,18 @@
       "catalog_addition": false
      },
      {
-      "code": "BIOL 15",
-      "units": 5,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIO 16",
+      "code": "BIO 11",
       "units": 4,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO 12",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
      },
      {
       "code": "BIOL 19",
@@ -304,6 +332,13 @@
      {
       "code": "BIO 21",
       "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "BIOL 30",
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -344,6 +379,13 @@
       "catalog_addition": false
      },
      {
+      "code": "BIO 73",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
       "code": "BIO 80",
       "units": 4,
       "units_max": null,
@@ -370,6 +412,13 @@
       "catalog_addition": true
      },
      {
+      "code": "BIOL 167A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
       "code": "BIO 82",
       "units": 4,
       "units_max": null,
@@ -384,6 +433,13 @@
       "catalog_addition": false
      },
      {
+      "code": "BIOL 167D",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
       "code": "BIOT 70",
       "units": 3,
       "units_max": null,
@@ -391,15 +447,29 @@
       "catalog_addition": false
      },
      {
-      "code": "BIOT 70L",
+      "code": "BIOT 77",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOT 168A",
       "units": 1,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
-      "code": "BIOT 77",
-      "units": 2,
+      "code": "BIOT 173",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOT 176",
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
@@ -417,6 +487,13 @@
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
+     },
+     {
+      "code": "CHEM 3",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
      },
      {
       "code": "CHEM 4",
@@ -461,34 +538,6 @@
       "catalog_addition": false
      },
      {
-      "code": "ENV 1",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIO 4",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIO 14",
-      "units": 2,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
-      "code": "BIOL 30",
-      "units": 3,
-      "units_max": null,
-      "alternatives": [],
-      "catalog_addition": false
-     },
-     {
       "code": "BIO 61",
       "units": 1,
       "units_max": null,
@@ -503,25 +552,25 @@
       "catalog_addition": true
      },
      {
-      "code": "BIO 103",
+      "code": "BIO 63",
       "units": 1,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
-      "code": "BIO 104",
+      "code": "BIO 64",
       "units": 1,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
-      "code": "BIO 105",
+      "code": "BIO 65",
       "units": 1,
       "units_max": null,
       "alternatives": [],
-      "catalog_addition": false
+      "catalog_addition": true
      },
      {
       "code": "BIO 69",
@@ -538,6 +587,13 @@
       "catalog_addition": false
      },
      {
+      "code": "GEOG 15",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
       "code": "GEOL 60",
       "units": 1,
       "units_max": null,
@@ -552,11 +608,32 @@
       "catalog_addition": false
      },
      {
+      "code": "GEOL 65",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
       "code": "GEOL 66",
       "units": 1,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": true
+     },
+     {
+      "code": "GEOL 69",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENV 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
      },
      {
       "code": "GEOG 10",
@@ -607,6 +684,13 @@
       "catalog_addition": false
      },
      {
+      "code": "GEOL 167A",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
       "code": "MS 20",
       "units": 4,
       "units_max": null,
@@ -614,30 +698,30 @@
       "catalog_addition": false
      },
      {
-      "code": "MATH 3A",
+      "code": "MATH C2210",
       "units": 5,
       "units_max": null,
       "alternatives": [
        {
-        "code": "MATH 3AH",
+        "code": "MATH C2210H",
         "units": 5,
-        "catalog_addition": true
+        "catalog_addition": false
        }
       ],
-      "catalog_addition": true
+      "catalog_addition": false
      },
      {
-      "code": "MATH 3B",
+      "code": "MATH C2220",
       "units": 5,
       "units_max": null,
       "alternatives": [
        {
-        "code": "MATH 3BH",
+        "code": "MATH C2220H",
         "units": 5,
-        "catalog_addition": true
+        "catalog_addition": false
        }
       ],
-      "catalog_addition": true
+      "catalog_addition": false
      },
      {
       "code": "MATH 4A",
@@ -650,13 +734,7 @@
       "code": "MATH 24",
       "units": 4,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "MATH 24H",
-        "units": 4,
-        "catalog_addition": false
-       }
-      ],
+      "alternatives": [],
       "catalog_addition": false
      },
      {
@@ -708,78 +786,104 @@
   "missing_explained": [
    {
     "code": "BIO 102",
-    "why": "not in the text; catalog prints BIO 62 Field Studies: Island Ecosystems instead"
+    "why": "not in text; catalog prints BIO 62 Field Studies: Island Ecosystems instead"
+   },
+   {
+    "code": "BIO 103",
+    "why": "not in text; catalog prints BIO 63 Field Studies: Mountain Ecosystems instead"
+   },
+   {
+    "code": "BIO 104",
+    "why": "not in text; catalog prints BIO 64 Field Studies: Desert Ecosystems instead"
+   },
+   {
+    "code": "BIO 105",
+    "why": "not in text; catalog prints BIO 65 Field Studies: Valley and Grassland Ecosystems instead"
    },
    {
     "code": "BIO 109",
-    "why": "not in the text; catalog prints BIO 69 Field Studies: A 21st Century Look at the American West instead"
+    "why": "not in text; catalog prints BIO 69 with the same title instead"
    },
    {
-    "code": "BIOT 277",
-    "why": "not in the text; catalog prints BIOT 77 Biotechnology: Cell Culture instead"
+    "code": "BIO 14",
+    "why": "not in text"
    },
    {
-    "code": "GEOL 170",
-    "why": "not in the text; catalog prints GEOL 60 Geology Field Studies: National Parks and Monuments instead"
+    "code": "BIO 16",
+    "why": "not in text"
    },
    {
-    "code": "GEOL 186",
-    "why": "not in the text; catalog prints GEOL 66 Geology Field Studies: Geology of California instead"
+    "code": "BIO 2",
+    "why": "not in text"
+   },
+   {
+    "code": "BIO 5",
+    "why": "not in text"
+   },
+   {
+    "code": "BIO 7",
+    "why": "not in text"
    },
    {
     "code": "BIOL80A",
-    "why": "not in the text; catalog prints BIO 81 Integrated Biology: From DNA to Organisms"
+    "why": "not in text; catalog prints BIO 81 Integrated Biology: From DNA to Organisms instead"
    },
    {
     "code": "BIOL80AH",
-    "why": "not in the text; catalog prints BIO 81H"
+    "why": "not in text; catalog prints BIO 81H with the same title instead"
    },
    {
     "code": "BIOL80B",
-    "why": "not in the text; catalog prints BIO 80 Integrated Biology: Organisms to Ecosystems"
+    "why": "not in text; catalog prints BIO 80 Integrated Biology: Organisms to Ecosystems instead"
    },
    {
     "code": "BIOL80BH",
-    "why": "not in the text; catalog prints BIO 80H"
+    "why": "not in text; catalog prints BIO 80H with the same title instead"
    },
    {
     "code": "BIOLC1001",
-    "why": "not in the text; catalog prints BIO 1 The Life Sciences"
+    "why": "not in text; catalog prints BIO 1 The Life Sciences"
    },
    {
     "code": "BIOLC1001H",
-    "why": "not in the text; catalog prints BIO 1H"
+    "why": "not in text; catalog prints BIO 1H The Life Sciences Honors"
    },
    {
     "code": "BIOLC1001L",
-    "why": "not in the text; catalog prints BIO 1L"
+    "why": "not in text; catalog prints BIO 1L The Life Sciences Laboratory"
    },
    {
-    "code": "MATH C2210",
-    "why": "not in the text; catalog prints MATH 3A Analytic Geometry and Calculus I"
+    "code": "BIOT 277",
+    "why": "not in text; catalog prints BIOT 77 Biotechnology: Cell Culture (4 units) instead"
    },
    {
-    "code": "MATH C2210H",
-    "why": "not in the text; catalog prints MATH 3AH"
+    "code": "BIOT 70L",
+    "why": "not in text"
    },
    {
-    "code": "MATH C2220",
-    "why": "not in the text; catalog prints MATH 3B Analytic Geometry and Calculus II"
+    "code": "GEOL 170",
+    "why": "not in text; catalog prints GEOL 60 Geology Field Studies: National Parks and Monuments instead"
    },
    {
-    "code": "MATH C2220H",
-    "why": "not in the text; catalog prints MATH 3BH"
+    "code": "GEOL 186",
+    "why": "not in text; catalog prints GEOL 66 Geology Field Studies: Geology of California instead"
+   },
+   {
+    "code": "MATH 24H",
+    "why": "not in text"
    }
   ],
   "notes": [
-   "Single choose-units block: minimum 18 units from the list, with at least one course in three different disciplines; at least two courses must have a laboratory or field component. Discipline subheadings (Biology, Biotechnology, Chemistry, etc.) are kept in catalog order within the one block.",
-   "Catalog prints BIO 1 or BIO 1H (3 units), BIO 1 and BIO 1L (4 units), and BIO 1H and BIO 1L (4 units); recorded as BIO 1 (alt BIO 1H) plus BIO 1L, which is taken with BIO 1 or BIO 1H.",
-   "Catalog prints BIOT 70 alone (3) and BIOT 70 and BIOT 70L (4); recorded BIOT 70 once and BIOT 70L separately.",
-   "Codes printed with BIOL prefix (BIOL 3, 15, 19, 19H, 30, 43, 44, 55) were matched to closed-list BIO codes with the same number and title; CHEM 4 matched closed-list CHEM4. Reviewer should confirm.",
-   "Several catalog codes appear renumbered in the closed list (BIO 62/102, BIO 69/109, BIOT 77/277, GEOL 60/170, GEOL 66/186, BIO 80-81/BIOL80A-B, BIO 1/BIOLC1001, MATH 3A-3B/MATH C2210-C2220); recorded as catalog additions.",
-   "The third learning outcome is cut off in the text ('...pertaining to the natural scie') and was not recorded; reviewer should check the full page.",
-   "No degree total or GE pattern printed on the page."
+   "Single choose-units block: complete a minimum of 18 units from the list, with at least one course taken in three different disciplines; the catalog groups courses under discipline subheadings (BIOLOGY, BIOTECHNOLOGY, CHEMISTRY, COMPUTER SCIENCE, EARTH SCIENCES, FIELD STUDIES, ENVIRONMENTAL STUDIES, GEOGRAPHY, GEOLOGY, MARINE SCIENCE, MATHEMATICS, PHYSICS), each printed with Units: 0.0.",
+   "Catalog note: for emphases in the sciences, a minimum of two courses must have a laboratory or field component.",
+   "Catalog prints several biology courses with prefix BIOL (BIOL 15, 3, 19, 19H, 30, 43, 44, 55) while the closed list stores them as BIO with the same number and title; treated as matches (catalog_addition false). Reviewer should confirm.",
+   "Several catalog courses carry different numbers than the closed list for the same titles (BIO 62-65/69 vs BIO 102-105/109; BIO 80/81 vs BIOL80B/80A; BIOT 77 vs BIOT 277; GEOL 60/66 vs GEOL 170/186); recorded as catalog additions with the closed-list codes in missing_explained.",
+   "Honors twins recorded as alternatives: BIO 1/1H, BIOL 19/19H, BIO 80/80H, BIO 81/81H, GEOG 10/10H, MATH C2210/C2210H, MATH C2220/C2220H.",
+   "PHYS 4A, 4B, 4C are marked Archive; BIOL 167A and BIOL 167D are marked Proposed in the catalog.",
+   "The catalog text is cut off mid-outcome; the third outcome ends at 'natural scie' and is recorded as printed. Further outcomes may be missing.",
+   "No general education pattern or degree total is printed in the text."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "46590378324",
+ "catalog_year": "2026-2027"
 }
