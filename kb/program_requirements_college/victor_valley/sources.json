@@ -4,15 +4,37 @@
   "title": "Environmental  Horticulture",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.vvc.edu//degrees-certificates/agriculture-natural-resources/environmental-horticulture-as/",
+   "title": "Environmental Horticulture, AS | Victor Valley College",
+   "h1": "Environmental Horticulture, AS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4571,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.vvc.edu//degrees-certificates/agriculture-natural-resources/environmental-horticulture-as/",
+    "title": "Environmental Horticulture, AS | Victor Valley College",
+    "h1": "Environmental Horticulture, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95
   }
  },
  {
@@ -537,15 +559,37 @@
   "title": "Computer Information Systems",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.vvc.edu//degrees-certificates/computer-information-science/computer-information-systems-as/",
+   "title": "Computer Information Systems, AS | Victor Valley College",
+   "h1": "Computer Information Systems, AS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3684,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.vvc.edu//degrees-certificates/computer-information-science/computer-information-systems-as/",
+    "title": "Computer Information Systems, AS | Victor Valley College",
+    "h1": "Computer Information Systems, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95
   }
  },
  {
@@ -601,15 +645,37 @@
   "title": "Electronics and Computer Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.vvc.edu//degrees-certificates/electronics-computer-technology/electronics-computer-technology-as/",
+   "title": "Electronics and Computer Technology, AS | Victor Valley College",
+   "h1": "Electronics and Computer Technology, AS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3737,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.vvc.edu//degrees-certificates/electronics-computer-technology/electronics-computer-technology-as/",
+    "title": "Electronics and Computer Technology, AS | Victor Valley College",
+    "h1": "Electronics and Computer Technology, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95
   }
  },
  {
@@ -810,15 +876,37 @@
   "title": "Business Administration",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.vvc.edu//degrees-certificates/business-administration/business-administration-as/",
+   "title": "Business Administration, AS | Victor Valley College",
+   "h1": "Business Administration, AS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3780,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.vvc.edu//degrees-certificates/business-administration/business-administration-as/",
+    "title": "Business Administration, AS | Victor Valley College",
+    "h1": "Business Administration, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95
   }
  },
  {
@@ -1018,15 +1106,37 @@
   "title": "Fire Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.vvc.edu//degrees-certificates/fire-technology/fire-technology-as/",
+   "title": "Fire Technology, AS | Victor Valley College",
+   "h1": "Fire Technology, AS",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3879,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.vvc.edu//degrees-certificates/fire-technology/fire-technology-as/",
+    "title": "Fire Technology, AS | Victor Valley College",
+    "h1": "Fire Technology, AS",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95
   }
  },
  {
