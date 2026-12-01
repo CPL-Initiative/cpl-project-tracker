@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 85,
  "with_closed_list": 68,
- "started": "2026-11-28T07:47:53Z",
+ "started": "2026-11-30T21:08:32Z",
  "curriqunet": {
   "catalog": 10507,
   "view_prefix": "https://coa.curriqunet.com/catalog/iq/",
@@ -34,9 +34,9 @@
  "banner_h1": null,
  "catalog_lookup": {
   "self_test": {
-   "tested": 55,
-   "hits": 51,
-   "recall": 0.927,
+   "tested": 56,
+   "hits": 52,
+   "recall": 0.929,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
@@ -44,6 +44,8 @@
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
+   "score": 93,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 17,
@@ -65,7 +67,8 @@
     "page_title": "Auto Body - A.S. Degree",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "01136",
@@ -77,7 +80,8 @@
     "page_title": "African American Studies: A.A. Degree",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "09011",
@@ -89,7 +93,8 @@
     "page_title": "Chassis Specialist - A.S. Degree",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "09013",
@@ -101,7 +106,9 @@
     "page_title": "Automotive Electronic Specialist - A.S. Degree",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": false,
+    "unfiled": "rule A: the page does not print the program's title with its award"
    },
    {
     "control_number": "09014",
@@ -113,7 +120,8 @@
     "page_title": "Drivetrain Specialist - A.S. Degree",
     "awards": [
      "as"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "09020",
@@ -125,7 +133,8 @@
     "page_title": "Mexican Latin American Studies: A.A. Degree",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "19828",
@@ -137,7 +146,8 @@
     "page_title": "Automotive Electronics Specialist - Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "19829",
@@ -149,7 +159,8 @@
     "page_title": "Chassis and Drivetrain - Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "19830",
@@ -161,7 +172,8 @@
     "page_title": "Drivetrain Specialist - Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "19840",
@@ -173,7 +185,8 @@
     "page_title": "Chassis Specialist - Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "42835",
@@ -185,7 +198,8 @@
     "page_title": "Dance - A.A. Degree",
     "awards": [
      "aa"
-    ]
+    ],
+    "filed": true
    },
    {
     "control_number": "42836",
@@ -197,7 +211,8 @@
     "page_title": "Dance - Certificate of Achievement",
     "awards": [
      "coa"
-    ]
+    ],
+    "filed": true
    }
   ],
   "other_programs": [
@@ -244,16 +259,38 @@
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 32,
+   "right": 28,
+   "wrong": 0,
+   "not_found": 4,
+   "recall": 0.875,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 88,
+   "filed": 11,
+   "unfiled": {
+    "rule A": 1
+   }
+  }
  },
  "loads": 169,
- "seconds": 2211.3,
- "found": 59,
+ "seconds": 1105.3,
+ "found": 71,
  "by_method": {
-  "no_closed_list": 17,
-  "not_found": 6,
+  "catalog_lookup": 11,
+  "no_closed_list": 6,
+  "not_found": 5,
   "page_claimed": 3,
-  "sitemap_page": 59
+  "sitemap_page": 60
  },
  "shared_pages": {},
  "not_found": [
@@ -272,33 +309,6 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "why": "no page read names the program"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "40310",
-   "title": "ESOL High Intermediate",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://coa.curriqunet.com/catalog/iq/47221/47321/47444",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 4,
-    "why": "coarse net: the page's code tokens name 0 of 4 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1651,
-     "content": 1651,
-     "tabs": 0
-    },
-    "tab_panels": []
    },
    "status": "Active"
   },
@@ -387,8 +397,136 @@
   "against": "kb/program_requirements_college/college_of_alameda",
   "kept": 58,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 11,
   "list": [
+   {
+    "control_number": "01115",
+    "title": "Auto Body",
+    "award": "A.S. Degree",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47265/47508",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "01136",
+    "title": "African-American Studies",
+    "award": "A.A. Degree",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47229/47559",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "09011",
+    "title": "Chassis Specialist",
+    "award": "A.S. Degree",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47396",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "09014",
+    "title": "Drivetrain Specialist",
+    "award": "A.S. Degree",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47384",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "09020",
+    "title": "Mexican/Latin-American Studies",
+    "award": "A.A. Degree",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47365/47536",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19828",
+    "title": "Automotive Electronics Specialist",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47591",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19829",
+    "title": "Chassis and Drivetrain",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47360",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19830",
+    "title": "Drivetrain Specialist",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47592",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "19840",
+    "title": "Chassis Specialist",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47538",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "42835",
+    "title": "Dance - A.A.",
+    "award": "A.A. Degree",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47301/47480",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "42836",
+    "title": "Dance",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47301/47481",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "01115",
+   "01136",
+   "09011",
+   "09014",
+   "09020",
+   "19828",
+   "19829",
+   "19830",
+   "19840",
+   "42835",
+   "42836"
+  ],
+  "not_named": [
    {
     "control_number": "31164",
     "title": "Liberal Arts Emphasis in Social and Behavioral Sciences",
@@ -398,11 +536,18 @@
     "was_url": "https://coa.curriqunet.com/catalog/iq/47221/47539/47543",
     "was_coverage": 0.989,
     "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "40310",
+    "title": "ESOL High Intermediate",
+    "award": "Noncredit program",
+    "url": "https://coa.curriqunet.com/catalog/iq/47221/47321/47444",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
    }
   ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -414,6 +559,10 @@
   "01114": {
    "sha256": "837df5dd45c057a0b98de59231ab9675b0a870f4c431c9854ac76a3ac804abb1",
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47400"
+  },
+  "01115": {
+   "sha256": "74ee98c8354cbd8ff47178365b5bbc0275277360932ac7a350817c02165a8fb6",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47265/47508"
   },
   "01116": {
    "sha256": "285c60eb367b01112065da435e849d4b3485d107282547ea3ff0f78c231aabb3",
@@ -435,6 +584,10 @@
    "sha256": "c7111d3692b4c582eb3265c7896e483924a98128626044f8b15e4744e512546e",
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47393/47472"
   },
+  "01136": {
+   "sha256": "de6db113436d288c12a46aee37168f0d8f048532c3018d84b3eeb3f5b6535d32",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47229/47559"
+  },
   "01138": {
    "sha256": "4601c3178a4029cdd1e174f17478f8a4e331f137c2e63e8099ddf63d6480ea21",
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47341/47450"
@@ -455,9 +608,17 @@
    "sha256": "a8656b876024a2e7da9a14ffd4a315d535604fba94696085cea82702f706a664",
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47392"
   },
+  "09011": {
+   "sha256": "f91c34c53a8c64c47d810a1c6c4103a18535256d775544300273e1d1fa981d25",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47396"
+  },
   "09012": {
    "sha256": "9d6fc62ec1eaebf10f577833f91b66718bc9687894f0b1dbe6e7d568d4ad72be",
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47404"
+  },
+  "09014": {
+   "sha256": "d0c15fe6aad167f4d4d7243e9f37d135e792bc8ecb266f62c7cb06b78452af02",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47384"
   },
   "09015": {
    "sha256": "8b112511f5a62d841221ab90a3887990f184e977454da77e03e4a0f9e7ffa840",
@@ -467,9 +628,25 @@
    "sha256": "c7e8e2b0bfd3b7ad878cac6d47909e2cb276e4830027b1069ddc710c7a49a34f",
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47233/47515"
   },
+  "09020": {
+   "sha256": "33d2cbdf65d6b17f6f80a4d78e1941c34f78d7aedbe4aa483ca1704111427b2f",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47365/47536"
+  },
   "19827": {
    "sha256": "ace88ff6c135cba93fe3aa76d846989178c4c31e98e3f648f2f1f831f5f53ce1",
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47309/47556"
+  },
+  "19828": {
+   "sha256": "26d7a22ce5adb9ee240b2147c17cb70f21053c67c0928127cae65a509f5da3de",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47591"
+  },
+  "19829": {
+   "sha256": "5eda662484a531946ae855da09a3f7df9075b1ca864c09ada1cd53a49a7c76c3",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47360"
+  },
+  "19830": {
+   "sha256": "4d111a8da4f3a69e2cef593a77584c783a591a91ae3abd454e7b968213ccc04d",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47592"
   },
   "19831": {
    "sha256": "80a6b2b591754eb297581a69cde50ccc5c358a4fdd87c1eadc9a318b844bc124",
@@ -498,6 +675,10 @@
   "19837": {
    "sha256": "a47485279737fc4ce5c05663b7726b484fa4abfbdd4d791ec30be9d48da50b23",
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47305/47429"
+  },
+  "19840": {
+   "sha256": "a632c9846a6e0bdc5b7f88e720351e837dc64cb9fabe0fdd1407f5072ba156b8",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47257/47538"
   },
   "31145": {
    "sha256": "a6060c45cc0e03d4d92a79e24a0e0102be34d8ebd508678d88c72c0806d9b8d4",
@@ -567,6 +748,10 @@
    "sha256": "18c6378a6ceb34192005db4eaa61c27948ab4ef23d212e1207fb902ea1fafa6a",
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47245/47519"
   },
+  "40310": {
+   "sha256": "de1c5cb6e4619ef8f4a1f94dd3996f735d998eb322649ff7e9ee0c5725db8828",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47321/47444"
+  },
   "40311": {
    "sha256": "3e21daba92bd9daeeddac6ad93fe6ae17ddfe372df293e77212c09f8444f1546",
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47321/47445"
@@ -611,6 +796,14 @@
    "sha256": "3c930d696118c632361be6e7e89294bf2e5b138c798564bf4c506aeb5bbd9ee7",
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47277/47420"
   },
+  "42835": {
+   "sha256": "6892686ac8a503327fc1e8a53abba050d5465099b41b6467f75e2a824e7c7c54",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47301/47480"
+  },
+  "42836": {
+   "sha256": "b9f81c4bcb587eadc27d4c8ed991a82dd6798d6ae23dc41b55326c177b7458f4",
+   "url": "https://coa.curriqunet.com/catalog/iq/47221/47301/47481"
+  },
   "42899": {
    "sha256": "bc2d0dc7f4c260b66e3ce85bed9c480c6d05109b878060af6bfa49f05b15c753",
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47369/47499"
@@ -644,5 +837,10 @@
    "url": "https://coa.curriqunet.com/catalog/iq/47221/47361/47394"
   }
  },
- "run": "46122729926"
+ "staged_from": {
+  "run": "46512915763",
+  "proof": "text sha256 of 71 programs",
+  "pages_loaded": 0
+ },
+ "run": "46524205332"
 }
