@@ -1870,8 +1870,19 @@
         text: "The courses' learning outcomes could not be read (" + (err && err.message || "no answer") + ")." }));
     });
   }
+  // The newer read wins by its date, never by the run number's size (Sam, 2026-11-30, r-cor-read-ranking-newer-read-wins-
+  // sam-2026-11-30): a 14-digit Grok run must not outrank a later tracker reread. The table keeps no read date, so the
+  // row's loaded_at stands for it; the run number breaks a tie. Returns the read_run of the newest read among rows.
+  function newestReadRun(rows) {
+    var best = null;
+    rows.forEach(function (r) {
+      var t = Date.parse(r.loaded_at || ""), k = [isNaN(t) ? -Infinity : t, Number(r.read_run) || 0];
+      if (!best || k[0] > best[0] || (k[0] === best[0] && k[1] > best[1])) best = k;
+    });
+    return best ? best[1] : 0;
+  }
   function currentOutcomes(rows) {
-    var top = rows.reduce(function (m, r) { return Math.max(m, Number(r.read_run) || 0); }, 0), seen = {};
+    var top = newestReadRun(rows), seen = {};
     return rows.filter(function (r) {
       if ((Number(r.read_run) || 0) !== top || seen[r.fingerprint]) return false;
       seen[r.fingerprint] = true;
@@ -1899,7 +1910,7 @@
     openDialog(p, code, info, [body], "the learning outcomes", opener);
     var url = REST + "/course_outcomes?select=" + OUTCOME_SELECT + "&kind=eq.slo&college=eq." + encodeURIComponent(p.college) +
       "&course_code=in.(" + codes.map(function (c) { return encodeURIComponent('"' + c.replace(/"/g, "") + '"'); }).join(",") + ")" +
-      "&order=read_run.desc,id.desc";
+      "&order=loaded_at.desc,id.desc";
     getJson(url).then(function (rows) {
       var cur = currentOutcomes(rows || []);
       body.textContent = "";
@@ -1990,7 +2001,9 @@
       return { text: "Confirmed by " + who + ", " + monthDay(v.at) + (v.checked_after ? "" : "; stays unchecked until its checks pass"), waiting: false };
     }
     if (p.checked) return { text: "Checked" + (p.checked_by ? " by " + p.checked_by : "") + (p.checked_at ? ", " + monthDay(p.checked_at) : ""), waiting: false };
-    return { text: v ? "Waiting on your reading; the requirements changed after the last one" : "Waiting on your reading", waiting: true };
+    /* No person has saved a reading: the record shows its machine state, never a not-yet line (Sam, 2026-11-30,
+       11:59 AM PT, call 3; S758). */
+    return { text: v ? "Machine checks only; the requirements changed after the last reading" : "Machine checks only", waiting: true };
   }
   function verdictError(e) {
     var code = e && e.code, st = e && e.status;
@@ -2322,10 +2335,11 @@
     var F = flagsFor(p), facts = recordFacts(p, F);
     var reviewing = !!(state.review && state.review.records && p.requirements_fp);
     var sl = reviewing ? stateLine(p) : null;
-    /* The public reads every record (Sam, Open Asks Sheet 67), and one no person has checked
-       says so in Sam's words (Sheet 65: "marked not yet confirmed"). */
+    /* The public reads every record (Sam, Open Asks Sheet 67). Provenance shows only when a person has confirmed the
+       record; an unchecked one carries no not-yet line, and its machine checks speak for it (Sam, 2026-11-30, 11:59 AM
+       PT, call 3, which replaces Sheet 65 for the public card; S758). */
     var line = sl ? el("span", { cls: "prh-state" + (sl.waiting ? " prh-state-waiting" : ""), text: sl.text })
-      : !p.checked ? el("span", { cls: "prh-state prh-state-open", text: "Not yet confirmed" }) : null;
+      : p.checked ? el("span", { cls: "prh-state", text: "Confirmed by a person" }) : null;
     var bodyId = "prh-body-" + String(key).replace(/[^A-Za-z0-9]+/g, "-");
     var isOpen = !!opts.split || !!state.open[key];
     var btn = el("button", { cls: "prh-toggle", type: "button", "aria-expanded": isOpen ? "true" : "false",
@@ -2554,7 +2568,6 @@
    * A milestone is done when nothing is left before it; the first one not done is You are
    * here. A left item whose count is null (its read failed) keeps the milestone open.
    */
-  var PILOT_PROGRAMS = 20;
   var TO = {
     noAddress: { view: "catalogs", show: "noaddress", sec: "catalogs:registry" },
     colleges: { view: "catalogs", sec: "catalogs:registry" },
@@ -2577,10 +2590,8 @@
       fact: function (x) { return x.withUrl + " of " + x.R.length + " colleges"; },
       when: function (x) { return x.censusDay ? x.censusDay + " census" : ""; },
       left: function (x) { return [[x.R.length - x.withUrl, "college needs a catalog address", "colleges need a catalog address", TO.noAddress]]; } },
-    { id: "pilot", title: "Read the pilot",
-      fact: function (x) { return x.checked + " programs confirmed by a person"; },
-      when: function (x) { return x.checkedDay; },
-      left: function (x) { return [[PILOT_PROGRAMS - x.checked, "pilot program to check", "pilot programs to check", TO.waiting]]; } },
+    /* "Read the pilot" is retired: its done state was a person's confirm, which is a score input and never a
+       milestone (Sam, 2026-11-30; S758). */
     /* Sam, Open Asks Sheet 50 card 5 (2026-10-08, as proposed): a published map counts toward this
        milestone when it is read, or when the college's procedure records its host refused or unreached
        and names the other routes tried (procedure.workarounds). The refused count stays on the part. */
@@ -2924,8 +2935,6 @@
         { words: "Open CPL Pathways", href: TO.pathways.href },
         sheet ? { words: "Decision record", href: sheet.link } : null].filter(Boolean),
       progress: { n: x.complete, of: x.active, short: "complete", words: "active programs harvested complete",
-        // Confirmed by a person, beside complete (Sheet 160; Sam, S565): a person's Confirm, read live.
-        confirmed: { n: x.checked, done: x.checkedComplete, doneWords: "complete" },
         recently: [recently, within].filter(Boolean).join(" "),
         calls: Q ? (open.length ? (open.length === 1 ? "One decision waits on " : fmt(open.length) + " decisions wait on ") + x.decider + "."
           : "No decisions wait on " + x.decider + ".") : "",
@@ -3360,9 +3369,9 @@
   var LIST_FILTERS = [["", "All"], ["unread", "Not read yet"], ["read", "Read"], ["pass", "Pass the machine checks"],
     ["fail", "Fail a machine check"], ["conflict", "Disagree with the state's course list"], ["units", "Units do not add up"],
     ["checked", "Confirmed by a person"], ["off", "On a program COCI does not list as active"]];
-  /* Program records' Waiting on your reading (S574): offered to a signed-in reviewer, as that view offered it, and kept
+  /* Program records' waiting filter, named Machine checks only since S758 (S574): offered to a signed-in reviewer, as that view offered it, and kept
      while an address set it. A record waits until a person confirms it or notes a fix (stateLine). */
-  var LIST_WAITING = ["waiting", "Waiting on your reading"];
+  var LIST_WAITING = ["waiting", "Machine checks only"];   // the state line's words (S758, call 3)
   function listFilters() {
     var L = listState();
     var m = listBuild(), F = LIST_FILTERS;
@@ -3644,7 +3653,7 @@
       h.list(["Courses: " + (p.checks && p.checks.coverage === true ? "every listed course placed" : "a listed course is not placed"),
         "Added courses: " + (p.checks && p.checks.invented === true ? "none" : "a course the state's list lacks"),
         "Units: " + unitsWords(p)]);
-      h.line(p.checked ? "A person confirmed it." : "Not yet confirmed by a person.");
+      if (p.checked) h.line("A person confirmed it.");
       h.box.appendChild(openWord());
     } else {
       var col = listCols()[h.colIndex(name)], v = col ? col.v(r) : "";
@@ -3739,8 +3748,8 @@
       var reviewing = !light && !!(state.review && state.review.records && p.requirements_fp);
       var sl = reviewing ? stateLine(p) : null;
       var line = h.el("span", { cls: "prh-state" + (sl && sl.waiting ? " prh-state-waiting" : ""), text: sl ? sl.text : "" });
-      out.push(h.el("p", { cls: "prl-pn-dec", text: (p.checked ? "A person confirmed it" + (p.checked_by ? ", " + p.checked_by : "") + (p.checked_at ? " " + h.stamp(p.checked_at) : "")
-        : "Not yet confirmed by a person") + ". Courses: " + (p.checks && p.checks.coverage === true ? "every listed course placed" : "a listed course is not placed")
+      out.push(h.el("p", { cls: "prl-pn-dec", text: (p.checked ? "A person confirmed it" + (p.checked_by ? ", " + p.checked_by : "") + (p.checked_at ? " " + h.stamp(p.checked_at) : "") + ". "
+        : "") + "Courses: " + (p.checks && p.checks.coverage === true ? "every listed course placed" : "a listed course is not placed")
         + "; added courses: " + (p.checks && p.checks.invented === true ? "none" : "a course the state's list lacks") + "; units: " + unitsWords(p) + "." }));
       var acts = [sl ? line : null, !light && p.source_url ? splitButton(p) : null];
       if (acts.some(Boolean)) out.push(h.el("div", { cls: "prl-acts" }, acts));

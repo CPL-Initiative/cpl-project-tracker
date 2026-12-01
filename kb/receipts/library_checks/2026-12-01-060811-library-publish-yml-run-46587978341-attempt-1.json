@@ -1,0 +1,19 @@
+{
+  "_about": "Library check receipt (scripts/library_check.py): the cpl_library_checks rows this run inserted and each listing's before-values, written before the listing's update. Roll back a listing by writing its before-values with the service key; roll back the rows with: delete from public.cpl_library_checks where created_by = '<created_by>' (the table's owner; no role may delete a check).",
+  "at": "2026-12-01T06:08:11.425058+00:00",
+  "created_by": "library-publish.yml run 46587978341 attempt 1",
+  "checks": [
+    {
+      "id": "7280d59b-d1fc-4a7e-9eeb-283fb7662aae",
+      "library_id": "77bd195c-4a75-4e1e-a25d-c2776e283aa1",
+      "version_key": "page",
+      "url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-pathways-partners-ppm-cvc-assist/",
+      "result": "pass",
+      "findings": 0,
+      "checked_at": "2026-12-01T06:08:22.812049+00:00",
+      "report_url": "https://cpl-initiative.github.io/cpl-project-tracker/library/cpl-pathways-partners-ppm-cvc-assist/accessibility/20261201-060811Z.txt"
+    }
+  ],
+  "listed": [],
+  "unlisted": []
+}

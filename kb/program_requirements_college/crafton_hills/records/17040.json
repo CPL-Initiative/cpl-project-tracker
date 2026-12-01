@@ -1,0 +1,556 @@
+{
+ "college": "Crafton Hills College",
+ "control_number": "17040",
+ "shape": "degree",
+ "title": "Environmental Science",
+ "award": "A.S. Degree",
+ "source_url": "https://craftonhills.smartcatalogiq.com/en/2026-2027/catalog/credit-programs/environmental-science-envs/environmental-science-associate-of-science-degree",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 9859,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 9859,
+    "output_tokens": 3159,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 3159,
+  "output_tokens_details": {
+   "thinking_tokens": 660
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.10262,
+ "ms": 23105,
+ "seconds": 23.5,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 37,
+   "codes": [
+    "ANTHC1001",
+    "ANTHC1001H",
+    "BIOL123",
+    "BIOL130",
+    "BIOL130H",
+    "BIOL131",
+    "BIOL131H",
+    "BIOLC1000",
+    "CHEM101",
+    "CHEM102",
+    "CHEM150",
+    "CHEM151",
+    "CHEM212",
+    "CHEM213",
+    "GEOG110",
+    "GEOG110H",
+    "GEOG111",
+    "GEOG111H",
+    "GEOG126",
+    "GEOL100",
+    "GEOL100H",
+    "GEOL101",
+    "GEOL101H",
+    "GEOL150",
+    "GEOL150H",
+    "GEOL160",
+    "GEOL170",
+    "GEOL175",
+    "GEOL177",
+    "GEOL180",
+    "GEOL181",
+    "GEOL190",
+    "GEOL250",
+    "GEOL270",
+    "PHYSIC100",
+    "PHYSIC110",
+    "PHYSIC250"
+   ],
+   "flagged": [
+    "ANTHC1001",
+    "ANTHC1001H",
+    "BIOL123",
+    "BIOL130",
+    "BIOL130H",
+    "BIOL131",
+    "BIOL131H",
+    "BIOLC1000",
+    "CHEM101",
+    "CHEM102",
+    "CHEM150",
+    "CHEM151",
+    "CHEM212",
+    "CHEM213",
+    "GEOG110",
+    "GEOG110H",
+    "GEOG111",
+    "GEOG111H",
+    "GEOG126",
+    "GEOL100",
+    "GEOL100H",
+    "GEOL101",
+    "GEOL101H",
+    "GEOL150",
+    "GEOL150H",
+    "GEOL160",
+    "GEOL170",
+    "GEOL175",
+    "GEOL177",
+    "GEOL180",
+    "GEOL181",
+    "GEOL190",
+    "GEOL250",
+    "GEOL270",
+    "PHYSIC100",
+    "PHYSIC110",
+    "PHYSIC250"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    24.0,
+    25.0
+   ],
+   "stated": [
+    24.0,
+    25.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Environmental Science - Associate of Science Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 24,
+    "max": 25
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate knowledge of the scientific method by developing a hypothesis and establishing a research protocol for testing and evaluating the hypothesis.",
+    "Understand their role and impact on the environment and identify changes in behaviors that reduce negative impacts on the environments.",
+    "Collect, analyze and interpret information and synthesize the information in order to clearly articulate the results through their writing, speech or other acceptable style of presentation.",
+    "Utilize critical thinking skills to interpret, apply and/or evaluate the concept of scale (spatial and time) as it pertains to the environmental sciences."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses: One of the following (Biology)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOL C1000",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 130",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIOL 130H",
+        "units": 4,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required Courses: One of the following (Chemistry)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "CHEM 101",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 150",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "One of the following sequences: Sequence 1",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Geology sequence",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "GEOL 100",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOL 100H",
+        "units": 4,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "One of the following sequences: Sequence 2",
+    "rule": "all",
+    "minimum": null,
+    "option_group": "Geology sequence",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "GEOL 101",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOL 101H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 160",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Emphasis in Biological Sciences",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": "Emphasis",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "BIOL 123",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIOL 131",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "BIOL 131H",
+        "units": 4,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 102",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "CHEM 212",
+        "units": 5,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 151",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 213",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Emphasis in Geoscience Studies",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": "Emphasis",
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "GEOG 110",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOG 110H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 111",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOG 111H",
+        "units": 1,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOG 126",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 150",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "GEOL 150H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 170",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 175",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 177",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 180",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 181",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 190",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 250",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "GEOL 270",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTH C1001",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ANTH C1001H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "CHEM 151",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHYSIC 100",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PHYSIC 110",
+        "units": 4,
+        "catalog_addition": true
+       },
+       {
+        "code": "PHYSIC 250",
+        "units": 4,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; every course recorded with catalog_addition true.",
+   "Total printed as 'TOTAL CREDIT HOURS: 24.00-25.00'; this is the major's credit total, recorded in units (credit hours = units), not noncredit hours.",
+   "Emphasis blocks: catalog says each student must choose an emphasis and take 'at least (12) twelve units from one of the following areas'; recorded as choose_units 12 with option_group 'Emphasis'. The 12 is a minimum rule, not a printed block total, so stated is null.",
+   "In the Biological Sciences emphasis, CHEM 102 OR CHEM 212 is printed as an either/or row and recorded as one entry with CHEM 212 as alternative. In the Geoscience emphasis, PHYSIC 100 OR PHYSIC 110 OR PHYSIC 250 recorded as one entry with alternatives.",
+   "Geology requirement printed as 'One of the following sequences': GEOL 100/100H alone, OR GEOL 101/101H AND GEOL 160; recorded as two blocks in option_group 'Geology sequence'.",
+   "No GE pattern or degree total is printed on the page; no careers named."
+  ]
+ },
+ "extracted_run": "46477364877",
+ "catalog_year": "2026-2027"
+}

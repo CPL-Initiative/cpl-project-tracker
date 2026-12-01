@@ -1,0 +1,19 @@
+{
+ "wave": "w0",
+ "folders": [
+  {
+   "slug": "alpha_college",
+   "kind": "all",
+   "bot": "fixture bot 01",
+   "rows": 3,
+   "hard_stops": 1
+  },
+  {
+   "slug": "columbia",
+   "kind": "objective",
+   "bot": "fixture bot 02",
+   "rows": 1,
+   "hard_stops": 0
+  }
+ ]
+}

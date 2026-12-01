@@ -1,8 +1,8 @@
-{"schema":1,"college":"Chabot College","slug":"chabot","basis":"live","census_at":"2026-11-29 23:24Z","correction_rules":false,"programs":[
-{"cn":"20652","title":"Automotive Technology, Automotive Maintenance Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"Chabot College","slug":"chabot","basis":"live","census_at":"2026-11-29 23:24Z","correction_rules":true,"programs":[
+{"cn":"20652","title":"Automotive Technology, Automotive Maintenance Technology","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6595"},
 {"cn":"11259","title":"Automotive Technology: Maintenance Training","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"42129","title":"Electrician, Inside Wireman Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"37699","title":"Harmony & Musicianship","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"cn":"42129","title":"Electrician, Inside Wireman Technology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6574"},
+{"cn":"37699","title":"Harmony & Musicianship","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":"https://chabot.curriqunet.com/catalog/alias/catalog2026-27/iq/4077/6084/6161"},
 {"cn":"09661","title":"Spanish","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"32521","title":"Spanish","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"37697","title":"Spanish","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
