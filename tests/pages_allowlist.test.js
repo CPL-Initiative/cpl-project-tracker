@@ -181,6 +181,7 @@ check("D the assertion's served folders hold published files (" + dirs.join(", "
 // Workflows whose git add names a path the test cannot read (a variable, or a whole split folder). Each entry says
 // why it is safe; an entry no workflow needs fails as stale.
 const DYNAMIC = {
+  "cor-wave-intake.yml": "stages kb/course_outcomes/grok_<slug>/ (publish kb/course_outcomes) and kb/receipts/course_outcomes_grok_<slug>_<run>.json (withhold kb/receipts), named by the wave's manifest",
   "cer-decision-apply.yml": "stages $PLAN_DIR, a plan folder already committed on main (and decided) before the apply runs",
   "course-title-cleanup-apply.yml": "stages $PLAN_DIR, a plan folder already committed on main before the apply runs",
   "esl-sheet-apply.yml": "stages $PLAN_DIR, a plan folder already committed on main before the apply runs",

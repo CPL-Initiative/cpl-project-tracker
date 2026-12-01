@@ -148,8 +148,8 @@ function views(d) { return Array.from(d.querySelectorAll(".exh-views > *")).map(
   let t = await boot();
   const d = t.d, page = d.querySelector(".exh-pg-page");
   check("host: #exhibits/progress opens the Progress view", t.M._state.view === "progress" && !!page);
-  check("host: a person's stamps sit under the bar as Confirmed by a person (S565)",
-    txt(d.querySelector(".exh-pg-confirmed")) === "1,088 confirmed by a person.");
+  check("host: no line under the bar counts a person's stamps (S758)",
+    !d.querySelector(".exh-pg-confirmed") && !/confirmed by a person/.test(txt(d.querySelector(".exh-pg-page") || d.body)));
   // Queue leads since Sam's queue-first ruling (2026-11-08, #2921 item 1); Progress and Review follow it.
   check("host: Queue, then Progress, then Review", /^Queue/.test(views(d)[0]) && views(d)[1] === "Progress" && /Review/.test(views(d)[2]));
   check("host: the headline is the Commons row's pair, a title with a review stamp",
