@@ -42,8 +42,12 @@ check("workflow_dispatch is the only trigger, with wave, mode (dry or load, defa
       and set(on["workflow_dispatch"]["inputs"]) == {"wave", "mode", "head_sha"}
       and on["workflow_dispatch"]["inputs"]["mode"]["options"] == ["dry", "load"]
       and on["workflow_dispatch"]["inputs"]["mode"]["default"] == "dry", on)
-check("permissions are contents, pull-requests and statuses write, nothing else",
-      DOC["permissions"] == {"contents": "write", "pull-requests": "write", "statuses": "write"}, DOC["permissions"])
+# actions: read is the red-main stop's (S759, 2026-12-01): the dry run reads main's last JS tests run.
+check("permissions are contents, pull-requests and statuses write and actions read, nothing else",
+      DOC["permissions"] == {"contents": "write", "pull-requests": "write", "statuses": "write", "actions": "read"},
+      DOC["permissions"])
+check("a dry run refuses while main's JS tests are red, before it reads the drops",
+      any("Refuse while main's JS tests are red" == st.get("name") for st in JOBS["dry"]["steps"][:3]))
 check("the two jobs run on their mode", JOBS["dry"]["if"] == "inputs.mode == 'dry'"
       and JOBS["load"]["if"] == "inputs.mode == 'load'")
 check("the wave reaches a shell through env only, and is checked before use",

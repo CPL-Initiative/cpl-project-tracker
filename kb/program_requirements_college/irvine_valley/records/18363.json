@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 12675,
-    "output_tokens": 6647,
+    "output_tokens": 6669,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,37 +30,30 @@
     "model": null
    }
   ],
-  "output_tokens": 6647,
+  "output_tokens": 6669,
   "output_tokens_details": {
-   "thinking_tokens": 891
+   "thinking_tokens": 1046
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.18364,
- "ms": 47033,
- "seconds": 47.3,
+ "cost_usd": 0.18408,
+ "ms": 47321,
+ "seconds": 47.6,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 76,
+   "placed": 83,
    "listed": 99,
-   "share": 0.768,
+   "share": 0.838,
    "missing": [
     "ENGLC1002",
     "ETHN40",
     "HISTC1001",
     "HISTC1002",
-    "HUM70",
-    "HUM71",
-    "HUM71H",
-    "HUM72",
-    "HUM72H",
-    "HUM73",
-    "HUM75",
     "LIT16",
     "LIT20",
     "LIT21",
@@ -79,7 +72,7 @@
    "pass": true
   },
   "invented": {
-   "count": 29,
+   "count": 22,
    "codes": [
     "ENGL16",
     "ENGL20",
@@ -93,14 +86,7 @@
     "ENGL33",
     "ENGL42",
     "ENGL7",
-    "FILM70",
-    "FILM71",
-    "FILM71H",
-    "FILM72",
-    "FILM72H",
-    "FILM73",
     "FILM74",
-    "FILM75",
     "HIST20",
     "HIST21",
     "HIST41",
@@ -124,14 +110,7 @@
     "ENGL33",
     "ENGL42",
     "ENGL7",
-    "FILM70",
-    "FILM71",
-    "FILM71H",
-    "FILM72",
-    "FILM72H",
-    "FILM73",
     "FILM74",
-    "FILM75",
     "HIST20",
     "HIST21",
     "HIST41",
@@ -187,7 +166,7 @@
  },
  "record": {
   "program": {
-   "section_heading": "Emphasis in Humanities - A.A. Degree",
+   "section_heading": "Emphasis in Humanities  - A.A. Degree",
    "measure": "units",
    "total_units": {
     "min": 18,
@@ -958,7 +937,7 @@
   "missing_explained": [
    {
     "code": "ENGL C1002",
-    "why": "not in the text (catalog prints archived LIT 1 Introduction to Literature instead)"
+    "why": "not in the text; catalog prints archived LIT 1 Introduction to Literature instead"
    },
    {
     "code": "ETHN 40",
@@ -966,98 +945,99 @@
    },
    {
     "code": "HIST C1001",
-    "why": "not in the text (catalog prints archived HIST 20)"
+    "why": "not in the text; catalog prints archived HIST 20 instead"
    },
    {
     "code": "HIST C1002",
-    "why": "not in the text (catalog prints archived HIST 21)"
+    "why": "not in the text; catalog prints archived HIST 21 instead"
    },
    {
     "code": "HUM 70",
-    "why": "not in the text; catalog prints FILM 70"
+    "why": "catalog prints the course as FILM 70"
    },
    {
     "code": "HUM 71",
-    "why": "not in the text; catalog prints FILM 71"
+    "why": "catalog prints the course as FILM 71"
    },
    {
     "code": "HUM 71H",
-    "why": "not in the text; catalog prints FILM 71H"
+    "why": "catalog prints the course as FILM 71H"
    },
    {
     "code": "HUM 72",
-    "why": "not in the text; catalog prints FILM 72"
+    "why": "catalog prints the course as FILM 72"
    },
    {
     "code": "HUM 72H",
-    "why": "not in the text; catalog prints FILM 72H"
+    "why": "catalog prints the course as FILM 72H"
    },
    {
     "code": "HUM 73",
-    "why": "not in the text; catalog prints FILM 73"
+    "why": "catalog prints the course as FILM 73"
    },
    {
     "code": "HUM 75",
-    "why": "not in the text; catalog prints FILM 75"
+    "why": "catalog prints the course as FILM 75"
    },
    {
     "code": "LIT 7",
-    "why": "not in the text; catalog prints ENGL 7"
+    "why": "catalog prints the course as ENGL 7"
    },
    {
     "code": "LIT 16",
-    "why": "not in the text; catalog prints ENGL 16"
+    "why": "catalog prints the course as ENGL 16"
    },
    {
     "code": "LIT 20",
-    "why": "not in the text; catalog prints ENGL 20"
+    "why": "catalog prints the course as ENGL 20"
    },
    {
     "code": "LIT 21",
-    "why": "not in the text; catalog prints ENGL 21"
+    "why": "catalog prints the course as ENGL 21"
    },
    {
     "code": "LIT 22",
-    "why": "not in the text; catalog prints ENGL 22"
+    "why": "catalog prints the course as ENGL 22"
    },
    {
     "code": "LIT 23",
-    "why": "not in the text; catalog prints ENGL 23"
+    "why": "catalog prints the course as ENGL 23"
    },
    {
     "code": "LIT 24",
-    "why": "not in the text; catalog prints ENGL 24"
+    "why": "catalog prints the course as ENGL 24"
    },
    {
     "code": "LIT 30",
-    "why": "not in the text; catalog prints ENGL 30"
+    "why": "catalog prints the course as ENGL 30"
    },
    {
     "code": "LIT 31",
-    "why": "not in the text; catalog prints ENGL 31"
+    "why": "catalog prints the course as ENGL 31"
    },
    {
     "code": "LIT 32",
-    "why": "not in the text; catalog prints ENGL 32"
+    "why": "catalog prints the course as ENGL 32"
    },
    {
     "code": "LIT 33",
-    "why": "not in the text; catalog prints ENGL 33"
+    "why": "catalog prints the course as ENGL 33"
    },
    {
     "code": "LIT 42",
-    "why": "not in the text; catalog prints ENGL 42"
+    "why": "catalog prints the course as ENGL 42"
    }
   ],
   "notes": [
-   "The single block requires a minimum of 18 units with at least one course taken in three different disciplines; the catalog groups courses under discipline subheadings (American Sign Language, Chinese, Ethnic Studies, Film, French, Gender Studies, History, Humanities, Japanese, Literature, Philosophy, Reading, Spanish, Writing), each printed with 'Units: 0.0'. These are recorded as one choose_units block; the three-discipline rule is not captured structurally.",
-   "Honors twins printed as separate rows (FILM 71/71H, FILM 72/72H, HIST 1/1H, HIST 51/51H, HUM 1/1H, JA 1/1H, SPAN 1/1H, SPAN 2/2H, ENGL C1001/C1001H) are recorded as one entry with the honors course as alternative.",
-   "Cross-listed courses printed separately are kept as separate entries because they sit under different disciplines: FILM 74 (same as LIT 74) and LIT 74 (same as FILM 74, HUM 74); PHIL 5 (same as POLS 5, PS 5) and POLS 5 (same as PHIL 5). HIST 41 is noted as same as PS 41.",
-   "Several listed courses are marked Archive in the catalog (e.g., ASL 15, ETHN 10, FILM 72, FILM 75, HIST 20, HIST 21, HUM 20, HUM 21, HUM 22, LIT 1, LIT 40, LIT 41, LIT 43, RD 74); they are recorded as printed.",
-   "Many closed-list codes appear renumbered in the catalog (HUM 70-75 printed as FILM 70-75; LIT 7-42 printed as ENGL 7-42); these are recorded as catalog additions under the printed codes and the closed-list codes listed as missing.",
-   "The description mentions preparing students 'for careers where skills learned in the Humanities are applicable' but names no specific career, so careers is empty.",
-   "No general education pattern or degree total is printed on the page."
+   "All courses fall under one rule: a minimum of 18 units from the list, with at least one course taken in three different disciplines. Discipline subheadings (American Sign Language, Chinese, Ethnic Studies, Film, etc.) each print 'Units: 0.0' and were treated as groupings within one block; the three-discipline constraint is not encoded in the block.",
+   "Honors twins (FILM 71H, FILM 72H, HIST 1H, HIST 51H, HUM 1H, JA 1H, SPAN 1H, SPAN 2H, ENGL C1001H) recorded as alternatives of their base courses.",
+   "Cross-listed courses printed as separate rows were kept separate: FILM 74 (same as LIT 74) and LIT 74 (same as FILM 74, HUM 74); PHIL 5 (same as POLS 5, PS 5) and POLS 5 (same as PHIL 5). HIST 41 is noted as same as PS 41. A student would likely count only one of each cross-listed pair.",
+   "Several listed courses are marked Archive in the catalog (ASL 15, ETHN 10, FILM 72, FILM 75, HIST 20, HIST 21, HUM 20, HUM 21, HUM 22, LIT 1, LIT 40, LIT 41, LIT 43, RD 74).",
+   "Catalog prints FILM and ENGL codes for courses the closed list stores as HUM and LIT codes; these were recorded as printed with catalog_addition true.",
+   "Description says the degree prepares students 'for careers where skills learned in the Humanities are applicable'; no specific career was named, so careers is empty.",
+   "Total printed: 18.0-22.0 units; no degree total or GE pattern is printed."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "46590378324",
+ "catalog_year": "2026-2027"
 }

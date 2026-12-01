@@ -174,14 +174,15 @@ check("...and a curator's edit to the page's own FAQ reaches it, escaped",
   })());
 // THE CONTENTS: one link per section, each to the section's own id, and a
 // link opens its section's fold. Driven through the page's own handler.
-check("the Contents list carries one link per section, in page order, to each section's id, then the memo (TBA), the narrated video and the three help items last",
+check("the Contents list carries one link per section, in page order, to each section's id, then the published CO memo (ESS 26-75), the narrated video and the three help items last",
   (function () {
     const links = Array.from(doc.querySelectorAll('#toc-list a[href^="#"]'));
     const ids = Array.from(doc.querySelectorAll("main > section")).map((sec) => sec.id);
     const items = Array.from(doc.querySelectorAll("#toc-list > li"));
     return links.length === ids.length && links.every((a, i) => a.getAttribute("href") === "#" + ids[i]) &&
       items.length === ids.length + 5 && !!items[ids.length].querySelector("#memo-link") &&
-      !items[ids.length].querySelector("#memo-link").hasAttribute("href") && /\(TBA\)$/.test(items[ids.length].textContent.trim()) &&
+      items[ids.length].querySelector("#memo-link").getAttribute("href") === "https://www.cccco.edu/wp-content/uploads/2026/12/ess-26-75-credit-for-prior-learning-initiative-implementation-funding-2026-28-a11y.pdf" &&
+      !/\(TBA\)/.test(items[ids.length].textContent) && !items[ids.length].classList.contains("toc-tba") &&
       !doc.getElementById("memo-word-link") &&
       !doc.getElementById("video-link") &&
       !!items[ids.length + 1].querySelector("#video-narrated-link") &&

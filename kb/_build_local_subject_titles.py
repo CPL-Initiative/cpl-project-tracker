@@ -60,7 +60,7 @@ DEPARTMENT_TITLE = "the college's department list"
 COLUMNS = ["code", "printed_name", "catalog_courses", "state_courses", "side", "common", "discipline",
            "title_state", "title_source", "candidate", "address", "credit_courses", "noncredit_courses", "page_codes",
            "noncredit_plain", "noncredit_enhanced", "categories", "common_source", "decision", "noncredit_decisions",
-           "renamed_to", "history", "common_confidence"]
+           "renamed_to", "history", "common_confidence", "family"]
 CODE_HISTORY = "the college's code history"
 # A state-list subject written as its title and code, "ADAPTED PHYSICAL EDUCATION (APE)" (San Jose City College, S737):
 # the label carries the title, so a code the catalog gives none takes it from the label.
@@ -72,7 +72,7 @@ STATE_LABEL_RE = re.compile(r"^([A-Za-z][A-Za-z &,/'-]*[A-Za-z])\s*\(([A-Z0-9][A
 TITLE_STATES = ("catalog", "person", "not_read", "blocked", "not_in_catalog")
 # Where a row's common subject code came from, first that answers (kb/subject_decisions.py resolve): a person's save
 # for the college's code and band, a person's statewide filing in the Local subjects List, the subject map.
-COMMON_SOURCES = ("person", "statewide_filing", "subject_map")
+COMMON_SOURCES = ("person", "family_rule", "cobi", "statewide_filing", "subject_map")
 PERSON_TITLE = "a person's save"
 # The state list's credit mark for a course (kb/_build_coci_lookup.py credit_char): C credit, N noncredit, E noncredit
 # enhanced (Sam, 2026-11-22: "Coci has a credit, noncredit, noncredit enhanced indicator"). Noncredit and credit
@@ -219,7 +219,7 @@ def build(root=ROOT):
          "state_only": 0, "with_common": 0, "not_read": 0, "blocked": 0, "not_in_catalog": 0,
          "noncredit_only": 0, "credit_and_noncredit": 0, "pages_not_read": 0,
          "colleges_named": 0, "colleges_not_in_state_list": 0, "named_by_person": 0, "common_by_person": 0,
-         "common_by_statewide_filing": 0, "common_by_cobi": 0}
+         "common_by_statewide_filing": 0, "common_by_cobi": 0, "common_by_family_rule": 0}
     for c in sorted(index.get("colleges") or [], key=lambda x: x["slug"]) + headings_only(root, index):
         if c.get("file"):
             with gzip.open(os.path.join(root, CATALOGS, c["file"]), "rt", encoding="utf-8") as f:
@@ -318,7 +318,11 @@ def build(root=ROOT):
             # (r-subject-save-path-kb-curation-sam-2026-11-22): the college's decision for the code's band, then a
             # person's statewide filing (kb/subject_decisions.py). The row keeps what the files gave in decision.was.
             band = "credit" if cr_n > 0 else ("noncredit" if nc_n > 0 else ("credit" if st.get(k, 0) else "whole"))
-            rec, by = dec.resolve(c["slug"], k, band)
+            # Sam's rule families (kb/subject_rule_families.py, 2026-11-30) read the row's printed title, its counts and
+            # its COCI categories; resolve puts them below a save, Sam's curation and _deliberately_unmapped, above a
+            # COBI pick, a statewide filing and the subject map.
+            rec, by = dec.resolve(c["slug"], k, band, row={"printed_name": name, "credit_courses": cr_n,
+                                                           "noncredit_courses": nc_n, "categories": parts})
             # A noncredit decision (SUBJ:<college>|<code>|nc:<category>, #3655) touches the code's noncredit courses in
             # its category only. A noncredit-only code takes its title from the dominant category's row (another
             # category's stands, marked moved) and its common code from the dominant category's decision; a code with
@@ -367,6 +371,20 @@ def build(root=ROOT):
             if rec and by == "cobi_pick":
                 common, disc, common_src, common_conf = rec["common_code"], rec["discipline"], "cobi", rec["confidence"]
                 rec = None
+            # A family rule (Sam, 2026-11-30): the common code at its confidence (90), source family_rule, and no
+            # decision, so the page never reads it as a person's save.
+            family = None
+            if rec and by == "family_rule":
+                # What the row held without the family (a COBI pick, a filing, else the subject map), so a reader sees
+                # what the rule changed and the Courses flags can be counted.
+                base, base_by = dec.resolve(c["slug"], k, band)
+                if base and base.get("common_code") and base_by in ("cobi_pick", "local_subjects_list"):
+                    was = [base["common_code"], "cobi" if base_by == "cobi_pick" else "statewide_filing"]
+                else:
+                    was = [common, common_src]
+                family = {"name": rec["family"], "was": was[0], "was_source": was[1]}
+                common, disc, common_src, common_conf = rec["common_code"], rec["discipline"], "family_rule", rec["confidence"]
+                rec = None
             if rec:
                 was = {"printed_name": name, "title_state": state_, "title_source": source, "common": common,
                        "discipline": disc, "common_source": common_src}
@@ -393,7 +411,7 @@ def build(root=ROOT):
             out.append([k, name, e["n"] if e else 0, st.get(k, 0), side, common, disc, state_, source,
                         (h or {}).get("candidate") if not name else None, addr, cr_n, nc_n, page_codes or None,
                         nc_n - ens.get(k, 0), ens.get(k, 0), parts or None, common_src, decision, nc_list, renamed_to, history,
-                        common_conf])
+                        common_conf, family])
         n = {"codes": len(out), "catalog_codes": len(set(cat) | listed), "named": sum(1 for r in out if r[1]),
              "both": sum(1 for r in out if r[4] == "both"), "catalog_only": sum(1 for r in out if r[4] == "catalog"),
              "state_only": sum(1 for r in out if r[4] == "state"), "with_common": sum(1 for r in out if r[5]),
@@ -404,7 +422,8 @@ def build(root=ROOT):
              "named_by_person": sum(1 for r in out if r[7] == "person"),
              "common_by_person": sum(1 for r in out if r[17] == "person"),
              "common_by_statewide_filing": sum(1 for r in out if r[17] == "statewide_filing"),
-             "common_by_cobi": sum(1 for r in out if r[17] == "cobi")}
+             "common_by_cobi": sum(1 for r in out if r[17] == "cobi"),
+             "common_by_family_rule": sum(1 for r in out if r[17] == "family_rule")}
         out_colleges.append({"slug": c["slug"], "college": c["college"], "catalog_year": c.get("catalog_year"),
                              "read_at": c.get("read_at"), "in_state_list": si is not None,
                              "courses": len(rows), **n, "rows": out})
@@ -440,7 +459,11 @@ def build(root=ROOT):
                   "person, common_source person or statewide_filing (else subject_map), and decision names the save "
                   "with what the files gave in was. COBI's common-subject pick (kb/subject_title_hunt/*common_picks*.csv) "
                   "sets the common code ahead of a statewide filing and behind a person's save: common_source cobi, "
-                  "common_confidence its 0-100 confidence, and no decision. renamed_to names the code a college renamed this one to, from "
+                  "common_confidence its 0-100 confidence, and no decision. Sam's rule families (kb/reference/subject_rule_families.json, "
+                  "2026-11-30) set the common code ahead of a COBI pick and behind a person's save, Sam's curation and the "
+                  "subject map's _deliberately_unmapped: common_source family_rule, common_confidence 90, no decision, and family "
+                  "naming the rule with the code the row held without it (was, was_source); "
+                  "an unmapped code takes no statewide filing. renamed_to names the code a college renamed this one to, from "
                   "its code history (kb/reference/subject_code_history/), which also titles it; history lists each "
                   "change of code or title that names this code, with its source and who recorded it. "
                   "Built by kb/_build_local_subject_titles.py; "

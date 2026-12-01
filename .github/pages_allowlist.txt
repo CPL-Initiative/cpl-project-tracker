@@ -111,6 +111,9 @@ withhold kb/reference/college_department_lists
 # A college's subject code history (S715): the title and statewide builders read it; the pages read
 # kb/status/local_subject_titles.json, whose rows carry renamed_to and history.
 withhold kb/reference/subject_code_history
+# Sam's Subjects rule families (2026-11-30): the title and recommendation builders read it; the pages read
+# kb/status/local_subject_titles.json, whose rows carry common_source family_rule and family.
+withhold kb/reference/subject_rule_families.json
 # The bulk COCI program and program-course dumps program-course-fetch.yml commits; no page reads them.
 withhold kb/reference/coci_program_*.csv
 withhold kb/reference/subject_code_decisions_cerritos_2026-11-21.json

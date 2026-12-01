@@ -658,3 +658,35 @@ Prior: **KIN/PE pass 2** (Session 51, `kb/_kin_pe_pass2.py`, 1,057 re-keys,
 `kb/kin_pe_pass2_out/2026-06-12/`; alias-guard `kb/_alias_canon.py`) and the
 **2026-06-12 canonical-SUBJ4 fold** (Session 50) — 71,037-alias permutation,
 `kb/subj4_fold_out/2026-06-12/`, downstream chain `kb/_post_apply_chain.py`.
+
+
+## Moved from CLAUDE.md (S760, 2026-12-01)
+
+Verbatim, as `CLAUDE.md` carried it until S760 trimmed it under its 60,000-byte budget. `CLAUDE.md` keeps the
+short rule and a link here.
+
+### Rule 7's TOP caveat, TOP to CIP, and units, as CLAUDE.md carried them
+
+   **TOP caveat — standing rule (2026-07-16).** TOP codes are faculty-entered
+   in COCI during local curriculum approval with **no data-entry gatekeeper**,
+   so they are notoriously unreliable (~52% of consolidated M-IDs are
+   TOP-mixed). **Never use TOP for gatekeeping or a primary determination**
+   (discipline / SUBJ4 / identity / membership / merge / split). TOP is a
+   **last-in-line corroborator** — usable only when a *second* independent
+   signal agrees (the two-signals-agree gate) — or a **fuzzy search/filter**
+   aid. A discipline inferred from TOP (`discipline_source` `top_code`/
+   `top_division`) **displays** (⚙ badge) but is **held out of the
+   canonical-SUBJ4 fold + its modal vote until corroborated** by `subject_map`
+   or a curator (Sam's "gate identity, keep display" ruling). The only places
+   TOP is authoritative by definition: the **CTE flag** (`_join_cte_from_top`)
+   and the **CIP↔TOP crosswalk** (TOP is the subject there). Full doctrine +
+   the 24%-of-rows blast radius:
+   [`docs/kb-notes/methodology-top-is-a-last-in-line-signal.md`](docs/kb-notes/methodology-top-is-a-last-in-line-signal.md).
+   **TOP→CIP** (fall 2026) is the exit from TOP. A **program** CIP is reliable
+   (Sam, 2026-09-25) but labels the program, not its courses — never vote a
+   course's field from its programs; course CIP corroborates until it fills in.
+
+   **Units never split an identity (Sam, 2026-09-27).** A merge or a mint that
+   joins records whose units differ keeps one identity and shows the range it
+   joins (*Orienteering (1–3 units)*), for M-IDs and credit recommendations alike:
+   [`mid_lifecycle`](docs/reference/mid_lifecycle.md).

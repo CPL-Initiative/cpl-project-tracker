@@ -45,7 +45,8 @@ def passage(rel, start, ends):
 
 
 SECTIONS = {
-    "CLAUDE.md": passage("CLAUDE.md", "- **COR collection wave PRs (Sam, 2026-11-30", ["\n  - **", "\n- **", "\n## "]),
+    # CLAUDE.md's merge bullets moved verbatim to branch_policy.md (S759, Sam's ruling of 2026-12-01, 5:17 AM PT);
+    # the branch_policy section below holds the COR-wave rule, and CLAUDE.md links it.
     "branch_policy.md": passage("docs/reference/branch_policy.md", "## COR collection wave PRs (Sam, 2026-11-30)",
                                 ["\n## "]),
     "cobix_pr_loop.md": passage("docs/reference/cobix_pr_loop.md", "- **COR collection wave PRs (Sam, 2026-11-30",
@@ -74,7 +75,7 @@ for name, text in SECTIONS.items():
 
 check("branch_policy.md: covers only COR collection wave PRs",
       "only cor collection wave prs" in SECTIONS["branch_policy.md"].lower())
-for name in ("CLAUDE.md", "cobix_pr_loop.md", "conductor_mode.md", "sam_rulings.md"):
+for name in ("cobix_pr_loop.md", "conductor_mode.md", "sam_rulings.md"):
     check(f"{name}: the merge follows the every-tracker-PR rule",
           "merge follows the every-tracker-pr rule" in SECTIONS[name].lower())
 check("branch_policy.md: other data PRs, Los Rios and eLumen included, merge under the every-tracker-PR rule",
@@ -83,7 +84,7 @@ check("conductor_mode.md: a COR wave loads by its own rule",
       "A COR collection wave PR loads by its own rule" in SECTIONS["conductor_mode.md"])
 check("sam_rulings.md: COR collection wave PRs", "COR collection wave PRs: Sam no longer approves them" in SECTIONS["sam_rulings.md"])
 
-for name in ("CLAUDE.md", "branch_policy.md", "conductor_mode.md", "sam_rulings.md"):
+for name in ("branch_policy.md", "conductor_mode.md", "sam_rulings.md"):
     low = SECTIONS[name].lower()
     check(f"{name}: one-line summary in the morning brief", "morning brief" in low)
     check(f"{name}: no wave loads or merges until the rule PR is on main",
@@ -108,7 +109,7 @@ check("branch_policy.md: the rule PR is Sam's and not a wave PR",
       "Sam merges the rule PR himself; it is not a wave PR" in policy)
 check("branch_policy.md: Sam can undo any wave", "Sam can undo any wave" in policy)
 check("sam_rulings.md: Sam merges the rule PR", "Sam merges that PR" in SECTIONS["sam_rulings.md"])
-for name in ("CLAUDE.md", "cobix_pr_loop.md", "conductor_mode.md", "sam_rulings.md"):
+for name in ("cobix_pr_loop.md", "conductor_mode.md", "sam_rulings.md"):
     check(f"{name} links the branch_policy section", ANCHOR in SECTIONS[name])
 check("sam_rulings.md: the row carries its slug", SLUG in SECTIONS["sam_rulings.md"])
 check("branch_policy.md: the section names the slug", SLUG in policy)
@@ -131,5 +132,6 @@ for part in ("cobi-cto", "<!-- cobix -->", "No blockers", "current head SHA", "i
 bad = [n for n, ok in results if not ok]
 for n, ok in results:
     print(("PASS " if ok else "FAIL ") + n)
+check("CLAUDE.md links the COR-wave rule in branch_policy", "#every-tracker-pr-sam-2026-11-30" in open(os.path.join(ROOT, "CLAUDE.md")).read() and "COR-wave rule" in open(os.path.join(ROOT, "CLAUDE.md")).read())
 print(f"{len(results) - len(bad)}/{len(results)} passed")
 sys.exit(1 if bad else 0)

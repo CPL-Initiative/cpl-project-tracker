@@ -21,13 +21,17 @@ name: Deploy Pages (lean)
 #                          and since 2026-07-07 "cos-authority-sync" — its monthly
 #                          cron commits kb/cos_matches.json, the CER's COS-badge
 #                          overlay, which otherwise sat unserved until the next
-#                          daily deploy).
+#                          daily deploy; and since 2026-12-01 "Commons data on main"
+#                          — after each merge it commits kb/status/commons_data.json
+#                          and the per-college sidecars, which the Commons tab
+#                          fetches, so without it the live tab kept the merge
+#                          commit's stale copy; COBIx on #4047).
 #   • workflow_dispatch  — manual.
 on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ["Daily CPL Dashboard", "cos-authority-sync"]
+    workflows: ["Daily CPL Dashboard", "cos-authority-sync", "Commons data on main"]
     types: [completed]
   workflow_dispatch:
 

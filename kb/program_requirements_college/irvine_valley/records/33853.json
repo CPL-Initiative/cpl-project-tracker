@@ -19,7 +19,7 @@
   "iterations": [
    {
     "input_tokens": 6937,
-    "output_tokens": 1782,
+    "output_tokens": 1850,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,43 +30,48 @@
     "model": null
    }
   ],
-  "output_tokens": 1782,
+  "output_tokens": 1850,
   "output_tokens_details": {
-   "thinking_tokens": 467
+   "thinking_tokens": 602
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.06339,
- "ms": 15039,
- "seconds": 15.4,
+ "cost_usd": 0.06475,
+ "ms": 14463,
+ "seconds": 14.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 7,
+   "placed": 8,
    "listed": 9,
-   "share": 0.778,
+   "share": 0.889,
    "missing": [
-    "CIM107",
-    "MGT203"
+    "CIM107"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "MGT103",
+     "listed": "MGT203",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 7,
+   "count": 6,
    "codes": [
     "CIM1",
     "CIM103",
     "CIM1123",
     "CIM116",
     "CIM201C",
-    "CIM209",
-    "MGT103"
+    "CIM209"
    ],
    "flagged": [
     "CIM1",
@@ -74,8 +79,7 @@
     "CIM1123",
     "CIM116",
     "CIM201C",
-    "CIM209",
-    "MGT103"
+    "CIM209"
    ],
    "pass": true
   },
@@ -277,21 +281,20 @@
   "missing_explained": [
    {
     "code": "CIM 107",
-    "why": "not in the text; catalog lists CIM 1 Introduction to Personal Computer Applications instead (likely renumbered)"
+    "why": "not in the text; catalog prints CIM 1 Introduction to Personal Computer Applications (same title, likely renumbered)"
    },
    {
     "code": "MGT 203",
-    "why": "not in the text; catalog lists MGT 103 Business English instead (likely renumbered)"
+    "why": "not in the text; catalog prints MGT 103 Business English (same title, likely renumbered)"
    }
   ],
   "notes": [
-   "CIM 1 (Introduction to Personal Computer Applications) and MGT 103 (Business English) are not in the closed list but share titles with closed-list CIM 107 and MGT 203; likely renumbered courses.",
-   "CIM 210.2 and CIM 115 are marked 'Archive' in the catalog but still listed as required.",
-   "CIM 112.1, CIM 112.2 and CIM 112.3 are printed as 'same as ACCT 112' (CIM 112.3 also ACCT 212); these cross-listings were not recorded as alternatives.",
-   "Recommended electives block prints 'Units: 0.0', recorded as stated 0; they do not count toward the 18.5 total.",
-   "The Summary text is cut off mid-sentence ('Expected outcomes ... include the ability to demonstrate skills needed for entry-level positions in'); no complete program learning outcomes list is printed, so outcomes are left empty. Reviewer should check the full page for outcomes.",
-   "No degree total or general education pattern is printed in the text."
+   "CIM 112.1 and CIM 112.2 are each printed '( same as ACCT 112 )' and CIM 112.3 '( same as ACCT 112 , ACCT 212 )'; these cross-listings were not recorded as alternatives because the same ACCT 112 is given for different courses and looks like a catalog error. Reviewer should check.",
+   "CIM 210.2 and CIM 115 are marked '( Archive )' in the catalog but are listed as required.",
+   "Summary text is cut off mid-sentence ('Expected outcomes ... include the ability to demonstrate skills needed for entry-level positions in'); no discrete program learning outcomes list is printed, so outcomes are left empty.",
+   "No general education pattern or degree total is printed on this page; 18.5 is the major's total ('Total : 18.5')."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "46590378324",
+ "catalog_year": "2026-2027"
 }
