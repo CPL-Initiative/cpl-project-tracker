@@ -37,3 +37,26 @@ as `CrsId` and shows 3 such pairs (HORT 96V at college 551, OBT 50 at 731, VOCED
 ## The live list (2026-12-01)
 
 Filed by the conductor from the SELECT above.
+
+Read 2026-12-01 at about 23:05 UTC: **85 pairs at 17 colleges.** Every pair is one code printed two ways at the
+same college, padded and unpadded (`AMT066` and `AMT66`), so most are likely one course listed twice in the Program
+Course File, not two courses. They stay unfolded, the safe side, until a college's own catalog says otherwise. The same
+read found 14 `course_outcomes` rows flagged `tenant_college_differs` and none flagged `control_number_conflict`.
+
+| College | Pairs | Keys (each is `<code>` and `<code>` padded with zeros) |
+|---|---:|---|
+| College of Alameda | 5 | AMT66, BUS10, DMECH11, DMECH12, POSCI35 |
+| College of the Canyons | 1 | ARCHT84 |
+| College of the Desert | 41 | AGEH1, AGPS1, AIS6, AIS72, BI14, BI15, BI4, BUAC10, BUHM50, BUHM51, BUMA10, BUMA27, BUMA3, CART10, CART20, CART21, CART40, CART42, CART43, CART44, CART45, CART46, CART60, CART64, CART73, CART74, CH5, CIS10, COMM13, COMM17, COMM21, COMM25, COMM5, ENG21, HS13, KINE94, KINE96, NR1, PHIL10, PS2, SOC4 |
+| De Anza College | 1 | JOUR2 |
+| Feather River College | 2 | ENVR41, ENVR42 |
+| Lemoore College | 1 | GEOG1 |
+| Los Angeles Trade Technical College | 9 | AFROAM4, AFROAM5, BLDGCTQ12, FASHMER10, FASHMER25, FASHMER30, FASHMER35, FASHMER50, LABRST21 |
+| Los Medanos College | 1 | MUSIC82 |
+| Mission College | 1 | FDR75 |
+| San Joaquin Delta College | 1 | HORT96V |
+| Santiago Canyon College | 1 | AMW39 |
+| Sierra College | 4 | ANTH7, FIRE150, HSCI7, MATH13 (padded to four digits: ANTH0007) |
+| Solano Community College | 1 | THEA3 |
+| West Los Angeles College | 13 | ACCTG2, ALDHTH21, BUS5, CHDEV46, CHDEV47, FINANCE1, FINANCE2, MGMT1, REALES1, REALES10, REALES7, REALES9, VOCED60CE |
+| West Valley College | 3 | ARTS55, ETHN1, PMGT11 |
