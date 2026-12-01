@@ -1,7 +1,7 @@
 {
  "_readme": "A dated snapshot of main at `commit` (as_of: the newest capture it reads), written by kb/_program_requirements_heading_agreement.py from the files the tree commits (git ls-files). Rewritten by a dispatch of harvest-gap-census.yml beside the gap census; nothing gates a PR on its freshness, so it can trail the records. Each record's own heading (program.section_heading) against the program it is filed under (sources.json: COCI title and award). check_would_fail_passing counts the records that pass on the committed files (passes_live) whose heading names another award type (heading_award_check, in no pass rule). award_not_program counts headings that name an award and none of the program's title words, set aside (Pasadena's one page for an A.S. and its certificate).",
  "commit": {
-  "sha": "677eddae9d59a7f3231fe0128a4fff89dc3c0665",
+  "sha": "a82485eeee7eccd0bff17ae294cd494ea9a41f2e",
   "date": "2026-12-01"
  },
  "as_of": "2026-11-30",
@@ -9,8 +9,8 @@
   "main"
  ],
  "totals": {
-  "records": 19205,
-  "agree": 15777,
+  "records": 19216,
+  "agree": 15788,
   "disagree": 200,
   "cannot_tell": 3228,
   "heading_absent": 257,
@@ -3332,9 +3332,9 @@
    "college": "Irvine Valley College",
    "read_from": "main",
    "platform": "curriqunet",
-   "records": 144,
+   "records": 155,
    "pdf_records": 0,
-   "agree": 143,
+   "agree": 154,
    "disagree": 1,
    "cannot_tell": 0,
    "heading_absent": 0,

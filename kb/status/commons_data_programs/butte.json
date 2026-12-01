@@ -1,4 +1,4 @@
-{"schema":1,"college":"Butte College","slug":"butte","basis":"live","census_at":"2026-12-01 07:59Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Butte College","slug":"butte","basis":"live","census_at":"2026-12-01 20:34Z","correction_rules":true,"programs":[
 {"cn":"11137","title":"Agriculture and Natural Resources","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"01301","title":"Agriculture Business","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"19042","title":"Communication Studies","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -20,7 +20,6 @@
 {"cn":"11126","title":"Physical Education: Exercise Physiology","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"01356","title":"Physical Science","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"01357","title":"Physics","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"01342","title":"Respiratory Care","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11122","title":"Small Business/Entrepreneurship","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"01363","title":"Social and Behavioral Science","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"16226","title":"Child Development","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},

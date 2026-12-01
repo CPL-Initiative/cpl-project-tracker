@@ -2362,8 +2362,14 @@ block("(25b)", function () {
   const m = loadModule({ fetch: outcomesFetch(asked, true) });
   m.M._state.registry = REGISTRY; m.M._state.records = [NUMBERED];
   m.M._state.open = { "Cerritos College|41982": true }; m.M._render(); cardOf(m.M, m.w, m.M._state.records[0]);
-  return tick().then(tick).then(function () {
+  // A 503 earns one retry after RECORD_RETRY_MS (600 ms) before the read fails, so two zero ticks look too early:
+  // the check passed only when other blocks' work happened to delay those ticks past 600 ms (a direct run on a
+  // fast runner failed it; S761, #4050's fast job). Wait for the failure line, up to 3 s, then check.
+  const failLine = function () { const a = m.w.document.querySelector(".prh-split-rec article.prh-rec"); return a && /learning outcomes could not be read/.test(a.textContent); };
+  const until = function (t0) { return failLine() || Date.now() - t0 > 3000 ? Promise.resolve() : new Promise(function (r) { setTimeout(r, 50); }).then(function () { return until(t0); }); };
+  return until(Date.now()).then(function () {
     const art = m.w.document.querySelector(".prh-split-rec article.prh-rec");
+    check("(25b) the 503 was retried once before the read failed", asked.length === 2, asked.length);
     check("(25b) a failed read says so in the record, and draws no link",
       /learning outcomes could not be read \(course_outcomes answered 503\)/.test(art.textContent) && !art.querySelector("button.prh-outbtn"), art.textContent.slice(-200));
   });
