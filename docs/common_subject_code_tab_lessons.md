@@ -1080,3 +1080,21 @@ Riverside's Colleague is the only other schedule system on file; no other colleg
 - **A person's save is updated only under a guard.** Cerritos AED and Los Angeles Pierce `OLD` change a person's row, so each update reads its before-image, checks it, notes the revision and carries its own rollback line.
 - **A placeholder is not a subject.** Cabrillo `TEST` ("test test", one course) is flagged for the Courses bot and excluded, on Sam's word.
 - **A guard that is right can still move a lot.** #4008's statewide-filing guard empties 125 filings on unmapped codes; it says so first in its body, and it waits for #4010 so its *in the 377* column reads true.
+
+## Moved from the lane (S759)
+
+**OPEN (S758, Sam's notes of 8:12 AM and 12:05 PM PT, 2026-11-30): the noncredit saves, then the rule families**, each merging on green `test` plus COBIx's check (#4024). **#4010** (`bed1d3e1`; COBIx: no blockers) files Sam's approved list, `kb/reference/subjects_nc_saves_2026-11-30.csv` (377 rows, 2,053 noncredit courses, 75 colleges; VOCE 121, BSKL 113, OLAD 66, ESLN 25, DSPN 18, CTZN 13, PARN 11, HLSN 5, HMEN 5), keyed `SUBJ:<slug>|<code>|nc:<category slug>`, the band always the row's own COCI category, no TOP read, no M-ID reminted (flags in `..._mid_flags.csv`; 37 replace a credit common). 376 rows file as 374 keys; a 373-row INSERT-only `kb_curation` cohort `subjects-nc-s758@bot` plus two guarded updates of a person's save: Cerritos AED's Short-term Vocational band OLAD to VOCE, and Los Angeles Pierce `OLD` takes OLAD keeping its title *Older Adults* (Sam: *"good to use olad on pierce"*, `r-pierce-old-takes-olad-sam-2026-11-30`). **Cabrillo `TEST` is excluded** and flagged as a placeholder, never counted or minted (Sam: *"test test is not a subject. flag and exclude it."*, `r-cabrillo-test-not-a-subject-sam-2026-11-30`). After the merge the session runs `kb/migrations/2026-11-30_s758_nc_subject_saves.sql` by hand and commits its receipt with the undo line. **#4008** (`d05a0b04`), the four rule families in `kb/reference/subject_rule_families.json` (`cpr-nc-voce`, `art-family`, `film-studies-ftve`, `nc-clear-cut-mq`; score 90, source `family_rule`), rebases on #4010 once it lands: the morning guard empties 125 statewide filings (a college save or `_deliberately_unmapped` beats a statewide filing); counts drift from the note (Art 52 against 60, noncredit 458 against 462), each explained in its body; 1,435 Courses flags, no remint. `commons_subjects.js` has no label for `family_rule` yet.
+
+## S759 (SkyPetrel, 2026-12-01): the 377 saves applied, and two ways a read-back misleads
+
+- **Read the before-images live, at write time, then write.** The two guarded updates (Cerritos AED OLAD to VOCE, Pierce
+  `OLD` takes OLAD) each matched the before-image #4010 committed, one row each; the 373-row INSERT-only cohort
+  `subjects-nc-s758@bot` landed and subject rows went 60 to 433. The undo is
+  `kb/migrations/2026-11-30_s758_nc_subject_saves_rollback.sql`; the receipt is #4030.
+- **An md5 over `string_agg(... order by key)` depends on the collation.** Postgres sorted the read-back by `en_US`, which
+  orders punctuation and case differently from byte order: the file's own read-back gave `3ab63c3f...`, the same rows in
+  byte order gave the expected `3df6db1f...`. Before calling a checksum mismatch a data mismatch, sort with
+  `collate "C"` (or in Python) and compare again. Write `collate "C"` into a receipt's read-back from the start.
+- **A family rule's diff must be restamped after every merge of `main` that moves saves.** #4008's *In the 377* column was
+  written before the saves landed; after two merges of main it reads 349 in, 121 out, and four rows where the person's
+  save beats the family (Crafton Hills CIS/N and HSE/N, Santa Ana SAFE, Siskiyous HOSP). A save always wins.

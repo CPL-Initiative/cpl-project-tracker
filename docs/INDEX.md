@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -69,11 +69,11 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 |---|---:|---|
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
 | KB notes | 610 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
-| Lessons docs | 95 | [`catalog/lessons.md`](catalog/lessons.md) |
+| Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 114 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 78 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 709 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1612** | |
+| Session handoffs | 710 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1614** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-01 (S759 SkyPetrel, full checkpoint): #4027 the COR read ranking, #4010's 377 noncredit saves applied (receipt #4030), #4011, #4028 merged; #4043 the merge machinery open for Sam; main red on three Commons tests. Lanes `commons` and `common-subjects-reference`, the subjects lessons, new `ci_merge_lessons`, the pinned-figure KB note's fifth instance, handoff 760 (SkyFulmar).
 - 2026-11-30 (S758 SkyShearwater, Sam's plain session, conductor, full checkpoint with named skips): #4004, #4006, #4007 (the seven falses), #4009, #4024, #4012, #4016, #4018, #4019, #4021 merged; eleven PRs open with their merge rules; lanes program-requirements-harvest, common-subjects-reference and commons compacted under 20,000 bytes; memory draft `kb/receipts/cpl_memory_s758_rows_2026-11-30.sql` (7); handoff `docs/session_759_handoff.md` (SkyPetrel). KB notes: none.
 - 2026-11-30 (S757 daytime SkyPuffin, Sam's plain Commons session, light checkpoint): #3992 (the Jobs sidebar replaces Needs you), #3997 (fix it as high up as you can), #3998 (`24ba43575`; the College Collections ETA in one unit, `counting_change` days dashed, one writer for `outcomes`, `collected_first` stamped from every census, Sam's Phase 1 Dates widget); El Camino and San Joaquin Delta rereads; the routine's #4001, #4000, #3999 and #3383 merged by Sam. KB notes: none. Section added to `docs/session_758_handoff.md`.
 - 2026-11-30 (S757 night, the CPL Queue routine's 06:12Z collection run, conductor, light checkpoint): 96 new records and 39 rereads for $8.72; #4000 (the title-and-award lookup's per-college self-test) and the land PR green and unmerged behind the merge block (`merge_read_guard.py` refuses a `gh` merge); lane `program-requirements-harvest` compacted; handoff `docs/session_758_handoff.md` (SkyShearwater).
@@ -132,4 +133,3 @@ Authoritative external sources we've cached:
 - 2026-11-29 (S754 SkyGannet, the CPL Queue routine's 06:12Z collection run, conductor, light checkpoint): #3969 (`f9a97815`; 15 records, display build `ec5874a88566` carrying bars and flags to every displayed program) merged; 71 new records live from pins, stale rereads and the first found-page wave for about $5.69. Handoff 755, the harvest lane (compacted under 20 KB; S750's posts moved), its lessons (*S754*), 10 memory rows drafted. Skipped: `kb/status/**`, the vault note.
 - 2026-11-29 (S753 SkyAuk, Sam's plain session, light checkpoint): #3970 (Adult Education CPL Starting Points gains 422 college noncredit rows, a who-teaches-it filter, the CPL chip and 68 split credentials; its check passed, the listing waits on Sam's press); #3971 open (the confidence bars). Lanes `nc-learning-partners`, `library`; handoff 754.
 
-- 2026-11-28 (S750 SkySandpiper, the CPL Queue routine's collection run, conductor, full checkpoint): #3953 (display build `366c5bbc7b2d`, 18,753 records, carrying S748's 41 to the page) merged; plan s750a (`state_course_not_on_page` at seven records), the census change redone, and the found-pages code, round 2 (#3954, off for every college: the "none wrong" gate held on live recall, so no paid read ran); handoff 751, the harvest lane (compacted to 18.7 KB), its lessons (*Moved from the lane (S750 checkpoint)*, *S750*), 8 memory rows drafted, `kb/status/program-requirements.json`. The apply's result, its land and the census: handoff 751.
