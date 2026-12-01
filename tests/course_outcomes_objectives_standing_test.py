@@ -178,7 +178,7 @@ def _():
     tmp = tempfile.mkdtemp(prefix="never_load_")
     try:
         os.makedirs(os.path.join(tmp, "example.edu"))
-        head = {"run": 44535960153, "part": 1, "of": 1, "slugs": "feather_river", "complete": True,
+        head = {"at": "2026-11-01T00:00:00Z", "run": 44535960153, "part": 1, "of": 1, "slugs": "feather_river", "complete": True,
                 "system": "elumen", "rows": [{"code": "ADMJ 102", "status": 200, "outcomes": ["x"]}]}
         json.dump(head, open(os.path.join(tmp, "example.edu", "read_44535960153_p1of1.json"), "w"))
         json.dump({"never_load": {"44535960153": "table headers as SLOs"}}, open(os.path.join(tmp, "queue.json"), "w"))
@@ -593,7 +593,7 @@ def _():
         for p in old:
             shutil.copy(p, dst)
         d = json.load(open(old[0]))
-        d.update(run="99999999999", part=1, of=1, slugs="moreno_valley,norco,riverside_city",
+        d.update(run="99999999999", at="2099-01-01T00:00:00Z", part=1, of=1, slugs="moreno_valley,norco,riverside_city",
                  summary={"outcomes": 7}, rows=[])
         json.dump(d, open(os.path.join(dst, "read_99999999999_p1of1.json"), "w"))
         got = cs.building_outcomes(tmp)
