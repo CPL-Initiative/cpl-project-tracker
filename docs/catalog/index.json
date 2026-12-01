@@ -14471,7 +14471,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 114,
+   "count": 115,
    "docs": [
     {
      "created": "2026-05-30",
@@ -14746,6 +14746,21 @@
       "knowledge-base"
      ],
      "title": "CIS \u2194 CS Convergence \u2014 Scope (decision pending)",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-11-30",
+     "governs": [],
+     "path": "docs/subject_rule_families_nc_clear_cut_2026-11-30.md",
+     "status": "internal",
+     "tags": [
+      "subjects",
+      "noncredit",
+      "rule-families",
+      "common-subjects-reference"
+     ],
+     "title": "Clear-cut noncredit codes the nc-clear-cut-mq rule decides, for Sam to scan",
      "type": null,
      "updated": ""
     },
@@ -29473,5 +29488,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1614
+ "total": 1615
 }
