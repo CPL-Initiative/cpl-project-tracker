@@ -1,14 +1,22 @@
 {
  "schema": 1,
  "what": "Each program ever listed in the gap census's collected_with_gaps: the UTC day of the first census that listed it, and 1 when that listing named a gap (checks.gaps), 0 when it carried only flags and a bar.",
- "census_day": "2026-11-29",
+ "census_day": "2026-12-01",
  "first": {
   "Allan Hancock College|05874": [
    "2026-11-28",
    1
   ],
+  "Allan Hancock College|07172": [
+   "2026-12-01",
+   0
+  ],
   "Allan Hancock College|07176": [
    "2026-11-29",
+   0
+  ],
+  "Allan Hancock College|07179": [
+   "2026-12-01",
    0
   ],
   "Allan Hancock College|12129": [
@@ -19,13 +27,45 @@
    "2026-11-29",
    0
   ],
+  "Allan Hancock College|19901": [
+   "2026-12-01",
+   0
+  ],
+  "Allan Hancock College|19902": [
+   "2026-12-01",
+   0
+  ],
+  "Allan Hancock College|19903": [
+   "2026-12-01",
+   0
+  ],
   "Allan Hancock College|19904": [
    "2026-11-29",
+   0
+  ],
+  "Allan Hancock College|19906": [
+   "2026-12-01",
+   0
+  ],
+  "Allan Hancock College|19915": [
+   "2026-12-01",
+   0
+  ],
+  "Allan Hancock College|19925": [
+   "2026-12-01",
+   0
+  ],
+  "Allan Hancock College|19926": [
+   "2026-12-01",
    0
   ],
   "Allan Hancock College|19928": [
    "2026-11-28",
    1
+  ],
+  "Allan Hancock College|19930": [
+   "2026-12-01",
+   0
   ],
   "Allan Hancock College|19936": [
    "2026-11-29",
@@ -763,6 +803,10 @@
    "2026-11-29",
    0
   ],
+  "Chabot College|20652": [
+   "2026-12-01",
+   0
+  ],
   "Chabot College|30828": [
    "2026-11-29",
    0
@@ -787,12 +831,20 @@
    "2026-11-29",
    0
   ],
+  "Chabot College|37699": [
+   "2026-12-01",
+   0
+  ],
   "Chabot College|38761": [
    "2026-11-29",
    0
   ],
   "Chabot College|38918": [
    "2026-11-29",
+   0
+  ],
+  "Chabot College|42129": [
+   "2026-12-01",
    0
   ],
   "Chabot College|45029": [
@@ -1199,6 +1251,10 @@
    "2026-11-29",
    0
   ],
+  "College of Alameda|01115": [
+   "2026-12-01",
+   0
+  ],
   "College of Alameda|01118": [
    "2026-11-29",
    0
@@ -1215,6 +1271,10 @@
    "2026-11-29",
    0
   ],
+  "College of Alameda|01136": [
+   "2026-12-01",
+   0
+  ],
   "College of Alameda|01141": [
    "2026-11-29",
    0
@@ -1223,8 +1283,36 @@
    "2026-11-29",
    0
   ],
+  "College of Alameda|09011": [
+   "2026-12-01",
+   0
+  ],
+  "College of Alameda|09014": [
+   "2026-12-01",
+   0
+  ],
+  "College of Alameda|09020": [
+   "2026-12-01",
+   0
+  ],
+  "College of Alameda|19828": [
+   "2026-12-01",
+   0
+  ],
+  "College of Alameda|19829": [
+   "2026-12-01",
+   0
+  ],
+  "College of Alameda|19830": [
+   "2026-12-01",
+   0
+  ],
   "College of Alameda|19837": [
    "2026-11-29",
+   0
+  ],
+  "College of Alameda|19840": [
+   "2026-12-01",
    0
   ],
   "College of Alameda|31145": [
@@ -1275,6 +1363,14 @@
    "2026-11-29",
    0
   ],
+  "College of Alameda|42835": [
+   "2026-12-01",
+   0
+  ],
+  "College of Alameda|42836": [
+   "2026-12-01",
+   0
+  ],
   "College of Alameda|43995": [
    "2026-11-29",
    0
@@ -1291,6 +1387,38 @@
    "2026-11-29",
    0
   ],
+  "College of Marin|03363": [
+   "2026-12-01",
+   0
+  ],
+  "College of Marin|03364": [
+   "2026-12-01",
+   0
+  ],
+  "College of Marin|03388": [
+   "2026-12-01",
+   0
+  ],
+  "College of Marin|03393": [
+   "2026-12-01",
+   0
+  ],
+  "College of Marin|03395": [
+   "2026-12-01",
+   0
+  ],
+  "College of Marin|03398": [
+   "2026-12-01",
+   0
+  ],
+  "College of Marin|03406": [
+   "2026-12-01",
+   0
+  ],
+  "College of Marin|03421": [
+   "2026-12-01",
+   0
+  ],
   "College of Marin|19789": [
    "2026-11-29",
    0
@@ -1303,12 +1431,28 @@
    "2026-11-29",
    0
   ],
+  "College of Marin|21955": [
+   "2026-12-01",
+   0
+  ],
+  "College of Marin|21960": [
+   "2026-12-01",
+   0
+  ],
+  "College of Marin|21962": [
+   "2026-12-01",
+   0
+  ],
   "College of Marin|33075": [
    "2026-11-29",
    0
   ],
   "College of Marin|33824": [
    "2026-11-29",
+   0
+  ],
+  "College of Marin|35295": [
+   "2026-12-01",
    0
   ],
   "College of Marin|44296": [
@@ -2183,6 +2327,10 @@
    "2026-11-29",
    0
   ],
+  "Cypress College|21106": [
+   "2026-12-01",
+   0
+  ],
   "Cypress College|32000": [
    "2026-11-29",
    0
@@ -2279,12 +2427,68 @@
    "2026-11-29",
    0
   ],
+  "Diablo Valley College|01503": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|01512": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|08011": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|12315": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|15711": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|15712": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|15713": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|15714": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|15715": [
+   "2026-12-01",
+   0
+  ],
   "Diablo Valley College|15717": [
    "2026-11-29",
    0
   ],
   "Diablo Valley College|18811": [
    "2026-11-29",
+   0
+  ],
+  "Diablo Valley College|18943": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|18944": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|19707": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|19767": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|20925": [
+   "2026-12-01",
    0
   ],
   "Diablo Valley College|21147": [
@@ -2295,8 +2499,32 @@
    "2026-11-29",
    0
   ],
+  "Diablo Valley College|30201": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|30218": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|30611": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|30614": [
+   "2026-12-01",
+   0
+  ],
   "Diablo Valley College|31526": [
    "2026-11-29",
+   0
+  ],
+  "Diablo Valley College|31758": [
+   "2026-12-01",
+   0
+  ],
+  "Diablo Valley College|31760": [
+   "2026-12-01",
    0
   ],
   "Diablo Valley College|31799": [
@@ -2467,6 +2695,10 @@
    "2026-11-26",
    1
   ],
+  "El Camino College|15492": [
+   "2026-12-01",
+   0
+  ],
   "El Camino College|18807": [
    "2026-11-29",
    0
@@ -2478,6 +2710,10 @@
   "El Camino College|19857": [
    "2026-11-28",
    1
+  ],
+  "El Camino College|19860": [
+   "2026-12-01",
+   0
   ],
   "El Camino College|19883": [
    "2026-11-27",
@@ -2506,6 +2742,14 @@
   "El Camino College|38948": [
    "2026-11-27",
    1
+  ],
+  "El Camino College|39004": [
+   "2026-12-01",
+   0
+  ],
+  "El Camino College|40635": [
+   "2026-12-01",
+   0
   ],
   "El Camino College|42541": [
    "2026-11-27",
@@ -2843,9 +3087,17 @@
    "2026-11-26",
    1
   ],
+  "Gavilan College|06137": [
+   "2026-12-01",
+   0
+  ],
   "Gavilan College|08460": [
    "2026-11-26",
    1
+  ],
+  "Gavilan College|08461": [
+   "2026-12-01",
+   0
   ],
   "Gavilan College|08464": [
    "2026-11-27",
@@ -2854,6 +3106,10 @@
   "Gavilan College|14041": [
    "2026-11-24",
    1
+  ],
+  "Gavilan College|14947": [
+   "2026-12-01",
+   0
   ],
   "Gavilan College|15555": [
    "2026-11-24",
@@ -2871,6 +3127,10 @@
    "2026-11-24",
    1
   ],
+  "Gavilan College|18460": [
+   "2026-12-01",
+   0
+  ],
   "Gavilan College|18541": [
    "2026-11-26",
    1
@@ -2878,6 +3138,18 @@
   "Gavilan College|19378": [
    "2026-11-26",
    1
+  ],
+  "Gavilan College|19655": [
+   "2026-12-01",
+   0
+  ],
+  "Gavilan College|19656": [
+   "2026-12-01",
+   0
+  ],
+  "Gavilan College|21277": [
+   "2026-12-01",
+   0
   ],
   "Gavilan College|24369": [
    "2026-11-26",
@@ -2915,8 +3187,24 @@
    "2026-11-29",
    0
   ],
+  "Glendale Community College|02565": [
+   "2026-12-01",
+   0
+  ],
+  "Glendale Community College|02566": [
+   "2026-12-01",
+   0
+  ],
   "Glendale Community College|11155": [
    "2026-11-29",
+   0
+  ],
+  "Glendale Community College|11192": [
+   "2026-12-01",
+   0
+  ],
+  "Glendale Community College|11194": [
+   "2026-12-01",
    0
   ],
   "Glendale Community College|12570": [
@@ -2927,9 +3215,25 @@
    "2026-11-21",
    1
   ],
+  "Glendale Community College|19557": [
+   "2026-12-01",
+   0
+  ],
   "Glendale Community College|19566": [
    "2026-11-21",
    1
+  ],
+  "Glendale Community College|19572": [
+   "2026-12-01",
+   0
+  ],
+  "Glendale Community College|19579": [
+   "2026-12-01",
+   0
+  ],
+  "Glendale Community College|19580": [
+   "2026-12-01",
+   0
   ],
   "Glendale Community College|21302": [
    "2026-11-29",
@@ -2937,6 +3241,14 @@
   ],
   "Glendale Community College|21303": [
    "2026-11-29",
+   0
+  ],
+  "Glendale Community College|21310": [
+   "2026-12-01",
+   0
+  ],
+  "Glendale Community College|21321": [
+   "2026-12-01",
    0
   ],
   "Glendale Community College|24010": [
@@ -2986,6 +3298,14 @@
   "Glendale Community College|39905": [
    "2026-11-21",
    1
+  ],
+  "Glendale Community College|39932": [
+   "2026-12-01",
+   0
+  ],
+  "Glendale Community College|39933": [
+   "2026-12-01",
+   0
   ],
   "Glendale Community College|40846": [
    "2026-11-29",
@@ -3111,12 +3431,20 @@
    "2026-11-29",
    0
   ],
+  "Grossmont College|04998": [
+   "2026-12-01",
+   0
+  ],
   "Grossmont College|04999": [
    "2026-11-29",
    0
   ],
   "Grossmont College|08781": [
    "2026-11-29",
+   0
+  ],
+  "Grossmont College|14600": [
+   "2026-12-01",
    0
   ],
   "Grossmont College|19607": [
@@ -3145,6 +3473,10 @@
   ],
   "Grossmont College|19824": [
    "2026-11-29",
+   0
+  ],
+  "Grossmont College|21358": [
+   "2026-12-01",
    0
   ],
   "Grossmont College|21380": [
@@ -3295,8 +3627,32 @@
    "2026-11-29",
    0
   ],
+  "Irvine Valley College|04129": [
+   "2026-12-01",
+   0
+  ],
+  "Irvine Valley College|04145": [
+   "2026-12-01",
+   0
+  ],
+  "Irvine Valley College|04147": [
+   "2026-12-01",
+   0
+  ],
   "Irvine Valley College|04154": [
    "2026-11-29",
+   0
+  ],
+  "Irvine Valley College|04167": [
+   "2026-12-01",
+   0
+  ],
+  "Irvine Valley College|10287": [
+   "2026-12-01",
+   0
+  ],
+  "Irvine Valley College|15520": [
+   "2026-12-01",
    0
   ],
   "Irvine Valley College|18029": [
@@ -3315,6 +3671,14 @@
    "2026-11-29",
    0
   ],
+  "Irvine Valley College|20838": [
+   "2026-12-01",
+   0
+  ],
+  "Irvine Valley College|20843": [
+   "2026-12-01",
+   0
+  ],
   "Irvine Valley College|32865": [
    "2026-11-29",
    0
@@ -3323,9 +3687,17 @@
    "2026-11-29",
    0
   ],
+  "Irvine Valley College|35143": [
+   "2026-12-01",
+   0
+  ],
   "Irvine Valley College|35144": [
    "2026-11-19",
    1
+  ],
+  "Irvine Valley College|35145": [
+   "2026-12-01",
+   0
   ],
   "Irvine Valley College|39220": [
    "2026-11-29",
@@ -3333,6 +3705,10 @@
   ],
   "Irvine Valley College|39684": [
    "2026-11-29",
+   0
+  ],
+  "Irvine Valley College|43580": [
+   "2026-12-01",
    0
   ],
   "Irvine Valley College|44743": [
@@ -3357,6 +3733,10 @@
   ],
   "Lake Tahoe Community College|19200": [
    "2026-11-29",
+   0
+  ],
+  "Lake Tahoe Community College|19282": [
+   "2026-12-01",
    0
   ],
   "Lake Tahoe Community College|30942": [
@@ -4759,6 +5139,38 @@
    "2026-11-29",
    0
   ],
+  "Mt. San Antonio College|03000": [
+   "2026-12-01",
+   0
+  ],
+  "Mt. San Antonio College|03003": [
+   "2026-12-01",
+   0
+  ],
+  "Mt. San Antonio College|03005": [
+   "2026-12-01",
+   0
+  ],
+  "Mt. San Antonio College|03011": [
+   "2026-12-01",
+   0
+  ],
+  "Mt. San Antonio College|03030": [
+   "2026-12-01",
+   0
+  ],
+  "Mt. San Antonio College|08049": [
+   "2026-12-01",
+   0
+  ],
+  "Mt. San Antonio College|08056": [
+   "2026-12-01",
+   0
+  ],
+  "Mt. San Antonio College|08079": [
+   "2026-12-01",
+   0
+  ],
   "Mt. San Antonio College|08101": [
    "2026-11-19",
    1
@@ -4767,8 +5179,32 @@
    "2026-11-29",
    0
   ],
+  "Mt. San Antonio College|11592": [
+   "2026-12-01",
+   0
+  ],
+  "Mt. San Antonio College|11594": [
+   "2026-12-01",
+   0
+  ],
+  "Mt. San Antonio College|11896": [
+   "2026-12-01",
+   0
+  ],
   "Mt. San Antonio College|18242": [
    "2026-11-29",
+   0
+  ],
+  "Mt. San Antonio College|18744": [
+   "2026-12-01",
+   0
+  ],
+  "Mt. San Antonio College|19893": [
+   "2026-12-01",
+   0
+  ],
+  "Mt. San Antonio College|22156": [
+   "2026-12-01",
    0
   ],
   "Mt. San Antonio College|31865": [
@@ -5243,6 +5679,10 @@
    "2026-11-24",
    1
   ],
+  "Palo Verde College|22482": [
+   "2026-12-01",
+   0
+  ],
   "Palo Verde College|22484": [
    "2026-11-24",
    1
@@ -5375,9 +5815,17 @@
    "2026-11-22",
    1
   ],
+  "Pasadena City College|16371": [
+   "2026-12-01",
+   0
+  ],
   "Pasadena City College|19239": [
    "2026-11-22",
    1
+  ],
+  "Pasadena City College|19243": [
+   "2026-12-01",
+   0
   ],
   "Pasadena City College|19244": [
    "2026-11-29",
@@ -5393,6 +5841,14 @@
   ],
   "Pasadena City College|31102": [
    "2026-11-29",
+   0
+  ],
+  "Pasadena City College|31586": [
+   "2026-12-01",
+   0
+  ],
+  "Pasadena City College|31599": [
+   "2026-12-01",
    0
   ],
   "Pasadena City College|33139": [
@@ -5439,6 +5895,10 @@
    "2026-11-19",
    1
   ],
+  "Pasadena City College|33419": [
+   "2026-12-01",
+   0
+  ],
   "Pasadena City College|33544": [
    "2026-11-29",
    0
@@ -5459,6 +5919,10 @@
    "2026-11-19",
    1
   ],
+  "Pasadena City College|35860": [
+   "2026-12-01",
+   0
+  ],
   "Pasadena City College|35861": [
    "2026-11-19",
    1
@@ -5466,6 +5930,10 @@
   "Pasadena City College|35862": [
    "2026-11-19",
    1
+  ],
+  "Pasadena City College|36194": [
+   "2026-12-01",
+   0
   ],
   "Pasadena City College|36203": [
    "2026-11-29",
@@ -5506,6 +5974,10 @@
   "Pasadena City College|42195": [
    "2026-11-19",
    1
+  ],
+  "Pasadena City College|42196": [
+   "2026-12-01",
+   0
   ],
   "Pasadena City College|42198": [
    "2026-11-19",
@@ -5631,6 +6103,10 @@
    "2026-11-24",
    1
   ],
+  "Reedley College|01762": [
+   "2026-12-01",
+   0
+  ],
   "Reedley College|01763": [
    "2026-11-29",
    0
@@ -5643,16 +6119,32 @@
    "2026-11-29",
    0
   ],
+  "Reedley College|01790": [
+   "2026-12-01",
+   0
+  ],
   "Reedley College|01791": [
    "2026-11-29",
+   0
+  ],
+  "Reedley College|09428": [
+   "2026-12-01",
    0
   ],
   "Reedley College|09436": [
    "2026-11-29",
    0
   ],
+  "Reedley College|09438": [
+   "2026-12-01",
+   0
+  ],
   "Reedley College|12663": [
    "2026-11-29",
+   0
+  ],
+  "Reedley College|13802": [
+   "2026-12-01",
    0
   ],
   "Reedley College|18957": [
@@ -5661,6 +6153,34 @@
   ],
   "Reedley College|19364": [
    "2026-11-29",
+   0
+  ],
+  "Reedley College|22685": [
+   "2026-12-01",
+   0
+  ],
+  "Reedley College|22686": [
+   "2026-12-01",
+   0
+  ],
+  "Reedley College|22687": [
+   "2026-12-01",
+   0
+  ],
+  "Reedley College|22697": [
+   "2026-12-01",
+   0
+  ],
+  "Reedley College|22698": [
+   "2026-12-01",
+   0
+  ],
+  "Reedley College|30465": [
+   "2026-12-01",
+   0
+  ],
+  "Reedley College|31664": [
+   "2026-12-01",
    0
   ],
   "Reedley College|33626": [
@@ -5675,6 +6195,10 @@
    "2026-11-29",
    0
   ],
+  "Reedley College|35919": [
+   "2026-12-01",
+   0
+  ],
   "Reedley College|37998": [
    "2026-11-29",
    0
@@ -5685,6 +6209,10 @@
   ],
   "Reedley College|42457": [
    "2026-11-29",
+   0
+  ],
+  "Reedley College|43050": [
+   "2026-12-01",
    0
   ],
   "Reedley College|45205": [
@@ -6271,6 +6799,14 @@
    "2026-11-29",
    0
   ],
+  "San Jose City College|06209": [
+   "2026-12-01",
+   0
+  ],
+  "San Jose City College|06231": [
+   "2026-12-01",
+   0
+  ],
   "San Jose City College|08859": [
    "2026-11-26",
    1
@@ -6279,9 +6815,17 @@
    "2026-11-26",
    1
   ],
+  "San Jose City College|22989": [
+   "2026-12-01",
+   0
+  ],
   "San Jose City College|30403": [
    "2026-11-26",
    1
+  ],
+  "San Jose City College|31087": [
+   "2026-12-01",
+   0
   ],
   "San Jose City College|32078": [
    "2026-11-26",
@@ -6306,6 +6850,10 @@
   "San Jose City College|37604": [
    "2026-11-26",
    1
+  ],
+  "San Jose City College|40875": [
+   "2026-12-01",
+   0
   ],
   "Santa Ana College|04193": [
    "2026-11-22",
@@ -6379,6 +6927,18 @@
    "2026-11-25",
    1
   ],
+  "Santa Barbara City College|05910": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|05917": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|05921": [
+   "2026-12-01",
+   0
+  ],
   "Santa Barbara City College|05924": [
    "2026-11-25",
    1
@@ -6390,6 +6950,14 @@
   "Santa Barbara City College|08565": [
    "2026-11-25",
    1
+  ],
+  "Santa Barbara City College|08590": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|08591": [
+   "2026-12-01",
+   0
   ],
   "Santa Barbara City College|10889": [
    "2026-11-25",
@@ -6403,6 +6971,10 @@
    "2026-11-25",
    1
   ],
+  "Santa Barbara City College|11351": [
+   "2026-12-01",
+   0
+  ],
   "Santa Barbara City College|18380": [
    "2026-11-29",
    0
@@ -6415,6 +6987,10 @@
    "2026-11-26",
    1
   ],
+  "Santa Barbara City College|19658": [
+   "2026-12-01",
+   0
+  ],
   "Santa Barbara City College|30730": [
    "2026-11-29",
    0
@@ -6423,13 +6999,65 @@
    "2026-11-29",
    0
   ],
+  "Santa Barbara City College|35494": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|35508": [
+   "2026-12-01",
+   0
+  ],
   "Santa Barbara City College|35509": [
    "2026-11-22",
    1
   ],
+  "Santa Barbara City College|35511": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|35512": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|35513": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|35514": [
+   "2026-12-01",
+   0
+  ],
   "Santa Barbara City College|36180": [
    "2026-11-22",
    1
+  ],
+  "Santa Barbara City College|36181": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|36182": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|36205": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|36396": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|36832": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|36839": [
+   "2026-12-01",
+   0
+  ],
+  "Santa Barbara City College|38681": [
+   "2026-12-01",
+   0
   ],
   "Santa Barbara City College|43553": [
    "2026-11-28",
@@ -6959,6 +7587,130 @@
    "2026-11-29",
    0
   ],
+  "Skyline College|05809": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|05817": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|05819": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|05820": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|05825": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|05830": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|05836": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|07634": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|07636": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|07651": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|07652": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|07653": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|07654": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|07656": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|07704": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|10526": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|10527": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|10528": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|10529": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|10546": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|14281": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|16217": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|16263": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|16712": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|21484": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|21485": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|21494": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|21498": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|21506": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|21507": [
+   "2026-12-01",
+   0
+  ],
+  "Skyline College|21509": [
+   "2026-12-01",
+   0
+  ],
   "Skyline College|32964": [
    "2026-11-29",
    0
@@ -7043,13 +7795,61 @@
    "2026-11-22",
    1
   ],
+  "Southwestern College|05376": [
+   "2026-12-01",
+   0
+  ],
+  "Southwestern College|05377": [
+   "2026-12-01",
+   0
+  ],
+  "Southwestern College|05420": [
+   "2026-12-01",
+   0
+  ],
   "Southwestern College|05421": [
    "2026-11-29",
+   0
+  ],
+  "Southwestern College|05423": [
+   "2026-12-01",
+   0
+  ],
+  "Southwestern College|08166": [
+   "2026-12-01",
+   0
+  ],
+  "Southwestern College|08171": [
+   "2026-12-01",
+   0
+  ],
+  "Southwestern College|08193": [
+   "2026-12-01",
+   0
+  ],
+  "Southwestern College|08197": [
+   "2026-12-01",
+   0
+  ],
+  "Southwestern College|08208": [
+   "2026-12-01",
+   0
+  ],
+  "Southwestern College|10552": [
+   "2026-12-01",
+   0
+  ],
+  "Southwestern College|10554": [
+   "2026-12-01",
    0
   ],
   "Southwestern College|11413": [
    "2026-11-19",
    1
+  ],
+  "Southwestern College|15540": [
+   "2026-12-01",
+   0
   ],
   "Southwestern College|19031": [
    "2026-11-29",
@@ -7059,12 +7859,20 @@
    "2026-11-19",
    1
   ],
+  "Southwestern College|32693": [
+   "2026-12-01",
+   0
+  ],
   "Southwestern College|32953": [
    "2026-11-29",
    0
   ],
   "Southwestern College|32954": [
    "2026-11-29",
+   0
+  ],
+  "Southwestern College|36634": [
+   "2026-12-01",
    0
   ],
   "Southwestern College|38041": [
