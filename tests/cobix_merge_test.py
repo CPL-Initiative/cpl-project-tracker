@@ -49,6 +49,10 @@ for body in ("<!-- cobix -->\n1. Blocker: the earlier No blockers on %s no longe
 check("holds: an edited comment, another login, a bot account, or no mark",
       not d(comments=[C(V(H), edited=True)])[0] and not d(comments=[C(V(H), who="someone")])[0]
       and not d(comments=[C(V(H), kind="Bot")])[0] and not d(comments=[C(V(H).replace("<!-- cobix -->", ""))])[0])
+check("holds: a verdict line only inside a code fence; a fenced example beside the real line still merges",
+      not d(comments=[C("<!-- cobix -->\nExample:\n```\nVerdict: No blockers on %s\n```\nVerdict: Blockers\n" % H)])[0]
+      and not d(comments=[C("<!-- cobix -->\n~~~text\nVerdict: No blockers on %s\n~~~\n" % H)])[0]
+      and d(comments=[C("<!-- cobix -->\n```\nVerdict: Blockers\n```\n\nVerdict: No blockers on %s\n" % H)])[0])
 check("holds: two verdict lines in one comment", not d(comments=[C(V(H) + "Verdict: No blockers on %s\n" % OLD)])[0])
 older = [C(V(OLD))]
 check("merges: the verdict names one of the PR's commits the head only merged main into (carried)",

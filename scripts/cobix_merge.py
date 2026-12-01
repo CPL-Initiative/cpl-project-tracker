@@ -45,6 +45,7 @@ MARK = "<!-- cobix -->"
 # COBIx's verdict line (COBIx on #4043, 2026-12-01): one anchored line, the full 40-hex head. A phrase found anywhere
 # else in a body never counts, so "1. Blocker: the earlier No blockers on X no longer holds" reads as no verdict.
 VERDICT = re.compile(r"^Verdict: (No blockers on ([0-9a-f]{40})|Blockers)\s*$", re.M)
+FENCE = re.compile(r"^[ \t]*(```|~~~).*?^[ \t]*\1[^\n]*$", re.M | re.S)
 MERGEABLE = {"clean", "unstable"}
 # Sam, 2026-12-01, 5:17 AM PT (r-only-funding-waits-for-sam-sam-2026-12-01): only funding figures published to
 # colleges wait for him. A migration apply and a delete of college- or person-entered data merge on the check like
@@ -89,7 +90,8 @@ def cobix_verdict(comments: list[dict]) -> tuple[str | None, str]:
     last = mine[-1]
     if last.get("updated_at") and last.get("created_at") and last["updated_at"] != last["created_at"]:
         return None, "COBIx's newest comment was edited after it was posted"
-    found = VERDICT.findall(last.get("body") or "")
+    # A verdict line quoted inside a code fence is an example, never the verdict (COBIx's note on 7642af79).
+    found = VERDICT.findall(FENCE.sub("", last.get("body") or ""))
     if len(found) != 1:
         return None, "COBIx's newest comment has %s verdict line" % ("no" if not found else "more than one")
     whole, sha = found[0]
