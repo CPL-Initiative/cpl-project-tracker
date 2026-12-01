@@ -22,7 +22,7 @@ PR branches). Written: this handoff, the harvest lane (S758's posts and IN FLIGH
 `kb/receipts/cpl_memory_s759_rows_2026-12-01.sql` (8 rows, not applied). Skipped: 2 and 3 (no README change), 5 (no KB
 note), 7 (the pipeline did not move); the conductor does 10's apply, 11 (vault note) and 12 (`kb/status/**`).
 
-Spend: not available; 2026-12-01T06:14Z to 2026-12-01T12:50Z.
+Spend: not available; 2026-12-01T06:14Z to 2026-12-01T13:00Z.
 Paid reads (collection): about $7.60 tonight (Skyline $2.39, Glendale $0.55, Irvine Valley $2.39, Long Beach City $0.15, Crafton Hills $0.17, the lookup $1.95).
 
 ## Conductor settings
@@ -102,7 +102,7 @@ hand. Keep-better before every `step=reread`; never rerun an unexplained load (`
 
 ## Held at sign-off
 
-PR subscriptions #4035 and #4036, dropped at sign-off. S758's subscriptions and check-in
+PR subscriptions #4035, #4036 and #4042, dropped at sign-off. S758's subscriptions and check-in
 `trig_01PyAmvszjxUm9GLRSVuX36T` belong to that session. No artifact watch.
 
 ## main's red tests
@@ -116,6 +116,9 @@ counted day within 7 days (COBIx's #3371 rule); no check was removed, and `commo
 checks. Results on the branch: `commons_front` 40/40, `commons_page_clarity` 68/68, `commons_phase1_widget` 25/25; the
 full `npm test` was not run locally. **For Sam:** the Collect date moved from Jan 28 to Jan 1, 2027, because Dec 1
 added 191 confidence-bar programs on a day not marked `counting_change`.
+
+**At sign-off (13:00Z):** #4042's `test` is green on `3fbe791a` and the PR is mergeable; COBIx was asked at 12:39Z and has
+not answered, so it is not merged. It is the first merge for S760, or COBIx merges it as it merged #4032.
 
 **COBIx's checks at 12:34Z:** #4035 no blockers on `9843a7f2` (its `test` is red from `main`'s failures, so it needs
 `main` merged in and a check on that head); #4036 had one blocker, the conflict with `main`, resolved by the conductor
