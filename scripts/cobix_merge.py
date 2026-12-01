@@ -13,8 +13,10 @@ A PR merges (squash, pinned to its head SHA) when every one of these holds:
     `Verdict: No blockers on <40-hex>` naming the head, or one of the PR's commits whose own change equals the head's
     (the newer head only merged main; scripts/pr_change_same.py);
   - its head is in this repository; no reviewer's latest review requests changes;
-  - it adds no `kb/migrations/.apply`, removes no person-entered file or receipt (PERSON_PATHS), and adds no DELETE FROM, TRUNCATE, DROP or UPDATE of
-    kb_curation outside a receipt or a rollback ("COBIx's three" wait for Sam); it carries no `hold` label;
+  - no funding figures published to colleges (the funding-to-colleges label, or the public funding pages), the one
+    act that waits for Sam (2026-12-01, 5:17 AM PT); no hard stop (an added DROP TABLE, DROP SCHEMA or TRUNCATE
+    outside a rollback); a migration that deletes or overwrites rows declares its row count and copies them into a
+    *_backup table first; no `hold` label;
   - main's last full `JS tests` run succeeded (cancelled or timed out is not green), or the PR carries `fixes-main`
     and a full-mode `test` (every lints shard) passed on its head.
 Anything else leaves the PR alone and says why. It reads every comment page before it decides.
@@ -43,30 +45,17 @@ MARK = "<!-- cobix -->"
 # else in a body never counts, so "1. Blocker: the earlier No blockers on X no longer holds" reads as no verdict.
 VERDICT = re.compile(r"^Verdict: (No blockers on ([0-9a-f]{40})|Blockers)\s*$", re.M)
 MERGEABLE = {"clean", "unstable"}
-# Person- or college-entered files, and the receipts that undo a write: removing one waits for Sam. A generated or
-# harvested file (a capture preview, a status file a builder rewrites) is not one of them.
-PERSON_PATHS = ("kb/reference/", "kb/hand_filed", "kb/receipts/", "kb/status/subject_decisions.json")
-# A diff line that deletes or rewrites person- or college-entered data waits for Sam ("COBIx's three"): the statement
-# is held wherever it is added, outside a receipt or a rollback file (which carry undo lines by design).
-DESTRUCTIVE = re.compile(r"\b(delete\s+from|truncate\b|drop\s+(table|schema|column|function|view)|"
-                         r"update\s+(public\.)?kb_curation)\b", re.I)
-
-
-def gh(*args):
-    r = subprocess.run(["gh", "api", *args], capture_output=True, text=True)
-    if r.returncode:
-        raise RuntimeError("gh api %s: %s" % (" ".join(args), (r.stderr or r.stdout).strip()[:300]))
-    return json.loads(r.stdout or "null")
-
-
-def pages(path):
-    out, n = [], 1
-    while True:
-        got = gh("%s%sper_page=100&page=%d" % (path, "&" if "?" in path else "?", n))
-        out += got or []
-        if not got or len(got) < 100:
-            return out
-        n += 1
+# Sam, 2026-12-01, 5:17 AM PT (r-only-funding-waits-for-sam-sam-2026-12-01): only funding figures published to
+# colleges wait for him. A migration apply and a delete of college- or person-entered data merge on the check like
+# everything else, behind the safety nets (docs/reference/branch_policy.md, *Data writes: the safety nets*).
+FUNDING_LABEL = "funding-to-colleges"
+FUNDING_PUBLIC = ("cpl_funding_public.html", "funding-model/")
+# The hard stops: never merged on the check, whatever COBIx says.
+HARD_STOP = re.compile(r"\b(drop\s+(table|schema)|truncate)\b", re.I)
+# A migration that deletes or overwrites rows carries its safety nets: a declared row count and a backup copy.
+WRITES = re.compile(r"\b(delete\s+from|update\s+[\w.]+\s+set)\b", re.I)
+DECLARED = re.compile(r"^\s*--\s*declared-rows:\s*\d+\s*$", re.M | re.I)
+BACKUP = re.compile(r"\b(insert\s+into|create\s+table)\s+[\w.]*_backup\w*\b", re.I)
 
 
 def cobix_verdict(comments: list[dict]) -> tuple[str | None, str]:
@@ -89,21 +78,26 @@ def cobix_verdict(comments: list[dict]) -> tuple[str | None, str]:
     return sha, "COBIx: No blockers on %s" % sha[:8]
 
 
-def destructive(files: list[dict]) -> str | None:
-    """The first held change: a removed file under kb/, or an added destructive statement outside a receipt or a
-    rollback; a .sql patch GitHub would not show is held too."""
+def held_write(files: list[dict]) -> str | None:
+    """A hard stop (an added DROP TABLE, DROP SCHEMA or TRUNCATE outside a rollback file), funding figures for
+    colleges, or a migration that deletes or overwrites rows without its declared row count and backup copy."""
     for f in files:
         name = f.get("filename") or ""
-        if f.get("status") == "removed" and name.startswith(PERSON_PATHS):
-            return "it removes %s" % name
-        if name.startswith("kb/receipts/") or "rollback" in name:
-            continue
+        if name.startswith(FUNDING_PUBLIC) or name in FUNDING_PUBLIC:
+            return "it changes %s, funding figures published to colleges, which wait for Sam" % name
         patch = f.get("patch")
+        rollback = "rollback" in name
         if patch is None and name.endswith(".sql"):
-            return "GitHub shows no patch for %s" % name
-        for line in (patch or "").splitlines():
-            if line.startswith("+") and not line.startswith("+++") and DESTRUCTIVE.search(line):
-                return "it adds `%s` in %s" % (line[1:].strip()[:60], name)
+            return "GitHub shows no patch for %s, so its hard stops cannot be read" % name
+        added = "\n".join(l[1:] for l in (patch or "").splitlines() if l.startswith("+") and not l.startswith("+++"))
+        if not rollback and HARD_STOP.search(added):
+            return "a hard stop: it adds `%s` in %s" % (HARD_STOP.search(added).group(0), name)
+        if (name.startswith("kb/migrations/") and name.endswith(".sql") and not rollback
+                and "proof" not in name and WRITES.search(added)):
+            if not DECLARED.search(added):
+                return "%s deletes or overwrites rows without a `-- declared-rows: N` line" % name
+            if not BACKUP.search(added):
+                return "%s deletes or overwrites rows without first copying them into a *_backup table" % name
     return None
 
 
@@ -134,11 +128,11 @@ def decide(pr: dict, test_ok: bool, comments: list[dict], files: list, main_red:
     labels = {l.get("name") for l in pr.get("labels") or []}
     if "hold" in labels:
         return False, "labeled hold"
-    if any(f.get("filename") == "kb/migrations/.apply" for f in files):
-        return False, "it adds a migration apply, which waits for Sam"
-    held = destructive(files)
+    if FUNDING_LABEL in labels:
+        return False, "labeled %s: funding figures published to colleges wait for Sam" % FUNDING_LABEL
+    held = held_write(files)
     if held:
-        return False, held + ", which waits for Sam"
+        return False, held
     asked = changes_requested(list(reviews))
     if asked:
         return False, "changes requested by " + asked

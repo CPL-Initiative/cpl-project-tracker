@@ -54,6 +54,8 @@ off until the repository variable `COBIX_REVIEW_ENABLED` is `true`, and it needs
   goes to Sam, whose answer holds for later PRs.
 - **Approval stays human.** Nothing on GitHub lets CC treat a COBIx comment as an approval. A comment is still a
   finding. Under Sam's merge rules of 2026-11-30 it is also the check a merge waits for, together with a green `test`.
+*Superseded in part (Sam, 2026-12-01, 5:17 AM PT): only funding figures for colleges still wait for Sam; a migration apply and a delete merge on the check behind the safety nets ([`branch_policy`](branch_policy.md#data-writes-the-safety-nets-sam-2026-12-01)).*
+
 - **Every tracker PR (Sam, 2026-11-30, 1:55 PM PT; confirmed in session, the afternoon of 2026-11-30).** Any PR in this repo may
   merge once `test` is green on the current head and a `cobi-cto` comment that contains `<!-- cobix -->`, the phrase
   "No blockers", and the current head SHA is on it. A comment on an older SHA does not count, a comment that lists

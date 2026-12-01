@@ -217,6 +217,32 @@ read once you are at the merge button.*
     cannot do the `test` wait for you. Call it (or merge manually) only
     AFTER `test` reports success on the current head.
 
+## Data writes: the safety nets (Sam, 2026-12-01)
+
+Sam, in session, 2026-12-01, 5:17 AM PT (`r-only-funding-waits-for-sam-sam-2026-12-01`): only one act now waits for
+him, **funding figures published to colleges**. A migration apply and a delete of college- or person-entered data
+merge on a green `test` and COBIx's No blockers on the head, like every other tracker PR. This replaces "COBIx's
+three" of 2026-11-30 (below). Migrations get no *Fine* card. A migration applies only from `main`, after its PR
+merges, never on a push to a `claude/**` branch (`supabase-migrate.yml` runs on a push to `main` that changes
+`kb/migrations/.apply`).
+
+The safety nets every data write carries:
+- **A backup copy first.** Every delete or overwrite copies the affected rows into a backup table
+  (`<table>_backup_<cohort>`) before it touches them, in the same migration.
+- **A declared row count.** The migration states `-- declared-rows: N` and stops itself (raise) when the statement
+  touches more rows than that.
+- **An undo line.** The receipt carries the line that restores the rows from the backup table (and, for an insert,
+  the cohort delete), per [`data_write_rollback`](data_write_rollback.md).
+- **The hard stops**, never merged on the check: dropping or truncating a table (`DROP TABLE`, `DROP SCHEMA`,
+  `TRUNCATE` outside a rollback file), or touching more rows than the PR declares.
+- **The morning brief lists any change to people's saves** (a guarded update or delete of a person's or college's
+  row), with its receipt and undo line.
+
+`scripts/cobix_merge.py` holds what it can read in a diff: the funding pages (`cpl_funding_public.html`,
+`funding-model/`) and the `funding-to-colleges` label; an added `DROP TABLE`, `DROP SCHEMA` or `TRUNCATE` outside a
+rollback; and a `kb/migrations/*.sql` that deletes or overwrites rows without its `-- declared-rows:` line or its
+`*_backup` copy. The row-count stop runs inside the migration itself, at apply.
+
 ## Fast set, full set and the COBIx merge (in session, 2026-12-01)
 
 The ask, in session 2026-12-01 (S759): *"let's get the tracker out of the test-and-restart loop. COBIx now reviews
@@ -243,15 +269,15 @@ push and the full set in the queue; no CI restart for a main-only merge; a red m
   Actions `test` check succeeded on the head; the newest cobi-cto (a User) `<!-- cobix -->` comment, never edited,
   carries one anchored line `Verdict: No blockers on <40-hex>` naming the head or one of the PR's commits the head
   only merged main into (`Verdict: Blockers` or no verdict line holds it); no reviewer's latest review requests
-  changes; no `hold` label; and none of COBIx's three: no `kb/migrations/.apply`, no added `DELETE FROM`, `TRUNCATE`,
-  `DROP` or `UPDATE` of `kb_curation` outside a receipt or rollback, no removed person-entered file or receipt. While
+  changes; no `hold` label; no funding figures for colleges and no hard stop, and a data-writing migration carries its
+  declared row count and backup copy ([the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). While
   main's last full JS tests run is anything but a success, only a `fixes-main` PR merges, and only after a full-mode
   `test` on its head. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no
   workflow, and about thirty start on a push to main (`course-outcomes-load` on `.load` and `supabase-migrate` on
   `.apply` among them). Without the secret it posts what it would do and merges nothing.
-- **The `.apply` hold is a merge hold only.** `supabase-migrate.yml` applies on a push to a `claude/**` branch that
-  changes `kb/migrations/.apply`, before any merge. Whether that push gets a gate is Sam's call (COBIx on #4043).
+- **A migration applies only from `main`** (Sam, 2026-12-01): `supabase-migrate.yml` runs on a push to `main` that
+  changes `kb/migrations/.apply`, after the PR merges; a push to a `claude/**` branch applies nothing.
 - **A red main is a stop.** `cor-wave-intake.yml`'s dry run (which opens a wave's load PR) refuses unless main's last
   full JS tests run succeeded, and the merge holds every PR but a `fixes-main` one that passed in full.
 
@@ -267,6 +293,9 @@ and the stop above repairs it first.
 so about 4 to 5 min in CI with the checkout and `npm install`. A code PR that touches `.github/` runs the full set.
 
 ## Every tracker PR (Sam, 2026-11-30)
+
+**Superseded in part (Sam, 2026-12-01, 5:17 AM PT):** of "COBIx's three" below, only funding figures for colleges
+still wait for Sam; see [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01).
 
 Sam's rule of 1:55 PM PT on 2026-11-30, as COBIx relayed it on #4014 and #4011 the same day: *"Merge path: under
 Sam's 1:55 PM PT rule, every tracker PR merges on green tests plus a cobi-cto "No blockers" comment naming its
@@ -416,3 +445,52 @@ lists blockers does not count. Never merge on silence. A comment from any other 
 
 The `test` check on the current head, merge on `clean` or `unstable`, the merge-read guard, and "never force-push
 `main`" are unchanged.
+
+## Moved from CLAUDE.md (S759, 2026-12-01)
+
+Verbatim, the Branch policy merge bullets as they stood before Sam's 5:17 AM PT ruling of 2026-12-01 shortened them
+in `CLAUDE.md`. "COBIx's three" below is superseded by [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01):
+only funding figures for colleges wait for Sam.
+
+- **Auto-merge authorization (Sam, trust-expanded 2026-05-30).** Claude sessions
+  merge **every** PR they open, as soon as the gates below are met. **Sam's
+  review is not a gate** — do not wait for him to review, and do not wait for an
+  explicit "merge" go-ahead. There is no carve-out for architecturally
+  significant PRs: the real safety mechanisms live inside the workstream
+  (dry-runs, in-script apply gates, `workflow_dispatch`), not at the merge button.
+  - **Every tracker PR (Sam, 2026-11-30, 1:55 PM PT, relayed by COBIx on #4011 and #4014; confirmed in session).**
+    Any PR in this repo may merge once `test` has succeeded on the current head and a `cobi-cto` comment containing
+    `<!-- cobix -->` says "No blockers" and names the current head SHA. An older SHA, a comment listing blockers, or
+    another login is not the check; never merge on silence. A data load still commits its receipt with a one-line
+    undo, and the morning brief lists every merge. Only three acts still wait for Sam (his words, "COBIx's three"):
+    a migration apply (a committed `kb/migrations/.apply`), a delete of college- or person-entered data, and funding
+    figures published to colleges. Everything else merges on the green `test` and COBIx's check: data loads, live
+    `kb_curation` and `cpl_memory` writes, and a public page's first go-live. Tracker PRs only;
+    the public KB repo is outside it. It supersedes
+    the signed-in Commons rule (8:12 AM PT) in scope for the merge. Full rule:
+    [`branch_policy`](docs/reference/branch_policy.md#every-tracker-pr-sam-2026-11-30).
+  - **COR collection wave PRs (Sam, 2026-11-30, wave merge rule set 12:02 PM PT).** Once the intake check, `test` and
+    the size guard are green and a `cobi-cto` comment with `<!-- cobix -->`, "No blockers" and the current head SHA is
+    on the PR: load on the PR branch, commit the receipt with its one-line undo, merge, and give each wave one line in
+    the morning brief. The COR-wave rule now governs only how a wave loads; the merge follows the every-tracker-PR rule.
+    No wave loads or merges until this rule's PR is on `main`. Full rule:
+    [`branch_policy`](docs/reference/branch_policy.md#cor-collection-wave-prs-sam-2026-11-30).
+  - **Fast set, COBIx carry-over, red-main stop, the COBIx merge (in session, 2026-12-01):** [`branch_policy`](docs/reference/branch_policy.md#fast-set-full-set-and-the-cobix-merge-in-session-2026-12-01).
+  - **The `test` check must have succeeded on the current head before you
+    merge (Sam's E ruling, amended to doctrine-level 2026-08-30).** GitHub
+    cannot make it a required check without rejecting the cron's direct
+    pushes (measured; `branch_policy`), so the requirement is doctrine: poll
+    `get_check_runs` on the head until `test` (from `js-tests.yml`) reports
+    success — a docs-only diff finishes in ~2.5 min, a code diff ~11 — and
+    never merge past a pending or failing `test`. A failing `test` on your
+    PR is yours to fix. Waiting for it is the one sanctioned merge wait.
+  - **Beyond `test`, merge on `clean` or `unstable`.** `unstable` from any
+    other non-required check still merges — do not wait for it to flip to
+    `clean`. Only `blocked`, `dirty` (conflict) or `behind` gate beyond that.
+  - **Method: squash and merge** (`mcp__github__merge_pull_request`,
+    `merge_method: "squash"`).
+  - **Branches auto-delete on merge.** Never run `git push origin --delete` from
+    a session — the token 403s; GitHub handles it.
+  - **Never force-push `main`** (Rule 5 — Pages serves from it).
+  - The session-end handoff still notes any architecturally-significant PR that
+    landed, even though no pre-merge pause happened.

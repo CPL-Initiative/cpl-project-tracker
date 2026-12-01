@@ -57,19 +57,27 @@ check("holds: the verdict names a commit the head's own change moved past", not 
 check("holds: the verdict names a SHA that is not one of the PR's commits",
       not d(comments=[C(V("c" * 40))], carried=lambda s: True)[0])
 check("holds: a head in another repository", not d(pr=PR(head={"sha": H, "repo": {"full_name": "x/y"}}))[0])
-check("holds: a migration apply waits for Sam", not d(files=["kb/migrations/.apply"])[0])
-check("holds: an added DELETE, TRUNCATE, DROP or UPDATE of kb_curation outside a receipt or rollback",
-      all(not d(files=[{"filename": "kb/x.sql", "status": "added", "patch": "+" + q}])[0] for q in
-          ("delete from public.kb_curation where 1=1;", "TRUNCATE course_outcomes;", "drop table x;",
-           "update public.kb_curation set value = '{}';")))
-check("merges: the same lines inside a receipt or a rollback file",
-      d(files=[{"filename": "kb/receipts/r.sql", "status": "added", "patch": "+delete from x;"},
-               {"filename": "kb/migrations/y_rollback.sql", "status": "added", "patch": "+delete from x;"}])[0])
-check("holds: a removed person-entered file or receipt, or a .sql file GitHub shows no patch for; a harvested file may go",
-      not d(files=[{"filename": "kb/reference/a.json", "status": "removed"}])[0]
-      and not d(files=[{"filename": "kb/receipts/a.json", "status": "removed"}])[0]
-      and d(files=[{"filename": "kb/program_requirements_college/x/capture_preview.json", "status": "removed"}])[0]
-      and not d(files=[{"filename": "kb/big.sql", "status": "added"}])[0])
+# Sam, 2026-12-01, 5:17 AM PT: only funding figures for colleges wait for him; a migration apply and a delete merge on
+# the check behind the safety nets, and the hard stops never merge on the check.
+SQL = lambda name, body: {"filename": name, "status": "added", "patch": "\n".join("+" + l for l in body.split("\n"))}  # noqa: E731
+SAFE = "-- declared-rows: 3\ncreate table kb_curation_backup_s1 as select * from kb_curation where id in (1,2,3);\ndelete from kb_curation where id in (1,2,3);"
+check("merges: a migration apply and a delete with its declared rows and backup copy",
+      d(files=[{"filename": "kb/migrations/.apply", "status": "modified", "patch": "+file=x.sql"}, SQL("kb/migrations/x.sql", SAFE)])[0])
+check("holds: a migration that deletes or overwrites rows without a declared row count, or without a backup copy",
+      not d(files=[SQL("kb/migrations/x.sql", "create table t_backup as select 1;\ndelete from kb_curation where id=1;")])[0]
+      and not d(files=[SQL("kb/migrations/x.sql", "-- declared-rows: 1\nupdate public.kb_curation set value='{}' where id=1;")])[0])
+check("holds, a hard stop: an added DROP TABLE, DROP SCHEMA or TRUNCATE outside a rollback",
+      all(not d(files=[SQL("kb/migrations/x.sql", q)])[0] for q in ("drop table x;", "DROP SCHEMA s;", "truncate course_outcomes;")))
+check("merges: a rollback file that drops its backup table",
+      d(files=[SQL("kb/migrations/x_rollback.sql", "drop table kb_curation_backup_s1;")])[0])
+check("holds: funding figures published to colleges (the label, or the public funding pages)",
+      not d(pr=PR(labels=[{"name": "funding-to-colleges"}]))[0]
+      and not d(files=[{"filename": "cpl_funding_public.html", "status": "modified", "patch": "+x"}])[0]
+      and not d(files=[{"filename": "funding-model/index.html", "status": "modified", "patch": "+x"}])[0])
+check("holds: a .sql file GitHub shows no patch for (its hard stops cannot be read)",
+      not d(files=[{"filename": "kb/big.sql", "status": "added"}])[0])
+check("merges: a removed harvested file or receipt (no longer a hold)",
+      d(files=[{"filename": "kb/receipts/a.json", "status": "removed"}])[0])
 check("holds: a reviewer's latest review requests changes; a later approval clears it",
       not d(reviews=[{"user": {"login": "u"}, "state": "CHANGES_REQUESTED"}])[0]
       and d(reviews=[{"user": {"login": "u"}, "state": "CHANGES_REQUESTED"}, {"user": {"login": "u"}, "state": "APPROVED"}])[0])
