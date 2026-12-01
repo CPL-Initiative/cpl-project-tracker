@@ -358,7 +358,7 @@ columns. Sam curates these LIVE — check who else reads before any bulk write.
 | `unified_courses_data.js` | `CPL_UNIFIED_COURSES` | not stated in header | tabs: `coci-lookup`, `unified-courses` · scripts: `excel_to_dashboard.py`, `kb/_acct_repoint_dryrun.py`, `kb/_alignment_remint_apply.py`, `kb/_analyze_witness_kinship.py`, `kb/_assign_from_panel_dryrun.py`, `kb/_build_ccr_atlas_extract.py`, `kb/_build_ccr_sky.py`, `kb/_build_ccr_universe.py`, `kb/_build_crosslist_decision_sheet.py`, `kb/_build_discipline_blanks_worklist.py`, `kb/_build_exhibits_review.py`, `kb/_build_orphan_parent_worklist.py`, `kb/_closest_mid.py`, `kb/_esl_ladder_relevel_dryrun.py`, `kb/_esl_new_identities_dryrun.py`, `kb/_honors_followups_s652.py`, `kb/_honors_of_s653_dryrun.py`, `kb/_honors_two_row_delete_s652.py`, `kb/_identities_rebuild.py`, `kb/_merge_candidate_queue.py`, `kb/_morphological_variant_dryrun.py`, `kb/_seed_college_short_names.py`, `kb/_subjects_list_recode.py` |
 | `unified_courses_index.js` | `CPL_UC_INDEX` | not stated in header | tabs: `unified-courses` · scripts: `excel_to_dashboard.py`, `kb/_build_esl_fold_preview.py`, `kb/_build_roep_display.py`, `kb/_esl_package_actionable.py`, `kb/_esl_package_apply.py`, `kb/_honors_followups_s652.py`, `kb/_honors_of_s653_dryrun.py`, `kb/_honors_two_row_delete_s652.py`, `kb/_mid_outcomes_compare.py`, `kb/_reclustering_s649.py`, `kb/_subjects_list_recode.py` |
 | `unified_courses_member_desc.js` | `CPL_UC_MEMBER_DESC` | not stated in header | tabs: `unified-courses` · scripts: `excel_to_dashboard.py`, `kb/_build_ccr_universe.py`, `kb/_honors_of_s653_dryrun.py`, `kb/_honors_two_row_delete_s652.py`, `kb/_jev_adjudicate.py`, `kb/_mid_outcomes_compare.py`, `kb/_subjects_list_recode.py` |
-| `unified_courses_members.js` | `CPL_UC_MEMBERS` | not stated in header | tabs: `coci-lookup`, `college-briefing`, `cpl-pathways`, `exhibits`, `unified-courses` · scripts: `excel_to_dashboard.py`, `kb/_assign_from_panel_dryrun.py`, `kb/_audit_cid_claims.py`, `kb/_build_ccr_atlas_extract.py`, `kb/_build_ccr_universe.py`, `kb/_build_esl_fold_preview.py`, `kb/_build_exhibits_review.py`, `kb/_build_inactive_cards.py`, `kb/_build_not_applicable.py`, `kb/_build_roep_display.py`, `kb/_build_side_by_side.py`, `kb/_ccr_desc_signal.py`, `kb/_closest_mid.py`, `kb/_esl_ladder_relevel_dryrun.py`, `kb/_esl_new_identities_dryrun.py`, `kb/_esl_package_apply.py`, `kb/_honors_of_s653_dryrun.py`, `kb/_honors_two_row_delete_s652.py`, `kb/_mid_outcomes_compare.py`, `kb/_pile_mint_dryrun.py`, `kb/_program_requirements_units_rules.py`, `kb/_reclustering_s649.py`, `kb/_row_audit.py`, `kb/_statewide_subject_codes.py`, `kb/_stray_code_remint.py`, `kb/_subjects_list_recode.py`, `kb/_suggest_unclassified.py` |
+| `unified_courses_members.js` | `CPL_UC_MEMBERS` | not stated in header | tabs: `coci-lookup`, `college-briefing`, `cpl-pathways`, `exhibits`, `unified-courses` · scripts: `excel_to_dashboard.py`, `kb/_assign_from_panel_dryrun.py`, `kb/_audit_cid_claims.py`, `kb/_build_ccr_atlas_extract.py`, `kb/_build_ccr_universe.py`, `kb/_build_esl_fold_preview.py`, `kb/_build_exhibits_review.py`, `kb/_build_inactive_cards.py`, `kb/_build_not_applicable.py`, `kb/_build_roep_display.py`, `kb/_build_side_by_side.py`, `kb/_ccr_desc_signal.py`, `kb/_closest_mid.py`, `kb/_esl_ladder_relevel_dryrun.py`, `kb/_esl_new_identities_dryrun.py`, `kb/_esl_package_apply.py`, `kb/_file_nc_subject_saves.py`, `kb/_honors_of_s653_dryrun.py`, `kb/_honors_two_row_delete_s652.py`, `kb/_mid_outcomes_compare.py`, `kb/_pile_mint_dryrun.py`, `kb/_program_requirements_units_rules.py`, `kb/_reclustering_s649.py`, `kb/_row_audit.py`, `kb/_statewide_subject_codes.py`, `kb/_stray_code_remint.py`, `kb/_subjects_list_recode.py`, `kb/_suggest_unclassified.py` |
 | `unified_courses_standalone.js` | `CPL_UC_STANDALONE` | not stated in header | tabs: `unified-courses` · scripts: `excel_to_dashboard.py`, `kb/_acct_repoint_dryrun.py`, `kb/_assign_from_panel_dryrun.py`, `kb/_build_ccr_universe.py`, `kb/_build_commons_status.py`, `kb/_build_esl_fold_preview.py`, `kb/_closest_mid.py`, `kb/_esl_package_actionable.py`, `kb/_esl_package_apply.py`, `kb/_honors_followups_s652.py`, `kb/_honors_of_s653_dryrun.py`, `kb/_honors_two_row_delete_s652.py`, `kb/_merge_candidate_queue.py`, `kb/_morphological_variant_dryrun.py`, `kb/_subjects_list_recode.py` |
 | `unified_courses_suggestions.js` | `CPL_UC_SUGGESTIONS` | not stated in header | tabs: `unified-courses` · scripts: `excel_to_dashboard.py`, `kb/_auto_merge_worklist.py`, `kb/_build_ccr_atlas_extract.py`, `kb/_doctrine_calibration_sample.py`, `kb/_honors_followups_s652.py`, `kb/_honors_two_row_delete_s652.py`, `kb/_subjects_list_recode.py` |
 
@@ -616,7 +616,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/_college_contacts_harvest.py` | workflows: `college-contacts-harvest.yml` | — |
 | `kb/_college_page_read.py` | workflows: `college-page-read.yml` | — |
 | `kb/_commons_data_live.py` | workflows: `harvest-gap-census.yml` | — |
-| `kb/_course_outcomes_load.py` | workflows: `course-outcomes-load.yml` | — |
+| `kb/_course_outcomes_load.py` | workflows: `cor-wave-intake.yml`, `course-outcomes-load.yml` | — |
 | `kb/_course_outcomes_read.py` | workflows: `course-outcomes-read.yml` | — |
 | `kb/_course_outline_census.py` | workflows: `course-outline-census.yml` | — |
 | `kb/_course_outline_index.py` | workflows: `course-outline-index.yml` | — |
@@ -755,6 +755,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/course_outcomes` | none found | committed by: `course-outcomes-read.yml` |
 | `kb/course_outcomes/*/read_*.json` | scripts: `kb/_build_commons_status.py` | — |
 | `kb/course_outcomes/ccsf_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
+| `kb/course_outcomes/grok_*` | none found | committed by: `cor-wave-intake.yml` |
 | `kb/course_outcomes/irvine_valley_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
 | `kb/course_outcomes/mtsac_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
 | `kb/course_outcomes/peralta_recall.json` | scripts: `kb/_course_outcomes_read.py` | — |
@@ -794,7 +795,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/dependency_map.json` | tabs: `admin` · scripts: `kb/_reclustering_s648_dryrun.py`, `scripts/ui_pass.py` | committed by: `dependency-map.yml` |
 | `kb/discipline_aliases.json` | tabs: `canonical-subj4` · scripts: `excel_to_dashboard.py`, `kb/_alias_canon.py`, `kb/_alignment_remint_apply.py`, `kb/_alignment_remint_dryrun.py`, `kb/_apply_drama_theater_convergence.py`, `kb/_apply_kin_pe_convergence.py`, `kb/_apply_minted_codes_s749.py`, `kb/_mq_title5_rename.py`, `kb/_mq_view.py`, `kb/_uc_cur_promote.py`, `kb/_zband_retire_apply.py`, `kb/_zband_retire_dryrun.py`, `kb/subject_decisions.py` | scripts: `kb/_apply_minted_codes_s749.py`, `kb/_mq_title5_rename.py` |
 | `kb/discipline_blanks_worklist.json` | scripts: `kb/_build_discipline_blanks_worklist.py` | scripts: `kb/_build_discipline_blanks_worklist.py` · committed by: `daily-dashboard.yml` |
-| `kb/discipline_canonical_subj4.json` | tabs: `canonical-subj4`, `coci-lookup`, `unified-courses` · scripts: `excel_to_dashboard.py`, `kb/_acct_repoint_dryrun.py`, `kb/_alignment_remint_apply.py`, `kb/_alignment_remint_dryrun.py`, `kb/_anchor_rekey_apply.py`, `kb/_anchor_rekey_dryrun.py`, `kb/_apply_canonical_subj4.py`, `kb/_apply_fl_subj4_remint.py`, `kb/_apply_minted_codes_s749.py`, `kb/_authority_recode_dryrun.py`, `kb/_build_commons_status.py`, `kb/_build_local_subject_recommendations.py`, `kb/_build_local_subject_titles.py`, `kb/_ccr_confidence_apply.py`, `kb/_csr_assign_codes.py`, `kb/_csr_confirm_authority.py`, `kb/_csr_propose_codes.py`, `kb/_csr_trail.py`, `kb/_exhibit_subject_fill.py`, `kb/_file_subject_decisions.py`, `kb/_fl_stray_remint.py`, `kb/_jev_next_steps.py`, `kb/_kin_pe_pass2.py`, `kb/_mq_title5_rename.py`, `kb/_mq_view.py`, `kb/_overmerge_dryrun.py`, `kb/_pols_remint.py`, `kb/_reclustering_s648_dryrun.py`, `kb/_scope_remint_dryrun.py`, `kb/_seed_authority_codes.py`, `kb/_seed_canonical_subj4.py`, `kb/_seed_coci_minted_mids.py`, `kb/_subj4_apply.py`, `kb/_subj4_dryrun.py`, `kb/_subjects_list_recode.py`, `kb/_uc_cur_zscheme_dryrun.py`, `kb/_zband_retire_dryrun.py`, `kb/subject_decisions.py` | scripts: `kb/_apply_canonical_subj4.py`, `kb/_apply_fl_subj4_remint.py`, `kb/_apply_minted_codes_s749.py`, `kb/_fl_stray_remint.py`, `kb/_pols_remint.py`, `kb/_seed_authority_codes.py`, `kb/_seed_canonical_subj4.py` · committed by: `daily-dashboard.yml`, `phase-1e-apply.yml`, `phase-1e-sync.yml` |
+| `kb/discipline_canonical_subj4.json` | tabs: `canonical-subj4`, `coci-lookup`, `unified-courses` · scripts: `excel_to_dashboard.py`, `kb/_acct_repoint_dryrun.py`, `kb/_alignment_remint_apply.py`, `kb/_alignment_remint_dryrun.py`, `kb/_anchor_rekey_apply.py`, `kb/_anchor_rekey_dryrun.py`, `kb/_apply_canonical_subj4.py`, `kb/_apply_fl_subj4_remint.py`, `kb/_apply_minted_codes_s749.py`, `kb/_authority_recode_dryrun.py`, `kb/_build_commons_status.py`, `kb/_build_local_subject_recommendations.py`, `kb/_build_local_subject_titles.py`, `kb/_ccr_confidence_apply.py`, `kb/_csr_assign_codes.py`, `kb/_csr_confirm_authority.py`, `kb/_csr_propose_codes.py`, `kb/_csr_trail.py`, `kb/_exhibit_subject_fill.py`, `kb/_file_nc_subject_saves.py`, `kb/_file_subject_decisions.py`, `kb/_fl_stray_remint.py`, `kb/_jev_next_steps.py`, `kb/_kin_pe_pass2.py`, `kb/_mq_title5_rename.py`, `kb/_mq_view.py`, `kb/_overmerge_dryrun.py`, `kb/_pols_remint.py`, `kb/_reclustering_s648_dryrun.py`, `kb/_scope_remint_dryrun.py`, `kb/_seed_authority_codes.py`, `kb/_seed_canonical_subj4.py`, `kb/_seed_coci_minted_mids.py`, `kb/_subj4_apply.py`, `kb/_subj4_dryrun.py`, `kb/_subjects_list_recode.py`, `kb/_uc_cur_zscheme_dryrun.py`, `kb/_zband_retire_dryrun.py`, `kb/subject_decisions.py` | scripts: `kb/_apply_canonical_subj4.py`, `kb/_apply_fl_subj4_remint.py`, `kb/_apply_minted_codes_s749.py`, `kb/_fl_stray_remint.py`, `kb/_pols_remint.py`, `kb/_seed_authority_codes.py`, `kb/_seed_canonical_subj4.py` · committed by: `daily-dashboard.yml`, `phase-1e-apply.yml`, `phase-1e-sync.yml` |
 | `kb/discipline_cpl_rollup.json` | tabs: `canonical-subj4` · scripts: `excel_to_dashboard.py`, `kb/_build_cpl_by_discipline.py` | committed by: `daily-dashboard.yml` |
 | `kb/discipline_inference.json` | scripts: `kb/_audit_subject_map.py`, `kb/_infer_disciplines.py`, `kb/_mq_title5_rename.py`, `kb/_overmerge_dryrun.py`, `kb/_row_audit.py` | — |
 | `kb/docket/cases.json` | scripts: `kb/_build_commons_status.py`, `kb/_docket_rulings.py` | — |
@@ -1035,6 +1036,8 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/reference/subject_discipline_map.json` | scripts: `excel_to_dashboard.py`, `kb/_acct_repoint_dryrun.py`, `kb/_apply_crossdisc_remint.py`, `kb/_build_ccr_title_rung_sheet.py`, `kb/_build_crosslist_decision_sheet.py`, `kb/_build_local_subject_titles.py`, `kb/_build_oc_medical_assistant_crosswalk.py`, `kb/_build_openclassrooms_crosswalk.py`, `kb/_build_orphan_parent_worklist.py`, `kb/_build_side_by_side.py`, `kb/_ccr_confidence_score.py`, `kb/_esl_new_identities_dryrun.py`, `kb/_exhibit_subject_fill.py`, `kb/_held_subject_codes.py`, `kb/_jev_next_steps.py`, `kb/_mid_outcomes_compare.py`, `kb/_mid_readiness.py`, `kb/_mq_title5_rename.py`, `kb/_preseed_null_issuers.py`, `kb/_seed_coci_minted_mids.py`, `kb/_seed_subject_discipline_map.py` | scripts: `kb/_seed_subject_discipline_map.py` |
 | `kb/reference/subject_source_attempts.json` | scripts: `kb/_subject_sources.py` | — |
 | `kb/reference/subject_web_searches.json` | scripts: `kb/_build_local_subject_recommendations.py`, `kb/_subject_code_address_probe.py` | — |
+| `kb/reference/subjects_nc_saves_<date>.csv` | scripts: `kb/_file_nc_subject_saves.py` | — |
+| `kb/reference/subjects_nc_saves_<date>_mid_flags.csv` | scripts: `kb/_file_nc_subject_saves.py` | — |
 | `kb/reference/swp_region_roster.json` | scripts: `kb/_build_oc_medical_assistant_crosswalk.py`, `kb/_build_openclassrooms_crosswalk.py`, `kb/_build_regional_cpl_opportunity.py`, `kb/_emit_regional_opps_data.py`, `kb/_emit_swp_region_data.py` | — |
 | `kb/reference/top_categories.json` | scripts: `kb/_authority_recode_dryrun.py`, `kb/_build_ccr_sky.py`, `kb/_build_ccr_universe.py`, `kb/_build_side_by_side.py`, `kb/_correct_top_lookup_code4.py`, `kb/_join_cte_from_top.py`, `kb/_seed_canonical_subj4.py` | — |
 | `kb/reference/topcip_2021_crosswalk.xlsx` | scripts: `excel_to_dashboard.py`, `kb/_build_cip_crosswalk.py`, `kb/_correct_top_lookup_code4.py` | — |
@@ -1065,9 +1068,9 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/status/harvest_heading_agreement.md` | scripts: `kb/_program_requirements_heading_agreement.py` | — |
 | `kb/status/harvest_ncl_lookup_census.json` | scripts: `kb/_harvest_ncl_lookup_census.py`, `kb/_ncl_lookup_per_college.py` | scripts: `kb/_harvest_ncl_lookup_census.py` |
 | `kb/status/harvest_no_closed_list.json` | scripts: `kb/_harvest_no_closed_list_diagnosis.py` | — |
-| `kb/status/held_subject_codes.json` | tabs: `commons` · scripts: `kb/_held_subject_codes.py` | committed by: `daily-dashboard.yml` |
+| `kb/status/held_subject_codes.json` | tabs: `commons` · scripts: `kb/_build_commons_status.py`, `kb/_held_subject_codes.py` | committed by: `daily-dashboard.yml` |
 | `kb/status/local_subject_recommendations.json` | tabs: `commons` · scripts: `kb/_build_local_subject_recommendations.py` | committed by: `daily-dashboard.yml` |
-| `kb/status/local_subject_titles.json` | tabs: `commons` · scripts: `kb/_build_local_subject_recommendations.py`, `kb/_build_local_subject_titles.py`, `kb/_build_subject_courses.py`, `kb/_file_subject_decisions.py`, `kb/_held_subject_codes.py`, `kb/_laccd_schedule_subjects.py`, `kb/_mq_view.py`, `kb/_statewide_subject_codes.py`, `kb/_subject_code_address_probe.py`, `kb/_subject_sources.py` | committed by: `daily-dashboard.yml` |
+| `kb/status/local_subject_titles.json` | tabs: `commons` · scripts: `kb/_build_local_subject_recommendations.py`, `kb/_build_local_subject_titles.py`, `kb/_build_subject_courses.py`, `kb/_file_nc_subject_saves.py`, `kb/_file_subject_decisions.py`, `kb/_held_subject_codes.py`, `kb/_laccd_schedule_subjects.py`, `kb/_mq_view.py`, `kb/_statewide_subject_codes.py`, `kb/_subject_code_address_probe.py`, `kb/_subject_sources.py` | committed by: `daily-dashboard.yml` |
 | `kb/status/mid_outcomes_compare_*.json` | none found | committed by: `mid-outcomes-compare.yml` |
 | `kb/status/mid_outcomes_compare_*.md` | none found | committed by: `mid-outcomes-compare.yml` |
 | `kb/status/mid_outcomes_compare_<date>.json` | scripts: `kb/_reclustering_s648_dryrun.py` | — |
@@ -1085,7 +1088,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `kb/status/statewide_code_courses` | none found | committed by: `daily-dashboard.yml` |
 | `kb/status/statewide_subject_codes.json` | scripts: `kb/_csr_propose_codes.py`, `kb/_mid_readiness.py`, `kb/_mq_view.py`, `kb/_statewide_subject_codes.py`, `kb/_stray_code_rescore.py`, `kb/_subject_sources.py` | committed by: `daily-dashboard.yml` |
 | `kb/status/subject_courses` | none found | committed by: `daily-dashboard.yml` |
-| `kb/status/subject_decisions.json` | scripts: `kb/_acct_repoint_dryrun.py`, `kb/_alignment_remint_apply.py`, `kb/_alignment_remint_dryrun.py`, `kb/_held_subject_codes.py`, `kb/_statewide_subject_codes.py`, `kb/_stray_code_remint.py`, `kb/subject_decisions.py` | committed by: `daily-dashboard.yml` |
+| `kb/status/subject_decisions.json` | scripts: `kb/_acct_repoint_dryrun.py`, `kb/_alignment_remint_apply.py`, `kb/_alignment_remint_dryrun.py`, `kb/_build_commons_status.py`, `kb/_held_subject_codes.py`, `kb/_statewide_subject_codes.py`, `kb/_stray_code_remint.py`, `kb/subject_decisions.py` | committed by: `daily-dashboard.yml` |
 | `kb/status/subject_sources.json` | scripts: `kb/_subject_sources.py` | committed by: `daily-dashboard.yml` |
 | `kb/status/subjects.json` | tabs: `canonical-subj4` · scripts: `kb/_build_commons_status.py` | — |
 | `kb/stray_code_remint_out/2026-11-25/applied/kb_curation_delete.json` | none found | scripts: `kb/_stray_code_remint.py` |
@@ -1238,7 +1241,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `raci.js` | pages: `CPL_Dashboard.html` | — |
 | `read*.json` | scripts: `scripts/next_slo_colleges.py` | — |
 | `read_*.json` | scripts: `kb/_build_commons_data_status.py`, `kb/_build_commons_status.py`, `kb/_prefix_alias_census.py` | — |
-| `read_*_p*of*.json` | scripts: `kb/_course_outcomes_load.py` | — |
+| `read_*_p*of*.json` | scripts: `kb/_course_outcomes_load.py`, `scripts/cor_drop_intake.py` | — |
 | `reflections/build_reflections_summary.py` | workflows: `weekly-reflections-summary.yml` | — |
 | `reflections/summary.json` | scripts: `reflections/build_reflections_summary.py` | committed by: `weekly-reflections-summary.yml` |
 | `remint_series_readings_rulings_<date>.json` | scripts: `kb/_authority_recode_apply.py` | — |
@@ -1254,6 +1257,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `scripts/catalog_framing.py` | workflows: `catalog-framing.yml` | — |
 | `scripts/commons_clickthrough.js` | workflows: `commons-clickthrough.yml` | — |
 | `scripts/commons_clickthrough.json` | modules: `scripts/commons_clickthrough.js` | — |
+| `scripts/cor_drop_intake.py` | workflows: `cor-wave-intake.yml` | — |
 | `scripts/cpl_funding.js` | modules: `scripts/build_funding_faq.js` | — |
 | `scripts/daily_build.sh` | workflows: `daily-dashboard.yml` | — |
 | `scripts/daily_gate.sh` | workflows: `daily-dashboard.yml` | — |
@@ -1270,7 +1274,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `scripts/library_publish.py` | workflows: `library-publish.yml` | — |
 | `scripts/publish_skyview_desc_shards.sh` | workflows: `daily-dashboard.yml`, `skyview-desc-shards.yml` | — |
 | `scripts/queue_status.py` | workflows: `harvest-gap-census.yml` | — |
-| `scripts/repo_size_guard.py` | workflows: `js-tests.yml`, `repo-size-guard.yml` | — |
+| `scripts/repo_size_guard.py` | workflows: `cor-wave-intake.yml`, `js-tests.yml`, `repo-size-guard.yml` | — |
 | `scripts/stamp_asset_versions.py` | workflows: `pages.yml` | — |
 | `scripts/supabase_migrate.py` | workflows: `supabase-migrate.yml` | — |
 | `scripts/tab_review_sheet/fs/capture.json` | none found | modules: `scripts/tab_review_sheet/capture.js` |
@@ -1280,7 +1284,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `sierra/art/fetched.json` | none found | scripts: `scripts/fetch_sierra_art.py` · committed by: `sierra-art-fetch.yml` |
 | `sierra/art/manifest.json` | tabs: `first-light` | — |
 | `sierra/index.html` | scripts: `scripts/ui_pass.py` | — |
-| `sierra/sidebar.js` | tabs: `cpl-pathways`, `library`, `sierra-training` · pages: `fact-sheet/index.html`, `funding-model/index.html`, `library/adding-cpl-coordinator-noncredit-lead-to-map-mwauxci5/index.html`, `library/adopt/index.html`, `library/adult-ed-cpl-starting-points/index.html`, `library/cable-splicer-cpl-opportunities-mwmo31a1/index.html`, `library/chancellor-summit-address/index.html`, `library/college-collections-plan/index.html`, `library/cpl-initiative-overview/index.html`, `library/cpl-opportunity/index.html`, `library/dsp-credit-starting-points/index.html`, `library/ell-healthcare-pathways-cpl-starting-points/index.html`, `library/ell-iet-cpl-starting-points/index.html`, `library/index.html`, `library/jst-how-to-obtain-and-upload-to-map-mwdq6m67/index.html`, `library/noncredit-to-credit-how-noncredit-learning-can-result-in-cre-mw53clp5/index.html` | — |
+| `sierra/sidebar.js` | tabs: `cpl-pathways`, `library`, `sierra-training` · pages: `fact-sheet/index.html`, `funding-model/index.html`, `library/adding-cpl-coordinator-noncredit-lead-to-map-mwauxci5/index.html`, `library/adopt/index.html`, `library/adult-ed-cpl-starting-points/index.html`, `library/cable-splicer-cpl-opportunities-mwmo31a1/index.html`, `library/chancellor-summit-address/index.html`, `library/college-collections-plan/index.html`, `library/cpl-initiative-overview/index.html`, `library/cpl-opportunity/index.html`, `library/cpl-pathways-partners-ppm-cvc-assist/index.html`, `library/dsp-credit-starting-points/index.html`, `library/ell-healthcare-pathways-cpl-starting-points/index.html`, `library/ell-iet-cpl-starting-points/index.html`, `library/index.html`, `library/jst-how-to-obtain-and-upload-to-map-mwdq6m67/index.html`, `library/noncredit-to-credit-how-noncredit-learning-can-result-in-cre-mw53clp5/index.html` | — |
 | `sierra/sierra.js` | pages: `sierra/index.html` | — |
 | `sierra_training.js` | pages: `CPL_Dashboard.html` | — |
 | `sierra_wording_check.js` | tabs: `sierra-training` | — |
@@ -1367,12 +1371,14 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/commons_handover_sql_proof.py` | workflows: `js-tests.yml` | — |
 | `tests/commons_status_build_test.py` | workflows: `js-tests.yml` | — |
 | `tests/context_budget_test.py` | workflows: `js-tests.yml` | — |
+| `tests/cor_drop_intake_test.py` | workflows: `cor-wave-intake.yml`, `js-tests.yml` | — |
 | `tests/cor_still_needed_test.py` | workflows: `js-tests.yml` | — |
+| `tests/cor_wave_intake_workflow_test.py` | workflows: `js-tests.yml` | — |
 | `tests/cor_wave_merge_rule_test.py` | workflows: `js-tests.yml` | — |
 | `tests/course_id_route_test.py` | workflows: `js-tests.yml` | — |
 | `tests/course_outcomes_header_fix_test.py` | workflows: `js-tests.yml` | — |
 | `tests/course_outcomes_load_test.py` | workflows: `js-tests.yml` | — |
-| `tests/course_outcomes_objectives_standing_test.py` | workflows: `course-outcomes-load.yml`, `js-tests.yml` | — |
+| `tests/course_outcomes_objectives_standing_test.py` | workflows: `cor-wave-intake.yml`, `course-outcomes-load.yml`, `js-tests.yml` | — |
 | `tests/course_outcomes_read_test.py` | workflows: `js-tests.yml` | — |
 | `tests/course_outline_census_test.py` | workflows: `js-tests.yml` | — |
 | `tests/course_outline_index_test.py` | workflows: `js-tests.yml` | — |
@@ -1421,6 +1427,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/esl_relevel_bands_test.py` | workflows: `js-tests.yml` | — |
 | `tests/esl_sheet_apply_test.py` | workflows: `js-tests.yml` | — |
 | `tests/eths_remint_test.py` | workflows: `js-tests.yml` | — |
+| `tests/every_pr_merge_rule_test.py` | workflows: `js-tests.yml` | — |
 | `tests/every_test_runs_test.py` | workflows: `js-tests.yml` | — |
 | `tests/exhibit_blocker_rules_test.py` | workflows: `js-tests.yml` | — |
 | `tests/exhibit_reanalysis_checks_test.py` | workflows: `js-tests.yml` | — |
@@ -1502,6 +1509,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/mq_title5_rename_test.py` | workflows: `js-tests.yml` | — |
 | `tests/mq_view_test.py` | workflows: `js-tests.yml` | — |
 | `tests/mtsac_slo_read_test.py` | workflows: `js-tests.yml` | — |
+| `tests/nc_subject_saves_test.py` | workflows: `js-tests.yml` | — |
 | `tests/next_slo_colleges_test.py` | workflows: `js-tests.yml` | — |
 | `tests/no_hard_gates_guard_test.py` | workflows: `js-tests.yml` | — |
 | `tests/noncredit_catalogs_filing_test.py` | workflows: `js-tests.yml` | — |
@@ -1509,6 +1517,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/noncredit_subject_titles_test.py` | workflows: `js-tests.yml` | — |
 | `tests/occupation_matcher_stemming_test.py` | workflows: `js-tests.yml` | — |
 | `tests/orphan_parent_worklist_test.py` | workflows: `js-tests.yml` | — |
+| `tests/outcome_read_order_test.py` | workflows: `js-tests.yml` | — |
 | `tests/outline_hunt_test.py` | workflows: `js-tests.yml` | — |
 | `tests/pages_allowlist.test.js` | workflows: `js-tests.yml` | — |
 | `tests/partner_crosswalk_test.py` | workflows: `js-tests.yml` | — |
@@ -1521,6 +1530,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/probe_lifecycle_checks_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_certs_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_confidence_bar_s752_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_confidence_confirm_s758_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_course_graph_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_courses_build_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_discontinued_test.py` | workflows: `js-tests.yml` | — |
@@ -1648,6 +1658,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/program_record_verdicts_sql_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_renumbers_s740_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_renumbers_s742_sjcc_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_renumbers_s758_elcamino_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_acalog_pins_s742_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_cheap_piles_s683_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_college_test.py` | workflows: `js-tests.yml` | — |
@@ -1672,8 +1683,10 @@ collapse to one `<date>` family so writer and reader edges join.
 | `tests/program_requirements_lever_pins_s739b_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_named_gaps_s703_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_ohlone_pins_s703_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_requirements_oracle_suspect_s758_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_pdf_numbers_after_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_pilot_test.py` | workflows: `js-tests.yml` | — |
+| `tests/program_requirements_pin_check_s758_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_pin_plural_s742_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_pins_s703_test.py` | workflows: `js-tests.yml` | — |
 | `tests/program_requirements_pins_s741_test.py` | workflows: `js-tests.yml` | — |
@@ -1920,6 +1933,7 @@ collapse to one `<date>` family so writer and reader edges join.
 | `stuartk.com` | tabs: `library` |
 | `studentrcc.sharepoint.com` | tabs: `library` · modules: `a11y.config.js` · pages: `CPL_Dashboard.html` |
 | `stuk.github.io` | tabs: `library` |
+| `taftcollege.smartcatalogiq.com` | scripts: `kb/_catalog_check_round.py` |
 | `westhillscollege.com` | tabs: `map-queue`, `map-users` |
 | `westvalley.elumenapp.com` | scripts: `kb/_course_outline_census.py` |
 | `www.apprenticeship4you.com` | tabs: `coci-lookup` |
@@ -2033,5 +2047,5 @@ check these BY HAND before trusting an absence:
 - `kb/_row_audit_prune.py`
 - `scripts/supabase_migrate.py`
 
-Coverage: 119 Supabase tables · 68 RPCs · 16 edge functions · 1467 file
-datasets · 205 external services · 765 consumers · 77 workflows · 41 tabs.
+Coverage: 119 Supabase tables · 68 RPCs · 16 edge functions · 1480 file
+datasets · 206 external services · 769 consumers · 78 workflows · 41 tabs.
