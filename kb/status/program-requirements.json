@@ -13,7 +13,7 @@
   },
   "calls": [
     {
-      "title": "Monterey Peninsula is parked: what would turn it back on",
+      "title": "Monterey Peninsula was parked: Sam turned it back on",
       "text": "Under the stopping rule you set on Oct 30, the queue parks a college once two sessions in a row each move fewer than 3% of its programs to passing (6 of 197 here). Monterey Peninsula qualified: S584 moved none and S590 moved one, Global Studies AA-T 37243, on the catalog's words for transfer degrees. It stands at 184 passing, with the reread posted. Three of the records still failing need a change to the reader, and the session has written each one up: American Sign Language 39266 prints a pair of alternatives joined by an ampersand; Hospitality 41831 prints 'Any List A course not already selected', which the reader drops; Nursing 03633 prints Humanities and Ethnic Studies lines the reader does not keep. A fourth, Anthropology 32033, stays as printed, because the catalog's own total counts List C at 4 units. The queue turns the college back on when the reader learns those three shapes, when its 2027-28 catalog loads, or when you say so. If you want it read on now, as you asked for Glendale on Nov 2, write that in the note and press Mark done; the next scheduled session takes it first.",
       "if_no_reply": "Monterey Peninsula stays at 184 of 197, and the queue moves to the college with the next largest gap.",
       "view": {
@@ -25,7 +25,7 @@
       "answer": {
         "by": "Sam",
         "at": "2026-11-06",
-        "words": "marked done on the Commons: \"keep going to get everything you can and we'll handle the outliers afterward\". Every Monterey Peninsula program is found, so S594 read it as his Nov 2 ruling for Glendale: the 13 failing records wait for the outlier pass after the harvest, and the sweep keeps to colleges with missing records."
+        "words": "marked done on the Commons: \"keep going to get everything you can and we'll handle the outliers afterward\". Every Monterey Peninsula program is found, so S594 read it as his Nov 2 ruling for Glendale: the 13 failing records wait for the outlier pass after the harvest, and the sweep keeps to colleges with missing records. On November 28 Sam said Monterey Peninsula and Los Angeles Valley were already unparked; the gap census parks none of its programs."
       }
     },
     {
@@ -42,7 +42,7 @@
       }
     },
     {
-      "title": "Glendale is parked: what would turn it back on",
+      "title": "Glendale was parked: Sam turned it back on",
       "text": "Under the stopping rule you set on Oct 30, the queue parks a college once two sessions in a row each move fewer than 3% of its programs to passing. Glendale qualified: S526 and S527 each moved 5 of 226 (2.2%). It stands at 115 passing; 46 records sum to a different total than the catalog prints, and 65 still miss a course's units. Either of two things from you turns it back on. First, a structured export: ask Glendale's curriculum office for every active program's required courses with their units, as a spreadsheet from their curriculum system, and attach it in any Claude session. Second, a contact: name someone in Glendale's curriculum office who can say which printed totals are wrong, and the queue drafts the questions for you to send. Glendale's 2026-2027 catalog will restart it without you. When you have done one, write what you did in the note and press Mark done; the next scheduled session takes it first.",
       "if_no_reply": "Glendale stays at 115 of 226, and the queue moves to the college with the next largest gap.",
       "view": {
@@ -58,7 +58,7 @@
       }
     },
     {
-      "title": "Los Angeles Valley is parked: what would turn it back on",
+      "title": "Los Angeles Valley was parked: Sam turned it back on",
       "text": "Under the stopping rule you set on Oct 30, the queue parks a college once two sessions in a row each move fewer than 3% of its programs to passing. Los Angeles Valley qualified: S533 moved 2 of 215 and S534 moved 4. It stands at 202 passing. Of the 13 left, 9 sum to a different total than the catalog prints and 4 lack a figure; several point a list at \"any course not used in List A\", and two STEM programs print 18-21 over lists that add to 15-21. Either of two things from you turns it back on. First, a structured export: ask Los Angeles Valley's curriculum office for every active program's required courses with their units, as a spreadsheet from their curriculum system, and attach it in any Claude session. Second, a contact: name someone in its curriculum office who can say which printed totals are right, and the queue drafts the questions for you to send. Its 2027-2028 catalog will restart it without you. When you have done one, write what you did in the note and press Mark done; the next scheduled session takes it first.",
       "if_no_reply": "Los Angeles Valley stays at 202 of 215, and the queue moves to Monterey Peninsula, the college with the next largest gap.",
       "view": {
@@ -70,7 +70,7 @@
       "answer": {
         "by": "Sam",
         "at": "2026-11-02",
-        "words": "Marked done on Program Requirements (22:55Z): \"Let's keep going with LA Valley and handle the discrepancies after all data is harvested.\" The queue unparks the college and reads on; the discrepancies wait until the harvest is complete."
+        "words": "Marked done on Program Requirements (22:55Z): \"Let's keep going with LA Valley and handle the discrepancies after all data is harvested.\" The queue unparks the college and reads on; the discrepancies wait until the harvest is complete. On November 28 Sam said Los Angeles Valley and Monterey Peninsula were already unparked; the gap census parks none of its programs."
       }
     },
     {
@@ -1320,6 +1320,13 @@
       "colleges": 118,
       "gaps_noted": 1881,
       "counting_change": "The census's rules for a gap noted or a confidence bar widened (Sam, November 28): programs collected with a gap noted went from 696 to 1,881 while complete rose 17."
+    },
+    {
+      "day": "2026-12-01",
+      "active": 20282,
+      "complete": 15739,
+      "colleges": 118,
+      "gaps_noted": 2072
     }
   ],
   "next_run": {

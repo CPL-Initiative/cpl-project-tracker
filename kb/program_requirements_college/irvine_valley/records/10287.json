@@ -1,0 +1,437 @@
+{
+ "college": "Irvine Valley College",
+ "control_number": "10287",
+ "shape": "degree",
+ "title": "European History",
+ "award": "A.A. Degree",
+ "source_url": "https://irvine.curriqunet.com/Catalog/iq/48959/49229/51413",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7433,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7433,
+    "output_tokens": 2341,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2341,
+  "output_tokens_details": {
+   "thinking_tokens": 427
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.07655,
+ "ms": 23252,
+ "seconds": 23.9,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 27,
+   "codes": [
+    "ARTH25",
+    "ARTH26",
+    "ARTH29",
+    "ARTH30",
+    "ENGL20",
+    "ENGL21",
+    "ENGL42",
+    "ENGLC1001",
+    "HIST1",
+    "HIST10",
+    "HIST11",
+    "HIST2",
+    "HUM2",
+    "HUM22",
+    "HUM3",
+    "LIT40",
+    "LIT41",
+    "LIT43",
+    "LIT46",
+    "PHIL1",
+    "PHIL10",
+    "PHIL11",
+    "PHIL5",
+    "POLS4",
+    "POLS5",
+    "PS5",
+    "RD74"
+   ],
+   "flagged": [
+    "ARTH25",
+    "ARTH26",
+    "ARTH29",
+    "ARTH30",
+    "ENGL20",
+    "ENGL21",
+    "ENGL42",
+    "ENGLC1001",
+    "HIST1",
+    "HIST10",
+    "HIST11",
+    "HIST2",
+    "HUM2",
+    "HUM22",
+    "HUM3",
+    "LIT40",
+    "LIT41",
+    "LIT43",
+    "LIT46",
+    "PHIL1",
+    "PHIL10",
+    "PHIL11",
+    "PHIL5",
+    "POLS4",
+    "POLS5",
+    "PS5",
+    "RD74"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    19.0,
+    19.0
+   ],
+   "stated": [
+    19.0,
+    19.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 4,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "European History - A.A. Degree",
+   "measure": "units",
+   "total_units": {
+    "min": 19,
+    "max": 19
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students in the history program will be able to identify multiple causes of events and historical processes, adn will be able to describe and analyze histoircal contexts of events, ideas and/or social and cultural practices.",
+    "Students in the history program will be able to comprehend and criticize established scholarly methods in investigating and interpreting the past.",
+    "Students in the history program will be able to locate, interpret, and analyze primary and secondary sources relevant to research questions.",
+    "Students in the history program will be able to analyze and interpret priamry sources (texts, artifacts, images, etc.)."
+   ],
+   "careers": [
+    "law",
+    "education",
+    "communications",
+    "governmental affairs"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Complete the following courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 16,
+     "max": 16
+    },
+    "courses": [
+     {
+      "code": "HIST 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HIST 11",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL C1001",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Complete one of the following courses:",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "HUM 2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUM 3",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "HUM 22",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 10",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 11",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Recommended Electives:",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 0,
+     "max": 0
+    },
+    "courses": [
+     {
+      "code": "ARTH 25",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTH 26",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTH 29",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ARTH 30",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 20",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 21",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LIT 40",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LIT 41",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "ENGL 42",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LIT 43",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "LIT 46",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 1",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PHIL 5",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "POLS 5",
+        "units": 3,
+        "catalog_addition": true
+       },
+       {
+        "code": "PS 5",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS 4",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "RD 74",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The state's Program Course File lists no courses for this program; every course is recorded as a catalog addition.",
+   "Total units 19.0 printed as 'Total : 19.0' (16 required + 3 from choice block); recommended electives block prints 'Units: 0.0' and does not count toward the total.",
+   "PHIL 5 is printed as '( same as POLS 5 , PS 5 )' — cross-listed courses recorded as alternatives with the 3.0 units printed beside PHIL 5.",
+   "Several courses are marked '( Archive )' in the catalog: HUM 22, ARTH 25, ARTH 26, ARTH 29, ARTH 30, LIT 40, LIT 41, LIT 43, RD 74; reviewer may wish to confirm they remain valid options.",
+   "The learning outcomes are written for 'the history program' as a whole and appear shared with the American History emphasis; recorded here as printed, including original typos ('adn', 'histoircal', 'priamry').",
+   "No general education pattern or degree total is printed on the page."
+  ]
+ },
+ "extracted_run": "46590378324",
+ "catalog_year": "2026-2027"
+}

@@ -188,6 +188,35 @@ try:
     # Sam's ruling (relayed by COBIx on #3111, 2026-11-12; sam-glendale-unpark-2026-11-12): Glendale is read again,
     # so the default list parks it no longer, and its programs take the causes their own records carry.
     check("Glendale Community College" not in G.PARKED, "Glendale is unparked (Sam, 2026-11-12)")
+    # Sam unparked Los Angeles Valley and Monterey Peninsula, and the census still tagged 16 and 19 of their programs
+    # parked until S752 (r-unpark-lavc-monterey-sam-2026-11-28); Los Medanos left the list the same day. Each is
+    # pinned by name, and the default census marks no program of theirs parked. (Ported from 579a3a24, S757 night.)
+    for unparked in ("Los Angeles Valley College", "Monterey Peninsula College", "Los Medanos College"):
+        check(unparked not in G.PARKED, "%s is unparked (Sam, 2026-11-28)" % unparked)
+        ru = G.census(universe + [{"college": unparked, "control_number": "UP1"}], committed, live, registry,
+                      closed_now)
+        up1 = next((p for p in ru["programs"] if p["control_number"] == "UP1"), {})
+        check(bool(up1) and "parked" not in up1 and up1.get("cause") != "parked_college",
+              "on the default list a %s program carries no parked tag" % unparked)
+    # The check that would have caught the stale tag: a park is a to-do on the status file (its todo_id carries
+    # "-parked-"), and Sam's answer on that to-do ("keep going") ends the park. A college whose park to-do carries an
+    # answer is never on the list, and the to-do's title says so: the Commons decision record prints the title
+    # beside his answer, and "is parked" there read as a college still held (S759).
+    status_path = os.path.join(ROOT, "kb", "status", "program-requirements.json")
+    answered = []
+    if os.path.exists(status_path):
+        with open(status_path, encoding="utf-8") as fh:
+            for call in json.load(fh).get("calls") or []:
+                title = call.get("title") or ""
+                if "-parked-" in (call.get("todo_id") or "") and call.get("answer"):
+                    answered.append(title)
+    check(len(answered) >= 3, "the status file keeps the three answered park to-dos (%d)" % len(answered))
+    for title in answered:
+        check(" is parked" not in title and " was parked" in title,
+              "an answered park to-do's title is in the past tense: %r" % title[:60])
+        name = title.split(" was parked")[0].split(" is parked")[0]
+        check(not [c for c in G.PARKED if c.startswith(name)],
+              "%s's park to-do is answered, so the census parks it no longer" % name)
     r3 = G.census(universe + [{"college": "Glendale Community College", "control_number": "GL1"}],
                   committed, live, registry, closed_now)
     gl1 = next((p for p in r3["programs"] if p["control_number"] == "GL1"), {})

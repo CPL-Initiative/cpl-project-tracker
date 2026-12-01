@@ -47,7 +47,6 @@ def passage(rel, start, ends):
 
 
 SECTIONS = {
-    "CLAUDE.md": passage("CLAUDE.md", "  - **Every tracker PR (Sam, 2026-11-30", ["\n  - **", "\n- **", "\n## "]),
     "branch_policy.md": passage("docs/reference/branch_policy.md", "## Every tracker PR (Sam, 2026-11-30)", ["\n## "]),
     "cobix_pr_loop.md": passage("docs/reference/cobix_pr_loop.md", "- **Every tracker PR (Sam, 2026-11-30",
                                 ["\n- **", "\n## "]),
@@ -115,11 +114,18 @@ check("sam_rulings.md: he picked the option labeled COBIx's three",
 check("branch_policy.md: a public KB merge stays a hold", "a public KB merge stays a hold" in policy)
 
 claude_raw = raw("CLAUDE.md")
-check("CLAUDE.md hold list: a tracker PR is not the public KB hold",
-      " ".join(claude_raw.split()).count("standing holds: a public KB merge (for a tracker PR, only a migration apply, a "
-                                         "delete of college- or person-entered data and funding figures wait for Sam; "
-                                         "a go-live and data or memory writes merge on COBIx's check, below), funding "
-                                         "figures published to colleges") == 1)
+# Sam, 2026-12-01, 5:17 AM PT: only funding figures for colleges wait for him; CLAUDE.md carries the shortened rule
+# and its safety nets, and the older passages above stay as the 2026-11-30 record.
+NEW = passage("CLAUDE.md", "- **Only funding figures published to colleges wait for Sam (Sam, 2026-12-01", ["\n- **", "\n## "])
+check("CLAUDE.md: only funding figures published to colleges wait for Sam", bool(NEW))
+for part in ("migration apply", "college- or person-entered data", "backup table", "undo line", "hard stop",
+             "morning brief lists any change to people's saves", "#data-writes-the-safety-nets-sam-2026-12-01"):
+    check("CLAUDE.md safety net: %r" % part, part in NEW)
+merge = passage("CLAUDE.md", "- **Merge every PR you open on its gates", ["\n- **", "\n## "])
+for part in ("cobi-cto", "<!-- cobix -->", "No blockers", "never on silence", "another", "#every-tracker-pr-sam-2026-11-30"):
+    check("CLAUDE.md merge rule names %r" % part.replace("\n  ", " "), part in merge)
+check("CLAUDE.md hold list: for a tracker PR, only funding figures for colleges wait",
+      "for a tracker PR, only funding figures for colleges wait for Sam" in " ".join(claude_raw.split()))
 policy_raw = raw("docs/reference/branch_policy.md")
 check("branch_policy.md: the Commons section says it is superseded in scope",
       "*Superseded in scope for the merge itself by the every-tracker-PR rule above" in policy_raw)

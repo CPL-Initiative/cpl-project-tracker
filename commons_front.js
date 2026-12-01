@@ -248,16 +248,19 @@
        the four references curated each day, summed, on the same 30 days; a day with no pair of counts is no figure. */
     var days = [];
     for (var dn = lastN - DAYS + 1; dn <= lastN; dn++) {
-      var any = false, sum = 0, bar = 0, rule = [];
+      var any = false, anyD = false, sum = 0, sumD = 0, bar = 0, rule = [];
       CUR_REFS.forEach(function (R) {
         var a = v(dn - 1, R.key), b = v(dn, R.key);
         if (!a || !b) return;
         any = true;
+        if (!R.credit) anyD = true;
         var c = Math.max(0, (b[0] - a[0]) + Math.max(0, a[1] - b[1])), why = curRule(dn, R.key);
-        if (why && c > 0) { bar += c; rule.push(why + " (" + fmt(c) + " " + R.name + ")"); } else sum += c;
+        if (why && c > 0) { bar += c; rule.push(why + " (" + fmt(c) + " " + R.name + ")"); } else { sum += c; if (!R.credit) sumD += c; }
       });
-      /* vp: what was curated (the pace, the trend and the date); v: what is drawn, the counting change included. */
-      days.push({ n: dn, vp: any ? sum : null, v: any ? sum + bar : null, bar: bar, rule: rule.join("; ") });
+      /* vp: what was curated (the chart, the 7-day figure and the trend); v: what is drawn, the counting change included;
+         vd: what the four dated references curated, the pace behind the date, so a credit-only reference (subject work)
+         never moves it (Sam, 2026-11-30, 1:55 PM PT). */
+      days.push({ n: dn, vp: any ? sum : null, vd: anyD ? sumD : null, v: any ? sum + bar : null, bar: bar, rule: rule.join("; ") });
     }
     var left = open.reduce(function (s, r) { return s + r.remaining; }, 0);
     var need = day != null && day > lastN ? left / (day - lastN) : null;
@@ -336,7 +339,12 @@
     var slo7 = ocLast != null && PRG().windows ? PRG().windows(sloMap, ocLast) : null;
     var two = [], seenRule = false;
     for (var tn = lastN - DAYS + 1; tn <= lastN; tn++) {
-      var a = hd[tn], b = hd[tn - 1], cRise = a && b ? Math.max(0, a.complete - b.complete) : null;
+      /* A day's rise is against the closest earlier day that has a count, within 7 days (the pace rule's own reach,
+         commons_program_records.js): a day the census missed is no figure, and the next day carries the rise since
+         the last count, so a missed day never blanks the 7-day pace (COBIx on #3371; the Dec 1 census had no Nov 30). */
+      var a = hd[tn], b = null;
+      for (var bk = tn - 1; a && !b && bk >= tn - 7; bk--) b = hd[bk] || null;
+      var cRise = a && b ? Math.max(0, a.complete - b.complete) : null;
       var gA = a ? (typeof a.gaps_noted === "number" ? a.gaps_noted : 0) : null, gB = b ? (typeof b.gaps_noted === "number" ? b.gaps_noted : 0) : null;
       /* A rule day is one the headline marks counting_change (Nov 28, Nov 29), never any day the gap-noted count rose:
          a program collected with a gap on an ordinary day is collection, and stays in the pace. */
@@ -355,7 +363,7 @@
       if (rule) seenRule = true;
     }
     var w7 = 0, w7ok = R.fromN != null;
-    if (w7ok) for (var wn = R.fromN + 1; wn <= lastN; wn++) { var tw = two.filter(function (q) { return q.n === wn; })[0]; if (!tw || tw.vp == null) { w7ok = false; break; } w7 += tw.vp; }
+    if (w7ok) for (var wn = R.fromN + 1; wn <= lastN; wn++) { var tw = two.filter(function (q) { return q.n === wn; })[0]; if (tw && !hd[wn]) continue; if (!tw || tw.vp == null) { w7ok = false; break; } w7 += tw.vp; }
     var pace7 = w7ok ? w7 / (lastN - R.fromN) : null, projDoneN = pace7 > 0 ? lastN + Math.ceil(R.left / pace7) : null;
     var days = [];
     for (var n = lastN - DAYS + 1; n <= lastN; n++) {
@@ -1008,8 +1016,10 @@
   function curationChart(M) {
     var Q = M.curation;
     if (!Q.days || !Q.days.length) return p(["The daily curation chart is TBA: the daily series of the Commons references could not be read."], "cmf-muted");
-    /* The pace, the trend and the date read vp, so a counting-change day's amount stays out of all three. */
-    var cvals = Q.days.filter(function (d) { return d.vp != null; }), c30 = cvals.length ? cvals.reduce(function (s, d) { return s + d.vp; }, 0) / cvals.length : null;
+    /* The pace, the trend and the date leave a counting-change day's amount out. The 30-day pace behind the date reads
+       vd, the four dated references alone, so subject work (credit only) adds to the chart and the 7-day figure and
+       never moves the date. */
+    var cvals = Q.days.filter(function (d) { return d.vd != null; }), c30 = cvals.length ? cvals.reduce(function (s, d) { return s + d.vd; }, 0) / cvals.length : null;
     var last7 = Q.days.slice(-7), c7ok = last7.every(function (d) { return d.vp != null; }), c7 = c7ok ? last7.reduce(function (s, d) { return s + d.vp; }, 0) / 7 : null;
     var ruleDays = Q.days.filter(function (d) { return d.bar > 0; });
     var ruleWords = ruleDays.length ? " Counting-change days are drawn with an asterisk and stay out of the pace, the trend and the date: " + ruleDays.map(function (d) { return shortDay(d.n) + ", " + d.rule; }).join("; ") + "." : "";

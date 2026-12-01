@@ -53,3 +53,26 @@ related:
   without it the ban forbids *credit for prior learning*). **A rendered-text
   ban covers only the branches a fixture paints** — `cpl_funding_earn_retired`
   reads the source, and is what caught the CSV header no DOM test can see.
+
+
+## Moved from CLAUDE.md (S760, 2026-12-01)
+
+Verbatim, as `CLAUDE.md` carried it until S760 trimmed it under its 60,000-byte budget. `CLAUDE.md` keeps the
+short rule and a link here.
+
+### The funding vocabulary as CLAUDE.md carried it
+
+- **Funding vocabulary — CCC norms, not business norms (Sam, 2026-08-31 to
+  09-28; his words, dates and the guards:
+  [`funding_vocabulary`](docs/reference/funding_vocabulary.md)).** Say
+  **funding**, never "money" or "pool" (identifiers and the name "one-pool"
+  stay); the per-institution figure is the **max award**. *Allocated* when the
+  CO awards it, *expended* when a college spends it: check the subject.
+  *Restricted* (not "fenced"), *redirect* (not "absorb"), *brought up to the
+  minimum* (not "topped up"); never "double count" or "on its face". Never the
+  concept of advances or a not-yet-live data feed, anywhere rendered; an
+  unmeasured metric shows **TBA**, never "no data yet". No *draw*, *unspent*,
+  *the dollars*, or a college *earning* funding (a student earning credit
+  stays): a measure **counts toward** funding, a college **qualifies for** its
+  award, the result is **demonstrated**, the rest is **remaining**; award cells
+  say *qualifying*. Prose only, never identifiers. `cpl_funding_calm` enforces.

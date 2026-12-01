@@ -56,6 +56,32 @@ What each write shape requires of its receipt:
    table feeds the dashboard (`docs/reference/mid_lifecycle.md` has the
    worked atomic-land pattern).
 
+## The runner's safety nets (Sam, S760, 2026-12-01)
+
+Sam's ask: *"each migration runs in one transaction, the affected rows are backed up first, and it rolls back if the
+rows touched don't match the declared count or if it drops or truncates a table."* `scripts/supabase_migrate.py`, the
+step `supabase-migrate.yml` runs, applies every committed migration that way. It reads no SQL to find the writes. The
+database reports them.
+
+- **The header.** A file that inserts, updates or deletes rows in an existing table names each such table and the rows
+  it touches there in all: `-- declared-rows: public.kb_curation 373`, one line per table. A file that writes no rows
+  needs no header. A table rewrite the file means (an `ALTER COLUMN ... TYPE`) is named with `-- rewrites: public.t`.
+- **One transaction.** The runner adds its own `begin;` and `commit;`. A file with its own transaction control is
+  refused before it runs.
+- **A backup first.** Each declared table gets `<table>_backup_m<version>` and a temporary BEFORE UPDATE OR DELETE row
+  trigger that copies each old row there, with `_op` and `_at`, before the row changes. An upsert, a MERGE, a
+  function's writes and dynamic SQL are backed up the same way. An empty backup table is dropped. One that holds rows
+  stays as the undo's source, and the receipt names it.
+- **Rolled back, whole,** when a declared table's rows touched (from `pg_stat_xact_user_tables`, its partitions
+  included) differ from the declared count; when a table the header does not name was written; when the backup holds
+  fewer rows than were updated and deleted; when a table that existed before the file is gone after it (`DROP TABLE`,
+  `DROP SCHEMA`); or when its storage was replaced (`TRUNCATE`, or a rewrite the header does not name). Tables the file
+  creates are its own to fill and drop. A dynamic or function-made drop, truncate or write is caught the same way.
+- **The undo.** A delete restores from the backup table (`insert into t select <columns> from t_backup_m<version> where
+  _op = 'DELETE'`); an update restores the old values by key; an insert is a cohort delete, as above.
+
+`tests/supabase_migrate_test.py` runs each case against a real Postgres (CI's runner starts one).
+
 ## Boundaries
 
 - **`cpl_memory` rows are never rolled back by delete** — supersede, or file

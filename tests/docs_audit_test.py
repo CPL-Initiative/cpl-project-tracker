@@ -137,6 +137,14 @@ check("R2: an always_loaded file over budget fires",
       da.rule_oversized_doc({"lane": "always_loaded", "bytes": 88_546, "path": "CLAUDE.md"}) is not None)
 check("R2: the same byte count is fine in the lessons lane",
       da.rule_oversized_doc({"lane": "lessons", "bytes": 88_546, "path": "docs/x_lessons.md"}) is None)
+# Sam, S760 (2026-12-01): the CLAUDE.md size check flags and never blocks a PR. The budget lives only in this audit,
+# a report; no workflow runs it with --strict, and no workflow step reads CLAUDE.md's size.
+import glob as _glob, re as _re2  # noqa: E401,E402
+_wf = {f: open(f, encoding="utf-8").read() for f in _glob.glob(os.path.join(ROOT, ".github", "workflows", "*.yml"))}
+check("R2: the always_loaded budget flags, never blocks: no workflow runs the audit with --strict",
+      not [f for f, t in _wf.items() if _re2.search(r"_docs_audit\.py[^\n]*--strict", t)])
+check("R2: no workflow step measures CLAUDE.md's size",
+      not [f for f, t in _wf.items() if _re2.search(r"(wc -c|stat |getsize|st_size)[^\n]*CLAUDE\.md", t)])
 
 # ── R4 — a frontmatter field used as a changelog ──────────────────────────
 check("R4: fires on a chained `prior:` log",

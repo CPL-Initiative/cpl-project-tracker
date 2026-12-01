@@ -146,6 +146,8 @@ at the top of each piece of work so Sam can change the dial before it runs.
   `p-one-pending-run-per-branch-s714`, where Cosumnes River's read was canceled before it ran).
 - Dispatch with `actions_run_trigger` (ref `main`, the inputs its `workflow_dispatch` names), read the run with
   `actions_get`, pull its receipt, and confirm with one aggregate live count before telling COBIx or Sam it landed.
+*Superseded in part (Sam, 2026-12-01, 5:17 AM PT): only funding figures for colleges still wait for Sam; a migration apply and a delete merge on the check behind the safety nets ([`branch_policy`](branch_policy.md#data-writes-the-safety-nets-sam-2026-12-01)).*
+
 - Every tracker PR may merge on a green `test` plus COBIx's check (a `cobi-cto` comment containing `<!-- cobix -->`,
   "No blockers", and the current head SHA; Sam, 2026-11-30, 1:55 PM PT, confirmed in session, the afternoon of 2026-11-30). An
   older SHA, a comment listing blockers, or another login is not the check; never merge on silence. A data load
