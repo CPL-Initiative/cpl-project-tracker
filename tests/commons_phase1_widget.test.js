@@ -190,6 +190,17 @@ function sidebarRows(x) {
   check("(8) ⭐ weight 400 throughout; the one bold is the table's ETA dates", inWidget.some((r) => /^\.cmf-eta\.cmf-eta-two, \.cmf-eta\.cmf-eta-two \*$/.test(r.sel) && /font-weight:400 !important/.test(r.body))
     && bolds.length === 1 && /td\.cmf-eta-cell/.test(bolds[0]), bolds);
 
+  // (10) a day the census missed (2026-12-01 was written with no Nov 30): the day is no figure, the next day carries
+  // the rise since the last count, and the 7-day pace and its line still draw (COBIx on #3371)
+  const GAP = JSON.parse(JSON.stringify(PR)), gapDay = new Date((lastN - 1) * 86400000).toISOString().slice(0, 10);
+  GAP.headline = GAP.headline.filter((h) => h.day !== gapDay);
+  const g = load({ "kb/status/program-requirements.json": GAP }); await g.M.boot(); await settle();
+  const gStat = Array.from(g.d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[0].cells).map(txt), gRows = sidebarRows(g);
+  const gPrev = GAP.headline[GAP.headline.length - 2], gLast = GAP.headline[GAP.headline.length - 1];
+  check("(10) ⭐ a missed census day never blanks the 7-day pace or its line", /^[\d,]+\/d$/.test(gStat[3]) && !!g.d.querySelector("#cmf-eta-collect .cmf-plot line.cmf-l-pace7"), gStat[3]);
+  check("(10) the missed day reads no count, and the next day's Complete is the rise since the last count",
+    gRows.length === 30 && gRows[28].Day === shortDay(lastN - 1) && gRows[28].Drawn === "no count" && gRows[29].Complete === fmt(Math.max(0, gLast.complete - gPrev.complete)), [gRows[28], gRows[29]]);
+
   let fail = 0;
   results.forEach(([n, ok, info]) => { console.log((ok ? "ok   " : "FAIL ") + n + (ok || info === undefined ? "" : "\n       " + JSON.stringify(info))); if (!ok) fail++; });
   console.log((results.length - fail) + "/" + results.length + " checks passed");
