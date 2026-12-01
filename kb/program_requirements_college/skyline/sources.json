@@ -4,12 +4,23 @@
   "title": "Accounting",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/accounting-as.php",
+   "title": "Accounting AS Degree Program",
+   "h1": " Accounting Associate in Science Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3935,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -22,7 +33,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -72,12 +84,23 @@
   "title": "Automotive Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/automotive-technology-as.php",
+   "title": "Automotive Technology AS Degree Program",
+   "h1": " Automotive Technology Associate in Science Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 8982,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -90,7 +113,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -98,12 +122,23 @@
   "title": "Art",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/art-aa.php",
+   "title": "Art AA Degree Program",
+   "h1": " Art Associate in Arts Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5068,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -116,7 +151,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -124,12 +160,23 @@
   "title": "Music",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/music-aa.php",
+   "title": "Music AA Degree Program",
+   "h1": " Music Associate in Arts Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7134,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -142,7 +189,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -176,12 +224,23 @@
   "title": "English",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/english-aa.php",
+   "title": "English AA Degree Program",
+   "h1": " English Associate in Arts Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5287,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -194,7 +253,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -218,12 +278,23 @@
   "title": "Psychology",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/psychology-aa.php",
+   "title": "Psychology AA Degree Program",
+   "h1": " Psychology Associate in Arts Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3985,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -236,7 +307,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -260,12 +332,23 @@
   "title": "Cosmetology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/cosmetology-as.php",
+   "title": "Cosmetology AS Degree Program",
+   "h1": " Cosmetology Associate in Science Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4681,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -278,7 +361,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -286,12 +370,23 @@
   "title": "Natural Science",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/natural-science-as.php",
+   "title": "Natural Science AS Degree Program",
+   "h1": " Natural Science Associate in Science Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3066,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -304,7 +399,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -312,12 +408,23 @@
   "title": "Biotechnology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/biotechnology-as.php",
+   "title": "Biotechnology AS Degree Program",
+   "h1": " Biotechnology Associate in Science Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2656,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -330,7 +437,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -480,12 +588,23 @@
   "title": "Spanish",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/spanish-aa.php",
+   "title": "Spanish AA Degree Program",
+   "h1": " Spanish Associate in Arts Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3414,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -498,7 +617,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -506,12 +626,23 @@
   "title": "Surgical Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/surgical-technology-as.php",
+   "title": "Surgical Technology Associate in Science Degree Program",
+   "h1": " Surgical Technology Associate in Science Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6842,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -524,7 +655,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -532,12 +664,23 @@
   "title": "Allied Health Science",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/allied-health-science-as.php",
+   "title": "Allied Health Science AS Degree Program",
+   "h1": " Allied Health Science Associate in Science Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4359,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -550,7 +693,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -558,12 +702,23 @@
   "title": "Early Childhood Education",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/early-childhood-education-as.php",
+   "title": "Early Childhood Education AS Degree Program",
+   "h1": " Early Childhood Education Associate in Science Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6204,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -576,7 +731,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -584,12 +740,23 @@
   "title": "Paralegal: Legal Assistant",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/paralegal-legal-assistant-aa.php",
+   "title": "Paralegal, Legal Assistant AA Degree Program",
+   "h1": " Paralegal, Legal Assistant Associate in Arts Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4834,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -602,7 +769,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -626,12 +794,23 @@
   "title": "Automotive Technician",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/automotive-technician-as.php",
+   "title": "Automotive Technician AS Degree Program",
+   "h1": " Automotive Technician Associate in Science Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5922,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -644,7 +823,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -668,12 +848,23 @@
   "title": "Automotive Engines Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/automotive-engines-technology-ca.php",
+   "title": "Automotive Engines Technology Certificate of Achievement",
+   "h1": " Automotive Engines Technology Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4869,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -686,7 +877,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -694,12 +886,23 @@
   "title": "Automotive Drive Train Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/automotive-drive-train-technology-ca.php",
+   "title": "Automotive Drive Train Technology Certificate of Achievement",
+   "h1": " Automotive Drive Train Technology Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5264,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -712,7 +915,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -720,12 +924,23 @@
   "title": "Automotive Engine Performance Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/automotive-engine-performance-technology-ca.php",
+   "title": "Automotive Engine Performance Technology Certificate of Achievement",
+   "h1": " Automotive Engine Performance Technology Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5194,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -738,7 +953,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -746,12 +962,23 @@
   "title": "Automotive Advanced Engine Performance Technology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/automotive-advanced-engine-performance-technology-ca.php",
+   "title": "Automotive Advanced Engine Performance Technology Certificate of Achievement",
+   "h1": " Automotive Advanced Engine Performance Technology Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4970,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -765,7 +992,8 @@
     "title_share": 1.0,
     "heading_share": 1.0
    },
-   "took_from": "32337"
+   "took_from": "32337",
+   "self_test_score": 94
   }
  },
  {
@@ -825,12 +1053,23 @@
   "title": "Dance",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/dance-aa.php",
+   "title": "Dance AA Degree Program",
+   "h1": " Dance Associate in Arts Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 10953,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -844,7 +1083,8 @@
     "title_share": 1.0,
     "heading_share": 1.0
    },
-   "took_from": "46296"
+   "took_from": "46296",
+   "self_test_score": 94
   }
  },
  {
@@ -884,12 +1124,23 @@
   "title": "Physical Education",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/physical-education-aa.php",
+   "title": "Physical Education AA Degree Program",
+   "h1": " Physical Education Associate in Arts Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 11023,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -902,7 +1153,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -910,12 +1162,23 @@
   "title": "Automotive Electricity/Electronics",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/automotive-electricity-electronics-ca.php",
+   "title": "Automotive Electricity/Electronics Certificate of Achievement",
+   "h1": " Automotive Electricity/Electronics Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5179,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -928,7 +1191,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -936,12 +1200,23 @@
   "title": "Journalism",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/journalism-aa.php",
+   "title": "Journalism AA Degree Program",
+   "h1": " Journalism Associate in Arts Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4460,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -954,7 +1229,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -962,12 +1238,23 @@
   "title": "Network Engineering",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/network-engineering-as.php",
+   "title": "Network Engineering AS Degree Program",
+   "h1": " Network Engineering Associate in Science Degree Program",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4454,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -980,7 +1267,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -1180,12 +1468,23 @@
   "title": "Accounting",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/accounting-ca.php",
+   "title": "Accounting Certificate of Achievement",
+   "h1": " Accounting Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3447,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1198,7 +1497,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -1206,12 +1506,23 @@
   "title": "Business Administration",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/business-administration-ca.php",
+   "title": "Business Administration Certificate of Achievement",
+   "h1": " Business Administration Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4144,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1224,7 +1535,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -1342,12 +1654,23 @@
   "title": "Journalism",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/journalism-ca.php",
+   "title": "Journalism Certificate of Achievement",
+   "h1": " Journalism Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4256,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1360,7 +1683,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -1420,12 +1744,23 @@
   "title": "Network Engineering",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/network-engineering-ca.php",
+   "title": "Network Engineering Certificate of Achievement",
+   "h1": " Network Engineering Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4274,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1438,7 +1773,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -1530,12 +1866,23 @@
   "title": "Early Childhood Education",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/early-childhood-education-ca.php",
+   "title": "Early Childhood Education Certificate of Achievement",
+   "h1": " Early Childhood Education Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5028,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1548,7 +1895,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -1556,12 +1904,23 @@
   "title": "Paralegal: Legal Assistant",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/paralegal-legal-assistant-ca.php",
+   "title": "Paralegal, Legal Assistant Certificate of Achievement",
+   "h1": " Paralegal, Legal Assistant Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5233,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1574,7 +1933,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {
@@ -1598,12 +1958,23 @@
   "title": "Cosmetology",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.skylinecollege.edu/current/programs/cosmetology-ca.php",
+   "title": "Cosmetology Certificate of Achievement",
+   "h1": " Cosmetology Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4621,
+  "text_truncated": false,
   "catalog_lookup": {
    "result": "found",
    "page": {
@@ -1616,7 +1987,8 @@
     "award": "named",
     "title_share": 1.0,
     "heading_share": 1.0
-   }
+   },
+   "self_test_score": 94
   }
  },
  {

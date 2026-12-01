@@ -2,105 +2,23 @@
  "college": "Skyline College",
  "programs": 144,
  "with_closed_list": 58,
- "found": 45,
- "extracted": 48,
+ "found": 103,
+ "extracted": 79,
  "errors": 0,
  "passed_machine_checks": 42,
  "failed": {
-  "coverage": 5,
+  "coverage": 36,
   "invented": 0,
-  "arithmetic": 6,
+  "arithmetic": 8,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.06,
- "cost_usd_filed": 3.46,
- "cost_per_program": 0.072,
- "extract_calls": 1,
+ "cost_usd_run": 2.39,
+ "cost_usd_filed": 5.85,
+ "cost_per_program": 0.074,
+ "extract_calls": 31,
  "extract_failed": [],
  "not_found": [
-  {
-   "control_number": "32962",
-   "title": "Residential Energy Efficiency",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "near_miss": {
-    "url": "https://catalog.skylinecollege.edu/current/programs/residential-energy-efficiency-ca.php",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 10,
-    "why": "coarse net: the page's code tokens name 0 of 10 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1277,
-     "content": 9282,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "32964",
-   "title": "Solar Technology and Business",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "near_miss": {
-    "url": "https://catalog.skylinecollege.edu/current/programs/solar-technology-and-business-ca.php",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 10,
-    "why": "coarse net: the page's code tokens name 0 of 10 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1360,
-     "content": 9364,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "33044",
-   "title": "Entrepreneurship and Small Business Management in Energy Systems Technology",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.skylinecollege.edu/current/programs/entrepreneurship-and-small-business-management-in-energy-systems-technology-as.php",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 10,
-    "why": "coarse net: the page's code tokens name 0 of 10 listed courses",
-    "error": null,
-    "chars": {
-     "body": 1360,
-     "content": 9416,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
   {
    "control_number": "36255",
    "title": "Anesthesia Technology",
@@ -127,34 +45,6 @@
     "tab_panels": []
    },
    "status": "Active"
-  },
-  {
-   "control_number": "45267",
-   "title": "Business Management",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://catalog.skylinecollege.edu/current/programs/business-management-ca.php",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.783,
-    "body": 0.783,
-    "content": 0.783,
-    "net": 7,
-    "listed": 23,
-    "why": "coarse net: the page's code tokens name 7 of 23 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4419,
-     "content": 24261,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Approved"
   },
   {
    "control_number": "45600",
@@ -194,5 +84,19 @@
    "status": "Approved"
   }
  ],
- "run": "45798037585"
+ "run": "46590587809",
+ "kept_no_read": [
+  {
+   "control_number": "45600",
+   "title": "Early Childhood Education",
+   "award": "A.S. T Degree",
+   "method": "not_found",
+   "status": "Approved",
+   "why": "coarse net: the page's code tokens name 3 of 17 listed courses",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://catalog.skylinecollege.edu/current/programs-overview/associatestable.php",
+   "filed_run": "43968403561"
+  }
+ ]
 }
