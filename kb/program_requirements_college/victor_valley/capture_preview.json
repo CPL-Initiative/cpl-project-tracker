@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 219,
  "with_closed_list": 201,
- "started": "2026-11-20T12:38:21Z",
+ "started": "2026-12-01T08:14:36Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.vvc.edu/sitemap.xml",
@@ -26,205 +26,272 @@
  "banner_h1": null,
  "catalog_lookup": {
   "self_test": {
-   "tested": 163,
-   "hits": 153,
-   "recall": 0.939,
-   "false": 1,
-   "false_off_own": 1,
-   "false_no_claims": 1,
+   "tested": 172,
+   "hits": 163,
+   "recall": 0.948,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
    "shared": 6,
-   "false_matches": [
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "oracle_suspects": 2,
+   "oracle_suspect_matches": [
     {
-     "control_number": "04967",
-     "title": "Criminal Justice",
-     "page": "https://catalog.vvc.edu//degrees-certificates/criminal-justice/criminal-justice-as/"
+     "control_number": "04946",
+     "title": "Automotive Technology",
+     "award": "A.S. Degree",
+     "own_page": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-service-management-as/",
+     "own_h1": "Automotive Service Management, AS",
+     "found_page": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-technology-as/",
+     "found_h1": "Automotive Technology, AS",
+     "why": "the filed page names another program or award"
     },
     {
      "control_number": "04967",
      "title": "Criminal Justice",
      "award": "A.S. Degree",
-     "page": "https://catalog.vvc.edu//degrees-certificates/criminal-justice/criminal-justice-as/",
-     "h1": "Criminal Justice, AS"
+     "own_page": "https://catalog.vvc.edu//degrees-certificates/criminal-justice/",
+     "own_h1": "Criminal Justice",
+     "found_page": "https://catalog.vvc.edu//degrees-certificates/criminal-justice/criminal-justice-as/",
+     "found_h1": "Criminal Justice, AS",
+     "why": "the filed page is no program page (landing: the parent of another page read)"
     }
    ],
-   "no_claims_matches": [
-    {
-     "control_number": "04967",
-     "title": "Criminal Justice",
-     "award": "A.S. Degree",
-     "page": "https://catalog.vvc.edu//degrees-certificates/criminal-justice/criminal-justice-as/",
-     "h1": "Criminal Justice, AS"
-    }
-   ],
-   "searches": false,
+   "score": 95,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 18,
   "by_result": {
-   "not_searched": 18
+   "found": 5,
+   "not_matched": 13
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 5,
+  "found_active": 5,
+  "found_pages": 5,
+  "found_programs": [
    {
     "control_number": "04938",
     "title": "Environmental  Horticulture",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "04942",
-    "title": "Basic Business Real Estate",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "04956",
-    "title": "Medical Assistant",
-    "award": "A.S. Degree",
-    "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "07532",
-    "title": "Horticulture Specialist",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.vvc.edu//degrees-certificates/agriculture-natural-resources/environmental-horticulture-as/",
+    "h1": "Environmental Horticulture, AS",
+    "page_title": "Environmental Horticulture, AS | Victor Valley College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "07547",
     "title": "Computer Information Systems",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "07549",
-    "title": "Programming II",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "07550",
-    "title": "Productivity Software Specialist",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "07557",
-    "title": "Electronics Engineering Technology: Electronics",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.vvc.edu//degrees-certificates/computer-information-science/computer-information-systems-as/",
+    "h1": "Computer Information Systems, AS",
+    "page_title": "Computer Information Systems, AS | Victor Valley College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "07558",
     "title": "Electronics and Computer Technology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "07594",
-    "title": "Fire Prevention Officer",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.vvc.edu//degrees-certificates/electronics-computer-technology/electronics-computer-technology-as/",
+    "h1": "Electronics and Computer Technology, AS",
+    "page_title": "Electronics and Computer Technology, AS | Victor Valley College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "10787",
     "title": "Business Administration",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "10788",
-    "title": "Business Real Estate and Escrow",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "10798",
-    "title": "Electronics Technology",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "10800",
-    "title": "Drafting",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.vvc.edu//degrees-certificates/business-administration/business-administration-as/",
+    "h1": "Business Administration, AS",
+    "page_title": "Business Administration, AS | Victor Valley College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "10809",
     "title": "Fire Technology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.vvc.edu//degrees-certificates/fire-technology/fire-technology-as/",
+    "h1": "Fire Technology, AS",
+    "page_title": "Fire Technology, AS | Victor Valley College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "04942",
+    "title": "Basic Business Real Estate",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "04956",
+    "title": "Medical Assistant",
+    "award": "A.S. Degree",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "07532",
+    "title": "Horticulture Specialist",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "07549",
+    "title": "Programming II",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active - Teachout Only",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "07550",
+    "title": "Productivity Software Specialist",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "07557",
+    "title": "Electronics Engineering Technology: Electronics",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "07594",
+    "title": "Fire Prevention Officer",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "10788",
+    "title": "Business Real Estate and Escrow",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "10798",
+    "title": "Electronics Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "10800",
+    "title": "Drafting",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "20541",
     "title": "Automotive Technology",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "38575",
     "title": "Basic Firefighter",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "38576",
     "title": "Introduction to Firefighting",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
     "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 153 of 163 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 142,
+   "right": 132,
+   "wrong": 1,
+   "not_found": 9,
+   "recall": 0.93,
+   "wrongs": [
+    {
+     "control_number": "36761",
+     "title": "Construction Technology",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://catalog.vvc.edu//degrees-certificates/construction-manufacturing-technology/construction-technology-ca/",
+     "read_from": "https://catalog.vvc.edu//degrees-certificates/construction-manufacturing-technology/building-inspection-ca/"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "36761",
+     "title": "Construction Technology",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://catalog.vvc.edu//degrees-certificates/construction-manufacturing-technology/construction-technology-ca/",
+     "read_from": "https://catalog.vvc.edu//degrees-certificates/construction-manufacturing-technology/building-inspection-ca/"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 93,
+   "filed": 5,
+   "unfiled": {}
+  }
  },
  "loads": 367,
- "seconds": 1731.8,
- "found": 169,
+ "seconds": 1752.7,
+ "found": 185,
  "by_method": {
-  "no_closed_list": 18,
-  "not_found": 23,
+  "catalog_lookup": 5,
+  "no_closed_list": 13,
+  "not_found": 12,
   "page_claimed": 9,
-  "sitemap_page": 169
+  "sitemap_page": 180
  },
  "shared_pages": {
   "https://catalog.vvc.edu//degrees-certificates/construction-manufacturing-technology/building-inspection-ca/": [
@@ -241,78 +308,6 @@
   ]
  },
  "not_found": [
-  {
-   "control_number": "04946",
-   "title": "Automotive Technology",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-service-management-as/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.023,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 5,
-    "listed": 43,
-    "why": "coarse net: the page's code tokens name 5 of 43 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2837,
-     "content": 6783,
-     "tabs": 1019
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      999
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "07595",
-   "title": "Fine Arts",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/fine-arts/fine-arts-aa/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 158,
-    "why": "coarse net: the page's code tokens name 0 of 158 listed courses",
-    "error": null,
-    "chars": {
-     "body": 3182,
-     "content": 7008,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      866
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ]
-   },
-   "status": "Active"
-  },
   {
    "control_number": "10799",
    "title": "Building Construction",
@@ -351,42 +346,6 @@
    "status": "Active"
   },
   {
-   "control_number": "17586",
-   "title": "Aviation Airframe Technician",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/aviation/aviation-airframe-technician-ca/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2904,
-     "content": 6033,
-     "tabs": 200
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      180
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "33025",
    "title": "Geography",
    "award": "A.A- T Degree",
@@ -416,150 +375,6 @@
      ]
     ],
     "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "35957",
-   "title": "GENERAL AIRCRAFT MAINTENANCE TECHNICIAN",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/aviation/general-aircraft-maintenance-technician-ca/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2961,
-     "content": 6032,
-     "tabs": 140
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      120
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36999",
-   "title": "Automotive Service Advisor and Manager",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-service-advisor-manager-ca/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 3,
-    "listed": 6,
-    "why": "coverage 0.00 in innerText+tabs, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 2915,
-     "content": 6341,
-     "tabs": 506
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      486
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "37007",
-   "title": "Automotive Brake and Suspension Specialist Technician",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-brake-suspension-specialist-technician-ca/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.333,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 2,
-    "listed": 3,
-    "why": "coverage 0.33 in innerText+tabs, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 2920,
-     "content": 6102,
-     "tabs": 254
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      234
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "37008",
-   "title": "Automotive Transmission Specialist Technician",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-transmission-specialist-technician-ca/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.25,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 2,
-    "listed": 4,
-    "why": "coverage 0.25 in innerText+tabs, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 2917,
-     "content": 6195,
-     "tabs": 353
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      333
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ]
    },
    "status": "Active"
   },
@@ -636,43 +451,6 @@
    "status": "Active - Teachout Only"
   },
   {
-   "control_number": "37442",
-   "title": "Web Authoring",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/computer-information-science/web-authoring-ca/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.25,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 1,
-    "listed": 4,
-    "why": "coarse net: the page's code tokens name 1 of 4 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2708,
-     "content": 5860,
-     "tabs": 225
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      205
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "38355",
    "title": "Automotive Emission Testing Specialist",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
@@ -709,42 +487,6 @@
    "status": "Active - Teachout Only"
   },
   {
-   "control_number": "38356",
-   "title": "Automotive Heating and Air Conditioning Specialist",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-heating-air-conditioning-specialist-ca/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.4,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 3,
-    "listed": 5,
-    "why": "coverage 0.40 in innerText+tabs, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 2916,
-     "content": 6238,
-     "tabs": 397
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      377
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "38848",
    "title": "IFSAC / Pro-Board I",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
@@ -762,42 +504,6 @@
     "page_checks": true
    },
    "status": "Active - Teachout Only"
-  },
-  {
-   "control_number": "40630",
-   "title": "Automotive Dealership Technician",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-dealership-technician-ca/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.364,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 6,
-    "listed": 11,
-    "why": "coverage 0.36 in innerText+tabs, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 2882,
-     "content": 6507,
-     "tabs": 714
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      694
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ]
-   },
-   "status": "Active"
   },
   {
    "control_number": "40656",
@@ -880,42 +586,6 @@
     "why": "no page read names the program"
    },
    "status": "Active - Teachout Only"
-  },
-  {
-   "control_number": "42122",
-   "title": "ESL Level 2 High Beginning Language Skills",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/english-second-language/esl-level-2-high-beginning-language-skills-ccy/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 1,
-    "listed": 2,
-    "why": "coverage 0.00 in innerText+tabs, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 3283,
-     "content": 6434,
-     "tabs": 220
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      200
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ]
-   },
-   "status": "Active"
   },
   {
    "control_number": "42301",
@@ -1063,8 +733,169 @@
   "against": "kb/program_requirements_college/victor_valley",
   "kept": 169,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 16,
+  "list": [
+   {
+    "control_number": "04938",
+    "title": "Environmental  Horticulture",
+    "award": "A.S. Degree",
+    "url": "https://catalog.vvc.edu//degrees-certificates/agriculture-natural-resources/environmental-horticulture-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "04946",
+    "title": "Automotive Technology",
+    "award": "A.S. Degree",
+    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-service-management-as/",
+    "coverage": 0.023,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "07547",
+    "title": "Computer Information Systems",
+    "award": "A.S. Degree",
+    "url": "https://catalog.vvc.edu//degrees-certificates/computer-information-science/computer-information-systems-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "07558",
+    "title": "Electronics and Computer Technology",
+    "award": "A.S. Degree",
+    "url": "https://catalog.vvc.edu//degrees-certificates/electronics-computer-technology/electronics-computer-technology-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "07595",
+    "title": "Fine Arts",
+    "award": "A.A. Degree",
+    "url": "https://catalog.vvc.edu//degrees-certificates/fine-arts/fine-arts-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "10787",
+    "title": "Business Administration",
+    "award": "A.S. Degree",
+    "url": "https://catalog.vvc.edu//degrees-certificates/business-administration/business-administration-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "10809",
+    "title": "Fire Technology",
+    "award": "A.S. Degree",
+    "url": "https://catalog.vvc.edu//degrees-certificates/fire-technology/fire-technology-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "17586",
+    "title": "Aviation Airframe Technician",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://catalog.vvc.edu//degrees-certificates/aviation/aviation-airframe-technician-ca/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "35957",
+    "title": "GENERAL AIRCRAFT MAINTENANCE TECHNICIAN",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.vvc.edu//degrees-certificates/aviation/general-aircraft-maintenance-technician-ca/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "36999",
+    "title": "Automotive Service Advisor and Manager",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-service-advisor-manager-ca/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "37007",
+    "title": "Automotive Brake and Suspension Specialist Technician",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-brake-suspension-specialist-technician-ca/",
+    "coverage": 0.333,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "37008",
+    "title": "Automotive Transmission Specialist Technician",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-transmission-specialist-technician-ca/",
+    "coverage": 0.25,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "37442",
+    "title": "Web Authoring",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.vvc.edu//degrees-certificates/computer-information-science/web-authoring-ca/",
+    "coverage": 0.25,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "38356",
+    "title": "Automotive Heating and Air Conditioning Specialist",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-heating-air-conditioning-specialist-ca/",
+    "coverage": 0.4,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "40630",
+    "title": "Automotive Dealership Technician",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-dealership-technician-ca/",
+    "coverage": 0.364,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "42122",
+    "title": "ESL Level 2 High Beginning Language Skills",
+    "award": "Noncredit program",
+    "url": "https://catalog.vvc.edu//degrees-certificates/english-second-language/esl-level-2-high-beginning-language-skills-ccy/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   }
+  ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
@@ -1072,6 +903,10 @@
   "forced_unbound": []
  },
  "fingerprints": {
+  "04938": {
+   "sha256": "f02d8ca7537a36a6d4b8181ac5fec2b4a95f69372bf551faa168df20a2fdd2bc",
+   "url": "https://catalog.vvc.edu//degrees-certificates/agriculture-natural-resources/environmental-horticulture-as/"
+  },
   "04941": {
    "sha256": "794ac68c2be6890f145c979dc44dfca2a9241048552db5a30c7abc45d76a1330",
    "url": "https://catalog.vvc.edu//degrees-certificates/business-administration/management-ca/"
@@ -1079,6 +914,10 @@
   "04943": {
    "sha256": "cf781450e63d1da78a9c8fb4ebde8bd487a772d14a09ccbed1965bc3dda24727",
    "url": "https://catalog.vvc.edu//degrees-certificates/business-education-technologies/business-education-technology-as/"
+  },
+  "04946": {
+   "sha256": "068e6a79b16f616e603f66d8cabaaacd379948227f0e2f084375a4d1d8fe712e",
+   "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-service-management-as/"
   },
   "04947": {
    "sha256": "16b3ec72e041b12cd441b89e0d866e4d783d0cde60ba0f416536c037af72835b",
@@ -1120,6 +959,14 @@
    "sha256": "cbacb9f6e558800ca0a1d3ea455468e73a5527769fc8ef91af593dbd18609ffe",
    "url": "https://catalog.vvc.edu//degrees-certificates/business-education-technologies/medical-office-ca/"
   },
+  "07547": {
+   "sha256": "f589a36f9b5bb6962c31b6234e32092bb2f5474a647fb40520c2c868805bfa49",
+   "url": "https://catalog.vvc.edu//degrees-certificates/computer-information-science/computer-information-systems-as/"
+  },
+  "07558": {
+   "sha256": "df0afb2fada58d4518f0aa62ae38c81df610fe287f99e9631a05f052bce9c2df",
+   "url": "https://catalog.vvc.edu//degrees-certificates/electronics-computer-technology/electronics-computer-technology-as/"
+  },
   "07564": {
    "sha256": "cf1538a99dd585cc7101fd73cbcb3037c1e185ba989199a5e6e0d4e0b0c5a252",
    "url": "https://catalog.vvc.edu//degrees-certificates/construction-manufacturing-technology/construction-technology-as/"
@@ -1135,6 +982,14 @@
   "07591": {
    "sha256": "58e640851d1d2c6aafa09277fe57cacf59e18523cc908daf622a0218c92f4f6e",
    "url": "https://catalog.vvc.edu//degrees-certificates/child-development/site-supervisor-pre-school-ca/"
+  },
+  "07595": {
+   "sha256": "a969e528fe2103699afc9a017932a6abd7b6c7d3b26aa69ef163ac12dc538677",
+   "url": "https://catalog.vvc.edu//degrees-certificates/fine-arts/fine-arts-aa/"
+  },
+  "10787": {
+   "sha256": "a3ef090292adf4048f2045128e859b2d0040fe8fe83fe9c2d8ff604535d6b5c4",
+   "url": "https://catalog.vvc.edu//degrees-certificates/business-administration/business-administration-as/"
   },
   "10789": {
    "sha256": "2deec0dafb286d3da6e4c6fba4b28a94b2103f8892d8057f6c46fffe9ed66d87",
@@ -1152,9 +1007,17 @@
    "sha256": "3bedbc0785a37df9abf2bd8cba9adb00e2a9bd6be41dace59a568e5485a8370c",
    "url": "https://catalog.vvc.edu//degrees-certificates/child-development/child-development-as/"
   },
+  "10809": {
+   "sha256": "446ba5c5c6cbdadf314c84b4884744b00eab6705361f46c737191ca001e91d83",
+   "url": "https://catalog.vvc.edu//degrees-certificates/fire-technology/fire-technology-as/"
+  },
   "11836": {
    "sha256": "0bb96e0a093981e7f5267fe9f59db8f541c8af766dd6e6412e3a11e0de226921",
    "url": "https://catalog.vvc.edu//degrees-certificates/paralegal-studies/paralegal-studies-ca/"
+  },
+  "17586": {
+   "sha256": "8ef7318603bb4a89ed6f89faa82a8bcf3784702aed5bcb2f51f2543d013093b8",
+   "url": "https://catalog.vvc.edu//degrees-certificates/aviation/aviation-airframe-technician-ca/"
   },
   "17587": {
    "sha256": "9d78e0eff2b9b5f209c41a73451bdbd05f93e79d7dd17d674f4d225d3eefc547",
@@ -1232,6 +1095,10 @@
    "sha256": "3ec3b795258e71d416030280b82a0862fde5b0e2fe91b9e5e81847ff1561dbf9",
    "url": "https://catalog.vvc.edu//degrees-certificates/kinesiology/kinesiology-aat/"
   },
+  "35957": {
+   "sha256": "b8ff72582a19b0c7517b467f6580a8fad301585dd24bd371a3f6c44f33ea71f9",
+   "url": "https://catalog.vvc.edu//degrees-certificates/aviation/general-aircraft-maintenance-technician-ca/"
+  },
   "36761": {
    "sha256": "16b8b72da58f0ac84bfac746b9fe3cc30cd05752116c0ebcff6846c464ff6ba5",
    "url": "https://catalog.vvc.edu//degrees-certificates/construction-manufacturing-technology/building-inspection-ca/"
@@ -1240,6 +1107,10 @@
    "sha256": "8f2366325de4f719ecab2a645587006edc0afc8f9ec3c3c013a91d0ff1b24694",
    "url": "https://catalog.vvc.edu//degrees-certificates/calgetc/calgetc-ca/"
   },
+  "36999": {
+   "sha256": "89e2915e837a8c3c027f427651848d229b4294d01c89c8ef67e471fd4b268cac",
+   "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-service-advisor-manager-ca/"
+  },
   "37000": {
    "sha256": "5426d32dadd36eb0247af93c3a97622f1f0e47ef2458055bc6b2f333227a3bd3",
    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/light-duty-diesel-technician-ca/"
@@ -1247,6 +1118,14 @@
   "37006": {
    "sha256": "7979b5f3b00c5bcbac6ac1d7b66e7a7500027500929e01c458c3de10cead17ea",
    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-alternative-propulsion-ca/"
+  },
+  "37007": {
+   "sha256": "0266b7dd8b1d9d0426c0f351de70d3833d9d1fe08a6bc937e2e2310be59a84d5",
+   "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-brake-suspension-specialist-technician-ca/"
+  },
+  "37008": {
+   "sha256": "1ef3b17787becd16e29491c195ba28309ccc8f0a1655760af2fdfd8e022ee379",
+   "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-transmission-specialist-technician-ca/"
   },
   "37051": {
    "sha256": "df40520b4a6b815e7cb0341cabb303e458a3a5bced8579129ef0cfee86709439",
@@ -1283,6 +1162,10 @@
   "37411": {
    "sha256": "aaef321e739edde0781b45a16c367bcf49faca291002a11125af647cc9a2fa6f",
    "url": "https://catalog.vvc.edu//degrees-certificates/paralegal-studies/paralegal-studies-aa/"
+  },
+  "37442": {
+   "sha256": "75fe682d0f79feba1ed6ab5907dca531775156774d1d5f8f43c9e80c23725dc1",
+   "url": "https://catalog.vvc.edu//degrees-certificates/computer-information-science/web-authoring-ca/"
   },
   "37515": {
    "sha256": "6c3c27968cb353edecabbe1891a000c7531d7e0f31e7cfd52376b21d4c700d19",
@@ -1327,6 +1210,10 @@
   "38354": {
    "sha256": "9f23e1242c2d374f82efeb6647550b169f2223327f415dbc808943b03793df6f",
    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-engine-performance-specialist-ca/"
+  },
+  "38356": {
+   "sha256": "5c3384d9850c7207c6891f5eb374f9acdd3db4b979b44d91b3c9b431811677c6",
+   "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-heating-air-conditioning-specialist-ca/"
   },
   "38366": {
    "sha256": "a6adc0104efa26e1759748a663951f294381b8a015bb966141542ce39d0204e3",
@@ -1416,6 +1303,10 @@
    "sha256": "aeaae530b1d48c791a9fd7f92ecc6f85498e416e4ae660fe6ef1db1ae1012256",
    "url": "https://catalog.vvc.edu//degrees-certificates/health/nutrition-dietetics-ast/"
   },
+  "40630": {
+   "sha256": "6373ac1acbf2dcd2e1270cbbfd1277c5185be9b08b27793afeade97ba9d12159",
+   "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-dealership-technician-ca/"
+  },
   "40891": {
    "sha256": "fd2b87a83ea89f40bd8a03c4096cf7e1a0894e3b940dc7b6674d409b2d107ef6",
    "url": "https://catalog.vvc.edu//degrees-certificates/kinesiology-dance/dance-aa/"
@@ -1491,6 +1382,10 @@
   "42099": {
    "sha256": "db713830c185708854b691976700e6bfa279b52d4705bd0f877eb5718df71b83",
    "url": "https://catalog.vvc.edu//degrees-certificates/adult-home-economics/textile-measurement-production-ccn/"
+  },
+  "42122": {
+   "sha256": "bb6c671e9bab329f748be6dd75b0dae0dec40203201374138fa976a9cc7a9349",
+   "url": "https://catalog.vvc.edu//degrees-certificates/english-second-language/esl-level-2-high-beginning-language-skills-ccy/"
   },
   "42339": {
    "sha256": "1f337ff6a1da8483033f61eb0cc3b7493dddea7142a333fe32d88a52932c6dc3",
@@ -1749,5 +1644,5 @@
    "url": "https://catalog.vvc.edu//degrees-certificates/business-administration/management-as/"
   }
  },
- "run": "44737344243"
+ "run": "46604990121"
 }
