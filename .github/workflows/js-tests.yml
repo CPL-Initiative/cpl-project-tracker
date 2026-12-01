@@ -569,6 +569,12 @@ jobs:
       - name: Subject decisions honored (kb/_sync_subject_decisions.py, kb/subject_decisions.py)
         if: matrix.shard == 5
         run: python3 tests/subject_decisions_honored_test.py
+      # The Subjects college saves Sam approved on 2026-12-01 (S761): 24 held saves, Berkeley City's split, 3 Hancock
+      # course moves, 54 splits and 65 near clear-cut saves on their noncredit band only; the sync honors each, credit
+      # commons stay, and the saves applied to the committed decisions release the 51 pinned courses. Pure stdlib.
+      - name: Subjects college saves (2026-12-01, kb/_file_subjects_college_saves.py)
+        if: matrix.shard == 5
+        run: python3 tests/subjects_college_saves_s761_test.py
       # COBI's common-subject picks (S749): a pick stands ahead of a statewide filing and behind a person's save, never
       # routes a mint, and a noncredit band or a code not yet canonical is refused and listed. Pure stdlib.
       - name: COBI common-subject picks (kb/subject_decisions.py)
