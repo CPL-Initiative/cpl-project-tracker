@@ -24,6 +24,22 @@ The workflow (supabase-migrate.yml) runs the apply job in the GitHub environment
 with no protection rule it runs at once. The file is the receipt of what ran;
 the receipt names its sha256, the response and the ledger row.
 
+THE SAFETY NETS (Sam, S760, 2026-12-01: "each migration runs in one transaction, the affected rows are backed up
+first, and it rolls back if the rows touched don't match the declared count or if it drops or truncates a table").
+The runner reads no SQL to find the writes; the database reports them (wrap()):
+  - one transaction: the file runs between the runner's own `begin;` and `commit;`, and a file that carries its own
+    transaction control is refused (transaction_control());
+  - a backup first: each table a `-- declared-rows: <schema.table> <N>` header line names gets a backup table,
+    `<table>_backup_m<version>`, and a BEFORE UPDATE OR DELETE row trigger that copies each old row into it before the
+    row changes, so ON CONFLICT DO UPDATE, MERGE, a function call and dynamic SQL are backed up the same way;
+  - the declared count: after the file, pg_stat_xact_user_tables gives the rows each table had inserted, updated or
+    deleted in this transaction; a declared table whose count differs, a write to a table the header does not name,
+    or a backup holding fewer rows than were updated and deleted raises, and the whole file rolls back;
+  - no drop, no truncate: a table that existed before the file and is gone after it (DROP TABLE, DROP SCHEMA), or
+    whose storage was replaced (TRUNCATE, or a rewrite such as ALTER COLUMN TYPE, unless a `-- rewrites:
+    <schema.table>` line names it), raises. Tables the file creates itself are its own to fill or drop.
+A file that writes no rows needs no header. The backup table stays (an empty one is dropped); the receipt names it.
+
 Usage (runner): python3 scripts/supabase_migrate.py --trigger kb/migrations/.apply
                 python3 scripts/supabase_migrate.py --trigger kb/migrations/.apply --dry
 """
@@ -151,6 +167,174 @@ def project_ref(t: dict) -> str:
     return PROJECTS[t.get("project", "work-plan")]
 
 
+DECLARED = re.compile(r"^--[ \t]*declared-rows:[ \t]*(.*?)[ \t]*$", re.M | re.I)
+REWRITES = re.compile(r"^--[ \t]*rewrites:[ \t]*(.*?)[ \t]*$", re.M | re.I)
+TABLE = re.compile(r"^(?:([a-z_][a-z0-9_]*)\.)?([a-z_][a-z0-9_]*)$")
+TXN = re.compile(r"^(begin|commit|rollback|end|abort|start\s+transaction|prepare\s+transaction)\b", re.I)
+
+
+def _table(name: str) -> tuple[str, str] | None:
+    m = TABLE.match((name or "").strip().lower())
+    return (m.group(1) or "public", m.group(2)) if m else None
+
+
+def declarations(sql: str) -> tuple[dict, set, str | None]:
+    """({(schema, table): rows}, {(schema, table) a rewrite is declared for}, why the header does not read).
+    `-- declared-rows: public.kb_curation 373` names a table the file writes and the rows it inserts, updates or
+    deletes there in all; one line per table."""
+    rows, rewrites = {}, set()
+    for line in DECLARED.findall(sql or ""):
+        parts = line.split()
+        if len(parts) != 2 or not parts[1].isdigit() or not _table(parts[0]):
+            return {}, set(), ("a declared-rows line reads `-- declared-rows: <schema.table> <N>`, one per table "
+                               "written; got %r" % line[:80])
+        t = _table(parts[0])
+        if t in rows:
+            return {}, set(), "%s.%s is declared twice" % t
+        rows[t] = int(parts[1])
+    for line in REWRITES.findall(sql or ""):
+        t = _table(line)
+        if not t:
+            return {}, set(), "a rewrites line reads `-- rewrites: <schema.table>`; got %r" % line[:80]
+        rewrites.add(t)
+    return rows, rewrites, None
+
+
+def _code(sql: str) -> str:
+    """The file with comments, quoted strings, quoted identifiers and dollar-quoted bodies blanked, so a statement's
+    first word can be read without parsing SQL."""
+    out, i, n = [], 0, len(sql)
+    while i < n:
+        c, two = sql[i], sql[i:i + 2]
+        if two == "--":
+            j = sql.find("\n", i)
+            i = n if j < 0 else j
+        elif two == "/*":
+            depth, i = 1, i + 2
+            while i < n and depth:
+                if sql[i:i + 2] == "/*":
+                    depth, i = depth + 1, i + 2
+                elif sql[i:i + 2] == "*/":
+                    depth, i = depth - 1, i + 2
+                else:
+                    i += 1
+            out.append(" ")
+        elif c in "'\"":
+            j = i + 1
+            while j < n:
+                if sql[j] == c and sql[j + 1:j + 2] == c:
+                    j += 2
+                elif sql[j] == "\\" and c == "'" and i and sql[i - 1] in "eE":
+                    j += 2
+                elif sql[j] == c:
+                    break
+                else:
+                    j += 1
+            out.append(" x ")
+            i = j + 1
+        elif c == "$" and re.match(r"\$([A-Za-z_][A-Za-z0-9_]*)?\$", sql[i:]):
+            tag = re.match(r"\$([A-Za-z_][A-Za-z0-9_]*)?\$", sql[i:]).group(0)
+            j = sql.find(tag, i + len(tag))
+            out.append(" x ")
+            i = n if j < 0 else j + len(tag)
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def transaction_control(sql: str) -> str | None:
+    """Why the file cannot run inside the runner's one transaction: a statement of its own that begins, commits or
+    rolls back (a COMMIT inside would end the transaction before the nets are read)."""
+    for stmt in _code(sql).split(";"):
+        m = TXN.match(stmt.strip())
+        if m:
+            return ("the file carries its own `%s`: the runner runs it in one transaction of its own, so remove its "
+                    "transaction control" % " ".join(m.group(1).split()).upper())
+    return None
+
+
+def backup_name(schema: str, table: str, version: str) -> tuple[str, str]:
+    suffix = "_backup_m" + version
+    return schema, table[:63 - len(suffix)] + suffix
+
+
+def _q(schema: str, table: str) -> str:
+    return '"%s"."%s"' % (schema, table)
+
+
+def _lit(s: str) -> str:
+    return "'" + s.replace("'", "''") + "'"
+
+
+def wrap(sql: str, rows: dict, rewrites: set, version: str) -> str:
+    """The file between the nets, as one transaction (see THE SAFETY NETS above). Every name here comes from the
+    header's checked `<schema.table>` form, never from the file's SQL."""
+    fn = "public._migrate_backup_row_m" + version
+    vals = ", ".join("(%s, %s, %d, %s, %s)" % (_lit(s), _lit(t), n, _lit(backup_name(s, t, version)[0]),
+                                              _lit(backup_name(s, t, version)[1])) for (s, t), n in sorted(rows.items()))
+    declared = ("(values %s) d(sch, tbl, want, bsch, btbl)" % vals if vals else
+                "(select null::text sch, null::text tbl, null::bigint want, null::text bsch, null::text btbl where false) d")
+    rw = ", ".join("(%s, %s)" % (_lit(s), _lit(t)) for s, t in sorted(rewrites)) or "(null::text, null::text)"
+    pre = ["begin;",
+           "create temp table _mig_before on commit drop as select c.oid as relid, c.relfilenode, n.nspname, c.relname "
+           "from pg_class c join pg_namespace n on n.oid = c.relnamespace where c.relkind in ('r', 'p') "
+           "and n.nspname not in ('pg_catalog', 'information_schema') and n.nspname !~ '^pg_(toast|temp)';",
+           "create function %s() returns trigger language plpgsql as $mig_fn$ begin "
+           "execute format('insert into %%s select ($1).*, $2, now()', tg_argv[0]) using old, tg_op; "
+           "return old; end $mig_fn$;" % fn]
+    post = []
+    for (s, t) in sorted(rows):
+        bs, bt = backup_name(s, t, version)
+        pre += ["create table %s (like %s);" % (_q(bs, bt), _q(s, t)),
+                "alter table %s add column _op text, add column _at timestamptz;" % _q(bs, bt),
+                "create trigger aaa_migrate_backup_m%s before update or delete on %s for each row execute function "
+                "%s(%s);" % (version, _q(s, t), fn, _lit(_q(bs, bt)))]
+        post.append("drop trigger aaa_migrate_backup_m%s on %s;" % (version, _q(s, t)))
+    pre.append("create temp table _mig_stat0 on commit drop as select relid, n_tup_ins + n_tup_upd + n_tup_del as n "
+               "from pg_stat_xact_user_tables;")
+    post.append("drop function %s();" % fn)
+    check = """do $mig_check$
+declare bad text := ''; r record; nb bigint;
+begin
+  for r in select b.nspname, b.relname from _mig_before b left join pg_class c on c.oid = b.relid where c.oid is null loop
+    bad := bad || format('dropped %%I.%%I; ', r.nspname, r.relname);
+  end loop;
+  for r in select b.nspname, b.relname from _mig_before b join pg_class c on c.oid = b.relid
+           where c.relfilenode <> b.relfilenode and (b.nspname, b.relname) not in (select * from (values %(rw)s) w(s, t) where s is not null) loop
+    bad := bad || format('truncated or rewrote %%I.%%I; ', r.nspname, r.relname);
+  end loop;
+  create temp table _mig_touched on commit drop as
+    select s.relid, b.nspname, b.relname, (s.n_tup_ins + s.n_tup_upd + s.n_tup_del) - coalesce(z.n, 0) as n,
+           s.n_tup_upd + s.n_tup_del as changed
+    from pg_stat_xact_user_tables s join _mig_before b on b.relid = s.relid left join _mig_stat0 z on z.relid = s.relid;
+  create temp table _mig_tree on commit drop as
+    select d.sch, d.tbl, d.want, d.bsch, d.btbl, x.relid from %(declared)s,
+           lateral (select format('%%I.%%I', d.sch, d.tbl)::regclass::oid as relid
+                    union select pt.relid from pg_partition_tree(format('%%I.%%I', d.sch, d.tbl)::regclass) pt) x;
+  for r in select d.sch, d.tbl, d.want, d.bsch, d.btbl, coalesce(sum(t.n), 0) as got, coalesce(sum(t.changed), 0) as changed
+           from (select distinct sch, tbl, want, bsch, btbl from _mig_tree) d
+           left join _mig_tree x on x.sch = d.sch and x.tbl = d.tbl left join _mig_touched t on t.relid = x.relid
+           group by d.sch, d.tbl, d.want, d.bsch, d.btbl loop
+    if r.got <> r.want then
+      bad := bad || format('%%I.%%I touched %%s rows, declared %%s; ', r.sch, r.tbl, r.got, r.want);
+    end if;
+    execute format('select count(*) from %%I.%%I', r.bsch, r.btbl) into nb;
+    if nb < r.changed then
+      bad := bad || format('%%I.%%I backed up %%s of %%s updated or deleted rows; ', r.sch, r.tbl, nb, r.changed);
+    end if;
+    if nb = 0 then execute format('drop table %%I.%%I', r.bsch, r.btbl); end if;
+  end loop;
+  for r in select t.nspname, t.relname, t.n from _mig_touched t where t.n <> 0 and t.relid not in (select relid from _mig_tree) loop
+    bad := bad || format('%%I.%%I touched %%s rows, declared none; ', r.nspname, r.relname, r.n);
+  end loop;
+  if bad <> '' then
+    raise exception 'supabase-migrate safety nets, rolled back: %%', bad;
+  end if;
+end $mig_check$;""" % {"rw": rw, "declared": declared}
+    return "\n".join(pre) + "\n-- the file\n" + sql.rstrip().rstrip(";") + ";\n-- the nets\n" + "\n".join(post) + "\n" + check + "\ncommit;\n"
+
+
 def ledger_sql(version: str, name: str, sql: str) -> str:
     """The schema_migrations row apply_migration would write, dollar-quoted."""
     tag = "m" + hashlib.md5(sql.encode()).hexdigest()[:12]
@@ -174,6 +358,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--trigger", required=True)
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--print-sql", action="store_true", help="with --dry: print the wrapped transaction")
     a = ap.parse_args(argv)
     t = parse_trigger(open(os.path.join(ROOT, a.trigger)).read())
     why = check_trigger(t)
@@ -186,20 +371,32 @@ def main(argv=None) -> int:
     if why:
         print("refused: " + why)
         return 2
+    rows, rewrites, why = declarations(sql)
+    why = why or transaction_control(sql)
+    if why:
+        print("refused: " + why)
+        return 2
     version = time.strftime("%Y%m%d%H%M%S", time.gmtime())
     receipt = {"what": "supabase-migrate: one committed SQL file applied through the Management API",
                "file": t["file"], "name": t["name"], "version": version,
                "sha256": hashlib.sha256(sql.encode()).hexdigest(), "run": os.environ.get("GITHUB_RUN_ID"),
-               "project": t.get("project", "work-plan"), "project_ref": project_ref(t)}
+               "project": t.get("project", "work-plan"), "project_ref": project_ref(t),
+               "nets": {"one_transaction": True,
+                        "declared_rows": {"%s.%s" % k: v for k, v in sorted(rows.items())},
+                        "rewrites": sorted("%s.%s" % k for k in rewrites),
+                        "backup_tables": {"%s.%s" % k: "%s.%s" % backup_name(k[0], k[1], version) for k in sorted(rows)},
+                        "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"}}
     if a.dry:
         print(json.dumps(receipt, indent=1))
+        if a.print_sql:
+            print(wrap(sql, rows, rewrites, version))
         return 0
     token = os.environ.get("SUPABASE_ACCESS_TOKEN", "")
     if not token.startswith("sbp_"):
         print("refused: SUPABASE_ACCESS_TOKEN is not a personal access token (sbp_)")
         return 2
     ref = project_ref(t)
-    status, body = post(sql, token, ref)
+    status, body = post(wrap(sql, rows, rewrites, version), token, ref)
     receipt.update(status=status, response=body[:4000])
     if status < 300:
         lstatus, lbody = post(ledger_sql(version, t["name"], sql), token, ref)
