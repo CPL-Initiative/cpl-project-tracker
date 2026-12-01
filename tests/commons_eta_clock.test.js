@@ -111,6 +111,12 @@ M0.census_live = Object.assign({}, M0.census_live, { gap: 5751 });
   check("(2) the same COCI moves Latest, a projection", E.phase1(B, C, null).moved && E.phase1(B, C, null).day < Q.day);
   check("(2) ⭐ the Unblock catalogs factor is the gap over the gap less its stall: 5,751 / (5,751 - 705) = 1.14", E.stalledFactor(5751, 705) === 1.14 &&
     E.LEVERS.filter((l) => l.id === "unblockcatalogs")[0].factor.programs === 1.14);
+  // Sam unparked Los Medanos, Monterey Peninsula and Los Angeles Valley (2026-11-28); the clock named them as waiting
+  // on a person until S759. Its words say no college waits on a person now: the November 13 count is dated.
+  const UNBLOCK = E.LEVERS.filter((l) => l.id === "unblockcatalogs")[0];
+  check("(2) the Unblock catalogs words name no college as waiting on a person today (Sam unparked the three, 2026-11-28)",
+    !/are waiting on a person|rules first, with a person|colleges waiting on a person|waiting colleges/.test(ETA) &&
+    /unparked since November 28/.test(UNBLOCK.source) && !/waiting on a person/.test(UNBLOCK.replaces));
 
   // (2b) COBIx on #3371: a missed day and a falling week.
   const PRgap = JSON.parse(JSON.stringify(PR)); PRgap.headline = PRgap.headline.filter((h) => h.day !== "2026-11-08");

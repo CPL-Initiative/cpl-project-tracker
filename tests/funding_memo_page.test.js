@@ -49,8 +49,9 @@ check("the page uses tokens, no raw hex outside :root",
 // "Delete the TOC link to Guidance memo in Word and gray the Guidance memo link and add (TBA) to the link text--we
 // will link to the CO memo once it is officially published") the item is a placeholder: no href, (TBA) after its
 // words, gray, and the Word item is gone.
-const link = /<li class="toc-tail toc-tba"><a id="memo-link" data-plink="memo">([^<]+)<\/a> \(TBA\)<\/li>/.exec(page);
-check("the funding page's Contents names the memo, (TBA), with no link until the CO publishes it", !!link);
+// Published 2026-12-01 as ESS 26-75 (Sam, S760): the item links the CO's PDF, in a new tab, with no (TBA).
+const link = /<li class="toc-tail"><a id="memo-link" data-plink="memo" href="https:\/\/www\.cccco\.edu\/wp-content\/uploads\/2026\/12\/ess-26-75-credit-for-prior-learning-initiative-implementation-funding-2026-28-a11y\.pdf" target="_blank" rel="noopener">([^<]+)<\/a><\/li>/.exec(page);
+check("the funding page's Contents links the published CO memo (ESS 26-75), with no (TBA)", !!link);
 check("the Contents item does not call it a draft", link && !/draft/i.test(link[1]));
 check("the Contents item reads in gray, never as a link", /\.toc \.toc-tba, \.toc \.toc-tba a\{color:var\(--text-muted\); text-decoration:none/.test(page));
 check("the Contents no longer offers the memo in Word", !/memo-word-link/.test(page) && !/href="memo\/\?download=word"/.test(page));

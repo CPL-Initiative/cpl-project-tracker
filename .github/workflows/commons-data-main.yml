@@ -1,0 +1,122 @@
+name: Commons data on main
+
+# One job on main rebuilds the Commons data after each merge, and a PR never commits it (Sam, S760, 2026-12-01):
+# "Stop committing commons_data.json in PRs. Rebuild it on main in a job that runs after each merge, and have the PR
+# checks build it but not commit it. That ends the conflict chain between #4037, #4040 and #4041."
+#
+# WHY. kb/_build_commons_data_status.py writes kb/status/commons_data.json and the per-college sidecars under
+# kb/status/commons_data_programs/ from committed files alone, and every load PR rebuilt them. Each merge then made
+# every other open load PR conflict on the same generated files, and a generated-file conflict is never resolved by
+# picking a side, so each PR merged main and rebuilt again, and the next merge restarted the chain. The dependency
+# map ended the same chain the same way (dependency-map.yml, Sam, 2026-11-18).
+#
+# WHAT RUNS. Each push to main rebuilds both from the tree that landed. The builder reads no network and no
+# kb/receipts/ (the checkout leaves them out), takes about 12 s, and its --check ignores written_at, so a merge that
+# moved nothing ends green with no commit. A change commits only those two paths, as github-actions[bot]. A push
+# made with the built-in token starts no workflow, so the job's own commit never starts it again.
+#
+# THE CENSUS. harvest-gap-census.yml also builds these files, with the live counts, and commits them to main. While
+# a census run on main is filing, this job leaves the files to it (a commit from here would make the census's rebase
+# conflict), and the census's completion starts this workflow again, so a merge that landed during the census is
+# built then. A plain rebuild reproduces what the census committed, so after a quiet census this run commits nothing.
+#
+# A LOST PUSH. Another writer landed first: fetch main, reset to it, rebuild from that tree, commit and retry. Never
+# a force-push (Rule 5), never a rebase into a conflict. Its own concurrency group: a newer pending run replaces an
+# older pending one, and both would build the newer main, so nothing is lost. A failed run on main opens an issue
+# through workflow-failure-watch.yml.
+#
+# PRs build it and never commit it: js-tests.yml rebuilds it in the runner before the tests that read it, and its
+# gate fails a pull request that changes either path; scripts/check_generated.sh reports it as a notice and fails a
+# branch that commits it. tests/commons_data_main_built_test.py pins all of it.
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Harvest gap census"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: commons-data-main
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    # main only: a push to main, a dispatch on main, or the end of a census run on main.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      # main's newest tree, whatever push started the run. Everything but kb/receipts/ (1.6 GB of the tree), which
+      # the builder never reads.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 20
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/kb/receipts/*
+
+      # The census builds these files on 3.12; the same version here keeps a plain rebuild byte for byte with it.
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild the Commons data from this tree and commit it when it changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # True while a Harvest gap census run on main is filing: it builds these files itself and commits them.
+          census_busy() {
+            local n
+            n=$(gh run list -R "$GITHUB_REPOSITORY" --workflow harvest-gap-census.yml --branch main --limit 20 \
+                  --json status -q '[.[] | select(.status != "completed")] | length' 2>/dev/null || echo 0)
+            if [ "${n:-0}" -gt 0 ]; then
+              echo "::notice::A Harvest gap census run on main is filing the Commons data; this workflow runs again when it completes."
+              return 0
+            fi
+            return 1
+          }
+          # Rebuild and stage the two paths. True when main's files are already current (written_at aside).
+          rebuild() {
+            if python3 kb/_build_commons_data_status.py --check --quiet; then return 0; fi
+            python3 kb/_build_commons_data_status.py --quiet || { echo "::error::kb/_build_commons_data_status.py failed"; exit 1; }
+            git add kb/status/commons_data.json
+            git add -A kb/status/commons_data_programs
+            git diff --cached --quiet
+          }
+          if census_busy; then exit 0; fi
+          if rebuild; then
+            echo "The Commons data is current on main. No commit."
+            exit 0
+          fi
+          git commit -q -m "Commons data rebuilt on main (run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+            # Another writer landed first. Take main as it stands and rebuild from its tree; never a rebase into a
+            # conflict, never a side picked.
+            git fetch origin +refs/heads/main:refs/remotes/origin/main
+            git reset -q --hard origin/main
+            git clean -fdq -- kb/status/commons_data_programs
+            if census_busy; then exit 0; fi
+            if rebuild; then
+              echo "main already carries current Commons data. Nothing to push."
+              exit 0
+            fi
+            git commit -q -m "Commons data rebuilt on main (run ${{ github.run_id }})"
+          done
+          echo "Push failed after 5 attempts."
+          exit 1

@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 14936,
+  "input_tokens": 15256,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 14936,
-    "output_tokens": 10110,
+    "input_tokens": 15256,
+    "output_tokens": 9444,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,27 +30,26 @@
     "model": null
    }
   ],
-  "output_tokens": 10110,
+  "output_tokens": 9444,
   "output_tokens_details": {
-   "thinking_tokens": 3359
+   "thinking_tokens": 2833
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.26194,
- "ms": 73444,
- "seconds": 73.9,
+ "cost_usd": 0.2499,
+ "ms": 66414,
+ "seconds": 66.7,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 89,
+   "placed": 91,
    "listed": 143,
-   "share": 0.622,
+   "share": 0.636,
    "missing": [
-    "BIO3",
     "BIOLC1001",
     "BIOLC1001H",
     "BIOLC1001L",
@@ -101,21 +100,31 @@
     "MATHC2220",
     "MATHC2220H",
     "MUS21H",
-    "SOC15",
     "SOCIC1000",
     "SOCIC1000H"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "BIOL3",
+     "listed": "BIO3",
+     "matched_by": "course_id"
+    },
+    {
+     "printed": "SOCI15",
+     "listed": "SOC15",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 26,
+   "count": 24,
    "codes": [
     "BIO1",
     "BIO1H",
     "BIO1L",
-    "BIOL3",
     "CS6A",
     "CS6B",
     "ENGL20",
@@ -136,14 +145,12 @@
     "RD74",
     "SOC1",
     "SOC1H",
-    "SOCI15",
     "STATC1000"
    ],
    "flagged": [
     "BIO1",
     "BIO1H",
     "BIO1L",
-    "BIOL3",
     "CS6A",
     "CS6B",
     "ENGL20",
@@ -164,7 +171,6 @@
     "RD74",
     "SOC1",
     "SOC1H",
-    "SOCI15",
     "STATC1000"
    ],
    "pass": true
@@ -615,7 +621,7 @@
      {
       "code": "ECON 10",
       "units": 3,
-      "units_max": 4,
+      "units_max": null,
       "alternatives": [
        {
         "code": "ECON 10H",
@@ -848,18 +854,19 @@
       "code": "PSYC 3",
       "units": 3,
       "units_max": null,
-      "alternatives": [
-       {
-        "code": "PSYC 3H",
-        "units": 3,
-        "catalog_addition": false
-       }
-      ],
+      "alternatives": [],
       "catalog_addition": false
      },
      {
       "code": "PSYC 3L",
       "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "PSYC 3H",
+      "units": 3,
       "units_max": null,
       "alternatives": [],
       "catalog_addition": false
@@ -1029,20 +1036,20 @@
   "course_outcomes": [],
   "missing_explained": [
    {
-    "code": "BIO 3",
-    "why": "catalog prints this course as BIOL 3 (recorded as catalog addition)"
-   },
-   {
     "code": "BIOLC1001",
-    "why": "not in the text; catalog lists BIO 1"
+    "why": "not in the text; catalog prints BIO 1"
    },
    {
     "code": "BIOLC1001H",
-    "why": "not in the text; catalog lists BIO 1H"
+    "why": "not in the text; catalog prints BIO 1H"
    },
    {
     "code": "BIOLC1001L",
-    "why": "not in the text; catalog lists BIO 1L"
+    "why": "not in the text; catalog prints BIO 1L"
+   },
+   {
+    "code": "BIO 3",
+    "why": "not in the text as printed; catalog prints BIOL 3 (likely same course)"
    },
    {
     "code": "COUN 1",
@@ -1098,7 +1105,7 @@
    },
    {
     "code": "ENGL C1002",
-    "why": "not in the text; catalog lists LIT 1 Introduction to Literature"
+    "why": "not in the text; catalog prints LIT 1"
    },
    {
     "code": "ENGL C1003",
@@ -1162,11 +1169,11 @@
    },
    {
     "code": "HIST C1001",
-    "why": "not in the text; catalog lists archived HIST 20"
+    "why": "not in the text; catalog prints HIST 20"
    },
    {
     "code": "HIST C1002",
-    "why": "not in the text; catalog lists archived HIST 21"
+    "why": "not in the text; catalog prints HIST 21"
    },
    {
     "code": "HLTH 10",
@@ -1181,28 +1188,28 @@
     "why": "not in the text"
    },
    {
+    "code": "LIT 7",
+    "why": "not in the text as printed; catalog prints ENGL 7"
+   },
+   {
     "code": "LIT 20",
-    "why": "catalog prints this course as ENGL 20"
+    "why": "not in the text as printed; catalog prints ENGL 20"
    },
    {
     "code": "LIT 21",
-    "why": "catalog prints this course as ENGL 21"
+    "why": "not in the text as printed; catalog prints ENGL 21"
    },
    {
     "code": "LIT 22",
-    "why": "catalog prints this course as ENGL 22"
+    "why": "not in the text as printed; catalog prints ENGL 22"
    },
    {
     "code": "LIT 23",
-    "why": "catalog prints this course as ENGL 23"
+    "why": "not in the text as printed; catalog prints ENGL 23"
    },
    {
     "code": "LIT 33",
-    "why": "catalog prints this course as ENGL 33"
-   },
-   {
-    "code": "LIT 7",
-    "why": "catalog prints this course as ENGL 7"
+    "why": "not in the text as printed; catalog prints ENGL 33"
    },
    {
     "code": "MATH 26H",
@@ -1214,19 +1221,19 @@
    },
    {
     "code": "MATH C2210",
-    "why": "not in the text; catalog lists archived MATH 3A"
+    "why": "not in the text; catalog prints MATH 3A"
    },
    {
     "code": "MATH C2210H",
-    "why": "not in the text; catalog lists archived MATH 3AH"
+    "why": "not in the text; catalog prints MATH 3AH"
    },
    {
     "code": "MATH C2220",
-    "why": "not in the text; catalog lists archived MATH 3B"
+    "why": "not in the text; catalog prints MATH 3B"
    },
    {
     "code": "MATH C2220H",
-    "why": "not in the text; catalog lists archived MATH 3BH"
+    "why": "not in the text; catalog prints MATH 3BH"
    },
    {
     "code": "MUS 21H",
@@ -1234,28 +1241,26 @@
    },
    {
     "code": "SOC 15",
-    "why": "catalog prints this course as SOCI 15 (alternative to HD 15)"
+    "why": "not in the text as printed; catalog prints SOCI 15"
    },
    {
     "code": "SOCIC1000",
-    "why": "not in the text; catalog lists SOC 1"
+    "why": "not in the text; catalog prints SOC 1"
    },
    {
     "code": "SOCIC1000H",
-    "why": "not in the text; catalog lists SOC 1H"
+    "why": "not in the text; catalog prints SOC 1H"
    }
   ],
   "notes": [
-   "All courses are recorded in one choose_units block (minimum 18, printed 'Units: 18.0- 22.0' and 'Total : 18.0- 22.0'). The catalog groups them under area subheadings ARTS, ENGLISH COMMUNICATION, HUMANITIES, LITERATURE, MATHEMATICS, NATURAL SCIENCES, SOCIAL SCIENCES, each printed with 'Units: 0.0' and no per-area minimum; the order of courses follows those areas.",
-   "Additional rule: at least one course must be taken in three different disciplines; 'disciplines' may mean the area subheadings or course subjects - reviewer should check.",
-   "Natural sciences prints combined 4-unit options: BIO 1 AND BIO 1L, BIO 1H AND BIO 1L, GEOG 1 AND GEOG 1L, PSYC 3 AND PSYC 3L, PSYC 3H AND PSYC 3L, alongside the lecture-only courses. Each course is listed once; the labs BIO 1L, GEOG 1L and PSYC 3L are recorded as separate entries. PSYC 3 and PSYC 3H are printed as separate rows (not 'OR') but recorded as one entry with PSYC 3H as alternative.",
-   "The ECON 10 / ECON 10H / MGT 10 / MGT 10H / STAT C1000 OR group is printed with '3.0- 4.0'; recorded units 3, units_max 4 (STAT C1000 is 4 units).",
-   "Several closed-list codes differ from the catalog's printed codes: MUS1 and TA27 were matched to MUS 1 and TA 27 (spacing only). BIO 3/BIOL 3, LIT/ENGL literature courses and SOC 15/SOCI 15 were not matched and are marked as catalog additions; the reviewer may treat them as the same courses.",
-   "Many listed courses are marked '( Archive )' in the catalog (e.g., ARTH 4, MUS 1, RD 74, HIST 20, HIST 21, HIST 25, LIT 1, CS 6A, CS 6B, MGT 10, MATH 3A/3B, MATH 4A, MATH 24, MATH 26, CHEM 3, ECON 20H, HD 10).",
-   "No general education pattern or degree total is printed on the page.",
-   "The outcomes list is printed under the summary for this A.A. degree.",
-   "No careers are named."
+   "The whole program is one choice: 'Complete a minimum of 18 units from the following courses, with at least one course taken in three different disciplines' (Units 18.0-22.0). The catalog groups courses under area headings ARTS, ENGLISH COMMUNICATION, HUMANITIES, LITERATURE, MATHEMATICS, NATURAL SCIENCES, SOCIAL SCIENCES, each printed with 'Units: 0.0'; they are recorded in one choose_units block in catalog order.",
+   "Closed list stores 'MUS1' and 'TA27' without a space; treated as the catalog's MUS 1 and TA 27 (catalog_addition false).",
+   "Catalog prints 'BIO 1 or BIO 1H' (3 units), and also 'BIO 1 AND BIO 1L' and 'BIO 1H AND BIO 1L' (4 units) as options; BIO 1L is recorded once as a separate entry. Likewise 'GEOG 1 AND GEOG 1L' (4) and 'PSYC 3 AND PSYC 3L', 'PSYC 3H AND PSYC 3L' (4) are paired lecture+lab options; each course recorded once.",
+   "The ECON 10 / ECON 10H / MGT 10 / MGT 10H / STAT C1000 group is printed with 3.0-4.0 units (STAT C1000 is 4 units).",
+   "Many catalog codes differ from the closed list (ENGL 7/20-23/33 vs LIT, HIST 20/21 vs HIST C1001/C1002, MATH 3A/3B vs MATH C2210/C2220, SOC 1 vs SOCIC1000, SOCI 15 vs SOC 15, BIOL 3 vs BIO 3, BIO 1 vs BIOLC1001); recorded as printed with catalog_addition true. Several listed courses are marked Archive.",
+   "No general education pattern or degree total is printed on this page; no careers named."
   ]
  },
- "extracted_run": "39539599944"
+ "extracted_run": "46590378324",
+ "catalog_year": "2026-2027"
 }

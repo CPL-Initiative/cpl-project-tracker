@@ -9,7 +9,7 @@
  "model": "claude-opus-5-5",
  "stop_reason": "end_turn",
  "usage": {
-  "input_tokens": 7876,
+  "input_tokens": 7903,
   "cache_creation_input_tokens": 0,
   "cache_read_input_tokens": 0,
   "cache_creation": {
@@ -18,8 +18,8 @@
   },
   "iterations": [
    {
-    "input_tokens": 7876,
-    "output_tokens": 2173,
+    "input_tokens": 7903,
+    "output_tokens": 1769,
     "cache_read_input_tokens": 0,
     "cache_creation_input_tokens": 0,
     "cache_creation": {
@@ -30,47 +30,51 @@
     "model": null
    }
   ],
-  "output_tokens": 2173,
+  "output_tokens": 1769,
   "output_tokens_details": {
-   "thinking_tokens": 639
+   "thinking_tokens": 619
   },
   "service_tier": "standard",
   "inference_geo": "global",
   "speed": "standard"
  },
- "cost_usd": 0.07496,
- "ms": 18136,
- "seconds": 18.6,
+ "cost_usd": 0.06699,
+ "ms": 14542,
+ "seconds": 14.8,
  "parts": null,
  "error": null,
  "score": {
   "measure": "units",
   "coverage": {
-   "placed": 16,
+   "placed": 17,
    "listed": 21,
-   "share": 0.762,
+   "share": 0.81,
    "missing": [
     "SOC10",
-    "SOC15",
     "SOC20H",
     "SOCIC1000",
     "SOCIC1000H"
    ],
    "unexplained": [],
    "none_placed": false,
+   "course_id": [
+    {
+     "printed": "SOCI15",
+     "listed": "SOC15",
+     "matched_by": "course_id"
+    }
+   ],
    "pass": true
   },
   "invented": {
-   "count": 3,
+   "count": 2,
    "codes": [
     "SOC1",
-    "SOC1H",
-    "SOCI15"
+    "SOC1H"
    ],
    "flagged": [
     "SOC1",
-    "SOC1H",
-    "SOCI15"
+    "SOC1H"
    ],
    "pass": true
   },
@@ -307,15 +311,15 @@
   "missing_explained": [
    {
     "code": "SOCIC1000",
-    "why": "not in the text; catalog prints SOC 1 (likely the same course under the C-ID/common course number)"
+    "why": "not in the text under this code; catalog prints SOC 1 (Introduction to Sociology), likely the same course"
    },
    {
     "code": "SOCIC1000H",
-    "why": "not in the text; catalog prints SOC 1H (likely the same honors course)"
+    "why": "not in the text under this code; catalog prints SOC 1H (Introduction to Sociology Honors), likely the same course"
    },
    {
     "code": "SOC 15",
-    "why": "not in the text as printed; catalog lists SOCI 15 (likely the same course)"
+    "why": "not in the text under this code; catalog prints SOCI 15, likely the same course"
    },
    {
     "code": "SOC 20H",
@@ -326,16 +330,8 @@
     "why": "not in the text"
    }
   ],
-  "notes": [
-   "SOC 1 and SOC 1H are not in the closed list (which has SOCIC1000/SOCIC1000H); recorded as catalog additions. Reviewer should check whether they map to SOCIC1000/SOCIC1000H.",
-   "SOCI 15 is printed with subject SOCI (closed list has SOC 15); recorded as printed with catalog_addition true. PSYC 30 is printed as 'same as SOCI 30'.",
-   "The statistics row prints a range 3.0-4.0 for the choice; STAT C1000 is 4 units and the alternatives are 3 units each.",
-   "ECON 10H and MGT 10H are printed as 'same as MGT 10' / 'same as ECON 10'; MGT 10 and MGT 10H are marked Archive in the catalog.",
-   "SOC 30 is marked Archive in the catalog.",
-   "List B allows 3 units 'from any course not already used in List A or from the following'; the listed courses are recorded, the open option is not counted as open_elective_units.",
-   "The 60-unit statement is the general SB1440 ADT requirement, not printed as this award's degree total; degree_total left null. Cal-GETC named without units.",
-   "No program learning outcomes printed in the text."
-  ]
+  "notes": []
  },
- "extracted_run": "39539599944"
+ "extracted_run": "46590378324",
+ "catalog_year": "2026-2027"
 }

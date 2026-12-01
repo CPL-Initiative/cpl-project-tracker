@@ -1,0 +1,98 @@
+{
+ "_what": "Sam's Subjects rule families (Sky note of 2026-11-30, Part A): named rules that give a college's subject code, or one course under it, a common subject code at every college the matcher reaches. kb/subject_rule_families.py reads this file; kb/subject_decisions.py (Decisions.resolve) and kb/_build_local_subject_recommendations.py apply it. Matching reads the local printed title after the recommender's norm() (lower case, '&' to 'and', parentheticals and punctuation folded) and, for noncredit, the COCI Non_Credit_Category. A TOP code is never read.",
+ "_precedence": "A college-level subject_decision, Sam's direct curation (a course move, a noncredit category decision) and the subject map's _deliberately_unmapped always beat a family rule, and still beat a statewide filing. A family rule beats a statewide filing, a COBI pick and the subject map. A family rule never remints: where it would change an existing M-ID's discipline, the recommendations file lists a Courses flag and the card is left alone.",
+ "score": 90,
+ "band": "90_plus",
+ "source": "family_rule",
+ "families": [
+  {
+   "name": "cpr-nc-voce",
+   "date": "2026-11-30",
+   "sams_words": "noncredit CPR courses go to VOCE, not HLSN",
+   "where": "8:04 AM PT, approving the noncredit note; also t29u, the CPR rule. Extended in the Sky note of 2026-11-30 to BLS, ACLS and PALS at course level when the code is mixed.",
+   "level": "course",
+   "target_common": "VOCE",
+   "matcher": {
+    "course_bands": ["N", "E"],
+    "course_title_regex": "\\b(cpr|bls|acls|pals|heartsaver|heart saver|basic life support|advanced (?:cardiac|cardiovascular) life support|pediatric advanced life support)\\b",
+    "parent": "mixed: the college-code row holds at least one credit course, or it is one of course_level_also",
+    "course_level_also": [
+     {"slug": "victor_valley", "code": "EMC", "why": "Sam's 8:04 AM PT note left Victor Valley EMC course-level only; never whole-coded"},
+     {"slug": "college_of_the_sequoias", "code": "HLTH", "why": "Sam's 8:04 AM PT note left Sequoias HLTH course-level only (HLTH 406); never whole-coded, even though the clear-cut rule would otherwise take it"},
+     {"slug": "los_angeles_trade_technical", "code": "VOC ED", "why": "the two Workplace Safety CPR courses (311CE, 317CE) the note asked to find and file; VOC ED is noncredit-only with three categories, so no whole-code rule takes it"}
+    ]
+   },
+   "exclusions": ["credit CPR courses (band C) are never moved", "a title naming only first aid, with no CPR, BLS, ACLS or PALS token", "a mixed parent is never whole-coded by this rule"],
+   "misses": ["Victor Valley EMC 047A Transport Professional Advanced Trauma Course", "Sequoias HLTH 405 Rehabilitation Aide"],
+   "beaten_by": ["Crafton Hills HSE/N and Santa Ana SAFE whole-code VOCE saves of the morning (college level, Sam's curation)", "a person's course move CRS:<slug>|<code>|<number>"]
+  },
+  {
+   "name": "art-family",
+   "date": "2026-11-30",
+   "sams_words": "In practice: Digital Arts and New Media subjects are MULT, Graphic Design and Visual Comm subjects are GFCD, and gallery and illustration studio subjects are ARTS",
+   "where": "Standing rule from the morning's held-code note of 2026-11-30, section 5.",
+   "level": "subject",
+   "branches_in_order": [
+    {
+     "target_common": "GFCD",
+     "label": "Graphic Design and Visual Communication",
+     "match_any": ["\\bgraphic design\\b", "\\bvisual communications?\\b", "\\bgraphic communications?\\b"],
+     "exclude_any": ["\\bengineering graphics\\b", "\\bgeographic(?:al)? information\\b", "\\bgis\\b"]
+    },
+    {
+     "target_common": "ARTS",
+     "label": "gallery and illustration studio",
+     "match_any": ["\\bgallery\\b", "\\billustration\\b"],
+     "exclude_any": ["\\bgraphic design and illustration\\b", "\\btechnical illustration\\b"]
+    },
+    {
+     "target_common": "MULT",
+     "label": "Digital Arts and New Media",
+     "match_any": ["\\bdigital arts?\\b", "\\bart digital\\b", "\\bnew media\\b", "\\bdigital media arts?\\b", "^digital media$", "\\bapplied digital media\\b", "\\bmultimedia\\b", "\\bcomputer graphics\\b", "\\binteractive media art", "\\binteractive design and new media\\b", "\\bart new media\\b", "\\bvocational digital media arts\\b"],
+     "exclude_any": ["\\bengineering graphics\\b", "\\bgeographic(?:al)? information\\b", "\\bdigital photography\\b", "\\bdigital journalism\\b", "\\bdigital literacy\\b", "\\bdigital fabrication\\b", "\\bdigital management\\b", "\\bdigital broadcast", "\\bdigital film\\b", "\\bfilm and digital\\b", "\\bjournalism and multimedia\\b", "\\blearning in new media classroom", "\\bdigital design graphics technology\\b", "\\bmultimedia arts video\\b", "\\bfilm\\b", "\\btelevision\\b", "\\bbroadcast", "\\bcinema\\b"]
+    }
+   ],
+   "order_rule": "Where more than one branch matches, Graphic Design wins (Art: Graphic Design and Illustration is GFCD, as Mt. SAC ARTC was saved), then gallery and illustration (ARTS), then Digital Arts and New Media (MULT).",
+   "misses": ["Engineering Graphics and Design", "GIS", "Journalism and Multimedia, Digital Journalism", "Media Arts without Digital, New or Multimedia", "Film, Television, and Media Arts", "Digital Photography, Digital Broadcast Arts, Digital Film Production, Digital Literacy, Digital Fabrication", "Foothill LINC Learning in New Media Classrooms", "Napa DDGT Digital Design Graphics Technology", "San Diego City TECI Technical Illustration", "Sign Graphics (LATTC SGNGRPH is the morning's college save to GFCD)", "Graphics or Graphic Arts without design or communication (Allan Hancock GRPH, Laney GRART)"]
+  },
+  {
+   "name": "film-studies-ftve",
+   "date": "2026-11-30",
+   "sams_words": "Film studies titles are FTVE, even in programs whose minted cards lean BRDC",
+   "where": "Standing rule from the morning's held-code note of 2026-11-30, section 5.",
+   "level": "subject",
+   "target_common": "FTVE",
+   "matcher": {
+    "subject_title_exact": ["film", "cinema", "film studies", "cinema studies", "theatre arts film", "theater arts film"],
+    "subject_title_contains": "\\b(film studies|cinema studies)\\b",
+    "course_title_regex": "\\b(film studies|cinema studies|history of (?:american )?film|american film history|film history|introduction to film(?! (?:and media )?(?:production|directing|scriptwriting|screenwriting|writing))|film appreciation|film theory|film criticism|film aesthetics|film genres?|directors and genres|diversity in american film|from stage to screen|survey of film|documentary film studies|american cinema|hollywood and the american film)\\b",
+    "course_title_exclude": "\\bfilm as literature\\b",
+    "course_vote": "A course whose title matches course_title_regex votes FTVE in the recommender's own_courses and same_code_statewide votes even when its M-ID's prefix is BRDC; a course title is never a reason to change its parent subject's common code."
+   },
+   "exclusions": ["Film, Television, and Media Arts and other production umbrellas (not this matcher)", "introduction to film production or directing", "Film as Literature in English or Humanities", "one film course under Music, Spanish, Ethnic Studies, Humanities or Theatre", "noncredit Film Appreciation (band E or N, mid IDST) stays with the noncredit work"],
+   "guarded_by_unmapped": ["FST (Moreno Valley and Riverside City Film Studies, currently FIRE from a statewide filing)", "FS"]
+  },
+  {
+   "name": "nc-clear-cut-mq",
+   "date": "2026-11-30",
+   "sams_words": "Decide the clear-cut noncredit codes now, where the COCI category maps to exactly one noncredit MQ. Hold only the borderline ones until the statewide noncredit title list exists.",
+   "where": "Standing rule from the morning's held-code note of 2026-11-30, section 5; applied in the 8:04 AM PT noncredit note.",
+   "level": "subject",
+   "target_common": "the category's noncredit MQ common code, from local_subject_titles.json noncredit_mq (kb/_build_noncredit_subject_titles.py MQ)",
+   "matcher": {
+    "credit_courses": 0,
+    "categories": "exactly one COCI Non_Credit_Category with a nonzero count, not '(no category in the export)', whose noncredit MQ discipline has exactly one common code (Workforce Preparation has none, so it is never clear-cut)"
+   },
+   "carve_outs": [
+    {"slug": "victor_valley", "code": "EMC", "why": "course level only, under cpr-nc-voce (Sam's 8:04 AM PT note)"},
+    {"slug": "college_of_the_sequoias", "code": "HLTH", "why": "course level only, under cpr-nc-voce (Sam's 8:04 AM PT note); that curation wins over the clear-cut rule"},
+    {"slug": "hartnell", "code": "HSE", "why": "keeps the key in the morning's noncredit note; that key is not recorded in this repo, and the titles file holds no Hartnell row on 2026-11-30"},
+    {"slug": "glendale_community", "code": "RET", "why": "keeps the key in the morning's noncredit note; that key is not recorded in this repo"},
+    {"slug": "glendale_community", "code": "RET S", "why": "keeps the key in the morning's noncredit note; that key is not recorded in this repo"},
+    {"slug": "chabot", "code": "HEAG", "why": "keeps the key in the morning's noncredit note; that key is not recorded in this repo"},
+    {"slug": "cerro_coso_community", "code": "EDUC", "why": "keeps the key in the morning's noncredit note (already flagged for Courses); that key is not recorded in this repo"}
+   ],
+   "misses": ["multiple-category noncredit-only codes (Cerritos AED)", "codes with no category in the export", "Workforce Preparation only", "one category plus uncategorized", "mixed credit and noncredit codes, held for a split (Coastline SPED, Berkeley MM/DI)"]
+  }
+ ]
+}

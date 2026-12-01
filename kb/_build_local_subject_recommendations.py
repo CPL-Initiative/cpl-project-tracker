@@ -46,6 +46,14 @@ The numeric rules, each keeping the intent of the step rule it replaces, each nu
 Among differing titles one the code's letters run through (COOP ED through Cooperative Education) is put first.
 Totals count the recommendations by band of the score: 90_plus, 60_to_89, under_60.
 
+SAM'S RULE FAMILIES (2026-11-30; kb/reference/subject_rule_families.json, kb/subject_rule_families.py). A family answers
+first, at 90 (band 90_plus, source family_rule), on a row no guard holds back (a save, Sam's curation,
+_deliberately_unmapped): the art family and film studies by the title, a clear-cut noncredit code by its one COCI
+category, and a course vote a film-studies title carries to FTVE under a BRDC M-ID. rule_families in the file measures
+each family on the titles file (already, fill, replace, guarded), lists the cpr-nc-voce course-level moves, and lists a
+Courses flag for every course whose M-ID card's discipline a family would change (the card's M-ID from
+kb/status/statewide_code_courses/); no card is reminted.
+
 THE COMMON CODE. For a row with no common code the script recommends one from, in order: the title (the local
 or recommended title, or a part of it set off by a slash or a comma, names an MQ discipline in
 kb/discipline_canonical_subj4.json), the M-IDs its own courses
@@ -85,6 +93,8 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from subject_title_case import title_case  # noqa: E402
 from _build_noncredit_subject_titles import group_title  # noqa: E402
+import subject_rule_families as SRF  # noqa: E402
+import subject_decisions as SD  # noqa: E402
 
 TITLES = os.path.join("kb", "status", "local_subject_titles.json")
 STATE = "coci_lookup_data.js"
@@ -193,6 +203,7 @@ class Data:
                 self.by_college[c["slug"]][row["code"]] = row
                 if row["printed_name"]:
                     self.titled[row["code"]].append((c["slug"], row["printed_name"]))
+        self.slug_by_name = names
         state = read_state(root)
         idx = {i: names.get(college_key(n)) for i, n in enumerate(state["colleges"])}
         # joins: a key (M-ID, C-ID or CCN) -> [(slug, code)] at the filed colleges; and per pair its courses
@@ -201,14 +212,26 @@ class Data:
         self.mid_all = defaultdict(Counter)   # (code, band) -> Counter(subj4) at every college in the state list
         self.mid_own = defaultdict(Counter)   # (slug, code, band) -> Counter(subj4)
         self.course_names = defaultdict(set)  # (slug, code) -> {folded title} of its noncredit courses
+        # Sam's rule families (kb/subject_rule_families.py, 2026-11-30). A film-studies course title votes FTVE even
+        # where its M-ID's prefix is BRDC ("Film studies titles are FTVE, even in programs whose minted cards lean
+        # BRDC"); film_own and film_all count those votes, so a vote they carry is the family's (family_rule, 90).
+        self.families = SRF.load(root)
+        self.film_own = Counter()             # (slug, code, band) -> film-studies votes moved from BRDC to FTVE
+        self.film_all = Counter()             # (code, band) -> the same at every college
         for r in state["rows"]:
             code, band = r[2].strip().upper(), r[6]
             subj4 = r[10].split(" ")[0] if r[10] else None
+            film = bool(subj4 == "BRDC" and self.families.film_course_hit(r[4]))
+            if film:
+                subj4 = self.families.film_target
+                self.film_all[(code, band)] += 1
             if subj4:
                 self.mid_all[(code, band)][subj4] += 1
             slug = idx.get(r[0])
             if not slug:
                 continue
+            if film:
+                self.film_own[(slug, code, band)] += 1
             keys = [k for k in ("M:" + r[10] if r[10] else None, "C:" + r[8] if r[8] else None,
                                 "N:" + r[9] if r[9] else None) if k]
             self.courses[(slug, code)].append((band, keys))
@@ -519,8 +542,30 @@ def measure_noncredit(data):
     return table, {"right": common[0], "wrong": common[1] - common[0], "asked": common[1], "share": round(share, 3), "score": n}
 
 
-def recommend_common(data, slug, code, title, band="C"):
-    """(code, source, evidence) or None. The subject map is not read."""
+def recommend_common(data, slug, code, title, band="C", use_families=True):
+    """(code, source, evidence) or None. The subject map is not read. Sam's rule families answer first (source
+    family_rule, scored 90): the art family and film studies by the title; a course vote that a film-studies title
+    carries to FTVE under a BRDC M-ID is the family's too. use_families False (a guarded row) reads the ordinary
+    sources only."""
+    if not use_families:
+        return _recommend_common(data, slug, code, title, band)
+    fam = data.families
+    hit = fam.art_hit(title) if title else None
+    if hit:
+        return hit, "family_rule", "the art family (Sam, 2026-11-30): the title reads as %s" % hit
+    hit = fam.film_hit(title) if title else None
+    if hit:
+        return hit, "family_rule", "film studies titles are FTVE (Sam, 2026-11-30)"
+    got = _recommend_common(data, slug, code, title, band)
+    if got and got[0] == fam.film_target and got[1] in ("own_courses", "same_code_statewide"):
+        film = data.film_own[(slug, code, band)] if got[1] == "own_courses" else (
+            data.film_all[(code, band)] - data.film_own[(slug, code, band)])
+        if film:
+            return got[0], "family_rule", got[2] + ", %d of them film-studies titles under a BRDC M-ID (film studies titles are FTVE, Sam, 2026-11-30)" % film
+    return got
+
+
+def _recommend_common(data, slug, code, title, band="C"):
     for part in ([title] + re.split(r"[/,]", title) if title else []):
         c4 = data.disc_by_name.get(norm(part))
         if c4:
@@ -543,6 +588,148 @@ def recommend_common(data, slug, code, title, band="C"):
     if c4 and total >= 3 and n / total >= 0.6:
         return c4, "same_code_statewide", "%d of %d courses under this code statewide sit under %s" % (n, total, c4)
     return None
+
+
+FAMILY_ROW_COLUMNS = ["slug", "code", "family", "target", "base", "state", "base_source", "guard", "printed_name",
+                      "credit_courses", "noncredit_courses", "category"]
+FLAG_COLUMNS = ["slug", "code", "number", "title", "band", "mid", "mid_discipline", "family", "target", "level"]
+MOVE_COLUMNS = ["key", "slug", "code", "number", "title", "band", "mid", "target", "state", "guard", "parent"]
+
+
+def course_order(c):
+    """(number, title, band, mid) in a stable order; a missing field sorts first."""
+    return tuple(str(x or "") for x in c)
+
+
+CARDS = os.path.join("kb", "status", "statewide_code_courses")
+
+
+def card_courses(root, slug_by_name, by_college):
+    """(slug, code) -> [(number, title, band, mid)] at the filed colleges, sorted, from the state course list as
+    kb/_statewide_subject_codes.py files it (kb/status/statewide_code_courses/): its mid is the M-ID card the course is
+    a member of (unified_courses_members.js), the card a family must not remint. The file keys a code in the subject
+    map's form (VOCED); a course lands on the Subjects row whose code folds to it (Los Angeles Trade-Technical's VOC ED,
+    the two Workplace Safety CPR courses Sam's note asked to find)."""
+    rows_of = {slug: {SD.map_key(c): c for c in sorted(codes, reverse=True)} for slug, codes in by_college.items()}
+    out = defaultdict(list)
+    for path in sorted(glob.glob(os.path.join(root, CARDS, "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        for code, v in sorted((doc.get("codes") or {}).items()):
+            slugs = [slug_by_name.get(college_key(n)) for n in v.get("colleges") or []]
+            for r in v.get("rows") or []:
+                slug = slugs[r[0]] if r[0] < len(slugs) else None
+                if not slug:
+                    continue
+                own = code_key(r[1]) if r[1] else None
+                here = own if own in by_college[slug] else rows_of[slug].get(SD.map_key(own or code), own or code_key(code))
+                out[(slug, here)].append((str(r[2] or "").strip().upper(), r[3], r[4], r[6] or None))
+    return {k: sorted(v, key=course_order) for k, v in out.items()}
+
+
+def code_key(s):
+    return str(s or "").strip().upper()
+
+
+def row_band(row):
+    """kb/_build_local_subject_titles.py's band for a row: credit, noncredit or whole."""
+    cr, nc = row.get("credit_courses") or 0, row.get("noncredit_courses") or 0
+    return "credit" if cr > 0 else ("noncredit" if nc > 0 else ("credit" if row.get("state_courses") else "whole"))
+
+
+def rule_families(data, sd, root=ROOT):
+    """Sam's rule families (kb/reference/subject_rule_families.json, 2026-11-30), measured on the titles file: per
+    family the rows it matches, how many already hold its code, how many a guard holds back, how many it fills or
+    replaces; the course-level CPR moves; and the Courses flags, one per course whose M-ID's discipline the family
+    would change. A family never remints: a flag is for the Courses bot, and the M-ID card is left alone."""
+    fam = data.families
+
+    def base_of(row):
+        """The common code and source the row holds without a family rule (the titles file's family.was)."""
+        if row.get("common_source") != "family_rule":
+            return row["common"], row.get("common_source")
+        f = row.get("family") or {}
+        return f.get("was"), f.get("was_source")
+
+    def mid_disc(mid):
+        s4 = mid.split(" ")[0] if mid else None
+        return data.fold.get(s4, s4) if s4 else None
+
+    cards = card_courses(root, data.slug_by_name, data.by_college)
+    rows, flags, counts = [], [], defaultdict(Counter)
+    for slug in sorted(data.by_college):
+        for code in sorted(data.by_college[slug]):
+            row = data.by_college[slug][code]
+            b = row_band(row)
+            rec, guard = sd.family_for(slug, code, b, row)
+            if not rec:
+                continue
+            name, target = rec["family"], rec["common_code"]
+            base, base_src = base_of(row)
+            # A save that already gives the family's code reads as already, as Sam's count does; a guard that
+            # differs holds the row back.
+            state = "already" if base == target else ("guarded" if guard else ("fill" if not base else "replace"))
+            cat = None
+            if name == "nc-clear-cut-mq":
+                cat = [n for n, k in row.get("categories") or [] if k][0]
+            counts[name]["matched"] += 1
+            counts[name][state] += 1
+            counts[name + ":" + target][state] += 1
+            rows.append([slug, code, name, target, base, state, base_src, guard, row["printed_name"],
+                         row["credit_courses"], row["noncredit_courses"], cat])
+            # Flag Courses where the family would change a card's discipline: every art fill or replacement (the
+            # Nov 24 ARTS filings are the usual case); a noncredit clear-cut replacement (Sam's note: "Flag Courses on
+            # replacements"). The card is never reminted.
+            if state == "replace" or (state == "fill" and name != "nc-clear-cut-mq"):
+                side = ("N", "E") if b == "noncredit" else ("C",)
+                for num, title, cb, mid in cards.get((slug, code), []):
+                    d = mid_disc(mid)
+                    if cb in side and mid and d != target:
+                        flags.append([slug, code, num, title, cb, mid, d, name, target, "subject"])
+    moves = []
+    for (slug, code), courses in sorted(cards.items()):
+        parent = data.by_college[slug].get(code)
+        credit = (parent or {}).get("credit_courses") or 0
+        for num, title, cb, mid in courses:
+            if cb == "C" and fam.film_course_hit(title) and mid and mid.split(" ")[0] == "BRDC":
+                flags.append([slug, code, num, title, cb, mid, "BRDC", "film-studies-ftve", fam.film_target, "course"])
+            t = fam.cpr_course(slug, code, title, cb, credit)
+            if not t:
+                continue
+            # A course-level rule answers to the course's own curation: a person's move of the course, and Sam's
+            # noncredit decision for the parent code. A code the map leaves unmapped (Southwestern NC, "generic
+            # noncredit bucket") does not hold a course-level rule back: the bucket is why the course needs one.
+            guard = None
+            if sd.for_course_move(slug, code, num):
+                guard = "course_move"
+            elif any(r.get("common_code") for r in sd.noncredit_for(slug, code).values()):
+                guard = "noncredit_decision"
+            d = mid_disc(mid)
+            state = "guarded" if guard else ("already" if d == t else "apply")
+            kind = "mixed" if credit else "course_level_only"
+            counts["cpr-nc-voce"]["matched"] += 1
+            counts["cpr-nc-voce"][state] += 1
+            counts["cpr-nc-voce"][state + "_" + kind] += 1
+            moves.append(["CRS:%s|%s|%s" % (slug, code, num), slug, code, num, title, cb, mid, t, state, guard, kind])
+            if state == "apply" and mid:
+                flags.append([slug, code, num, title, cb, mid, d, "cpr-nc-voce", t, "course"])
+    for f in flags:
+        counts[f[7]]["courses_flags"] += 1
+    return {
+        "_what": ("Sam's rule families (kb/reference/subject_rule_families.json, 2026-11-30), each applied at confidence "
+                  "%d (band %s, source %s) by kb/subject_decisions.py resolve, below a college save, Sam's curation and "
+                  "_deliberately_unmapped, above a COBI pick, a statewide filing and the subject map. rows: every row a "
+                  "family matches, with the code it held without the family (base) and its state: already, fill, "
+                  "replace, or guarded (guard names what held it back). course_moves: the cpr-nc-voce course-level "
+                  "moves (a recommendation keyed as a course move would be; never a re-mint). courses_flags: one per "
+                  "course whose M-ID's discipline a family would change, for the Courses bot; no card is reminted."
+                  % (fam.score, SRF.BAND, fam.source)),
+        "score": fam.score, "band": SRF.BAND, "source": fam.source,
+        "counts": {k: dict(sorted(v.items())) for k, v in sorted(counts.items())},
+        "rows": {"columns": FAMILY_ROW_COLUMNS, "rows": rows},
+        "course_moves": {"columns": MOVE_COLUMNS, "rows": moves},
+        "courses_flags": {"columns": FLAG_COLUMNS, "rows": flags},
+    }
 
 
 def build(root=ROOT):
@@ -579,6 +766,11 @@ def build(root=ROOT):
         r = [score[k][src][0] for k in score]
         a = [score[k][src][1] for k in score]
         common_score[src] = scored(sum(r), sum(a))[0]
+    # Sam's rule families score what he set, not a measured share (Sky note of 2026-11-30: "score 90, band 90_plus").
+    common_score["family_rule"] = data.families.score
+    sd = SD.load(root)
+    families = rule_families(data, sd, root)
+    guarded = {(x[0], x[1]) for x in families["rows"]["rows"] if x[5] == "guarded"}
     colleges, totals = [], Counter()
     for slug in sorted(data.by_college):
         out_rows = []
@@ -607,7 +799,16 @@ def build(root=ROOT):
                     totals["no_common"] += 1
                     totals["noncredit_no_common"] += 1
                     m = data.nc_mq.get(cat) or {} if cat else {}
-                    if cat and m.get("common_code"):
+                    cc = None if (slug, code) in guarded else data.families.clear_cut(
+                        slug, code, row["credit_courses"], row["noncredit_courses"], row.get("categories"))
+                    if cc:
+                        # Sam's nc-clear-cut-mq family (2026-11-30): one named category, one noncredit MQ, score 90.
+                        entry["common"] = {"code": cc[0], "discipline": m.get("mq_discipline"), "confidence": common_score["family_rule"],
+                                           "from": "family_rule", "family": "nc-clear-cut-mq", "category": cat,
+                                           "why": "Clear-cut noncredit (Sam, 2026-11-30): its one COCI category, %s, maps to one noncredit MQ." % cc[1]}
+                        totals["common_" + band(common_score["family_rule"])] += 1
+                        totals["noncredit_common"] += 1
+                    elif cat and m.get("common_code"):
                         entry["common"] = {"code": m["common_code"], "discipline": m.get("mq_discipline"), "confidence": nc_common["score"],
                                            "from": "noncredit_category", "category": cat,
                                            "why": "The noncredit MQ discipline of %s." % category_words(cat, n, total)}
@@ -635,12 +836,15 @@ def build(root=ROOT):
                     totals["title_none"] += 1
             if not row["common"] and row["credit_courses"]:
                 totals["no_common"] += 1
-                rc = recommend_common(data, slug, code, title)
+                # A row a guard holds back from a family (a save, Sam's curation, _deliberately_unmapped) takes the
+                # ordinary sources only.
+                rc = recommend_common(data, slug, code, title, use_families=(slug, code) not in guarded)
                 if rc:
                     # The bar's number (S722, Sam: "a simple bar from 0-100"): the source's measured score, and
                     # where the code comes from a recommended title, no more than that title's own confidence.
                     conf = common_score[rc[1]]
-                    if not row["printed_name"] and rc[1] == "title":
+                    from_title = rc[1] == "title" or (rc[1] == "family_rule" and "under a BRDC M-ID" not in rc[2])
+                    if not row["printed_name"] and from_title:
                         conf = min(conf, entry["title"]["confidence"])
                     entry["common"] = {"code": rc[0], "discipline": data.code_title[rc[0]], "confidence": conf,
                                        "from": rc[1], "why": rc[2][0].upper() + rc[2][1:] + "."}
@@ -685,6 +889,7 @@ def build(root=ROOT):
                         "note": "Where a recommendation diverges, Sam's decision stands."},
             "rows_the_subject_map_settles": cells(score["subject_map_rows"]),
         },
+        "rule_families": families,
         "web_searches_filed": len(data.searches),
         "totals": dict(sorted(totals.items())),
         "colleges": colleges,

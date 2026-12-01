@@ -17,8 +17,19 @@ THE FILE. kb/status/subject_decisions.json, written by kb/_sync_subject_decision
              course_id CRS:<college slug>|<local code>|<course number>, field course_subject_decision, value JSON with
              common_code, from_mid, title and band. One person's decision for one course.
 
-PRECEDENCE for one college's code and band (resolve): the college-keyed decision, then COBI's common-subject pick,
-then a person's statewide filing, then the subject map, then a recommendation (the last two are the callers' own).
+PRECEDENCE for one college's code and band (resolve): the college-keyed decision, then Sam's rule families, then COBI's
+common-subject pick, then a person's statewide filing, then the subject map, then a recommendation (the last two are the
+callers' own).
+
+THE GUARD (Sky note of 2026-11-30, Part A section 5; the morning held-saves note's statewide-filing guard, built here
+once). A college-level save, Sam's direct curation (a noncredit category decision on a noncredit-only code) and the
+subject map's _deliberately_unmapped (kb/reference/subject_discipline_map.json) beat a family rule, and they beat a
+statewide filing: a code the map leaves unmapped on purpose (FST, "Film Studies and fire Rescue Systems") takes no
+filing and no family rule, so Moreno Valley's and Riverside City's FST stay for Sam. A family rule
+(kb/subject_rule_families.py, kb/reference/subject_rule_families.json) beats a COBI pick, a filing and the map at
+confidence 90, source family_rule; it reads the row's printed title, its credit and noncredit counts and its COCI
+categories, which the caller passes (resolve's row). A family rule never routes a mint: for_course reads the college
+save alone.
 
 COBI'S PICKS (S749; Sam's alignment rulings of 2026-11-28, relayed by COBIx). kb/subject_title_hunt/*common_picks*.csv,
 one row per college code: college (or slug), local_subject_code, band (credit or whole), common_code, confidence
@@ -225,10 +236,15 @@ class Decisions:
     """The decisions a build honors. college[(slug, code, band)] and statewide[map_key(code)] are records with
     key, common_code, local_title, discipline, who and at; refused lists what was not applied and why."""
 
-    def __init__(self, doc, canon_doc, nc_slugs=None, nc_codes=None, picks=None, slugs=None):
+    def __init__(self, doc, canon_doc, nc_slugs=None, nc_codes=None, picks=None, slugs=None, families=None,
+                 unmapped=None):
         """nc_slugs: {slug: category}, the one list (read_slugs); nc_codes: {category: its common code or None}, the
-        noncredit MQ table (kb/_build_noncredit_subject_titles.py MQ). With none given, every nc: band is refused."""
+        noncredit MQ table (kb/_build_noncredit_subject_titles.py MQ). With none given, every nc: band is refused.
+        families: kb/subject_rule_families.py Families, or None for no family rule; unmapped: the subject map's
+        _deliberately_unmapped codes (any spelling; read as map_key)."""
         self.doc = doc or {}
+        self.families = families
+        self.unmapped = {map_key(c) for c in (unmapped or ())}
         self.by_code, by_disc = canonical_codes(canon_doc)
         # A per-language common code (SPAN, LATN, ...; Sam, 2026-11-28) is a common code under Foreign Languages: the
         # chips file names it with an FLNG chip (language_codes). A pick to it stands; its discipline is Foreign Languages.
@@ -421,18 +437,53 @@ class Decisions:
     def statewide_for(self, code):
         return self.statewide.get(map_key(code))
 
-    def resolve(self, slug, code, band):
-        """(record or None, source): source is subject_decision, cobi_pick, local_subjects_list or None (the caller's
-        subject map, then its recommendation, answer)."""
+    def is_unmapped(self, code):
+        """True for a code the subject map leaves unmapped on purpose (_deliberately_unmapped)."""
+        return map_key(code) in self.unmapped
+
+    def family_for(self, slug, code, band, row):
+        """(family record or None, guard or None) for one Subjects row. row: printed_name, credit_courses,
+        noncredit_courses, categories. The guard names what held a family hit back: subject_decision (a college save
+        on the row), noncredit_decision (Sam's direct curation of a noncredit-only code's category), unmapped
+        (_deliberately_unmapped), or not_canonical (a target the canonical file does not hold)."""
+        if not self.families or row is None:
+            return None, None
+        credit, noncredit = row.get("credit_courses") or 0, row.get("noncredit_courses") or 0
+        hit = self.families.subject_hit(slug, code_key(code), row.get("printed_name"), credit, noncredit,
+                                        row.get("categories"))
+        if not hit:
+            return None, None
+        if self.for_row(slug, code, band):
+            return hit, "subject_decision"
+        if noncredit and not credit and self.noncredit_for(slug, code):
+            return hit, "noncredit_decision"
+        if self.is_unmapped(code):
+            return hit, "unmapped"
+        if hit["common_code"] not in self.by_code:
+            return hit, "not_canonical"
+        rec = {"key": "family:" + hit["family"], "slug": slug, "code": code_key(code), "band": band,
+               "common_code": hit["common_code"], "discipline": self.by_code.get(hit["common_code"]),
+               "local_title": None, "confidence": hit["confidence"], "family": hit["family"], "why": hit["why"],
+               "who": "Sam's rule family %s (2026-11-30)" % hit["family"], "from": "family_rule"}
+        return rec, None
+
+    def resolve(self, slug, code, band, row=None):
+        """(record or None, source): source is subject_decision, family_rule, cobi_pick, local_subjects_list or None
+        (the caller's subject map, then its recommendation, answer). row (printed_name, credit_courses,
+        noncredit_courses, categories) lets a family rule answer; without it none does. A code the map leaves
+        unmapped on purpose takes no family rule and no statewide filing (the guard above)."""
         r = self.for_row(slug, code, band)
         if r:
             return r, "subject_decision"
+        f, guard = self.family_for(slug, code, band, row)
+        if f and not guard:
+            return f, "family_rule"
         if band in BANDS:
             p = self.pick_for(slug, code, band)
             if p:
                 return p, "cobi_pick"
             s = self.statewide_for(code)
-            if s:
+            if s and not self.is_unmapped(code):
                 return s, "local_subjects_list"
         return None, None
 
@@ -506,12 +557,28 @@ def read_picks(root=ROOT):
     return out
 
 
-def load(root=ROOT, canon_doc=None, path=None):
+SUBJECT_MAP = os.path.join("kb", "reference", "subject_discipline_map.json")
+
+
+def read_unmapped(root=ROOT):
+    """The subject map's _deliberately_unmapped codes ({} where the map is absent)."""
+    p = os.path.join(root, SUBJECT_MAP)
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as f:
+        return json.load(f).get("_deliberately_unmapped") or {}
+
+
+def load(root=ROOT, canon_doc=None, path=None, families=True):
     if canon_doc is None:
         with open(os.path.join(root, CANONICAL), encoding="utf-8") as f:
             canon_doc = json.load(f)
+    fam = None
+    if families:
+        import subject_rule_families as SRF
+        fam = SRF.load(root, nc_codes=nc_codes_table())
     return Decisions(read_status(root, path), canon_doc, read_slugs(root), nc_codes_table(),
-                     picks=read_picks(root), slugs=college_slug_map(root))
+                     picks=read_picks(root), slugs=college_slug_map(root), families=fam, unmapped=read_unmapped(root))
 
 
 def slugs_by_college(root=ROOT):
