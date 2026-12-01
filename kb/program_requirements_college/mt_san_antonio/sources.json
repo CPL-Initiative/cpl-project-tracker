@@ -119,15 +119,38 @@
   "title": "General Business",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/general-business-degree/",
+   "title": "General Business (AS Degree S0501) < Mt. San Antonio College",
+   "h1": "General Business (AS Degree S0501)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5826,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/business/general-business-degree/",
+    "title": "General Business (AS Degree S0501) < Mt. San Antonio College",
+    "h1": "General Business (AS Degree S0501)",
+    "awards": [
+     "degree"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -170,15 +193,38 @@
   "title": "Business Management",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-management-degree/",
+   "title": "Business: Management (AS Degree S0506) < Mt. San Antonio College",
+   "h1": "Business: Management (AS Degree S0506)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5572,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-management-degree/",
+    "title": "Business: Management (AS Degree S0506) < Mt. San Antonio College",
+    "h1": "Business: Management (AS Degree S0506)",
+    "awards": [
+     "degree"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -186,15 +232,38 @@
   "title": "Marketing Management",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/marketing-management-degree/",
+   "title": "Marketing Management (AS Degree S0510) < Mt. San Antonio College",
+   "h1": "Marketing Management (AS Degree S0510)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5810,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/business/marketing-management-degree/",
+    "title": "Marketing Management (AS Degree S0510) < Mt. San Antonio College",
+    "h1": "Marketing Management (AS Degree S0510)",
+    "awards": [
+     "degree"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -273,15 +342,38 @@
   "title": "Computer - Database Management Systems",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/computer-database-management-systems/computer-database-management-systems/",
+   "title": "Computer - Database Management Systems (AS Degree S0706) < Mt. San Antonio College",
+   "h1": "Computer - Database Management Systems (AS Degree S0706)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4368,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/computer-database-management-systems/computer-database-management-systems/",
+    "title": "Computer - Database Management Systems (AS Degree S0706) < Mt. San Antonio College",
+    "h1": "Computer - Database Management Systems (AS Degree S0706)",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -505,15 +597,38 @@
   "title": "Manufacturing Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/manufacturing-technology/manufacturing-technology-degree/",
+   "title": "Manufacturing Technology (AS Degree S0918) < Mt. San Antonio College",
+   "h1": "Manufacturing Technology (AS Degree S0918)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4224,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/manufacturing-technology/manufacturing-technology-degree/",
+    "title": "Manufacturing Technology (AS Degree S0918) < Mt. San Antonio College",
+    "h1": "Manufacturing Technology (AS Degree S0918)",
+    "awards": [
+     "degree"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1261,15 +1376,39 @@
   "title": "Landscape Irrigation",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-irrigation-certificate/",
+   "title": "Landscape Irrigation (Certificate N0627) < Mt. San Antonio College",
+   "h1": "Landscape Irrigation (Certificate N0627)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3349,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/landscape-irrigation-certificate/",
+    "title": "Landscape Irrigation (Certificate N0627) < Mt. San Antonio College",
+    "h1": "Landscape Irrigation (Certificate N0627)",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1388,15 +1527,39 @@
   "title": "Business Management - Level III",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-management-level-iii-certificate/",
+   "title": "Business: Management - Level III (Certificate N0646) < Mt. San Antonio College",
+   "h1": "Business: Management - Level III (Certificate N0646)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6268,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-management-level-iii-certificate/",
+    "title": "Business: Management - Level III (Certificate N0646) < Mt. San Antonio College",
+    "h1": "Business: Management - Level III (Certificate N0646)",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1608,15 +1771,38 @@
   "title": "Architectural Technology Concentration",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/architectural-technology-concentration/architectural-technology-concentration-degree/",
+   "title": "Architectural Technology Concentration (AS Degree S0392) < Mt. San Antonio College",
+   "h1": "Architectural Technology Concentration (AS Degree S0392)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3486,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/architectural-technology-concentration/architectural-technology-concentration-degree/",
+    "title": "Architectural Technology Concentration (AS Degree S0392) < Mt. San Antonio College",
+    "h1": "Architectural Technology Concentration (AS Degree S0392)",
+    "awards": [
+     "degree"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2296,15 +2482,39 @@
   "title": "Business Management - Level II",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-management-level-ii-certificate/",
+   "title": "Business: Management - Level II (Certificate N0473) < Mt. San Antonio College",
+   "h1": "Business: Management - Level II (Certificate N0473)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5855,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-management-level-ii-certificate/",
+    "title": "Business: Management - Level II (Certificate N0473) < Mt. San Antonio College",
+    "h1": "Business: Management - Level II (Certificate N0473)",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2312,15 +2522,38 @@
   "title": "Small Business Management",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-small-business-management-degree/",
+   "title": "Business: Small Business Management (AS S0508) < Mt. San Antonio College",
+   "h1": "Business: Small Business Management (AS S0508)",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5922,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-small-business-management-degree/",
+    "title": "Business: Small Business Management (AS S0508) < Mt. San Antonio College",
+    "h1": "Business: Small Business Management (AS S0508)",
+    "awards": [
+     "degree"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2397,15 +2630,39 @@
   "title": "Business: International - Level II",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-international-level-ii-certificate/",
+   "title": "Business: International - Level II (Certificate N0471) < Mt. San Antonio College",
+   "h1": "Business: International - Level II (Certificate N0471)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6072,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/business/business-international-level-ii-certificate/",
+    "title": "Business: International - Level II (Certificate N0471) < Mt. San Antonio College",
+    "h1": "Business: International - Level II (Certificate N0471)",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -4434,15 +4691,39 @@
   "title": "Public Works/Landscape Management",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/public-works-landscape-management-certificate/",
+   "title": "Public Works/Landscape Management (Certificate M0635) < Mt. San Antonio College",
+   "h1": "Public Works/Landscape Management (Certificate M0635)",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3241,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/landscape-park-management/public-works-landscape-management-certificate/",
+    "title": "Public Works/Landscape Management (Certificate M0635) < Mt. San Antonio College",
+    "h1": "Public Works/Landscape Management (Certificate M0635)",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -4505,15 +4786,39 @@
   "title": "Photography Digital Technician",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/photography/photography-digital-technician-certificate/",
+   "title": "Photography Digital Technician (Certificate N0632) < Mt. San Antonio College",
+   "h1": "Photography Digital Technician (Certificate N0632)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2986,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/photography/photography-digital-technician-certificate/",
+    "title": "Photography Digital Technician (Certificate N0632) < Mt. San Antonio College",
+    "h1": "Photography Digital Technician (Certificate N0632)",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -4765,15 +5070,39 @@
   "title": "Marketing Management",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.mtsac.edu/programs/programsaz/business/marketing-management-certificate/",
+   "title": "Marketing Management (Certificate N0626) < Mt. San Antonio College",
+   "h1": "Marketing Management (Certificate N0626)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 5395,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 231 of 340 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.mtsac.edu/programs/programsaz/business/marketing-management-certificate/",
+    "title": "Marketing Management (Certificate N0626) < Mt. San Antonio College",
+    "h1": "Marketing Management (Certificate N0626)",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 67,
+   "below_floor": "the matcher found 234 of 342 closed-list programs on their own page, 0 on another program's and 5 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
