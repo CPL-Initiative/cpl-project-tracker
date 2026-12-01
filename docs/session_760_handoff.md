@@ -22,7 +22,7 @@ PR branches). Written: this handoff, the harvest lane (S758's posts and IN FLIGH
 `kb/receipts/cpl_memory_s759_rows_2026-12-01.sql` (8 rows, not applied). Skipped: 2 and 3 (no README change), 5 (no KB
 note), 7 (the pipeline did not move); the conductor does 10's apply, 11 (vault note) and 12 (`kb/status/**`).
 
-Spend: not available; 2026-12-01T06:14Z to END_UTC.
+Spend: not available; 2026-12-01T06:14Z to 2026-12-01T12:50Z.
 Paid reads (collection): about $7.60 tonight (Skyline $2.39, Glendale $0.55, Irvine Valley $2.39, Long Beach City $0.15, Crafton Hills $0.17, the lookup $1.95).
 
 ## Conductor settings
@@ -107,7 +107,24 @@ PR subscriptions #4035 and #4036, dropped at sign-off. S758's subscriptions and 
 
 ## main's red tests
 
-MAINRED_LINE
+**#4042** (`3fbe791a`, `claude/s759-main-red-census`) is the fix, and it merges first. Cause, verified by its worker: the
+Nov 30 scheduled census started 14 hours late (07:54Z Dec 1), so `kb/status/program-requirements.json`'s headline goes
+Nov 29 then Dec 1, and `commons_front.js` took each day's rise against the calendar day before. **The live page was
+wrong, not only the tests:** the Programs row's 7-day pace read "TBA/d", Today was blank, the pace line and its legend
+entry were gone, and the sidebar's Dec 1 row read "no count". The fix takes a day's rise against the closest earlier
+counted day within 7 days (COBIx's #3371 rule); no check was removed, and `commons_phase1_widget` gains two missed-day
+checks. Results on the branch: `commons_front` 40/40, `commons_page_clarity` 68/68, `commons_phase1_widget` 25/25; the
+full `npm test` was not run locally. **For Sam:** the Collect date moved from Jan 28 to Jan 1, 2027, because Dec 1
+added 191 confidence-bar programs on a day not marked `counting_change`.
+
+**COBIx's checks at 12:34Z:** #4035 no blockers on `9843a7f2` (its `test` is red from `main`'s failures, so it needs
+`main` merged in and a check on that head); #4036 had one blocker, the conflict with `main`, resolved by the conductor
+on `f9df38ed` (main's two files, the three Nov 29 runs kept, both rebuilt by their builders) and answered on the thread.
+
+**Named for the cost rules:** the checkpoint documents worker ran on Opus 5.5 (its agent definition), not Fable 5.2.
+**Skipped at this checkpoint besides 2, 3, 5 and 7:** step 12, the Progress status file (`get_trigger` is not among
+this run's tools, and #4035 holds `kb/status/program-requirements.json`). The vault note is samueltlee/CPLBrain#889.
+The eight `cpl_memory` rows of `kb/receipts/cpl_memory_s759_rows_2026-12-01.sql` were applied at 12:40Z.
 
 Conductor model Fable 5.2 as configured (not confirmed); session cost not available (no get_session); records collected 127 new programs (131 rows inserted, 16 replaced by reread); outline rows added 0; substantive PRs merged by this run 0 (#4032 was merged by cobi-cto at 12:19Z).
 

@@ -1,5 +1,5 @@
 -- cpl_memory rows for S759 (SkyPetrel), the CPL Queue routine's 06:12Z run of 2026-12-01: the Rule 9 checkpoint's draft.
--- Drafted by the checkpoint worker on claude/relaxed-pasteur-vz352a; the conductor (or Sam) applies it. NOT YET APPLIED.
+-- Drafted by the checkpoint worker on claude/relaxed-pasteur-vz352a; applied by the conductor with execute_sql at 2026-12-01T12:40Z (8 rows live).
 -- Eight rows: the night's counts, its two decisions, its findings and its open questions. INSERT ... ON CONFLICT (slug) DO NOTHING,
 -- status 'proposed', author 'S759 (the routine, 2026-12-01)'; every summary is 400 characters or fewer (checked by script
 -- before commit). The 'open' tag marks open questions.
