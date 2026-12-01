@@ -23,32 +23,62 @@ def check(name, ok, extra=""):
 
 
 H, OLD = "a" * 40, "b" * 40
-PR = lambda **k: dict({"state": "open", "draft": False, "base": {"ref": "main"}, "mergeable_state": "clean",  # noqa: E731
-                       "labels": [], "head": {"sha": H}}, **k)
-C = lambda body, who="cobi-cto": {"user": {"login": who}, "body": body}  # noqa: E731
-OK = [C("<!-- cobix -->\n## COBIx\n\n**No blockers on %s.**" % H)]
+REPO = {"full_name": "CPL-Initiative/cpl-project-tracker"}
+PR = lambda **k: dict({"state": "open", "draft": False, "base": {"ref": "main", "repo": REPO},  # noqa: E731
+                       "mergeable_state": "clean", "labels": [], "head": {"sha": H, "repo": REPO}}, **k)
+C = lambda body, who="cobi-cto", kind="User", edited=False: {  # noqa: E731
+    "user": {"login": who, "type": kind}, "body": body,
+    "created_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-01T00:05:00Z" if edited else "2026-12-01T00:00:00Z"}
+V = lambda sha: "<!-- cobix -->\n## COBIx\n\nAll clear.\n\nVerdict: No blockers on %s\n" % sha  # noqa: E731
+OK = [C(V(H))]
 never = lambda sha: False  # noqa: E731
-d = lambda pr=None, test=True, comments=OK, files=(), red=False, carried=never: M.decide(  # noqa: E731
-    pr or PR(), test, comments, list(files), red, carried)
+d = lambda pr=None, test=True, comments=OK, files=(), red=False, carried=never, reviews=(), commits=(H, OLD), full=False: \
+    M.decide(pr or PR(), test, comments, list(files), red, carried, list(reviews), list(commits), full)  # noqa: E731
 
-check("merges: green test and No blockers naming the head", d()[0], d())
+check("merges: green test and the anchored verdict naming the head", d()[0], d())
 check("holds: `test` has not succeeded", not d(test=False)[0])
 check("holds: no COBIx comment", not d(comments=[])[0])
-check("holds: the newest COBIx comment lists blockers, even after an earlier No blockers",
-      not d(comments=OK + [C("<!-- cobix -->\nI found **one blocker**. Checked head `%s`." % H)])[0])
-check("holds: a No blockers from another login, or without the mark",
-      not d(comments=[C("<!-- cobix --> No blockers on %s" % H, who="someone")])[0]
-      and not d(comments=[C("No blockers on %s" % H)])[0])
-older = [C("<!-- cobix --> No blockers on %s." % OLD)]
-check("merges: No blockers on an older head the current one only merged main into (carried)",
+check("holds: the newest COBIx comment says Verdict: Blockers, even after an earlier pass",
+      not d(comments=OK + [C("<!-- cobix -->\nOne blocker.\nVerdict: Blockers\n")])[0])
+# COBIx's three samples on #4043: a pass phrase that is not the anchored verdict line never passes.
+for body in ("<!-- cobix -->\n1. Blocker: the earlier No blockers on %s no longer holds" % H,
+             "<!-- cobix -->\nNot No blockers yet on %s" % H,
+             "<!-- cobix -->\nMain %s. No blockers on %s" % (OLD, H),
+             "<!-- cobix -->\n**No blockers on %s.**" % H):
+    check("holds: a pass phrase outside the verdict line (%s)" % body.split("\n")[1][:40], not d(comments=[C(body)])[0])
+check("holds: an edited comment, another login, a bot account, or no mark",
+      not d(comments=[C(V(H), edited=True)])[0] and not d(comments=[C(V(H), who="someone")])[0]
+      and not d(comments=[C(V(H), kind="Bot")])[0] and not d(comments=[C(V(H).replace("<!-- cobix -->", ""))])[0])
+check("holds: two verdict lines in one comment", not d(comments=[C(V(H) + "Verdict: No blockers on %s\n" % OLD)])[0])
+older = [C(V(OLD))]
+check("merges: the verdict names one of the PR's commits the head only merged main into (carried)",
       d(comments=older, carried=lambda s: s == OLD)[0] and "carried" in d(comments=older, carried=lambda s: s == OLD)[1])
-check("holds: No blockers on an older head whose own change moved since", not d(comments=older)[0])
+check("holds: the verdict names a commit the head's own change moved past", not d(comments=older)[0])
+check("holds: the verdict names a SHA that is not one of the PR's commits",
+      not d(comments=[C(V("c" * 40))], carried=lambda s: True)[0])
+check("holds: a head in another repository", not d(pr=PR(head={"sha": H, "repo": {"full_name": "x/y"}}))[0])
 check("holds: a migration apply waits for Sam", not d(files=["kb/migrations/.apply"])[0])
+check("holds: an added DELETE, TRUNCATE, DROP or UPDATE of kb_curation outside a receipt or rollback",
+      all(not d(files=[{"filename": "kb/x.sql", "status": "added", "patch": "+" + q}])[0] for q in
+          ("delete from public.kb_curation where 1=1;", "TRUNCATE course_outcomes;", "drop table x;",
+           "update public.kb_curation set value = '{}';")))
+check("merges: the same lines inside a receipt or a rollback file",
+      d(files=[{"filename": "kb/receipts/r.sql", "status": "added", "patch": "+delete from x;"},
+               {"filename": "kb/migrations/y_rollback.sql", "status": "added", "patch": "+delete from x;"}])[0])
+check("holds: a removed person-entered file or receipt, or a .sql file GitHub shows no patch for; a harvested file may go",
+      not d(files=[{"filename": "kb/reference/a.json", "status": "removed"}])[0]
+      and not d(files=[{"filename": "kb/receipts/a.json", "status": "removed"}])[0]
+      and d(files=[{"filename": "kb/program_requirements_college/x/capture_preview.json", "status": "removed"}])[0]
+      and not d(files=[{"filename": "kb/big.sql", "status": "added"}])[0])
+check("holds: a reviewer's latest review requests changes; a later approval clears it",
+      not d(reviews=[{"user": {"login": "u"}, "state": "CHANGES_REQUESTED"}])[0]
+      and d(reviews=[{"user": {"login": "u"}, "state": "CHANGES_REQUESTED"}, {"user": {"login": "u"}, "state": "APPROVED"}])[0])
 check("holds: the hold label", not d(pr=PR(labels=[{"name": "hold"}]))[0])
-check("holds: a red main, unless the PR is labeled fixes-main",
-      not d(red=True)[0] and d(pr=PR(labels=[{"name": "fixes-main"}]), red=True)[0])
+check("holds on a red main: no fixes-main label, or fixes-main without a full-mode test on the head",
+      not d(red=True)[0] and not d(pr=PR(labels=[{"name": "fixes-main"}]), red=True)[0])
+check("merges on a red main: fixes-main and a full-mode test passed", d(pr=PR(labels=[{"name": "fixes-main"}]), red=True, full=True)[0])
 check("holds: a draft, a closed PR, another base, or GitHub reading it blocked, dirty or behind",
-      not any(d(pr=PR(**k))[0] for k in ({"draft": True}, {"state": "closed"}, {"base": {"ref": "x"}},
+      not any(d(pr=PR(**k))[0] for k in ({"draft": True}, {"state": "closed"}, {"base": {"ref": "x", "repo": REPO}},
                                           {"mergeable_state": "blocked"}, {"mergeable_state": "dirty"},
                                           {"mergeable_state": "behind"})))
 check("merges on unstable (a non-required check red)", d(pr=PR(mergeable_state="unstable"))[0])
@@ -57,7 +87,8 @@ wf = open(os.path.join(HERE, "..", ".github", "workflows", "cobix-merge.yml"), e
 code = "\n".join(l for l in wf.splitlines() if not l.lstrip().startswith("#"))
 check("the workflow merges only with MERGE_BOT_TOKEN, and otherwise runs --dry",
       "secrets.MERGE_BOT_TOKEN" in code and "--dry" in code and re.search(r'if \[ "\$HAS_BOT" = true \]', code))
-check("a comment triggers it only from cobi-cto", "github.event.comment.user.login == 'cobi-cto'" in code)
+check("every run sweeps all open PRs, and a schedule sweeps too (no event is lost to the concurrency group)",
+      "schedule:" in code and "open_prs" in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read())
 check("it never checks out a pull request's code (issue_comment and workflow_run run main's scripts)",
       "ref:" not in code and "pull_request_target" not in code)
 check("it squash-merges pinned to the head SHA, after reading comments and reviews to the last page",

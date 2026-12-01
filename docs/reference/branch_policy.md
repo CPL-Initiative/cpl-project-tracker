@@ -225,24 +225,35 @@ merges main, so don't wait on a fresh COBIx round after a main merge. Sam doesn'
 on a green check and COBIx's No blockers; GitHub's merge queue with `merge_group` on the JS tests; a fast set on every
 push and the full set in the queue; no CI restart for a main-only merge; a red main as a stop.
 
-**What landed (one PR).**
-- **The fast set.** `js-tests.yml`'s gate names a mode. `fast` (a pull request): one `fast` job runs every
-  `tests/*_test.py` and `tests/*.test.js` that is a changed file or names one (by path, a code file's basename or
-  module, a record folder; `scripts/ci_fast_select.py`), then `scripts/check_generated.sh` as the data checks. A PR
-  whose change reaches the harness (`tests/run.js`, `tests/lib/`, `package*.json`, the gate scripts) runs `full`.
-  `full` (push to main, `merge_group`, dispatch, the schedule, the nightly): the six lints and six suite shards as
-  before. `carry`: the new head only merged main into a head whose `test` passed (`scripts/pr_change_same.py`, by
-  GitHub's compare: each head's own files, statuses and blobs), so nothing runs and `test` passes.
-- **The merge.** `cobix-merge.yml` (on a cobi-cto comment, a finished PR run, or dispatch) runs
-  `scripts/cobix_merge.py`: open and ready, based on main, `clean` or `unstable`; `test` green on the head; the newest
-  cobi-cto `<!-- cobix -->` comment says "No blockers" and names the head or a head the current one only merged main
-  into; no `kb/migrations/.apply`; no `hold` label; main's JS tests not red unless labeled `fixes-main`. It reads every
-  comment and review page first and squash-merges pinned to the head. **It merges only with `MERGE_BOT_TOKEN`** (a
+**What landed (#4043, hardened on COBIx's review of 2026-12-01).**
+- **The fast set.** `js-tests.yml`'s gate, run from main's `scripts/` and `tests/` (never the PR's), reads the changed
+  paths from the API and names a mode. `fast` (a pull request): one `fast` job runs every `tests/*_test.py`,
+  `tests/*.test.js` and `tests/*_sql_proof.py` that is a changed file or names one (by path, a code file's basename or
+  module, a record folder; `scripts/ci_fast_select.py`), then `scripts/check_generated.sh` as the data checks.
+  `full`: push to main, `merge_group`, dispatch, the schedule, the nightly, a PR labeled `fixes-main`, and a PR that
+  changes the harness, any `.github/` file, the carry or merge scripts, a migration's SQL, or a `kb/status/` or
+  `kb/reference/` file no test names by path (read indirectly, as `commons_phase1_widget` reads
+  `kb/status/collected_first_listed.json` through a builder's `--check`). `carry`: the new head only merged main into a
+  head whose `test` passed (`scripts/pr_change_same.py`: GitHub's compare, each head's own files, previous names,
+  statuses and blobs), so nothing runs and `test` passes. In practice the fast set is the data and load PRs' path; a
+  code PR that registers a step in `js-tests.yml` runs full.
+- **The merge.** `cobix-merge.yml` (on a cobi-cto comment, a finished PR run, a half-hourly schedule, or dispatch)
+  sweeps every open, ready PR on main with `scripts/cobix_merge.py` (main's copy). A PR merges, squash, pinned to its
+  head, only when: open and ready, based on main, its head in this repository, `clean` or `unstable`; the GitHub
+  Actions `test` check succeeded on the head; the newest cobi-cto (a User) `<!-- cobix -->` comment, never edited,
+  carries one anchored line `Verdict: No blockers on <40-hex>` naming the head or one of the PR's commits the head
+  only merged main into (`Verdict: Blockers` or no verdict line holds it); no reviewer's latest review requests
+  changes; no `hold` label; and none of COBIx's three: no `kb/migrations/.apply`, no added `DELETE FROM`, `TRUNCATE`,
+  `DROP` or `UPDATE` of `kb_curation` outside a receipt or rollback, no removed person-entered file or receipt. While
+  main's last full JS tests run is anything but a success, only a `fixes-main` PR merges, and only after a full-mode
+  `test` on its head. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no
   workflow, and about thirty start on a push to main (`course-outcomes-load` on `.load` and `supabase-migrate` on
   `.apply` among them). Without the secret it posts what it would do and merges nothing.
-- **A red main is a stop.** `cor-wave-intake.yml`'s dry run (which opens a wave's load PR) refuses while main's last
-  full JS tests run failed, and the merge holds every PR but a `fixes-main` one.
+- **The `.apply` hold is a merge hold only.** `supabase-migrate.yml` applies on a push to a `claude/**` branch that
+  changes `kb/migrations/.apply`, before any merge. Whether that push gets a gate is Sam's call (COBIx on #4043).
+- **A red main is a stop.** `cor-wave-intake.yml`'s dry run (which opens a wave's load PR) refuses unless main's last
+  full JS tests run succeeded, and the merge holds every PR but a `fixes-main` one that passed in full.
 
 **Not done: the merge queue.** It needs a ruleset with required checks, and that ruleset gates every ref update: on
 2026-08-30 it rejected all of the nightly's pushes (GH013, above), and fifteen workflows push to main today. The
@@ -253,7 +264,7 @@ and the stop above repairs it first.
 
 **Measured (2026-12-01).** The full set on a receipt-only PR (#4030, run 46562176901): 22 min wall, the lints shards
 9 to 15 min each. The fast set on the same diff selects 1 test (3 s locally) plus `check_generated.sh` (80 s locally),
-so about 4 to 5 min in CI with the checkout and `npm install`. A 9-file code PR (#4010) selects 35 tests, about 80 s.
+so about 4 to 5 min in CI with the checkout and `npm install`. A code PR that touches `.github/` runs the full set.
 
 ## Every tracker PR (Sam, 2026-11-30)
 

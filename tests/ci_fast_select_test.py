@@ -56,8 +56,19 @@ with tempfile.TemporaryDirectory() as root:
     check("a record folder selects the test that globs it", r["py"] == ["tests/d_globs_outcomes_test.py"] and r["data_only"], r)
     r = sel(["tests/e_unrelated.test.js"])
     check("a changed test file is itself selected", r["js"] == ["tests/e_unrelated.test.js"], r)
-    check("a .github workflow change is fast (its readers are selected), never full",
-          S.mode([".github/workflows/js-tests.yml"]) == "fast")
+    # COBIx on #4043 (finding 3): every workflow, the merge and carry scripts and a migration's SQL run the full set.
+    check("a workflow, the merge or carry script, or a migration's SQL runs full",
+          all(S.mode([p]) == "full" for p in (".github/workflows/supabase-migrate.yml", ".github/pages_allowlist.txt",
+                                                "scripts/pr_change_same.py", "scripts/cobix_merge.py",
+                                                "kb/migrations/2026-12-01_x.sql", "kb/migrations/x_rollback.sql")))
+    check("a migration's receipt JSON stays data", S.mode(["kb/migrations/x_receipt.json"]) == "fast")
+    open(os.path.join(root, "tests/f_guard_sql_proof.py"), "w").write("kb/curation_thing.json")
+    r = sel(["kb/curation_thing.json"])
+    check("a *_sql_proof.py guard is selected like a test", r["py"] == ["tests/f_guard_sql_proof.py"], r)
+    r = sel(["kb/status/queue_status.json"])
+    check("a status or reference file no test names by path runs full (read indirectly)", r["mode"] == "full", r)
+    r = sel(["kb/status/local_subject_titles.json", "kb/receipts/z.json"])
+    check("a status file a selected test names by path stays fast", r["mode"] == "fast", r)
 
 F = lambda *t: [{"filename": a, "status": b, "sha": c} for a, b, c in t]  # noqa: E731
 mine = F(("kb/x.py", "modified", "1" * 40), ("tests/x_test.py", "added", "2" * 40))
@@ -65,6 +76,8 @@ check("same change: the same files, statuses and blobs", P.same(mine, list(rever
 check("different: a merge of main that touched the PR's own file changes its blob",
       not P.same(mine, F(("kb/x.py", "modified", "3" * 40), ("tests/x_test.py", "added", "2" * 40))))
 check("different: a file added or dropped", not P.same(mine, mine[:1]))
+ren = lambda src: [{"filename": "B", "previous_filename": src, "status": "renamed", "sha": "4" * 40}]  # noqa: E731
+check("different: B renamed from A against B renamed from C (COBIx on #4043, finding 7)", not P.same(ren("A"), ren("C")))
 check("different: a failed compare or one at the API's 300-file cap",
       not P.same(None, mine) and not P.same(mine, None) and not P.same(F(*[("f%d" % i, "added", "a" * 40) for i in range(300)]) , F(*[("f%d" % i, "added", "a" * 40) for i in range(300)])))
 check("different: an empty change", not P.same([], []))

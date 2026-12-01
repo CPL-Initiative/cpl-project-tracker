@@ -39,6 +39,8 @@ name: JS tests
 # check. tests/js_suite_gate_test.py pins this shape from both sides.
 on:
   pull_request:
+    # labeled: putting fixes-main on a PR reruns it in full mode.
+    types: [opened, synchronize, reopened, labeled]
   push:
     branches: [main]
   # GitHub's merge queue (S759, 2026-12-01: "Add `merge_group` as a trigger to the JS tests workflow so the queue
@@ -115,10 +117,15 @@ jobs:
       # 2 min 12 s of this job on 10-29; --no-renames below keeps the diff from
       # fetching contents to pair renames, and lists a rename as its old path
       # and its new one, so the skip-list only ever sees more paths, never fewer.
+      # main's scripts and tests, never the pull request's (COBIx on #4043, finding 3: a head that edits the carry
+      # check could otherwise declare itself carry). The changed paths come from the API, so no PR tree is needed.
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
           filter: blob:none
-          sparse-checkout: scripts
+          sparse-checkout: |
+            scripts
+            tests
       - name: Decide the mode (full, fast or carry)
         id: mode
         env:
@@ -126,22 +133,35 @@ jobs:
           ACTION: ${{ github.event.action || '' }}
           BEFORE: ${{ github.event.before || '' }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
+          PR: ${{ github.event.pull_request.number || '' }}
+          FIXES_MAIN: ${{ contains(github.event.pull_request.labels.*.name, 'fixes-main') }}
           GH_TOKEN: ${{ github.token }}
         run: |
           mode=full
+          : > "$RUNNER_TEMP/changed.txt"
           if [ "$EVENT" = pull_request ]; then
+            n=1
+            while :; do
+              page=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100&page=$n" --jq '.[].filename')
+              [ -n "$page" ] || break
+              printf '%s\n' "$page" >> "$RUNNER_TEMP/changed.txt"
+              [ "$(printf '%s\n' "$page" | wc -l)" -lt 100 ] && break
+              n=$((n + 1))
+            done
             prior=""
             if [ "$ACTION" = synchronize ] && [ -n "$BEFORE" ]; then
               prior=$(gh api "repos/$GITHUB_REPOSITORY/commits/$BEFORE/check-runs?check_name=test" \
                         --jq '[.check_runs[] | select(.conclusion == "success")] | length' 2>/dev/null || echo 0)
             fi
-            if [ "${prior:-0}" -gt 0 ] && python3 scripts/pr_change_same.py "$GITHUB_REPOSITORY" main "$BEFORE" "$HEAD_SHA"; then
+            if [ "$FIXES_MAIN" = true ]; then
+              # A fix for a red main runs the full set, so its `test` answers for main (COBIx on #4043, finding 2).
+              echo "labeled fixes-main: the full set"
+              mode=full
+            elif [ "${prior:-0}" -gt 0 ] && python3 scripts/pr_change_same.py "$GITHUB_REPOSITORY" main "$BEFORE" "$HEAD_SHA"; then
               echo "the new head only merged main into $BEFORE, whose test passed"
               mode=carry
             else
-              git fetch --no-tags --depth=1 origin "$BASE_SHA"
-              mode=$(git diff --name-only --no-renames "$BASE_SHA" HEAD | python3 scripts/ci_fast_select.py --mode-only)
+              mode=$(python3 scripts/ci_fast_select.py --mode-only < "$RUNNER_TEMP/changed.txt")
             fi
           fi
           echo "mode: $mode"
@@ -178,9 +198,7 @@ jobs:
           elif [ -z "$BASE_SHA" ]; then
             decision=run
           else
-            git fetch --no-tags --depth=1 origin "$BASE_SHA"
-            files=$(git diff --name-only --no-renames "$BASE_SHA" HEAD)
-            decision=$(printf '%s\n' "$files" | scripts/js_suite_gate.sh)
+            decision=$(scripts/js_suite_gate.sh < "$RUNNER_TEMP/changed.txt")
           fi
           echo "JS suite decision: $decision"
           echo "decision=$decision" >> "$GITHUB_OUTPUT"

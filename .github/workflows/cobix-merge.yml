@@ -3,25 +3,27 @@ name: COBIx merge
 # Merge a tracker pull request once COBIx has cleared it and its `test` passed (S759, 2026-12-01, in session:
 # "When a PR has green required checks and a cobi-cto 'No blockers' comment on its head, it merges on its own
 # (squash)"; "Its No blockers carries over to a new head that only merges main"). scripts/cobix_merge.py holds every
-# rule: the newest cobi-cto <!-- cobix --> comment says No blockers and names the head (or a head the current one
-# only merged main into), `test` succeeded on the head, no kb/migrations/.apply, no `hold` label, and main's JS tests
-# not red unless the PR is labeled `fixes-main`.
+# rule (its docstring lists them; COBIx's review on #4043 hardened them): the anchored `Verdict: No blockers on <sha>`
+# line, the holds for COBIx's three, a red main, a review that requests changes and the `hold` label.
 #
 # It merges with secrets.MERGE_BOT_TOKEN only. A merge made with the built-in token starts no workflow, and about
 # thirty run on a push to main (the outcomes load and the migration apply among them), so without that secret the
 # job reports what it would do and merges nothing. The token is a person's or an App's with contents and
 # pull-requests write on this repository; Sam adds it in the repository's Actions secrets.
+#
+# Every run sweeps every open, ready PR on main (COBIx on #4043, finding 6): the concurrency group keeps one run and
+# one pending, so a burst drops events, and a PR GitHub reads as `unknown` needs another look. The sweep and the
+# schedule decide each of them on the next run. The scripts are always main's: issue_comment, workflow_run and
+# schedule check out the default branch, never a pull request's code.
 on:
   issue_comment:
     types: [created]
   workflow_run:
     workflows: ["JS tests"]
     types: [completed]
+  schedule:
+    - cron: '7,37 * * * *'
   workflow_dispatch:
-    inputs:
-      pr:
-        description: "PR number to decide"
-        required: true
 
 concurrency:
   group: cobix-merge
@@ -35,33 +37,23 @@ permissions:
 
 jobs:
   decide:
-    # A comment from cobi-cto on a PR, a finished JS tests run on a PR, or a dispatch.
+    # Not on a comment from anyone but cobi-cto, or a JS tests run that was not on a pull request.
     if: >-
-      (github.event_name == 'issue_comment' && github.event.issue.pull_request && github.event.comment.user.login == 'cobi-cto')
-      || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request')
-      || github.event_name == 'workflow_dispatch'
+      (github.event_name != 'issue_comment' || (github.event.issue.pull_request && github.event.comment.user.login == 'cobi-cto'))
+      && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           sparse-checkout: scripts
-      - name: Decide and merge
+      - name: Sweep every open PR on main, decide, and merge
         env:
           GH_TOKEN: ${{ secrets.MERGE_BOT_TOKEN || github.token }}
           HAS_BOT: ${{ secrets.MERGE_BOT_TOKEN != '' }}
-          ISSUE: ${{ github.event.issue.number || '' }}
-          PRS: ${{ toJSON(github.event.workflow_run.pull_requests) }}
-          INPUT: ${{ github.event.inputs.pr || '' }}
         run: |
-          nums="$ISSUE $INPUT"
-          if [ -n "$PRS" ] && [ "$PRS" != null ]; then
-            nums="$nums $(printf '%s' "$PRS" | python3 -c 'import json,sys; print(" ".join(str(p["number"]) for p in json.load(sys.stdin) or []))')"
-          fi
-          nums=$(echo $nums)
-          [ -n "$nums" ] || { echo "no pull request on this event"; exit 0; }
           if [ "$HAS_BOT" = true ]; then
-            python3 scripts/cobix_merge.py "$GITHUB_REPOSITORY" $nums
+            python3 scripts/cobix_merge.py "$GITHUB_REPOSITORY"
           else
             echo "::notice::MERGE_BOT_TOKEN is not set, so nothing merges; what would happen:"
-            python3 scripts/cobix_merge.py "$GITHUB_REPOSITORY" $nums --dry
+            python3 scripts/cobix_merge.py "$GITHUB_REPOSITORY" --dry
           fi

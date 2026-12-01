@@ -83,8 +83,10 @@ jobs:
           last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/js-tests.yml/runs?branch=main&status=completed&per_page=10" \
                    --jq '[.workflow_runs[] | select(.event != "pull_request")][0] | "\(.conclusion) \(.head_sha) \(.html_url)"')
           echo "main's last full JS tests run: $last"
+          # Only a success is green: a cancelled or timed-out last run is not (COBIx on #4043, finding 2).
           case "$last" in
-            failure*) echo "::error::main's JS tests are red ($last). Fix main first, then open the wave."; exit 1 ;;
+            success*) ;;
+            *) echo "::error::main's JS tests are not green ($last). Fix main first, then open the wave."; exit 1 ;;
           esac
 
       - uses: actions/checkout@v7

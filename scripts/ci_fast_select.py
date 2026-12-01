@@ -25,7 +25,15 @@ import sys
 
 # A change to any of these reaches every test, so the fast set cannot stand for the full one.
 FULL_PATHS = ("tests/run.js", "tests/lib/", "package.json", "package-lock.json",
-              "scripts/js_suite_gate.sh", "scripts/check_generated.sh", "scripts/ci_fast_select.py")
+              "scripts/js_suite_gate.sh", "scripts/check_generated.sh", "scripts/ci_fast_select.py",
+              # COBIx on #4043 (finding 3): every workflow, the merge and carry scripts, and every migration.
+              ".github/", "scripts/pr_change_same.py", "scripts/cobix_merge.py")
+# A migration's SQL (its forward, proof and rollback) runs the full set; a receipt JSON beside it is data.
+FULL_SUFFIX_UNDER = (("kb/migrations/", ".sql"),)
+# A changed file here that no test names by path is read indirectly (a builder's --check, a census), so only the
+# full set answers for it (COBIx on #4043, finding 4: kb/status/collected_first_listed.json selected nothing, and
+# commons_phase1_widget.test.js reads it through kb/_collected_first_listed.py --check).
+INDIRECT = ("kb/status/", "kb/reference/")
 DATA_SUFFIXES = (".json", ".jsonl", ".csv", ".tsv", ".sql", ".md", ".txt", ".gz", ".html", ".xml")
 CODE_SUFFIXES = (".py", ".js", ".mjs", ".html", ".css", ".sh", ".yml", ".yaml", ".sql")
 MIN_BASENAME = 8
@@ -65,7 +73,7 @@ def tests(root: str) -> dict[str, str]:
         p = os.path.join(tdir, name)
         if not os.path.isfile(p) or name.startswith(("_", ".")):
             continue
-        if name.endswith(".test.js") or (name.endswith(".py") and name.endswith("_test.py")):
+        if name.endswith((".test.js", "_test.py", "_sql_proof.py")):
             try:
                 out["tests/" + name] = open(p, encoding="utf-8", errors="replace").read()
             except OSError:
@@ -73,17 +81,21 @@ def tests(root: str) -> dict[str, str]:
     return out
 
 
+def reaches_full(p: str) -> bool:
+    return p.startswith(FULL_PATHS) or p in FULL_PATHS or any(p.startswith(d) and p.endswith(x) for d, x in FULL_SUFFIX_UNDER)
+
+
 def mode(paths: list[str]) -> str:
     """fast or full, from the paths alone."""
     paths = [p.strip() for p in paths if p.strip()]
-    return "full" if not paths or any(p.startswith(FULL_PATHS) or p in FULL_PATHS for p in paths) else "fast"
+    return "full" if not paths or any(reaches_full(p) for p in paths) else "fast"
 
 
 def select(paths: list[str], root: str = ".") -> dict:
     paths = [p.strip() for p in paths if p.strip()]
     if not paths:
         return {"mode": "full", "why": "the diff could not be measured", "data_only": False, "py": [], "js": []}
-    hit = [p for p in paths if p.startswith(FULL_PATHS) or p in FULL_PATHS]
+    hit = [p for p in paths if reaches_full(p)]
     if hit:
         return {"mode": "full", "why": "the change reaches the harness or CI: " + ", ".join(hit[:5]),
                 "data_only": False, "py": [], "js": []}
@@ -98,6 +110,10 @@ def select(paths: list[str], root: str = ".") -> dict:
             if any(n in text for n in ns):
                 chosen.add(name)
     chosen = sorted(c for c in chosen if os.path.exists(os.path.join(root, c)))
+    unread = [p for p in paths if p.startswith(INDIRECT) and not any(p in T[c] for c in chosen if c in T)]
+    if unread:
+        return {"mode": "full", "why": "no test names %s by path (it is read indirectly)" % ", ".join(unread[:3]),
+                "data_only": False, "py": [], "js": []}
     return {"mode": "fast", "why": "%d changed file(s), %d test(s) touch them" % (len(paths), len(chosen)),
             "data_only": all(is_data(p) for p in paths),
             "py": [c for c in chosen if c.endswith(".py")], "js": [c for c in chosen if c.endswith(".test.js")]}
@@ -110,7 +126,9 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     paths = sys.stdin.read().splitlines()
     if a.mode_only:
-        print(mode(paths))
+        # The gate's question; with tests/ beside it (the gate checks out main's), the indirect-read rule applies too.
+        has_tests = os.path.isdir(os.path.join(a.root, "tests"))
+        print(select(paths, a.root)["mode"] if has_tests and mode(paths) == "fast" else mode(paths))
         return 0
     print(json.dumps(select(paths, a.root)))
     return 0
