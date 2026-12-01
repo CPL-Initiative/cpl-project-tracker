@@ -1,5 +1,5 @@
 -- cpl_memory rows for SkyGannet (S749), Sam's plain session of 2026-11-28, 12:01Z to about 17:30Z, a full checkpoint.
--- DRAFTED by the checkpoint-docs worker, NOT applied: the conductor runs it as one execute_sql call.
+-- Drafted by the checkpoint-docs worker. Applied 2026-12-01 by S761 (conductor): 1 row live, with its create log row.
 -- Sam's seven rulings, the four decisions and the two pitfalls of this run are already in cpl_memory (handoff 752 names
 -- each slug), so this receipt adds only the run's milestone. INSERT ... ON CONFLICT (slug) DO NOTHING, status proposed,
 -- author 'SkyGannet (S749)'; its summary is 400 characters or fewer.

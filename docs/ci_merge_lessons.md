@@ -1,7 +1,7 @@
 ---
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
-prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048]
+prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
   - .github/workflows/js-tests.yml
@@ -118,3 +118,41 @@ check read GitHub's `cancelled` conclusion and could stall merges. The main-buil
   `execute_sql`, so no live probe ran; the runner fails closed.
 - **The runner pool's weight is main's full runs.** GitHub ran 17 queued runs at once on 2026-12-01; each merge starts
   one full set on main, so a burst of merges queues behind itself.
+
+
+## S761 (SkyKittiwake, 2026-12-01, 17:46Z to 23:45Z): the fast job's three faults, a docs PR turns main red, the add-only max
+
+Sam's plain session. COBIx's kickoff asked for a sweep before PR 1; the sweep (#4056) and the plan it fed are in
+[`commons`](reference/lanes/commons.md), *OPEN (S761)*.
+
+**What landed.** #4052 (the fast job installs openpyxl, pypdf and pyyaml), #4053 (the open-asks vault line is a notice
+on a runner with no vault, `CPL_VAULT_CHECKED_ELSEWHERE=1`), #4054 (`tests/program_requirements.test.js` (25b) waits
+for the 600 ms 503 retry), #4048 (`supabase-migrate.yml` applies only a commit from a merged PR), #4047 (the Commons
+data built on main; `pages.yml` redeploys on *Commons data on main*), then the four S759 loads one at a time (#4038,
+#4039, #4041, #4040), #4050 (the S760 checkpoint), #4051 (the funding page's memo link to ESS 26-75, merged by
+`cobi-cto` on Sam's word for his 11 AM talk), #4056 (the sweep report) and #4058 (`fixes-main`: `kb/reports` withheld
+from Pages). #4060 (PR 1) merged as `fe4c8d11` at about 23:41Z and `supabase-migrate` run 46772133834 applied it. Open at
+checkpoint: #4061 (PR 18, main merged, waiting on its verdict), #4057 (PR S, draft).
+
+**Lessons.**
+
+- **A new CI mode needs one run per fault class before PRs depend on it.** The fast job's first runs failed on three
+  faults no full-set run had met: no `pip install` (every openpyxl builder read STALE), no vault on the runner (the
+  open-asks line failed), and a timing race in (25b) that passed only under `tests/run.js` (the fast job runs files
+  directly). Each surfaced on a different PR, one CI round apiece.
+- **A docs-only PR in fast mode can turn main red.** #4056 added the new folder `kb/reports/`; the fast set selects tests
+  by the paths a PR touches and did not pick `pages_allowlist`, so the PR went green and main's full set went red.
+  #4058 withheld the folder. Not yet fixed in the selector: a change that adds a path should select every whole-tree
+  check, whatever names it touches ([`methodology-a-fast-test-set-cannot-see-a-new-path`](kb-notes/methodology-a-fast-test-set-cannot-see-a-new-path.md)).
+- **The merge-read guard stamps only a literal-path read.** `gh api repos/O/R/issues/N/comments --paginate`, in an
+  earlier Bash call, within 3 minutes of the merge; a path built from variables does not count.
+- **Two load PRs that append to the same test's running count conflict.** Resolve by summing (#4040's census test
+  kept both sides; the S741 count 1848 + 3 = 1851) and let the test measure it.
+- **A checkpoint PR that lands after its loads conflicts on the status file.** #4050 kept its side of
+  `program-requirements.json` plus the census's `gaps_noted` 2093.
+- **An add-only load declares a max, never an exact count** (Sam, 2:59 PM PT): `ON CONFLICT DO NOTHING` inserts fewer
+  rows whenever a key exists, so an exact count fails a correct load. Rows past the max go to `public.load_overflow`
+  (3:01 PM PT). #4061 carries it; COBIx's blocker there (a temp `_mig_report` that outlived its transaction) was
+  fixed by dropping it first, with a two-loads-in-one-session test.
+- **One shared `.apply` makes every migration PR collide.** #4060, #4061 and #4057 each need it the same day; the
+  plan's PR 19 (a per-file `-- apply-on-merge` marker) ends that.

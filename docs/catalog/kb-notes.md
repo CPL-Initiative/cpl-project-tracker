@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-610 document(s).
+611 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -94,6 +94,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A double-decoded string needs the codec that decoded it — cp1252, a C1 passthrough, and repair before you collapse whitespace](../kb-notes/methodology-a-double-decoded-string-needs-the-codec-that-decoded-it.md) | methodology | published | 2026-09-18 | 2026-11-28 |
 | [A dropped row still needs its own name](../kb-notes/methodology-a-dropped-row-still-needs-its-own-name.md) | methodology | published | 2026-09-17 | 2026-09-17 |
 | [A failed read is not an empty result — and an optimistic write must precede its repaint](../kb-notes/methodology-a-failed-read-is-not-an-empty-result.md) | methodology | published | 2026-08-07 | 2026-10-03 |
+| [A fast test set cannot see a new path, and a new CI mode needs one run per fault class](../kb-notes/methodology-a-fast-test-set-cannot-see-a-new-path.md) | methodology | published | 2026-12-01 | 2026-12-01 |
 | [A feature-test on a method that does not exist is indistinguishable from the feature being absent](../kb-notes/methodology-a-feature-test-on-a-missing-method-fails-silent.md) | methodology | published | 2026-09-11 | 2026-09-11 |
 | [A field defaulted in the consumer looks computed and never moves](../kb-notes/methodology-a-defaulted-field-looks-computed-and-never-moves.md) | methodology | published | 2026-09-02 | 2026-09-02 |
 | [A field the resolver never reaches can disagree with the record forever](../kb-notes/methodology-a-field-the-resolver-never-reaches-can-disagree-forever.md) | methodology | published | 2026-08-28 | 2026-08-28 |

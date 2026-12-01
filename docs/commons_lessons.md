@@ -1,7 +1,7 @@
 ---
 title: "The Commons — lessons"
 date: 2026-10-18
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [lessons, commons, program-requirements, cer-procedures, skyview, common-cr-reference]
 artifacts:
   - commons_progress.js
@@ -772,3 +772,25 @@ applied.
 - **CI's checkout leaves out `kb/receipts/`.** A test or a status line that cites evidence must cite a committed status file, not a receipt.
 - **A permission denial is recorded, not routed around.** The auto check denied a local web server and headless screenshot of #3992; the session described the change instead and left the look to Sam.
 - **The Jobs sidebar names one thing once** (`r-commons-jobs-sidebar-one-name-one-click-sam-2026-11-29`): the job, its card link and the view title say the same words, *Pick a common subject code*.
+
+
+## S761 (SkyKittiwake, Sam's plain session, 2026-12-01): the hidden-blockers sweep, lessons 11 to 23
+
+Sky's sweep before PR 1 (#4056, `kb/reports/hidden_blockers_sky_sweep_2026-12-01.md`) and COBIx's review of it
+produced the single checklist, `kb/reports/consolidated_agreed_changes_2026-12-01.md`. The kickoff's ten lessons stand
+there (section 6); these thirteen are new, each with its example. The CI lessons of the same run:
+[`ci_merge_lessons`](ci_merge_lessons.md), *S761*.
+
+11. **A leading zero can hide a whole college.** `ACCT 1` and `ACCT 001` did not match, so about 4,730 loaded SLO courses read as missing (Solano 381 of 413, West Valley 433 of 489). Compare codes with one shared key (`kb/course_key.py`, #4060, merged), and test the key.
+12. **A path that skips steps hides records.** The PDF capture path never ran the catalog lookup (46 of 118 captures), so Active programs had no source. Where two paths reach one result, test that both run every step.
+13. **A hold built for one case fires where it does not apply.** Holding SLO blocks behind an objectives reread protected colleges with SLOs loaded, and also held 421 blocks at colleges with none. Every hold names what it protects and checks that thing exists.
+14. **A gate that waits on a by-hand job goes stale.** The outcomes comparison is dispatch-only, so 75 M-IDs sat held by "has not run on the current reads". The loader runs what a gate depends on, or the page shows its age.
+15. **Approved is not applied.** The 163 CER pairs and the ACE text work were approved or saved, and the live table held none of it. Check live that an approved change landed.
+16. **A rule's own test can pin the wrong answer.** `next_slo_colleges_test.py:222` and `queue_status_test.py:161-170` fixed the old behavior. Change them on purpose and say so in the PR.
+17. **A figure copied from a note is not a check.** Counts differed by a few (4,736 against 4,730; 4,136 against 4,137; an unreproduced 30,148; "85 pairs at 17 colleges" was 85 at 15). Compute live, say how, and call an unreproduced figure unconfirmed.
+18. **Merged is not applied, and the ledger does not say.** The Subjects migration ran by connector, so the ledger has no row for it, and four of Sam's Subjects rule rows merged with 0 rows live (applied by the conductor at S761's close). Check the live table, and name the apply step in the PR.
+19. **A scheduler that skips on a frozen reason hides colleges.** 40 skipped colleges read "no course outline system", four of them (4,334 Active courses) with routes found Nov 30. A skip is derived from the latest read, dated, and expires.
+20. **A job nobody runs is not a gate.** `mid-outcomes-compare.yml` has no run on record. Run what is read-only on a schedule (the plan's PR 14).
+21. **One shared trigger file makes every migration PR collide.** `.apply` is two lines, so #4060, #4061 and #4057 needed it the same day. A per-file opt-in applied on merge (PR 19) ends the conflict and the merged-never-applied gap together.
+22. **"Every file" is too wide.** 243 rollback files and 255 preread or check files sit beside the migrations. Apply what opts in, never what merely exists.
+23. **Read the stored counts before building new ones.** The back-off guard's counts were already in the read summaries and load receipts (PR 20).
