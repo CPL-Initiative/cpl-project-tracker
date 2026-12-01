@@ -1,5 +1,5 @@
 -- cpl_memory rows for S760 (SkyFulmar), Sam's plain session of 2026-12-01 (13:44Z on): the Rule 9 checkpoint's draft.
--- NOT YET APPLIED. Drafted by the checkpoint worker on claude/s760-checkpoint; the conductor applies it with execute_sql.
+-- Drafted by the checkpoint worker on claude/s760-checkpoint; applied by the conductor with execute_sql at 2026-12-01T17:20Z (14 rows live).
 -- 14 rows: Sam's three decisions (verified_by 'Sam'), three session decisions, seven learnings, the run's milestone.
 -- INSERT ... ON CONFLICT (slug) DO NOTHING, status 'proposed', author 'S760 (SkyFulmar)'; every summary is 400 characters
 -- or fewer (checked by script before commit). The 'open' tag marks an open risk.
