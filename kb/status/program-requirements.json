@@ -1320,6 +1320,13 @@
       "colleges": 118,
       "gaps_noted": 1881,
       "counting_change": "The census's rules for a gap noted or a confidence bar widened (Sam, November 28): programs collected with a gap noted went from 696 to 1,881 while complete rose 17."
+    },
+    {
+      "day": "2026-12-01",
+      "active": 20282,
+      "complete": 15739,
+      "colleges": 118,
+      "gaps_noted": 2072
     }
   ],
   "next_run": {
