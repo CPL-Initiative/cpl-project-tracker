@@ -73,7 +73,7 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   check("⭐ the Jobs sidebar sits beside the page, first in reading order (S756)", !!d.querySelector(".cmf-page > aside#cmf-jobs:first-child + .cmf-main > .cmf") && !d.getElementById("cmf-needs"));
   check("no Pierce and no transcribed units on the page", !/Pierce|transcribed/i.test(txt(d.querySelector(".cmf"))));
   const keys = Array.from(d.querySelectorAll(".cmf-card")).map((c) => c.getAttribute("data-key"));
-  check("⭐ eleven cards with their fold keys, in Collect / Curate / Connect order, then the Plan (Sam, 2026-11-21, items 4, 5 and 8)", keys.join(",") === "colleges,programs,courses-data,cdc,subjects,courses,exhibit,credentials,cr,interconnect,plan");
+  check("⭐ ten cards with their fold keys, in Collect / Curate / Connect order, then the Plan (Sam, 2026-11-21, items 4, 5 and 8; College Data Collection folded into Colleges and catalogs, 2026-12-02)", keys.join(",") === "colleges,programs,courses-data,subjects,courses,exhibit,credentials,cr,interconnect,plan");
   check("the groups are Collect, Curate and Connect", Array.from(d.querySelectorAll(".cmf-group-h")).map(txt).join(",") === "Collect,Curate,Connect");
   check("the Courses data card carries id courses-data", d.getElementById("courses-data") && d.getElementById("courses-data").getAttribute("data-key") === "courses-data");
   const labels = Array.from(d.querySelectorAll(".cmf h2, .cmf h3, .cmf h4, .cmf summary, .cmf button, .cmf-links a")).map(txt);
@@ -145,7 +145,7 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   check("⭐ one card folded: the key holds it, the card shows only its title and number", x.store["cplCommons.fold.v1"] === '["cr"]'
     && d.querySelector('.cmf-card[data-key="cr"]').classList.contains("cmf-folded") && txt(d.querySelector('.cmf-card[data-key="cr"] .cmf-fold')) === "Expand");
   all.click();
-  check("Collapse all folds every card and the word reads Expand all", JSON.parse(x.store["cplCommons.fold.v1"]).length === 11 && txt(all) === "Expand all");
+  check("Collapse all folds every card and the word reads Expand all", JSON.parse(x.store["cplCommons.fold.v1"]).length === 10 && txt(all) === "Expand all");
   all.click();
   check("Expand all opens every card and stores []", x.store["cplCommons.fold.v1"] === "[]" && txt(all) === "Collapse all");
 

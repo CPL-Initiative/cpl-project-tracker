@@ -738,7 +738,7 @@
         if (!D || !Array.isArray(D.cards)) throw new Error("kb/ccr_doubt.json has no cards");
         var map = new Map();
         D.cards.forEach(function (c) { if (c && c.id) map.set(c.id, c); });
-        JOBS.doubt = { discipline: D.discipline || "", map: map };
+        JOBS.doubt = { discipline: D.discipline || "", map: map, settled: Array.isArray(D.settled) ? D.settled : [] };
       }).catch(function (e) { JOBS.doubtError = String(e && e.message || e); }),
       loadRulings()
     ]).then(function () { JOBS.loading = null; if (state.view === "courses") mountList(); });
@@ -747,6 +747,48 @@
   /* A card someone has ruled on (a ruling row read from kb_curation) leaves the Discipline in doubt filter at once; its
      ruling stays on its panel through All or a search (#3447 item 6; #3510 B3). A "not sure" stays in doubt. */
   function ruledCard(id) { var R = JOBS.rulings && JOBS.rulings[id]; return !!R && !!R.v && R.v.ruling !== "unsure"; }
+  function doubtWaiting(id) { return !!(id && JOBS.doubt && JOBS.doubt.map.has(id) && !ruledCard(id)); }
+  /* The one set the job counts (Sam's Commons review, 2026-12-02, issue 3447: the line said 14, the note 18 and 16, the page
+     showed 14 bands, and KINE M1142 and M1656 appeared nowhere). Every card kb/ccr_doubt.json names splits once: ruled,
+     listed (a band, or a row under Rows: Common courses, on the view open now) or waiting and not listed, each with the
+     reason its state gives. The List's line, the filter's count, the note and the bands all read this split. */
+  function doubtShown() {
+    var s = {};
+    if (state.grain === "common") commonRows().forEach(function (r) { s[r.mid] = 1; });
+    else listBuild().rows.forEach(function (r) { if (r.mid) s[r.mid] = 1; });
+    return s;
+  }
+  function doubtParts() {
+    var out = { all: [], ruled: [], listed: [], unlisted: [] };
+    if (!JOBS.doubt) return out;
+    var shown = doubtShown();
+    JOBS.doubt.map.forEach(function (c, id) {
+      out.all.push(id);
+      (ruledCard(id) ? out.ruled : shown[id] ? out.listed : out.unlisted).push(id);
+    });
+    return out;
+  }
+  /* Where a waiting card's local courses sit when it has no band: folded into another common course (its
+     consolidated_from in the reference), banded under a larger M-ID, or nowhere in today's List. */
+  function doubtWhere(id) {
+    var D = window.CPL_UNIFIED_COURSES, into = null;
+    if (D && D.rows) {
+      if (!CC.into || CC.intoOf !== D) {
+        CC.into = {}; CC.intoOf = D;
+        D.rows.forEach(function (r) { (r && r.consolidated_from || []).forEach(function (x) { if (x !== r.id) CC.into[x] = r; }); });
+      }
+      into = CC.into[id] || null;
+    }
+    if (into) return "its local courses now sit under " + into.id + (into.title ? ", " + into.title : "") + (into.disc ? " (common subject " + ccName(into.disc) + ")" : "");
+    if (state.grain !== "common") {
+      var under = {};
+      listBuild().rows.forEach(function (r) { if (r.mid && r.mid !== id && r.mids.indexOf(id) >= 0) under[r.mid] = 1; });
+      var u = Object.keys(under);
+      if (u.length) return "its local courses band under " + u.join(", ") + ", which holds more of them";
+    }
+    if (!D && !CC.failed) return null;   // the reference is still reading
+    return "no local course in today's List sits under it";
+  }
   function jobCounts() {
     var m = listBuild(), key = (JOBS.by ? 1 : 0) + "|" + (JOBS.strays ? 1 : 0) + "|" + (JOBS.doubt ? 1 : 0) + "|" + Object.keys(JOBS.rulings || {}).length + "|" + (JOBS.saves || 0);
     if (JOBS.memo && JOBS.memo.m === m && JOBS.memo.key === key) return JOBS.memo.n;
@@ -760,7 +802,9 @@
   }
   function jobPass(r, f) {
     if (f === "stray") return !!JOBS.strays && r.mids.some(function (id) { return JOBS.strays.has(String(id).split(" ")[0]); });
-    if (f === "doubt") return !!JOBS.doubt && r.mids.some(function (id) { return JOBS.doubt.map.has(id) && !ruledCard(id); });
+    // A row is in the job when its band is a card waiting for a ruling, so the bands, the count and the note read one
+    // set (Sam's Commons review, 2026-12-02, issue 3447): a course banded under another M-ID shows there, not here.
+    if (f === "doubt") return !!JOBS.doubt && doubtWaiting(r.mid);
     var set = JOBS.by && JOBS.by[f];
     return !!set && r.mids.some(function (id) { return set.has(id); });
   }
@@ -781,26 +825,40 @@
   function doubtNote() {
     if (JOBS.doubtError && !JOBS.doubt) return el("p", { "class": "cplcoci-empty", role: "alert" }, [JOBS.doubtError + ", so this filter shows nothing. Reload the tab to try again."]);
     if (!JOBS.doubt) return el("p", { "class": "cplcoci-meta", role: "status" }, ["Reading the cards in doubt for this filter…"]);
-    var D = JOBS.doubt, nDesc = 0, nTop = 0, ruled = 0, taught = 0;
-    D.map.forEach(function (c, id) {
-      if ((c.why || []).indexOf("description") >= 0) nDesc++; else nTop++;
-      var R = JOBS.rulings && JOBS.rulings[id];
-      if (R) { ruled++; if (R.v.similar) taught++; }
-    });
-    var n = D.map.size, open = 0, descOpen = 0, descRuled = 0;
-    D.map.forEach(function (c, id) {
-      var desc = (c.why || []).indexOf("description") >= 0;
-      if (!ruledCard(id)) { open++; if (desc) descOpen++; } else if (desc) descRuled++;
-    });
-    return el("div", { "class": "ccl-doubt-note" }, [
-      el("p", { "class": "cplcoci-meta", "data-doubt-open": String(open), "data-doubt-desc": String(nDesc),
-        "data-doubt-desc-open": String(descOpen), "data-doubt-desc-ruled": String(descRuled) }, ["Common subject in doubt, " + ccName(D.discipline) + ": " + fmt(n) + (n === 1 ? " common course" : " common courses") +
-        " the daily re-check could not settle. On " + fmt(nDesc) + " the catalog description reads as another discipline; on " + fmt(nTop) +
-        " only the colleges' TOP codes do, and TOP is a last-in-line signal. " + fmt(ruled) + " ruled so far" +
-        (taught ? ", " + fmt(taught) + " with a reason marked for similar cards" : "") + (ruled ? "; a ruled card leaves this list, and its ruling stays on its panel" : "") +
-        ". " + fmt(open) + (open === 1 ? " common course waits" : " common courses wait") + " for a ruling; the list below shows their local courses."]),
-      el("p", { "class": "cplcoci-meta" }, ["Open a course to see both signals and rule on its common course's common subject: keep it, move it to another common subject, or say you are not sure, and say why. A ruling never changes a college's local subject code. " +
-        "A reason marked for similar cards becomes a proposed procedure: a session writes it as a rule, counts the waiting cards it would settle, and switches it on with your word, so the next card like it settles without reaching you."])]);
+    var D = JOBS.doubt, P = doubtParts(), n = P.listed.length, common = state.grain === "common";
+    var isDesc = function (id) { return ((D.map.get(id) || {}).why || []).indexOf("description") >= 0; };
+    var nDesc = P.listed.filter(isDesc).length, nTop = n - nDesc, taught = 0;
+    P.ruled.forEach(function (id) { var R = JOBS.rulings[id]; if (R.v.similar) taught++; });
+    var waiting = P.listed.concat(P.unlisted), descAll = P.all.filter(isDesc).length;
+    // The reference is read only when a waiting card has no band, to say where its local courses went.
+    if (P.unlisted.length && !CC.byId && !CC.failed) { JOBS.wantUC = true; ccLoad(); }
+    var name = function (id) { var t = (D.map.get(id) || {}).title; return id + (t ? ", " + t : ""); };
+    var whys = P.unlisted.map(function (id) { var w = doubtWhere(id); return name(id) + (w ? ": " + w : ": reading where its local courses sit"); });
+    var tail = "The daily re-check left " + fmt(P.all.length) + (P.all.length === 1 ? " common course" : " common courses") + " in doubt: " +
+      (n === P.all.length ? "all " : "") + fmt(n) + " listed below" +
+      (P.ruled.length ? "; " + fmt(P.ruled.length) + " ruled so far (" + P.ruled.join(", ") + ")" + (taught ? ", " + fmt(taught) + " with a reason marked for similar cards" : "") +
+        "; a ruled card leaves this list, and its ruling stays on its panel" : "") +
+      (P.unlisted.length ? "; and " + fmt(P.unlisted.length) + " waiting for a ruling but not listed, because " + whys.join("; ") : "") + ".";
+    var kids = [
+      el("p", { "class": "cplcoci-meta", "data-doubt-all": String(P.all.length), "data-doubt-listed": String(n), "data-doubt-unlisted": String(P.unlisted.length),
+        "data-doubt-ruled": String(P.ruled.length), "data-doubt-open": String(waiting.length), "data-doubt-desc": String(descAll),
+        "data-doubt-desc-open": String(waiting.filter(isDesc).length), "data-doubt-desc-ruled": String(P.ruled.filter(isDesc).length) },
+        ["Common subject in doubt, " + ccName(D.discipline) + ": " + fmt(n) + (n === 1 ? " common course waits" : " common courses wait") + " for a ruling" +
+          (common ? ", one row each below." : ", and the list below shows their local courses, banded by M-ID.") +
+          (n ? " On " + fmt(nDesc) + " the catalog description reads as another discipline; on " + fmt(nTop) +
+            " only the colleges' TOP codes do, and TOP is a last-in-line signal." : "")]),
+      el("p", { "class": "cplcoci-meta ccl-doubt-tally" }, [tail])];
+    // Nothing drops silently: the cards a save, a merge or a review settled, named with how (kb/ccr_doubt.json settled).
+    var S = Array.isArray(D.settled) ? D.settled : [];
+    if (S.length) kids.push(el("p", { "class": "cplcoci-meta ccl-doubt-settled", "data-doubt-settled": String(S.length) }, [
+      "Settled, so not listed: " + fmt(S.length) + (S.length === 1 ? " more common course" : " more common courses") + " whose signals also point away from " + ccName(D.discipline) + ": " +
+      S.map(function (s) {
+        var how = s.moved_to ? "moved to " + ccName(s.moved_to) : s.merged_into ? "merged into " + s.merged_into : "kept in " + ccName(s.kept || D.discipline);
+        return s.id + (s.title ? ", " + s.title : "") + ", " + how + (s.at ? " on " + s.at : "");
+      }).join("; ") + "."]));
+    kids.push(el("p", { "class": "cplcoci-meta" }, ["Open a course to see both signals and rule on its common course's common subject: keep it, move it to another common subject, or say you are not sure, and say why. A ruling never changes a college's local subject code. " +
+        "A reason marked for similar cards becomes a proposed procedure: a session writes it as a rule, counts the waiting cards it would settle, and switches it on with your word, so the next card like it settles without reaching you."]));
+    return el("div", { "class": "ccl-doubt-note" }, kids);
   }
   /* The evidence and the ruling, on a common course in the job. */
   function doubtBlock(c, card, sess, h) {
@@ -1287,7 +1345,15 @@
     // The top's fold is one stored choice for every Commons view (commons_list.js topFolded), read as a visit starts.
     if (L.dashFolded == null && window.CPL_COMMONS_LIST && CPL_COMMONS_LIST.topFolded) L.dashFolded = CPL_COMMONS_LIST.topFolded();
     var folded = !!L.dashFolded;
-    wrap.appendChild(api.line({ row: pg.row, error: pg.error != null ? pg.error : (pg.done && !pg.row ? "" : null), folded: folded, foldId: "ccl-fold", top: ["#tab-coci-lookup .cplcoci-lede"],
+    // The line's doubt figure is the job's own count once the job is read (issue 3447, 2026-12-02): the Commons' build counts
+    // the file's description cards, and the List counts the cards waiting on this view, so one figure shows here.
+    var row = pg.row;
+    if (row && JOBS.doubt && Array.isArray(row.issues)) row = Object.assign({}, row, { issues: row.issues.map(function (i) {
+      if (!i || i.open !== "#coci-lookup/list/doubt") return i;
+      return Object.assign({}, i, { n: doubtParts().listed.length,
+        words: "common courses (cards) in doubt wait for a ruling on their common subject (" + (JOBS.doubt.discipline || "the active discipline") + ")" });
+    }) });
+    wrap.appendChild(api.line({ row: row, error: pg.error != null ? pg.error : (pg.done && !pg.row ? "" : null), folded: folded, foldId: "ccl-fold", top: ["#tab-coci-lookup .cplcoci-lede"],
       onToggle: function () { L.dashFolded = !L.dashFolded; mountList(); },
       control: function (open, text, li, w) {
         if (!open) return null;
@@ -1371,7 +1437,11 @@
     };
     if (window.CPL_UNIFIED_COURSES) { index(); return; }
     CC.loading = true;
-    var done = function () { CC.loading = false; index(); ccRedraw(); };
+    var done = function () {
+      CC.loading = false; index(); ccRedraw();
+      // The doubt note asked where a waiting card's local courses sit; it reads again now the reference is here.
+      if (JOBS.wantUC) { JOBS.wantUC = false; if (state.view === "courses") { if (state.grain === "common") mountCommon(); else mountList(); } }
+    };
     if (window.CPL_TABS && CPL_TABS.loadScript) CPL_TABS.loadScript("unified_courses_data.js", "CPL_UNIFIED_COURSES", done);
     else done();
   }

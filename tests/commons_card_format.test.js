@@ -54,7 +54,7 @@ async function settle() { for (let i = 0; i < 80; i++) await tick(); }
   cards.forEach((c) => console.log("  " + c.getAttribute("data-key") + ": " + head(c) + " | " + txt(c.querySelector(".cmf-subline")) + " | " + (marks(c).join(", ") || txt(c.querySelector(".cmf-mark-none")))));
   Array.from(d.querySelectorAll(".cmf-group-total")).forEach((t) => console.log("  " + txt(t)));
 
-  check("(F1) ten cards sit in the three columns", cards.length === 10, cards.length);
+  check("(F1) nine cards sit in the three columns (College Data Collection folded into Colleges and catalogs, Sam 2026-12-02)", cards.length === 9, cards.length);
   const bad = cards.filter((c) => !/^\d[\d,]* of \d[\d,]* /.test(head(c)));
   check("(F1) ⭐ every card in the columns leads with <number> of <number>", !bad.length, bad.map((c) => c.getAttribute("data-key") + ": " + head(c)).join(" / "));
   check("(F1) no card's headline opens on a bare percent", cards.every((c) => !/^\d+%/.test(head(c))));
