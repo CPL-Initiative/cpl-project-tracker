@@ -507,3 +507,22 @@ one departure. The full record, his words and the photo list moved verbatim to
 ## Moved from the lane (S745 checkpoint)
 
 - **The Veteran map and the Fact Sheet carry the public header** (S653b; `sam-fact-sheet-no-header-logo-2026-11-14`, `sam-fact-sheet-controls-into-header-2026-11-14`; guards `tests/veteran_map_public_header.test.js`, `tests/factsheet_public_header.test.js`). **NEXT (minor):** the vault's `header.html` has no `aria-current`, so the Fact Sheet's own *CPL Fact Sheet* link opens a second copy, and that test checks the links against the Veteran map's copy. The bullet as it stood: [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S690 checkpoint)*.
+
+## Moved from the lane (S765 checkpoint, 2026-12-02)
+
+**The check run checks a piece only at its own Pages address (S735 SkyAlvord, 2026-11-25).** `scripts/library_check.py`
+plans a record only when its url is its own Pages copy (`on_pages`); a piece whose record still names claude.ai waits
+with no check row and no progress line. Adult Education CPL Starting Points (`adult-ed-cpl-starting-points`) waited
+that way until its url moved to `library/adult-ed-cpl-starting-points/` (guarded update, rollback beside the receipt;
+memory `p-library-check-needs-pages-url-2026-11-25`). **Publish now** shows only on a card holding an approved
+card-drafted revision, so a piece built in a session and copied with `library_page.py` never sees it
+(`f-library-publish-now-scope-2026-11-25`); its listing is the run's after a passing check and a public summary.
+**RULED (Sam, 2026-11-25):** *"can you have library auto add a summary I can edit so if I forget and click publish,
+we'll still have a summary?"* (`r-library-publish-prefills-public-summary-sam-2026-11-25`) and *"the libraries sidebar
+should be same height as the listview and use same font type and size. height should be optimized to window hight"*
+(`r-library-sidebar-matches-list-sam-2026-11-25`). **LIVE (#3865, S736):** the top *Publish to Public Library* opens
+the form, prefilled from the internal summary; the sidebar matches the list's height and type; a waiting piece shows its
+progress (steps, a bar, and the next `library-publish.yml` run, cron `41 */3 * * *` UTC, a check waits up to three
+hours: `f-library-check-runs-every-3h-s736`) and offers *Add its public summary* while it waits. *File a new version* is
+gone (Sam: *"the file feature is not needed"*). A page under `library/` carries the vault's canonical header (`public-header/apply.py --tracker-logos ../../sierra/`), never the Catalog's adapted copy
+(`tests/library_pages.test.js`).
