@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "about": "Hand-kept registry of the integrations College Data Collection (CDC) uses or would use (#3310 item 5): each with its status, what it would replace, its owner by role and the agreement it needs (a key into the agreements of kb/cdc_data_dictionary.json). kb/_build_cdc_sharing.py builds kb/status/cdc_integrations.json from it; commons_data_integrations.js draws the statewide view at #commons/data/integrations and exposes each college's rows for the Data sources card. People appear by role only. A status moves only with a record in the repo (a workflow, a script, a request) named in evidence.",
-  "updated": "2026-11-29",
+  "updated": "2026-12-02",
   "statuses": {
     "live": "In use today, by the path named in its evidence.",
     "in progress": "Being built or connected now.",
@@ -17,7 +17,12 @@
     "co_curriculum": "Chancellor's Office curriculum (COCI)",
     "co_counsel_techcenter": "Chancellor's Office General Counsel and the CCC Technology Center",
     "cid": "C-ID (ASCCC)",
-    "college": "The college or its district"
+    "college": "The college or its district",
+    "assist": "ASSIST, the statewide articulation system",
+    "ppm": "Program Pathways Mapper",
+    "cvc": "California Virtual Campus (CVC)",
+    "credential_engine": "Credential Engine",
+    "etranscript": "eTranscript California (the CCC Technology Center)"
   },
   "integrations": [
     { "id": "map_custom_report_api", "name": "MAP custom-report API", "scope": "statewide", "status": "live", "cadence": "Nightly",
@@ -68,7 +73,27 @@
       "replaces": "Reading eLumen colleges' course outlines of record (CORs) only where a public page opens without a sign-in.", "owner": "cpl_initiative", "agreement": "",
       "evidence": ["kb/cor_routes.json::elumen_guest"],
       "page": "COBI may use eLumen's guest sign-in as a delegate of the CPL Initiative's MAP team; no other bot may.",
-      "note": "Ruled 2026-11-29 (cpl_memory r-elumen-guest-access-as-delegate-sam-2026-11-29): COBI may use eLumen's built-in guest sign-in as a delegate, and only COBI; other bots still must not. No email asks eLumen for an API; that still stands. People appear here by role only; the ruling's own words, with who made it, are the elumen_guest entry of kb/cor_routes.json, which the CPL Commons Connect card renders." }
+      "note": "Ruled 2026-11-29 (cpl_memory r-elumen-guest-access-as-delegate-sam-2026-11-29): COBI may use eLumen's built-in guest sign-in as a delegate, and only COBI; other bots still must not. No email asks eLumen for an API; that still stands. People appear here by role only; the ruling's own words, with who made it, are the elumen_guest entry of kb/cor_routes.json, which the CPL Commons Connect card renders." },
+    { "id": "assist", "name": "ASSIST articulation agreements", "scope": "statewide", "status": "proposed", "cadence": "",
+      "replaces": "A second signal for common courses: which university courses each college course articulates to.", "owner": "assist", "agreement": "",
+      "evidence": [],
+      "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). ASSIST's public lists of institutions and years answer; articulation agreements need an institutional API key, not yet requested. ASSIST forbids framing, so a link opens it." },
+    { "id": "ppm", "name": "Program Pathways Mapper (PPM) program maps", "scope": "statewide", "status": "proposed", "cadence": "",
+      "replaces": "Reading each college's program map by hand to link a program card to its map.", "owner": "ppm", "agreement": "",
+      "evidence": [],
+      "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). The member directory opens on a college and a program opens by address, so a card can link to it; each college's own map site refuses automated reading. An access note was drafted October 17, 2026 and is not recorded as sent." },
+    { "id": "cvc", "name": "CVC Exchange course links", "scope": "statewide", "status": "proposed", "cadence": "",
+      "replaces": "Course cards with no link to the same course offered online at another college.", "owner": "cvc", "agreement": "",
+      "evidence": [],
+      "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). The students page allows framing; the course search asks automated readers to stay out, so the address for one course waits on CVC." },
+    { "id": "credential_registry", "name": "Credential Registry (Credential Engine)", "scope": "statewide", "status": "proposed", "cadence": "",
+      "replaces": "Credentials and credit recommendations with no Credential Engine ID (CTID) and no published CTDL record.", "owner": "credential_engine", "agreement": "",
+      "evidence": [],
+      "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). The CTDL and partner exchange lane holds the seed, which waits on the MAP team's lead for Credential Engine." },
+    { "id": "etranscript", "name": "eTranscript California", "scope": "statewide", "status": "not started", "cadence": "",
+      "replaces": "Transcripts a student or counselor hands over by hand to show prior credit.", "owner": "etranscript", "agreement": "",
+      "evidence": [],
+      "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). Nothing is asked for or built yet." }
   ],
   "per_college": {
     "default": [

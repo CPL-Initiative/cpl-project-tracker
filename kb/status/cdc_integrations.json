@@ -3,7 +3,7 @@
  "source": "kb/cdc_integrations.json",
  "builder": "kb/_build_cdc_sharing.py",
  "doc": "docs/reference/cdc_data_dictionary.md",
- "updated": "2026-11-29",
+ "updated": "2026-12-02",
  "statuses": {
   "live": "In use today, by the path named in its evidence.",
   "in progress": "Being built or connected now.",
@@ -19,7 +19,12 @@
   "co_curriculum": "Chancellor's Office curriculum (COCI)",
   "co_counsel_techcenter": "Chancellor's Office General Counsel and the CCC Technology Center",
   "cid": "C-ID (ASCCC)",
-  "college": "The college or its district"
+  "college": "The college or its district",
+  "assist": "ASSIST, the statewide articulation system",
+  "ppm": "Program Pathways Mapper",
+  "cvc": "California Virtual Campus (CVC)",
+  "credential_engine": "Credential Engine",
+  "etranscript": "eTranscript California (the CCC Technology Center)"
  },
  "integrations": [
   {
@@ -218,6 +223,81 @@
    "owner_role": "The CPL Initiative's MAP team",
    "agreement_name": "",
    "agreement_status": ""
+  },
+  {
+   "id": "assist",
+   "name": "ASSIST articulation agreements",
+   "scope": "statewide",
+   "status": "proposed",
+   "cadence": "",
+   "replaces": "A second signal for common courses: which university courses each college course articulates to.",
+   "owner": "assist",
+   "agreement": "",
+   "evidence": [],
+   "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). ASSIST's public lists of institutions and years answer; articulation agreements need an institutional API key, not yet requested. ASSIST forbids framing, so a link opens it.",
+   "owner_role": "ASSIST, the statewide articulation system",
+   "agreement_name": "",
+   "agreement_status": ""
+  },
+  {
+   "id": "ppm",
+   "name": "Program Pathways Mapper (PPM) program maps",
+   "scope": "statewide",
+   "status": "proposed",
+   "cadence": "",
+   "replaces": "Reading each college's program map by hand to link a program card to its map.",
+   "owner": "ppm",
+   "agreement": "",
+   "evidence": [],
+   "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). The member directory opens on a college and a program opens by address, so a card can link to it; each college's own map site refuses automated reading. An access note was drafted October 17, 2026 and is not recorded as sent.",
+   "owner_role": "Program Pathways Mapper",
+   "agreement_name": "",
+   "agreement_status": ""
+  },
+  {
+   "id": "cvc",
+   "name": "CVC Exchange course links",
+   "scope": "statewide",
+   "status": "proposed",
+   "cadence": "",
+   "replaces": "Course cards with no link to the same course offered online at another college.",
+   "owner": "cvc",
+   "agreement": "",
+   "evidence": [],
+   "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). The students page allows framing; the course search asks automated readers to stay out, so the address for one course waits on CVC.",
+   "owner_role": "California Virtual Campus (CVC)",
+   "agreement_name": "",
+   "agreement_status": ""
+  },
+  {
+   "id": "credential_registry",
+   "name": "Credential Registry (Credential Engine)",
+   "scope": "statewide",
+   "status": "proposed",
+   "cadence": "",
+   "replaces": "Credentials and credit recommendations with no Credential Engine ID (CTID) and no published CTDL record.",
+   "owner": "credential_engine",
+   "agreement": "",
+   "evidence": [],
+   "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). The CTDL and partner exchange lane holds the seed, which waits on the MAP team's lead for Credential Engine.",
+   "owner_role": "Credential Engine",
+   "agreement_name": "",
+   "agreement_status": ""
+  },
+  {
+   "id": "etranscript",
+   "name": "eTranscript California",
+   "scope": "statewide",
+   "status": "not started",
+   "cadence": "",
+   "replaces": "Transcripts a student or counselor hands over by hand to show prior credit.",
+   "owner": "etranscript",
+   "agreement": "",
+   "evidence": [],
+   "note": "Added to the list by the CPL Commons card goals of 2026-12-02 (relayed by COBIx). Nothing is asked for or built yet.",
+   "owner_role": "eTranscript California (the CCC Technology Center)",
+   "agreement_name": "",
+   "agreement_status": ""
   }
  ],
  "per_college": {
@@ -238,7 +318,7 @@
  "counts": {
   "live": 5,
   "in progress": 1,
-  "proposed": 4,
-  "not started": 1
+  "proposed": 8,
+  "not started": 2
  }
 }
