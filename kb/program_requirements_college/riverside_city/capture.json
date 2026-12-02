@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 268,
  "with_closed_list": 262,
- "started": "2026-11-17T08:22:55Z",
+ "started": "2026-12-02T06:22:38Z",
  "curriqunet": {
   "catalog": 124,
   "view_prefix": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/",
@@ -15,10 +15,14 @@
   ],
   "nodes_read": 5,
   "calls": 11,
-  "entries": 435,
+  "entries": 437,
   "stopped_at_cap": false,
-  "same_title_entries": 191,
-  "entries_read": 244,
+  "same_title_entries": 192,
+  "group_ends": {
+   "pages": 52,
+   "lines": 58
+  },
+  "entries_read": 245,
   "twin_ids": {
    "5877": [
     5800
@@ -269,11 +273,11 @@
    "5955": [
     5776
    ],
-   "5957": [
-    5694
-   ],
    "5956": [
     5693
+   ],
+   "5957": [
+    5694
    ],
    "5958": [
     5695
@@ -314,11 +318,11 @@
    "5973": [
     5705
    ],
-   "5976": [
-    5708
-   ],
    "5974": [
     5706
+   ],
+   "5976": [
+    5708
    ],
    "5977": [
     5817
@@ -371,6 +375,9 @@
    "6237": [
     6238
    ],
+   "8272": [
+    8273
+   ],
    "5995": [
     5718
    ],
@@ -422,11 +429,11 @@
    "6013": [
     5730
    ],
-   "6014": [
-    5787
-   ],
    "6015": [
     5825
+   ],
+   "6014": [
+    5787
    ],
    "6016": [
     5731
@@ -521,12 +528,6 @@
    "6049": [
     5752
    ],
-   "6255": [
-    6078
-   ],
-   "5875": [
-    5869
-   ],
    "5876": [
     5868
    ],
@@ -535,6 +536,12 @@
    ],
    "6050": [
     5794
+   ],
+   "6255": [
+    6078
+   ],
+   "5875": [
+    5869
    ],
    "6052": [
     5832
@@ -596,9 +603,9 @@
   },
   "failed_calls": 0
  },
- "pages_read": 244,
- "pages_listed": 244,
- "pages_answered": 244,
+ "pages_read": 245,
+ "pages_listed": 245,
+ "pages_answered": 245,
  "listing_failed": 0,
  "banner_h1": null,
  "catalog_lookup": {
@@ -606,16 +613,11 @@
    "tested": 143,
    "hits": 136,
    "recall": 0.951,
-   "false": 1,
+   "false": 0,
    "false_off_own": 2,
    "false_no_claims": 2,
    "shared": 96,
    "false_matches": [
-    {
-     "control_number": "42720",
-     "title": "Audio and Music Technology",
-     "page": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6119/5644"
-    },
     {
      "control_number": "31561",
      "title": "English",
@@ -648,25 +650,41 @@
     }
    ],
    "searches": false,
+   "score": 94,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 6,
   "by_result": {
-   "not_searched": 5,
-   "not_matched": 1
+   "not_matched": 5,
+   "found": 1
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
+  "found": 1,
+  "found_active": 1,
+  "found_pages": 1,
+  "found_programs": [
+   {
+    "control_number": "39008",
+    "title": "Financial Literacy",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5980",
+    "h1": "Financial Literacy - Certificate of Completion - CC8015",
+    "page_title": "Financial Literacy - Certificate of Completion - CC8015",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   }
+  ],
   "other_programs": [
    {
     "control_number": "18013",
     "title": "CSU General Education",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 136 of 143 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "18014",
@@ -681,43 +699,60 @@
     "title": "Esthetician",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 136 of 143 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "39008",
-    "title": "Financial Literacy",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 136 of 143 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "40337",
     "title": "Family Child Care Provider",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 136 of 143 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "41962",
     "title": "Cosmetology Instructor Training",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 136 of 143 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "its page went to closed-list 44191 (Cosmetology Instructor Training)",
+    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5937",
+    "h1": "Cosmetology Instructor Training - Certificate of Achievement - CE1084",
+    "awards": [
+     "coa"
+    ]
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 230,
+   "right": 127,
+   "wrong": 0,
+   "not_found": 103,
+   "recall": 0.552,
+   "wrongs": [],
+   "not_read": 3,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 55,
+   "filed": 1,
+   "unfiled": {}
+  }
  },
- "loads": 256,
- "seconds": 1236.3,
- "found": 240,
+ "loads": 257,
+ "seconds": 1246.4,
+ "found": 241,
  "by_method": {
-  "no_closed_list": 6,
+  "catalog_lookup": 1,
+  "no_closed_list": 5,
   "not_found": 13,
   "page_claimed": 9,
   "sitemap_page": 240
@@ -1272,11 +1307,26 @@
   "against": "kb/program_requirements_college/riverside_city",
   "kept": 240,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 1,
+  "list": [
+   {
+    "control_number": "39008",
+    "title": "Financial Literacy",
+    "award": "Noncredit program",
+    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5980",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "39008"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1306,7 +1356,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5909"
   },
   "04462": {
-   "sha256": "1fd2a401affc50462d1f98854444224dd52b81ea64a38df7b1a8590802218107",
+   "sha256": "0d096edb1146fb0a99e9a1f92f6c1b785429bcca427107d3ac20d543e732c255",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5972"
   },
   "04465": {
@@ -1326,15 +1376,15 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5897"
   },
   "04476": {
-   "sha256": "9410c1a89b29b29eb23c5219001a9e0e3f2fd71c4088e4312159fa5a6cf3cfae",
+   "sha256": "cd57c71c2530fec9058f665171180be9cdca7e809496d5b5df07b72ce382f5f0",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6068"
   },
   "04482": {
-   "sha256": "8a487b03729983d8ac872eb239ff320a56e1838c6884781ed83fa0ef8585cc9d",
+   "sha256": "aec2046104479bf7ae25e666ba5b86ec787c7d48861ef68df802e8467d9eeb80",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6032"
   },
   "04486": {
-   "sha256": "22aaac1bf38e69e7ab69b1d648a542ace6d899a7d418fd76f6586da8b2fe534e",
+   "sha256": "355cdedce634b23c8c5594af5c24645e1022cfcc3ddfa30bfbe596603b995253",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6065"
   },
   "04492": {
@@ -1454,7 +1504,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5909"
   },
   "22752": {
-   "sha256": "1fd2a401affc50462d1f98854444224dd52b81ea64a38df7b1a8590802218107",
+   "sha256": "0d096edb1146fb0a99e9a1f92f6c1b785429bcca427107d3ac20d543e732c255",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5972"
   },
   "22753": {
@@ -1502,11 +1552,11 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5896"
   },
   "22785": {
-   "sha256": "9410c1a89b29b29eb23c5219001a9e0e3f2fd71c4088e4312159fa5a6cf3cfae",
+   "sha256": "cd57c71c2530fec9058f665171180be9cdca7e809496d5b5df07b72ce382f5f0",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6068"
   },
   "22789": {
-   "sha256": "8a487b03729983d8ac872eb239ff320a56e1838c6884781ed83fa0ef8585cc9d",
+   "sha256": "aec2046104479bf7ae25e666ba5b86ec787c7d48861ef68df802e8467d9eeb80",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6032"
   },
   "22794": {
@@ -1514,7 +1564,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5975"
   },
   "22796": {
-   "sha256": "22aaac1bf38e69e7ab69b1d648a542ace6d899a7d418fd76f6586da8b2fe534e",
+   "sha256": "355cdedce634b23c8c5594af5c24645e1022cfcc3ddfa30bfbe596603b995253",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6065"
   },
   "22801": {
@@ -1546,7 +1596,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5935"
   },
   "30581": {
-   "sha256": "d78a2189a8f0e4dd8084c9331e289720d430959a4404f829ce96f362619a8764",
+   "sha256": "d4d8b20347cc06c8c2437c584bd93bb23c496bd1c9032da949a8bfca0fe2bc49",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6053"
   },
   "31163": {
@@ -1586,11 +1636,11 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6008"
   },
   "31892": {
-   "sha256": "58971a5764670a7ae9f720cd6ca6720cb466a0f134dc249aea4be510060838b4",
+   "sha256": "e9c42428db52ee8e358fe016a6c2b47b26ea174f89ea8d0a0b090976f9a1c290",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5966"
   },
   "31898": {
-   "sha256": "58971a5764670a7ae9f720cd6ca6720cb466a0f134dc249aea4be510060838b4",
+   "sha256": "e9c42428db52ee8e358fe016a6c2b47b26ea174f89ea8d0a0b090976f9a1c290",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5966"
   },
   "32075": {
@@ -1602,19 +1652,19 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6054"
   },
   "32597": {
-   "sha256": "dd77b70e8b75a1572314a05702b7955b0761aff40120b127163c119c2734cde7",
+   "sha256": "cd1edda0bd6865a51ceeec7f8e486f817c72a718ceabc4036a82913232106d29",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5931"
   },
   "32658": {
-   "sha256": "a260c947eec038d9325cfab491322cd662609a428bf23b1bcc12c7501d6f5386",
+   "sha256": "10f448ba0f4a07dc5217b75db859fccfe11bca1a4a955381ec5777e8872b7064",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6040"
   },
   "32813": {
-   "sha256": "71b846942cbfbe9297e84e49455242ed88d15e34b0433ed27d22cc155309e19c",
+   "sha256": "a676d6dbaca55f9f6478421333abc51d2c8fab50a6d8c857ff809c583d7b919b",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/Anthro_ADT"
   },
   "32912": {
-   "sha256": "22a147c886fab6cdb04107190b0c4d8372b0fdcf4f3939e0bf520560f6b3f489",
+   "sha256": "957a64ee3a584a29f6250ca986c9b7652575caf9303d6415007b9b82bc72844c",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5886"
   },
   "32938": {
@@ -1622,11 +1672,11 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6031"
   },
   "33021": {
-   "sha256": "752457ddb31034716e1e800262a5d3ddce7711eb6e04e105be5aec9abcd35709",
+   "sha256": "2dde489df29d0162e670ae5f1f7e4b66ea19a66a31c6b281f2305bf8ea926aef",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6057"
   },
   "33218": {
-   "sha256": "7a63c1f09269af45a308999a94b27dfb61e4d1f3ebc837763ec386df261d7fc0",
+   "sha256": "353b70dd65f1a3f761ba2234c108ad4e57c1aa699c257efcd757ba0e9b532714",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5984"
   },
   "33229": {
@@ -1670,11 +1720,11 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5923"
   },
   "37483": {
-   "sha256": "2025fbc29edb773a1dbe8dc4df9e7f7c94e39bc2c84c63140c25c37542679c69",
+   "sha256": "4f4a4d3054fd24b73e03fdd697e1c3616cdffb7c3031a44d732a29586de7159a",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5855"
   },
   "37826": {
-   "sha256": "e4c85fa9b34f65aa2fb033adf7eec1ea571b4d4423ebf1aff04d4a07c60ba574",
+   "sha256": "66497374b4176889cb06d8ee57c9a5e9e6ec4184f40e701717c72abe794455ef",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5919"
   },
   "37847": {
@@ -1698,11 +1748,11 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/Baking_Pastry_ASCE"
   },
   "38258": {
-   "sha256": "6a79ef235be6ced06b6562b1b5c2342227a73ffa6c530706c4d1cf58d3ad8b83",
+   "sha256": "d80b4c59a220f107f17003db16a9621d3675dd0b842b5e11b78190ca2fc381b4",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6005"
   },
   "38259": {
-   "sha256": "1d20e04a76436d262463e8534a1119b06af7a334ac2253686117c4a30d94ebe7",
+   "sha256": "4fb674c5e6074760825b0bc5948678e59d7f6d12ee5c4d4d2b175ec19740c29f",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6043"
   },
   "38264": {
@@ -1730,19 +1780,19 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6007"
   },
   "38628": {
-   "sha256": "8de6226216367384a2beebbd567b82f62adf5340741ae7e3675808aa336a81da",
+   "sha256": "3272543f593458bbf51afcf9acf49ef0ce60d1444bb5b4e061ae2e694318556a",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6020"
   },
   "38699": {
-   "sha256": "bc37cae6288b645a99da58a1028023ff8df15a2188abc5d180ca37395fbbb964",
+   "sha256": "7ee00296fafcf3d82ecb7f8bd166fa724d77765f20e8dbd8c66e1752a4990f7d",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6021"
   },
   "38790": {
-   "sha256": "61c27bb955121e4f6467c7b755708dc1d090102f6a57a45cf8cafc98e64db0d7",
+   "sha256": "212621e252c962e8f6e9d17ba048113d6ac0b3aa2a7b58c31017f0f17735545d",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5985"
   },
   "38838": {
-   "sha256": "8b0eaf87cc8874c6ec7dbf8c4b5f339b9a3a33ba7233c07be53301e226b6ed1a",
+   "sha256": "d673c243b0c77a6c37bfdc74c87004392afe57c07d72e52a70dfe9c48d19e5b2",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5922"
   },
   "38915": {
@@ -1772,6 +1822,10 @@
   "39007": {
    "sha256": "27895b9e055632278723a66fe377011a380ad1726f186faad48dcd7050f48701",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5959"
+  },
+  "39008": {
+   "sha256": "8f910b201f42892e62af2a733859d46701fd035cd7cb4a2edb52ba309238e88a",
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5980"
   },
   "39009": {
    "sha256": "7b29320ad04b01dfcc86f46a1d2daaf2c90e439c5d63df5d04eeb204bd29387d",
@@ -1858,7 +1912,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6017"
   },
   "39093": {
-   "sha256": "e0848c668a9f29526b12932df9737c3a5870adc9963c8d5c1729c2dbdcb007b8",
+   "sha256": "c7efd045d8691d113931a0c65f9810796b22e54198cfeb12019be5e71e95ea9e",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6001"
   },
   "39096": {
@@ -1882,7 +1936,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/Amazon_Web_Services"
   },
   "39107": {
-   "sha256": "5903349623c3f574a052ac2af0c492308fc2d0aed308447114ba6295921270ad",
+   "sha256": "471cc3d8daaee64f50c5a088ac19964f9ee851d1e46c5064f742b974afdcc634",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5988"
   },
   "39118": {
@@ -2002,7 +2056,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/Basic_Television_Prod_CE"
   },
   "41045": {
-   "sha256": "03e1f49cb64590a50a65041d93fbe9cb494d5e24ec93ba49955f6f5eb9277846",
+   "sha256": "73b00eb1805ab231b3346be79e56574ce3f896e44aefd9d751bfe4309753efe4",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6064"
   },
   "41364": {
@@ -2010,7 +2064,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5910"
   },
   "41388": {
-   "sha256": "79167b5acc653a271223a214d2bb4a36abb4e454dd6fec0b2818551424b5252b",
+   "sha256": "e18601f41acdf4e6b42cb95417ef366fd2b65fd1ebc26175cc1f371db4ed1d05",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6016"
   },
   "41452": {
@@ -2018,11 +2072,11 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6044"
   },
   "41518": {
-   "sha256": "11550fe4313c819a5b4ba434fb829813aa1a5f2b1478337766b9972e4b773166",
+   "sha256": "bbf52d99013d1cd13a5fde8464782102b3c6957aec0d8b851f368cbbcc022cdd",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6059"
   },
   "41519": {
-   "sha256": "e9ae7238b94d29088dd38633c3f53e6c4708d1a06753e645c56aabdd25036100",
+   "sha256": "89ba217e9a8afcf9214df03b9d00a66e0866dcc36a3747d74c8b6b44f150d1f0",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6060"
   },
   "41557": {
@@ -2050,7 +2104,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5982"
   },
   "41706": {
-   "sha256": "ff5dc76e165228dbd75c96db8194da82838a2310bf0ec7022bb4ebf9dddace8d",
+   "sha256": "312e487174a5b484eac9cfe023e85c62bcdda34a17cc70111a650880983dbc03",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5939"
   },
   "41708": {
@@ -2066,11 +2120,11 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6055"
   },
   "41728": {
-   "sha256": "75850a0efca01591b8f75559769f65e25bed97e9cd4c8699e48c4d693b536ada",
+   "sha256": "6796ea680205ca46a85c7932547b3f0feb0647362c0bae6e37caba4777a0c286",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5965"
   },
   "41732": {
-   "sha256": "75850a0efca01591b8f75559769f65e25bed97e9cd4c8699e48c4d693b536ada",
+   "sha256": "6796ea680205ca46a85c7932547b3f0feb0647362c0bae6e37caba4777a0c286",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5965"
   },
   "41736": {
@@ -2078,7 +2132,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6010"
   },
   "41749": {
-   "sha256": "2ddd190448ad25eaf4bb4200c4b8ad43e0efde5c70ad98e4317a35176e69a8d7",
+   "sha256": "6e364a51e8ef8958e4273de3296e0aa03a8a4df978a1cfc7eb07dd7b771558d8",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6050"
   },
   "41757": {
@@ -2086,7 +2140,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6051"
   },
   "41972": {
-   "sha256": "2ecff295082a25d45c95e2d75fc020d6dfc56298db37ab4b2b1d30dfef341d31",
+   "sha256": "21eda0b6599c01efe4ed0a1f04b241b0cf855b3dc338ade916b4a5821c1ca783",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5938"
   },
   "41973": {
@@ -2114,7 +2168,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5948"
   },
   "42821": {
-   "sha256": "a24b0ba4d8171c86a766d20dcb90b849d4f892f9e9a719e784bcf9d465928fb6",
+   "sha256": "0d2444f5236f06dcacf92f4919849bf423acaf89581e2f5737e05006fe072cb9",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5983"
   },
   "42878": {
@@ -2126,7 +2180,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5928"
   },
   "43020": {
-   "sha256": "cbf9b07613b06dd9ff8dce47f550cdd42a0d5a45ff9a923ca7d1dc68061e2829",
+   "sha256": "e77febd4366c9d77f71bb9080494efc520423fe49d88431d666dfc291863f405",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6012"
   },
   "43043": {
@@ -2134,7 +2188,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5944"
   },
   "43695": {
-   "sha256": "ca6117ca7eb057ed0500dd0fe995417023889e64917ab5ff309556d7b49f313c",
+   "sha256": "50756453646978de55fd67c7ea92124414ac1139046cd33dc899a9755e8a3d79",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6256"
   },
   "43888": {
@@ -2142,11 +2196,11 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/Acute_Care_Nursing"
   },
   "43896": {
-   "sha256": "786394744bc1385b91a917631fbdc1053921d75c236ef49e8db16c6d1a36fdfe",
+   "sha256": "a6a8e7ee5d48d3fb0204e2fcf0a524bdcf9cf32c1e546b3b37809702c69503ec",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6253"
   },
   "43897": {
-   "sha256": "49f5498f9ba7b9c91696562b11be5e631264828607e2701f4ea428b321b5a406",
+   "sha256": "0faee6fc05f00aee9136e6ed82baefe3918845ad016e0ed875a7c4153db564ba",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6255"
   },
   "44155": {
@@ -2174,7 +2228,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5872"
   },
   "44868": {
-   "sha256": "5ff95f6dcd4ca1299054c76fdb0d95522289d6242758a9d9ff6ba3e2445fc3a2",
+   "sha256": "4091d865f533e197752fd07b845221eb5589838aa45155b81131671cffa532c5",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5873"
   },
   "44869": {
@@ -2230,22 +2284,22 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6357"
   },
   "46225": {
-   "sha256": "ab30a748bee91e8bdcacc0a18186becc31212a3613be33c64e8297cbb618ee9f",
+   "sha256": "f5b6f38d12b53dc1cb009913292097640ec4beaeb9c48fe8d408a31f9388a69b",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5994"
   },
   "46237": {
-   "sha256": "49e9543afc8649bb21f71af10deff987bc89d695a54492729fc95a4e3a4fc793",
+   "sha256": "addeb0a1056d47b64a9d5bd5be9fedd5929b281d56236f9e1f0dad00deb3fde0",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6014"
   },
   "46317": {
-   "sha256": "6b2230f4e1bb6788c8b7a7a208bd34f2e7532f79aa145ed614aa700009292032",
+   "sha256": "5f75d7d700317fe0feeabb675bd5bfe091cd0f76822e9d84c957bf368eff038c",
    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/6034"
   }
  },
  "staged_from": {
-  "run": "45781329321",
-  "proof": "text sha256 of 240 programs",
+  "run": "46824016115",
+  "proof": "text sha256 of 241 programs",
   "pages_loaded": 0
  },
- "run": "45781875995"
+ "run": "46826951662"
 }
