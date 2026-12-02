@@ -85,6 +85,12 @@ night's land: Ventura, Fullerton, Riverside City, Moorpark lookups; Modesto, Cer
    about 618; about 2,414 courses), as Sam's delegate under his Nov 29 ruling
    (`r-elumen-guest-access-as-delegate-sam-2026-11-29`). Nothing is sent to anyone; the eLumen API email stays unsent
    (Nov 28). The hunt rows recheck 2026-12-09.
+4a. **Santa Barbara City College through the currIQunet outline reader** (Sam ruled Keep, 2026-12-02 6:57 AM PT, relayed by
+   COBIx): source `sbcc.sbcc.edu/curriculumcommittee/curricunet/` (public, no login, HTTP 200 at 6:57 AM); the "Santa
+   Barbara City College Course Outline" report carries every course SLO; 1,397 Active-program courses, at 0 since #4060
+   stopped counting a misfiled Bakersfield eLumen row. Model the read on `kb/college_reads/chaffey_curriqunet_outline`,
+   `rccd_curriqunet_outline` and `sdcity_curriqunet_outline`. Its hunt row is in #4077 (owner Sky, recheck 2026-12-03).
+   Nothing goes to the college; the other 21 colleges stay in the hunt (Sam, Nov 30).
 5. **Fix the rule A heading matcher, then land the three held colleges** (COBIx, 6:35 AM PT): re-joined 3234 of 3441
    (93.98%); the check refused 80 right pages and accepted 0 wrong. Citrus 30830, 30877, 30937 (read "ADT in <title>"
    as A.A-T / A.S-T); Moreno Valley 30165, 30166 ("&" is "and"; accept a spelled-out award, "Associate of Arts
