@@ -2973,7 +2973,7 @@ jobs:
         run: python3 tests/next_slo_colleges_test.py
       # Audit fix 2(b) (S763): a course outline route a person recorded in kb/cor_routes.json outranks a census skip.
       - name: Recorded COR routes (kb/cor_route_templates.py)
-        if: matrix.shard == 5 && (needs.gate.outputs.decision == 'run')
+        if: matrix.shard == 5
         run: python3 tests/cor_route_templates_test.py
       # Loaded records outrank stale notes (S761; Sam, 2026-12-01: "Load, don't hold"): the folded course key, misfiled
       # rows left out of every loaded count, the precedence rule, and COR still needed's done test. Fixtures only.
