@@ -8,7 +8,7 @@
   "decider": "Sam",
   "handoff": "docs/session_765_handoff.md",
   "next_step": {
-    "title": "Merge the open fixes, then the Programs lightning round item 1",
+    "title": "Merge the open fixes, then the first item of the Programs lightning round",
     "text": "Merge pull requests 4088, 4089 and 4090 on their checks, then load the item 1 sort once Sam's file is committed: 380 programs to pin or load with a confidence, 134 flagged as not in the current catalog, 205 matched against the catalogs or made hunt rows."
   },
   "calls": [
