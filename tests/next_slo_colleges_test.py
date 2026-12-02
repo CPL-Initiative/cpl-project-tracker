@@ -305,6 +305,25 @@ with tempfile.TemporaryDirectory() as root:
           and g["other"]["reads"][-1]["new"] == 1, g)
 
 
+# S763 (Sam, 2026-12-02; COBIx on #4074): a trial whose pages mostly refuse (Long Beach City's WAF challenge, HTTP 202)
+# is a hunt row, offered again each night at the back of the line; it never asks for a queue.json verdict.
+with tempfile.TemporaryDirectory() as root:
+    fixture(root)
+    write(root, "course_outcomes/trial_12/read.json", {"run": "12", "index": "catalog:elnone", "slugs": "elnone",
+          "complete": True, "at": "2026-12-02T12:55:00Z", "rows": [{"status": 202, "shape": None}] * 9 + [{"status": 200, "shape": "none"}] * 3})
+    rows77 = M.queue(root)[0]
+    w = {r["college"]: r for r in rows77}["Elnone"]
+    check("(S763) a trial whose pages mostly refuse is a hunt row with its status counts, offered again, never a verdict ask",
+          w.get("hunt") is True and w.get("trigger") and "9 of 12 pages did not answer HTTP 200" in w["why"]
+          and "HTTP 202: 9" in w["why"] and "queue.json" not in w["why"] and w.get("trial_at") == "2026-12-02", w)
+    order = [r["college"] for r in M.todo(rows77)]
+    check("(S763) the blocked trial sits at the back of the line, behind every gap reread", order[-1] == "Elnone", order)
+    write(root, "course_outcomes/trial_12/read.json", {"run": "12", "index": "catalog:elnone", "slugs": "elnone",
+          "complete": True, "rows": [{"status": 200, "shape": "none"}] * 12})
+    n = {r["college"]: r for r in M.queue(root)[0]}["Elnone"]
+    check("(S763) a trial whose pages answer and print nothing still asks for a verdict", not n.get("hunt") and "record a verdict" in n["why"], n)
+
+
 # A narrow recheck census never hides the wide census before it (S685: S683's 6-row recheck
 # hid the 118-row census, and 75 colleges fell to "the census has no row for it").
 with tempfile.TemporaryDirectory() as root:

@@ -145,6 +145,13 @@ Columns: **Date** · **Sam's words** · **Where** · **Governs** · **`cpl_memor
 Each rule below is Sam's by its dated source, which holds no words of his for it. Copy his words into a row above once a
 committed file records them.
 
+- **eLumen guest sign-in, Sky as Sam's delegate** (2026-11-29, 6:10 AM PT; scope text drafted by COBIx and relayed by
+  Sam in session S755; `r-elumen-guest-access-as-delegate-sam-2026-11-29`): Sky, and only Sky, may read eLumen
+  colleges' course outlines through eLumen's built-in guest sign-in; other bots may not. The eLumen API email stays
+  unsent (2026-11-28) and nothing is sent to anyone. Collection waited for the 2026-11-30 card move (2026-11-28, 4:31 PM
+  PT); the 8 live colleges are loaded, and the 5 trial shells (Calbright, Coalinga, Compton, Glendale, Merced, about
+  2,414 courses) are next: `kb/cor_routes.json` `elumen_guest`; [cdc_data_dictionary](cdc_data_dictionary.md); the
+  Collect hunt rows `outline_elumen_guest` (`kb/reference/area_hunt_seeds.json`).
 - **Never force-push `main`**: [`CLAUDE.md`](../../CLAUDE.md) Rule 5; [branch_policy](branch_policy.md).
 - **Short replies** (2026-10-20): [`CLAUDE.md`](../../CLAUDE.md) "Working with the MAP team".
 - **The one hold list and the light checkpoint** (Open Asks Sheet 109, 13:26Z 2026-10-21, all five as recommended;
