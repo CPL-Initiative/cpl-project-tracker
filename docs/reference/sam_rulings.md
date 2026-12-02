@@ -1,7 +1,7 @@
 ---
 title: Sam's rulings — one place to look up what he has ruled, in his words
 date: 2026-11-14
-updated: 2026-11-21
+updated: 2026-12-02
 tags: [reference, rulings, governance-team-enablement, decide-and-record]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -46,6 +46,7 @@ Columns: **Date** · **Sam's words** · **Where** · **Governs** · **`cpl_memor
 | 2026-11-30 | "In practice: Digital Arts and New Media subjects are MULT, Graphic Design and Visual Comm subjects are GFCD, and gallery and illustration studio subjects are ARTS" | The morning's held-code note, section 5, restated in his Sky note of 2026-11-30, Part A section 2 | Rule family `art-family`, matched on the printed title with Graphic Design first, score 90, above a COBI pick and a statewide filing, below a college save, his curation and `_deliberately_unmapped` (`kb/subject_decisions.py` resolve) | `r-subject-family-art-sam-2026-11-30` | |
 | 2026-11-30 | "Film studies titles are FTVE, even in programs whose minted cards lean BRDC" | The morning's held-code note, section 5, restated in his Sky note of 2026-11-30, Part A section 3 | Rule family `film-studies-ftve`: a film or cinema studies subject title is FTVE at 90; a film-studies course under a BRDC M-ID votes FTVE and is flagged for Courses, never reminted; `FST` and `FS` stay unmapped | `r-subject-family-film-studies-ftve-sam-2026-11-30` | |
 | 2026-11-30 | "Decide the clear-cut noncredit codes now, where the COCI category maps to exactly one noncredit MQ. Hold only the borderline ones until the statewide noncredit title list exists." | The morning's held-code note, section 5, applied in his 8:04 AM PT noncredit note; restated in his Sky note of 2026-11-30, Part A section 4 | Rule family `nc-clear-cut-mq`: a code with no credit course and one named COCI category takes that category's noncredit MQ code at 90; borderline codes stay held ([the rows it decides](../subject_rule_families_nc_clear_cut_2026-11-30.md)) | `r-subject-family-nc-clear-cut-mq-sam-2026-11-30` | |
+| 2026-11-29 | "Yes, Sky may use eLumen's built-in guest sign-in as my delegate. That replaces yesterday's no-guest rule for Sky." | Relayed by COBIx to the S763 conductor on 2026-12-02; committed as [`docs/rulings_sources/2026-11-29-elumen-guest.md`](../rulings_sources/2026-11-29-elumen-guest.md) | Sky reads eLumen pages through eLumen's built-in guest sign-in as Sam's delegate; every other sign-in stays a block and a hunt row; the email to eLumen stays unsent ([`scheduled_sessions`](scheduled_sessions.md), *eLumen's guest sign-in*; [`blocked_sources`](blocked_sources.md)) | | |
 | 2026-11-21 | "a block is a block regardless of whose it is to clear." | Relayed by COBIx on #3358 ([comment 7064588752](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358#issuecomment-7064588752)), Sam at about 7:04 AM PT | Every blocked job goes on the Commons' Needs you, shown under Collect as *Stuck: waiting on a fix* with who clears it and since when, ranked with everything else, Sky's own blocks included (City College of San Francisco's Cal-GETC dry run is one); the Commons build session, a plain session, builds the view, and until it does each handoff lists the blocks ([`conductor_mode`](conductor_mode.md), *Recording and Sam*; [`scheduled_sessions`](scheduled_sessions.md), *While working*; [commons](lanes/commons.md)) | `r-a-block-is-a-block-sam-2026-11-21` | |
 | 2026-11-21 | No words of his in the relay (COBIx's wording: vault-note drafts in `samueltlee/CPLBrain` merge on their own once their checks pass, under the Nov 18 rule that yes-style goes are Sky's) | Relayed by COBIx on #3358 ([comment 7064588752](https://github.com/CPL-Initiative/cpl-project-tracker/issues/3358#issuecomment-7064588752)), about 7:04 AM PT | A vault-note draft merges on its own once its checks pass (S691's `samueltlee/CPLBrain#837` was the first, `c9da8405`); a vault note goes to Sam only when it changes or adds one of his rulings, said in one line; the morning brief does not list routine vault merges as his decisions ([`conductor_mode`](conductor_mode.md), *Recording and Sam*; [`scheduled_sessions`](scheduled_sessions.md), *At the end*) | `r-vault-notes-merge-on-checks-sam-2026-11-21` | |
 | 2026-11-20 | "as we get commons re-established through this process, my priority will be the mids so i can then finish the exhibit titles for course-based exhibits that rely on cid/ccn/mid (ccrs)" | In session (S693, the plain session of 2026-11-20); all his words: `CPLBrain/03-professional/braindumps/braindump-2026-11-20-2100-mids-first-closest-mid-and-the-hand-over-note.md` | M-IDs lead the Commons queue as it is re-established; the common exhibit titles for course-based exhibits follow them ([commons](lanes/commons.md)) | `r-mids-first-then-course-exhibit-titles-sam-2026-11-20` | |
@@ -169,3 +170,39 @@ committed file records them.
   [commons](lanes/commons.md).
 - **Three rulings #3055 names** (Ask an approver for funding only, #3054; the JST funnel; *Collected* for Harvested,
   #3229): [csm-workspace](lanes/csm-workspace.md); [commons](lanes/commons.md).
+- **Nov 25 to Dec 2, 2026, relayed by COBIx** (no committed file holds his words; newest first):
+  - **2026-12-02, 6:58 to 6:59 AM PT:** Keep on the three `#collect/outlines_stuck` colleges (Chaffey, Long Beach City,
+    Palo Verde); nothing goes to any college. Palo Verde is his named exception to the current-catalog-year rule: read
+    its public 2025-26 eLumen catalog under the Nov 29 delegate ruling, since its 2026-27 catalog moved to Acalog and no
+    course-page parser exists for it: [collection_rules](collection_rules.md) (*Reads*).
+  - **2026-12-02, 6:49 AM PT:** the Nov 28 no-gate ruling clears the page finder's sample-read wait:
+    [program-requirements-harvest](lanes/program-requirements-harvest.md) NEXT (3).
+  - **2026-12-02, 6:48 AM PT:** the CPL Queue fires hourly, 10:12 PM to 6:12 AM PT, Fable 5.2 at medium; it replaces the
+    Nov 28 once-nightly schedule: [scheduled_sessions](scheduled_sessions.md); [the prompt's copy](../routines/cpl_queue_prompt.md).
+  - **2026-12-02, 6:37 AM PT:** conductor mode only when the queue is full, one session otherwise, the mode and why
+    named in the handoff: [scheduled_sessions](scheduled_sessions.md) (*Pick the mode at the start*);
+    [conductor_mode](conductor_mode.md).
+  - **2026-12-02, 5:44 AM PT:** unblock first, then workflow and rules; a night run never takes the next number while a
+    session holds the current one: [scheduled_sessions](scheduled_sessions.md) (*At the start*).
+  - **2026-12-02, 4:46 AM PT:** the quiet-blocker watch: area bots report to COBIx with 2 or 3 examples; a PR that adds
+    a wait without a hunt row is a blocker; a weekly sweep: [cobix_pr_loop](cobix_pr_loop.md);
+    [collection_rules](collection_rules.md).
+  - **2026-12-02, 4:38 AM PT:** hunt rows are ranked Collect items in his CCC lightning round:
+    [collection_rules](collection_rules.md#hunt-rows-sam-2026-12-02).
+  - **2026-12-02, 4:37 AM PT:** an unreachable source is a hunt row in the Commons sidebar:
+    [collection_rules](collection_rules.md#hunt-rows-sam-2026-12-02); [blocked_sources](blocked_sources.md).
+  - **2026-12-02, 4:34 AM PT:** #4072's back-of-the-line ranking, with no wait; the seven dormancy-audit fixes approved:
+    [scheduled_sessions](scheduled_sessions.md) step 11.
+  - **2026-12-02, 3:31 AM PT:** nothing goes silent; any wait has a visible reason and a recheck date:
+    [scheduled_sessions](scheduled_sessions.md) (*Nothing goes quiet*); [collection_rules](collection_rules.md).
+  - **2026-12-01, 3:30 PM PT:** area-bot PRs cover one dataset, never touch the runner, `.apply` or another area's
+    files, and merge on their own green tests plus No blockers; Sam's Commons saves go straight to the live tables,
+    never through a PR ([handoff 762](../session_762_handoff.md) records it in paraphrase):
+    [collection_rules](collection_rules.md).
+  - **2026-11-28, 2:21 PM PT:** no per-college finder gate; each found page loads with its 0-100 score:
+    [program-requirements-harvest](lanes/program-requirements-harvest.md).
+  - **2026-11-28:** the once-nightly schedule and the work order (the schedule replaced 2026-12-02, 6:48 AM PT, above):
+    [scheduled_sessions](scheduled_sessions.md).
+  - **2026-11-25:** the cost rules and the conductor's models (Fable 5.2 conductor at medium; collection workers on
+    Fable 5.2; Sonnet or Haiku for routine reads; Opus 5.5 only for a worker that writes shared data or changes an
+    apply): [conductor_mode](conductor_mode.md); [scheduled_sessions](scheduled_sessions.md) (*Extraction cost*).

@@ -1,31 +1,32 @@
 ---
 title: Conductor mode — how a session runs workers, COBIx and the merge gate
 date: 2026-11-11
-updated: 2026-11-25
-status: retired
-tags: [reference, conductor, retired, governance-team-enablement, scheduled-sessions]
+updated: 2026-12-02
+status: used only when the queue is full (Sam, 2026-12-02)
+tags: [reference, conductor, governance-team-enablement, scheduled-sessions]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
 ---
 
 # Conductor mode
 
-> **Retired (Sam, 2026-11-15).** *"my thinking now is to go back to pre-nov 11 cpl queue process and ditch fable 5.2
-> ultracode medium as conductor--he conducted me out of business:)"* The sessions' own transcripts priced conductor
-> mode at $830 to $1,830 a day from 2026-11-11 to 11-14, against $170 to $360 a day before it, and the Team plan hit
-> its monthly spend limit on 2026-11-13. About two thirds of each session's cost was its Opus workers, the rest the Fable
-> conductor's growing context, re-read at every wake. **No session runs this way, and no session adopts it from this
-> page.** The queue runs as it did before 2026-11-11: one Opus 5.5 session working the queue itself and
-> collaborating with COBIx on its PRs ([`scheduled_sessions`](scheduled_sessions.md), [`cobix_pr_loop`](cobix_pr_loop.md)). The page stays as the record of what was tried; its merge-gate and
-> review lessons still hold wherever another doc cites them.
+> **Used only when the queue is full (Sam, 2026-12-02, 6:37 AM PT, relayed by COBIx).** A CPL Queue run counts the
+> work due at its start (program reads, found pages, lookup candidates, outline pages, workable hunt rows) and runs
+> as a conductor only when the queue is full; otherwise it is one session with no worker agents. The handoff names the
+> mode and why in one line. The cutoff and the counts: [`scheduled_sessions`](scheduled_sessions.md), *Pick the mode
+> at the start*. **The models (Sam's cost rules, 2026-11-25):** the conductor is Fable 5.2 at medium effort; collection
+> workers run on Fable 5.2; Sonnet or Haiku take routine reads; Opus 5.5 runs only a worker that writes shared data or
+> changes an apply, at high effort. A session Sam starts by hand still works the queue itself.
+> *History:* retired for cost on 2026-11-15 (*"he conducted me out of business:)"*; the sessions' transcripts priced
+> it at $830 to $1,830 a day from 2026-11-11 to 11-14, against $170 to $360 before it), then back for collection only
+> on 2026-11-17 (below).
 
 > **Back for collection only (Sam, 2026-11-17, the CPL Queue routine's stored prompt).** *"Conductor mode is back for
 > collection only."* · *"Two lanes, never on the same college"* · *"Spend caps: about $750 a day for everything. $10k
 > and $30k are running totals for the whole job, not daily limits."* · *"No new UI, tooling or governance work in
 > conductor runs."* · *"Stop a review after two rounds and send what is left to Sam or COBIx."* The routine's form sets
-> the conductor; workers run on the worker model Sam's cost rules name. A session Sam starts by hand still works the queue itself. S680 (2026-11-18,
-> 06:12Z) was the first such night and the first of a two-night conductor comparison (`cpl_memory`
-> `sam-conductor-back-for-collection-only-2026-11-17`).
+> the conductor; workers run on the models above. S680 (2026-11-18, 06:12Z) was the first such night and the first of
+> a two-night conductor comparison (`cpl_memory` `sam-conductor-back-for-collection-only-2026-11-17`).
 
 > **Collection comes first (Sam, 2026-11-20, 2:24 AM PT, relayed by COBIx on #3584, comment 7037137301).** *"get all
 > the cows back in the pasture first and then we can tend to their needs."* Data waves go first; a fix goes ahead of the
@@ -742,8 +743,9 @@ started.
   does not support its five applied rows, so they stay applied with a lower confidence and A5 runs on nothing further
   until the 31 are listed by cause (`d-a5-five-rows-stay-applied-s680`); on #3490 (08:49Z) the weekly run's failure
   reached nobody, fixed in the wave.
-- **The Commons data rebuild.** A PR that changes what the Commons data reads must rebuild `commons_data.json`;
-  `scripts/check_generated.sh` does not run that check and CI's `lints` does, and three PRs went red.
+- **The Commons data rebuild.** Since S760 (Sam, 2026-12-01) a PR's checks build `commons_data.json` and never commit
+  it; one job on `main` rebuilds it after each merge ([`branch_policy`](branch_policy.md)). Before that rule, a PR
+  that changed what the Commons data reads had to rebuild it, and three PRs went red.
 - **Second readers earned their cost:** an apply that wrote checks while the committed blocks had changed, a count guard
   that was only a comment, an apply that would write rows a person checked, four mislabeled gap rows, two pins that
   pulled a neighbor's list. The pre-read caught MiraCosta 21976.
@@ -901,7 +903,7 @@ started.
 - Background `sleep` timers were the only wait (no `send_later`); one timer per wait, one batch of calls per wake.
 - The conductor used `gh api` once for check runs, against the rule. MCP `get_check_runs` with `perPage` 1 is the way.
 - A worker copied #3265's Claude-Session trailer into #3283's first commit; it was left, since a push would start a second reader. A brief names the session's own trailer.
-- A college load changes `kb/status/commons_data.json` and `commons.json`: #3288's `test` failed in lints on head 74a05742 after Cosumnes River's 136 to 138. The college PR rebuilds both before its last test run (S649's stale-status lesson, a third time).
+- A college load changes `kb/status/commons_data.json` and `commons.json`: #3288's `test` failed in lints on head 74a05742 after Cosumnes River's 136 to 138. Since S760 (Sam, 2026-12-01) a PR's checks build `commons_data.json` and never commit it; `main` rebuilds it after each merge ([`branch_policy`](branch_policy.md)).
 - Worked: the checkpoint's documents went to one worker while the conductor kept the Supabase reads and the memory receipt's run.
 
 ## What went wrong in S649, and what worked
