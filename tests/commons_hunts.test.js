@@ -92,9 +92,9 @@ const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, creden
     /2 rows are due for a recheck \(1 outlines to find by hand; 1 no machine route to its course outlines\)/.test(txt(a.sec)), txt(a.sec).slice(0, 260));
   const moved = await draw({ totals: { rows: 1, frees: 9 }, rows: [{ key: "outline_source|M", kind: "outline_source", college: "M College", source: "Course outlines",
     reason: "the census found no course outline system", found_on: "2026-10-12", recheck_on: "2999-12-09", recheck_was: "2026-10-19",
-    recheck_cause: "outcome not recorded: the outline census runs only when dispatched", frees: { n: 9, what: "courses" }, owner: "COBI", examples: ["X 1", "X 2"] }] });
+    recheck_cause: "outcome not recorded: the weekly census next runs on 2026-12-06", frees: { n: 9, what: "courses" }, owner: "COBI", examples: ["X 1", "X 2"] }] });
   check("(2) a passed recheck with no outcome keeps its old date, states its cause and shows its new date",
-    /The recheck of 2026-10-19 passed: outcome not recorded: the outline census runs only when dispatched\./.test(txt(moved.sec)) &&
+    /The recheck of 2026-10-19 passed: outcome not recorded: the weekly census next runs on 2026-12-06\./.test(txt(moved.sec)) &&
     /1 row's recheck passed with no outcome recorded; each names its cause and its new date \(1 no machine route/.test(txt(moved.sec)) &&
     moved.sec.querySelector("tbody tr").getAttribute("data-due") === "no", txt(moved.sec).slice(0, 400));
   const b = await draw(null, false);
