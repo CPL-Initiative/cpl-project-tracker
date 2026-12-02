@@ -170,7 +170,11 @@ check("fixture: CCSF HLTH is not whole-coded to VOCE", common("city_of_san_franc
       and common("city_of_san_francisco", "HLTH")[1] != "family_rule", common("city_of_san_francisco", "HLTH"))
 check("fixture: Sequoias HLTH is not whole-coded", common("college_of_the_sequoias", "HLTH")[1] != "family_rule", common("college_of_the_sequoias", "HLTH"))
 check("fixture: Victor Valley EMC is not whole-coded", common("victor_valley", "EMC")[1] != "family_rule", common("victor_valley", "EMC"))
-check("fixture: a clear-cut ESLN fill (Allan Hancock ELDN)", common("allan_hancock", "ELDN") == ("ESLN", "family_rule", 90), common("allan_hancock", "ELDN"))
+# Since the daily sync of 2026-12-02 (be0fd9d2) Sam's college save (#4057) also files Allan Hancock ELDN as ESLN, and by
+# (1) a college save outranks the family rule; the fill is ESLN either way (S763, fixes main).
+_eldn = common("allan_hancock", "ELDN")
+check("fixture: a clear-cut ESLN fill (Allan Hancock ELDN)",
+      _eldn == ("ESLN", "family_rule", 90) or (_eldn[0] == "ESLN" and _eldn[1] == "person"), _eldn)
 check("fixture: Glendale STV, multi-category, is not decided", common("glendale_community", "STV")[1] != "family_rule", common("glendale_community", "STV"))
 check("fixture: Allan Hancock GRPH Graphics takes no family", common("allan_hancock", "GRPH")[1] != "family_rule")
 check("fixture: Laney GRART Graphic Arts takes no family", common("laney", "GRART")[1] != "family_rule")
