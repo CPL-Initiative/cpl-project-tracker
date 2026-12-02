@@ -4001,37 +4001,15 @@
   "title": "Social Media for Business",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "catalog_lookup",
+  "method": "no_closed_list",
   "coverage": 0.0,
   "codes_found": [],
-  "source": {
-   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4563",
-   "title": "Social Media for Business - Certificate of Completion - MCC8011",
-   "h1": "Social Media for Business - Certificate of Completion - MCC8011",
-   "text_from": "innerText",
-   "label": {
-    "award": 1,
-    "title": 1.0
-   },
-   "no_closed_list": true
-  },
+  "source": null,
   "listed": 0,
-  "text_chars": 1523,
-  "text_truncated": false,
+  "text_chars": 0,
   "catalog_lookup": {
-   "result": "found",
-   "page": {
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4563",
-    "title": "Social Media for Business - Certificate of Completion - MCC8011",
-    "h1": "Social Media for Business - Certificate of Completion - MCC8011",
-    "awards": [
-     "noncredit"
-    ],
-    "award": "named",
-    "title_share": 1.0,
-    "heading_share": 1.0
-   },
-   "self_test_score": 95
+   "result": "not_searched",
+   "why": "the matcher found 67 of 85 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
   }
  },
  {
@@ -4582,37 +4560,15 @@
   "title": "Beginning American College English",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "catalog_lookup",
+  "method": "no_closed_list",
   "coverage": 0.0,
   "codes_found": [],
-  "source": {
-   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4465",
-   "title": "Beginning American College English - Certificate of Competency - MCC8028",
-   "h1": "Beginning American College English - Certificate of Competency - MCC8028",
-   "text_from": "innerText",
-   "label": {
-    "award": 1,
-    "title": 1.0
-   },
-   "no_closed_list": true
-  },
+  "source": null,
   "listed": 0,
-  "text_chars": 1131,
-  "text_truncated": false,
+  "text_chars": 0,
   "catalog_lookup": {
-   "result": "found",
-   "page": {
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4465",
-    "title": "Beginning American College English - Certificate of Competency - MCC8028",
-    "h1": "Beginning American College English - Certificate of Competency - MCC8028",
-    "awards": [
-     "noncredit"
-    ],
-    "award": "named",
-    "title_share": 1.0,
-    "heading_share": 1.0
-   },
-   "self_test_score": 95
+   "result": "not_searched",
+   "why": "the matcher found 67 of 85 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
   }
  },
  {

@@ -100,9 +100,16 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # Butte, Rio Hondo, Victor Valley, Fresno City and Norco, each with the lookup on, and their paid reads joined): 29
 # colleges searched, 3533 tested, 3133 right (88.7%), wrong 0; 39 colleges hold 456 Active no-closed-list programs
 # with a found page.
-PINNED = "2026-12-01, S759's lookup land"
-TESTED, RIGHT, BAND = 3533, 3133, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 39, 456
+# Pinned again 2026-12-02 for the S763 night's land (claude/s763n-land: the lookup captures and paid reads of
+# Ventura, Fullerton, Riverside City and Moorpark, and Modesto's and Cerritos's census reads joined): 29 colleges
+# searched, 3534 tested, 3134 right (88.7%), wrong 0; 46 colleges hold 481 Active no-closed-list programs with a
+# found page. Hartnell's, Citrus's and Moreno Valley's captures of the same night are NOT joined: with them rule A's
+# heading test keeps 3234 of 3441 right pages (94.0%, under the 0.95 floor below; Hartnell 37 of 70, Citrus 133 of
+# 160, Moreno Valley 57 of 77). Their rows are live and their files stay on claude/s763n-stale-hartnell,
+# claude/s763n-lookup-citrus and claude/s763n-lookup-morenovalley until a person reads those headings.
+PINNED = "2026-12-02, S763 night's land"
+TESTED, RIGHT, BAND = 3534, 3134, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 46, 481
 
 
 def check(ok, what):

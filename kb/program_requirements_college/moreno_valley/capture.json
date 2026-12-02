@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 149,
  "with_closed_list": 144,
- "started": "2026-12-02T06:44:54Z",
+ "started": "2026-11-20T15:29:19Z",
  "curriqunet": {
   "catalog": 115,
   "view_prefix": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/",
@@ -18,10 +18,6 @@
   "entries": 252,
   "stopped_at_cap": false,
   "same_title_entries": 120,
-  "group_ends": {
-   "pages": 14,
-   "lines": 22
-  },
   "entries_read": 132,
   "twin_ids": {
    "4453": [
@@ -395,77 +391,42 @@
  "catalog_lookup": {
   "self_test": {
    "tested": 85,
-   "hits": 81,
-   "recall": 0.953,
+   "hits": 67,
+   "recall": 0.788,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
    "shared": 54,
    "false_matches": [],
    "no_claims_matches": [],
-   "searches": true,
-   "score": 95,
-   "sample": 1.0,
+   "searches": false,
    "catalog_list": null
   },
   "programs": 5,
   "by_result": {
-   "found": 3,
-   "not_matched": 2
+   "not_searched": 4,
+   "not_matched": 1
   },
-  "found": 3,
-  "found_active": 3,
-  "found_pages": 3,
-  "found_programs": [
+  "found": 0,
+  "found_active": 0,
+  "found_pages": 0,
+  "found_programs": [],
+  "other_programs": [
    {
     "control_number": "30139",
     "title": "Dental Hygiene",
     "award": "A.S. Degree",
     "status": "Active",
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4494",
-    "h1": "Dental Hygiene - Associate of Science Degree - MAS724/C",
-    "page_title": "Dental Hygiene - Associate of Science Degree - MAS724/C",
-    "awards": [
-     "as"
-    ],
-    "filed": false,
-    "unfiled": "rule A: the page does not print the program's title with its award"
+    "result": "not_searched",
+    "why": "the matcher found 67 of 85 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
    },
-   {
-    "control_number": "38799",
-    "title": "Social Media for Business",
-    "award": "Noncredit program",
-    "status": "Active",
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4563",
-    "h1": "Social Media for Business - Certificate of Completion - MCC8011",
-    "page_title": "Social Media for Business - Certificate of Completion - MCC8011",
-    "awards": [
-     "noncredit"
-    ],
-    "filed": true
-   },
-   {
-    "control_number": "40329",
-    "title": "Beginning American College English",
-    "award": "Noncredit program",
-    "status": "Active",
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4465",
-    "h1": "Beginning American College English - Certificate of Competency - MCC8028",
-    "page_title": "Beginning American College English - Certificate of Competency - MCC8028",
-    "awards": [
-     "noncredit"
-    ],
-    "filed": true
-   }
-  ],
-  "other_programs": [
    {
     "control_number": "30171",
     "title": "CSU General Education",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_matched",
-    "why": "no page read names it by title and award"
+    "result": "not_searched",
+    "why": "the matcher found 67 of 85 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
    },
    {
     "control_number": "30172",
@@ -474,39 +435,33 @@
     "status": "Active",
     "result": "not_matched",
     "why": "title_has_no_words"
+   },
+   {
+    "control_number": "38799",
+    "title": "Social Media for Business",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_searched",
+    "why": "the matcher found 67 of 85 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+   },
+   {
+    "control_number": "40329",
+    "title": "Beginning American College English",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_searched",
+    "why": "the matcher found 67 of 85 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0,
-  "found_read": {
-   "tested": 135,
-   "right": 77,
-   "wrong": 0,
-   "not_found": 58,
-   "recall": 0.57,
-   "wrongs": [],
-   "not_read": 0,
-   "floor": 0.8,
-   "min_tested": 30,
-   "raw_wrongs": [],
-   "raw_wrong": 0,
-   "oracle_errors_dropped": [],
-   "clears": false,
-   "reads": true,
-   "bar": 57,
-   "filed": 2,
-   "unfiled": {
-    "rule A": 1
-   }
-  }
+  "yield_refused_passing": 0
  },
  "loads": 144,
- "seconds": 658.9,
- "found": 141,
+ "seconds": 763.2,
+ "found": 139,
  "by_method": {
-  "catalog_lookup": 2,
-  "no_closed_list": 3,
+  "no_closed_list": 5,
   "not_found": 5,
   "sitemap_page": 139
  },
@@ -767,50 +722,43 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/moreno_valley",
-  "kept": 138,
+  "kept": 136,
   "kept_moved": 0,
   "programs": 2,
   "list": [
    {
-    "control_number": "38799",
-    "title": "Social Media for Business",
-    "award": "Noncredit program",
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4563",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "control_number": "32946",
+    "title": "Philosophy",
+    "award": "A.A- T Degree",
+    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4553",
+    "coverage": 1.0,
+    "was_url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4553",
+    "was_coverage": 0.941,
+    "was_method": "sitemap_page"
    },
    {
-    "control_number": "40329",
-    "title": "Beginning American College English",
-    "award": "Noncredit program",
-    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4465",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "control_number": "45914",
+    "title": "Global Studies",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/6365",
+    "coverage": 1.0,
+    "was_url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/6365",
+    "was_coverage": 0.913,
+    "was_method": "sitemap_page"
    }
   ],
   "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
-  "only": [
-   "38799",
-   "40329"
-  ],
-  "not_named": [
+  "held_no_gain": [
    {
     "control_number": "30150",
     "title": "Administration of Justice",
     "award": "A.S. Degree",
     "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4455",
     "coverage": 1.0,
-    "was_url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4455",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "was_coverage": 1.0
    }
   ],
+  "held_opens_on_list": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -832,11 +780,11 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4469"
   },
   "30117": {
-   "sha256": "a19d6bb972cdf62a8c2660d2a40fc5df8eddfc6f027601a5a04bca61090e5f10",
+   "sha256": "17a4dacf52e3b37670cff5e3e92204dfbdf6e4864991a3a37dff42f8031402a0",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4472"
   },
   "30118": {
-   "sha256": "a19d6bb972cdf62a8c2660d2a40fc5df8eddfc6f027601a5a04bca61090e5f10",
+   "sha256": "17a4dacf52e3b37670cff5e3e92204dfbdf6e4864991a3a37dff42f8031402a0",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4472"
   },
   "30119": {
@@ -864,11 +812,11 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4559"
   },
   "30127": {
-   "sha256": "594c661c9ad21860eed097aa659f13e937a96f90c262cfe1cb3a2f11689e72e3",
+   "sha256": "ac4f3df6a0b43827fc4cdcfe7298326ff93fc70ac3fa3bb5bf1897ecd89eab18",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4487"
   },
   "30128": {
-   "sha256": "594c661c9ad21860eed097aa659f13e937a96f90c262cfe1cb3a2f11689e72e3",
+   "sha256": "ac4f3df6a0b43827fc4cdcfe7298326ff93fc70ac3fa3bb5bf1897ecd89eab18",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4487"
   },
   "30129": {
@@ -1012,7 +960,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4546"
   },
   "32156": {
-   "sha256": "3ea21661fdd0c504e96ec423aa0780bc7143efa542373f325f1b23a1a2906937",
+   "sha256": "b9b85ef79b609752cdd749ee83b9afe65edddf8e18a3e10871a9d675ebf2befa",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4566"
   },
   "32265": {
@@ -1020,11 +968,11 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4513"
   },
   "32266": {
-   "sha256": "7f23c927c5c2d7d5b8f54e2dc7d7561b49b822ada57b6cc3368a562399c081c0",
+   "sha256": "5bc953cf385a5189c7067edeae5eef0442a321f1cb0b6302d6179c0769a6343e",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4567"
   },
   "32638": {
-   "sha256": "9d6c94923deb4faad38ea4374974818ed8c7abc3645073f590c7b41c4c54a21a",
+   "sha256": "36e523e7af45e690511bfa611424699a1449e79fd44c3b5e78460c920bf85eed",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4462"
   },
   "32639": {
@@ -1048,7 +996,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4527"
   },
   "33953": {
-   "sha256": "582ba17a3431af957a9517a5688771a76582deade99aabf808e3428251fbb252",
+   "sha256": "758eacfbded4368227813b4a94b0a2920791909dac472c125a3e60be4e76ae3e",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4467"
   },
   "37196": {
@@ -1108,12 +1056,8 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4551"
   },
   "38758": {
-   "sha256": "a4d11654a6946a38ffc1f90c8b69b92746856c60549b9b1132576fb0468d63fb",
+   "sha256": "b73e803d6c503d3476b3691728eb9afe0b21e47f65b4f946af0c96e0cac304f9",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4526"
-  },
-  "38799": {
-   "sha256": "a20d63c79b945dce5c05ef4404efa5134ec82533872f410e07aa41f089a64fab",
-   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4563"
   },
   "38801": {
    "sha256": "daed5383bf3873adad82d473748ee5c88ee00c0386d9995db0424aaa231b126e",
@@ -1180,16 +1124,12 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4481"
   },
   "39162": {
-   "sha256": "fc81e8107dd8f825d2699c38adf67f4fbf7e7a4708b2b12b3e2b29248babf012",
+   "sha256": "b481a7a4724d7a288b87187a2913ee15c0ba5d4f73fc10cabcab449cac2a78c7",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4530"
   },
   "40328": {
    "sha256": "0271d1e8089dc2bf1f32b94aca5ec6b00068ba5921c2cab1269fc8cdefa66c65",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4461"
-  },
-  "40329": {
-   "sha256": "956fb88485e85fb7d22633052c446658961ad9f15dcd11e45f1e4ed61e186ade",
-   "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4465"
   },
   "40336": {
    "sha256": "d19e2881bf5642f65cd99ff25bada64592da79dde27f98b17f6a5cca3802cbd9",
@@ -1264,7 +1204,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4468"
   },
   "41654": {
-   "sha256": "d93b50acb5e5d34923d9f5364fe718b688806ed15595de70d18a28854f3dd5ff",
+   "sha256": "f95752a6ed2b37ebb0d0c508629c6b5ffb593ab59d4fd3d09906907bde490e87",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4489"
   },
   "41655": {
@@ -1276,7 +1216,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4525"
   },
   "41676": {
-   "sha256": "d93b50acb5e5d34923d9f5364fe718b688806ed15595de70d18a28854f3dd5ff",
+   "sha256": "f95752a6ed2b37ebb0d0c508629c6b5ffb593ab59d4fd3d09906907bde490e87",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4489"
   },
   "41711": {
@@ -1284,7 +1224,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4535"
   },
   "41720": {
-   "sha256": "9dc527d5d5ec4c68d03f4d56384d458030bc8e4f6d6bc2361bc5d1f7864c8975",
+   "sha256": "5426cc090d0cf10fc4d7e31f00231bda0b2be3aa7ad93ac686185a44ca0e7c12",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4491"
   },
   "41738": {
@@ -1300,7 +1240,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4507"
   },
   "41748": {
-   "sha256": "36250a64c92dab54dd5f037fc42105ceec72bbb0b223d2a7e479ca537cb21852",
+   "sha256": "13acc637b767248eda1dc3e8b18ea7fb664f84b0d9f128ac3d194dabffcf2cde",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4492"
   },
   "41752": {
@@ -1348,7 +1288,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4868"
   },
   "44790": {
-   "sha256": "cf458b939c6a0582b35c293ad6329cf5b494f4ff3ebcc1f937524945a64f72d7",
+   "sha256": "8bc52a0b6608b56e0ea3dc35dabe6affd5ad298899bd2e65f85a1ff8d42c1fa6",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4723"
   },
   "45017": {
@@ -1364,7 +1304,7 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/6365"
   },
   "46200": {
-   "sha256": "b2a526710933bea9088364f0a2e284fb5fd7501d10bac1fbaa6f5a5ef27afdda",
+   "sha256": "30efa105e3e975d162d6445b08e4883f293c5ab95cd704da8dbf78d35e436439",
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/6380"
   },
   "46215": {
@@ -1380,10 +1320,5 @@
    "url": "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/4858"
   }
  },
- "staged_from": {
-  "run": "46826907300",
-  "proof": "text sha256 of 141 programs",
-  "pages_loaded": 0
- },
- "run": "46828595361"
+ "run": "44763594152"
 }

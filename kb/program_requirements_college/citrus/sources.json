@@ -1119,37 +1119,15 @@
   "title": "Digital and Web Design",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "catalog_lookup",
+  "method": "no_closed_list",
   "coverage": 0.0,
   "codes_found": [],
-  "source": {
-   "url": "https://catalog.citruscollege.edu/disciplines/visual-arts/digital-web-design-as/",
-   "title": "A.S. in Digital and Web Design | Citrus College Academic Catalog",
-   "h1": "A.S. in Digital and Web Design",
-   "text_from": "innerText+tabs",
-   "label": {
-    "award": 1,
-    "title": 1.0
-   },
-   "no_closed_list": true
-  },
+  "source": null,
   "listed": 0,
-  "text_chars": 6906,
-  "text_truncated": false,
+  "text_chars": 0,
   "catalog_lookup": {
-   "result": "found",
-   "page": {
-    "url": "https://catalog.citruscollege.edu/disciplines/visual-arts/digital-web-design-as/",
-    "title": "A.S. in Digital and Web Design | Citrus College Academic Catalog",
-    "h1": "A.S. in Digital and Web Design",
-    "awards": [
-     "as"
-    ],
-    "award": "named",
-    "title_share": 1.0,
-    "heading_share": 1.0
-   },
-   "self_test_score": 99
+   "result": "not_searched",
+   "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
   }
  },
  {
@@ -1989,37 +1967,15 @@
   "title": "Child Development",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "catalog_lookup",
+  "method": "no_closed_list",
   "coverage": 0.0,
   "codes_found": [],
-  "source": {
-   "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-as/",
-   "title": "A.S. in Child Development | Citrus College Academic Catalog",
-   "h1": "A.S. in Child Development",
-   "text_from": "innerText+tabs",
-   "label": {
-    "award": 1,
-    "title": 1.0
-   },
-   "no_closed_list": true
-  },
+  "source": null,
   "listed": 0,
-  "text_chars": 8729,
-  "text_truncated": false,
+  "text_chars": 0,
   "catalog_lookup": {
-   "result": "found",
-   "page": {
-    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-as/",
-    "title": "A.S. in Child Development | Citrus College Academic Catalog",
-    "h1": "A.S. in Child Development",
-    "awards": [
-     "as"
-    ],
-    "award": "named",
-    "title_share": 1.0,
-    "heading_share": 1.0
-   },
-   "self_test_score": 99
+   "result": "not_searched",
+   "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
   }
  },
  {
@@ -4232,37 +4188,15 @@
   "title": "English as a Second Language - Speaking",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "catalog_lookup",
+  "method": "no_closed_list",
   "coverage": 0.0,
   "codes_found": [],
-  "source": {
-   "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/english-second-language-speaking-certificate-competency/",
-   "title": "Certificate of Competency in English as a Second Language - Speaking | Citrus College Academic Catalog",
-   "h1": "Certificate of Competency in English as a Second Language - Speaking",
-   "text_from": "innerText",
-   "label": {
-    "award": 1,
-    "title": 1.0
-   },
-   "no_closed_list": true
-  },
+  "source": null,
   "listed": 0,
-  "text_chars": 7173,
-  "text_truncated": false,
+  "text_chars": 0,
   "catalog_lookup": {
-   "result": "found",
-   "page": {
-    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/english-second-language-speaking-certificate-competency/",
-    "title": "Certificate of Competency in English as a Second Language - Speaking | Citrus College Academic Catalog",
-    "h1": "Certificate of Competency in English as a Second Language - Speaking",
-    "awards": [
-     "noncredit"
-    ],
-    "award": "named",
-    "title_share": 1.0,
-    "heading_share": 1.0
-   },
-   "self_test_score": 99
+   "result": "not_searched",
+   "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
   }
  },
  {
@@ -4640,37 +4574,15 @@
   "title": "Customer Service",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "catalog_lookup",
+  "method": "no_closed_list",
   "coverage": 0.0,
   "codes_found": [],
-  "source": {
-   "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-certificate-competency/",
-   "title": "Certificate of Competency in Customer Service | Citrus College Academic Catalog",
-   "h1": "Certificate of Competency in Customer Service",
-   "text_from": "innerText",
-   "label": {
-    "award": 1,
-    "title": 1.0
-   },
-   "no_closed_list": true
-  },
+  "source": null,
   "listed": 0,
-  "text_chars": 7257,
-  "text_truncated": false,
+  "text_chars": 0,
   "catalog_lookup": {
-   "result": "found",
-   "page": {
-    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-certificate-competency/",
-    "title": "Certificate of Competency in Customer Service | Citrus College Academic Catalog",
-    "h1": "Certificate of Competency in Customer Service",
-    "awards": [
-     "noncredit"
-    ],
-    "award": "named",
-    "title_share": 1.0,
-    "heading_share": 1.0
-   },
-   "self_test_score": 99
+   "result": "not_searched",
+   "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
   }
  },
  {
@@ -4678,37 +4590,15 @@
   "title": "Customer Service and Call Center",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "catalog_lookup",
+  "method": "no_closed_list",
   "coverage": 0.0,
   "codes_found": [],
-  "source": {
-   "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-call-center-certificate-competency/",
-   "title": "Certificate of Competency in Customer Service and Call Center | Citrus College Academic Catalog",
-   "h1": "Certificate of Competency in Customer Service and Call Center",
-   "text_from": "innerText",
-   "label": {
-    "award": 1,
-    "title": 1.0
-   },
-   "no_closed_list": true
-  },
+  "source": null,
   "listed": 0,
-  "text_chars": 7633,
-  "text_truncated": false,
+  "text_chars": 0,
   "catalog_lookup": {
-   "result": "found",
-   "page": {
-    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-call-center-certificate-competency/",
-    "title": "Certificate of Competency in Customer Service and Call Center | Citrus College Academic Catalog",
-    "h1": "Certificate of Competency in Customer Service and Call Center",
-    "awards": [
-     "noncredit"
-    ],
-    "award": "named",
-    "title_share": 1.0,
-    "heading_share": 1.0
-   },
-   "self_test_score": 99
+   "result": "not_searched",
+   "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
   }
  },
  {
@@ -4716,37 +4606,15 @@
   "title": "Customer Service for Retail",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "catalog_lookup",
+  "method": "no_closed_list",
   "coverage": 0.0,
   "codes_found": [],
-  "source": {
-   "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-retail-certificate-competency/",
-   "title": "Certificate of Competency in Customer Service for Retail | Citrus College Academic Catalog",
-   "h1": "Certificate of Competency in Customer Service for Retail",
-   "text_from": "innerText",
-   "label": {
-    "award": 1,
-    "title": 1.0
-   },
-   "no_closed_list": true
-  },
+  "source": null,
   "listed": 0,
-  "text_chars": 7472,
-  "text_truncated": false,
+  "text_chars": 0,
   "catalog_lookup": {
-   "result": "found",
-   "page": {
-    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-retail-certificate-competency/",
-    "title": "Certificate of Competency in Customer Service for Retail | Citrus College Academic Catalog",
-    "h1": "Certificate of Competency in Customer Service for Retail",
-    "awards": [
-     "noncredit"
-    ],
-    "award": "named",
-    "title_share": 1.0,
-    "heading_share": 1.0
-   },
-   "self_test_score": 99
+   "result": "not_searched",
+   "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
   }
  },
  {
