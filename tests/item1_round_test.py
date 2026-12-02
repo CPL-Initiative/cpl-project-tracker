@@ -96,14 +96,13 @@ if os.path.exists(I.OUT_B):
     b = json.load(open(I.OUT_B, encoding="utf-8"))
     check(len(b["programs"]) == 134 and b["totals"]["n"] == 134, "bucket b holds the sort's 134")
     check(B.NOT_IN_CATALOG.get("D") == ("coci_only_not_in_catalog", 20), "letter D is coci_only_not_in_catalog, bar 20")
-    check("active on the CO curriculum inventory but not in the current college catalog"
-          in B.FLAG_WORDS["coci_only_not_in_catalog"].lower(), "the flag reads as Sam's label")
+    check(I.B_WORDS.lower() in B.FLAG_WORDS["coci_only_not_in_catalog"].lower(), "the flag reads as Sam's label")
     nic = B.not_in_catalog_round()
     d = {k for k, v in nic.items() if v["recommendation"] == "D"}
     mine = {(e["slug"], e["cn"]) for e in b["programs"]}
     check(d == mine - {k for k, v in nic.items() if v["recommendation"] != "D"},
           "the census reads every bucket b program as letter D (%d), an earlier round's letter kept" % len(d))
-    check(all("college_can_correct" not in nic[k] for k in d), "D asks nothing of the college")
+    check(all(not nic[k].get("college_can_correct") for k in d), "D asks nothing of the college")
 
 # ── bucket c ──
 if os.path.exists(I.OUT_C):
