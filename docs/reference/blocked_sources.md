@@ -1,7 +1,7 @@
 ---
-title: "Blocked sources: what a session does before a refused read becomes a card for Sam"
+title: "Blocked sources: what a session does before a refused read becomes a hunt row"
 created: 2026-11-11
-updated: 2026-11-11
+updated: 2026-12-02
 tags: [reference, program-requirements-harvest, course-outcomes, procedures, cobix]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference
@@ -25,7 +25,7 @@ game changer."* The seven steps are COBIx's (#3083), accepted by S636 with one c
 
 ## The procedure
 
-A refused read becomes a card for Sam only after these steps, in order.
+A refused read becomes a hunt row only after these steps, in order.
 
 1. **Name the kind of block.** Read the status and the headers. A `cf-mitigated: challenge` header, or a 403 that
    serves a script challenge, is a bot wall. A TLS or DNS failure is a host problem; look for the host that replaced
@@ -52,8 +52,13 @@ A refused read becomes a card for Sam only after these steps, in order.
    (`kb/hand_filed_catalogs/`), with COBIx named in `fetched_by`.
 7. **Record what worked** in the table below, so the next read starts from the working route.
 
-**What still goes to Sam:** a robots.txt rule, a sign-in, a paywall, and a block that names the CPL Initiative on
-purpose (Program Mapper's hosts; Sheet 112 card 1). None of those is routed around by anyone.
+**What becomes a hunt row (Sam, 2026-12-02, relayed by COBIx: nothing goes silent):** a WAF or bot challenge, a
+robots.txt rule, a sign-in, a paywall, a block that names the CPL Initiative on purpose (Program Mapper's hosts; Sheet
+112 card 1), and anything steps 2 to 6 leave refused. The row in Collect hunts names the source, what is unreachable,
+the reason, 2 or 3 examples, the date found, the owner and the recheck date
+([`collection_rules`](collection_rules.md#hunt-rows-sam-2026-12-02)). None of these is ever routed around, by anyone,
+and no session changes its user agent to pass one. eLumen's built-in guest sign-in is the one sign-in Sky may use, as
+Sam's delegate (Sam, 2026-11-29; [source](../rulings_sources/2026-11-29-elumen-guest.md)).
 
 ## Hosts and routes
 
@@ -63,7 +68,7 @@ purpose (Program Mapper's hosts; Sheet 112 card 1). None of those is routed arou
 | American River (Los Rios) | `arc.losrios.edu` answers the census and page-read user agent 404 (run 43014049067) | The same address answers the harvest's hand-filed-copy user agent, which names the CPL Initiative; `copy_url` points at it (Sam, #3096, 2026-11-11) and the runner pins the hash (run 43019771268: 8,010,776 bytes, the hash COBIx gave) | 2026-11-11 | COBIx, #3096; the first closed loop |
 | Glendale | `catalog.glendale.edu` (Coursedog) answered 34 of 261 program overviews 405 "Let's confirm you are human", in runs of consecutive loads at 4 s (run 43366669415) | The same 34, re-read at 12 s between loads with the census user agent, all answered (route=challenged, run 43379067418, 70 loads, no challenge). A full read takes `route=slow`, which stops at the first challenge | 2026-11-13 | S646 |
 | College of the Desert | The 21 MB catalog PDF (2026-2027, 476 pages) stalls part way through one transfer: two captures ran past 900 s, a third got `read ETIMEDOUT` after 1,016 s (run 43212020852) | The ranged read (#3218, `f7f24a6a`; registry key `catalog.resume = true`): 4 MB ranges, each failed range asked again. Free capture 43417398643 fetched 21,123,131 bytes in 7 ranges, 1 asked twice, and found 358 programs, the baseline's count | 2026-11-13 | S647; COBIx's scout of 2026-11-12 (the www. host, no Wayback copy) |
-| College of the Desert (2025-2026) | The year before the current catalog: the college's Catalog Archive page (`collegeofthedesert.edu/students/catalog-schedule/archive.php`) links each past year only as an online catalog on `catalog.collegeofthedesert.edu/archive/<year>/`, no PDF, and robots.txt disallows that path to the reader (`robots_disallow`, run 44711759115). The guessed file `.../catalogs/2025-2026-catalog.pdf` answers 404 (run 44710248023) | Nothing yet. A robots.txt rule goes to Sam and is not routed around; rule D's 8 not-printed programs keep their gap | 2026-11-20 | S689 |
+| College of the Desert (2025-2026) | The year before the current catalog: the college's Catalog Archive page (`collegeofthedesert.edu/students/catalog-schedule/archive.php`) links each past year only as an online catalog on `catalog.collegeofthedesert.edu/archive/<year>/`, no PDF, and robots.txt disallows that path to the reader (`robots_disallow`, run 44711759115). The guessed file `.../catalogs/2025-2026-catalog.pdf` answers 404 (run 44710248023) | Nothing yet. A robots.txt rule is a hunt row and is not routed around; rule D's 8 not-printed programs keep their gap | 2026-11-20 | S689 |
 
 Rows COBIx reported on #3096 join the table as a session verifies each from a runner.
 

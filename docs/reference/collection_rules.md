@@ -1,6 +1,7 @@
 ---
 title: "Collection rules — checklists for every Commons area bot"
 created: 2026-12-01
+updated: 2026-12-02
 tags: [reference, collection, commons]
 kb-status: internal
 ---
@@ -21,13 +22,32 @@ Areas: Courses, Programs, Subjects, Exhibits, Common CRs, Commons Clarity, Viz, 
 - [ ] Dry run first. It prints rows in, rows filed, rows skipped (with reasons), by college. A skip with no reason is a bug.
 - [ ] Courses are matched with the shared course key (leading zeros folded one to one). Rows that match no program are kept and flagged.
 - [ ] A row under the wrong college is kept, flagged `tenant_college_differs` or `control_number_conflict`, and left out of every loaded count.
-- [ ] A receipt with ids and an undo line. A delete or overwrite copies the rows to a backup first. More rows than the PR declares is a hard stop.
+- [ ] An add-only load declares `-- declared-rows: <schema.table> <N> max` (Sam, Dec 1, 3:01 PM PT): 0 to N rows load, each skipped key is named on the receipt, and rows past N go to `public.load_overflow`, flagged with the load id and the reason, never the live table. Every other load (a delete, an overwrite, an update) keeps its exact count, and more rows than the PR declares is a hard stop.
+- [ ] Name the apply step in the PR body: the workflow and its trigger (`supabase-migrate.yml` from a merged `kb/migrations/.apply`, or the load workflow and its trigger file) and who runs it.
+- [ ] A receipt with ids, a one-line undo, and one live SELECT that shows the rows. A delete or overwrite copies the rows to a backup first.
+- [ ] Fail loudly when an input exists but cannot be read: no silent `{}` or empty-list fallback.
+- [ ] One dataset per PR. An area bot's PR never touches the runner, `.apply` or another area's files, and merges on its own green tests plus COBIx's "No blockers" (Sam, Dec 1, 3:30 PM PT). Sam's Commons saves go straight to the live tables, never through a PR; a load skips his keys and the receipt names them.
 - [ ] Nothing typed in: any figure the load changes on a page is computed.
+
+## Done means live
+- [ ] A data PR is done when its apply step has run and the receipt records one live SELECT showing the rows, never at the merge.
+- [ ] A schedule or workflow change is done when it has run once: dispatch it once and read the commit (or the run) it made.
+
+## Reads
+- [ ] Current catalog year only: name a missing year's link, never read an older edition. **Exception (Sam, Dec 2, 6:58 to 6:59 AM PT, relayed by COBIx):** Palo Verde is read from its public 2025-26 eLumen catalog under his Nov 29 eLumen guest ruling, because its 2026-27 catalog moved to Acalog and no course-page parser exists for it.
+
+## Hunt rows (Sam, 2026-12-02)
+Nothing goes quiet (Sam, Dec 2, 3:31 AM PT, relayed by COBIx): any wait has a visible reason and a recheck date. Anything a run cannot reach, read, land or finish becomes a hunt row: a refused read (a WAF or bot challenge, robots.txt, a sign-in other than eLumen's guest sign-in, a paywall), a held item, a permission-check denial, a block, a pause line, a failed or timed-out read, and a college held under a test floor. A block is never routed around, and a floor is never lowered.
+- [ ] Fields: source, what is unreachable, reason, 2 or 3 examples, date found, owner, recheck date, quick actions, pillar, rank.
+- [ ] Owner and recheck: a failed or timed-out read is the queue's, rechecked the next night; a college held under a floor is Sky's until the reader or matcher fix lands; a pause line is Sam's, rechecked each firing. Never "for a person" with no owner and date.
+- [ ] Where they live: the generator `kb/_collect_hunts.py` writes `kb/status/collect_hunts.json`, shown at `#collect/hunts` and in the Commons sidebar (PR #4077). Until #4077 is on `main`, the handoff or night section carries a *Hunt rows* table with the same fields.
+- [ ] Ranking: hunt rows are ranked Collect items in Sam's lightning round (Dec 2, 4:38 AM PT). An unreachable source is a hunt row in the Commons sidebar (4:37 AM PT).
+- [ ] A PR that adds a wait or hold without a hunt row is a blocker on COBIx's check (Dec 2, 4:46 AM PT).
 
 ## At a hold
 - [ ] Say what the hold protects, and check that thing exists. A hold on a college with nothing loaded protects nothing.
 - [ ] Is it a hard stop (a person's save, a wrong-document page, student data) or a stale note? Stale notes never hide data: load it with the flag.
-- [ ] A held row shows its date and who set it. No recorded outcome by that date reads "outcome not recorded".
+- [ ] A held row shows its date, who set it and its recheck date, and has a hunt row. No recorded outcome by that date reads "outcome not recorded".
 - [ ] A person's save is terminal; a model's pick never overrides it.
 
 ## Before raising a question to Sam
@@ -43,4 +63,5 @@ Areas: Courses, Programs, Subjects, Exhibits, Common CRs, Commons Clarity, Viz, 
 - [ ] **Receipts vs live coverage:** for every college a receipt calls done, compare to the live Active-program gap. List the colleges where the gap is above zero.
 - [ ] **Holds and queue rows:** any with a past date and no outcome, or contradicted by loaded data.
 - [ ] **Tests that pin the old answer:** any fixture or live-data test that would fail if the fix landed.
+- [ ] **Quiet blockers:** any wait or hold with no hunt row, or a hunt row past its recheck date (Sam, Dec 2, 4:46 AM PT).
 - [ ] Report findings only, with 2 or 3 examples each, to COBIx. No PRs from the sweep itself.

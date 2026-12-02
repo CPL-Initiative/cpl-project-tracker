@@ -54,18 +54,24 @@ off until the repository variable `COBIX_REVIEW_ENABLED` is `true`, and it needs
   goes to Sam, whose answer holds for later PRs.
 - **Approval stays human.** Nothing on GitHub lets CC treat a COBIx comment as an approval. A comment is still a
   finding. Under Sam's merge rules of 2026-11-30 it is also the check a merge waits for, together with a green `test`.
-*Superseded in part (Sam, 2026-12-01, 5:17 AM PT): only funding figures for colleges still wait for Sam; a migration apply and a delete merge on the check behind the safety nets ([`branch_policy`](branch_policy.md#data-writes-the-safety-nets-sam-2026-12-01)).*
+- **COBIx reviews at about 1 AM and 5 AM Pacific** (Sam's routine prompt, rev. 2026-12-02). A run marks a land PR
+  ready as soon as `test` is green and posts `waiting on COBIx: #<PR> @ <head>` on issue #3358, so no land PR waits
+  unflagged until morning; a later firing merges what COBIx cleared
+  ([`scheduled_sessions`](scheduled_sessions.md), *Pick the mode at the start*).
+- **No wait without a hunt row (Sam, 2026-12-02, 4:46 AM PT, relayed by COBIx).** COBIx's check flags any new wait or
+  hold a PR adds without a hunt row (source, what, reason, 2 or 3 examples, date found, owner, recheck date;
+  [`collection_rules`](collection_rules.md#hunt-rows-sam-2026-12-02)) as a blocker. The area bots report quiet
+  blockers to COBIx with 2 or 3 examples, and COBIx sweeps for them weekly.
 
 - **Every tracker PR (Sam, 2026-11-30, 1:55 PM PT; confirmed in session, the afternoon of 2026-11-30).** Any PR in this repo may
   merge once `test` is green on the current head and the newest `cobi-cto` comment that contains `<!-- cobix -->`,
   never edited, carries one verdict line, `Verdict: No blockers on` the current head SHA (all 40 characters), on a
   line of its own. `Verdict: Blockers`, two verdict lines, or "No blockers" anywhere but that line holds the PR. A comment on an older SHA does not count, a comment that lists
   blockers does not count, never merge on silence, and a comment from any other login is not the check. A data load
-  still commits its receipt with a one-line undo, and the morning brief lists every merge. Only three acts still wait
-  for Sam (his words, "COBIx's three"): a migration apply (a committed `kb/migrations/.apply`), a delete of college- or
-  person-entered data, and funding figures published to colleges. Everything else merges on the green `test` and
-  COBIx's check: data loads, live `kb_curation` and `cpl_memory` writes, and a public page's first go-live.
-  Tracker PRs only; the public KB repo is outside it
+  still commits its receipt with a one-line undo, and the morning brief lists every merge. Since Sam's ruling of
+  2026-12-01, 5:17 AM PT, only funding figures published to colleges wait for him
+  ([`branch_policy`](branch_policy.md#data-writes-the-safety-nets-sam-2026-12-01)). Tracker PRs only; the public KB
+  repo is outside it
   ([`branch_policy`](branch_policy.md#every-tracker-pr-sam-2026-11-30)). It
   supersedes in scope the morning's signed-in Commons rule, whose record stays in the branch policy.
 - **COR collection wave PRs (Sam, 2026-11-30, wave merge rule set 12:02 PM PT).** On a COR collection wave PR, COBIx
