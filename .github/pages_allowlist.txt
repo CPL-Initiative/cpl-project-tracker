@@ -272,6 +272,7 @@ publish commons_eta_clock.js
 publish commons_front.js
 publish commons_gather.js
 publish commons_handover.js
+publish commons_hunts.js
 publish commons_list.js
 publish commons_look.js
 publish commons_page.js
@@ -498,6 +499,7 @@ publish kb/statewide_exhibit_categories.json
 publish kb/status/cdc_integrations.json
 publish kb/status/cdc_sharing.json
 publish kb/status/cer_proposals_in_use_2026-11-12.md
+publish kb/status/collect_hunts.json
 publish kb/status/commons.json
 publish kb/status/commons_data.json
 publish kb/status/commons_data_programs

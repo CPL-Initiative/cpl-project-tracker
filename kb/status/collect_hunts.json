@@ -1,0 +1,2228 @@
+{
+ "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
+ "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
+ "totals": {
+  "rows": 110,
+  "frees": 55213,
+  "kinds": {
+   "outline_source": {
+    "rows": 55,
+    "frees": 43344
+   },
+   "outline_reread": {
+    "rows": 27,
+    "frees": 9316
+   },
+   "outline_verdict": {
+    "rows": 3,
+    "frees": 2503
+   },
+   "outline_by_hand": {
+    "rows": 25,
+    "frees": 50
+   }
+  }
+ },
+ "rows": [
+  {
+   "kind": "outline_source",
+   "college": "American River College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1638,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|American River College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Pasadena City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census recorded sign_in at login.microsoftonline.com",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1444,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Pasadena City College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Fullerton College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-11-19",
+   "frees": {
+    "n": 1435,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-11-26",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Fullerton College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Santa Barbara City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1397,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Santa Barbara City College"
+  },
+  {
+   "kind": "outline_verdict",
+   "college": "Long Beach City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "its CourseLeaf course entries print no SLOs (S387, 2026-10-14)",
+   "found_on": "2026-10-14",
+   "frees": {
+    "n": 1381,
+    "what": "courses"
+   },
+   "from": "kb/course_outcomes/queue.json",
+   "recheck_on": "2026-10-21",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_verdict|Long Beach City College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Santa Monica College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1352,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Santa Monica College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Cerritos College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1344,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Cerritos College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "College of the Desert",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1330,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|College of the Desert"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Santa Rosa Junior College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1261,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Santa Rosa Junior College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "College of the Canyons",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1256,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|College of the Canyons"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Foothill College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1253,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Foothill College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Sacramento City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1178,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Sacramento City College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Cypress College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-11-19",
+   "frees": {
+    "n": 1142,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-11-26",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Cypress College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Fresno City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census's fresno.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1139,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Fresno City College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Glendale Community College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1101,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Glendale Community College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Southwestern College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-11-19",
+   "frees": {
+    "n": 1100,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-11-26",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Southwestern College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "San Joaquin Delta College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1031,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|San Joaquin Delta College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Citrus College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census recorded sign_in at login.microsoftonline.com",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1023,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Citrus College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "El Camino College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1023,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|El Camino College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "San Bernardino Valley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 1015,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|San Bernardino Valley College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Grossmont College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-11-19",
+   "frees": {
+    "n": 1010,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-11-26",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Grossmont College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Monterey Peninsula College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 974,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Monterey Peninsula College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Cosumnes River College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 934,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Cosumnes River College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Ventura College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 887,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Ventura College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Moorpark College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 865,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Moorpark College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Victor Valley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census's victorvalley.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 849,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Victor Valley College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Merced College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 819,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Merced College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Sierra College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 797,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Sierra College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Mt. San Jacinto College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 773,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Mt. San Jacinto College"
+  },
+  {
+   "kind": "outline_verdict",
+   "college": "Chaffey College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "both public dashboard reports (225 and 1225) print objectives only; its outcomes FAQ keeps course outcomes on section syllabi (S380, 2026-10-13)",
+   "found_on": "2026-10-13",
+   "frees": {
+    "n": 771,
+    "what": "courses"
+   },
+   "from": "kb/course_outcomes/queue.json",
+   "recheck_on": "2026-10-20",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_verdict|Chaffey College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Reedley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census recorded sign_in at reedley.curriqunet.com",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 748,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Reedley College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Cuyamaca College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-11-19",
+   "frees": {
+    "n": 731,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-11-26",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Cuyamaca College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "MiraCosta College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 716,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|MiraCosta College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "College of the Sequoias",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 713,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|College of the Sequoias"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Ohlone College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census recorded refused at www.curricunet.com",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 677,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Ohlone College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Oxnard College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 655,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Oxnard College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "San Jose City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census recorded unreached at sjcc.curricunet.com",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 640,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|San Jose City College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Folsom Lake College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 631,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Folsom Lake College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Butte College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census recorded sign_in at butte.curriqunet.com",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 627,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Butte College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Gavilan College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census recorded sign_in at gavilan.curriqunet.com",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 610,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Gavilan College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Hartnell College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the read has no reader for coursedog (list_only)",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 581,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Hartnell College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Imperial Valley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census's imperial.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 558,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Imperial Valley College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Compton College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 542,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Compton College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Mt. San Antonio College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 541,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Mt. San Antonio College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Mendocino College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 540,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Mendocino College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "College of San Mateo",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 510,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|College of San Mateo"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "West Valley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 489,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|West Valley College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Skyline College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 484,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Skyline College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Madera College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census's madera.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 478,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Madera College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Yuba College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 466,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Yuba College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Clovis Community College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 456,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Clovis Community College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Taft College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 453,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Taft College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Napa Valley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census recorded refused at nextcat.napavalley.edu",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 445,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Napa Valley College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Evergreen Valley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census's evc.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 440,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Evergreen Valley College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Solano Community College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 413,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Solano Community College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 404,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles City College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Laney College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's lan.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 391,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Laney College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles Pierce College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 369,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles Pierce College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Barstow Community College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 361,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Barstow Community College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Cañada College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 353,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Cañada College"
+  },
+  {
+   "kind": "outline_verdict",
+   "college": "Palo Verde College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "its 2026-27 catalog moved to Acalog, where the read has no course page parser; its 2025-26 eLumen pages printed SLOs (S451, 2026-10-23)",
+   "found_on": "2026-10-23",
+   "frees": {
+    "n": 351,
+    "what": "courses"
+   },
+   "from": "kb/course_outcomes/queue.json",
+   "recheck_on": "2026-10-30",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_verdict|Palo Verde College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Lassen College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 343,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Lassen College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "San Diego City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and no course index for sdccd.curriqunet.com names it",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 334,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|San Diego City College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles Trade Technical College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 300,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles Trade Technical College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Cerro Coso Community College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 298,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Cerro Coso Community College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "West Los Angeles College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 291,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|West Los Angeles College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Coalinga College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 290,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Coalinga College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Copper Mountain College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census recorded refused at cmccd.curriqunet.com",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 284,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Copper Mountain College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles Valley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 277,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles Valley College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "North Orange Continuing Education",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census recorded refused at www.curricunet.com",
+   "found_on": "2026-11-19",
+   "frees": {
+    "n": 271,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-11-26",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|North Orange Continuing Education"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Santa Ana College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and no course index for sac.curriqunet.com names it",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 268,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Santa Ana College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles Harbor College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 267,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles Harbor College"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Woodland Community College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 259,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Woodland Community College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Merritt College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's mc.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 254,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Merritt College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "East Los Angeles College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 229,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|East Los Angeles College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "College of Alameda",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's coa.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 211,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|College of Alameda"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Rio Hondo College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's riohondo.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 207,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Rio Hondo College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Berkeley City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census recorded sign_in at bcc.curriqunet.com",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 163,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Berkeley City College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles Mission College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 161,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles Mission College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles Southwest College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 155,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles Southwest College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "San Diego Mesa College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and no course index for sdccd.curriqunet.com names it",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 154,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|San Diego Mesa College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Irvine Valley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's irvine.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 106,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Irvine Valley College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Saddleback College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's saddleback.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 88,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Saddleback College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "San Diego Miramar College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and no course index for sdccd.curriqunet.com names it",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 56,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|San Diego Miramar College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Allan Hancock College",
+   "source": "The course outline of record for LE 351, FTEC 304, WFT 307, ACCT 100, FTEC 302 and 5 more",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1037, CRIM M1234, FIRE M1020)",
+   "found_on": null,
+   "frees": {
+    "n": 10,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Allan Hancock College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Cerritos College",
+   "source": "The course outline of record for ACCT 280, CIS 160, SLP 105, ART 189, BCOT 131",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ARTS M1497, BSOT M1146, BUSI M1006)",
+   "found_on": null,
+   "frees": {
+    "n": 5,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Cerritos College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Cabrillo College",
+   "source": "The course outline of record for CJ 108, FT 165, FT 9, W 158",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1036, FIRE M1036, FIRE M1342)",
+   "found_on": null,
+   "frees": {
+    "n": 4,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Cabrillo College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "City College of San Francisco",
+   "source": "The course outline of record for F SC 33A, ACCT 52, FASH 48, F SC 34B",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1076, FASH M1079, FIRE M1022)",
+   "found_on": null,
+   "frees": {
+    "n": 4,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|City College of San Francisco"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Las Positas College",
+   "source": "The course outline of record for AJ 87A, ECE 83, ECE 80J",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CDEV M1052, CRIM M1007, FCSH M1004)",
+   "found_on": null,
+   "frees": {
+    "n": 3,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Las Positas College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Crafton Hills College",
+   "source": "The course outline of record for FIRET 104, RADIOL 112",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1249, RADT M1035)",
+   "found_on": null,
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Crafton Hills College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Mt. San Antonio College",
+   "source": "The course outline of record for R TV 14, VOC HTH01",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BRDC M1062, NRSR M1032)",
+   "found_on": null,
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Mt. San Antonio College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Porterville College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Porterville College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Saddleback College",
+   "source": "The course outline of record for JRN 108, N 238",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FMED M1115, NRSR M1178)",
+   "found_on": null,
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Saddleback College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Shasta College",
+   "source": "The course outline of record for FTWP 114, FIRS 149",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1069, FIRE M1253)",
+   "found_on": null,
+   "frees": {
+    "n": 2,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Shasta College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Butte College",
+   "source": "The course outline of record for EH 20",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AGEH M1074)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Butte College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Cañada College",
+   "source": "The course outline of record for BUS. 150",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1167)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Cañada College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Chabot College",
+   "source": "The course outline of record for ADMJ 79",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1261)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Chabot College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "College of Alameda",
+   "source": "The course outline of record for ATECH 233",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1154)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|College of Alameda"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "College of the Canyons",
+   "source": "The course outline of record for WELD 101B",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (WELD M1054)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|College of the Canyons"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "College of the Desert",
+   "source": "The course outline of record for DDP 111",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ARTS M1063)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|College of the Desert"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "College of the Redwoods",
+   "source": "The course outline of record for AJ 170",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1085)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|College of the Redwoods"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Cosumnes River College",
+   "source": "The course outline of record for HIT 160",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (HEIT M1005)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Cosumnes River College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Cypress College",
+   "source": "The course outline of record for THEA 146 C",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (THTR M1279)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Cypress College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Diablo Valley College",
+   "source": "The course outline of record for STMFT 126",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ARCH M1009)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Diablo Valley College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Feather River College",
+   "source": "The course outline of record for HES 136",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (KINE M1467)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Feather River College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Napa Valley College",
+   "source": "The course outline of record for VWT 232",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AGPR M1020)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Napa Valley College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Orange Coast College",
+   "source": "The course outline of record for CHT A281",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ITIS M1201)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Orange Coast College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Palomar College",
+   "source": "The course outline of record for NURS 118-OB",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (NRSR M1048)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Palomar College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Santa Ana College",
+   "source": "The course outline of record for AUTO 200",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1242)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Santa Ana College"
+  },
+  {
+   "kind": "outline_by_hand",
+   "college": "Victor Valley College",
+   "source": "The course outline of record for AUTO 60",
+   "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1037)",
+   "found_on": null,
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "from": "kb/status/outline_hunt.json",
+   "recheck_on": null,
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_by_hand|Victor Valley College"
+  }
+ ]
+}

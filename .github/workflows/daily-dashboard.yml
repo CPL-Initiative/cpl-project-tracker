@@ -190,6 +190,8 @@ jobs:
             git add kb/status/mid_readiness.json 2>/dev/null || true
             # The course outlines to find by hand (kb/_outline_hunt.py, S711).
             git add kb/status/outline_hunt.json 2>/dev/null || true
+            # The Collect hunt rows (kb/_collect_hunts.py, S763).
+            git add kb/status/collect_hunts.json 2>/dev/null || true
             # Every local subject code statewide (kb/_statewide_subject_codes.py, S712).
             git add kb/status/statewide_subject_codes.json 2>/dev/null || true
             # The courses under each code, by first character (kb/_statewide_subject_codes.py, S722).

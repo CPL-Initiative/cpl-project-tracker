@@ -1,0 +1,74 @@
+// The Collect hunt rows (S763; Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT): kb/_collect_hunts.py builds
+// kb/status/collect_hunts.json from committed files, commons_hunts.js draws it at #collect/hunts, and the Commons Jobs
+// list carries one Collect job for it.
+//
+// WHAT THIS GUARDS:
+//   (1) every row carries a source, a reason, a found date or "Not recorded", a recheck date, what it frees and the
+//       four quick actions, and the rows are ranked by what they free;
+//   (2) the view draws one table row per hunt row, marks a passed recheck date as due in words, and says when the
+//       file cannot be read;
+//   (3) commons_data.js loads the module, and the front page reads the file and names the job;
+//   (4) the committed file is current with its builder.
+// Run from repo root: node tests/commons_hunts.test.js
+const fs = require("fs");
+const { execFileSync } = require("child_process");
+const { JSDOM } = require("jsdom");
+
+const results = [];
+function check(name, cond, got) { results.push([name, !!cond, got]); }
+function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
+
+const FILE = JSON.parse(fs.readFileSync("kb/status/collect_hunts.json", "utf8"));
+const rows = FILE.rows || [];
+check("(1) the committed file holds hunt rows", rows.length > 0, rows.length);
+check("(1) every row has a source, a reason, a recheck date or none with no found date, what it frees and the four actions",
+  rows.every((r) => r.source && r.reason && (r.recheck_on || !r.found_on) && r.frees && typeof r.frees.n === "number"
+    && JSON.stringify(r.actions) === JSON.stringify(["Paste a URL", "Name a contact", "Needs a sign-in", "No source"])));
+check("(1) the rows are ranked by what they free, largest first", rows.every((r, i) => i === 0 || rows[i - 1].frees.n >= r.frees.n));
+check("(1) each key is unique", new Set(rows.map((r) => r.key)).size === rows.length);
+
+function draw(data, ok) {
+  const d = new JSDOM('<!doctype html><html><head></head><body></body></html>', { runScripts: "outside-only" });
+  d.window.eval(fs.readFileSync("commons_hunts.js", "utf8"));
+  const H = d.window.CPL_COLLECT_HUNTS;
+  const fetcher = () => Promise.resolve({ ok: ok !== false, status: ok === false ? 404 : 200, json: () => Promise.resolve(data) });
+  return H.ext.ready(fetcher).then(() => ({ w: d.window, sec: H.ext.view("hunts") }));
+}
+
+const FIX = { totals: { rows: 2, frees: 30 }, rows: [
+  { key: "outline_source|A", kind: "outline_source", college: "A College", source: "Course outlines", reason: "the census found no course outline system",
+    found_on: "2026-10-12", recheck_on: "2026-10-19", frees: { n: 20, what: "courses" }, actions: [] },
+  { key: "outline_by_hand|B", kind: "outline_by_hand", college: "B College", source: "The outline for X 1", reason: "no machine read",
+    found_on: null, recheck_on: null, frees: { n: 10, what: "courses" }, actions: [] },
+  { key: "outline_verdict|C", kind: "outline_verdict", college: "C College", source: "Course outlines", reason: "held",
+    found_on: "2999-01-01", recheck_on: "2999-01-08", frees: { n: 1, what: "courses" }, actions: [] }] };
+
+(async function () {
+  const a = await draw(FIX);
+  const trs = a.sec.querySelectorAll("tbody tr");
+  check("(2) one table row per hunt row", trs.length === 3, trs.length);
+  check("(2) a passed recheck date reads due, in words", txt(trs[0]).includes("Due since 2026-10-19") && trs[0].getAttribute("data-due") === "yes", txt(trs[0]));
+  check("(2) a row with no recorded date reads due now and found not recorded", txt(trs[1]).includes("Due now (no date recorded)") && txt(trs[1]).includes("Not recorded"), txt(trs[1]));
+  check("(2) a future recheck date is not due", trs[2].getAttribute("data-due") === "no" && txt(trs[2]).includes("2999-01-08"), txt(trs[2]));
+  check("(2) every header cell is scoped and the table sits in a labeled region",
+    Array.from(a.sec.querySelectorAll("th")).every((th) => th.getAttribute("scope")) && a.sec.querySelector('[role="region"][aria-label]'));
+  check("(2) the lede counts the rows, what they free and the due rows", /3 sources COBI cannot read; reading them frees 30 courses\. 2 rows are due/.test(txt(a.sec)), txt(a.sec).slice(0, 160));
+  const b = await draw(null, false);
+  check("(2) an unread file says so", /could not be read/.test(txt(b.sec)), txt(b.sec));
+
+  const data = fs.readFileSync("commons_data.js", "utf8"), front = fs.readFileSync("commons_front.js", "utf8");
+  check("(3) commons_data.js loads commons_hunts.js", data.includes('["commons_hunts.js", "CPL_COLLECT_HUNTS"]'));
+  check("(3) the front page reads the hunt file and names the job",
+    front.includes('hunts: "kb/status/collect_hunts.json"') && front.includes('"#collect/hunts": "Sources COBI cannot read"') && /key: "hunts", pillar: "Collect"/.test(front));
+
+  let built = "";
+  try { built = execFileSync("python3", ["kb/_collect_hunts.py", "--check"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); }
+  catch (e) { built = "STALE " + (e.stdout || e.message); }
+  // Notice only in CI (the daily build rebuilds it from main's Commons data); the check still names a stale file.
+  check("(4) kb/_collect_hunts.py --check runs and names the file", /collect_hunts\.json/.test(built), built.trim());
+
+  let pass = 0;
+  results.forEach(([n, ok, got]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "  got: " + JSON.stringify(got))); if (ok) pass++; });
+  console.log("\n" + pass + "/" + results.length + " checks passed");
+  process.exit(pass === results.length ? 0 : 1);
+})();

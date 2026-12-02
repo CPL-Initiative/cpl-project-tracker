@@ -44,7 +44,8 @@
   var FILES = { program: "kb/status/program-requirements.json", data: "kb/status/commons_data.json",
     skills: "kb/reference/industry_credential_skills.json", subjects: "kb/status/local_subject_titles.json",
     held: "kb/status/held_subject_codes.json", readiness: "kb/status/mid_readiness.json", history: "kb/status/commons_history.json", spend: "kb/reference/model_spend_daily.json",
-    doubt: "kb/ccr_doubt.json", integ: "kb/status/cdc_integrations.json", bots: "kb/reference/cobi_area_bots.json" };
+    doubt: "kb/ccr_doubt.json", integ: "kb/status/cdc_integrations.json", bots: "kb/reference/cobi_area_bots.json",
+    hunts: "kb/status/collect_hunts.json" };
   /* Collect / Curate / Connect, then the Plan (Sam, 2026-11-21, item 4: "check every card sits under the right one"):
      Credentials and Credit Recommendations are curated references, so they sit under Curate. */
   var KEYS = ["colleges", "programs", "courses-data", "cdc", "subjects", "courses", "exhibit", "credentials", "cr", "interconnect", "plan"];
@@ -1267,10 +1268,19 @@
     "#commons/subjects/disagree": "Subject titles to check",
     "#coci-lookup/list/doubt": "Common subject in doubt",
     "#exhibits/held": "Held exhibit titles",
-    "#exhibits/list/nosubj": "Credentials with no common subject code"
+    "#exhibits/list/nosubj": "Credentials with no common subject code",
+    "#collect/hunts": "Sources COBI cannot read"
   };
   function jobName(to, fallback) { return JOB_NAMES[to] || fallback; }
   var LIGHTNING = "Go one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.";
+  /* The Collect hunt rows (kb/_collect_hunts.py; Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT): every source COBI
+     cannot reach or read by machine, with its reason, the date found and a recheck date. A passed recheck date is due. */
+  function huntsOf(H, today) {
+    if (!H || !Array.isArray(H.rows) || !H.rows.length) return null;
+    var t = today || new Date().toISOString().slice(0, 10);
+    var due = H.rows.filter(function (r) { return !r.recheck_on || r.recheck_on <= t; }).length;
+    return { rows: H.rows.length, frees: (H.totals && H.totals.frees) || 0, due: due, first: H.rows[0] };
+  }
   function jobItems(M, N, opts) {
     var items = [];
     function add(o) { if (o) items.push(o); }
@@ -1312,6 +1322,13 @@
       first: C.outlines.stuckList.slice(0, 3).map(function (c) { return c.name; }).join(", ") + (C.outlines.stuckList.length > 3 ? ", and " + fmt(C.outlines.stuckList.length - 3) + " more on the view." : "."),
       rule: "Per college: hand over a link or file, or say COBI may read as your delegate (your eLumen ruling covers eLumen colleges).",
       holds: "A college leaves once its outlines load and its verdict is lifted." });
+    var HU = M.hunts;
+    if (HU && HU.rows > 0) add({ key: "hunts", pillar: "Collect", n: HU.rows, to: "#collect/hunts",
+      metric: plural(HU.rows, "source", "sources") + "; reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck",
+      counted: "kb/status/collect_hunts.json (kb/_collect_hunts.py): one row per source COBI cannot read, each with its reason, the date found and a recheck date",
+      first: HU.first ? HU.first.college + ": " + HU.first.reason + "." : "The first row on the view.",
+      rule: "Per source: paste a URL, name a contact, say it needs a sign-in, or say there is no source.",
+      holds: "A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI." });
     if (P.unread > 0) add({ key: "programs", pillar: "Collect", n: P.unread, to: "#program-requirements/list", name: "Active programs with no record yet",
       metric: fmt(P.unread) + " of " + fmt(P.active) + " Active programs",
       counted: "the Programs card: kb/status/program-requirements.json; " + fmt(P.complete) + " of " + fmt(P.active) + " complete, " + fmt(P.gap) + " with a gap noted",
@@ -3203,11 +3220,12 @@
     var doubt = readJson(FILES.doubt).then(null, function () { return null; });
     var integ = readJson(FILES.integ).then(null, function () { return null; });
     var bots = readJson(FILES.bots).then(null, function () { return null; });   /* the Priority List's area bots; none read, the COBI chat line */
+    var hunts = readJson(FILES.hunts).then(null, function () { return null; });   /* the Collect hunt rows (Sam, 2026-12-02) */
     /* Sam's rulings not yet filed (PR C1): read before the model, so the first draw already leaves them out; the live
        read then marks each applied or waiting and the counts draw again. */
     RULED.promise = null;
     var ruled = rulingsLoad(rulingsMoved).then(null, function () { return []; });
-    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled]).then(function (r) {
+    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts]).then(function (r) {
       var M = model(C, r[0], r[1], r[2], r[3], r[4], r[5], r[6]);
       M._heldFile = r[4] && r[4].totals ? r[4] : null;
       M.laOutlines = laOutlines(r[9]);
@@ -3217,6 +3235,7 @@
       M.readiness = subjReadiness(r[7], r[3]);
       M.platforms = {}; M.allColleges = ((r[1] && r[1].colleges) || []).length || null;
       ((r[1] && r[1].colleges) || []).forEach(function (c) { if (c && c.platform) M.platforms[c.platform] = (M.platforms[c.platform] || 0) + 1; });
+      M.hunts = huntsOf(r[12]);
       if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: botScheme(r[10].scheme), bots: r[10].bots };
       if (opts.job) JOBS_PICK.n = opts.job;   /* #commons/jobs/<n>: the job the Priority List selects */
       render(root, M, opts);

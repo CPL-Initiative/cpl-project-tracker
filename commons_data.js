@@ -449,7 +449,7 @@
      "unlisted", so the address opens it and the menu does not show it. */
   /* commons_program_records.js first: the ETA clock and the Active programs tile read the program-records figure it
      computes, the same one the CPL Commons front page shows (#3566). It registers no view. */
-  var EXT_FILES = [["commons_program_records.js", "CPL_PROGRAM_RECORDS"], ["commons_data_sharing.js", "CPL_CDC_SHARING"], ["commons_data_integrations.js", "CPL_CDC_INTEGRATIONS"], ["commons_eta_clock.js", "CPL_COMMONS_ETA"]];
+  var EXT_FILES = [["commons_program_records.js", "CPL_PROGRAM_RECORDS"], ["commons_data_sharing.js", "CPL_CDC_SHARING"], ["commons_data_integrations.js", "CPL_CDC_INTEGRATIONS"], ["commons_eta_clock.js", "CPL_COMMONS_ETA"], ["commons_hunts.js", "CPL_COLLECT_HUNTS"]];
   function exts() { return Array.isArray(window.CPL_CDC_EXT) ? window.CPL_CDC_EXT.filter(Boolean) : []; }
   /* What a module may call: go to a view, and open a pane of its own in the side panel (the ETA clock's card, #3360). */
   function extHost() { return { go: go, openPane: function (pane, fromEl) { openPane(null, pane, fromEl); } }; }
