@@ -1,9 +1,6 @@
-{"schema":1,"college":"Ventura College","slug":"ventura","basis":"live","census_at":"2026-12-01 22:02Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Ventura College","slug":"ventura","basis":"live","census_at":"2026-12-02 14:41Z","correction_rules":true,"programs":[
 {"cn":"45741","title":"Chicana/o Studies","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"41990","title":"English as a Second Language - Level 1: Beginning","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"41927","title":"English as a Second Language - Level 2: Intermediate","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"37831","title":"Innovative Cognitive Achievement Network/Journey Overcoming Barriers (ICAN-JOB)","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"44557","title":"Law, Public Policy, and Society","award":"A.A- T Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"44818","title":"Precision Machining Essentials","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"06947","title":"Accounting","award":"A.S. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.vcccd.edu/ventura/programs-courses/business/accounting-as/"}
+{"cn":"37831","title":"Innovative Cognitive Achievement Network/Journey Overcoming Barriers (ICAN-JOB)","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null}
 ]}

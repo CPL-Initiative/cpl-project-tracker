@@ -5756,15 +5756,38 @@
   "title": "Financial Literacy",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5980",
+   "title": "Financial Literacy - Certificate of Completion - CC8015",
+   "h1": "Financial Literacy - Certificate of Completion - CC8015",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 1036,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 136 of 143 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://rccd.curriqunet.com/catalog/alias/rcc-catalog/iq/5852/6117/5980",
+    "title": "Financial Literacy - Certificate of Completion - CC8015",
+    "h1": "Financial Literacy - Certificate of Completion - CC8015",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 94,
+   "below_floor": "the matcher found 136 of 143 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {

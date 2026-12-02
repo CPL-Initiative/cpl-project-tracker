@@ -51,7 +51,9 @@ This calls the MAP Custom Report Builder API directly and saves ~91MB of JSON wi
 
 Use curl to fetch live KPI data:
 
-    curl -s "https://cpl-proxy.slee-548.workers.dev/scrape?secret=CPL_SCRAPE_2026" -o live_metrics.json
+    curl -s "https://cpl-proxy.slee-548.workers.dev/scrape?secret=$CPL_SCRAPE_SECRET" -o live_metrics.json
+
+`CPL_SCRAPE_SECRET` is the Worker's scrape secret. It lives in the repository's Actions secrets (`daily-dashboard.yml` reads `secrets.CPL_SCRAPE_SECRET`) and in the Worker's own settings; set it in the routine's environment, never in this file.
 
 Verify the JSON is valid and contains scraped_at, metrics, and raw fields. If the scrape fails, log the error and continue with the existing live_metrics.json.
 
@@ -139,6 +141,16 @@ Remove all connectors (not needed for this pipeline — it uses direct API calls
 4. Check https://cpl-initiative.github.io/cpl-project-tracker/ after the run
 
 ---
+
+## The CPL Queue routine
+
+Sam's overnight routine, *CPL queue — scheduled session*, works the CPL queue hourly from 10:12 PM to 6:12 AM Pacific
+(`CRON_TZ=America/Los_Angeles 12 22,23,0,1,2,3,4,5,6 * * *`) on Fable 5.2 at medium effort. Its setup script:
+
+    pip install -q -r requirements.txt pypdf pyyaml
+
+What a firing does, and the mode and cost rules: [`docs/reference/scheduled_sessions.md`](docs/reference/scheduled_sessions.md).
+The routine's stored prompt, copied for audits: [`docs/routines/cpl_queue_prompt.md`](docs/routines/cpl_queue_prompt.md).
 
 ## Known Limitation: Network Allowlist (as of 2026-04-16)
 

@@ -73,14 +73,22 @@ for name, text in SECTIONS.items():
         check(f"{name}: {label}", re.search(pat, low))
     check(f"{name}: tracker PRs only", "tracker prs only" in low)
     check(f"{name}: the public KB repo is outside it", "public kb repo" in low)
-    check(f"{name}: only three acts still wait for Sam", "only three acts still wait for sam" in low)
-    check(f"{name}: Sam's words, COBIx's three", "cobix's three" in low)
-    for part in THREE_HOLDS:
-        check(f"{name}: hold {part!r}", part in low)
-    check(f"{name}: everything else merges on the check", "everything else merges on the green `test` and cobix's check"
-          in low)
-    for part in ON_THE_CHECK:
-        check(f"{name}: on the check, not a hold: {part!r}", part in low)
+    if name == "cobix_pr_loop.md":
+        # S763 (Sam, 2026-12-01, 5:17 AM PT): the loop page states the current hold, funding figures only, and
+        # leaves the 2026-11-30 record of "COBIx's three" to branch_policy, conductor_mode and sam_rulings.
+        check(f"{name}: only funding figures published to colleges wait for Sam",
+              "only funding figures published to colleges wait for him" in low
+              and "#data-writes-the-safety-nets-sam-2026-12-01" in text)
+        check(f"{name}: no stale three-acts hold", "only three acts still wait for sam" not in low)
+    else:
+        check(f"{name}: only three acts still wait for Sam", "only three acts still wait for sam" in low)
+        check(f"{name}: Sam's words, COBIx's three", "cobix's three" in low)
+        for part in THREE_HOLDS:
+            check(f"{name}: hold {part!r}", part in low)
+        check(f"{name}: everything else merges on the check",
+              "everything else merges on the green `test` and cobix's check" in low)
+        for part in ON_THE_CHECK:
+            check(f"{name}: on the check, not a hold: {part!r}", part in low)
     for part in NOT_HOLDS:
         check(f"{name}: no other hold ({part!r} absent)", part not in low)
     check(f"{name}: supersedes the signed-in Commons rule in scope", "supersedes" in low)
