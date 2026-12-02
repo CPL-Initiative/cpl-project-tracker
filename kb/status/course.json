@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 756,
-  "moniker": "SkyTern",
+  "session": 763,
+  "moniker": "SkyNoddy",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_757_handoff.md",
+  "handoff": "docs/session_764_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-11-30T00:28:23Z",
+  "written_at": "2026-12-02T13:13:11Z",
   "project": "course",
   "next_step": {
-    "title": "Finish the eLumen guest colleges",
-    "text": "West Valley, De Anza, Marin and Solano are loaded on a branch; Antelope Valley, Porterville and Lemoore were still reading. Load each, open the change with the Commons data rebuild, then look at why De Anza's D-prefixed codes score 30."
+    "title": "Hunt rows in Collect",
+    "text": "Every source COBI cannot reach or read gets a hunt row in the Commons sidebar, ranked by the courses it frees, with a recheck date (Sam, Dec 2). First the open PRs: the compare's openpyxl fix (#4073), PR 20 (#4072), and the recorded COR routes (#4074)."
   },
   "changes": [
+    {
+      "at": "2026-12-02T11:36:00Z",
+      "text": "The outcomes compare ran live on main for the first time (run 46872145665); its readiness read 69 ready and 58 held because the runner lacked openpyxl, which #4073 fixes (74 and 53)."
+    },
+    {
+      "at": "2026-12-02T04:29:18Z",
+      "text": "The outcomes compare now runs nightly and after each Course outcomes load, and judges each M-ID (#4069, PR 14)."
+    },
     {
       "at": "2026-11-30T00:05:00Z",
       "text": "eLumen guest reads loaded on a branch: West Valley 1,958 rows, De Anza 3,571, Marin 2,289 (203 outlines with no SLOs or objectives held out), Solano 1,800."

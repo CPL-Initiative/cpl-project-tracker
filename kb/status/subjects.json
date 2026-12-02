@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 762,
-  "moniker": "SkyShearwater",
+  "session": 763,
+  "moniker": "SkyNoddy",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_763_handoff.md",
+  "handoff": "docs/session_764_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-02T02:16:16Z",
+  "written_at": "2026-12-02T13:13:11Z",
   "project": "subjects",
   "next_step": {
-    "title": "The 63 noncredit saves, then the sync check",
-    "text": "Load Sam's 63 noncredit Subjects saves (approved 5:41 PM PT, Dec 1) as one add-only load of at most 63; confirm the nightly sync carries the 148 and the held list drops by about 51; plan PR A then moves the Accounting codes."
+    "title": "The 63 noncredit saves, then plan PR A",
+    "text": "Load Sam's 63 noncredit Subjects saves (approved 5:41 PM PT, Dec 1) as one add-only load of at most 63, then plan PR A moves the Accounting codes; the 1,337 shell-title holds become hunt rows in Collect."
   },
   "changes": [
+    {
+      "at": "2026-12-02T03:02:11Z",
+      "text": "The nightly Subjects sync carried the 148 saves (be0fd9d2): the held list reads 1,343, with 51 courses released; #4069 fixed the test that pinned the old count."
+    },
     {
       "at": "2026-12-02T01:18:22Z",
       "text": "Sam's 148 Subjects saves merged and loaded live, none skipped (#4057)."

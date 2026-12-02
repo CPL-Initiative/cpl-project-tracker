@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-02T02:04:44Z",
-  "session": 762,
-  "moniker": "SkyShearwater",
+  "written_at": "2026-12-02T13:13:11Z",
+  "session": 763,
+  "moniker": "SkyNoddy",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_763_handoff.md",
+  "handoff": "docs/session_764_handoff.md",
   "next_step": {
-    "title": "The plan's remaining rows",
-    "text": "PR 14, PR 19, PR 20, then PR 2 onward from COBIx's plan; PR 4 carries the Los Rios SLO read, committed to its branch."
+    "title": "Hunt rows, then the dormancy audit fixes",
+    "text": "Merge the compare fix (#4073), PR 20 (#4072) and the recorded COR routes (#4074); then hunt rows in the Commons sidebar, then COBIx's audit fixes 2(c) to 2(g), which Sam approved at 4:34 AM PT, Dec 2."
   },
   "calls": [
     {
@@ -337,6 +337,10 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-02T04:29:18Z",
+      "text": "PR 14 merged (#4069): the outcomes compare runs nightly and after each load."
+    },
     {
       "at": "2026-12-02T00:35:54Z",
       "text": "The runner change merged (#4061): an add-only load declares a max, and rows past it go to a holding table, now live."
