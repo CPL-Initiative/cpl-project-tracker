@@ -2,243 +2,47 @@
  "college": "Citrus College",
  "programs": 193,
  "with_closed_list": 185,
- "found": 177,
- "extracted": 177,
+ "found": 190,
+ "extracted": 183,
  "errors": 0,
- "passed_machine_checks": 162,
+ "passed_machine_checks": 163,
  "failed": {
-  "coverage": 3,
+  "coverage": 8,
   "invented": 0,
   "arithmetic": 14,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 1.85,
- "cost_usd_filed": 11.69,
- "cost_per_program": 0.0661,
- "extract_calls": 18,
+ "cost_usd_run": 0.33,
+ "cost_usd_filed": 12.0,
+ "cost_per_program": 0.0656,
+ "extract_calls": 6,
  "extract_failed": [],
  "not_found": [
   {
-   "control_number": "11240",
-   "title": "Child Develop. Master Teacher: Early Intervention Specialty",
+   "control_number": "11242",
+   "title": "Child Development Master Teacher",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
-    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-early-intervention-certificate-achievement/",
-    "label": {
-     "award": 1,
-     "title": 0.714
-    },
-    "field": "innerText+tabs",
-    "coverage": 1.0,
-    "body": 0.0,
-    "content": 0.067,
-    "net": 15,
-    "listed": 15,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 5228,
-     "content": 22360,
-     "tabs": 1720
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      753
-     ],
-     [
-      "Requirements",
-      1700
-     ],
-     [
-      "Career Information",
-      162
-     ],
-     [
-      "Close this window",
-      147
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "31430",
-   "title": "English",
-   "award": "A.A- T Degree",
-   "near_miss": {
-    "url": "https://catalog.citruscollege.edu/disciplines/english/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.969,
-    "body": 0.0,
-    "content": 0.656,
-    "net": 31,
-    "listed": 32,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 6685,
-     "content": 46960,
-     "tabs": 25109
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      358
-     ],
-     [
-      "GE for Transfer",
-      2085
-     ],
-     [
-      "Courses",
-      22984
-     ],
-     [
-      "Programs",
-      117
-     ],
-     [
-      "Close this window",
-      147
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "31431",
-   "title": "Physics",
-   "award": "A.S. T Degree",
-   "near_miss": {
-    "url": "https://catalog.citruscollege.edu/disciplines/physics/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 1.0,
-    "body": 0.0,
-    "content": 0.6,
-    "net": 5,
-    "listed": 5,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 4989,
-     "content": 29969,
-     "tabs": 9045
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      1040
-     ],
-     [
-      "Courses",
-      9030
-     ],
-     [
-      "Close this window",
-      147
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "44410",
-   "title": "Hairstyling Program",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.citruscollege.edu/disciplines/cosmetology/hairstyling-certificate-achievement/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4949,
-     "content": 21211,
-     "tabs": 335
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      496
-     ],
-     [
-      "Requirements",
-      315
-     ],
-     [
-      "Career Information",
-      664
-     ],
-     [
-      "Close this window",
-      147
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "44462",
-   "title": "Hairstyling Program",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.citruscollege.edu/disciplines/cosmetology/hairstyling-as/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4930,
-     "content": 21744,
-     "tabs": 912
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      466
-     ],
-     [
-      "Requirements",
-      892
-     ],
-     [
-      "Career Information",
-      664
-     ],
-     [
-      "Close this window",
-      147
-     ]
-    ]
+    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-certificate-achievement/",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page is no candidate: coarse net: the page's code tokens name 4 of 20 listed courses"
    },
    "status": "Active"
   }
  ],
- "run": "44481520157"
+ "run": "46828239688",
+ "kept_no_read": [
+  {
+   "control_number": "11242",
+   "title": "Child Development Master Teacher",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "the reconcile entry's site_pages pin is refused: the pinned page is no candidate: coarse net: the page's code tokens name 4 of 20 listed courses",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-early-intervention-certificate-achievement/",
+   "filed_run": "38675245799"
+  }
+ ]
 }

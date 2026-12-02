@@ -103,13 +103,15 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # Pinned again 2026-12-02 for the S763 night's land (claude/s763n-land: the lookup captures and paid reads of
 # Ventura, Fullerton, Riverside City and Moorpark, and Modesto's and Cerritos's census reads joined): 29 colleges
 # searched, 3534 tested, 3134 right (88.7%), wrong 0; 46 colleges hold 481 Active no-closed-list programs with a
-# found page. Hartnell's, Citrus's and Moreno Valley's captures of the same night are NOT joined: with them rule A's
-# heading test keeps 3234 of 3441 right pages (94.0%, under the 0.95 floor below; Hartnell 37 of 70, Citrus 133 of
-# 160, Moreno Valley 57 of 77). Their rows are live and their files stay on claude/s763n-stale-hartnell,
-# claude/s763n-lookup-citrus and claude/s763n-lookup-morenovalley until a person reads those headings.
-PINNED = "2026-12-02, S763 night's land"
-TESTED, RIGHT, BAND = 3534, 3134, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 46, 481
+# found page. Hartnell's, Citrus's and Moreno Valley's captures of the same night were held back: rule A's heading
+# test kept 3234 of 3441 right pages (94.0%, under the 0.95 floor below).
+# Pinned again 2026-12-02 for S764's land of those three (claude/s764-land-held-three), after #4084 taught rule A
+# "ADT in", a trailing program code and a Coursedog award code: 32 colleges searched, 3915 tested, 3441 right
+# (87.9%), wrong 0; rule A keeps 3311 of the 3441 (96.2%) and files no wrong one; 49 colleges hold 491 Active
+# no-closed-list programs with a found page.
+PINNED = "2026-12-02, S764 land of the three held colleges"
+TESTED, RIGHT, BAND = 3915, 3441, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 49, 491
 
 
 def check(ok, what):
