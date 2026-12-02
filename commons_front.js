@@ -2446,7 +2446,7 @@
       : M.subjLevelsError ? " courses under a local code whose common code scores 90 or better" : " Reading the confidence scores…"];
     /* The subline names the next job, with what Sam already ruled (PR C1). */
     var dk = HC ? (HC.decidableCodes != null ? HC.decidableCodes : HC.codes) : null;
-    var sub = HC ? [JOB_NAMES["#commons/subjects/held"] + ": " + plural(dk, "code needs", "codes need") + " you" + (HC.ruledCodes ? "; " + ruledTail(HC.ruledCodes, HC.ruledEntries).replace(/^(\S+) more /, "$1 ") : ""), "#commons/subjects/held"]
+    var sub = HC ? [JOB_NAMES["#commons/subjects/held"], "#commons/subjects/held", ": " + plural(dk, "code needs", "codes need") + " you" + (HC.ruledCodes ? "; " + ruledTail(HC.ruledCodes, HC.ruledEntries).replace(/^(\S+) more /, "$1 ") : "")]
       : ["Subjects, every college", "#commons/subjects"];
     var body = [
       ul([lead("Why:", "every M-ID starts with a common subject code (ELEC M9012), and each college’s local code (Cerritos AED) must point to the right one."),
@@ -2560,7 +2560,8 @@
   }
   function subline(sub) {
     var href = sub[1] && safeLink(sub[1]);
-    return el("p", { cls: "cmf-subline" }, [href ? a(href, sub[0]) : sub[0]]);
+    /* [link words, address, words after the link]: a link to a job's own view reads the job's name alone (JOB_NAMES). */
+    return el("p", { cls: "cmf-subline" }, [href ? a(href, sub[0]) : sub[0], sub[2] || null]);
   }
   /* Write each card's marks and each column's total from the Priority List's current items. */
   function drawMarks() {
@@ -2892,9 +2893,10 @@
       checksCard({ key: "credentials", list: "#exhibits/list", title: "Credentials", pill: "Design",
         big: fmt(K.credit) + " of " + fmt(K.of), rest: [" credentials with at least one college giving credit"],
         sub: ["Issuer-published skills on " + fmt(B.skillsCreds) + " of " + fmt(B.industry) + " industry credentials", "#commons/card/credentials"],
-        defs: [["The list", "will show how many colleges give credit, never only a yes-or-no badge, so a student does not assume their own college gives credit."], ["Why", "one list, counted once per credential under one name and issuer, so a student sees how many colleges give credit, never only a yes or a no."],
+        defs: [["Why", "one list, counted once per credential under one name and issuer, so a student sees how many colleges give credit, never only a yes or a no."],
           ["Finished when", "every credential is counted once, with the colleges that give credit and its credit-recommendation status."],
-          ["Scale", fmt(K.of) + " credentials across " + fmt(K.lines) + " articulation lines; " + fmt(B.industry) + " industry credentials from " + fmt(B.issuers) + " issuers."]],
+          ["Scale", fmt(K.of) + " credentials across " + fmt(K.lines) + " articulation lines; " + fmt(B.industry) + " industry credentials from " + fmt(B.issuers) + " issuers."],
+          ["The list", "will show how many colleges give credit, never only a yes-or-no badge, so a student does not assume their own college gives credit."]],
         stages: {
           Curate: [
             { ref: "colleges", name: "Colleges giving credit, counted once per credential", fig: figOf(K.credit, " of " + fmt(K.of)), meter: meterOf(K.credit, K.of, "credentials with a college giving credit"),
