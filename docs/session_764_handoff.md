@@ -78,11 +78,11 @@ night's land: Ventura, Fullerton, Riverside City, Moorpark lookups; Modesto, Cer
 
 ## Open work, in order (the lanes' NEXT lines)
 
-1. **#4076's blocker fix** (`claude/s763-night-handoff`, the night-run split in `docs/reference/scheduled_sessions.md`):
+1. **#4076 (merged 92d65439)'s blocker fix** (`claude/s763-night-handoff`, the night-run split in `docs/reference/scheduled_sessions.md`):
    pushed `11871e20`; `test` green; waits on COBIx's re-verdict, then merge.
 2. **#4070 folded:** done in this checkpoint (handoff 763, *Night run (S763n)*; the night's lane, lessons and receipt
    ported). Its land PR #4071 merged (`a278214e`).
-3. **The hunt rows, #4077** (`claude/s763-collect-hunts`, `7ef97535`): 218 rows, freeing 52,783 courses on its own head (about 49,065 once the daily build rebuilds it on today's main, per COBIx: #4071 and newer outcome counts move 28 rows), 31,055 CR rows,
+3. **The hunt rows, #4077** (`claude/s763-collect-hunts`, `7ef97535`): 218 rows, freeing 49,065 courses rebuilt on today's main (52,783 at 1e1731e0, the head COBIx cleared; #4071 and newer outcome counts moved 28 rows); now at 95b151a7, 31,055 CR rows,
    1,071 programs, 349 credentials, 71 addenda, 8 colleges; new since 206: Santa Monica (run 46824485307, catalog PDF
    ETIMEDOUT), Mission (2026-27 link, read from a runner), the unlanded branches (Imperial Valley 45036 rule B,
    Saddleback capture 46824695902, the eight capture-only census-wave colleges: land each or close with a pointer), the
@@ -137,7 +137,7 @@ night's land: Ventura, Fullerton, Riverside City, Moorpark lookups; Modesto, Cer
    `course_subject_decision`, common code VOCE, applying his Dec 1 band save
    `SUBJ:berkeley_city|MM/DI|nc:short-term-vocational`. Since #4075 the pile mint reads course-level saves, so once
    loaded the course should leave `kb/status/held_subject_codes.json`; confirm it. Still needed: the noncredit-band
-   routing fix in `for_course` (`kb/subject_decisions.py`), without which the noncredit-band saves (count them live) (CCSF HLTH and
+   routing fix in `for_course` (`kb/subject_decisions.py`), without which the 503 noncredit-band saves (on main c1d8357d) (CCSF HLTH and
    Coastline SPED from job 1 among them) release no courses; keep the Berkeley course as its test fixture, routed by
    band. A `kb_curation` load is a Rule 10 write: add-only, a declared `max`, a cohort receipt. S763 stopped short of
    this because its context ran low (about 78,000 tokens left at 14:44Z).
