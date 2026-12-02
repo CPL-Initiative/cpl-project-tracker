@@ -4,10 +4,10 @@
   "supabase_tables": 119,
   "rpcs": 68,
   "edge_functions": 16,
-  "file_datasets": 1480,
+  "file_datasets": 1502,
   "external_services": 206,
-  "consumers": 769,
-  "workflows": 78,
+  "consumers": 775,
+  "workflows": 80,
   "data_js_files": 71,
   "tabs": 41
  },
@@ -1050,14 +1050,14 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 2379
+     "line": 2586
     },
     {
      "id": "module:commons_subjects.js",
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1668,
+     "line": 1679,
      "tabs": [
       "commons"
      ]
@@ -1339,7 +1339,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1249
+     "line": 1260
     },
     {
      "id": "module:comms.js",
@@ -4074,7 +4074,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 1117,
+     "line": 1125,
      "tabs": [
       "commons"
      ]
@@ -4777,7 +4777,7 @@
      "kind": "module",
      "direction": "read",
      "how": "url",
-     "line": 713
+     "line": 718
     },
     {
      "id": "module:cpl_pathways.js",
@@ -5019,6 +5019,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:*_recall.json": {
+   "consumers": [
+    {
+     "id": "script:scripts/next_slo_colleges.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 202
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:*common_chips*.csv": {
    "consumers": [
     {
@@ -5026,7 +5039,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 180
+     "line": 191
     }
    ],
    "served": false,
@@ -5039,7 +5052,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 470
+     "line": 521
     }
    ],
    "served": false,
@@ -5146,7 +5159,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 330
+     "line": 349
     }
    ],
    "served": false,
@@ -5910,7 +5923,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 105
+     "line": 118
     }
    ],
    "served": false,
@@ -6458,7 +6471,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 90
+     "line": 100
     },
     {
      "id": "script:kb/_build_local_subject_titles.py",
@@ -7138,7 +7151,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 1781
+     "line": 1782
     },
     {
      "id": "page:funding-model/memo/index.html",
@@ -7271,7 +7284,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1277,
+     "line": 1294,
      "tabs": [
       "commons"
      ]
@@ -7499,7 +7512,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1570
+     "line": 1584
     },
     {
      "id": "module:csr_local_subjects.js",
@@ -7548,7 +7561,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 117
+     "line": 130
     }
    ],
    "served": false,
@@ -7739,7 +7752,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 1786
+     "line": 1787
     },
     {
      "id": "page:funding-model/memo/index.html",
@@ -7814,7 +7827,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 1772
+     "line": 1773
     },
     {
      "id": "page:funding-model/memo/index.html",
@@ -7961,6 +7974,19 @@
    "main_committers": [
     "workflow:daily-dashboard.yml"
    ]
+  },
+  "file:cpl_funding_public.html": {
+   "consumers": [
+    {
+     "id": "script:scripts/cobix_merge.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 54
+    }
+   ],
+   "served": true,
+   "main_committers": []
   },
   "file:cpl_memory.js": {
    "consumers": [
@@ -8214,7 +8240,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 1785
+     "line": 1786
     },
     {
      "id": "page:prototype/ccr_atlas_v1.html",
@@ -10004,7 +10030,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 1773
+     "line": 1774
     }
    ],
    "served": true,
@@ -10174,7 +10200,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 161
+     "line": 174
     }
    ],
    "served": false,
@@ -10562,7 +10588,21 @@
   "file:kb/_build_commons_data_status.py": {
    "consumers": [
     {
+     "id": "workflow:commons-data-main.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
      "id": "workflow:harvest-gap-census.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
+     "id": "workflow:js-tests.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -11660,6 +11700,13 @@
      "direction": "run",
      "how": "yaml",
      "line": 0
+    },
+    {
+     "id": "workflow:mid-outcomes-compare.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
     }
    ],
    "served": false,
@@ -11743,6 +11790,13 @@
    "consumers": [
     {
      "id": "workflow:daily-dashboard.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    },
+    {
+     "id": "workflow:mid-outcomes-compare.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -16099,7 +16153,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 38
+     "line": 53
     }
    ],
    "served": false,
@@ -17522,7 +17576,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 189
+     "line": 200
     }
    ],
    "served": true,
@@ -17691,7 +17745,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 91
+     "line": 101
     },
     {
      "id": "script:kb/_build_local_subject_titles.py",
@@ -17755,6 +17809,13 @@
      "direction": "read",
      "how": "literal",
      "line": 36
+    },
+    {
+     "id": "script:kb/_file_subjects_college_saves.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 59
     },
     {
      "id": "script:kb/_fl_stray_remint.py",
@@ -17908,7 +17969,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 79
+     "line": 90
     }
    ],
    "producers": [
@@ -18747,7 +18808,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 78
+     "line": 91
     }
    ],
    "producers": [
@@ -18917,7 +18978,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 381
+     "line": 406
     },
     {
      "id": "script:kb/_sweep_exhibit_titles.py",
@@ -19654,6 +19715,19 @@
      "direction": "read",
      "how": "literal",
      "line": 39
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/migrations/<date>_s761_subjects_college_saves_receipt.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_file_subjects_college_saves.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 63
     }
    ],
    "served": false,
@@ -20889,7 +20963,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 188
+     "line": 199
     }
    ],
    "served": false,
@@ -23297,14 +23371,14 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 459
+     "line": 484
     },
     {
      "id": "script:kb/_mid_readiness.py",
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 69
+     "line": 73
     },
     {
      "id": "script:kb/_mq_title5_rename.py",
@@ -23340,9 +23414,29 @@
      "direction": "write",
      "how": "literal",
      "line": 39
+    },
+    {
+     "id": "script:kb/subject_decisions.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 560
     }
    ],
    "served": true,
+   "main_committers": []
+  },
+  "file:kb/reference/subject_rule_families.json": {
+   "consumers": [
+    {
+     "id": "script:kb/subject_rule_families.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 23
+    }
+   ],
+   "served": false,
    "main_committers": []
   },
   "file:kb/reference/subject_source_attempts.json": {
@@ -23365,7 +23459,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 93
+     "line": 103
     },
     {
      "id": "script:kb/_subject_code_address_probe.py",
@@ -23373,6 +23467,32 @@
      "direction": "read",
      "how": "literal",
      "line": 42
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/reference/subjects_held_saves_<date>.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/_file_subjects_college_saves.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 56
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/reference/subjects_nc_near_clear_cut_<date>.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/_file_subjects_college_saves.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 58
     }
    ],
    "served": false,
@@ -23399,6 +23519,19 @@
      "direction": "read",
      "how": "literal",
      "line": 55
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:kb/reference/subjects_nc_splits_<date>.csv": {
+   "consumers": [
+    {
+     "id": "script:kb/_file_subjects_college_saves.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 57
     }
    ],
    "served": false,
@@ -23929,7 +24062,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 200
+     "line": 262
     },
     {
      "id": "script:kb/_subject_sources.py",
@@ -23937,10 +24070,38 @@
      "direction": "read",
      "how": "literal",
      "line": 32
+    },
+    {
+     "id": "script:scripts/next_slo_colleges.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 185
+    }
+   ],
+   "producers": [
+    {
+     "by": "workflow:commons-data-main.yml",
+     "how": "commit-to-main"
     }
    ],
    "served": true,
-   "main_committers": []
+   "main_committers": [
+    "workflow:commons-data-main.yml"
+   ]
+  },
+  "file:kb/status/commons_data_programs": {
+   "consumers": [],
+   "producers": [
+    {
+     "by": "workflow:commons-data-main.yml",
+     "how": "commit-to-main"
+    }
+   ],
+   "served": false,
+   "main_committers": [
+    "workflow:commons-data-main.yml"
+   ]
   },
   "file:kb/status/commons_history.json": {
    "consumers": [
@@ -24083,7 +24244,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 360
+     "line": 376
     }
    ],
    "producers": [
@@ -24235,7 +24396,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 95
+     "line": 105
     }
    ],
    "producers": [
@@ -24266,7 +24427,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 89
+     "line": 99
     },
     {
      "id": "script:kb/_build_local_subject_titles.py",
@@ -24337,6 +24498,13 @@
      "direction": "read",
      "how": "literal",
      "line": 34
+    },
+    {
+     "id": "script:kb/subject_decisions.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 584
     }
    ],
    "producers": [
@@ -24349,28 +24517,6 @@
    "main_committers": [
     "workflow:daily-dashboard.yml"
    ]
-  },
-  "file:kb/status/mid_outcomes_compare_*.json": {
-   "consumers": [],
-   "producers": [
-    {
-     "by": "workflow:mid-outcomes-compare.yml",
-     "how": "commit"
-    }
-   ],
-   "served": false,
-   "main_committers": []
-  },
-  "file:kb/status/mid_outcomes_compare_*.md": {
-   "consumers": [],
-   "producers": [
-    {
-     "by": "workflow:mid-outcomes-compare.yml",
-     "how": "commit"
-    }
-   ],
-   "served": false,
-   "main_committers": []
   },
   "file:kb/status/mid_outcomes_compare_<date>.json": {
    "consumers": [
@@ -24392,7 +24538,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 64
+     "line": 68
     },
     {
      "id": "script:kb/_scope_remint_dryrun.py",
@@ -24406,6 +24552,10 @@
     {
      "by": "workflow:daily-dashboard.yml",
      "how": "commit-to-main"
+    },
+    {
+     "by": "workflow:mid-outcomes-compare.yml",
+     "how": "commit"
     }
    ],
    "served": true,
@@ -24479,7 +24629,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 89
+     "line": 100
     }
    ],
    "served": true,
@@ -24502,7 +24652,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 96
+     "line": 106
     },
     {
      "id": "script:kb/_build_noncredit_subject_titles.py",
@@ -24530,7 +24680,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 1471,
+     "line": 1488,
      "tabs": [
       "commons"
      ]
@@ -24547,6 +24697,10 @@
     {
      "by": "workflow:daily-dashboard.yml",
      "how": "commit-to-main"
+    },
+    {
+     "by": "workflow:mid-outcomes-compare.yml",
+     "how": "commit"
     }
    ],
    "served": true,
@@ -24705,7 +24859,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 65
+     "line": 69
     },
     {
      "id": "script:kb/_mq_view.py",
@@ -24816,7 +24970,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 78
+     "line": 89
     }
    ],
    "producers": [
@@ -26778,7 +26932,20 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 70
+     "line": 74
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:migration_s761_subjects_college_saves_*.json": {
+   "consumers": [
+    {
+     "id": "script:kb/_file_subjects_college_saves.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 260
     }
    ],
    "served": false,
@@ -26949,6 +27116,13 @@
      "direction": "read",
      "how": "literal",
      "line": 86
+    },
+    {
+     "id": "script:scripts/ci_fast_select.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 27
     }
    ],
    "served": true,
@@ -28131,7 +28305,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 139
+     "line": 152
     }
    ],
    "served": false,
@@ -28423,7 +28597,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 511
+     "line": 521
     }
    ],
    "served": true,
@@ -28472,6 +28646,45 @@
    "consumers": [
     {
      "id": "workflow:catalog-framing.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:scripts/check_generated.sh": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:scripts/ci_fast_select.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:scripts/cobix_merge.py": {
+   "consumers": [
+    {
+     "id": "workflow:cobix-merge.yml",
      "kind": "workflow",
      "direction": "run",
      "how": "yaml",
@@ -28854,6 +29067,32 @@
    "served": false,
    "main_committers": []
   },
+  "file:scripts/mid_outcomes_compare_publish.py": {
+   "consumers": [
+    {
+     "id": "workflow:mid-outcomes-compare.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:scripts/pr_change_same.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:scripts/publish_skyview_desc_shards.sh": {
    "consumers": [
     {
@@ -29089,7 +29328,7 @@
      "kind": "page",
      "direction": "read",
      "how": "markup",
-     "line": 1802
+     "line": 1803
     },
     {
      "id": "page:library/adding-cpl-coordinator-noncredit-lead-to-map-mwauxci5/index.html",
@@ -29570,7 +29809,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 92
+     "line": 102
     }
    ],
    "served": false,
@@ -29654,7 +29893,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 511
+     "line": 521
     }
    ],
    "served": true,
@@ -30349,6 +30588,32 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/check_generated_vault_absent_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/ci_fast_select_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/cid_claim_audit_test.py": {
    "consumers": [
     {
@@ -30402,6 +30667,19 @@
    "main_committers": []
   },
   "file:tests/cobi_live_banner.test.js": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/cobix_merge_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -30616,6 +30894,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/commons_data_main_built_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/commons_data_status_build_test.py": {
    "consumers": [
     {
@@ -30741,6 +31032,19 @@
    "main_committers": []
   },
   "file:tests/course_id_route_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/course_outcomes_delete_by_flag_sql_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -32276,6 +32580,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/loaded_outranks_notes_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/local_subject_recommendations_test.py": {
    "consumers": [
     {
@@ -32414,6 +32731,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/mid_outcomes_compare_publish_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/mid_outcomes_compare_test.py": {
    "consumers": [
     {
@@ -32441,6 +32771,19 @@
    "main_committers": []
   },
   "file:tests/mid_short_code_gate_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/migration_declared_rows_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -35362,6 +35705,13 @@
   "file:tests/run.js": {
    "consumers": [
     {
+     "id": "script:scripts/ci_fast_select.py",
+     "kind": "script",
+     "direction": "read",
+     "how": "literal",
+     "line": 27
+    },
+    {
      "id": "workflow:js-tests.yml",
      "kind": "workflow",
      "direction": "run",
@@ -35710,6 +36060,19 @@
    "served": false,
    "main_committers": []
   },
+  "file:tests/subject_rule_families_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
   "file:tests/subject_sources_test.py": {
    "consumers": [
     {
@@ -35724,6 +36087,19 @@
    "main_committers": []
   },
   "file:tests/subject_state_label_title_test.py": {
+   "consumers": [
+    {
+     "id": "workflow:js-tests.yml",
+     "kind": "workflow",
+     "direction": "run",
+     "how": "yaml",
+     "line": 0
+    }
+   ],
+   "served": false,
+   "main_committers": []
+  },
+  "file:tests/subjects_college_saves_s761_test.py": {
    "consumers": [
     {
      "id": "workflow:js-tests.yml",
@@ -36482,7 +36858,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 406
+     "line": 431
     },
     {
      "id": "script:kb/_subjects_list_recode.py",
@@ -36859,7 +37235,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 370
+     "line": 395
     },
     {
      "id": "script:kb/_reclustering_s649.py",
@@ -36950,7 +37326,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 357
+     "line": 382
     },
     {
      "id": "script:kb/_subjects_list_recode.py",
@@ -37163,7 +37539,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 356
+     "line": 381
     },
     {
      "id": "script:kb/_pile_mint_dryrun.py",
@@ -39405,7 +39781,7 @@
      "kind": "module",
      "direction": "read",
      "how": "helper",
-     "line": 1024,
+     "line": 1041,
      "tabs": [
       "commons"
      ]
@@ -39456,7 +39832,7 @@
      "kind": "script",
      "direction": "read",
      "how": "literal",
-     "line": 275
+     "line": 300
     }
    ],
    "main_committers": []
@@ -40105,7 +40481,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2137
+     "line": 2296
     },
     {
      "id": "module:cr_reference.js",
@@ -40729,7 +41105,7 @@
      "kind": "module",
      "direction": "read",
      "how": "literal",
-     "line": 2002
+     "line": 2018
     },
     {
      "id": "module:commons_subjects.js",
@@ -43127,6 +43503,22 @@
    "chain": [],
    "urls": []
   },
+  "cobix-merge.yml": {
+   "name": "COBIx merge",
+   "crons": [
+    "7,37 * * * *"
+   ],
+   "scripts": [
+    "scripts/cobix_merge.py"
+   ],
+   "adds": [],
+   "push": null,
+   "deploys": [],
+   "chain": [
+    "JS tests"
+   ],
+   "urls": []
+  },
   "cobix-review.yml": {
    "name": "cobix-review",
    "crons": [],
@@ -43221,6 +43613,23 @@
    "push": null,
    "deploys": [],
    "chain": [],
+   "urls": []
+  },
+  "commons-data-main.yml": {
+   "name": "Commons data on main",
+   "crons": [],
+   "scripts": [
+    "kb/_build_commons_data_status.py"
+   ],
+   "adds": [
+    "kb/status/commons_data.json",
+    "kb/status/commons_data_programs"
+   ],
+   "push": "main",
+   "deploys": [],
+   "chain": [
+    "Harvest gap census"
+   ],
    "urls": []
   },
   "commons-handover-pickup.yml": {
@@ -43921,7 +44330,11 @@
    ],
    "scripts": [
     "tests/run.js",
+    "scripts/pr_change_same.py",
+    "scripts/ci_fast_select.py",
+    "kb/_build_commons_data_status.py",
     "tests/governance_docs_panel.test.js",
+    "tests/migration_declared_rows_test.py",
     "tests/subject_state_label_title_test.py",
     "tests/coci_campus_letter_test.py",
     "tests/coci_desc_clean_test.py",
@@ -43948,6 +44361,7 @@
     "tests/handover_pickup_test.py",
     "tests/ccr_doubt_test.py",
     "tests/check_generated_covers_status_test.py",
+    "tests/commons_data_main_built_test.py",
     "tests/local_subject_titles_test.py",
     "tests/csr_seed_keeps_codes_test.py",
     "tests/subject_decisions_filing_test.py",
@@ -43965,7 +44379,9 @@
     "tests/noncredit_subject_titles_test.py",
     "tests/held_subject_codes_test.py",
     "tests/subject_decisions_honored_test.py",
+    "tests/subjects_college_saves_s761_test.py",
     "tests/subject_common_picks_test.py",
+    "tests/subject_rule_families_test.py",
     "tests/subject_decisions_noncredit_test.py",
     "tests/subject_course_moves_test.py",
     "tests/outline_hunt_test.py",
@@ -44182,6 +44598,7 @@
     "tests/course_outline_census_test.py",
     "tests/mid_outcomes_compare_test.py",
     "tests/mid_readiness_test.py",
+    "tests/mid_outcomes_compare_publish_test.py",
     "tests/scope_remint_dryrun_test.py",
     "tests/mq_title5_rename_test.py",
     "tests/csr_quarterly_probe_test.py",
@@ -44336,6 +44753,9 @@
     "tests/dependency_map_test.py",
     "tests/dependency_map_on_main_test.py",
     "tests/js_suite_gate_test.py",
+    "tests/ci_fast_select_test.py",
+    "tests/check_generated_vault_absent_test.py",
+    "tests/cobix_merge_test.py",
     "tests/lints_shards_test.py",
     "tests/merge_candidate_queue_test.py",
     "tests/alias_chain_single_source_test.py",
@@ -44357,6 +44777,8 @@
     "tests/laccd_elumen_read_test.py",
     "tests/course_outcomes_objectives_standing_test.py",
     "tests/next_slo_colleges_test.py",
+    "tests/loaded_outranks_notes_test.py",
+    "tests/course_outcomes_delete_by_flag_sql_test.py",
     "tests/browser_install_single_source_test.py",
     "tests/honors_of_test.py",
     "tests/honors_of_rows_check_test.py",
@@ -44411,7 +44833,8 @@
     "tests/mojibake_repair_test.py",
     "tests/powershell_ascii_test.py",
     "tests/custom_report_payload_test.py",
-    "tests/partner_crosswalk_test.py"
+    "tests/partner_crosswalk_test.py",
+    "scripts/check_generated.sh"
    ],
    "adds": [],
    "push": null,
@@ -44511,17 +44934,24 @@
   },
   "mid-outcomes-compare.yml": {
    "name": "MID outcomes compare (read-only)",
-   "crons": [],
+   "crons": [
+    "11 5 * * *"
+   ],
    "scripts": [
-    "kb/_mid_outcomes_compare.py"
+    "kb/_mid_outcomes_compare.py",
+    "scripts/mid_outcomes_compare_publish.py",
+    "kb/_mid_readiness.py",
+    "kb/_outline_hunt.py"
    ],
    "adds": [
-    "kb/status/mid_outcomes_compare_*.md",
-    "kb/status/mid_outcomes_compare_*.json"
+    "kb/status/mid_readiness.json",
+    "kb/status/outline_hunt.json"
    ],
    "push": null,
    "deploys": [],
-   "chain": [],
+   "chain": [
+    "Course outcomes load"
+   ],
    "urls": []
   },
   "moc-crosswalk-sync.yml": {
@@ -44578,7 +45008,8 @@
    "deploys": [],
    "chain": [
     "Daily CPL Dashboard",
-    "cos-authority-sync"
+    "cos-authority-sync",
+    "Commons data on main"
    ],
    "urls": []
   },
@@ -45353,10 +45784,15 @@
   "kb/reference/restricted_table_access.json",
   "kb/reference/subject_code_decisions_cerritos_2026-11-21.json",
   "kb/reference/subject_code_history",
+  "kb/reference/subject_rule_families.json",
   "kb/reference/subject_source_attempts.json",
   "kb/reference/subject_web_searches.json",
+  "kb/reference/subjects_held_saves_2026-12-01.csv",
+  "kb/reference/subjects_nc_near_clear_cut_2026-12-01.csv",
   "kb/reference/subjects_nc_saves_2026-11-30.csv",
   "kb/reference/subjects_nc_saves_2026-11-30_mid_flags.csv",
+  "kb/reference/subjects_nc_splits_2026-12-01.csv",
+  "kb/reports",
   "kb/row_audit/*.md",
   "kb/status/collected_first_listed.json",
   "kb/status/csr_proposed_codes.json",
