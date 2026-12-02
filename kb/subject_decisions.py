@@ -418,7 +418,8 @@ class Decisions:
 
     def for_course_move(self, slug, code, number):
         """A person's move of one course (CRS:<slug>|<code>|<number>) to a common code, credit or noncredit alike, or
-        None. Read by the re-mint's gate and dry run only; the nightly mint never reads it (for_course)."""
+        None. Read by the re-mint's gate and dry run, and since S763 by the pile mint's plan ahead of for_course (Sam,
+        2026-12-02, 5:44 AM PT: a course-level save releases its course)."""
         if not slug:
             return None
         return self.course.get((slug, code_key(code), course_number_key(number)))

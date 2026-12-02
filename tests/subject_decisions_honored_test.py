@@ -21,7 +21,8 @@ WHAT THIS GUARDS (each a way a person's save would be lost, misapplied, or leak)
       stages the file;
   (9) a shell title is never routed by a decision, and the self-recall that keeps it out is measured (the second
       reader on #3670: Cerritos's decided codes match its shell titles' M-IDs 0 of 5);
- (10) the sync lists an unreadable row, a later Save replaces a filed row, and a Take it back removes one.
+ (10) the sync lists an unreadable row, a later Save replaces a filed row, and a Take it back removes one;
+ (11) a course-level save (CRS:) releases its one held course, and never a shell title (S763).
 
 Run from repo root: python3 tests/subject_decisions_honored_test.py
 """
@@ -201,6 +202,27 @@ check("(5) ⭐ a refused decision is never applied: the course stays held", h1.g
 check("(6) the records name the decision they were minted under, and every validation holds",
       all(rec.get("pile_mint_decision") for part in ("courses", "singletons") for rec in plan1["planned"][part].values()
           if rec.get("pile_mint_route") == "person_decision") and all(v["pass"] for v in plan1["validation"].values()))
+_held_now = json.load(open(os.path.join(ROOT, "kb", "status", "held_subject_codes.json"), encoding="utf-8"))
+# (11) S763 (Sam, 2026-12-02, 5:44 AM PT): a course-level save (CRS:<slug>|<code>|<number>) releases its one course.
+# Allan Hancock PHTO 7200, 7202B and 7204B were the worked case: filed by #4057, never read by the held build.
+inp2 = pmf.fixture()
+inp2["subject_decisions"] = sd.Decisions({"decisions": [], "statewide": [], "courses": [
+    {"key": "CRS:c|ES|100", "common_code": "EDUC", "who": "Sam", "at": "2026-12-01"},     # C College ES 100 (P4, held)
+    {"key": "CRS:d|MATH|100", "common_code": "EDUC", "who": "Sam", "at": "2026-12-01"},   # D College's practicum (S4)
+]}, canon)
+inp2["decision_slugs"] = inp1["decision_slugs"]
+plan2 = pm.compute_plan(inp2, "2026-11-22")
+dec2 = {d["control_number"]: d for d in plan2["decided"]}
+h2 = held_cns(plan2)
+check("(11) ⭐ a course-level save releases its held course: P4 leaves the held list under the saved code",
+      h0.get("P4") == "no_route_gives_a_subj4" and "P4" not in h2 and dec2.get("P4", {}).get("key") == "CRS:c|ES|100"
+      and dec2["P4"]["machine"] == "held: no_route_gives_a_subj4", (h2.get("P4"), dec2.get("P4")))
+check("(11) a course-level save releases that course alone: every other held course stays held",
+      {cn: k for cn, k in h2.items()} == {cn: k for cn, k in h0.items() if cn != "P4"}, sorted(set(h0) ^ set(h2)))
+check("(11) a shell title still never takes a decision, course-level or not", h2.get("S4") == "shell_title_no_convention")
+check("(11) ⭐ on the committed files, Allan Hancock PHTO 7200, 7202B and 7204B are released by their course saves",
+      {"CRS:allan_hancock|PHTO|7200", "CRS:allan_hancock|PHTO|7202B", "CRS:allan_hancock|PHTO|7204B"}
+      <= {e["key"] for e in _held_now.get("released") or []}, [e["key"] for e in _held_now.get("released") or [] if "PHTO" in e["key"]])
 plan_none = pm.compute_plan(dict(pmf.fixture(), subject_decisions=sd.Decisions({}, canon)), "2026-11-22")
 check("(6) with no decision the plan is the plan without the resolver, section for section",
       all(json.dumps(plan_none[k], sort_keys=True) == json.dumps(plan0[k], sort_keys=True) for k in plan0))
@@ -319,8 +341,11 @@ keys = {x["key"] for x in committed["decisions"]}
 check("(6) every applied decision is one the decisions file holds",
       all(r["decision"]["key"] in keys for s, r in rows if r["decision"] and r["decision"]["from"] == "subject_decision"))
 held = json.load(open(os.path.join(ROOT, "kb", "status", "held_subject_codes.json"), encoding="utf-8"))
+# Since S763 a course-level save (CRS:, the file's `courses`) releases its course too (Sam, 2026-12-02, 5:44 AM PT), so a
+# released key may name either section; changed on purpose.
+ckeys = keys | {x["key"] for x in committed.get("courses") or []}
 check("(6) the held list's released entries name decisions the file holds and sum to its total",
-      all(e["key"] in keys for e in held.get("released") or []) and held["totals"]["released"] == sum(e["courses"] for e in held.get("released") or []))
+      all(e["key"] in ckeys for e in held.get("released") or []) and held["totals"]["released"] == sum(e["courses"] for e in held.get("released") or []))
 leaks = [p for p in (sd.STATUS, "kb/status/local_subject_titles.json", "kb/status/held_subject_codes.json")
          if EMAIL.search(open(os.path.join(ROOT, p), encoding="utf-8").read())]
 check("(7) ⭐ no email in the decisions file, the titles file or the held list", not leaks, leaks)

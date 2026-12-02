@@ -2971,6 +2971,10 @@ jobs:
       - name: Next SLO colleges (the order, the trial gate, the verdicts)
         if: matrix.shard == 5 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/next_slo_colleges_test.py
+      # Audit fix 2(b) (S763): a course outline route a person recorded in kb/cor_routes.json outranks a census skip.
+      - name: Recorded COR routes (kb/cor_route_templates.py)
+        if: matrix.shard == 5
+        run: python3 tests/cor_route_templates_test.py
       # The Collect hunt rows (S763; Sam, 2026-12-02): every source COBI cannot read, dated, with an owner and examples.
       - name: Collect hunt rows (kb/_collect_hunts.py)
         if: matrix.shard == 5

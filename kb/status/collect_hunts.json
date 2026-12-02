@@ -2,20 +2,20 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 113,
-  "frees": 55375,
+  "rows": 111,
+  "frees": 52741,
   "kinds": {
    "outline_source": {
-    "rows": 55,
-    "frees": 43344
+    "rows": 54,
+    "frees": 42091
    },
    "outline_reread": {
     "rows": 27,
     "frees": 9316
    },
    "outline_verdict": {
-    "rows": 3,
-    "frees": 2503
+    "rows": 2,
+    "frees": 1122
    },
    "outline_read_fault": {
     "rows": 3,
@@ -131,32 +131,6 @@
     "No source"
    ],
    "key": "outline_reread|Santa Barbara City College"
-  },
-  {
-   "kind": "outline_verdict",
-   "college": "Long Beach City College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "its CourseLeaf course entries print no SLOs (S387, 2026-10-14)",
-   "found_on": "2026-10-14",
-   "frees": {
-    "n": 1381,
-    "what": "courses"
-   },
-   "from": "kb/course_outcomes/queue.json",
-   "recheck_on": "2026-10-21",
-   "owner": "COBI (the nightly SLO read)",
-   "examples": [
-    "ACCTG 1A",
-    "ACCTG 1B",
-    "ACCTG 200"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_verdict|Long Beach City College"
   },
   {
    "kind": "outline_source",
@@ -287,32 +261,6 @@
     "No source"
    ],
    "key": "outline_source|College of the Canyons"
-  },
-  {
-   "kind": "outline_source",
-   "college": "Foothill College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census found no course outline system",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 1253,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "examples": [
-    "AATA 101A",
-    "AATA 101B",
-    "AATA 102A"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_source|Foothill College"
   },
   {
    "kind": "outline_source",

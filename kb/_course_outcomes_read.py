@@ -57,6 +57,7 @@ def _load(name: str, file: str):
 census = _load("program_source_census", "_program_source_census.py")
 cor = _load("course_outline_census", "_course_outline_census.py")
 index_mod = _load("course_outline_index", "_course_outline_index.py")
+routes_mod = _load("cor_route_templates", "cor_route_templates.py")
 
 # The page's whole text (the Reader keeps 6,000 characters; an outline's outcomes
 # often sit past that).
@@ -663,20 +664,39 @@ def mtsac_recall(path: str = MTSAC_RECALL, out_dir: str = OUT_DIR) -> dict:
             % (right, pages, int(MTSAC_RECALL_SHARE * 100), MTSAC_RECALL_PAGES)}
 
 
+def route_index(slug: str, route: dict) -> dict:
+    """The course index for a college whose course outline route a person recorded in kb/cor_routes.json with a code
+    template (audit fix 2(b), S763): each course its loaded records name, its outline at the template filled with the
+    code. Filed under the route's host folder."""
+    index = {}
+    for code in index_mod.record_codes([slug])[slug]:
+        index[code] = [{"title": None, "course_id": None, "reports": [routes_mod.course_url(route["url"], code)]}]
+    return {"url": route["url"].split("{")[0], "host": route["folder"], "index": index}
+
+
 def catalog_index(slug: str) -> dict:
     """The course index for a college whose catalog addresses each course page by its
-    code: eLumen, the Coast district's outlines, or Mt. San Antonio's SLO pages."""
+    code: eLumen, the Coast district's outlines, Mt. San Antonio's SLO pages, or a route a person
+    recorded in kb/cor_routes.json."""
     if slug == MTSAC_SLUG:
         return mtsac_index(slug)
     cap = json.load(open(os.path.join(HERE, "program_requirements_college", slug, "capture.json")))
     host = urllib.parse.urlparse(cap.get("catalog_url") or "").netloc
-    return cccd_index(slug) if host == "catalog.cccd.edu" else elumen_index(slug)
+    if host == "catalog.cccd.edu":
+        return cccd_index(slug)
+    route = routes_mod.templates().get(cap.get("college") or "")
+    if route and not (host.endswith("elumenapp.com") and cap.get("elumen")):
+        return route_index(slug, route)
+    return elumen_index(slug)
 
 
 def page_system(url: str) -> str:
     """The system a course page belongs to, for the parser: the census's outline
-    systems, or the catalog host that serves outlines itself."""
-    return (cor.system_of(url) or CATALOG_COURSE_HOSTS.get(urllib.parse.urlparse(url or "").netloc)
+    systems, the catalog host that serves outlines itself, or a recorded route's system."""
+    netloc = urllib.parse.urlparse(url or "").netloc
+    return (cor.system_of(url) or CATALOG_COURSE_HOSTS.get(netloc)
+            or next((r["system"] for r in routes_mod.templates().values() if r["host"] == netloc.lower() and r["system"]),
+                    None)
             or "other")
 
 

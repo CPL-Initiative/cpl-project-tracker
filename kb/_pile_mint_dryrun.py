@@ -560,9 +560,17 @@ def compute_plan(inp, today):
     decided = []
 
     def decision_of(c):
+        """A person's decision for this course: a save for this one course (CRS:<slug>|<code>|<number>, the Subjects
+        panel's course move or a college save at course level) first, then the save for its college's local code.
+        Sam, 2026-12-02, 5:44 AM PT (relayed by COBIx): the course-level saves (Allan Hancock PHTO 7200, 7202B and
+        7204B, loaded by #4057) must reach the held build and release their courses."""
         if not decisions:
             return None
-        return decisions.for_course(dec_slug.get(sdec.college_key(c["college"])), c["subj"], c["credit"])
+        slug = dec_slug.get(sdec.college_key(c["college"]))
+        mv = decisions.for_course_move(slug, c["subj"], c["num"])
+        if mv and mv.get("common_code"):
+            return dict(mv, moved=False)
+        return decisions.for_course(slug, c["subj"], c["credit"])
 
     # How often a decided code names the SUBJ4 an identity-holding credit course under it already carries, ordinary
     # and shell titles apart: the measure that keeps route p off shell titles (the second reader on #3670).
