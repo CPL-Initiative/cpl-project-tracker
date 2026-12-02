@@ -2,50 +2,23 @@
  "college": "Modesto Junior College",
  "programs": 199,
  "with_closed_list": 196,
- "found": 188,
- "extracted": 188,
+ "found": 190,
+ "extracted": 190,
  "errors": 0,
  "passed_machine_checks": 181,
  "failed": {
-  "coverage": 1,
+  "coverage": 2,
   "invented": 0,
-  "arithmetic": 7,
+  "arithmetic": 8,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.0,
- "cost_usd_filed": 12.08,
- "cost_per_program": 0.0643,
- "extract_calls": null,
+ "cost_usd_run": 0.17,
+ "cost_usd_filed": 12.25,
+ "cost_per_program": 0.0645,
+ "extract_calls": 2,
  "extract_failed": [],
  "not_found": [
-  {
-   "control_number": "08017",
-   "title": "Animal Science",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/animal-science-mjc-fall-2025",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.458,
-    "body": 0.458,
-    "content": 0.458,
-    "net": 22,
-    "listed": 48,
-    "why": "coverage 0.46 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 3617,
-     "content": 3617,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
   {
    "control_number": "18378",
    "title": "CSU General Education",
@@ -102,5 +75,5 @@
    "status": "Active"
   }
  ],
- "run": "45772245635"
+ "run": "46826912796"
 }
