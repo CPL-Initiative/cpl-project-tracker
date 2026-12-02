@@ -2,20 +2,180 @@
  "college": "Hartnell College",
  "programs": 112,
  "with_closed_list": 105,
- "found": 94,
- "extracted": 94,
+ "found": 72,
+ "extracted": 95,
  "errors": 0,
  "passed_machine_checks": 83,
  "failed": {
-  "coverage": 1,
+  "coverage": 2,
   "invented": 1,
-  "arithmetic": 11,
+  "arithmetic": 12,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd": 6.33,
- "cost_per_program": 0.0673,
+ "cost_usd_run": 0.45,
+ "cost_usd_filed": 6.43,
+ "cost_per_program": 0.0676,
+ "extract_calls": 3,
+ "extract_failed": [],
  "not_found": [
+  {
+   "control_number": "03537",
+   "title": "Biology",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.BIO/requirements-ipyf8",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.923,
+    "body": 0.923,
+    "content": 0.923,
+    "net": 12,
+    "listed": 13,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 2301,
+     "content": 436498,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "03545",
+   "title": "Business Office Technology--Information Processing",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BST/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.75,
+    "body": 0.75,
+    "content": 0.75,
+    "net": 6,
+    "listed": 8,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 1945,
+     "content": 435052,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "03547",
+   "title": "Kinesiology",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.KIN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.021,
+    "body": 0.0,
+    "content": 0.894,
+    "net": 44,
+    "listed": 47,
+    "why": "coverage 0.02 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1644,
+     "content": 440484,
+     "tabs": 2222
+    },
+    "tab_panels": [
+     [
+      "Requirements\n26 - 28 credits\nCompletion ",
+      732
+     ],
+     [
+      "Major Electives: List B, Movement Activi",
+      1352
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "03562",
+   "title": "Welding Technology",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.WLD/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.917,
+    "body": 0.917,
+    "content": 0.917,
+    "net": 11,
+    "listed": 12,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 1820,
+     "content": 435075,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "03570",
+   "title": "Nursing-Registered Nursing",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.NRN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 11,
+    "listed": 11,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 4720,
+     "content": 444383,
+     "tabs": 2188
+    },
+    "tab_panels": [
+     [
+      "Required General Education Courses\n38 - ",
+      1305
+     ],
+     [
+      "Required Major Courses - After acceptanc",
+      927
+     ],
+     [
+      "Nursing and Health Sciences Success Cour",
+      745
+     ]
+    ]
+   },
+   "status": "Active"
+  },
   {
    "control_number": "08872",
    "title": "Computer Science and Information Systems-Network and Security",
@@ -35,12 +195,257 @@
     "why": "coarse net: the page's code tokens name 2 of 9 listed courses",
     "error": null,
     "chars": {
-     "body": 2051,
-     "content": 600082,
+     "body": 2054,
+     "content": 435624,
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Approved"
+  },
+  {
+   "control_number": "11803",
+   "title": "Agriculture Business with an Area of Emphasis",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.AGR/requirements-ipyf8",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.194,
+    "body": 0.194,
+    "content": 0.194,
+    "net": 7,
+    "listed": 36,
+    "why": "coarse net: the page's code tokens name 7 of 36 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2193,
+     "content": 436458,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "12331",
+   "title": "Agriculture Production",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.AGR/requirements-ipyf8",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.211,
+    "body": 0.211,
+    "content": 0.211,
+    "net": 4,
+    "listed": 19,
+    "why": "coarse net: the page's code tokens name 4 of 19 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2193,
+     "content": 436458,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "15426",
+   "title": "Computer Science and Information Systems - Digital Web and Mobile Development Option",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.DWMD/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.083,
+    "net": 1,
+    "listed": 12,
+    "why": "coarse net: the page's code tokens name 1 of 12 listed courses",
+    "error": null,
+    "chars": {
+     "body": 1687,
+     "content": 436740,
+     "tabs": 269
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses\n14 credits\nComple",
+      201
+     ],
+     [
+      "Major Electives\n15 - 16 credits\nCompleti",
+      374
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "17913",
+   "title": "General Studies: Ethnic Groups in the United States",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "17914",
+   "title": "General Studies: Language and Rationality",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GAH/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.952,
+    "body": 0.952,
+    "content": 0.919,
+    "net": 59,
+    "listed": 62,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 6054,
+     "content": 444936,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "17977",
+   "title": "Agriculture Business",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGR/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.929,
+    "net": 13,
+    "listed": 14,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1387,
+     "content": 435607,
+     "tabs": 337
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses\n21 - 29 credits\nC",
+      449
+     ],
+     [
+      "Major Electives\n6 credits\nCompletion req",
+      269
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18353",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.PSY/requirements-ipyf8",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.833,
+    "body": 0.833,
+    "content": 0.667,
+    "net": 5,
+    "listed": 6,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 2209,
+     "content": 436640,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "19106",
+   "title": "CSU General Education Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "19107",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "19518",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.SPA",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "21423",
+   "title": "Digital Arts",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.DA/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 1.0,
+    "body": 1.0,
+    "content": 1.0,
+    "net": 11,
+    "listed": 11,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 2473,
+     "content": 438177,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
   },
   {
    "control_number": "30621",
@@ -52,21 +457,317 @@
      "award": 0,
      "title": 0.8
     },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
     "content": 1.0,
     "net": 3,
     "listed": 3,
-    "why": "a candidate, lost to a program the page names more fully",
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
     "error": null,
     "chars": {
-     "body": 3692,
-     "content": 614347,
+     "body": 1781,
+     "content": 439893,
+     "tabs": 1522
+    },
+    "tab_panels": [
+     [
+      "Program Requirements\n20 credits\nCompleti",
+      489
+     ],
+     [
+      "Construction Management Emphasis\n18 cred",
+      670
+     ],
+     [
+      "Architecture Emphasis\n18 credits\nComplet",
+      714
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "31591",
+   "title": "Agriculture Production",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGRP/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.96,
+    "net": 24,
+    "listed": 25,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1398,
+     "content": 436905,
+     "tabs": 995
+    },
+    "tab_panels": [
+     [
+      "Major Required Courses\n15 - 23 credits\nC",
+      372
+     ],
+     [
+      "Major Electives\n9 - 12 credits\nCompletio",
+      927
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "31593",
+   "title": "Computer Science and Information Systems: Computer Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.PCN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 0.833
+    },
+    "field": "innerText",
+    "coverage": 0.375,
+    "body": 0.375,
+    "content": 0.375,
+    "net": 3,
+    "listed": 8,
+    "why": "coarse net: the page's code tokens name 3 of 8 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2054,
+     "content": 435624,
      "tabs": 0
     },
     "tab_panels": []
-   }
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "31778",
+   "title": "Astronomy",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AST/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 13,
+    "listed": 13,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1605,
+     "content": 436426,
+     "tabs": 500
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses\n34 credits\nComple",
+      432
+     ],
+     [
+      "Major Electives\n4 - 5 credits\nCompletion",
+      166
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "33851",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.EGN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 28,
+    "listed": 28,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1733,
+     "content": 444411,
+     "tabs": 3433
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses - For All Tracks\n",
+      470
+     ],
+     [
+      "Major Courses B - Engineering Tracks (Fo",
+      460
+     ],
+     [
+      "Major Electives - Engineering Tracks (Fo",
+      2825
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "36694",
+   "title": "Construction Management and Architecture",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CMA/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 20,
+    "listed": 20,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1781,
+     "content": 439893,
+     "tabs": 1522
+    },
+    "tab_panels": [
+     [
+      "Program Requirements\n20 credits\nCompleti",
+      489
+     ],
+     [
+      "Construction Management Emphasis\n18 cred",
+      670
+     ],
+     [
+      "Architecture Emphasis\n18 credits\nComplet",
+      714
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "36985",
+   "title": "Manufacturing Technology",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AAT/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 9,
+    "why": "coarse net: the page's code tokens name 0 of 9 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2067,
+     "content": 435732,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "38501",
+   "title": "Engineering Fundamentals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.EGN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.8,
+    "net": 8,
+    "listed": 10,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1388,
+     "content": 435140,
+     "tabs": 612
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses\n17 - 18 credits\nC",
+      270
+     ],
+     [
+      "Major Electives\n7 - 9 credits\nCompletion",
+      204
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "39248",
+   "title": "Vocational Nursing",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.NVN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.238,
+    "body": 0.0,
+    "content": 0.571,
+    "net": 12,
+    "listed": 21,
+    "why": "coverage 0.24 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1538,
+     "content": 440541,
+     "tabs": 2636
+    },
+    "tab_panels": [
+     [
+      "Required General Education Courses\n14 - ",
+      1258
+     ],
+     [
+      "Required Major Courses - After acceptanc",
+      1241
+     ],
+     [
+      "Nursing and Allied Health Success Course",
+      278
+     ]
+    ]
+   },
+   "status": "Active"
   },
   {
    "control_number": "40742",
@@ -74,8 +775,394 @@
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   }
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "43119",
+   "title": "Sustainable Crop Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSC/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 18,
+    "listed": 18,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1320,
+     "content": 435837,
+     "tabs": 516
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses\n19 - 27 credits\nC",
+      448
+     ],
+     [
+      "Major Electives\n6 credits\nCompletion req",
+      460
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "43121",
+   "title": "Small Farm",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSF/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 26,
+    "listed": 26,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1369,
+     "content": 437033,
+     "tabs": 764
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses\n24 - 32 credits\nC",
+      706
+     ],
+     [
+      "Major Electives\n9 credits\nCompletion req",
+      696
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "43821",
+   "title": "Foundations of Agricultural Mechatronics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MECHA/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 11,
+    "why": "coarse net: the page's code tokens name 0 of 11 listed courses",
+    "error": null,
+    "chars": {
+     "body": 1228,
+     "content": 432944,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
   }
  ],
- "run": "40314109801"
+ "run": "46826368962",
+ "kept_no_read": [
+  {
+   "control_number": "03537",
+   "title": "Biology",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.BIO/requirements-ipyf8",
+   "filed_run": "39969050595"
+  },
+  {
+   "control_number": "03545",
+   "title": "Business Office Technology--Information Processing",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.BST/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "03547",
+   "title": "Kinesiology",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coverage 0.02 in innerText+tabs, below 0.50",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.KIN/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "03562",
+   "title": "Welding Technology",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.WLD/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "03570",
+   "title": "Nursing-Registered Nursing",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coverage 0.00 in innerText+tabs, below 0.50",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.NRN/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "11803",
+   "title": "Agriculture Business with an Area of Emphasis",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coarse net: the page's code tokens name 7 of 36 listed courses",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AGRI/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "15426",
+   "title": "Computer Science and Information Systems - Digital Web and Mobile Development Option",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coarse net: the page's code tokens name 1 of 12 listed courses",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.DWMD/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "17977",
+   "title": "Agriculture Business",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coverage 0.00 in innerText+tabs, below 0.50",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGR/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "21423",
+   "title": "Digital Arts",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "method": "not_found",
+   "status": "Active",
+   "why": "a candidate, lost to a program the page names more fully",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.DA/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "31591",
+   "title": "Agriculture Production",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coverage 0.00 in innerText+tabs, below 0.50",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGRP/requirements-ipyf8",
+   "filed_run": "39969050595"
+  },
+  {
+   "control_number": "31593",
+   "title": "Computer Science and Information Systems: Computer Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coarse net: the page's code tokens name 3 of 8 listed courses",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CISC/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "31778",
+   "title": "Astronomy",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coverage 0.00 in innerText+tabs, below 0.50",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AST/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "33851",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coverage 0.00 in innerText+tabs, below 0.50",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.EGN/requirements-ipyf8",
+   "filed_run": 39966331452
+  },
+  {
+   "control_number": "36694",
+   "title": "Construction Management and Architecture",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coverage 0.00 in innerText+tabs, below 0.50",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CMA/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "37130",
+   "title": "Computer Science and Information Systems - Mobile Development Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "page_claimed",
+   "status": "Active",
+   "why": "its pages went to other programs",
+   "lost_pages": [
+    "https://hartnell.catalog.prod.coursedog.com/programs/CT.WD/requirements-ipyf8"
+   ],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MD/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "38501",
+   "title": "Engineering Fundamentals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coverage 0.00 in innerText+tabs, below 0.50",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.EGN/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "39248",
+   "title": "Vocational Nursing",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coverage 0.24 in innerText+tabs, below 0.50",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.NVN/requirements-ipyf8",
+   "filed_run": 40285320209
+  },
+  {
+   "control_number": "41819",
+   "title": "Technical Support",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "page_claimed",
+   "status": "Active",
+   "why": "its pages went to other programs",
+   "lost_pages": [
+    "https://hartnell.catalog.prod.coursedog.com/programs/CT.PCN/requirements-ipyf8"
+   ],
+   "passing": false,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.TS/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "41922",
+   "title": "Cisco Certified Network Associate",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "method": "page_claimed",
+   "status": "Active",
+   "why": "its pages went to other programs",
+   "lost_pages": [
+    "https://hartnell.catalog.prod.coursedog.com/programs/CT.PCN/requirements-ipyf8"
+   ],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CCN/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "41985",
+   "title": "Cybersecurity",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "page_claimed",
+   "status": "Active",
+   "why": "its pages went to other programs",
+   "lost_pages": [
+    "https://hartnell.catalog.prod.coursedog.com/programs/CT.PCN/requirements-ipyf8"
+   ],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CS/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "43119",
+   "title": "Sustainable Crop Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coverage 0.00 in innerText+tabs, below 0.50",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSC/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "43121",
+   "title": "Small Farm",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coverage 0.00 in innerText+tabs, below 0.50",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSF/requirements-ipyf8",
+   "filed_run": 39949570443
+  },
+  {
+   "control_number": "43821",
+   "title": "Foundations of Agricultural Mechatronics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coarse net: the page's code tokens name 0 of 11 listed courses",
+   "lost_pages": [],
+   "passing": true,
+   "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MECHA/requirements-ipyf8",
+   "filed_run": 39949570443
+  }
+ ]
 }

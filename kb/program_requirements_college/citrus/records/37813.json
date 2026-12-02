@@ -1,0 +1,187 @@
+{
+ "college": "Citrus College",
+ "control_number": "37813",
+ "shape": "noncredit",
+ "title": "English as a Second Language - Speaking",
+ "award": "Noncredit program",
+ "source_url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/english-second-language-speaking-certificate-competency/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8588,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 8588,
+    "output_tokens": 641,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 641,
+  "output_tokens_details": {
+   "thinking_tokens": 110
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.04717,
+ "ms": 6102,
+ "seconds": 6.8,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "NC325",
+    "NC326",
+    "NC327"
+   ],
+   "flagged": [
+    "NC325",
+    "NC326",
+    "NC327"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    189.0,
+    189.0
+   ],
+   "stated": [
+    189.0,
+    189.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 2,
+   "courses": 0,
+   "count": 2,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Competency in English as a Second Language - Speaking",
+   "measure": "hours",
+   "total_units": {
+    "min": 189,
+    "max": 189
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate readiness to orally communicate with native English speakers using authentic English discourse.",
+    "Transfer into credit ESL classes, college-level coursework, or find employment requiring advanced English speaking skills."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required courses:",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "NC 325",
+      "units": 63,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NC 326",
+      "units": 63,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NC 327",
+      "units": 63,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Noncredit certificate counted in hours: the course table's column is headed 'Units' but its total row reads 'Total Hours 189', so the 63 beside each course is read as hours.",
+   "The closed list is empty, so every course is recorded with catalog_addition true.",
+   "No specific career or occupation is named. The text mentions only improving 'status in the job market' and finding 'employment requiring advanced English speaking skills', so careers is empty."
+  ]
+ },
+ "extracted_run": "46828239688",
+ "catalog_year": "2026-2027"
+}

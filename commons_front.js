@@ -3547,13 +3547,17 @@
      (Sam's Commons Clarity list, S746 to S747: "the Exhibits pages lack back links"). */
   function commonsView(h) {
     var s = String(h || "").replace(/^#/, "");
-    return /^(commons\/)?collect(\/|$)/.test(s) || (/^commons\/./.test(s) && !atFront(s)) || /^exhibits(\/|$)/.test(s);
+    return /^(commons\/)?collect(\/|$)/.test(s) || (/^commons\/./.test(s) && !atFront(s)) || /^exhibits(\/|$)/.test(s) || ALSO_JOBS.test(s);
   }
+  /* Exhibits and the Common subject in doubt list are Priority List jobs as well as card pages, so they carry both ways
+     back, the Commons first (Sam's Commons review, 2026-12-02: "Add a link back to the Priority List on both"). */
+  var ALSO_JOBS = /^(exhibits(\/|$)|coci-lookup\/list\/doubt$)/;
   function placeBack() {
     var old = document.getElementById(BACK.id), h = location.hash || "", t = tabOf(h);
     if (BACK.tab && (t !== BACK.tab || atFront(h))) { BACK.tab = null; BACK.from = ""; }
     var tab = BACK.tab, from = BACK.from;
     if (!tab && commonsView(h)) { tab = tabOf(h); from = "commons"; }
+    if (from === "commons" && ALSO_JOBS.test(h.replace(/^#/, ""))) from = "commons-jobs";
     if (!tab) { watchBack(null); if (old) old.parentNode.removeChild(old); return null; }
     var pane = document.getElementById("tab-" + tab);
     if (!pane) return null;
@@ -3561,8 +3565,10 @@
     if (old && old.parentNode && pane.contains(old) && old.getAttribute("data-back") === from) return old;
     if (old && old.parentNode) old.parentNode.removeChild(old);
     ensureBackCss();
-    var link = from === "jobs" ? a("#commons/jobs", "Back to Priority List") : a("#commons", "Back to CPL Commons");
-    var nav = el("nav", { id: BACK.id, cls: "cpl-back-needs", "data-back": from, "aria-label": from === "jobs" ? "Back to the Commons Priority List" : "Back to the CPL Commons" }, [link]);
+    var links = from === "jobs" ? [a("#commons/jobs", "Back to Priority List")] : [a("#commons", "Back to CPL Commons")];
+    if (from === "commons-jobs") links.push(document.createTextNode(" · "), a("#commons/jobs", "Back to Priority List"));
+    var nav = el("nav", { id: BACK.id, cls: "cpl-back-needs", "data-back": from, "aria-label": from === "jobs" ? "Back to the Commons Priority List"
+      : from === "commons-jobs" ? "Back to the CPL Commons or its Priority List" : "Back to the CPL Commons" }, links);
     var main = pane.querySelector(":scope > .main-container");
     pane.insertBefore(nav, main || pane.firstChild);
     return nav;
