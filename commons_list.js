@@ -125,6 +125,11 @@
 //                      cells are plain text.
 //   uncounted(id)      true while a filter's data is unread (the Exhibits List's suggested folds before the AI sort's
 //                      file): its word shows no count, never a 0 a reader takes for empty (S343).
+//   quiet, noSelect, plainTitle, filterSelect: the Library's quieter List (Sam's approved mock, 2026-12-02). quiet
+//                      draws the count alone over the table (no sort line or tool words), no filter box under each
+//                      header, and an up or down arrow on the sorted column; noSelect drops the select box per row;
+//                      plainTitle makes the title bold text and every cell plain (the row's words from titleSubs act);
+//                      filterSelect ({ label }) draws the filter words as one labelled select.
 // The engine owns three filter ids whatever the spec: "selected" (the rows ticked this visit), and "suggested" and
 // "changed" when the spec sets those hooks. The filter words refresh with the table, so a save moves their counts.
 //
@@ -146,7 +151,8 @@
     var N = Object.assign({ many: "rows", region: "Every row, A to Z", keyHeader: "Key", file: "list",
       placeholder: "Find", findLabel: "Find in the list" }, S.noun || {});
     var G = S.groups || null, NO_GROUP = (G && G.none) || "_NO_GROUP";
-    var NBOX = S.flag ? 2 : 1, HAS_EDIT = !!S.edit;
+    // noSelect: no select box per row (the Library, Sam's mock of 2026-12-02); the flag box keeps its own column.
+    var SEL = !S.noSelect, NBOX = (SEL ? 1 : 0) + (S.flag ? 1 : 0), HAS_EDIT = !!S.edit;
     // editByRow: Edit sits beside the select box, and a press anywhere on a row opens its edit row and its panel.
     var EDIT_LEAD = HAS_EDIT && !!S.editByRow, LEAD = NBOX + (EDIT_LEAD ? 1 : 0), EDIT_LEAD_PX = 56;
 
@@ -325,6 +331,22 @@
     }
     function listFilterBar() {
       var L = listState(), n = listFilterCounts();
+      // filterSelect: the filter words as one labelled select (the Library's quieter top, Sam's mock of 2026-12-02).
+      if (S.filterSelect) {
+        var sid = P + "fsel", sel = el("select", { id: sid, cls: P + "in" });
+        S.filters.forEach(function (f) {
+          var o = el("option", { value: f[0], text: f[1] + (n[f[0]] != null ? " (" + fmt(n[f[0]]) + ")" : "") });
+          if (f[0] === L.f) o.selected = true;
+          sel.appendChild(o);
+        });
+        sel.addEventListener("change", function () {
+          L.f = sel.value; L.limit = LIST_LIMIT;
+          var p = S.onFilter ? S.onFilter(L.f, api) : null;
+          var again = function () { render(); var x = document.getElementById(sid); if (x) x.focus(); };
+          if (p && p.then) p.then(again, again); else again();
+        });
+        return el("div", { cls: P + "filters " + P + "fselwrap", id: P + "filters" }, [el("label", { "for": sid, text: S.filterSelect.label || "Filter" }), sel]);
+      }
       var fl = el("div", { cls: P + "filters", id: P + "filters", role: "group", "aria-label": "Show" });
       // The address names this filter and it is the one shown: the arrival landed (the click-through test reads it).
       var arr0 = arrivalFilter();
@@ -708,7 +730,7 @@
       var sumW = C.reduce(function (a, c) { return a + c.w; }, 0) || 1;
       var editW = HAS_EDIT ? EDIT_PCT : 0, share = (100 - 3 * nb - editW) / sumW;
       var minPx = Math.round(sumW * MIN_PX_PER_W) + boxW + (HAS_EDIT ? EDIT_MIN_PX : 0);
-      var lead = [el("col", { style: "width:32px" })].concat(S.flag ? [el("col", { style: "width:32px" })] : [])
+      var lead = (SEL ? [el("col", { style: "width:32px" })] : []).concat(S.flag ? [el("col", { style: "width:32px" })] : [])
         .concat(EDIT_LEAD ? [el("col", { style: "width:" + (L.widths ? EDIT_LEAD_PX + "px" : editW + "%") })] : []);
       var cols = el("colgroup", null, lead.concat(C.map(function (c, i) {
         return el("col", { style: "width:" + (L.widths ? L.widths[i] + "px" : (Math.round(c.w * share * 100) / 100) + "%") }); }))
@@ -719,13 +741,15 @@
         shown.forEach(function (r) { if (allBox.checked) L.sel[K(r)] = true; else delete L.sel[K(r)]; });
         redrawList(); var b = document.getElementById(P + "selall"); if (b) b.focus();
       });
-      var headRow = el("tr", null, [el("th", { scope: "col", cls: P + "box" }, [allBox])]
+      var headRow = el("tr", null, (SEL ? [el("th", { scope: "col", cls: P + "box" }, [allBox])] : [])
         .concat(S.flag ? [el("th", { scope: "col", cls: P + "box", text: "Flag" })] : [])
         .concat(EDIT_LEAD ? [el("th", { scope: "col" }, [el("span", { cls: CL.vh, text: "Edit" })])] : []).concat(C.map(function (c, i) {
         var lvs = sortLevels(L), lvIdx = -1; lvs.forEach(function (x, k) { if (x.col === i) lvIdx = k; });
         var on = lvIdx > -1, up = on && lvs[lvIdx].dir > 0;
+        var sortWords = !on ? "" : (lvs.length > 1 ? " (" + (lvIdx + 1) + ")" : "") + ((c.n || c.sortBy) ? (up ? ", low to high" : ", high to low") : (up ? ", A to Z" : ", Z to A"));
+        // quiet: the sorted column shows an up or down arrow, and its words stay for a screen reader (Sam's mock, 2026-12-02).
         var b = el("button", { type: "button", cls: P + "sort", title: "Press to sort by this column; Shift and press to sort within the sort already set" },
-          [c.h + (!on ? "" : (lvs.length > 1 ? " (" + (lvIdx + 1) + ")" : "") + ((c.n || c.sortBy) ? (up ? ", low to high" : ", high to low") : (up ? ", A to Z" : ", Z to A")))]);
+          S.quiet ? [c.h + (on ? (up ? " \u2191" : " \u2193") : ""), on ? el("span", { cls: CL.vh, text: sortWords }) : null] : [c.h + sortWords]);
         b.addEventListener("click", function (e) {
           L.ai = false;
           // A press makes the sort the person's own: it starts from the sort on screen and holds for the visit.
@@ -738,7 +762,7 @@
         });
         return el("th", { scope: "col", "aria-sort": lvIdx === 0 ? (up ? "ascending" : "descending") : "none" }, [b, listGrip(i, c.h)]);
       })).concat(HAS_EDIT && !EDIT_LEAD ? [el("th", { scope: "col" }, [el("span", { cls: CL.vh, text: "Edit" })])] : []));
-      var filterRow = el("tr", { cls: P + "cf" }, [el("td")].concat(S.flag ? [el("td")] : []).concat(EDIT_LEAD ? [el("td")] : []).concat(C.map(function (c, i) {
+      var filterRow = el("tr", { cls: P + "cf" }, (SEL ? [el("td")] : []).concat(S.flag ? [el("td")] : []).concat(EDIT_LEAD ? [el("td")] : []).concat(C.map(function (c, i) {
         var inp = el("input", { type: "search", cls: P + "in " + P + "cfin", id: P + "cf-" + i, autocomplete: "off",
           "aria-label": "Filter " + c.h, placeholder: "Filter" });
         inp.value = L.cf[i] || "";
@@ -748,7 +772,8 @@
         });
         return el("td", null, [inp]);
       })).concat(HAS_EDIT && !EDIT_LEAD ? [el("td")] : []));
-      var thead = el("thead", null, [headRow, filterRow]);
+      // quiet: no filter box under each header; the finder and the one filter carry it.
+      var thead = el("thead", null, S.quiet ? [headRow] : [headRow, filterRow]);
       var body = el("tbody");
       var aiOn = !!(G && L.ai && L.aiData), gi = aiOn ? (L.gi || listGroupIndex()) : null, sgByGroup = {};
       var bi = !gi && bandsOn() ? bandIndex() : null;
@@ -806,7 +831,7 @@
         var rowTr = el("tr", { cls: [L.sel[rk] ? P + "sel" : "", flagged ? P + "flagged" : "", EDIT_LEAD ? P + "rowedit" : "",
           EDIT_LEAD && L.edit === rk ? P + "editing" : "", isCur ? P + "cur" : ""].filter(Boolean).join(" ") || null,
           "aria-current": isCur ? "true" : null },
-          [el("td", { cls: P + "box" }, [selBox])].concat(S.flag ? [el("td", { cls: P + "box" }, [flagBox])] : [])
+          (SEL ? [el("td", { cls: P + "box" }, [selBox])] : []).concat(S.flag ? [el("td", { cls: P + "box" }, [flagBox])] : [])
           .concat(EDIT_LEAD ? [el("td", { cls: P + "box" }, [editBtn])] : []).concat([titleTd]).concat(C.slice(1).map(function (c, k) {
           var v = c.v(r), t = c.n ? (v == null ? "" : fmt(v) + (c.suffix || "")) : v;
           var td = el("td", { cls: c.n ? P + "n" : null, title: t ? String(t) : null });
@@ -836,8 +861,12 @@
       // scrollable, scannable view I need"). Unwrapped, each cell keeps one line and shows the rest on hover.
       var wrapBtn = word("Wrap text", function () { L.wrap = !L.wrap; redrawList(); var b = document.getElementById(P + "wrap"); if (b) b.focus(); },
         { id: P + "wrap", "aria-pressed": L.wrap ? "true" : "false" });
-      var out = el("div", null, [el("div", { cls: P + "count" }, [el("span", { cls: CL.muted + " " + CL.small, text: fmt(rows.length) + " " + N.many +
-        (rows.length > shown.length ? ", the first " + fmt(shown.length) + " shown" : "") }),
+      var countWords = el("span", { cls: CL.muted + " " + CL.small, id: P + "countline", text: fmt(rows.length) + " " + N.many +
+        (rows.length > shown.length ? ", the first " + fmt(shown.length) + " shown" : "") });
+      // quiet (the Library, Sam's mock of 2026-12-02): the count alone above the table, no row of tool words.
+      var out = S.quiet ? el("div", null, [el("div", { cls: P + "count" }, [countWords]),
+        (function () { var pn = listPanel(); return pn ? el("div", { cls: P + (S.panel.below ? "stackb" : "split") }, [region, pn]) : region; })()])
+        : el("div", null, [el("div", { cls: P + "count" }, [countWords,
         el("span", { cls: CL.muted + " " + CL.small, id: P + "selcount", text: listSelWords() }),
         el("span", { cls: CL.note + " " + CL.small, id: P + "cellnote", role: "status", text: L.cellNote || "", hidden: L.cellNote ? null : "" }),
         el("span", { cls: CL.muted + " " + CL.small, id: P + "sortline", text: aiOn && G.sortLine
@@ -1332,6 +1361,13 @@
        drill downs for on click?"; "build the open in detail as you propose"). A second press closes it. */
     function listOpener(r, col, text, isOpen) {
       var L = listState();
+      // plainTitle: the title is bold text and no cell is a control; the row's own words act (the Library's Open,
+      // Publish and Replace with a new version, from titleSubs; Sam's mock of 2026-12-02: "Title is bold and is not
+      // clickable").
+      if (S.plainTitle) {
+        var cc = listCols()[col].cell ? (listCols()[col].cell(r, el) || [text]) : [text];
+        return col === 0 ? el("b", { cls: P + "tplain" }, cc) : el("span", { cls: P + "cell" }, cc);
+      }
       // open(r): the title opens the row's own view (CPL Pathways: a program opens its pathway full width), and a List
       // with no drawer hook shows its other cells as plain text.
       if (S.open && col === 0) {

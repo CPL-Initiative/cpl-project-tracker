@@ -116,7 +116,9 @@
   // place the whole team can open; drafts go in a Drafts folder inside it.
   var LIBRARY_FOLDER = "https://studentrcc.sharepoint.com/:f:/r/sites/MilitaryArticulationPlatform/Shared%20Documents/CCCCO/AI/CPLLibrary";
 
-  var KIND = { visual: "Visual", deck: "Deck", film: "Film", document: "Document", spreadsheet: "Spreadsheet" };
+  // Kind reads "Video" for a film everywhere in the interface (Sam, 2026-12-02, relayed by COBIx); the database value
+  // stays kind = film.
+  var KIND = { visual: "Visual", deck: "Deck", film: "Video", document: "Document", spreadsheet: "Spreadsheet" };
   var FOR_KIND = { college: "College", district: "District", agency: "Agency", vendor: "Vendor", co: "Chancellor's Office", other: "Other" };
   var FOR_PLURAL = { college: "Colleges", district: "Districts", agency: "Agencies", vendor: "Vendors", co: "Chancellor's Office", other: "Other" };
   var FOR_ORDER = ["college", "district", "agency", "vendor", "co", "other"];
@@ -178,12 +180,16 @@
     // current cards you have can be the sidebar details like in the Commons"): commons_list.js draws it from LIST_SPEC;
     // ls is its state for the visit, engine the instance.
     // Last modified first, as the Cards are (Sam, 2026-11-05: "sort the items in the Library by modified date descending").
-    ls: { sort: [{ col: 5, dir: -1 }] }, engine: null, listLoading: false, listErr: null, boxOpen: false,
+    ls: { sort: [{ col: 5, dir: -1 }], wrap: true }, engine: null, listLoading: false, listErr: null, boxOpen: false,
     // Publish now, per record, for the visit only: { busy, started, said, err, link }.
     pubNow: {},
     // The publishing model (#3560): checks by record and version key (null until read, false when the table is absent),
     // the division settings read, the Public confirmation open on one card ({ id, pics }), and the Template filter.
-    checks: null, settings: {}, pubAsk: null, tpl: false
+    checks: null, settings: {}, pubAsk: null, tpl: false,
+    // The bottom bar (Sam's approved mock, 2026-12-02): the piece open in it and its mode (view, publish, replace), its
+    // height once dragged, the taller full-page bar, the Publish step's fields, the job whose progress it shows, the
+    // piece a draft is being made for, and the Cards' one filter.
+    bar: null, barH: null, full: false, pubDraft: null, pubFields: null, job: null, drafting: null, cfilter: "all", pubOnly: false
   };
 
   // ── storage + headers ───────────────────────────────────────────────────────
@@ -417,11 +423,16 @@
         R + " .libl-split > .libl-wrap," + R + " .libl-split > .libl-panel{box-sizing:border-box;height:var(--lib-fill-h,calc(100dvh - 160px));max-height:var(--lib-fill-h,calc(100dvh - 160px));}" +
         R + " .libl-split > .libl-panel{position:relative;top:auto;}" +
       "}",
-      R + " .lib-lede{margin:0 0 14px;font-size:1.02rem;max-width:var(--cpl-measure,none);}",
-      R + " .lib-views{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 14px;}",
-      R + " .lib-views button{background:none;border:0;padding:0 2px;min-height:24px;font:inherit;font-weight:600;color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;cursor:pointer;}",
-      R + " .lib-views button[aria-pressed='true']{color:var(--text-strong);text-decoration-thickness:2px;}",
-      R + " h2.lib-h.lib-top{font-size:clamp(1.5rem,3vw,1.9rem);margin:0 0 6px;}",
+      // View tabs (Sam's mock, 2026-12-02): real tabs in the Chancellor's Office muted gold, the selected one deeper with
+      // a cobalt top accent; dark blue words, normal weight, no underline.
+      R + " .lib-views{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;margin:0 0 12px;border-bottom:1px solid var(--border);}",
+      R + " .lib-views button{position:relative;margin:0 0 -1px;padding:6px 12px;min-height:24px;font:inherit;font-weight:400;color:var(--lib-tab-ink);text-decoration:none;cursor:pointer;" +
+        "background:var(--lib-tab-bg);border:1px solid var(--border);border-top:2px solid var(--border);border-radius:6px 6px 0 0;}",
+      R + " .lib-views button[aria-pressed='true']{background:var(--lib-tab-on);border-top-color:var(--cobalt);border-bottom-color:var(--lib-tab-on);}",
+      R + " .lib-views button:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}",
+      R + " .lib-memlink{align-self:center;display:inline-flex;align-items:center;min-height:24px;margin:0 0 4px 12px;color:var(--accent-link);text-decoration:none;}",
+      R + " .lib-memlink:hover," + R + " .lib-memlink:focus-visible{text-decoration:underline;}",
+      R + " h2.lib-h.lib-top{font-size:32px;line-height:1.2;margin:0 0 12px;}",
       R + " h2.lib-h{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--text-strong);font-size:1.25rem;line-height:1.25;margin:0;text-wrap:balance;}",
       // Compact count boxes (Sam, 2026-10-29: "you can shrink these metric boxes to save real
       // estate"): the count and its words on one line, two groups side by side.
@@ -560,7 +571,7 @@
       R + " ol.lib-steps li.now{border-color:var(--cobalt);color:var(--cobalt);background:var(--surface-subtle);}",
       R + " .lib-progress{margin:10px 0 0;}",
       R + " .lib-progress .lib-bar{display:block;width:100%;max-width:var(--cpl-measure,none);height:6px;margin:8px 0 0;accent-color:var(--cobalt);}",
-      R + " @media (prefers-reduced-motion:reduce){.lib-progress .lib-bar{animation:none;}}",
+      "@media (prefers-reduced-motion:reduce){" + R + " .lib-progress .lib-bar{animation:none;}}",
       R + " textarea.lib-brief{width:100%;min-height:170px;margin-top:10px;font:inherit;font-size:.88rem;color:var(--text-body);background:var(--surface-subtle);border:1px solid var(--border-strong);border-radius:6px;padding:8px 10px;}",
       R + " .lib-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}",
       // Regenerate: the request's state under the card, and the documents a piece is built from.
@@ -670,6 +681,80 @@
       R + " .lib-piece .lib-chips{margin:0;flex:1 1 220px;}",
       R + " .lib-pieceacts{display:flex;flex-wrap:wrap;gap:6px 12px;}",
       R + " .lib-proj{grid-template-columns:minmax(0,1fr);}",
+      // ── Sam's approved mock (2026-12-02) ──
+      // One common size: all ordinary text is 13px; the Library title alone stays large. A remediation slide keeps the
+      // sizes its own file drew.
+      R + "{font-size:var(--lib-fs);--lib-fs:13px;--lib-row-font:13px;--lib-row-lh:1.45;}",
+      R + " :not(.lib-top):not([style*=cqw]){font-size:var(--lib-fs) !important;}",
+      // Everything clickable is normal-weight cobalt; underlined only where it opens a bar.
+      R + " .lib-word{font-weight:400;color:var(--accent-link);}",
+      R + " .lib-copy{display:inline-flex;align-items:center;min-height:24px;padding:0 2px;background:none;border:0;font:inherit;font-weight:400;color:var(--accent-link);text-decoration:none;cursor:pointer;}",
+      R + " .lib-copy:hover," + R + " .lib-copy:focus-visible{text-decoration:underline;}",
+      R + " .lib-toast{color:var(--text-strong);animation:lib-toast 2s ease forwards;}",
+      R + " .lib-toast:empty{display:none;}",
+      "@keyframes lib-toast{0%{opacity:0}8%{opacity:1}70%{opacity:1}100%{opacity:0}}",
+      // Find a document: a box that takes a typed search, a dropped file, or Browse to attach inside it.
+      R + " .lib-find{display:grid;gap:4px;flex:2 1 220px;min-width:0;}",
+      R + " .lib-find > label{color:var(--text-muted);}",
+      R + " .lib-findbox{position:relative;display:flex;align-items:center;min-width:0;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface-opaque);}",
+      R + " .lib-findbox input[type=search]{flex:1 1 auto;width:100%;min-width:0;box-sizing:border-box;border:0;background:transparent;padding-right:150px;}",
+      R + " .lib-findbox .lib-browse{position:absolute;right:10px;top:50%;transform:translateY(-50%);white-space:nowrap;}",
+      R + " .lib-find.over .lib-findbox{border:2px solid var(--cobalt);background:color-mix(in srgb,var(--cobalt) 8%,var(--surface-opaque));}",
+      R + " .lib-dropmsg{display:none;margin:0;color:var(--text-strong);}",
+      R + " .lib-find.over .lib-dropmsg{display:block;}",
+      R + " .lib-top-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:0 0 8px;}",
+      R + " .lib-onefilter{display:grid;gap:4px;flex:1 1 160px;min-width:0;}",
+      R + " .lib-onefilter label{color:var(--text-muted);}",
+      R + " .lib-morefilters{margin:4px 0 8px;}",
+      R + " .lib-morefilters>summary{cursor:pointer;color:var(--accent-link);min-height:24px;}",
+      // The List: full width, titles wrap, a pale cobalt header strip, the first column left and the rest centered.
+      R + " .libl-bar{flex-wrap:wrap;align-items:flex-end;}",
+      R + " .libl-fselwrap{display:grid;gap:4px;flex:1 1 160px;min-width:0;}",
+      R + " .libl-fselwrap label{color:var(--text-muted);}",
+      R + " .libl-table thead th{background:var(--lib-head-bg);color:var(--text-strong);border-bottom:1px solid var(--border);}",
+      R + " .libl-table th," + R + " .libl-table td{text-align:center;}",
+      R + " .libl-table th:first-child," + R + " .libl-table td:first-child{text-align:left;}",
+      R + " .libl-sort{color:var(--accent-link);text-decoration:none;font-weight:400;}",
+      R + " .libl-tplain{font-weight:700;color:var(--text-strong);}",
+      R + " .lib-rowacts{display:flex;flex-wrap:wrap;gap:2px 12px;margin:4px 0 0;}",
+      R + " .lib-grouped{margin:0;color:var(--text-muted);}",
+      R + " table.lib-versions thead th{background:var(--lib-head-bg);color:var(--text-strong);text-transform:none;letter-spacing:0;}",
+      R + " table.lib-versions th," + R + " table.lib-versions td{text-align:center;}",
+      R + " table.lib-versions th:first-child," + R + " table.lib-versions td:first-child{text-align:left;}",
+      R + " .lib-rules{margin:0;}",
+      R + " .lib-rules>summary{cursor:pointer;color:var(--text-muted);min-height:24px;}",
+      R + " .lib-rules[open]{display:grid;gap:8px;}",
+      // The bottom bar: slides up over the page's foot, about half the window, resizable; the list stays above it.
+      R + ".lib-hasbar{padding-bottom:var(--lib-bar-h,50vh);}",
+      R + " .lib-bbar," + R + " .lib-fbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;flex-direction:column;min-width:0;box-sizing:border-box;" +
+        "background:var(--surface-opaque);color:var(--text-body);border-top:1px solid var(--border-strong);box-shadow:0 -6px 18px color-mix(in srgb,var(--text-strong) 14%,transparent);}",
+      R + " .lib-bbar{height:var(--lib-bar-h,50vh);min-height:160px;max-height:92vh;}",
+      R + " .lib-fbar{height:90vh;z-index:901;}",
+      R + " .lib-bgrip{flex:0 0 12px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;background:var(--surface-subtle);}",
+      R + " .lib-bgrip::after{content:'';width:40px;height:3px;border-radius:2px;background:var(--border-strong);}",
+      R + " .lib-bgrip:focus-visible{outline:2px solid var(--focus-ring);outline-offset:-2px;}",
+      R + " .lib-bhead{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 16px;border-bottom:1px solid var(--border);}",
+      R + " .lib-bt{flex:1 1 200px;margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--text-strong);overflow-wrap:anywhere;line-height:1.2;}",
+      R + " .lib-bacts{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;}",
+      R + " .lib-bnote{margin:0;padding:8px 16px 0;}",
+      R + " .lib-bbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:12px 16px 72px;display:grid;gap:10px;align-content:start;}",
+      R + " .lib-bbody p{margin:0;}",
+      R + " .lib-bwords{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;}",
+      R + " .lib-bpanel{display:grid;gap:10px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-subtle);}",
+      R + " .lib-bpanel .lib-grid{grid-template-columns:minmax(0,1fr);}",
+      R + " .lib-bprev{margin:0;display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:4px 12px;}",
+      R + " .lib-bprev dt{color:var(--text-muted);}",
+      R + " .lib-bprev dd{margin:0;overflow-wrap:anywhere;}",
+      R + " .lib-warn{color:var(--crimson);}",
+      R + " .lib-job{display:grid;gap:6px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-subtle);}",
+      R + " .lib-jobstep{color:var(--text-strong);}",
+      R + " .lib-meter{height:8px;border:1px solid var(--border-strong);border-radius:4px;overflow:hidden;background:var(--surface-opaque);}",
+      R + " .lib-meter > span{display:block;height:100%;background:var(--cobalt);transition:width .15s linear;}",
+      R + " .lib-doc{width:100%;min-height:60vh;border:1px solid var(--border);border-radius:6px;background:var(--surface-subtle);}",
+      R + " video.lib-doc{min-height:0;max-height:70vh;}",
+      R + " .lib-compact{grid-template-columns:minmax(0,1fr);}",
+      "@media (max-width:560px){" + R + " .lib-bbar{max-height:92vh;}" + R + " .lib-bprev{grid-template-columns:minmax(0,1fr);}" +
+        R + " .lib-findbox input[type=search]{padding-right:130px;}}",
       "@media (prefers-reduced-motion:reduce){" + R + " *{transition:none!important;animation:none!important;}}"
     ].join("\n");
     var st = document.createElement("style");
@@ -792,6 +877,7 @@
     if (state.status !== "all" && (r.status || "unset") !== state.status) return false;
     if (state.flag && flagsOf(r).indexOf(state.flag) < 0) return false;
     if (state.tpl && !r.template) return false;
+    if (state.pubOnly && !r.public_listed) return false;
     if (state.madeFor !== "all" && (r.for_kind || "unset") !== state.madeFor) return false;
     if (state.forName !== "all" && (r.for_name || "") !== state.forName) return false;
     if (state.q.trim()) {
@@ -885,7 +971,9 @@
         vs.map(function (v) {
           var label = v.url && /^https:\/\//.test(v.url)
             ? '<a href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.label) + "</a>" : esc(v.label);
-          return '<tr><th scope="row">' + label + "</th><td>" + esc(filedWhen(v)) + "</td><td>" + esc(v.size || "") + "</td><td>" + esc(v.status || "") + "</td></tr>";
+          // The current file is marked Current (Sam's mock, 2026-12-02); earlier ones stay listed under it.
+          var cur = v === currentVersion(r);
+          return '<tr' + (cur ? ' class="lib-vcur"' : "") + '><th scope="row">' + label + (cur ? " \u00b7 Current" : "") + "</th><td>" + esc(filedWhen(v)) + "</td><td>" + esc(v.size || "") + "</td><td>" + esc(cur ? "Current" : v.status || "") + "</td></tr>";
         }).join("") + "</tbody></table></div></dd>";
     }
     html += "</dl>";
@@ -964,7 +1052,7 @@
   }
   // The check run lists a passing piece only when it holds a public summary a person typed (#3581 second read): it
   // never copies the internal summary or the title, so a waiting piece without one says so.
-  var NEEDS_SUMMARY = "Its accessibility check passed. The Public Library lists it once it has a public summary: press Publish to Public Library and add one.";
+  var NEEDS_SUMMARY = "Its accessibility check passed. The Public Library lists it once it has a public summary: press Publish and add one.";
   function needsSummary(r, gate) { return waitsToList(r) && gate.ok && !String(r.public_summary || "").trim(); }
   // A piece waiting on its first check shows where it is (Sam, 2026-11-26: "when it is being check for accessibility, i
   // need a progress indicator...it's just been stuck there"). library-publish.yml checks on its schedule, every three
@@ -1080,6 +1168,7 @@
   }
   // What the form says: the summary typed, else the internal one (600 characters at most, the table's limit), and the topics.
   function readPubFields(r) {
+    if (state.pubFields && state.pubFields.id === r.id && !document.getElementById("lp-sum")) return state.pubFields;
     var sum = ((document.getElementById("lp-sum") || {}).value || "").trim() || String(r.summary || "").trim();
     var topics = ((document.getElementById("lp-topics") || {}).value || "").split(",")
       .map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 12);
@@ -1156,7 +1245,8 @@
       '<div class="lib-field"><label for="le-seen">Seen by</label><select id="le-seen">' +
       opt("", "Not set", r.seen_by || "") + opt("team", "Team", r.seen_by) + opt("colleges", "Colleges", r.seen_by) + opt("public", "Public", r.seen_by) + "</select></div>" +
       forFields("le", r) +
-      '<div class="lib-field wide"><label for="le-project">Project</label><input id="le-project" type="text" list="lib-projects" maxlength="200" value="' + esc(r.project || "") + '" placeholder="ELL IET CPL"><span class="lib-line">Pieces that share a project show as one card: a visual and the document it was built from, a deck and its script.</span></div>' +
+      // Grouped with (Sam, 2026-12-02): the label for cpl_library.project, a free-text field; the column keeps its name.
+      '<div class="lib-field wide"><label for="le-project">Grouped with</label><input id="le-project" type="text" list="lib-projects" maxlength="200" value="' + esc(r.project || "") + '" placeholder="ELL IET CPL"><span class="lib-line">Pieces that share a name are grouped with each other: a visual and the document it was built from, a deck and its script. The List and the Cards show it as Grouped with.</span></div>' +
       '<div class="lib-field wide"><label for="le-url">Link to the file</label><input id="le-url" type="url" value="' + esc(r.url || "") + '" placeholder="https://studentrcc.sharepoint.com/..."></div>' +
       knowledgeFields("le", r) +
       (publishingReady() ? '<div class="lib-field wide"><label class="lib-check" for="le-template"><input type="checkbox" id="le-template"' + (r.template ? " checked" : "") +
@@ -1173,13 +1263,11 @@
 
   // The card's side column (Version 22): Open, Copy link, Publish to Public Library and Details, as words. Revise and
   // its next steps sit under the card's text (stateBlock); Edit lives in Details, beside the record it edits.
-  function sideWords(r, withOpen) {
+  // Sam's mock (2026-12-02): Open brings the piece up in the bar at the bottom of the page, Publish opens the Publish
+  // step there, and Replace with a new version sits beside them; Copy link lives in the bar.
+  function sideWords(r) {
     var open = !!state.open[r.id];
-    var acts = r.url
-      ? (withOpen ? '<a class="lib-word" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open<span class="lib-vh"> ' + esc(r.title) + "</span></a>" : "") +
-        word("data-copy", r.id, "Copy link")
-      : draftsOnCard(r) ? "" : word("data-file", r.id, "File it", r.remediation === "remediated");
-    if (r.url && !r.public_listed && (!waitsToList(r) || publicGate(r).ok) && !isNewPiece(r)) acts += word("data-pubtop", r.id, "Publish to Public Library");
+    var acts = rowWords(r) + (r.url || draftsOnCard(r) ? "" : word("data-file", r.id, "File it", r.remediation === "remediated"));
     acts += '<button type="button" class="lib-word" data-toggle="' + esc(r.id) + '" aria-expanded="' + open + '" aria-controls="lib-d-' + esc(r.id) + '">' + (open ? "Hide details" : "Details") + "</button>";
     return acts;
   }
@@ -1188,11 +1276,12 @@
     return flagsOf(r).filter(function (f) { return f !== "ready" && f !== "regen" && f !== "refresh"; });
   }
   function item(r) {
+    if (inBar(r)) return compactCard(r, "lib-item");
     var open = !!state.open[r.id];
     var fl = cardFlags(r);
     var kicker = [KIND[r.kind] || r.kind, fmtDate(r.made_on)];
     if (r.version) kicker.push(/^\d+$/.test(r.version) ? "Version " + r.version : r.version);
-    var acts = sideWords(r, true);
+    var acts = sideWords(r);
     var size = sizeWord(r);
     var chips = chip(r.status ? statusWord(r) : "Status: Not set", !r.status) +
       (r.public_listed ? chip("In the Public Library") : "") + (r.template ? chip("Template") : "") +
@@ -1200,7 +1289,8 @@
       (r.home === "not_filed" ? "" : chip(homeOf(r).label));
     return '<article class="lib-item' + (r.poster ? " has-thumb" : "") + '" aria-labelledby="lib-t-' + esc(r.id) + '">' + (r.poster ? thumb(r) : "") +
       '<div class="lib-body"><p class="lib-kicker">' + esc(kicker.filter(Boolean).join(" · ")) + "</p>" +
-      '<h3 class="lib-title" id="lib-t-' + esc(r.id) + '">' + esc(r.title) + (size ? ' <span class="lib-size">' + esc(size) + "</span>" : "") + "</h3>" +
+      '<h3 class="lib-title" id="lib-t-' + esc(r.id) + '">' + esc(r.title) + publicTag(r) + (size ? ' <span class="lib-size">' + esc(size) + "</span>" : "") + "</h3>" +
+      '<p class="lib-grouped">Grouped with: ' + esc(groupedWord(r)) + "</p>" +
       (r.for_kind ? '<p class="lib-for">Made for <b>' + esc(forKindWord(r)) + "</b>" + (r.for_name ? " \u00b7 For <b>" + esc(r.for_name) + "</b>" : "") + "</p>" : "") +
       (r.summary ? '<p class="lib-summary">' + esc(r.summary) + "</p>" : "") +
       '<ul class="lib-chips" aria-label="Record">' + chips + "</ul>" + waitLine(r) +
@@ -1325,7 +1415,7 @@
   function reviseBtn(r) {
     if (r.remediation === "in_remediation" && !r.url) return resumeBtn(r);
     return '<button type="button" class="lib-btn' + (regenState(r) ? "" : " primary") + '" data-revise="' + esc(r.id) + '">' +
-      (regenState(r) === "ready" ? "Ask for more changes" : "Revise and remediate") + '<span class="lib-vh"> ' + esc(r.title) + "</span></button>";
+      (regenState(r) === "ready" ? "Ask for more changes" : REDRAFT) + '<span class="lib-vh"> ' + esc(r.title) + "</span></button>";
   }
   // Finish remediation (S554; Sam, 2026-11-02: the team's remediations sat at In remediation with
   // "no intuitive way" to complete them). A remediation runs in this browser on the person's own
@@ -1406,17 +1496,17 @@
     rememberAuthor(by);
     var h = headers({ "Content-Type": "application/json" }), tok = reviewerToken();
     if (tok && !teamPhrase()) h.Authorization = "Bearer " + tok;
-    state.busy = true; sayOn(id, (lead ? lead + " " : "") + (isNewPiece(r) ? "Claude is drafting " + r.title + " from its brief and documents." : "Claude is drafting the changes to " + r.title + ".") + " This takes about a minute."); render(); focusState(id);
+    state.busy = true; state.drafting = id; sayOn(id, (lead ? lead + " " : "") + (isNewPiece(r) ? "Claude is drafting " + r.title + " from its brief and documents." : "Claude is drafting the changes to " + r.title + ".") + " This takes about a minute."); render(); focusState(id);
     return window.fetch(REVISE_DRAFT_URL, { method: "POST", headers: h, body: JSON.stringify({ id: id, by: by }) })
       .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j || {} }; }); })
       .then(function (o) {
-        state.busy = false;
+        state.busy = false; state.drafting = null;
         if (!o.ok) throw new Error((o.j.error || "The draft was not made.") + (o.j.summary ? " The model said: " + o.j.summary : ""));
         sayOn(id, "The draft is ready: " + (o.j.summary || "open it to read the changes.") +
           (o.j.google_closed && o.j.google_closed.length ? " Not opened (share it as Anyone with the link, then draft again): " + o.j.google_closed.join("; ") + "." : "") +
           (o.j.new_piece ? " Open it, then publish it to the Internal or the Public Library when it reads right." : o.j.replaces_now ? " It replaces the public copy in the next scheduled run." : " Open it, then Replace the public copy when it reads right."));
         return load().then(function () { focusState(id); });
-      }).catch(function (e) { state.busy = false; sayOn(id, e.message, true); render(); focusState(id); });
+      }).catch(function (e) { state.busy = false; state.drafting = null; sayOn(id, e.message, true); render(); focusState(id); });
   }
   // A draft from the card lives in cpl_library_drafts, behind the team phrase: read it and
   // open it as a page of its own in a new tab.
@@ -1915,9 +2005,9 @@
     if (r.remediation === "in_remediation" && !r.url) next.push(resumeBtn(r));
     else if (!rs && r.refresh_note) {
       line = esc("Changes to make: " + r.refresh_note);
-      next.push(word("data-revise", r.id, "Revise", true, r.title), requestWord(r, false));
+      next.push(word("data-revise", r.id, REDRAFT, true, r.title), requestWord(r, false));
     } else if (!rs) {
-      next.push(word("data-revise", r.id, "Revise", true, r.title));
+      next.push(word("data-revise", r.id, REDRAFT, true, r.title));
     } else if (rs === "waiting") {
       line = regenWords(r);
       if (canDraftHere(r)) {
@@ -1968,8 +2058,8 @@
     var head = isNew ? (mode === "fresh" ? "Draft " + r.title + " again, starting over from the brief" : "Changes to Draft " + draftNumber(r) + " of " + r.title)
       : mode === "more" ? "More changes to " + (pv ? "Version " + (pv + 1) + " (the draft)" : "the draft")
       : mode === "change" ? "Change what you asked for " + r.title
-      : mode === "fresh" ? "Revise " + r.title + ", starting over from " + (pv ? "Version " + pv : "the public copy")
-      : "Revise " + r.title + (pv ? ", Version " + pv : "");
+      : mode === "fresh" ? REDRAFT + ": " + r.title + ", starting over from " + (pv ? "Version " + pv : "the public copy")
+      : REDRAFT + ": " + r.title + (pv ? ", Version " + pv : "");
     var asked = [];
     (Array.isArray(g.earlier) ? g.earlier : []).forEach(function (x) { if (x && x.note) asked.push((x.requested_by || "The team") + ": " + x.note); });
     if (mode === "more" && r.refresh_note) asked.push((g.requested_by || "The team") + ", " + stamp(g.requested_at) + ": " + String(r.refresh_note).replace(/\u2026 The whole instructions are under Documents to work from\.$/, "\u2026"));
@@ -2582,7 +2672,7 @@
     return '<div class="lib-piecepick"><div><p class="lib-kicker">Already in the Library</p><p><b>' + esc(r.title) + "</b> · " + esc(pieceMeta(r)) + "</p></div>" +
       '<button type="button" class="lib-btn" data-unpiece="1">Clear<span class="lib-vh"> ' + esc(r.title) + "</span></button></div>" +
       '<fieldset class="lib-uses"><legend>What do you want to do with it?</legend>' +
-      (r.status === "requested" ? "" : row("revise", regenState(r) === "ready" ? "Ask for more changes to the draft" : "Revise and remediate this piece")) +
+      (r.status === "requested" ? "" : row("revise", regenState(r) === "ready" ? "Ask for more changes to the draft" : "Ask a session to redraft this piece")) +
       row("details", "Change its details: status, who sees it, who it is for, project, link") +
       row("background", "Use it as background for something new") + "</fieldset>" +
       (regenState(r) === "ready" && state.pieceUse === "revise" ? '<p class="lib-line" id="lc-more">' + esc(moreWords(r)) + "</p>" : "");
@@ -3703,6 +3793,7 @@
   }
 
   function devItem(r) {
+    if (inBar(r)) return compactCard(r, "lib-devitem");
     var b = r.brief || {};
     var at = STEPS.indexOf(r.status);
     var steps = STEPS.map(function (k, i) {
@@ -3715,7 +3806,7 @@
     // File it is the step the brief's paste names: it links the draft and moves the piece to Draft.
     acts += r.url ? '<a class="lib-btn" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open the draft</a>'
       : '<button type="button" class="lib-btn" data-file="' + esc(r.id) + '">File it</button>';
-    acts += '<button type="button" class="lib-btn" data-edittop="' + esc(r.id) + '">Edit record</button>';
+    acts += '<button type="button" class="lib-btn" data-edittop="' + esc(r.id) + '">Edit record</button>' + barOpenWord(r);
     if (r.status === "requested" && r.refresh_note) acts += requestBtn(r);
     return '<article class="lib-devitem" aria-labelledby="lib-t-' + esc(r.id) + '"><div>' +
       '<p class="lib-kicker">' + esc(kicker.join(" · ")) + "</p>" +
@@ -3742,75 +3833,21 @@
   }
 
   function registerRows(rows) { return rows.filter(function (r) { return !isDev(r); }); }
+  // List and Cards agree (Sam's mock, 2026-12-02): both count every piece, one per record. The Cards list each piece on
+  // its own card with Grouped with as metadata; pieces that share a name no longer fold into one card.
   function countLine(all) {
-    var rows = registerRows(all);
-    var shown = rows.filter(matches), gs = groups(shown);
-    return shown.length === rows.length
-      ? rows.length + (rows.length === 1 ? " piece" : " pieces") + " across " + gs.length + (gs.length === 1 ? " occasion" : " occasions")
-      : "Showing " + shown.length + " of " + rows.length + " pieces";
+    var rows = (all || []).filter(function (r) { return !r.retired_at; });
+    var shown = registerRows(rows).filter(matches).length + rows.filter(isDev).length;
+    return shown === rows.length ? rows.length + (rows.length === 1 ? " piece" : " pieces")
+      : "Showing " + shown + " of " + rows.length + " pieces";
   }
-  // Pieces that share a project draw as one card (Sam, 2026-10-28: "one card for a whole
-  // project"), at the place its first piece holds; a project of one keeps the plain card.
-  function units(rows) {
-    var out = [], at = {};
-    rows.forEach(function (r) {
-      var k = r.project ? String(r.project).trim() : "";
-      if (!k) { out.push(r); return; }
-      if (at[k] == null) { at[k] = out.length; out.push({ name: k, rows: [] }); }
-      out[at[k]].rows.push(r);
-    });
-    return out.map(function (u) { return u.rows && u.rows.length === 1 ? u.rows[0] : u; });
-  }
-  function kindsWord(rows) {
-    var ks = [];
-    rows.forEach(function (r) { var w = (KIND[r.kind] || r.kind || "").toLowerCase(); if (w && ks.indexOf(w) < 0) ks.push(w); });
-    if (!ks.length) return "";
-    var s = ks.length === 1 ? ks[0] : ks.slice(0, -1).join(", ") + " and " + ks[ks.length - 1];
-    return s.charAt(0).toUpperCase() + s.slice(1);
-  }
-  function pieceRow(r) {
-    var open = !!state.open[r.id];
-    var fl = cardFlags(r);
-    var meta = [KIND[r.kind] || r.kind];
-    if (r.version) meta.push(/^\d+$/.test(r.version) ? "Version " + r.version : r.version);
-    var name = r.url
-      ? '<a id="lib-t-' + esc(r.id) + '" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.title) + "</a>"
-      : '<b id="lib-t-' + esc(r.id) + '">' + esc(r.title) + "</b>";
-    var chips = chip(r.status ? statusWord(r) : "Status: Not set", !r.status) +
-      (r.public_listed ? chip("In the Public Library") : "") + (r.template ? chip("Template") : "") +
-      chip("Seen by: " + seenWord(r), !r.seen_by) +
-      (r.home === "not_filed" ? "" : chip(homeOf(r).label));
-    var acts = sideWords(r, false);
-    return '<li class="lib-piece"><div class="lib-piecehead"><span class="lib-piecename">' + name + " \u00b7 " + esc(meta.filter(Boolean).join(" \u00b7 ")) + "</span>" +
-      '<ul class="lib-chips" aria-label="Record">' + chips + "</ul>" +
-      '<span class="lib-pieceacts">' + acts + '<span class="lib-copyslot" id="lib-c-' + esc(r.id) + '"></span></span></div>' +
-      (fl.length ? '<ul class="lib-flags" aria-label="Needs attention">' + fl.map(function (f) { return "<li>" + esc(flagText(f, r)) + "</li>"; }).join("") + "</ul>" : "") +
-      stateBlock(r) +
-      '<div class="lib-details" id="lib-d-' + esc(r.id) + '"' + (open ? "" : " hidden") + ">" + (open ? details(r) : "") + "</div></li>";
-  }
-  function projectCard(u) {
-    // The visual leads (the mockup's order): it is what the rest was built for or from.
-    var rows = u.rows.filter(function (r) { return r.kind === "visual"; }).concat(u.rows.filter(function (r) { return r.kind !== "visual"; }));
-    var lead = rows[0];
-    var who = rows.filter(function (r) { return r.for_kind; })[0];
-    var latest = rows.map(modified).sort().pop();
-    var id = "lib-p-" + esc(lead.id);
-    var anyPublic = rows.some(function (r) { return r.public_listed; });
-    return '<article class="lib-item lib-proj" aria-labelledby="' + id + '">' +
-      // The count is a small label to the title's right, so the title holds the eye (Sam, 2026-11-05:
-      // "shrink the chip and put it to the right, so it doesn't get focus and the title is the focus").
-      '<div class="lib-body"><p class="lib-kicker">' + esc(["Project", latest ? "Updated " + fmtDate(latest) : ""].filter(Boolean).join(" \u00b7 ")) + "</p>" +
-      '<div class="lib-projhead"><h3 class="lib-title" id="' + id + '">' + esc(u.name) + "</h3>" +
-      '<span class="lib-projcount">' + rows.length + " pieces \u00b7 " + esc(kindsWord(rows).toLowerCase()) + "</span></div>" +
-      (anyPublic ? '<ul class="lib-chips" aria-label="Project"><li class="lib-chip">In the Public Library</li></ul>' : "") +
-      (who ? '<p class="lib-for">Made for <b>' + esc(forKindWord(who)) + "</b>" + (who.for_name ? " \u00b7 For <b>" + esc(who.for_name) + "</b>" : "") + "</p>" : "") +
-      (lead.summary ? '<p class="lib-summary">' + esc(lead.summary) + "</p>" : "") +
-      '<ul class="lib-pieces" aria-label="The pieces in ' + esc(u.name) + '">' + rows.map(pieceRow).join("") + "</ul></div></article>";
-  }
-  // ── The List view (commons_list.js), the card as its side panel ─────────────────────────────
-  var LIST_FILTERS = [["", "All"], ["ready", "Draft to review"], ["asked", "Changes asked"], ["replacing", "Replacing"],
+  // ── The List view (commons_list.js) ──────────────────────────────────────────────────────────
+  // One filter (Sam's mock, 2026-12-02: "one filter, and a count"): the workflow states and the public listing first,
+  // then the words the List carried before.
+  var LIST_FILTERS = [["", "All pieces"], ["st:draft", "Draft"], ["st:approved", "Approved"], ["public", "In the Public Library"],
+    ["ready", "Draft to review"], ["asked", "Changes asked"], ["replacing", "Replacing"],
     ["dev", "In development"], ["not_filed", "Not filed"], ["public_unset", "No audience set"], ["kb_note", "No KB note"],
-    ["in_remediation", "In remediation"], ["remediated", "Remediated"], ["public", "In the Public Library"], ["template", "Templates"], ["selected", "Selected"]];
+    ["in_remediation", "In remediation"], ["remediated", "Remediated"], ["template", "Templates"]];
   function standsWord(r) {
     var rs = regenState(r);
     if (r.status === "requested") return "Requested";
@@ -3826,21 +3863,26 @@
   function listRowsAll() {
     return (state.rows || []).filter(function (r) { return !r.retired_at; });
   }
+  function kindWord(r) { return KIND[r.kind] || r.kind || ""; }
+  // Grouped with (Sam, 2026-12-02): the free-text cpl_library.project, or None.
+  function groupedWord(r) { return r && r.project && String(r.project).trim() ? String(r.project).trim() : "None"; }
+  // Public is a tag on the title, never a Status value (Sam, 2026-12-02).
+  function publicTag(r) { return r && r.public_listed ? '<span class="lib-pubtag"> · Public</span>' : ""; }
   function listCols() {
     return [
-      // Six columns that fit COBI's window beside the side menu (no sideways scroll at desktop widths); who sees a
-      // piece reads in its panel and under the In the public library filter.
-      { h: "Title", w: 25, v: function (r) { return r.title; } },
-      { h: "Kind", w: 7, v: function (r) { return KIND[r.kind] || r.kind || ""; } },
-      { h: "Made for", w: 13, v: function (r) { return r.for_kind ? forKindWord(r) + (r.for_name ? ": " + r.for_name : "") : ""; } },
-      { h: "Where it stands", w: 13, v: standsWord },
-      { h: "Status", w: 6, v: function (r) { return r.status ? statusWord(r) : "Not set"; } },
-      { h: "Updated", w: 7, v: function (r) { return modified(r).slice(0, 10); } }
+      // Sam's mock (2026-12-02): Title, Grouped with, Kind, Made for, Status, Updated. Status is the workflow state.
+      { h: "Title", w: 30, v: function (r) { return r.title; } },
+      { h: "Grouped with", w: 14, v: groupedWord },
+      { h: "Kind", w: 8, v: kindWord },
+      { h: "Made for", w: 18, v: function (r) { return r.for_kind ? forKindWord(r) + (r.for_name ? ": " + r.for_name : "") : ""; } },
+      { h: "Status", w: 9, v: function (r) { return r.status ? statusWord(r) : "Not set"; } },
+      { h: "Updated", w: 9, v: function (r) { return modified(r).slice(0, 10); } }
     ];
   }
   function listPass(r, L) {
     var f = L.f, rs = regenState(r);
     if (!f) return true;
+    if (f.indexOf("st:") === 0) return r.status === f.slice(3);
     if (f === "ready") return rs === "ready";
     if (f === "asked") return rs === "waiting" || (!rs && !!r.refresh_note);
     if (f === "replacing") return rs === "approved";
@@ -3849,62 +3891,52 @@
     if (f === "template") return !!r.template;
     return flagsOf(r).indexOf(f) >= 0;
   }
+  // The piece's record inside the bottom bar: its state, its next step and its Details. The bar's head carries Open
+  // full page and Copy link, and its words carry Publish, so the record keeps File it and the brief.
   function panelCard(r) {
-    var kicker = [KIND[r.kind] || r.kind, fmtDate(r.made_on)];
+    var kicker = [kindWord(r), fmtDate(r.made_on)];
     if (r.version) kicker.push(/^\d+$/.test(r.version) ? "Version " + r.version : r.version);
     var size = sizeWord(r), fl = cardFlags(r);
-    var words = r.url
-      ? '<a class="lib-word" href="' + esc(r.url) + '" target="_blank" rel="noopener">Open<span class="lib-vh"> ' + esc(r.title) + "</span></a>" + word("data-copy", r.id, "Copy link")
-      : draftsOnCard(r) ? "" : word("data-file", r.id, "File it", r.remediation === "remediated");
-    if (r.url && !r.public_listed && (!waitsToList(r) || publicGate(r).ok) && !isNewPiece(r)) words += word("data-pubtop", r.id, "Publish to Public Library");
+    var words = r.url || draftsOnCard(r) ? "" : word("data-file", r.id, "File it", r.remediation === "remediated");
     if (r.status === "requested") words += word("data-brief", r.id, state.briefShown[r.id] ? "Copied. Copy again" : "Copy the brief", true);
     var chips = chip(r.status ? statusWord(r) : "Status: Not set", !r.status) + (r.public_listed ? chip("In the public library") : "") +
       chip("Seen by: " + seenWord(r), !r.seen_by) + (r.home === "not_filed" ? "" : chip(homeOf(r).label));
-    // The panel's bar names the piece; this heading carries the outline (h2 the tab, h3 the piece, h4 its parts).
+    var stands = standsWord(r);
+    // The bar's head names the piece; this heading carries the outline (h2 the tab, h3 the piece, h4 its parts).
     return '<div class="lib-pcard" id="lib-t-' + esc(r.id) + '"><h3 class="lib-vh">' + esc(r.title) + '</h3><p class="lib-kicker">' + esc(kicker.filter(Boolean).join(" · ")) + (size ? " · " + esc(size) : "") + "</p>" +
-      (r.project ? '<p class="lib-line">Project: ' + esc(r.project) + "</p>" : "") +
       (r.for_kind ? '<p class="lib-for">Made for <b>' + esc(forKindWord(r)) + "</b>" + (r.for_name ? " · For <b>" + esc(r.for_name) + "</b>" : "") + "</p>" : "") +
       (r.summary ? '<p class="lib-summary">' + esc(r.summary) + "</p>" : "") +
+      (stands ? '<p class="lib-line">Where it stands: ' + esc(stands) + "</p>" : "") +
       '<ul class="lib-chips" aria-label="Record">' + chips + "</ul>" + waitLine(r) +
       (fl.length ? '<ul class="lib-flags" aria-label="Needs attention">' + fl.map(function (f) { return "<li>" + esc(flagText(f, r)) + "</li>"; }).join("") + "</ul>" : "") +
-      '<div class="lib-next">' + words + '<span class="lib-copyslot" id="lib-c-' + esc(r.id) + '"></span></div>' +
+      (words ? '<div class="lib-next">' + words + '<span class="lib-copyslot" id="lib-c-' + esc(r.id) + '"></span></div>' : "") +
       (r.status === "requested" && state.briefShown[r.id] ? '<label class="lib-vh" for="lib-b-' + esc(r.id) + '">The brief to paste into a new session</label><textarea class="lib-brief" id="lib-b-' + esc(r.id) + '" readonly>' + esc(briefText(r)) + "</textarea>" : "") +
       stateBlock(r) +
       '<div class="lib-details" id="lib-d-' + esc(r.id) + '">' + details(r) + "</div></div>";
-  }
-  var LOOSE = "\u0002piece:";  // the key prefix for a piece in no project; never shown
-  function bandNewestFirst(k, members) {
-    var t = (members || []).reduce(function (m, r) { var x = Date.parse(modified(r)); return isNaN(x) || x < m ? m : x; }, -1);
-    return t < 0 ? "z" : String(9e15 - t).padStart(16, "0");
   }
   function listSpec() {
     return {
       prefix: "libl-", frPrefix: "libl-fr-",
       noun: { many: "pieces", region: "Every piece in the Library", keyHeader: "Title", file: "cpl-library",
-        placeholder: "Title, project, occasion, entity or file name", findLabel: "Find in the Library" },
+        placeholder: FIND_PLACEHOLDER, findLabel: "Find a document" },
       state: function () { return state.ls; },
       rows: listRowsAll, cols: listCols,
       key: function (r) { return r.id; }, title: function (r) { return r.title; },
       render: render, findWords: true,
+      // The quieter List (Sam's mock, 2026-12-02): the finder, one filter and a count over the table; the title bold and
+      // no control; Open, Publish and Replace with a new version on each row; no bands, so a piece in no group reads
+      // None in its Grouped with column; the newest change first.
+      quiet: true, noSelect: true, plainTitle: true, filterSelect: { label: "Filter" },
       filters: LIST_FILTERS, filterPass: listPass,
+      sortFor: function () { return [{ col: 5, dir: -1 }]; },
       hay: function (r) { return [r.title, r.project, r.occasion, r.file_name, r.summary, KIND[r.kind], r.made_by, r.version, r.for_name, forKindWord(r), standsWord(r)].join(" "); },
-      // The band holding the last-modified piece leads, as the Cards' project cards do (Sam, 2026-11-05: "the sort
-      // descending by modified date only partially works--ELL is not at the top of the list but was last modified").
-      // The engine runs bands A to Z on order(), so the newest time inverts into a fixed-width key; no time sorts last.
-      // A piece in no project takes a key of its own (Sam, 2026-11-06: "thing in the list are categorized as Not in a
-      // Project and pushed to the bottom of the list. Make every item or project sort descending by date modified
-      // initially"): the engine ranks keyless rows after every band, so a loose piece now sorts by its own modified date
-      // among the projects, under a Not in a project line wherever it falls.
-      bands: { key: function (r) { return r.project || LOOSE + r.id; }, by: "project", label: "Projects", none: "Not in a project",
-        order: bandNewestFirst,
-        name: function (k) { return k; }, facts: function (k, members) { return members.length + " pieces"; } },
-      panel: {
-        label: function (r) { return r.title; },
-        body: function (r) {
-          var d = document.createElement("div");
-          d.innerHTML = panelCard(r);
-          return [d];
-        }
+      titleSubs: function (r) {
+        var d = document.createElement("div");
+        d.className = "lib-rowacts";
+        d.innerHTML = rowWords(r);
+        var out = [d];
+        if (r.public_listed) { var t = document.createElement("span"); t.className = "lib-pubtag"; t.textContent = " · Public"; out.unshift(t); }
+        return out;
       }
     };
   }
@@ -3912,10 +3944,11 @@
     if (!state.engine && window.CPL_COMMONS_LIST) state.engine = window.CPL_COMMONS_LIST.create(listSpec());
     return state.engine;
   }
-  // Open a piece's row in the List: its panel beside the table, the filters cleared so the row is there.
+  // Open a piece in the bottom bar, the List's filters cleared so its row is there above it.
   function openInList(id) {
     var L = state.ls;
-    L.f = ""; L.q = ""; L.panel = id; L.open = null; L.edit = null;
+    L.f = ""; L.q = ""; L.open = null; L.edit = null;
+    openBar(id, "view");
   }
   function listHost() {
     if (window.CPL_COMMONS_LIST) return '<div id="lib-list" class="lib-list"></div>';
@@ -3933,11 +3966,11 @@
     var rows = registerRows(all);
     var shown = rows.filter(matches), gs = groups(shown);
     if (!rows.length) return '<p class="lib-empty">The Library is empty. Add the first piece under Create or Remediate a Document.</p>';
-    if (!shown.length) return '<p class="lib-empty">Nothing matches these filters. Clear the search or choose All.</p>';
+    if (!shown.length) return '<p class="lib-empty">Nothing matches these filters. Clear the search or choose All pieces.</p>';
     return gs.map(function (g, i) {
       return '<section class="lib-group" aria-labelledby="lib-g-' + i + '"><div class="lib-ghead"><h2 class="lib-h" id="lib-g-' + i + '">' + esc(g.name) +
         '</h2><span class="count">' + g.rows.length + (g.rows.length === 1 ? " piece" : " pieces") + "</span></div>" +
-        '<div class="lib-items">' + units(g.rows).map(function (u) { return u.rows ? projectCard(u) : item(u); }).join("") + "</div></section>";
+        '<div class="lib-items">' + g.rows.map(item).join("") + "</div></section>";
     }).join("");
   }
   // Typing in the search box repaints only the list, so the box keeps its caret.
@@ -3948,22 +3981,313 @@
     if (cnt) cnt.textContent = countLine(state.rows);
   }
 
+  // ── The bottom bar (Sam's approved mock, 2026-12-02) ─────────────────────────────────────────
+  // Open brings a piece up in a bar that slides up from the page's foot, about half the window and resizable; the list
+  // stays above it, another Open swaps what it shows, and Close puts the list back in full. Open full page lays a
+  // taller bar (about 90%) on top of it, never a new browser tab. Copy link copies the address this tab already opens
+  // for the view (viewFromHash), not a new route.
+  var REDRAFT = "Ask a session to redraft";
+  var FIND_PLACEHOLDER = "Find a document, or drop a file";
+  var COPY_TOAST = "Link copied to clipboard";
+  var TEAM_NOTE = "Team only until published. People need the phrase to open it.";
+  var SAFE_WORDS = "I was careful and only the appropriate staff contact details were included and no student data is included.";
+  var REPLACE_LATER = "The replace step ships in the next change to the Library. Until then, the link to the file stays in Edit details, and " +
+    REDRAFT + " sends the piece to a session to rewrite.";
+  var BAR_MIN = 160, BAR_STEP = 24;
+  var toastTimer = null;
+  function inBar(r) { return !!(r && state.bar && state.bar.id === r.id); }
+  function pageLink() {
+    var l = window.location;
+    return l.origin + l.pathname + l.search + viewHash(state.view);
+  }
+  function barWord(attr, id, label, title) {
+    return '<button type="button" class="lib-word" ' + attr + '="' + esc(id) + '">' + esc(label) + (title ? '<span class="lib-vh"> ' + esc(title) + "</span>" : "") + "</button>";
+  }
+  function barOpenWord(r) { return barWord("data-baropen", r.id, "Open", r.title); }
+  function canPublishNow(r) { return !!(r && r.url) && !r.public_listed && (!waitsToList(r) || publicGate(r).ok) && !isNewPiece(r); }
+  function canReplace(r) { return !!(r && r.url) && !draftsOnCard(r) && !isNewPiece(r); }
+  // The row's words (Sam's mock): Open on every piece; Publish (or Unpublish) and Replace with a new version on a piece
+  // that already has a link and is not waiting on a Claude draft.
+  function rowWords(r) {
+    var w = barOpenWord(r);
+    if (r.public_listed) w += barWord("data-unpub", r.id, "Unpublish", r.title);
+    else if (canPublishNow(r)) w += barWord("data-barpub", r.id, "Publish", r.title);
+    if (canReplace(r)) w += barWord("data-barrep", r.id, "Replace with a new version", "of " + r.title);
+    return w;
+  }
+  function compactCard(r, cls) {
+    return '<article class="' + cls + ' lib-compact" aria-labelledby="lib-tc-' + esc(r.id) + '"><div class="lib-body"><h3 class="lib-title" id="lib-tc-' + esc(r.id) + '">' +
+      esc(r.title) + publicTag(r) + '</h3><p class="lib-line">Open in the bar below.</p></div></article>';
+  }
+  function openBar(id, mode) {
+    var r = byId(id);
+    if (!r) return;
+    if (!state.bar || state.bar.id !== id) { state.full = false; state.pubDraft = null; }
+    state.bar = { id: id, mode: mode || "view" };
+    if (mode === "publish") { state.pubDraft = pubDraftFor(r); state.pub = null; }
+  }
+  function closeBar() {
+    var id = state.bar && state.bar.id;
+    state.bar = null; state.full = false; state.pubDraft = null;
+    if (state.edit === id) state.edit = null;
+    if (state.cardBox && state.cardBox.id === id) state.cardBox = null;
+    return id;
+  }
+  function copyCtl(r, where) {
+    return '<span class="lib-copywrap"><button type="button" class="lib-copy" data-barcopy="' + esc(r.id) + '" id="lib-copy-' + where + '">Copy link</button>' +
+      '<span class="lib-toast" role="status" id="lib-toast-' + where + '"></span></span>';
+  }
+  function barCopy(btn) {
+    var url = pageLink(), toast = btn.parentNode && btn.parentNode.querySelector(".lib-toast");
+    var done = function () {
+      if (!toast) return;
+      toast.textContent = "";
+      toast.textContent = COPY_TOAST;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.textContent = ""; }, 2000);
+    };
+    var fallback = function () {
+      if (!toast) return;
+      toast.innerHTML = '<input type="text" readonly aria-label="Link to copy" value="' + esc(url) + '">';
+      var inp = toast.querySelector("input"); inp.focus(); inp.select();
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+      else fallback();
+    } catch (e) { fallback(); }
+  }
+  function metaLine(r, withGroup) {
+    var parts = [kindWord(r), r.status ? statusWord(r) : "Status not set"];
+    if (r.version) parts.push(/^\d+$/.test(r.version) ? "Version " + r.version : r.version);
+    if (r.made_on) parts.push(fmtDate(r.made_on));
+    if (withGroup) parts.push("Grouped with: " + groupedWord(r));
+    return '<p class="lib-bmeta">' + esc(parts.filter(Boolean).join(" · ")) + "</p>";
+  }
+  // Progress (Sam's mock): a percent and a step, driven by the record's real state. Publish: Checking (its
+  // accessibility check, run on a schedule), Publishing (the request in flight), Live on the public Library (listed).
+  // Redraft: Sent (the request on the record), Redrafting (a draft being made here), New version ready (on the record).
+  function progressHtml(kind, step, extra) {
+    var steps = kind === "publish" ? ["Checking", "Publishing", "Live on the public Library"] : ["Sent", "Redrafting", "New version ready"];
+    var pct = [20, 60, 100][step];
+    return '<div class="lib-job" data-job="' + kind + '" role="status"><p class="lib-jobstep">' + esc(steps[step]) + "</p>" +
+      '<div class="lib-meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="' +
+      (kind === "publish" ? "Publishing" : "Redrafting") + ", " + esc(steps[step]) + '"><span style="width:' + pct + '%"></span></div>' +
+      "<p>" + pct + "%</p>" + (extra || "") + "</div>";
+  }
+  function publishProgress(r) {
+    var j = state.job, mine = j && j.kind === "publish" && j.id === r.id;
+    var waiting = r.publish_target === "public" && !r.public_listed;
+    if (!mine && !waiting) return "";
+    if (r.public_listed) {
+      return progressHtml("publish", 2, "<p>It’s live on the public Library.</p>" + (r.url ? '<div class="lib-bwords">' + barWord("data-barfull", r.id, "Open the public page") + "</div>" : ""));
+    }
+    if (mine && state.busy) return progressHtml("publish", 1);
+    var gate = publicGate(r);
+    if (waiting && !gate.ok) {
+      var when = checkRunWords().when;
+      return progressHtml("publish", 0, "<p>Waiting for its accessibility check. The next check run starts at " + esc(when) +
+        "; the Public Library lists it when the check passes, and this bar moves on then.</p>");
+    }
+    return mine && j.err ? '<p class="lib-msg err" role="alert">' + esc(j.err) + "</p>" : progressHtml("publish", 1);
+  }
+  function redraftProgress(r) {
+    var rs = regenState(r);
+    if (!rs) return "";
+    if (rs === "ready" || rs === "approved") {
+      var g = r.regen || {}, open = g.draft_id ? barWord("data-draftopen", g.draft_id, "Open the new version", "of " + r.title)
+        : g.draft_url ? '<a class="lib-word" href="' + esc(g.draft_url) + '" target="_blank" rel="noopener">Open the new version<span class="lib-vh"> of ' + esc(r.title) + "</span></a>" : "";
+      return progressHtml("redraft", 2, "<p>The new version is ready.</p>" + (open ? '<div class="lib-bwords">' + open + "</div>" : ""));
+    }
+    if (state.drafting === r.id) return progressHtml("redraft", 1, "<p>Claude is drafting it now; this takes about a minute.</p>");
+    return progressHtml("redraft", 0, "<p>" + (canDraftHere(r) ? "Draft it now, below, drafts it here in about a minute."
+      : "A session redrafts it from the request; this bar moves on when the draft is on the record.") + "</p>");
+  }
+  // The Publish step: every field filled in from the record, every field editable, then a preview, the safety box,
+  // Publish and Cancel. Publish runs today's path: cpl_library_set_public() when its check has passed, else the piece
+  // waits for its check with its public summary saved.
+  function guessSummary(r) {
+    var s0 = String(r.public_summary || r.summary || "").trim();
+    return s0 || ((kindWord(r) ? "A " + kindWord(r).toLowerCase() + " called " : "") + r.title + ".");
+  }
+  function pubDraftFor(r) {
+    return { id: r.id, title: r.title || "", sum: guessSummary(r).slice(0, 600), aud: r.for_kind ? (r.for_name || "") : "",
+      owner: r.made_by || "", topics: (r.public_topics || []).join(", "), safe: false, shared: false };
+  }
+  function hasContact(d) {
+    var t = [d.title, d.sum, d.aud, d.owner, d.topics].join(" ");
+    return /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(t) || /\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/.test(t);
+  }
+  function needsShare(r) { return r.home === "web" && /^https:\/\/claude\.ai\//i.test(r.url || ""); }
+  function pubReady(r, d) { return !!(d.title.trim() && d.safe && !hasContact(d) && (!needsShare(r) || d.shared)); }
+  function prevRows(r, d) {
+    return [["Title", d.title], ["Short summary", d.sum], ["Audience", r.for_kind ? d.aud : forLine(r)], ["Owner", d.owner], ["Topics", d.topics]]
+      .map(function (x) { return "<dt>" + x[0] + '</dt><dd data-prev="' + x[0] + '">' + esc(String(x[1] || "").trim() || "None") + "</dd>"; }).join("");
+  }
+  function barPubForm(r) {
+    var gate = publicGate(r), d = state.pubDraft && state.pubDraft.id === r.id ? state.pubDraft : (state.pubDraft = pubDraftFor(r));
+    var cancel = barWord("data-barmode", "view", "Cancel");
+    if (gate.absent) return '<div class="lib-bpanel"><p>' + esc(gate.why) + '</p><div class="lib-bwords">' + cancel + "</div></div>";
+    var aud = r.for_kind
+      ? '<input id="lb-aud" type="text" maxlength="200" value="' + esc(d.aud) + '">'
+      : '<input id="lb-aud" type="text" value="' + esc(forLine(r)) + '" disabled aria-describedby="lb-aud-h"><span class="lib-hint" id="lb-aud-h">Set who it is made for in Edit details first.</span>';
+    var reach = publicReach(r);
+    return '<form class="lib-bpanel" data-barpubform="' + esc(r.id) + '" novalidate><p class="lib-jobstep">Publish to the public Library</p>' +
+      "<p>Filled in from the document. Check and change anything before you publish. " + esc(PUBLIC_CONFIRM) + "</p>" +
+      (gate.ok ? "" : '<p class="lib-hint">Its accessibility check has not passed yet, so it waits for the next check run and lists once the check passes.</p>') +
+      (reach ? '<p class="lib-pubwarn">' + esc(reach) + "</p>" : "") +
+      '<div class="lib-grid">' +
+      '<div class="lib-field"><label for="lb-title">Title</label><input id="lb-title" type="text" maxlength="300" required value="' + esc(d.title) + '"></div>' +
+      '<div class="lib-field"><label for="lp-sum">Short summary</label><textarea id="lp-sum" rows="3" maxlength="600">' + esc(d.sum) + "</textarea></div>" +
+      '<div class="lib-field"><label for="lb-aud">Audience</label>' + aud + "</div>" +
+      '<div class="lib-field"><label for="lb-owner">Owner</label><input id="lb-owner" type="text" maxlength="120" placeholder="First name and role" value="' + esc(d.owner) + '"></div>' +
+      '<div class="lib-field"><label for="lp-topics">Topics Sierra matches, separated by commas</label><input id="lp-topics" type="text" value="' + esc(d.topics) + '"></div>' +
+      (needsShare(r) ? '<div class="lib-field"><label class="lib-check"><input type="checkbox" id="lp-shared"' + (d.shared ? " checked" : "") + "> I set its claude.ai link to public in the Share menu</label></div>" : "") +
+      "</div>" +
+      '<p class="lib-jobstep">Preview</p><dl class="lib-bprev" id="lb-prev">' + prevRows(r, d) + "</dl>" +
+      '<label class="lib-check" for="lb-safe"><input type="checkbox" id="lb-safe"' + (d.safe ? " checked" : "") + "> " + esc(SAFE_WORDS) + "</label>" +
+      '<p class="lib-warn" id="lb-contact"' + (hasContact(d) ? "" : " hidden") + ">This form looks as if it holds a staff contact detail. Remove any email or phone number. Owner is a first name and role only.</p>" +
+      '<div class="lib-bwords"><button type="submit" class="lib-btn primary" id="lb-go"' + (pubReady(r, d) && !state.busy ? "" : " disabled") + ">Publish</button>" + cancel + "</div></form>";
+  }
+  function syncPubForm(form) {
+    var id = form.getAttribute("data-barpubform"), r = byId(id), d = state.pubDraft;
+    if (!r || !d || d.id !== id) return;
+    var v = function (k) { var n = document.getElementById(k); return n ? n.value : ""; };
+    d.title = v("lb-title"); d.sum = v("lp-sum"); d.owner = v("lb-owner"); d.topics = v("lp-topics");
+    if (r.for_kind) d.aud = v("lb-aud");
+    d.safe = !!(document.getElementById("lb-safe") || {}).checked;
+    d.shared = !!(document.getElementById("lp-shared") || {}).checked;
+    var prev = document.getElementById("lb-prev"); if (prev) prev.innerHTML = prevRows(r, d);
+    var warn = document.getElementById("lb-contact"); if (warn) warn.hidden = !hasContact(d);
+    var go = document.getElementById("lb-go"); if (go) go.disabled = !pubReady(r, d) || state.busy;
+  }
+  function barPublish(id) {
+    var r = byId(id), d = state.pubDraft;
+    if (!r || !d || d.id !== id) return;
+    if (!pubReady(r, d)) { sayOn(id, hasContact(d) ? "Remove the contact detail first." : "Tick the box to say no student data and only the right staff contact details are included.", true); render(); return; }
+    var patch = {};
+    if (d.title.trim() && d.title.trim() !== r.title) patch.title = d.title.trim().slice(0, 300);
+    if (d.owner.trim() !== String(r.made_by || "")) patch.made_by = d.owner.trim() ? d.owner.trim().slice(0, 300) : null;
+    if (r.for_kind && d.aud.trim() && d.aud.trim() !== String(r.for_name || "")) patch.for_name = d.aud.trim().slice(0, 200);
+    state.pubFields = { id: id, sum: (d.sum.trim() || String(r.summary || "").trim()).slice(0, 600),
+      topics: d.topics.split(",").map(function (t) { return t.trim(); }).filter(Boolean).slice(0, 12) };
+    state.job = { kind: "publish", id: id };
+    state.bar.mode = "view";
+    var first = Object.keys(patch).length
+      ? (patch.updated_by = storedAuthor() || null, write(TABLE_URL + "?id=eq." + encodeURIComponent(id), { method: "PATCH", body: patch }))
+      : Promise.resolve();
+    state.busy = true; render();
+    first.then(function () {
+      state.busy = false;
+      Object.keys(patch).forEach(function (k) { if (k !== "updated_by") r[k] = patch[k]; });
+      if (publicGate(r).ok) setPublic(id, true); else publishPublicPage(id);
+    }).catch(function (e) { state.busy = false; state.job.err = e.message; render(); });
+  }
+  function replacePanel(r) {
+    return '<div class="lib-bpanel" data-replace="' + esc(r.id) + '"><p class="lib-jobstep">Replace with a new version</p>' +
+      "<p>This puts a new file in place of " + esc(r.title) + ": the new file becomes Current in the versions table, and the earlier versions stay listed under it with a way to restore them. Nothing is deleted. " +
+      "It is not the same as " + REDRAFT + ", which sends the piece to a session to rewrite and puts no new file in place.</p>" +
+      "<p>" + esc(REPLACE_LATER) + '</p><div class="lib-bwords">' + barWord("data-barmode", "view", "Close the replace step") + "</div></div>";
+  }
+  function barHtml() {
+    var r = state.bar && byId(state.bar.id);
+    if (!r) { state.bar = null; state.full = false; return ""; }
+    var mode = state.bar.mode;
+    var words = (r.public_listed ? barWord("data-unpub", r.id, "Unpublish", r.title) : canPublishNow(r) ? barWord("data-barpub", r.id, "Publish", r.title) : "") +
+      barWord("data-edittop", r.id, "Edit details", "of " + r.title) +
+      (canReplace(r) ? barWord("data-barrep", r.id, "Replace with a new version", "of " + r.title) : "");
+    var own = state.message && state.msgFor === r.id ? "" : (state.message && !state.msgFor ? '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.message) + "</p>" : "");
+    return '<section class="lib-bbar" id="lib-bar" aria-labelledby="lib-bar-t">' +
+      '<div class="lib-bgrip" data-bargrip="1" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Resize the bar" aria-valuemin="' + BAR_MIN +
+        '" aria-valuemax="' + Math.round((window.innerHeight || 800) * 0.92) + '" aria-valuenow="' + Math.round(state.barH || (window.innerHeight || 800) * 0.5) + '"></div>' +
+      '<div class="lib-bhead"><h3 class="lib-bt" id="lib-bar-t" tabindex="-1">' + esc(r.title) + publicTag(r) + "</h3>" +
+        '<div class="lib-bacts">' + (r.url ? barWord("data-barfull", r.id, "Open full page", "of " + r.title) : "") + copyCtl(r, "bar") +
+        barWord("data-barclose", r.id, "Close", "the bar for " + r.title) + "</div></div>" +
+      (r.public_listed ? "" : '<p class="lib-bnote">' + esc(TEAM_NOTE) + "</p>") +
+      '<div class="lib-bbody">' + metaLine(r, true) + (words ? '<div class="lib-bwords">' + words + "</div>" : "") + own +
+        publishProgress(r) + redraftProgress(r) +
+        (mode === "publish" ? barPubForm(r) : mode === "replace" ? replacePanel(r) : "") +
+        panelCard(r) + "</div></section>";
+  }
+  // What the taller bar shows: the document itself, in a sandboxed frame (no access to this page or its storage), a
+  // player for a video file, or an image; a site that will not show in a frame still opens on its own.
+  function docHtml(r) {
+    if (!r.url) return '<p class="lib-line">No file is linked yet.</p>';
+    var u = esc(r.url), path = String(r.url).split(/[?#]/)[0];
+    var body = /\.(mp4|m4v|webm|mov)$/i.test(path) ? '<video class="lib-doc" controls preload="metadata" src="' + u + '"></video>'
+      : /\.(png|jpe?g|gif|webp|svg)$/i.test(path) ? '<img class="lib-doc" alt="' + esc(r.title) + '" src="' + u + '">'
+      : '<iframe class="lib-doc" title="' + esc(r.title) + '" src="' + u + '" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"></iframe>';
+    return body + '<p class="lib-line">If it does not show here, its site keeps it out of frames: <a href="' + u + '" target="_blank" rel="noopener">open it on its own site</a>.</p>';
+  }
+  function fullHtml() {
+    var r = state.full && state.bar && byId(state.bar.id);
+    if (!r) return "";
+    return '<section class="lib-fbar" id="lib-full" aria-labelledby="lib-full-t">' +
+      '<div class="lib-bhead"><h3 class="lib-bt" id="lib-full-t" tabindex="-1">' + esc(r.title) + publicTag(r) + "</h3>" +
+        '<div class="lib-bacts">' + copyCtl(r, "full") + barWord("data-fullclose", r.id, "Close", "the full page of " + r.title) + "</div></div>" +
+      (r.public_listed ? "" : '<p class="lib-bnote">' + esc(TEAM_NOTE) + "</p>") +
+      '<div class="lib-bbody">' + metaLine(r, true) +
+        (r.summary ? '<p class="lib-summary">' + esc(r.summary) + "</p>" : "") +
+        (r.for_kind ? "<p>Made for: " + esc(forLine(r)) + "</p>" : "") +
+        (r.file_name ? "<p>File: " + esc(r.file_name) + "</p>" : "") + docHtml(r) + "</div></section>";
+  }
+  function barMax() { return Math.round((window.innerHeight || 800) * 0.92); }
+  function setBarH(h) {
+    h = h == null ? null : Math.max(BAR_MIN, Math.min(barMax(), Math.round(h)));
+    state.barH = h;
+    var root = document.getElementById(ROOT_ID);
+    if (root) { if (h) root.style.setProperty("--lib-bar-h", h + "px"); else root.style.removeProperty("--lib-bar-h"); }
+    var g = root && root.querySelector("[data-bargrip]");
+    if (g) g.setAttribute("aria-valuenow", String(h || Math.round((window.innerHeight || 800) * 0.5)));
+  }
+  // The bars sit under the Library's own column, never over the site menu beside it.
+  function placeBars() {
+    var root = document.getElementById(ROOT_ID);
+    if (!root) return;
+    var x = root.getBoundingClientRect ? root.getBoundingClientRect() : null;
+    Array.prototype.forEach.call(root.querySelectorAll(".lib-bbar, .lib-fbar"), function (b) {
+      if (x && x.width > 0 && window.innerWidth > 560) { b.style.left = Math.max(0, Math.round(x.left)) + "px"; b.style.right = "auto"; b.style.width = Math.round(x.width) + "px"; }
+      else { b.style.left = ""; b.style.right = ""; b.style.width = ""; }
+    });
+  }
+  // The List's finder becomes Find a document: a label, the box, Browse to attach inside it, and a drop target. A
+  // file dropped or chosen goes to Create or remediate (read in this browser); nothing is uploaded to Storage.
+  function findBoxHtml(inputHtml) {
+    return '<div class="lib-find" id="lib-find"><label for="' + (inputHtml ? "lib-q" : "libl-find") + '">Find a document</label>' +
+      '<div class="lib-findbox">' + (inputHtml || "") + '<span class="lib-browse"><button type="button" class="lib-word" data-browse="1">Browse to attach</button></span>' +
+      '<input type="file" id="lib-attach" hidden></div><p class="lib-dropmsg">Drop to add a document</p></div>';
+  }
+  function decorateFind(host) {
+    var q = host && host.querySelector("#libl-find");
+    if (!q || q.closest(".lib-find")) return;
+    var tmp = document.createElement("div");
+    tmp.innerHTML = findBoxHtml("");
+    var box = tmp.firstChild;
+    q.parentNode.insertBefore(box, q);
+    var inner = box.querySelector(".lib-findbox");
+    inner.insertBefore(q, inner.firstChild);
+    q.removeAttribute("aria-label");
+    q.setAttribute("placeholder", FIND_PLACEHOLDER);
+  }
+
   function render() {
     var root = document.getElementById(ROOT_ID);
     if (!root) return;
     ensureCss();
     pollChecks();
     root.style.cssText = "";
-    var head = '<h2 class="lib-h lib-top">Library</h2><p class="lib-lede">Every visual, deck, video and document the CPL Initiative has made: what it is, who it is made for, where the file lives, who may see it, and how to rebuild or remediate it.</p>';
-    // Two views (Sam, Open Asks Sheet 121 card 1, 2026-10-23): the pieces, and the Knowledge
-    // Base reading portal, which keeps its own sign-in and so opens without the team phrase.
+    root.classList.remove("lib-hasbar");
+    // A quieter top (Sam's mock, 2026-12-02): the title alone, no line under it, then the view tabs.
+    var head = '<h2 class="lib-h lib-top">Library</h2>';
+    // Three views as tabs (Sam, Open Asks Sheet 121 card 1, 2026-10-23, and the mock): the List, the Cards and the
+    // Knowledge Base reading portal. Memory is the site's own tab, linked, not a second one here.
     head += '<div class="lib-views" role="group" aria-label="Library views">' +
       '<button type="button" data-view="list" aria-pressed="' + (state.view === "list") + '">List</button>' +
       '<button type="button" data-view="cards" aria-pressed="' + (state.view === "cards") + '">Cards</button>' +
-      '<button type="button" data-view="kb" aria-pressed="' + (state.view === "kb") + '">Knowledge Base</button></div>';
+      '<button type="button" data-view="kb" aria-pressed="' + (state.view === "kb") + '">Knowledge Base</button>' +
+      '<a class="lib-memlink" href="#memory">Memory</a></div>';
     var kbView = document.getElementById("library-kb");
     if (state.view === "kb") {
-      root.innerHTML = head + '<p class="lib-line">The team reading portal over the public CPL Knowledge Base, with its own sign-in. A piece whose substance is knowledge links its KB note from its record; Pieces lists the ones still without one under Needs attention.</p>';
+      root.innerHTML = head + '<p class="lib-line">The team’s reading pages over the public CPL Knowledge Base. A piece whose substance is knowledge links its KB note from its record, and the No KB note filter lists the ones still without one.</p>';
       if (kbView) kbView.hidden = false;
       return;
     }
@@ -3972,9 +4296,9 @@
     if (!teamPhrase()) {
       root.innerHTML = head;
       if (window.CPL_TEAM_PHRASE && typeof window.CPL_TEAM_PHRASE.lockedBanner === "function") {
-        root.appendChild(window.CPL_TEAM_PHRASE.lockedBanner({ what: "The Library" }));
+        root.appendChild(quietLock(window.CPL_TEAM_PHRASE.lockedBanner({ what: "The Library" })));
       } else {
-        root.insertAdjacentHTML("beforeend", '<p class="lib-empty">The Library opens with the team phrase. Unlock from the About menu in the header.</p>');
+        root.insertAdjacentHTML("beforeend", '<p class="lib-empty">The Library opens with the team phrase. Unlock from the About menu in the header; a teammate who already has the phrase can give it to you.</p>');
       }
       return;
     }
@@ -4001,10 +4325,9 @@
     var presentFor = {}, forNames = {};
     rows.forEach(function (r) { if (r.for_kind) presentFor[r.for_kind] = true; if (r.for_name) forNames[r.for_name] = true; });
     var nameOpts = Object.keys(forNames).sort().map(function (n) { return opt(n, n, state.forName); }).join("");
-    var controls = '<section aria-label="Find in the Library"><div class="lib-controls">' +
-      '<div class="lib-field grow"><label for="lib-q">Search</label><input id="lib-q" type="search" autocomplete="off" placeholder="Title, occasion, entity or file name" value="' + esc(state.q) + '"></div>' +
+    var more = '<div class="lib-controls">' +
       '<div class="lib-field"><span class="lib-seglabel" id="lib-kind-l">Kind</span><div class="lib-seg" role="group" aria-labelledby="lib-kind-l">' +
-      segBtn("all", "All") + segBtn("visual", "Visuals") + segBtn("deck", "Decks") + segBtn("spreadsheet", "Spreadsheets") + segBtn("film", "Films") + segBtn("document", "Documents") + "</div></div>" +
+      segBtn("all", "All") + segBtn("visual", "Visuals") + segBtn("deck", "Decks") + segBtn("spreadsheet", "Spreadsheets") + segBtn("film", "Videos") + segBtn("document", "Documents") + "</div></div>" +
       '<div class="lib-field"><span class="lib-seglabel" id="lib-for-l">Made for</span><div class="lib-seg" role="group" aria-labelledby="lib-for-l">' +
       forBtn("all", "All") + FOR_ORDER.filter(function (k) { return k !== "other" || presentFor.other; }).map(function (k) { return forBtn(k, FOR_PLURAL[k]); }).join("") + "</div></div>" +
       '<div class="lib-field"><label for="lib-for">For</label><select id="lib-for">' + opt("all", "Anyone we made something for", state.forName) + nameOpts + "</select></div>" +
@@ -4015,32 +4338,38 @@
       // The Template filter (#3560): templates are starting points for pieces with a similar purpose.
       (publishingReady() ? '<div class="lib-field"><label for="lib-tpl">Templates</label><select id="lib-tpl">' + opt("all", "All pieces", state.tpl ? "only" : "all") +
         opt("only", "Templates only", state.tpl ? "only" : "all") + "</select></div>" : "") +
-      "</div>" + datalists() + panelHtml() +
+      "</div>" + attention;
+    // The Cards' top (Sam's mock): Find a document, one filter and a count; the rest of the filters fold under More
+    // filters, out of the way until wanted.
+    var controls = '<section aria-label="Find in the Library"><div class="lib-top-controls">' +
+      findBoxHtml('<input id="lib-q" type="search" autocomplete="off" placeholder="' + esc(FIND_PLACEHOLDER) + '" value="' + esc(state.q) + '">') +
+      '<div class="lib-onefilter"><label for="lib-cfilter">Filter</label><select id="lib-cfilter">' + opt("all", "All pieces", state.cfilter) +
+        opt("draft", "Draft", state.cfilter) + opt("approved", "Approved", state.cfilter) + opt("public", "In the Public Library", state.cfilter) + "</select></div></div>" +
+      '<details class="lib-morefilters"' + (state.moreFilters ? " open" : "") + '><summary>More filters</summary>' + more + "</details>" +
+      '<details class="lib-boxfold" id="lib-boxfold"' + (state.boxOpen || state.pick || state.rem || state.form || state.piece ? " open" : "") + "><summary>Create or remediate a document, or find a document</summary>" +
+      datalists() + panelHtml() + "</details>" +
       (state.message && !state.msgFor ? '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.message) + "</p>" : "");
 
     controls += '<p class="lib-line" role="status" id="lib-count">' + countLine(state.rows) + "</p></section>";
     var list = devHtml(state.rows) + '<div id="lib-register">' + listHtml(state.rows) + "</div>";
     if (state.view === "list") {
-      // The List: the box to create or remediate, then every piece as a row; a row's card opens beside it.
-      attention = "";
+      // The List: the box to create or remediate, then every piece as a row; Open brings a piece up in the bar.
       // The box folds in the List (the Commons' fold): shut until opened, open while something in it is under way.
       var busyBox = !!(state.pick || state.rem || state.form || state.piece);
-      controls = '<details class="lib-boxfold" id="lib-boxfold"' + (state.boxOpen || busyBox ? " open" : "") + '><summary>Create or remediate a document, or find a piece</summary>' +
+      controls = '<details class="lib-boxfold" id="lib-boxfold"' + (state.boxOpen || busyBox ? " open" : "") + '><summary>Create or remediate a document, or find a document</summary>' +
         '<section aria-label="Create or remediate">' + datalists() + panelHtml() + "</section></details>" + '<section aria-label="Messages">' +
         (state.message && !state.msgFor ? '<p class="lib-msg' + (state.msgErr ? " err" : "") + '" role="status">' + esc(state.message) + "</p>" : "") + "</section>";
       list = listHost();
     }
 
-
-    var how = '<footer class="lib-how" aria-labelledby="lib-how-h"><h2 class="lib-h" id="lib-how-h">How the Library works</h2>' +
+    // Rules for the Library (Sam's mock): one short line under the list; the procedures open under it when wanted.
+    var how = '<footer class="lib-how"><details class="lib-rules"><summary>Rules for the Library</summary>' +
       "<p>The Library keeps one record per piece, and the file lives on the MAP team's SharePoint site: approved pieces in the " +
       '<a href="' + LIBRARY_FOLDER + '" target="_blank" rel="noopener">CPLLibrary folder</a>, drafts in its Drafts folder. ' +
       "The repos keep only the source that rebuilds each piece.</p>" +
-      "<p>Create or Remediate a Document saves a new piece as a Requested record when you press Start, or remediates a file in this browser. A PDF's pictures (the screens in a deck saved as PDF) come with its words: Claude places each under the steps it shows, and the card shows every picture to cover, crop or leave out before you publish. To revise a piece already here, press Revise on its card: say what to change, and Claude drafts it on the card in about a minute (a web page with a public copy) or a session rebuilds it (a deck, a document, a file on SharePoint). The card then shows what changed and its accessibility check; Replace the public copy makes it public. Claude drafts it, in a new session you paste the brief into or in the next scheduled run, hands each draft over for the Drafts folder, and moves the record along: Requested, Draft, Approved, Presented. Each new version is its own file, and the earlier ones stay.</p>" +
-      "<p>Claude hands each new piece over the day it makes it, and a session on Sam's computer saves it straight into the synced folder. Anyone on the team files one by pasting a link. A film a public page plays stays where that page serves it.</p>" +
-      "<p>A new piece's draft has two buttons. Publish to Internal Library puts the page at its own address for the team to share, with no sign-off needed. Publish to Public Library does the same and lists it in the Public Library, where anyone can find it, once a passing accessibility check record exists for that version. A piece in the Public Library is always in the Internal Library too, and removing it from the Public Library leaves it there. Details shows each piece's check record. Mark a piece as a Template in Edit the record, and it shows first when someone starts a new draft.</p>" +
-      "<p>Who can open a file is read from where it lives, so a file in the public repo that Sam has not cleared for an audience shows under Needs attention.</p>" +
-      "<p>A piece whose substance is knowledge (a training-facts page, a guide, an explainer's argument) gets a note in the public CPL Knowledge Base through its curation pipeline, and the record links it; a deck, a film or a data piece does not. Needs attention names a knowledge piece without a note. The Knowledge Base view above is the team's reading portal over that repo.</p></footer>";
+      "<p>Create or Remediate a Document saves a new piece as a Requested record when you press Start, or remediates a file in this browser. A PDF's pictures (the screens in a deck saved as PDF) come with its words: Claude places each under the steps it shows, and the card shows every picture to cover, crop or leave out before you publish. To change a piece already here, press " + REDRAFT + " on it: say what to change, and Claude drafts it on the card in about a minute (a web page with a public copy) or a session rebuilds it (a deck, a document, a file on SharePoint). The card then shows what changed and its accessibility check; Replace the public copy makes it public. Each new version is its own file, and the earlier ones stay.</p>" +
+      "<p>Publish lists a piece in the Public Library, where anyone can find it and Sierra can link it, once a passing accessibility check record exists for that version; until then it stays team only, and people need the phrase to open it. Unpublish takes it off the Public Library and leaves it in the Library. Mark a piece as a Template in Edit details, and it shows first when someone starts a new draft.</p>" +
+      "<p>A piece whose substance is knowledge (a training-facts page, a guide, an explainer's argument) gets a note in the public CPL Knowledge Base through its curation pipeline, and the record links it; a deck, a film or a data piece does not.</p></details></footer>";
 
     // A full repaint (a filter click, Retire's question) must not wipe what was
     // typed into an open form. Restore only into the SAME form: the edit ids are
@@ -4050,20 +4379,31 @@
     var sameAdd = painted.formFor === state.formFor && painted.form === !!state.form;
     var sameEdit = painted.edit === state.edit;
     var focusId = document.activeElement && document.activeElement.id;
-    root.innerHTML = head + attention + controls + list + how;
+    root.innerHTML = head + controls + list + how + barHtml() + fullHtml();
     var lh = document.getElementById("lib-list"), E = lh && listEngine();
-    if (E) { E.render(lh); fitList(); }
+    if (E) { E.render(lh); decorateFind(lh); fitList(); }
     Object.keys(typed).forEach(function (id) {
       if ((id.indexOf("la-") === 0 && !sameAdd) || (id.indexOf("le-") === 0 && !sameEdit) || false) return;
       var n = document.getElementById(id); if (n) n.value = typed[id];
     });
     painted = { form: !!state.form, formFor: state.formFor, edit: state.edit };
+    if (state.bar) { root.classList.add("lib-hasbar"); if (state.barH) root.style.setProperty("--lib-bar-h", state.barH + "px"); placeBars(); }
     if (focusId) { var again = document.getElementById(focusId); if (again && again.focus) again.focus(); }
+  }
+  // The Library's lock says one word, Unlock, and who to ask for the phrase (Sam's mock, 2026-12-02). The shared
+  // banner keeps its box; its words here say what is locked and who to ask, with no Sign in.
+  function quietLock(node) {
+    if (!node) return node;
+    var head = node.firstChild;
+    if (head && head.nodeType === 1) head.textContent = "The Library stays hidden until you unlock it with the team phrase. Ask a teammate who already has the phrase.";
+    Array.prototype.slice.call(node.children).forEach(function (c) { if (/^The About menu/.test(c.textContent || "")) node.removeChild(c); });
+    return node;
   }
 
   // The List and its side panel fill the window below where the List starts (Sam, 2026-11-25). The height sits on the
   // root, which the List's own redraws leave alone, so opening a row's panel keeps it.
   function fitList() {
+    if (!window.document) return;  // a toggle that lands after the page has gone
     var root = document.getElementById(ROOT_ID), w = root && root.querySelector(".libl-wrap");
     if (!w || !window.innerHeight) return;
     var top = w.getBoundingClientRect().top + (window.pageYOffset || 0);
@@ -4352,6 +4692,7 @@
     } catch (e) { fallback(); }
   }
 
+  function focusBar() { var t = document.getElementById("lib-bar-t"); if (t) { try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); } } }
   var painted = { form: false, formFor: null, edit: null };
   var wired = false;
   function wire(root) {
@@ -4379,6 +4720,8 @@
     root.addEventListener("pointermove", picMove);
     root.addEventListener("pointerup", function (e) { picMove(e); picDrag = null; });
     root.addEventListener("input", function (e) {
+      var pf = e.target.closest ? e.target.closest("form[data-barpubform]") : null;
+      if (pf) { syncPubForm(pf); return; }
       if (e.target.getAttribute && e.target.getAttribute("data-picnum") && state.picEdit) { state.picEdit[e.target.getAttribute("data-picnum")] = parseFloat(e.target.value) || 0; clampPicEdit(); drawPicBox(); return; }
       if (e.target.id === "lib-q") { state.q = e.target.value; renderList(); }
       else if (e.target.id === "lc-piece") {
@@ -4403,8 +4746,25 @@
     root.addEventListener("toggle", function (e) {
       if (e.target && e.target.id === "lib-boxfold") state.boxOpen = e.target.open;
       if (e.target && e.target.id === "ls-more") state.moreOpen = e.target.open;
+      if (e.target && e.target.classList && e.target.classList.contains("lib-morefilters")) state.moreFilters = e.target.open;
     }, true);
     root.addEventListener("change", function (e) {
+      var pf2 = e.target.closest ? e.target.closest("form[data-barpubform]") : null;
+      if (pf2) { syncPubForm(pf2); return; }
+      // Browse to attach: the file goes to Create or remediate, read in this browser; nothing is uploaded.
+      if (e.target.id === "lib-attach") {
+        var af = e.target.files && e.target.files[0];
+        e.target.value = "";
+        if (af) { state.boxOpen = true; takeFile(af); }
+        return;
+      }
+      if (e.target.id === "lib-cfilter") {
+        state.cfilter = e.target.value;
+        state.status = e.target.value === "draft" || e.target.value === "approved" ? e.target.value : "all";
+        state.pubOnly = e.target.value === "public";
+        render(); var cf = document.getElementById("lib-cfilter"); if (cf) cf.focus();
+        return;
+      }
       if (e.target.getAttribute && e.target.getAttribute("data-cbfile") && e.target.files && e.target.files[0]) { addCardFile(e.target.getAttribute("data-cbfile"), e.target.files[0]); return; }
       if (e.target.getAttribute && e.target.getAttribute("data-newdoc") && e.target.files && e.target.files[0]) { addNewPieceFile(e.target.getAttribute("data-newdoc"), e.target.files[0]); return; }
       if (e.target.id === "lib-seen") { state.seen = e.target.value; render(); }
@@ -4461,7 +4821,9 @@
     });
     // Two drop targets: the top box, and a card's Revise box (Sam, 2026-11-10: "I can drop files when starting at
     // the beginning, but not when revising"; the card's box had no drop target, so the browser took the file).
-    var dropOf = function (e) { return e.target.closest && (e.target.closest("#lib-drop") || e.target.closest("form[data-cboxform]") || e.target.closest("[data-newdrop]")); };
+    // Find a document (Sam's mock, 2026-12-02) is a third: it highlights and says "Drop to add a document" while a file
+    // is over it, and a file dropped there goes to Create or remediate, read in this browser (no Storage upload).
+    var dropOf = function (e) { return e.target.closest && (e.target.closest("#lib-drop") || e.target.closest("form[data-cboxform]") || e.target.closest("[data-newdrop]") || e.target.closest(".lib-find")); };
     root.addEventListener("dragover", function (e) {
       var d = dropOf(e); if (d) { e.preventDefault(); d.classList.add("over"); }
     });
@@ -4476,7 +4838,7 @@
       if (!fl) return;
       if (d.getAttribute("data-cboxform")) addCardFile(d.getAttribute("data-cboxform"), fl);
       else if (d.getAttribute("data-newdrop")) addNewPieceFile(d.getAttribute("data-newdrop"), fl);
-      else takeFile(fl);
+      else { if (d.classList.contains("lib-find")) state.boxOpen = true; takeFile(fl); }
     });
     root.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -4484,6 +4846,7 @@
       if (e.target.id === "lib-addform") submitAdd();
       else if (e.target.getAttribute("data-editform")) submitEdit(e.target.getAttribute("data-editform"));
       else if (e.target.getAttribute("data-pubform")) publishPublicPage(e.target.getAttribute("data-pubform"));
+      else if ((v0 = e.target.getAttribute("data-barpubform"))) barPublish(v0);
       else if ((v0 = e.target.getAttribute("data-regenokform"))) approveRegen(v0, state.pubAsk && state.pubAsk.id === v0 ? "public" : "internal");
       else if (e.target.getAttribute("data-draftnowform")) draftNow(e.target.getAttribute("data-draftnowform"));
       else if (e.target.getAttribute("data-cboxform")) submitCardBox(e.target.getAttribute("data-cboxform"));
@@ -4494,7 +4857,19 @@
       var b = e.target.closest ? e.target.closest("button") : null;
       if (!b || !root.contains(b)) return;
       var v;
-      if ((v = b.getAttribute("data-kind"))) { state.kind = v; render(); }
+      if ((v = b.getAttribute("data-baropen"))) {
+        if (state.view === "list") openInList(v); else openBar(v, "view");
+        say(""); render(); focusBar();
+      }
+      else if ((v = b.getAttribute("data-barpub"))) { openBar(v, "publish"); say(""); render(); var bt = document.getElementById("lb-title"); if (bt) bt.focus(); }
+      else if ((v = b.getAttribute("data-barrep"))) { openBar(v, "replace"); say(""); render(); var rp = document.querySelector('[data-replace="' + v + '"] .lib-jobstep'); focusBar(); if (rp && rp.scrollIntoView) rp.scrollIntoView({ block: "nearest" }); }
+      else if ((v = b.getAttribute("data-barmode"))) { if (state.bar) state.bar.mode = v; render(); focusBar(); }
+      else if ((v = b.getAttribute("data-barclose"))) { var gone = closeBar(); render(); var back = gone && root.querySelector('[data-baropen="' + gone + '"]'); if (back) back.focus(); }
+      else if ((v = b.getAttribute("data-barfull"))) { if (!state.bar || state.bar.id !== v) openBar(v, "view"); state.full = true; render(); var ft = document.getElementById("lib-full-t"); if (ft) ft.focus(); }
+      else if (b.getAttribute("data-fullclose")) { state.full = false; render(); focusBar(); }
+      else if (b.getAttribute("data-barcopy")) barCopy(b);
+      else if (b.getAttribute("data-browse")) { var at0 = document.getElementById("lib-attach"); if (at0) at0.click(); }
+      else if ((v = b.getAttribute("data-kind"))) { state.kind = v; render(); }
       else if ((v = b.getAttribute("data-madefor"))) { state.madeFor = v; render(); }
       else if ((v = b.getAttribute("data-flag"))) { state.flag = state.flag === v ? null : v; render(); }
       else if ((v = b.getAttribute("data-draftopen"))) openDraft(v);
@@ -4582,6 +4957,7 @@
         // Edit the record opens its form inside the card's Details (Version 22): the record's form sits beside
         // the record it edits, and Revise stays the one thing on the card's face.
         if (state.piece) clearPiece();
+        if (state.bar && state.bar.id === v) state.bar.mode = "view";
         state.open[v] = true; state.edit = v; state.retireAsk = null; say(""); render();
         var es = document.getElementById("le-status"); if (es) es.focus();
       }
@@ -4600,6 +4976,34 @@
       else if ((v = b.getAttribute("data-view"))) setView(v, true);
     });
     window.addEventListener("resize", fitList);
+    window.addEventListener("resize", placeBars);
+    // The bar resizes from its top edge: drag it, or focus it and use the arrow keys (Home returns it to half the
+    // window). Escape closes the taller bar first, then the bar.
+    root.addEventListener("pointerdown", function (e) {
+      var g = e.target.closest ? e.target.closest("[data-bargrip]") : null;
+      if (!g || (e.button !== undefined && e.button !== 0)) return;
+      e.preventDefault();
+      var bar = document.getElementById("lib-bar"), startY = e.clientY;
+      var startH = (bar && bar.getBoundingClientRect().height) || state.barH || Math.round((window.innerHeight || 800) * 0.5);
+      var move = function (ev) { setBarH(startH + (startY - ev.clientY)); };
+      var up = function () { document.removeEventListener("pointermove", move); ["pointerup", "pointercancel"].forEach(function (t) { document.removeEventListener(t, up); }); };
+      document.addEventListener("pointermove", move);
+      ["pointerup", "pointercancel"].forEach(function (t) { document.addEventListener(t, up); });
+    });
+    root.addEventListener("keydown", function (e) {
+      var g = e.target.closest ? e.target.closest("[data-bargrip]") : null;
+      if (g) {
+        var now = state.barH || Math.round((window.innerHeight || 800) * 0.5);
+        if (e.key === "ArrowUp") setBarH(now + BAR_STEP);
+        else if (e.key === "ArrowDown") setBarH(now - BAR_STEP);
+        else if (e.key === "Home") setBarH(null);
+        else return;
+        e.preventDefault(); return;
+      }
+      if (e.key !== "Escape" || !state.bar) return;
+      if (e.target.closest && e.target.closest("#lib-full")) { state.full = false; render(); focusBar(); }
+      else if (e.target.closest && e.target.closest("#lib-bar")) { var gone = closeBar(); render(); var back = gone && root.querySelector('[data-baropen="' + gone + '"]'); if (back) back.focus(); }
+    });
     // The box above the List folds open and shut without a render, and the List's top moves with it.
     root.addEventListener("toggle", fitList, true);
     window.addEventListener("hashchange", function () {
@@ -4689,6 +5093,7 @@
     _sierraText: sierraText,
     _requestText: requestText,
     _sourcesText: sourcesText,
-    _ensureSierraBar: ensureSierraBar
+    _ensureSierraBar: ensureSierraBar,
+    _pageLink: pageLink, _safeWords: SAFE_WORDS, _copyToast: COPY_TOAST, _teamNote: TEAM_NOTE
   };
 })();

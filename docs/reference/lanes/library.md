@@ -18,6 +18,12 @@ CPLLibrary folder on the MAP team's SharePoint site; the repos keep only the sou
 
 ## Status
 
+**The tab follows Sam's approved mock of 2026-12-02** ([spec](library_mock/library-mock-spec.md), the source of
+truth for wording and behavior; path `docs/reference/library_mock/library-mock-spec.md`). PR A built every approved
+change except the replace step: the gold view tabs, one 13px size, Find a document, the six-column List with None and
+the Public tag, the bottom bar with Copy link, the Publish step on `cpl_library_set_public()`, and Ask a session to
+redraft. Replace with a new version opens a panel that says the step ships in PR B, which holds the database work.
+
 **The check run checks a piece only at its own Pages address (S735 SkyAlvord, 2026-11-25).** `scripts/library_check.py`
 plans a record only when its url is its own Pages copy (`on_pages`); a piece whose record still names claude.ai waits
 with no check row and no progress line. Adult Education CPL Starting Points (`adult-ed-cpl-starting-points`) waited

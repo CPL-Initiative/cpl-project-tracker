@@ -1,0 +1,200 @@
+// The Library rebuilt to Sam's approved mock of 2 December 2026 (docs/reference/library_mock/library-mock-spec.md).
+//
+// Guards what the rebuild must not get wrong:
+//   - the view tabs carry the gold look and aria-pressed, and Memory is a link to #memory, never a second tab;
+//   - one 13px size everywhere but the 32px title, and the pale cobalt header strip on both tables;
+//   - Find a document: its label, its placeholder, Browse to attach inside it, and Drop to add a document;
+//   - the List's six columns, None for a piece in no group, the Public tag on the title (never in Status), Video for film;
+//   - the Cards count the List's rows: every piece draws a card;
+//   - Open puts a piece in the bottom bar; Copy link copies the view's own address (the viewFromHash form) and says
+//     "Link copied to clipboard" for about two seconds; the team note shows until the piece is published;
+//   - the Publish step's safety box in its exact words; Replace with a new version opens a panel that says the step
+//     ships next and writes nothing;
+//   - First Light leaves #library uncovered; the Knowledge Base wording names no "own sign-in"; nothing uploads to Storage;
+//   - the Ask Sierra chip keeps its seal-blue pill.
+//
+// Run from repo root: `npm test` (or `node tests/library_mock.test.js`).
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+
+const results = [];
+function check(name, cond, why) { results.push([name, !!cond, why]); }
+const SRC = fs.readFileSync("library.js", "utf8");
+const LIST = fs.readFileSync("commons_list.js", "utf8");
+const FL = fs.readFileSync("first_light.js", "utf8");
+const INDEX = fs.readFileSync("index.html", "utf8");
+const DASH = fs.readFileSync("CPL_Dashboard.html", "utf8");
+
+const P = "https://cpl-initiative.github.io/cpl-project-tracker/library/";
+const BASE = { occasion: "Summit", made_on: "2026-10-19", seen_by: "team", sources: [], versions: [], template: false, division: "cobi", publish_target: null };
+const ROWS = [
+  Object.assign({}, BASE, { id: "k1", slug: "starting-points", title: "Starting Points", kind: "visual", project: "ELL IET CPL", status: "approved",
+    home: "web", url: P + "starting-points/", public_listed: true, seen_by: "public", for_kind: "agency", for_name: "EDD grantees",
+    summary: "A card per project.", updated_at: "2026-11-05T10:00:00Z" }),
+  Object.assign({}, BASE, { id: "k2", slug: "summit-film", title: "Summit film", kind: "film", status: "approved", home: "web",
+    url: P + "summit-film/film.mp4", summary: "The summit, in motion.", updated_at: "2026-11-04T10:00:00Z" }),
+  Object.assign({}, BASE, { id: "k3", slug: "a-memo", title: "A memo", kind: "document", project: "ELL IET CPL", status: "draft", home: "drive",
+    url: "https://studentrcc.sharepoint.com/sites/x/memo.docx", summary: "A memo.", updated_at: "2026-11-03T10:00:00Z" })
+];
+
+function response(status, body) {
+  return Promise.resolve({ ok: status >= 200 && status < 300, status: status,
+    json: function () { return Promise.resolve(body); }, text: function () { return Promise.resolve(JSON.stringify(body)); } });
+}
+const settle = () => new Promise((r) => setTimeout(r, 0)).then(() => new Promise((r) => setTimeout(r, 0)));
+function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); }
+
+function load(hash, opts) {
+  opts = opts || {};
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="library-root"></div></body></html>',
+    { url: "https://example.org/cpl-project-tracker/" + hash, runScripts: "dangerously", pretendToBeVisual: true });
+  const w = dom.window, calls = [];
+  w.localStorage.setItem("cpl_team_pass", "p");
+  w.localStorage.setItem("cpl_library_author", "Sam");
+  w.HTMLElement.prototype.scrollIntoView = function () {};
+  const copied = [];
+  if (!opts.noClipboard) {
+    Object.defineProperty(w.navigator, "clipboard", { configurable: true,
+      value: { writeText: function (t) { copied.push(t); return Promise.resolve(); } } });
+  }
+  w.fetch = function (url, init) {
+    url = String(url);
+    calls.push({ url: url, method: (init && init.method) || "GET", body: init && init.body });
+    if (init && init.method && init.method !== "GET") return response(200, [{}]);
+    if (/cpl_library_checks|cpl_library_drafts|cpl_library_division_settings|\/rpc\//.test(url)) return response(200, []);
+    return response(200, ROWS);
+  };
+  const l = w.document.createElement("script"); l.textContent = LIST; w.document.body.appendChild(l);
+  const s = w.document.createElement("script"); s.textContent = SRC; w.document.body.appendChild(s);
+  return { w: w, doc: w.document, calls: calls, copied: copied, M: w.CPL_LIBRARY, root: w.document.getElementById("library-root") };
+}
+
+(async function () {
+  const m = load("#library");
+  await m.M.activate(); await settle();
+  const doc = m.doc;
+
+  // ── The view tabs ──
+  const tabs = ["list", "cards", "kb"].map(function (v) { return m.root.querySelector('button[data-view="' + v + '"]'); });
+  check("⭐ the three view tabs are buttons, List pressed and the others not",
+    tabs.every(Boolean) && tabs[0].getAttribute("aria-pressed") === "true" && tabs[1].getAttribute("aria-pressed") === "false" && tabs[2].getAttribute("aria-pressed") === "false");
+  const css = doc.getElementById("lib-css").textContent;
+  check("the tabs take the gold tokens, the pressed one the deeper gold",
+    /var\(--lib-tab-bg\)/.test(css) && /var\(--lib-tab-on\)/.test(css) && /var\(--lib-tab-ink\)/.test(css));
+  const mem = m.root.querySelector("a.lib-memlink");
+  check("⭐ Memory is a link to the existing #memory tab, never a second Memory tab",
+    !!mem && mem.getAttribute("href") === "#memory" && !m.root.querySelector('[data-view="memory"]'));
+
+  // ── One size, the title, the header strip ──
+  check("⭐ one 13px text size, and the title 32px", /--lib-fs:13px/.test(css) && /h2\.lib-h\.lib-top\{[^}]*font-size:32px/.test(css));
+  check("the title is the page's h2 with no line under it", !!m.root.querySelector("h2.lib-h.lib-top") && !/\.lib-top\{[^}]*border-bottom:\s*[1-9]/.test(css));
+  check("⭐ the header strip is the pale cobalt token on the List and the versions table",
+    /\.libl-table thead th\{[^}]*background:var\(--lib-head-bg\)/.test(css) && (css.match(/var\(--lib-head-bg\)/g) || []).length >= 2);
+  ["--lib-tab-bg", "--lib-tab-on", "--lib-tab-ink", "--lib-head-bg"].forEach(function (t) {
+    const re = new RegExp(t + ":\\s*#[0-9A-Fa-f]{6}", "g");
+    check("the token " + t + " is set in both HTMLs, light and dark", (INDEX.match(re) || []).length === 3 && (DASH.match(re) || []).length === 3);
+  });
+  check("Rule 4: index.html and CPL_Dashboard.html stay identical", INDEX === DASH);
+
+  // ── Find a document ──
+  const find = doc.getElementById("libl-find");
+  const flabel = find && doc.querySelector('label[for="libl-find"]');
+  check("⭐ the finder reads Find a document, its placeholder Find a document, or drop a file",
+    !!find && !!flabel && /Find a document/.test(flabel.textContent) && find.getAttribute("placeholder") === "Find a document, or drop a file");
+  const box = find && find.closest(".lib-find");
+  check("Browse to attach sits inside the box, with a hidden file input", !!box && !!box.querySelector("[data-browse]") &&
+    /Browse to attach/.test(box.querySelector("[data-browse]").textContent) && !!doc.getElementById("lib-attach") && doc.getElementById("lib-attach").type === "file");
+  check("the drop message reads Drop to add a document", !!box && /Drop to add a document/.test(box.querySelector(".lib-dropmsg").textContent));
+  check("the box highlights while a file is over it", /\.lib-find\.over/.test(css));
+
+  // ── The List ──
+  const heads = Array.prototype.map.call(doc.querySelectorAll("#lib-list thead th"), function (th) { return th.textContent.replace(/\s*[↑↓].*$/, "").trim(); });
+  check("⭐ the List's columns: Title, Grouped with, Kind, Made for, Status, Updated", heads.join("|") === "Title|Grouped with|Kind|Made for|Status|Updated", JSON.stringify(heads));
+  const rowOf = function (t) { return Array.prototype.filter.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent.indexOf(t) >= 0; })[0]; };
+  const cell = function (t, i) { return rowOf(t).querySelectorAll("td")[i].textContent.trim(); };
+  check("⭐ a piece in no group reads None", cell("Summit film", 1) === "None" && cell("A memo", 1) === "ELL IET CPL");
+  check("⭐ a film's Kind reads Video", cell("Summit film", 2) === "Video", cell("Summit film", 2));
+  check("⭐ Public is a tag on the title, never a Status", / · Public/.test(rowOf("Starting Points").querySelector("td").textContent) &&
+    !/Public/.test(cell("Starting Points", 4)) && !/Public/.test(rowOf("A memo").querySelector("td").textContent));
+  check("the title is bold text and no link", !!rowOf("A memo").querySelector("td b.libl-tplain") && !rowOf("A memo").querySelector("td a"));
+  check("row actions: Open, Publish or Unpublish, and Replace with a new version",
+    !!rowOf("A memo").querySelector('[data-baropen="k3"]') && !!rowOf("Starting Points").querySelector('[data-unpub="k1"]') &&
+    !!rowOf("A memo").querySelector('[data-barrep="k3"]'));
+  check("the list says no Not in a project band", !/Not in a project/.test(m.root.textContent));
+  check("the quieter top: no count chips and no tool-link row", !m.root.querySelector(".lib-count .lib-chip") && !m.root.querySelector(".lib-tools"));
+  check("Rules for the Library is one line that opens", !!m.root.querySelector("details.lib-rules > summary") && /Rules for the Library/.test(m.root.querySelector("details.lib-rules > summary").textContent));
+  check("the Knowledge Base wording names no own sign-in", !/own sign-in/i.test(SRC) && !/own sign-in/i.test(m.root.textContent));
+  check("⭐ nothing uploads to Storage", !/\/storage\/v1/.test(SRC) && m.calls.every(function (c) { return !/\/storage\//.test(c.url); }));
+
+  // ── The bar, Copy link and the toast ──
+  click(m.w, rowOf("A memo").querySelector('[data-baropen="k3"]'));
+  await settle();
+  const bar = doc.getElementById("lib-bar");
+  check("⭐ Open puts the piece in the bottom bar", !!bar && /A memo/.test(doc.getElementById("lib-bar-t").textContent));
+  check("the bar's grip resizes it and says so", !!bar && bar.querySelector("[data-bargrip]").getAttribute("role") === "separator" && bar.querySelector("[data-bargrip]").getAttribute("tabindex") === "0");
+  check("⭐ an unpublished piece carries the team note", !!bar && /Team only until published\. People need the phrase to open it\./.test(bar.textContent));
+  check("the bar offers Close, Open full page and Copy link", !!bar.querySelector('[data-barclose="k3"]') && !!bar.querySelector('[data-barfull="k3"]') && !!bar.querySelector("[data-barcopy]"));
+  check("Copy link is blue with no underline", /\.lib-copy\{[^}]*text-decoration:none/.test(css));
+  const copy = bar.querySelector("[data-barcopy]");
+  click(m.w, copy);
+  await settle();
+  check("⭐ Copy link copies the view's own address, the form viewFromHash reads",
+    m.copied[0] === "https://example.org/cpl-project-tracker/#library" && m.copied[0] === m.M._pageLink(), JSON.stringify(m.copied));
+  const toast = bar.querySelector(".lib-toast");
+  check("⭐ and says Link copied to clipboard, in a status region", !!toast && toast.textContent === "Link copied to clipboard" && toast.getAttribute("role") === "status");
+  check("the toast clears after about two seconds", /toastTimer = setTimeout\(function \(\) \{ toast\.textContent = ""; \}, 2000\)/.test(SRC));
+  click(m.w, bar.querySelector('[data-barfull="k3"]'));
+  check("Open full page opens the taller bar on top", !!doc.getElementById("lib-full") && !!doc.getElementById("lib-bar"));
+  click(m.w, doc.getElementById("lib-full").querySelector("[data-fullclose]"));
+  check("its Close returns to the bar", !doc.getElementById("lib-full") && !!doc.getElementById("lib-bar"));
+
+  // ── Replace with a new version: the step that ships next ──
+  click(m.w, doc.getElementById("lib-bar").querySelector('[data-barrep="k3"]'));
+  const rep = doc.querySelector('#lib-bar [data-replace="k3"]');
+  check("⭐ Replace with a new version opens its panel in the bar and says the step ships next", !!rep && /Replace with a new version/.test(rep.textContent) &&
+    /next change/i.test(rep.textContent));
+  const writes = m.calls.filter(function (c) { return c.method !== "GET"; });
+  check("and writes nothing", writes.length === 0, JSON.stringify(writes));
+
+  // ── The Publish step's safety box ──
+  const pb = rowOf("A memo").querySelector('[data-barpub="k3"]');
+  check("an unpublished row offers Publish", !!pb, rowOf("A memo").innerHTML.slice(0, 600));
+  if (pb) click(m.w, pb);
+  const safe = doc.querySelector('label[for="lb-safe"]');
+  check("⭐ the Publish step's checkbox in its exact words", !!safe &&
+    safe.textContent.trim() === "I was careful and only the appropriate staff contact details were included and no student data is included." &&
+    m.M._safeWords === safe.textContent.trim());
+  check("the step previews what the public Library shows", !!doc.getElementById("lb-prev") && /Short summary/.test(doc.getElementById("lb-prev").textContent));
+  const owner = doc.getElementById("lb-owner");
+  owner.value = "Sam, sam@example.org"; owner.dispatchEvent(new m.w.Event("input", { bubbles: true }));
+  check("a contact detail in the step shows the warning and keeps Publish off", !doc.getElementById("lb-contact").hidden && doc.getElementById("lb-go").disabled);
+
+  // ── Cards: one card per piece ──
+  const c = load("#library/cards");
+  await c.M.activate(); await settle();
+  check("⭐ the Cards count the List's rows: every piece draws a card",
+    c.doc.querySelectorAll("#lib-register article").length === doc.querySelectorAll("#lib-list tbody tr").length && !c.doc.querySelector("article.lib-proj"));
+  check("the Videos choice names film", /Videos/.test(c.root.textContent));
+  click(c.w, c.root.querySelector('[data-baropen="k2"]'));
+  await settle();
+  check("Open on a card puts it in the bar and leaves one compact card behind, so no id repeats",
+    !!c.doc.getElementById("lib-bar") && !!c.doc.getElementById("lib-tc-k2") && c.doc.querySelectorAll("#lib-t-k2").length === 1);
+  check("Copy link from the Cards copies #library/cards", /#library\/cards$/.test(c.M._pageLink()));
+
+  // ── Ask a session to redraft ──
+  check("⭐ Revise reads Ask a session to redraft", /"Ask a session to redraft"/.test(SRC) && !/>Revise</.test(SRC));
+
+  // ── First Light leaves #library uncovered ──
+  const fn = FL.match(/function onCommons\(\) \{[\s\S]*?return (\/\^#\([^/]+\)\(\\\/\|\$\)\/)\.test/);
+  const re = fn ? eval(fn[1]) : null;
+  check("⭐ First Light skips #library and its views", !!re && re.test("#library") && re.test("#library/cards") && re.test("#commons") && !re.test("#librarian") && !re.test("#memory"), fn && fn[1]);
+  check("and does not spend the day's greeting there", /if \(onCommons\(\)\) return;\s*setTimeout/.test(FL));
+
+  // ── The Ask Sierra chip ──
+  check("the Ask Sierra chip keeps the seal-blue pill", /--sierra-bar-chip-bg:var\(--seal-blue\)/.test(SRC));
+
+  let pass = 0;
+  results.forEach(([n, ok, why]) => { if (ok) pass += 1; console.log((ok ? "ok   " : "FAIL ") + n + (ok || !why ? "" : "  — " + why)); });
+  console.log("\nlibrary_mock.test.js: " + pass + "/" + results.length + " checks passed");
+  process.exit(pass === results.length ? 0 : 1);
+})().catch((e) => { console.error(e); process.exit(1); });
