@@ -1,0 +1,82 @@
+{
+ "_readme": "S763 night (the routine's cheap lane; Sam's work order of 2026-11-28, small pins; f-los-medanos-four-units-gaps-noted-s759): four Los Medanos local degrees read by run 46239766511 (capture 46238546705, staged by text hash) from their own 2026-2027 catalog pages print 60 units for the degree, and the reading found no figure that reaches it: no general education pattern or units, no electives figure and no word that electives fill the degree. S759 judged each a gap noted, and a list's minimum is never read up to the degree total (d-list-minimum-units-refused-s748). Each record stays filed and live with its confidence bar and its units flag (Sam, 2026-11-28, no hard gates), and this file says why, so no reread or reconcile step is owed for the units. It is complete when the college's page prints its general education units or an electives rule. The page text is not committed (sources.json keeps its length alone), so each note quotes the reading's own notes and no page was opened again for this file. No model call, no reconcile, no Supabase write.",
+ "college": "Los Medanos College",
+ "written": "2026-12-02T06:31:51Z",
+ "capture": "46238546705",
+ "page_reads": [
+  "46239766511"
+ ],
+ "reasons": {
+  "no_printed_figure_reaches_degree_total": "The program's own page prints the degree's total units, and its reading found no general education units, no electives figure and no sentence that electives fill the degree, so the figures read stop short of the degree total. It is collected with its units gap noted; a new read is owed only when the page prints the rest."
+ },
+ "programs": [
+  {
+   "control_number": "01531",
+   "title": "Management and Supervision: Business",
+   "award": "A.S. Degree",
+   "reason": "no_printed_figure_reaches_degree_total",
+   "note": "Its own page (lmc.elumenapp.com/catalog/26-27/program/management-supervision-associate-of-science-degree-as-fall-2026) prints 60 units for the degree; the record's lists add to 24, the major total it prints. The reading found no general education pattern named, no general education units and no electives figure, and reported no sentence that electives fill the degree, so no figure it read reaches 60. Its own notes: \"degree_total 60 taken from the page header 'Units: 60.0 units' printed for this award.\" \"The page says to complete 'the general education requirements' and labels the award 'A.S. Degree Local' but names no specific GE pattern or GE units; ge_pattern left null.\"",
+   "listed": 17,
+   "placed": 16,
+   "confidence": {
+    "unit_arithmetic": 20,
+    "course_list_match": 94,
+    "ge_pattern": 100,
+    "catalog_year": 100,
+    "source": 100
+   },
+   "record": "kb/program_requirements_college/los_medanos/records/01531.json"
+  },
+  {
+   "control_number": "30466",
+   "title": "Computer Applications Support Specialist",
+   "award": "A.S. Degree",
+   "reason": "no_printed_figure_reaches_degree_total",
+   "note": "Its own page (lmc.elumenapp.com/catalog/26-27/program/computer-applications-support-specialist-associate-of-science-degree-as-fall-2026) prints 60 units for the degree; the record's lists add to 29, the major total it prints. The reading found no general education pattern named, no general education units and no electives figure, and reported no sentence that electives fill the degree, so no figure it read reaches 60. Its own notes: \"degree_total 60 taken from the page header 'Units: 60.0' for this award; no general education pattern or GE units are named on the page ('A.S. Degree Local' only).\"",
+   "listed": 10,
+   "placed": 10,
+   "confidence": {
+    "unit_arithmetic": 20,
+    "course_list_match": 100,
+    "ge_pattern": 100,
+    "catalog_year": 100,
+    "source": 100
+   },
+   "record": "kb/program_requirements_college/los_medanos/records/30466.json"
+  },
+  {
+   "control_number": "32029",
+   "title": "Liberal Arts:  Behavioral Science and Social Science",
+   "award": "A.A. Degree",
+   "reason": "no_printed_figure_reaches_degree_total",
+   "note": "Its own page (lmc.elumenapp.com/catalog/26-27/program/liberal-arts-behavioral-science-and-social-science-associate-of-arts-fall-2026) prints 60 units for the degree; the record's lists add to 18, and it prints no separate major total. The reading found no general education pattern named, no general education units and no electives figure, and reported no sentence that electives fill the degree, so no figure it read reaches 60. Its own notes: \"The page header 'Units: 60.0' is recorded as degree_total (whole A.A. with general education); the page prints no separate major total, so total_units is null. The only requirement block is 'Required Courses (Total 18) Complete the following number of credits: 18', read as choose 18 units from the list; a reviewer may consider 18 the major total.\" \"No general education pattern is named; the description only says the major incorporates many General Education requirements.\" Apart from the units, six listed courses read as catalog additions because the page spells their subjects POLS and PSYC where the state lists POLSC and PSYCH (33, 43, 50; 10, 14, 17), so its course-list and added-course checks fail too; this file does not settle those.",
+   "listed": 59,
+   "placed": 53,
+   "confidence": {
+    "unit_arithmetic": 0,
+    "course_list_match": 90,
+    "ge_pattern": 100,
+    "catalog_year": 100,
+    "source": 100
+   },
+   "record": "kb/program_requirements_college/los_medanos/records/32029.json"
+  },
+  {
+   "control_number": "32030",
+   "title": "Liberal Arts:  Math and Science",
+   "award": "A.A. Degree",
+   "reason": "no_printed_figure_reaches_degree_total",
+   "note": "Its own page (lmc.elumenapp.com/catalog/26-27/program/liberal-arts-math-and-science-associate-of-arts-fall-2026) prints 60 units for the degree; the record's lists add to 18 to 20, the major total it prints. The reading found no general education pattern named, no general education units and no electives figure, and reported no sentence that electives fill the degree, so no figure it read reaches 60. Its own notes: \"The page header 'Units: 60.0 units' is recorded as degree_total; no GE pattern or GE units are printed on the page.\"",
+   "listed": 36,
+   "placed": 36,
+   "confidence": {
+    "unit_arithmetic": 20,
+    "course_list_match": 100,
+    "ge_pattern": 100,
+    "catalog_year": 100,
+    "source": 100
+   },
+   "record": "kb/program_requirements_college/los_medanos/records/32030.json"
+  }
+ ]
+}

@@ -1,0 +1,388 @@
+{
+ "college": "Cerritos College",
+ "control_number": "32485",
+ "shape": "adt",
+ "title": "Political Science",
+ "award": "A.A- T Degree",
+ "source_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/political-science-aa-t/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7780,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7780,
+    "output_tokens": 2480,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2480,
+  "output_tokens_details": {
+   "thinking_tokens": 656
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.08072,
+ "ms": 18805,
+ "seconds": 21.2,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 7,
+   "listed": 16,
+   "share": 0.438,
+   "missing": [
+    "POL201",
+    "POL210",
+    "POL220",
+    "POL230",
+    "POL240",
+    "POL250",
+    "POL255",
+    "POL281",
+    "POL282"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "course_id": [
+    {
+     "printed": "POLS280",
+     "listed": "POL280",
+     "matched_by": "course_id"
+    }
+   ],
+   "pass": true
+  },
+  "invented": {
+   "count": 10,
+   "codes": [
+    "POLS201",
+    "POLS210",
+    "POLS220",
+    "POLS230",
+    "POLS240",
+    "POLS250",
+    "POLS255",
+    "POLS281",
+    "POLS282",
+    "PSYC210"
+   ],
+   "flagged": [
+    "POLS201",
+    "POLS210",
+    "POLS220",
+    "POLS230",
+    "POLS240",
+    "POLS250",
+    "POLS255",
+    "POLS281",
+    "POLS282",
+    "PSYC210"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    19.5
+   ],
+   "stated": [
+    18.0,
+    19.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 7,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": true
+ },
+ "record": {
+  "program": {
+   "section_heading": "Political Science (AA-T)",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 19.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cal-GETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Students describe a common set of core topics including major political systems, political behavior, political violence, political culture, and political legitimacy.",
+    "Students describe the scope of the political science discipline in terms of its major sub-fields.",
+    "Students explain relations between nations, political philosophies, and ethical dimensions of government.",
+    "Students identify crucial facts, historical events, and structures of political institutions."
+   ],
+   "careers": [
+    "law",
+    "journalism",
+    "foreign affairs",
+    "economics",
+    "business",
+    "public relations",
+    "public administration"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Core (Select three: 9 units)",
+    "rule": "choose_courses",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 9,
+     "max": 9
+    },
+    "courses": [
+     {
+      "code": "POLS C1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "POLS 210",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS 220",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS 240",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "List A (Select two: minimum of 6 units)",
+    "rule": "choose_courses",
+    "minimum": 2,
+    "option_group": null,
+    "stated": {
+     "min": 6,
+     "max": 7.5
+    },
+    "courses": [
+     {
+      "code": "POLS 201",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "PSYC 210",
+      "units": 4,
+      "units_max": 4.5,
+      "alternatives": [
+       {
+        "code": "STAT C1000E",
+        "units": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "STAT C1000",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS 280",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETHN 280",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS 281",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETHN 281",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS 282",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ETHN 282",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "List B (Select one: 3 units)",
+    "rule": "choose_courses",
+    "minimum": 1,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "POLS 230",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS 250",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "POLS 255",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "POL 201",
+    "why": "catalog prints it as POLS 201 (List A)"
+   },
+   {
+    "code": "POL 210",
+    "why": "catalog prints it as POLS 210 (Required Core)"
+   },
+   {
+    "code": "POL 220",
+    "why": "catalog prints it as POLS 220 (Required Core)"
+   },
+   {
+    "code": "POL 230",
+    "why": "catalog prints it as POLS 230 (List B)"
+   },
+   {
+    "code": "POL 240",
+    "why": "catalog prints it as POLS 240 (Required Core)"
+   },
+   {
+    "code": "POL 250",
+    "why": "catalog prints it as POLS 250 (List B)"
+   },
+   {
+    "code": "POL 255",
+    "why": "catalog prints it as POLS 255 (List B)"
+   },
+   {
+    "code": "POL 280",
+    "why": "catalog prints it as POLS 280 (List A)"
+   },
+   {
+    "code": "POL 281",
+    "why": "catalog prints it as POLS 281 (List A)"
+   },
+   {
+    "code": "POL 282",
+    "why": "catalog prints it as POLS 282 (List A)"
+   }
+  ],
+  "notes": [
+   "Catalog prints the subject as POLS while the closed list uses POL; POLS codes other than POLS C1000 are recorded as catalog additions and the matching POL codes listed in missing_explained. Reviewer should confirm they are the same courses.",
+   "List A also allows 'Any course not selected from Required Core' (unused Required Core courses POLS C1000, POLS 210, POLS 220, POLS 240).",
+   "List B also allows 'Any course(s) from List A not already used'.",
+   "PSYC 210 is printed with 4-4.5 units; alternatives STAT C1000E and STAT C1000 have no units printed beside them. PSYC 210 is not on the closed list.",
+   "POLS 280/ETHN 280 are titled 'Race, Gender and Sexual Identity in American Politics' in the catalog vs 'Race, Ethnicity, and Gender Politics' in the closed list.",
+   "Footnote: POLS 250 may be applied to the degree only once.",
+   "The generic AA-T requirement of 60 CSU-transferable units is not recorded as degree_total; GE pattern is Cal-GETC (CSU GE or IGETC may be used in some cases)."
+  ]
+ },
+ "extracted_run": "46828866280",
+ "catalog_year": "2026-2027"
+}

@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 332,
  "with_closed_list": 326,
- "started": "2026-11-27T13:48:25Z",
+ "started": "2026-12-02T06:22:37Z",
  "scope": "/fullerton-college/",
  "sitemap": {
   "url": "https://catalog.nocccd.edu/sitemap.xml",
@@ -36,26 +36,14 @@
  },
  "catalog_lookup": {
   "self_test": {
-   "tested": 304,
-   "hits": 287,
-   "recall": 0.944,
-   "false": 1,
-   "false_off_own": 2,
-   "false_no_claims": 3,
+   "tested": 311,
+   "hits": 297,
+   "recall": 0.955,
+   "false": 0,
+   "false_off_own": 1,
+   "false_no_claims": 2,
    "shared": 12,
    "false_matches": [
-    {
-     "control_number": "17369",
-     "title": "Physical Education",
-     "page": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/physical-education/physical-education-associate-arts-degree/"
-    },
-    {
-     "control_number": "17369",
-     "title": "Physical Education",
-     "award": "A.A. Degree",
-     "page": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/physical-education/physical-education-associate-arts-degree/",
-     "h1": "Physical Education Associate in Arts Degree"
-    },
     {
      "control_number": "21253",
      "title": "Architectural CAD Technology",
@@ -65,13 +53,6 @@
     }
    ],
    "no_claims_matches": [
-    {
-     "control_number": "17369",
-     "title": "Physical Education",
-     "award": "A.A. Degree",
-     "page": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/physical-education/physical-education-associate-arts-degree/",
-     "h1": "Physical Education Associate in Arts Degree"
-    },
     {
      "control_number": "21253",
      "title": "Architectural CAD Technology",
@@ -88,77 +69,160 @@
     }
    ],
    "searches": false,
+   "oracle_suspects": 1,
+   "oracle_suspect_matches": [
+    {
+     "control_number": "17369",
+     "title": "Physical Education",
+     "award": "A.A. Degree",
+     "own_page": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/physical-education/",
+     "own_h1": "Physical Education",
+     "found_page": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/physical-education/physical-education-associate-arts-degree/",
+     "found_h1": "Physical Education Associate in Arts Degree",
+     "why": "the filed page is no program page (landing: the parent of another page read)"
+    }
+   ],
+   "score": 95,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 6,
   "by_result": {
-   "not_searched": 6
+   "found": 6
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 6,
+  "found_active": 6,
+  "found_pages": 6,
+  "found_programs": [
    {
     "control_number": "03821",
     "title": "Microbiology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 287 of 304 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/microbiology/microbiology-associate-science-degree/",
+    "h1": "Microbiology Associate in Science Degree",
+    "page_title": "Microbiology Associate in Science Degree < Fullerton College",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "03829",
     "title": "Journalism",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 287 of 304 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/journalism-associate-arts-degree/",
+    "h1": "Journalism Associate in Arts Degree",
+    "page_title": "Journalism Associate in Arts Degree < Fullerton College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "08397",
     "title": "Radio Production",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 287 of 304 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/cinema-radio-tv/radio-production-associate-arts-degree/",
+    "h1": "Radio Production Associate in Arts Degree",
+    "page_title": "Radio Production Associate in Arts Degree < Fullerton College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "21258",
     "title": "International Business Skills",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 287 of 304 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/business/international-business-skills-certificate/",
+    "h1": "International Business Skills Certificate",
+    "page_title": "International Business Skills Certificate < Fullerton College",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "filed": true
    },
    {
     "control_number": "40648",
     "title": "Automotive Maintenance",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 287 of 304 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-maintenance-certificate/",
+    "h1": "Automotive Maintenance Certificate",
+    "page_title": "Automotive Maintenance Certificate < Fullerton College",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "filed": true
    },
    {
     "control_number": "40655",
     "title": "Automotive Manual Drive Train",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 287 of 304 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-manual-drive-train-certificate/",
+    "h1": "Automotive Manual Drive Train Certificate",
+    "page_title": "Automotive Manual Drive Train Certificate < Fullerton College",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "filed": true
    }
   ],
+  "other_programs": [],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 303,
+   "right": 284,
+   "wrong": 1,
+   "not_found": 18,
+   "recall": 0.937,
+   "wrongs": [
+    {
+     "control_number": "21273",
+     "title": "Fashion Design",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/fashion/fashion-design-certificate/",
+     "read_from": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/fashion/advanced-fashion-design-certificate/"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "21273",
+     "title": "Fashion Design",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/fashion/fashion-design-certificate/",
+     "read_from": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/fashion/advanced-fashion-design-certificate/"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 94,
+   "filed": 6,
+   "unfiled": {}
+  }
  },
  "loads": 436,
- "seconds": 2090.2,
- "found": 316,
+ "seconds": 2074.7,
+ "found": 330,
  "by_method": {
-  "no_closed_list": 6,
-  "not_found": 10,
-  "sitemap_page": 316
+  "catalog_lookup": 6,
+  "not_found": 2,
+  "sitemap_page": 324
  },
  "shared_pages": {
   "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/musical-theatre-level-2-certificate/": [
@@ -197,102 +261,6 @@
    "status": "Active"
   },
   {
-   "control_number": "41372",
-   "title": "Autonomous Systems Technician",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/autonomous-systems-technician-certificate/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.4,
-    "body": 0.4,
-    "content": 0.0,
-    "net": 10,
-    "listed": 10,
-    "why": "coverage 0.40 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 3848,
-     "content": 6923,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Program Student Learning Outcomes",
-      550
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "42402",
-   "title": "Uncrewed Aerial Systems Piloting",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "near_miss": {
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/uncrewed-aerial-systems-piloting-certificate/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.333,
-    "body": 0.333,
-    "content": 0.0,
-    "net": 6,
-    "listed": 6,
-    "why": "coverage 0.33 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 3651,
-     "content": 6503,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Program Student Learning Outcomes",
-      318
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "44110",
-   "title": "Drone and Autonomous Systems",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/drone-and-autonomous-associate-in-science-degree/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.448,
-    "body": 0.448,
-    "content": 0.0,
-    "net": 25,
-    "listed": 29,
-    "why": "coverage 0.45 in innerText+tabs, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 4793,
-     "content": 7697,
-     "tabs": 482
-    },
-    "tab_panels": [
-     [
-      "Program Student Learning Outcomes",
-      441
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "45832",
    "title": "Cal-GETC",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
@@ -323,166 +291,6 @@
     ]
    },
    "status": "Active"
-  },
-  {
-   "control_number": "46098",
-   "title": "Drone and Autonomous Systems",
-   "award": "Baccalaureate of Science (B.S.) Degree.",
-   "near_miss": {
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/drone-and-autonomous-bachelors-of-science-degree/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.459,
-    "body": 0.459,
-    "content": 0.0,
-    "net": 37,
-    "listed": 37,
-    "why": "coverage 0.46 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 5725,
-     "content": 8977,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Program Student Learning Outcomes",
-      802
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "46115",
-   "title": "Autonomous Industrial Inspection",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "near_miss": {
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/autonomous-industrial-inspection-certificate/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.25,
-    "body": 0.25,
-    "content": 0.0,
-    "net": 4,
-    "listed": 4,
-    "why": "coverage 0.25 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 3990,
-     "content": 7029,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Program Student Learning Outcomes",
-      477
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "46119",
-   "title": "Drone Maintenance and Repair Technician",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/drone-maintenance-and-repair-technician-certificate/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.286,
-    "body": 0.286,
-    "content": 0.0,
-    "net": 7,
-    "listed": 7,
-    "why": "coverage 0.29 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 3923,
-     "content": 6850,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Program Student Learning Outcomes",
-      371
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "46122",
-   "title": "Drone and Precision Agriculture Technician",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/drone-and-precision-agriculture-technician-certificate/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.417,
-    "body": 0.417,
-    "content": 0.0,
-    "net": 12,
-    "listed": 12,
-    "why": "coverage 0.42 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 4385,
-     "content": 7343,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Program Student Learning Outcomes",
-      427
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "46124",
-   "title": "Solar Panel Inspection Technician",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "near_miss": {
-    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/solar-panel-inspection-technician-certificate/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.4,
-    "body": 0.4,
-    "content": 0.0,
-    "net": 5,
-    "listed": 5,
-    "why": "coverage 0.40 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 3763,
-     "content": 6716,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Program Student Learning Outcomes",
-      418
-     ]
-    ]
-   },
-   "status": "Active"
   }
  ],
  "page_claimed": [],
@@ -496,11 +304,162 @@
   "against": "kb/program_requirements_college/fullerton",
   "kept": 316,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 6,
+  "list": [
+   {
+    "control_number": "03821",
+    "title": "Microbiology",
+    "award": "A.S. Degree",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/microbiology/microbiology-associate-science-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "03829",
+    "title": "Journalism",
+    "award": "A.A. Degree",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/journalism-associate-arts-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "08397",
+    "title": "Radio Production",
+    "award": "A.A. Degree",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/cinema-radio-tv/radio-production-associate-arts-degree/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "21258",
+    "title": "International Business Skills",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/business/international-business-skills-certificate/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "40648",
+    "title": "Automotive Maintenance",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-maintenance-certificate/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "40655",
+    "title": "Automotive Manual Drive Train",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-manual-drive-train-certificate/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   }
+  ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "03821",
+   "03829",
+   "08397",
+   "21258",
+   "40648",
+   "40655"
+  ],
+  "not_named": [
+   {
+    "control_number": "41372",
+    "title": "Autonomous Systems Technician",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/autonomous-systems-technician-certificate/",
+    "coverage": 0.4,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "42402",
+    "title": "Uncrewed Aerial Systems Piloting",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/uncrewed-aerial-systems-piloting-certificate/",
+    "coverage": 0.333,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "44110",
+    "title": "Drone and Autonomous Systems",
+    "award": "A.S. Degree",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/drone-and-autonomous-associate-in-science-degree/",
+    "coverage": 0.448,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "46098",
+    "title": "Drone and Autonomous Systems",
+    "award": "Baccalaureate of Science (B.S.) Degree.",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/drone-and-autonomous-bachelors-of-science-degree/",
+    "coverage": 0.459,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "46115",
+    "title": "Autonomous Industrial Inspection",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/autonomous-industrial-inspection-certificate/",
+    "coverage": 0.25,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "46119",
+    "title": "Drone Maintenance and Repair Technician",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/drone-maintenance-and-repair-technician-certificate/",
+    "coverage": 0.286,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "46122",
+    "title": "Drone and Precision Agriculture Technician",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/drone-and-precision-agriculture-technician-certificate/",
+    "coverage": 0.417,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "46124",
+    "title": "Solar Panel Inspection Technician",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/solar-panel-inspection-technician-certificate/",
+    "coverage": 0.4,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   }
+  ],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -525,6 +484,10 @@
    "sha256": "95a24a028c203d9cb09780dfabde539d84a09b0fe698b5757aafa6d399507017",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/biology/biology-associate-arts-degree/"
   },
+  "03821": {
+   "sha256": "4da4368a3dc8689ddfa3de4e0f97b12cedcea8bdb1ff67ec7cfb660cf1a82f1b",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/microbiology/microbiology-associate-science-degree/"
+  },
   "03823": {
    "sha256": "0604000f0ad2f2a9f932de061dc033f92d2e293034ae2da4ddaea496f8c6a75f",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/business/business-administration-associate-arts-degree/"
@@ -540,6 +503,10 @@
   "03826": {
    "sha256": "23f1b804e0b7e9c4c7c0b68c04a9be7a76034c72f31f3c38ef5f554c36ac5bf7",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/real-estate/real-estate-management-associate-science-degree/"
+  },
+  "03829": {
+   "sha256": "af3a871b602d7409d9524485b652e4c20bf7ada6fd95ca836e44ebf5eacd6f23",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/journalism-associate-arts-degree/"
   },
   "03831": {
    "sha256": "5020f3de81874fc46b80a6336f4f33833d2e31a13f2d73754fb89f9bf63803cd",
@@ -680,6 +647,10 @@
   "08391": {
    "sha256": "2599a2dd858ba2f7da4c0a0546a781dce9b3d80081f1362dc4df90c19c766a5e",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/business/international-business-management-associate-science-degree/"
+  },
+  "08397": {
+   "sha256": "1d7235a83dc9deec13b9c9e9d45d0198111df91fcc034294fbef022460ce472c",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/cinema-radio-tv/radio-production-associate-arts-degree/"
   },
   "08398": {
    "sha256": "ba03da28dc17bae976bdc1b470cbd30c3c189e9646bfe24bd63bc8410a13bbaf",
@@ -964,6 +935,10 @@
   "21257": {
    "sha256": "7524e8f73a70a38f19719a84943d9675286d2dd456ad058c1f7b1630afedfbb3",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/business/entrepreneurship-certificate/"
+  },
+  "21258": {
+   "sha256": "72df6e4bd22aae3b7dfc7cdfcf0f040282267dc4c8b93e95756c3be6cccb1fdd",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/business/international-business-skills-certificate/"
   },
   "21260": {
    "sha256": "71b712cf1853380ab19a47f80adfe279e3c378b6b994908c4d20d95ef29846b7",
@@ -1353,6 +1328,10 @@
    "sha256": "a5496b1d86e481a75301df345d1a11323adf2fbad488879353f92c06a56fc328",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-service-advisor-certificate/"
   },
+  "40648": {
+   "sha256": "9bd0e28146a63f89c0f40f05888bcca678eaa958519b7151b9f3fc5676ef5667",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-maintenance-certificate/"
+  },
   "40649": {
    "sha256": "3865f52eb1fabadbe5eb1fdd4877ed3e8f6634dcad4c3fa405d74111689f15f3",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automatic-transmission-certificate/"
@@ -1360,6 +1339,10 @@
   "40654": {
    "sha256": "717780eca980970809e52b27e43459f3fde0adc559bbfec52716eafd833ade56",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-light-repair-certificate/"
+  },
+  "40655": {
+   "sha256": "21423551ee88ba9d3ba09d79090d41c55543ba0c2a2cad57dec9e2232e68cfdf",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-manual-drive-train-certificate/"
   },
   "40657": {
    "sha256": "434f3f57d70ad42492656863c00425479fd0d978e16a505bd0a53fc90641601a",
@@ -1453,6 +1436,10 @@
    "sha256": "795db159e1204e80a8de828e4328523cca9c0aac510fc1f6862bb9dbe112867d",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/automation-fundamentals-certificate/"
   },
+  "41372": {
+   "sha256": "9c3f1b4fc218a1a314480344be8ca16519115b016644af1f114edb43feda49c8",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/autonomous-systems-technician-certificate/"
+  },
   "41380": {
    "sha256": "e80ab9e85a74b07e57fd8d34f1d46b87b38c7d188a6d21e3a8b36779220f088c",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/conversational-programming/"
@@ -1520,6 +1507,10 @@
   "42394": {
    "sha256": "eaa6375adc2fc98e5569685c8fe89b010c7ee596945d9fa9198c86dd9965c57d",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/foods-nutrition/dietary-manager-certificate/"
+  },
+  "42402": {
+   "sha256": "2701d3dd70ff236e83f42982bb82875881117daa1bb520aecc0fa6fa1b5a2c00",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/uncrewed-aerial-systems-piloting-certificate/"
   },
   "42413": {
    "sha256": "3e4e1f598981b64210fc9cc8db0582a91e7a674b877020398bee1b76d17685cc",
@@ -1637,6 +1628,10 @@
    "sha256": "1c05050df5385e656ad199df66e435bfee1f2f2faaac119c4cdf283af5a40522",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/industrial-drafting/industrial-maintenance-technician-certificate/"
   },
+  "44110": {
+   "sha256": "c498a5a64decbe40b5a8239c93ac72815633c575f23d3f4b85fdc128d2cf0357",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/drone-and-autonomous-associate-in-science-degree/"
+  },
   "44175": {
    "sha256": "29d95d1467f513117fe5f774f6eaaf6f59ebc86ebdcf392d1b10b5b6142fbfc1",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/business/cloud-computing-certificate/"
@@ -1737,6 +1732,10 @@
    "sha256": "56e97b0b5b79e440666c6f1b032475fa3d1352022523c8e345cabe0259c6a2cb",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/business/artificial-intelligence-in-business-associate-science-degree/"
   },
+  "46098": {
+   "sha256": "6701382a0c59c05b06cae1b5f129663f93101ef67cad1ebc4dec4a7e5fec11b7",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/drone-and-autonomous-bachelors-of-science-degree/"
+  },
   "46113": {
    "sha256": "e7a5d8af2ace3a57afb0959c2c14742cafb117552fc7431f8be475b7c5187007",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/computer-information-systems/intelligent-systems-programming-certificate/"
@@ -1744,6 +1743,10 @@
   "46114": {
    "sha256": "f9aa2dcd060b6b8c2a7c0972f0014d583df72e6a04dbe818f602914c760603f1",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/architecture/architecture-historic-preservation-certificate/"
+  },
+  "46115": {
+   "sha256": "0ecb6991c68eeae252b76743c973c16b4b1783086d19985ff9427e288b5e3e1c",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/autonomous-industrial-inspection-certificate/"
   },
   "46116": {
    "sha256": "5860b474824d4f4a835959092e072125bb5e24f888b3fe187aec16866adab805",
@@ -1753,9 +1756,21 @@
    "sha256": "a92d62280c4eb2a4f4052513f13c1196062723bae12c386e10e9899a64eb003a",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/drone-cinematics-and-visual-storytelling-certificate/"
   },
+  "46119": {
+   "sha256": "4346e72da999e72959227418174e51766b40c870d4bb405bf296c1bdf6c50457",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/drone-maintenance-and-repair-technician-certificate/"
+  },
+  "46122": {
+   "sha256": "61131f229c14834b5017b2a824e8a6cec29bff96c2926f7711c4f788dc823c97",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/machine-technology/drone-and-precision-agriculture-technician-certificate/"
+  },
   "46123": {
    "sha256": "83ce1ffd9350868f52626e6ecd0b27a279f17559bb28ff63bf1774b38904d21f",
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/lidar-acquisition-technician-certificate/"
+  },
+  "46124": {
+   "sha256": "a94617601414398f1084c92ff5ffb0b754eb88bdb5847e41b3615176644303c5",
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/technology/solar-panel-inspection-technician-certificate/"
   },
   "46125": {
    "sha256": "717f6b45b3a0b5e2fbf0089b046eb9873f6291c3d7cd98c63c270d776832a70c",
@@ -1770,5 +1785,10 @@
    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/musical-theatre-level-2-certificate/"
   }
  },
- "run": "46010143379"
+ "staged_from": {
+  "run": "46824012790",
+  "proof": "text sha256 of 330 programs",
+  "pages_loaded": 0
+ },
+ "run": "46828853894"
 }

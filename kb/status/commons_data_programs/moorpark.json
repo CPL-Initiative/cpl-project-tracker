@@ -1,8 +1,4 @@
-{"schema":1,"college":"Moorpark College","slug":"moorpark","basis":"live","census_at":"2026-12-01 22:02Z","correction_rules":true,"programs":[
-{"cn":"18367","title":"Administration of Justice","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"44794","title":"English as a Second Language: Advanced Writing and Communication","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"44795","title":"English as a Second Language: Reading and Writing Skills for College","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"06865","title":"Theatre Arts: Acting","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"Moorpark College","slug":"moorpark","basis":"live","census_at":"2026-12-02 14:41Z","correction_rules":true,"programs":[
 {"cn":"31900","title":"Art History","award":"A.A- T Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"37450","title":"Developmental Math Bridge","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"42643","title":"Digital Public Relations","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},

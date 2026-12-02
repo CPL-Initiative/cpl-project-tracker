@@ -54,8 +54,10 @@ PILES = {"Orange Coast College": M.OCC, "Fullerton College": M.FULLERTON}
 # (run 46122364368, landed with this plan in S748) filed a later capture, which finds the same on 43100's page: each
 # of the 22 placed courses, and PSYC A160 on no line. The applied receipt keeps the run it read, and today's words
 # name the run on file; nothing else in the words moves. S758's paid read of 14 found pages (run 46481236800, staged
-# from capture 46470835591) filed the capture on file now, which finds the same on 43100's page. Fullerton's two rows name the capture the plan read.
-CAPTURE_SINCE = {"43100": ("45858495107", "46481236800")}
+# from capture 46470835591) filed the capture on file now, which finds the same on 43100's page. Fullerton's two rows named the capture the plan read (46010143379) until the S763 night's lookup read filed 46828853894.
+CAPTURE_SINCE = {"43100": ("45858495107", "46481236800"),
+                 # S763 night: Fullerton's lookup capture and paid read (46828853894) replaced the capture on file.
+                 "18749": ("46010143379", "46828853894"), "36863": ("46010143379", "46828853894")}
 checks, failures = [0], []
 
 

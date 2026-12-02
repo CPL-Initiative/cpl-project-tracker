@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 199,
  "with_closed_list": 196,
- "started": "2026-11-26T07:02:08Z",
+ "started": "2026-12-02T06:44:44Z",
  "elumen": {
   "catalog": "2026-2027",
   "read": "publish/content",
@@ -30,12 +30,12 @@
  "banner_h1": null,
  "catalog_lookup": {
   "self_test": {
-   "tested": 186,
-   "hits": 150,
-   "recall": 0.806,
+   "tested": 187,
+   "hits": 158,
+   "recall": 0.845,
    "false": 0,
-   "false_off_own": 1,
-   "false_no_claims": 1,
+   "false_off_own": 2,
+   "false_no_claims": 2,
    "shared": 2,
    "false_matches": [
     {
@@ -44,6 +44,13 @@
      "award": "A.S. Degree",
      "page": "https://mjc.elumenapp.com/catalog/2026-2027/program/respiratory-care-mjc-fall-2026",
      "h1": "Respiratory Care"
+    },
+    {
+     "control_number": "08017",
+     "title": "Animal Science",
+     "award": "A.S. Degree",
+     "page": "https://mjc.elumenapp.com/catalog/2026-2027/program/animal-science-mjc-spring-2026",
+     "h1": "Animal Science"
     }
    ],
    "no_claims_matches": [
@@ -53,57 +60,91 @@
      "award": "A.S. Degree",
      "page": "https://mjc.elumenapp.com/catalog/2026-2027/program/respiratory-care-mjc-fall-2026",
      "h1": "Respiratory Care"
+    },
+    {
+     "control_number": "08017",
+     "title": "Animal Science",
+     "award": "A.S. Degree",
+     "page": "https://mjc.elumenapp.com/catalog/2026-2027/program/animal-science-mjc-spring-2026",
+     "h1": "Animal Science"
     }
    ],
    "searches": false,
+   "score": 83,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 3,
   "by_result": {
-   "not_searched": 3
+   "not_matched": 2,
+   "found": 1
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
+  "found": 1,
+  "found_active": 1,
+  "found_pages": 1,
+  "found_programs": [
+   {
+    "control_number": "18763",
+    "title": "Computer Network Technician",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/computer-network-technician-mjc-fall-2026",
+    "h1": "Computer Network Technician",
+    "page_title": "Computer Network Technician",
+    "awards": [],
+    "filed": true
+   }
+  ],
   "other_programs": [
    {
     "control_number": "06692",
     "title": "Communication Studies",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 150 of 186 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "18763",
-    "title": "Computer Network Technician",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 150 of 186 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "two pages name it: https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-mjc-spring-2026, https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-mjc-spring-2026v2"
    },
    {
     "control_number": "32773",
     "title": "Communication Studies",
     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 150 of 186 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "two pages name it: https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-mjc-spring-2026, https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-mjc-spring-2026v2"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 181,
+   "right": 153,
+   "wrong": 0,
+   "not_found": 28,
+   "recall": 0.845,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 85,
+   "filed": 1,
+   "unfiled": {}
+  }
  },
  "loads": 217,
- "seconds": 895.3,
- "found": 188,
+ "seconds": 903.4,
+ "found": 190,
  "by_method": {
-  "no_closed_list": 3,
-  "not_found": 5,
+  "catalog_lookup": 1,
+  "no_closed_list": 2,
+  "not_found": 4,
   "page_claimed": 3,
-  "sitemap_page": 188
+  "sitemap_page": 189
  },
  "shared_pages": {
   "https://mjc.elumenapp.com/catalog/2026-2027/program/communication-studies-for-transfer-degree-2-0-mjc-spring-2026": [
@@ -112,33 +153,6 @@
   ]
  },
  "not_found": [
-  {
-   "control_number": "08017",
-   "title": "Animal Science",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/animal-science-mjc-fall-2025",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.458,
-    "body": 0.458,
-    "content": 0.458,
-    "net": 22,
-    "listed": 48,
-    "why": "coverage 0.46 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 3617,
-     "content": 3617,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
   {
    "control_number": "18378",
    "title": "CSU General Education",
@@ -235,24 +249,39 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/modesto_junior",
-  "kept": 187,
+  "kept": 188,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 2,
   "list": [
    {
-    "control_number": "42664",
-    "title": "Law, Public Policy, and Society",
-    "award": "A.A- T Degree",
-    "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/law-public-policy-and-society-for-transfer-degree-mjc-fall-2026",
-    "coverage": 1.0,
-    "was_url": "https://mjc.elumenapp.com/catalog/2026-2027/program/law-public-policy-and-society-for-transfer-degree-mjc-fall-2026",
-    "was_coverage": 0.981,
-    "was_method": "sitemap_page"
+    "control_number": "08017",
+    "title": "Animal Science",
+    "award": "A.S. Degree",
+    "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/animal-science-mjc-fall-2025",
+    "coverage": 0.458,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "18763",
+    "title": "Computer Network Technician",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/computer-network-technician-mjc-fall-2026",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "08017",
+   "18763"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -360,6 +389,10 @@
   "06704": {
    "sha256": "4a4f8eb01802393deb9dc1a1c634721e3a869a24a91e8f1a411ba73a47368148",
    "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/fire-science-mjc-fall-2025v2"
+  },
+  "08017": {
+   "sha256": "ab3bdec196f9937d5225bc9d72dd3b3aa87dac989f3fa0ee56c572e2cef991c4",
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/animal-science-mjc-fall-2025"
   },
   "08018": {
    "sha256": "932482c2fc6913c99cf21a45f7155126e388dfc920c9c38d80f3be0f038cbbec",
@@ -500,6 +533,10 @@
   "18762": {
    "sha256": "114e8ba9072b69fab5e957630de92618da7aef9549259baf63a1a152772b243e",
    "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/computer-network-administration-mjc-fall-2026"
+  },
+  "18763": {
+   "sha256": "4294ad860e84fd5572f72748bd5978d07e9b179d85d7720068285f7bbf7e3a1a",
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/computer-network-technician-mjc-fall-2026"
   },
   "19348": {
    "sha256": "2fb6ebb5dc5aff62bdfa27bb5aef5acc28b6a59a63e27dd926be6df772195feb",
@@ -1010,5 +1047,5 @@
    "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/modern-policing-mjc-fall-2026"
   }
  },
- "run": "45772245635"
+ "run": "46826912796"
 }

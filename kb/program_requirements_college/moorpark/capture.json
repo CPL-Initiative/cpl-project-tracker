@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 151,
  "with_closed_list": 145,
- "started": "2026-11-25T08:21:02Z",
+ "started": "2026-12-02T06:50:11Z",
  "scope": "/moorpark/",
  "sitemap": {
   "url": "https://catalog.vcccd.edu/sitemap.xml",
@@ -100,33 +100,80 @@
     }
    ],
    "searches": false,
+   "score": 86,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 6,
   "by_result": {
-   "not_searched": 5,
-   "not_matched": 1
+   "found": 4,
+   "not_matched": 2
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 4,
+  "found_active": 4,
+  "found_pages": 4,
+  "found_programs": [
    {
     "control_number": "06865",
     "title": "Theatre Arts: Acting",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 113 of 127 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/theatre-arts/theatre-arts-acting-aa/",
+    "h1": "",
+    "page_title": "Theatre Arts: Acting, Associate in Arts < Moorpark College",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
+   {
+    "control_number": "18367",
+    "title": "Administration of Justice",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/criminal-justice/administration-justice-coa/",
+    "h1": "",
+    "page_title": "Administration of Justice, Certificate of Achievement < Moorpark College",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "44794",
+    "title": "English as a Second Language: Advanced Writing and Communication",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/english-second-language-advanced-cocy/",
+    "h1": "",
+    "page_title": "English as a Second Language: Advanced Writing and Communication < Moorpark College",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "44795",
+    "title": "English as a Second Language: Reading and Writing Skills for College",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/english-second-language-reading-cocy/",
+    "h1": "",
+    "page_title": "English as a Second Language: Reading and Writing Skills for College < Moorpark College",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
    {
     "control_number": "18128",
     "title": "CSU General Education - Breadth",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
     "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 113 of 127 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "18129",
@@ -135,42 +182,38 @@
     "status": "Active - Teachout Only",
     "result": "not_matched",
     "why": "title_has_no_words"
-   },
-   {
-    "control_number": "18367",
-    "title": "Administration of Justice",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 113 of 127 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "44794",
-    "title": "English as a Second Language: Advanced Writing and Communication",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 113 of 127 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "44795",
-    "title": "English as a Second Language: Reading and Writing Skills for College",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 113 of 127 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 125,
+   "right": 104,
+   "wrong": 0,
+   "not_found": 21,
+   "recall": 0.832,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 83,
+   "filed": 4,
+   "unfiled": {}
+  }
  },
  "loads": 266,
- "seconds": 1385.3,
- "found": 144,
+ "seconds": 1438.0,
+ "found": 148,
  "by_method": {
+  "catalog_lookup": 4,
   "link_search": 2,
-  "no_closed_list": 6,
+  "no_closed_list": 2,
   "page_claimed": 1,
   "sitemap_page": 142
  },
@@ -225,26 +268,59 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/moorpark",
-  "kept": 138,
+  "kept": 139,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 4,
   "list": [
    {
-    "control_number": "43405",
-    "title": "Accounting I",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/accounting-one-coa/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.vcccd.edu/moorpark/programs-courses/business-administration/accounting-coa/",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "control_number": "06865",
+    "title": "Theatre Arts: Acting",
+    "award": "A.A. Degree",
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/theatre-arts/theatre-arts-acting-aa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "18367",
+    "title": "Administration of Justice",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/criminal-justice/administration-justice-coa/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "44794",
+    "title": "English as a Second Language: Advanced Writing and Communication",
+    "award": "Noncredit program",
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/english-second-language-advanced-cocy/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "44795",
+    "title": "English as a Second Language: Reading and Writing Skills for College",
+    "award": "Noncredit program",
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/english-second-language-reading-cocy/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "43405"
+   "06865",
+   "18367",
+   "44794",
+   "44795"
   ],
   "not_named": [
    {
@@ -326,6 +402,10 @@
    "sha256": "cf12af9eb034580a3f25aebce06e38c85b4357f499322a8896a9e36f02677a08",
    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/art-history/art-aa/"
   },
+  "06865": {
+   "sha256": "60f95275c85775b0a1f6eaac1bc339445433ed8d11d26f8bfe75fc2a2736513d",
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/theatre-arts/theatre-arts-acting-aa/"
+  },
   "06871": {
    "sha256": "1294e0f329dccc9dd7fc0f01336317240188dee4af5bef8511a9be08599e3b0e",
    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/nursing-science/nursing-science-as/"
@@ -401,6 +481,10 @@
   "17779": {
    "sha256": "c4ca134b5cd8e4f3f5cfb382d3a092a269cf72111d4e68cf17b1d895f5975c5f",
    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/biotechnology/biotechnology-manufacturing-operator-coa/"
+  },
+  "18367": {
+   "sha256": "ab7bc779bfcc14c45d8013e93a5e1aadee405d7b962b2c790a47359ed9ef05ba",
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/criminal-justice/administration-justice-coa/"
   },
   "18393": {
    "sha256": "e35ea27c969b12101a8b2c429b0758c289fe5639b8e19f7fe06686e59558c8dd",
@@ -846,6 +930,14 @@
    "sha256": "4caa0125a1d4f68fe213019b51fea71a4c410f044e15b9c378db48e739020749",
    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/biomanufacturing-bachelor-degree/"
   },
+  "44794": {
+   "sha256": "45a5d00c164e63f55623aa4258ff6179ed843752398215cc1b0151435ebbe543",
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/english-second-language-advanced-cocy/"
+  },
+  "44795": {
+   "sha256": "4319d8c13f964874890d981598f12a22e005c51cb11570d16d61df3333b76eb3",
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/english-second-language-reading-cocy/"
+  },
   "45352": {
    "sha256": "2a6b78332952855e03a501f296d6a5aeb44eefd776e4b5780ca43136d477bf08",
    "url": "https://catalog.vcccd.edu/moorpark/graduation-requirements/associate-degree-general-studies-pattern-i/"
@@ -879,5 +971,10 @@
    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/design/design-as/"
   }
  },
- "run": "45575123718"
+ "staged_from": {
+  "run": "46827600251",
+  "proof": "text sha256 of 148 programs",
+  "pages_loaded": 0
+ },
+ "run": "46831106381"
 }
