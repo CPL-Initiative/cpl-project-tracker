@@ -36,8 +36,9 @@ when no read of it is filed: once a read is filed, the files outrank the note.
 A REREAD THAT FOUND NOTHING NEW RANKS LOWER, AND NEVER WAITS (PR 20 of COBIx's plan, S763; Sam, 2026-12-02:
 "We don't want any rules that cause sources to go silent or dormant or on hold and then forgotten"). A loaded college
 with a gap keeps its nightly reread offer. reread_gains() reads each college's own rows (named_by) in its complete
-reads, and each read's stored summary (pages read, pages not HTTP 200): a course counts once per kind (SLO, objective)
-on kb/course_key.py's key. When the newest healthy reread found no (course, kind) its earlier reads lacked, the college
+reads, each read's stored summary (pages read, pages not HTTP 200) and the load receipts that name it: a course counts
+once per kind (SLO, objective) on kb/course_key.py's key, and a zero read is confirmed only once a receipt loaded it.
+A route recorded in kb/cor_routes.json, or a census row, dated after the newest read resets the rank. When the newest healthy reread found no (course, kind) its earlier reads lacked, the college
 ranks behind the gap colleges whose last reread found something, and its row says so with the runs and counts. Three
 such rereads in a row add "a source hunt is due". A read with pages not HTTP 200, no pages, or nothing parsed is a read
 fault: its row says so, and it is never ranked lower. Nothing here holds a college or sets a date.
@@ -213,6 +214,13 @@ def reread_gains(root=KB):
         r["pages"] += int(sm.get("read") or 0)
         r["not_200"] += int(sm.get("status_not_200") or 0)
         r["rows"].extend(d.get("rows") or [])
+    loads = {}
+    for path in glob.glob(os.path.join(root, "receipts", "course_outcomes_*.json")):
+        rc = _json(path)
+        for rp in rc.get("reads") or []:
+            m = re.search(r"read_(\d+)_p", str(rp))
+            if m:
+                loads.setdefault(m.group(1), []).append({k: rc.get(k) for k in ("load_run", "posted", "inserted", "kept", "skipped")})
     by_slug = {}
     for run, r in runs.items():
         if r["of"] and len(r["done"]) == r["of"]:
@@ -240,22 +248,44 @@ def reread_gains(root=KB):
             new = found - seen
             seen |= found
             reads.append({"run": run, "at": at, "pages": runs[run]["pages"], "not_200": runs[run]["not_200"],
-                          "found": len(found), "new": len(new)})
+                          "found": len(found), "new": len(new), "loads": loads.get(run) or []})
         newest = reads[-1]
         fault = ("%d pages not HTTP 200" % newest["not_200"] if newest["not_200"]
                  else "no pages read" if not newest["pages"]
                  else "no SLO or objective parsed from %d pages" % newest["pages"] if not newest["found"] else None)
         streak = 0
         for x in reversed(reads[1:]):
-            if x["new"] or x["not_200"] or not x["pages"] or not x["found"]:
+            # A zero read is confirmed only when a load receipt names the read (COBIx on #4072: the receipts' counts).
+            if x["new"] or x["not_200"] or not x["pages"] or not x["found"] or not x["loads"]:
                 break
             streak += 1
         out[s] = {"reads": reads, "zero_streak": streak, "fault": fault}
     return out
 
 
-def reread_note(g):
-    """(rank_lower, hunt, words) for a gap college with a reread to offer, from reread_gains(); None when nothing to say."""
+def changed_since(root=KB):
+    """College name -> the newest date (YYYY-MM-DD) a person recorded a route for it in kb/cor_routes.json, or a census
+    file holding its row was written. A date after a college's newest read resets its rank (COBIx on #4072)."""
+    out = {}
+
+    def bump(name, day):
+        if name and day and day > out.get(name, ""):
+            out[name] = day
+    path = os.path.join(root, "cor_routes.json")
+    if os.path.exists(path):
+        for g in _json(path).get("groups") or []:
+            for c in g.get("colleges") or []:
+                bump(c.get("college"), str(c.get("on") or "")[:10])
+    for p in glob.glob(os.path.join(root, "course_outline_census", "census_*.json")):
+        d = _json(p)
+        for r in d.get("rows") or []:
+            bump(r.get("college"), str(d.get("at") or "")[:10])
+    return out
+
+
+def reread_note(g, changed=None):
+    """(rank_lower, hunt, words) for a gap college with a reread to offer, from reread_gains(); None when nothing to say.
+    changed: the date a newer route or census row was recorded for the college (changed_since()), which resets it."""
     if not g:
         return None
     n = g["reads"][-1]
@@ -264,10 +294,15 @@ def reread_note(g):
             n["run"], g["fault"])
     if not g["zero_streak"]:
         return None
+    if changed and changed > (n["at"] or "")[:10]:
+        return False, False, ("a route or census row recorded %s, after its newest read (run %s), resets its rank"
+                              % (changed, n["run"]))
     z = g["zero_streak"]
+    ld = n["loads"][-1]
     words = ("its last %s found nothing new (newest run %s, %s: SLOs or objectives on %d of its course kinds, all in "
-             "earlier reads); it ranks behind the colleges whose last reread found something" % (
-                 "reread" if z == 1 else "%d rereads" % z, n["run"], (n["at"] or "undated")[:10], n["found"]))
+             "earlier reads; load %s kept %s rows, inserted %s); it ranks behind the colleges whose last reread found "
+             "something" % ("reread" if z == 1 else "%d rereads" % z, n["run"], (n["at"] or "undated")[:10], n["found"],
+                            ld.get("load_run"), ld.get("kept"), ld.get("inserted")))
     if z >= HUNT_AFTER:
         words += "; a source hunt is due (%d rereads in a row found nothing new)" % z
     return True, z >= HUNT_AFTER, words
@@ -406,6 +441,7 @@ def queue(root=KB):
     live, read_at = live_counts(root)
     none_printed = prints_no_slos(root)
     gains = reread_gains(root)
+    changed = changed_since(root)
     out = []
     for name, n in arts.items():
         folder = folders.get(name)
@@ -433,7 +469,7 @@ def queue(root=KB):
                     row["trigger"] = trigger("read", slug, row["courses"], index=idx[where]["path"])
                 else:
                     row["why"] += "; no reread to offer: " + (where if kind is None else "no course index for %s names it" % where)
-                note = reread_note(gains.get(slug)) if row["trigger"] else None
+                note = reread_note(gains.get(slug), changed.get(name)) if row["trigger"] else None
                 if note:
                     row.update(nothing_new=note[0], hunt=note[1])
                     row["why"] += "; " + note[2]

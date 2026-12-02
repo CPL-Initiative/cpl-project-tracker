@@ -218,10 +218,15 @@ with tempfile.TemporaryDirectory() as root:
 # reread offer. When its newest healthy reread found no (course, kind) its earlier reads lacked, read per college from
 # named_by and each read's stored summary, it ranks behind the gap colleges whose last reread found something, with
 # the reason on its row; three such rereads ask for a source hunt; a read fault is said and never ranked lower.
-def reread(root, run, at, rows, slug="loaded", pages=3, not_200=0):
+def reread(root, run, at, rows, slug="loaded", pages=3, not_200=0, loaded=True):
     write(root, "course_outcomes/cccd/read_%d_p1of1.json" % run, {
         "run": str(run), "slugs": slug, "part": 1, "of": 1, "complete": True, "at": at,
         "summary": {"read": pages, "status_not_200": not_200, "shapes": {}, "outcomes": 0}, "rows": rows})
+    if loaded:
+        write(root, "receipts/course_outcomes_cccd_9%d.json" % run, {
+            "host": "cccd", "load_run": "9%d" % run, "reads": ["kb/course_outcomes/cccd/read_%d_p1of1.json" % run],
+            "posted": len(rows), "inserted": 0, "kept": len(rows), "skipped": 0,
+            "inserted_keys": [{"id": run, "college": "Loaded", "course_code": "ABC 1"}]})
 
 
 def slo(code, named_by=None, objectives=False):
@@ -248,8 +253,21 @@ with tempfile.TemporaryDirectory() as root:
     z = loaded_row(root)
     check("(PR 20) a reread that found nothing new keeps its offer: never held, no date",
           z["state"] == "gap" and z["trigger"] and z.get("nothing_new") is True and "found nothing new" in z["why"]
-          and "run 32" in z["why"] and "until" not in z["why"], z)
+          and "run 32" in z["why"] and "until" not in z["why"] and "load 932 kept 3 rows, inserted 0" in z["why"], z)
     check("(PR 20) codes compare on kb/course_key.py's key (ABC-1 is ABC 1; abc 2 is ABC 2)", M.reread_gains(root)["loaded"]["reads"][-1]["new"] == 0)
+    check("(PR 20) a zero-read college is still picked when nothing ranks ahead of it", M.todo([dict(z)])[0]["college"] == "Loaded")
+    check("(PR 20) a college whose last read errored stays first, ahead of a zero-read college with a larger gap",
+          M.todo([dict(z, gap=500), {"college": "E", "slug": "e", "state": "gap", "gap": 1, "trigger": ("read",),
+                                       "nothing_new": False}])[0]["college"] == "E")
+    write(root, "cor_routes.json", {"groups": [{"id": "e", "colleges": [{"college": "Loaded", "on": "2026-11-28"}]}]})
+    rz = loaded_row(root)
+    check("(PR 20) a route recorded after the newest read resets its rank", not rz.get("nothing_new")
+          and "resets its rank" in rz["why"] and "2026-11-28" in rz["why"], rz["why"])
+    os.remove(os.path.join(root, "cor_routes.json"))
+    reread(root, 40, "2026-11-15T00:00:00Z", [slo("ABC 1"), slo("ABC 2")], loaded=False)
+    check("(PR 20) a zero read no receipt loaded is not confirmed: no note, normal rank",
+          M.reread_gains(root)["loaded"]["zero_streak"] == 0 and not loaded_row(root).get("nothing_new"))
+    os.remove(os.path.join(root, "course_outcomes/cccd/read_40_p1of1.json"))
     check("(PR 20) it ranks behind a gap college whose last reread found something, and ahead of one with no offer",
           M.todo([dict(z), {"college": "B", "slug": "b", "state": "gap", "gap": 1, "trigger": ("read",)},
                   {"college": "C", "slug": "c", "state": "gap", "gap": 99, "trigger": None}])[0]["college"] == "B"
