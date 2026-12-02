@@ -13,7 +13,7 @@ From S764 (SkyPrion), Sam's plain session of 2026-12-02; a single session (the q
 conductor). **A full checkpoint** (the run wrote data: two migrations and one direct `kb_curation` write): the lint, lanes
 `program-requirements-harvest`, `commons` and `common-subjects-reference` (each compacted under 20,000 bytes), lessons
 *S764* in `docs/commons_lessons.md`, INDEX, this handoff, the memory receipt `kb/receipts/cpl_memory_s764_rows_2026-12-02.sql`
-(applied about 21:00Z; all nine rows live), the status files. Skipped: 2 and 3 (no KB-structure or nav change), 5 (no KB note),
+(applied about 21:00Z; all nine rows live), the status file `program-requirements.json` (exhibit and subjects keep main's next steps; they did not move this run). Skipped: 2 and 3 (no KB-structure or nav change), 5 (no KB note),
 7 (the Pipeline tab did not move). No `## Conductor settings` block (checkpoint step 8).
 
 Spend: not available; 2026-12-02T15:31Z to 2026-12-02T21:07Z.
@@ -28,7 +28,7 @@ Spend: not available; 2026-12-02T15:31Z to 2026-12-02T21:07Z.
    merge; no dependency-map rebuild inside a PR; a red `main` is a stop.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`;
    `r-collect-for-mids-work-order-sam-2026-11-20`); Sam, Dec 2: unblock first, then workflow and rules.
-3. **Merge order:** #4088, #4089, #4090 and #4091 merged (S765). #4092 first (by hand: the runner's backup trigger fix and the ASL re-apply), then this checkpoint (`claude/s764-checkpoint`).
+3. **Merge order:** #4088, #4089, #4090 and #4091 merged (S765). #4092 (the runner's backup trigger fix and the ASL re-apply) merged and applied, then this checkpoint (`claude/s764-checkpoint`).
 3a. Flag a land PR waiting on COBIx on issue #3358 with its head. Conductor mode only when the queue is full (handoff 764, 3b).
 
 ## Sam's decisions this run (rows in the receipt)
@@ -55,19 +55,18 @@ page, 14 listed of 18), #4087 (Citrus, Moreno Valley, Hartnell landed; recall re
 
 1. `docs/reference/lanes/commons.md`, *LIVE (S764)* and *OPEN PRs (S764)*; then `common-subjects-reference.md`,
    *LIVE (S764)*; `program-requirements-harvest.md`, *S764's posts* and NEXT (2).
-2. `docs/commons_lessons.md`, *S764* (lessons 1 to 8). 3. `docs/session_764_handoff.md` for the full text of item 6 below.
+2. `docs/commons_lessons.md`, *S764* (lessons 1 to 9). 3. `docs/session_764_handoff.md` for the full text of item 6 below.
 
 ## Open work, in order (the lanes' NEXT lines)
 
-1. **Merges:** #4092 first, by hand: the runner's backup trigger returned OLD on UPDATE, so #4090's guarded UPDATE
+1. **Merges, done:** #4092 merged by hand and applied. The runner's backup trigger returned OLD on UPDATE, so #4090's guarded UPDATE
    (run 46976095990) wrote the old row back and its receipt reads applied. The Beginner rename ("Elementary American Sign
    Language 1") went live when #4092 merged (S765) and applied (run 46983652023, receipt
-   `kb/receipts/migration_s765_asl_beginner_reapply_46983652023.json`); the read-back about 22:35Z returns it. #4088, #4089, #4090 (its two DELETEs live)
+   `kb/receipts/migration_s765_asl_beginner_reapply_46983652023.json`); the read-back returns it. #4088, #4089, #4090 (its two DELETEs live)
    and #4091 (the CCSF HLTH 5000-only record) merged in S765.
-2. **Programs lightning round, item 1:** `item1_sort_20261202.csv` (+ `.md`) is on Sam's machine only
-   (`C:\Users\samuel.lee\Downloads`); no computer folder is shared with cloud sessions. Ask him to commit or share it. Then,
-   under `kb/reference/programs/`: bucket a (380: pin 59 at 85 or more, load 321 at 50 to 84 flagged uncertain; paid read
-   380 x $0.0707 = $26.87 of a $50.83 cap), bucket b (134, flagged "active on the CO curriculum inventory but not in the
+2. **Programs lightning round, item 1:** the sort (`item1_sort_20261202.csv` + `.md`) is in draft #4094, with bucket a
+   (380: 59 exact, 321 uncertain; 233 pinned, 147 kept with no pin and a reason; the paid read covers the 233 pinned,
+   $16.47), then bucket b (134, flagged "active on the CO curriculum inventory but not in the
    current college catalog"), bucket c (205: Southwestern 35, Grossmont 28, LATTC 15, West LA 15, LA Mission 11 matched
    against the catalogs on #3510 first; Fullerton 8 by WebFetch; the rest hunt rows, recheck 2026-12-09); reconcile 10/9/9
    against 1/15/13.

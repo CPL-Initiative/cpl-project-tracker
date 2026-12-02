@@ -9,7 +9,7 @@
   "handoff": "docs/session_765_handoff.md",
   "next_step": {
     "title": "Load the first item of the Programs lightning round",
-    "text": "Load the item 1 sort, now committed: 380 programs to pin or load with a confidence, 134 flagged as not in the current catalog, 205 matched against the catalogs or made hunt rows."
+    "text": "Merge the item 1 sort and bucket a, in draft pull request 4094: 233 programs pinned to a candidate page and read at $16.47, 147 kept with no pin and a reason; then bucket b (134 flagged as not in the current catalog) and bucket c (hunt rows)."
   },
   "calls": [
     {
