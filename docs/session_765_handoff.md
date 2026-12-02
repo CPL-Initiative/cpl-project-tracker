@@ -61,7 +61,8 @@ page, 14 listed of 18), #4087 (Citrus, Moreno Valley, Hartnell landed; recall re
 
 1. **Merges:** #4092 first, by hand: the runner's backup trigger returned OLD on UPDATE, so #4090's guarded UPDATE
    (run 46976095990) wrote the old row back and its receipt reads applied. The Beginner rename ("Elementary American Sign
-   Language 1") is live only after #4092 merges and applies; read the row back. #4088, #4089, #4090 (its two DELETEs live)
+   Language 1") went live when #4092 merged (S765) and applied (run 46983652023, receipt
+   `kb/receipts/migration_s765_asl_beginner_reapply_46983652023.json`); the read-back about 22:35Z returns it. #4088, #4089, #4090 (its two DELETEs live)
    and #4091 (the CCSF HLTH 5000-only record) merged in S765.
 2. **Programs lightning round, item 1:** `item1_sort_20261202.csv` (+ `.md`) is on Sam's machine only
    (`C:\Users\samuel.lee\Downloads`); no computer folder is shared with cloud sessions. Ask him to commit or share it. Then,
