@@ -10,8 +10,9 @@ resolves it, and it counts in the Collect total.
 
 This first build reads two committed sources, so every row is derived, dated and never hand-kept:
   scripts/next_slo_colleges.py   each college the nightly SLO read cannot take: a census skip (dated by the census
-                                 file that holds its row), a queue.json verdict (dated by its `on`), and a loaded
-                                 college with a gap and no reread to offer
+                                 file that holds its row), a queue.json verdict (dated by its `on`), a loaded
+                                 college with a gap and no reread to offer, and (PR 20) a newest read with a read
+                                 fault or three rereads in a row that found nothing new (recheck: the next nightly)
   kb/status/outline_hunt.json    the course outlines worth finding by hand, one row per college
 A row's recheck date is RECHECK_DAYS after the date its reason was recorded; the page marks a passed date as due.
 Later builds add the other areas' hunts (subjects, exhibits, CRs, programs) to the same file.
@@ -32,6 +33,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join("kb", "status", "collect_hunts.json")
 RECHECK_DAYS = 7
+NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the next nightly read (Sam, 2026-12-02)
+OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_reread": "COBI (the nightly SLO read)",
+         "outline_verdict": "COBI (the nightly SLO read)", "outline_read_fault": "COBI (the reader)",
+         "outline_no_gain": "COBI (the source hunt)", "outline_by_hand": "Sam's lightning round"}
 ACTIONS = ["Paste a URL", "Name a contact", "Needs a sign-in", "No source"]
 
 
@@ -55,9 +60,9 @@ def census_dates(kb):
     return out
 
 
-def recheck(day):
+def recheck(day, days=RECHECK_DAYS):
     try:
-        return (dt.date.fromisoformat(day) + dt.timedelta(days=RECHECK_DAYS)).isoformat()
+        return (dt.date.fromisoformat(day) + dt.timedelta(days=days)).isoformat()
     except (TypeError, ValueError):
         return None
 
@@ -79,8 +84,23 @@ def outline_rows(kb):
                      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID "
                                "comparable (" + ", ".join(sorted({c["mid"] for c in cs})[:3]) + ")",
                      "found_on": None, "frees": {"n": len(cs), "what": "courses"},
+                     "examples": ["%s (%s)" % (c["code"], c["mid"]) for c in cs[:3]],
                      "from": "kb/status/outline_hunt.json"})
     return rows
+
+
+def failed_pages(kb, run, slug, n=3):
+    """Up to n course codes whose page in this read did not answer HTTP 200, with the status (the read's own rows)."""
+    out = []
+    for p in sorted(glob.glob(os.path.join(kb, "course_outcomes", "*", "read_%s_p*.json" % run))):
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        for r in d.get("rows") or []:
+            if r.get("status") not in (200, None) and (not r.get("named_by") or slug in r["named_by"]):
+                out.append("%s (HTTP %s)" % (r.get("code"), r.get("status")))
+                if len(out) >= n:
+                    return out
+    return out
 
 
 def build(root=ROOT):
@@ -89,9 +109,24 @@ def build(root=ROOT):
     rows, _census = S.queue(kb)
     cdates = census_dates(kb)
     notes = S.ledger(kb)
+    gains = S.reread_gains(kb) if hasattr(S, "reread_gains") else {}
+    codes_of = S._record_codes(kb)
     out = []
     for r in rows:
         name, why, state = r["college"], r.get("why") or "", r["state"]
+        g = gains.get(r.get("slug")) or {}
+        newest = (g.get("reads") or [{}])[-1]
+        if state == "gap" and r.get("trigger") and ("shows a read fault" in why or r.get("hunt")):
+            fault = "shows a read fault" in why
+            out.append({"kind": "outline_read_fault" if fault else "outline_no_gain", "college": name,
+                        "source": "Course outlines, read run %s" % newest.get("run"),
+                        "reason": why.split("; ", 1)[-1] if "; " in why else why,
+                        "found_on": (newest.get("at") or "")[:10] or None, "recheck_days": NIGHTLY,
+                        "frees": {"n": r.get("gap") or 0, "what": "courses"},
+                        "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts"})
+            if fault:
+                out[-1]["examples"] = failed_pages(kb, newest.get("run"), r.get("slug"))
+            continue
         if state in S.VERDICTS:
             v = notes.get(r["slug"]) or {}
             out.append({"kind": "outline_verdict", "college": name, "source": "Course outlines (SLOs and objectives)",
@@ -108,8 +143,13 @@ def build(root=ROOT):
                         "found_on": cdates.get(name), "frees": {"n": r.get("gap") or 0, "what": "courses"},
                         "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json"})
     out.extend(outline_rows(kb))
+    slug_of = {r["college"]: r.get("slug") for r in rows}
     for x in out:
-        x["recheck_on"] = recheck(x["found_on"]) if x["found_on"] else None
+        x["recheck_on"] = recheck(x["found_on"], x.pop("recheck_days", RECHECK_DAYS)) if x["found_on"] else None
+        x["owner"] = OWNER.get(x["kind"], "COBI")
+        if "examples" not in x:
+            slug = slug_of.get(x["college"])
+            x["examples"] = sorted((codes_of([slug]).get(slug) or []))[:3] if slug else []
         x["actions"] = ACTIONS
         x["key"] = "%s|%s" % (x["kind"], x["college"])
     out.sort(key=lambda x: (-x["frees"]["n"], x["college"], x["kind"]))

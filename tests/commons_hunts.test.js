@@ -24,6 +24,10 @@ check("(1) the committed file holds hunt rows", rows.length > 0, rows.length);
 check("(1) every row has a source, a reason, a recheck date or none with no found date, what it frees and the four actions",
   rows.every((r) => r.source && r.reason && (r.recheck_on || !r.found_on) && r.frees && typeof r.frees.n === "number"
     && JSON.stringify(r.actions) === JSON.stringify(["Paste a URL", "Name a contact", "Needs a sign-in", "No source"])));
+check("(1) every row names its owner and carries up to three examples",
+  rows.every((r) => r.owner && Array.isArray(r.examples) && r.examples.length <= 3));
+check("(1) a read fault reaches the list with the pages that failed (PR 20's hunt and fault rows, S763)",
+  rows.filter((r) => r.kind === "outline_read_fault").every((r) => r.recheck_on && r.examples.every((x) => /HTTP \d+/.test(x))));
 check("(1) the rows are ranked by what they free, largest first", rows.every((r, i) => i === 0 || rows[i - 1].frees.n >= r.frees.n));
 check("(1) each key is unique", new Set(rows.map((r) => r.key)).size === rows.length);
 
@@ -37,7 +41,7 @@ function draw(data, ok) {
 
 const FIX = { totals: { rows: 2, frees: 30 }, rows: [
   { key: "outline_source|A", kind: "outline_source", college: "A College", source: "Course outlines", reason: "the census found no course outline system",
-    found_on: "2026-10-12", recheck_on: "2026-10-19", frees: { n: 20, what: "courses" }, actions: [] },
+    found_on: "2026-10-12", recheck_on: "2026-10-19", frees: { n: 20, what: "courses" }, actions: [], owner: "COBI (the reader)", examples: ["ART C100 (HTTP 404)"] },
   { key: "outline_by_hand|B", kind: "outline_by_hand", college: "B College", source: "The outline for X 1", reason: "no machine read",
     found_on: null, recheck_on: null, frees: { n: 10, what: "courses" }, actions: [] },
   { key: "outline_verdict|C", kind: "outline_verdict", college: "C College", source: "Course outlines", reason: "held",
@@ -49,6 +53,7 @@ const FIX = { totals: { rows: 2, frees: 30 }, rows: [
   check("(2) one table row per hunt row", trs.length === 3, trs.length);
   check("(2) a passed recheck date reads due, in words", txt(trs[0]).includes("Due since 2026-10-19") && trs[0].getAttribute("data-due") === "yes", txt(trs[0]));
   check("(2) a row with no recorded date reads due now and found not recorded", txt(trs[1]).includes("Due now (no date recorded)") && txt(trs[1]).includes("Not recorded"), txt(trs[1]));
+  check("(2) the owner and the examples are shown", txt(trs[0]).includes("Owner: COBI (the reader)") && txt(trs[0]).includes("For example: ART C100 (HTTP 404)"), txt(trs[0]));
   check("(2) a future recheck date is not due", trs[2].getAttribute("data-due") === "no" && txt(trs[2]).includes("2999-01-08"), txt(trs[2]));
   check("(2) every header cell is scoped and the table sits in a labeled region",
     Array.from(a.sec.querySelectorAll("th")).every((th) => th.getAttribute("scope")) && a.sec.querySelector('[role="region"][aria-label]'));

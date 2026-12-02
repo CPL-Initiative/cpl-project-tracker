@@ -18,6 +18,8 @@
     outline_source: "No machine route to its course outlines",
     outline_reread: "Outlines loaded, courses left, no reread to offer",
     outline_verdict: "Held by a recorded verdict",
+    outline_read_fault: "Its newest read has pages that did not answer",
+    outline_no_gain: "Three rereads in a row found nothing new",
     outline_by_hand: "Outlines to find by hand"
   };
   var ST = { data: null, error: "" };
@@ -62,9 +64,9 @@
       el("tbody", null, rows.map(function (r) {
         var isDue = !r.recheck_on || r.recheck_on <= t;
         return el("tr", { "data-hunt": r.key, "data-kind": r.kind, "data-due": isDue ? "yes" : "no" }, [
-          el("th", { scope: "row", "data-label": "College", text: r.college }),
+          el("th", { scope: "row", "data-label": "College" }, [r.college, el("span", { cls: "cdd-of", text: "Owner: " + (r.owner || "COBI") })]),
           td("What is missing", [KIND[r.kind] || r.kind, el("span", { cls: "cdd-of", text: r.source })]),
-          td("Reason", r.reason),
+          td("Reason", [r.reason, (r.examples || []).length ? el("span", { cls: "cdd-of hunt-ex", text: "For example: " + r.examples.join("; ") }) : null]),
           td("Found", r.found_on || "Not recorded"),
           td("Recheck", el("span", { cls: isDue ? "hunt-due" : "", text: recheckWord(r, t) })),
           td("Frees", plural(r.frees.n, "course", "courses"))]);

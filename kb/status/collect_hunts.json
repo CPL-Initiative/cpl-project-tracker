@@ -2,8 +2,8 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 110,
-  "frees": 55213,
+  "rows": 113,
+  "frees": 55375,
   "kinds": {
    "outline_source": {
     "rows": 55,
@@ -16,6 +16,10 @@
    "outline_verdict": {
     "rows": 3,
     "frees": 2503
+   },
+   "outline_read_fault": {
+    "rows": 3,
+    "frees": 162
    },
    "outline_by_hand": {
     "rows": 25,
@@ -36,6 +40,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 101",
+    "ACCT 103",
+    "ACCT 104"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -56,6 +66,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ABE 3001",
+    "ABE 3002",
+    "ACCT 001A"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -76,6 +92,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-11-26",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 001",
+    "ACCT 100",
+    "ACCT 100BF"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -96,6 +118,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 110",
+    "ACCT 120",
+    "ACCT 130"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -116,6 +144,12 @@
    },
    "from": "kb/course_outcomes/queue.json",
    "recheck_on": "2026-10-21",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 1A",
+    "ACCTG 1B",
+    "ACCTG 200"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -136,6 +170,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 1",
+    "ACCTG 10A",
+    "ACCTG 10B"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -156,6 +196,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "A&P 120",
+    "A&P 150",
+    "A&P 151"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -176,6 +222,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ABE 320A",
+    "ABE 320B",
+    "ABE 320C"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -196,6 +248,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ADED 721",
+    "ADED 730",
+    "ADED 731"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -216,6 +274,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ADMJ 199A",
+    "ADMJ 199B",
+    "ADMJUS 101"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -236,6 +300,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AATA 101A",
+    "AATA 101B",
+    "AATA 102A"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -256,6 +326,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 101",
+    "ACCT 103",
+    "ACCT 104"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -276,6 +352,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-11-26",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AC/R 036",
+    "AC/R 055",
+    "AC/R 100"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -296,6 +378,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 19",
+    "ACCTG 4A",
+    "ACCTG 4B"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -316,6 +404,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ABSE 10",
+    "ABSE 110",
+    "ABSE 111"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -336,6 +430,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-11-26",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 101",
+    "ACCT 102",
+    "ACCT 105"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -356,6 +456,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 10A",
+    "ACCT 11",
+    "ACCT 1A"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -376,6 +482,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 100",
+    "ACCT 101",
+    "ACCT 101H"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -396,6 +508,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACR 21",
+    "ACR 23",
+    "ACR 25"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -416,6 +534,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 010",
+    "ACCT 030",
+    "ACCT 047"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -436,6 +560,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-11-26",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ANTH 120",
+    "ANTH 122",
+    "ANTH 127"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -456,6 +586,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ADMJ 2",
+    "ADMJ 3",
+    "ADMJ 4"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -476,6 +612,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 101",
+    "ACCT 103",
+    "ACCT 104"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -496,6 +638,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT V01A",
+    "ACCT V01B",
+    "ACCT V02"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -516,6 +664,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT M01",
+    "ACCT M110",
+    "ACCT M120"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -536,6 +690,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AGNR 100",
+    "AGNR 101L",
+    "AGNR 102"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -556,6 +716,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACTG 04A",
+    "ACTG 04B",
+    "ACTG 31"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -576,6 +742,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AAD 0012",
+    "AAD 0013",
+    "AAD 0028"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -596,6 +768,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 124",
+    "ACCT 124H",
+    "ACCT 125"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -616,6 +794,12 @@
    },
    "from": "kb/course_outcomes/queue.json",
    "recheck_on": "2026-10-20",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 1A",
+    "ACCTG 1B",
+    "ACCTG 430"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -636,6 +820,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 304A",
+    "ACCTG 31",
+    "ACCTG 331"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -656,6 +846,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-11-26",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ANTH 120",
+    "ANTH 140",
+    "ANTH C1001"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -676,6 +872,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 101",
+    "ACCT 102",
+    "ACCT 104"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -696,6 +898,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 001",
+    "ACCT 002",
+    "ACCT 210"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -716,6 +924,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AJ 101",
+    "AJ 102",
+    "AJ 104"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -736,6 +950,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AB R001",
+    "AB R002",
+    "AB R003"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -756,6 +976,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 020",
+    "ACCTG 021",
+    "ACCTG 030"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -776,6 +1002,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 103",
+    "ACCT 104",
+    "ACCT 107"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -796,6 +1028,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AB 15",
+    "AB 20",
+    "AB 22"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -816,6 +1054,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 103",
+    "ACCT 105",
+    "ACCT 120"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -836,6 +1080,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AAT 100",
+    "AAT 101",
+    "AAT 110"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -856,6 +1106,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 100",
+    "ACCT 210",
+    "ACCT 220"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -876,6 +1132,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACR 121",
+    "ACR 123",
+    "ACR 125"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -896,6 +1158,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AABS 1",
+    "ABE 01",
+    "ABE 02"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -916,6 +1184,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ADJ 104",
+    "ADJ 106",
+    "ADJ 108"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -936,6 +1210,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACTG 100",
+    "ACTG 103",
+    "ACTG 106"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -956,6 +1236,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 010",
+    "ACCT 011",
+    "ACCT 050"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -976,6 +1262,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACTG 100",
+    "ACTG 121",
+    "ACTG 131"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -996,6 +1288,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 31",
+    "ACCTG 40",
+    "ACCTG 4A"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1016,6 +1314,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 10",
+    "ACCT 10A",
+    "ACCT 11"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1036,6 +1340,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 19",
+    "ACCTG 31",
+    "ACCTG 40"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1056,6 +1366,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ADMJ 1501",
+    "ADMJ 1502",
+    "ADMJ 1503"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1076,6 +1392,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 120",
+    "ACCT 122",
+    "ACCT 125"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1096,6 +1418,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 001A",
+    "ACCTG 001B",
+    "ACCTG 022"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1116,6 +1444,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 001",
+    "ACCT 002",
+    "ACCT 050"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1136,6 +1470,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 031",
+    "ACCTG 001",
+    "ACCTG 002"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1156,6 +1496,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ADAM 001",
+    "AFRAM 001",
+    "AFRAM 002"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1176,6 +1522,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ACCTG 015"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1196,6 +1548,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 1",
+    "ACCT 4",
+    "ACCT 5"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1216,6 +1574,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACTG 100",
+    "ACTG 121",
+    "ACTG 131"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1236,6 +1600,12 @@
    },
    "from": "kb/course_outcomes/queue.json",
    "recheck_on": "2026-10-30",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ABE 040",
+    "ABE 051",
+    "ABE 052"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1256,6 +1626,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AERO 50",
+    "AGR 1",
+    "AGR 10"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1276,6 +1652,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AAPI 124",
+    "ACCT 102",
+    "ACCT 116A"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1296,6 +1678,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "A/C 100",
+    "A/C 101",
+    "A/C 105"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1316,6 +1704,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACAD C100X",
+    "ACAD C101X",
+    "ACAD C102X"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1336,6 +1730,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ACCTG 015"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1356,6 +1756,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AET 015",
+    "AET 021",
+    "AG 011"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1376,6 +1782,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 001",
+    "ACCT 002",
+    "ACCT 003"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1396,6 +1808,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ACCTG 003"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1416,6 +1834,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-11-26",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ABED 102",
+    "ABED 105",
+    "ABED 106"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1436,6 +1860,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ABE 010",
+    "ABE 018",
+    "ABE 023"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1456,6 +1886,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ACCTG 003"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1476,6 +1912,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 1",
+    "ACCT 2",
+    "ACCT 3"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1496,6 +1938,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ADJUS 021",
+    "ADJUS 022",
+    "ADJUS 023"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1516,6 +1964,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ACCTG 021"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1536,6 +1990,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AFRAM 001",
+    "AFRAM 005",
+    "AFRAM 008"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1556,6 +2016,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 100",
+    "ACCT 101",
+    "ACCT 101H"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1576,6 +2042,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AFRAM 001",
+    "AFRAM 031",
+    "ANTHR 001"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1596,6 +2068,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ACCTG 015"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1616,6 +2094,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ADDICST 001"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1636,6 +2120,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "AAPI 124",
+    "AAPI 125",
+    "AAPI 130"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1656,6 +2146,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 112",
+    "ACCT 114",
+    "ACCT 1A"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1676,6 +2172,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 120",
+    "ACCT 180WE",
+    "ACCT 1A"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1683,6 +2185,32 @@
     "No source"
    ],
    "key": "outline_reread|Saddleback College"
+  },
+  {
+   "kind": "outline_read_fault",
+   "college": "Golden West College",
+   "source": "Course outlines, read run 44251936045",
+   "reason": "its newest read (run 44251936045) shows a read fault, 63 pages not HTTP 200: look at the read; it is not ranked lower",
+   "found_on": "2026-11-18",
+   "frees": {
+    "n": 85,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
+   "examples": [
+    "ART G106 (HTTP 404)",
+    "ARTH C1100 (HTTP 404)",
+    "ATHL G236 (HTTP 404)"
+   ],
+   "recheck_on": "2026-11-19",
+   "owner": "COBI (the reader)",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_read_fault|Golden West College"
   },
   {
    "kind": "outline_reread",
@@ -1696,6 +2224,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT 102",
+    "ACCT 116A",
+    "ACCT 116B"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1703,6 +2237,58 @@
     "No source"
    ],
    "key": "outline_reread|San Diego Miramar College"
+  },
+  {
+   "kind": "outline_read_fault",
+   "college": "Orange Coast College",
+   "source": "Course outlines, read run 42585338847",
+   "reason": "its newest read (run 42585338847) shows a read fault, 65 pages not HTTP 200: look at the read; it is not ranked lower",
+   "found_on": "2026-11-09",
+   "frees": {
+    "n": 52,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
+   "examples": [
+    "ANTH C1001H (HTTP 404)",
+    "ART A101 (HTTP 404)",
+    "ARTH C1200 (HTTP 404)"
+   ],
+   "recheck_on": "2026-11-10",
+   "owner": "COBI (the reader)",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_read_fault|Orange Coast College"
+  },
+  {
+   "kind": "outline_read_fault",
+   "college": "Coastline Community College",
+   "source": "Course outlines, read run 43984094171",
+   "reason": "its newest read (run 43984094171) shows a read fault, 28 pages not HTTP 200: look at the read; it is not ranked lower",
+   "found_on": "2026-11-17",
+   "frees": {
+    "n": 25,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py reread_gains() over the filed reads and load receipts",
+   "examples": [
+    "ART C100 (HTTP 404)",
+    "ARTH C1200 (HTTP 404)",
+    "CHEM C185 (HTTP 404)"
+   ],
+   "recheck_on": "2026-11-18",
+   "owner": "COBI (the reader)",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_read_fault|Coastline Community College"
   },
   {
    "kind": "outline_by_hand",
@@ -1714,8 +2300,14 @@
     "n": 10,
     "what": "courses"
    },
+   "examples": [
+    "LE 351 (CRIM M1234)",
+    "FTEC 304 (FIRE M1126)",
+    "WFT 307 (FIRE M1020)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1734,8 +2326,14 @@
     "n": 5,
     "what": "courses"
    },
+   "examples": [
+    "ACCT 280 (BUSI M1006)",
+    "CIS 160 (ITIS M1329)",
+    "SLP 105 (SLPA M1003)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1754,8 +2352,14 @@
     "n": 4,
     "what": "courses"
    },
+   "examples": [
+    "CJ 108 (CRIM M1036)",
+    "FT 165 (FIRE M1036)",
+    "FT 9 (FIRE M1342)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1774,8 +2378,14 @@
     "n": 4,
     "what": "courses"
    },
+   "examples": [
+    "F SC 33A (FIRE M1022)",
+    "ACCT 52 (BUSI M1076)",
+    "FASH 48 (FASH M1079)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1794,8 +2404,14 @@
     "n": 3,
     "what": "courses"
    },
+   "examples": [
+    "AJ 87A (CRIM M1007)",
+    "ECE 83 (FCSH M1004)",
+    "ECE 80J (CDEV M1052)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1814,8 +2430,13 @@
     "n": 2,
     "what": "courses"
    },
+   "examples": [
+    "FIRET 104 (FIRE M1249)",
+    "RADIOL 112 (RADT M1035)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1834,8 +2455,13 @@
     "n": 2,
     "what": "courses"
    },
+   "examples": [
+    "R TV 14 (BRDC M1062)",
+    "VOC HTH01 (NRSR M1032)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1856,6 +2482,12 @@
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "examples": [
+    "ACCT P110",
+    "ACCT P120",
+    "ADMJ P066A"
+   ],
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1874,8 +2506,13 @@
     "n": 2,
     "what": "courses"
    },
+   "examples": [
+    "JRN 108 (FMED M1115)",
+    "N 238 (NRSR M1178)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1894,8 +2531,13 @@
     "n": 2,
     "what": "courses"
    },
+   "examples": [
+    "FTWP 114 (FIRE M1069)",
+    "FIRS 149 (FIRE M1253)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1914,8 +2556,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "EH 20 (AGEH M1074)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1934,8 +2580,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "BUS. 150 (BUSI M1167)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1954,8 +2604,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "ADMJ 79 (CRIM M1261)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1974,8 +2628,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "ATECH 233 (AUTO M1154)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -1994,8 +2652,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "WELD 101B (WELD M1054)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2014,8 +2676,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "DDP 111 (ARTS M1063)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2034,8 +2700,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "AJ 170 (CRIM M1085)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2054,8 +2724,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "HIT 160 (HEIT M1005)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2074,8 +2748,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "THEA 146 C (THTR M1279)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2094,8 +2772,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "STMFT 126 (ARCH M1009)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2114,8 +2796,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "HES 136 (KINE M1467)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2134,8 +2820,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "VWT 232 (AGPR M1020)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2154,8 +2844,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "CHT A281 (ITIS M1201)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2174,8 +2868,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "NURS 118-OB (NRSR M1048)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2194,8 +2892,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "AUTO 200 (AUTO M1242)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2214,8 +2916,12 @@
     "n": 1,
     "what": "courses"
    },
+   "examples": [
+    "AUTO 60 (AUTO M1037)"
+   ],
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
+   "owner": "Sam's lightning round",
    "actions": [
     "Paste a URL",
     "Name a contact",
