@@ -70,12 +70,14 @@
     Object.keys(u).forEach(function (k) { if (k !== "courses" && k !== "other" && u[k] > 0) parts.push(fmt(u[k]) + " " + k); });
     return parts.length ? ", and " + parts.join(", ") : "";
   }
+  /* "Sky" is an internal name; a rendered owner says COBI (CLAUDE.md naming; approved for pages, S764). */
+  function who(o) { return String(o || "COBI").replace(/\bSky\b/g, "COBI"); }
   /* A kind with no label above reads in plain words from its key, never as the raw key. */
   function kindWord(k) { return KIND[k] || String(k || "").replace(/_/g, " ").replace(/^./, function (c) { return c.toUpperCase(); }); }
   /* A seed folded into this row (kb/_collect_hunts.py `also`): its source, reason, owner and recheck, so none vanishes. */
   function alsoLines(r, t) {
     return (r.also || []).map(function (a) {
-      return el("span", { cls: "cdd-of hunt-also", "data-also": a.key || "" }, ["Also: " + (a.source || "") + ". " + (a.reason || "") + " Owner: " + (a.owner || "COBI")
+      return el("span", { cls: "cdd-of hunt-also", "data-also": a.key || "" }, ["Also: " + (a.source || "") + ". " + (a.reason || "") + " Owner: " + who(a.owner)
         + "; recheck " + (a.recheck_on ? (a.recheck_on <= t ? "due since " + a.recheck_on : a.recheck_on) : "due now (no date recorded)") + "."]);
     });
   }
@@ -101,12 +103,15 @@
       el("tbody", null, rows.map(function (r) {
         var isDue = !r.recheck_on || r.recheck_on <= t;
         return el("tr", { "data-hunt": r.key, "data-kind": r.kind, "data-due": isDue ? "yes" : "no" }, [
-          el("th", { scope: "row", "data-label": "College" }, [r.college, el("span", { cls: "cdd-of", text: "Owner: " + (r.owner || "COBI") })]),
-          td("What is missing", [kindWord(r.kind), el("span", { cls: "cdd-of", text: r.source }), r.pillar === "Build" ? el("span", { cls: "cdd-of", text: "A build item for Sky, not a Collect item" }) : null]),
+          el("th", { scope: "row", "data-label": "College" }, [r.college, el("span", { cls: "cdd-of", text: "Owner: " + who(r.owner) })]),
+          td("What is missing", [kindWord(r.kind), el("span", { cls: "cdd-of", text: r.source }), r.pillar === "Build" ? el("span", { cls: "cdd-of", text: "A build item for COBI, not a Collect item" }) : null]),
           td("Reason", [r.reason, (r.examples || []).length ? el("span", { cls: "cdd-of hunt-ex", text: "For example: " + r.examples.join("; ") }) : null,
             r.examples_note ? el("span", { cls: "cdd-of hunt-exnote", text: "Examples: " + r.examples_note }) : null,
             r.note ? el("span", { cls: "cdd-of hunt-note", text: "Note: " + r.note }) : null,
-            r.if_recheck_fails ? el("span", { cls: "cdd-of hunt-fails", text: "If the recheck fails: " + r.if_recheck_fails + "." }) : null].concat(alsoLines(r, t))),
+            r.if_recheck_fails ? el("span", { cls: "cdd-of hunt-fails", text: "If the recheck fails: " + r.if_recheck_fails + "." }) : null]
+            .concat((r.counts || []).map(function (c) {   /* each count beside its own source (S764) */
+              return el("span", { cls: "cdd-of hunt-count", "data-count": c.label || "" }, [(c.label || "Count") + ": " + (c.count == null ? "TBA" : fmt(c.count)) + " (" + (c.source || "source not recorded") + ")."]);
+            }), r.counts_note ? [el("span", { cls: "cdd-of hunt-count-note", text: r.counts_note })] : [], alsoLines(r, t))),
           td("Found", r.found_on || "Not recorded"),
           td("Recheck", [el("span", { cls: isDue ? "hunt-due" : "", text: recheckWord(r, t) }),
             r.recheck_basis ? el("span", { cls: "cdd-of hunt-basis", text: "The default recheck: no date was recorded" }) : null]),

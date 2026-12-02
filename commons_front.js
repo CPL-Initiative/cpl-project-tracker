@@ -1292,7 +1292,7 @@
     exhibit: "Sam (curator)", nosubj: "Sam (curator)", terms: "Sam (hands over each term report)",
     signin: "Sam (asks the college for access)", catalogs: "COBI", cor: "COBI", stuck: "COBI", hunts: "COBI",
     programs: "COBI", topfix: "COBI", skills: "COBI", owed: "COBI" };
-  function jobOwner(it) { return it.owner || JOB_OWNER[it.key] || (/^decision-/.test(it.key) ? "Sam (curator)" : "COBI"); }
+  function jobOwner(it) { return String(it.owner || JOB_OWNER[it.key] || (/^decision-/.test(it.key) ? "Sam (curator)" : "COBI")).replace(/\bSky\b/g, "COBI"); }   /* Sky is internal; pages say COBI */
   function jobItems(M, N, opts) {
     var items = [];
     function add(o) { if (o) items.push(o); }

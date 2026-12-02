@@ -15,7 +15,9 @@ WHAT THIS GUARDS (each line names the mutation that turns it red):
       examples read from their committed summaries and a failed recheck routed to Sam's lightning round. Red when a
       college leaves kb/reference/blocked_program_colleges.json or the builder stops reading it;
   (5) the Commons' named waiting rows (old titles, credentials with no Common SUBJ) carry an owner and a recheck date
-      into the queue. Red when either issue loses `recheck_on` or the queue drops it.
+      into the queue. Red when either issue loses `recheck_on` or the queue drops it;
+  (6) no row or folded seed names "Sky" as owner (internal; pages say COBI, S764). Red when shown_owner() stops renaming;
+  (4b) each blocked-program college keeps both counts, each with its source. Red when a count or its source is dropped.
 
 Run from repo root: python3 tests/hunt_owner_recheck_test.py
 """
@@ -123,6 +125,24 @@ check("(4) the examples are Active programs from the committed summaries, never 
       all(prog[c]["examples"] and all(re.match(r"^\d{5} ", x) for x in prog[c]["examples"]) for c in NEW if c in prog)
       and all(len(prog[c]["examples"]) >= 2 or prog[c].get("examples_note") for c in NEW if c in prog),
       {c: prog.get(c, {}).get("examples") for c in NEW})
+
+CFG = json.load(open(os.path.join(ROOT, H.BLOCKED_PROGRAMS)))
+check("(4) the config keeps both counts per college, each with its source, and a note on how they reconcile",
+      CFG.get("_reconcile") and all(c.get(k, {}).get("source") and isinstance(c[k].get("count"), int)
+                                    for c in CFG["colleges"] for k in ("blocked_host_programs", "no_page_found_programs")))
+check("(4) each row carries both counts with their sources; the no-page-found count is recounted from the summary",
+      all([x["label"] for x in prog[c]["counts"]] == ["Programs on a blocked host", "Active programs with no page found"]
+          and all(x["source"] and isinstance(x["count"], int) for x in prog[c]["counts"])
+          and prog[c]["counts"][1]["count"] == len([p for p in json.load(open(os.path.join(
+              ROOT, "kb", "program_requirements_college", prog[c]["slug"], "summary.json"))).get("not_found") or []
+              if str(p.get("status") or "").startswith("Active")]) and prog[c].get("counts_note") for c in NEW if c in prog),
+      {c: prog.get(c, {}).get("counts") for c in NEW})
+
+# (6) "Sky" is internal: no row's owner, nor a folded seed's, says Sky (COBIx approved "COBI" for pages, S764).
+check("(6) no hunt row or folded seed names Sky as its owner (built and committed)",
+      not any(re.search(r"\bSky\b", str(o)) for d in (rows, committed["rows"]) for r in d
+              for o in [r.get("owner")] + [a.get("owner") for a in r.get("also") or []]))
+check("(6) the owner shown for a seed that says Sky is COBI", H.shown_owner("Sky, as Sam's eLumen delegate") == "COBI, as Sam's eLumen delegate")
 
 # (5) the Commons' named waiting rows.
 CS = load("build_commons_status", "kb/_build_commons_status.py")

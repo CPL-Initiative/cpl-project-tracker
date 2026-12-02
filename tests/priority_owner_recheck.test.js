@@ -11,7 +11,11 @@
 //   (3) the Priority List, rendered from the committed files, draws "Owner: ... · recheck <date>" on every row. Red
 //       when drawJobs drops the cmf-job-o line;
 //   (4) the Collect hunt view draws an owner and a recheck date on every committed hunt row, and a failed-recheck
-//       route where a row has one. Red when commons_hunts.js drops either, or a row in the file has no recheck.
+//       route where a row has one. Red when commons_hunts.js drops either, or a row in the file has no recheck;
+//   (5) no Priority List or hunt row renders the owner "Sky" (internal; COBIx approved "COBI" for pages, S764). Red when
+//       who() in commons_hunts.js or the guard in jobOwner is removed;
+//   (6) each blocked-program row shows the blocked-host count and the no-page-found count, each with its source, and
+//       the note that they reconcile once COBIx's CSV is committed. Red when commons_hunts.js stops drawing r.counts.
 // Run from repo root: node tests/priority_owner_recheck.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -94,6 +98,33 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   const fails = trs.filter((tr) => /blocked_site/.test(tr.getAttribute("data-kind") || ""));
   check("(4) the blocked outline and program rows say where a failed recheck goes", fails.length >= 9
     && fails.every((tr) => /If the recheck fails: a hand fetch in Sam's Collect lightning round\./.test(txt(tr))), fails.length);
+
+  // (5) "Sky" is internal: no rendered owner says it (COBIx approved "COBI" for pages, S764).
+  check("(5) ⭐ no Priority List row renders the owner Sky", lis.length && !lis.some((li) => /\bSky\b/.test(txt(li.querySelector(".cmf-job-o")))));
+  check("(5) a Priority List owner that says Sky renders COBI", (function () {
+    const it = F.jobItems({ cdc: { catalogs: { stuck: 1, stuckList: [{ name: "A" }] }, outlines: { stuck: 0 } }, colleges: {}, programs: {} },
+      { outline: null, term: { wanted: [] } }, {});
+    return it.every((j) => !/\bSky\b/.test(j.owner));
+  })());
+  check("(5) ⭐ no hunt row renders the owner Sky, folded seeds included", trs.every((tr) => !/Owner: [^.;]*\bSky\b/.test(txt(tr))),
+    trs.filter((tr) => /Owner: [^.;]*\bSky\b/.test(txt(tr))).map((tr) => tr.getAttribute("data-hunt")));
+  const skyFile = { totals: { rows: 1, frees: 1 }, rows: [{ key: "k|A", kind: "outline_read_fault", college: "A College", source: "s", reason: "r", found_on: "2026-12-01",
+    recheck_on: "2026-12-02", frees: { n: 1, what: "courses" }, owner: "Sky (reader fix)", pillar: "Build", examples: [],
+    also: [{ key: "x", source: "s2", reason: "r2", owner: "Sky, as Sam's delegate", recheck_on: "2026-12-09" }] }] };
+  const d2 = new JSDOM('<!doctype html><html><head></head><body></body></html>', { runScripts: "outside-only" });
+  d2.window.eval(fs.readFileSync("commons_hunts.js", "utf8"));
+  const H2 = d2.window.CPL_COLLECT_HUNTS;
+  await H2.ext.ready(() => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(skyFile) }));
+  const skyRow = H2.ext.view("hunts").querySelector("tbody tr");
+  check("(5) a file row whose owner says Sky renders COBI, and so does its folded seed",
+    /Owner: COBI \(reader fix\)/.test(txt(skyRow)) && /Owner: COBI, as Sam's delegate/.test(txt(skyRow)) && !/\bSky\b/.test(txt(skyRow)), txt(skyRow));
+  // (6) the three blocked-program rows show both counts, each beside its source.
+  const progRows = Array.from(H.ext.view("hunts").querySelectorAll('tbody tr[data-kind="programs_blocked_site"]'));
+  check("(6) ⭐ each blocked-program row shows both counts with their sources and the reconcile note", progRows.length === 3 && progRows.every((tr) => {
+    const c = Array.from(tr.querySelectorAll(".hunt-count")).map(txt);
+    return c.length === 2 && /^Programs on a blocked host: \d+ \(COBIx's item 1 CSV/.test(c[0]) && /^Active programs with no page found: \d+ \(Active programs with no page found in kb\/program_requirements_college\//.test(c[1])
+      && /reconcile once item1_sort_20261202\.csv is committed/.test(txt(tr.querySelector(".hunt-count-note")));
+  }), progRows.map((tr) => Array.from(tr.querySelectorAll(".hunt-count")).map(txt)));
 
   let pass = 0;
   results.forEach(([n, ok, got]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "  got: " + JSON.stringify(got))); if (ok) pass++; });

@@ -40,7 +40,7 @@ check("(1) Mt. SAC's WebCMS seed folds into its largest outline row (COBIx on #4
   rows.some((r) => r.college === "Mt. San Antonio College" && r.kind === "outline_reread" && (r.also || []).some((x) => /webcms/.test(x.key || ""))));
 check("(1) every row with fewer than two examples says why", rows.every((r) => (r.examples || []).length >= 2 || r.examples_note));
 check("(1) the outline-by-hand rows carry a found date and a recheck date", rows.filter((r) => r.kind === "outline_by_hand").every((r) => r.found_on && r.recheck_on));
-check("(1) the read faults are Sky's build items, not Collect items", rows.filter((r) => r.kind === "outline_read_fault").every((r) => r.pillar === "Build" && /^Sky/.test(r.owner)));
+check("(1) the read faults are build items for COBI (the reader fix), not Collect items", rows.filter((r) => r.kind === "outline_read_fault").every((r) => r.pillar === "Build" && /^COBI \(reader fix\)/.test(r.owner)));
 // The blocked outline sites rank below every other row (Sam, 2026-12-02: below the catalog and program hunts; S764).
 const LOW = (r) => r.kind === "outline_blocked_site";
 check("(1) the rows are ranked by what they free, largest first, the blocked outline sites last",
@@ -76,7 +76,7 @@ const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, creden
     also: [{ key: "elumen_guest|G", source: "eLumen public view", reason: "Read as Sam's delegate.", owner: "Sky, as Sam's eLumen delegate", recheck_on: "2999-12-09" }] }] });
   const fr = fold.sec.querySelector("tbody tr");
   check("(2) a folded seed shows in its row with its reason, owner and recheck (COBIx on #4077)",
-    txt(fr).includes("Also: eLumen public view. Read as Sam's delegate. Owner: Sky, as Sam's eLumen delegate; recheck 2999-12-09."), txt(fr));
+    txt(fr).includes("Also: eLumen public view. Read as Sam's delegate. Owner: COBI, as Sam's eLumen delegate; recheck 2999-12-09."), txt(fr));
   check("(2) a row with fewer than two examples says why", txt(fr).includes("Examples: one item"), txt(fr));
   check("(2) no kind shows as a raw key", !/[a-z]+_[a-z_]+/.test(Array.from(a.sec.querySelectorAll("tbody td:nth-child(2)")).map((x) => x.firstChild && x.firstChild.textContent).join(" ")));
   check("(2) a future recheck date is not due", trs[2].getAttribute("data-due") === "no" && txt(trs[2]).includes("2999-01-08"), txt(trs[2]));

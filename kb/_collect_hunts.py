@@ -35,6 +35,7 @@ import glob
 import importlib.util
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,9 +44,15 @@ OUT = os.path.join("kb", "status", "collect_hunts.json")
 RECHECK_DAYS = 7
 NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the next nightly read (Sam, 2026-12-02)
 OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_reread": "COBI (the nightly SLO read)",
-         "outline_verdict": "COBI (the nightly SLO read)", "outline_read_fault": "Sky (reader fix)",
-         "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "Sky (reader fix)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round"}
+         "outline_verdict": "COBI (the nightly SLO read)", "outline_read_fault": "COBI (reader fix)",
+         "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "COBI (reader fix)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round"}
 ACTIONS = ["Paste a URL", "Name a contact", "Needs a sign-in", "No source"]
+
+
+def shown_owner(owner):
+    """The owner as a page shows it: "Sky" is an internal name, so a rendered owner says COBI (CLAUDE.md naming;
+    COBIx approved "COBI" as the page owner, 2026-12-02, S764). Ids, lanes and handoffs keep Sky."""
+    return re.sub(r"\bSky\b", "COBI", str(owner or "")) or "COBI"
 
 
 def _scheduler():
@@ -178,15 +185,20 @@ def blocked_program_rows(root):
         active = [p for p in (nf or []) if str(p.get("status") or "").startswith("Active")]
         if nf is not None and not active:
             continue   # a read succeeded: no Active program is left without its page
-        rep = c.get("reported") or {}
+        host = c.get("blocked_host_programs") or {}
+        npf = dict(c.get("no_page_found_programs") or {})
+        if nf is not None:
+            npf["count"] = len(active)   # recounted from the committed summary at every build
+        # Two counts of two sets, each with its source (COBIx, 2026-12-02); they reconcile once his CSV is committed.
+        counts = [{"label": "Programs on a blocked host", "count": host.get("count"), "source": host.get("source")},
+                  {"label": "Active programs with no page found", "count": npf.get("count"), "source": npf.get("source")}]
         out.append({"kind": "programs_blocked_site", "area": "programs", "college": c["college"], "slug": c["slug"],
                     "source": "Program pages in the college's catalog",
-                    "reason": "%s. %s counted %s programs on %s; the committed summary lists %d Active programs with no "
-                              "page found." % (c.get("reason") or "the site blocks automated reading", rep.get("by") or "COBIx",
-                                               rep.get("n"), rep.get("on"), len(active)),
+                    "reason": c.get("reason") or "the site blocks automated reading",
+                    "counts": counts, "counts_note": d.get("_reconcile"),
                     "found_on": c.get("found_on"), "recheck_on": c.get("recheck_on") or SEED_RECHECK,
                     "owner": c.get("owner") or "COBI",
-                    "frees": {"n": rep.get("n") or len(active), "what": "programs (%s's count, as of %s)" % (rep.get("by") or "COBIx", rep.get("on"))},
+                    "frees": {"n": host.get("count") or len(active), "what": "programs (on a blocked host, COBIx's count)"},
                     "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
                     "examples": ["%s %s (%s)" % (p.get("control_number"), p.get("title"), p.get("award")) for p in active[:3]],
                     "from": BLOCKED_PROGRAMS.replace(os.sep, "/") + " and kb/program_requirements_college/%s/summary.json" % c["slug"]})
@@ -300,7 +312,9 @@ def build(root=ROOT):
     for x in out:
         if len(x.get("examples") or []) < 2 and not x.get("examples_note"):
             x["examples_note"] = "one item" if len(x.get("examples") or []) == 1 else "no examples on file yet"
-        x["owner"] = x.get("owner") or "COBI"
+        x["owner"] = shown_owner(x.get("owner"))
+        for a in x.get("also") or []:
+            a["owner"] = shown_owner(a.get("owner"))
         x["recheck_on"] = x.get("recheck_on") or SEED_RECHECK
     # Ranked by what each frees; a LOW_RANK kind sits below every other row (Sam, 2026-12-02: the blocked outlines rank
     # below the catalog and program hunts).

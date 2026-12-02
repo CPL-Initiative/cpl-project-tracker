@@ -1,15 +1,19 @@
 {
- "_what": "Colleges whose program pages the program-requirements reader cannot reach, each a Collect hunt row (Sam, 2026-12-02, 3:31 and 4:37 AM PT: nothing goes silent; anything COBI cannot reach or read by machine gets a hunt row). kb/_collect_hunts.py reads this file; the examples are not typed here: they are the Active programs the college's committed kb/program_requirements_college/<slug>/summary.json lists under not_found, read at build time, and a row leaves once that list holds no Active program. A failed recheck ranks the row into Sam's Collect lightning round as a hand fetch. No read routes around robots.txt or a bot check.",
- "source": "COBIx's quiet-blocker report to the S764 conductor, 2026-12-02 (Programs area); the program counts are his, as of that day.",
+ "_what": "Colleges whose program pages the program-requirements reader cannot reach, each a Collect hunt row (Sam, 2026-12-02, 3:31 and 4:37 AM PT: nothing goes silent; anything COBI cannot reach or read by machine gets a hunt row). kb/_collect_hunts.py reads this file. Each college carries two counts, each with its source: blocked_host_programs (COBIx's item 1 CSV, bucket c) and no_page_found_programs (every Active program the college's committed kb/program_requirements_college/<slug>/summary.json lists under not_found; the builder recounts it at build time, and the examples are those programs, never typed here). A row leaves once the summary holds no Active program without its page. A failed recheck ranks the row into Sam's Collect lightning round as a hand fetch. No read routes around robots.txt or a bot check.",
+ "_reconcile": "The two counts measure different sets and reconcile once item1_sort_20261202.csv is committed under kb/reference/programs/: then the blocked-host count is read from that file, not from this one.",
+ "source": "COBIx's quiet-blocker report to the S764 conductor, 2026-12-02 (Programs area), relayed by the conductor the same day.",
  "colleges": [
   {"slug": "crafton_hills", "college": "Crafton Hills College", "found_on": "2026-12-02", "recheck_on": "2026-12-09",
    "reason": "its SmartCatalog site (craftonhills.smartcatalogiq.com) does not answer the reader for these program pages",
-   "reported": {"n": 10, "by": "COBIx", "on": "2026-12-02"}},
+   "blocked_host_programs": {"count": 10, "source": "COBIx's item 1 CSV, bucket c (item1_sort_20261202.csv, not yet committed), 2026-12-02"},
+   "no_page_found_programs": {"count": 1, "source": "Active programs with no page found in kb/program_requirements_college/crafton_hills/summary.json, 2026-12-02"}},
   {"slug": "cerro_coso_community", "college": "Cerro Coso Community College", "found_on": "2026-12-02", "recheck_on": "2026-12-09",
    "reason": "the college's robots.txt disallows the pages that hold these programs",
-   "reported": {"n": 9, "by": "COBIx", "on": "2026-12-02"}},
+   "blocked_host_programs": {"count": 9, "source": "COBIx's item 1 CSV, bucket c (item1_sort_20261202.csv, not yet committed), 2026-12-02"},
+   "no_page_found_programs": {"count": 15, "source": "Active programs with no page found in kb/program_requirements_college/cerro_coso_community/summary.json, 2026-12-02"}},
   {"slug": "clovis_community", "college": "Clovis Community College", "found_on": "2026-12-02", "recheck_on": "2026-12-09",
    "reason": "the college's site blocks automated reading of these program pages",
-   "reported": {"n": 9, "by": "COBIx", "on": "2026-12-02"}}
+   "blocked_host_programs": {"count": 9, "source": "COBIx's item 1 CSV, bucket c (item1_sort_20261202.csv, not yet committed), 2026-12-02"},
+   "no_page_found_programs": {"count": 13, "source": "Active programs with no page found in kb/program_requirements_college/clovis_community/summary.json, 2026-12-02"}}
  ]
 }
