@@ -59,7 +59,8 @@ jobs:
 
       - name: Commit the report only
         run: |
-          git add -A -- 'kb/status/mid_outcomes_compare_*'   # quoted: git's pathspec also stages the removals
+          # Quoted, so git's pathspec stages the removed reports too.
+          git add -A -- 'kb/status/mid_outcomes_compare_*'
           if git diff --cached --quiet; then echo "No change to the report."; exit 0; fi
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
