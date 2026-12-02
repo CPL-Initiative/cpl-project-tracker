@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-714 document(s).
+715 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 765 | [Session 765 handoff (from S764 SkyPrion, 2026-12-02: rule A's matcher, the held three landed, the cards' goals, CCSF HLTH 5000 only)](../session_765_handoff.md) | 2026-12-02 |
 | 764 | [Session 764 handoff (from S763 SkyNoddy, 2026-12-02: PR 14 and PR 20 live, the dormancy audit, hunt rows ruled and built)](../session_764_handoff.md) | 2026-12-02 |
 | 763 | [Session 763 handoff (from S762 SkyShearwater, 2026-12-02: PR 18 and PR S live, the ruled marker and the cards' format)](../session_763_handoff.md) | 2026-12-02 |
 | 762 | [Session 762 handoff (from S761 SkyKittiwake, 2026-12-01: the hidden-blockers sweep, COBIx's plan, PR 1 merged)](../session_762_handoff.md) | 2026-12-01 |

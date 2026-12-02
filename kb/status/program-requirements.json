@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-02T02:04:44Z",
-  "session": 763,
-  "moniker": "SkyNoddy",
+  "written_at": "2026-12-02T20:03:04Z",
+  "session": 764,
+  "moniker": "SkyPrion",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_764_handoff.md",
+  "handoff": "docs/session_765_handoff.md",
   "next_step": {
-    "title": "Unblock first: merge the night's land and the open fixes",
-    "text": "Merge pull request 4071 (the night's land), then 4076 (a night run never takes the next number) and 4077 (hunt rows for every source COBI cannot read); then stage 2 of the work order, the holds registry and the rules in one home."
+    "title": "Merge the open fixes, then the Programs lightning round item 1",
+    "text": "Merge pull requests 4088, 4089 and 4090 on their checks, then load the item 1 sort once Sam's file is committed: 380 programs to pin or load with a confidence, 134 flagged as not in the current catalog, 205 matched against the catalogs or made hunt rows."
   },
   "calls": [
     {
@@ -337,6 +337,18 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-02T19:50:00Z",
+      "text": "Opened for review (4089): blocked program rows for Crafton Hills, Cerro Coso and Clovis with both counts labeled, an owner and recheck date on every Priority List row, and COBI named as owner on pages."
+    },
+    {
+      "at": "2026-12-02T19:40:00Z",
+      "text": "The three held colleges landed (4087): Citrus, Moreno Valley and Hartnell; the heading check now tests 3,915 pages, 3,441 of them right pages, across 49 colleges and 491 programs."
+    },
+    {
+      "at": "2026-12-02T17:20:00Z",
+      "text": "The heading check reads more award names (4084): 3,311 of 3,441 right pages accepted, 96.2 percent, none wrong; three Hartnell information pages stay refused."
+    },
     {
       "at": "2026-12-02T14:18:16Z",
       "text": "Audit fix 2(b) merged (#4074): a COR route a person recorded outranks a census skip; Foothill and Long Beach City are on trial."

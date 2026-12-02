@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 763,
-  "moniker": "SkyNoddy",
+  "session": 764,
+  "moniker": "SkyPrion",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_764_handoff.md",
+  "handoff": "docs/session_765_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,25 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-02T14:33:30Z",
+  "written_at": "2026-12-02T20:03:04Z",
   "project": "subjects",
   "next_step": {
-    "title": "The 63 noncredit saves, then plan PR A",
-    "text": "Load Sam's 63 noncredit Subjects saves (approved 5:41 PM PT, Dec 1) as one add-only load of at most 63, then plan PR A moves the Accounting codes; the shell-title holds become hunt rows in Collect."
+    "title": "Open the CCSF HLTH 5000 record, then the 63 noncredit saves",
+    "text": "Open the pull request that records the live CCSF HLTH 5000 correction once a slot frees, then load Sam's 63 noncredit Subjects saves as one add-only load of at most 63, then plan PR A moves the Accounting codes."
   },
   "changes": [
+    {
+      "at": "2026-12-02T19:30:00Z",
+      "text": "Sam ruled that only CCSF HLTH 5000 CPR goes to HLSN; the other 11 HLTH band courses stay VOCE. One course save was written live and the band save removed; its record waits for a pull request slot."
+    },
+    {
+      "at": "2026-12-02T16:50:00Z",
+      "text": "CCSF HLTH's Short-term Vocational band was saved to HLSN (4083, migration run 46956941361), later narrowed to one course."
+    },
+    {
+      "at": "2026-12-02T16:40:00Z",
+      "text": "A noncredit course now takes its band's save in the pile mint (4082): held 1,338, released 56, among them Berkeley City MM/DI 550 and Coastline SPED C022N."
+    },
     {
       "at": "2026-12-02T14:13:31Z",
       "text": "A course-level save now releases its course in the pile mint and the held list (#4075): held 1,340, released 54."

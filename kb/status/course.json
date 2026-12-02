@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 763,
-  "moniker": "SkyNoddy",
+  "session": 764,
+  "moniker": "SkyPrion",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_764_handoff.md",
+  "handoff": "docs/session_765_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-02T14:33:30Z",
+  "written_at": "2026-12-02T20:03:04Z",
   "project": "course",
   "next_step": {
-    "title": "Hunt rows in Collect, then the eLumen guest read",
-    "text": "Merge the hunt rows (#4077, 206 rows, read-only), then read the five eLumen trial colleges as Sam's delegate (about 2,414 courses); nothing is sent to anyone, and the rows recheck on December 9."
+    "title": "Reconcile the doubt counts, then the eLumen guest read",
+    "text": "Make the Courses card and the Kinesiology doubt page count one set (16 against 14 today), then read the five eLumen trial colleges as Sam's delegate; nothing is sent to anyone."
   },
   "changes": [
+    {
+      "at": "2026-12-02T18:10:00Z",
+      "text": "Each Commons card now states what 100 percent means and computes every figure (4085); a figure with no committed source reads not measured yet."
+    },
+    {
+      "at": "2026-12-02T18:00:00Z",
+      "text": "The Kinesiology doubt page reads one set (4086): 14 listed of 18, two courses folded under PH 100 and PH 107, and one settled in Health on Nov 28."
+    },
     {
       "at": "2026-12-02T14:18:16Z",
       "text": "A COR route a person recorded now outranks a census skip (#4074); Long Beach City's route answers with a challenge page instead of its outlines, so it becomes a hunt row."

@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 747,
-  "moniker": "SkyShearwater",
+  "session": 764,
+  "moniker": "SkyPrion",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_748_handoff.md",
+  "handoff": "docs/session_765_handoff.md",
   "calls": [
     {
       "title": "Correct seven triage titles?",
@@ -72,13 +72,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-11-28T07:25:16Z",
+  "written_at": "2026-12-02T20:03:04Z",
   "project": "exhibit",
   "next_step": {
-    "title": "Name the 4 held titles; the subject fill takes the rest",
-    "text": "As the live Exhibits page read on Nov 28: 4 titles are held for a person to name, 597 credentials carry no common subject code, which the nightly subject fill takes where courses and issuer families settle it, and 812 old titles no MAP exhibit uses wait to be retired or kept."
+    "title": "Merge the Exhibits follow-ups and the two ASL answers",
+    "text": "Merge pull request 4088 (one held list of 7 titles, saves read by who made them, a title folds into its successor) on its check, then 4090, Sam's two American Sign Language answers, by hand, and read its rows back live."
   },
   "changes": [
+    {
+      "at": "2026-12-02T19:45:00Z",
+      "text": "Opened for review (4090): Sam's two American Sign Language answers, one title renamed to Elementary American Sign Language 1 and two fold rows removed so the Intermediate title folds into one successor."
+    },
+    {
+      "at": "2026-12-02T18:30:00Z",
+      "text": "Opened for review (4088): one held list of 7 titles, saves shown as made by a person or a cohort, a title folded into its successor, and cross-language pairs dropped from the outcome neighbors."
+    },
     {
       "at": "2026-11-18T23:44:00Z",
       "text": "Opened for review: a Same subject list under each Exhibits Review card's related titles, on Sam's ask of Nov 18 (PR 3528)."
