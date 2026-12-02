@@ -113,6 +113,16 @@ night's land: Ventura, Fullerton, Riverside City, Moorpark lookups; Modesto, Cer
    ($15.60 without El Camino) at $0.0707 per program; stop and report above it. El Camino: robots.txt answers 500, so
    no automatic fetch, the hand-filed copy only. Mission goes with fix 4d; Sierra, MiraCosta, Contra Costa and Cerritos
    stay in R6. One-dataset PR with a receipt; post `waiting on COBIx: #<PR> @ <head>` on #3358.
+3f. **Programs job 4, items 4 and 5 (Sam "keep", 2026-12-02 7:23-7:24 AM PT), one reader change:** `page_winners` in
+   `kb/_program_requirements_college.py` gives a shared page to one program and files the rest `page_claimed` (178
+   programs, 47 colleges, about 2,840 M-ID links; Orange Coast 19, SBCC 10, Grossmont 9, Pasadena 9, Sequoias 8; Hancock
+   19898, 45971, 45973). Split a shared page into one record per program, each only its own title-and-award section or
+   its own control number; never a sibling's requirements (S647 review). Unsplittable: stays `page_claimed` with a hunt
+   row; pages the split cannot resolve go to Sam as one pin batch, nothing else waits. Then item 5 (R6, free, 151
+   programs, about 2,130 links): count a program found when its own section sits on a shared page, and re-run the
+   self-test at Sierra (0/19), MiraCosta (0/14), Contra Costa (49/95) and Cerritos (153/263); never lower the 80%
+   floor; a pass turns the lookup on, a miss is a hunt row with its score. Test on an Orange Coast or Hancock
+   degree-and-certificate page; one-dataset PRs with receipts; post each head on #3358.
 4a. **Santa Barbara City College through the currIQunet outline reader** (Sam ruled Keep, 2026-12-02 6:57 AM PT, relayed by
    COBIx): source `sbcc.sbcc.edu/curriculumcommittee/curricunet/` (public, no login, HTTP 200 at 6:57 AM); the "Santa
    Barbara City College Course Outline" report carries every course SLO; 1,397 Active-program courses, at 0 since #4060
