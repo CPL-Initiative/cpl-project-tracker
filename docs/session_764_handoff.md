@@ -91,6 +91,19 @@ night's land: Ventura, Fullerton, Riverside City, Moorpark lookups; Modesto, Cer
    stopped counting a misfiled Bakersfield eLumen row. Model the read on `kb/college_reads/chaffey_curriqunet_outline`,
    `rccd_curriqunet_outline` and `sdcity_curriqunet_outline`. Its hunt row is in #4077 (owner Sky, recheck 2026-12-03).
    Nothing goes to the college; the other 21 colleges stay in the hunt (Sam, Nov 30).
+4b. **The three #collect/outlines_stuck colleges** (Sam ruled Keep, 2026-12-02 6:58-6:59 AM PT, relayed by COBIx;
+   nothing goes to any college; each verdict in `kb/course_outcomes/queue.json` becomes a dated hunt row):
+   - **Chaffey** (887 courses; `none` since Oct 13, S380, #2073): load the objectives from public dashboard reports 225
+     and 1225 with the currIQunet reader (`kb/college_reads/chaffey_curriqunet_outline*`), each row with a 0-100
+     confidence and a flag that it is objectives, not SLOs; keep hunting SLOs (its outcomes FAQ puts them on section
+     syllabi); replace the verdict with a hunt row (Collect, owner Sky, recheck next nightly).
+   - **Long Beach City** (1,188 courses; `none` since Oct 14, S387, #2101): its CourseLeaf host answers an AWS WAF
+     challenge, never routed around. #4074 put it on the 12-page trial; since #4077 a trial whose pages mostly refuse
+     becomes a `hunt: true` row. Look for another public route; flag it to Sam only after every route has failed.
+   - **Palo Verde** (342 courses; held since Oct 23, S451): lift the `queue.json` hold; read the public 2025-26 eLumen
+     catalog under Sam's Nov 29 delegate ruling and load the SLOs with a 0-100 confidence. This is Sam's named exception
+     to the current-catalog-year rule (2026-27 moved to Acalog, no course-page parser; recorded in `sam_rulings.md` by
+     the queue-docs PR). An Acalog course-page parser has its hunt row in #4077 (owner Sky).
 5. **Fix the rule A heading matcher, then land the three held colleges** (COBIx, 6:35 AM PT): re-joined 3234 of 3441
    (93.98%); the check refused 80 right pages and accepted 0 wrong. Citrus 30830, 30877, 30937 (read "ADT in <title>"
    as A.A-T / A.S-T); Moreno Valley 30165, 30166 ("&" is "and"; accept a spelled-out award, "Associate of Arts
