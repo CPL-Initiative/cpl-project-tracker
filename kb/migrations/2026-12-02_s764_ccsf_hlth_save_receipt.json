@@ -19,7 +19,8 @@
  "keys": [
   "SUBJ:city_of_san_francisco|HLTH|nc:short-term-vocational"
  ],
- "expected_effect": "With #4082 merged, the held build releases CCC000613705 (HLTH 5000 CPR) under HLSN.",
+ "expected_effect": "With #4082 merged, the key (a band key) gives HLSN to all 12 of CCSF's HLTH Short-term Vocational noncredit courses (kb/reference/coci_course_list.xlsx): HLTH 5000, 5010, 5019, 5036, 5037, 5100, 5115, 5118, 5410, 5430, 5500 and 5900. The 11 besides 5000 settle at the category's VOCE today and read HLSN after the save; HLTH 5000 CPR (CCC000613705) leaves the held list.",
  "undo": "kb/migrations/2026-12-02_s764_ccsf_hlth_save_rollback.sql",
- "verify_sql": "select course_id, field, value, reviewer_email from public.kb_curation where course_id = 'SUBJ:city_of_san_francisco|HLTH|nc:short-term-vocational' and field = 'subject_decision';"
+ "verify_sql": "select course_id, field, value, reviewer_email from public.kb_curation where course_id = 'SUBJ:city_of_san_francisco|HLTH|nc:short-term-vocational' and field = 'subject_decision';",
+ "supersedes": "Sam's 2026-11-30 family rule cpr-nc-voce, at CCSF HLTH only (a college save outranks a family rule); docs/reference/sam_rulings.md row of 2026-12-02"
 }
