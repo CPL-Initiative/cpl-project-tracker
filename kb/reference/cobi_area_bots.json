@@ -2,10 +2,10 @@
   "scheme": "grokbot://app/v1/agent",
   "bots": [
     { "area": "Subjects",        "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2", "jobs": ["held", "titles"] },
-    { "area": "Courses",         "id": "443424f4-5f22-4634-ab4f-f050d97d910b", "jobs": ["hunt", "cor", "stuck", "terms", "signin"] },
+    { "area": "Courses",         "id": "443424f4-5f22-4634-ab4f-f050d97d910b", "jobs": ["hunt", "cor", "stuck", "terms", "signin", "doubt", "owed"] },
     { "area": "Programs",        "id": "445013ca-40b6-4029-b430-82a2336a24ea", "jobs": ["programs", "catalogs", "topfix"] },
     { "area": "Exhibits",        "id": "ff833fba-edf3-407b-a962-23c584262d2a", "jobs": ["exhibit", "nosubj", "skills"] },
-    { "area": "Common CRs",      "id": "3276c6bc-0311-437a-a375-f34569c3774f", "jobs": ["doubt", "owed"] },
+    { "area": "Common CRs",      "id": "3276c6bc-0311-437a-a375-f34569c3774f", "jobs": [] },
     { "area": "Commons Clarity", "id": "206b3b09-7d88-4a6f-8358-4023903cc933", "jobs": [] },
     { "area": "COBI CTO",        "id": "5d557f00-5c19-4c72-b359-976733224056", "jobs": ["decision-*"] }
   ]
