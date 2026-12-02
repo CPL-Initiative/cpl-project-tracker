@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-02T03:02:06Z",
+ "written_at": "2026-12-02T03:23:39Z",
  "rows": [
   {
    "key": "requirements",
@@ -261,7 +261,7 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-02T02:59:22+00:00",
+    "at": "2026-12-02T03:21:26+00:00",
     "every_hours": 24
    },
    "facts": {
@@ -329,6 +329,13 @@
      "owner": "a curator",
      "carry": "no_procedure",
      "open": "#cr-reference/open"
+    },
+    {
+     "n": 1,
+     "words": "groups an official number reaches whose title shares no word with the wordings, held for a check",
+     "owner": "a curator",
+     "carry": "unsure",
+     "open": "#cr-reference/names"
     }
    ],
    "procedures": [
@@ -391,12 +398,12 @@
      }
     },
     "awaiting_look": 135,
-    "names_to_check": 0,
+    "names_to_check": 1,
     "held_by_screen": 0,
     "named_by_range": 88,
     "named_noncredit": 7,
     "units_differ": 113,
-    "named_official": 297
+    "named_official": 296
    },
    "sources": [
     "kb/cr_reference_worklist.json",
@@ -465,7 +472,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-02T02:53:52Z",
+    "at": "2026-12-02T03:17:19Z",
     "every_hours": 24
    },
    "facts": {
@@ -694,6 +701,14 @@
       "words": "common courses (cards) whose catalog description reads as another discipline than the one they carry (Kinesiology)",
       "owner": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
       "open": "#coci-lookup/list/doubt"
+     },
+     {
+      "ref": "cr",
+      "title": "Common CR Reference",
+      "n": 1,
+      "words": "groups an official number reaches whose title shares no word with the wordings, held for a check",
+      "owner": "a curator",
+      "open": "#cr-reference/names"
      }
     ]
    },
@@ -1083,7 +1098,7 @@
   "eleven": 37,
   "max": 32,
   "lines": 4239,
-  "at": "2026-12-02T02:55:22+00:00",
+  "at": "2026-12-02T03:18:33+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
