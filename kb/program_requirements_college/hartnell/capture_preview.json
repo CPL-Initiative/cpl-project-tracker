@@ -1,0 +1,1992 @@
+{
+ "college": "Hartnell College",
+ "catalog_url": "https://hartnell.catalog.prod.coursedog.com/",
+ "platform": "coursedog",
+ "catalog_year": "2026-2027",
+ "programs": 112,
+ "with_closed_list": 105,
+ "started": "2026-12-02T06:21:36Z",
+ "route": "site (a Coursedog catalog reads from its site; a PDF procedure step is set aside unless route=pdf)",
+ "coursedog": {
+  "root": "https://hartnell.catalog.prod.coursedog.com",
+  "index_program_links": [
+   {
+    "text": "Addiction Studies - CT.ADD",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADD"
+   },
+   {
+    "text": "Addiction Studies - AA.ADD",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/AA.ADD"
+   },
+   {
+    "text": "Administration of Justice - CT.ADJ",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADJ"
+   },
+   {
+    "text": "Administration of Justice - AS.ADJ",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADJ"
+   },
+   {
+    "text": "Administration of Justice for Transfer (AS-T) - AST.ADJ",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ADJ"
+   },
+   {
+    "text": "Advanced Automotive Technology - AS.AAT",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AAT"
+   },
+   {
+    "text": "Advanced Diesel Technology - AS.ADT",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADT"
+   },
+   {
+    "text": "Agricultural Mechatronics - AS.MECHA",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/AS.MECHA"
+   }
+  ],
+  "index_program_links_n": 100,
+  "index_program_links_marked": [
+   {
+    "text": "Addiction Studies - CT.ADD",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADD"
+   },
+   {
+    "text": "Addiction Studies - AA.ADD",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/AA.ADD"
+   },
+   {
+    "text": "Administration of Justice - CT.ADJ",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADJ"
+   },
+   {
+    "text": "Administration of Justice - AS.ADJ",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADJ"
+   },
+   {
+    "text": "Administration of Justice for Transfer (AS-T) - AST.ADJ",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ADJ"
+   },
+   {
+    "text": "Advanced Automotive Technology - AS.AAT",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AAT"
+   },
+   {
+    "text": "Advanced Diesel Technology - AS.ADT",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADT"
+   },
+   {
+    "text": "Agricultural Mechatronics - AS.MECHA",
+    "href": "https://hartnell.catalog.prod.coursedog.com/programs/AS.MECHA"
+   }
+  ],
+  "search": "https://app.coursedog.com/api/v1/cm/hartnell_colleague/programs/search/%24filters?catalogId=Kh0H2wSLmm8kmYgkuvWr&skip=0&limit=250&sortBy=name&effectiveDatesRange=2026-08-24%2C2026-08-24&columns=name%2Ctype%2CdegreeDesignation%2Ccontacts%2ClongName%2CcatalogDisplayName%2CtranscriptDescription%2CcatalogDescription%2CcatalogImageUrl%2CcipCode%2Ccampus%2Clevel",
+  "listed": 100,
+  "programs": 100,
+  "errors": [],
+  "index_hrefs_used": 100,
+  "miss_answers": {
+   "ok 200": 1
+  },
+  "miss_pages": [
+   {
+    "code": "AA.SPA",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.SPA",
+    "status": 200,
+    "access": "ok",
+    "final_url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.SPA/general-aoYks",
+    "title": "AA.SPA Program | Hartnell College Catalog",
+    "h1": "Hartnell College",
+    "error": null,
+    "text": "Skip to Main Content Hartnell College Home Departments Course Schedule Academic Calendar My Hartnell Search . . . College Information Academics Student Affairs General Education Courses Programs Home ",
+    "program_link_texts": [
+     "Skip to Main Content",
+     "Academic Notice",
+     "Counseling and Guidance",
+     "Student Support",
+     "Crisis Counseling & Emotional Wellness Services",
+     "Major Prep - GE Patterns",
+     "Spanish - AA.SPA",
+     "General",
+     "www.hartnell.edu"
+    ],
+    "clickables": [],
+    "tab_panels": []
+   }
+  ],
+  "requisites_suffix": "requirements-ipyf8",
+  "program_pages": 99,
+  "direct": 98,
+  "missed": [
+   "AA.SPA"
+  ],
+  "challenged": [],
+  "catalog": [
+   {
+    "code": "CT.ADD",
+    "name": "Addiction Studies"
+   },
+   {
+    "code": "AA.ADD",
+    "name": "Addiction Studies"
+   },
+   {
+    "code": "CT.ADJ",
+    "name": "Administration of Justice"
+   },
+   {
+    "code": "AS.ADJ",
+    "name": "Administration of Justice"
+   },
+   {
+    "code": "AST.ADJ",
+    "name": "Administration of Justice for Transfer (AS-T)"
+   },
+   {
+    "code": "AS.AAT",
+    "name": "Advanced Automotive Technology"
+   },
+   {
+    "code": "AS.ADT",
+    "name": "Advanced Diesel Technology"
+   },
+   {
+    "code": "AS.MECHA",
+    "name": "Agricultural Mechatronics"
+   },
+   {
+    "code": "CT.AGR",
+    "name": "Agriculture Business"
+   },
+   {
+    "code": "AST.AGR",
+    "name": "Agriculture Business for Transfer Degree (AS-T)"
+   },
+   {
+    "code": "AST.APS",
+    "name": "Agriculture Plant Science for Transfer (AS-T)"
+   },
+   {
+    "code": "AS.AGRI",
+    "name": "Agriculture With an Area of Emphasis"
+   },
+   {
+    "code": "CT.AGFS",
+    "name": "Agriculture-Food Safety"
+   },
+   {
+    "code": "CT.AGRP",
+    "name": "Agriculture-Production"
+   },
+   {
+    "code": "AS.AST",
+    "name": "Astronomy"
+   },
+   {
+    "code": "NCCT.BCL",
+    "name": "Basic Computer Literacy"
+   },
+   {
+    "code": "AS.BIO",
+    "name": "Biology"
+   },
+   {
+    "code": "AST.BIO",
+    "name": "Biology for Transfer Degree (AS-T)"
+   },
+   {
+    "code": "AST.BUS2",
+    "name": "Business Administration 2.0 for Transfer (AS-T)"
+   },
+   {
+    "code": "CT.BIW1",
+    "name": "Business Information Worker Level -1"
+   },
+   {
+    "code": "CT.BIW2",
+    "name": "Business Information Worker Level -2"
+   },
+   {
+    "code": "CT.BOTB",
+    "name": "Business Office Technology - Bookkeeping"
+   },
+   {
+    "code": "CT.BST",
+    "name": "Business Office Technology-Information Processing"
+   },
+   {
+    "code": "AS.BST",
+    "name": "Business Office Technology-Information Processing"
+   },
+   {
+    "code": "AS.DWMD",
+    "name": "CSIS - Digital Web & Mobile Development"
+   },
+   {
+    "code": "CT.MD",
+    "name": "CSIS-Mobile Development Option"
+   },
+   {
+    "code": "CT.WD",
+    "name": "CSIS-Web Development Option"
+   },
+   {
+    "code": "CT.CALGETC",
+    "name": "Calgetc"
+   },
+   {
+    "code": "AST.CHM",
+    "name": "Chemistry for Transfer Degree (AS-T)"
+   },
+   {
+    "code": "AA.CHCX",
+    "name": "Chicanx Studies"
+   },
+   {
+    "code": "CT.CCN",
+    "name": "Cisco Certified Network"
+   },
+   {
+    "code": "AAT.COM2",
+    "name": "Communication Studies 2.0 for Transfer Degree (AA-T)"
+   },
+   {
+    "code": "AS.PCN",
+    "name": "Computer Science Info Systems-Network & Security Option"
+   },
+   {
+    "code": "AS.CISCS",
+    "name": "Computer Science and Info Systems-Computer Science Option"
+   },
+   {
+    "code": "CT.CISC",
+    "name": "Computer Science and Info Systems-Computer Science Option"
+   },
+   {
+    "code": "CT.PCN",
+    "name": "Computer Science and Info Systems-Network & Security Option"
+   },
+   {
+    "code": "AST.CS",
+    "name": "Computer Science for Transfer (AS-T)"
+   },
+   {
+    "code": "AS.CMA",
+    "name": "Construction Management and Architecture"
+   },
+   {
+    "code": "CT.CS",
+    "name": "Cybersecurity"
+   },
+   {
+    "code": "AA.DA",
+    "name": "Digital Arts"
+   },
+   {
+    "code": "CT.DA",
+    "name": "Digital Arts"
+   },
+   {
+    "code": "AS.ECE",
+    "name": "Early Childhood Education"
+   },
+   {
+    "code": "CT.ECE",
+    "name": "Early Childhood Education"
+   },
+   {
+    "code": "AST.ECE",
+    "name": "Early Childhood Education for Transfer (AS-T)"
+   },
+   {
+    "code": "AAT.ECO",
+    "name": "Economics for Transfer Degree (AA-T)"
+   },
+   {
+    "code": "AAT.ETP",
+    "name": "Elementary Teacher Education for Transfer (AA-T)"
+   },
+   {
+    "code": "CT.EMT",
+    "name": "Emergency Medical Technician"
+   },
+   {
+    "code": "AS.EGN",
+    "name": "Engineering"
+   },
+   {
+    "code": "CT.EGN",
+    "name": "Engineering Fundamentals"
+   },
+   {
+    "code": "NCCT.ENGM.ADV",
+    "name": "English for Multilingual Speakers-Advanced"
+   },
+   {
+    "code": "NCCT.ENGM.BEG",
+    "name": "English for Multilingual Speakers-Beginning"
+   },
+   {
+    "code": "NCCT.ENGM.HIGH",
+    "name": "English for Multilingual Speakers-High Intermediate"
+   },
+   {
+    "code": "NCCT.ENGM.INT",
+    "name": "English for Multilingual Speakers-Intermediate"
+   },
+   {
+    "code": "NCCT.ENGM.LOW",
+    "name": "English for Multilingual Speakers-Low Intermediate"
+   },
+   {
+    "code": "AAT.ENG",
+    "name": "English for Transfer (AA-T)"
+   },
+   {
+    "code": "AST.ES",
+    "name": "Environmental Science for Transfer (AS-T)"
+   },
+   {
+    "code": "AST.FTVE",
+    "name": "Film, Television and Electronic Media (AS-T)"
+   },
+   {
+    "code": "CT.FS",
+    "name": "First Line Supervisor"
+   },
+   {
+    "code": "CT.MECHA",
+    "name": "Foundations of Agricultural Mechatronics"
+   },
+   {
+    "code": "AA.GAH",
+    "name": "General Studies: Arts and Humanities"
+   },
+   {
+    "code": "AA.GSTEM",
+    "name": "General Studies: STEM"
+   },
+   {
+    "code": "AA.GSB",
+    "name": "General Studies: Social and Behavioral Sciences"
+   },
+   {
+    "code": "AST.GEL",
+    "name": "Geology for Transfer Degree (AS-T)"
+   },
+   {
+    "code": "AAT.HIS",
+    "name": "History for Transfer (AA-T)"
+   },
+   {
+    "code": "AS.KIN",
+    "name": "Kinesiology"
+   },
+   {
+    "code": "AAT.KIN",
+    "name": "Kinesiology for Transfer (AA-T)"
+   },
+   {
+    "code": "AAT.LAW",
+    "name": "Law, Public Policy and Society (AA-T)"
+   },
+   {
+    "code": "AA.LPHS",
+    "name": "Liberal Arts: Pathway to Health Sciences"
+   },
+   {
+    "code": "AST.MAT",
+    "name": "Mathematics for Transfer Degree (AS-T)"
+   },
+   {
+    "code": "CT.MUS",
+    "name": "Music"
+   },
+   {
+    "code": "AA.MUS",
+    "name": "Music"
+   },
+   {
+    "code": "AAT.MUS",
+    "name": "Music for Transfer (AA-T)"
+   },
+   {
+    "code": "AS.NRN",
+    "name": "Nursing-Registered Nursing"
+   },
+   {
+    "code": "CT.NVN",
+    "name": "Nursing-Vocational Nursing"
+   },
+   {
+    "code": "AS.NVN",
+    "name": "Nursing-Vocational Nursing"
+   },
+   {
+    "code": "CT.PHO",
+    "name": "Photography"
+   },
+   {
+    "code": "AA.PHO",
+    "name": "Photography"
+   },
+   {
+    "code": "AST.PHY",
+    "name": "Physics for Transfer (AS-T)"
+   },
+   {
+    "code": "AAT.POL",
+    "name": "Political Science for Transfer (AA-T)"
+   },
+   {
+    "code": "AAT.PSY",
+    "name": "Psychology for Transfer (AA-T)"
+   },
+   {
+    "code": "AST.PH2",
+    "name": "Public Health for Transfer Degree (AS-T)"
+   },
+   {
+    "code": "AS.RCP",
+    "name": "Respiratory Care"
+   },
+   {
+    "code": "BS.RC",
+    "name": "Respiratory Care"
+   },
+   {
+    "code": "CT.AGSF",
+    "name": "Small Farm"
+   },
+   {
+    "code": "AAT.SJ",
+    "name": "Social Justice for Transfer (AA-T)"
+   },
+   {
+    "code": "AAT-SOC",
+    "name": "Sociology for Transfer (AA-T)"
+   },
+   {
+    "code": "CT.SPA",
+    "name": "Spanish"
+   },
+   {
+    "code": "AA.SPA",
+    "name": "Spanish"
+   },
+   {
+    "code": "AAT.SPA",
+    "name": "Spanish for Transfer (AA-T)"
+   },
+   {
+    "code": "AAT.SART",
+    "name": "Studio Arts for Transfer (AA-T)"
+   },
+   {
+    "code": "CT.AGSC",
+    "name": "Sustainable Crop Management"
+   },
+   {
+    "code": "CT.TS",
+    "name": "Technical Support"
+   },
+   {
+    "code": "AA.TAC",
+    "name": "Theater Arts & Cinema"
+   },
+   {
+    "code": "AAT.THA",
+    "name": "Theatre Arts for Transfer (AA-T)"
+   },
+   {
+    "code": "NCCT.TPER",
+    "name": "Theatre Performance"
+   },
+   {
+    "code": "NCCT.TPRO",
+    "name": "Theatre Production"
+   },
+   {
+    "code": "NCCT.TRPE",
+    "name": "Theatre Production and Performance"
+   },
+   {
+    "code": "CT.WLD",
+    "name": "Welding Technology"
+   },
+   {
+    "code": "AS.WLD",
+    "name": "Welding Technology"
+   },
+   {
+    "code": "NCCT.WAR",
+    "name": "Workforce and Academic Readiness"
+   }
+  ]
+ },
+ "pages_read": 99,
+ "pages_listed": 100,
+ "pages_answered": 99,
+ "listing_failed": 0,
+ "child_pages": 0,
+ "banner_h1": null,
+ "site_pins": {
+  "19518": {
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.SPA",
+   "bound": false,
+   "why": "the pinned page was not read"
+  }
+ },
+ "catalog_lookup": {
+  "self_test": {
+   "tested": 66,
+   "hits": 61,
+   "recall": 0.924,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
+   "shared": 4,
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "score": 92,
+   "sample": 1.0,
+   "catalog_list": {
+    "tested": 70,
+    "on_list": 63,
+    "recall": 0.9,
+    "missed": [
+     "21424",
+     "31146",
+     "32529",
+     "35065",
+     "35458",
+     "42385",
+     "43066"
+    ],
+    "files_not_listed": true,
+    "score": 90,
+    "above_floor": false
+   }
+  },
+  "programs": 7,
+  "by_result": {
+   "not_matched": 6,
+   "found": 1
+  },
+  "found": 1,
+  "found_active": 1,
+  "found_pages": 1,
+  "found_programs": [
+   {
+    "control_number": "43883",
+    "title": "Environmental Science",
+    "award": "A.S. T Degree",
+    "status": "Active",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ES/requirements-ipyf8",
+    "h1": "Environmental Science for Transfer (AS-T) associate in science for transfer",
+    "page_title": "AST.ES Program | Hartnell College Catalog",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "03556",
+    "title": "Electrical Apprentice",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "absent_from_catalog_list"
+   },
+   {
+    "control_number": "08880",
+    "title": "Advanced Automotive Technology",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "absent_from_catalog_list"
+   },
+   {
+    "control_number": "21435",
+    "title": "Automotive Technology--Auto Shop Management",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "absent_from_catalog_list"
+   },
+   {
+    "control_number": "24159",
+    "title": "Secondary Education Certificate of Completion",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "absent_from_catalog_list"
+   },
+   {
+    "control_number": "31590",
+    "title": "Respiratory Care Practitioner",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "absent_from_catalog_list"
+   },
+   {
+    "control_number": "36881",
+    "title": "Competency in Basic English",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "absent_from_catalog_list"
+   }
+  ],
+  "yields": [],
+  "yield_unjudged": 0,
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 83,
+   "right": 72,
+   "wrong": 0,
+   "not_found": 11,
+   "recall": 0.867,
+   "wrongs": [],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [],
+   "raw_wrong": 0,
+   "oracle_errors_dropped": [],
+   "clears": true,
+   "reads": true,
+   "bar": 87,
+   "filed": 1,
+   "unfiled": {}
+  }
+ },
+ "loads": 103,
+ "seconds": 876.8,
+ "found": 72,
+ "by_method": {
+  "catalog_lookup": 1,
+  "no_closed_list": 6,
+  "not_found": 30,
+  "page_claimed": 4,
+  "sitemap_page": 71
+ },
+ "shared_pages": {
+  "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/requirements-ipyf8": [
+   "31146",
+   "43620"
+  ],
+  "https://hartnell.catalog.prod.coursedog.com/programs/AST.PH2/requirements-ipyf8": [
+   "35458",
+   "44729"
+  ]
+ },
+ "not_found": [
+  {
+   "control_number": "03537",
+   "title": "Biology",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.BIO/requirements-ipyf8",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.923,
+    "body": 0.923,
+    "content": 0.923,
+    "net": 12,
+    "listed": 13,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 2301,
+     "content": 436498,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "03545",
+   "title": "Business Office Technology--Information Processing",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BST/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.75,
+    "body": 0.75,
+    "content": 0.75,
+    "net": 6,
+    "listed": 8,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 1945,
+     "content": 435052,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "03547",
+   "title": "Kinesiology",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.KIN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.021,
+    "body": 0.0,
+    "content": 0.894,
+    "net": 44,
+    "listed": 47,
+    "why": "coverage 0.02 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1644,
+     "content": 440484,
+     "tabs": 2222
+    },
+    "tab_panels": [
+     [
+      "Requirements\n26 - 28 credits\nCompletion ",
+      732
+     ],
+     [
+      "Major Electives: List B, Movement Activi",
+      1352
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "03562",
+   "title": "Welding Technology",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.WLD/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.917,
+    "body": 0.917,
+    "content": 0.917,
+    "net": 11,
+    "listed": 12,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 1820,
+     "content": 435075,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "03570",
+   "title": "Nursing-Registered Nursing",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.NRN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 11,
+    "listed": 11,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 4720,
+     "content": 444383,
+     "tabs": 2188
+    },
+    "tab_panels": [
+     [
+      "Required General Education Courses\n38 - ",
+      1305
+     ],
+     [
+      "Required Major Courses - After acceptanc",
+      927
+     ],
+     [
+      "Nursing and Health Sciences Success Cour",
+      745
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "08872",
+   "title": "Computer Science and Information Systems-Network and Security",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.PCN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 0.833
+    },
+    "field": "innerText",
+    "coverage": 0.222,
+    "body": 0.222,
+    "content": 0.222,
+    "net": 2,
+    "listed": 9,
+    "why": "coarse net: the page's code tokens name 2 of 9 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2054,
+     "content": 435624,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Approved"
+  },
+  {
+   "control_number": "11803",
+   "title": "Agriculture Business with an Area of Emphasis",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.AGR/requirements-ipyf8",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.194,
+    "body": 0.194,
+    "content": 0.194,
+    "net": 7,
+    "listed": 36,
+    "why": "coarse net: the page's code tokens name 7 of 36 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2193,
+     "content": 436458,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "12331",
+   "title": "Agriculture Production",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.AGR/requirements-ipyf8",
+    "label": {
+     "award": 1,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.211,
+    "body": 0.211,
+    "content": 0.211,
+    "net": 4,
+    "listed": 19,
+    "why": "coarse net: the page's code tokens name 4 of 19 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2193,
+     "content": 436458,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "15426",
+   "title": "Computer Science and Information Systems - Digital Web and Mobile Development Option",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.DWMD/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 0.5
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.083,
+    "net": 1,
+    "listed": 12,
+    "why": "coarse net: the page's code tokens name 1 of 12 listed courses",
+    "error": null,
+    "chars": {
+     "body": 1687,
+     "content": 436740,
+     "tabs": 269
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses\n14 credits\nComple",
+      201
+     ],
+     [
+      "Major Electives\n15 - 16 credits\nCompleti",
+      374
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "17913",
+   "title": "General Studies: Ethnic Groups in the United States",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "17914",
+   "title": "General Studies: Language and Rationality",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GAH/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.952,
+    "body": 0.952,
+    "content": 0.919,
+    "net": 59,
+    "listed": 62,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 6054,
+     "content": 444936,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "17977",
+   "title": "Agriculture Business",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGR/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.929,
+    "net": 13,
+    "listed": 14,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1387,
+     "content": 435607,
+     "tabs": 337
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses\n21 - 29 credits\nC",
+      449
+     ],
+     [
+      "Major Electives\n6 credits\nCompletion req",
+      269
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18353",
+   "title": "Psychology",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.PSY/requirements-ipyf8",
+    "label": {
+     "award": 1,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.833,
+    "body": 0.833,
+    "content": 0.667,
+    "net": 5,
+    "listed": 6,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 2209,
+     "content": 436640,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "19106",
+   "title": "CSU General Education Breadth",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "19107",
+   "title": "IGETC",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "19518",
+   "title": "Spanish",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.SPA",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page was not read"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "21423",
+   "title": "Digital Arts",
+   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.DA/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 1.0,
+    "body": 1.0,
+    "content": 1.0,
+    "net": 11,
+    "listed": 11,
+    "why": "a candidate, lost to a program the page names more fully",
+    "error": null,
+    "chars": {
+     "body": 2473,
+     "content": 438177,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "30621",
+   "title": "Construction - Sustainable Construction: Construction Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CMA/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 0.8
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 3,
+    "listed": 3,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1781,
+     "content": 439893,
+     "tabs": 1522
+    },
+    "tab_panels": [
+     [
+      "Program Requirements\n20 credits\nCompleti",
+      489
+     ],
+     [
+      "Construction Management Emphasis\n18 cred",
+      670
+     ],
+     [
+      "Architecture Emphasis\n18 credits\nComplet",
+      714
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "31591",
+   "title": "Agriculture Production",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGRP/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.96,
+    "net": 24,
+    "listed": 25,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1398,
+     "content": 436905,
+     "tabs": 995
+    },
+    "tab_panels": [
+     [
+      "Major Required Courses\n15 - 23 credits\nC",
+      372
+     ],
+     [
+      "Major Electives\n9 - 12 credits\nCompletio",
+      927
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "31593",
+   "title": "Computer Science and Information Systems: Computer Science",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.PCN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 0.833
+    },
+    "field": "innerText",
+    "coverage": 0.375,
+    "body": 0.375,
+    "content": 0.375,
+    "net": 3,
+    "listed": 8,
+    "why": "coarse net: the page's code tokens name 3 of 8 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2054,
+     "content": 435624,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "31778",
+   "title": "Astronomy",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AST/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 13,
+    "listed": 13,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1605,
+     "content": 436426,
+     "tabs": 500
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses\n34 credits\nComple",
+      432
+     ],
+     [
+      "Major Electives\n4 - 5 credits\nCompletion",
+      166
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "33851",
+   "title": "Engineering",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.EGN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 28,
+    "listed": 28,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1733,
+     "content": 444411,
+     "tabs": 3433
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses - For All Tracks\n",
+      470
+     ],
+     [
+      "Major Courses B - Engineering Tracks (Fo",
+      460
+     ],
+     [
+      "Major Electives - Engineering Tracks (Fo",
+      2825
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "36694",
+   "title": "Construction Management and Architecture",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CMA/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 20,
+    "listed": 20,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1781,
+     "content": 439893,
+     "tabs": 1522
+    },
+    "tab_panels": [
+     [
+      "Program Requirements\n20 credits\nCompleti",
+      489
+     ],
+     [
+      "Construction Management Emphasis\n18 cred",
+      670
+     ],
+     [
+      "Architecture Emphasis\n18 credits\nComplet",
+      714
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "36985",
+   "title": "Manufacturing Technology",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AAT/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 0.5
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 9,
+    "why": "coarse net: the page's code tokens name 0 of 9 listed courses",
+    "error": null,
+    "chars": {
+     "body": 2067,
+     "content": 435732,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "38501",
+   "title": "Engineering Fundamentals",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.EGN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.8,
+    "net": 8,
+    "listed": 10,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1388,
+     "content": 435140,
+     "tabs": 612
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses\n17 - 18 credits\nC",
+      270
+     ],
+     [
+      "Major Electives\n7 - 9 credits\nCompletion",
+      204
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "39248",
+   "title": "Vocational Nursing",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.NVN/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.238,
+    "body": 0.0,
+    "content": 0.571,
+    "net": 12,
+    "listed": 21,
+    "why": "coverage 0.24 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1538,
+     "content": 440541,
+     "tabs": 2636
+    },
+    "tab_panels": [
+     [
+      "Required General Education Courses\n14 - ",
+      1258
+     ],
+     [
+      "Required Major Courses - After acceptanc",
+      1241
+     ],
+     [
+      "Nursing and Allied Health Success Course",
+      278
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "40742",
+   "title": "High School Equivalency Preparation",
+   "award": "Noncredit program",
+   "near_miss": {
+    "why": "no page read names the program"
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "43119",
+   "title": "Sustainable Crop Management",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSC/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 18,
+    "listed": 18,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1320,
+     "content": 435837,
+     "tabs": 516
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses\n19 - 27 credits\nC",
+      448
+     ],
+     [
+      "Major Electives\n6 credits\nCompletion req",
+      460
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "43121",
+   "title": "Small Farm",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGSF/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText+tabs",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 1.0,
+    "net": 26,
+    "listed": 26,
+    "why": "coverage 0.00 in innerText+tabs, below 0.50",
+    "error": null,
+    "chars": {
+     "body": 1369,
+     "content": 437033,
+     "tabs": 764
+    },
+    "tab_panels": [
+     [
+      "Required Major Courses\n24 - 32 credits\nC",
+      706
+     ],
+     [
+      "Major Electives\n9 credits\nCompletion req",
+      696
+     ]
+    ]
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "43821",
+   "title": "Foundations of Agricultural Mechatronics",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MECHA/requirements-ipyf8",
+    "label": {
+     "award": 0,
+     "title": 1.0
+    },
+    "field": "innerText",
+    "coverage": 0.0,
+    "body": 0.0,
+    "content": 0.0,
+    "net": 0,
+    "listed": 11,
+    "why": "coarse net: the page's code tokens name 0 of 11 listed courses",
+    "error": null,
+    "chars": {
+     "body": 1228,
+     "content": 432944,
+     "tabs": 0
+    },
+    "tab_panels": []
+   },
+   "status": "Active"
+  }
+ ],
+ "page_claimed": [
+  {
+   "control_number": "37130",
+   "title": "Computer Science and Information Systems - Mobile Development Option",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "pages": [
+    "https://hartnell.catalog.prod.coursedog.com/programs/CT.WD/requirements-ipyf8"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "41819",
+   "title": "Technical Support",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "pages": [
+    "https://hartnell.catalog.prod.coursedog.com/programs/CT.PCN/requirements-ipyf8"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "41922",
+   "title": "Cisco Certified Network Associate",
+   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+   "pages": [
+    "https://hartnell.catalog.prod.coursedog.com/programs/CT.PCN/requirements-ipyf8"
+   ],
+   "status": "Active"
+  },
+  {
+   "control_number": "41985",
+   "title": "Cybersecurity",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "pages": [
+    "https://hartnell.catalog.prod.coursedog.com/programs/CT.PCN/requirements-ipyf8"
+   ],
+   "status": "Active"
+  }
+ ],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 5,
+  "0.8-1.0": 10,
+  "1.0": 55
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/hartnell",
+  "kept": 61,
+  "kept_moved": 0,
+  "programs": 4,
+  "list": [
+   {
+    "control_number": "03571",
+    "title": "Nursing--Vocational Nursing",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.NVN/requirements-ipyf8",
+    "coverage": 0.5,
+    "was_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.NVN/requirements-ipyf8",
+    "was_coverage": 0.938,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "32375",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SART/requirements-ipyf8",
+    "coverage": 1.0,
+    "was_url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SART/requirements-ipyf8",
+    "was_coverage": 0.917,
+    "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "43883",
+    "title": "Environmental Science",
+    "award": "A.S. T Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ES/requirements-ipyf8",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "45096",
+    "title": "CalGETC",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CALGETC/requirements-ipyf8",
+    "coverage": 0.994,
+    "was_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CALGETC/requirements-ipyf8",
+    "was_coverage": 0.987,
+    "was_method": "sitemap_page"
+   }
+  ],
+  "held_worse_window": [
+   {
+    "control_number": "03585",
+    "title": "Administration of Justice",
+    "award": "A.S. Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADJ/requirements-ipyf8",
+    "coverage": 0.562,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "03588",
+    "title": "Early Childhood Education",
+    "award": "A.S. Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ECE/requirements-ipyf8",
+    "coverage": 0.706,
+    "was_coverage": 0.941
+   },
+   {
+    "control_number": "19719",
+    "title": "Addiction Studies",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADD/requirements-ipyf8",
+    "coverage": 0.889,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32981",
+    "title": "Kinesiology",
+    "award": "A.A- T Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.KIN/requirements-ipyf8",
+    "coverage": 0,
+    "was_coverage": 0.968
+   },
+   {
+    "control_number": "43809",
+    "title": "Agricultural Mechatronics",
+    "award": "A.S. Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.MECHA/requirements-ipyf8",
+    "coverage": 0.565,
+    "was_coverage": 0.696
+   }
+  ],
+  "held_no_gain": [
+   {
+    "control_number": "08871",
+    "title": "Computer Science and Information Systems-Computer Science",
+    "award": "A.S. Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CISCS/requirements-ipyf8",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "32529",
+    "title": "Automotive Technology - Advanced Diesel Technology",
+    "award": "A.S. Degree",
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADT/requirements-ipyf8",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "03539": {
+   "sha256": "54d93132a2bc89d6752245044b558def0a34566725ca04846ee4c84d25f26c2f",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BOTB/requirements-ipyf8"
+  },
+  "03571": {
+   "sha256": "46481ed1bb525dd26587f4c989ff1a0c7ad3957c8611108c383e8fb395f60340",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.NVN/requirements-ipyf8"
+  },
+  "03585": {
+   "sha256": "a8b7ba9b7c94e781845f1d17c6661af2a59dd245da18f72659ce65b60c595a36",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADJ/requirements-ipyf8"
+  },
+  "03588": {
+   "sha256": "ea5ebfcb1c2179f5bab15b32baa6fbc1b79e65d487191b716b657e9b689d46d2",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ECE/requirements-ipyf8"
+  },
+  "08871": {
+   "sha256": "bdaadbd5bc56335ee4a2a5930c9c9529da300b7318ff1ef722b29f6f1cdbc53e",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.CISCS/requirements-ipyf8"
+  },
+  "08886": {
+   "sha256": "1bc41a12ff9d1802f3e70001fb2b4f91ea973c491fc77d75eda6d66cca83260e",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.PHO/requirements-ipyf8"
+  },
+  "08904": {
+   "sha256": "eb16b2a258af5654bb7bfabf87f1fb44de134f4995bab7db04ab1d4de29276c8",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.CHCX/requirements-ipyf8"
+  },
+  "08909": {
+   "sha256": "550a2987df9f05b102351044bb5cc94e3e84ba892eea411e9ff8dc836737be02",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.DA/requirements-ipyf8"
+  },
+  "17910": {
+   "sha256": "2f4241eeee94e80d147a95dc770d2c7a644cb592f42506bc80fc7272d2b567e7",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GSTEM/requirements-ipyf8"
+  },
+  "17911": {
+   "sha256": "cb10dfe01583c6eb317ad845b1fff1f131f32bc47aa9be5353069ba2f961e56f",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GSB/requirements-ipyf8"
+  },
+  "17912": {
+   "sha256": "db597a32e48169399ddb47abde50d78a5a53de555fbb91badcdda40ee48675b5",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.GAH/requirements-ipyf8"
+  },
+  "17924": {
+   "sha256": "3ec1d3ac1d12ec7b1dbdca98f473d11511d766f950cc6639bb711f3d12d3b324",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.LPHS/requirements-ipyf8"
+  },
+  "19718": {
+   "sha256": "561de50a9d6e7da4e7b705ad38b7d6656525bbaf851433bd4226f9d427327048",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.ADD/requirements-ipyf8"
+  },
+  "19719": {
+   "sha256": "401a640ac26710fc5a31a93c019122236cf14ddaa5e33480f1a5e72192f5b211",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADD/requirements-ipyf8"
+  },
+  "21422": {
+   "sha256": "2368fa92016a60219bd55d2be3f8cb33ef6b452de9a2a9e19391ef566f8ac74a",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BST/requirements-ipyf8"
+  },
+  "21424": {
+   "sha256": "d4027d5e3c77a32abb55286cf63812dbfe76d1e6c6555e9ebec896204c3fa9dc",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.WD/requirements-ipyf8"
+  },
+  "21439": {
+   "sha256": "1c07f918c7532b7bbff771d085d0d72bedf15394c7bef44cdd0645ff69246c9f",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.WLD/requirements-ipyf8"
+  },
+  "21444": {
+   "sha256": "9d8821523d2a74d64894989915dbe3683d39c55227fb8a016bd0a52f11730813",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.PHO/requirements-ipyf8"
+  },
+  "21450": {
+   "sha256": "38413f21c8c2cd4f99c874be27dca1d719279b881c56ac2e3e3027210a05b46a",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.ADJ/requirements-ipyf8"
+  },
+  "30822": {
+   "sha256": "7e388cea46f2fdceca5ee345a99a67bad066e5aeea27db1a44de083e478c6f89",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.MAT/requirements-ipyf8"
+  },
+  "31146": {
+   "sha256": "31876c7eda4811e894549c315d447a36ef923af1cd07c9a9282a53ca15d03d69",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/requirements-ipyf8"
+  },
+  "31268": {
+   "sha256": "dc88d8e915ba2af2a1d6c6b899a3a88df697baef9a672a33d68ff7f11a93dd95",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ECE/requirements-ipyf8"
+  },
+  "31392": {
+   "sha256": "c5046ed273e893f6b61f3853313e45dda9d1c5b217b3429eccc846709fd26ce9",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.ENG/requirements-ipyf8"
+  },
+  "31406": {
+   "sha256": "5a182d3193701f8ac5d59d85e67bba49abe83191355542dbc8e2e41a00f42b4f",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.POL/requirements-ipyf8"
+  },
+  "31592": {
+   "sha256": "92b5e6a09cb93f71d24c88d3703ab16c4b9a5bb31a22a5f044297f5bbb663ef7",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.PCN/requirements-ipyf8"
+  },
+  "31804": {
+   "sha256": "8cd9f4d25479d05cd80134ae196cb08deca948dcd3824da1db0a69504ebd8b22",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.ETP/requirements-ipyf8"
+  },
+  "31971": {
+   "sha256": "bea1bfa75250c82310d60f31fa1122691db7f1a814358b972d43c8fef0533fbe",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ADJ/requirements-ipyf8"
+  },
+  "32036": {
+   "sha256": "812c6507a93d183de9d1ca2de3090de95e6d3d9b13e85a74263d55f7da839084",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT-SOC/requirements-ipyf8"
+  },
+  "32037": {
+   "sha256": "417d93247d6f84dc89a737d2d0e1af49e2ac63ed86516f39eeaa7fa92d29a3d6",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.PSY/requirements-ipyf8"
+  },
+  "32365": {
+   "sha256": "0818e2191599586a5a670dc9ede7d366f04c2cfcf0fc9fd995c628926e40ec0e",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PHY/requirements-ipyf8"
+  },
+  "32375": {
+   "sha256": "0c36c3e298ce25929ccae5105e0ecff1add0199c4e2db97b9622f28f7dddd00c",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SART/requirements-ipyf8"
+  },
+  "32529": {
+   "sha256": "f45a8182afcb592dfbb940e1453090e16679c8cd6cb00269002e92418fbd53c6",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.ADT/requirements-ipyf8"
+  },
+  "32930": {
+   "sha256": "316194623e25f8e11649506e3324384269af4551e2497874d10ee10baa65183e",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.HIS/requirements-ipyf8"
+  },
+  "32981": {
+   "sha256": "b38acb16206858e61e70315d3f45942d55878a91062561c65558f91c75f1ec20",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.KIN/requirements-ipyf8"
+  },
+  "33050": {
+   "sha256": "68b90ed518e34cf1cf0b198ed9b0e04cc12a2e0f2a620daddda9ebc6746c17dc",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.THA/requirements-ipyf8"
+  },
+  "33051": {
+   "sha256": "c0b3bff49a82db9d7bf2f57f22b22cfc630022a4f665c05bf5901c96e8caa1ed",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SPA/requirements-ipyf8"
+  },
+  "33176": {
+   "sha256": "684f1599046089ca664fe6ceaadc816f8635f099ab0f189541841d974a3cfa76",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.MUS/requirements-ipyf8"
+  },
+  "33385": {
+   "sha256": "1164738fc3bef951ab8228a1d15db34e41f2fbb4ec06342dc8120a091232b07a",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.ECO/requirements-ipyf8"
+  },
+  "35065": {
+   "sha256": "0660874368d25b4072f9e46d64f12a0d563d69b37065993d8765bb5f6b213642",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AA.TAC/requirements-ipyf8"
+  },
+  "35105": {
+   "sha256": "67f614b7912bdde008c545405eeff8e4822ab3b12fb30372837efc1346f9ec0b",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.GEL/requirements-ipyf8"
+  },
+  "35107": {
+   "sha256": "cf4f1b1e2c260109d3fcaac18dd5c188c702fc829f070e203f35c2b814b926a7",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.BIO/requirements-ipyf8"
+  },
+  "35108": {
+   "sha256": "f1835ab2853bb3e59e74ea802dd048316bdddd5f925d34baa75916c528292b19",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.CHM/requirements-ipyf8"
+  },
+  "35458": {
+   "sha256": "46284f2c208b5e35cbdbe0c663076d0bbb2f16fb3f75a2148d7b4b55baa04fee",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PH2/requirements-ipyf8"
+  },
+  "35613": {
+   "sha256": "355bd6a1d695e2c10eda558c8ce9e9217b3088d5bb4041fb862ec586ebccd4e3",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.AGR/requirements-ipyf8"
+  },
+  "37916": {
+   "sha256": "3c0455d657870de72c5bf39ae881a3e3a57f80866f16f5ab3dcf2685a7c7ad47",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.CS/requirements-ipyf8"
+  },
+  "37950": {
+   "sha256": "51ab5f1052c48fe3445c90927562c82f1c583d0181e847a196a6f4e78e25f10d",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.APS/requirements-ipyf8"
+  },
+  "38211": {
+   "sha256": "80f4bb17bbc0abee57f1529564f9331b5b008927f7c5622b879c53b7df9dd52d",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.SJ/requirements-ipyf8"
+  },
+  "38224": {
+   "sha256": "d7dc1f4a397be34289ba46daf0dd4e463f9ceda6ebd6a359ae933aeefd074070",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BIW1/requirements-ipyf8"
+  },
+  "38232": {
+   "sha256": "846963e825b763ead3dfe6f376697f0cde2a706e186bf6cfa39237b1ebfeb034",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.BIW2/requirements-ipyf8"
+  },
+  "38517": {
+   "sha256": "1f10fafde30db273920a44d5238148ef09019152808c0d1c9e91dfa2c95bc558",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.FTVE/requirements-ipyf8"
+  },
+  "39564": {
+   "sha256": "8a3d6a2e5676285ad286ad4b11494d7dbf2f1e300c0cea25925743811492faef",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.LAW/requirements-ipyf8"
+  },
+  "40051": {
+   "sha256": "1c422a4890dc1425cce42db665ef74b9d89e002241d3da94c3569ed09b8f071f",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.AAT/requirements-ipyf8"
+  },
+  "40261": {
+   "sha256": "732f2d23fab054bb3d304ed8973f1147d765701ba61131a4f7afba328bddf95a",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.BCL/requirements-ipyf8"
+  },
+  "42135": {
+   "sha256": "20551b9a647095c2bfb5a50a7283498f2c66cda7236d4021c1c984ad56c67c6e",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.BUS2/requirements-ipyf8"
+  },
+  "42385": {
+   "sha256": "345f1b5eabd0ed0ece4ab32261e2790f3ad8410d200000b37b50954423cb283b",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.AGFS/requirements-ipyf8"
+  },
+  "43066": {
+   "sha256": "e6ab7e40a7649afa8d70a5caf922b68d657dbacda1a46c68f1154f630d31b40b",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.EMT/requirements-ipyf8"
+  },
+  "43559": {
+   "sha256": "b1f4e1104a1569bc9dd4a5cdf999a15d3833067f04474c3522c67ca3ffdd442f",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.FS/requirements-ipyf8"
+  },
+  "43607": {
+   "sha256": "b483b3f91b8d6c72ff3d499092673a84ebcdeb725b0bdb53a4215cb3e6ca7ef5",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.BEG/requirements-ipyf8"
+  },
+  "43608": {
+   "sha256": "68e0de7765eaea6d6a5989b61d2c1de10de10bfb97ea0c8a911d8921e4286807",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.ADV/requirements-ipyf8"
+  },
+  "43609": {
+   "sha256": "8c55aba3c3cf6a0037ec967570069514fe9620be39da8a7fb33f20baa8f83ce1",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.HIGH/requirements-ipyf8"
+  },
+  "43610": {
+   "sha256": "ed29f4fe0376ca992fb0cd1f0894ae713731dd100c5136dc40e40e1cd47feb1d",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.LOW/requirements-ipyf8"
+  },
+  "43620": {
+   "sha256": "31876c7eda4811e894549c315d447a36ef923af1cd07c9a9282a53ca15d03d69",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AAT.COM2/requirements-ipyf8"
+  },
+  "43776": {
+   "sha256": "d283804c8d0406ec307fa11556feb4c2ad0d2dfff5e03004bbdf889cf2947c0e",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.ENGM.INT/requirements-ipyf8"
+  },
+  "43809": {
+   "sha256": "14e42998612e5d9efefad7dfb3b06d84b51203387b4dcdf2be082f47f06e61ee",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AS.MECHA/requirements-ipyf8"
+  },
+  "43883": {
+   "sha256": "2130aaaa70836e9166a307113062debb59dad1e6fe6719fd3613dd293b56dae4",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ES/requirements-ipyf8"
+  },
+  "43887": {
+   "sha256": "7e716983b3e80db3c0efa43ab133834f2d6d8284d076302823e0769d1d39fc08",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.MUS/requirements-ipyf8"
+  },
+  "44161": {
+   "sha256": "859e51ab4adf75a4be7a43462e88834de018c928dfd94d7b994a658c80f09ef9",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.TPER/requirements-ipyf8"
+  },
+  "44525": {
+   "sha256": "1d8ad109fbf01c28706b0130204edeccaba31ee21dc024a1afa1a3e5eaa97431",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.SPA/requirements-ipyf8"
+  },
+  "44537": {
+   "sha256": "a53b73b56ed1904dd796e795b70c88b371d061cab79e6bf1f8b3acddf17ada69",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/BS.RC/requirements-ipyf8"
+  },
+  "44574": {
+   "sha256": "4964ad1b7afcff438d175e030c5cbe26a7acbb5e130a9cda3e659ac70707c77b",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/NCCT.WAR/requirements-ipyf8"
+  },
+  "44729": {
+   "sha256": "46284f2c208b5e35cbdbe0c663076d0bbb2f16fb3f75a2148d7b4b55baa04fee",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.PH2/requirements-ipyf8"
+  },
+  "45096": {
+   "sha256": "b90c46a85279671e1cdc7d74581ebf3e2233ee4aee2dde07d2b8c8fed350d4b2",
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CALGETC/requirements-ipyf8"
+  }
+ },
+ "run": "46823895446"
+}
