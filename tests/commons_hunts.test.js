@@ -36,6 +36,11 @@ check("(1) the stale eLumen row is gone, Calbright stands alone, and the four sh
   !rows.some((r) => r.key === "hunt-courses-elumen-8" || r.id === "hunt-courses-elumen-8") && rows.some((r) => r.college === "Calbright College")
     && ["Glendale Community College", "Merced College", "Compton College", "Coalinga College"].every((c) => rows.some((r) => r.college === c && (r.also || []).length)));
 check("(1) the Hancock subjects row is gone (released by #4075)", !rows.some((r) => r.id === "hunt-subjects-3"));
+check("(1) Mt. SAC's WebCMS seed folds into its largest outline row (COBIx on #4077)",
+  rows.some((r) => r.college === "Mt. San Antonio College" && r.kind === "outline_reread" && (r.also || []).some((x) => /webcms/.test(x.key || ""))));
+check("(1) every row with fewer than two examples says why", rows.every((r) => (r.examples || []).length >= 2 || r.examples_note));
+check("(1) the outline-by-hand rows carry a found date and a recheck date", rows.filter((r) => r.kind === "outline_by_hand").every((r) => r.found_on && r.recheck_on));
+check("(1) the read faults are Sky's build items, not Collect items", rows.filter((r) => r.kind === "outline_read_fault").every((r) => r.pillar === "Build" && /^Sky/.test(r.owner)));
 check("(1) the rows are ranked by what they free, largest first", rows.every((r, i) => i === 0 || rows[i - 1].frees.n >= r.frees.n));
 check("(1) each key is unique", new Set(rows.map((r) => r.key)).size === rows.length);
 
@@ -62,6 +67,15 @@ const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, creden
   check("(2) a passed recheck date reads due, in words", txt(trs[0]).includes("Due since 2026-10-19") && trs[0].getAttribute("data-due") === "yes", txt(trs[0]));
   check("(2) a row with no recorded date reads due now and found not recorded", txt(trs[1]).includes("Due now (no date recorded)") && txt(trs[1]).includes("Not recorded"), txt(trs[1]));
   check("(2) the owner and the examples are shown", txt(trs[0]).includes("Owner: COBI (the reader)") && txt(trs[0]).includes("For example: ART C100 (HTTP 404)"), txt(trs[0]));
+  const fold = await draw({ totals: { rows: 1, frees: 5 }, rows: [{ key: "outline_source|G", kind: "outline_source", college: "G College", source: "Course outlines",
+    reason: "the census found no course outline system", found_on: "2026-10-12", recheck_on: "2026-10-19", frees: { n: 5, what: "courses" }, owner: "COBI",
+    examples: ["X 1"], examples_note: "one item",
+    also: [{ key: "elumen_guest|G", source: "eLumen public view", reason: "Read as Sam's delegate.", owner: "Sky, as Sam's eLumen delegate", recheck_on: "2999-12-09" }] }] });
+  const fr = fold.sec.querySelector("tbody tr");
+  check("(2) a folded seed shows in its row with its reason, owner and recheck (COBIx on #4077)",
+    txt(fr).includes("Also: eLumen public view. Read as Sam's delegate. Owner: Sky, as Sam's eLumen delegate; recheck 2999-12-09."), txt(fr));
+  check("(2) a row with fewer than two examples says why", txt(fr).includes("Examples: one item"), txt(fr));
+  check("(2) no kind shows as a raw key", !/[a-z]+_[a-z_]+/.test(Array.from(a.sec.querySelectorAll("tbody td:nth-child(2)")).map((x) => x.firstChild && x.firstChild.textContent).join(" ")));
   check("(2) a future recheck date is not due", trs[2].getAttribute("data-due") === "no" && txt(trs[2]).includes("2999-01-08"), txt(trs[2]));
   check("(2) every header cell is scoped and the table sits in a labeled region",
     Array.from(a.sec.querySelectorAll("th")).every((th) => th.getAttribute("scope")) && a.sec.querySelector('[role="region"][aria-label]'));

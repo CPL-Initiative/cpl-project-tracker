@@ -22,6 +22,24 @@
     outline_no_gain: "Three rereads in a row found nothing new",
     outline_elumen_guest: "eLumen trial shell, read as Sam's delegate",
     outline_trial_blocked: "Its pages refuse a machine read",
+    outline_trial_quiet: "Its trial pages print no SLOs (a reader check)",
+    exhibit_no_signal: "Credentials with no subject signal",
+    subject_noncredit_category: "A noncredit code that needs a ruling",
+    cr_map_cr_id: "MAP's CR ID, not yet in its report",
+    cr_ace_military_guide: "The ACE Military Guide, not readable by machine",
+    programs_lookup_held: "Program lookup held at these colleges",
+    programs_lookup_off: "Program lookup off at these colleges",
+    programs_no_current_catalog: "Programs with no 2025-26 catalog",
+    programs_old_edition: "A catalog link to an older edition",
+    programs_addenda_unread: "Catalog addenda not read",
+    programs_held_for_person: "Program records held for a person",
+    programs_ccsf_held: "City College of San Francisco programs held",
+    programs_collection_lane: "Colleges held in the collection lane",
+    programs_named_holds: "Program holds named in the lane",
+    programs_rule_a_recall: "The page check refuses right pages (a reader fix)",
+    programs_read_failed: "A catalog read that failed",
+    programs_unlanded_branch: "A filed read with no land PR",
+    programs_finder_not_found: "Programs the page finder found no page for",
     outline_by_hand: "Outlines to find by hand"
   };
   var ST = { data: null, error: "" };
@@ -50,6 +68,15 @@
     Object.keys(u).forEach(function (k) { if (k !== "courses" && k !== "other" && u[k] > 0) parts.push(fmt(u[k]) + " " + k); });
     return parts.length ? ", and " + parts.join(", ") : "";
   }
+  /* A kind with no label above reads in plain words from its key, never as the raw key. */
+  function kindWord(k) { return KIND[k] || String(k || "").replace(/_/g, " ").replace(/^./, function (c) { return c.toUpperCase(); }); }
+  /* A seed folded into this row (kb/_collect_hunts.py `also`): its source, reason, owner and recheck, so none vanishes. */
+  function alsoLines(r, t) {
+    return (r.also || []).map(function (a) {
+      return el("span", { cls: "cdd-of hunt-also", "data-also": a.key || "" }, ["Also: " + (a.source || "") + ". " + (a.reason || "") + " Owner: " + (a.owner || "COBI")
+        + "; recheck " + (a.recheck_on ? (a.recheck_on <= t ? "due since " + a.recheck_on : a.recheck_on) : "due now (no date recorded)") + "."]);
+    });
+  }
   function td(label, kids) { return el("td", { "data-label": label }, Array.isArray(kids) ? kids : [kids]); }
 
   function view(key) {
@@ -73,8 +100,9 @@
         var isDue = !r.recheck_on || r.recheck_on <= t;
         return el("tr", { "data-hunt": r.key, "data-kind": r.kind, "data-due": isDue ? "yes" : "no" }, [
           el("th", { scope: "row", "data-label": "College" }, [r.college, el("span", { cls: "cdd-of", text: "Owner: " + (r.owner || "COBI") })]),
-          td("What is missing", [KIND[r.kind] || r.kind, el("span", { cls: "cdd-of", text: r.source })]),
-          td("Reason", [r.reason, (r.examples || []).length ? el("span", { cls: "cdd-of hunt-ex", text: "For example: " + r.examples.join("; ") }) : null]),
+          td("What is missing", [kindWord(r.kind), el("span", { cls: "cdd-of", text: r.source }), r.pillar === "Build" ? el("span", { cls: "cdd-of", text: "A build item for Sky, not a Collect item" }) : null]),
+          td("Reason", [r.reason, (r.examples || []).length ? el("span", { cls: "cdd-of hunt-ex", text: "For example: " + r.examples.join("; ") }) : null,
+            r.examples_note ? el("span", { cls: "cdd-of hunt-exnote", text: "Examples: " + r.examples_note }) : null].concat(alsoLines(r, t))),
           td("Found", r.found_on || "Not recorded"),
           td("Recheck", el("span", { cls: isDue ? "hunt-due" : "", text: recheckWord(r, t) })),
           td("Frees", r.frees.n ? fmt(r.frees.n) + " " + (r.frees.what || "items") : "Not counted" + (r.frees.what ? " (" + r.frees.what + ")" : ""))]);

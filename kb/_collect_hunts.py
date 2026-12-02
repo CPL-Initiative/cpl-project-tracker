@@ -39,7 +39,7 @@ RECHECK_DAYS = 7
 NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the next nightly read (Sam, 2026-12-02)
 OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_reread": "COBI (the nightly SLO read)",
          "outline_verdict": "COBI (the nightly SLO read)", "outline_read_fault": "Sky (reader fix)",
-         "outline_no_gain": "COBI (the source hunt)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round"}
+         "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "Sky (reader fix)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round"}
 ACTIONS = ["Paste a URL", "Name a contact", "Needs a sign-in", "No source"]
 
 
@@ -76,6 +76,7 @@ def outline_rows(kb):
         return []
     with open(path, encoding="utf-8") as f:
         d = json.load(f)
+    built = str((d.get("_sources") or {}).get("built_at") or (d.get("_sources") or {}).get("compare_date") or d.get("built_at") or "")[:10] or None
     by = {}
     for c in d.get("courses") or []:
         by.setdefault(c["college"], []).append(c)
@@ -86,7 +87,7 @@ def outline_rows(kb):
                                + (" and %d more" % (len(cs) - 5) if len(cs) > 5 else ""),
                      "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID "
                                "comparable (" + ", ".join(sorted({c["mid"] for c in cs})[:3]) + ")",
-                     "found_on": None, "frees": {"n": len(cs), "what": "courses"},
+                     "found_on": built, "frees": {"n": len(cs), "what": "courses"},
                      "examples": ["%s (%s)" % (c["code"], c["mid"]) for c in cs[:3]],
                      "from": "kb/status/outline_hunt.json"})
     return rows
@@ -165,6 +166,14 @@ def build(root=ROOT):
         name, why, state = r["college"], r.get("why") or "", r["state"]
         g = gains.get(r.get("slug")) or {}
         newest = (g.get("reads") or [{}])[-1]
+        if state == "trial" and "record a verdict in queue.json" in why:
+            out.append({"kind": "outline_trial_quiet", "college": name, "source": "Course outlines, a 12-page trial",
+                        "reason": why.replace("; record a verdict in queue.json", "") + ": the pages answer and print no SLOs; "
+                                  "read them by eye, then a reader fix or a recorded verdict",
+                        "found_on": r.get("trial_at"), "recheck_days": NIGHTLY,
+                        "frees": {"n": r.get("courses") or 0, "what": "courses"},
+                        "from": "scripts/next_slo_colleges.py, the trial's own rows"})
+            continue
         if state == "trial" and r.get("hunt"):
             out.append({"kind": "outline_trial_blocked", "college": name, "source": "Course outlines, its recorded route",
                         "reason": why, "found_on": r.get("trial_at"), "recheck_days": NIGHTLY,
@@ -203,14 +212,17 @@ def build(root=ROOT):
         x["recheck_on"] = recheck(x["found_on"], x.pop("recheck_days", RECHECK_DAYS)) if x["found_on"] else None
         x["owner"] = OWNER.get(x["kind"], "COBI")
         # A reader bug is Sky's build item, never one of Sam's Collect items (COBIx, 2026-12-02, 6:35 AM PT).
-        x["pillar"] = "Build" if x["kind"] == "outline_read_fault" else "Collect"
+        x["pillar"] = "Build" if x["kind"] in ("outline_read_fault", "outline_trial_quiet") else "Collect"
         if "examples" not in x:
             slug = slug_of.get(x["college"])
             x["examples"] = sorted((codes_of([slug]).get(slug) or []))[:3] if slug else []
         x["actions"] = ACTIONS
         x["key"] = "%s|%s" % (x["kind"], x["college"])
     # The area bots' seeds: a college seed folds into that college's outline row; the rest stand as rows.
-    outline_by_college = {x["college"]: x for x in out if x["kind"].startswith("outline_")}
+    outline_by_college = {}
+    for x in out:   # the college's largest outline row takes a folded seed (COBIx on #4077)
+        if x["kind"].startswith("outline_") and x["frees"]["n"] >= outline_by_college.get(x["college"], {"frees": {"n": -1}})["frees"]["n"]:
+            outline_by_college[x["college"]] = x
     for sd in seed_rows(root):
         host = outline_by_college.get(sd["college"]) if sd["kind"].startswith("outline_") else None
         if host:
@@ -219,6 +231,9 @@ def build(root=ROOT):
                 host["recheck_on"] = sd["recheck_on"]
             continue
         out.append(sd)
+    for x in out:
+        if len(x.get("examples") or []) < 2 and not x.get("examples_note"):
+            x["examples_note"] = x.get("note") or ("one item" if len(x.get("examples") or []) == 1 else "no examples on file yet")
     out.sort(key=lambda x: (-x["frees"]["n"], x["college"], x["kind"], x["key"]))
     kinds = {}
     for x in out:

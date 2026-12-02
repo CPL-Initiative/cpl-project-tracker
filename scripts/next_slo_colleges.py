@@ -553,7 +553,8 @@ def queue(root=KB):
                                "again each night, behind the other work" % (trial.get("run"), blocked, sum(codes.values()),
                                ", ".join("HTTP %s: %d" % (k, v) for k, v in sorted(codes.items(), key=lambda kv: str(kv[0])))))
                 continue
-            row.update(state="trial", why="trial %s: %s, %d of %d pages parsed; record a verdict in queue.json"
+            row.update(state="trial", trial_at=str(trial.get("at") or "")[:10] or None,
+                       why="trial %s: %s, %d of %d pages parsed; record a verdict in queue.json"
                        % (trial.get("run"), verdict, hits, pages))
             continue
         row.update(state="trial", why="host %s unproven: 12 pages first" % folder_name,

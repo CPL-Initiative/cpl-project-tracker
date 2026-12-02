@@ -1297,7 +1297,16 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_reread|Mt. San Antonio College"
+   "key": "outline_reread|Mt. San Antonio College",
+   "also": [
+    {
+     "key": "outline_access_ask|hunt-courses-mtsac-webcms",
+     "source": "Mt. SAC WebCMS course outlines (read-only access via Pedro, ITPI)",
+     "reason": "Sam was to ask Pedro on Nov 30; the outcome is not recorded",
+     "owner": "Sam, via COBIx",
+     "recheck_on": "2026-12-09"
+    }
+   ]
   },
   {
    "kind": "outline_source",
@@ -2546,7 +2555,8 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "suggested owner in the Programs check: Sky fix 4e (routed, not landed)"
+   "note": "suggested owner in the Programs check: Sky fix 4e (routed, not landed)",
+   "examples_note": "suggested owner in the Programs check: Sky fix 4e (routed, not landed)"
   },
   {
    "kind": "outline_reread",
@@ -2653,7 +2663,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+   "examples_note": "no examples on file yet"
   },
   {
    "area": "courses",
@@ -2688,7 +2699,8 @@
     "outline_source|Coalinga College (290)",
     "Calbright: check"
    ],
-   "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/"
+   "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/",
+   "examples_note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/"
   },
   {
    "area": "programs",
@@ -2713,7 +2725,8 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+   "examples_note": "no examples on file yet"
   },
   {
    "area": "programs",
@@ -3042,7 +3055,8 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+   "examples_note": "no examples on file yet"
   },
   {
    "area": "exhibits",
@@ -3241,7 +3255,7 @@
    "college": "Allan Hancock College",
    "source": "The course outline of record for LE 351, FTEC 304, WFT 307, ACCT 100, FTEC 302 and 5 more",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1037, CRIM M1234, FIRE M1020)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 10,
     "what": "courses"
@@ -3252,7 +3266,7 @@
     "WFT 307 (FIRE M1020)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -3476,7 +3490,8 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+   "examples_note": "no examples on file yet"
   },
   {
    "area": "exhibits",
@@ -3611,7 +3626,7 @@
    "college": "Cerritos College",
    "source": "The course outline of record for ACCT 280, CIS 160, SLP 105, ART 189, BCOT 131",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ARTS M1497, BSOT M1146, BUSI M1006)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 5,
     "what": "courses"
@@ -3622,7 +3637,7 @@
     "SLP 105 (SLPA M1003)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -3702,7 +3717,7 @@
    "college": "Cabrillo College",
    "source": "The course outline of record for CJ 108, FT 165, FT 9, W 158",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1036, FIRE M1036, FIRE M1342)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 4,
     "what": "courses"
@@ -3713,7 +3728,7 @@
     "FT 9 (FIRE M1342)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -3729,7 +3744,7 @@
    "college": "City College of San Francisco",
    "source": "The course outline of record for F SC 33A, ACCT 52, FASH 48, F SC 34B",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1076, FASH M1079, FIRE M1022)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 4,
     "what": "courses"
@@ -3740,7 +3755,7 @@
     "FASH 48 (FASH M1079)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -3980,7 +3995,7 @@
    "college": "Las Positas College",
    "source": "The course outline of record for AJ 87A, ECE 83, ECE 80J",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CDEV M1052, CRIM M1007, FCSH M1004)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 3,
     "what": "courses"
@@ -3991,7 +4006,7 @@
     "ECE 80J (CDEV M1052)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4222,7 +4237,7 @@
    "college": "Crafton Hills College",
    "source": "The course outline of record for FIRET 104, RADIOL 112",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1249, RADT M1035)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 2,
     "what": "courses"
@@ -4232,7 +4247,7 @@
     "RADIOL 112 (RADT M1035)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4338,7 +4353,7 @@
    "college": "Mt. San Antonio College",
    "source": "The course outline of record for R TV 14, VOC HTH01",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BRDC M1062, NRSR M1032)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 2,
     "what": "courses"
@@ -4357,16 +4372,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Mt. San Antonio College",
-   "also": [
-    {
-     "key": "outline_access_ask|hunt-courses-mtsac-webcms",
-     "source": "Mt. SAC WebCMS course outlines (read-only access via Pedro, ITPI)",
-     "reason": "Sam was to ask Pedro on Nov 30; the outcome is not recorded",
-     "owner": "Sam, via COBIx",
-     "recheck_on": "2026-12-09"
-    }
-   ]
+   "key": "outline_by_hand|Mt. San Antonio College"
   },
   {
    "area": "subjects",
@@ -4430,7 +4436,7 @@
    "college": "Saddleback College",
    "source": "The course outline of record for JRN 108, N 238",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FMED M1115, NRSR M1178)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 2,
     "what": "courses"
@@ -4440,7 +4446,7 @@
     "N 238 (NRSR M1178)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4486,7 +4492,7 @@
    "college": "Shasta College",
    "source": "The course outline of record for FTWP 114, FIRS 149",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (FIRE M1069, FIRE M1253)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 2,
     "what": "courses"
@@ -4496,7 +4502,7 @@
     "FIRS 149 (FIRE M1253)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4542,7 +4548,7 @@
    "college": "Butte College",
    "source": "The course outline of record for EH 20",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AGEH M1074)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4551,7 +4557,7 @@
     "EH 20 (AGEH M1074)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4560,14 +4566,15 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Butte College"
+   "key": "outline_by_hand|Butte College",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "Cañada College",
    "source": "The course outline of record for BUS. 150",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (BUSI M1167)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4576,7 +4583,7 @@
     "BUS. 150 (BUSI M1167)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4585,14 +4592,15 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Cañada College"
+   "key": "outline_by_hand|Cañada College",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "Chabot College",
    "source": "The course outline of record for ADMJ 79",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1261)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4601,7 +4609,7 @@
     "ADMJ 79 (CRIM M1261)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4610,14 +4618,15 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Chabot College"
+   "key": "outline_by_hand|Chabot College",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "College of Alameda",
    "source": "The course outline of record for ATECH 233",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1154)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4626,7 +4635,7 @@
     "ATECH 233 (AUTO M1154)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4635,14 +4644,15 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|College of Alameda"
+   "key": "outline_by_hand|College of Alameda",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "College of the Canyons",
    "source": "The course outline of record for WELD 101B",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (WELD M1054)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4651,7 +4661,7 @@
     "WELD 101B (WELD M1054)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4660,14 +4670,15 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|College of the Canyons"
+   "key": "outline_by_hand|College of the Canyons",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "College of the Desert",
    "source": "The course outline of record for DDP 111",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ARTS M1063)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4676,7 +4687,7 @@
     "DDP 111 (ARTS M1063)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4685,14 +4696,15 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|College of the Desert"
+   "key": "outline_by_hand|College of the Desert",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "College of the Redwoods",
    "source": "The course outline of record for AJ 170",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (CRIM M1085)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4701,7 +4713,7 @@
     "AJ 170 (CRIM M1085)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4710,14 +4722,15 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|College of the Redwoods"
+   "key": "outline_by_hand|College of the Redwoods",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "Cosumnes River College",
    "source": "The course outline of record for HIT 160",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (HEIT M1005)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4726,7 +4739,7 @@
     "HIT 160 (HEIT M1005)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4735,7 +4748,8 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Cosumnes River College"
+   "key": "outline_by_hand|Cosumnes River College",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -4764,14 +4778,15 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 46,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "Cypress College",
    "source": "The course outline of record for THEA 146 C",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (THTR M1279)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4780,7 +4795,7 @@
     "THEA 146 C (THTR M1279)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4789,14 +4804,15 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Cypress College"
+   "key": "outline_by_hand|Cypress College",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "Diablo Valley College",
    "source": "The course outline of record for STMFT 126",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ARCH M1009)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4805,7 +4821,7 @@
     "STMFT 126 (ARCH M1009)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4814,14 +4830,15 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Diablo Valley College"
+   "key": "outline_by_hand|Diablo Valley College",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "Feather River College",
    "source": "The course outline of record for HES 136",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (KINE M1467)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4830,7 +4847,7 @@
     "HES 136 (KINE M1467)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4839,14 +4856,15 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Feather River College"
+   "key": "outline_by_hand|Feather River College",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "Napa Valley College",
    "source": "The course outline of record for VWT 232",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AGPR M1020)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4855,7 +4873,7 @@
     "VWT 232 (AGPR M1020)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4864,7 +4882,8 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Napa Valley College"
+   "key": "outline_by_hand|Napa Valley College",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -4893,14 +4912,15 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 50,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "Orange Coast College",
    "source": "The course outline of record for CHT A281",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (ITIS M1201)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4909,7 +4929,7 @@
     "CHT A281 (ITIS M1201)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4918,14 +4938,15 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Orange Coast College"
+   "key": "outline_by_hand|Orange Coast College",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "Palomar College",
    "source": "The course outline of record for NURS 118-OB",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (NRSR M1048)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -4934,7 +4955,7 @@
     "NURS 118-OB (NRSR M1048)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -4943,7 +4964,8 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Palomar College"
+   "key": "outline_by_hand|Palomar College",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -4972,7 +4994,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 51,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5001,14 +5024,15 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 52,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "Santa Ana College",
    "source": "The course outline of record for AUTO 200",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1242)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -5017,7 +5041,7 @@
     "AUTO 200 (AUTO M1242)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -5026,7 +5050,8 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Santa Ana College"
+   "key": "outline_by_hand|Santa Ana College",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5055,7 +5080,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 48,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5084,7 +5110,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 49,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5113,7 +5140,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 44,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5142,7 +5170,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 45,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5171,7 +5200,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 47,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5198,7 +5228,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 40,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5227,7 +5258,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 41,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5256,7 +5288,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 42,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5285,7 +5318,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 43,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5314,7 +5348,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 54,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5343,7 +5378,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 55,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5372,7 +5408,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 56,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5401,7 +5438,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 57,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5430,7 +5468,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 58,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5459,7 +5498,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 59,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5488,7 +5528,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 60,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5517,7 +5558,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 61,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5546,7 +5588,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 62,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5575,7 +5618,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 63,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5604,7 +5648,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 64,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5633,7 +5678,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 65,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5662,7 +5708,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 66,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5691,7 +5738,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 67,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5720,7 +5768,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 69,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5749,7 +5798,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 70,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5778,7 +5828,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 68,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5807,7 +5858,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 71,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5836,7 +5888,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 72,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5865,7 +5918,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 73,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5894,7 +5948,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 74,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5923,7 +5978,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 75,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5952,7 +6008,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 76,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -5981,7 +6038,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 77,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -6010,7 +6068,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 78,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -6039,7 +6098,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 79,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -6068,7 +6128,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 80,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -6097,7 +6158,8 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 81,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "area": "exhibits",
@@ -6126,14 +6188,15 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 53,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
+   "examples_note": "one item"
   },
   {
    "kind": "outline_by_hand",
    "college": "Victor Valley College",
    "source": "The course outline of record for AUTO 60",
    "reason": "No machine read reaches these outlines; one more district's outline makes each M-ID comparable (AUTO M1037)",
-   "found_on": null,
+   "found_on": "2026-12-02",
    "frees": {
     "n": 1,
     "what": "courses"
@@ -6142,7 +6205,7 @@
     "AUTO 60 (AUTO M1037)"
    ],
    "from": "kb/status/outline_hunt.json",
-   "recheck_on": null,
+   "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
    "pillar": "Collect",
    "actions": [
@@ -6151,7 +6214,8 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_by_hand|Victor Valley College"
+   "key": "outline_by_hand|Victor Valley College",
+   "examples_note": "one item"
   },
   {
    "area": "programs",
@@ -6178,7 +6242,8 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+   "examples_note": "one item"
   },
   {
    "area": "programs",
@@ -6205,7 +6270,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+   "examples_note": "one item"
   },
   {
    "area": "programs",
@@ -6232,7 +6298,8 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+   "examples_note": "one item"
   },
   {
    "area": "programs",
@@ -6259,7 +6326,8 @@
     "No source"
    ],
    "pillar": "Collect",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
+   "examples_note": "one item"
   },
   {
    "area": "common_crs",

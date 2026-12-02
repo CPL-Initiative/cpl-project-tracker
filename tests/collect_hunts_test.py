@@ -7,7 +7,8 @@ WHAT THIS GUARDS:
       as an outline_no_gain row, rechecked the next nightly, still counted by what it frees;
   (2) a read fault reaches it as outline_read_fault with the read's run and date;
   (3) a census skip carries its census date and a recheck date RECHECK_DAYS later; a verdict carries its `on`;
-  (4) every row names an owner and carries at most three examples, and the rows rank by what they free.
+  (4) every row names an owner and carries at most three examples, and the rows rank by what they free;
+  (5) a quiet trial (pages answer, print nothing) is a hunt row for Sky, rechecked the next nightly.
 
 Run from repo root: python3 tests/collect_hunts_test.py
 """
@@ -46,6 +47,8 @@ ROWS = [
      "why": "the census found no course outline system"},
     {"college": "Verdict C", "slug": "verdict_c", "state": "none", "courses": 50, "trigger": None, "why": "prints none (S1, 2026-11-01)"},
     {"college": "Fine C", "slug": "fine_c", "state": "gap", "gap": 10, "trigger": ("read",), "why": "loaded: SLOs on 1 of 11"},
+    {"college": "Quiet C", "slug": "quiet_c", "state": "trial", "courses": 5, "trigger": None, "trial_at": "2026-11-30",
+     "why": "trial 7: none, 0 of 12 pages parsed; record a verdict in queue.json"},
 ]
 stub = types.SimpleNamespace(
     VERDICTS={"none", "held", "parser"},
@@ -67,9 +70,13 @@ check("(3) a census skip carries its census date and a recheck 7 days later",
       by["Skip C"]["found_on"] == "2026-10-12" and by["Skip C"]["recheck_on"] == "2026-10-19", by["Skip C"])
 check("(3) a verdict carries its own date", by["Verdict C"]["found_on"] == "2026-11-01" and by["Verdict C"]["recheck_on"] == "2026-11-08")
 check("(3) a gap college with a reread to offer and nothing to say is no hunt row", "Fine C" not in by)
+q = by.get("Quiet C") or {}
+check("(5) a quiet trial is a hunt row for Sky, rechecked the next nightly, never an undated verdict ask (COBIx on #4077)",
+      q.get("kind") == "outline_trial_quiet" and q.get("owner") == "Sky (reader fix)" and q.get("recheck_on") == "2026-12-01"
+      and "queue.json" not in q.get("reason", ""), q)
 check("(4) every row names an owner and at most three examples",
       all(r["owner"] and len(r["examples"]) <= 3 for r in doc["rows"]), [(r["college"], r["owner"], r["examples"]) for r in doc["rows"]])
-check("(4) ranked by what they free", [r["college"] for r in doc["rows"]] == ["Skip C", "Verdict C", "Hunt C", "Fault C"],
+check("(4) ranked by what they free", [r["college"] for r in doc["rows"]] == ["Skip C", "Verdict C", "Hunt C", "Fault C", "Quiet C"],
       [r["college"] for r in doc["rows"]])
 print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))
 sys.exit(1 if FAILS else 0)
