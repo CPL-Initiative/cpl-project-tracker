@@ -17820,8 +17820,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 714,
+   "count": 715,
    "docs": [
+    {
+     "created": "2026-12-02",
+     "governs": [],
+     "n": 765,
+     "path": "docs/session_765_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 765 handoff (from S764 SkyPrion, 2026-12-02: rule A's matcher, the held three landed, the cards' goals, CCSF HLTH 5000 only)",
+     "type": null,
+     "updated": "2026-12-02"
+    },
     {
      "created": "2026-12-02",
      "governs": [],
@@ -29590,5 +29604,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1622
+ "total": 1623
 }

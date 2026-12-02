@@ -195,6 +195,8 @@
     return cell("Known issues", [el("ul", null, items.map(function (i) {
       var li = el("li", null, [count(i.n, i.open, "cmn-count"), " " + (i.words || "")]);
       if (i.owner) li.appendChild(el("span", { cls: "cmn-owner", text: " · " + i.owner }));
+      /* Sam, 2026-12-02: a waiting row shows its recheck date beside its owner (kb/_build_commons_status.py). */
+      if (i.recheck_on) li.appendChild(el("span", { cls: "cmn-owner cmn-recheck", text: " · recheck " + i.recheck_on }));
       return li;
     }))]);
   }

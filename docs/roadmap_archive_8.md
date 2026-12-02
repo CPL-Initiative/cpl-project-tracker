@@ -551,3 +551,33 @@ The four pointer paragraphs, as they stood:
 ## Moved from lanes/commons.md (S763 checkpoint, second pass)
 
 **LIVE (#3979, #3980, #3985, S755): the Los Angeles district's course outlines are loaded** (9,833 outlines, 19,187 rows at 9 colleges; the eLumen reader `kb/_laccd_elumen_read.py`, roads `laccd` and `guest`; the `confidence` and `flags` migration): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S756 checkpoint)*. **RULED** `r-laccd-outlines-public-elumen-library-sam-2026-11-28`; **MILESTONE** `m-laccd-outlines-loaded-s755`.
+
+## Moved from lanes/program-requirements-harvest (S764 checkpoint, 2026-12-02)
+
+**S754's posts and decisions** (SkyGannet, the routine's 06:12Z run of 2026-11-29; `m-collection-s754`, `d-wave-not-held-for-conversion7-s754`, `d-finder-clean-cohort-only-s754`, `d-whole-display-build-carries-bars-s754`): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/program-requirements-harvest (S755 checkpoint)*; counts per program: lessons, *S754*.
+
+**S755's, S756's and S757 night's posts, and NEXT from S756 (the pins)** (`r-round-pins-bind-low-coverage-sam-2026-11-29`, `f-round-pins-thin-match-s755`, `m-collection-s757n`; what stands of the pins is #4020): the four pointers as they stood, with each one's archive section, in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/program-requirements-harvest (S763 night checkpoint)*.
+
+**S758's posts** (SkyShearwater, Sam's plain session of 2026-11-30: #4007's seven falses, the pins #4020, the pin check #4011, El Camino's crosswalk #4021) **and IN FLIGHT (S758)** (the found-page pass): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/program-requirements-harvest (S759 checkpoint)*.
+
+**S759's posts** (SkyPetrel, the routine's 06:12Z run of 2026-12-01; `m-collection-s759`, `d-skyline-loaded-under-pages-floor-s759`, `d-crafton-41675-sibling-record-stays-s759`, `p-load-inserts-older-no-block-records-s759`): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/program-requirements-harvest (S763 night checkpoint)*.
+
+**S763 night's posts** (SkyNoddy, the routine's 06:12Z run of 2026-12-02; `m-collection-s763n`): 34 rows inserted (26 new program reads plus 8 older no-placement records the loads posted) and 1 replaced, for $1.91 in paid reads; the live table read 19,172 at 07:40Z. **#4071** landed six colleges and Los Medanos' gaps (`a278214e`). **Held off the land** (`d-three-captures-held-off-land-rule-a-floor-s763n`): Hartnell, Citrus and Moreno Valley, whose captures took rule A's heading test under its 0.95 floor; their 11 rows and the replaced 45096 are live; their files wait on their branches for the matcher fix. The page finder read nothing (`f-finder-exhausted-at-clean-cohort-s763n`). Counts, branches and the older records' deletes: lessons, *S763 night*.
+
+## Moved from lanes/commons.md (S764 checkpoint, 2026-12-02)
+
+**OPEN (S763, Sam's rulings of Dec 2, relayed by COBIx; rows in `kb/receipts/cpl_memory_s763_rows_2026-12-02.sql`):** no source goes silent (3:31 AM PT: *"We don't want any rules that cause sources to go silent or dormant or on hold and then forgotten"*); any wait shows its reason and a recheck date. COBIx's seven dormancy-audit fixes 2(a) to 2(g) approved (4:34 AM). Anything COBI cannot reach or read by machine gets a hunt row in the Commons sidebar (4:37 AM), a ranked Collect item in his CCC lightning round with source, reason, date found, recheck date and quick actions; it leaves only on a read or his resolve (4:38 AM). The quiet-blocker watch (4:46 AM): area bots report to COBIx with 2 or 3 examples, a PR review flags a new wait with no hunt row, a weekly sweep on main. 5:44 AM: unblock first, then workflow and rules; a night run never takes the next number (#4076). COBIx's plan, dormancy audit, quiet-blocker report and docs-coherence audit are in Sam's Downloads; handoff 764 asks for them in the vault.
+
+**LIVE (S763):** #4069 (PR 14, `bccccc6c`) and #4073 (`550c9b70`): the outcomes compare runs nightly (05:11 UTC) and after each Course outcomes load, judged per M-ID; proof run 46894616036 (`56234ae1`), AED 74 ready, 53 held. #4072 (PR 20, `9d1a6ff2`): a reread that found nothing new ranks lower, never waits. #4074 (2(b), `15d4b044`): a route in `kb/cor_routes.json` outranks a census skip; Foothill and Long Beach City on trial; Long Beach's route answers HTTP 202 with an AWS WAF challenge. #4075 (`23ca699e`): a course-level save releases its course (held 1,340, released 54). Lessons: [`commons_lessons`](../../commons_lessons.md), *S763*.
+
+**OPEN PRs (S763):** #4076 (the night-run numbering; blocker fix `11871e20` waits on COBIx's re-verdict). #4077 (`claude/s763-collect-hunts`): `kb/_collect_hunts.py` writes `kb/status/collect_hunts.json`, 218 rows from the census skips, verdicts, read faults, `outline_hunt.json` and the area bots' seeds (`kb/reference/area_hunt_seeds.json`, edits in `_edits`); `#collect/hunts` read-only; quick actions next PR, approved CO reviewers only. The eLumen guest read of the 5 trial shells (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618; about 2,414 courses) as Sam's delegate under his Nov 29 ruling; nothing sent; the eLumen API email stays unsent (Nov 28); hunt rows recheck 2026-12-09.
+
+**LIVE (#4047, S761): the Commons data is built on main:** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S762 checkpoint)*.
+
+**S761: the hidden-blockers sweep and COBIx's plan** (PR 1 #4060 and PR 18 #4061 merged; the plan's remaining rows lead the handoff): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S762 checkpoint)*.
+
+**NEXT, course outlines (S756):** verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/commons.md (S758 checkpoint)*; what stands of it is below.
+
+## Moved from docs/INDEX.md Update history (S764 checkpoint)
+
+- 2026-11-30 (S757 night, the CPL Queue routine's 06:12Z collection run, conductor, light checkpoint): 96 new records and 39 rereads for $8.72; #4000 (the title-and-award lookup's per-college self-test) and the land PR green and unmerged behind the merge block (`merge_read_guard.py` refuses a `gh` merge); lane `program-requirements-harvest` compacted; handoff `docs/session_758_handoff.md` (SkyShearwater).
