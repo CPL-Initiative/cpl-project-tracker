@@ -44,7 +44,7 @@ if os.path.exists(I.OUT_A):
                                                               for e in P), "59 EXACT at 85 or more, the rest UNCERTAIN")
     check(all(e.get("bar") == e["confidence"] and e.get("flag") == "item1_candidate_uncertain"
               for e in P if e["verdict"] == "UNCERTAIN"), "each UNCERTAIN row carries its confidence and the flag")
-    check(all(e["action"] in ("pin", "other_college_page", "pdf_page_candidate", "page_held") for e in P)
+    check(all(e["action"] in ("pin", "other_college_page", "pdf_page_candidate", "page_held", "weak_heading") for e in P)
           and all(("pin" in e) == (e["action"] == "pin") for e in P)
           and all(e.get("why_no_pin") for e in P if e["action"] != "pin"),
           "every row takes one action; each row with no pin says why")
@@ -63,6 +63,31 @@ if os.path.exists(I.OUT_A):
     check(not clash, "no pin names a page another program's filed source holds: %r" % clash[:5])
     check(all(e["page_holder"] in I.filed_sources(e["slug"]).get(I.page_key(e["url"]), set())
               for e in P if e["action"] == "page_held"), "each page_held row names its page's holder")
+    weak = {(e["slug"], e["cn"]) for e in P if e["action"] == "weak_heading"}
+    check({("victor_valley", "38575"), ("college_of_marin", "03411"), ("college_of_marin", "12087"),
+           ("santa_ana", "04264"), ("pasadena_city", "33410"), ("pasadena_city", "33411")} <= weak,
+          "COBIx's six weak pins take no pin (%d weak_heading)" % len(weak))
+    check(all(e["action"] != "pin" or e["confidence"] > I.WEAK_CONF
+              or I.shares_title_word(e["title"], I.heading_of(e["evidence"]) or "") for e in P),
+          "no pin at 60 or below has a heading that shares no distinctive title word")
+    seeds = json.load(open(I.SEEDS, encoding="utf-8"))
+    mine = {r["id"]: r for r in seeds["rows"] if r["id"].startswith(I.SEED_PREFIX)}
+    held = {}
+    for e in P:
+        if e["action"] != "pin":
+            held[e["action"]] = held.get(e["action"], 0) + 1
+    check({r["kind"][len("programs_item1_"):]: r["frees"]["n"] for r in mine.values()
+           if r["kind"] != "programs_item1_short_listing"} == held,
+          "one hunt row a held action, counting its programs: %r" % held)
+    check(all(r["owner"] and r["found_on"] == "2026-12-02" and r["recheck_on"] == "2026-12-09" and r["reason"]
+              and 2 <= len(r["examples"]) <= 3 for r in mine.values()),
+          "each held-action row has a reason, 2-3 examples, found 2026-12-02, an owner and recheck 2026-12-09")
+    check("duplicate control number" in mine[I.SEED_PREFIX + "page-held"]["reason"]
+          and "24088" in mine[I.SEED_PREFIX + "page-held"]["examples"][0], "the page_held row names Mt. SAC 24088")
+    check("only 3 have one" in mine[I.SEED_PREFIX + "pdf-page-candidate"]["reason"]
+          and "other 26" in mine[I.SEED_PREFIX + "pdf-page-candidate"]["reason"],
+          "the PDF row says 3 of 29 have pdf_pages entries and 26 wait")
+    check(seeds["totals"]["rows"] == len(seeds["rows"]), "the seed file's totals are recounted")
     pins = I.a_pins()
     check(sum(len(v) for v in pins.values()) == a["pins"] == sum(e["action"] == "pin" for e in P),
           "a_pins returns every pinned row (%d)" % a["pins"])
@@ -96,14 +121,13 @@ if os.path.exists(I.OUT_B):
     b = json.load(open(I.OUT_B, encoding="utf-8"))
     check(len(b["programs"]) == 134 and b["totals"]["n"] == 134, "bucket b holds the sort's 134")
     check(B.NOT_IN_CATALOG.get("D") == ("coci_only_not_in_catalog", 20), "letter D is coci_only_not_in_catalog, bar 20")
-    check("active on the CO curriculum inventory but not in the current college catalog"
-          in B.FLAG_WORDS["coci_only_not_in_catalog"].lower(), "the flag reads as Sam's label")
+    check(I.B_WORDS.lower() in B.FLAG_WORDS["coci_only_not_in_catalog"].lower(), "the flag reads as Sam's label")
     nic = B.not_in_catalog_round()
     d = {k for k, v in nic.items() if v["recommendation"] == "D"}
     mine = {(e["slug"], e["cn"]) for e in b["programs"]}
     check(d == mine - {k for k, v in nic.items() if v["recommendation"] != "D"},
           "the census reads every bucket b program as letter D (%d), an earlier round's letter kept" % len(d))
-    check(all("college_can_correct" not in nic[k] for k in d), "D asks nothing of the college")
+    check(all(not nic[k].get("college_can_correct") for k in d), "D asks nothing of the college")
 
 # ── bucket c ──
 if os.path.exists(I.OUT_C):
@@ -113,12 +137,27 @@ if os.path.exists(I.OUT_C):
     check({s["college"] for s in c["skipped"]} == I.C_SHORT, "the three short-listing colleges are skipped and named")
     check(all(x["owner"] and x["recheck_on"] == "2026-12-09" and x["area"] == "programs" and x["frees"]["n"] > 0
               and len(x["examples"]) >= 1 for x in R), "every hunt row has an owner, the recheck date and examples")
+    sl = [r for r in json.load(open(I.SEEDS, encoding="utf-8"))["rows"] if r["id"] == I.SEED_PREFIX + "short-listing"]
+    check(sl and sl[0]["frees"]["n"] == c["totals"]["skipped_short_listing"] and sl[0]["recheck_on"] == "2026-12-09",
+          "the three short-listing colleges have one hunt row")
     check({"Crafton Hills College", "West Valley College", "Merced College"} <= {x["college"] for x in R},
           "Crafton Hills, West Valley and Merced have rows")
     check(len({x["key"] for x in R}) == len(R), "hunt keys are distinct")
+    check(all(len(x["examples"]) >= min(2, x["frees"]["n"]) and (len(x["examples"]) >= 2 or x.get("examples_note"))
+              for x in R), "each row names 2 or 3 examples, or says why it has fewer (COBIx on #4089)")
+    crafton = next(x for x in R if x["college"] == "Crafton Hills College")
+    check([e.split()[0] for e in crafton["examples"]] == ["04823", "04829", "04840"],
+          "Crafton Hills names Biology, Computer Information Systems and Speech, never 30347 (COBIx on #4089)")
     import _collect_hunts as H  # noqa: E402
     seeds = {x["key"] for x in H.seed_rows(ROOT)}
     check({x["key"] for x in R} <= seeds, "kb/_collect_hunts.py reads the item 1 rows")
+    built = H.build(ROOT)["rows"]
+    blocked = {x["college"] for x in built if x["kind"] == "programs_blocked_site"}
+    both = blocked & {x["college"] for x in built if x["kind"] == "programs_item1_page_not_found"}
+    check(not both, "a college's programs are counted once: an item 1 row folds into its blocked-host row (%r)" % both)
+    cr = [x for x in built if x["college"] == "Crafton Hills College" and x["kind"].startswith("programs_")]
+    check(cr and all([e.split()[0] for e in x["examples"]] == ["04823", "04829", "04840"] for x in cr),
+          "Crafton Hills' program row shows 04823, 04829 and 04840")
 
 print("%d failed" % len(FAILS) if FAILS else "all passed")
 sys.exit(1 if FAILS else 0)

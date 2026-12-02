@@ -88,6 +88,8 @@ withhold kb/reports
 withhold kb/reference/*.xlsx
 withhold kb/reference/area_hunt_seeds.json
 withhold kb/reference/programs
+withhold kb/reference/item1_hunt_rows_2026-12-02.json
+withhold kb/reference/item1_round_b_2026-12-02.json
 withhold kb/reference/cip_taxonomy_2026-09.pdf
 withhold kb/reference/cip_taxonomy_202609.json
 withhold kb/reference/cos_certifications.json

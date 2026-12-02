@@ -19,15 +19,16 @@
   "other_college_page": 21,
   "page_held": 97,
   "pdf_page_candidate": 29,
-  "pin": 233
+  "pin": 222,
+  "weak_heading": 11
  },
- "pins": 233,
- "pins_sharing_a_page": 69,
+ "pins": 222,
+ "pins_sharing_a_page": 55,
  "paid_read": {
   "rate_usd": 0.0707,
-  "programs": 233,
+  "programs": 222,
   "colleges": 35,
-  "estimate_usd": 16.47,
+  "estimate_usd": 15.7,
   "cap_usd": 30.0,
   "dispatches": [
    {
@@ -68,9 +69,9 @@
    },
    {
     "college": "College of Marin",
-    "only": "03367,03368,03375,03380,03383,03385,03390,03396,03397,03399,03404,03408,03411,03413,03415,03416,03420,07633,07635,07660,12087,12469,12470,12471,15422,15423,15542,21934,21937,21947,21948,21953,21954,21956,21959",
-    "programs": 35,
-    "estimate_usd": 2.47
+    "only": "03367,03368,03375,03383,03385,03390,03396,03397,03399,03404,03408,03415,03416,03420,07633,07660,12469,12470,12471,15422,15423,21934,21937,21947,21948,21953,21954,21956,21959",
+    "programs": 29,
+    "estimate_usd": 2.05
    },
    {
     "college": "College of the Desert",
@@ -104,9 +105,9 @@
    },
    {
     "college": "Foothill College",
-    "only": "06011,06033,06059,06077,06086,06087,06093,06103,06104,09293,17612,34003,35561,40239,40240",
-    "programs": 15,
-    "estimate_usd": 1.06
+    "only": "06011,06033,06059,06077,06086,06087,06093,06103,09293,17612,34003,35561,40239,40240",
+    "programs": 14,
+    "estimate_usd": 0.99
    },
    {
     "college": "Fresno City College",
@@ -194,9 +195,9 @@
    },
    {
     "college": "Pasadena City College",
-    "only": "03104,03148,03150,03172,09345,10335,15431,15432,22579,22604,22619,22620,22650,22653,32764,33408,33409,33410,33411,33414,33415,33558,33695,33738,33740,36782",
-    "programs": 26,
-    "estimate_usd": 1.84
+    "only": "03104,03148,03150,03172,09345,10335,15431,15432,22579,22604,22619,22620,22650,22653,32764,33408,33409,33414,33415,33558,33695,33738,33740,36782",
+    "programs": 24,
+    "estimate_usd": 1.7
    },
    {
     "college": "Riverside City College",
@@ -224,9 +225,9 @@
    },
    {
     "college": "Santa Ana College",
-    "only": "04197,04264,10565,24362,32272,35217,43223",
-    "programs": 7,
-    "estimate_usd": 0.49
+    "only": "04197,10565,24362,32272,35217,43223",
+    "programs": 6,
+    "estimate_usd": 0.42
    },
    {
     "college": "Santa Barbara City College",
@@ -236,9 +237,9 @@
    },
    {
     "college": "Victor Valley College",
-    "only": "04942,04946,07532,07595,10798,17586,33025,35957,36999,37007,37008,37067,37442,38356,38575,40630,41279,42122",
-    "programs": 18,
-    "estimate_usd": 1.27
+    "only": "04942,04946,07532,07595,10798,17586,33025,35957,36999,37007,37008,37067,37442,38356,40630,41279,42122",
+    "programs": 17,
+    "estimate_usd": 1.2
    }
   ]
  },
@@ -1865,16 +1866,8 @@
    "verdict": "UNCERTAIN",
    "bar": 55,
    "flag": "item1_candidate_uncertain",
-   "action": "pin",
-   "pin": {
-    "url": "https://marin.elumenapp.com/catalog/current/program,a-s-in-machine-technology-fall-2022-credit-noncredit",
-    "evidence": "Engineering Technology A.S. Degree 03380: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 55; elumen menu entry \"    machine technology\" (award kinds AS), title similarity 0.5; page heading \"A.S. in Machine Technology – A.S. Degree Major\", title tag \"A.S. in Machine Technology – A.S. Degree Ma).",
-    "catalog_check": "uncertain",
-    "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "03385"
-   ]
+   "action": "weak_heading",
+   "why_no_pin": "the page's heading 'A.S. in Machine Technology – A.S. Degree Major' shares no distinctive word with the program's title, at confidence 55 (60 or below): the heading names another program, so a read would be refused"
   },
   {
    "college": "College of Marin",
@@ -1922,10 +1915,7 @@
     "evidence": "Machine and Metals Technology A.S. Degree 03385: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 70; elumen menu entry \"    machine technology\" (award kinds AS), title similarity 0.83; page heading \"A.S. in Machine Technology – A.S. Degree Major\", title tag \"A.S. in Machine Technology – A.S. Degree M).",
     "catalog_check": "uncertain",
     "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "03380"
-   ]
+   }
   },
   {
    "college": "College of Marin",
@@ -2087,16 +2077,8 @@
    "verdict": "UNCERTAIN",
    "bar": 60,
    "flag": "item1_candidate_uncertain",
-   "action": "pin",
-   "pin": {
-    "url": "https://marin.elumenapp.com/catalog/current/program,aa-t-political-science-fall-2026-credit-noncredit",
-    "evidence": "Social Science A.A. Degree 03411: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 60; elumen menu entry \"  political science\" (award kinds AA), title similarity 0.5; page heading \"AA-T Political Science – A.A. Degree for Transfer\", title tag \"AA-T Political Science – A.A. Degree for Tr).",
-    "catalog_check": "uncertain",
-    "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "12087"
-   ]
+   "action": "weak_heading",
+   "why_no_pin": "the page's heading 'AA-T Political Science – A.A. Degree for Transfer' shares no distinctive word with the program's title, at confidence 60 (60 or below): the heading names another program, so a read would be refused"
   },
   {
    "college": "College of Marin",
@@ -2114,16 +2096,8 @@
    "verdict": "UNCERTAIN",
    "bar": 60,
    "flag": "item1_candidate_uncertain",
-   "action": "pin",
-   "pin": {
-    "url": "https://marin.elumenapp.com/catalog/current/program,aa-t-in-global-studies-fall-2026-credit-noncredit",
-    "evidence": "Ethnic Studies A.A. Degree 03413: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 60; elumen menu entry \"    global studies\" (award kinds AA), title similarity 0.5; page heading \"AA-T in Global Studies – A.A. Degree for Transfer\", title tag \"AA-T in Global Studies – A.A. Degree for Tra).",
-    "catalog_check": "uncertain",
-    "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "15542"
-   ]
+   "action": "weak_heading",
+   "why_no_pin": "the page's heading 'AA-T in Global Studies – A.A. Degree for Transfer' shares no distinctive word with the program's title, at confidence 60 (60 or below): the heading names another program, so a read would be refused"
   },
   {
    "college": "College of Marin",
@@ -2237,17 +2211,8 @@
    "verdict": "UNCERTAIN",
    "bar": 51,
    "flag": "item1_candidate_uncertain",
-   "action": "pin",
-   "pin": {
-    "url": "https://marin.elumenapp.com/catalog/current/program/a-s-in-applied-design-three-dimensional-occupational-fall-2026-credit-noncredit",
-    "evidence": "Applied Accounting A.S. Degree 07635: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 51; elumen menu entry \"    applied design three dimensional occupational\" (award kinds AS), title similarity 0.35; page heading \"A.S. in Applied Design: Three-dimensional, Occupational – A.S. Degree \", ti).",
-    "catalog_check": "uncertain",
-    "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "07660",
-    "12471"
-   ]
+   "action": "weak_heading",
+   "why_no_pin": "the page's heading 'A.S. in Applied Design: Three-dimensional, Occupational – A.S. Degree' shares no distinctive word with the program's title, at confidence 51 (60 or below): the heading names another program, so a read would be refused"
   },
   {
    "college": "College of Marin",
@@ -2273,7 +2238,6 @@
     "round": "item1-2026-12-02"
    },
    "shares_page_with": [
-    "07635",
     "12471"
    ]
   },
@@ -2293,16 +2257,8 @@
    "verdict": "UNCERTAIN",
    "bar": 60,
    "flag": "item1_candidate_uncertain",
-   "action": "pin",
-   "pin": {
-    "url": "https://marin.elumenapp.com/catalog/current/program,aa-t-political-science-fall-2026-credit-noncredit",
-    "evidence": "Behavioral Science A.A. Degree 12087: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 60; elumen menu entry \"  political science\" (award kinds AA), title similarity 0.5; page heading \"AA-T Political Science – A.A. Degree for Transfer\", title tag \"AA-T Political Science – A.A. Degree for Tr).",
-    "catalog_check": "uncertain",
-    "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "03411"
-   ]
+   "action": "weak_heading",
+   "why_no_pin": "the page's heading 'AA-T Political Science – A.A. Degree for Transfer' shares no distinctive word with the program's title, at confidence 60 (60 or below): the heading names another program, so a read would be refused"
   },
   {
    "college": "College of Marin",
@@ -2384,7 +2340,6 @@
     "round": "item1-2026-12-02"
    },
    "shares_page_with": [
-    "07635",
     "07660"
    ]
   },
@@ -2452,16 +2407,8 @@
    "verdict": "UNCERTAIN",
    "bar": 60,
    "flag": "item1_candidate_uncertain",
-   "action": "pin",
-   "pin": {
-    "url": "https://marin.elumenapp.com/catalog/current/program,aa-t-in-global-studies-fall-2026-credit-noncredit",
-    "evidence": "International Studies A.A. Degree 15542: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 60; elumen menu entry \"    global studies\" (award kinds AA), title similarity 0.5; page heading \"AA-T in Global Studies – A.A. Degree for Transfer\", title tag \"AA-T in Global Studies – A.A. Degree for Tra).",
-    "catalog_check": "uncertain",
-    "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "03413"
-   ]
+   "action": "weak_heading",
+   "why_no_pin": "the page's heading 'AA-T in Global Studies – A.A. Degree for Transfer' shares no distinctive word with the program's title, at confidence 60 (60 or below): the heading names another program, so a read would be refused"
   },
   {
    "college": "College of Marin",
@@ -3345,10 +3292,7 @@
     "evidence": "General Studies: Science A.S. Degree 06103: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 80; slug entry \"general studies science\" (award kinds unstated), title similarity 1.0; page heading \"General Studies: Science\", title tag \"General Studies: Science < Foothill College\"; re-scored on the pa).",
     "catalog_check": "uncertain",
     "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "06104"
-   ]
+   }
   },
   {
    "college": "Foothill College",
@@ -3366,16 +3310,8 @@
    "verdict": "UNCERTAIN",
    "bar": 52,
    "flag": "item1_candidate_uncertain",
-   "action": "pin",
-   "pin": {
-    "url": "https://catalog.foothill.edu/degrees-certificates/general-studies-science/",
-    "evidence": "General Studies: Humanities A.A. Degree 06104: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 52; slug entry \"general studies science\" (award kinds unstated), title similarity 0.67; page heading \"General Studies: Science\", title tag \"General Studies: Science < Foothill College\"; re-scored on the p).",
-    "catalog_check": "uncertain",
-    "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "06103"
-   ]
+   "action": "weak_heading",
+   "why_no_pin": "the page's heading 'General Studies: Science' shares no distinctive word with the program's title, at confidence 52 (60 or below): the heading names another program, so a read would be refused"
   },
   {
    "college": "Foothill College",
@@ -6626,11 +6562,7 @@
     "evidence": "Certificate of Completion in Secondary Education  32764: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 57; slug entry \"education\" (award kinds unstated), title similarity 0.75; page heading \"Education\", title tag \"Education | Pasadena City College Academic Catalog\"; re-scored on the page: 57).",
     "catalog_check": "uncertain",
     "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "33410",
-    "33411"
-   ]
+   }
   },
   {
    "college": "Pasadena City College",
@@ -6704,17 +6636,8 @@
    "verdict": "UNCERTAIN",
    "bar": 52,
    "flag": "item1_candidate_uncertain",
-   "action": "pin",
-   "pin": {
-    "url": "https://curriculum.pasadena.edu/academic-programs/education/",
-    "evidence": "GENERAL EDUCATION DIPLOMA  33410: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 52; slug entry \"education\" (award kinds unstated), title similarity 0.67; page heading \"Education\", title tag \"Education | Pasadena City College Academic Catalog\"; re-scored on the page: 52).",
-    "catalog_check": "uncertain",
-    "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "32764",
-    "33411"
-   ]
+   "action": "weak_heading",
+   "why_no_pin": "COBIx read the page (review of #4094, 2026-12-02): it is the Education area page, not the General Education Diploma's"
   },
   {
    "college": "Pasadena City College",
@@ -6732,17 +6655,8 @@
    "verdict": "UNCERTAIN",
    "bar": 50,
    "flag": "item1_candidate_uncertain",
-   "action": "pin",
-   "pin": {
-    "url": "https://curriculum.pasadena.edu/academic-programs/education/",
-    "evidence": "GENERAL EDUCATION DIPLOMA - BILINGUAL  33411: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 50; slug entry \"education\" (award kinds unstated), title similarity 0.62; page heading \"Education\", title tag \"Education | Pasadena City College Academic Catalog\"; re-scored on the page: 50).",
-    "catalog_check": "uncertain",
-    "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "32764",
-    "33410"
-   ]
+   "action": "weak_heading",
+   "why_no_pin": "COBIx read the page (review of #4094, 2026-12-02): it is the Education area page, not the bilingual General Education Diploma's"
   },
   {
    "college": "Pasadena City College",
@@ -7832,10 +7746,7 @@
     "evidence": "Computer Science A.S. Degree 04197: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 79; curriqunet index entry \"Computer Science : A.S.-T Degree for Transfer\" (award kinds ADT,AS), title similarity 1.0 | NOTE: transfer-degree (AA-T/AS-T) vs plain degree mismatch; capped at 79).",
     "catalog_check": "uncertain",
     "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "04264"
-   ]
+   }
   },
   {
    "college": "Santa Ana College",
@@ -7873,16 +7784,8 @@
    "verdict": "UNCERTAIN",
    "bar": 75,
    "flag": "item1_candidate_uncertain",
-   "action": "pin",
-   "pin": {
-    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36016",
-    "evidence": "Science A.S. Degree 04264: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 75; curriqunet index entry \"Computer Science : A.S.-T Degree for Transfer\" (award kinds ADT,AS), title similarity 0.75 | NOTE: transfer-degree (AA-T/AS-T) vs plain degree mismatch; capped at 79).",
-    "catalog_check": "uncertain",
-    "round": "item1-2026-12-02"
-   },
-   "shares_page_with": [
-    "04197"
-   ]
+   "action": "weak_heading",
+   "why_no_pin": "COBIx read the page (review of #4094, 2026-12-02): it is the Computer Science A.S.-T page, not Science's"
   },
   {
    "college": "Santa Ana College",
@@ -8770,13 +8673,8 @@
    "verdict": "UNCERTAIN",
    "bar": 52,
    "flag": "item1_candidate_uncertain",
-   "action": "pin",
-   "pin": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/construction-manufacturing-technology/basic-woodworking-ccp/",
-    "evidence": "Basic Firefighter Certificate of Achievement 38575: a candidate page from Sam's item 1 sort (item1-2026-12-02, confidence 52; slug entry \"basic woodworking\" (award kinds CERT), title similarity 0.5; page heading \"Basic Woodworking Certificate of Career Preparation\", title tag \"Basic Woodworking Certificate of Career Preparat).",
-    "catalog_check": "uncertain",
-    "round": "item1-2026-12-02"
-   }
+   "action": "weak_heading",
+   "why_no_pin": "the page's heading 'Basic Woodworking Certificate of Career Preparation' shares no distinctive word with the program's title, at confidence 52 (60 or below): the heading names another program, so a read would be refused"
   },
   {
    "college": "Victor Valley College",

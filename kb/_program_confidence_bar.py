@@ -157,9 +157,12 @@ NO_RECORD_BAR = {"ge_pattern_certificate": 70, "listed_twice": 60, "college_name
 NOT_IN_CATALOG_RULING = "r-not-in-catalog-abc-sam-2026-11-28"
 NOT_IN_CATALOG_ROUND = os.path.join(HERE, "reference", "not_in_catalog_round_2026-11-28.json")
 CATALOG_CHECK_ROUND = os.path.join(HERE, "college_reads", "blocked_catalog_120_2026-11-28.json")
-NOT_IN_CATALOG_ROUNDS = (NOT_IN_CATALOG_ROUND, CATALOG_CHECK_ROUND)
+# The item 1 round's bucket b (S765, kb/_item1_round.py): the college's listing was read whole and printed nothing
+# for the program, letter D, read after the earlier rounds so their letter stands for a program both name.
+ITEM1_ROUND_B = os.path.join(HERE, "reference", "item1_round_b_2026-12-02.json")
+NOT_IN_CATALOG_ROUNDS = (NOT_IN_CATALOG_ROUND, CATALOG_CHECK_ROUND, ITEM1_ROUND_B)
 NOT_IN_CATALOG = {"A": ("likely_discontinued", 10), "B": ("not_in_current_catalog", 25),
-                  "C": ("not_in_current_catalog_verify", 15)}
+                  "C": ("not_in_current_catalog_verify", 15), "D": ("coci_only_not_in_catalog", 20)}
 # THE CATALOG CHECK (Sam's calls of 2026-11-28 about 4:50 PM PT on COBIx's blocked-120 check, kb/_catalog_check_round.py):
 # EXACT adds no factor, so the record's own scores set a high bar; CLOSE is a catalog_check factor (40, and the four
 # COBIx named weakest lower) with the close-match flag, the catalog's title beside ours; an IGETC or CSU-GE
@@ -178,6 +181,8 @@ FLAG_WORDS.update({
                               "though the college still advertises it or the state approved it in 2025-26.",
     "not_in_current_catalog_verify": "Not in the current catalog, to verify: the college's 2026-27 catalog does not "
                                      "print this program, and nothing yet shows whether it still runs.",
+    "coci_only_not_in_catalog": "Active on the CO curriculum inventory but not in the current college catalog: a "
+                                "read of the college's whole catalog listing found no page for this program.",
     CLOSE_MATCH: "Close match, verify: the catalog prints a program close to this one under another title.",
     ITEM1_UNCERTAIN: "Uncertain candidate page: a title-and-award search of the college's catalog found this page "
                      "with a confidence under 85, so it may be a neighboring program's page.",
