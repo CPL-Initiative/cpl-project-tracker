@@ -1,0 +1,25 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-02_s765_asl_beginner_reapply.sql",
+ "name": "s765_asl_beginner_reapply",
+ "version": "20261202222021",
+ "sha256": "41307c1cabbc8970ebe1576332a6a422b6abb7a8b8ba8e8a5fa346ec140d658d",
+ "run": "46983652023",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 1
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261202222021"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"
+ },
+ "status": 201,
+ "response": "[]",
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}
