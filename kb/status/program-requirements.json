@@ -2,14 +2,14 @@
   "schema": 1,
   "project": "program-requirements",
   "written_at": "2026-12-02T02:04:44Z",
-  "session": 762,
-  "moniker": "SkyShearwater",
+  "session": 763,
+  "moniker": "SkyNoddy",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_763_handoff.md",
+  "handoff": "docs/session_764_handoff.md",
   "next_step": {
-    "title": "The plan's remaining rows",
-    "text": "PR 14, PR 19, PR 20, then PR 2 onward from COBIx's plan; PR 4 carries the Los Rios SLO read, committed to its branch."
+    "title": "Unblock first: merge the night's land and the open fixes",
+    "text": "Merge pull request 4071 (the night's land), then 4076 (a night run never takes the next number) and 4077 (hunt rows for every source COBI cannot read); then stage 2 of the work order, the holds registry and the rules in one home."
   },
   "calls": [
     {
@@ -337,6 +337,34 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-02T14:18:16Z",
+      "text": "Audit fix 2(b) merged (#4074): a COR route a person recorded outranks a census skip; Foothill and Long Beach City are on trial."
+    },
+    {
+      "at": "2026-12-02T13:43:16Z",
+      "text": "PR 20 merged (#4072): a reread that found nothing new ranks lower and never waits."
+    },
+    {
+      "at": "2026-12-02T08:28:00Z",
+      "text": "The page finder read nothing at its eight colleges. It searches only programs with no closed list, and the 75 programs there whose page was not found all have closed lists, so it waits on a reader change."
+    },
+    {
+      "at": "2026-12-02T07:40:00Z",
+      "text": "Hartnell's reread added one program and replaced one. Its fresh capture found 72 pages against October's 94, so 23 filed records stay unread until a person looks."
+    },
+    {
+      "at": "2026-12-02T07:40:00Z",
+      "text": "The title-and-award lookup ran at seven colleges: Citrus 6 new records, Ventura 2, Fullerton 6, Riverside City 1, Moorpark 4, Moreno Valley 2 and Imperial Valley none."
+    },
+    {
+      "at": "2026-12-02T07:40:00Z",
+      "text": "The nightly collection added 34 program rows and replaced 1 for $1.91 in paid reads: 26 new program reads and 8 older records with no placement that the loads posted. The live table read 19,172 at 07:40 UTC. Pull request 4071, which is open, lands six colleges' receipts. Hartnell's, Citrus's and Moreno Valley's rows are live, and their files wait on their branches until a person reads the page headings a check flagged."
+    },
+    {
+      "at": "2026-12-02T04:29:18Z",
+      "text": "PR 14 merged (#4069): the outcomes compare runs nightly and after each load."
+    },
     {
       "at": "2026-12-02T00:35:54Z",
       "text": "The runner change merged (#4061): an add-only load declares a max, and rows past it go to a holding table, now live."
