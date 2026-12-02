@@ -2,16 +2,16 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 206,
+  "rows": 218,
   "frees": 52783,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
-   "colleges": 0,
+   "colleges": 8,
    "courses": 52783,
    "credentials": 349,
    "other": 0,
-   "programs": 899
+   "programs": 1071
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -35,7 +35,7 @@
     "frees": 319
    },
    "programs_old_edition": {
-    "rows": 1,
+    "rows": 2,
     "frees": 235
    },
    "programs_no_current_catalog": {
@@ -53,6 +53,14 @@
    "programs_addenda_unread": {
     "rows": 1,
     "frees": 71
+   },
+   "programs_rule_a_recall": {
+    "rows": 3,
+    "frees": 80
+   },
+   "programs_finder_not_found": {
+    "rows": 4,
+    "frees": 92
    },
    "outline_elumen_guest": {
     "rows": 1,
@@ -78,9 +86,17 @@
     "rows": 2,
     "frees": 12
    },
+   "programs_unlanded_branch": {
+    "rows": 3,
+    "frees": 8
+   },
    "programs_ccsf_held": {
     "rows": 1,
     "frees": 6
+   },
+   "programs_read_failed": {
+    "rows": 1,
+    "frees": 0
    },
    "cr_ace_military_guide": {
     "rows": 1,
@@ -135,6 +151,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 101",
     "ACCT 103",
@@ -161,6 +178,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ABE 3001",
     "ABE 3002",
@@ -187,6 +205,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-11-26",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 001",
     "ACCT 100",
@@ -213,6 +232,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 110",
     "ACCT 120",
@@ -239,6 +259,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 1",
     "ACCTG 10A",
@@ -265,6 +286,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "A&P 120",
     "A&P 150",
@@ -291,6 +313,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ABE 320A",
     "ABE 320B",
@@ -317,6 +340,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ADED 721",
     "ADED 730",
@@ -343,6 +367,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ADMJ 199A",
     "ADMJ 199B",
@@ -369,6 +394,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 101",
     "ACCT 103",
@@ -395,6 +421,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-11-26",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AC/R 036",
     "AC/R 055",
@@ -421,6 +448,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 19",
     "ACCTG 4A",
@@ -447,6 +475,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ABSE 10",
     "ABSE 110",
@@ -482,6 +511,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-11-26",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 101",
     "ACCT 102",
@@ -508,6 +538,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 10A",
     "ACCT 11",
@@ -534,6 +565,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 100",
     "ACCT 101",
@@ -560,6 +592,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACR 21",
     "ACR 23",
@@ -586,6 +619,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 010",
     "ACCT 030",
@@ -612,6 +646,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-11-26",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ANTH 120",
     "ANTH 122",
@@ -638,6 +673,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ADMJ 2",
     "ADMJ 3",
@@ -664,6 +700,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 101",
     "ACCT 103",
@@ -690,6 +727,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT V01A",
     "ACCT V01B",
@@ -716,6 +754,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT M01",
     "ACCT M110",
@@ -742,6 +781,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AGNR 100",
     "AGNR 101L",
@@ -768,6 +808,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACTG 04A",
     "ACTG 04B",
@@ -803,6 +844,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AAD 0012",
     "AAD 0013",
@@ -829,6 +871,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 124",
     "ACCT 124H",
@@ -855,6 +898,7 @@
    "from": "kb/course_outcomes/queue.json",
    "recheck_on": "2026-10-20",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 1A",
     "ACCTG 1B",
@@ -881,6 +925,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 304A",
     "ACCTG 31",
@@ -907,6 +952,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-11-26",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ANTH 120",
     "ANTH 140",
@@ -933,6 +979,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 101",
     "ACCT 102",
@@ -959,6 +1006,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 001",
     "ACCT 002",
@@ -985,6 +1033,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AJ 101",
     "AJ 102",
@@ -1011,6 +1060,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AB R001",
     "AB R002",
@@ -1037,6 +1087,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 020",
     "ACCTG 021",
@@ -1063,6 +1114,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 103",
     "ACCT 104",
@@ -1089,6 +1141,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AB 15",
     "AB 20",
@@ -1115,6 +1168,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 103",
     "ACCT 105",
@@ -1141,6 +1195,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AAT 100",
     "AAT 101",
@@ -1167,6 +1222,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 100",
     "ACCT 210",
@@ -1193,6 +1249,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACR 121",
     "ACR 123",
@@ -1228,6 +1285,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AABS 1",
     "ABE 01",
@@ -1254,6 +1312,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ADJ 104",
     "ADJ 106",
@@ -1280,6 +1339,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACTG 100",
     "ACTG 103",
@@ -1306,6 +1366,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 010",
     "ACCT 011",
@@ -1332,6 +1393,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACTG 100",
     "ACTG 121",
@@ -1358,6 +1420,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 31",
     "ACCTG 40",
@@ -1384,6 +1447,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 10",
     "ACCT 10A",
@@ -1410,6 +1474,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 19",
     "ACCTG 31",
@@ -1436,6 +1501,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ADMJ 1501",
     "ADMJ 1502",
@@ -1462,6 +1528,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 120",
     "ACCT 122",
@@ -1488,6 +1555,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 001A",
     "ACCTG 001B",
@@ -1514,6 +1582,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 001",
     "ACCT 002",
@@ -1540,6 +1609,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 031",
     "ACCTG 001",
@@ -1566,6 +1636,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ADAM 001",
     "AFRAM 001",
@@ -1592,6 +1663,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 001",
     "ACCTG 002",
@@ -1618,6 +1690,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 1",
     "ACCT 4",
@@ -1644,6 +1717,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACTG 100",
     "ACTG 121",
@@ -1670,6 +1744,7 @@
    "from": "kb/course_outcomes/queue.json",
    "recheck_on": "2026-10-30",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ABE 040",
     "ABE 051",
@@ -1696,6 +1771,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AERO 50",
     "AGR 1",
@@ -1722,6 +1798,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AAPI 124",
     "ACCT 102",
@@ -1780,6 +1857,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "A/C 100",
     "A/C 101",
@@ -1806,6 +1884,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACAD C100X",
     "ACAD C101X",
@@ -1832,6 +1911,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 001",
     "ACCTG 002",
@@ -1858,6 +1938,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AET 015",
     "AET 021",
@@ -1893,6 +1974,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 001",
     "ACCT 002",
@@ -1919,6 +2001,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 001",
     "ACCTG 002",
@@ -1945,6 +2028,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-11-26",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ABED 102",
     "ABED 105",
@@ -1971,6 +2055,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ABE 010",
     "ABE 018",
@@ -1997,6 +2082,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 001",
     "ACCTG 002",
@@ -2023,6 +2109,7 @@
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 1",
     "ACCT 2",
@@ -2049,6 +2136,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ADJUS 021",
     "ADJUS 022",
@@ -2109,6 +2197,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 001",
     "ACCTG 002",
@@ -2135,6 +2224,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AFRAM 001",
     "AFRAM 005",
@@ -2161,6 +2251,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 100",
     "ACCT 101",
@@ -2219,6 +2310,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AFRAM 001",
     "AFRAM 031",
@@ -2245,6 +2337,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 001",
     "ACCTG 002",
@@ -2271,6 +2364,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCTG 001",
     "ACCTG 002",
@@ -2297,6 +2391,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "AAPI 124",
     "AAPI 125",
@@ -2355,6 +2450,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 112",
     "ACCT 114",
@@ -2381,6 +2477,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 120",
     "ACCT 180WE",
@@ -2411,7 +2508,8 @@
     "ATHL G236 (HTTP 404)"
    ],
    "recheck_on": "2026-11-19",
-   "owner": "COBI (the reader)",
+   "owner": "Sky (reader fix)",
+   "pillar": "Build",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2463,6 +2561,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT 102",
     "ACCT 116A",
@@ -2493,7 +2592,8 @@
     "ARTH C1200 (HTTP 404)"
    ],
    "recheck_on": "2026-11-10",
-   "owner": "COBI (the reader)",
+   "owner": "Sky (reader fix)",
+   "pillar": "Build",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2501,6 +2601,59 @@
     "No source"
    ],
    "key": "outline_read_fault|Orange Coast College"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-rulea-hartnell",
+   "key": "hunt-programs-rulea-hartnell",
+   "kind": "programs_rule_a_recall",
+   "college": "Hartnell College",
+   "source": "Rule A heading check, claude/s763n-stale-hartnell",
+   "reason": "rule A heading recall under floor: the Coursedog program code (CT., AS., AA., AST., AAT.) in the page title or URL is the award",
+   "examples": [
+    "03539",
+    "17977"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 33,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-finder-not-in-catalog",
+   "key": "hunt-programs-finder-not-in-catalog",
+   "kind": "programs_finder_not_found",
+   "college": "Statewide",
+   "source": "The page finder (f-finder-exhausted-at-clean-cohort-s763n)",
+   "reason": "a closed-list program the page finder found no page for, and not in the catalog",
+   "examples": [],
+   "found_on": "2026-12-02",
+   "owner": "Programs area bot",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 31,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "courses",
@@ -2536,6 +2689,60 @@
     "Calbright: check"
    ],
    "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-finder-sibling-claimed",
+   "key": "hunt-programs-finder-sibling-claimed",
+   "kind": "programs_finder_not_found",
+   "college": "Statewide",
+   "source": "The page finder (f-finder-exhausted-at-clean-cohort-s763n)",
+   "reason": "the page went to a sibling program; PR 6 (rule A and rule B found pages) settles it",
+   "examples": [],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 29,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-rulea-citrus",
+   "key": "hunt-programs-rulea-citrus",
+   "kind": "programs_rule_a_recall",
+   "college": "Citrus College",
+   "source": "Rule A heading check, claude/s763n-lookup-citrus",
+   "reason": "rule A heading recall under floor: the award reads 'A.A- T Degree' or 'A.S. T Degree' and the h1 'ADT in <title>'",
+   "examples": [
+    "30830",
+    "30877",
+    "30937"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 27,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "exhibits",
@@ -2618,7 +2825,8 @@
     "CHEM C185 (HTTP 404)"
    ],
    "recheck_on": "2026-11-18",
-   "owner": "COBI (the reader)",
+   "owner": "Sky (reader fix)",
+   "pillar": "Build",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -2660,6 +2868,34 @@
    "note": "credentials: DSST A History of the Vietnam War; DSST A History of the Vietnam War / Civil War and Reconstruction; DSST Art of the Western World; DSST Business Mathematics; DSST Computing and Information Technology; DSST Foundations of Education; DSST Fundamentals of Counseling; DSST Fundamentals of Cybersecurity; DSST General Anthropology; DSST Health and Human Development; DSST Here's to Your Health; DSST History of the Soviet Union; DSST Human Resource Management; DSST Introduction to Geography; DSST Introduction to Law Enforcement; DSST Management Information Systems; DSST Math for Liberal Arts; DSST Money and Banking; DSST Organizational Behavior; DSST Personal Finance; DSST Physical Geography; DSST Principles of Advanced English Composition; DSST Principles of Physical Science 1; DSST Substance Abuse; DSST Technical Writing"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-rulea-morenovalley",
+   "key": "hunt-programs-rulea-morenovalley",
+   "kind": "programs_rule_a_recall",
+   "college": "Moreno Valley College",
+   "source": "Rule A heading check, claude/s763n-lookup-morenovalley",
+   "reason": "rule A heading recall under floor: '&' against 'and', and a spelled-out award ('Associate of Arts Degree - MAA494/C')",
+   "examples": [
+    "30165",
+    "30166"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 20,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-united-association-ua-local-342",
    "kind": "exhibit_no_signal",
@@ -2690,6 +2926,34 @@
    "rank": 4,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-finder-hancock-rule-b",
+   "key": "hunt-programs-finder-hancock-rule-b",
+   "kind": "programs_finder_not_found",
+   "college": "Allan Hancock College",
+   "source": "The page finder, rule B",
+   "reason": "pages rule B refuses",
+   "examples": [
+    "05849",
+    "05863"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 17,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "programs",
@@ -2754,6 +3018,31 @@
    "rank": 5,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Agricultural Safety; Culinary Production and Operations; Electric Motors and Controls; Electrical Fundamentals; Electronic Circuits; Eligibility and Case Management; Instrumentation and Process Control; Introduction to Drafting and CAD; Introduction to Plant Science (with Laboratory); Introduction to Social Work and Human Services; Introduction to Soil Science; Maker Innovation; Programmable Logic Controllers Advanced; Restaurant Math; User Experience Design Tools and Applications"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-finder-near-miss",
+   "key": "hunt-programs-finder-near-miss",
+   "kind": "programs_finder_not_found",
+   "college": "Statewide",
+   "source": "The page finder (f-finder-exhausted-at-clean-cohort-s763n)",
+   "reason": "a near-miss page under the finder's floor; PR 6 settles it",
+   "examples": [],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 15,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "exhibits",
@@ -2965,6 +3254,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -3164,6 +3454,31 @@
    "note": "credentials: 3D Digital Modeling; Computer-Aided Drafting 2; Concept Art and Design for Entertainment Media; Game Design; History of Games; Introduction to Engineering and Architectural Design; Revit 1-Architectural Drafting; Robotics for Manufacturing"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-unlanded-census-wave",
+   "key": "hunt-programs-unlanded-census-wave",
+   "kind": "programs_unlanded_branch",
+   "college": "Statewide",
+   "source": "Branches of the S763n night run",
+   "reason": "eight capture-only census-wave colleges with no land PR: land each or close it with a pointer (named in handoff ce0cf998)",
+   "examples": [],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 8,
+    "what": "colleges"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-cabrillo-college",
    "kind": "exhibit_no_signal",
@@ -3309,6 +3624,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -3399,6 +3715,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -3425,6 +3742,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -3675,6 +3993,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -3915,6 +4234,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4030,6 +4350,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": "2026-12-09",
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4090,6 +4411,7 @@
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-10-19",
    "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
    "examples": [
     "ACCT P110",
     "ACCT P120",
@@ -4120,6 +4442,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4175,6 +4498,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4229,6 +4553,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4253,6 +4578,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4277,6 +4603,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4301,6 +4628,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4325,6 +4653,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4349,6 +4678,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4373,6 +4703,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4397,6 +4728,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4450,6 +4782,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4474,6 +4807,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4498,6 +4832,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4522,6 +4857,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4575,6 +4911,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4599,6 +4936,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -4681,6 +5019,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -5805,6 +6144,7 @@
    "from": "kb/status/outline_hunt.json",
    "recheck_on": null,
    "owner": "Sam's lightning round",
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
@@ -5812,6 +6152,114 @@
     "No source"
    ],
    "key": "outline_by_hand|Victor Valley College"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-unlanded-imperial-valley",
+   "key": "hunt-programs-unlanded-imperial-valley",
+   "kind": "programs_unlanded_branch",
+   "college": "Imperial Valley College",
+   "source": "Branch of the S763n night run",
+   "reason": "a filed read with no land PR: 45036 rule B",
+   "examples": [
+    "45036"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 0,
+    "what": "programs (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-mission-2026-27",
+   "key": "hunt-programs-mission-2026-27",
+   "kind": "programs_old_edition",
+   "college": "Mission College",
+   "source": "The 2026-27 catalog link",
+   "reason": "the 2026-27 link is unchecked: the sandbox proxy refused both hosts; read it from a runner",
+   "examples": [
+    "capture.json reads catalog/24-25/cataloghome"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 0,
+    "what": "programs (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-unlanded-saddleback",
+   "key": "hunt-programs-unlanded-saddleback",
+   "kind": "programs_unlanded_branch",
+   "college": "Saddleback College",
+   "source": "Branch of the S763n night run",
+   "reason": "a filed capture with no land PR (capture 46824695902)",
+   "examples": [
+    "capture 46824695902"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 0,
+    "what": "programs (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-santa-monica-pdf",
+   "key": "hunt-programs-santa-monica-pdf",
+   "kind": "programs_read_failed",
+   "college": "Santa Monica College",
+   "source": "catalog.smc.edu/current/catalog.pdf",
+   "reason": "run 46824485307 failed: the catalog PDF timed out (ETIMEDOUT); run the read again",
+   "examples": [
+    "run 46824485307"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 0,
+    "what": "programs (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "common_crs",

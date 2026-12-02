@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 100,
+  "rows": 112,
   "by_area": {
    "exhibits": 81,
    "subjects": 2,
    "common_crs": 2,
    "courses": 6,
-   "programs": 9
+   "programs": 21
   },
   "exhibit_credentials": 349
  },
@@ -3473,7 +3473,328 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "no owner suggested in the Programs check"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-rulea-hartnell",
+   "key": "hunt-programs-rulea-hartnell",
+   "kind": "programs_rule_a_recall",
+   "college": "Hartnell College",
+   "source": "Rule A heading check, claude/s763n-stale-hartnell",
+   "reason": "rule A heading recall under floor: the Coursedog program code (CT., AS., AA., AST., AAT.) in the page title or URL is the award",
+   "examples": [
+    "03539",
+    "17977"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 33,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-rulea-citrus",
+   "key": "hunt-programs-rulea-citrus",
+   "kind": "programs_rule_a_recall",
+   "college": "Citrus College",
+   "source": "Rule A heading check, claude/s763n-lookup-citrus",
+   "reason": "rule A heading recall under floor: the award reads 'A.A- T Degree' or 'A.S. T Degree' and the h1 'ADT in <title>'",
+   "examples": [
+    "30830",
+    "30877",
+    "30937"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 27,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-rulea-morenovalley",
+   "key": "hunt-programs-rulea-morenovalley",
+   "kind": "programs_rule_a_recall",
+   "college": "Moreno Valley College",
+   "source": "Rule A heading check, claude/s763n-lookup-morenovalley",
+   "reason": "rule A heading recall under floor: '&' against 'and', and a spelled-out award ('Associate of Arts Degree - MAA494/C')",
+   "examples": [
+    "30165",
+    "30166"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 20,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-santa-monica-pdf",
+   "key": "hunt-programs-santa-monica-pdf",
+   "kind": "programs_read_failed",
+   "college": "Santa Monica College",
+   "source": "catalog.smc.edu/current/catalog.pdf",
+   "reason": "run 46824485307 failed: the catalog PDF timed out (ETIMEDOUT); run the read again",
+   "examples": [
+    "run 46824485307"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 0,
+    "what": "programs (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-mission-2026-27",
+   "key": "hunt-programs-mission-2026-27",
+   "kind": "programs_old_edition",
+   "college": "Mission College",
+   "source": "The 2026-27 catalog link",
+   "reason": "the 2026-27 link is unchecked: the sandbox proxy refused both hosts; read it from a runner",
+   "examples": [
+    "capture.json reads catalog/24-25/cataloghome"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 0,
+    "what": "programs (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-unlanded-imperial-valley",
+   "key": "hunt-programs-unlanded-imperial-valley",
+   "kind": "programs_unlanded_branch",
+   "college": "Imperial Valley College",
+   "source": "Branch of the S763n night run",
+   "reason": "a filed read with no land PR: 45036 rule B",
+   "examples": [
+    "45036"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 0,
+    "what": "programs (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-unlanded-saddleback",
+   "key": "hunt-programs-unlanded-saddleback",
+   "kind": "programs_unlanded_branch",
+   "college": "Saddleback College",
+   "source": "Branch of the S763n night run",
+   "reason": "a filed capture with no land PR (capture 46824695902)",
+   "examples": [
+    "capture 46824695902"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 0,
+    "what": "programs (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-unlanded-census-wave",
+   "key": "hunt-programs-unlanded-census-wave",
+   "kind": "programs_unlanded_branch",
+   "college": null,
+   "source": "Branches of the S763n night run",
+   "reason": "eight capture-only census-wave colleges with no land PR: land each or close it with a pointer (named in handoff ce0cf998)",
+   "examples": [],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 8,
+    "what": "colleges"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-finder-not-in-catalog",
+   "key": "hunt-programs-finder-not-in-catalog",
+   "kind": "programs_finder_not_found",
+   "college": null,
+   "source": "The page finder (f-finder-exhausted-at-clean-cohort-s763n)",
+   "reason": "a closed-list program the page finder found no page for, and not in the catalog",
+   "examples": [],
+   "found_on": "2026-12-02",
+   "owner": "Programs area bot",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 31,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-finder-sibling-claimed",
+   "key": "hunt-programs-finder-sibling-claimed",
+   "kind": "programs_finder_not_found",
+   "college": null,
+   "source": "The page finder (f-finder-exhausted-at-clean-cohort-s763n)",
+   "reason": "the page went to a sibling program; PR 6 (rule A and rule B found pages) settles it",
+   "examples": [],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 29,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-finder-near-miss",
+   "key": "hunt-programs-finder-near-miss",
+   "kind": "programs_finder_not_found",
+   "college": null,
+   "source": "The page finder (f-finder-exhausted-at-clean-cohort-s763n)",
+   "reason": "a near-miss page under the finder's floor; PR 6 settles it",
+   "examples": [],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 15,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-finder-hancock-rule-b",
+   "key": "hunt-programs-finder-hancock-rule-b",
+   "kind": "programs_finder_not_found",
+   "college": "Allan Hancock College",
+   "source": "The page finder, rule B",
+   "reason": "pages rule B refuses",
+   "examples": [
+    "05849",
+    "05863"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 17,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   }
  ],
- "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09."
+ "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages)."
 }

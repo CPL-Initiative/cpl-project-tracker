@@ -38,7 +38,7 @@ OUT = os.path.join("kb", "status", "collect_hunts.json")
 RECHECK_DAYS = 7
 NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the next nightly read (Sam, 2026-12-02)
 OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_reread": "COBI (the nightly SLO read)",
-         "outline_verdict": "COBI (the nightly SLO read)", "outline_read_fault": "COBI (the reader)",
+         "outline_verdict": "COBI (the nightly SLO read)", "outline_read_fault": "Sky (reader fix)",
          "outline_no_gain": "COBI (the source hunt)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round"}
 ACTIONS = ["Paste a URL", "Name a contact", "Needs a sign-in", "No source"]
 
@@ -202,6 +202,8 @@ def build(root=ROOT):
     for x in out:
         x["recheck_on"] = recheck(x["found_on"], x.pop("recheck_days", RECHECK_DAYS)) if x["found_on"] else None
         x["owner"] = OWNER.get(x["kind"], "COBI")
+        # A reader bug is Sky's build item, never one of Sam's Collect items (COBIx, 2026-12-02, 6:35 AM PT).
+        x["pillar"] = "Build" if x["kind"] == "outline_read_fault" else "Collect"
         if "examples" not in x:
             slug = slug_of.get(x["college"])
             x["examples"] = sorted((codes_of([slug]).get(slug) or []))[:3] if slug else []
