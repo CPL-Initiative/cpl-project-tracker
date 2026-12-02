@@ -48,3 +48,7 @@
 *.otf             binary
 *.mp4             binary
 *.mov             binary
+
+# Source extracts committed byte-for-byte: the sha256 a receipt names is the file as received (CRLF included).
+# Pedro's Mt. SAC WebCMS programs-of-study extract, S765, 2026-12-02.
+kb/reference/programs/mtsac/webcms/*.json  -text

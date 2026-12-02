@@ -1,0 +1,290 @@
+{
+ "name": "s765_mtsac_webcms_pos_load",
+ "table": "public.program_webcms_extract",
+ "college": "Mt. San Antonio College",
+ "read_run": 2026120201,
+ "source": "kb/reference/programs/mtsac/webcms/20261202_MtSACOfficialPOS.json",
+ "source_sha256": "38122f19772d2f07454191c9d37c8f90c52a02b77ebb9f0bbc834eba984fd861",
+ "provenance": "Pedro, Mt. SAC WebCMS programs-of-study extract, provided 2026-12-02 at Sam's request; COBIx's load note of 2026-12-02",
+ "records_compared_with": "kb/program_requirements_college/mt_san_antonio/records (committed, 400 files)",
+ "coci_compared_with": "tmc/source_data/coci_program_export_2026-06-17.csv (statuses Active, Active - Teachout Only, Approved)",
+ "dry_run": {
+  "read": 293,
+  "collapsed": 9,
+  "load": 284,
+  "classes": {
+   "agree": 219,
+   "award_conflict": 44,
+   "no_control_number": 11,
+   "coci_award_null": 6,
+   "not_in_coci": 4
+  },
+  "flags": {
+   "webcms_award_conflict": 44,
+   "cip_malformed": 108,
+   "webcms_status_approved_in_coci": 51,
+   "plo_text_present_record_has_outcomes": 45,
+   "top_differs_from_coci": 16,
+   "no_control_number": 11,
+   "webcms_status_deleted": 10,
+   "units_differs_from_record": 28,
+   "award_from_webcms_only": 6,
+   "not_in_coci": 4,
+   "webcms_status_inactive": 4,
+   "webcms_status_draft": 1
+  },
+  "agree_flags": {
+   "webcms_status_approved_in_coci": 51,
+   "plo_text_present_record_has_outcomes": 45,
+   "cip_malformed": 89,
+   "top_differs_from_coci": 16,
+   "units_differs_from_record": 28
+  },
+  "with_plo_text": 92,
+  "with_goals_objectives": 157,
+  "with_valid_cip": 118,
+  "with_units": 161,
+  "record_flags_computed": true,
+  "collapsed_rows": [
+   {
+    "control_number": null,
+    "title": "Basic Computer Presentation and Publication",
+    "program_type": "Noncredit Certificate",
+    "approved_date": "2025-02-26",
+    "fingerprint": "aff9015517115980a8caa26aa1035431"
+   },
+   {
+    "control_number": null,
+    "title": "Basic Excel Applications",
+    "program_type": "Noncredit Certificate",
+    "approved_date": "2023-12-13",
+    "fingerprint": "9a6bc3472cb610dd00f21e039a89cf8e"
+   },
+   {
+    "control_number": null,
+    "title": "Financial and Database Management",
+    "program_type": "Noncredit Certificate",
+    "approved_date": "2017-02-08",
+    "fingerprint": "056100b674cb448d93ad3b6e4d7c8833"
+   },
+   {
+    "control_number": null,
+    "title": "Office Computer Applications - Level 1",
+    "program_type": "Noncredit Certificate",
+    "approved_date": "2024-04-10",
+    "fingerprint": "c0ec894ba1e6776850614b8f11b1394e"
+   },
+   {
+    "control_number": null,
+    "title": "Physical Therapy Aide",
+    "program_type": "Noncredit Certificate",
+    "approved_date": "2016-10-12",
+    "fingerprint": "d1670e0896fd0c4a060be7adc6b418e7"
+   },
+   {
+    "control_number": null,
+    "title": "Tutor Training",
+    "program_type": "Noncredit Certificate",
+    "approved_date": "2019-11-13",
+    "fingerprint": "97caf697432e240ca5888998dfa7d758"
+   },
+   {
+    "control_number": null,
+    "title": "Tutor Training",
+    "program_type": "Noncredit Certificate",
+    "approved_date": "2019-11-13",
+    "fingerprint": "97caf697432e240ca5888998dfa7d758"
+   },
+   {
+    "control_number": null,
+    "title": "Video Engineering",
+    "program_type": "Certificate of Achievement",
+    "approved_date": "2023-04-12",
+    "fingerprint": "a21d7a9604280d2a38d5cc656bcb7f52"
+   },
+   {
+    "control_number": null,
+    "title": "Video Engineering",
+    "program_type": "Certificate of Achievement",
+    "approved_date": "2023-04-12",
+    "fingerprint": "a21d7a9604280d2a38d5cc656bcb7f52"
+   }
+  ],
+  "hunts": {
+   "award_conflict": 44,
+   "no_control_number": 11,
+   "gone_in_webcms_active_in_coci": 8
+  }
+ },
+ "hunt_examples": {
+  "award_conflict": [
+   "41117 Electronics Technology - Level 2 (Noncredit Certificate; COCI: Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units)",
+   "30318 Building Automation (Certificate of Achievement; COCI: A.S. Degree)",
+   "32542 Administration of Justice (Certificate of Achievement; COCI: A.S. T Degree)",
+   "22172 Computer and Networking Technology (Associate in Science Degree; COCI: Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units)",
+   "24057 Livestock Production Management (Skills Certificate; COCI: Noncredit program)",
+   "22147 Pet Science (Noncredit Certificate; COCI: Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units)",
+   "03005 Marketing Management (Certificate of Achievement; COCI: A.S. Degree)",
+   "24340 Horse Ranch Management (Associate in Science Degree; COCI: Noncredit program)",
+   "24210 Electronics Communications (Certificate of Achievement; COCI: Noncredit program)",
+   "22176 Electronics and Computer Engineering Technology (Noncredit Certificate; COCI: Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units)",
+   "03081 Administration of Justice (Certificate of Achievement; COCI: A.S. Degree)",
+   "24162 Electronic Assembly and Fabrication (Skills Certificate; COCI: Noncredit program)",
+   "43411 Child Development - Early Intervention and Inclusion (Certificate of Achievement; COCI: A.S. Degree)",
+   "30317 Building Automation (Associate in Science Degree; COCI: Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units)",
+   "24209 Nursery Management (Certificate of Achievement; COCI: Noncredit program)",
+   "24074 Accounting - Payroll (Skills Certificate; COCI: Noncredit program)",
+   "08042 Horse Ranch Management (Noncredit Certificate; COCI: A.S. Degree)",
+   "03086 Fire Technology (Associate in Science Degree; COCI: Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units)",
+   "42849 Social Media Marketing (Skills Certificate; COCI: Noncredit program)",
+   "41116 Electronics Technology - Level 1 (Noncredit Certificate; COCI: Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units)",
+   "03083 Child Development (Noncredit Certificate; COCI: A.S. Degree)",
+   "24089 Accounting - Bookkeeping (Skills Certificate; COCI: Noncredit program)",
+   "03001 Accounting (Certificate of Achievement; COCI: A.S. Degree)",
+   "36941 Digital Supply Chain Management (Noncredit Certificate; COCI: Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units)",
+   "41622 Computer Networking Technology Industry Certifications (Certificate of Achievement; COCI: Noncredit program)",
+   "08089 Addiction Counseling (Certificate of Achievement; COCI: A.S. Degree)",
+   "42896 Digital Supply Chain Management (Certificate of Achievement; COCI: Noncredit program)",
+   "22176 Electronics and Computer Engineering Technology (Associate in Science Degree; COCI: Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units)",
+   "44693 Paralegal/Legal Assistant (Associate in Science Degree; COCI: Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units)",
+   "41812 Geographic Information Systems (GIS) (Certificate of Achievement; COCI: A.S. Degree)",
+   "42545 Social Media Marketing (Noncredit Certificate; COCI: Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units)",
+   "42340 Commercial Music (Certificate of Achievement; COCI: A.S. Degree)",
+   "41601 Computer Networking Technology Fundamentals (Certificate of Achievement; COCI: Noncredit program)",
+   "03019 Electronics and Computer Engineering Technology (Noncredit Certificate; COCI: A.S. Degree)",
+   "44263 Child Development (Associate in Science Degree; COCI: Noncredit program)",
+   "41115 Computer Networking Technology Fundamentals (Noncredit Certificate; COCI: Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units)",
+   "08053 Accounting - Computerized (Noncredit Certificate; COCI: Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units)",
+   "24246 Accounting - Computerized (Certificate of Achievement; COCI: Noncredit program)",
+   "03023 Air Conditioning and Refrigeration (Certificate of Achievement; COCI: A.S. Degree)",
+   "24171 Electronics and Computer Engineering Technology (Associate in Science Degree; COCI: Noncredit program)",
+   "24172 Pet Science (Certificate of Achievement; COCI: Noncredit program)",
+   "42289 Livestock Production Management (Noncredit Certificate; COCI: Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units)",
+   "11111 Fire Technology (Certificate of Achievement; COCI: A.S. Degree)",
+   "12263 Computer and Networking Technology (Certificate of Achievement; COCI: A.S. Degree)"
+  ],
+  "no_control_number": [
+   "Financial and Database Management (Deleted 2017-02-08)",
+   "Educational Paraprofessional - Children with Special Needs (Draft 2025-12-17)",
+   "Emergency Medical Services (Deleted 2017-05-23)",
+   "Tutor Training (Deleted 2019-11-13)",
+   "Basic Excel Applications (Deleted 2023-12-13)",
+   "Video Engineering (Deleted 2023-04-12)",
+   "Basic Computer Presentation and Publication (Deleted 2025-02-26)",
+   "Office Computer Applications - Level 1 (Deleted 2024-04-10)",
+   "Physical Therapy Aide (Deleted 2016-10-12)",
+   "Human Prosection (Deleted 2018-12-12)",
+   "Paralegal/Legal Assistant (Deleted 2017-12-12)"
+  ],
+  "gone_in_webcms_active_in_coci": [
+   {
+    "title": "Financial and Database Management",
+    "webcms_status": "Deleted",
+    "coci_control_number": "36115",
+    "coci_award": "Noncredit program"
+   },
+   {
+    "title": "Basic Excel Applications",
+    "webcms_status": "Deleted",
+    "coci_control_number": "36278",
+    "coci_award": "Noncredit program"
+   },
+   {
+    "title": "Video Engineering",
+    "webcms_status": "Deleted",
+    "coci_control_number": "36441",
+    "coci_award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units"
+   },
+   {
+    "title": "Basic Computer Presentation and Publication",
+    "webcms_status": "Deleted",
+    "coci_control_number": "36560",
+    "coci_award": "Noncredit program"
+   },
+   {
+    "title": "Office Computer Applications - Level 1",
+    "webcms_status": "Deleted",
+    "coci_control_number": "36375",
+    "coci_award": "Noncredit program"
+   },
+   {
+    "title": "Physical Therapy Aide",
+    "webcms_status": "Deleted",
+    "coci_control_number": "36041",
+    "coci_award": "Noncredit program"
+   },
+   {
+    "title": "Human Prosection",
+    "webcms_status": "Deleted",
+    "coci_control_number": "37437",
+    "coci_award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units"
+   },
+   {
+    "title": "Paralegal/Legal Assistant",
+    "webcms_status": "Deleted",
+    "coci_control_number": "30541",
+    "coci_award": "A.S. Degree"
+   }
+  ]
+ },
+ "top_differs_from_coci": [
+  "24359 Retail Management - Level 2: file 050600, COCI 050650",
+  "08048 Nursery Management: file 010100, COCI 010930",
+  "37042 Virtual Reality Designer: file 061440, COCI 061400",
+  "17594 Welder - Gas Tungsten Arc Welding: file 010100, COCI 095650",
+  "46523 Printmaking: file 100100, COCI 101300",
+  "22150 Park Management: file 010100, COCI 011510",
+  "40184 CIS Professional in Information and Operating Systems Security: file 070200, COCI 070800",
+  "08049 Landscape Irrigation: file 010100, COCI 010910",
+  "08094 Child Development - School Age Child: file 130500, COCI 130550",
+  "33311 Horticulture Science: file 010900, COCI 010910",
+  "08098 Child Development - Program Administration: file 130500, COCI 130580",
+  "18744 Public Works/Landscape Management: file 010100, COCI 210210",
+  "30868 Consumer Relations: file 050500, COCI 130110",
+  "36441 Video Engineering: file 060420, COCI 060400",
+  "17595 Welding - Semiautomatic Arc Welding: file 010100, COCI 095650",
+  "08047 Landscape and Park Maintenance: file 010100, COCI 010910"
+ ],
+ "units_differs_from_record": [
+  "37603 Hospitality Management: file 18-20, record 18-22",
+  "36931 Culinary Arts Management: file 43-43, record 41-43",
+  "42022 Surveying Technology: file 18-19, record 31-32",
+  "31566 Industrial Design Engineering - Level III: file 38-55, record 38-38",
+  "43572 Music Studies Level II - Jazz: file 29-32, record 31.5-34.5",
+  "22156 Marketing Management: file 21-21, record 21.5-21.5",
+  "02990 Agricultural Science and Technology: file 39.5-40.5, record 30.5-30.5",
+  "03057 Radiologic Technology: file 0-0, record 85-87",
+  "41666 Engineering with Emphasis in Mechanical Engineering Applications: file 36-46, record 36-37",
+  "03083 Child Development: file 28-28, record 36-36",
+  "40968 Geotech: file 27-27, record 33.5-37.5",
+  "03059 Emergency Medical Services - Paramedic: file 32-32, record 32.5-32.5",
+  "19250 Computer Programming: file 26-30.5, record 26-27",
+  "12073 Registered Veterinary Technology: file 7-7, record 49.5-49.5",
+  "03011 Computer - Database Management Systems: file 26-29, record 26.5-29",
+  "43684 Music Studies Level II - Music Education: file 33-40, record 30-35",
+  "08098 Child Development - Program Administration: file 28-28, record 38-38",
+  "31569 Industrial Design Engineering - Level I: file 20-37, record 20-20",
+  "03086 Fire Technology: file 23.5-37, record 24-40",
+  "40567 CIS Professional in Python Programming: file 9-9, record 9.5-9.5",
+  "41664 Engineering with Emphasis in Software Engineering Applications Level 2: file 39-40, record 43.5-44.5",
+  "18744 Public Works/Landscape Management: file 6-6, record 12-12",
+  "12164 Fashion Design and Technologies: file 30-30, record 32-32",
+  "22187 Addiction Counseling: file 33-33, record 39-39",
+  "41644 Engineering with Emphasis in Electrical Engineering Applications Level 2: file 35-38, record 36.5-38",
+  "37886 Big Data Analytics: file 24-24, record 10.5-10.5",
+  "11111 Fire Technology: file 23.5-37, record 24-40",
+  "12146 Histotechnician Training: file 39-40, record 46-47"
+ ],
+ "live": {
+  "note": "the conductor runs these and records the results here; the four tables must not change",
+  "before_after_sql": "select json_build_object('program_requirement_records', (select count(*) from public.program_requirement_records where college = 'Mt. San Antonio College'), 'coci_college_programs', (select count(*) from public.coci_college_programs where college ilike '%san antonio%'), 'program_source_registry', (select count(*) from public.program_source_registry), 'course_outcomes', (select count(*) from public.course_outcomes where college = 'Mt. San Antonio College'), 'program_webcms_extract_exists', to_regclass('public.program_webcms_extract') is not null);",
+  "records_sql": "select json_agg(json_build_object('control_number', control_number, 'total_min', total_min, 'total_max', total_max, 'has_outcomes', coalesce(jsonb_typeof(record->'program'->'outcomes') = 'array' and jsonb_array_length(record->'program'->'outcomes') > 0, false)) order by control_number) from public.program_requirement_records where college = 'Mt. San Antonio College';",
+  "coci_sql": "select json_agg(json_build_object('control_number', control_number, 'award', award, 'top_code', top_code, 'status', status) order by control_number) from public.coci_college_programs where college ilike '%san antonio%';",
+  "before": null,
+  "after": null,
+  "expect_after": {
+   "program_webcms_extract": 284
+  }
+ },
+ "undo": "delete from public.program_webcms_extract where college='Mt. San Antonio College' and read_run = 2026120201;"
+}

@@ -671,6 +671,11 @@ jobs:
       - name: Supabase migrate runner (committed file, name, receipt)
         if: matrix.shard == 6
         run: python3 tests/supabase_migrate_test.py
+      # The Mt. SAC WebCMS programs-of-study load (S765; COBIx's load note, 2026-12-02): the converter's counts, the
+      # note's examples, the committed load as generated, the hunt rows, and the apply through the runner's nets.
+      - name: WebCMS programs-of-study converter (kb/_program_webcms_extract.py)
+        if: matrix.shard == 6
+        run: python3 tests/program_webcms_extract_test.py
       # The Program records view's one write (Sheet 51 card 1, S347): the session's
       # email, the reviewer gate first, the fingerprint refused when stale, an
       # append-only log, and the same machine checks in SQL and in the tab.

@@ -2,16 +2,16 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 225,
-  "frees": 49065,
+  "rows": 228,
+  "frees": 49071,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 49065,
+   "courses": 49071,
    "credentials": 349,
    "other": 345,
-   "programs": 1022
+   "programs": 1085
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -20,7 +20,7 @@
    },
    "outline_source": {
     "rows": 54,
-    "frees": 42098
+    "frees": 42104
    },
    "outline_reread": {
     "rows": 27,
@@ -54,6 +54,10 @@
     "rows": 1,
     "frees": 71
    },
+   "programs_webcms_award_conflict": {
+    "rows": 1,
+    "frees": 44
+   },
    "programs_finder_not_found": {
     "rows": 4,
     "frees": 92
@@ -74,6 +78,10 @@
     "rows": 1,
     "frees": 12
    },
+   "programs_webcms_no_control_number": {
+    "rows": 1,
+    "frees": 11
+   },
    "outline_by_hand": {
     "rows": 25,
     "frees": 50
@@ -85,6 +93,10 @@
    "subject_noncredit_category": {
     "rows": 2,
     "frees": 12
+   },
+   "programs_webcms_gone_active_in_coci": {
+    "rows": 1,
+    "frees": 8
    },
    "programs_unlanded_branch": {
     "rows": 3,
@@ -576,7 +588,7 @@
    "reason": "the census recorded sign_in at login.microsoftonline.com",
    "found_on": "2026-10-12",
    "frees": {
-    "n": 1023,
+    "n": 1029,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -2477,6 +2489,36 @@
    "key": "outline_reread|East Los Angeles College"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-mtsac-webcms-award-conflict",
+   "key": "hunt-programs-mtsac-webcms-award-conflict",
+   "kind": "programs_webcms_award_conflict",
+   "college": "Mt. San Antonio College",
+   "title": "Mt. SAC WebCMS rows whose award disagrees with COCI (44)",
+   "source": "Mt. SAC's WebCMS programs-of-study extract (Pedro, 2026-12-02)",
+   "reason": "SP00 is shared across a program's awards, and the file has no control number per award; Sam asks Pedro for a control number per award",
+   "examples": [
+    "41117 Electronics Technology - Level 2: a noncredit row on a credit certificate's number",
+    "03083 Child Development: 28 units in the file against 36 in the catalog",
+    "24246 Accounting - Computerized: a credit certificate row on a noncredit program's number"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Programs area bot",
+   "frees": {
+    "n": 44,
+    "what": "program rows"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "kb/_program_webcms_extract.py (the dry run of Pedro's Mt. SAC WebCMS extract); COBIx's load note, 2026-12-02, section 6"
+  },
+  {
    "kind": "outline_reread",
    "college": "West Los Angeles College",
    "source": "Course outlines (SLOs and objectives)",
@@ -3160,6 +3202,36 @@
    "note": "credentials: Acute Medical/Surgical and Nursing of the Childbearing Family; Agricultural and Industrial Technical Skills; Commercial Refrigeration Systems; Elements of Plant Science; Fire Hydraulics; Fluid Power; HVAC - Heating and Control Systems; Industrial Power Transmission; Refrigerant Usage Certification and R-410A Safety; Small Engine Repair and Maintenance; Ventilation and Air Conditioning Systems"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-mtsac-webcms-no-control-number",
+   "key": "hunt-programs-mtsac-webcms-no-control-number",
+   "kind": "programs_webcms_no_control_number",
+   "college": "Mt. San Antonio College",
+   "title": "Mt. SAC programs WebCMS lists as Deleted or Draft with no control number (11)",
+   "source": "Mt. SAC's WebCMS programs-of-study extract (Pedro, 2026-12-02)",
+   "reason": "WebCMS carries no control number for these programs, so none joins to COCI; it goes to Sam's lightning round only if COCI must change",
+   "examples": [
+    "Tutor Training (Deleted 2019-11-13)",
+    "Video Engineering (Deleted 2023-04-12)",
+    "Educational Paraprofessional - Children with Special Needs (Draft 2025-12-17)"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Programs area bot",
+   "frees": {
+    "n": 11,
+    "what": "program rows"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "kb/_program_webcms_extract.py (the dry run of Pedro's Mt. SAC WebCMS extract); COBIx's load note, 2026-12-02, section 6"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-unknown-grart",
    "kind": "exhibit_no_signal",
@@ -3503,6 +3575,36 @@
    "rank": 14,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Adobe Illustrator 2; Construction Industry Certification; DSLR and Lighting for Professional Production 1 Beginning; English as a Second Language; Human Anatomy and Physiology 3; Introduction to Energy Surveying; Marine Technology Apprenticeship Work Experience; Photography (PHOT 5 — local); Photography (PHOT 6A — local)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-mtsac-webcms-gone-active-in-coci",
+   "key": "hunt-programs-mtsac-webcms-gone-active-in-coci",
+   "kind": "programs_webcms_gone_active_in_coci",
+   "college": "Mt. San Antonio College",
+   "title": "Mt. SAC programs WebCMS lists as Deleted or Inactive but COCI shows Active (8)",
+   "source": "Mt. SAC's WebCMS programs-of-study extract (Pedro, 2026-12-02) against the COCI program export",
+   "reason": "WebCMS says the program is gone and COCI still lists it Active; check each one in the catalog, nothing changes automatically",
+   "examples": [
+    "Video Engineering certificate 36441",
+    "Paralegal/Legal Assistant AS 30541",
+    "Human Prosection 37437"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Programs area bot",
+   "frees": {
+    "n": 8,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "kb/_program_webcms_extract.py (the dry run of Pedro's Mt. SAC WebCMS extract); COBIx's load note, 2026-12-02, section 6"
   },
   {
    "area": "exhibits",

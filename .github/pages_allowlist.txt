@@ -98,6 +98,9 @@ withhold kb/reference/blocked_catalog_hunt.json
 # The colleges whose program pages are blocked (S764): kb/_collect_hunts.py reads it; the page reads collect_hunts.json.
 withhold kb/reference/blocked_program_colleges.json
 withhold kb/reference/ncl_lookup_per_college_s757.json
+# Colleges' own program extracts (S765: Mt. SAC's WebCMS programs of study): kb/_program_webcms_extract.py reads them
+# for a load; no page does.
+withhold kb/reference/programs
 # The COR routes a person chose (S755): kb/_cor_still_needed.py reads it; the page reads commons_data.json.
 withhold kb/cor_routes.json
 # The attempts to read a college's subject titles (S717): kb/_subject_sources.py reads it; the page reads
