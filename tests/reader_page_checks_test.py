@@ -813,6 +813,53 @@ setters = [name for name, fn in inspect.getmembers(C, inspect.isfunction) if "RC
 check(setters == ["cq_page"], "the curriQunet reader alone sets the parts, so the change reaches no other platform "
       "(%r)" % setters)
 
+# S764: the S763 night's three held colleges (COBIx, 2026-12-02 6:35 AM PT). Each heading is the page's own, copied
+# from the capture's sources.json (h1, the title before "|", the address's last segment), and each refusal beside it
+# is the same heading under another award, so the new forms name only their own kind.
+def heads(h1, title, url, prog, award):
+    return RC.heading_line([h1, title.split("|")[0], RC._slug_words(url)], prog, award) >= 0
+
+
+CIT = "https://catalog.citruscollege.edu/disciplines/%s/%s-adt/"
+for cn, prog, award, slug in (("30830", "Sociology", "A.A- T Degree", "sociology"),
+                              ("30877", "Psychology", "A.A- T Degree", "psychology"),
+                              ("30937", "Administration of Justice", "A.S. T Degree", "administration-justice")):
+    h = "ADT in " + prog
+    check(heads(h, h + " | Citrus College Academic Catalog", CIT % (slug, slug), prog, award),
+          "Citrus %s: \"%s\" is the transfer degree's heading" % (cn, h))
+check(not heads("ADT in Sociology", "ADT in Sociology", CIT % ("sociology", "sociology"), "Sociology", "A.A. Degree"),
+      "an A.A. never reads \"ADT in Sociology\" as its heading")
+MVC = "https://rccd.curriqunet.com/catalog/alias/mvc-catalog/iq/4702/4731/%s"
+for cn, prog, h, page in (
+        ("30165", "Administration & Information Systems",
+         "Administration and Information Systems - Associate of Arts Degree - MAA494/C", "4921"),
+        ("30166", "Communication, Media & Languages", "Communication, Media and Languages - Associate of Arts Degree - MAA495/C",
+         "4923"),
+        ("31220", "Early Childhood Education",
+         "Early Childhood Education - Associate in Science for Transfer (ADT) - MAS530 (Cal-GETC)", "4496"),
+        ("46215", "Emergency Management", "Emergency Management - Bachelor of Science Degree - MBS3001/MBS3001C", "x")):
+    award = {"31220": "A.S. T Degree", "46215": "Baccalaureate of Science (B.S.) Degree."}.get(cn, "A.A. Degree")
+    check(heads(h, h, MVC % page, prog, award), "Moreno Valley %s: the program code after the award is no sister" % cn)
+check(not heads("Administration and Information Systems - Associate of Arts Degree - Accounting", "", "",
+                "Administration & Information Systems", "A.A. Degree"),
+      "a word after the award that is no code still names a sister program")
+HC = "https://hartnell.catalog.prod.coursedog.com/programs/%s/requirements-ipyf8"
+COA = "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units"
+for cn, prog, h1, code in (("03539", "Business Office Technology: Bookkeeping", "Business Office Technology - Bookkeeping",
+                            "CT.BOTB"),
+                           ("17977", "Agriculture Business", "Agriculture Business", "CT.AGR")):
+    check(heads(h1, code + " Program | Hartnell College Catalog", HC % code, prog, COA),
+          "Hartnell %s: the Coursedog code %s is the certificate's award" % (cn, code))
+check(not heads("Agriculture Business", "AS.AGR Program | Hartnell College Catalog", HC % "AS.AGR",
+                "Agriculture Business", COA), "a certificate never reads an A.S. code (AS.) as its award")
+check(not heads("Agriculture Business", "CT.AGR Program | Hartnell College Catalog", HC % "CT.AGR",
+                "Agriculture Business", "A.S. Degree"), "an A.S. never reads a certificate code (CT.) as its award")
+check(heads("Basic Computer Literacy", "NCCT.BCL Program | Hartnell College Catalog", HC % "NCCT.BCL",
+            "Basic Computer Literacy", "Noncredit program"), "Hartnell 40261: NCCT. is a noncredit program's award")
+check(not heads("Computer Science and Info Systems-Computer Science Option", "AS.CISCS Program", HC % "AS.CISCS",
+                "Computer Science and Information Systems-Computer Science", "A.S. Degree"),
+      "Hartnell 08871 stays refused: \"Info\" does not print the title's \"Information\"")
+
 for f in failures:
     print("FAIL:", f)
 print("%d/%d checks passed: reader page checks" % (checks[0] - len(failures), checks[0]))
