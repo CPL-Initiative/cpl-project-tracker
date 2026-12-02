@@ -6423,6 +6423,45 @@
    "hints": "4f53cda18c",
    "asked": "2026-10-31"
   },
+  "Adult Nursing Laboratory Military CPL": {
+   "raw_title": "Adult Nursing Laboratory Military CPL",
+   "unified_title": "Adult Nursing Laboratory",
+   "issuing_agency": "American Council on Education (ACE)",
+   "training_agency": "U.S. Armed Forces",
+   "confidence_title": 0.75,
+   "confidence_issuer": 0.8,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "Rule 1",
+    "Rule 2",
+    "Rule 6",
+    "Rule 7",
+    "mechanism-collapses"
+   ],
+   "_notes": "Military CPL; 'Military CPL' stripped. ACE is assumed as the JST evaluator and the branch is unknown. No house family matches, so this is a new title.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-02"
+  },
+  "Adult Nursing Military": {
+   "raw_title": "Adult Nursing Military",
+   "unified_title": "Adult Nursing",
+   "issuing_agency": "American Council on Education (ACE)",
+   "training_agency": "U.S. Armed Forces",
+   "confidence_title": 0.75,
+   "confidence_issuer": 0.8,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "Rule 1",
+    "Rule 2",
+    "Rule 6",
+    "Rule 7"
+   ],
+   "_notes": "Military CPL; the 'Military' suffix is stripped. ACE is assumed as the JST evaluator and the branch is unknown. Kept apart from the Adult Nursing Laboratory row because lab and theory are separate courses.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-02"
+  },
   "Advanced American College English MCC8027": {
    "raw_title": "Advanced American College English MCC8027",
    "unified_title": "American College English Advanced",
@@ -12409,6 +12448,24 @@
    "hints": "f902383ed3",
    "asked": "2026-10-21"
   },
+  "Credit by Exam-- CFPL ABT 131": {
+   "raw_title": "Credit by Exam-- CFPL ABT 131",
+   "unified_title": "Agricultural Business and Technology (ABT 131)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.45,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "Rule 1"
+   ],
+   "_notes": "The cx hint 'CFPL ABT 131' is set aside because it is code-only. The Hartnell COCI course title for ABT 131 could not be confirmed, so the discipline/code fallback is used. The meaning of CFPL is unclear. A curator should look up the course title.",
+   "rules": "75e72fb99f8c",
+   "hints": "73e2e31ae8",
+   "asked": "2026-12-02"
+  },
   "Credit by Exam-- CFPL ABT 132": {
    "raw_title": "Credit by Exam-- CFPL ABT 132",
    "unified_title": "Agricultural Business and Technology (ABT 132)",
@@ -12444,6 +12501,44 @@
    "rules": "75e72fb99f8c",
    "hints": "e5cb5dcbd7",
    "asked": "2026-11-11"
+  },
+  "Credit by Exam-- CFPL ABT 134": {
+   "raw_title": "Credit by Exam-- CFPL ABT 134",
+   "unified_title": "Agricultural Business and Technology (ABT 134)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.45,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "Rule 1"
+   ],
+   "_notes": "The cx hint 'CFPL ABT 134' is set aside because it is code-only. The Hartnell COCI course title for ABT 134 could not be confirmed, so the discipline/code fallback is used. The meaning of CFPL is unclear. A curator should look up the course title.",
+   "rules": "75e72fb99f8c",
+   "hints": "c040a67e2e",
+   "asked": "2026-12-02"
+  },
+  "Credit by Exam: Elementary American Sign Language I": {
+   "raw_title": "Credit by Exam: Elementary American Sign Language I",
+   "unified_title": "Elementary American Sign Language 1",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.93,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "language-levels",
+    "brand-family"
+   ],
+   "_notes": "Hint mended: the Roman 'I' becomes Arabic '1', which joins the existing house family.",
+   "rules": "75e72fb99f8c",
+   "hints": "31634afa10",
+   "asked": "2026-12-02"
   },
   "Credit by Exam: Introduction to Criminal Justice": {
    "raw_title": "Credit by Exam: Introduction to Criminal Justice",
@@ -12828,6 +12923,24 @@
    "rules": "e9d6bb7f8641",
    "hints": "4f53cda18c",
    "asked": "2026-10-31"
+  },
+  "DRE Real Estate Salesperson License (Post Jan. 2024)": {
+   "raw_title": "DRE Real Estate Salesperson License (Post Jan. 2024)",
+   "unified_title": "California Real Estate Salesperson License",
+   "issuing_agency": "California Department of Real Estate (DRE)",
+   "training_agency": null,
+   "confidence_title": 0.95,
+   "confidence_issuer": 0.97,
+   "confidence_trainer": 0.9,
+   "procedures": [
+    "brand-family",
+    "Rule 3",
+    "Rule 6"
+   ],
+   "_notes": "The version note '(Post Jan. 2024)' is stripped per Rule 3. Joins the existing house family.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-02"
   },
   "DRON 130 F Aerial Mapping and Photogrammetry- Credit by Exam": {
    "raw_title": "DRON 130 F Aerial Mapping and Photogrammetry- Credit by Exam",
@@ -16090,6 +16203,25 @@
    "hints": "4f53cda18c",
    "asked": "2026-10-31"
   },
+  "Hazardous Waste & Emergency Response": {
+   "raw_title": "Hazardous Waste & Emergency Response",
+   "unified_title": "Hazardous Waste Operations and Emergency Response",
+   "issuing_agency": "American Council on Education (ACE)",
+   "training_agency": "U.S. Armed Forces",
+   "confidence_title": 0.65,
+   "confidence_issuer": 0.7,
+   "confidence_trainer": 0.65,
+   "procedures": [
+    "Rule 6",
+    "Rule 7",
+    "mechanism-collapses",
+    "Rule 8c"
+   ],
+   "_notes": "This is a military-type CPL, so ACE/JST is assumed. It is likely military HAZWOPER training. It is not joined to OSHA's HAZWOPER family because a military course credit is not an OSHA card. A curator may merge.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-02"
+  },
   "Hazmat 1st Respond Awareness": {
    "raw_title": "Hazmat 1st Respond Awareness",
    "unified_title": "First Responder Awareness",
@@ -16106,6 +16238,24 @@
    "rules": "e9d6bb7f8641",
    "hints": "4f53cda18c",
    "asked": "2026-10-31"
+  },
+  "Health & Wellness Military": {
+   "raw_title": "Health & Wellness Military",
+   "unified_title": "Personal Health and Wellness (Military)",
+   "issuing_agency": "American Council on Education (ACE)",
+   "training_agency": "U.S. Armed Forces",
+   "confidence_title": 0.8,
+   "confidence_issuer": 0.8,
+   "confidence_trainer": 0.7,
+   "procedures": [
+    "brand-family",
+    "join-when-likely-one",
+    "Rule 7"
+   ],
+   "_notes": "Joins the existing house family for military health and wellness credit. ACE is used as the JST evaluator and the branch is unknown.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-02"
   },
   "Health Science and Workplace Safety HS-LEUSD": {
    "raw_title": "Health Science and Workplace Safety HS-LEUSD",
@@ -23191,6 +23341,24 @@
    "_notes": null,
    "rules": "575c290d755b",
    "asked": "2026-10-18"
+  },
+  "Linux Operating System and Apache Web Server - CompTIA": {
+   "raw_title": "Linux Operating System and Apache Web Server - CompTIA",
+   "unified_title": "CompTIA Linux+",
+   "issuing_agency": "CompTIA",
+   "training_agency": null,
+   "confidence_title": 0.72,
+   "confidence_issuer": 0.9,
+   "confidence_trainer": 0.85,
+   "procedures": [
+    "brand-family",
+    "join-when-likely-one",
+    "Rule 4"
+   ],
+   "_notes": "A CompTIA industry cert on Linux most plausibly means Linux+. The Apache Web Server wording is not a CompTIA exam name, so this needs review.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-02"
   },
   "MC-1728-0012 Military Police Basic": {
    "raw_title": "MC-1728-0012 Military Police Basic",

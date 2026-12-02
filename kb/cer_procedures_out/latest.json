@@ -1,12 +1,12 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-11-30T20:35:02Z",
+ "_generated_at": "2026-12-02T05:03:49Z",
  "procedures_hash": "75e72fb99f8c",
- "queue": 0,
+ "queue": 12,
  "saved_not_folded": 0,
- "waiting": 0,
- "proposed": 0,
- "needs_you_count": 0,
+ "waiting": 12,
+ "proposed": 10,
+ "needs_you_count": 7,
  "not_yet_asked": 0,
  "fold_held": 0,
  "procedures": [
@@ -21,9 +21,14 @@
     "words": "it would be helpful to have a procedure that pre-seeds the common exhibit titles and issuing agencies -- all the APs should be an easy win, right?",
     "skill": "Rule 5d"
    },
-   "settled": 0,
-   "held": 0,
-   "sample": []
+   "settled": 3,
+   "held": 2,
+   "sample": [
+    [
+     "AP Physics",
+     "AP Physics"
+    ]
+   ]
   },
   {
    "id": "statewide-catalog",
@@ -111,9 +116,18 @@
     "words": "Sam's Cx procedure: CCN title, then C-ID, then the course's own title",
     "skill": "Rule 5c"
    },
-   "settled": 0,
-   "held": 0,
-   "sample": []
+   "settled": 3,
+   "held": 2,
+   "sample": [
+    [
+     "FIRETEC 1: Emergency Services HSA",
+     "Principles of Emergency Services"
+    ],
+    [
+     "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA",
+     "Principles of Fire and Emergency Services Safety & Survival"
+    ]
+   ]
   },
   {
    "id": "high-school-rop",
@@ -202,7 +216,7 @@
     "words": "Many exhibits use I, II, III and I skipped adjusting some of those to 1,2,3 for consistency.",
     "skill": "Rule 5h"
    },
-   "settled": 0,
+   "settled": 1,
    "held": 0,
    "sample": []
   },
@@ -217,7 +231,7 @@
     "words": "look for beginning labels that should be elementary (our canonical term for 1,2 or 1A,1B and intermediate should be often 2,3 or 2A,2B",
     "skill": "Rule 5h"
    },
-   "settled": 0,
+   "settled": 1,
    "held": 0,
    "sample": []
   },
@@ -233,7 +247,7 @@
     "skill": "Rule 8c"
    },
    "settled": 0,
-   "held": 0,
+   "held": 2,
    "sample": []
   },
   {
@@ -248,7 +262,7 @@
     "skill": null
    },
    "settled": 0,
-   "held": 0,
+   "held": 2,
    "sample": []
   },
   {
@@ -261,11 +275,130 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 0,
-   "held": 0,
-   "sample": []
+   "settled": 2,
+   "held": 7,
+   "sample": [
+    [
+     "Credit by Exam: Elementary American Sign Language I",
+     "Elementary American Sign Language 1"
+    ],
+    [
+     "DRE Real Estate Salesperson License (Post Jan. 2024)",
+     "California Real Estate Salesperson License"
+    ]
+   ]
   }
  ],
- "classifier_run": null,
- "needs_you": []
+ "classifier_run": {
+  "calls": 1,
+  "answered": 1,
+  "errors": [],
+  "cost_usd": 0.44,
+  "spend": {
+   "estimate_usd": 5.85,
+   "limit_usd": 40.0,
+   "calls_priced": 1,
+   "asked": 9,
+   "remaining": 0,
+   "ceiling_usd": 40.0,
+   "charge_usd": 0.43966,
+   "in_flight_usd": 0.0,
+   "stopped": false,
+   "sent": 1,
+   "posts_held": 0
+  }
+ },
+ "needs_you": [
+  {
+   "raw_title": "Adult Nursing Laboratory Military CPL",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Adult Nursing Laboratory",
+    "issuer": "American Council on Education (ACE)",
+    "confidence": 0.75,
+    "note": "Military CPL; 'Military CPL' stripped. ACE is assumed as the JST evaluator and the branch is unknown. No house family matches, so this is a new title."
+   },
+   "colleges": [
+    "Southwestern College"
+   ]
+  },
+  {
+   "raw_title": "Adult Nursing Military",
+   "why": "the classifier is unsure (0.75)",
+   "proposal": {
+    "title": "Adult Nursing",
+    "issuer": "American Council on Education (ACE)",
+    "confidence": 0.75,
+    "note": "Military CPL; the 'Military' suffix is stripped. ACE is assumed as the JST evaluator and the branch is unknown. Kept apart from the Adult Nursing Laboratory row because lab and theory are separate courses."
+   },
+   "colleges": [
+    "Southwestern College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam-- CFPL ABT 131",
+   "why": "the classifier's title has a course code left in",
+   "proposal": {
+    "title": "Agricultural Business and Technology (ABT 131)",
+    "issuer": "California Community Colleges",
+    "confidence": 0.45,
+    "note": "The cx hint 'CFPL ABT 131' is set aside because it is code-only. The Hartnell COCI course title for ABT 131 could not be confirmed, so the discipline/code fallback is used. The meaning of CFPL is unclear. A curator should look up the course title."
+   },
+   "colleges": [
+    "Hartnell College"
+   ]
+  },
+  {
+   "raw_title": "Credit by Exam-- CFPL ABT 134",
+   "why": "the classifier's title has a course code left in",
+   "proposal": {
+    "title": "Agricultural Business and Technology (ABT 134)",
+    "issuer": "California Community Colleges",
+    "confidence": 0.45,
+    "note": "The cx hint 'CFPL ABT 134' is set aside because it is code-only. The Hartnell COCI course title for ABT 134 could not be confirmed, so the discipline/code fallback is used. The meaning of CFPL is unclear. A curator should look up the course title."
+   },
+   "colleges": [
+    "Hartnell College"
+   ]
+  },
+  {
+   "raw_title": "Hazardous Waste & Emergency Response",
+   "why": "the classifier is unsure (0.65)",
+   "proposal": {
+    "title": "Hazardous Waste Operations and Emergency Response",
+    "issuer": "American Council on Education (ACE)",
+    "confidence": 0.65,
+    "note": "This is a military-type CPL, so ACE/JST is assumed. It is likely military HAZWOPER training. It is not joined to OSHA's HAZWOPER family because a military course credit is not an OSHA card. A curator may merge."
+   },
+   "colleges": [
+    "Southwestern College"
+   ]
+  },
+  {
+   "raw_title": "Health & Wellness Military",
+   "why": "the classifier is unsure (0.80)",
+   "proposal": {
+    "title": "Personal Health and Wellness (Military)",
+    "issuer": "American Council on Education (ACE)",
+    "confidence": 0.8,
+    "note": "Joins the existing house family for military health and wellness credit. ACE is used as the JST evaluator and the branch is unknown."
+   },
+   "colleges": [
+    "Southwestern College"
+   ]
+  },
+  {
+   "raw_title": "Linux Operating System and Apache Web Server - CompTIA",
+   "why": "the classifier is unsure (0.72)",
+   "proposal": {
+    "title": "CompTIA Linux+",
+    "issuer": "CompTIA",
+    "confidence": 0.72,
+    "note": "A CompTIA industry cert on Linux most plausibly means Linux+. The Apache Web Server wording is not a CompTIA exam name, so this needs review."
+   },
+   "colleges": [
+    "Southwestern College"
+   ]
+  }
+ ]
 }

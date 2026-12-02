@@ -1,7 +1,15 @@
 {
  "schema": 1,
- "colleges": [],
+ "colleges": [
+  "Hartnell College",
+  "Rio Hondo College",
+  "Santa Barbara City College",
+  "Southwestern College"
+ ],
  "courses": {
-
+  "ENVS M1052": {"1": [["ET 230", "Safety and Emergency Response", 4]], "3": [["EHMT 230", "Safety and Emergency Response", 4]]},
+  "ITIS M1529": {"2": [["CIS 224", "Apache Web Server Administration", 2]], "3": [["CIS 109", "LINUX OPERATING SYSTEM AND APACHE WEB SERVER", 6]]},
+  "NRSR M10IB": {"3": [["ADN 221L", "Adult Nursing Laboratory", 4]]},
+  "NRSR M10IC": {"3": [["ADN 221", "ADULT NURSING", 5]]}
  }
 }

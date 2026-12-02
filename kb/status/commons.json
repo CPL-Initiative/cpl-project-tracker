@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-02T03:36:23Z",
+ "written_at": "2026-12-02T05:04:05Z",
  "rows": [
   {
    "key": "requirements",
@@ -102,6 +102,14 @@
    ],
    "issues": [
     {
+     "n": 7,
+     "words": "titles held for a person",
+     "owner": "a curator (the classifier is unsure 5, the classifier's title has a course code left in 2)",
+     "carry": "unsure",
+     "open": "#exhibits/held",
+     "error": null
+    },
+    {
      "n": 600,
      "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
      "owner": "the subject fill, then a curator (kb/exhibit_subject_out/worklist.json)",
@@ -142,7 +150,7 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-11-28T18:57:19Z",
+    "at": "2026-12-02T05:03:51Z",
     "every_hours": 24
    },
    "facts": {
@@ -155,7 +163,7 @@
     "confirmed": 1582,
     "records": 3347,
     "records_stamped": 2577,
-    "saved_at": "2026-11-25T18:16:01Z",
+    "saved_at": "2026-12-02T05:03:51Z",
     "fold_at": "2026-11-28T18:57:19Z",
     "map_titles": 5455,
     "unclassified": 12,
@@ -346,7 +354,7 @@
    ],
    "machine": {
     "what": "the worklist build, last changed",
-    "at": "2026-12-02T03:23:43Z",
+    "at": "2026-12-02T03:36:27Z",
     "every_hours": null
    },
    "facts": {
@@ -688,6 +696,14 @@
     "key": "unsure",
     "items": [
      {
+      "ref": "exhibit",
+      "title": "Common Exhibit Reference",
+      "n": 7,
+      "words": "titles held for a person",
+      "owner": "a curator (the classifier is unsure 5, the classifier's title has a course code left in 2)",
+      "open": "#exhibits/held"
+     },
+     {
       "ref": "course",
       "title": "Common Course Reference",
       "n": 14,
@@ -776,15 +792,6 @@
   ],
   "stalled": [
    {
-    "ref": "exhibit",
-    "title": "Common Exhibit Reference",
-    "kind": "stopped",
-    "what": "the saving run and the fold",
-    "since": "2026-11-28T18:57:19Z",
-    "every_hours": 24,
-    "open": "#exhibits"
-   },
-   {
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
@@ -826,35 +833,35 @@
    "procedures": [
     {
      "name": "classifier",
-     "placed": 980,
+     "placed": 982,
      "untouched": 903,
      "kept": 4,
      "renamed": 54,
      "moved": 0,
      "by_procedure": 19,
-     "left": 0,
+     "left": 2,
      "looked": 58
     },
     {
      "name": "brand-family",
-     "placed": 249,
+     "placed": 250,
      "untouched": 242,
      "kept": 0,
      "renamed": 2,
      "moved": 0,
      "by_procedure": 5,
-     "left": 0,
+     "left": 1,
      "looked": 2
     },
     {
      "name": "course-identity",
-     "placed": 201,
+     "placed": 203,
      "untouched": 172,
      "kept": 0,
      "renamed": 29,
      "moved": 0,
      "by_procedure": 0,
-     "left": 0,
+     "left": 2,
      "looked": 29
     },
     {
@@ -914,13 +921,13 @@
     }
    ],
    "total": {
-    "placed": 1508,
+    "placed": 1513,
     "untouched": 1370,
     "kept": 23,
     "renamed": 91,
     "moved": 0,
     "by_procedure": 24,
-    "left": 0,
+    "left": 5,
     "looked": 114
    }
   },

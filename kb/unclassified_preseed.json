@@ -1,12 +1,138 @@
 {
  "_about": "Pre-fills for the CER's unclassified titles, written each night by kb/_cer_procedures.py from the procedures in kb/cer_procedures.json and the classifier. credential_reference.js pre-fills each row. A pre-fill no reason holds is also saved to kb_curation under its procedure's cohort (Open Asks Sheet 94 card 2, 2026-10-18); a held one waits for the curator's Save. Rows with a saved assignment are never here.",
- "_generated_at": "2026-11-30T20:35:02Z",
- "_queue_count": 0,
+ "_generated_at": "2026-12-02T05:03:49Z",
+ "_queue_count": 12,
  "_counts": {
-  "staged": 0,
-  "needs_you": 0,
+  "staged": 10,
+  "needs_you": 7,
   "not_yet_asked": 0
  },
  "_residual": [],
- "staged": {}
+ "staged": {
+  "AP Physics": {
+   "title": "AP Physics",
+   "issuer": "College Board",
+   "via": "family",
+   "confidence": 0.8,
+   "note": "Matched the existing house family 'AP Physics'; issuer from the curated credential KB.",
+   "procedure": "brand-family"
+  },
+  "Adult Nursing Laboratory Military CPL": {
+   "title": "Adult Nursing Laboratory",
+   "issuer": "American Council on Education (ACE)",
+   "via": "classifier",
+   "confidence": 0.75,
+   "note": "Military CPL; 'Military CPL' stripped. ACE is assumed as the JST evaluator and the branch is unknown. No house family matches, so this is a new title.",
+   "procedure": "classifier",
+   "rests_on": [
+    "Rule 1",
+    "Rule 2",
+    "Rule 6",
+    "Rule 7",
+    "mechanism-collapses"
+   ],
+   "trainer": "U.S. Armed Forces"
+  },
+  "Adult Nursing Military": {
+   "title": "Adult Nursing",
+   "issuer": "American Council on Education (ACE)",
+   "via": "classifier",
+   "confidence": 0.75,
+   "note": "Military CPL; the 'Military' suffix is stripped. ACE is assumed as the JST evaluator and the branch is unknown. Kept apart from the Adult Nursing Laboratory row because lab and theory are separate courses.",
+   "procedure": "classifier",
+   "rests_on": [
+    "Rule 1",
+    "Rule 2",
+    "Rule 6",
+    "Rule 7"
+   ],
+   "trainer": "U.S. Armed Forces"
+  },
+  "Credit by Exam: Elementary American Sign Language I": {
+   "title": "Elementary American Sign Language 1",
+   "issuer": "California Community Colleges",
+   "via": "classifier",
+   "confidence": 0.92,
+   "note": "Hint mended: the Roman 'I' becomes Arabic '1', which joins the existing house family.",
+   "procedure": "classifier",
+   "rests_on": [
+    "course-identity",
+    "Rule 5c",
+    "arabic-level-numerals",
+    "language-levels",
+    "brand-family"
+   ]
+  },
+  "DRE Real Estate Salesperson License (Post Jan. 2024)": {
+   "title": "California Real Estate Salesperson License",
+   "issuer": "California Department of Real Estate (DRE)",
+   "via": "classifier",
+   "confidence": 0.95,
+   "note": "The version note '(Post Jan. 2024)' is stripped per Rule 3. Joins the existing house family.",
+   "procedure": "classifier",
+   "rests_on": [
+    "brand-family",
+    "Rule 3",
+    "Rule 6"
+   ]
+  },
+  "FIRETEC 1: Emergency Services HSA": {
+   "title": "Principles of Emergency Services",
+   "issuer": "California Community Colleges",
+   "via": "identity",
+   "confidence": 0.8,
+   "note": "Rule 5c: the college's own title for FIRETEC 1; issuer = CCC.",
+   "procedure": "course-identity"
+  },
+  "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA": {
+   "title": "Principles of Fire and Emergency Services Safety & Survival",
+   "issuer": "California Community Colleges",
+   "via": "identity",
+   "confidence": 0.8,
+   "note": "Rule 5c: the college's own title for FIRETEC 9; issuer = CCC.",
+   "procedure": "course-identity"
+  },
+  "Hazardous Waste & Emergency Response": {
+   "title": "Hazardous Waste Operations and Emergency Response",
+   "issuer": "American Council on Education (ACE)",
+   "via": "classifier",
+   "confidence": 0.65,
+   "note": "This is a military-type CPL, so ACE/JST is assumed. It is likely military HAZWOPER training. It is not joined to OSHA's HAZWOPER family because a military course credit is not an OSHA card. A curator may merge.",
+   "procedure": "classifier",
+   "rests_on": [
+    "Rule 6",
+    "Rule 7",
+    "mechanism-collapses",
+    "Rule 8c"
+   ],
+   "trainer": "U.S. Armed Forces"
+  },
+  "Health & Wellness Military": {
+   "title": "Personal Health and Wellness (Military)",
+   "issuer": "American Council on Education (ACE)",
+   "via": "classifier",
+   "confidence": 0.8,
+   "note": "Joins the existing house family for military health and wellness credit. ACE is used as the JST evaluator and the branch is unknown.",
+   "procedure": "classifier",
+   "rests_on": [
+    "brand-family",
+    "join-when-likely-one",
+    "Rule 7"
+   ],
+   "trainer": "U.S. Armed Forces"
+  },
+  "Linux Operating System and Apache Web Server - CompTIA": {
+   "title": "CompTIA Linux+",
+   "issuer": "CompTIA",
+   "via": "classifier",
+   "confidence": 0.72,
+   "note": "A CompTIA industry cert on Linux most plausibly means Linux+. The Apache Web Server wording is not a CompTIA exam name, so this needs review.",
+   "procedure": "classifier",
+   "rests_on": [
+    "brand-family",
+    "join-when-likely-one",
+    "Rule 4"
+   ]
+  }
+ }
 }
