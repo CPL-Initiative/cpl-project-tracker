@@ -1961,7 +1961,7 @@
   "award": "A.A- T Degree",
   "shape": "adt",
   "method": "sitemap_page",
-  "coverage": 0.917,
+  "coverage": 1.0,
   "codes_found": [
    "ART12A",
    "ART13",
@@ -1971,6 +1971,7 @@
    "ART70",
    "ART71",
    "ART72",
+   "ARTHC1100",
    "ARTHC1200",
    "PHO1",
    "PHO2"
@@ -1985,11 +1986,13 @@
     "title": 1.0,
     "section": "adt",
     "section_line": "/ studio arts for transfer (aa-t) - aat.sart",
-    "section_fit": 0.4
+    "section_fit": 0.4,
+    "exact": 0
    }
   },
   "listed": 12,
-  "text_chars": 2247
+  "text_chars": 2266,
+  "text_truncated": false
  },
  {
   "control_number": "32529",
@@ -3618,12 +3621,38 @@
   "title": "Environmental Science",
   "award": "A.S. T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ES/requirements-ipyf8",
+   "title": "AST.ES Program | Hartnell College Catalog",
+   "h1": "Hartnell College",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2454,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ES/requirements-ipyf8",
+    "title": "AST.ES Program | Hartnell College Catalog",
+    "h1": "Environmental Science for Transfer (AS-T) associate in science for transfer",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 92
+  }
  },
  {
   "control_number": "43887",
@@ -3844,7 +3873,7 @@
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
   "method": "sitemap_page",
-  "coverage": 0.987,
+  "coverage": 0.994,
   "codes_found": [
    "ABT53",
    "ABT90",
@@ -3858,6 +3887,7 @@
    "ANT20",
    "ART10",
    "ART19",
+   "ARTHC1100",
    "ARTHC1200",
    "AST1",
    "AST1L",
@@ -4014,10 +4044,12 @@
     "title": 1.0,
     "section": null,
     "section_line": null,
-    "section_fit": 0.0
+    "section_fit": 0.0,
+    "exact": 0
    }
   },
   "listed": 159,
-  "text_chars": 10411
+  "text_chars": 11019,
+  "text_truncated": false
  }
 ]
