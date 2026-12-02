@@ -1,0 +1,55 @@
+{
+ "what": "supabase-migrate: one committed SQL file applied through the Management API",
+ "file": "kb/migrations/2026-12-02_s764_ccsf_hlth_save.sql",
+ "name": "s764_ccsf_hlth_save",
+ "version": "20261202195540",
+ "sha256": "a20b23f0b737160677ac7d595b3ec2a7de3be17a0e5da8ec4655df8ee22a853d",
+ "run": "46956941361",
+ "project": "work-plan",
+ "project_ref": "hvuwhnbuahrtptokpqfh",
+ "nets": {
+  "one_transaction": true,
+  "declared_rows": {
+   "public.kb_curation": 1
+  },
+  "rewrites": [],
+  "backup_tables": {
+   "public.kb_curation": "public.kb_curation_backup_m20261202195540"
+  },
+  "note": "a backup table with no rows is dropped; one that holds rows is the undo's source",
+  "declared_max": {
+   "public.kb_curation": {
+    "max": 1,
+    "key": [
+     "course_id",
+     "field"
+    ],
+    "literal_rows": 1
+   }
+  },
+  "max_note": "add-only: any count from 0 to the max loads; each skipped row is named with its reason under load.skipped; rows past the max went to public.load_overflow, never the live table, and are named under load.overflow"
+ },
+ "status": 201,
+ "response": "[{\"migrate_report\":{\"max\":{\"public.kb_curation\":1},\"loaded\":{\"public.kb_curation\":1},\"skipped\":[],\"inserted\":[{\"key\":{\"field\":\"subject_decision\",\"course_id\":\"SUBJ:city_of_san_francisco|HLTH|nc:short-term-vocational\"},\"table\":\"public.kb_curation\"}],\"overflow\":[]}}]",
+ "load": {
+  "max": {
+   "public.kb_curation": 1
+  },
+  "loaded": {
+   "public.kb_curation": 1
+  },
+  "skipped": [],
+  "inserted": [
+   {
+    "key": {
+     "field": "subject_decision",
+     "course_id": "SUBJ:city_of_san_francisco|HLTH|nc:short-term-vocational"
+    },
+    "table": "public.kb_curation"
+   }
+  ],
+  "overflow": []
+ },
+ "ledger_status": 201,
+ "ledger_response": "[]"
+}

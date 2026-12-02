@@ -108,6 +108,10 @@ EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1851,)
 # Moorpark 32564 English on 44794 and 44795, English as a Second Language: Advanced Writing and Communication and
 # Reading and Writing Skills for College.
 EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1854,)
+# S764 (the land of the S763 night's three held colleges, Citrus, Moreno Valley and Hartnell, 2026-12-02) files two
+# more of the same class, a title inside a longer title, both at Citrus: 40286 Customer Service on 40287 Customer
+# Service and Call Center's and on 40288 Customer Service for Retail's newly filed pages.
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1856,)
 WRONG =[("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
 # The 2.0 degree's page Coastline's reconcile entry pins for 43057 (site_pages), where paid read 46119872022 filed it.
 COAST_PIN = ("https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"

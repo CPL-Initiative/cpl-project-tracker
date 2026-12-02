@@ -191,7 +191,7 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   await x.M.boot(); await settle();
   const groups = {};
   Array.from(x.d.querySelectorAll(".cmf-group")).forEach((g) => { groups[txt(g.querySelector(".cmf-group-h"))] = Array.from(g.querySelectorAll(".cmf-card")).map((c) => c.getAttribute("data-key")).join(","); });
-  check("(4) ⭐ each card under its own header", groups.Collect === "colleges,programs,courses-data,cdc" && groups.Curate === "subjects,courses,exhibit,credentials,cr" && groups.Connect === "interconnect", JSON.stringify(groups));
+  check("(4) ⭐ each card under its own header", groups.Collect === "colleges,programs,courses-data" && groups.Curate === "subjects,courses,exhibit,credentials,cr" && groups.Connect === "interconnect", JSON.stringify(groups));
   check("(4) the headers are larger than the cards' titles", /\.cmf-group-h \{[^}]*font-size:clamp\(1\.35rem/.test(SRC) && /\.cmf-card-t \{[^}]*font-size:1\.25rem/.test(SRC));
 
   // ── (5) the Plan ──
@@ -261,9 +261,9 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   await x.M.boot(); await settle();
   check("⭐ the rendered page never names COBIx or Sky", !/COBIx|\bSky\b/.test(txt(x.d.querySelector(".cmf"))), (txt(x.d.querySelector(".cmf")).match(/.{40}(COBIx|\bSky\b).{20}/) || [""])[0]);
 
-  // ── (8) College Data Collection ──
-  const cdc = x.d.getElementById("cmf-card-cdc"), X = x.w.CPL_COMMONS_DATA, CM = X.model(BASE["kb/status/commons_data.json"]);
-  check("(8) ⭐ the card's link reads Open College Data Collection", cdc && txt(cdc.querySelector(".cmf-links a")) === "Open College Data Collection" && cdc.querySelector(".cmf-links a").getAttribute("href") === "#collect");
+  // ── (8) College Data Collection, folded into the Colleges and catalogs card (Sam's card goals, 2026-12-02) ──
+  const cdc = x.d.getElementById("cmf-card-colleges"), X = x.w.CPL_COMMONS_DATA, CM = X.model(BASE["kb/status/commons_data.json"]);
+  check("(8) ⭐ the folded checks link Open College Data Collection", cdc && Array.from(cdc.querySelectorAll(".cmf-act a")).some((l) => txt(l) === "Open College Data Collection" && l.getAttribute("href") === "#collect") && !x.d.getElementById("cmf-card-cdc"));
   const lineLis = Array.from(cdc.querySelectorAll(".cmf-cdc-lines li"));
   check("(8) one line per dataset: catalogs, course outlines, credentials", lineLis.map((l) => l.getAttribute("data-dataset")).join(",") === "catalogs,outlines,credentials");
   const countLinks = Array.from(cdc.querySelectorAll('.cmf-cdc-lines a[href^="#collect/"]'));

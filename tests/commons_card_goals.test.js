@@ -1,0 +1,172 @@
+// Every CPL Commons card states what 100% means, with its live measures under it, and shows no typed-in figure (Sam,
+// December 2, 2026, relayed by COBIx to session S764; the Collection rule "No typed-in figures: a number on a page is
+// computed from data, or says 'as of' with its source"). The goal text lives in kb/reference/commons_card_goals.json,
+// never in code; commons_front.js computes each measure from a file the page already reads (GOAL_METRICS).
+//
+// WHAT THIS GUARDS (each a way a card would show a number no data backs, or lose its goal):
+//   (G1) ⭐ the typed-in literals are gone from commons_front.js: the CR inventory's settled 2235, Interconnectivity's
+//        "1 of 4", "3 blocked" and its fixed list counts, College Data Collection's "0 of", and the Plan's "1 of 3";
+//        and no card on the drawn page reads 2,235, "1 of 4", "3 blocked" or a "0 of" headline;
+//   (G2) ⭐ every card on the page has a goal in the file and draws "100% means: " with the file's own words, and every
+//        card the file names is a card on the page;
+//   (G3) ⭐ a line the file marks not_measured reads exactly "not measured yet" and carries no digit; a line naming a
+//        measure this page does not know reads the same, never a number;
+//   (G4) ⭐ every measure the file names is one GOAL_METRICS computes (a typo would read "not measured yet" silently);
+//   (G5) ⭐ Interconnectivity counts the integrations list: adding an entry to it moves the headline, the pill, the
+//        datasets check and the goal's Live line, and the registry holds ASSIST, PPM, CVC, the Credential Registry
+//        and eTranscript;
+//   (G6) ⭐ the Programs card and its job share one denominator, the target (Active programs less the COCI-only);
+//   (G7) ⭐ the in-doubt job belongs to the Courses bot, not Common CRs;
+//   (G8) College Data Collection has no card of its own: its checks sit on Colleges and catalogs, whose headline is the
+//        catalogs collected;
+//   (G9) every measured line's figure is a link to the place that holds what it counts;
+//   (G10) ⭐ the Plan counts finished phases from data: every Phase 2 connection live moves "0 of 3" to "1 of 3".
+// Mutations that turn this red: restoring any literal in (G1); deleting a card's goal from the file (G2); drawing a
+// number for a not_measured line (G3); misspelling a metric key (G4); typing the integrations count back in (G5);
+// putting P.active back in the Programs job (G6); moving "doubt" back to Common CRs (G7); restoring the cdc card (G8).
+// Run from repo root: `npm test` (or `node tests/commons_card_goals.test.js`).
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+
+const results = [];
+function check(name, cond, why) { results.push([name, !!cond, why]); }
+function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
+const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+const FRONT = fs.readFileSync("commons_front.js", "utf8");
+const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_front.js", "commons.js"]
+  .map((f) => fs.readFileSync(f, "utf8"));
+const GOALS = J("kb/reference/commons_card_goals.json");
+const INTEG = J("kb/status/cdc_integrations.json");
+const BOTS = J("kb/reference/cobi_area_bots.json");
+
+function load(files) {
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
+    { url: "https://example.org/index.html#commons", runScripts: "dangerously", pretendToBeVisual: true });
+  const w = dom.window, store = {};
+  Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
+  w.Element.prototype.scrollIntoView = function () {};
+  w.HTMLCanvasElement.prototype.getContext = function () { return null; };
+  w.CPL_SESSION = { get: () => null, isFresh: () => true, ensureFresh: () => Promise.resolve(null), authHeaders: (x) => Object.assign({}, x || {}) };
+  w.fetch = function (url) {
+    url = String(url).split("?")[0];
+    const ok = (body) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(clone(body)) });
+    if (/rest\/v1|rpc\//.test(url)) return ok([]);
+    if (files && url in files) return files[url] == null ? Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) }) : ok(files[url]);
+    if (fs.existsSync(url) && fs.statSync(url).isFile()) return ok(J(url));
+    return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
+  };
+  SCRIPTS.forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
+  return { w, d: w.document, M: w.CPL_COMMONS };
+}
+const tick = () => new Promise((r) => setTimeout(r, 0));
+async function settle() { for (let i = 0; i < 40; i++) await tick(); }
+const cardOf = (x, k) => x.d.querySelector('.cmf-card[data-key="' + k + '"]');
+const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k + '"] .cmf-goal-sub[data-metric="' + metric + '"]');
+
+(async function () {
+  /* ── (G1) the literals, in the source ── */
+  const gone = [["the CR inventory's settled 2235", /settled:\s*2235|2,235/], ["Interconnectivity's \"1 of 4\"", /big:\s*"1 of 4"|figOf\(1,\s*" of 4"\)|meterOf\(1,\s*4,/],
+    ["Interconnectivity's \"3 blocked\"", /pill:\s*"3 blocked"|figOf\(3,\s*" blocked"\)/], ["the fixed API and priority counts", /figOf\(4,\s*" to reach"\)|figOf\(3,\s*" in progress"\)/],
+    ["College Data Collection's \"0 of\"", /big:\s*"0 of "/], ["the Plan's \"1 of 3\"", /big:\s*"1 of 3"/]];
+  gone.forEach((g) => check("(G1) ⭐ commons_front.js holds no " + g[0], !g[1].test(FRONT), (FRONT.match(g[1]) || [""])[0]));
+
+  let x = load();
+  await x.M.boot(); await settle();
+  const cards = Array.from(x.d.querySelectorAll(".cmf-card[data-key]"));
+  const page = txt(x.d.querySelector(".cmf"));
+  check("(G1) ⭐ the drawn page reads no 2,235 and no \"1 of 4\"", !/2,235|\b1 of 4\b/.test(page), (page.match(/.{40}(2,235|\b1 of 4\b).{20}/) || [""])[0]);
+  check("(G1) no card's pill reads a typed-in blocked count", cards.every((c) => !/^\d+ blocked$/.test(txt(c.querySelector(".cmf-pill")))), cards.map((c) => txt(c.querySelector(".cmf-pill"))).join(" | "));
+
+  /* ── (G2) a goal on every card, in the file's words ── */
+  const keys = cards.map((c) => c.getAttribute("data-key"));
+  const named = Object.keys(GOALS.cards);
+  check("(G2) ⭐ every card the goals file names is on the page, and every card on the page is in the file", named.slice().sort().join() === keys.slice().sort().join(), named.join() + " vs " + keys.join());
+  const noGoal = cards.filter((c) => { const g = GOALS.cards[c.getAttribute("data-key")]; return !g || txt(c.querySelector(".cmf-goal-l")) !== "100% means: " + g.goal; });
+  check("(G2) ⭐ every card draws 100% means: and the file's goal, word for word", !noGoal.length, noGoal.map((c) => c.getAttribute("data-key")).join());
+  const lineCount = cards.every((c) => c.querySelectorAll(".cmf-goal-sub").length === (GOALS.cards[c.getAttribute("data-key")].lines || []).length);
+  check("(G2) every card draws one line per measure the file names", lineCount);
+  check("(G2) the goal shows while a card is folded: it sits outside the folding body", cards.every((c) => !c.querySelector(".cmf-x .cmf-goal")));
+
+  /* ── (G3) not measured yet ── */
+  const nm = Array.from(x.d.querySelectorAll(".cmf-goal-nm"));
+  const nmWant = named.reduce((n, k) => n + (GOALS.cards[k].lines || []).filter((l) => l.not_measured).length, 0);
+  check("(G3) ⭐ every not_measured line draws, " + nmWant + " of them", nm.length === nmWant, nm.length);
+  check("(G3) ⭐ each reads exactly \"not measured yet\", with no digit on its line", nm.every((li) => txt(li.querySelector(".cmf-goal-v")) === "not measured yet" && !/\d/.test(txt(li))),
+    nm.filter((li) => !(txt(li.querySelector(".cmf-goal-v")) === "not measured yet" && !/\d/.test(txt(li)))).map(txt).join(" | "));
+  const odd = clone(GOALS);
+  odd.cards.cr.lines.push({ label: "A measure this page has never heard of", metric: "no_such_metric" });
+  const y = load({ "kb/reference/commons_card_goals.json": odd });
+  await y.M.boot(); await settle();
+  const unknown = goalLine(y, "cr", "no_such_metric");
+  check("(G3) ⭐ a measure the page does not know reads \"not measured yet\", never a number", unknown && txt(unknown.querySelector(".cmf-goal-v")) === "not measured yet" && !/\d/.test(txt(unknown)), txt(unknown));
+  const none = load({ "kb/reference/commons_card_goals.json": null });
+  await none.M.boot(); await settle();
+  check("(G3) with no goals file the page still draws every card, with no goal line", none.d.querySelectorAll(".cmf-card[data-key]").length === cards.length && !none.d.querySelector(".cmf-goal"));
+
+  /* ── (G4) every metric is known ── */
+  const known = x.w.CPL_COMMONS_FRONT.GOAL_METRICS || {};
+  const missing = [];
+  named.forEach((k) => (GOALS.cards[k].lines || []).forEach((l) => { if (!l.not_measured && !known[l.metric]) missing.push(k + ":" + l.metric); if (l.not_measured && l.metric) missing.push(k + ":" + l.metric + " (marked not measured)"); }));
+  check("(G4) ⭐ every measure the goals file names is one the page computes", !missing.length, missing.join(", "));
+  const tba = Array.from(x.d.querySelectorAll(".cmf-goal-sub:not(.cmf-goal-nm)")).filter((li) => txt(li.querySelector(".cmf-goal-v")) === "TBA").map((li) => li.getAttribute("data-metric"));
+  check("(G4) with the committed files, a measured line reads TBA only where a live read is needed (the Subjects confidence read)", tba.every((m) => m === "subject_pairs_90"), tba.join());
+
+  /* ── (G5) Interconnectivity counts the list ── */
+  const live = INTEG.integrations.filter((i) => i.status === "live").length, all = INTEG.integrations.length;
+  const ic = cardOf(x, "interconnect");
+  check("(G5) ⭐ the headline is the list's live count", txt(ic.querySelector(".cmf-big")) === live + " of " + all, txt(ic.querySelector(".cmf-big")));
+  check("(G5) the registry holds ASSIST, PPM, CVC, the Credential Registry and eTranscript", ["assist", "ppm", "cvc", "credential_registry", "etranscript"].every((id) => INTEG.integrations.some((i) => i.id === id)));
+  const more = clone(INTEG);
+  more.integrations.push({ id: "fx_new", name: "A dataset added in the test", status: "live", scope: "statewide" });
+  const z = load({ "kb/status/cdc_integrations.json": more });
+  await z.M.boot(); await settle();
+  const iz = cardOf(z, "interconnect");
+  check("(G5) ⭐ one more live entry moves the headline, the datasets check and the goal's Live line",
+    txt(iz.querySelector(".cmf-big")) === (live + 1) + " of " + (all + 1)
+      && new RegExp("^" + (live + 1) + " of " + (all + 1) + " live").test(txt(iz.querySelector('.cmf-check[data-ref="datasets"] .cmf-check-fig')))
+      && iz.querySelectorAll("#cmf-integ-list li").length === all + 1
+      && txt(goalLine(z, "interconnect", "integrations_live") && goalLine(z, "interconnect", "integrations_live").querySelector(".cmf-goal-v")) === (live + 1) + " of " + (all + 1) + " datasets on the integrations list",
+    txt(iz.querySelector(".cmf-big")) + " | " + txt(goalLine(z, "interconnect", "integrations_live")));
+  check("(G5) the pill counts what is not live yet", txt(ic.querySelector(".cmf-pill")) === (all - live) + " not live" && txt(iz.querySelector(".cmf-pill")) === (all - live) + " not live");
+
+  /* ── (G6) one denominator for Programs ── */
+  const progJob = x.d.querySelector('#cmf-jobs-list > li[data-job="programs"] .cmf-job-m');
+  const progSub = txt(cardOf(x, "programs").querySelector(".cmf-subline"));
+  const of = (s) => { const m = /([\d,]+) of ([\d,]+)/.exec(s || ""); return m ? m[1] + "/" + m[2] : null; };
+  const target = /of ([\d,]+)/.exec(txt(cardOf(x, "programs").querySelector(".cmf-big")))[1];
+  check("(G6) ⭐ the Programs job and the card's line under its headline read the same count of the same target", progJob && of(txt(progJob)) === of(progSub) && of(progSub).split("/")[1] === target,
+    txt(progJob) + " | " + progSub + " | target " + target);
+  check("(G6) the job never counts against all Active programs", !/20,282/.test(txt(progJob)), txt(progJob));
+
+  /* ── (G7) the in-doubt job's owner ── */
+  const owner = BOTS.bots.filter((b) => (b.jobs || []).indexOf("doubt") >= 0).map((b) => b.area);
+  check("(G7) ⭐ the in-doubt job belongs to the Courses bot alone", owner.join() === "Courses", owner.join());
+  check("(G7) the page's Write a Bot Prompt for it names Courses", (x.w.CPL_COMMONS_FRONT.botFor("doubt") || {}).area === "Courses");
+
+  /* ── (G8) College Data Collection folded in ── */
+  const col = cardOf(x, "colleges"), CD = J("kb/status/commons_data.json");
+  check("(G8) no College Data Collection card; its checks sit on Colleges and catalogs", !cardOf(x, "cdc") && !!col.querySelector('.cmf-check[data-ref="cdc-catalogs"]') && !!col.querySelector('.cmf-check[data-ref="cdc-outlines"]'));
+  const sw = CD.statewide || {};
+  check("(G8) the Colleges headline is the catalogs collected, from the statewide file", sw.harvested == null || txt(col.querySelector(".cmf-big")) === sw.harvested.toLocaleString("en-US") + " of " + sw.colleges.toLocaleString("en-US"),
+    txt(col.querySelector(".cmf-big")));
+
+  /* ── (G9) a measured figure opens what it counts ── */
+  const bare = Array.from(x.d.querySelectorAll(".cmf-goal-sub:not(.cmf-goal-nm)")).filter((li) => /\d/.test(txt(li.querySelector(".cmf-goal-v"))) && !li.querySelector('.cmf-goal-v a[href^="#"]'));
+  check("(G9) every measured line's figure is a link inside the site", !bare.length, bare.map(txt).join(" | "));
+
+  /* ── (G10) the Plan counts phases from data ── */
+  const plan0 = txt(cardOf(x, "plan").querySelector(".cmf-big"));
+  const done2 = clone(INTEG), ids2 = GOALS.cards.plan.phases[1].integrations;
+  done2.integrations.forEach((i) => { if (ids2.indexOf(i.id) >= 0) i.status = "live"; });
+  const q = load({ "kb/status/cdc_integrations.json": done2 });
+  await q.M.boot(); await settle();
+  check("(G10) ⭐ every Phase 2 connection live moves the Plan's finished count by one", plan0 === "0 of 3" && txt(cardOf(q, "plan").querySelector(".cmf-big")) === "1 of 3"
+    && /^finished/.test(txt(goalLine(q, "plan", "phase_2") && goalLine(q, "plan", "phase_2").querySelector(".cmf-goal-v"))), plan0 + " -> " + txt(cardOf(q, "plan").querySelector(".cmf-big")));
+
+  const failed = results.filter((r) => !r[1]);
+  results.forEach((r) => console.log((r[1] ? "PASS " : "FAIL ") + r[0] + (r[1] ? "" : "  [" + r[2] + "]")));
+  console.log((results.length - failed.length) + "/" + results.length + " checks passed");
+  process.exit(failed.length ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

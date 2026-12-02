@@ -27,6 +27,17 @@ const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const SRC = { front: fs.readFileSync("commons_front.js", "utf8"), subj: fs.readFileSync("commons_subjects.js", "utf8"), router: fs.readFileSync("commons.js", "utf8") };
 const SCRIPTS = [fs.readFileSync("commons_progress.js", "utf8"), fs.readFileSync("commons_program_records.js", "utf8"), SRC.front, SRC.subj, SRC.router];
 const RULINGS = J("kb/reference/rulings_waiting.json");
+/* S764: since #4082 the pile mint routes a noncredit course by its band's save, so Coastline SPED C022N, the last
+   ruled code the committed held list still showed, is released, and the real files hold no ruled row to mark. The
+   marker checks run on the committed held list plus that one row as it stood before #4082 (CCC000444207, held
+   no_route_gives_a_subj4, ruled DSPN on Dec 1), so they keep a row to mark whatever the nightly sync releases. */
+const HELD_REAL = J("kb/status/held_subject_codes.json");
+const HELD_FIX = JSON.parse(JSON.stringify(HELD_REAL));
+HELD_FIX.codes = HELD_FIX.codes.filter((c) => c.code !== "SPED").concat([{ code: "SPED", key: "SPED", held: 1, pairs: 1, spellings: ["SPED"], printed_names: ["Special Education"],
+  by_reason: { no_route_gives_a_subj4: 1 }, near_entries: [], statewide_vote: null, subject_map: {}, suggestion: null,
+  colleges: [{ college: "Coastline Community College", control_numbers: ["CCC000444207"], held: 1, printed_name: "Special Education",
+    reasons: ["no_route_gives_a_subj4"] }], examples: [{ college: "Coastline Community College", title: "Art" }] }]);
+const FIX = { "kb/status/held_subject_codes.json": HELD_FIX };
 const REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/";
 const ME = { email: "a@rccd.edu", access_token: "tok.en.x", refresh_token: "r" };
 const safeHref = (h) => typeof h === "string" && (/^#[A-Za-z0-9_.~\/-]+$/.test(h) || /^https:\/\//.test(h));
@@ -77,12 +88,12 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
 
 (async function () {
   /* (R1) the real files, no live row */
-  let x = load("#commons");
+  let x = load("#commons", { files: FIX });
   await x.M.boot(); await settle();
   const want = metric(x, "held");
-  const m1 = /^2 local codes; a decision frees 2 courses for an M-ID; (\d+) more ruled Dec 1, waiting to apply$/.exec(want || "");
+  const m1 = /^1 local code; a decision frees 1 course for an M-ID; (\d+) more ruled Dec 1, waiting to apply$/.exec(want || "");
   const N = m1 ? Number(m1[1]) : -1;
-  check("(R1) ⭐ job 1 reads 2 codes and 2 courses, N more ruled Dec 1 and waiting to apply", N >= 1 && N <= 21, want);
+  check("(R1) ⭐ job 1 reads 1 code and 1 course, N more ruled Dec 1 and waiting to apply", N >= 1 && N <= 21, want);
   const R = x.w.CPL_COMMONS_RULINGS;
   check("(R1) every held entry reads waiting while no live row exists", R.list().filter((e) => e.job === "held").every((e) => e.state === "waiting") && R.list().length === RULINGS.rulings.length);
 
@@ -93,21 +104,21 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
   check("(R2) ⭐ the ruled rows in Detailed View carry Sam ruled Dec 1, waiting for COBI to apply", marks.length === N && N >= 1 && marks.every((m) => txt(m) === "Sam ruled Dec 1, waiting for COBI to apply."), marks.length + " " + txt(marks[0]));
   check("(R2) ⭐ each marker links its source, and the link passes safeHref", marks.length && marks.every((m) => { const a = m.querySelector("a"); return a && safeHref(a.getAttribute("href")); }));
   const unruled = Array.from(x.d.querySelectorAll("#cmf-bar tbody tr[data-item]")).filter((tr) => !tr.querySelector(".cmf-ruled")).map((tr) => tr.getAttribute("data-item")).sort();
-  check("(R2) the two rows with no ruling are CCSF's HLTH and Berkeley City's MMDI", unruled.join(",") === "HLTH,MMDI", unruled.join(","));
+  check("(R2) the one row with no ruling is CCSF's HLTH (Berkeley City's MMDI is released by its band save since #4082)", unruled.join(",") === "HLTH", unruled.join(","));
 
   /* (R3) the rows land: applied, no double subtraction */
-  x = load("#commons", { rows: liveRows(false) });
+  x = load("#commons", { rows: liveRows(false), files: FIX });
   await x.M.boot(); await settle();
   const L = x.w.CPL_COMMONS_RULINGS.list();
   check("(R3) ⭐ with a live row for each key, every held entry reads applied", L.filter((e) => e.job === "held").every((e) => e.state === "applied"), L.filter((e) => e.state !== "applied").map((e) => e.item_key).join(","));
-  check("(R3) ⭐ the count does not move and the tail loses waiting", metric(x, "held") === "2 local codes; a decision frees 2 courses for an M-ID; " + N + " more ruled Dec 1", metric(x, "held"));
+  check("(R3) ⭐ the count does not move and the tail loses waiting", metric(x, "held") === "1 local code; a decision frees 1 course for an M-ID; " + N + " more ruled Dec 1", metric(x, "held"));
   check("(R5) a Business row is not the Accounting ruling: those entries stay waiting", L.filter((e) => e.job === "statewide").every((e) => e.state === "waiting"));
 
   /* (R4) every item ruled: the job leaves */
   const more = JSON.parse(JSON.stringify(RULINGS));
   more.rulings.push({ job: "held", item_key: "SUBJ:city_college_of_san_francisco|HLTH|credit", field: "subject_decision", slug: "city_college_of_san_francisco", college: "City College of San Francisco", code: "HLTH", date: "2026-12-01", who: "Sam", words: "t", value: { common_code: "HLTH" }, source: "#commons/subjects/held", replaces: null });
   more.rulings.push({ job: "held", item_key: "SUBJ:berkeley_city|MMDI|credit", field: "subject_decision", slug: "berkeley_city", college: "Berkeley City College", code: "MMDI", date: "2026-12-01", who: "Sam", words: "t", value: { common_code: "MULT" }, source: "#commons/subjects/held", replaces: null });
-  x = load("#commons", { files: { "kb/reference/rulings_waiting.json": more } });
+  x = load("#commons", { files: Object.assign({ "kb/reference/rulings_waiting.json": more }, FIX) });
   await x.M.boot(); await settle();
   check("(R4) a job with every item ruled leaves the list", !job(x, "held") && !!job(x, "titles"), metric(x, "held"));
 
@@ -121,7 +132,7 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
   check("(R5) once the live row reads Accounting, the marker reads applied", ap[0] && ap[0].state === "applied" && txt(x.w.CPL_COMMONS_RULINGS.mark(ap)) === "Sam ruled Dec 1: Accounting. Replaces the Nov 24 Business save.", txt(x.w.CPL_COMMONS_RULINGS.mark(ap)));
 
   /* (R6) a failed live read */
-  x = load("#commons", { restFails: true });
+  x = load("#commons", { restFails: true, files: FIX });
   await x.M.boot(); await settle();
   check("(R6) a failed live read leaves every entry waiting and the list as the files say", x.w.CPL_COMMONS_RULINGS.list().every((e) => e.state === "waiting") && metric(x, "held") === want
     && /HTTP 500/.test(x.w.CPL_COMMONS_RULINGS.RULED.error), metric(x, "held"));
