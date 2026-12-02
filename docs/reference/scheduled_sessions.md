@@ -63,6 +63,15 @@ skip, the standing block, and ends with its own `Spend:` line and counts line. *
 
 ## At the start
 
+**A night run never takes the next number while a session holds the current one (Sam, 2026-12-02, 5:44 AM PT,
+relayed by COBIx).** First, `list_sessions` (without it, the open PRs and `main`'s commits since the handoff): when a
+session that claimed the newest handoff's number and moniker is still running or worked since that handoff, run as
+`S<N>n` (night), claim no moniker, and at the end add a dated section, `## Night run (S<N>n), <date>`, to the end of
+the newest handoff instead of writing `docs/session_<N+1>_handoff.md`; receipts and `cpl_memory` slugs carry `s<N>n`.
+The running session writes the next numbered handoff and names the next moniker. Why: on 2026-12-02 the 06:12Z run
+claimed S763 SkyNoddy beside the day session of that name and wrote `session_764_handoff.md` (#4070, SkyPrion) while
+S763 was still working, so two handoffs raced for one file. The mirror of `d-daytime-session-appends-handoff-s683`.
+
 **Clone light, always (Sam, 2026-11-19).** *"every session and worker clones cpl-project-tracker with git clone
 --filter=blob:none (or --depth=1 when history isn't needed), never a full clone."* This holds for the session, its
 workers and any helper that clones. A full clone downloads every version of every file (about 2 GB); a blob:none
