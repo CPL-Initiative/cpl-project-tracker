@@ -45,10 +45,11 @@
     skills: "kb/reference/industry_credential_skills.json", subjects: "kb/status/local_subject_titles.json",
     held: "kb/status/held_subject_codes.json", readiness: "kb/status/mid_readiness.json", history: "kb/status/commons_history.json", spend: "kb/reference/model_spend_daily.json",
     doubt: "kb/ccr_doubt.json", integ: "kb/status/cdc_integrations.json", bots: "kb/reference/cobi_area_bots.json",
-    hunts: "kb/status/collect_hunts.json" };
+    hunts: "kb/status/collect_hunts.json", goals: "kb/reference/commons_card_goals.json" };
   /* Collect / Curate / Connect, then the Plan (Sam, 2026-11-21, item 4: "check every card sits under the right one"):
-     Credentials and Credit Recommendations are curated references, so they sit under Curate. */
-  var KEYS = ["colleges", "programs", "courses-data", "cdc", "subjects", "courses", "exhibit", "credentials", "cr", "interconnect", "plan"];
+     Credentials and Credit Recommendations are curated references, so they sit under Curate. College Data Collection
+     folded into Colleges and catalogs (Sam's card goals, 2026-12-02, relayed by COBIx), so it has no card of its own. */
+  var KEYS = ["colleges", "programs", "courses-data", "subjects", "courses", "exhibit", "credentials", "cr", "interconnect", "plan"];
   var MIN_DAYS = 5;   /* a pace window needs a count on at least 5 of its days, or its date reads TBA (item 3) */
   var DAYS = 30;   /* the same window as the live College Collections ETA (commons_eta_clock.js, DAYS=30) */
   var REPO = "https://github.com/CPL-Initiative/cpl-project-tracker/issues/";
@@ -69,7 +70,9 @@
   var ASKED = {
     get cociOnly() { return PRG().COCI_ONLY; },   /* COCI-only Active programs: one constant, in commons_program_records.js */
     /* The CR inventory as COBIx counted it on November 19, 2026 (#3533); the card says "as of" that day. */
-    cr: { at: "November 19, 2026", rows: 31055, pairs: 29701, noExhibit: 1354, settled: 2235, rule: 859, ace: 25984, cannot: 1977,
+    /* Sam's card goals (2026-12-02): its settled figure is dropped; settled rows come from the cr_inventory table once it
+       lands, and until then the card counts the wordings the Commons tracks (kb/status/commons.json). */
+    cr: { at: "November 19, 2026", rows: 31055, pairs: 29701, noExhibit: 1354, rule: 859, ace: 25984, cannot: 1977,
       cannotNoExhibit: 1315, cannotTruncated: 593, cannotNoId: 69, crm: 17466, since: "November 4",
       post: { colleges: 19, rows: 139 } },
     /* Active COCI courses with no description, as COBIx counted them on November 19, 2026; no committed file counts
@@ -439,12 +442,13 @@
         sloDoneN: sloRate > 0 ? lastN + Math.ceil(sloLeft / sloRate) : null, objDoneN: objRate > 0 ? lastN + Math.ceil(objLeft / objRate) : null },
       noSubjectWas: noSubjectWas, oldCatalogs: oldCatalogs, newestYear: newestYear,
       credentials: CL, missingMembership: typeof MB.missing === "number" ? MB.missing : null,
-      cards: { ready: course.ready, total: course.total, review: course.needs_review, repair: course.needs_repair, notReady: course.not_ready },
+      cards: { ready: course.ready, total: course.total, review: course.needs_review, repair: course.needs_repair, notReady: course.not_ready,
+        blankDescription: (course.tags || {}).blank_description, unitAnomaly: (course.tags || {}).unit_anomaly },
       exhibits: { stamped: ex.stamped, titles: (ex.titles || 0) + (ex.backlog || 0), person: ex.person, cohort: ex.cohort, backlog: ex.backlog,
         names: ex.credentials, noSubject: ex.no_subject, left: ex.left_map, renamed: ex.review_list, foldAt: ex.fold_at || "" },
       held: { n: held.n, unsure: heldParts ? heldParts[1] : null, issuers: heldParts ? heldParts[2] : null, code: heldParts ? heldParts[3] : null },
       cr: { settled: cr.settled, wordings: cr.wordings, rule: cr.rule_wordings, curator: cr.curator_only, groups: cr.names_to_check,
-        through: cr.decisions_through || "", liveRows: cr.live_rows || 0 },
+        through: cr.decisions_through || "", liveRows: cr.live_rows || 0, rows: cr.rows, settledRows: cr.settled_rows },
       subjects: { settled: subj.settled, of: subj.disciplines },
       /* Step b (S694): the local subject titles the Courses bot drafted from the printed catalogs; null reads TBA. */
       localTitles: LS && LS.totals ? { colleges: LS.totals.colleges, named: LS.totals.named, collegesNamed: LS.totals.colleges_named,
@@ -1341,9 +1345,11 @@
       first: HU.first ? HU.first.college + ": " + HU.first.reason + "." : "The first row on the view.",
       rule: "Per source: paste a URL, name a contact, say it needs a sign-in, or say there is no source.",
       holds: "A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI." });
-    if (P.unread > 0) add({ key: "programs", pillar: "Collect", n: P.unread, to: "#program-requirements/list", name: "Active programs with no record yet",
-      metric: fmt(P.unread) + " of " + fmt(P.active) + " Active programs",
-      counted: "the Programs card: kb/status/program-requirements.json; " + fmt(P.complete) + " of " + fmt(P.active) + " complete, " + fmt(P.gap) + " with a gap noted",
+    /* The Programs card's own denominator (Sam's card goals, 2026-12-02): the target, the Active programs in current
+       catalogs, leaving out those found only on the CO curriculum inventory. */
+    if (P.left > 0) add({ key: "programs", pillar: "Collect", n: P.left, to: "#program-requirements/list", name: "Active programs not collected yet",
+      metric: fmt(P.left) + " of " + fmt(P.target) + " Active programs",
+      counted: "the Programs card: kb/status/program-requirements.json through commons_program_records.js; " + fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target) + " collected (complete, or with a gap noted), the " + fmt(P.cociOnly) + " found only on the CO curriculum inventory left out",
       first: "The whole list; rank by the M-ID cards each unblocks (your Nov 20 work order).",
       rule: "Mostly machine work. You rule only on pins and paid extracts.", holds: "A paid extract waits on your go." });
     if (C && C.top && C.top.n > 0) add({ key: "topfix", pillar: "Collect", n: C.top.n, to: "#collect/fix_" + C.top.key, name: "Catalog reader: colleges the top fix reaches",
@@ -2271,7 +2277,7 @@
      card, whose scores the automatic check writes nightly and whose Assign lists a course at the next build; and the
      College Data Collection states, which change when a session loads what a person handed over. */
   var LIVE_WORDS = {
-    exhibit: "A held title a person names on the Exhibits tab leaves the held count at once and counts as reviewed, with a person’s stamp, while it waits for the nightly build to add it to the reference.",
+    exhibit: "A title a person names on the Exhibits tab counts as reviewed at once, with a person’s stamp, while it waits for the nightly build to add it to the reference.",
     coursesData: "A course handed over leaves the count of outlines a person must find at once, as it leaves Jobs.",
     cr: "Signed in, a wording a curator’s decision names on the Credit Recommendations tab counts as settled at once; signed out, the count is the last receipt’s.",
     programs: "These counts come from the program records, which refresh nightly: a hand-over or a save shows here after the next build.",
@@ -2295,7 +2301,8 @@
   /* The Credit Recommendations card's figures with the live decisions on top (crLive), once they read. */
   function crNow(M) {
     var R = copyOf(M.cr), F = M.crLive;
-    if (F && F.fresh) { R.settled = F.settled; R.wordings = F.wordings; R.rule = F.rule; R.curator = F.curator; R.fresh = F.fresh; }
+    /* The live read counts wordings, not rows: the build's settled-row count no longer matches them, so it reads TBA. */
+    if (F && F.fresh) { R.settled = F.settled; R.wordings = F.wordings; R.rule = F.rule; R.curator = F.curator; R.fresh = F.fresh; R.settledRows = null; }
     return R;
   }
   var CRL = { url: "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/cr_reference_decisions", worklist: "kb/cr_reference_worklist.json",
@@ -2539,6 +2546,7 @@
     if (body) { body.textContent = ""; P.body.forEach(function (c) { body.appendChild(c); }); }
     var sl = art.querySelector(".cmf-subline");
     if (sl && P.sub) sl.parentNode.replaceChild(subline(P.sub), sl);
+    withGoal(M, art);   /* the goal's measures read the same live figures */
   }
   function subjectsLive(M) {
     function draw(X) {
@@ -2575,7 +2583,7 @@
      a job can never disagree; a ruled item has already left its job (PR C1), and a fully ruled job is not open. */
   var JOB_CARD = { held: "subjects", titles: "subjects", doubt: "courses", owed: "courses", nosubj: "exhibit", exhibit: "exhibit",
     skills: "credentials", cor: "colleges", catalogs: "colleges", programs: "programs", terms: "courses-data", hunt: "courses-data",
-    stuck: "cdc", topfix: "cdc", hunts: "cdc", signin: "interconnect" };
+    stuck: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect" };
   function jobCard(it) { return it.card || JOB_CARD[it.key] || null; }
   function cardMarks(items) {
     var by = {};
@@ -2650,12 +2658,12 @@
 
   /* College Data Collection (Sam, 2026-11-21, item 8): one line per dataset, each count a link that opens College Data
      Collection filtered to the colleges it counts; the one fix that reaches the most colleges; the colleges collected
-     this week. The page it opens stays as it is. */
-  function cdcCard(M) {
+     this week. The page it opens stays as it is. Since Sam's card goals (2026-12-02, relayed by COBIx: "Fold College
+     Data Collection into Colleges and catalogs") these are checks on the Colleges and catalogs card, not a card. */
+  function cdcChecks(M) {
     var C = M.cdc;
-    if (!C) return card({ key: "cdc", title: "College Data Collection", pill: "TBA", big: "TBA", rest: [" College Data Collection’s figures"],
-      sub: ["Open College Data Collection", "#collect"],
-      body: [p(["TBA: College Data Collection’s own lists could not be loaded on this page."])], method: [], links: [["Open College Data Collection", "#collect"]] });
+    if (!C) return { checks: [{ ref: "cdc", name: "College Data Collection’s lists", fig: ["TBA"],
+      line: "TBA: College Data Collection’s own lists could not be loaded on this page.", act: [["Open College Data Collection", "#collect"]] }], method: [] };
     var collegeLink = function (c) { return a("#collect/college/" + c.slug, c.name); };
     function line(name, L, ds, etaN, etaNote) {
       return el("li", { "data-dataset": ds }, [el("strong", { text: name + ": " }),
@@ -2678,37 +2686,27 @@
       if (C.moved.length > moved.length) movedKids.push(", and " + fmt(C.moved.length - moved.length) + " more");
     }
     movedKids.push(".");
-    var districts = M.colleges && M.colleges.districts > 1 ? ", in " + fmt(M.colleges.districts) + " districts (" + fmt(M.colleges.districts - 1) + " plus Calbright)" : "";
-    return checksCard({ key: "cdc", list: "#collect", title: "College Data Collection", pill: "In progress",
-      /* Done on all three (its Finished when): credentials are not measured yet (TBA), so no college is done on all
-         three until they are; the line under it gives each dataset's count. */
-      big: "0 of " + fmt(C.all), rest: [" colleges and campuses done on all three (catalogs, course outlines, credentials)"],
-      sub: ["Catalogs " + fmt(C.catalogs.done) + " of " + fmt(C.all) + ", course outlines " + fmt(C.outlines.done) + " of " + fmt(C.all) + ", credentials TBA", "#collect/outlines_stuck"],
-      defs: [["Why", "the Commons collects each college’s catalogs, course outlines and credentials, and each count here is College Data Collection’s own list, so a count and the list it opens agree."],
-        ["Finished when", "every college and campus is done on all three."],
-        ["Scale", fmt(C.all) + " colleges and continuing-education campuses" + districts + "."]],
-      stages: { Collect: [
-        { ref: "catalogs", name: "Catalogs at every college", fig: figOf(C.catalogs.done, " of " + fmt(C.all) + " done"), meter: meterOf(C.catalogs.done, C.all, "colleges and campuses done"),
+    return { checks: [
+        { ref: "cdc-catalogs", name: "Catalogs read in full at every college (College Data Collection)", fig: figOf(C.catalogs.done, " of " + fmt(C.all) + " done"), meter: meterOf(C.catalogs.done, C.all, "colleges and campuses done"),
           extra: [el("ul", { cls: "cmf-cdc-lines" }, [line("Catalogs (programs, PLOs, course requirements)", C.catalogs, "catalogs", C.catalogsEta, "the program-records date reads TBA")]),
             stuckLine("Catalogs", C.catalogs),
             p(C.top ? ["Top fix: " + C.top.what + ", reaching ", a("#collect/fix_" + C.top.key, plural(C.top.n, "college", "colleges")), "."] : ["Top fix: TBA."], "cmf-topfix"),
             el("h4", { cls: "cmf-sub", text: "Colleges that moved this week" }), p(movedKids)],
           act: [["Catalogs stuck", "#collect/catalogs_stuck"], ["Open College Data Collection", "#collect"]] },
-        { ref: "outlines", name: "Course outlines at every college", fig: figOf(C.outlines.done, " of " + fmt(C.all) + " done"), meter: meterOf(C.outlines.done, C.all, "colleges and campuses done"),
+        { ref: "cdc-outlines", name: "Course outlines at every college (College Data Collection)", fig: figOf(C.outlines.done, " of " + fmt(C.all) + " done"), meter: meterOf(C.outlines.done, C.all, "colleges and campuses done"),
           extra: [el("ul", { cls: "cmf-cdc-lines" }, [line("Course outlines (SLOs, objectives, COCI)", C.outlines, "outlines", null, "no dated pace yet")]),
             stuckLine("Course outlines", C.outlines)],
           act: [["Outlines stuck", "#collect/outlines_stuck"], ["Outlines to find by hand", "#collect/slos"]] },
-        { ref: "credentials", name: "Credentials at every college", fig: ["TBA"],
+        { ref: "cdc-credentials", name: "Credentials at every college (College Data Collection)", fig: ["TBA"],
           extra: [el("ul", { cls: "cmf-cdc-lines" }, [el("li", { "data-dataset": "credentials" }, [el("strong", { text: "Credentials (issuer, skills): " }), "TBA, since the College Data Collection file holds no credential count by college. ETA: TBA."])])],
           next: "a count of credentials by college for this line.",
-          act: [["The credential list", "#exhibits/list"]] }] },
-      method: [p(["Each count is College Data Collection’s own list, so a count and the list it opens agree. Catalogs are done when every program in the college’s count passes, and stuck when no catalog is collected or the scout found the catalog blocked. Course outlines are done when SLOs and objectives sit on every course in the college’s Active programs, and stuck when the college’s SLO read has nothing to read or is paused; the reason beside each college is the file’s own. "
+          act: [["The credential list", "#exhibits/list"]] }],
+      method: [p(["Each College Data Collection count is that tab’s own list, so a count and the list it opens agree. Catalogs are done when every program in the college’s count passes, and stuck when no catalog is collected or the scout found the catalog blocked. Course outlines are done when SLOs and objectives sit on every course in the college’s Active programs, and stuck when the college’s SLO read has nothing to read or is paused; the reason beside each college is the file’s own. "
         + "The top fix is the one, of the fixes the file names for programs still to pass, that reaches the most colleges. A college moved this week when its catalog was collected within the last 7 days. "
         + "A stuck college waits on a person or on a fix to our reader; the line under the counts names which, college by college. "
         + "The file counts " + fmt(C.all) + " colleges and continuing-education campuses"
         + (M.colleges && M.colleges.districts > 1 ? ", in " + fmt(M.colleges.districts) + " districts (" + fmt(M.colleges.districts - 1) + " plus Calbright)." : ".")]),
-        p([LIVE_WORDS.cdc])],
-      links: [["Open College Data Collection", "#collect"]] });
+        p([LIVE_WORDS.cdc])] };
   }
 
   /* The Plan (Sam, 2026-11-21, item 5): Phases 1, 2 and 3 of the moonshot, each with what it collects, curates and
@@ -2743,8 +2741,11 @@
         ["Connected", "College curriculum systems, college student information systems, the Chancellor’s Office data lakes, Common Cloud and CCCStart."],
         ["Left", "All five. None is connected yet; access to the data lakes and Common Cloud has been asked for."]])
     ]);
+    /* Sam's card goals (2026-12-02): phases finished, under way and not started, counted against their dates (the goals
+       file's plan.phases), never a typed-in figure. */
+    var PS = phases(M), done = PS.filter(function (s) { return s && s.state === "finished"; }).length, known = PS.length && PS.every(Boolean);
     return card({ key: "plan", title: "Plan", cls: "cmf-plan", pill: "Phase 1 now",
-      big: "1 of 3", rest: [" phases of the moonshot under way: what the Commons collects, curates and connects, and what is left"],
+      big: known ? fmt(done) + " of " + fmt(PS.length) : "TBA", rest: [" phases of the moonshot finished: what the Commons collects, curates and connects, and what is left"],
       sub: ["Phases 2 and 3 are planned: partner files, then live college systems", "#collect/eta"],
       body: [grid],
       method: [p(["The three phases and their datasets are the College Collections Plan’s (the CPL Commons strategic plan, v2 agreed final, November 11, 2026). Phase 1 is everything the Commons collects today; Phases 2 and 3 are the partner and college connections that would change its pace, its cost and the quality of what it holds. The plan names no curation or connection for each phase in those words; the Curated and Connected lines here read each connection’s role from the College Collections ETA. Phase 1’s Left line is this page’s own count; Phases 2 and 3 are not dated."])],
@@ -2757,34 +2758,150 @@
      lanes its tab belongs to). Each card's quick links run in the order of what most needs action: what waits on a
      person or a fix first, then the largest remaining count. Only the Courses and M-IDs card reads a measured
      score, so it alone carries a Settled line (the Subjects scale: settled at 90 or better of 100). */
-  /* The held titles' line on the Exhibit titles card: the live read's count, and the saves waiting on the nightly
-     build, which no one needs to act on. */
-  function heldLine(M, E) {
-    var L = M.heldLive, H = M.held || {};
-    if (!L) return "A held title is one the title-sorting routine left for a person to name"
-      + (H.unsure != null ? " (it is unsure on " + H.unsure + ", a merge would join two issuers on " + H.issuers + ", a course code is left in the title on " + H.code + ")" : "")
-      + "; this count is as of " + stampWords(M.commonsAt) + " until the live read answers.";
-    return "A held title is one the title-sorting routine left for a person to name; a name saved on the Exhibits tab leaves this count at once."
-      + (L.saved.length ? " " + plural(L.saved.length, "saved title waits", "saved titles wait") + " for the nightly build, which adds " + (L.saved.length === 1 ? "it" : "them") + " to the reference; no one needs to act." : "");
+  /* ── Each card's goal (Sam, 2026-12-02, relayed by COBIx to S764: "100% means" on every card, its live metric under
+     it, the goal text in kb/reference/commons_card_goals.json and never in code, every number computed). The file
+     names each line's measure; GOAL_METRICS computes it from a file this page already reads, named beside each. A line
+     the file marks not_measured reads "not measured yet" and carries no number; a measure whose source did not answer
+     reads TBA; a measure this page does not know reads "not measured yet" too, so a new line never invents a figure.
+     Each figure is a link to the place that holds what it counts (a figure card opens what it counts). ── */
+  var NOT_MEASURED = "not measured yet";
+  /* The integrations list (kb/status/cdc_integrations.json, built from kb/cdc_integrations.json): how many are live. */
+  function integCounts(M) {
+    var I = M.integ && Array.isArray(M.integ.integrations) ? M.integ.integrations.filter(Boolean) : null;
+    if (!I) return null;
+    var by = {};
+    I.forEach(function (x) { by[x.status] = (by[x.status] || 0) + 1; });
+    return { live: by.live || 0, of: I.length, by: by, rows: I };
   }
-  /* The saves the nightly build has not carried, each findable by its raw title (COBIx on #3570). */
-  function savedTitles(M) {
-    var L = M.heldLive;
-    if (!L || !L.saved || !L.saved.length) return null;
-    return el("details", { cls: "cmf-method cmf-saved" }, [el("summary", { text: "The saved titles" }),
-      el("ul", { cls: "cmf-saved-list" }, L.saved.map(function (x) { return el("li", { text: x.raw + " is saved as " + x.value }); }))]);
+  function statusWords(by) {
+    return Object.keys(by).filter(function (s) { return s !== "live" && by[s]; }).map(function (s) { return fmt(by[s]) + " " + s; }).join(", ");
+  }
+  /* Hunt rows (kb/status/collect_hunts.json) whose kind starts with a prefix: the rows, and what they free. */
+  function huntRows(M, prefix) {
+    var H = M.huntsFile;
+    if (!H) return null;
+    var rows = H.rows.filter(function (r) { return r && String(r.kind || "").indexOf(prefix) === 0; });
+    return { rows: rows.length, frees: rows.reduce(function (n, r) { return n + ((r.frees && typeof r.frees.n === "number") ? r.frees.n : 0); }, 0) };
+  }
+  /* A phase of the Plan (the goals file's plan.phases): finished, under way or not started. Phase 1 is this page's own
+     remaining work (programs, course SLOs and objectives, the references to curate); a later phase is its connections
+     on the integrations list: all live is finished, any live or in progress is under way. */
+  function phaseState(M, ph) {
+    if (!ph) return null;
+    var dueN = ph.due ? dnum(ph.due) : null;
+    if (ph.measure === "phase_1_left") {
+      var P = M.programs || {}, Co = M.courses || {}, Q = M.curation || { refs: [] };
+      if (P.left == null || Co.sloLeft == null || Co.objLeft == null) return null;
+      var open = P.left + Co.sloLeft + Co.objLeft + Q.refs.filter(function (r) { return !r.done; }).length;
+      return { state: open > 0 ? "under way" : "finished", dueN: dueN };
+    }
+    var I = integCounts(M);
+    if (!I || !Array.isArray(ph.integrations)) return null;
+    var rows = I.rows.filter(function (x) { return ph.integrations.indexOf(x.id) >= 0; });
+    if (!rows.length) return null;
+    var live = rows.filter(function (x) { return x.status === "live"; }).length, moving = rows.filter(function (x) { return x.status === "in progress"; }).length;
+    return { state: live === rows.length ? "finished" : live || moving ? "under way" : "not started", dueN: dueN, live: live, of: rows.length };
+  }
+  function phases(M) { return ((((M.goals || {}).cards || {}).plan || {}).phases || []).map(function (ph) { return phaseState(M, ph); }); }
+  function phaseLine(M, i) {
+    var S = phases(M)[i];
+    if (!S) return null;
+    var days = S.dueN == null ? "" : S.state === "finished" ? "" : "; " + plural(Math.max(0, S.dueN - ptDay(Date.now())), "day", "days") + " to its date";
+    return { text: S.state + (S.of ? " (" + fmt(S.live) + " of " + fmt(S.of) + " connections live)" : "") + days, href: S.of ? "#collect/integrations" : "#collect/eta" };
+  }
+  /* Each measure: { n, of, words, href, tail } or { text, href }, or null when its source did not answer (TBA). */
+  var GOAL_METRICS = {
+    /* kb/status/commons_data.json statewide: colleges with a saved catalog read */
+    catalogs_collected: function (M) { var C = M.colleges || {}; return C.collected == null ? null : { n: C.collected, of: C.total, words: "colleges", href: "#collect" }; },
+    /* College Data Collection's own list (commons_data.js over kb/status/commons_data.json): every program in the count passes */
+    catalogs_read_in_full: function (M) { return M.cdc ? { n: M.cdc.catalogs.done, of: M.cdc.all, words: "colleges and campuses, every program in the college’s count read", href: "#collect/catalogs_done" } : null; },
+    catalogs_blocked: function (M) { var C = M.colleges || {}; return C.blocked == null ? null : { n: C.blocked, words: C.blocked === 1 ? "college" : "colleges", href: "#collect/unread" }; },
+    /* COR still needed (kb/status/commons_data.json cor_needed.groups) */
+    outline_sources: function (M) { var C = (M.colleges || {}).cor; return C ? { n: C.known, of: C.total, words: "colleges", href: "#collect/outlines-blocked" } : null; },
+    /* kb/status/program-requirements.json headline, through commons_program_records.js: the target leaves out the COCI-only programs */
+    programs_collected: function (M) { var P = M.programs || {}; return P.target == null ? null : { n: P.complete + (P.gapsNoted || 0), of: P.target, words: "Active programs in current catalogs", href: "#program-requirements/list" }; },
+    programs_neither: function (M) { var P = M.programs || {}; return P.left == null ? null : { n: P.left, of: P.target, words: "Active programs in current catalogs", href: "#program-requirements/list" }; },
+    /* kb/status/commons_data.json live: course SLO and objective counts on courses in Active programs */
+    slo_courses: function (M) { var C = M.courses || {}; return C.slo == null ? null : { n: C.slo, of: C.active, words: "courses in Active programs", href: "#coci-lookup/courses/common" }; },
+    objective_courses: function (M) { var C = M.courses || {}; return C.obj == null ? null : { n: C.obj, of: C.active, words: "courses in Active programs", href: "#coci-lookup/courses/common" }; },
+    /* kb/status/collect_hunts.json: the outline hunt rows, each with its reason, owner and recheck date */
+    course_hunt_rows: function (M) { var H = huntRows(M, "outline_"); return H ? { n: H.rows, words: H.rows === 1 ? "row" : "rows", href: "#collect/hunts", tail: ", covering " + plural(H.frees, "course", "courses") } : null; },
+    /* kb/status/local_subject_titles.json with the saves on top (commons_subjects.js) */
+    local_codes_titled: function (M) { var L = M.localTitles; return L && L.named != null ? { n: L.named, of: L.named + (L.untitled || 0), words: "local codes", href: "#commons/subjects" } : null; },
+    /* the statewide confidence read (commons_subjects.js liveFigures) */
+    subject_pairs_90: function (M) { var L = M.subjLevels; return L ? { n: L.pairs["90"], of: L.totalPairs, words: "college-and-code pairs", href: "#commons/subjects/statewide" } : null; },
+    /* kb/status/held_subject_codes.json totals.held, less the codes Sam ruled on (heldSplit) */
+    courses_held_for_code: function (M) { var H = M.heldCodes; return H ? { n: H.held, words: H.held === 1 ? "course" : "courses", href: "#commons/subjects/held" } : null; },
+    /* kb/status/commons.json course facts */
+    cards_ready: function (M) { var C = M.cards || {}; return C.ready == null ? null : { n: C.ready, of: C.total, words: "cards", href: "#coci-lookup/courses" }; },
+    /* kb/ccr_doubt.json, less each card ruled on since (read live) */
+    cards_in_doubt: function (M) { return M.doubtN == null ? null : { n: M.doubtN, words: M.doubtN === 1 ? "card" : "cards", href: "#coci-lookup/list/doubt" }; },
+    /* kb/status/commons.json membership.missing */
+    cards_missing_membership: function (M) { return M.missingMembership == null ? null : { n: M.missingMembership, words: M.missingMembership === 1 ? "card" : "cards", href: "#coci-lookup/list/nomid" }; },
+    cards_blank_description: function (M) { var C = M.cards || {}; return C.blankDescription == null ? null : { n: C.blankDescription, words: "cards with a blank catalog description", href: "#coci-lookup/list/nodesc" }; },
+    cards_unit_anomaly: function (M) { var C = M.cards || {}; return C.unitAnomaly == null ? null : { n: C.unitAnomaly, words: "cards whose units look wrong", href: "#coci-lookup/courses" }; },
+    /* kb/status/commons.json exhibit facts, with the live held saves on top (exhibitsNow) */
+    titles_filed: function (M) { var E = exhibitsNow(M); return E.stamped == null ? null : { n: E.stamped, of: E.titles, words: "local titles", href: "#exhibits/list" }; },
+    credentials_no_subject: function (M) {
+      var E = exhibitsNow(M), H = huntRows(M, "exhibit_");
+      if (E.noSubject == null) return null;
+      return { n: E.noSubject, words: E.noSubject === 1 ? "credential" : "credentials", href: "#exhibits/list/nosubj",
+        tail: H ? ": " + fmt(H.frees) + " on " + plural(H.rows, "hunt row", "hunt rows") + ", and " + fmt(Math.max(0, E.noSubject - H.frees)) + " waiting on the nightly fill" : "" };
+    },
+    /* credential_reference_data.js _stats, through kb/status/commons.json credential_list */
+    credentials_with_credit: function (M) { var K = M.credentials || {}; return K.credit == null ? null : { n: K.credit, of: K.of, words: "credentials", href: "#exhibits/list" }; },
+    /* kb/reference/industry_credential_skills.json, through kb/status/commons.json */
+    industry_skills: function (M) { var B = M.building || {}; return B.skillsCreds == null ? null : { n: B.skillsCreds, of: B.industry, words: "industry credentials", href: "#commons/ase" }; },
+    /* kb/status/commons.json cr facts, with a signed-in reviewer's newer decisions on top (crNow) */
+    cr_wordings_settled: function (M) { var R = crNow(M); return R.settled == null ? null : { n: R.settled, of: R.wordings, words: "wordings", href: "#cr-reference" }; },
+    cr_rows_settled: function (M) { var R = crNow(M); return R.settledRows == null ? null : { n: R.settledRows, of: R.rows, words: "rows", href: "#cr-reference" }; },
+    /* kb/status/cdc_integrations.json */
+    integrations_live: function (M) { var I = integCounts(M); return I ? { n: I.live, of: I.of, words: "datasets on the integrations list", href: "#collect/integrations" } : null; },
+    integrations_not_live: function (M) { var I = integCounts(M); return I ? { n: I.of - I.live, words: "datasets", href: "#collect/integrations", tail: I.of > I.live ? " (" + statusWords(I.by) + ")" : "" } : null; },
+    /* the goals file's plan.phases over this page's own counts and kb/status/cdc_integrations.json */
+    phases_finished: function (M) { var S = phases(M); return S.length && S.every(Boolean) ? { n: S.filter(function (s) { return s.state === "finished"; }).length, of: S.length, words: "phases", href: "#commons/card/plan",
+      tail: "; " + ["under way", "not started"].map(function (k) { return fmt(S.filter(function (s) { return s.state === k; }).length) + " " + k; }).join(", ") } : null; },
+    phase_1: function (M) { return phaseLine(M, 0); },
+    phase_2: function (M) { return phaseLine(M, 1); },
+    phase_3: function (M) { return phaseLine(M, 2); }
+  };
+  function goalSub(M, line) {
+    var label = el("span", { cls: "cmf-goal-k", text: line.label + ": " });
+    var f = !line.not_measured && GOAL_METRICS[line.metric] ? GOAL_METRICS[line.metric](M) : null;
+    if (line.not_measured || !GOAL_METRICS[line.metric])
+      return el("li", { cls: "cmf-goal-sub cmf-goal-nm", "data-metric": line.metric || null }, [label, el("span", { cls: "cmf-goal-v", text: NOT_MEASURED })]);
+    if (!f) return el("li", { cls: "cmf-goal-sub", "data-metric": line.metric }, [label, el("span", { cls: "cmf-goal-v", text: "TBA" })]);
+    var fig = f.text != null ? f.text : fmt(f.n) + (f.of != null ? " of " + fmt(f.of) : "") + (f.words ? " " + f.words : "");
+    return el("li", { cls: "cmf-goal-sub", "data-metric": line.metric }, [label, el("span", { cls: "cmf-goal-v" }, [f.href ? a(f.href, fig) : fig, f.tail || ""])]);
+  }
+  /* The goal line and its measures, for one card; null when the goals file holds none for it (or was not read). */
+  function goalBlock(M, key) {
+    var G = M.goals && M.goals.cards && M.goals.cards[key];
+    if (!G || !G.goal) return null;
+    return el("div", { cls: "cmf-goal", "data-goal": key }, [p([el("strong", { text: "100% means: " }), G.goal], "cmf-goal-l"),
+      el("ul", { cls: "cmf-goal-subs", "aria-label": "Measures toward 100%" }, (G.lines || []).filter(Boolean).map(function (l) { return goalSub(M, l); }))]);
+  }
+  /* Put a card's goal under its headline, replacing the one drawn before (a redraw). */
+  function withGoal(M, art) {
+    if (!art) return art;
+    var old = art.querySelector(".cmf-goal"), g = goalBlock(M, art.getAttribute("data-key")), h = art.querySelector(".cmf-headline");
+    if (old) old.parentNode.removeChild(old);
+    if (g && h) h.parentNode.insertBefore(g, h.nextSibling);
+    return art;
   }
   function cards(M) {
     var P = M.programs, Cl = M.colleges, Co = M.courses, Cd = M.cards, E = exhibitsNow(M), R = crNow(M), X = ASKED.cr, K = M.credentials, B = M.building;
     var NM = needsModel(M), O = NM.outline, top = M.cdc && M.cdc.top, catLeft = NM.catalog.colleges.length;
     /* No COR source: no registry link and no course SLOs on file (S755, Sam 2026-11-29), never the link field alone. */
     var noLink = Cl.cor ? Cl.cor.none : null, corKnown = Cl.cor ? Cl.cor.known : null, corOf = Cl.cor ? Cl.cor.total : Cl.registry;
+    var CDC = cdcChecks(M);
     var collect = [
       checksCard({ key: "colleges", list: "#collect", title: "Colleges and catalogs", pill: "Catalog blocked: " + fmt(Cl.blocked), pillCls: Cl.blocked ? "cmn-pill-needs" : "cmn-pill-done",
-        big: M.cdc ? fmt(M.cdc.catalogs.done) + " of " + fmt(M.cdc.all) : "TBA", rest: [" colleges fully read (catalog collected and read, none blocked)"],
-        sub: [fmt(Cl.collected) + " of " + fmt(Cl.total) + " catalogs collected; about " + fmt(P.left) + " Active programs still to finish", "#program-requirements/list"],
+        /* Sam's card goals (2026-12-02): the headline is the catalogs collected; reading them in full is a measure under the goal. */
+        big: Cl.collected == null ? "TBA" : fmt(Cl.collected) + " of " + fmt(Cl.total), rest: [" colleges with a collected catalog"],
+        sub: ["About " + fmt(P.left) + " Active programs still to finish", "#program-requirements/list"],
         defs: [["Why", "each college’s catalog is the source of its program records: how each course counts toward the award, the program total and the catalog year."],
-          ["Finished when", "every college’s current catalog is collected and read, and none is blocked."],
+          ["Finished when", "every college’s current catalog and any addendums are collected, read and unblocked, and its course outline source is known."],
           ["Scale", fmt(Cl.total) + " colleges in " + fmt(Cl.districts) + " districts (" + fmt(Cl.districts - 1) + " plus Calbright); some adoption lists add " + fmt(Cl.ce) + " continuing-education campuses."]],
         stages: { Collect: [
           { ref: "catalog", name: "A collected catalog at every college", fig: figOf(Cl.collected, " of " + fmt(Cl.total) + " colleges"), meter: meterOf(Cl.collected, Cl.total, "colleges"),
@@ -2796,13 +2913,15 @@
             act: [[fmt(Cl.total) + "-college list", "#collect"], ["Colleges not collected yet", "#collect/unread"]] },
           { ref: "outline", name: "A COR source at every college", fig: figOf(corKnown, " of " + fmt(corOf) + " colleges"), meter: meterOf(corKnown, corOf, "colleges"),
             line: ["A COR carries the course’s student learning outcomes and objectives; the ", onPage("courses-data", "Courses data"), " card counts them. A source is known when its SLOs are on file, a link is in the registry, or a route is named on COR still needed."],
-            act: [["COR still needed", "#collect/outlines-blocked"], ["Hand over a file or link", "#collect"]] }] },
-        method: [p(["“Collected” means we have saved a program-requirements catalog read for the college — the catalog has been read at least once. “Not collected yet” would mean no such saved read exists; today that count is " + fmt(Cl.total - Cl.collected) + ", and catalog blocked is " + fmt(Cl.blocked) + ". Some adoption lists also include " + fmt(Cl.ce) + " continuing-education campuses, which is why ASE coverage uses " + fmt(Cl.total + Cl.ce) + " names. The statewide district count is " + fmt(Cl.districts) + ": " + fmt(Cl.districts - 1) + " districts plus Calbright. Open the ", a("#collect", fmt(Cl.total) + "-college list"), " for the college-by-college view."])],
+            act: [["COR still needed", "#collect/outlines-blocked"], ["Hand over a file or link", "#collect"]] }].concat(CDC.checks) },
+        method: [p(["“Collected” means we have saved a program-requirements catalog read for the college — the catalog has been read at least once. “Not collected yet” would mean no such saved read exists; today that count is " + fmt(Cl.total - Cl.collected) + ", and catalog blocked is " + fmt(Cl.blocked) + ". Some adoption lists also include " + fmt(Cl.ce) + " continuing-education campuses, which is why ASE coverage uses " + fmt(Cl.total + Cl.ce) + " names. The statewide district count is " + fmt(Cl.districts) + ": " + fmt(Cl.districts - 1) + " districts plus Calbright. Open the ", a("#collect", fmt(Cl.total) + "-college list"), " for the college-by-college view."])].concat(CDC.method),
         links: [[fmt(Cl.total) + "-college list", "#collect"]] }),
+      /* One denominator on the card and its job (Sam's card goals, 2026-12-02): the target, every Active program in its
+         college's current catalog, leaving out the programs found only on the CO curriculum inventory (COCI). */
       checksCard({ key: "programs", list: "#program-requirements/list", title: "Programs", pill: "In progress",
-        big: fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target), rest: [" Active programs collected (" + Math.round(pct(P.complete + (P.gapsNoted || 0), P.target)) + "%): complete, or with a gap noted; " + fmt(P.complete) + " of " + fmt(P.active) + " complete"],
-        sub: [fmt(P.unread) + " Active programs have no record yet", "#program-requirements/list"],
-        after: [meter(pct(P.complete, P.active), fmt(P.complete) + " of " + fmt(P.active) + " complete, " + Math.round(pct(P.complete, P.active)) + " percent")],
+        big: fmt(P.complete + (P.gapsNoted || 0)) + " of " + fmt(P.target), rest: [" Active programs collected (" + Math.round(pct(P.complete + (P.gapsNoted || 0), P.target)) + "%): complete, or with a gap noted; " + fmt(P.complete) + " of " + fmt(P.target) + " complete"],
+        sub: [fmt(P.left) + " of " + fmt(P.target) + " Active programs are not collected yet", "#program-requirements/list"],
+        after: [meter(pct(P.complete, P.target), fmt(P.complete) + " of " + fmt(P.target) + " complete, " + Math.round(pct(P.complete, P.target)) + " percent")],
         defs: [["Why", "each program’s required, list-choice and elective courses, so the units of credit for prior learning a student saves can be shown."],
           ["Finished when", "every Active program in its college’s current catalog has a complete record: about " + fmt(P.target) + ", the " + fmt(P.active) + " Active programs minus the COCI-only ones."],
           ["Scale", fmt(P.active) + " Active programs at " + fmt(Cl.collected) + " colleges."]],
@@ -2848,8 +2967,7 @@
             : "from " + monthDay(Co.paceFromN) + " to " + monthDay(Co.paceToN) + ", SLOs grew by " + fmt(Co.sloGrow) + " and objectives by " + fmt(Co.objGrow) + ". ")
           + (Co.objDoneN != null && Co.sloDoneN != null ? "If every one of the " + fmt(Co.active) + " were already readable, objectives at about " + fmt(Math.round(Co.objRate)) + " a night would finish around " + longDate(Co.objDoneN) + " (" + fmt(Co.objLeft) + " left), and SLOs at about " + fmt(Math.round(Co.sloRate)) + " a night around " + longDate(Co.sloDoneN) + " (" + fmt(Co.sloLeft) + " left). " : "")
           + "Those dates are not shown, because a finish date should be set only for courses that can already be read automatically, and that readable-course count is not computed yet."]), p([LIVE_WORDS.coursesData])],
-        links: [["COR still needed", "#collect/outlines-blocked"], ["Courses List", "#coci-lookup/courses"]] }),
-      cdcCard(M)
+        links: [["COR still needed", "#collect/outlines-blocked"], ["Courses List", "#coci-lookup/courses"]] })
     ];
     var unstamped = E.titles != null && E.stamped != null ? E.titles - E.stamped : null;
     var curate = [
@@ -2861,7 +2979,8 @@
         defs: [["Why", "each common course carries one shared course ID (an M-ID), so a local course at any college points to the same course."],
           ["Finished when", "every card scores 90 or better on the automatic check, and every course in an Active program sits under an M-ID."],
           ["Settled", "90 or better on the automatic check’s 0-100 score, from the data or from a person’s confirm. The count at 90 is TBA; the headline counts 85 or better."],
-          ["Scale", fmt(Cd.total) + " cards, each one common course and its local courses."]],
+          ["Scale", fmt(Cd.total) + " cards, each one common course and its local courses."],
+          ["Owner", "the Courses bot, which also takes the in-doubt cards (Sam’s card goals, December 2, 2026)."]],
         stages: {
           Curate: [
             { ref: "ready", name: "Every card scores ready", fig: figOf(Cd.ready, " of " + fmt(Cd.total)), meter: meterOf(Cd.ready, Cd.total, "cards ready"),
@@ -2880,20 +2999,18 @@
         method: [p(["Of the " + fmt(Cd.total) + " cards, " + fmt(Cd.review) + " need review, " + fmt(Cd.repair) + " need repair, and " + fmt(Cd.notReady) + " are not ready. The " + fmt(Cd.ready) + " ready cards are those the automatic check scores 0.85 or better. The M-ID gap is a placeholder; it is not the older 2,362 of 8,912 figure, which this page does not show. " + (M.doubtN ? fmt(M.doubtN) + (M.doubtN === 1 ? " card waits" : " cards wait") + " on a person's ruling in the Common subject in doubt list." : "")]), p([LIVE_WORDS.courses])],
         links: [["Open the Courses List", "#coci-lookup/courses"], ["Needs an M-ID filter", "#coci-lookup/list/nomid"]] }),
       checksCard({ key: "exhibit", list: "#exhibits/list", title: "Exhibit titles", pill: "In progress",
-        big: fmt(E.stamped) + " of " + fmt(E.titles), rest: [" local titles stamped"],
+        /* Sam's card goals (2026-12-02): "Drop 'held' from this card"; the held titles stay a job on the Jobs list. */
+        big: fmt(E.stamped) + " of " + fmt(E.titles), rest: [" local titles reviewed and filed under one credential name"],
         sub: [fmt(E.noSubject) + " credentials have no common subject code", "#exhibits/list/nosubj"],
         after: [meter(pct(E.stamped, E.titles), fmt(E.stamped) + " of " + fmt(E.titles) + " reviewed, " + Math.round(pct(E.stamped, E.titles)) + " percent")],
         defs: [["Why", "colleges type their own exhibit titles into MAP, and each files under one credential name, so a credential counts once."],
-          ["Finished when", "every local title carries a review stamp and every credential a common subject code."],
+          ["Finished when", "every local title is reviewed and filed under one credential name, and every credential carries a common subject code and skills."],
           ["Scale", fmt(E.titles) + " local titles under " + fmt(E.names) + " credential names."]],
         stages: {
           Curate: [
-            { ref: "held", name: "Every held title named", fig: figOf(E.held, " held for a person"),
-              line: heldLine(M, E), extra: [savedTitles(M)],
-              act: [["Held titles", "#exhibits/held"]] },
             { ref: "stamp", name: "A review stamp on every local title", fig: figOf(E.stamped, " of " + fmt(E.titles)), meter: meterOf(E.stamped, E.titles, "titles reviewed"),
               line: "The nightly run applies the rules, then the classifier settles the rest."
-                + (E.fresh ? " The count holds " + plural(E.fresh, "held title a person named", "held titles a person named") + " since the last nightly build, which adds " + (E.fresh === 1 ? "it" : "them") + " to the reference next." : ""),
+                + (E.fresh ? " The count holds " + plural(E.fresh, "title a person named", "titles a person named") + " since the last nightly build, which adds " + (E.fresh === 1 ? "it" : "them") + " to the reference next." : ""),
               next: "the Exhibits rename batch goes to Sam.",
               act: [["Open Exhibits", "#exhibits/list"], ["Renamed titles", "#exhibits/renamed"]] },
             { ref: "old", name: "Every old title retired", fig: figOf(E.left, " old titles"),
@@ -2903,28 +3020,44 @@
             { ref: "subject", name: "A common subject code on every credential", fig: figOf(E.noSubject, " with none"),
               line: M.noSubjectWas ? "That list was " + fmt(M.noSubjectWas.n) + " on " + monthDay(M.noSubjectWas.dayN) + "; now " + fmt(E.noSubject) + "." : "",
               act: [["No subject code", "#exhibits/list/nosubj"], ["The subjects list", "#commons/subjects"]] }] },
-        method: [p(["The exhibit name list has " + fmt(E.names) + " names, " + fmt(E.names - K.of) + " more than the " + fmt(K.of) + " credentials on the Credentials card. Cleanup lists: ", a("#exhibits/held", fmt(E.held) + " titles held for a person"), "; ", a("#exhibits/list/nosubj", fmt(E.noSubject) + " with no common subject code"), "; ", a("#exhibits/list/left", fmt(E.left) + " old titles"),
+        method: [p(["The exhibit name list has " + fmt(E.names) + " names, " + fmt(E.names - K.of) + " more than the " + fmt(K.of) + " credentials on the Credentials card. Cleanup lists: ", a("#exhibits/list/nosubj", fmt(E.noSubject) + " with no common subject code"), "; ", a("#exhibits/list/left", fmt(E.left) + " old titles"),
           " (a local wording the Commons still files under a shared name, but no college’s current MAP exhibit uses it any more, usually because the college renamed or retyped it — for example, “Automotive Services Excellence (A5: Brakes) Certificate” sits under “ASE A5 — Brakes,” which current MAP titles already cover; nothing breaks while it stays); and ", a("#exhibits/renamed", fmt(E.renamed) + " renamed titles"),
           ". Of the " + fmt(E.titles) + " local titles, " + fmt(E.stamped) + " carry a review stamp, counting " + fmt(E.backlog) + " titles MAP carries with no entry yet."]), p([LIVE_WORDS.exhibit])],
-        links: [["Open Exhibits", "#exhibits/list"], [fmt(E.held) + " held", "#exhibits/held"], [fmt(E.left) + " old titles", "#exhibits/list/left"], ["No subject code", "#exhibits/list/nosubj"]] })
+        links: [["Open Exhibits", "#exhibits/list"], [fmt(E.left) + " old titles", "#exhibits/list/left"], ["No subject code", "#exhibits/list/nosubj"]] })
     ];
-    var seg = [["settled", X.settled, "cmf-seg-settled"], ["rule", X.rule, "cmf-seg-rule"], ["ace", X.ace, "cmf-seg-ace"], ["cannot", X.cannot, "cmf-seg-cannot"]];
+    var seg = [["rule", X.rule, "cmf-seg-rule"], ["ace", X.ace, "cmf-seg-ace"], ["cannot", X.cannot, "cmf-seg-cannot"]];
     function share(n) { return (n / X.rows * 100).toFixed(2) + "%"; }
-    var crBar = el("div", { cls: "cmf-stack", role: "img", "aria-label": "Of " + fmt(X.rows) + ": " + fmt(X.settled) + " settled, " + fmt(X.rule) + " the cleanup rule would settle, " + fmt(X.ace) + " waiting on ACE recommendation text, " + fmt(X.cannot) + " matching cannot clear" },
+    var crBar = el("div", { cls: "cmf-stack", role: "img", "aria-label": "Of " + fmt(X.rows) + " as of " + X.at + ": " + fmt(X.rule) + " the cleanup rule would settle, " + fmt(X.ace) + " waiting on ACE recommendation text, " + fmt(X.cannot) + " matching cannot clear" },
       seg.map(function (s) { return el("i", { cls: s[2], style: "width:" + (s[1] / X.rows * 100).toFixed(2) + "%" }); }));
     var crLegend = el("ul", { cls: "cmf-crlegend" }, [
-      el("li", null, [el("span", { cls: "cmf-swatch cmf-seg-settled", "aria-hidden": "true" }), fmt(X.settled) + " settled (" + share(X.settled) + "): MAP-only, with no ACE text to match."]),
       el("li", null, [el("span", { cls: "cmf-swatch cmf-seg-rule", "aria-hidden": "true" }), fmt(X.rule) + " a typographic cleanup rule would settle (" + share(X.rule) + "; a dry run, not yet applied)."]),
       el("li", null, [el("span", { cls: "cmf-swatch cmf-seg-ace", "aria-hidden": "true" }), fmt(X.ace) + " waiting on ACE’s recommendation text (" + share(X.ace) + "), which MAP already sends nightly but we don’t save yet."]),
       el("li", null, [el("span", { cls: "cmf-swatch cmf-seg-cannot", "aria-hidden": "true" }), fmt(X.cannot) + " matching can’t clear (" + share(X.cannot) + "; " + fmt(X.cannotNoExhibit) + " worklist wordings with no exhibit, " + fmt(X.cannotTruncated) + " truncated or run-on, " + fmt(X.cannotNoId) + " with no exhibit id)."])
     ]);
     var skillsLeft = B.industry != null && B.skillsCreds != null ? B.industry - B.skillsCreds : null;
+    /* The Interconnectivity card's lists: each check's figure is its list's length. The integrations list is read. */
+    var IC = integCounts(M);
+    var PRIORITY = [
+      "Program Pathways Mapper · the member directory opens on a college (?search=Bakersfield) and allows framing · each college’s own map site refuses automated reading · a program opens by address (Bakersfield: /pathway/welding-to-degree/?pt=map&year=2026), so a chip can link to it · pressing Share or Print answers 403 and then every map refuses that browser until its site data is cleared (Sam, 2026-11-27, in Firefox and Edge), so a map opens as a link, not in a frame, until PPM says otherwise · an access note was drafted October 17, 2026 and is not recorded as sent",
+      "CVC Exchange · the students page allows framing · its course search (search.cvc.edu) asks automated readers to stay out, so the address for one course waits on CVC",
+      "ASSIST · forbids framing (X-Frame-Options SAMEORIGIN), so it opens as a link until ASSIST names our site in its headers · its public lists of institutions and years answer; articulation agreements need an institutional API key, not yet requested"];
+    var BLOCKED = [
+      "ACE recommendation text (CreditRecommendation column) · fetched nightly, not stored · ask COBI · " + fmt(X.ace) + " rows",
+      "MAP CR ID · missing from the MAP report view we sync from · raised with Sam",
+      "CourseLeaf CIM behind sign-ins (Pasadena) · blocked"];
+    var APIS = [
+      "MAP API, to port credentials and exhibits · planned",
+      "Credential Engine ID (CTID) for credentials and credit recommendations · ask Malone",
+      "curriQunet/CurricUNET public report endpoints · work at CCSF",
+      "eLumen catalog API (eLumen, a curriculum system some colleges use) · would help"];
     var connect = [
       checksCard({ key: "credentials", list: "#exhibits/list", title: "Credentials", pill: "Design",
         big: fmt(K.credit) + " of " + fmt(K.of), rest: [" credentials with at least one college giving credit"],
-        sub: ["Issuer-published skills on " + fmt(B.skillsCreds) + " of " + fmt(B.industry) + " industry credentials", "#commons/card/credentials"],
+        /* Sam's card goals (2026-12-02): skills move to their own measure under the goal, off the headline's line; the
+           line under the headline names the biggest gap, which has no count yet. */
+        sub: ["A stable id and a credit status for each credential: not measured yet", "#exhibits/list"],
         defs: [["Why", "one list, counted once per credential under one name and issuer, so a student sees how many colleges give credit, never only a yes or a no."],
-          ["Finished when", "every credential is counted once, with the colleges that give credit and its credit-recommendation status."],
+          ["Finished when", "every credential is counted once, with a stable id, a credit status (potential, has a credit recommendation, or articulated) and skills."],
           ["Scale", fmt(K.of) + " credentials across " + fmt(K.lines) + " articulation lines; " + fmt(B.industry) + " industry credentials from " + fmt(B.issuers) + " issuers."],
           ["The list", "will show how many colleges give credit, never only a yes-or-no badge, so a student does not assume their own college gives credit."]],
         stages: {
@@ -2943,14 +3076,17 @@
         method: [p([fmt(K.of) + " is the count of titles filed under one name. " + fmt(K.credit) + " of them have at least one college giving credit: " + fmt(K.one) + " at one college, " + fmt(K.two5) + " at 2–5, " + fmt(K.six10) + " at 6–10, and " + fmt(K.eleven) + " at 11 or more (max " + K.max + "), across " + fmt(K.lines) + " articulation lines. The other two statuses (“Has a credit recommendation” and “No credit recommendation yet”) are not yet counted once per credential; that split waits on a stable credential id and a link from each credential to its exhibits. ", a("#exhibits/list", "Open the list"), "."])],
         links: [["Open the credential list", "#exhibits/list"]] }),
       checksCard({ key: "cr", list: "#cr-reference", title: "Credit Recommendations", pill: "In progress",
-        big: fmt(X.settled) + " of " + fmt(X.rows), rest: [" rows in the CR inventory settled, as of " + X.at + " ", el("span", { cls: "cmf-badge", text: "Preliminary" })],
-        sub: ["Counted on " + X.at + "; the next count is live, once COBI loads the stored ACE text and counts its matches", "#cr-reference"],
+        /* Sam's card goals (2026-12-02): the November 19 settled figure is dropped. Until the cr_inventory table lands, the
+           headline is the wordings the Commons tracks (kb/status/commons.json), and the inventory's rows read not
+           measured yet under the goal. */
+        big: R.settled == null ? "TBA" : fmt(R.settled) + " of " + fmt(R.wordings), rest: [" wordings the Commons tracks settled"],
+        sub: ["The full inventory’s settled rows wait on the cr_inventory table", "#cr-reference"],
         defs: [["Why", "one wording for each credit recommendation, so the same credit reads the same everywhere."],
-          ["Finished when", "every row in the CR inventory carries one settled wording."],
-          ["Scale", fmt(X.rows) + " rows: " + fmt(X.pairs) + " exhibit-plus-wording pairs and " + fmt(X.noExhibit) + " worklist wordings with no exhibit."]],
+          ["Finished when", "every CR row has one settled wording: MAP matches ACE, a logged light fix makes it match, or the difference is recorded with its cause."],
+          ["Scale", fmt(X.rows) + " rows as of " + X.at + ": " + fmt(X.pairs) + " exhibit-plus-wording pairs and " + fmt(X.noExhibit) + " worklist wordings with no exhibit."]],
         stages: {
           Curate: [
-            { ref: "settled", name: "One settled wording for every row", fig: figOf(X.settled, " of " + fmt(X.rows)), extra: [crBar, crLegend],
+            { ref: "settled", name: "One settled wording for every row", fig: [NOT_MEASURED], extra: [crBar, crLegend],
               line: "Colleges’ wording kept: Sam said yes on November 19, and the 36 groups are recorded. In cases like POST Basic Academy the course-number link itself may be wrong, so the rule flags those links for a check.",
               next: "Sam works the top 50 groups first.",
               act: [["Wordings still open", "#cr-reference/open"]] },
@@ -2972,29 +3108,26 @@
               act: [["Wordings still open", "#cr-reference/open"]] }] },
         method: [p([fmt(X.rows) + " is " + fmt(X.pairs) + " exhibit-plus-wording pairs plus " + fmt(X.noExhibit) + " worklist wordings with no exhibit. This is the inventory that rules actually move; it is not in the tracker on main yet. Two other counts measure different things: " + fmt(X.crm) + " is the count in MAP’s Custom Reporting Module, and the Commons page today tracks a narrower set — " + fmt(R.settled) + " of " + fmt(R.wordings) + " wordings settled (" + fmt(R.rule) + " by a rule, " + fmt(R.curator) + " more by a curator). Those " + fmt(R.settled) + " have not moved since " + X.since + " because human credit-recommendation curation is paused, and rule-settled counts only grow when a new rule ships. The credit-recommendation line should later point at this " + fmt(X.rows) + "-row inventory. On the " + fmt(R.groups) + " groups: Sam said yes on November 19 to keeping the colleges’ wording, and the 36 are recorded; each course-number link is flagged for a check. In the POST Basic Academy group, " + X.post.colleges + " colleges (" + X.post.rows + " rows) wrote “3 hours in Physical Training and Health Education (CSU GE Area E),” linked to C-ID AJ 110, whose official title is “Introduction to Criminal Justice.” In cases like POST Basic Academy the course-number link itself may be wrong, so the rule flags those links for a check. ", a("#cr-reference/open", "Wordings still open"), "."]), p([LIVE_WORDS.cr])],
         links: [["Open Credit Recommendations", "#cr-reference"], ["Name-check groups", "#cr-reference/names"]] }),
-      checksCard({ key: "interconnect", title: "Interconnectivity", pill: "3 blocked", pillCls: "cmn-pill-needs",
-        /* The card's own literals until the registry read (kb/status/cdc_integrations.json) is its own change. */
-        big: "1 of 4", rest: [" datasets integrated (this card’s own list; 3 connections blocked, 4 APIs that would help)"],
+      /* Every figure here is a count of a list (Sam's card goals, 2026-12-02: compute from the list, never literals): the
+         integrations list (kb/status/cdc_integrations.json, built from kb/cdc_integrations.json) for the headline, the
+         pill and the datasets check, and the card's own lists below for its other checks. */
+      checksCard({ key: "interconnect", title: "Interconnectivity", pill: IC ? fmt(IC.of - IC.live) + " not live" : "TBA", pillCls: IC && IC.of > IC.live ? "cmn-pill-needs" : "cmn-pill-done",
+        big: IC ? fmt(IC.live) + " of " + fmt(IC.of) : "TBA", rest: [" datasets on the integrations list live"],
         sub: ["A curriculum system behind sign-ins: Pasadena, CourseLeaf CIM", "#collect/integrations"],
         defs: [["Why", "each connection to another dataset or platform changes the Commons’ pace, its cost and the quality of what it holds."],
-          ["Finished when", "nothing is blocked, and every dataset worth integrating is integrated."],
-          ["Scale", "3 blocked, 4 APIs that would help and 4 datasets to integrate."]],
+          ["Finished when", "every dataset on the integrations list is live or ruled not needed, and nothing on it is blocked."],
+          ["Scale", (IC ? plural(IC.of, "dataset", "datasets") + " on the integrations list (" + fmt(IC.live) + " live" + (IC.of > IC.live ? ", " + statusWords(IC.by) : "") + "), " : "the integrations list TBA, ")
+            + plural(BLOCKED.length, "blocked connection", "blocked connections") + " and " + plural(APIS.length, "API", "APIs") + " that would help."]],
         stages: { Connect: [
           /* Sam, 2026-11-27: "keep these as priorities on our Connections card", and "when it's all connected properly,
              we should be able to have chips like the cpl chip for each on our cards". What a runner read found that day
              (college-page-read runs 46064228996 and 46064419390, plan kb/college_reads/outside_tools_frame_check.json). */
-          { ref: "priorities", name: "Priority connections for CPL Pathways cards", fig: figOf(3, " in progress"),
-            extra: [el("ul", { cls: "cmf-list" }, [
-              el("li", { text: "Program Pathways Mapper · the member directory opens on a college (?search=Bakersfield) and allows framing · each college’s own map site refuses automated reading · a program opens by address (Bakersfield: /pathway/welding-to-degree/?pt=map&year=2026), so a chip can link to it · pressing Share or Print answers 403 and then every map refuses that browser until its site data is cleared (Sam, 2026-11-27, in Firefox and Edge), so a map opens as a link, not in a frame, until PPM says otherwise · an access note was drafted October 17, 2026 and is not recorded as sent" }),
-              el("li", { text: "CVC Exchange · the students page allows framing · its course search (search.cvc.edu) asks automated readers to stay out, so the address for one course waits on CVC" }),
-              el("li", { text: "ASSIST · forbids framing (X-Frame-Options SAMEORIGIN), so it opens as a link until ASSIST names our site in its headers · its public lists of institutions and years answer; articulation agreements need an institutional API key, not yet requested" }),
-              el("li", { text: "The goal · a chip beside CPL on each course and program card for each one, as each connection comes in" })])],
+          { ref: "priorities", name: "Priority connections for CPL Pathways cards", fig: figOf(PRIORITY.length, " in progress"),
+            extra: [el("ul", { cls: "cmf-list" }, PRIORITY.map(function (t) { return el("li", { text: t }); }).concat([
+              el("li", { text: "The goal · a chip beside CPL on each course and program card for each one, as each connection comes in" })]))],
             act: [["The APIs", "#collect/apis"], ["Integrations", "#collect/integrations"]] },
-          { ref: "blocked", name: "Every blocked connection cleared", fig: figOf(3, " blocked"),
-            extra: [el("ul", { cls: "cmf-list" }, [
-              el("li", { text: "ACE recommendation text (CreditRecommendation column) · fetched nightly, not stored · ask COBI · " + fmt(X.ace) + " rows" }),
-              el("li", { text: "MAP CR ID · missing from the MAP report view we sync from · raised with Sam" }),
-              el("li", { text: "CourseLeaf CIM behind sign-ins (Pasadena) · blocked" })])],
+          { ref: "blocked", name: "Every blocked connection cleared", fig: figOf(BLOCKED.length, " blocked"),
+            extra: [el("ul", { cls: "cmf-list" }, BLOCKED.map(function (t) { return el("li", { text: t }); }))],
             act: [["COR still needed", "#collect/outlines-blocked"], ["Open Credit Recommendations", "#cr-reference"]] },
           /* eLumen guest sign-in is no longer blocked (Sam, 2026-11-29): its line is the registry record's own words. */
           { ref: "elumen", name: "eLumen guest sign-in (eLumen, a curriculum system some colleges use)", fig: M.elumenGuest ? figOf(1, " " + M.elumenGuest.status) : ["TBA"],
@@ -3003,19 +3136,12 @@
           M.laOutlines ? { ref: "outlines", name: "Course outline of record (COR) libraries being connected", fig: figOf(M.laOutlines.status === "live" ? 0 : 1, M.laOutlines.status === "live" ? " waiting" : " " + M.laOutlines.status),
             line: [M.laOutlines.page + " ", a(M.laOutlines.url, "The district’s public library"), "."],
             act: [["Integrations", "#collect/integrations"], ["COR still needed", "#collect/outlines-blocked"]] } : null,
-          { ref: "apis", name: "APIs that would help", fig: figOf(4, " to reach"),
-            extra: [el("ul", { cls: "cmf-list" }, [
-              el("li", { text: "MAP API, to port credentials and exhibits · planned" }),
-              el("li", { text: "Credential Engine ID (CTID) for credentials and credit recommendations · ask Malone" }),
-              el("li", { text: "curriQunet/CurricUNET public report endpoints · work at CCSF" }),
-              el("li", { text: "eLumen catalog API (eLumen, a curriculum system some colleges use) · would help" })])],
+          { ref: "apis", name: "APIs that would help", fig: figOf(APIS.length, " to reach"),
+            extra: [el("ul", { cls: "cmf-list" }, APIS.map(function (t) { return el("li", { text: t }); }))],
             act: [["The APIs", "#collect/apis"]] },
-          { ref: "datasets", name: "Every dataset integrated", fig: figOf(1, " of 4"), meter: meterOf(1, 4, "datasets integrated"),
-            extra: [el("ul", { cls: "cmf-list" }, [
-              el("li", { text: "JST education section · MAP stores it; COBI doesn’t use it yet" }),
-              el("li", { text: "COCI · integrated" }),
-              el("li", { text: "Course outline of record (COR) sources · " + fmt(corKnown) + " of " + fmt(corOf) + " colleges known" }),
-              el("li", { text: "Peer-articulation exhibit IDs · " + fmt(X.cannotNoExhibit) + " worklist wordings have no exhibit" })])],
+          { ref: "datasets", name: "Every dataset on the integrations list live", fig: IC ? figOf(IC.live, " of " + fmt(IC.of) + " live") : ["TBA"], meter: IC ? meterOf(IC.live, IC.of, "datasets live") : null,
+            extra: IC ? [el("ul", { cls: "cmf-list", id: "cmf-integ-list" }, IC.rows.map(function (x) { return el("li", { "data-integration": x.id, text: x.name + " · " + x.status }); }))] : [],
+            line: IC ? "" : "TBA: the integrations list (kb/status/cdc_integrations.json) could not be read.",
             act: [["Integrations", "#collect/integrations"], ["The data dictionary", "#collect/dictionary"]] }] },
         method: [p(["ACE recommendation text, from the CreditRecommendation column, is fetched nightly but not stored; ask COBI. That is the " + fmt(X.ace) + "-row wait on the Credit Recommendations card. The MAP CR ID is missing from the MAP report view we sync from; that has been raised with Sam. " + (M.laOutlines ? M.laOutlines.page + " " : "") + "" + (M.elumenGuest ? M.elumenGuest.page + " " : "") + "CourseLeaf CIM at Pasadena sits behind sign-ins. The MAP API would port credentials and exhibits to Malone’s new MAP exhibit module; that work is planned. Ask Malone whether COBI gets Credential Engine IDs (CTIDs) minted under its own org when it publishes, for credentials and for credit recommendations. " + fmt(M.building.ctid) + " of " + fmt(M.building.industry) + " catalog rows have a Credential Engine ID (CTID) today. Public report endpoints for curriQunet/CurricUNET would help; work on those is under way at City College of San Francisco. An eLumen catalog API would also help. The JST education section holds non-military certifications, CCC courses, and assessments; MAP stores that section, and COBI doesn’t use it yet. COCI, the Chancellor’s Office curriculum inventory, is already integrated; ask the Chancellor’s Office for an API or a full extract with SLOs and objectives. Today’s extract has descriptions only: as of " + ASKED.noDescription.at + ", " + fmt(ASKED.noDescription.n) + " active courses had none, and retired courses are marked inconsistently. A public course outline link is on file for " + fmt(Cl.outlineLinks) + " of " + fmt(Cl.registry) + " colleges. " + fmt(X.cannotNoExhibit) + " worklist wordings have no peer-articulation exhibit ID."])],
         links: [] })
@@ -3023,7 +3149,8 @@
     /* Item 4 (Sam, 2026-11-21: "check every card sits under the right one"): Credentials and Credit Recommendations are
        curated references, one name per credential and one wording per recommendation, so they sit under Curate;
        Connect keeps the connections to other datasets and platforms. */
-    return { collect: collect, curate: curate.concat(connect.slice(0, 2)), connect: connect.slice(2), plan: planCard(M) };
+    var g = function (c) { return withGoal(M, c); };
+    return { collect: collect.map(g), curate: curate.concat(connect.slice(0, 2)).map(g), connect: connect.slice(2).map(g), plan: g(planCard(M)) };
   }
 
   function group(id, name, list) {
@@ -3187,7 +3314,7 @@
        and figures did not change stays as it is. */
     function sig(c) {
       var parts = [];
-      Array.prototype.forEach.call(c.querySelectorAll(".cmf-headline, .cmf-subline, .cmf-body, .cmf-more-body, .cmf-links"), function (n) { parts.push(n.textContent); });
+      Array.prototype.forEach.call(c.querySelectorAll(".cmf-headline, .cmf-goal, .cmf-subline, .cmf-body, .cmf-more-body, .cmf-links"), function (n) { parts.push(n.textContent); });
       /* The marks are drawn from the Priority List after the card (drawMarks), never part of what the card's figures say. */
       Array.prototype.forEach.call(c.querySelectorAll("[aria-label]"), function (n) { if (!n.closest(".cmf-cardmarks")) parts.push(n.getAttribute("aria-label")); });
       return parts.join("\n");
@@ -3234,11 +3361,12 @@
     var integ = readJson(FILES.integ).then(null, function () { return null; });
     var bots = readJson(FILES.bots).then(null, function () { return null; });   /* the Priority List's area bots; none read, the COBI chat line */
     var hunts = readJson(FILES.hunts).then(null, function () { return null; });   /* the Collect hunt rows (Sam, 2026-12-02) */
+    var goals = readJson(FILES.goals).then(null, function () { return null; });   /* each card's 100 percent means line (Sam, 2026-12-02) */
     /* Sam's rulings not yet filed (PR C1): read before the model, so the first draw already leaves them out; the live
        read then marks each applied or waiting and the counts draw again. */
     RULED.promise = null;
     var ruled = rulingsLoad(rulingsMoved).then(null, function () { return []; });
-    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts]).then(function (r) {
+    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled, hunts, goals]).then(function (r) {
       var M = model(C, r[0], r[1], r[2], r[3], r[4], r[5], r[6]);
       M._heldFile = r[4] && r[4].totals ? r[4] : null;
       M.laOutlines = laOutlines(r[9]);
@@ -3249,6 +3377,9 @@
       M.platforms = {}; M.allColleges = ((r[1] && r[1].colleges) || []).length || null;
       ((r[1] && r[1].colleges) || []).forEach(function (c) { if (c && c.platform) M.platforms[c.platform] = (M.platforms[c.platform] || 0) + 1; });
       M.hunts = huntsOf(r[12]);
+      M.huntsFile = r[12] && Array.isArray(r[12].rows) ? r[12] : null;
+      M.integ = r[9] && Array.isArray(r[9].integrations) ? r[9] : null;
+      M.goals = r[13] && r[13].cards ? r[13] : null;
       if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: botScheme(r[10].scheme), bots: r[10].bots };
       if (opts.job) JOBS_PICK.n = opts.job;   /* #commons/jobs/<n>: the job the Priority List selects */
       render(root, M, opts);
@@ -3759,6 +3890,11 @@
     ".cmf-headline { margin:0; color:var(--cmn-ink-2); font-size:.95rem; font-variant-numeric:tabular-nums; }",
     /* PR C2: the line under the headline, the marks (words, never a color alone) and each column's total. */
     ".cmf-subline { margin:4px 0 0; color:var(--cmn-ink-2); font-size:.9rem; }",
+    /* Each card's goal (Sam, 2026-12-02): the 100% line, then one plain line per measure; a not-measured line is muted words. */
+    ".cmf-goal { margin:6px 0 0; font-size:.9rem; color:var(--cmn-ink-2); }",
+    ".cmf-goal-l { margin:0; } .cmf-goal-l strong { color:var(--cmn-heading); }",
+    ".cmf-goal-subs { margin:2px 0 0; padding-left:18px; font-variant-numeric:tabular-nums; } .cmf-goal-sub { margin:1px 0; overflow-wrap:anywhere; }",
+    ".cmf-goal-nm .cmf-goal-v { color:var(--cmn-muted); font-style:italic; }",
     ".cmf-cardmarks { margin:4px 0 0; display:flex; flex-wrap:wrap; gap:6px; font-size:.8rem; }",
     ".cmf-mark { color:var(--cmn-ask-fg); background:var(--cmn-ask-bg); border-radius:4px; padding:1px 6px; font-weight:600; }",
     ".cmf-mark-none { color:var(--cmn-muted); }",
@@ -3840,7 +3976,7 @@
   window.CPL_COMMONS_FRONT = { boot: boot, model: model, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
-    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldLine: heldLine, heldSplit: heldSplit, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED };
 })();

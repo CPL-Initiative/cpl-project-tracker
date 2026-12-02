@@ -192,6 +192,13 @@ def numeral_base(title):
     return "".join(t for t in seed.ntitle(title).split() if not NUMERAL_RE.match(t))
 
 
+def _noncredit_categories():
+    """{course control number: Non_Credit_Category} from the state export (kb/_build_subject_courses.py
+    read_categories, which stops the run on an export it cannot read), so a noncredit course finds its band's save."""
+    import _build_subject_courses as B
+    return B.read_categories(ROOT)
+
+
 # ── the pile (kb/_closest_mid.py's definition) ─────────────────────────────
 def lookup_courses(L):
     """The Courses List rows as kb/_closest_mid.py reads them, plus the credit character (column 6). The TOP column
@@ -557,6 +564,7 @@ def compute_plan(inp, today):
     route_count = Counter()
     decisions = inp.get("subject_decisions")
     dec_slug = inp.get("decision_slugs") or {}
+    nc_cats = inp.get("noncredit_categories") or {}
     decided = []
 
     def decision_of(c):
@@ -570,6 +578,12 @@ def compute_plan(inp, today):
         mv = decisions.for_course_move(slug, c["subj"], c["num"])
         if mv and mv.get("common_code"):
             return dict(mv, moved=False)
+        if c["credit"] in sdec.NONCREDIT_MARKS:
+            # S764: a noncredit course takes its college's save for the code under the course's own noncredit
+            # category (the band nc:<category>), as kb/_mid_readiness.py reads it. Until now for_course answered
+            # None for every noncredit course, so the 503 noncredit-band saves on main c1d8357d released none.
+            cat = nc_cats.get(c["ctrl"]) or sdec.NO_CATEGORY
+            return decisions.for_noncredit_course(slug, c["subj"], c["credit"], cat)
         return decisions.for_course(slug, c["subj"], c["credit"])
 
     # How often a decided code names the SUBJ4 an identity-holding credit course under it already carries, ordinary
@@ -1069,6 +1083,7 @@ def load_inputs(kb_dir=None):
         "disc_aliases": _load(promote.ALIASES).get("aliases") or {},
         "disc_map": disc_map, "canon_map": seed.load_canonical_map(), "canon_doc": canon_doc,
         "subject_decisions": sdec.load(ROOT, canon_doc), "decision_slugs": sdec.slugs_by_college(ROOT),
+        "noncredit_categories": _noncredit_categories(),
         "fl_doc": _load(zdry.FL_SPLIT),
         "reservations": s4dry.add_reserved_ids(zdry.load_id_reservations(), rollback_reserved_ids(kb_dir)),
         "alias_ids": sorted(promote.reserved_alias_ids()),

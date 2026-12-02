@@ -173,7 +173,7 @@ function rule(t, value, words, similar) {
       titles(t.d).sort().join("|") === "College Composition|Composition and Reading|Freshman Composition|Tool and Equipment Applications", titles(t.d).join("|"));
     const note = txt(t.d.body);
     check("(1) the note counts the cards and says which signal put them there",
-      /2 common courses the daily re-check could not settle\. On 1 the catalog description reads as another discipline; on 1 only the colleges' TOP codes do/.test(note), note.slice(0, 400));
+      /2 common courses wait for a ruling, and the list below shows their local courses, banded by M-ID\. On 1 the catalog description reads as another discipline; on 1 only the colleges' TOP codes do/.test(note), note.slice(0, 400));
     check("(1) and what a ruling teaches", /A reason marked for similar cards becomes a proposed procedure/.test(note));
     /* S724 (the S723 NEXT): each band in doubt says in one line which signal put it there; the panel keeps the rest. */
     const bandOf = (re) => Array.from(t.d.querySelectorAll("tr.ccl-band")).filter((tr) => re.test(txt(tr)))[0];
@@ -242,8 +242,8 @@ function rule(t, value, words, similar) {
   }
   {
     const t = tab({ ruled: RULED });
-    await until(() => /1 ruled so far, 1 with a reason marked for similar cards/.test(txt(t.d.body)));
-    check("(7) the note counts the rulings read back", /1 ruled so far, 1 with a reason marked for similar cards/.test(txt(t.d.body)));
+    await until(() => /1 ruled so far \(CNST M1009\), 1 with a reason marked for similar cards/.test(txt(t.d.body)));
+    check("(7) the note counts the rulings read back", /1 ruled so far \(CNST M1009\), 1 with a reason marked for similar cards/.test(txt(t.d.body)));
     await openPanel(t, "Tool and Equipment Applications", /Why its common subject is in doubt/);
     check("(7) ⭐ a ruling read back shows on the card",
       /Kept Construction by a reviewer on 2026-11-09\. Why: Shop tools are taught for the trade\. Marked for similar cards\./.test(txt(panel(t.d))), txt(panel(t.d)).slice(0, 500));
@@ -421,7 +421,7 @@ function rule(t, value, words, similar) {
     const cur = t.d.querySelector("[id$='filters'] [aria-current]");
     check("(12) the filter's count follows: 3 local courses, the ruled card's 1 gone", cur && /^Common subject in doubt \(3\)$/.test(txt(cur)), cur && txt(cur));
     check("(12) the note says a ruled card leaves and how many common courses wait",
-      /a ruled card leaves this list, and its ruling stays on its panel\. 1 common course waits for a ruling/.test(txt(t.d.body)), txt(t.d.querySelector(".ccl-doubt-note")));
+      /1 common course waits for a ruling/.test(txt(t.d.body)) && /a ruled card leaves this list, and its ruling stays on its panel/.test(txt(t.d.body)), txt(t.d.querySelector(".ccl-doubt-note")));
     const note = t.d.querySelector("[data-doubt-desc-open]");
     check("(12) ⭐ the note carries the waiting and ruled description cards the nightly click-through compares with the Commons",
       note && note.getAttribute("data-doubt-open") === "1" && note.getAttribute("data-doubt-desc") === "1" &&

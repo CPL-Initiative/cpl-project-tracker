@@ -49,8 +49,27 @@ with tempfile.TemporaryDirectory() as d:
         disk = json.load(open(os.path.join(d, "ccr_doubt.json"), encoding="utf-8"))
     finally:
         R.HERE = old
-check("(3) the counts split the description's cards from TOP's alone", doc["counts"] == {"description": 3, "top_only": 1} and disk["counts"] == doc["counts"])
+check("(3) the counts split the description's cards from TOP's alone", doc["counts"] == {"description": 3, "top_only": 1, "settled": 0} and disk["counts"] == doc["counts"])
 check("(4) the file names its discipline", disk["discipline"] == "Kinesiology" and disk["schema"] == 1)
+# (5) Nothing drops silently (Sam's Commons review, 2026-12-02, #3447): a card a ruling drops from the list, and a card a
+# save, a merge or a review settled, is named under `settled` with how, never in `cards`.
+with tempfile.TemporaryDirectory() as d:
+    R.HERE = d
+    try:
+        cur = {"KINE M0005": {"ruling": {"ruling": "keep"}, "reviewed_at": "2026-11-09T15:00:00Z"}}
+        pre = [{"id": "KINE M1142", "title": "First Aid and CPR", "why": ["description", "top"], "moved_to": "Health", "at": "2026-11-28"}]
+        doc2 = R.write_doubt("Kinesiology", rows, cur=cur, settled=pre)
+    finally:
+        R.HERE = old
+ids2 = [c["id"] for c in doc2["cards"]]
+st = {s["id"]: s for s in doc2["settled"]}
+check("(5) a ruled card leaves the cards and is named as settled, kept, with its date",
+      "KINE M0005" not in ids2 and st.get("KINE M0005", {}).get("kept") == "Kinesiology" and st["KINE M0005"].get("at") == "2026-11-09")
+check("(5) a card settled elsewhere is carried with how", st.get("KINE M1142", {}).get("moved_to") == "Health" and doc2["counts"]["settled"] == 2)
+check("(5) settled_how names a move, a merge and a keep, and no reviewer",
+      R.settled_how("X", {"discipline": "Kinesiology"}, {"discipline": "Health", "reviewed_at": "2026-11-28T15:28:16Z", "reviewed_by": "a@b"}) == {"moved_to": "Health", "at": "2026-11-28"}
+      and R.settled_how("X", {"discipline": "Kinesiology"}, {"merge_into": "KINE M1596"})["merged_into"] == "KINE M1596"
+      and R.settled_how("X", {"discipline": "Kinesiology"}, {"discipline": "Kinesiology"})["kept"] == "Kinesiology")
 store = json.load(open(os.path.join(ROOT, "kb", "ccr_procedures.json"), encoding="utf-8"))
 check("(4) the procedures store names the active discipline", bool(store.get("active_discipline")))
 live = json.load(open(os.path.join(ROOT, "kb", "ccr_doubt.json"), encoding="utf-8"))

@@ -35,7 +35,7 @@ const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 
 const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_front.js", "commons.js"]
   .map((f) => fs.readFileSync(f, "utf8"));
-const CONVERTED = ["colleges", "programs", "courses-data", "cdc", "courses", "exhibit", "credentials", "cr", "interconnect"];
+const CONVERTED = ["colleges", "programs", "courses-data", "courses", "exhibit", "credentials", "cr", "interconnect"];
 const BASE = {};
 ["kb/status/commons.json", "kb/status/program-requirements.json", "kb/status/commons_data.json", "kb/reference/industry_credential_skills.json"]
   .forEach((f) => { BASE[f] = J(f); });
@@ -142,7 +142,7 @@ const jobRow = (d, key) => d.querySelector('#cmf-jobs-list > li[data-job="' + ke
   check("(4) the check itself still shows its zero", /0 with none/.test(txt(d.querySelector('.cmf-card[data-key="exhibit"] .cmf-check:last-of-type .cmf-check-fig'))) || Array.from(cardOf(d, "exhibit").querySelectorAll(".cmf-check-fig")).some((f) => txt(f) === "0 with none"));
 
   // (6) the Commons is home base (the anchor page, step 3): a card's title is its fold control.
-  const LISTS = { subjects: "#commons/subjects", cdc: "#collect", colleges: "#collect", programs: "#program-requirements/list", "courses-data": "#coci-lookup/courses/common",
+  const LISTS = { subjects: "#commons/subjects", colleges: "#collect", programs: "#program-requirements/list", "courses-data": "#coci-lookup/courses/common",
     courses: "#coci-lookup/courses", exhibit: "#exhibits/list", credentials: "#exhibits/list", cr: "#cr-reference" };
   Object.keys(LISTS).forEach((k) => {
     const t = d.querySelector('.cmf-card[data-key="' + k + '"] .cmf-card-t'), l = t && t.querySelector("a.cmf-card-tl");
