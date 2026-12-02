@@ -32,9 +32,10 @@ REFUSED (the build stops; nothing is written):
     a key whose parts disagree with its row, and two rows on one key.
 
 THE FILING. Rule 10: INSERT only, ON CONFLICT (course_id, field) DO NOTHING, under one cohort, subjects-s761@bot. The
-header's `-- declared-rows: public.kb_curation <N>` line is the migrate runner's net (#4045): the runner rolls the
-whole file back when the rows inserted differ from N, so a key a person saves first stops the load rather than
-leaving it part-filed. The rollback deletes that cohort's subject_decision and course_subject_decision rows and nothing
+header's `-- declared-rows: public.kb_curation <N> max` line is an add-only load's ceiling (Sam, 2:59 PM PT
+2026-12-01; the runner since #4061): any count from 0 to N loads, a key a person saved first keeps their row, and the
+runner's apply receipt names every skipped key with its reason. The rollback's exact count is the apply receipt's
+`loaded` once that receipt is on main (kb/receipts/migration_s761_subjects_college_saves_*.json), else N. The rollback deletes that cohort's subject_decision and course_subject_decision rows and nothing
 else. No clock is read; the same inputs write the same bytes.
 
   python3 kb/_file_subjects_college_saves.py           write the SQL and the rollback from the committed CSVs
@@ -201,12 +202,12 @@ def counts(rows):
     return by
 
 
-def render(rows):
+def render(rows, use_receipt=True):
     n = len(rows)
     by = counts(rows)
     subj = sum(1 for r in rows if r["field"] == SUBJ_FIELD)
     head = [
-        "-- declared-rows: public.kb_curation %d" % n,
+        "-- declared-rows: public.kb_curation %d max" % n,
         "-- The Subjects college saves Sam approved at 12:36 PM PT on 2026-12-01 (relayed by COBIx), as kb_curation",
         "-- rows (S761).",
         "-- Written by kb/_file_subjects_college_saves.py from %s, %s and" % (HELD_CSV, SPLITS_CSV),
@@ -216,9 +217,9 @@ def render(rows):
         "-- (CRS:<slug>|<code>|<number>), each decided_by Sam, decided_at %s. The 54 splits and the 65 file the" % DECIDED_AT,
         "-- noncredit band only; no credit band is written for them, and no M-ID is re-minted.",
         "-- Rule 10: INSERT only, ON CONFLICT (course_id, field) DO NOTHING, under one cohort, reviewer_email %s." % COHORT,
-        "-- The migrate runner's net (#4045) rolls the whole file back when the rows inserted differ from the declared",
-        "-- count: a key a person saved first stops the load. Then drop that row from its CSV, rerun the filer, and",
-        "-- apply again; a person's save stands.",
+        "-- An add-only load declares a max (Sam, 2:59 PM PT, 2026-12-01): any count from 0 to %d loads. A key a" % n,
+        "-- person saved first keeps their row (a person's save stands), and the runner's apply receipt names it as",
+        "-- skipped, with its reason. Rows past the max would go to public.load_overflow, never to kb_curation.",
         "-- Applies from main through kb/migrations/.apply (supabase-migrate.yml). The PR that adds this file leaves",
         "-- the trigger alone, as S758 did.",
         "-- Privacy (Rule 10 a3): a college slug, a subject code, a course number and title, and a common code per row,",
@@ -239,22 +240,44 @@ def render(rows):
             "from public.kb_curation where reviewer_email = %s;\n"
             % (n, subj, n - subj, rows_md5(rows), sql_text(SUBJ_FIELD), sql_text(CRS_FIELD), sql_text(COHORT)))
     forward = "\n".join(head) + "\n" + body + tail
+    loaded, src = applied_count(n) if use_receipt else (n, "%d, the max, until the apply receipt is on main" % n)
     rollback = (
         "-- declared-rows: public.kb_curation %d\n"
         "-- Rollback of %s (S761). Per docs/reference/data_write_rollback.md, read live first and hold out any\n"
         "-- row changed since the apply. Deletes only the cohort's rows, so a row a person saved under the same key\n"
         "-- (their own reviewer_email) stays. The %d North Orange CE ACAR course moves are a person's and are not touched.\n"
-        "-- The declared count is every row the forward file inserted; read the cohort's count first and set it to that\n"
-        "-- number when a person took one of these rows back since the apply.\n"
+        "-- The declared count is the rows the forward file loaded: %s. Read the cohort's count first\n"
+        "-- and set it to that number when a person took one of these rows back since the apply.\n"
         "delete from public.kb_curation where reviewer_email = %s\n"
         "  and ((field = %s and course_id like 'SUBJ:%%') or (field = %s and course_id like 'CRS:%%'));\n"
-        % (n, FORWARD, len(ACAR_MOVES), sql_text(COHORT), sql_text(SUBJ_FIELD), sql_text(CRS_FIELD)))
+        % (loaded, FORWARD, len(ACAR_MOVES), src, sql_text(COHORT), sql_text(SUBJ_FIELD), sql_text(CRS_FIELD)))
     return forward, rollback
 
 
-def outputs():
-    forward, rollback = render(plan())
+def applied_count(n):
+    """The rows the forward file loaded, from the runner's apply receipt on main once it exists; else the max, n."""
+    import glob
+    for f in sorted(glob.glob(os.path.join(ROOT, "kb", "receipts", "migration_s761_subjects_college_saves_*.json"))):
+        with open(f, encoding="utf-8") as fh:
+            rep = json.load(fh)
+        loaded = ((rep.get("report") or rep).get("loaded") or {})
+        if isinstance(loaded, dict) and loaded:
+            v = loaded.get("public.kb_curation", loaded.get("kb_curation", list(loaded.values())[0]))
+            return int(v), "%d, the apply receipt's loaded (%s)" % (int(v), os.path.relpath(f, ROOT))
+    return n, "%d, the max, until the apply receipt is on main" % n
+
+
+def outputs(use_receipt=True):
+    forward, rollback = render(plan(), use_receipt)
     return {FORWARD: forward, ROLLBACK: rollback}
+
+
+def current(rel, text):
+    """A file is current when it matches what the CSVs give; the rollback may also still carry the max, from before
+    the apply receipt landed, so a receipt reaching main never turns this check red (rerun the filer to take it)."""
+    if text == outputs()[rel]:
+        return True
+    return rel == ROLLBACK and text == outputs(False)[rel]
 
 
 def main(argv):
@@ -264,7 +287,7 @@ def main(argv):
         for rel, text in files.items():
             try:
                 with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
-                    if f.read() != text:
+                    if not current(rel, f.read()):
                         stale.append(rel)
             except OSError:
                 stale.append(rel)

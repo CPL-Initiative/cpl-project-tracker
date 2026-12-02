@@ -1,4 +1,4 @@
--- declared-rows: public.kb_curation 148
+-- declared-rows: public.kb_curation 148 max
 -- The Subjects college saves Sam approved at 12:36 PM PT on 2026-12-01 (relayed by COBIx), as kb_curation
 -- rows (S761).
 -- Written by kb/_file_subjects_college_saves.py from kb/reference/subjects_held_saves_2026-12-01.csv, kb/reference/subjects_nc_splits_2026-12-01.csv and
@@ -8,9 +8,9 @@
 -- (CRS:<slug>|<code>|<number>), each decided_by Sam, decided_at 2026-12-01. The 54 splits and the 65 file the
 -- noncredit band only; no credit band is written for them, and no M-ID is re-minted.
 -- Rule 10: INSERT only, ON CONFLICT (course_id, field) DO NOTHING, under one cohort, reviewer_email subjects-s761@bot.
--- The migrate runner's net (#4045) rolls the whole file back when the rows inserted differ from the declared
--- count: a key a person saved first stops the load. Then drop that row from its CSV, rerun the filer, and
--- apply again; a person's save stands.
+-- An add-only load declares a max (Sam, 2:59 PM PT, 2026-12-01): any count from 0 to 148 loads. A key a
+-- person saved first keeps their row (a person's save stands), and the runner's apply receipt names it as
+-- skipped, with its reason. Rows past the max would go to public.load_overflow, never to kb_curation.
 -- Applies from main through kb/migrations/.apply (supabase-migrate.yml). The PR that adds this file leaves
 -- the trigger alone, as S758 did.
 -- Privacy (Rule 10 a3): a college slug, a subject code, a course number and title, and a common code per row,

@@ -311,8 +311,10 @@ check("(4) the four PHOT-minted Hancock PHTO courses read the same in the plan, 
 # (5) The SQL.
 decl, _rw, why = M.declarations(fwd)
 ins = fwd[fwd.index("insert into"):fwd.index("on conflict")]
-check("(5) the forward file's declared rows equal its inserted rows",
-      not why and decl == {("public", "kb_curation"): len(rows)} and ins.count("'%s')" % F.COHORT) == len(rows))
+check("(5) the file lists 148 rows and declares max 148 (an add-only load, Sam 2:59 PM PT)",
+      not why and decl == {("public", "kb_curation"): len(rows)} and len(rows) == 148 and ins.count("'%s')" % F.COHORT) == len(rows)
+      and fwd.startswith("-- declared-rows: public.kb_curation 148 max\n") and M.max_tables(fwd) == {("public", "kb_curation")}
+      and M.insert_only(fwd, M.max_tables(fwd))[1] is None and not M.static_overflow(fwd))
 check("(5) the forward file is INSERT only, ON CONFLICT DO NOTHING, no transaction control",
       "on conflict (course_id, field) do nothing;" in fwd and not M.transaction_control(fwd)
       and not any(w in M._code(fwd).lower() for w in ("update ", "delete ", "truncate", "drop ", "alter ")))
@@ -324,8 +326,8 @@ receipt = json.loads(text(F.RECEIPT))
 check("(5) the receipt carries the rows' md5, the cohort, and the five ACAR moves by key",
       receipt["rows_md5"] == F.rows_md5(rows) and receipt["cohort_reviewer_email"] == F.COHORT
       and sorted(m["key"] for m in receipt["left_in_place"]["acar_course_moves"]) == sorted(F.ACAR_MOVES))
-for rel_path, t in F.outputs().items():
-    check("(5) %s is current" % rel_path, text(rel_path) == t)
+for rel_path in F.outputs():
+    check("(5) %s is current" % rel_path, F.current(rel_path, text(rel_path)))
 
 print("\n%s" % ("FAILED %d" % len(FAILS) if FAILS else "all passed"))
 sys.exit(1 if FAILS else 0)
