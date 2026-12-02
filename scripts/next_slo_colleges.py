@@ -237,9 +237,19 @@ def trial_verdict(trial):
     return ("pass" if hits * 2 >= len(rows) else "partial"), hits, len(rows)
 
 
-def route_of(name, folder, cen):
+def recorded_routes(root=KB):
+    """College name -> the route a person recorded in kb/cor_routes.json that addresses each course by code
+    (kb/cor_route_templates.py, the one reader of that file's templates for this script and the read)."""
+    spec = importlib.util.spec_from_file_location("cor_route_templates", os.path.join(KB, "cor_route_templates.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.templates(os.path.join(root, "cor_routes.json"))
+
+
+def route_of(name, folder, cen, routes=None):
     """How the read reaches a college's course pages: ("catalog", host folder) for a catalog
-    that addresses each course by code (eLumen, the Coast district), ("index", host) for a
+    that addresses each course by code (eLumen, the Coast district, or a route a person recorded in
+    kb/cor_routes.json: audit fix 2(b), Sam 2026-12-02, which outranks the census), ("index", host) for a
     curriQunet dashboard or a CurricUNET host whose search answers anonymous requests (City College
     of San Francisco's ccsf.curricunet.com, S689), else (None, the reason)."""
     host = (folder or {}).get("catalog_host") or ""
@@ -247,6 +257,9 @@ def route_of(name, folder, cen):
         return "catalog", "cccd"
     if host.endswith("elumenapp.com") and (folder or {}).get("elumen"):
         return "catalog", host.split(".")[0].lower()
+    rt = (routes or {}).get(name)
+    if rt:
+        return "catalog", rt["folder"]
     row = cen.get(name) or {}
     system, access, outline = row.get("cor_system"), row.get("cor_access"), row.get("cor_outline")
     cq = urllib.parse.urlparse(row.get("cor_url") or "").netloc.lower()
@@ -300,6 +313,7 @@ def queue(root=KB):
     record_codes = _record_codes(root)
     live, read_at = live_counts(root)
     none_printed = prints_no_slos(root)
+    routes = recorded_routes(root)
     out = []
     for name, n in arts.items():
         folder = folders.get(name)
@@ -320,7 +334,7 @@ def queue(root=KB):
                 row.update(state="gap", gap=st["gap"], trigger=None,
                            why="loaded: SLOs on %d of %d Active-program courses, %d left (live count %s)"
                            % (st["have"], st["of"], st["gap"], read_at or "undated"))
-                kind, where = route_of(name, folder, cen) if folder and row["courses"] else (None, "no course codes")
+                kind, where = route_of(name, folder, cen, routes) if folder and row["courses"] else (None, "no course codes")
                 if kind == "catalog":
                     row["trigger"] = trigger("read", slug, row["courses"])
                 elif kind == "index" and slug in ((idx.get(where) or {}).get("coverage") or {}):
@@ -328,7 +342,8 @@ def queue(root=KB):
                 else:
                     row["why"] += "; no reread to offer: " + (where if kind is None else "no course index for %s names it" % where)
             continue
-        if slug in notes and not reads.get(slug):
+        rt = routes.get(name)
+        if slug in notes and not reads.get(slug) and not (rt and rt["on"] > str(notes[slug].get("on") or "")):
             v = notes[slug]
             row.update(state=v.get("state"), why="%s (%s, %s)" % (v.get("why"), v.get("by"), v.get("on")))
             continue
@@ -338,7 +353,7 @@ def queue(root=KB):
         if not row["courses"]:
             row["why"] = "its loaded records name no course code"
             continue
-        kind, where = route_of(name, folder, cen)
+        kind, where = route_of(name, folder, cen, routes)
         if kind is None:
             row["why"] = where
             continue

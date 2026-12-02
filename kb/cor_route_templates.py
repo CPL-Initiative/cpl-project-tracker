@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""cor_route_templates.py: the course outline routes a person recorded in kb/cor_routes.json that address each course
+by its code, read the same way by the nightly scheduler (scripts/next_slo_colleges.py) and the reader
+(kb/_course_outcomes_read.py --catalog SLUG). COBIx's audit fix 2(b), approved by Sam at 4:34 AM PT, 2026-12-02: a
+recorded route outranks a census skip, so Foothill and Long Beach City are offered a read.
+
+A route counts when its text names a host and a path holding {code} or {CODE}, e.g. "CourseLeaf CORs,
+catalog.foothill.edu/course-outlines/{CODE}/". A route with no such template (a PDF archive, a district library) is
+left to its own reader. The URL a code makes is a guess at the catalog's spelling, so the scheduler offers a 12-page
+trial first, as it does for any host no load has proved.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROUTES = os.path.join(HERE, "cor_routes.json")
+TEMPLATE_RE = re.compile(r"((?:https?://)?[a-z0-9][a-z0-9.-]*\.[a-z]{2,}/[^\s,;]*\{(?:code|CODE)\}[^\s,;]*)")
+
+
+def templates(path: str = ROUTES) -> dict:
+    """College name -> {url, host, folder, system, on, source} for each recorded route holding a code template."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        doc = json.load(f)
+    out = {}
+    for g in doc.get("groups") or []:
+        for c in g.get("colleges") or []:
+            m = TEMPLATE_RE.search(str(c.get("route") or ""))
+            if not m or not c.get("college"):
+                continue
+            url = m.group(1)
+            if not url.startswith("http"):
+                url = "https://" + url
+            host = url.split("/")[2].lower()
+            out[c["college"]] = {"url": url, "host": host, "folder": route_folder(host),
+                                 "system": c.get("cor_system"), "on": str(c.get("on") or "")[:10],
+                                 "source": c.get("source"), "confidence": c.get("confidence")}
+    return out
+
+
+def route_folder(host: str) -> str:
+    """The folder a read of this host files under: the host's first label that names something."""
+    labels = [x for x in host.split(".") if x not in ("www", "catalog")]
+    return re.sub(r"[^a-z0-9_]", "_", (labels[0] if labels else host).lower())
+
+
+def course_url(template: str, code: str) -> str:
+    """The template filled with one course code, in CourseLeaf's spelling: subject and number joined by hyphens,
+    other punctuation dropped (ACCT C116 -> acct-c116 for {code}, ACCT-C116 for {CODE})."""
+    words = re.sub(r"[^A-Za-z0-9 ]", "", code).split()
+    slug = "-".join(words)
+    return template.replace("{code}", slug.lower()).replace("{CODE}", slug.upper())
