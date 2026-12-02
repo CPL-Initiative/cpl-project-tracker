@@ -25,26 +25,18 @@
    "code": "AED",
    "why": "AED (Adult Education) gave 45 shared M-IDs an ELEC prefix through the subject map (f-aed-electricity-gave-elec-m90-s707); AED is unmapped since #3693.",
    "mids": 127,
-   "ready": 69,
-   "held": 58,
+   "ready": 74,
+   "held": 53,
    "members": 3084,
    "member_status": {
-    "settled": 2224,
+    "settled": 2805,
     "college not read": 35,
     "call below Confident": 22,
-    "category has no common code": 21,
-    "no noncredit category": 782
+    "category has no common code": 24,
+    "no noncredit category": 198
    },
-   "fully_settled_mids": 70,
+   "fully_settled_mids": 75,
    "codes_to_settle": [
-    {
-     "college": "Gavilan College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 27
-    },
     {
      "college": "Cerritos College",
      "code": "AED",
@@ -52,30 +44,6 @@
      "status": "no noncredit category",
      "subject_map_draft": null,
      "members": 26
-    },
-    {
-     "college": "Laney College",
-     "code": "ESOL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 24
-    },
-    {
-     "college": "Madera College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 22
-    },
-    {
-     "college": "Diablo Valley College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 21
     },
     {
      "college": "Evergreen Valley College",
@@ -86,22 +54,6 @@
      "members": 21
     },
     {
-     "college": "Citrus College",
-     "code": "NC",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 20
-    },
-    {
-     "college": "Glendale Community College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 20
-    },
-    {
      "college": "Cerritos College",
      "code": "AED",
      "band": "Workforce Preparation",
@@ -110,68 +62,12 @@
      "members": 19
     },
     {
-     "college": "Contra Costa College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 19
-    },
-    {
-     "college": "Santiago Canyon College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 19
-    },
-    {
-     "college": "Imperial Valley College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 18
-    },
-    {
-     "college": "Compton College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 17
-    },
-    {
-     "college": "Antelope Valley College",
+     "college": "Glendale Community College",
      "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
      "subject_map_draft": "ESOL",
      "members": 16
-    },
-    {
-     "college": "College of Alameda",
-     "code": "ESOL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 16
-    },
-    {
-     "college": "Coastline Community College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 15
-    },
-    {
-     "college": "Hartnell College",
-     "code": "ENGM",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 15
     },
     {
      "college": "Mt. San Antonio College",
@@ -182,60 +78,12 @@
      "members": 15
     },
     {
-     "college": "Saddleback College",
+     "college": "Gavilan College",
      "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
      "subject_map_draft": "ESOL",
-     "members": 15
-    },
-    {
-     "college": "Santa Monica College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 15
-    },
-    {
-     "college": "College of the Sequoias",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 14
-    },
-    {
-     "college": "Reedley College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 14
-    },
-    {
-     "college": "Victor Valley College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 14
-    },
-    {
-     "college": "Chaffey College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 13
-    },
-    {
-     "college": "Cuesta College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 13
+     "members": 11
     },
     {
      "college": "Sierra College",
@@ -243,142 +91,14 @@
      "band": "(no category in the export)",
      "status": "no noncredit category",
      "subject_map_draft": "ESOL",
-     "members": 13
-    },
-    {
-     "college": "Woodland Community College",
-     "code": "ESOL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 12
-    },
-    {
-     "college": "Yuba College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 12
-    },
-    {
-     "college": "Barstow Community College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 11
-    },
-    {
-     "college": "Merritt College",
-     "code": "ESOL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 11
-    },
-    {
-     "college": "Chabot College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 10
-    },
-    {
-     "college": "Lake Tahoe Community College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 10
-    },
-    {
-     "college": "Mendocino College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 10
-    },
-    {
-     "college": "Ohlone College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 10
-    },
-    {
-     "college": "Butte College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
      "members": 9
     },
     {
-     "college": "Cabrillo College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 9
-    },
-    {
-     "college": "College of the Redwoods",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 9
-    },
-    {
-     "college": "Ventura College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 9
-    },
-    {
-     "college": "Berkeley City College",
-     "code": "ESOL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 8
-    },
-    {
-     "college": "College of San Mateo",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 8
-    },
-    {
-     "college": "Modesto Junior College",
-     "code": "ELW",
+     "college": "Hartnell College",
+     "code": "ENGM",
      "band": "(no category in the export)",
      "status": "no noncredit category",
      "subject_map_draft": null,
-     "members": 8
-    },
-    {
-     "college": "Mt. San Jacinto College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 8
-    },
-    {
-     "college": "Oxnard College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
      "members": 8
     },
     {
@@ -390,44 +110,12 @@
      "members": 8
     },
     {
-     "college": "Ventura College",
-     "code": "ENGM",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 8
-    },
-    {
-     "college": "De Anza College",
-     "code": "ESL",
+     "college": "Berkeley City College",
+     "code": "ESOL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
      "subject_map_draft": "ESOL",
-     "members": 7
-    },
-    {
-     "college": "Moorpark College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 7
-    },
-    {
-     "college": "Moreno Valley College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 7
-    },
-    {
-     "college": "San Bernardino Valley College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 7
+     "members": 6
     },
     {
      "college": "El Camino College",
@@ -438,7 +126,15 @@
      "members": 6
     },
     {
-     "college": "College of the Desert",
+     "college": "Ventura College",
+     "code": "ENGM",
+     "band": "(no category in the export)",
+     "status": "no noncredit category",
+     "subject_map_draft": null,
+     "members": 6
+    },
+    {
+     "college": "De Anza College",
      "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
@@ -446,7 +142,7 @@
      "members": 5
     },
     {
-     "college": "Norco College",
+     "college": "Santiago Canyon College",
      "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
@@ -454,23 +150,7 @@
      "members": 5
     },
     {
-     "college": "Palo Verde College",
-     "code": "ABE",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 5
-    },
-    {
-     "college": "Copper Mountain College",
-     "code": "AE",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 4
-    },
-    {
-     "college": "Cuyamaca College",
+     "college": "Oxnard College",
      "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
@@ -478,7 +158,7 @@
      "members": 4
     },
     {
-     "college": "Irvine Valley College",
+     "college": "Reedley College",
      "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
@@ -486,15 +166,7 @@
      "members": 4
     },
     {
-     "college": "San Joaquin Delta College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 4
-    },
-    {
-     "college": "Citrus College",
+     "college": "Contra Costa College",
      "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
@@ -502,7 +174,7 @@
      "members": 3
     },
     {
-     "college": "College of the Siskiyous",
+     "college": "Mendocino College",
      "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
@@ -510,19 +182,19 @@
      "members": 3
     },
     {
-     "college": "Shasta College",
-     "code": "ESL",
+     "college": "Merritt College",
+     "code": "ESOL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
      "subject_map_draft": "ESOL",
      "members": 3
     },
     {
-     "college": "Sierra College",
-     "code": "BI",
+     "college": "Yuba College",
+     "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
-     "subject_map_draft": null,
+     "subject_map_draft": "ESOL",
      "members": 3
     },
     {
@@ -534,19 +206,11 @@
      "members": 2
     },
     {
-     "college": "City College of San Francisco",
-     "code": "TRST",
+     "college": "Chabot College",
+     "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 2
-    },
-    {
-     "college": "Coalinga College",
-     "code": "NC",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
+     "subject_map_draft": "ESOL",
      "members": 2
     },
     {
@@ -558,19 +222,19 @@
      "members": 2
     },
     {
-     "college": "Lemoore College",
-     "code": "NC",
+     "college": "Lake Tahoe Community College",
+     "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
-     "subject_map_draft": null,
+     "subject_map_draft": "ESOL",
      "members": 2
     },
     {
-     "college": "Napa Valley College",
-     "code": "ABEN",
+     "college": "Moreno Valley College",
+     "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
-     "subject_map_draft": null,
+     "subject_map_draft": "ESOL",
      "members": 2
     },
     {
@@ -578,14 +242,6 @@
      "code": "CAR",
      "band": "credit",
      "status": "call below Confident",
-     "subject_map_draft": null,
-     "members": 2
-    },
-    {
-     "college": "Santa Barbara City College",
-     "code": "HSEN",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
      "subject_map_draft": null,
      "members": 2
     },
@@ -606,7 +262,7 @@
      "members": 2
     },
     {
-     "college": "Solano Community College",
+     "college": "Shasta College",
      "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
@@ -630,6 +286,14 @@
      "members": 2
     },
     {
+     "college": "Ventura College",
+     "code": "ESL",
+     "band": "(no category in the export)",
+     "status": "no noncredit category",
+     "subject_map_draft": "ESOL",
+     "members": 2
+    },
+    {
      "college": "American River College",
      "code": "IW",
      "band": "credit",
@@ -638,43 +302,11 @@
      "members": 1
     },
     {
-     "college": "American River College",
-     "code": "LRC",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Antelope Valley College",
-     "code": "LAC",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Bakersfield College",
-     "code": "ACDV",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Berkeley City College",
-     "code": "LRNRE",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
      "college": "Butte College",
-     "code": "EDUC",
+     "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
-     "subject_map_draft": "EDUC",
+     "subject_map_draft": "ESOL",
      "members": 1
     },
     {
@@ -686,16 +318,16 @@
      "members": 1
     },
     {
-     "college": "Cerro Coso Community College",
-     "code": "EDUC",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "EDUC",
+     "college": "Citrus College",
+     "code": "NC",
+     "band": "Workforce Preparation",
+     "status": "category has no common code",
+     "subject_map_draft": null,
      "members": 1
     },
     {
-     "college": "Chabot College",
-     "code": "TUTR",
+     "college": "Citrus College",
+     "code": "NC",
      "band": "(no category in the export)",
      "status": "no noncredit category",
      "subject_map_draft": null,
@@ -703,26 +335,42 @@
     },
     {
      "college": "City College of San Francisco",
-     "code": "LERN",
+     "code": "TRST",
      "band": "(no category in the export)",
      "status": "no noncredit category",
      "subject_map_draft": null,
+     "members": 1
+    },
+    {
+     "college": "Coastline Community College",
+     "code": "ESL",
+     "band": "(no category in the export)",
+     "status": "no noncredit category",
+     "subject_map_draft": "ESOL",
      "members": 1
     },
     {
      "college": "College of Alameda",
-     "code": "LRNRE",
+     "code": "ESOL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
-     "subject_map_draft": null,
+     "subject_map_draft": "ESOL",
      "members": 1
     },
     {
-     "college": "College of the Desert",
-     "code": "ASC",
+     "college": "College of San Mateo",
+     "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
-     "subject_map_draft": null,
+     "subject_map_draft": "ESOL",
+     "members": 1
+    },
+    {
+     "college": "College of the Redwoods",
+     "code": "ESL",
+     "band": "(no category in the export)",
+     "status": "no noncredit category",
+     "subject_map_draft": "ESOL",
      "members": 1
     },
     {
@@ -734,42 +382,10 @@
      "members": 1
     },
     {
-     "college": "College of the Redwoods",
-     "code": "READ",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "READ",
-     "members": 1
-    },
-    {
-     "college": "College of the Sequoias",
-     "code": "LA",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
      "college": "College of the Siskiyous",
      "code": "WORK",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Columbia College",
-     "code": "TUTOR",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Contra Costa College",
-     "code": "ECHD",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
+     "band": "Workforce Preparation",
+     "status": "category has no common code",
      "subject_map_draft": null,
      "members": 1
     },
@@ -784,30 +400,6 @@
     {
      "college": "Copper Mountain College",
      "code": "ASC",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Cosumnes River College",
-     "code": "HCD",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Cuyamaca College",
-     "code": "IS",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Diablo Valley College",
-     "code": "INTD",
      "band": "(no category in the export)",
      "status": "no noncredit category",
      "subject_map_draft": null,
@@ -838,14 +430,6 @@
      "members": 1
     },
     {
-     "college": "Feather River College",
-     "code": "TUTR",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
      "college": "Folsom Lake College",
      "code": "ESLP",
      "band": "credit",
@@ -870,103 +454,15 @@
      "members": 1
     },
     {
-     "college": "Gavilan College",
-     "code": "GUID",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Glendale Community College",
-     "code": "ST DV",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
      "college": "Golden West College",
      "code": "BUS",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "BUSI",
-     "members": 1
-    },
-    {
-     "college": "Golden West College",
-     "code": "TUTR",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
+     "band": "Workforce Preparation",
+     "status": "category has no common code",
      "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Grossmont College",
-     "code": "COUN",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "COUN",
-     "members": 1
-    },
-    {
-     "college": "Grossmont College",
-     "code": "MATH",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "MATH",
      "members": 1
     },
     {
      "college": "Hartnell College",
-     "code": "ESL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ESOL",
-     "members": 1
-    },
-    {
-     "college": "Hartnell College",
-     "code": "INS",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Imperial Valley College",
-     "code": "LRNA",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Lake Tahoe Community College",
-     "code": "EDU",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "EDUC",
-     "members": 1
-    },
-    {
-     "college": "Lake Tahoe Community College",
-     "code": "INT",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Laney College",
-     "code": "LRNRE",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Lassen College",
      "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
@@ -999,34 +495,10 @@
     },
     {
      "college": "Madera College",
-     "code": "ST",
+     "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Mendocino College",
-     "code": "EDU",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "EDUC",
-     "members": 1
-    },
-    {
-     "college": "Merritt College",
-     "code": "LRNRE",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Mission College",
-     "code": "INS",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
+     "subject_map_draft": "ESOL",
      "members": 1
     },
     {
@@ -1034,14 +506,6 @@
      "code": "SPELL",
      "band": "credit",
      "status": "call below Confident",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Modesto Junior College",
-     "code": "TUTOR",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
      "subject_map_draft": null,
      "members": 1
     },
@@ -1054,19 +518,11 @@
      "members": 1
     },
     {
-     "college": "Moreno Valley College",
-     "code": "ILA",
+     "college": "Mt. San Jacinto College",
+     "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Norco College",
-     "code": "ILA",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
+     "subject_map_draft": "ESOL",
      "members": 1
     },
     {
@@ -1086,91 +542,11 @@
      "members": 1
     },
     {
-     "college": "Ohlone College",
-     "code": "CS",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "COMP",
-     "members": 1
-    },
-    {
-     "college": "Ohlone College",
-     "code": "DEAF",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "SLNA",
-     "members": 1
-    },
-    {
-     "college": "Ohlone College",
-     "code": "ENGL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "ENGL",
-     "members": 1
-    },
-    {
-     "college": "Ohlone College",
-     "code": "MATH",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "MATH",
-     "members": 1
-    },
-    {
-     "college": "Oxnard College",
-     "code": "TUTR",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Palo Verde College",
-     "code": "NBE",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
      "college": "Palomar College",
      "code": "READ",
      "band": "credit",
      "status": "call below Confident",
      "subject_map_draft": "READ",
-     "members": 1
-    },
-    {
-     "college": "Pasadena City College",
-     "code": "LAC",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Porterville College",
-     "code": "LIBR",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": "LIBR",
-     "members": 1
-    },
-    {
-     "college": "Reedley College",
-     "code": "ST",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Riverside City College",
-     "code": "ILA",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
      "members": 1
     },
     {
@@ -1182,35 +558,11 @@
      "members": 1
     },
     {
-     "college": "San Diego City College",
-     "code": "ELAC",
+     "college": "Saddleback College",
+     "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "San Diego Mesa College",
-     "code": "ELAC",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "San Diego Miramar College",
-     "code": "ELAC",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "San Jose City College",
-     "code": "ENGLISH SECOND LANGUAGE (ESL)",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
+     "subject_map_draft": "ESOL",
      "members": 1
     },
     {
@@ -1222,35 +574,11 @@
      "members": 1
     },
     {
-     "college": "San Jose City College",
-     "code": "LEARNING SKILLS (LS)",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
      "college": "Santa Monica College",
-     "code": "NURSNG",
+     "code": "ESL",
      "band": "(no category in the export)",
      "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Santa Rosa Junior College",
-     "code": "LL",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Sierra College",
-     "code": "SKDV",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
+     "subject_map_draft": "ESOL",
      "members": 1
     },
     {
@@ -1262,35 +590,19 @@
      "members": 1
     },
     {
-     "college": "Solano Community College",
-     "code": "TUTR",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Taft College",
-     "code": "TUTR",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
-     "college": "Ventura College",
-     "code": "IDS",
-     "band": "(no category in the export)",
-     "status": "no noncredit category",
-     "subject_map_draft": null,
-     "members": 1
-    },
-    {
      "college": "Ventura College",
      "code": "LS",
      "band": "credit",
      "status": "call below Confident",
      "subject_map_draft": null,
+     "members": 1
+    },
+    {
+     "college": "Victor Valley College",
+     "code": "ESL",
+     "band": "(no category in the export)",
+     "status": "no noncredit category",
+     "subject_map_draft": "ESOL",
      "members": 1
     }
    ],
@@ -1513,27 +825,17 @@
      "held": []
     },
     "ELEC M9008": {
-     "ready": false,
+     "ready": true,
      "members": 3,
-     "settled": 2,
-     "held_members": {
-      "no noncredit category": 1
-     },
+     "settled": 3,
+     "held_members": {},
      "codes": {
-      "OLAD": 2
+      "OLAD": 3
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [
-      "1 no noncredit category"
-     ],
-     "held": [
-      [
-       "Santa Rosa Junior College",
-       "LL 507",
-       "no noncredit category"
-      ]
-     ]
+     "reasons": [],
+     "held": []
     },
     "ELEC M9009": {
      "ready": true,
@@ -1608,30 +910,24 @@
     "ELEC M9013": {
      "ready": false,
      "members": 3,
-     "settled": 1,
+     "settled": 2,
      "held_members": {
-      "category has no common code": 1,
-      "no noncredit category": 1
+      "category has no common code": 1
      },
      "codes": {
-      "ELEC": 1
+      "ELEC": 1,
+      "VOCE": 1
      },
-     "shape": "one code",
+     "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code",
-      "1 no noncredit category"
+      "1 category has no common code"
      ],
      "held": [
       [
        "Cerritos College",
        "AED 90.02",
        "category has no common code"
-      ],
-      [
-       "Sierra College",
-       "BI 801",
-       "no noncredit category"
       ]
      ]
     },
@@ -1666,7 +962,7 @@
      "members": 3,
      "settled": 2,
      "held_members": {
-      "no noncredit category": 1
+      "category has no common code": 1
      },
      "codes": {
       "VOCE": 2
@@ -1677,13 +973,13 @@
       "level": null
      },
      "reasons": [
-      "1 no noncredit category"
+      "1 category has no common code"
      ],
      "held": [
       [
        "Golden West College",
        "BUS G012N",
-       "no noncredit category"
+       "category has no common code"
       ]
      ]
     },
@@ -1884,8 +1180,7 @@
      "members": 5,
      "settled": 3,
      "held_members": {
-      "category has no common code": 1,
-      "no noncredit category": 1
+      "category has no common code": 2
      },
      "codes": {
       "ELEC": 1,
@@ -1895,8 +1190,7 @@
      "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code",
-      "1 no noncredit category"
+      "2 category has no common code"
      ],
      "held": [
       [
@@ -1907,37 +1201,31 @@
       [
        "College of the Siskiyous",
        "WORK 538",
-       "no noncredit category"
+       "category has no common code"
       ]
      ]
     },
     "ELEC M9043": {
      "ready": false,
      "members": 3,
-     "settled": 1,
+     "settled": 2,
      "held_members": {
-      "category has no common code": 1,
-      "no noncredit category": 1
+      "category has no common code": 1
      },
      "codes": {
-      "ELEC": 1
+      "ELEC": 1,
+      "VOCE": 1
      },
-     "shape": "one code",
+     "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code",
-      "1 no noncredit category"
+      "1 category has no common code"
      ],
      "held": [
       [
        "Cerritos College",
        "AED 90.01",
        "category has no common code"
-      ],
-      [
-       "Sierra College",
-       "BI 800",
-       "no noncredit category"
       ]
      ]
     },
@@ -1956,30 +1244,20 @@
      "held": []
     },
     "ELEC M9045": {
-     "ready": false,
+     "ready": true,
      "members": 2,
-     "settled": 1,
-     "held_members": {
-      "no noncredit category": 1
-     },
+     "settled": 2,
+     "held_members": {},
      "codes": {
-      "ESLN": 1
+      "ESLN": 2
      },
      "shape": "one code",
      "outcomes": {
       "class": "Not enough text",
       "level": null
      },
-     "reasons": [
-      "1 no noncredit category"
-     ],
-     "held": [
-      [
-       "Lemoore College",
-       "NC 133",
-       "no noncredit category"
-      ]
-     ]
+     "reasons": [],
+     "held": []
     },
     "ELEC M9046": {
      "ready": false,
@@ -2113,30 +1391,24 @@
     "ELEC M9052": {
      "ready": false,
      "members": 3,
-     "settled": 1,
+     "settled": 2,
      "held_members": {
-      "category has no common code": 1,
-      "no noncredit category": 1
+      "category has no common code": 1
      },
      "codes": {
-      "ELEC": 1
+      "ELEC": 1,
+      "VOCE": 1
      },
-     "shape": "one code",
+     "shape": "splits along code",
      "outcomes": null,
      "reasons": [
-      "1 category has no common code",
-      "1 no noncredit category"
+      "1 category has no common code"
      ],
      "held": [
       [
        "Cerritos College",
        "AED 90.03",
        "category has no common code"
-      ],
-      [
-       "Sierra College",
-       "BI 802",
-       "no noncredit category"
       ]
      ]
     },
@@ -2282,30 +1554,20 @@
      ]
     },
     "ELEC M9062": {
-     "ready": false,
+     "ready": true,
      "members": 2,
-     "settled": 1,
-     "held_members": {
-      "no noncredit category": 1
-     },
+     "settled": 2,
+     "held_members": {},
      "codes": {
-      "ESLN": 1
+      "ESLN": 2
      },
      "shape": "one code",
      "outcomes": {
       "class": "Not enough text",
       "level": null
      },
-     "reasons": [
-      "1 no noncredit category"
-     ],
-     "held": [
-      [
-       "College of the Redwoods",
-       "ESL 211",
-       "no noncredit category"
-      ]
-     ]
+     "reasons": [],
+     "held": []
     },
     "ELEC M9063": {
      "ready": true,
@@ -3412,19 +2674,19 @@
     "ESOL M9168": {
      "ready": false,
      "members": 1786,
-     "settled": 1290,
+     "settled": 1638,
      "held_members": {
       "college not read": 19,
       "call below Confident": 17,
-      "category has no common code": 1,
-      "no noncredit category": 459
+      "category has no common code": 2,
+      "no noncredit category": 110
      },
      "codes": {
-      "ESLN": 710,
+      "ESLN": 1048,
       "ESOL": 558,
-      "CTZN": 5,
+      "BSKL": 11,
+      "CTZN": 7,
       "AUTO": 4,
-      "BSKL": 3,
       "DSPN": 3,
       "FLNG": 2,
       "ENGL": 1,
@@ -3441,8 +2703,8 @@
      "reasons": [
       "19 college not read",
       "17 call below Confident",
-      "1 category has no common code",
-      "459 no noncredit category"
+      "2 category has no common code",
+      "110 no noncredit category"
      ],
      "held": [
       [
@@ -3451,63 +2713,8 @@
        "no noncredit category"
       ],
       [
-       "Saddleback College",
-       "ESL 325NC",
-       "no noncredit category"
-      ],
-      [
-       "Santa Monica College",
-       "ESL 961",
-       "no noncredit category"
-      ],
-      [
-       "Saddleback College",
-       "ESL 322NC",
-       "no noncredit category"
-      ],
-      [
        "Ventura College",
        "ESL N120A",
-       "no noncredit category"
-      ],
-      [
-       "Chaffey College",
-       "ESL 612",
-       "no noncredit category"
-      ],
-      [
-       "Copper Mountain College",
-       "AE 302",
-       "no noncredit category"
-      ],
-      [
-       "Chaffey College",
-       "ESL 622",
-       "no noncredit category"
-      ],
-      [
-       "Copper Mountain College",
-       "AE 305",
-       "no noncredit category"
-      ],
-      [
-       "Chaffey College",
-       "ESL 632",
-       "no noncredit category"
-      ],
-      [
-       "Copper Mountain College",
-       "AE 308",
-       "no noncredit category"
-      ],
-      [
-       "Chaffey College",
-       "ESL 642",
-       "no noncredit category"
-      ],
-      [
-       "Yuba College",
-       "ESL 516A",
        "no noncredit category"
       ],
       [
@@ -3516,53 +2723,8 @@
        "no noncredit category"
       ],
       [
-       "De Anza College",
-       "ESL 460A",
-       "no noncredit category"
-      ],
-      [
-       "Santiago Canyon College",
-       "ESL 570",
-       "no noncredit category"
-      ],
-      [
-       "College of Alameda",
-       "ESOL 571",
-       "no noncredit category"
-      ],
-      [
-       "Laney College",
-       "ESOL 571",
-       "no noncredit category"
-      ],
-      [
-       "Contra Costa College",
-       "ESL 863N",
-       "no noncredit category"
-      ],
-      [
-       "College of Alameda",
-       "ESOL 561",
-       "no noncredit category"
-      ],
-      [
        "Evergreen Valley College",
        "ESL 502",
-       "no noncredit category"
-      ],
-      [
-       "Laney College",
-       "ESOL 561",
-       "no noncredit category"
-      ],
-      [
-       "Contra Costa College",
-       "ESL 823N",
-       "no noncredit category"
-      ],
-      [
-       "Coastline Community College",
-       "ESL C012N",
        "no noncredit category"
       ],
       [
@@ -3571,63 +2733,8 @@
        "no noncredit category"
       ],
       [
-       "Laney College",
-       "ESOL 511",
-       "no noncredit category"
-      ],
-      [
-       "Merritt College",
-       "ESOL 511",
-       "no noncredit category"
-      ],
-      [
-       "Laney College",
-       "ESOL 578",
-       "no noncredit category"
-      ],
-      [
-       "City College of San Francisco",
-       "TRST 2322",
-       "no noncredit category"
-      ],
-      [
        "Evergreen Valley College",
        "ESL 590",
-       "no noncredit category"
-      ],
-      [
-       "De Anza College",
-       "ESL 460B",
-       "no noncredit category"
-      ],
-      [
-       "Berkeley City College",
-       "ESOL 572",
-       "no noncredit category"
-      ],
-      [
-       "College of Alameda",
-       "ESOL 572",
-       "no noncredit category"
-      ],
-      [
-       "Laney College",
-       "ESOL 572",
-       "no noncredit category"
-      ],
-      [
-       "Contra Costa College",
-       "ESL 866N",
-       "no noncredit category"
-      ],
-      [
-       "Berkeley City College",
-       "ESOL 562",
-       "no noncredit category"
-      ],
-      [
-       "College of Alameda",
-       "ESOL 562",
        "no noncredit category"
       ],
       [
@@ -3636,28 +2743,183 @@
        "no noncredit category"
       ],
       [
-       "Laney College",
-       "ESOL 562",
+       "Berkeley City College",
+       "ESOL 512",
        "no noncredit category"
       ],
       [
-       "Contra Costa College",
-       "ESL 826N",
+       "Evergreen Valley College",
+       "ESL 511",
        "no noncredit category"
+      ],
+      [
+       "Evergreen Valley College",
+       "ESL 573",
+       "no noncredit category"
+      ],
+      [
+       "Santa Ana College",
+       "CAR 101",
+       "call below Confident"
+      ],
+      [
+       "Santiago Canyon College",
+       "READ 101",
+       "call below Confident"
+      ],
+      [
+       "East Los Angeles College",
+       "READING 98",
+       "call below Confident"
+      ],
+      [
+       "Los Angeles Southwest College",
+       "READING 98",
+       "call below Confident"
+      ],
+      [
+       "Palomar College",
+       "READ 105",
+       "call below Confident"
+      ],
+      [
+       "Santa Ana College",
+       "CAR 102",
+       "call below Confident"
+      ],
+      [
+       "Santiago Canyon College",
+       "READ 102",
+       "call below Confident"
+      ],
+      [
+       "Fullerton College",
+       "ESL 025 F",
+       "college not read"
+      ],
+      [
+       "Cosumnes River College",
+       "ESL 299 22978",
+       "college not read"
+      ],
+      [
+       "Cypress College",
+       "ESL 108 C",
+       "college not read"
+      ],
+      [
+       "Cypress College",
+       "ESL 109 C",
+       "college not read"
+      ],
+      [
+       "Fullerton College",
+       "ESL 047 F",
+       "college not read"
+      ],
+      [
+       "Fullerton College",
+       "ESL 038 F",
+       "college not read"
+      ],
+      [
+       "Fullerton College",
+       "ESL 010 F",
+       "college not read"
+      ],
+      [
+       "Fullerton College",
+       "ESL 036 F",
+       "college not read"
+      ],
+      [
+       "Cosumnes River College",
+       "ESLP 41",
+       "call below Confident"
+      ],
+      [
+       "Cosumnes River College",
+       "ESLP 51",
+       "call below Confident"
+      ],
+      [
+       "Fullerton College",
+       "ESL 186 F",
+       "college not read"
+      ],
+      [
+       "Grossmont College",
+       "ESL 078 - Credit",
+       "college not read"
+      ],
+      [
+       "Cosumnes River College",
+       "ESL 299 22979",
+       "college not read"
+      ],
+      [
+       "Cosumnes River College",
+       "ESL 499 22900",
+       "college not read"
+      ],
+      [
+       "Cosumnes River College",
+       "ESL 499 22902",
+       "college not read"
+      ],
+      [
+       "Fullerton College",
+       "ESL 039 F",
+       "college not read"
+      ],
+      [
+       "Fullerton College",
+       "ESL 029 F",
+       "college not read"
+      ],
+      [
+       "Moreno Valley College",
+       "ESL 846",
+       "no noncredit category"
+      ],
+      [
+       "Riverside City College",
+       "ESL 846",
+       "no noncredit category"
+      ],
+      [
+       "Sierra College",
+       "ESL 0812T",
+       "no noncredit category"
+      ],
+      [
+       "Sierra College",
+       "ESL 0812G",
+       "no noncredit category"
+      ],
+      [
+       "Riverside City College",
+       "ESL 871",
+       "no noncredit category"
+      ],
+      [
+       "Moorpark College",
+       "LS M02",
+       "call below Confident"
       ]
      ]
     },
     "ESOL M9256": {
      "ready": false,
      "members": 964,
-     "settled": 728,
+     "settled": 896,
      "held_members": {
       "college not read": 14,
-      "no noncredit category": 222
+      "no noncredit category": 54
      },
      "codes": {
       "ESOL": 454,
-      "ESLN": 262,
+      "ESLN": 430,
       "FLNG": 10,
       "ENGL": 1,
       "BSKL": 1
@@ -3669,42 +2931,12 @@
      },
      "reasons": [
       "14 college not read",
-      "222 no noncredit category"
+      "54 no noncredit category"
      ],
      "held": [
       [
-       "Chabot College",
-       "ESL 242B",
-       "no noncredit category"
-      ],
-      [
-       "Madera College",
-       "ESL 313LS",
-       "no noncredit category"
-      ],
-      [
-       "Reedley College",
-       "ESL 313LS",
-       "no noncredit category"
-      ],
-      [
-       "Santa Monica College",
-       "ESL 913",
-       "no noncredit category"
-      ],
-      [
-       "Saddleback College",
-       "ESL 332NC",
-       "no noncredit category"
-      ],
-      [
        "Ventura College",
        "ESL N120B",
-       "no noncredit category"
-      ],
-      [
-       "Chaffey College",
-       "ESL 652",
        "no noncredit category"
       ],
       [
@@ -3718,32 +2950,7 @@
        "no noncredit category"
       ],
       [
-       "College of Alameda",
-       "ESOL 573",
-       "no noncredit category"
-      ],
-      [
-       "Laney College",
-       "ESOL 573",
-       "no noncredit category"
-      ],
-      [
-       "Contra Costa College",
-       "ESL 869N",
-       "no noncredit category"
-      ],
-      [
-       "College of the Sequoias",
-       "ESL 422",
-       "no noncredit category"
-      ],
-      [
        "Berkeley City College",
-       "ESOL 563",
-       "no noncredit category"
-      ],
-      [
-       "College of Alameda",
        "ESOL 563",
        "no noncredit category"
       ],
@@ -3753,22 +2960,7 @@
        "no noncredit category"
       ],
       [
-       "Laney College",
-       "ESOL 563",
-       "no noncredit category"
-      ],
-      [
-       "Contra Costa College",
-       "ESL 829N",
-       "no noncredit category"
-      ],
-      [
        "Berkeley City College",
-       "ESOL 513",
-       "no noncredit category"
-      ],
-      [
-       "College of Alameda",
        "ESOL 513",
        "no noncredit category"
       ],
@@ -3778,124 +2970,184 @@
        "no noncredit category"
       ],
       [
-       "Laney College",
-       "ESOL 513",
-       "no noncredit category"
-      ],
-      [
-       "Merritt College",
-       "ESOL 513",
-       "no noncredit category"
-      ],
-      [
-       "College of the Sequoias",
-       "ESL 432",
-       "no noncredit category"
-      ],
-      [
-       "College of the Sequoias",
-       "ESL 431",
-       "no noncredit category"
-      ],
-      [
-       "College of the Sequoias",
-       "ESL 442",
-       "no noncredit category"
-      ],
-      [
        "Yuba College",
        "ESL 555",
        "no noncredit category"
       ],
       [
-       "Cabrillo College",
-       "ESL 354",
+       "Cypress College",
+       "ESL 107 C",
+       "college not read"
+      ],
+      [
+       "Cypress College",
+       "ESL 105 C",
+       "college not read"
+      ],
+      [
+       "Cypress College",
+       "ESL 054 C",
+       "college not read"
+      ],
+      [
+       "Cypress College",
+       "ESL 106 C",
+       "college not read"
+      ],
+      [
+       "Fullerton College",
+       "ESL 046 F",
+       "college not read"
+      ],
+      [
+       "Fullerton College",
+       "ESL 035 F",
+       "college not read"
+      ],
+      [
+       "Fullerton College",
+       "ESL 082 F",
+       "college not read"
+      ],
+      [
+       "Cypress College",
+       "ESL 056 C",
+       "college not read"
+      ],
+      [
+       "Fullerton College",
+       "ESL 083 F",
+       "college not read"
+      ],
+      [
+       "Fullerton College",
+       "ESL 048 F",
+       "college not read"
+      ],
+      [
+       "Riverside City College",
+       "ESL 849",
        "no noncredit category"
       ],
       [
-       "Cabrillo College",
-       "ESL 354L",
+       "Riverside City College",
+       "ESL 848",
+       "no noncredit category"
+      ],
+      [
+       "Riverside City College",
+       "ESL 847",
+       "no noncredit category"
+      ],
+      [
+       "Sierra College",
+       "ESL 0822T",
+       "no noncredit category"
+      ],
+      [
+       "De Anza College",
+       "ESL 444",
+       "no noncredit category"
+      ],
+      [
+       "De Anza College",
+       "ESL 455",
+       "no noncredit category"
+      ],
+      [
+       "Hartnell College",
+       "ENGM 650",
+       "no noncredit category"
+      ],
+      [
+       "Reedley College",
+       "ESL 312",
+       "no noncredit category"
+      ],
+      [
+       "Saddleback College",
+       "ESL 336NC",
        "no noncredit category"
       ],
       [
        "Contra Costa College",
-       "ESL 849N",
+       "ESL 889N",
        "no noncredit category"
       ],
       [
-       "Cabrillo College",
-       "ESL 353L",
+       "Sierra College",
+       "ESL 0820O",
        "no noncredit category"
       ],
       [
-       "Cabrillo College",
-       "ESL 353",
+       "Sierra College",
+       "ESL 0820C",
        "no noncredit category"
       ],
       [
-       "Madera College",
-       "ESL 314G",
-       "no noncredit category"
-      ],
-      [
-       "Reedley College",
-       "ESL 314G",
+       "Hartnell College",
+       "ENGM 632",
        "no noncredit category"
       ],
       [
        "Madera College",
-       "ESL 313G",
+       "ESL 312LS",
        "no noncredit category"
       ],
       [
-       "Reedley College",
-       "ESL 313G",
+       "Hartnell College",
+       "ENGM 642",
        "no noncredit category"
       ],
       [
-       "Madera College",
-       "ESL 314LS",
+       "Hartnell College",
+       "ENGM 630",
        "no noncredit category"
       ],
       [
-       "Reedley College",
-       "ESL 314LS",
+       "Riverside City College",
+       "ESL 872",
        "no noncredit category"
       ],
       [
-       "Madera College",
-       "ESL 326R",
+       "Hartnell College",
+       "ENGM 640",
        "no noncredit category"
       ],
       [
-       "Madera College",
-       "ESL 325W",
+       "Cypress College",
+       "ESL 052 C",
+       "college not read"
+      ],
+      [
+       "Cypress College",
+       "ESL 053 C",
+       "college not read"
+      ],
+      [
+       "Glendale Community College",
+       "ESL 50",
+       "no noncredit category"
+      ],
+      [
+       "Mt. San Antonio College",
+       "ESL LVL5",
        "no noncredit category"
       ]
      ]
     },
     "HIST M9004": {
-     "ready": false,
+     "ready": true,
      "members": 7,
-     "settled": 6,
-     "held_members": {
-      "no noncredit category": 1
-     },
+     "settled": 7,
+     "held_members": {},
      "codes": {
-      "BSKL": 6
+      "BSKL": 7
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [
-      "1 no noncredit category"
-     ],
-     "held": [
-      [
-       "Citrus College",
-       "NC 215A",
-       "no noncredit category"
-      ]
-     ]
+     "reasons": [],
+     "held": []
     },
     "IDST M9053": {
      "ready": true,
@@ -3911,44 +3163,30 @@
      "held": []
     },
     "IDST M90SF": {
-     "ready": false,
+     "ready": true,
      "members": 3,
-     "settled": 1,
-     "held_members": {
-      "no noncredit category": 2
-     },
+     "settled": 3,
+     "held_members": {},
      "codes": {
-      "BSKL": 1
+      "BSKL": 3
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [
-      "2 no noncredit category"
-     ],
-     "held": [
-      [
-       "Citrus College",
-       "NC 218A",
-       "no noncredit category"
-      ],
-      [
-       "Copper Mountain College",
-       "AE 460A",
-       "no noncredit category"
-      ]
-     ]
+     "reasons": [],
+     "held": []
     },
     "LSKL M9004": {
      "ready": false,
      "members": 90,
-     "settled": 25,
+     "settled": 81,
      "held_members": {
       "college not read": 2,
-      "no noncredit category": 63
+      "no noncredit category": 7
      },
      "codes": {
-      "BSKL": 22,
-      "VOCE": 3
+      "BSKL": 76,
+      "VOCE": 4,
+      "ESLN": 1
      },
      "shape": "splits along code",
      "outcomes": {
@@ -3957,92 +3195,17 @@
      },
      "reasons": [
       "2 college not read",
-      "63 no noncredit category"
+      "7 no noncredit category"
      ],
      "held": [
-      [
-       "American River College",
-       "LRC 1000",
-       "no noncredit category"
-      ],
-      [
-       "Antelope Valley College",
-       "LAC 900",
-       "no noncredit category"
-      ],
-      [
-       "Bakersfield College",
-       "ACDV B81NC",
-       "no noncredit category"
-      ],
-      [
-       "Berkeley City College",
-       "LRNRE 501",
-       "no noncredit category"
-      ],
-      [
-       "Butte College",
-       "EDUC 310",
-       "no noncredit category"
-      ],
       [
        "Cabrillo College",
        "MATH 502",
        "no noncredit category"
       ],
       [
-       "Cerro Coso Community College",
-       "EDUC C804",
-       "no noncredit category"
-      ],
-      [
-       "Chabot College",
-       "TUTR 200",
-       "no noncredit category"
-      ],
-      [
-       "Citrus College",
-       "NC 1",
-       "no noncredit category"
-      ],
-      [
-       "City College of San Francisco",
-       "LERN 1000",
-       "no noncredit category"
-      ],
-      [
-       "Coalinga College",
-       "NC 100",
-       "no noncredit category"
-      ],
-      [
-       "College of Alameda",
-       "LRNRE 501",
-       "no noncredit category"
-      ],
-      [
-       "College of the Desert",
-       "ASC 300",
-       "no noncredit category"
-      ],
-      [
        "College of the Redwoods",
        "GUID 205",
-       "no noncredit category"
-      ],
-      [
-       "College of the Sequoias",
-       "LA 425",
-       "no noncredit category"
-      ],
-      [
-       "Columbia College",
-       "TUTOR 410",
-       "no noncredit category"
-      ],
-      [
-       "Contra Costa College",
-       "ECHD 875N",
        "no noncredit category"
       ],
       [
@@ -4056,28 +3219,8 @@
        "no noncredit category"
       ],
       [
-       "Cosumnes River College",
-       "HCD 1000",
-       "no noncredit category"
-      ],
-      [
-       "Cuyamaca College",
-       "IS 198",
-       "no noncredit category"
-      ],
-      [
-       "Diablo Valley College",
-       "INTD 010NC",
-       "no noncredit category"
-      ],
-      [
        "Evergreen Valley College",
        "II 210",
-       "no noncredit category"
-      ],
-      [
-       "Feather River College",
-       "TUTR 300",
        "no noncredit category"
       ],
       [
@@ -4099,66 +3242,6 @@
        "Fullerton College",
        "TUT N01 F",
        "college not read"
-      ],
-      [
-       "Gavilan College",
-       "GUID 550",
-       "no noncredit category"
-      ],
-      [
-       "Glendale Community College",
-       "ST DV 1",
-       "no noncredit category"
-      ],
-      [
-       "Golden West College",
-       "TUTR G050N",
-       "no noncredit category"
-      ],
-      [
-       "Grossmont College",
-       "MATH 198",
-       "no noncredit category"
-      ],
-      [
-       "Grossmont College",
-       "COUN 198",
-       "no noncredit category"
-      ],
-      [
-       "Hartnell College",
-       "INS 301",
-       "no noncredit category"
-      ],
-      [
-       "Imperial Valley College",
-       "LRNA 800",
-       "no noncredit category"
-      ],
-      [
-       "Lake Tahoe Community College",
-       "EDU 550",
-       "no noncredit category"
-      ],
-      [
-       "Lake Tahoe Community College",
-       "INT 191A",
-       "no noncredit category"
-      ],
-      [
-       "Laney College",
-       "LRNRE 501",
-       "no noncredit category"
-      ],
-      [
-       "Lemoore College",
-       "NC 100",
-       "no noncredit category"
-      ],
-      [
-       "Madera College",
-       "ST 300",
-       "no noncredit category"
       ]
      ]
     },
