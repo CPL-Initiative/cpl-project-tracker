@@ -106,6 +106,13 @@ night's land: Ventura, Fullerton, Riverside City, Moorpark lookups; Modesto, Cer
    extraction errors also get hunt rows (owner Sky) and load anyway. (2) The Programs card's "no record yet" (2,565,
    from checkpoint files) shows the live count with no record and no named gap (2,420 today; 231 collected with a
    named gap count as collected, Sam Nov 28), its basis beside it. Also open: #4081 (scrape secret placeholder).
+3e. **Programs job 4, item 3 (Sam "keep. go", 2026-12-02 7:23 AM PT; fix 4b, R2):** in `kb/reference/ncl_lookup_per_college_s757.json`
+   lift the undated title-and-award lookup holds at Skyline, El Camino, Glendale, Diablo Valley, Saddleback, San Mateo,
+   Gavilan, Hartnell, Citrus, Los Medanos, Alameda, San Joaquin Delta and Taft (273 Active programs, about 3,200 M-ID
+   links); each gets an owner and a recheck date, one that stays off a hunt row. Paid read approved up to $19.30
+   ($15.60 without El Camino) at $0.0707 per program; stop and report above it. El Camino: robots.txt answers 500, so
+   no automatic fetch, the hand-filed copy only. Mission goes with fix 4d; Sierra, MiraCosta, Contra Costa and Cerritos
+   stay in R6. One-dataset PR with a receipt; post `waiting on COBIx: #<PR> @ <head>` on #3358.
 4a. **Santa Barbara City College through the currIQunet outline reader** (Sam ruled Keep, 2026-12-02 6:57 AM PT, relayed by
    COBIx): source `sbcc.sbcc.edu/curriculumcommittee/curricunet/` (public, no login, HTTP 200 at 6:57 AM); the "Santa
    Barbara City College Course Outline" report carries every course SLO; 1,397 Active-program courses, at 0 since #4060
