@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-02T20:03:04Z",
+  "written_at": "2026-12-02T21:06:32Z",
   "session": 764,
   "moniker": "SkyPrion",
   "run": "Sam's session",
@@ -1403,11 +1403,11 @@
   "next_run": {
     "name": "CPL Queue",
     "every_hours": 1,
-    "at": "2026-12-02T06:12:00Z"
+    "at": "2026-12-03T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-01",
-    "gaps": 3145,
+    "day": "2026-12-02",
+    "gaps": 2976,
     "parts": {
       "links": {
         "catalog": [
@@ -1428,21 +1428,21 @@
         20282
       ],
       "coci": [
-        17597,
+        17631,
         20282
       ],
       "outcomes": {
         "slo": [
-          31607,
+          36298,
           88736
         ],
         "plo": [
-          17597,
+          17631,
           20282
         ]
       },
       "careers": [
-        16630,
+        16663,
         20282
       ]
     }

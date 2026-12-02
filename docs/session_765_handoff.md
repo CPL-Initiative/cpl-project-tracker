@@ -16,7 +16,7 @@ conductor). **A full checkpoint** (the run wrote data: two migrations and one di
 (drafted; the conductor applies it), the status files. Skipped: 2 and 3 (no KB-structure or nav change), 5 (no KB note),
 7 (the Pipeline tab did not move). No `## Conductor settings` block (checkpoint step 8).
 
-Spend: not available; 2026-12-02T15:31Z to 2026-12-02T20:06Z.
+Spend: not available; 2026-12-02T15:31Z to 2026-12-02T21:07Z.
 
 ## Open with the standing block
 
@@ -28,7 +28,7 @@ Spend: not available; 2026-12-02T15:31Z to 2026-12-02T20:06Z.
    merge; no dependency-map rebuild inside a PR; a red `main` is a stop.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`;
    `r-collect-for-mids-work-order-sam-2026-11-20`); Sam, Dec 2: unblock first, then workflow and rules.
-3. **Merge order:** #4088, #4089, #4090, then this checkpoint (`claude/s764-checkpoint`), then the CCSF PR (item 1).
+3. **Merge order:** #4089, #4090 (by hand), #4091 (the CCSF record), then this checkpoint (`claude/s764-checkpoint`).
 3a. Flag a land PR waiting on COBIx on issue #3358 with its head. Conductor mode only when the queue is full (handoff 764, 3b).
 
 ## Sam's decisions this run (rows in the receipt)
@@ -49,7 +49,7 @@ Hartnell 08871, 31592, 31593 stay refused), #4082 (noncredit band route: held 1,
 HLSN, run 46956941361), #4085 (a "100% means" goal per Commons card; Programs 1,707 of 19,569), #4086 (Kinesiology doubt
 page, 14 listed of 18), #4087 (Citrus, Moreno Valley, Hartnell landed; recall re-pinned 3915/3441). Live by direct write:
 `CRS:city_of_san_francisco|HLTH|5000` under `subjects-s764b@bot`, the #4083 band row deleted (receipt on
-`claude/s764-ccsf-hlth-5000-only`, `fa08d98a`).
+#4091, `fa08d98a`). #4088 (Exhibits) merged `5b14f999`.
 
 ## Read in order
 
@@ -59,9 +59,9 @@ page, 14 listed of 18), #4087 (Citrus, Moreno Valley, Hartnell landed; recall re
 
 ## Open work, in order (the lanes' NEXT lines)
 
-1. **Merges:** #4088 on green (COBIx cleared `69b2b9d6`); #4089 and #4090 on COBIx's verdicts (#4090 by hand; its
-   migration applies from main; then one live SELECT on its receipt). Then open the CCSF 5000-only PR from
-   `claude/s764-ccsf-hlth-5000-only` and record its live SELECT.
+1. **Merges:** #4089 and #4090 on COBIx's verdicts (#4090 by hand; its migration applies from main; then one live
+   SELECT on its receipt); #4091 (the CCSF HLTH 5000-only record; the write is live, re-read after a container restart
+   at about 20:55Z: the CRS row only, HLSN) on COBIx's verdict.
 2. **Programs lightning round, item 1:** `item1_sort_20261202.csv` (+ `.md`) is on Sam's machine only
    (`C:\Users\samuel.lee\Downloads`); no computer folder is shared with cloud sessions. Ask him to commit or share it. Then,
    under `kb/reference/programs/`: bucket a (380: pin 59 at 85 or more, load 321 at 50 to 84 flagged uncertain; paid read
@@ -94,7 +94,7 @@ declared `max` and a cohort receipt; a guarded UPDATE or DELETE carries its befo
 
 ## Let go
 
-At sign-off S764 drops its PR subscriptions on #4088, #4089 and #4090, and its scheduled check-in
+At sign-off S764 drops its PR subscriptions on #4089, #4090 and #4091, and its scheduled check-in
 `trig_01F8qoUFSbVCQwp5P2bhKhtQ` (already fired). It holds no artifact watch.
 
 Opening line: *Greetings, you are SkyPetrel (Session 765), see SkyPrion's handoff — `docs/session_765_handoff.md` — let's keep rolling with our queue.*
