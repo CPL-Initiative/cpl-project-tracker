@@ -1,0 +1,1699 @@
+{
+ "what": "Mt. SAC WebCMS outline extract converted to course_outcomes read files, kind objective (COBIx's load note, relayed by Sam 2026-12-02); the load itself files its own receipt (kb/receipts/course_outcomes_mtsac_webcms_<load run>.json) with every inserted id",
+ "source": {
+  "file": "kb/reference/mtsac/MtSACOfficialCORs.json.gz",
+  "sha256": "71810d03f9aa668a9988cfe6c48ad0ef89fb86d40ce9b594d6620083b506f8c5",
+  "records": 2123,
+  "provenance": "Pedro, Mt. SAC WebCMS extract, 2026-12-02, at Sam's request",
+  "converter": "kb/_mtsac_webcms_convert.py"
+ },
+ "read_run": "20261202215206",
+ "at": "2026-12-02T21:52:06Z",
+ "college": "Mt. San Antonio College",
+ "reads": [
+  "kb/course_outcomes/mtsac_webcms/read_20261202215206_p1of3.json",
+  "kb/course_outcomes/mtsac_webcms/read_20261202215206_p2of3.json",
+  "kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json"
+ ],
+ "expect": {
+  "objective_rows": "0 -> 2086",
+  "objective_items": "0 -> 60655",
+  "objective_courses": "0 -> 2086",
+  "slo_rows": "1073 -> 1073 (4,281 items)",
+  "course_outcomes_total_rows": "before + 2086",
+  "updates": 0,
+  "deletes": 0
+ },
+ "counts": {
+  "records": 2123,
+  "outlines": 2104,
+  "rows": 2086,
+  "items": 60655,
+  "noncredit": 481,
+  "not_in_program_records": 458,
+  "skipped": 1,
+  "two_cb00_outlines": 19,
+  "older_outlines_held": 17,
+  "control_number_not_in_snapshot": 307,
+  "renamed_code": 19
+ },
+ "flags": {
+  "every_row": [
+   "objectives_mixed_with_topics_and_assignments"
+  ],
+  "confidence": 50,
+  "control_number_not_in_snapshot": 307,
+  "renamed_code": 19,
+  "not_in_program_records": "458, added by the loader"
+ },
+ "skipped": [
+  {
+   "outline_id": 42543,
+   "control_number": "CCC000606893",
+   "course_number": "81",
+   "title": "Work Experience in Office Technology",
+   "why": "Subject missing in the WebCMS extract; no COCI match for CCC000606893 in program courses or the CB file; cannot key a course_code (hunt row on the Commons Priority List, Collect)"
+  }
+ ],
+ "two_cb00_outlines": [
+  {
+   "outline_id": 43306,
+   "course_code": "ACCS FRWS",
+   "control_numbers": [
+    "CCC000649664",
+    "CCC000658974"
+   ]
+  },
+  {
+   "outline_id": 33955,
+   "course_code": "AMLA 72",
+   "control_numbers": [
+    "CCC000502787",
+    "CCC000663220"
+   ]
+  },
+  {
+   "outline_id": 35824,
+   "course_code": "AMLA 98",
+   "control_numbers": [
+    "CCC000629699",
+    "CCC000663221"
+   ]
+  },
+  {
+   "outline_id": 42734,
+   "course_code": "BIOL 4",
+   "control_numbers": [
+    "CCC000419054",
+    "CCC000663215"
+   ]
+  },
+  {
+   "outline_id": 42735,
+   "course_code": "BIOL 4H",
+   "control_numbers": [
+    "CCC000393598",
+    "CCC000663214"
+   ]
+  },
+  {
+   "outline_id": 35962,
+   "course_code": "ESL 72",
+   "control_numbers": [
+    "CCC000626805",
+    "CCC000663850"
+   ]
+  },
+  {
+   "outline_id": 43241,
+   "course_code": "ESL PRONC",
+   "control_numbers": [
+    "CCC000632694",
+    "CCC000659461"
+   ]
+  },
+  {
+   "outline_id": 43149,
+   "course_code": "ESL TOEFL",
+   "control_numbers": [
+    "CCC000627473",
+    "CCC000659472"
+   ]
+  },
+  {
+   "outline_id": 43154,
+   "course_code": "ESL WRTFD",
+   "control_numbers": [
+    "CCC000633995",
+    "CCC000655945"
+   ]
+  },
+  {
+   "outline_id": 42574,
+   "course_code": "POLS 91",
+   "control_numbers": [
+    "CCC000656431",
+    "CCC000663216"
+   ]
+  },
+  {
+   "outline_id": 38156,
+   "course_code": "SIGN 214",
+   "control_numbers": [
+    "CCC000646565",
+    "CCC000664300"
+   ]
+  },
+  {
+   "outline_id": 44177,
+   "course_code": "VOC AR147",
+   "control_numbers": [
+    "CCC000651345",
+    "CCC000659905"
+   ]
+  },
+  {
+   "outline_id": 44175,
+   "course_code": "VOC AR221",
+   "control_numbers": [
+    "CCC000639730",
+    "CCC000659906"
+   ]
+  },
+  {
+   "outline_id": 44176,
+   "course_code": "VOC AR222",
+   "control_numbers": [
+    "CCC000659907",
+    "CCC000426077"
+   ]
+  },
+  {
+   "outline_id": 44178,
+   "course_code": "VOC AR247",
+   "control_numbers": [
+    "CCC000651346",
+    "CCC000659908"
+   ]
+  },
+  {
+   "outline_id": 42353,
+   "course_code": "VOC NCLXP",
+   "control_numbers": [
+    "CCC000646953",
+    "CCC000661532"
+   ]
+  },
+  {
+   "outline_id": 43581,
+   "course_code": "VOC NF82",
+   "control_numbers": [
+    "CCC000610705",
+    "CCC000614942"
+   ]
+  },
+  {
+   "outline_id": 43250,
+   "course_code": "VOC TR10R",
+   "control_numbers": [
+    "CCC000524512",
+    "CCC000658977"
+   ]
+  },
+  {
+   "outline_id": 41545,
+   "course_code": "VOC WL80",
+   "control_numbers": [
+    "CCC000594664",
+    "CCC000663854"
+   ]
+  }
+ ],
+ "older_outlines_held": [
+  {
+   "course_code": "AGHE 60",
+   "held_outline_id": 41570,
+   "held_approved": "2023-11-08T00:00:00",
+   "loaded_outline_id": 41699,
+   "loaded_approved": "2025-02-26T00:00:00"
+  },
+  {
+   "course_code": "AGHE 61",
+   "held_outline_id": 41571,
+   "held_approved": "2023-11-08T00:00:00",
+   "loaded_outline_id": 41706,
+   "loaded_approved": "2024-11-13T00:00:00"
+  },
+  {
+   "course_code": "AGOR 91",
+   "held_outline_id": 42532,
+   "held_approved": "2025-01-08T00:00:00",
+   "loaded_outline_id": 42935,
+   "loaded_approved": "2025-10-06T00:00:00"
+  },
+  {
+   "course_code": "BUSM 81",
+   "held_outline_id": 42539,
+   "held_approved": "2025-01-08T00:00:00",
+   "loaded_outline_id": 42665,
+   "loaded_approved": "2026-02-18T00:00:00"
+  },
+  {
+   "course_code": "BUSO 25",
+   "held_outline_id": 42829,
+   "held_approved": "2025-01-08T00:00:00",
+   "loaded_outline_id": 42651,
+   "loaded_approved": "2025-12-17T00:00:00"
+  },
+  {
+   "course_code": "BUSO 5",
+   "held_outline_id": 42830,
+   "held_approved": "2024-12-11T00:00:00",
+   "loaded_outline_id": 42517,
+   "loaded_approved": "2025-12-17T00:00:00"
+  },
+  {
+   "course_code": "CHLD 74",
+   "held_outline_id": 42749,
+   "held_approved": "2025-02-26T00:00:00",
+   "loaded_outline_id": 42866,
+   "loaded_approved": "2025-12-17T00:00:00"
+  },
+  {
+   "course_code": "CHLD 79",
+   "held_outline_id": 42831,
+   "held_approved": "2024-12-11T00:00:00",
+   "loaded_outline_id": 42410,
+   "loaded_approved": "2026-01-14T00:00:00"
+  },
+  {
+   "course_code": "ENGR 1",
+   "held_outline_id": 35601,
+   "held_approved": "2023-12-13T00:00:00",
+   "loaded_outline_id": 35567,
+   "loaded_approved": "2025-11-19T00:00:00"
+  },
+  {
+   "course_code": "GEOG 8",
+   "held_outline_id": 42763,
+   "held_approved": "2024-12-11T00:00:00",
+   "loaded_outline_id": 42108,
+   "loaded_approved": "2026-01-14T00:00:00"
+  },
+  {
+   "course_code": "JAPN 2",
+   "held_outline_id": 36143,
+   "held_approved": "2024-04-10T00:00:00",
+   "loaded_outline_id": 41577,
+   "loaded_approved": "2025-04-16T00:00:00"
+  },
+  {
+   "course_code": "JOUR 109",
+   "held_outline_id": 32131,
+   "held_approved": "2020-04-08T00:00:00",
+   "loaded_outline_id": 42893,
+   "loaded_approved": "2025-02-26T00:00:00"
+  },
+  {
+   "course_code": "KINI 33A",
+   "held_outline_id": 41925,
+   "held_approved": "2024-10-09T00:00:00",
+   "loaded_outline_id": 43702,
+   "loaded_approved": "2026-04-08T00:00:00"
+  },
+  {
+   "course_code": "MATH 14",
+   "held_outline_id": 35498,
+   "held_approved": "2023-04-12T00:00:00",
+   "loaded_outline_id": 42306,
+   "loaded_approved": "2025-02-26T00:00:00"
+  },
+  {
+   "course_code": "PHIL 15",
+   "held_outline_id": 35546,
+   "held_approved": "2021-10-13T00:00:00",
+   "loaded_outline_id": 34478,
+   "loaded_approved": "2025-10-06T00:00:00"
+  },
+  {
+   "course_code": "PHIL 3",
+   "held_outline_id": 42785,
+   "held_approved": "2024-12-11T00:00:00",
+   "loaded_outline_id": 42679,
+   "loaded_approved": "2026-02-18T00:00:00"
+  },
+  {
+   "course_code": "POLS 35",
+   "held_outline_id": 42774,
+   "held_approved": "2024-12-11T00:00:00",
+   "loaded_outline_id": 41517,
+   "loaded_approved": "2026-04-08T00:00:00"
+  }
+ ],
+ "control_number_not_in_snapshot": [
+  {
+   "course_code": "ACCS 1A",
+   "control_number": "CCC000659653"
+  },
+  {
+   "course_code": "ACCS 1B",
+   "control_number": "CCC000659654"
+  },
+  {
+   "course_code": "ACCS 25",
+   "control_number": "CCC000554614"
+  },
+  {
+   "course_code": "ACCS 26",
+   "control_number": "CCC000644402"
+  },
+  {
+   "course_code": "ACCS 30",
+   "control_number": "CCC000656419"
+  },
+  {
+   "course_code": "ACCS 31",
+   "control_number": "CCC000594621"
+  },
+  {
+   "course_code": "ACCS BMS",
+   "control_number": "CCC000655451"
+  },
+  {
+   "course_code": "ACCS BRWS",
+   "control_number": "CCC000659529"
+  },
+  {
+   "course_code": "ACCS ELL01",
+   "control_number": "CCC000659530"
+  },
+  {
+   "course_code": "ACCS ESL26",
+   "control_number": "CCC000560298"
+  },
+  {
+   "course_code": "ACCS FMS",
+   "control_number": "CCC000658973"
+  },
+  {
+   "course_code": "ACCS IAEP",
+   "control_number": "CCC000655452"
+  },
+  {
+   "course_code": "ACCS IBSID",
+   "control_number": "CCC000659531"
+  },
+  {
+   "course_code": "ACCS ILCS",
+   "control_number": "CCC000659532"
+  },
+  {
+   "course_code": "ACCS ILHFS",
+   "control_number": "CCC000655883"
+  },
+  {
+   "course_code": "ACCS ILMS",
+   "control_number": "CCC000659533"
+  },
+  {
+   "course_code": "ACCS ILPLS",
+   "control_number": "CCC000659534"
+  },
+  {
+   "course_code": "ACCS ILSBB",
+   "control_number": "CCC000655884"
+  },
+  {
+   "course_code": "ACCS ILSD",
+   "control_number": "CCC000659535"
+  },
+  {
+   "course_code": "ACCS ILSHS",
+   "control_number": "CCC000655885"
+  },
+  {
+   "course_code": "ACCS ILSPC",
+   "control_number": "CCC000659536"
+  },
+  {
+   "course_code": "ACCS ILSRR",
+   "control_number": "CCC000655886"
+  },
+  {
+   "course_code": "ACCS ILSSS",
+   "control_number": "CCC000659589"
+  },
+  {
+   "course_code": "ACCS MBS",
+   "control_number": "CCC000658975"
+  },
+  {
+   "course_code": "ACCS N30",
+   "control_number": "CCC000656988"
+  },
+  {
+   "course_code": "ACCS N33",
+   "control_number": "CCC000637570"
+  },
+  {
+   "course_code": "ACCS RRW",
+   "control_number": "CCC000659590"
+  },
+  {
+   "course_code": "ACCS SSW",
+   "control_number": "CCC000659591"
+  },
+  {
+   "course_code": "ADJU 90",
+   "control_number": "CCC000544587"
+  },
+  {
+   "course_code": "AERO 120B",
+   "control_number": "CCC000657266"
+  },
+  {
+   "course_code": "AERO 254",
+   "control_number": "CCC000654900"
+  },
+  {
+   "course_code": "AERO 256",
+   "control_number": "CCC000544532"
+  },
+  {
+   "course_code": "AERO 260",
+   "control_number": "CCC000629057"
+  },
+  {
+   "course_code": "AGOR 40",
+   "control_number": "CCC000657337"
+  },
+  {
+   "course_code": "AGOR 5",
+   "control_number": "CCC000606932"
+  },
+  {
+   "course_code": "AIRC 65",
+   "control_number": "CCC000601390"
+  },
+  {
+   "course_code": "AIRC 67",
+   "control_number": "CCC000616250"
+  },
+  {
+   "course_code": "AIRM 74",
+   "control_number": "CCC000648820"
+  },
+  {
+   "course_code": "AIRM 80",
+   "control_number": "CCC000511130"
+  },
+  {
+   "course_code": "AIRM 92A",
+   "control_number": "CCC000408497"
+  },
+  {
+   "course_code": "AIRM 92B",
+   "control_number": "CCC000644442"
+  },
+  {
+   "course_code": "AIRM 93A",
+   "control_number": "CCC000393041"
+  },
+  {
+   "course_code": "AIRM 93B",
+   "control_number": "CCC000644443"
+  },
+  {
+   "course_code": "AIRM 95A",
+   "control_number": "CCC000404753"
+  },
+  {
+   "course_code": "AIRM 95B",
+   "control_number": "CCC000420715"
+  },
+  {
+   "course_code": "AIRM 96A",
+   "control_number": "CCC000389451"
+  },
+  {
+   "course_code": "AIRM 96B",
+   "control_number": "CCC000405193"
+  },
+  {
+   "course_code": "AIRM 97A",
+   "control_number": "CCC000416528"
+  },
+  {
+   "course_code": "AIRM 97B",
+   "control_number": "CCC000644470"
+  },
+  {
+   "course_code": "AIRM 98A",
+   "control_number": "CCC000644471"
+  },
+  {
+   "course_code": "AIRM 98B",
+   "control_number": "CCC000416917"
+  },
+  {
+   "course_code": "AMLA 71",
+   "control_number": "CCC000584687"
+  },
+  {
+   "course_code": "ANIM 141",
+   "control_number": "CCC000658900"
+  },
+  {
+   "course_code": "ANIM 99i",
+   "control_number": "CCC000627832"
+  },
+  {
+   "course_code": "ANTH 10",
+   "control_number": "CCC000656424"
+  },
+  {
+   "course_code": "ANTH 11",
+   "control_number": "CCC000656425"
+  },
+  {
+   "course_code": "ANTH 4A",
+   "control_number": "CCC000656426"
+  },
+  {
+   "course_code": "ANTH 7",
+   "control_number": "CCC000656427"
+  },
+  {
+   "course_code": "ANTH 99",
+   "control_number": "CCC000609649"
+  },
+  {
+   "course_code": "ARCH 247",
+   "control_number": "CCC000422611"
+  },
+  {
+   "course_code": "ARCH 290",
+   "control_number": "CCC000542181"
+  },
+  {
+   "course_code": "ARTC 230",
+   "control_number": "CCC000660526"
+  },
+  {
+   "course_code": "ARTD 99",
+   "control_number": "CCC000524090"
+  },
+  {
+   "course_code": "ARTD 99A",
+   "control_number": "CCC000605018"
+  },
+  {
+   "course_code": "ARTD 99C",
+   "control_number": "CCC000605020"
+  },
+  {
+   "course_code": "ARTD 99D",
+   "control_number": "CCC000598324"
+  },
+  {
+   "course_code": "ARTD 99E",
+   "control_number": "CCC000598325"
+  },
+  {
+   "course_code": "ARTD 99G",
+   "control_number": "CCC000605021"
+  },
+  {
+   "course_code": "ARTH 99",
+   "control_number": "CCC000624272"
+  },
+  {
+   "course_code": "ARTS 99B",
+   "control_number": "CCC000605023"
+  },
+  {
+   "course_code": "ARTS 99C",
+   "control_number": "CCC000605024"
+  },
+  {
+   "course_code": "ASTR 99",
+   "control_number": "CCC000401895"
+  },
+  {
+   "course_code": "ASTR 99A",
+   "control_number": "CCC000609895"
+  },
+  {
+   "course_code": "ASTR 99B",
+   "control_number": "CCC000609896"
+  },
+  {
+   "course_code": "BIOL 99A",
+   "control_number": "CCC000513548"
+  },
+  {
+   "course_code": "BS BIO50",
+   "control_number": "CCC000633664"
+  },
+  {
+   "course_code": "BS CNSL4",
+   "control_number": "CCC000654604"
+  },
+  {
+   "course_code": "BS STD80",
+   "control_number": "CCC000396144"
+  },
+  {
+   "course_code": "BUSA 59",
+   "control_number": "CCC000601459"
+  },
+  {
+   "course_code": "BUSA 60",
+   "control_number": "CCC000607181"
+  },
+  {
+   "course_code": "BUSM 85",
+   "control_number": "CCC000404593"
+  },
+  {
+   "course_code": "BUSS 85",
+   "control_number": "CCC000414993"
+  },
+  {
+   "course_code": "CHEM 99",
+   "control_number": "CCC000419995"
+  },
+  {
+   "course_code": "CISB 16",
+   "control_number": "CCC000607101"
+  },
+  {
+   "course_code": "CISN 72A",
+   "control_number": "CCC000657338"
+  },
+  {
+   "course_code": "CISN 73A",
+   "control_number": "CCC000657339"
+  },
+  {
+   "course_code": "CITZ NAT",
+   "control_number": "CCC000659592"
+  },
+  {
+   "course_code": "CNET 52",
+   "control_number": "CCC000657091"
+  },
+  {
+   "course_code": "CNET 54",
+   "control_number": "CCC000657092"
+  },
+  {
+   "course_code": "COUN 1H",
+   "control_number": "CCC000554363"
+  },
+  {
+   "course_code": "COUN 20",
+   "control_number": "CCC000389448"
+  },
+  {
+   "course_code": "COUN 7",
+   "control_number": "CCC000659609"
+  },
+  {
+   "course_code": "COUN 7H",
+   "control_number": "CCC000659610"
+  },
+  {
+   "course_code": "CSCI 240",
+   "control_number": "CCC000657664"
+  },
+  {
+   "course_code": "CUL 109",
+   "control_number": "CCC000657169"
+  },
+  {
+   "course_code": "DNCE 24",
+   "control_number": "CCC000613481"
+  },
+  {
+   "course_code": "DNCE 34",
+   "control_number": "CCC000616272"
+  },
+  {
+   "course_code": "ELEC 10",
+   "control_number": "CCC000657267"
+  },
+  {
+   "course_code": "ELEC 76",
+   "control_number": "CCC000654993"
+  },
+  {
+   "course_code": "ELEC 81",
+   "control_number": "CCC000576578"
+  },
+  {
+   "course_code": "ELEC 91",
+   "control_number": "CCC000657570"
+  },
+  {
+   "course_code": "EMS 1",
+   "control_number": "CCC000594623"
+  },
+  {
+   "course_code": "EMS 80",
+   "control_number": "CCC000616276"
+  },
+  {
+   "course_code": "ENGL 56",
+   "control_number": "CCC000593376"
+  },
+  {
+   "course_code": "ENGL 58",
+   "control_number": "CCC000659579"
+  },
+  {
+   "course_code": "ENGL 67",
+   "control_number": "CCC000513558"
+  },
+  {
+   "course_code": "ENGL 68",
+   "control_number": "CCC000572990"
+  },
+  {
+   "course_code": "ENGL 99",
+   "control_number": "CCC000423767"
+  },
+  {
+   "course_code": "ENGR 50B",
+   "control_number": "CCC000656007"
+  },
+  {
+   "course_code": "ESL 70",
+   "control_number": "CCC000609246"
+  },
+  {
+   "course_code": "ETHS 2",
+   "control_number": "CCC000627835"
+  },
+  {
+   "course_code": "ETHS 20",
+   "control_number": "CCC000628414"
+  },
+  {
+   "course_code": "FASH 15",
+   "control_number": "CCC000524307"
+  },
+  {
+   "course_code": "FASH 16",
+   "control_number": "CCC000663851"
+  },
+  {
+   "course_code": "FASH 66",
+   "control_number": "CCC000422867"
+  },
+  {
+   "course_code": "FASH 81",
+   "control_number": "CCC000607185"
+  },
+  {
+   "course_code": "FASH 84",
+   "control_number": "CCC000649317"
+  },
+  {
+   "course_code": "FIRE 100",
+   "control_number": "CCC000631162"
+  },
+  {
+   "course_code": "FIRE 101",
+   "control_number": "CCC000631163"
+  },
+  {
+   "course_code": "FIRE 102",
+   "control_number": "CCC000571941"
+  },
+  {
+   "course_code": "FIRE 103",
+   "control_number": "CCC000631164"
+  },
+  {
+   "course_code": "FIRE 104",
+   "control_number": "CCC000631165"
+  },
+  {
+   "course_code": "FIRE 107",
+   "control_number": "CCC000631166"
+  },
+  {
+   "course_code": "FIRE 108",
+   "control_number": "CCC000559678"
+  },
+  {
+   "course_code": "FIRE 91",
+   "control_number": "CCC000423009"
+  },
+  {
+   "course_code": "FIRE 96",
+   "control_number": "CCC000534162"
+  },
+  {
+   "course_code": "GEOG 13",
+   "control_number": "CCC000657761"
+  },
+  {
+   "course_code": "GEOL 99",
+   "control_number": "CCC000412750"
+  },
+  {
+   "course_code": "HIST 28",
+   "control_number": "CCC000656429"
+  },
+  {
+   "course_code": "HIST 99",
+   "control_number": "CCC000394267"
+  },
+  {
+   "course_code": "JOUR 105",
+   "control_number": "CCC000555783"
+  },
+  {
+   "course_code": "JOUR 109",
+   "control_number": "CCC000650461"
+  },
+  {
+   "course_code": "JOUR 110",
+   "control_number": "CCC000443242"
+  },
+  {
+   "course_code": "KIN 15",
+   "control_number": "CCC000616287"
+  },
+  {
+   "course_code": "KIN 50",
+   "control_number": "CCC000659452"
+  },
+  {
+   "course_code": "KINX 10",
+   "control_number": "CCC000660527"
+  },
+  {
+   "course_code": "KINX 11",
+   "control_number": "CCC000660528"
+  },
+  {
+   "course_code": "KINX 12",
+   "control_number": "CCC000660529"
+  },
+  {
+   "course_code": "KINX 16",
+   "control_number": "CCC000660530"
+  },
+  {
+   "course_code": "KINX 18",
+   "control_number": "CCC000520936"
+  },
+  {
+   "course_code": "KINX 2",
+   "control_number": "CCC000593532"
+  },
+  {
+   "course_code": "KINX 24",
+   "control_number": "CCC000660531"
+  },
+  {
+   "course_code": "KINX 25",
+   "control_number": "CCC000660532"
+  },
+  {
+   "course_code": "KINX 26",
+   "control_number": "CCC000660533"
+  },
+  {
+   "course_code": "KINX 28",
+   "control_number": "CCC000660035"
+  },
+  {
+   "course_code": "KINX 30",
+   "control_number": "CCC000660036"
+  },
+  {
+   "course_code": "KINX 32",
+   "control_number": "CCC000660037"
+  },
+  {
+   "course_code": "KINX 34",
+   "control_number": "CCC000660038"
+  },
+  {
+   "course_code": "KINX 38",
+   "control_number": "CCC000660039"
+  },
+  {
+   "course_code": "KINX 42",
+   "control_number": "CCC000660040"
+  },
+  {
+   "course_code": "KINX 48",
+   "control_number": "CCC000660041"
+  },
+  {
+   "course_code": "KINX 50",
+   "control_number": "CCC000660042"
+  },
+  {
+   "course_code": "KINX 51",
+   "control_number": "CCC000660043"
+  },
+  {
+   "course_code": "KINX 6",
+   "control_number": "CCC000660044"
+  },
+  {
+   "course_code": "KINX 8",
+   "control_number": "CCC000660400"
+  },
+  {
+   "course_code": "KINX 88",
+   "control_number": "CCC000660045"
+  },
+  {
+   "course_code": "KINX 89",
+   "control_number": "CCC000660046"
+  },
+  {
+   "course_code": "LCOM 80",
+   "control_number": "CCC000647254"
+  },
+  {
+   "course_code": "MATH 12",
+   "control_number": "CCC000644898"
+  },
+  {
+   "course_code": "MATH 16",
+   "control_number": "CCC000657340"
+  },
+  {
+   "course_code": "MATH 50",
+   "control_number": "CCC000513563"
+  },
+  {
+   "course_code": "MATH 51",
+   "control_number": "CCC000514979"
+  },
+  {
+   "course_code": "MATH 71",
+   "control_number": "CCC000513564"
+  },
+  {
+   "course_code": "MATH 71X",
+   "control_number": "CCC000511147"
+  },
+  {
+   "course_code": "MATH 99",
+   "control_number": "CCC000412047"
+  },
+  {
+   "course_code": "MENT 40",
+   "control_number": "CCC000651253"
+  },
+  {
+   "course_code": "MFG 155",
+   "control_number": "CCC000613483"
+  },
+  {
+   "course_code": "MFG 160",
+   "control_number": "CCC000616295"
+  },
+  {
+   "course_code": "MUS 150",
+   "control_number": "CCC000620423"
+  },
+  {
+   "course_code": "MUS 155",
+   "control_number": "CCC000620424"
+  },
+  {
+   "course_code": "MUS 25B",
+   "control_number": "CCC000405871"
+  },
+  {
+   "course_code": "MUS 261A",
+   "control_number": "CCC000647190"
+  },
+  {
+   "course_code": "MUS 261B",
+   "control_number": "CCC000647191"
+  },
+  {
+   "course_code": "MUS 29B",
+   "control_number": "CCC000647124"
+  },
+  {
+   "course_code": "MUS 38",
+   "control_number": "CCC000648396"
+  },
+  {
+   "course_code": "MUS 49B",
+   "control_number": "CCC000656960"
+  },
+  {
+   "course_code": "NAIS 1",
+   "control_number": "CCC000631168"
+  },
+  {
+   "course_code": "NF 81",
+   "control_number": "CCC000658860"
+  },
+  {
+   "course_code": "NF 82",
+   "control_number": "CCC000658861"
+  },
+  {
+   "course_code": "NF 83",
+   "control_number": "CCC000658862"
+  },
+  {
+   "course_code": "NF 91",
+   "control_number": "CCC000659611"
+  },
+  {
+   "course_code": "NURS 200",
+   "control_number": "CCC000385170"
+  },
+  {
+   "course_code": "OAD FLIT",
+   "control_number": "CCC000649805"
+  },
+  {
+   "course_code": "OAD FNA03",
+   "control_number": "CCC000659593"
+  },
+  {
+   "course_code": "OAD FNA04",
+   "control_number": "CCC000659612"
+  },
+  {
+   "course_code": "OAD FNA32",
+   "control_number": "CCC000659648"
+  },
+  {
+   "course_code": "OAD MOX01",
+   "control_number": "CCC000655622"
+  },
+  {
+   "course_code": "OAD MOX02",
+   "control_number": "CCC000659479"
+  },
+  {
+   "course_code": "OAD MOX04",
+   "control_number": "CCC000655623"
+  },
+  {
+   "course_code": "OAD MOX06",
+   "control_number": "CCC000659480"
+  },
+  {
+   "course_code": "OAD MOX08",
+   "control_number": "CCC000659481"
+  },
+  {
+   "course_code": "OAD MOX11",
+   "control_number": "CCC000659482"
+  },
+  {
+   "course_code": "OCEA 20",
+   "control_number": "CCC000658901"
+  },
+  {
+   "course_code": "PAED CCP",
+   "control_number": "CCC000609249"
+  },
+  {
+   "course_code": "PHIL 24",
+   "control_number": "CCC000655238"
+  },
+  {
+   "course_code": "PHIL 99",
+   "control_number": "CCC000637429"
+  },
+  {
+   "course_code": "PHYS 99",
+   "control_number": "CCC000651577"
+  },
+  {
+   "course_code": "PLGL 36",
+   "control_number": "CCC000443279"
+  },
+  {
+   "course_code": "POLS 91",
+   "control_number": "CCC000656431"
+  },
+  {
+   "course_code": "PSYC 10H",
+   "control_number": "CCC000657268"
+  },
+  {
+   "course_code": "PUBH 99",
+   "control_number": "CCC000605033"
+  },
+  {
+   "course_code": "RAD 40",
+   "control_number": "CCC000568931"
+  },
+  {
+   "course_code": "READ 70",
+   "control_number": "CCC000644263"
+  },
+  {
+   "course_code": "READ 80",
+   "control_number": "CCC000647255"
+  },
+  {
+   "course_code": "RESD 200A",
+   "control_number": "CCC000613418"
+  },
+  {
+   "course_code": "RESD 200C",
+   "control_number": "CCC000612815"
+  },
+  {
+   "course_code": "RESD 200D",
+   "control_number": "CCC000612816"
+  },
+  {
+   "course_code": "SIGN 214",
+   "control_number": "CCC000646565"
+  },
+  {
+   "course_code": "SOC 10",
+   "control_number": "CCC000649891"
+  },
+  {
+   "course_code": "STDY 80",
+   "control_number": "CCC000535626"
+  },
+  {
+   "course_code": "STEM 99",
+   "control_number": "CCC000627838"
+  },
+  {
+   "course_code": "THTR 21",
+   "control_number": "CCC000657171"
+  },
+  {
+   "course_code": "THTR 22",
+   "control_number": "CCC000659594"
+  },
+  {
+   "course_code": "THTR 27",
+   "control_number": "CCC000659595"
+  },
+  {
+   "course_code": "THTR 40",
+   "control_number": "CCC000605357"
+  },
+  {
+   "course_code": "THTR 60B",
+   "control_number": "CCC000657172"
+  },
+  {
+   "course_code": "THTR 99",
+   "control_number": "CCC000542223"
+  },
+  {
+   "course_code": "VOC ADJ01",
+   "control_number": "CCC000408050"
+  },
+  {
+   "course_code": "VOC ADJ02",
+   "control_number": "CCC000644200"
+  },
+  {
+   "course_code": "VOC AGG01",
+   "control_number": "CCC000644201"
+  },
+  {
+   "course_code": "VOC AGR01",
+   "control_number": "CCC000644202"
+  },
+  {
+   "course_code": "VOC AGR05",
+   "control_number": "CCC000606287"
+  },
+  {
+   "course_code": "VOC AGR24",
+   "control_number": "CCC000606288"
+  },
+  {
+   "course_code": "VOC AGR30",
+   "control_number": "CCC000609250"
+  },
+  {
+   "course_code": "VOC AGR35",
+   "control_number": "CCC000651344"
+  },
+  {
+   "course_code": "VOC AGR39",
+   "control_number": "CCC000584150"
+  },
+  {
+   "course_code": "VOC AGR40",
+   "control_number": "CCC000655946"
+  },
+  {
+   "course_code": "VOC AGR50",
+   "control_number": "CCC000631080"
+  },
+  {
+   "course_code": "VOC AGR63",
+   "control_number": "CCC000644203"
+  },
+  {
+   "course_code": "VOC AGR71",
+   "control_number": "CCC000602672"
+  },
+  {
+   "course_code": "VOC AGR73",
+   "control_number": "CCC000584140"
+  },
+  {
+   "course_code": "VOC AGR75",
+   "control_number": "CCC000637185"
+  },
+  {
+   "course_code": "VOC AR201",
+   "control_number": "CCC000644204"
+  },
+  {
+   "course_code": "VOC AR202",
+   "control_number": "CCC000639683"
+  },
+  {
+   "course_code": "VOC AR221",
+   "control_number": "CCC000639730"
+  },
+  {
+   "course_code": "VOC AR222",
+   "control_number": "CCC000659907"
+  },
+  {
+   "course_code": "VOC AR247",
+   "control_number": "CCC000651346"
+  },
+  {
+   "course_code": "VOC AR250",
+   "control_number": "CCC000639731"
+  },
+  {
+   "course_code": "VOC ASC01",
+   "control_number": "CCC000602968"
+  },
+  {
+   "course_code": "VOC ASC12",
+   "control_number": "CCC000402046"
+  },
+  {
+   "course_code": "VOC ASC19",
+   "control_number": "CCC000631151"
+  },
+  {
+   "course_code": "VOC ASC20",
+   "control_number": "CCC000656016"
+  },
+  {
+   "course_code": "VOC ASC94",
+   "control_number": "CCC000602095"
+  },
+  {
+   "course_code": "VOC ASC96",
+   "control_number": "CCC000602967"
+  },
+  {
+   "course_code": "VOC BA71",
+   "control_number": "CCC000391566"
+  },
+  {
+   "course_code": "VOC BA72",
+   "control_number": "CCC000650940"
+  },
+  {
+   "course_code": "VOC BM85",
+   "control_number": "CCC000628415"
+  },
+  {
+   "course_code": "VOC BS35",
+   "control_number": "CCC000606297"
+  },
+  {
+   "course_code": "VOC BS85",
+   "control_number": "CCC000637148"
+  },
+  {
+   "course_code": "VOC CNT58",
+   "control_number": "CCC000658932"
+  },
+  {
+   "course_code": "VOC CNT62",
+   "control_number": "CCC000658933"
+  },
+  {
+   "course_code": "VOC CSB16",
+   "control_number": "CCC000604742"
+  },
+  {
+   "course_code": "VOC CSB61",
+   "control_number": "CCC000520979"
+  },
+  {
+   "course_code": "VOC ECOM",
+   "control_number": "CCC000628416"
+  },
+  {
+   "course_code": "VOC ED",
+   "control_number": "CCC000609258"
+  },
+  {
+   "course_code": "VOC EL81",
+   "control_number": "CCC000654818"
+  },
+  {
+   "course_code": "VOC EST51",
+   "control_number": "CCC000570101"
+  },
+  {
+   "course_code": "VOC FAB",
+   "control_number": "CCC000619900"
+  },
+  {
+   "course_code": "VOC FSH09",
+   "control_number": "CCC000527743"
+  },
+  {
+   "course_code": "VOC FSH14",
+   "control_number": "CCC000659492"
+  },
+  {
+   "course_code": "VOC FSH15",
+   "control_number": "CCC000525287"
+  },
+  {
+   "course_code": "VOC FSH22",
+   "control_number": "CCC000644156"
+  },
+  {
+   "course_code": "VOC FSH57",
+   "control_number": "CCC000624378"
+  },
+  {
+   "course_code": "VOC GOG10",
+   "control_number": "CCC000643839"
+  },
+  {
+   "course_code": "VOC HSW",
+   "control_number": "CCC000639300"
+  },
+  {
+   "course_code": "VOC LS",
+   "control_number": "CCC000631081"
+  },
+  {
+   "course_code": "VOC MF130",
+   "control_number": "CCC000626934"
+  },
+  {
+   "course_code": "VOC MF210",
+   "control_number": "CCC000655240"
+  },
+  {
+   "course_code": "VOC MF220",
+   "control_number": "CCC000656017"
+  },
+  {
+   "course_code": "VOC MF260",
+   "control_number": "CCC000602360"
+  },
+  {
+   "course_code": "VOC MFES",
+   "control_number": "CCC000609268"
+  },
+  {
+   "course_code": "VOC MFPP",
+   "control_number": "CCC000609269"
+  },
+  {
+   "course_code": "VOC MFTH",
+   "control_number": "CCC000609270"
+  },
+  {
+   "course_code": "VOC MR01",
+   "control_number": "CCC000609271"
+  },
+  {
+   "course_code": "VOC NF81",
+   "control_number": "CCC000659613"
+  },
+  {
+   "course_code": "VOC PH11A",
+   "control_number": "CCC000642194"
+  },
+  {
+   "course_code": "VOC PH11B",
+   "control_number": "CCC000642394"
+  },
+  {
+   "course_code": "VOC PHO12",
+   "control_number": "CCC000643863"
+  },
+  {
+   "course_code": "VOC PHO15",
+   "control_number": "CCC000611352"
+  },
+  {
+   "course_code": "VOC PHO16",
+   "control_number": "CCC000644206"
+  },
+  {
+   "course_code": "VOC PHO17",
+   "control_number": "CCC000644207"
+  },
+  {
+   "course_code": "VOC PHO18",
+   "control_number": "CCC000644208"
+  },
+  {
+   "course_code": "VOC PHO19",
+   "control_number": "CCC000560292"
+  },
+  {
+   "course_code": "VOC PHO1C",
+   "control_number": "CCC000560295"
+  },
+  {
+   "course_code": "VOC PHO1D",
+   "control_number": "CCC000560294"
+  },
+  {
+   "course_code": "VOC PHO20",
+   "control_number": "CCC000651372"
+  },
+  {
+   "course_code": "VOC PHO21",
+   "control_number": "CCC000644209"
+  },
+  {
+   "course_code": "VOC PHO24",
+   "control_number": "CCC000560291"
+  },
+  {
+   "course_code": "VOC PHO26",
+   "control_number": "CCC000637188"
+  },
+  {
+   "course_code": "VOC PHO28",
+   "control_number": "CCC000644210"
+  },
+  {
+   "course_code": "VOC PHO29",
+   "control_number": "CCC000594079"
+  },
+  {
+   "course_code": "VOC PHO30",
+   "control_number": "CCC000644211"
+  },
+  {
+   "course_code": "VOC PHOTO",
+   "control_number": "CCC000606310"
+  },
+  {
+   "course_code": "VOC RDTEC",
+   "control_number": "CCC000400633"
+  },
+  {
+   "course_code": "VOC THR14",
+   "control_number": "CCC000631518"
+  },
+  {
+   "course_code": "VOC THR19",
+   "control_number": "CCC000637189"
+  },
+  {
+   "course_code": "VOC TR10A",
+   "control_number": "CCC000650119"
+  },
+  {
+   "course_code": "VOC TR10B",
+   "control_number": "CCC000650120"
+  },
+  {
+   "course_code": "VOC TR10C",
+   "control_number": "CCC000650149"
+  },
+  {
+   "course_code": "VOC TR10D",
+   "control_number": "CCC000650150"
+  },
+  {
+   "course_code": "VOC VN1",
+   "control_number": "CCC000634117"
+  },
+  {
+   "course_code": "VOC WL30",
+   "control_number": "CCC000392178"
+  },
+  {
+   "course_code": "VOC WL53A",
+   "control_number": "CCC000619958"
+  },
+  {
+   "course_code": "VOC WL91",
+   "control_number": "CCC000617582"
+  },
+  {
+   "course_code": "VOC WLD01",
+   "control_number": "CCC000609275"
+  },
+  {
+   "course_code": "WELD 30",
+   "control_number": "CCC000420453"
+  },
+  {
+   "course_code": "WELD 91",
+   "control_number": "CCC000384957"
+  }
+ ],
+ "renamed_code": [
+  {
+   "course_code": "ARTH 11",
+   "control_number": "CCC000587591",
+   "slo_codes": [
+    "AHIS 11"
+   ]
+  },
+  {
+   "course_code": "ARTH 13",
+   "control_number": "CCC000593512",
+   "slo_codes": [
+    "AHIS 13"
+   ]
+  },
+  {
+   "course_code": "ARTH 14",
+   "control_number": "CCC000588017",
+   "slo_codes": [
+    "AHIS 14"
+   ]
+  },
+  {
+   "course_code": "ARTH 6",
+   "control_number": "CCC000576934",
+   "slo_codes": [
+    "AHIS 6"
+   ]
+  },
+  {
+   "course_code": "ARTH 9",
+   "control_number": "CCC000578537",
+   "slo_codes": [
+    "AHIS 9"
+   ]
+  },
+  {
+   "course_code": "ARTH C1100",
+   "control_number": "CCC000588011",
+   "slo_codes": [
+    "AHIS 4"
+   ]
+  },
+  {
+   "course_code": "ARTH C1200",
+   "control_number": "CCC000589603",
+   "slo_codes": [
+    "AHIS 5"
+   ]
+  },
+  {
+   "course_code": "ECON C2001",
+   "control_number": "CCC000397527",
+   "slo_codes": [
+    "BUSC 1B"
+   ]
+  },
+  {
+   "course_code": "ECON C2001H",
+   "control_number": "CCC000411140",
+   "slo_codes": [
+    "BUSC 1BH"
+   ]
+  },
+  {
+   "course_code": "ECON C2002",
+   "control_number": "CCC000565290",
+   "slo_codes": [
+    "BUSC 1A"
+   ]
+  },
+  {
+   "course_code": "ECON C2002H",
+   "control_number": "CCC000565291",
+   "slo_codes": [
+    "BUSC 1AH"
+   ]
+  },
+  {
+   "course_code": "HIST C1001",
+   "control_number": "CCC000384730",
+   "slo_codes": [
+    "HIST 7"
+   ]
+  },
+  {
+   "course_code": "HIST C1001H",
+   "control_number": "CCC000400953",
+   "slo_codes": [
+    "HIST 7H"
+   ]
+  },
+  {
+   "course_code": "HIST C1002",
+   "control_number": "CCC000400566",
+   "slo_codes": [
+    "HIST 8"
+   ]
+  },
+  {
+   "course_code": "ID 20",
+   "control_number": "CCC000520886",
+   "slo_codes": [
+    "ID 25"
+   ]
+  },
+  {
+   "course_code": "MUS 103H",
+   "control_number": "CCC000627193",
+   "slo_codes": [
+    "MUS 103"
+   ]
+  },
+  {
+   "course_code": "MUS 15",
+   "control_number": "CCC000392720",
+   "slo_codes": [
+    "MUS 15H"
+   ]
+  },
+  {
+   "course_code": "NURS 212",
+   "control_number": "CCC000543769",
+   "slo_codes": [
+    "NURS 11"
+   ]
+  },
+  {
+   "course_code": "SPAN 1",
+   "control_number": "CCC000400857",
+   "slo_codes": [
+    "SPAN 1S"
+   ]
+  }
+ ],
+ "undo": "delete from public.course_outcomes where kind='objective' and college='Mt. San Antonio College' and read_run = 20261202215206;"
+}

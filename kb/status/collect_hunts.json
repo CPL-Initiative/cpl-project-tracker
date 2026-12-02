@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 225,
-  "frees": 49065,
+  "frees": 49071,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 49065,
+   "courses": 49071,
    "credentials": 349,
    "other": 345,
    "programs": 1022
@@ -20,7 +20,7 @@
    },
    "outline_source": {
     "rows": 54,
-    "frees": 42098
+    "frees": 42104
    },
    "outline_reread": {
     "rows": 27,
@@ -576,7 +576,7 @@
    "reason": "the census recorded sign_in at login.microsoftonline.com",
    "found_on": "2026-10-12",
    "frees": {
-    "n": 1023,
+    "n": 1029,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -1321,6 +1321,13 @@
      "source": "Mt. SAC WebCMS course outlines (read-only access via Pedro, ITPI)",
      "reason": "Sam was to ask Pedro on Nov 30; the outcome is not recorded",
      "owner": "Sam, via COBIx",
+     "recheck_on": "2026-12-09"
+    },
+    {
+     "key": "hunt-courses-mtsac-outline-42543",
+     "source": "Mt. SAC outline 42543, Work Experience in Office Technology, number 81: subject blank in Pedro's extract",
+     "reason": "Subject missing in the WebCMS extract; no COCI match for CCC000606893 in program courses or the CB file; cannot key a course_code. Ask Pedro or read the Mt. SAC catalog for the subject.",
+     "owner": "Courses (resolves the subject); the Collect hunt is Sam's",
      "recheck_on": "2026-12-09"
     }
    ]
