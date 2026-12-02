@@ -3018,7 +3018,7 @@
    "college": "Calbright College",
    "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
    "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-   "found_on": null,
+   "found_on": "2026-11-28",
    "recheck_on": "2026-12-09",
    "owner": "Sky, as Sam's eLumen delegate",
    "examples": [],
@@ -3044,7 +3044,8 @@
     "outline_source|Coalinga College (290)",
     "Calbright: check"
    ],
-   "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/"
+   "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/",
+   "examples_note": "shell not read yet"
   },
   {
    "area": "courses",

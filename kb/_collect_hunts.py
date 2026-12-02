@@ -129,7 +129,9 @@ def seed_rows(root):
         x["owner"] = x.get("owner") or AREA_BOT.get(x.get("area"), "COBI")
         x["recheck_on"] = x.get("recheck_on") or SEED_RECHECK
         x["examples"] = (x.get("examples") or [])[:3]
-        x["examples_note"] = x.get("examples_note") or x.get("note")
+        # A note says why examples are few, only when they are (COBIx on #4077); a seed's own note keeps its own label.
+        if len(x["examples"]) >= 2:
+            x.pop("examples_note", None)
         x["key"] = x.get("key") or x.get("id")
         x["college"] = x.get("college") or "Statewide"
         x["from"] = x.get("from") or SEEDS.replace(os.sep, "/")
@@ -234,7 +236,7 @@ def build(root=ROOT):
         out.append(sd)
     for x in out:
         if len(x.get("examples") or []) < 2 and not x.get("examples_note"):
-            x["examples_note"] = x.get("note") or ("one item" if len(x.get("examples") or []) == 1 else "no examples on file yet")
+            x["examples_note"] = "one item" if len(x.get("examples") or []) == 1 else "no examples on file yet"
     out.sort(key=lambda x: (-x["frees"]["n"], x["college"], x["kind"], x["key"]))
     kinds = {}
     for x in out:

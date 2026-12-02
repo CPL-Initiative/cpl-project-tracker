@@ -3,12 +3,12 @@
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
   "rows": 218,
-  "frees": 52783,
+  "frees": 49065,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 52783,
+   "courses": 49065,
    "credentials": 349,
    "other": 0,
    "programs": 1071
@@ -20,11 +20,11 @@
    },
    "outline_source": {
     "rows": 54,
-    "frees": 42091
+    "frees": 42098
    },
    "outline_reread": {
     "rows": 27,
-    "frees": 9316
+    "frees": 5591
    },
    "outline_verdict": {
     "rows": 2,
@@ -136,8 +136,7 @@
    "from": "/workspace/commons-bots/common-crs/hunt_rows_common_crs.json",
    "pillar": "Collect",
    "rank": null,
-   "what_is_unreachable": "A MAP CR ID for each credit recommendation; the view has no ID column",
-   "examples_note": null
+   "what_is_unreachable": "A MAP CR ID for each credit recommendation; the view has no ID column"
   },
   {
    "kind": "outline_source",
@@ -290,7 +289,7 @@
    "reason": "SLOs are loaded with courses left, and the census found no course outline system",
    "found_on": "2026-10-12",
    "frees": {
-    "n": 1344,
+    "n": 1345,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
@@ -731,7 +730,7 @@
    "reason": "the census found no course outline system",
    "found_on": "2026-10-12",
    "frees": {
-    "n": 887,
+    "n": 889,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -758,7 +757,7 @@
    "reason": "the census found no course outline system",
    "found_on": "2026-10-12",
    "frees": {
-    "n": 865,
+    "n": 870,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -1373,33 +1372,6 @@
    "key": "outline_source|College of San Mateo"
   },
   {
-   "kind": "outline_reread",
-   "college": "West Valley College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 489,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 010",
-    "ACCT 011",
-    "ACCT 050"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|West Valley College"
-  },
-  {
    "kind": "outline_source",
    "college": "Skyline College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1589,114 +1561,6 @@
    "key": "outline_source|Evergreen Valley College"
   },
   {
-   "kind": "outline_reread",
-   "college": "Solano Community College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 413,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 001",
-    "ACCT 002",
-    "ACCT 050"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Solano Community College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Los Angeles City College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 404,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 031",
-    "ACCTG 001",
-    "ACCTG 002"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Los Angeles City College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Laney College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census's lan.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 391,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ADAM 001",
-    "AFRAM 001",
-    "AFRAM 002"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Laney College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Los Angeles Pierce College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 369,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCTG 001",
-    "ACCTG 002",
-    "ACCTG 015"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Los Angeles Pierce College"
-  },
-  {
    "kind": "outline_source",
    "college": "Barstow Community College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1870,35 +1734,7 @@
    "pillar": "Curate",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "suggested owner in the Programs check: Sky fix 4b (routed, not landed)",
-   "examples_note": "suggested owner in the Programs check: Sky fix 4b (routed, not landed)"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Los Angeles Trade Technical College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 300,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "A/C 100",
-    "A/C 101",
-    "A/C 105"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Los Angeles Trade Technical College"
+   "note": "suggested owner in the Programs check: Sky fix 4b (routed, not landed)"
   },
   {
    "kind": "outline_source",
@@ -1926,33 +1762,6 @@
     "No source"
    ],
    "key": "outline_source|Cerro Coso Community College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "West Los Angeles College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 291,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCTG 001",
-    "ACCTG 002",
-    "ACCTG 015"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|West Los Angeles College"
   },
   {
    "kind": "outline_source",
@@ -2018,33 +1827,6 @@
    "key": "outline_source|Copper Mountain College"
   },
   {
-   "kind": "outline_reread",
-   "college": "Los Angeles Valley College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 277,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCTG 001",
-    "ACCTG 002",
-    "ACCTG 003"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Los Angeles Valley College"
-  },
-  {
    "kind": "outline_source",
    "college": "North Orange Continuing Education",
    "source": "Course outlines (SLOs and objectives)",
@@ -2072,60 +1854,6 @@
    "key": "outline_source|North Orange Continuing Education"
   },
   {
-   "kind": "outline_reread",
-   "college": "Santa Ana College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and no course index for sac.curriqunet.com names it",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 268,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ABE 010",
-    "ABE 018",
-    "ABE 023"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Santa Ana College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Los Angeles Harbor College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 267,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCTG 001",
-    "ACCTG 002",
-    "ACCTG 003"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Los Angeles Harbor College"
-  },
-  {
    "kind": "outline_source",
    "college": "Woodland Community College",
    "source": "Course outlines (SLOs and objectives)",
@@ -2151,33 +1879,6 @@
     "No source"
    ],
    "key": "outline_source|Woodland Community College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Merritt College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census's mc.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 254,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ADJUS 021",
-    "ADJUS 022",
-    "ADJUS 023"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Merritt College"
   },
   {
    "area": "programs",
@@ -2211,17 +1912,16 @@
    "note": "suggested owner in the Programs check: Sky fix 4d (routed, not landed)",
    "overlap": [
     "outline_source|Madera College (478, course outlines, a different hunt)"
-   ],
-   "examples_note": "suggested owner in the Programs check: Sky fix 4d (routed, not landed)"
+   ]
   },
   {
    "kind": "outline_reread",
-   "college": "East Los Angeles College",
+   "college": "Santa Ana College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "reason": "SLOs are loaded with courses left, and no course index for sac.curriqunet.com names it",
    "found_on": "2026-10-12",
    "frees": {
-    "n": 229,
+    "n": 218,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
@@ -2229,9 +1929,9 @@
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
-    "ACCTG 001",
-    "ACCTG 002",
-    "ACCTG 021"
+    "ABE 010",
+    "ABE 018",
+    "ABE 023"
    ],
    "actions": [
     "Paste a URL",
@@ -2239,61 +1939,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_reread|East Los Angeles College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "College of Alameda",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census's coa.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 211,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "AFRAM 001",
-    "AFRAM 005",
-    "AFRAM 008"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|College of Alameda"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Rio Hondo College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census's riohondo.curriqunet.com outline printed no SLO heading",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 207,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCT 100",
-    "ACCT 101",
-    "ACCT 101H"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Rio Hondo College"
+   "key": "outline_reread|Santa Ana College"
   },
   {
    "area": "programs",
@@ -2325,89 +1971,7 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "suggested owner in the Programs check: Sky fix 4c (routed, not landed)",
-   "examples_note": "suggested owner in the Programs check: Sky fix 4c (routed, not landed)"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Berkeley City College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census recorded sign_in at bcc.curriqunet.com",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 163,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "AFRAM 001",
-    "AFRAM 031",
-    "ANTHR 001"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Berkeley City College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Los Angeles Mission College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 161,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCTG 001",
-    "ACCTG 002",
-    "ACCTG 015"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Los Angeles Mission College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Los Angeles Southwest College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-10-12",
-   "frees": {
-    "n": 155,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-10-19",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ACCTG 001",
-    "ACCTG 002",
-    "ADDICST 001"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Los Angeles Southwest College"
+   "note": "suggested owner in the Programs check: Sky fix 4c (routed, not landed)"
   },
   {
    "kind": "outline_reread",
@@ -2466,8 +2030,34 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "suggested owner in the Programs check: Sky fix 4b (routed, not landed)",
-   "examples_note": "suggested owner in the Programs check: Sky fix 4b (routed, not landed)"
+   "note": "suggested owner in the Programs check: Sky fix 4b (routed, not landed)"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Laney College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's lan.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 110,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ADAM 001",
+    "AFRAM 001",
+    "AFRAM 002"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Laney College"
   },
   {
    "kind": "outline_reread",
@@ -2495,6 +2085,114 @@
     "No source"
    ],
    "key": "outline_reread|Irvine Valley College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Rio Hondo College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's riohondo.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 105,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 100",
+    "ACCT 101",
+    "ACCT 101H"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Rio Hondo College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 101,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 031",
+    "ACCTG 001",
+    "ACCTG 002"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles City College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles Southwest College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 89,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ADDICST 001"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles Southwest College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles Trade Technical College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 89,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "A/C 100",
+    "A/C 101",
+    "A/C 105"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles Trade Technical College"
   },
   {
    "kind": "outline_reread",
@@ -2579,7 +2277,34 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4e (routed, not landed)",
-   "examples_note": "suggested owner in the Programs check: Sky fix 4e (routed, not landed)"
+   "examples_note": "one item"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "West Valley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 63,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 010",
+    "ACCT 011",
+    "ACCT 050"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|West Valley College"
   },
   {
    "kind": "outline_reread",
@@ -2609,6 +2334,87 @@
    "key": "outline_reread|San Diego Miramar College"
   },
   {
+   "kind": "outline_reread",
+   "college": "College of Alameda",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's coa.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 52,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "AFRAM 001",
+    "AFRAM 005",
+    "AFRAM 008"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|College of Alameda"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles Harbor College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 52,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ACCTG 003"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles Harbor College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles Pierce College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 52,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ACCTG 015"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles Pierce College"
+  },
+  {
    "kind": "outline_read_fault",
    "college": "Orange Coast College",
    "source": "Course outlines, read run 42585338847",
@@ -2636,6 +2442,60 @@
    "key": "outline_read_fault|Orange Coast College"
   },
   {
+   "kind": "outline_reread",
+   "college": "East Los Angeles College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 51,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ACCTG 021"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|East Los Angeles College"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "West Los Angeles College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 36,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ACCTG 015"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|West Los Angeles College"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-rulea-hartnell",
    "key": "hunt-programs-rulea-hartnell",
@@ -2661,8 +2521,34 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
-   "examples_note": null
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Solano Community College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and its eLumen catalog is not the catalog its harvest capture names",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 33,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 001",
+    "ACCT 002",
+    "ACCT 050"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Solano Community College"
   },
   {
    "area": "programs",
@@ -2697,7 +2583,7 @@
    "college": "Calbright College",
    "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
    "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-   "found_on": null,
+   "found_on": "2026-11-28",
    "recheck_on": "2026-12-09",
    "owner": "Sky, as Sam's eLumen delegate",
    "examples": [],
@@ -2724,7 +2610,7 @@
     "Calbright: check"
    ],
    "note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/",
-   "examples_note": "Hosts from cor-slo-lightning-round-for-sky-2026-11-28.md: calbright., westhillscoalinga., compton., glendale. (+ Merced) .elumenapp.com/public/"
+   "examples_note": "shell not read yet"
   },
   {
    "area": "programs",
@@ -2779,8 +2665,7 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
-   "examples_note": null
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "exhibits",
@@ -2812,8 +2697,34 @@
    "pillar": "Collect",
    "rank": 1,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Apprenticeship  Chassis Lab; Apprenticeship Aerial Work Platform Initial; Apprenticeship Asphalt Paving Techniques; Apprenticeship Blueprint Reading Orientation, Basic; Apprenticeship Boatworks 101 Yacht Craftsmanship Lab; Apprenticeship Boatworks 101 Yacht Electrical Systems; Apprenticeship Boatworks 101 Yacht Propulsion Systems; Apprenticeship Chassis; Apprenticeship Concrete Techniques; Apprenticeship Confined Space Awareness; Apprenticeship Electrical; Apprenticeship Electrical Lab; Apprenticeship Emissions; Apprenticeship Emissions Lab; Apprenticeship Engines Lab; Apprenticeship First Aid, CPR and AED; Apprenticeship Flagging Certification; Apprenticeship Forklift Orientation Initial; Apprenticeship Fundamentals of Construction; Apprenticeship Hazardous Waste Removal Initial; Apprenticeship OSHA 10 Hour; Apprenticeship OSHA 30 Hour; Apprenticeship Rigging and Signaling; Apprenticeship Safety Certification; Apprenticeship Skid Steer Loader Orientation Initial; Apprenticeship Traffic Control; Apprenticeship Traffic Control Technician",
-   "examples_note": "credentials: Apprenticeship  Chassis Lab; Apprenticeship Aerial Work Platform Initial; Apprenticeship Asphalt Paving Techniques; Apprenticeship Blueprint Reading Orientation, Basic; Apprenticeship Boatworks 101 Yacht Craftsmanship Lab; Apprenticeship Boatworks 101 Yacht Electrical Systems; Apprenticeship Boatworks 101 Yacht Propulsion Systems; Apprenticeship Chassis; Apprenticeship Concrete Techniques; Apprenticeship Confined Space Awareness; Apprenticeship Electrical; Apprenticeship Electrical Lab; Apprenticeship Emissions; Apprenticeship Emissions Lab; Apprenticeship Engines Lab; Apprenticeship First Aid, CPR and AED; Apprenticeship Flagging Certification; Apprenticeship Forklift Orientation Initial; Apprenticeship Fundamentals of Construction; Apprenticeship Hazardous Waste Removal Initial; Apprenticeship OSHA 10 Hour; Apprenticeship OSHA 30 Hour; Apprenticeship Rigging and Signaling; Apprenticeship Safety Certification; Apprenticeship Skid Steer Loader Orientation Initial; Apprenticeship Traffic Control; Apprenticeship Traffic Control Technician"
+   "note": "credentials: Apprenticeship  Chassis Lab; Apprenticeship Aerial Work Platform Initial; Apprenticeship Asphalt Paving Techniques; Apprenticeship Blueprint Reading Orientation, Basic; Apprenticeship Boatworks 101 Yacht Craftsmanship Lab; Apprenticeship Boatworks 101 Yacht Electrical Systems; Apprenticeship Boatworks 101 Yacht Propulsion Systems; Apprenticeship Chassis; Apprenticeship Concrete Techniques; Apprenticeship Confined Space Awareness; Apprenticeship Electrical; Apprenticeship Electrical Lab; Apprenticeship Emissions; Apprenticeship Emissions Lab; Apprenticeship Engines Lab; Apprenticeship First Aid, CPR and AED; Apprenticeship Flagging Certification; Apprenticeship Forklift Orientation Initial; Apprenticeship Fundamentals of Construction; Apprenticeship Hazardous Waste Removal Initial; Apprenticeship OSHA 10 Hour; Apprenticeship OSHA 30 Hour; Apprenticeship Rigging and Signaling; Apprenticeship Safety Certification; Apprenticeship Skid Steer Loader Orientation Initial; Apprenticeship Traffic Control; Apprenticeship Traffic Control Technician"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Berkeley City College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census recorded sign_in at bcc.curriqunet.com",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 26,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "AFRAM 001",
+    "AFRAM 031",
+    "ANTHR 001"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Berkeley City College"
   },
   {
    "area": "exhibits",
@@ -2845,8 +2756,7 @@
    "pillar": "Collect",
    "rank": 2,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Iron Workers Apprenticeship — Work Experience; Ironworker Apprenticeship — Reinforcing, Period 1; Ironworker Apprenticeship — Reinforcing, Period 2; Ironworker Apprenticeship — Reinforcing, Period 3; Ironworker Apprenticeship — Reinforcing, Period 4; Ironworker Apprenticeship — Reinforcing, Period 5; Ironworker Apprenticeship — Reinforcing, Period 6; Ironworker Apprenticeship — Reinforcing, Period 7; Ironworker Apprenticeship — Reinforcing, Period 8; Ironworker Apprenticeship — Structural, Period 1; Ironworker Apprenticeship — Structural, Period 2; Ironworker Apprenticeship — Structural, Period 3; Ironworker Apprenticeship — Structural, Period 4; Ironworker Apprenticeship — Structural, Period 5; Ironworker Apprenticeship — Structural, Period 6; Ironworker Apprenticeship — Structural, Period 7; Ironworker Apprenticeship — Structural, Period 8; Ironworker Apprenticeship — Welding 1; Ironworker Architectural 2; Ironworker Architectural 3; Ironworker Structural Precast Concrete; Ironworker Structural Steel 1; Ironworker Structural Steel 2; Ironworker Structural, Architectural and Ornamental 1; Ironworker Welding 3; Metal Building Erection 1 / Foreman Training",
-   "examples_note": "credentials: Iron Workers Apprenticeship — Work Experience; Ironworker Apprenticeship — Reinforcing, Period 1; Ironworker Apprenticeship — Reinforcing, Period 2; Ironworker Apprenticeship — Reinforcing, Period 3; Ironworker Apprenticeship — Reinforcing, Period 4; Ironworker Apprenticeship — Reinforcing, Period 5; Ironworker Apprenticeship — Reinforcing, Period 6; Ironworker Apprenticeship — Reinforcing, Period 7; Ironworker Apprenticeship — Reinforcing, Period 8; Ironworker Apprenticeship — Structural, Period 1; Ironworker Apprenticeship — Structural, Period 2; Ironworker Apprenticeship — Structural, Period 3; Ironworker Apprenticeship — Structural, Period 4; Ironworker Apprenticeship — Structural, Period 5; Ironworker Apprenticeship — Structural, Period 6; Ironworker Apprenticeship — Structural, Period 7; Ironworker Apprenticeship — Structural, Period 8; Ironworker Apprenticeship — Welding 1; Ironworker Architectural 2; Ironworker Architectural 3; Ironworker Structural Precast Concrete; Ironworker Structural Steel 1; Ironworker Structural Steel 2; Ironworker Structural, Architectural and Ornamental 1; Ironworker Welding 3; Metal Building Erection 1 / Foreman Training"
+   "note": "credentials: Iron Workers Apprenticeship — Work Experience; Ironworker Apprenticeship — Reinforcing, Period 1; Ironworker Apprenticeship — Reinforcing, Period 2; Ironworker Apprenticeship — Reinforcing, Period 3; Ironworker Apprenticeship — Reinforcing, Period 4; Ironworker Apprenticeship — Reinforcing, Period 5; Ironworker Apprenticeship — Reinforcing, Period 6; Ironworker Apprenticeship — Reinforcing, Period 7; Ironworker Apprenticeship — Reinforcing, Period 8; Ironworker Apprenticeship — Structural, Period 1; Ironworker Apprenticeship — Structural, Period 2; Ironworker Apprenticeship — Structural, Period 3; Ironworker Apprenticeship — Structural, Period 4; Ironworker Apprenticeship — Structural, Period 5; Ironworker Apprenticeship — Structural, Period 6; Ironworker Apprenticeship — Structural, Period 7; Ironworker Apprenticeship — Structural, Period 8; Ironworker Apprenticeship — Welding 1; Ironworker Architectural 2; Ironworker Architectural 3; Ironworker Structural Precast Concrete; Ironworker Structural Steel 1; Ironworker Structural Steel 2; Ironworker Structural, Architectural and Ornamental 1; Ironworker Welding 3; Metal Building Erection 1 / Foreman Training"
   },
   {
    "kind": "outline_read_fault",
@@ -2905,8 +2815,34 @@
    "pillar": "Collect",
    "rank": 3,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: DSST A History of the Vietnam War; DSST A History of the Vietnam War / Civil War and Reconstruction; DSST Art of the Western World; DSST Business Mathematics; DSST Computing and Information Technology; DSST Foundations of Education; DSST Fundamentals of Counseling; DSST Fundamentals of Cybersecurity; DSST General Anthropology; DSST Health and Human Development; DSST Here's to Your Health; DSST History of the Soviet Union; DSST Human Resource Management; DSST Introduction to Geography; DSST Introduction to Law Enforcement; DSST Management Information Systems; DSST Math for Liberal Arts; DSST Money and Banking; DSST Organizational Behavior; DSST Personal Finance; DSST Physical Geography; DSST Principles of Advanced English Composition; DSST Principles of Physical Science 1; DSST Substance Abuse; DSST Technical Writing",
-   "examples_note": "credentials: DSST A History of the Vietnam War; DSST A History of the Vietnam War / Civil War and Reconstruction; DSST Art of the Western World; DSST Business Mathematics; DSST Computing and Information Technology; DSST Foundations of Education; DSST Fundamentals of Counseling; DSST Fundamentals of Cybersecurity; DSST General Anthropology; DSST Health and Human Development; DSST Here's to Your Health; DSST History of the Soviet Union; DSST Human Resource Management; DSST Introduction to Geography; DSST Introduction to Law Enforcement; DSST Management Information Systems; DSST Math for Liberal Arts; DSST Money and Banking; DSST Organizational Behavior; DSST Personal Finance; DSST Physical Geography; DSST Principles of Advanced English Composition; DSST Principles of Physical Science 1; DSST Substance Abuse; DSST Technical Writing"
+   "note": "credentials: DSST A History of the Vietnam War; DSST A History of the Vietnam War / Civil War and Reconstruction; DSST Art of the Western World; DSST Business Mathematics; DSST Computing and Information Technology; DSST Foundations of Education; DSST Fundamentals of Counseling; DSST Fundamentals of Cybersecurity; DSST General Anthropology; DSST Health and Human Development; DSST Here's to Your Health; DSST History of the Soviet Union; DSST Human Resource Management; DSST Introduction to Geography; DSST Introduction to Law Enforcement; DSST Management Information Systems; DSST Math for Liberal Arts; DSST Money and Banking; DSST Organizational Behavior; DSST Personal Finance; DSST Physical Geography; DSST Principles of Advanced English Composition; DSST Principles of Physical Science 1; DSST Substance Abuse; DSST Technical Writing"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Merritt College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census's mc.curriqunet.com outline printed no SLO heading",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 20,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ADJUS 021",
+    "ADJUS 022",
+    "ADJUS 023"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Merritt College"
   },
   {
    "area": "programs",
@@ -2934,8 +2870,7 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
-   "examples_note": null
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "exhibits",
@@ -2967,8 +2902,7 @@
    "pillar": "Collect",
    "rank": 4,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140",
-   "examples_note": "credentials: UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140"
+   "note": "credentials: UA Local 342 Plumbers and Pipefitters Apprenticeship Work Experience; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 100; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 101; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 110; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 111; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 120; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 121; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 130; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 131; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 140; UA Local 342 Plumbers and Pipefitters Apprenticeship — SHME 141; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 100; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 101; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 110; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 111; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 120; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 121; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 130; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 131; UA Local 342 Plumbers and Pipefitters Apprenticeship — SMTEC 140"
   },
   {
    "area": "programs",
@@ -2996,8 +2930,7 @@
     "No source"
    ],
    "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
-   "examples_note": null
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "programs",
@@ -3029,8 +2962,7 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "no owner suggested in the Programs check",
-   "examples_note": "no owner suggested in the Programs check"
+   "note": "no owner suggested in the Programs check"
   },
   {
    "area": "exhibits",
@@ -3062,8 +2994,7 @@
    "pillar": "Collect",
    "rank": 5,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Agricultural Safety; Culinary Production and Operations; Electric Motors and Controls; Electrical Fundamentals; Electronic Circuits; Eligibility and Case Management; Instrumentation and Process Control; Introduction to Drafting and CAD; Introduction to Plant Science (with Laboratory); Introduction to Social Work and Human Services; Introduction to Soil Science; Maker Innovation; Programmable Logic Controllers Advanced; Restaurant Math; User Experience Design Tools and Applications",
-   "examples_note": "credentials: Agricultural Safety; Culinary Production and Operations; Electric Motors and Controls; Electrical Fundamentals; Electronic Circuits; Eligibility and Case Management; Instrumentation and Process Control; Introduction to Drafting and CAD; Introduction to Plant Science (with Laboratory); Introduction to Social Work and Human Services; Introduction to Soil Science; Maker Innovation; Programmable Logic Controllers Advanced; Restaurant Math; User Experience Design Tools and Applications"
+   "note": "credentials: Agricultural Safety; Culinary Production and Operations; Electric Motors and Controls; Electrical Fundamentals; Electronic Circuits; Eligibility and Case Management; Instrumentation and Process Control; Introduction to Drafting and CAD; Introduction to Plant Science (with Laboratory); Introduction to Social Work and Human Services; Introduction to Soil Science; Maker Innovation; Programmable Logic Controllers Advanced; Restaurant Math; User Experience Design Tools and Applications"
   },
   {
    "area": "programs",
@@ -3090,6 +3021,33 @@
    "pillar": "Build",
    "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
    "examples_note": "no examples on file yet"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles Valley College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 14,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ACCTG 003"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles Valley College"
   },
   {
    "area": "exhibits",
@@ -3121,8 +3079,7 @@
    "pillar": "Collect",
    "rank": 6,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: NCCER Certification (unspecified); NCCER Commercial Carpenter Journey Level; NCCER Commercial Electrician Level 1; NCCER Commercial Electrician Level 2; NCCER Commercial Electrician Level 3; NCCER Commercial Electrician Level 4 and Journey Level; NCCER Construction Foreman Management; NCCER Construction Superintendent Management; NCCER CORE Curriculum - Introduction to Basic Construction Skills; NCCER Industrial Carpenter Journey Level; NCCER Industrial Electrician Level 1; NCCER Industrial Electrician Level 2; NCCER Industrial Electrician Level 3; NCCER Industrial Electrician Level 4 and Journey Level",
-   "examples_note": "credentials: NCCER Certification (unspecified); NCCER Commercial Carpenter Journey Level; NCCER Commercial Electrician Level 1; NCCER Commercial Electrician Level 2; NCCER Commercial Electrician Level 3; NCCER Commercial Electrician Level 4 and Journey Level; NCCER Construction Foreman Management; NCCER Construction Superintendent Management; NCCER CORE Curriculum - Introduction to Basic Construction Skills; NCCER Industrial Carpenter Journey Level; NCCER Industrial Electrician Level 1; NCCER Industrial Electrician Level 2; NCCER Industrial Electrician Level 3; NCCER Industrial Electrician Level 4 and Journey Level"
+   "note": "credentials: NCCER Certification (unspecified); NCCER Commercial Carpenter Journey Level; NCCER Commercial Electrician Level 1; NCCER Commercial Electrician Level 2; NCCER Commercial Electrician Level 3; NCCER Commercial Electrician Level 4 and Journey Level; NCCER Construction Foreman Management; NCCER Construction Superintendent Management; NCCER CORE Curriculum - Introduction to Basic Construction Skills; NCCER Industrial Carpenter Journey Level; NCCER Industrial Electrician Level 1; NCCER Industrial Electrician Level 2; NCCER Industrial Electrician Level 3; NCCER Industrial Electrician Level 4 and Journey Level"
   },
   {
    "area": "exhibits",
@@ -3154,8 +3111,34 @@
    "pillar": "Collect",
    "rank": 7,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Digital Systems and Computer Logic 1; First Aid, Cardiopulmonary Resuscitation (CPR) and Basic Emergency Care; Fundamentals of Radiologic Technology; Introduction to Computer Hardware Systems 1; Introduction to Direct and Alternating Current Circuits; Introduction to Electronics; Introduction to Microprocessors and Interfacing; Introduction to Radiologic Technology; Operational Amplifiers and Linear Integrated Circuits; Radiographic Positioning 1A; Semiconductor Circuits; Semiconductor Circuits 2",
-   "examples_note": "credentials: Digital Systems and Computer Logic 1; First Aid, Cardiopulmonary Resuscitation (CPR) and Basic Emergency Care; Fundamentals of Radiologic Technology; Introduction to Computer Hardware Systems 1; Introduction to Direct and Alternating Current Circuits; Introduction to Electronics; Introduction to Microprocessors and Interfacing; Introduction to Radiologic Technology; Operational Amplifiers and Linear Integrated Circuits; Radiographic Positioning 1A; Semiconductor Circuits; Semiconductor Circuits 2"
+   "note": "credentials: Digital Systems and Computer Logic 1; First Aid, Cardiopulmonary Resuscitation (CPR) and Basic Emergency Care; Fundamentals of Radiologic Technology; Introduction to Computer Hardware Systems 1; Introduction to Direct and Alternating Current Circuits; Introduction to Electronics; Introduction to Microprocessors and Interfacing; Introduction to Radiologic Technology; Operational Amplifiers and Linear Integrated Circuits; Radiographic Positioning 1A; Semiconductor Circuits; Semiconductor Circuits 2"
+  },
+  {
+   "kind": "outline_reread",
+   "college": "Los Angeles Mission College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
+   "found_on": "2026-10-12",
+   "frees": {
+    "n": 12,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "recheck_on": "2026-10-19",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCTG 001",
+    "ACCTG 002",
+    "ACCTG 015"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_reread|Los Angeles Mission College"
   },
   {
    "area": "programs",
@@ -3187,8 +3170,7 @@
    "pillar": "Curate",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)",
-   "examples_note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
+   "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
   },
   {
    "area": "exhibits",
@@ -3220,8 +3202,7 @@
    "pillar": "Collect",
    "rank": 8,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Darkroom 1; Horticultural & Landscape Photography; Introduction to Geospatial Technology; Landscape Design: Perspective Sketching; Landscape Design: Planting; Landscaping with Edibles; Photojournalism; Photoshop for Photographers; Remote Sensing & Digital Image Processing; Sketchup for Landscape Designers; Studio Photography Techniques 1",
-   "examples_note": "credentials: Darkroom 1; Horticultural & Landscape Photography; Introduction to Geospatial Technology; Landscape Design: Perspective Sketching; Landscape Design: Planting; Landscaping with Edibles; Photojournalism; Photoshop for Photographers; Remote Sensing & Digital Image Processing; Sketchup for Landscape Designers; Studio Photography Techniques 1"
+   "note": "credentials: Darkroom 1; Horticultural & Landscape Photography; Introduction to Geospatial Technology; Landscape Design: Perspective Sketching; Landscape Design: Planting; Landscaping with Edibles; Photojournalism; Photoshop for Photographers; Remote Sensing & Digital Image Processing; Sketchup for Landscape Designers; Studio Photography Techniques 1"
   },
   {
    "area": "exhibits",
@@ -3253,8 +3234,7 @@
    "pillar": "Collect",
    "rank": 10,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Acute Medical/Surgical and Nursing of the Childbearing Family; Agricultural and Industrial Technical Skills; Commercial Refrigeration Systems; Elements of Plant Science; Fire Hydraulics; Fluid Power; HVAC - Heating and Control Systems; Industrial Power Transmission; Refrigerant Usage Certification and R-410A Safety; Small Engine Repair and Maintenance; Ventilation and Air Conditioning Systems",
-   "examples_note": "credentials: Acute Medical/Surgical and Nursing of the Childbearing Family; Agricultural and Industrial Technical Skills; Commercial Refrigeration Systems; Elements of Plant Science; Fire Hydraulics; Fluid Power; HVAC - Heating and Control Systems; Industrial Power Transmission; Refrigerant Usage Certification and R-410A Safety; Small Engine Repair and Maintenance; Ventilation and Air Conditioning Systems"
+   "note": "credentials: Acute Medical/Surgical and Nursing of the Childbearing Family; Agricultural and Industrial Technical Skills; Commercial Refrigeration Systems; Elements of Plant Science; Fire Hydraulics; Fluid Power; HVAC - Heating and Control Systems; Industrial Power Transmission; Refrigerant Usage Certification and R-410A Safety; Small Engine Repair and Maintenance; Ventilation and Air Conditioning Systems"
   },
   {
    "area": "exhibits",
@@ -3286,8 +3266,7 @@
    "pillar": "Collect",
    "rank": 9,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Adobe Photoshop Basics; Applied Graphic Design 1; Creative Process and Solutions; Digital Documents (Adobe InDesign); Graphic Design Technology; Graphics in Motion Introduction to Animation; Photoshop Advanced; Typography; Web Graphics; Web Graphics and Animation; Website Design",
-   "examples_note": "credentials: Adobe Photoshop Basics; Applied Graphic Design 1; Creative Process and Solutions; Digital Documents (Adobe InDesign); Graphic Design Technology; Graphics in Motion Introduction to Animation; Photoshop Advanced; Typography; Web Graphics; Web Graphics and Animation; Website Design"
+   "note": "credentials: Adobe Photoshop Basics; Applied Graphic Design 1; Creative Process and Solutions; Digital Documents (Adobe InDesign); Graphic Design Technology; Graphics in Motion Introduction to Animation; Photoshop Advanced; Typography; Web Graphics; Web Graphics and Animation; Website Design"
   },
   {
    "kind": "outline_by_hand",
@@ -3346,8 +3325,7 @@
    "pillar": "Collect",
    "rank": 11,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Engineering Graphics; Forensic Photography; Forensic Science Advanced; Graphic Design for Multimedia; Homicide Investigation; Industrial Technology; Introduction to Digital Video Production; Introduction to Multimedia Computer Applications; Understanding Street and Prison Gangs; Vector Graphics",
-   "examples_note": "credentials: Engineering Graphics; Forensic Photography; Forensic Science Advanced; Graphic Design for Multimedia; Homicide Investigation; Industrial Technology; Introduction to Digital Video Production; Introduction to Multimedia Computer Applications; Understanding Street and Prison Gangs; Vector Graphics"
+   "note": "credentials: Engineering Graphics; Forensic Photography; Forensic Science Advanced; Graphic Design for Multimedia; Homicide Investigation; Industrial Technology; Introduction to Digital Video Production; Introduction to Multimedia Computer Applications; Understanding Street and Prison Gangs; Vector Graphics"
   },
   {
    "area": "subjects",
@@ -3377,8 +3355,7 @@
    "from": "/workspace/cobix/notes/hunt_rows_subjects_20261202.csv",
    "pillar": "Collect",
    "rank": 2,
-   "what_is_unreachable": "Noncredit category for 9 of 10 NCART courses (blank in COCI export)",
-   "examples_note": null
+   "what_is_unreachable": "Noncredit category for 9 of 10 NCART courses (blank in COCI export)"
   },
   {
    "area": "exhibits",
@@ -3410,8 +3387,7 @@
    "pillar": "Collect",
    "rank": 12,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: IBEW/NECA Electrical Apprenticeship — ELECT 110; IBEW/NECA Electrical Apprenticeship — ELECT 120; IBEW/NECA Electrical Apprenticeship — ELECT 121; IBEW/NECA Electrical Apprenticeship — ELECT 130; IBEW/NECA Electrical Apprenticeship — ELECT 131; IBEW/NECA Electrical Apprenticeship — ELECT 140; IBEW/NECA Electrical Apprenticeship — ELECT 141; IBEW/NECA Electrical Apprenticeship — ELECT 150; IBEW/NECA Electrical Apprenticeship — ELECT 151; IBEW/NECA Electrical Apprenticeship — Work Experience",
-   "examples_note": "credentials: IBEW/NECA Electrical Apprenticeship — ELECT 110; IBEW/NECA Electrical Apprenticeship — ELECT 120; IBEW/NECA Electrical Apprenticeship — ELECT 121; IBEW/NECA Electrical Apprenticeship — ELECT 130; IBEW/NECA Electrical Apprenticeship — ELECT 131; IBEW/NECA Electrical Apprenticeship — ELECT 140; IBEW/NECA Electrical Apprenticeship — ELECT 141; IBEW/NECA Electrical Apprenticeship — ELECT 150; IBEW/NECA Electrical Apprenticeship — ELECT 151; IBEW/NECA Electrical Apprenticeship — Work Experience"
+   "note": "credentials: IBEW/NECA Electrical Apprenticeship — ELECT 110; IBEW/NECA Electrical Apprenticeship — ELECT 120; IBEW/NECA Electrical Apprenticeship — ELECT 121; IBEW/NECA Electrical Apprenticeship — ELECT 130; IBEW/NECA Electrical Apprenticeship — ELECT 131; IBEW/NECA Electrical Apprenticeship — ELECT 140; IBEW/NECA Electrical Apprenticeship — ELECT 141; IBEW/NECA Electrical Apprenticeship — ELECT 150; IBEW/NECA Electrical Apprenticeship — ELECT 151; IBEW/NECA Electrical Apprenticeship — Work Experience"
   },
   {
    "area": "exhibits",
@@ -3443,8 +3419,7 @@
    "pillar": "Collect",
    "rank": 13,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Building Plans Examiner; California Building Code Certification; California Residential Code Certification; Certified Building Official; Commercial Building Inspector; Commercial Mechanical Inspector; Mechanical Plans Examiner; Residential Building Inspector; Residential Mechanical Inspector; Residential Plans Examiner",
-   "examples_note": "credentials: Building Plans Examiner; California Building Code Certification; California Residential Code Certification; Certified Building Official; Commercial Building Inspector; Commercial Mechanical Inspector; Mechanical Plans Examiner; Residential Building Inspector; Residential Mechanical Inspector; Residential Plans Examiner"
+   "note": "credentials: Building Plans Examiner; California Building Code Certification; California Residential Code Certification; Certified Building Official; Commercial Building Inspector; Commercial Mechanical Inspector; Mechanical Plans Examiner; Residential Building Inspector; Residential Mechanical Inspector; Residential Plans Examiner"
   },
   {
    "area": "exhibits",
@@ -3476,8 +3451,7 @@
    "pillar": "Collect",
    "rank": 14,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Adobe Illustrator 2; Construction Industry Certification; DSLR and Lighting for Professional Production 1 Beginning; English as a Second Language; Human Anatomy and Physiology 3; Introduction to Energy Surveying; Marine Technology Apprenticeship Work Experience; Photography (PHOT 5 — local); Photography (PHOT 6A — local)",
-   "examples_note": "credentials: Adobe Illustrator 2; Construction Industry Certification; DSLR and Lighting for Professional Production 1 Beginning; English as a Second Language; Human Anatomy and Physiology 3; Introduction to Energy Surveying; Marine Technology Apprenticeship Work Experience; Photography (PHOT 5 — local); Photography (PHOT 6A — local)"
+   "note": "credentials: Adobe Illustrator 2; Construction Industry Certification; DSLR and Lighting for Professional Production 1 Beginning; English as a Second Language; Human Anatomy and Physiology 3; Introduction to Energy Surveying; Marine Technology Apprenticeship Work Experience; Photography (PHOT 5 — local); Photography (PHOT 6A — local)"
   },
   {
    "area": "exhibits",
@@ -3509,8 +3483,7 @@
    "pillar": "Collect",
    "rank": 15,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: 3D Digital Modeling; Computer-Aided Drafting 2; Concept Art and Design for Entertainment Media; Game Design; History of Games; Introduction to Engineering and Architectural Design; Revit 1-Architectural Drafting; Robotics for Manufacturing",
-   "examples_note": "credentials: 3D Digital Modeling; Computer-Aided Drafting 2; Concept Art and Design for Entertainment Media; Game Design; History of Games; Introduction to Engineering and Architectural Design; Revit 1-Architectural Drafting; Robotics for Manufacturing"
+   "note": "credentials: 3D Digital Modeling; Computer-Aided Drafting 2; Concept Art and Design for Entertainment Media; Game Design; History of Games; Introduction to Engineering and Architectural Design; Revit 1-Architectural Drafting; Robotics for Manufacturing"
   },
   {
    "area": "programs",
@@ -3568,8 +3541,7 @@
    "pillar": "Collect",
    "rank": 16,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Art History; Construction Apprenticeship; Dance; Heat Pump Inverters; High Performance Electric Water Heaters; Internship and Work Experience; Portrait Photography",
-   "examples_note": "credentials: Art History; Construction Apprenticeship; Dance; Heat Pump Inverters; High Performance Electric Water Heaters; Internship and Work Experience; Portrait Photography"
+   "note": "credentials: Art History; Construction Apprenticeship; Dance; Heat Pump Inverters; High Performance Electric Water Heaters; Internship and Work Experience; Portrait Photography"
   },
   {
    "area": "exhibits",
@@ -3601,8 +3573,7 @@
    "pillar": "Collect",
    "rank": 17,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Applications in Crime Analysis; Career Exploration in Criminal Justice; Criminal Intelligence and Data Analysis; Foundations of Design 1; Foundations of Design 2; Offender Profiling in Criminal Investigations; Research Methods & Statistics in Criminal Justice",
-   "examples_note": "credentials: Applications in Crime Analysis; Career Exploration in Criminal Justice; Criminal Intelligence and Data Analysis; Foundations of Design 1; Foundations of Design 2; Offender Profiling in Criminal Investigations; Research Methods & Statistics in Criminal Justice"
+   "note": "credentials: Applications in Crime Analysis; Career Exploration in Criminal Justice; Criminal Intelligence and Data Analysis; Foundations of Design 1; Foundations of Design 2; Offender Profiling in Criminal Investigations; Research Methods & Statistics in Criminal Justice"
   },
   {
    "area": "exhibits",
@@ -3634,8 +3605,7 @@
    "pillar": "Collect",
    "rank": 18,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Advanced CAD Modeling and Applications; Introduction to Engineering Design and Graphics; Principles of Engineering; Public Health Career Experience Internship; Resume Review (Work Experience); Transportation Management",
-   "examples_note": "credentials: Advanced CAD Modeling and Applications; Introduction to Engineering Design and Graphics; Principles of Engineering; Public Health Career Experience Internship; Resume Review (Work Experience); Transportation Management"
+   "note": "credentials: Advanced CAD Modeling and Applications; Introduction to Engineering Design and Graphics; Principles of Engineering; Public Health Career Experience Internship; Resume Review (Work Experience); Transportation Management"
   },
   {
    "area": "programs",
@@ -3667,8 +3637,7 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)",
-   "examples_note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
+   "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
   },
   {
    "kind": "outline_by_hand",
@@ -3727,8 +3696,7 @@
    "pillar": "Collect",
    "rank": 19,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Basic Mechanical Blueprint Reading; Engineering Drawing; Infant and Toddler Care and Curriculum; Solidworks Advanced Solid Modeling; Solidworks Intermediate Solid Modeling",
-   "examples_note": "credentials: Basic Mechanical Blueprint Reading; Engineering Drawing; Infant and Toddler Care and Curriculum; Solidworks Advanced Solid Modeling; Solidworks Intermediate Solid Modeling"
+   "note": "credentials: Basic Mechanical Blueprint Reading; Engineering Drawing; Infant and Toddler Care and Curriculum; Solidworks Advanced Solid Modeling; Solidworks Intermediate Solid Modeling"
   },
   {
    "area": "exhibits",
@@ -3760,8 +3728,7 @@
    "pillar": "Collect",
    "rank": 20,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Certified Bloodstain Pattern Analyst (CBPA); Certified Crime Scene Investigator (CCSI); Certified Footwear Examiner (CFE); Certified Forensic Photographer (CFP); Certified Latent Print Examiner (CLPE)",
-   "examples_note": "credentials: Certified Bloodstain Pattern Analyst (CBPA); Certified Crime Scene Investigator (CCSI); Certified Footwear Examiner (CFE); Certified Forensic Photographer (CFP); Certified Latent Print Examiner (CLPE)"
+   "note": "credentials: Certified Bloodstain Pattern Analyst (CBPA); Certified Crime Scene Investigator (CCSI); Certified Footwear Examiner (CFE); Certified Forensic Photographer (CFP); Certified Latent Print Examiner (CLPE)"
   },
   {
    "kind": "outline_by_hand",
@@ -3847,8 +3814,7 @@
    "pillar": "Collect",
    "rank": 22,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Introduction to Medical Assisting; Medical Assisting Practicum; Nursing Process Advanced Medical-Surgical; Veterinary Physiology, Anatomy, and Terminology",
-   "examples_note": "credentials: Introduction to Medical Assisting; Medical Assisting Practicum; Nursing Process Advanced Medical-Surgical; Veterinary Physiology, Anatomy, and Terminology"
+   "note": "credentials: Introduction to Medical Assisting; Medical Assisting Practicum; Nursing Process Advanced Medical-Surgical; Veterinary Physiology, Anatomy, and Terminology"
   },
   {
    "area": "exhibits",
@@ -3880,8 +3846,7 @@
    "pillar": "Collect",
    "rank": 23,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Class Piano — Beginning 2; Internetworking and TCP/IP; Internship in Computer Network Systems Engineering; Scripting for Security Management",
-   "examples_note": "credentials: Class Piano — Beginning 2; Internetworking and TCP/IP; Internship in Computer Network Systems Engineering; Scripting for Security Management"
+   "note": "credentials: Class Piano — Beginning 2; Internetworking and TCP/IP; Internship in Computer Network Systems Engineering; Scripting for Security Management"
   },
   {
    "area": "exhibits",
@@ -3913,8 +3878,7 @@
    "pillar": "Collect",
    "rank": 24,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: CNC Operation; Introduction to CNC Programming; Introduction to Mechanical Principles; Print Reading and Shop Practice",
-   "examples_note": "credentials: CNC Operation; Introduction to CNC Programming; Introduction to Mechanical Principles; Print Reading and Shop Practice"
+   "note": "credentials: CNC Operation; Introduction to CNC Programming; Introduction to Mechanical Principles; Print Reading and Shop Practice"
   },
   {
    "area": "exhibits",
@@ -3946,8 +3910,7 @@
    "pillar": "Collect",
    "rank": 25,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Basic Frame Scaffold; Carpentry: General Certificate of Achievement; Wall Forming; Wildland Fire Technology",
-   "examples_note": "credentials: Basic Frame Scaffold; Carpentry: General Certificate of Achievement; Wall Forming; Wildland Fire Technology"
+   "note": "credentials: Basic Frame Scaffold; Carpentry: General Certificate of Achievement; Wall Forming; Wildland Fire Technology"
   },
   {
    "area": "exhibits",
@@ -3979,8 +3942,7 @@
    "pillar": "Collect",
    "rank": 21,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Asian Art History; Introduction to Art History; Modern Art History; Museum & Gallery Techniques",
-   "examples_note": "credentials: Asian Art History; Introduction to Art History; Modern Art History; Museum & Gallery Techniques"
+   "note": "credentials: Asian Art History; Introduction to Art History; Modern Art History; Museum & Gallery Techniques"
   },
   {
    "area": "exhibits",
@@ -4012,8 +3974,7 @@
    "pillar": "Collect",
    "rank": 26,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Intro to Renewable Energy; Introduction to Systems and Network Cybersecurity; Residential Construction 1; Residential Construction 2",
-   "examples_note": "credentials: Intro to Renewable Energy; Introduction to Systems and Network Cybersecurity; Residential Construction 1; Residential Construction 2"
+   "note": "credentials: Intro to Renewable Energy; Introduction to Systems and Network Cybersecurity; Residential Construction 1; Residential Construction 2"
   },
   {
    "area": "exhibits",
@@ -4045,8 +4006,7 @@
    "pillar": "Collect",
    "rank": 27,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "note": "credentials: Game Scripting; Introduction to Spanish English Translation; Math for Engineering Technology; Video Game Development",
-   "examples_note": "credentials: Game Scripting; Introduction to Spanish English Translation; Math for Engineering Technology; Video Game Development"
+   "note": "credentials: Game Scripting; Introduction to Spanish English Translation; Math for Engineering Technology; Video Game Development"
   },
   {
    "kind": "outline_by_hand",
@@ -4104,8 +4064,7 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 29,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": null
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
    "area": "exhibits",
@@ -4136,8 +4095,7 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 28,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": null
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
    "area": "exhibits",
@@ -4167,8 +4125,7 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 30,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": null
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
    "area": "exhibits",
@@ -4199,8 +4156,7 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 31,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": null
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
    "area": "exhibits",
@@ -4231,8 +4187,7 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 32,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": null
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
    "area": "exhibits",
@@ -4263,8 +4218,7 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 33,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": null
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
    "area": "exhibits",
@@ -4294,8 +4248,7 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 35,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": null
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
    "kind": "outline_by_hand",
@@ -4351,8 +4304,7 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 36,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": null
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
    "area": "exhibits",
@@ -4382,8 +4334,7 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 37,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": null
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
    "area": "exhibits",
@@ -4413,8 +4364,7 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 38,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": null
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
    "kind": "outline_by_hand",
@@ -4470,8 +4420,7 @@
    "pillar": "Curate",
    "rank": 1,
    "what_is_unreachable": "Which noncredit category each N CTED course belongs to",
-   "note": "A Curate ruling for Sam, not a source hunt",
-   "examples_note": "A Curate ruling for Sam, not a source hunt"
+   "note": "A Curate ruling for Sam, not a source hunt"
   },
   {
    "kind": "outline_reread",
@@ -4554,8 +4503,7 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 39,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": null
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
    "kind": "outline_by_hand",
@@ -4611,8 +4559,7 @@
    "from": "/workspace/commons-bots/exhibits/no-signal-hunt-rows-2026-12-02.csv (Exhibits, worklist 2026-12-02T05:03:52Z, main 84992c9a46)",
    "pillar": "Collect",
    "rank": 34,
-   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
-   "examples_note": null
+   "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
    "kind": "outline_by_hand",
@@ -6428,8 +6375,7 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": "ACE credit recommendation text for military exhibits MAP does not send",
-   "note": "examples are status checks, not records",
-   "examples_note": "examples are status checks, not records"
+   "note": "examples are status checks, not records"
   },
   {
    "area": "programs",
@@ -6461,8 +6407,7 @@
    "pillar": "Collect",
    "rank": null,
    "what_is_unreachable": null,
-   "note": "suggested owner in the Programs check: Sky fix 4h (routed, not landed)",
-   "examples_note": "suggested owner in the Programs check: Sky fix 4h (routed, not landed)"
+   "note": "suggested owner in the Programs check: Sky fix 4h (routed, not landed)"
   }
  ]
 }

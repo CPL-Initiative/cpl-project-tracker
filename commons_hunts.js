@@ -102,7 +102,8 @@
           el("th", { scope: "row", "data-label": "College" }, [r.college, el("span", { cls: "cdd-of", text: "Owner: " + (r.owner || "COBI") })]),
           td("What is missing", [kindWord(r.kind), el("span", { cls: "cdd-of", text: r.source }), r.pillar === "Build" ? el("span", { cls: "cdd-of", text: "A build item for Sky, not a Collect item" }) : null]),
           td("Reason", [r.reason, (r.examples || []).length ? el("span", { cls: "cdd-of hunt-ex", text: "For example: " + r.examples.join("; ") }) : null,
-            r.examples_note ? el("span", { cls: "cdd-of hunt-exnote", text: "Examples: " + r.examples_note }) : null].concat(alsoLines(r, t))),
+            r.examples_note ? el("span", { cls: "cdd-of hunt-exnote", text: "Examples: " + r.examples_note }) : null,
+            r.note ? el("span", { cls: "cdd-of hunt-note", text: "Note: " + r.note }) : null].concat(alsoLines(r, t))),
           td("Found", r.found_on || "Not recorded"),
           td("Recheck", el("span", { cls: isDue ? "hunt-due" : "", text: recheckWord(r, t) })),
           td("Frees", r.frees.n ? fmt(r.frees.n) + " " + (r.frees.what || "items") : "Not counted" + (r.frees.what ? " (" + r.frees.what + ")" : ""))]);
