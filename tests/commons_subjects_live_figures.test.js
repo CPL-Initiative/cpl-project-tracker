@@ -159,7 +159,7 @@ async function listed(x, pick) {
     && fh && /^Pick a common subject code: 7 held courses sit under 2 local subject codes\. A common subject code decision releases 7 of them/.test(txt(fh)), txt(fm) + " | " + txt(fh));
   const card = x.d.querySelector('.cmf-card[data-key="subjects"]');
   check("(6) ⭐ the card's headline and level line read the live bands: the saved pair is at 90 or better",
-    txt(card.querySelector(".cmf-big")) === "60%" && /of courses sit under a local code whose common code scores 90 or better/.test(txt(card.querySelector(".cmf-rest")))
+    txt(card.querySelector(".cmf-big")) === "3 of 5" && /^ courses under a local code whose common code scores 90 or better \(60%\)$/.test(card.querySelector(".cmf-rest").textContent)   /* PR C2: <done> of <total>, the unit named */
     && txt(x.d.getElementById("cmf-subj-levels")) === "90 to 100: 1 · 75 to 89: 0 · 50 to 74: 0 · under 50: 1", txt(card.querySelector(".cmf-headline")) + " | " + txt(x.d.getElementById("cmf-subj-levels")));
   /* r-confidence-0-100-in-all-commons-procedures-sam-2026-11-25: the card counts in 0-100 bands, never level words. */
   check("(6) ⭐ the Subjects card renders no level word, its stack's label included",
