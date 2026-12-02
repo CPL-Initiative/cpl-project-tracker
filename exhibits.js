@@ -3428,12 +3428,14 @@
         successors stays as it is (cs.supAmbiguous names it). Both are read-only, Range-paged (Rule 10 b). */
   function readUnclassified(field) {
     var PAGE = 1000, key = anonKey(), out = [];
-    var url = SUPABASE_URL + "/rest/v1/kb_curation?select=course_id,value,reviewed_at,reviewer_email&field=eq." + field
-      + "&course_id=like." + encodeURIComponent(UNCLASS_PREFIX) + "%25&order=course_id.asc";
+    var url = SUPABASE_URL + "/rest/v1/kb_curation?select=course_id,value,reviewed_at,{who}&field=eq." + field
+      + "&course_id=like." + encodeURIComponent(UNCLASS_PREFIX) + "%25&order=course_id.asc", st = { W: curationWho() };
+    /* Signed out the read asks for reviewer_label, never the email (S614); a person's label is not a cohort id, so a
+       person's save still reads Person and a procedure's still reads Cohort. */
     function page(from) {
-      return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + PAGE - 1) } })
+      return curationFetch(url, { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + PAGE - 1) }, st)
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (arr) { out = out.concat(arr || []); return arr && arr.length === PAGE ? page(from + PAGE) : out; });
+        .then(function (arr) { out = out.concat(curationRows(arr || [])); return arr && arr.length === PAGE ? page(from + PAGE) : out; });
     }
     return key ? page(0) : Promise.reject(new Error("no key"));
   }
@@ -3492,15 +3494,15 @@
   /* The live _CREDENTIAL_REVIEW:: rows for the three fields, paginated (PostgREST caps a response at 1,000). */
   function loadCredOverlay() {
     var PAGE = 1000, key = anonKey();
-    var url = SUPABASE_URL + "/rest/v1/kb_curation?select=course_id,field,value,reviewed_at,reviewer_email"
+    var url = SUPABASE_URL + "/rest/v1/kb_curation?select=course_id,field,value,reviewed_at,{who}"
       + "&course_id=like." + encodeURIComponent(CRED_PREFIX) + "%25"
       + "&field=in.(" + [FIELD_CRED_ISSUER, FIELD_CRED_TRAINER, FIELD_CRED_SITES, FIELD_CRED_TITLE, FIELD_LIST_FLAG, FIELD_LIST_GROUP, FIELD_MERGE_CONFIRM, FIELD_FOLD_RESOLUTION, FIELD_CRED_SUBJ, FIELD_REVIEWED_MARKER, FIELD_CRED_FAMILY].join(",") + ")"
       + "&order=course_id.asc,field.asc";
-    var out = [];
+    var out = [], st = { W: curationWho() };
     function page(from) {
-      return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + PAGE - 1) } })
+      return curationFetch(url, { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + PAGE - 1) }, st)
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (arr) { out = out.concat(arr || []); return arr && arr.length === PAGE ? page(from + PAGE) : out; });
+        .then(function (arr) { out = out.concat(curationRows(arr || [])); return arr && arr.length === PAGE ? page(from + PAGE) : out; });
     }
     if (!key) { state.cs.overlayOk = false; return Promise.resolve(); }
     return page(0).then(function (rows) {
