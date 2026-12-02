@@ -2,7 +2,7 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 113,
+  "rows": 114,
   "by_area": {
    "exhibits": 81,
    "subjects": 2,
@@ -3822,6 +3822,32 @@
    ],
    "pillar": "Collect",
    "from": "COBIx, 2026-12-02 (Sam's Keep at 6:57 AM PT); added by Sky. Models: kb/college_reads/chaffey_curriqunet_outline, rccd_curriqunet_outline, sdcity_curriqunet_outline"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-acalog-parser",
+   "key": "hunt-courses-acalog-parser",
+   "kind": "outline_reader_not_run",
+   "college": "Palo Verde College",
+   "source": "Palo Verde's 2026-27 Acalog catalog course pages",
+   "reason": "no Acalog course-page parser yet; until one exists Palo Verde is read from its public 2025-26 eLumen catalog (Sam's named exception, 2026-12-02 6:58-6:59 AM PT)",
+   "examples": [],
+   "examples_note": "the parser's first trial names its pages",
+   "found_on": "2026-12-02",
+   "owner": "Sky",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 0,
+    "what": "courses (not counted; Palo Verde's 342 read from eLumen meanwhile)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02 (Sam's Keep on Palo Verde); added by Sky"
   }
  ],
  "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages)."

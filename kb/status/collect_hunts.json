@@ -1775,7 +1775,16 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_verdict|Palo Verde College"
+   "key": "outline_verdict|Palo Verde College",
+   "also": [
+    {
+     "key": "hunt-courses-acalog-parser",
+     "source": "Palo Verde's 2026-27 Acalog catalog course pages",
+     "reason": "no Acalog course-page parser yet; until one exists Palo Verde is read from its public 2025-26 eLumen catalog (Sam's named exception, 2026-12-02 6:58-6:59 AM PT)",
+     "owner": "Sky",
+     "recheck_on": "2026-12-09"
+    }
+   ]
   },
   {
    "kind": "outline_source",
