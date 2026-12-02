@@ -1,0 +1,26 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-02_s764_ccsf_hlth_save.sql (S764): Sam's Subjects job-1 save for City College of San Francisco HLTH (noncredit Short-term Vocational band to HLSN), dated 2026-12-02, one kb_curation row under one INSERT-only cohort.",
+ "migration": "kb/migrations/2026-12-02_s764_ccsf_hlth_save.sql",
+ "rollback": "kb/migrations/2026-12-02_s764_ccsf_hlth_save_rollback.sql",
+ "table": "public.kb_curation",
+ "fields": {
+  "subject_decision": 1
+ },
+ "shape": "INSERT-only cohort, ON CONFLICT (course_id, field) DO NOTHING",
+ "cohort_reviewer_email": "subjects-s764@bot",
+ "declared_rows": "-- declared-rows: public.kb_curation 1 max",
+ "decided_by": "Sam",
+ "decided_at": "2026-12-02",
+ "status": "not applied",
+ "apply_how": "From main, after the PR merges on a green test and COBIx's No blockers, through kb/migrations/.apply (supabase-migrate.yml). The runner's apply receipt (kb/receipts/migration_s764_ccsf_hlth_save_<run>.json) records the loaded count; one live SELECT on the key goes on it.",
+ "rows": 1,
+ "rows_md5": "8ebf1790e990defe181f325c4f4f5bf0",
+ "rows_md5_rule": "md5 of each row's course_id, a tab and its value, joined by newline, in course_id order (S701's digest)",
+ "keys": [
+  "SUBJ:city_of_san_francisco|HLTH|nc:short-term-vocational"
+ ],
+ "expected_effect": "With #4082 merged, the key (a band key) gives HLSN to all 12 of CCSF's HLTH Short-term Vocational noncredit courses (kb/reference/coci_course_list.xlsx): HLTH 5000, 5010, 5019, 5036, 5037, 5100, 5115, 5118, 5410, 5430, 5500 and 5900. The 11 besides 5000 settle at the category's VOCE today and read HLSN after the save; HLTH 5000 CPR (CCC000613705) leaves the held list.",
+ "undo": "kb/migrations/2026-12-02_s764_ccsf_hlth_save_rollback.sql",
+ "verify_sql": "select course_id, field, value, reviewer_email from public.kb_curation where course_id = 'SUBJ:city_of_san_francisco|HLTH|nc:short-term-vocational' and field = 'subject_decision';",
+ "supersedes": "Sam's 2026-11-30 family rule cpr-nc-voce, at CCSF HLTH only (a college save outranks a family rule); docs/reference/sam_rulings.md row of 2026-12-02"
+}
