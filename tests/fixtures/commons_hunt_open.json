@@ -25,7 +25,8 @@
     }
    ],
    "hunted": true,
-   "answered": []
+   "answered": [],
+   "hunt_row": false
   },
   {
    "slug": "grossmont",
@@ -43,7 +44,8 @@
     }
    ],
    "hunted": true,
-   "answered": []
+   "answered": [],
+   "hunt_row": false
   },
   {
    "slug": "southwestern",
@@ -81,7 +83,8 @@
     }
    ],
    "hunted": true,
-   "answered": []
+   "answered": [],
+   "hunt_row": false
   },
   {
    "slug": "ohlone",
@@ -114,7 +117,8 @@
     }
    ],
    "hunted": true,
-   "answered": []
+   "answered": [],
+   "hunt_row": false
   },
   {
    "slug": "el_camino",
@@ -126,7 +130,8 @@
    "filed_file": null,
    "still_taught": [],
    "hunted": false,
-   "answered": []
+   "answered": [],
+   "hunt_row": true
   },
   {
    "slug": "fullerton",
@@ -138,13 +143,14 @@
    "filed_file": null,
    "still_taught": [],
    "hunted": false,
-   "answered": []
+   "answered": [],
+   "hunt_row": true
   }
  ],
  "open": 4,
  "done": 0,
  "hunted": 4,
- "set_aside": 2,
+ "on_hunt_list": 2,
  "local_courses": 345,
  "local_courses_open": 315,
  "still_taught_total": 12,

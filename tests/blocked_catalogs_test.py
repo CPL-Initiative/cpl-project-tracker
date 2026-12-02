@@ -65,8 +65,8 @@ def root_with(mutate=None, filed=()):
 
 OPEN = root_with()
 s0 = B.status(OPEN)
-check("⭐ only a college with a still-taught course is hunted: 4 on the to-do, 2 set aside, 12 courses open",
-      s0["hunted"] == 4 and s0["set_aside"] == 2 and s0["open"] == 4 and s0["still_taught_open"] == 12 and s0["still_taught_answered"] == 0
+check("⭐ only a college with a still-taught course is hunted: 4 on the to-do, 2 on the Collect hunt list (none set aside, Sam 2026-12-02), 12 courses open",
+      s0["hunted"] == 4 and s0["on_hunt_list"] == 2 and "set_aside" not in s0 and s0["open"] == 4 and s0["still_taught_open"] == 12 and s0["still_taught_answered"] == 0
       and sorted(r["slug"] for r in s0["colleges"] if not r["hunted"]) == ["el_camino", "fullerton"]
       and sum(len(r["still_taught"]) for r in s0["colleges"]) == 12)
 import csv  # noqa: E402
@@ -115,16 +115,16 @@ check("⭐ an answered course leaves its college's to-do and is listed as answer
       [x["course"] for x in noce["still_taught"]] == ["PARN 170"] and [x["course"] for x in noce["answered"]] == ["HLTH 167"]
       and noce["answered"][0]["by"] == "A Person" and noce["answered"][0]["on"] == "2026-11-20" and noce["answered"][0]["what"] == ANS["what"] and noce["hunted"],
       noce)
-check("⭐ a college whose courses are all answered is off the to-do and counted done, never set aside",
-      gro["hunted"] is False and gro["still_taught"] == [] and len(gro["answered"]) == 1 and part["open"] == 3 and part["done"] == 1 and part["set_aside"] == 2
+check("⭐ a college whose courses are all answered is off the to-do, counted done, and its other blocked outlines a hunt row",
+      gro["hunted"] is False and gro["still_taught"] == [] and len(gro["answered"]) == 1 and part["open"] == 3 and part["done"] == 1 and part["on_hunt_list"] == 3 and gro["hunt_row"] is True
       and part["still_taught_open"] == 10 and part["still_taught_answered"] == 2 and part["still_taught_total"] == 12,
-      {k: part[k] for k in ("open", "done", "set_aside", "still_taught_open", "still_taught_answered")})
+      {k: part[k] for k in ("open", "done", "on_hunt_list", "still_taught_open", "still_taught_answered")})
 check("the Commons item counts only what still waits", B.queue_issue(root_with(answer({"HLTH 167", "OT 110"})))["n"] == 3
       and "10 still-taught courses" in B.queue_issue(root_with(answer({"HLTH 167", "OT 110"})))["words"])
 ALL = root_with(answer({c["course"] for c in s["courses"]}))
 check("⭐ every course answered: nothing is open, the item leaves the Commons list, and all 12 stay listed as answered",
       B.status(ALL)["open"] == 0 and B.queue_issue(ALL) is None and CS.blocked_hunt_issues(ALL) == [] and B.status(ALL)["still_taught_answered"] == 12
-      and B.status(ALL)["done"] == 4 and B.status(ALL)["set_aside"] == 2)
+      and B.status(ALL)["done"] == 4 and B.status(ALL)["on_hunt_list"] == 6)
 check("an answer with no words is no answer", B.status(root_with(lambda cfg: cfg["courses"][0].update(answered={"by": "A Person"})))["still_taught_open"] == 12)
 # The committed hunt file: every answer names who, when and what, and the file it points to holds the course.
 FILED_BY = {}
