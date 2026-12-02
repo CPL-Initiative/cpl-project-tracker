@@ -14268,7 +14268,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-12-01"
+     "updated": "2026-12-02"
     },
     {
      "created": "2026-11-14",
@@ -16788,7 +16788,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-01"
+     "updated": "2026-12-02"
     },
     {
      "created": "2026-08-28",
@@ -17257,7 +17257,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-01"
+     "updated": "2026-12-02"
     },
     {
      "created": "2026-08-28",
@@ -17811,8 +17811,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 712,
+   "count": 713,
    "docs": [
+    {
+     "created": "2026-12-02",
+     "governs": [],
+     "n": 763,
+     "path": "docs/session_763_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 763 handoff (from S762 SkyShearwater, 2026-12-02: PR 18 and PR S live, the ruled marker and the cards' format)",
+     "type": null,
+     "updated": "2026-12-02"
+    },
     {
      "created": "2026-12-01",
      "governs": [],
@@ -29553,5 +29567,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1619
+ "total": 1620
 }

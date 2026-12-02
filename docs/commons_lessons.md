@@ -1,7 +1,7 @@
 ---
 title: "The Commons — lessons"
 date: 2026-10-18
-updated: 2026-12-01
+updated: 2026-12-02
 tags: [lessons, commons, program-requirements, cer-procedures, skyview, common-cr-reference]
 artifacts:
   - commons_progress.js
@@ -794,3 +794,18 @@ there (section 6); these thirteen are new, each with its example. The CI lessons
 21. **One shared trigger file makes every migration PR collide.** `.apply` is two lines, so #4060, #4061 and #4057 needed it the same day. A per-file opt-in applied on merge (PR 19) ends the conflict and the merged-never-applied gap together.
 22. **"Every file" is too wide.** 243 rollback files and 255 preread or check files sit beside the migrations. Apply what opts in, never what merely exists.
 23. **Read the stored counts before building new ones.** The back-off guard's counts were already in the read summaries and load receipts (PR 20).
+
+## S762 (SkyShearwater, Sam's plain session, 2026-12-01 to 02): the ruled marker, the cards' format, PR 18 and PR S live
+
+What shipped: #4061 (PR 18, `ca05178b`; `load_overflow` live, run 46780242983), #4063 (PR C1, `98e760a6`), #4057 (PR S, `cf9c5fea`; all 148 Subjects saves live, none skipped, run 46786135819), #4064 (PR C2, `87517d56`), #4065 (the filer reads `load.loaded`), #4062 (the S761 checkpoint, its pointers fixed). Sam's asks of 3:34 to 3:42 PM PT, 2026-12-01, in Sky's note: show what he already ruled (C1), and show done and still needed on every card (C2).
+
+1. **A ruling that waits on a load needs a bridge with no truth of its own.** `kb/reference/rulings_waiting.json` names, for each approved-but-unfiled ruling, the `kb_curation` row (key, field, value) that will file it. The page reads it waiting until a live row matches and applied once one does; nobody edits the file to make the page right. Live proof: the 27 #4057 entries flipped to applied the moment run 46786135819 landed. A replace (Accounting) must match the value too, or the old Business row reads as applied; plan PR A must write the plain string `Accounting`, the shape of the live rows.
+2. **A ruled item leaves the count, and a released one is counted once.** `heldRuled` subtracts the ruled colleges' ordinary-title courses unless a live save already released them (`heldReleased`). Courses the mint keeps held (Hancock's three noncredit moves, Coastline SPED) still leave job 1: Sam ruled, so he is not asked again; the held inventory reads them gone until a "stays held" mark exists (COBIx's note on #4063).
+3. **The page names the actor, not the viewer.** "Sam ruled Dec 1" for every reader: a "You ruled" form needs a sign-in address in shipped JS, which Sam and COBIx both declined (2026-12-02).
+4. **One rule for a card's marks: an open Priority List job with that pillar** (`JOB_CARD`). A mark and a job can never disagree, and a ruled item that left its job leaves the mark. The column totals count cards with a mark: Collect 4 of 4, Curate 4 of 5, Connect 1 of 1 on 2026-12-02.
+5. **Name a new class against the whole page, not the file.** `cmf-marks` with `data-marks` already belonged to commons.js's sign-in note; `drawMarks` emptied it and a needs-you test caught it. The marks are `cmf-cardmarks`. The card swap's signature skips them (`sig()`), or every live read redrew unchanged cards.
+6. **A link to a job's own view reads the job's name alone** (`commons_needs_you_queue` J3). A subline carries `[link words, address, words after]`.
+7. **A local sweep that reads each test's last line hides failures.** "46/47 checks passed" is a failure that reads as a pass; two C2 failures reached CI that way. Sweep by exit code: `node t >/dev/null 2>&1 || echo FAILED t`.
+8. **A test that pins `.apply` to one migration goes red the day `.apply` moves on.** Twice this run (#4061's flags test, #4057's load_overflow test). The fix is the same each time: accept the migration's runner receipt (`file` and `name` match) once it is applied. Any new migration test should be written that way from the start.
+9. **A filer that reads a runner receipt reads the runner's own shape.** The add-only report sits under `load` (`load.max`, `load.loaded`, `load.skipped`); `applied_count()` read `report.loaded` and silently fell back to the max (#4065). A `--check` that accepts either the max or the receipt's count keeps a receipt landing on main from turning main red.
+10. **The memory guard refuses `replace(`.** A guarded UPDATE of a `cpl_memory` row is written with the whole new literal, and `cpl_memory_summary_check` caps the length: keep the edit short.
