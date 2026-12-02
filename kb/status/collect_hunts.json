@@ -157,9 +157,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -186,9 +186,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -215,9 +215,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-11-26",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-11-19; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-11-26",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -244,9 +242,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-03",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -282,9 +280,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -311,9 +309,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -340,9 +338,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -369,9 +367,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -398,9 +396,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -427,9 +425,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -456,9 +454,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-11-26",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-11-19; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-11-26",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -485,9 +481,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -514,9 +510,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -552,9 +548,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-11-26",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-11-19; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-11-26",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -581,9 +575,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -610,9 +604,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -639,9 +633,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -668,9 +662,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -697,9 +691,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-11-26",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-11-19; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-11-26",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -726,9 +718,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -755,9 +747,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -784,9 +776,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -813,9 +805,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -842,9 +834,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -871,9 +863,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -909,9 +901,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -938,9 +930,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -996,9 +988,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1025,9 +1017,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-11-26",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-11-19; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-11-26",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1054,9 +1044,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1083,9 +1073,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1112,9 +1102,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1141,9 +1131,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1170,9 +1160,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1199,9 +1189,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1228,9 +1218,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1257,9 +1247,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1286,9 +1276,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1315,9 +1305,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1344,9 +1334,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1382,9 +1372,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1420,9 +1410,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1449,9 +1439,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1478,9 +1468,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1507,9 +1497,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1536,9 +1526,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1565,9 +1555,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1594,9 +1584,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1623,9 +1613,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1652,9 +1642,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1681,9 +1671,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1710,9 +1700,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1777,9 +1767,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1806,9 +1796,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1867,9 +1857,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1896,9 +1886,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1934,9 +1924,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1963,9 +1953,7 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
-   "recheck_was": "2026-11-26",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-11-19; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_on": "2026-11-26",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -1992,9 +1980,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, and last covered this college on 2026-10-12; the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the outline census last covered this college on 2026-10-12, and the nightly SLO read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2055,9 +2043,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2116,9 +2104,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2177,9 +2165,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2206,9 +2194,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2235,9 +2223,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2264,9 +2252,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2293,9 +2281,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2322,9 +2310,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2351,9 +2339,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2440,9 +2428,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2469,9 +2457,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2498,9 +2486,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2527,9 +2515,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2556,9 +2544,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2614,9 +2602,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2643,9 +2631,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2672,9 +2660,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2821,9 +2809,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -2943,9 +2931,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3122,9 +3110,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -3215,9 +3203,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
@@ -4683,9 +4671,9 @@
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-09",
+   "recheck_on": "2026-11-22",
    "recheck_was": "2026-10-19",
-   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last covered this college on 2026-10-12. COBI triggers a full census before the recheck",
+   "recheck_cause": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last covered this college on 2026-10-12. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) next runs on 2026-11-22, and the recheck reads its result",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
