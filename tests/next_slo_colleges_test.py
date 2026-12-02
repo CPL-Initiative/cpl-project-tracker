@@ -214,6 +214,45 @@ with tempfile.TemporaryDirectory() as root:
           and swap["trigger"][1][1:] == ["slugs=cq_swap", "trial=12"],
           swap)
 
+# PR 20 (S763): a loaded college with a gap is not offered a reread while its newest complete reread gained no course
+# with SLOs over its earlier reads; the hold is dated and expires BACKOFF_DAYS after that read, and a gain ends it.
+import datetime as _dt  # noqa: E402
+
+
+def reread(root, run, at, codes_with_slos, slug="loaded"):
+    write(root, "course_outcomes/cccd/read_%d_p1of1.json" % run, {
+        "run": str(run), "slugs": slug, "part": 1, "of": 1, "complete": True, "at": at,
+        "rows": [{"code": c, "outcomes": ["x"]} for c in codes_with_slos] + [{"code": "ABC 9", "outcomes": []}]})
+
+
+def loaded_row(root, today):
+    return {r["college"]: r for r in M.queue(root, today=today)[0]}["Loaded"]
+
+
+with tempfile.TemporaryDirectory() as root:
+    fixture(root)
+    live(root, {"loaded": (5, 2, 0)})
+    once = loaded_row(root, _dt.date(2026, 12, 2))
+    check("(PR 20) a gap college with one read is offered its reread", once["state"] == "gap" and once["trigger"], once)
+    reread(root, 31, "2026-11-01T00:00:00Z", ["ABC 1", "ABC 2"])
+    reread(root, 32, "2026-11-14T00:00:00Z", ["ABC 1", "ABC 2"])
+    held = loaded_row(root, _dt.date(2026, 12, 2))
+    check("(PR 20) a reread that gained nothing withholds the next one, dated",
+          held["state"] == "gap" and held["trigger"] is None and held.get("backoff_until") == "2026-12-14"
+          and "backed off until 2026-12-14" in held["why"] and "run 32" in held["why"], held)
+    check("(PR 20) the gains are read from the filed reads",
+          M.reread_gains(root)["loaded"] == {"run": "32", "at": "2026-11-14T00:00:00Z", "reads": 2, "courses": 2,
+                                             "gain": 0, "earlier": ["31"]}, M.reread_gains(root).get("loaded"))
+    later = loaded_row(root, _dt.date(2026, 12, 14))
+    check("(PR 20) the hold expires BACKOFF_DAYS after the read", later["trigger"] and "backed off" not in later["why"], later)
+    reread(root, 33, "2026-11-20T00:00:00Z", ["ABC 1", "ABC 2", "ABC 3"])
+    gained = loaded_row(root, _dt.date(2026, 12, 2))
+    check("(PR 20) a newer read that gained a course ends the hold", gained["trigger"] and "backed off" not in gained["why"], gained)
+    write(root, "course_outcomes/cccd/read_34_p1of2.json", {"run": "34", "slugs": "loaded", "part": 1, "of": 2,
+                                                            "complete": True, "at": "2026-11-25T00:00:00Z", "rows": []})
+    check("(PR 20) a partial read is not a reread", M.reread_gains(root)["loaded"]["run"] == "33")
+
+
 # A narrow recheck census never hides the wide census before it (S685: S683's 6-row recheck
 # hid the 118-row census, and 75 colleges fell to "the census has no row for it").
 with tempfile.TemporaryDirectory() as root:

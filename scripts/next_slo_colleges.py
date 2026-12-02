@@ -33,6 +33,13 @@ college in state gap with its gap, the gaps ranked largest first after the colle
 rows yet; --next still takes one college a night. A queue.json verdict holds a college only
 when no read of it is filed: once a read is filed, the files outrank the note.
 
+BACK OFF A REREAD THAT GAINED NOTHING (PR 20 of COBIx's plan, S763; S761 lesson 23, "read the stored counts before
+building new ones"). A loaded college with a gap is offered a reread every night. When its newest complete read found
+no course with SLOs that its earlier complete reads lacked (read from the filed reads' own rows, reread_gains()), the
+offer is withheld for BACKOFF_DAYS after that read, then expires; a newer filed read ends it sooner. The row stays in
+state gap and says why and until when. On 2026-12-02 it backed off Norco, Moreno Valley and Riverside City (RCCD's
+second read, Nov 14, found 1,605 courses with SLOs, all in the first) and Chabot (Nov 19).
+
 Each college gets one state, in this order: done, gap (loaded, Active courses left), a verdict
 from queue.json (no read filed), load (a complete read is filed and not loaded), reading (part
 of a read is filed), reindex, read, trial, index, or skip with the census's reason. The read
@@ -49,6 +56,7 @@ Usage, from the repo root:
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import glob
 import importlib.util
 import json
@@ -64,6 +72,7 @@ PAGES_PER_PART = 400        # a slice of about 40 minutes at the census's 3 s be
 TRIAL_PAGES = 12
 ACTIONS = ("load", "reading", "reindex", "read", "trial", "index", "gap")
 VERDICTS = {"none", "held", "parser"}
+BACKOFF_DAYS = 30
 CCCD = "catalog.cccd.edu"
 
 
@@ -166,6 +175,64 @@ def filed(root=KB):
             if d.get("complete"):
                 run["complete"].add(d.get("part"))
     return reads, trials
+
+
+def reread_gains(root=KB):
+    """Slug -> its newest complete read and what it gained: {run, at, reads, courses, gain, earlier}. courses counts the
+    course codes the read's rows printed SLOs for; gain counts those no earlier complete read of the slug printed.
+    Read from the filed reads (kb/course_outcomes/<host>/read_*.json), never from a list kept here. A read is
+    complete when every part is filed and marked complete; trials and queue.json's never_load runs are left out."""
+    void = {str(k) for k in never_load(root)}
+    runs = {}
+    for path in glob.glob(os.path.join(root, "course_outcomes", "*", "read_*.json")):
+        if os.path.basename(os.path.dirname(path)).startswith("trial_"):
+            continue
+        d = _json(path)
+        run = str(d.get("run"))
+        if run in void:
+            continue
+        r = runs.setdefault(run, {"slugs": set(), "codes": set(), "at": d.get("at") or "", "of": d.get("of"), "done": set()})
+        r["slugs"].update(x.strip() for x in str(d.get("slugs") or "").split(",") if x.strip())
+        r["at"] = min(r["at"], d.get("at") or r["at"]) or (d.get("at") or "")
+        if d.get("complete"):
+            r["done"].add(d.get("part"))
+        for row in d.get("rows") or []:
+            if row.get("outcomes") and row.get("code"):
+                r["codes"].add(row["code"])
+    by_slug = {}
+    for run, r in runs.items():
+        if not r["of"] or len(r["done"]) != r["of"]:
+            continue
+        for s in r["slugs"]:
+            by_slug.setdefault(s, []).append((r["at"], run))
+    out = {}
+    for s, lst in by_slug.items():
+        lst.sort()
+        at, run = lst[-1]
+        earlier = set()
+        for _a, k in lst[:-1]:
+            earlier |= runs[k]["codes"]
+        codes = runs[run]["codes"]
+        out[s] = {"run": run, "at": at, "reads": len(lst), "courses": len(codes), "gain": len(codes - earlier),
+                  "earlier": [k for _a, k in lst[:-1]]}
+    return out
+
+
+def backoff(g, today):
+    """(until, why) when a gap college's reread is withheld, else None: two or more complete reads, the newest gained no
+    course with SLOs, and BACKOFF_DAYS have not passed since it."""
+    if not g or g["reads"] < 2 or g["gain"] > 0 or not g["at"]:
+        return None
+    try:
+        read_on = dt.date.fromisoformat(g["at"][:10])
+    except ValueError:
+        return None
+    until = read_on + dt.timedelta(days=BACKOFF_DAYS)
+    if today >= until:
+        return None
+    return until.isoformat(), ("backed off until %s: its newest reread (run %s, %s) printed SLOs for %d courses, none "
+                               "new over run%s %s" % (until.isoformat(), g["run"], read_on.isoformat(), g["courses"],
+                                                      "s" if len(g["earlier"]) > 1 else "", ", ".join(g["earlier"])))
 
 
 def indexes(root=KB):
@@ -289,7 +356,7 @@ def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None):
     return "kb/course_outcomes/.run", lines
 
 
-def queue(root=KB):
+def queue(root=KB, today=None):
     arts = articulations(root)
     folders = colleges(root)
     cen, census_file = census(root)
@@ -300,6 +367,8 @@ def queue(root=KB):
     record_codes = _record_codes(root)
     live, read_at = live_counts(root)
     none_printed = prints_no_slos(root)
+    gains = reread_gains(root)
+    today = today or dt.date.today()
     out = []
     for name, n in arts.items():
         folder = folders.get(name)
@@ -327,6 +396,10 @@ def queue(root=KB):
                     row["trigger"] = trigger("read", slug, row["courses"], index=idx[where]["path"])
                 else:
                     row["why"] += "; no reread to offer: " + (where if kind is None else "no course index for %s names it" % where)
+                held = backoff(gains.get(slug), today) if row["trigger"] else None
+                if held:
+                    row.update(trigger=None, backoff_until=held[0])
+                    row["why"] += "; " + held[1]
             continue
         if slug in notes and not reads.get(slug):
             v = notes[slug]
