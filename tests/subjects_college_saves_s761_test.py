@@ -14,8 +14,9 @@ WHAT THIS GUARDS (each a way the approved saves would be lost, widened or misapp
       refused; the credit common code of the 54 splits and of Hancock PHTO is unchanged, and none of the 65 has a
       credit course to change;
   (4) the held list, measured in-test (the committed held file follows the daily sync, so it cannot be the base):
-      the saves applied to the committed decisions release the 51 credit ordinary-title courses pinned below and
-      drop the held count by exactly 51; the four noncredit courses stay held; the four PHOT-minted Hancock PHTO
+      the saves applied to the committed decisions release the 51 credit ordinary-title courses pinned below and,
+      since S763 (Sam, 2026-12-02: course-level saves reach the mint), the three Hancock PHTO noncredit courses by
+      their course saves, so the held count drops by exactly 54; Coastline SPED C022N stays held; the four PHOT-minted Hancock PHTO
       noncredit courses are not re-minted;
   (5) the SQL: INSERT only under one cohort, its declared-rows line equal to its rows, the rollback deleting that
       cohort alone, and both files current with the CSVs.
@@ -273,18 +274,23 @@ RELEASED = {
     "SUBJ:palomar|ARTI|credit": 2, "SUBJ:porterville|CGRA|credit": 1, "SUBJ:sacramento_city|FLTEC|credit": 4,
     "SUBJ:sacramento_city|TAFILM|credit": 3, "SUBJ:saddleback|CTVR|credit": 1, "SUBJ:santa_barbara_city|RT|credit": 1,
     "SUBJ:santa_monica|DESIGN|credit": 1, "SUBJ:skyline|ESTI|credit": 4,
+    # S763 (Sam, 2026-12-02, 5:44 AM PT): the pile mint reads course-level saves, so these three release (VOCE).
+    "CRS:allan_hancock|PHTO|7200": 1, "CRS:allan_hancock|PHTO|7202B": 1, "CRS:allan_hancock|PHTO|7204B": 1,
 }
 got = {k: e["courses"] for k, e in rel.items()}
 check("(4) the saves release the pinned credit ordinary-title courses, key by key", got == RELEASED,
       sorted(set(got.items()) ^ set(RELEASED.items()))[:4])
-check("(4) 51 released", sum(got.values()) == 51, sum(got.values()))
+check("(4) 54 released (51, and since S763 the three Hancock course saves)", sum(got.values()) == 54, sum(got.values()))
 released_cns = {cn for e in rel.values() for cn in e["control_numbers"]}
-check("(4) the held count drops by exactly 51, and the courses that left are the released ones",
-      len(held_b) - len(held_a) == 51 and held_b - held_a == released_cns and not (held_a - held_b),
+check("(4) the held count drops by exactly 54, and the courses that left are the released ones",
+      len(held_b) - len(held_a) == 54 and held_b - held_a == released_cns and not (held_a - held_b),
       (len(held_b), len(held_a)))
 NC_HELD = {"CCC000582454": "Hancock PHTO 7200", "CCC000608222": "Hancock PHTO 7202B",
            "CCC000588306": "Hancock PHTO 7204B", "CCC000444207": "Coastline SPED C022N"}
-check("(4) the four noncredit courses stay held", set(NC_HELD) <= held_a, sorted(set(NC_HELD) - held_a))
+HANCOCK_CRS = {"CCC000582454", "CCC000608222", "CCC000588306"}
+check("(4) since S763 the three Hancock PHTO noncredit courses leave the held list by their course saves",
+      not (HANCOCK_CRS & held_a), sorted(HANCOCK_CRS & held_a))
+check("(4) Coastline SPED C022N (noncredit, no course save) stays held", "CCC000444207" in held_a)
 check("(4) Berkeley City MM/DI 550 (noncredit) stays held", "CCC000591970" in held_a)
 mid_cns = {"CCC000608028", "CCC000582453", "CCC000582452", "CCC000583582"}
 

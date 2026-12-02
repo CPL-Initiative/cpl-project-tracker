@@ -13,8 +13,9 @@ WHAT THIS GUARDS (each a way a move would be lost, misapplied, or leak):
       code, a non-text field, or a key that does not read, never dropping it quietly;
   (2) no email reaches the file: a who that reads as one is written "a reviewer";
   (3) a definite read of 0 moves empties the section, and rows with no count never empty it;
-  (4) the reader refuses a move whose common code is not canonical, and the nightly mint (for_course) never reads a
-      move, since an M-ID moves only at a re-mint;
+  (4) the reader refuses a move whose common code is not canonical, and for_course (a code's save) never returns a
+      move; since S763 the pile mint's plan asks for_course_move first (Sam, 2026-12-02: a course-level save releases
+      its course), so a held course with a course-level save is placed under its saved code (check 7);
   (5) the gate settles the moved course to the move's code ahead of its code's own save, and only that course;
   (6) the page and the reader agree on the field and the key's prefix (commons_subjects.js MOVE_FIELD, MOVE_PREFIX),
       and the daily sync asks for the field.
@@ -108,7 +109,7 @@ D = sd.Decisions(mdoc, canon, SLUGS, sd.nc_codes_table())
 check("(4) a canonical move is honored", (D.for_course_move("alpha", "aed", " 90.10 ") or {}).get("common_code") == "ELEC")
 check("(4) a non-canonical move is refused and listed",
       D.for_course_move("alpha", "AED", "90.30") is None and any(r["key"] == "CRS:alpha|AED|90.30" for r in D.refused))
-check("(4) the nightly mint never reads a move", (D.for_course("alpha", "ELAP", "C") or {}).get("common_code") == "VOCE")
+check("(4) for_course (a code's save) never returns a move", (D.for_course("alpha", "ELAP", "C") or {}).get("common_code") == "VOCE")
 
 # (5)
 SLUG_OF = {sd.college_key("Alpha College"): "alpha"}
