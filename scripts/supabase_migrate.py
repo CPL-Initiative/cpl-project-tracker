@@ -550,7 +550,7 @@ def wrap(sql: str, rows: dict, rewrites: set, version: str, keys: dict | None = 
            "and n.nspname not in ('pg_catalog', 'information_schema') and n.nspname !~ '^pg_(toast|temp)';",
            "create function %s() returns trigger language plpgsql as $mig_fn$ begin "
            "execute format('insert into %%s select ($1).*, $2, now()', tg_argv[0]) using old, tg_op; "
-           "return old; end $mig_fn$;" % fn]
+           "if tg_op = 'DELETE' then return old; end if; return new; end $mig_fn$;" % fn]
     post = []
     if keys:
         pre += ["create temp table _mig_load (seq bigserial, tbl text, key jsonb, kind text, reason text, "

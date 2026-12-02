@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-02_s764_ccsf_hlth_save.sql
-name=s764_ccsf_hlth_save
+file=kb/migrations/2026-12-02_s765_asl_beginner_reapply.sql
+name=s765_asl_beginner_reapply
