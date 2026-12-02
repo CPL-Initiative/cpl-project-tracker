@@ -122,6 +122,9 @@ withhold kb/reference/subject_code_decisions_cerritos_2026-11-21.json
 withhold kb/reference/subject_web_searches.json
 withhold kb/reference/subjects_nc_saves_2026-11-30.csv
 withhold kb/reference/subjects_nc_saves_2026-11-30_mid_flags.csv
+withhold kb/reference/subjects_held_saves_2026-12-01.csv
+withhold kb/reference/subjects_nc_near_clear_cut_2026-12-01.csv
+withhold kb/reference/subjects_nc_splits_2026-12-01.csv
 # A person's saved subject decisions (#3655): the builders read it; the Subjects page reads the titles file and kb_curation.
 withhold kb/status/subject_decisions.json
 # The harvest's scout files and heading-agreement snapshot (S645, review of #3201).
@@ -479,6 +482,7 @@ publish kb/reference/mis_district_college_codes.json
 publish kb/reference/model_spend_daily.json
 publish kb/reference/mq_disciplines.json
 publish kb/reference/mq_sections.json
+publish kb/reference/rulings_waiting.json
 publish kb/reference/subject_discipline_map.json
 publish kb/reference/swp_region_map.json
 publish kb/reference/swp_region_roster.json

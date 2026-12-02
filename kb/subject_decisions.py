@@ -581,12 +581,25 @@ def load(root=ROOT, canon_doc=None, path=None, families=True):
                      picks=read_picks(root), slugs=college_slug_map(root), families=fam, unmapped=read_unmapped(root))
 
 
+TITLES = os.path.join("kb", "status", "local_subject_titles.json")
+
+
 def slugs_by_college(root=ROOT):
-    """college_key(college name) -> the slug its filed catalog carries (kb/hand_filed_catalogs/courses/index.json),
-    so a state-list course finds its college's decisions."""
+    """college_key(college name) -> its slug, so a state-list course finds its college's decisions: the slug its filed
+    catalog carries (kb/hand_filed_catalogs/courses/index.json), then the Subjects file's own college names
+    (kb/status/local_subject_titles.json), the names every save is keyed from. The second source is S761's: the
+    filed-catalog index lists 19 colleges, so a save at any other college (Hancock's PHTO, Skyline's ESTI) never
+    reached the pile mint's route p and released nothing. A filed catalog's slug wins where both name a college."""
+    out = {}
     p = os.path.join(root, "kb", "hand_filed_catalogs", "courses", "index.json")
-    if not os.path.exists(p):
-        return {}
-    with open(p, encoding="utf-8") as f:
-        idx = json.load(f)
-    return {college_key(c.get("college")): c.get("slug") for c in idx.get("colleges") or [] if c.get("slug")}
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            idx = json.load(f)
+        out = {college_key(c.get("college")): c.get("slug") for c in idx.get("colleges") or [] if c.get("slug")}
+    t = os.path.join(root, TITLES)
+    if os.path.exists(t):
+        with open(t, encoding="utf-8") as f:
+            for c in json.load(f).get("colleges") or []:
+                if c.get("slug") and college_key(c.get("college")):
+                    out.setdefault(college_key(c.get("college")), c["slug"])
+    return out

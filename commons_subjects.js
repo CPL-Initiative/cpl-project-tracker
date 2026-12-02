@@ -600,12 +600,19 @@
   }
   function heldNow(H, M) {
     M = M || VIEW.M;
-    var fresh = commonSaves(M, true), out = { held: 0, codes: 0, released: 0, releasedCodes: 0, decidable: 0, decidableCodes: 0, shell: 0, by: {} };
+    var fresh = commonSaves(M, true), out = { held: 0, codes: 0, released: 0, releasedCodes: 0, decidable: 0, decidableCodes: 0, shell: 0, ruled: 0, ruledCodes: 0, ruledEntries: [], by: {} };
+    var R = window.CPL_COMMONS_RULINGS;
     ((H && H.codes) || []).forEach(function (c) {
       var rel = heldReleased(c, fresh, M);
+      /* Sam's rulings (PR C1, commons_front.js rulingsAt): the courses at a college he ruled on leave the count, waiting
+         or applied; a college a live save already released is counted once, as released. */
+      var rd = R ? R.heldRuled(c, function (name) { return slugOfName(name, M); }, rel.at) : { n: 0, at: [], entries: [], any: false };
+      rel.ruled = rd;
       out.by[c.key] = rel;
       out.released += rel.n;
-      var left = (c.held || 0) - rel.n;
+      out.ruled += rd.n;
+      if (rd.any && frees(c) > 0 && Math.max(0, (c.held || 0) - rel.n - rd.n - ((c.by_reason || {})[SHELL_HOLD] || 0)) === 0) { out.ruledCodes++; out.ruledEntries = out.ruledEntries.concat(rd.entries); }
+      var left = (c.held || 0) - rel.n - rd.n;
       out.held += left;
       if (left > 0) out.codes++; else out.releasedCodes++;
       /* what a decision can still release here: the held courses with ordinary titles, less those a save released */
@@ -905,7 +912,8 @@
         return el("tr", { "data-code": c.key, "data-held": String(left) }, [
           el("th", { scope: "row" }, [c.code, (c.printed_names || []).length ? el("span", { cls: "csb-sub", text: c.printed_names.join("; ") }) : null]),
           el("td", null, [fmt(left), el("span", { cls: "csb-sub", text: frees(c) ? "A decision frees " + fmt(Math.max(0, Math.min(frees(c), left))) + "." : "Shell titles only: a decision frees none." }),
-            rel.n ? el("span", { cls: "csb-sub csb-saved", text: fmt(rel.n) + " released at " + rel.at.join(", ") + " by a save since the build." }) : null]),
+            rel.n ? el("span", { cls: "csb-sub csb-saved", text: fmt(rel.n) + " released at " + rel.at.join(", ") + " by a save since the build." }) : null,
+            rel.ruled && rel.ruled.any && window.CPL_COMMONS_RULINGS ? window.CPL_COMMONS_RULINGS.mark(rel.ruled.entries) : null]),
           el("td", null, sep((c.colleges || []).map(function (x) { return codeAt(slugOfName(x.college), c.code, x.college + " " + fmt(x.held)); }))),
           el("td", { text: (c.examples || []).map(function (x) { return x.title + " (" + x.college + ")"; }).join("; ") }),
           el("td", { cls: "csb-ev" }, evidence(c))]);
@@ -1166,6 +1174,9 @@
     var filed = filedOf(c);
     var cell = [];
     if (filed) cell.push(el("span", { cls: "csb-saved", text: "Filed under " + filed.discipline + (filed.at ? ", " + day(filed.at) : "") + "." }));
+    /* A ruling of Sam's on this code that no filing carries yet, or that replaced one (PR C1). */
+    var RL = window.CPL_COMMONS_RULINGS, rs = RL ? RL.at("statewide", [c.code].concat(c.spellings || []), "", "") : [];
+    if (rs.length) cell.push(RL.mark(rs));
     if (!canFile(c)) {
       var read = (c.colleges || []).map(function (x) { return { name: x[0], slug: slugOfName(x[0]) }; }).filter(function (x) { return VIEW.M && VIEW.M.by[x.slug]; });
       cell.push(el("span", { cls: "csb-sub", text: c["class"] === "noncredit" ? "Settled by its noncredit category at each college." : "No common code to file." }));
@@ -3080,7 +3091,7 @@
       if (!EMBED.shown) { EMBED.shown = {}; H.codes.forEach(function (c) { var rel = HN.by[c.key] || { n: 0 }, sh = (c.by_reason || {})[SHELL_HOLD] || 0; if (Math.max(0, (c.held || 0) - rel.n - sh) > 0) EMBED.shown[c.key] = 1; }); }
       H.codes.forEach(function (c) {
         if (!EMBED.shown[c.key]) return;
-        var rel = HN.by[c.key] || { n: 0, at: [] }, sh = (c.by_reason || {})[SHELL_HOLD] || 0, left = (c.held || 0) - rel.n;
+        var rel = HN.by[c.key] || { n: 0, at: [] }, sh = (c.by_reason || {})[SHELL_HOLD] || 0, left = (c.held || 0) - rel.n - (rel.ruled ? rel.ruled.n : 0);
         out.push({ key: String(c.key), c: c, rel: rel, frees: Math.max(0, left - sh), at: heldAt(c) });
       });
       return out;
@@ -3100,7 +3111,7 @@
       var HN = heldNow(VIEW.H);
       return el("p", { cls: "csb-note csb-held-ask", id: "csb-embed-ask", role: "status" }, [el("strong", { text: fmt(HN.decidableCodes) }),
         (HN.decidableCodes === 1 ? " local code needs" : " local codes need") + " a common subject code; a decision frees ", el("strong", { text: fmt(HN.decidable) }),
-        (HN.decidable === 1 ? " course" : " courses") + " for an M-ID. One save is for one local code at one college."]);
+        (HN.decidable === 1 ? " course" : " courses") + " for an M-ID" + (HN.ruledCodes && window.CPL_COMMONS_RULINGS ? "; " + window.CPL_COMMONS_RULINGS.tail(HN.ruledCodes, HN.ruledEntries) : "") + ". One save is for one local code at one college."]);
     }
     var F = figures(VIEW.M);
     return el("p", { cls: "csb-note", id: "csb-embed-ask", role: "status" }, [el("strong", { text: fmt(F.untitled) }), (F.untitled === 1 ? " subject title" : " subject titles") + " to check ("
@@ -3140,7 +3151,8 @@
         if (EMBED.kind === HELD) {
           var c = o.c;
           cells = [el("th", { scope: "row" }, [c.code, (c.printed_names || []).length ? el("span", { cls: "csb-sub", text: c.printed_names.join("; ") }) : null]),
-            el("td", { "data-sort": String(o.frees) }, [fmt(o.frees), o.rel.n ? el("span", { cls: "csb-sub csb-saved", text: fmt(o.rel.n) + " released at " + o.rel.at.join(", ") + " by a save since the build." }) : null]),
+            el("td", { "data-sort": String(o.frees) }, [fmt(o.frees), o.rel.n ? el("span", { cls: "csb-sub csb-saved", text: fmt(o.rel.n) + " released at " + o.rel.at.join(", ") + " by a save since the build." }) : null,
+              o.rel.ruled && o.rel.ruled.any && window.CPL_COMMONS_RULINGS ? window.CPL_COMMONS_RULINGS.mark(o.rel.ruled.entries) : null]),
             el("td", null, sep((c.colleges || []).map(function (x) {
               var s = slugOfName(x.college), w = x.college + " " + fmt(x.held), b = codeAt(s, c.code, w);
               if (typeof b !== "string") b.setAttribute("data-embed-item", o.key);
@@ -3276,7 +3288,8 @@
     cache = cache || load();
     return cache.then(function (M) {
       var F = figures(M);
-      var held = loadHeld().then(function (H) { var N = heldNow(H, M); F.held = N.held; F.heldCodes = N.codes; F.released = N.released; F.heldDecidable = N.decidable; F.heldDecidableCodes = N.decidableCodes; F.heldShell = N.shell; },
+      var R = window.CPL_COMMONS_RULINGS, ruled = R && R.load ? R.load().then(null, function () { return null; }) : Promise.resolve(null);
+      var held = Promise.all([loadHeld(), ruled]).then(function (x) { return x[0]; }).then(function (H) { var N = heldNow(H, M); F.held = N.held; F.heldCodes = N.codes; F.released = N.released; F.heldDecidable = N.decidable; F.heldDecidableCodes = N.decidableCodes; F.heldShell = N.shell; F.heldRuledCodes = N.ruledCodes; F.heldRuledEntries = N.ruledEntries; },
         function () { F.held = null; });
       /* The statewide list is the larger read (every code at every college), so only a caller that shows its levels asks. */
       var sw = !opts.statewide ? null : (VIEW.W ? Promise.resolve(VIEW.W) : loadStatewide().then(function (W) { VIEW.W = W; return W; }))

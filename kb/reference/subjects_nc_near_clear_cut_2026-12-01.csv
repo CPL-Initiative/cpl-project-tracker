@@ -1,0 +1,66 @@
+key,slug,college,code,local_title,existing_common,new_common,cat_n,blank_n,category
+SUBJ:santiago_canyon|VBUS|nc:short-term-vocational,santiago_canyon,Santiago Canyon College,VBUS,Office Technology/ Computer Applications,,VOCE,29,8,Short-term Vocational
+SUBJ:santiago_canyon|VMED|nc:short-term-vocational,santiago_canyon,Santiago Canyon College,VMED,Vocational Medical,,VOCE,29,4,Short-term Vocational
+SUBJ:north_orange_continuing_education|ELET|nc:short-term-vocational,north_orange_continuing_education,North Orange Continuing Education,ELET,Electrical,,VOCE,25,3,Short-term Vocational
+SUBJ:san_diego_of_continuing_education|FDNT|nc:short-term-vocational,san_diego_of_continuing_education,San Diego College of Continuing Education,FDNT,Foods and Nutrition,,HMEN,27,1,Short-term Vocational
+SUBJ:san_diego_of_continuing_education|HMDV|nc:short-term-vocational,san_diego_of_continuing_education,San Diego College of Continuing Education,HMDV,Human Development,,PARN,26,1,Short-term Vocational
+SUBJ:rio_hondo|NVOC|nc:short-term-vocational,rio_hondo,Rio Hondo College,NVOC,Vocational,,VOCE,23,1,Short-term Vocational
+SUBJ:santa_ana|VFPA|nc:short-term-vocational,santa_ana,Santa Ana College,VFPA,Vocational - Fine Performing Arts,,VOCE,19,2,Short-term Vocational
+SUBJ:north_orange_continuing_education|MEOC|nc:short-term-vocational,north_orange_continuing_education,North Orange Continuing Education,MEOC,Medical Occupations-Clerical,,VOCE,18,1,Short-term Vocational
+SUBJ:victor_valley|CDL|nc:short-term-vocational,victor_valley,Victor Valley College,CDL,Commercial Drivers License,,VOCE,11,2,Short-term Vocational
+SUBJ:santa_barbara_city|EHV|nc:short-term-vocational,santa_barbara_city,Santa Barbara City College,EHV,Environmental Horticulture Vocational,,VOCE,9,1,Short-term Vocational
+SUBJ:santa_ana|VAUTO|nc:short-term-vocational,santa_ana,Santa Ana College,VAUTO,Vocational - Automotive,,VOCE,6,1,Short-term Vocational
+SUBJ:saddleback|CNA|nc:short-term-vocational,saddleback,Saddleback College,CNA,Certified Nursing Assistant (Noncredit),,VOCE,5,1,Short-term Vocational
+SUBJ:north_orange_continuing_education|ACAR|nc:short-term-vocational,north_orange_continuing_education,North Orange Continuing Education,ACAR,,,VOCE,4,1,Short-term Vocational
+SUBJ:college_of_marin|VOCN|nc:short-term-vocational,college_of_marin,College of Marin,VOCN,Nursing Education Vocational,,VOCE,3,1,Short-term Vocational
+SUBJ:las_positas|NTUT|nc:short-term-vocational,las_positas,Las Positas College,NTUT,Noncredit Tutoring,,BSKL,3,1,Short-term Vocational
+SUBJ:san_diego_of_continuing_education|CEMR|nc:short-term-vocational,san_diego_of_continuing_education,San Diego College of Continuing Education,CEMR,Consumer Education Management of Resources,,HMEN,3,1,Short-term Vocational
+SUBJ:north_orange_continuing_education|IHSS|nc:elementary-and-secondary-basic-skills,north_orange_continuing_education,North Orange Continuing Education,IHSS,Individual High School Subjcts,,BSKL,49,16,Elementary and Secondary Basic Skills
+SUBJ:rio_hondo|NBAS|nc:elementary-and-secondary-basic-skills,rio_hondo,Rio Hondo College,NBAS,Basic Skills,,BSKL,37,3,Elementary and Secondary Basic Skills
+SUBJ:san_diego_of_continuing_education|HSDP|nc:elementary-and-secondary-basic-skills,san_diego_of_continuing_education,San Diego College of Continuing Education,HSDP,High School Diploma Program,,BSKL,30,3,Elementary and Secondary Basic Skills
+SUBJ:santiago_canyon|HSENG|nc:elementary-and-secondary-basic-skills,santiago_canyon,Santiago Canyon College,HSENG,,,BSKL,20,3,Elementary and Secondary Basic Skills
+SUBJ:santa_ana|HSENG|nc:elementary-and-secondary-basic-skills,santa_ana,Santa Ana College,HSENG,High School Subjects - English,,BSKL,15,3,Elementary and Secondary Basic Skills
+SUBJ:east_los_angeles|ACAD PR|nc:elementary-and-secondary-basic-skills,east_los_angeles,East Los Angeles College,ACAD PR,Ac Ademic Preparation,,BSKL,12,2,Elementary and Secondary Basic Skills
+SUBJ:east_los_angeles|BSICSKL|nc:elementary-and-secondary-basic-skills,east_los_angeles,East Los Angeles College,BSICSKL,Basic Skills,,BSKL,11,3,Elementary and Secondary Basic Skills
+SUBJ:college_of_the_canyons|NC.BCSK|nc:elementary-and-secondary-basic-skills,college_of_the_canyons,College of the Canyons,NC.BCSK,Basic College Skills,,BSKL,9,1,Elementary and Secondary Basic Skills
+SUBJ:santa_barbara_city|HSEN|nc:elementary-and-secondary-basic-skills,santa_barbara_city,Santa Barbara City College,HSEN,,,BSKL,9,1,Elementary and Secondary Basic Skills
+SUBJ:saddleback|AEBE|nc:elementary-and-secondary-basic-skills,saddleback,Saddleback College,AEBE,Adult Education Basic Education (Noncredit),,BSKL,7,1,Elementary and Secondary Basic Skills
+SUBJ:santiago_canyon|HSSOC|nc:elementary-and-secondary-basic-skills,santiago_canyon,Santiago Canyon College,HSSOC,,,BSKL,6,2,Elementary and Secondary Basic Skills
+SUBJ:miracosta|HSENG|nc:elementary-and-secondary-basic-skills,miracosta,MiraCosta College,HSENG,,,BSKL,6,1,Elementary and Secondary Basic Skills
+SUBJ:palomar|N BASC|nc:elementary-and-secondary-basic-skills,palomar,Palomar College,N BASC,Basic Education,,BSKL,4,1,Elementary and Secondary Basic Skills
+SUBJ:santa_barbara_city|HSSC|nc:elementary-and-secondary-basic-skills,santa_barbara_city,Santa Barbara City College,HSSC,,,BSKL,3,1,Elementary and Secondary Basic Skills
+SUBJ:north_orange_continuing_education|DSSS|nc:courses-for-persons-with-substantial-disabilities,north_orange_continuing_education,North Orange Continuing Education,DSSS,Disability Support Services,,DSPN,49,13,Courses for Persons with Substantial Disabilities
+SUBJ:west_valley|NCPE|nc:courses-for-persons-with-substantial-disabilities,west_valley,West Valley College,NCPE,Adapted Physical Education,,DSPN,7,1,Courses for Persons with Substantial Disabilities
+SUBJ:saddleback|SPS|nc:courses-for-persons-with-substantial-disabilities,saddleback,Saddleback College,SPS,Special Services (Noncredit),,DSPN,6,1,Courses for Persons with Substantial Disabilities
+SUBJ:palomar|N ESL|nc:english-as-a-second-language-esl,palomar,Palomar College,N ESL,English as a Second Language,,ESLN,24,6,English as a Second Language (ESL)
+SUBJ:orange_coast|ELL|nc:english-as-a-second-language-esl,orange_coast,Orange Coast College,ELL,English Language Learning,,ESLN,25,2,English as a Second Language (ESL)
+SUBJ:allan_hancock|ELDN|nc:english-as-a-second-language-esl,allan_hancock,Allan Hancock College,ELDN,English Language Development (NC),,ESLN,24,1,English as a Second Language (ESL)
+SUBJ:east_los_angeles|ESL NC|nc:english-as-a-second-language-esl,east_los_angeles,East Los Angeles College,ESL NC,English as a Second Language Noncredit,ESLN,ESLN,23,1,English as a Second Language (ESL)
+SUBJ:college_of_the_canyons|NC.ESL|nc:english-as-a-second-language-esl,college_of_the_canyons,College of the Canyons,NC.ESL,English as a Second Language,,ESLN,22,1,English as a Second Language (ESL)
+SUBJ:west_los_angeles|ESL NC|nc:english-as-a-second-language-esl,west_los_angeles,West Los Angeles College,ESL NC,English Second Language - NC,ESLN,ESLN,19,1,English as a Second Language (ESL)
+SUBJ:golden_west|ELL|nc:english-as-a-second-language-esl,golden_west,Golden West College,ELL,English Language Learning,,ESLN,13,2,English as a Second Language (ESL)
+SUBJ:los_angeles_city|ESLCVCS|nc:english-as-a-second-language-esl,los_angeles_city,Los Angeles City College,ESLCVCS,Civics,,ESLN,14,1,English as a Second Language (ESL)
+SUBJ:los_angeles_pierce|ESL NC|nc:english-as-a-second-language-esl,los_angeles_pierce,Los Angeles Pierce College,ESL NC,Noncredit,ESLN,ESLN,13,2,English as a Second Language (ESL)
+SUBJ:los_angeles_trade_technical|ESL NC|nc:english-as-a-second-language-esl,los_angeles_trade_technical,Los Angeles Trade-Technical College,ESL NC,English Second Language - NC,ESLN,ESLN,10,2,English as a Second Language (ESL)
+SUBJ:rio_hondo|NESL|nc:english-as-a-second-language-esl,rio_hondo,Rio Hondo College,NESL,English as a Second Language,,ESLN,7,1,English as a Second Language (ESL)
+SUBJ:porterville|VESL|nc:english-as-a-second-language-esl,porterville,Porterville College,VESL,Vocational ESL,,ESLN,3,1,English as a Second Language (ESL)
+SUBJ:santa_barbara_city|HMEC|nc:home-economics,santa_barbara_city,Santa Barbara City College,HMEC,Home Economics,,HMEN,8,1,Home Economics
+SUBJ:santa_barbara_city|CRAO|nc:courses-for-older-adults,santa_barbara_city,Santa Barbara City College,CRAO,Creative Arts Older Adults,,OLAD,66,2,Courses for Older Adults
+SUBJ:santa_barbara_city|CRMO|nc:courses-for-older-adults,santa_barbara_city,Santa Barbara City College,CRMO,Creative Music Older Adults,,OLAD,25,1,Courses for Older Adults
+SUBJ:santiago_canyon|OAP|nc:courses-for-older-adults,santiago_canyon,Santiago Canyon College,OAP,Older Adults Program,,OLAD,24,1,Courses for Older Adults
+SUBJ:mt_san_antonio|OAD|nc:courses-for-older-adults,mt_san_antonio,Mt. San Antonio College,OAD,Older Adult,,OLAD,16,3,Courses for Older Adults
+SUBJ:college_of_the_canyons|NC.OAD|nc:courses-for-older-adults,college_of_the_canyons,College of the Canyons,NC.OAD,Older Adult,,OLAD,15,1,Courses for Older Adults
+SUBJ:city_of_san_francisco|OLAD|nc:courses-for-older-adults,city_of_san_francisco,City College of San Francisco,OLAD,Older Adults,,OLAD,11,2,Courses for Older Adults
+SUBJ:pasadena_city|OLAD|nc:courses-for-older-adults,pasadena_city,Pasadena City College,OLAD,Older Adults,,OLAD,6,2,Courses for Older Adults
+SUBJ:santa_monica|OCC|nc:courses-for-older-adults,santa_monica,Santa Monica College,OCC,,,OLAD,7,1,Courses for Older Adults
+SUBJ:riverside_city|SCE|nc:courses-for-older-adults,riverside_city,Riverside City College,SCE,Senior Citizen Education,,OLAD,5,1,Courses for Older Adults
+SUBJ:north_orange_continuing_education|EDEN|nc:courses-for-older-adults,north_orange_continuing_education,North Orange Continuing Education,EDEN,Educational Enrichment,,OLAD,3,1,Courses for Older Adults
+SUBJ:santa_barbara_city|ECEP|nc:parenting,santa_barbara_city,Santa Barbara City College,ECEP,Early Childhood Education Parenting,,PARN,21,1,Parenting
+SUBJ:city_of_san_francisco|TRST|nc:elementary-and-secondary-basic-skills,city_of_san_francisco,City College of San Francisco,TRST,Transitional Studies,,BSKL,34,23,Elementary and Secondary Basic Skills
+SUBJ:santiago_canyon|HSMTH|nc:elementary-and-secondary-basic-skills,santiago_canyon,Santiago Canyon College,HSMTH,,,BSKL,15,12,Elementary and Secondary Basic Skills
+SUBJ:santa_ana|ABE|nc:elementary-and-secondary-basic-skills,santa_ana,Santa Ana College,ABE,Adult Basic Education,,BSKL,13,5,Elementary and Secondary Basic Skills
+SUBJ:cuesta|BSNC|nc:elementary-and-secondary-basic-skills,cuesta,Cuesta College,BSNC,Basic Skills Noncredit,,BSKL,4,2,Elementary and Secondary Basic Skills
+SUBJ:santiago_canyon|HSART|nc:elementary-and-secondary-basic-skills,santiago_canyon,Santiago Canyon College,HSART,,,BSKL,4,2,Elementary and Secondary Basic Skills
+SUBJ:barstow_community|SDEV|nc:elementary-and-secondary-basic-skills,barstow_community,Barstow Community College,SDEV,Student Development,,BSKL,2,2,Elementary and Secondary Basic Skills
+SUBJ:miracosta|HSIFA|nc:elementary-and-secondary-basic-skills,miracosta,MiraCosta College,HSIFA,,,BSKL,2,2,Elementary and Secondary Basic Skills
+SUBJ:lassen|BS|nc:elementary-and-secondary-basic-skills,lassen,Lassen College,BS,Basic Skills,,BSKL,2,1,Elementary and Secondary Basic Skills

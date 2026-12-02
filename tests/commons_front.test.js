@@ -104,7 +104,9 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   const statRow = (k) => d.querySelectorAll(".cmf-eta .cmf-stat tbody tr")[k];
   check("⭐ the Collect Phase 1 date is the 7-day pace rule on the committed series (" + want + "), the Programs row's ETA", txt(statRow(0).querySelector("td.cmf-eta-cell")) === short(lastN + Math.ceil(left / pace))
     && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("ETA " + want + ", estimated.") >= 0);
-  const pair = fmt(last.complete) + " of " + fmt(last.active);
+  /* PR C2 (Sam, 2026-12-01): the Programs headline is collected (complete plus gaps noted) of the target, the same
+     unit the date's "left" counts, so the two agree by construction: target - collected = left. */
+  const pair = fmt(last.complete + (last.gaps_noted || 0)) + " of " + fmt(last.active - x.F.ASKED.cociOnly);
   check("⭐ S490: the widget and the Programs card agree on what is left", txt(statRow(0)).indexOf(fmt(left)) >= 0
     && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("about " + fmt(left) + " Active programs left") >= 0
     && txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) === pair);

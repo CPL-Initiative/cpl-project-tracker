@@ -1,0 +1,130 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-01_s761_subjects_college_saves.sql (S761): the Subjects college saves Sam approved at 12:36 PM PT on 2026-12-01 (relayed by COBIx), 148 kb_curation rows under one INSERT-only cohort: 24 held-code college saves, Berkeley City MM/DI's credit / noncredit split (2 keys), 3 Hancock PHTO course moves, 54 credit / noncredit splits filed on the noncredit band only, and 65 near clear-cut noncredit saves.",
+ "migration": "kb/migrations/2026-12-01_s761_subjects_college_saves.sql",
+ "rollback": "kb/migrations/2026-12-01_s761_subjects_college_saves_rollback.sql",
+ "filer": "kb/_file_subjects_college_saves.py",
+ "source_csvs": [
+  "kb/reference/subjects_held_saves_2026-12-01.csv",
+  "kb/reference/subjects_nc_splits_2026-12-01.csv",
+  "kb/reference/subjects_nc_near_clear_cut_2026-12-01.csv"
+ ],
+ "table": "public.kb_curation",
+ "fields": {
+  "subject_decision": 145,
+  "course_subject_decision": 3
+ },
+ "shape": "INSERT-only cohort, ON CONFLICT (course_id, field) DO NOTHING",
+ "cohort_reviewer_email": "subjects-s761@bot",
+ "declared_rows": "-- declared-rows: public.kb_curation 148 max (an add-only load's ceiling; Sam, 2:59 PM PT, 2026-12-01; the runner since #4061)",
+ "decided_by": "Sam",
+ "decided_at": "2026-12-01",
+ "status": "not applied",
+ "apply_how": "From main, after the PR merges on a green test and COBIx's No blockers, through kb/migrations/.apply (supabase-migrate.yml; this PR names the file there, since PR 19's apply-on-merge has not landed). Any count from 0 to 148 loads: a key a person saved first keeps their row, and the runner's apply receipt (kb/receipts/migration_s761_subjects_college_saves_<run>.json) names every skipped key with its reason. Rows past 148 would go to public.load_overflow, never to kb_curation.",
+ "rows": 148,
+ "rows_md5": "763482519445b122dae551b9bfcf53e5",
+ "rows_md5_rule": "md5 of each row's course_id, a tab and its value, joined by newline, in course_id order (S701's digest)",
+ "by_group": {
+  "held_save": 24,
+  "berkeley_split": 2,
+  "course_move": 3,
+  "nc_split": 54,
+  "nc_near_clear_cut": 65
+ },
+ "by_group_common_code": {
+  "held_save": {
+   "FTVE": 6,
+   "GFCD": 4,
+   "MULT": 4,
+   "ARTS": 2,
+   "PHOT": 2,
+   "AVIA": 1,
+   "BUSI": 1,
+   "COSM": 1,
+   "DSPN": 1,
+   "HLTH": 1,
+   "RADT": 1
+  },
+  "berkeley_split": {
+   "MULT": 1,
+   "VOCE": 1
+  },
+  "course_move": {
+   "VOCE": 3
+  },
+  "nc_split": {
+   "VOCE": 19,
+   "BSKL": 18,
+   "ESLN": 11,
+   "OLAD": 3,
+   "DSPN": 2,
+   "CTZN": 1
+  },
+  "nc_near_clear_cut": {
+   "BSKL": 23,
+   "ESLN": 12,
+   "VOCE": 12,
+   "OLAD": 10,
+   "DSPN": 3,
+   "HMEN": 3,
+   "PARN": 2
+  }
+ },
+ "before_value": "None: INSERT only. Each key had no row on main's kb/status/subject_decisions.json at 57fecc74, and COBIx's live read on 2026-12-01 found 0 of the 148 keys under any reviewer. A key a person saves first keeps their row (ON CONFLICT DO NOTHING) and is named as skipped on the apply receipt.",
+ "expected_effect": {
+  "held_subject_codes": "Once the daily sync reads the rows, the held list drops by 51 (the credit ordinary-title courses under the 23 credit held saves; tests/subjects_college_saves_s761_test.py pins them key by key). The four noncredit courses (Hancock PHTO 7200, 7202B, 7204B; Coastline SPED C022N) and every shell title stay held. Berkeley City MM/DI 550 (noncredit) stays held.",
+  "credit_commons": "Unchanged on the 54 splits and on Hancock PHTO (PHOT); none of the 65 has a credit course.",
+  "m_ids": "No M-ID is re-minted. The four PHOT-minted Hancock PHTO noncredit courses take no move and no band save."
+ },
+ "left_in_place": {
+  "acar_course_moves": [
+   {
+    "key": "CRS:north_orange_continuing_education|ACAR|100",
+    "common_code": "HVAC",
+    "from_mid": "HVAC M9005",
+    "title": "TEMP CONTROL BLDG. A/C",
+    "who": "a reviewer",
+    "at": "2026-11-24T12:06:10."
+   },
+   {
+    "key": "CRS:north_orange_continuing_education|ACAR|101",
+    "common_code": "HVAC",
+    "from_mid": null,
+    "title": "ACAR101",
+    "who": "a reviewer",
+    "at": "2026-11-24T12:06:10."
+   },
+   {
+    "key": "CRS:north_orange_continuing_education|ACAR|105",
+    "common_code": "HVAC",
+    "from_mid": "INDT M9002",
+    "title": "SPEC PROJ A/C",
+    "who": "a reviewer",
+    "at": "2026-11-24T12:06:11."
+   },
+   {
+    "key": "CRS:north_orange_continuing_education|ACAR|106",
+    "common_code": "HVAC",
+    "from_mid": "HVAC M9008",
+    "title": "RESTAURANT REFRIGERATION",
+    "who": "a reviewer",
+    "at": "2026-11-24T12:06:11."
+   },
+   {
+    "key": "CRS:north_orange_continuing_education|ACAR|107",
+    "common_code": "HVAC",
+    "from_mid": "HVAC M9006",
+    "title": "DOMESTIC REFRIGERATION A/C",
+    "who": "a reviewer",
+    "at": "2026-11-24T12:06:11."
+   }
+  ],
+  "acar_note": "North Orange CE ACAR's five course moves to HVAC (a person's, 2026-11-24) stand; the code-level save SUBJ:north_orange_continuing_education|ACAR|nc:short-term-vocational -> VOCE is filed beside them. A course move is more specific; the remint gate still reads HVAC for those five numbers.",
+  "held": {
+   "SUBJ:city_of_san_francisco|HLTH": "HLTH 5000 CPR: held until the statewide noncredit title list exists (VOCE vs HLSN borderline). No save."
+  },
+  "not_filed": "The 8 codes on Medium card 2 and the 19 credit-code replacements in the near clear-cut group are still undecided and are not in these CSVs."
+ },
+ "undo_all": "kb/migrations/2026-12-01_s761_subjects_college_saves_rollback.sql: deletes the cohort's subject_decision and course_subject_decision rows and nothing else; read live first and hold out any row changed since the apply.",
+ "proof": "148 or fewer rows under subjects-s761@bot, with every skipped key named on the runner's apply receipt: select count(*) from public.kb_curation where reviewer_email = 'subjects-s761@bot'; then the Subjects sync (kb/_sync_subject_decisions.py) carries them into kb/status/subject_decisions.json.",
+ "rollback_count": "The rollback declares the rows the forward file loaded: the apply receipt's loaded once it is on main (rerun python3 kb/_file_subjects_college_saves.py), 148 until then."
+}

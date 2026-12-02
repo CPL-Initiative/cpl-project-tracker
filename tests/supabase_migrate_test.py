@@ -151,6 +151,83 @@ check(W.startswith("begin;") and W.rstrip().endswith("commit;") and W.count("beg
       and "pg_stat_xact_user_tables" in W and "relfilenode" in W and "before update or delete" in W,
       "the wrap is one transaction: snapshot, backup trigger, the file, the count and drop checks, commit")
 
+# An add-only load declares a maximum (Sam, 2026-12-01, 2:59 and 3:01 PM PT, relayed by COBIx): `<schema.table> <N> max`
+# accepts 0..N, names each skipped row, and sends rows past N to public.load_overflow. Every other file keeps exact counts.
+rows, rw, why = M.declarations("-- declared-rows: public.subjects 148 max\n-- declared-rows: public.t 2\nselect 1;")
+check(why is None and rows == {("public", "subjects"): 148, ("public", "t"): 2}
+      and M.max_tables("-- declared-rows: public.subjects 148 max\n-- declared-rows: public.t 2\n") == {("public", "subjects")},
+      "a `max` line reads its table and ceiling; an exact line beside it stays exact")
+check(M.declarations("-- declared-rows: public.t 3 maximum\n")[2] and M.declarations("-- declared-rows: public.t max 3\n")[2],
+      "a `max` line in any other form is refused, never read as exact")
+ADD = "-- declared-rows: public.c 3 max\ninsert into c (subj, college, title) values ('MATH', 'A', 'x; y'), ('ENGL', 'A', 'e'), ('HIST', 'A', 'h')\n  on conflict (subj, college) do nothing;"
+keys, why = M.insert_only(ADD, M.max_tables(ADD))
+check(why is None and keys == {("public", "c"): ("subj", "college")},
+      "a `max` file whose INSERT ends `on conflict (<key>) do nothing` runs, keyed by those columns")
+check(M.insert_only("insert into c values (1) on conflict (subj) do update set title = 'x';", set()) == ({}, None),
+      "a file with no `max` line is not read for add-only (its exact count governs)")
+for body, word in (("update c set title = 'x' where subj = 'MATH';", "UPDATE"),
+                   ("delete from c where subj = 'MATH';", "DELETE"),
+                   ("truncate u;", "TRUNCATE"), ("drop table u;", "DROP"), ("alter table u add column z int;", "ALTER"),
+                   ("merge into u using c on false when not matched then do nothing;", "MERGE"),
+                   ("do $$ begin delete from c; end $$;", "dollar-quoted"),
+                   ("select 1;\ncreate function f() returns int language sql as 'select 1';", "CREATE FUNCTION")):
+    why = M.insert_only(ADD + "\n" + body, M.max_tables(ADD))[1]
+    check(why and word in why, "a `max` file that also carries %s is refused before it runs" % word)
+up = ADD.replace("do nothing", "do update set title = excluded.title")
+why = M.insert_only(up, M.max_tables(up))[1]
+check(why and "ON CONFLICT DO UPDATE" in why, "a `max` file whose INSERT is an upsert (ON CONFLICT DO UPDATE) is refused")
+check(M.insert_only("-- update the doc; delete nothing\n" + ADD + "\nselect 'drop table u';", M.max_tables(ADD))[1] is None,
+      "UPDATE, DELETE or DROP in a comment or a string does not refuse an add-only file")
+for body, word in (("insert into c values ('A', 'B', 'c');", "on conflict"),
+                   ("insert into c values ('A', 'B', 'c') on conflict do nothing;", "on conflict"),
+                   ("insert into c values ('A', 'B', 'c') on conflict on constraint c_pkey do nothing;", "on conflict"),
+                   ('insert into "c" values (\'A\', \'B\', \'c\') on conflict (subj, college) do nothing;', "no INSERT INTO it"),
+                   ("select 1;", "no INSERT INTO it")):
+    f = "-- declared-rows: public.c 1 max\n" + body
+    why = M.insert_only(f, M.max_tables(f))[1]
+    check(why and word in why, "a `max` file with no conflict target the runner can read is refused: %s" % body[:48])
+f = ("-- declared-rows: public.c 2 max\ninsert into c values ('A', 'B', 'c') on conflict (subj, college) do nothing;\n"
+     "insert into c values ('D', 'E', 'f') on conflict (subj) do nothing;")
+check("different conflict keys" in (M.insert_only(f, M.max_tables(f))[1] or ""),
+      "two INSERTs into one `max` table with different conflict keys are refused")
+check(M.literal_rows(ADD, ("public", "c")) == 3 and M.static_overflow(ADD) == [],
+      "the static check counts a literal VALUES list (a semicolon inside a string aside) and passes it at its max")
+over = ADD.replace("('HIST', 'A', 'h')", "('HIST', 'A', 'h'), ('ARTS', 'A', 'a')")
+check(M.static_overflow(over) and "lists 4 rows in VALUES and declares at most 3" in M.static_overflow(over)[0],
+      "the static check fails a VALUES file listing N+1 rows under max N (a wrong header, caught before merge)")
+sel = "-- declared-rows: public.c 2 max\ninsert into c select s, 'B', s from src on conflict (subj, college) do nothing;"
+check(M.literal_rows(sel, ("public", "c")) is None and M.static_overflow(sel) == [],
+      "an INSERT ... SELECT is not counted statically: the apply diverts its rows past the max")
+check(M.literal_rows("-- declared-rows: public.c 1 max\ninsert into c (subj) values (lower('X')), (('Y'));",
+                     ("public", "c")) == 2, "a function call or nested parentheses inside a VALUES row count as one row")
+Wx = M.wrap("insert into t values (11, 11)", {("public", "t"): 1}, set(), "20261201120000")
+check("zzz_migrate_cap" not in Wx and "migrate_report" not in Wx and "load_overflow" not in Wx,
+      "an exact-count file's wrap is unchanged: no add-only trigger, no report, no holding table")
+Wm = M.wrap(ADD, {("public", "c"): 3}, set(), "20261201120000", {("public", "c"): ("subj", "college")}, "test_load")
+check("zzz_migrate_cap_m20261201120000 before insert" in Wm and Wm.rstrip().endswith("select migrate_report from _mig_report;"),
+      "a `max` file's wrap adds the add-only triggers and ends with the report, after its commit")
+rec = M.load_report('[{"migrate_report": {"loaded": {"public.c": 2}, "skipped": [{"key": {"subj": "MATH"}}]}}]')
+check(rec.get("skipped") == [{"key": {"subj": "MATH"}}] and "unread" in M.load_report("not json"),
+      "the receipt keeps the report whole, and says so when the response carries none")
+_lo = open(os.path.join(ROOT, "kb", "migrations", "2026-12-01_s761_load_overflow.sql"), encoding="utf-8").read()
+_gov = json.load(open(os.path.join(ROOT, "kb", "governance_surface_map.json"), encoding="utf-8"))
+check("enable row level security" in _lo and "from public, anon, authenticated" in _lo
+      and "to service_role" in _lo and "has_table_privilege('service_role'" in _lo
+      and len(_gov["dismissed"].get("table:load_overflow", "")) > 200,
+      "load_overflow: RLS on, revoked from public, anon and authenticated, the service role granted and checked, "
+      "and the governance map says why it adds no decision right (Rule 10 a3, b2)")
+_rb = open(os.path.join(ROOT, "kb", "migrations", "2026-12-01_s761_load_overflow_rollback.sql"), encoding="utf-8").read()
+# Before its merge the trigger names the migration; once supabase-migrate.yml applied it from main, its receipt stands
+# for it and .apply moves on (as course_outcomes_delete_by_flag_sql_test does for the flags migration).
+import glob as _glob
+_apply = open(os.path.join(ROOT, "kb", "migrations", ".apply")).read()
+_lo_receipts = [json.load(open(f)) for f in _glob.glob(os.path.join(ROOT, "kb", "receipts", "migration_s761_load_overflow_*.json"))]
+check(("2026-12-01_s761_load_overflow.sql" in _apply
+       or any(r.get("file") == "kb/migrations/2026-12-01_s761_load_overflow.sql" and r.get("name") == "s761_load_overflow" for r in _lo_receipts))
+      and "rollback" not in _apply
+      and M.declarations(_rb)[0] == {("public", "load_overflow"): 0},
+      "the trigger names the load_overflow migration (or its receipt shows it applied), never its rollback, which declares its rows like any file")
+
 
 # The nets against a real Postgres: CI's runner has the server installed (initdb as its own user); a local run uses
 # PGTEST_HOST/PGTEST_PORT when set. Skipped, and said so, where neither is available.
@@ -190,22 +267,36 @@ else:
              "create table p (id int, r int) partition by range (r);"
              "create table p1 partition of p for values from (0) to (5); create table p2 partition of p for values from (5) to (10);"
              "insert into p select g, g from generate_series(0, 9) g;"
-             "create function wipe_u() returns void language sql as 'delete from u';")
+             "create function wipe_u() returns void language sql as 'delete from u';"
+             "create table c (subj text, college text, title text, primary key (subj, college));"
+             "insert into c values ('MATH', 'A', 'x');")
     seq = [0]
 
-    def run(body, expect_ok, label, after=None):
+    OVERFLOW_SQL = open(os.path.join(ROOT, "kb", "migrations", "2026-12-01_s761_load_overflow.sql"), encoding="utf-8").read()
+    for _role in ("anon", "authenticated", "service_role"):
+        psql("postgres", "create role %s" % _role)
+    last = {}
+
+    def run(body, expect_ok, label, after=None, overflow_table=True):
         seq[0] += 1
         db = "nets%d" % seq[0]
         psql("postgres", "drop database if exists %s" % db)
         psql("postgres", "create database %s" % db)
         psql(db, SETUP)
+        if overflow_table:
+            rc0, _o, e0 = psql(db, OVERFLOW_SQL)
+            check(rc0 == 0, "the load_overflow migration applies%s" % ("" if rc0 == 0 else ": " + e0[-200:]))
         rows, rw, why = M.declarations(body)
         why = why or M.transaction_control(body)
-        rc, out, err = (2, "", why) if why else psql(db, M.wrap(body, rows, rw, "20261201120000"))
+        keys, why_max = M.insert_only(body, M.max_tables(body)) if not why else ({}, None)
+        why = why or why_max
+        rc, out, err = (2, "", why) if why else psql(db, M.wrap(body, rows, rw, "20261201120000", keys, "test_load",
+                                                                   "kb/migrations/x.sql"))
+        last["out"] = out
         ok = (rc == 0) == expect_ok
         state = after(db) if after else True
-        left = psql(db, "select count(*) from pg_proc where proname like '_migrate_backup_row%'; "
-                        "select count(*) from pg_trigger where tgname like 'aaa_migrate_backup%';")[1].split()
+        left = psql(db, "select count(*) from pg_proc where proname like '\\_migrate\\_%\\_row\\_m%'; "
+                        "select count(*) from pg_trigger where tgname like '%migrate\\_%\\_m2026%';")[1].split()
         check(ok and state and left == ["0", "0"], "%s%s" % (label, "" if ok else "  [rc=%s %s]" % (rc, err[-200:])))
         return err
 
@@ -248,6 +339,80 @@ else:
         "rolls back: a write the backup trigger did not see (backed up 0 of 1)")
     run("begin;\ndelete from t where id = 1;\ncommit;", False, "refused before it runs: its own BEGIN and COMMIT",
         lambda db: cnt(db, "select count(*) from t") == "10")
+
+    # An add-only load with a maximum (Sam, 2026-12-01).
+    def report():
+        try:
+            return json.loads(last["out"].splitlines()[-1])
+        except (ValueError, IndexError):
+            return {}
+    NEW3 = ("-- declared-rows: public.c 3 max\ninsert into c values ('ENGL', 'A', 'e'), ('HIST', 'A', 'h'), ('ARTS', 'A', 'a')"
+            " on conflict (subj, college) do nothing;")
+    run(NEW3, True, "max: all rows new, the load takes all N", lambda db: cnt(db, "select count(*) from c") == "4")
+    check(report().get("loaded") == {"public.c": 3} and report().get("skipped") == [] and report().get("overflow") == [],
+          "max: the report says 3 loaded, none skipped, none held")
+    ONE = ("-- declared-rows: public.c 3 max\ninsert into c values ('MATH', 'A', 'a person''s save stands'), "
+           "('ENGL', 'A', 'e'), ('HIST', 'A', 'h') on conflict (subj, college) do nothing;")
+    run(ONE, True, "max: one key already stands (a person's save), the load commits N-1 and leaves the save alone",
+        lambda db: cnt(db, "select count(*) from c") == "3" and cnt(db, "select title from c where subj = 'MATH'") == "x")
+    rp = report()
+    check(rp.get("loaded") == {"public.c": 2} and len(rp.get("skipped") or []) == 1
+          and rp["skipped"][0].get("key") == {"subj": "MATH", "college": "A"}
+          and rp["skipped"][0].get("reason") == "key already present" and rp["skipped"][0].get("reason", ""),
+          "max: the receipt names the skipped key and why (key already present)")
+    run("-- declared-rows: public.c 3\ninsert into c values ('MATH', 'A', 'y'), ('ENGL', 'A', 'e'), ('HIST', 'A', 'h')"
+        " on conflict (subj, college) do nothing;", False,
+        "exact: the same file without `max` still rolls back on 2 touched against 3 declared",
+        lambda db: cnt(db, "select count(*) from c") == "1")
+    run("-- declared-rows: public.c 2\ninsert into c values ('ENGL', 'A', 'e'), ('HIST', 'A', 'h');", True,
+        "exact: an exact header that matches commits as before, with no report and no holding table written",
+        lambda db: cnt(db, "select count(*) from c") == "3" and cnt(db, "select count(*) from load_overflow") == "0")
+    check("migrate_report" not in last["out"], "exact: the wrap returns no add-only report")
+    SEL = ("-- declared-rows: public.c 2 max\ninsert into c select s, 'B', lower(s) from (values ('A1'), ('A2'), ('A3')) v(s)"
+           " on conflict (subj, college) do nothing;")
+    run(SEL, True, "max: an INSERT ... SELECT past its max loads N and holds the rest in load_overflow, not the live table",
+        lambda db: cnt(db, "select count(*) from c where college = 'B'") == "2"
+        and cnt(db, "select count(*) || ' ' || min(load_name) || ' ' || min(load_version) || ' ' || min(target_table) "
+                    "|| ' ' || min(file) || ' ' || min(reason) || ' ' || min(key ->> 'college') from load_overflow")
+        == "1 test_load 20261201120000 public.c kb/migrations/x.sql over_declared_max B"
+        and cnt(db, "select row->>'title' from load_overflow") in ("a1", "a2", "a3"))
+    rp = report()
+    check(len(rp.get("overflow") or []) == 1 and rp["overflow"][0].get("load_overflow_id")
+          and rp["overflow"][0].get("reason") == "over_declared_max" and rp.get("loaded") == {"public.c": 2},
+          "max: the receipt lists the held row, its load_overflow id and why")
+    e = run(SEL, False, "max: past the max with no load_overflow table, the load rolls back whole and names the file",
+            lambda db: cnt(db, "select count(*) from c") == "1", overflow_table=False)
+    check("2026-12-01_s761_load_overflow.sql" in e, "the refusal names the migration that creates load_overflow")
+    run("-- declared-rows: public.c 1 max\ninsert into c values ('Z', 'A', 'z') on conflict (subj, college) do nothing;\n"
+        "insert into load_overflow (load_name, load_version, file, target_table, key, row, reason) values ('x', 'y', 'f', 'z', '{}', '{}', 'r');",
+        False, "max: a write to load_overflow beyond the rows the runner diverted is still an undeclared write")
+    e = run("-- declared-rows: public.c 1 max\nset local session_replication_role = replica;\n"
+            "insert into c values ('Q', 'A', 'q'), ('R', 'A', 'r') on conflict (subj, college) do nothing;", False,
+            "max: inserts the runner's trigger did not see (2 against at most 1) roll back",
+            lambda db: cnt(db, "select count(*) from c") == "1")
+    check("touched 2 rows, declared at most 1" in e and "the runner saw 0 of 2 inserted rows" in e,
+          "max: the refusal names both nets, the ceiling and the trigger's own count")
+    run("-- declared-rows: public.c 1 max\ninsert into c values ('Q', 'A', 'q') on conflict (subj, college) do nothing;\n"
+        "update c set title = 'gone' where subj = 'MATH';", False,
+        "max: a file that also updates is refused before it runs", lambda db: cnt(db, "select title from c") == "x")
+
+    # Two `max` loads on one session (a pooled connection): the second finds no report table left by the first.
+    seq[0] += 1
+    db2 = "nets%d" % seq[0]
+    psql("postgres", "drop database if exists %s" % db2)
+    psql("postgres", "create database %s" % db2)
+    psql(db2, SETUP)
+    psql(db2, OVERFLOW_SQL)
+    two = []
+    for i, k in enumerate(("S1", "S2")):
+        body = "-- declared-rows: public.c 1 max\ninsert into c values ('%s', 'A', 's') on conflict (subj, college) do nothing;" % k
+        r, rw2, _w = M.declarations(body)
+        kk = M.insert_only(body, M.max_tables(body))[0]
+        two.append(M.wrap(body, r, rw2, "2026120112000%d" % i, kk, "test_load_%d" % i, "kb/migrations/x%d.sql" % i))
+    rc2, out2, err2 = psql(db2, "\n".join(two))
+    check(rc2 == 0 and cnt(db2, "select count(*) from c where subj in ('S1','S2')") == "2",
+          "two max loads back to back on one session both commit (the report table is dropped first)%s"
+          % ("" if rc2 == 0 else ": " + err2[-200:]))
 
 if failures:
     print("FAIL: %d" % len(failures))

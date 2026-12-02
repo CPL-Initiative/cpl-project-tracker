@@ -82,8 +82,14 @@ check("the rollback drops the function and the index, keeps the backup table, an
       and "drop index if exists public.course_outcomes_flags_gin;" in rb
       and not re.search(r"^\s*drop table", rb, re.M | re.I) and "Public read.';" in rb)
 apply = dict(line.split("=", 1) for line in open(os.path.join(ROOT, "kb", "migrations", ".apply")).read().split() if "=" in line)
-check(".apply names this migration (supabase-migrate.yml applies it from main after the merge)",
-      apply.get("file") == MIG and re.match(r"^[a-z0-9_]{3,80}$", apply.get("name", "")), apply)
+# Before its merge, .apply names this migration; once supabase-migrate.yml has applied it from main, its receipt
+# stands for it and .apply moves on to the next migration (COBIx on #4061, 2026-12-02).
+import glob
+_receipts = [json.load(open(f)) for f in glob.glob(os.path.join(ROOT, "kb", "receipts", "migration_s761_course_outcomes_flags_*.json"))]
+check("the migration file exists and the runner can read it", os.path.isfile(os.path.join(ROOT, MIG)) and RUN.declarations(sql)[2] is None)
+check(".apply names this migration, or its receipt shows supabase-migrate.yml applied it",
+      (apply.get("file") == MIG and re.match(r"^[a-z0-9_]{3,80}$", apply.get("name", "")))
+      or any(r.get("file") == MIG and r.get("name") == "s761_course_outcomes_flags" for r in _receipts), (apply, len(_receipts)))
 gov = json.load(open(os.path.join(ROOT, "kb", "governance_surface_map.json")))
 check("kb/governance_surface_map.json carries the function and the backup table, with reasons",
       all(len(gov["dismissed"].get(k, "")) > 80 for k in ("rpc:course_outcomes_delete_by_flag", "table:course_outcomes_flag_backup")))
