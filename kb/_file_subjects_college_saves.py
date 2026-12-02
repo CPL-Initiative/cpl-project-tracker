@@ -260,7 +260,9 @@ def applied_count(n):
     for f in sorted(glob.glob(os.path.join(ROOT, "kb", "receipts", "migration_s761_subjects_college_saves_*.json"))):
         with open(f, encoding="utf-8") as fh:
             rep = json.load(fh)
-        loaded = ((rep.get("report") or rep).get("loaded") or {})
+        # The migrate runner writes the add-only report under "load" (kb/receipts/migration_*.json: load.max,
+        # load.loaded, load.skipped); an older shape kept it at the top level.
+        loaded = ((rep.get("load") or rep.get("report") or rep).get("loaded") or {})
         if isinstance(loaded, dict) and loaded:
             v = loaded.get("public.kb_curation", loaded.get("kb_curation", list(loaded.values())[0]))
             return int(v), "%d, the apply receipt's loaded (%s)" % (int(v), os.path.relpath(f, ROOT))

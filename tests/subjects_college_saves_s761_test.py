@@ -326,6 +326,11 @@ receipt = json.loads(text(F.RECEIPT))
 check("(5) the receipt carries the rows' md5, the cohort, and the five ACAR moves by key",
       receipt["rows_md5"] == F.rows_md5(rows) and receipt["cohort_reviewer_email"] == F.COHORT
       and sorted(m["key"] for m in receipt["left_in_place"]["acar_course_moves"]) == sorted(F.ACAR_MOVES))
+# The rollback's count follows the runner's apply receipt (load.loaded), once the receipt is on main.
+import glob as _g
+if _g.glob(os.path.join(ROOT, "kb", "receipts", "migration_s761_subjects_college_saves_*.json")):
+    _n, _src = F.applied_count(-1)
+    check("(5) the rollback's count is read from the apply receipt's load.loaded", _n == 148 and "apply receipt's loaded" in _src, _src)
 for rel_path in F.outputs():
     check("(5) %s is current" % rel_path, F.current(rel_path, text(rel_path)))
 
