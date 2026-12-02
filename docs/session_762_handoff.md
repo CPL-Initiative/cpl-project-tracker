@@ -30,9 +30,7 @@ Spend: not available; 2026-12-01T17:46Z to 2026-12-01T23:45Z.
    figures published to colleges wait for Sam.
 2a. **Sam's work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`;
    `r-collect-for-mids-work-order-sam-2026-11-20`).
-3. **Merge order:** **#4061** (PR 18, head `7d72e824`, main merged with its `.apply` kept) by hand once COBIx's verdict
-   names its head; proof: `public.load_overflow` exists. Then **#4057** (PR S, draft) rebased to `148 max` with its
-   `.apply` and COBIx's blockers met (lane `common-subjects-reference`, *OPEN (#4057)*). Then the plan's order, below.
+3. **Merge order:** **Merged since (S762, 2026-12-02):** #4061 (PR 18, `ca05178b`; `load_overflow` live, run 46780242983), #4063 (PR C1, `98e760a6`), #4057 (PR S, `cf9c5fea`; 148 rows live, none skipped, run 46786135819), #4064 (PR C2, `87517d56`). Next: the plan's order, below.
 
 ## Sam's rulings this run (relayed by COBIx; memory rows in the receipt)
 
@@ -42,7 +40,7 @@ Spend: not available; 2026-12-01T17:46Z to 2026-12-01T23:45Z.
 - **3:30 PM PT:** area-bot PRs cover one dataset each, never touch the runner, `.apply` or another area's files; merge
   on their own green tests plus No blockers outside the plan order; their applies wait behind PR 18 until PR 19;
   COBIx marks the later of two PRs on one file or table to wait. **Not yet in the repo:** one docs PR adds it to
-  `docs/reference/collection_rules.md` and `sam_rulings.md` after #4060 and #4061 merge.
+  `docs/reference/collection_rules.md` and `sam_rulings.md` (not yet done).
 - **2:35 PM PT, Accounting:** ACC, ACCT, ACCTG, ACTG move from Business to ACCT (*"move them to acct"*); Copper
   Mountain ACC excluded; mixed families stay (plan PR A).
 - **12:36 PM PT:** the Subjects college saves approved (PR S). Earlier: load, don't hold (12:59, 1:01); PR shape
@@ -55,7 +53,7 @@ data built on main), #4038, #4039, #4041, #4040 (S759's loads), #4050 (S760 chec
 #4056 (the sweep report), #4058 (`fixes-main`: `kb/reports` withheld), **#4060** (PR 1, `fe4c8d11`, ~23:41Z: one
 zero-folding course key, loaded records outrank notes, delete-by-flag; `supabase-migrate` run 46772133834 applied it,
 and a live read at 23:50Z found the function, the GIN index on `flags`, `course_outcomes_flag_backup`, anon shut out).
-Open PRs: #4061, #4057 and this checkpoint's.
+Open PRs at this checkpoint: #4061, #4057 and its own. **Merged since (S762, 2026-12-02):** #4061 (PR 18, `ca05178b`; `load_overflow` live, run 46780242983), #4063 (PR C1, `98e760a6`), #4057 (PR S, `cf9c5fea`; 148 rows live, none skipped, run 46786135819), #4064 (PR C2, `87517d56`).
 
 ## Read in order
 
@@ -65,7 +63,7 @@ Open PRs: #4061, #4057 and this checkpoint's.
 
 ## Open work, in order (the plan and the lanes' NEXT lines)
 
-1. The merge order above, then the plan: PR 14 and PR 20 (not started; PR 1 has landed); PR 19 after PR 18; PR 2;
+1. The plan: PR 14 and PR 20 (not started; PR 1 and PR 18 have landed); PR 19; PR 2;
    PR 3; PR 4 and PR 10; PR 5; PR 6 then 12; PR 8 then R and 13; PR 9, 17, A; PR 7, 11, 15, 16. Each data PR names its
    apply step and a live SELECT proof on its receipt; the runner, never the connector. Plan PR titles and bodies name
    the plan number ("PR 18") so the area-bot merge watch matches.

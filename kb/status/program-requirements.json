@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-01T23:48:15Z",
-  "session": 761,
-  "moniker": "SkyKittiwake",
+  "written_at": "2026-12-01T17:20:25Z",
+  "session": 760,
+  "moniker": "SkyFulmar",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_762_handoff.md",
+  "handoff": "docs/session_761_handoff.md",
   "next_step": {
-    "title": "Land the runner change, then the Subjects saves",
-    "text": "Merge #4061 (the add-only max and the overflow table) by hand once COBIx clears its head, then rebase #4057 to a max of 148 so Sam's Subjects saves apply. Then PR 14 and PR 20 from COBIx's plan."
+    "title": "Land the load PRs once the Commons data is built on main",
+    "text": "When #4047 is on main, each of #4040, #4041, #4038 and #4039 drops its copy of commons_data.json, takes a fresh COBIx verdict and merges. Then the COR collection's first load and its waves."
   },
   "calls": [
     {
@@ -1008,14 +1008,6 @@
     {
       "at": "2026-11-28T15:20:00Z",
       "text": "Cerritos 02235 and Madera 39810 wait on a person: Cerritos 02235 was confirmed by Sam on Oct 15 and is left as he confirmed it, and Madera 39810's page counts a course it does not print."
-    },
-    {
-      "at": "2026-12-01T20:24:00Z",
-      "text": "The four found-page and reread loads merged: Long Beach City (2 rows replaced), Crafton Hills (1 replaced), six colleges' found pages (36 records) and five colleges' found pages (81 records)."
-    },
-    {
-      "at": "2026-12-01T23:41:00Z",
-      "text": "The course key now folds leading zeros one to one, so a loaded ACCT 001 matches an Active ACCT 1; the gaps the Progress view reads shrink at the next live read (Solano about 413 to 32)."
     }
   ],
   "headline": [
@@ -1356,7 +1348,7 @@
   },
   "harvest": {
     "day": "2026-12-01",
-    "gaps": 2994,
+    "gaps": 3145,
     "parts": {
       "links": {
         "catalog": [

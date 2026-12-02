@@ -132,7 +132,7 @@ data built on main; `pages.yml` redeploys on *Commons data on main*), then the f
 #4039, #4041, #4040), #4050 (the S760 checkpoint), #4051 (the funding page's memo link to ESS 26-75, merged by
 `cobi-cto` on Sam's word for his 11 AM talk), #4056 (the sweep report) and #4058 (`fixes-main`: `kb/reports` withheld
 from Pages). #4060 (PR 1) merged as `fe4c8d11` at about 23:41Z and `supabase-migrate` run 46772133834 applied it. Open at
-checkpoint: #4061 (PR 18, main merged, waiting on its verdict), #4057 (PR S, draft).
+checkpoint: #4061 (PR 18, main merged, waiting on its verdict), #4057 (PR S, draft). All four, #4061, #4057, #4063 and #4064, merged in S762.
 
 **Lessons.**
 
