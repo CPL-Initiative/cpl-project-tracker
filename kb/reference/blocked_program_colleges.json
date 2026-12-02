@@ -1,0 +1,15 @@
+{
+ "_what": "Colleges whose program pages the program-requirements reader cannot reach, each a Collect hunt row (Sam, 2026-12-02, 3:31 and 4:37 AM PT: nothing goes silent; anything COBI cannot reach or read by machine gets a hunt row). kb/_collect_hunts.py reads this file; the examples are not typed here: they are the Active programs the college's committed kb/program_requirements_college/<slug>/summary.json lists under not_found, read at build time, and a row leaves once that list holds no Active program. A failed recheck ranks the row into Sam's Collect lightning round as a hand fetch. No read routes around robots.txt or a bot check.",
+ "source": "COBIx's quiet-blocker report to the S764 conductor, 2026-12-02 (Programs area); the program counts are his, as of that day.",
+ "colleges": [
+  {"slug": "crafton_hills", "college": "Crafton Hills College", "found_on": "2026-12-02", "recheck_on": "2026-12-09",
+   "reason": "its SmartCatalog site (craftonhills.smartcatalogiq.com) does not answer the reader for these program pages",
+   "reported": {"n": 10, "by": "COBIx", "on": "2026-12-02"}},
+  {"slug": "cerro_coso_community", "college": "Cerro Coso Community College", "found_on": "2026-12-02", "recheck_on": "2026-12-09",
+   "reason": "the college's robots.txt disallows the pages that hold these programs",
+   "reported": {"n": 9, "by": "COBIx", "on": "2026-12-02"}},
+  {"slug": "clovis_community", "college": "Clovis Community College", "found_on": "2026-12-02", "recheck_on": "2026-12-09",
+   "reason": "the college's site blocks automated reading of these program pages",
+   "reported": {"n": 9, "by": "COBIx", "on": "2026-12-02"}}
+ ]
+}

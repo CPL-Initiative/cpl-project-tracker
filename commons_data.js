@@ -1719,8 +1719,15 @@
         return el("li", { "data-todo-college": c.slug }, kids);
       })));
     }
+    /* Sam, 2026-12-02 (it supersedes the Nov 20 "not a priority" half): nothing blocked is set aside. A college off the
+       to-do whose outlines are not filed is a ranked row on the Collect hunt list (kb/_blocked_catalogs.py hunt_rows()),
+       below the catalog and program hunts. */
     if (aside.length) sec.appendChild(el("p", { cls: "cdd-src", "data-todo-aside": "", text: "No still-taught course waits at "
       + aside.map(function (c) { return c.college; }).join(aside.length === 2 ? " or " : ", ") + "." }));
+    var onHunt = b.colleges.filter(function (c) { return c.hunt_row != null ? c.hunt_row : !c.filed && listed && !c.hunted; });
+    if (onHunt.length) sec.appendChild(el("p", { cls: "cdd-src", "data-todo-hunts": "" }, [(onHunt.length === 1 ? "This college's" : "These colleges'")
+      + " blocked outlines are rows on the Collect hunt list, ranked below the catalog and program hunts, with an owner and a recheck date: "
+      + onHunt.map(function (c) { return c.college; }).join(", ") + ". ", el("a", { href: "#collect/hunts", text: "Sources COBI cannot read" }), "."]));
     if (!listed) sec.appendChild(el("p", { cls: "cdd-src", text: "The course-by-course list, still-taught courses first: TBA until the hunt list is filed with the courses." }));
     return sec;
   }

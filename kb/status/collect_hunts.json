@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 218,
+  "rows": 227,
   "frees": 49065,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,8 +10,8 @@
    "colleges": 8,
    "courses": 49065,
    "credentials": 349,
-   "other": 0,
-   "programs": 1071
+   "other": 345,
+   "programs": 1099
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -82,6 +82,10 @@
     "rows": 25,
     "frees": 50
    },
+   "programs_blocked_site": {
+    "rows": 3,
+    "frees": 28
+   },
    "subject_noncredit_category": {
     "rows": 2,
     "frees": 12
@@ -105,6 +109,10 @@
    "programs_collection_lane": {
     "rows": 1,
     "frees": 0
+   },
+   "outline_blocked_site": {
+    "rows": 6,
+    "frees": 345
    }
   }
  },
@@ -3296,6 +3304,35 @@
    "key": "outline_by_hand|Allan Hancock College"
   },
   {
+   "kind": "programs_blocked_site",
+   "area": "programs",
+   "college": "Crafton Hills College",
+   "slug": "crafton_hills",
+   "source": "Program pages in the college's catalog",
+   "reason": "its SmartCatalog site (craftonhills.smartcatalogiq.com) does not answer the reader for these program pages. COBIx counted 10 programs on 2026-12-02; the committed summary lists 1 Active programs with no page found.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "COBI",
+   "frees": {
+    "n": 10,
+    "what": "programs (COBIx's count, as of 2026-12-02)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "examples": [
+    "30347 Japanese (A.A. Degree)"
+   ],
+   "from": "kb/reference/blocked_program_colleges.json and kb/program_requirements_college/crafton_hills/summary.json",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "programs_blocked_site|Crafton Hills College",
+   "examples_note": "one item"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-los-angeles-mission-college",
    "kind": "exhibit_no_signal",
@@ -3420,6 +3457,66 @@
    "rank": 13,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Building Plans Examiner; California Building Code Certification; California Residential Code Certification; Certified Building Official; Commercial Building Inspector; Commercial Mechanical Inspector; Mechanical Plans Examiner; Residential Building Inspector; Residential Mechanical Inspector; Residential Plans Examiner"
+  },
+  {
+   "kind": "programs_blocked_site",
+   "area": "programs",
+   "college": "Cerro Coso Community College",
+   "slug": "cerro_coso_community",
+   "source": "Program pages in the college's catalog",
+   "reason": "the college's robots.txt disallows the pages that hold these programs. COBIx counted 9 programs on 2026-12-02; the committed summary lists 16 Active programs with no page found.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "COBI",
+   "frees": {
+    "n": 9,
+    "what": "programs (COBIx's count, as of 2026-12-02)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "examples": [
+    "01933 Business Office Technology (A.S. Degree)",
+    "01980 General Sciences (A.A. Degree)",
+    "18915 Human Services (A.S. Degree)"
+   ],
+   "from": "kb/reference/blocked_program_colleges.json and kb/program_requirements_college/cerro_coso_community/summary.json",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "programs_blocked_site|Cerro Coso Community College"
+  },
+  {
+   "kind": "programs_blocked_site",
+   "area": "programs",
+   "college": "Clovis Community College",
+   "slug": "clovis_community",
+   "source": "Program pages in the college's catalog",
+   "reason": "the college's site blocks automated reading of these program pages. COBIx counted 9 programs on 2026-12-02; the committed summary lists 13 Active programs with no page found.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "COBI",
+   "frees": {
+    "n": 9,
+    "what": "programs (COBIx's count, as of 2026-12-02)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "examples": [
+    "33434 Business Administration Marketing (A.S. Degree)",
+    "33460 Business Administration: Accounting (A.S. Degree)",
+    "33461 Business Administration: Information Systems Management (A.S. Degree)"
+   ],
+   "from": "kb/reference/blocked_program_colleges.json and kb/program_requirements_college/clovis_community/summary.json",
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "programs_blocked_site|Clovis Community College"
   },
   {
    "area": "exhibits",
@@ -6408,6 +6505,184 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4h (routed, not landed)"
+  },
+  {
+   "kind": "outline_blocked_site",
+   "college": "North Orange Continuing Education",
+   "slug": "north_orange_continuing_education",
+   "source": "Course outlines behind a bot check or robots.txt refusal (catalog: https://catalog.nocccd.edu/noce/)",
+   "reason": "bot challenge or robots.txt refusal; set aside by the Nov 20 order, a hunt row since Sam's Dec 2 ruling",
+   "found_on": "2026-11-17",
+   "recheck_on": "2026-12-09",
+   "hunt_since": "2026-12-02",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "frees": {
+    "n": 207,
+    "what": "blocked outlines (local courses)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "from": "kb/reference/blocked_catalog_hunt.json",
+   "examples": [
+    "HLTH 167",
+    "PARN 170"
+   ],
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_blocked_site|North Orange Continuing Education"
+  },
+  {
+   "kind": "outline_blocked_site",
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "source": "Course outlines behind a bot check or robots.txt refusal (catalog: https://catalog.gcccd.edu/grossmont/)",
+   "reason": "bot challenge or robots.txt refusal; set aside by the Nov 20 order, a hunt row since Sam's Dec 2 ruling",
+   "found_on": "2026-11-17",
+   "recheck_on": "2026-12-09",
+   "hunt_since": "2026-12-02",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "frees": {
+    "n": 42,
+    "what": "blocked outlines (local courses)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "from": "kb/reference/blocked_catalog_hunt.json",
+   "examples": [
+    "OT 110"
+   ],
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_blocked_site|Grossmont College",
+   "examples_note": "one item"
+  },
+  {
+   "kind": "outline_blocked_site",
+   "college": "Southwestern College",
+   "slug": "southwestern",
+   "source": "Course outlines behind a bot check or robots.txt refusal (catalog: https://catalog.swccd.edu/)",
+   "reason": "bot challenge or robots.txt refusal; set aside by the Nov 20 order, a hunt row since Sam's Dec 2 ruling",
+   "found_on": "2026-11-17",
+   "recheck_on": "2026-12-09",
+   "hunt_since": "2026-12-02",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "frees": {
+    "n": 34,
+    "what": "blocked outlines (local courses)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "from": "kb/reference/blocked_catalog_hunt.json",
+   "examples": [
+    "CI 65",
+    "CIS 10A",
+    "ELEC 10A"
+   ],
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_blocked_site|Southwestern College"
+  },
+  {
+   "kind": "outline_blocked_site",
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "source": "Course outlines behind a bot check or robots.txt refusal (catalog: https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf)",
+   "reason": "bot challenge or robots.txt refusal; set aside by the Nov 20 order, a hunt row since Sam's Dec 2 ruling",
+   "found_on": "2026-11-17",
+   "recheck_on": "2026-12-09",
+   "hunt_since": "2026-12-02",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "frees": {
+    "n": 32,
+    "what": "blocked outlines (local courses)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "from": "kb/reference/blocked_catalog_hunt.json",
+   "examples": [
+    "BRDC 127A",
+    "BRDC 127B",
+    "BRDC 127C"
+   ],
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_blocked_site|Ohlone College"
+  },
+  {
+   "kind": "outline_blocked_site",
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "source": "Course outlines behind a bot check or robots.txt refusal (catalog: http://catalog.elcamino.edu/)",
+   "reason": "bot challenge or robots.txt refusal; set aside by the Nov 20 order, a hunt row since Sam's Dec 2 ruling",
+   "found_on": "2026-11-17",
+   "recheck_on": "2026-12-09",
+   "hunt_since": "2026-12-02",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "frees": {
+    "n": 20,
+    "what": "blocked outlines (local courses)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "from": "kb/reference/blocked_catalog_hunt.json",
+   "examples": [
+    "ACR 21",
+    "ACR 23",
+    "ACR 25"
+   ],
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_blocked_site|El Camino College"
+  },
+  {
+   "kind": "outline_blocked_site",
+   "college": "Fullerton College",
+   "slug": "fullerton",
+   "source": "Course outlines behind a bot check or robots.txt refusal (catalog: https://catalog.nocccd.edu/fullerton-college/)",
+   "reason": "bot challenge or robots.txt refusal; set aside by the Nov 20 order, a hunt row since Sam's Dec 2 ruling",
+   "found_on": "2026-11-17",
+   "recheck_on": "2026-12-09",
+   "hunt_since": "2026-12-02",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "frees": {
+    "n": 10,
+    "what": "blocked outlines (local courses)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "from": "kb/reference/blocked_catalog_hunt.json",
+   "examples": [
+    "ACCT 001",
+    "ACCT 100",
+    "ACCT 100BF"
+   ],
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_blocked_site|Fullerton College"
   }
  ]
 }

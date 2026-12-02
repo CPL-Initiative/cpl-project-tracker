@@ -40,7 +40,9 @@
     programs_read_failed: "A catalog read that failed",
     programs_unlanded_branch: "A filed read with no land PR",
     programs_finder_not_found: "Programs the page finder found no page for",
-    outline_by_hand: "Outlines to find by hand"
+    outline_by_hand: "Outlines to find by hand",
+    outline_blocked_site: "Course outlines behind a bot check",
+    programs_blocked_site: "Program pages the college's site blocks"
   };
   var ST = { data: null, error: "" };
 
@@ -90,7 +92,7 @@
     var t = today(), rows = D.rows || [];
     var due = rows.filter(function (r) { return !r.recheck_on || r.recheck_on <= t; }).length;
     sec.appendChild(el("p", { cls: "cdd-src", text: plural(rows.length, "source", "sources") + " COBI cannot read; reading them frees "
-      + plural((D.totals || {}).frees || 0, "course", "courses") + unitsTail(D) + ". " + plural(due, "row is", "rows are") + " due for a recheck. Built by kb/_collect_hunts.py from committed files and the area bots' seeds; the largest first." }));
+      + plural((D.totals || {}).frees || 0, "course", "courses") + unitsTail(D) + ". " + plural(due, "row is", "rows are") + " due for a recheck. Built by kb/_collect_hunts.py from committed files and the area bots' seeds; the largest first, and the blocked outline sites after every catalog and program hunt." }));
     sec.appendChild(el("p", { cls: "cdd-of", text: "To clear a row: paste a URL, name a contact, say it needs a sign-in, or say there is no source, in this job's note on the Jobs list. A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI." }));
     var table = el("table", { cls: "cdd-table hunt-table", id: "hunt-table" }, [
       el("caption", { cls: "cdd-sr", text: "Each source COBI cannot read: the college, what it holds, the reason, the date found, the recheck date and what reading it frees" }),
@@ -103,9 +105,11 @@
           td("What is missing", [kindWord(r.kind), el("span", { cls: "cdd-of", text: r.source }), r.pillar === "Build" ? el("span", { cls: "cdd-of", text: "A build item for Sky, not a Collect item" }) : null]),
           td("Reason", [r.reason, (r.examples || []).length ? el("span", { cls: "cdd-of hunt-ex", text: "For example: " + r.examples.join("; ") }) : null,
             r.examples_note ? el("span", { cls: "cdd-of hunt-exnote", text: "Examples: " + r.examples_note }) : null,
-            r.note ? el("span", { cls: "cdd-of hunt-note", text: "Note: " + r.note }) : null].concat(alsoLines(r, t))),
+            r.note ? el("span", { cls: "cdd-of hunt-note", text: "Note: " + r.note }) : null,
+            r.if_recheck_fails ? el("span", { cls: "cdd-of hunt-fails", text: "If the recheck fails: " + r.if_recheck_fails + "." }) : null].concat(alsoLines(r, t))),
           td("Found", r.found_on || "Not recorded"),
-          td("Recheck", el("span", { cls: isDue ? "hunt-due" : "", text: recheckWord(r, t) })),
+          td("Recheck", [el("span", { cls: isDue ? "hunt-due" : "", text: recheckWord(r, t) }),
+            r.recheck_basis ? el("span", { cls: "cdd-of hunt-basis", text: "The default recheck: no date was recorded" }) : null]),
           td("Frees", r.frees.n ? fmt(r.frees.n) + " " + (r.frees.what || "items") : "Not counted" + (r.frees.what ? " (" + r.frees.what + ")" : ""))]);
       }))]);
     sec.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": TITLE, tabindex: "0" }, [table]));

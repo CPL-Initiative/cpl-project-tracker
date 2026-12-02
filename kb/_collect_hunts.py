@@ -17,8 +17,13 @@ This first build reads two committed sources, so every row is derived, dated and
   kb/reference/area_hunt_seeds.json  the area bots' hunt rows (Exhibits, Subjects, Common CRs, Courses, Programs; COBIx,
                                  2026-12-02), each with its own leave rule: a read succeeds or Sam resolves it. A seed
                                  for a college that already has an outline row folds into that row (`also`).
-A row's recheck date is RECHECK_DAYS after the date its reason was recorded; the page marks a passed date as due.
-Later builds add the other areas' hunts (subjects, exhibits, CRs, programs) to the same file.
+  kb/_blocked_catalogs.py hunt_rows()  the blocked outline sites the Nov 20 order set aside (Sam, 2026-12-02: none is
+                                 held), one row per college, ranked below every catalog and program hunt (LOW_RANK)
+  kb/reference/blocked_program_colleges.json  colleges whose program pages the reader cannot reach (S764), each with
+                                 the Active programs its committed summary lists as not found; it leaves when none is
+A row's recheck date is RECHECK_DAYS after the date its reason was recorded; the page marks a passed date as due. A row
+with no recorded date takes SEED_RECHECK and says so (`recheck_basis`), so no row is ever without a recheck date or an
+owner (S764; tests/hunt_owner_recheck_test.py).
 
 Usage:  python3 kb/_collect_hunts.py           write kb/status/collect_hunts.json
         python3 kb/_collect_hunts.py --check   exit 1 if the committed file is behind its inputs
@@ -139,6 +144,55 @@ def seed_rows(root):
     return out
 
 
+LOW_RANK = {"outline_blocked_site"}
+BLOCKED_PROGRAMS = os.path.join("kb", "reference", "blocked_program_colleges.json")
+
+
+def blocked_outline_rows(root):
+    """kb/_blocked_catalogs.py hunt_rows(): the blocked outline sites, none set aside (Sam, 2026-12-02)."""
+    path = os.path.join(root, "kb", "_blocked_catalogs.py")
+    if not os.path.exists(path):
+        return []
+    spec = importlib.util.spec_from_file_location("_blocked_catalogs", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.hunt_rows(root) if hasattr(mod, "hunt_rows") else []
+
+
+def blocked_program_rows(root):
+    """One row per college in kb/reference/blocked_program_colleges.json while its committed summary still lists an
+    Active program whose page was not found; the examples are those programs, read here, never typed in."""
+    path = os.path.join(root, BLOCKED_PROGRAMS)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    out = []
+    for c in d.get("colleges") or []:
+        summ = os.path.join(root, "kb", "program_requirements_college", c["slug"], "summary.json")
+        try:
+            with open(summ, encoding="utf-8") as f:
+                nf = json.load(f).get("not_found") or []
+        except (OSError, ValueError):
+            nf = None
+        active = [p for p in (nf or []) if str(p.get("status") or "").startswith("Active")]
+        if nf is not None and not active:
+            continue   # a read succeeded: no Active program is left without its page
+        rep = c.get("reported") or {}
+        out.append({"kind": "programs_blocked_site", "area": "programs", "college": c["college"], "slug": c["slug"],
+                    "source": "Program pages in the college's catalog",
+                    "reason": "%s. %s counted %s programs on %s; the committed summary lists %d Active programs with no "
+                              "page found." % (c.get("reason") or "the site blocks automated reading", rep.get("by") or "COBIx",
+                                               rep.get("n"), rep.get("on"), len(active)),
+                    "found_on": c.get("found_on"), "recheck_on": c.get("recheck_on") or SEED_RECHECK,
+                    "owner": c.get("owner") or "COBI",
+                    "frees": {"n": rep.get("n") or len(active), "what": "programs (%s's count, as of %s)" % (rep.get("by") or "COBIx", rep.get("on"))},
+                    "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+                    "examples": ["%s %s (%s)" % (p.get("control_number"), p.get("title"), p.get("award")) for p in active[:3]],
+                    "from": BLOCKED_PROGRAMS.replace(os.sep, "/") + " and kb/program_requirements_college/%s/summary.json" % c["slug"]})
+    return out
+
+
 def unit(x):
     """The unit a row's count is in, from the start of its `what`: courses, credentials, CR rows, programs and so on."""
     w = str(x["frees"].get("what") or "").lower()
@@ -213,6 +267,8 @@ def build(root=ROOT):
     slug_of = {r["college"]: r.get("slug") for r in rows}
     for x in out:
         x["recheck_on"] = recheck(x["found_on"], x.pop("recheck_days", RECHECK_DAYS)) if x["found_on"] else None
+        if not x["recheck_on"]:   # no recorded date: the default recheck, said as such (S764)
+            x["recheck_on"], x["recheck_basis"] = SEED_RECHECK, "default: no date recorded"
         x["owner"] = OWNER.get(x["kind"], "COBI")
         # A reader bug is Sky's build item, never one of Sam's Collect items (COBIx, 2026-12-02, 6:35 AM PT).
         x["pillar"] = "Build" if x["kind"] in ("outline_read_fault", "outline_trial_quiet") else "Collect"
@@ -234,10 +290,21 @@ def build(root=ROOT):
                 host["recheck_on"] = sd["recheck_on"]
             continue
         out.append(sd)
+    # The blocked outline sites the Nov 20 order set aside, and the colleges whose program pages are blocked (S764).
+    for x in blocked_outline_rows(root) + blocked_program_rows(root):
+        if "examples" not in x:
+            slug = x.get("slug") or slug_of.get(x["college"])
+            x["examples"] = sorted((codes_of([slug]).get(slug) or []))[:3] if slug else []
+        x.update(pillar="Collect", actions=ACTIONS, key="%s|%s" % (x["kind"], x["college"]))
+        out.append(x)
     for x in out:
         if len(x.get("examples") or []) < 2 and not x.get("examples_note"):
             x["examples_note"] = "one item" if len(x.get("examples") or []) == 1 else "no examples on file yet"
-    out.sort(key=lambda x: (-x["frees"]["n"], x["college"], x["kind"], x["key"]))
+        x["owner"] = x.get("owner") or "COBI"
+        x["recheck_on"] = x.get("recheck_on") or SEED_RECHECK
+    # Ranked by what each frees; a LOW_RANK kind sits below every other row (Sam, 2026-12-02: the blocked outlines rank
+    # below the catalog and program hunts).
+    out.sort(key=lambda x: (x["kind"] in LOW_RANK, -x["frees"]["n"], x["college"], x["kind"], x["key"]))
     kinds = {}
     for x in out:
         k = kinds.setdefault(x["kind"], {"rows": 0, "frees": 0})

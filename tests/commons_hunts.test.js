@@ -41,7 +41,10 @@ check("(1) Mt. SAC's WebCMS seed folds into its largest outline row (COBIx on #4
 check("(1) every row with fewer than two examples says why", rows.every((r) => (r.examples || []).length >= 2 || r.examples_note));
 check("(1) the outline-by-hand rows carry a found date and a recheck date", rows.filter((r) => r.kind === "outline_by_hand").every((r) => r.found_on && r.recheck_on));
 check("(1) the read faults are Sky's build items, not Collect items", rows.filter((r) => r.kind === "outline_read_fault").every((r) => r.pillar === "Build" && /^Sky/.test(r.owner)));
-check("(1) the rows are ranked by what they free, largest first", rows.every((r, i) => i === 0 || rows[i - 1].frees.n >= r.frees.n));
+// The blocked outline sites rank below every other row (Sam, 2026-12-02: below the catalog and program hunts; S764).
+const LOW = (r) => r.kind === "outline_blocked_site";
+check("(1) the rows are ranked by what they free, largest first, the blocked outline sites last",
+  rows.every((r, i) => i === 0 || (LOW(rows[i - 1]) === LOW(r) ? rows[i - 1].frees.n >= r.frees.n : !LOW(rows[i - 1]))));
 check("(1) each key is unique", new Set(rows.map((r) => r.key)).size === rows.length);
 
 function draw(data, ok) {

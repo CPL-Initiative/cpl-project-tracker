@@ -1279,8 +1279,20 @@
     if (!H || !Array.isArray(H.rows) || !H.rows.length) return null;
     var t = today || new Date().toISOString().slice(0, 10);
     var due = H.rows.filter(function (r) { return !r.recheck_on || r.recheck_on <= t; }).length;
-    return { rows: H.rows.length, frees: (H.totals && H.totals.frees) || 0, due: due, first: H.rows[0] };
+    /* The job's own recheck is computed: the soonest date a row comes due after today (S764). */
+    var next = H.rows.map(function (r) { return r.recheck_on; }).filter(function (d) { return d && d > t; }).sort()[0] || null;
+    return { rows: H.rows.length, frees: (H.totals && H.totals.frees) || 0, due: due, first: H.rows[0], next: next };
   }
+  /* Every Priority List row names an owner and a recheck date (Sam, 2026-12-02, 3:31 AM PT: nothing waits without a
+     visible reason, owner and recheck date; relayed by COBIx to S764). A row whose work is a person's curation is
+     Sam's; the rest are COBI's machine side. A row with no computed recheck takes JOB_RECHECK.
+     tests/hunt_owner_recheck_test.py fails a row drawn without both. */
+  var JOB_RECHECK = "2026-12-09";
+  var JOB_OWNER = { held: "Sam (curator)", hunt: "Sam (curator)", titles: "Sam (curator)", doubt: "Sam (curator)",
+    exhibit: "Sam (curator)", nosubj: "Sam (curator)", terms: "Sam (hands over each term report)",
+    signin: "Sam (asks the college for access)", catalogs: "COBI", cor: "COBI", stuck: "COBI", hunts: "COBI",
+    programs: "COBI", topfix: "COBI", skills: "COBI", owed: "COBI" };
+  function jobOwner(it) { return it.owner || JOB_OWNER[it.key] || (/^decision-/.test(it.key) ? "Sam (curator)" : "COBI"); }
   function jobItems(M, N, opts) {
     var items = [];
     function add(o) { if (o) items.push(o); }
@@ -1323,7 +1335,7 @@
       rule: "Per college: hand over a link or file, or say COBI may read as your delegate (your eLumen ruling covers eLumen colleges).",
       holds: "A college leaves once its outlines load and its verdict is lifted." });
     var HU = M.hunts;
-    if (HU && HU.rows > 0) add({ key: "hunts", pillar: "Collect", n: HU.rows, to: "#collect/hunts",
+    if (HU && HU.rows > 0) add({ key: "hunts", pillar: "Collect", n: HU.rows, to: "#collect/hunts", recheck: HU.next || JOB_RECHECK,
       metric: plural(HU.rows, "source", "sources") + "; reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck",
       counted: "kb/status/collect_hunts.json (kb/_collect_hunts.py): one row per source COBI cannot read, each with its reason, the date found and a recheck date",
       first: HU.first ? HU.first.college + ": " + HU.first.reason + "." : "The first row on the view.",
@@ -1386,7 +1398,7 @@
       metric: "1 college (Pasadena, CourseLeaf CIM)",
       counted: "the Interconnectivity card's list of what blocks a reader, a fixed line in commons_front.js, not read from data",
       first: "Pasadena City College, CourseLeaf CIM.", rule: "Ask the college for access or an export, or leave it.", holds: "The count is written by hand, not read from data." });
-    items.forEach(function (it, i) { it.i = i; it.name = it.name || jobName(it.to, it.key); });
+    items.forEach(function (it, i) { it.i = i; it.name = it.name || jobName(it.to, it.key); it.owner = jobOwner(it); it.recheck = it.recheck || JOB_RECHECK; });
     /* The order the list was built in is the order: wave first, then each pillar in turn. */
     function band(it) { return it.wave ? 0 : 1 + PILLARS.indexOf(it.pillar); }
     return items.sort(function (a, b) { return band(a) - band(b) || a.i - b.i; });
@@ -1484,6 +1496,7 @@
            (Sam, 2026-11-29, on #3992): the name with Detailed View beside it, then the metric, then the tags. */
         el("div", { cls: "cmf-job-name" }, [el("span", { cls: "cmf-job-t", text: it.name }), dv ? " " : null, dv]),
         el("div", { cls: "cmf-job-m", text: it.metric }),
+        el("div", { cls: "cmf-job-o", "data-owner": it.owner || "", "data-recheck": it.recheck || "", text: "Owner: " + it.owner + " · recheck " + it.recheck }),
         el("div", { cls: "cmf-job-tags" }, [el("span", { cls: "cmf-pill " + PILL_CLS[it.pillar], text: it.pillar }),
           it.wave ? el("span", { cls: "cmf-job-w", text: "blocks the next wave" }) : null, write].filter(Boolean)),
         el("div", { cls: "cmf-job-v" }, [view])]);
@@ -3658,7 +3671,7 @@
     ".cmf-pill { font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; font-weight:700; padding:1px 6px; border-radius:2px; }",
     ".cmf-pill-collect { background:var(--cmn-pill-bg); color:var(--cmn-pill-fg); } .cmf-pill-curate { background:var(--cmn-ask-bg); color:var(--cmn-ask-fg); } .cmf-pill-connect { background:var(--cmn-done-bg); color:var(--cmn-done-fg); }",
     ".cmf-job-w { font-size:.8rem; font-weight:600; color:var(--cmn-ask-label); }",
-    ".cmf-job-v { font-size:.78rem; color:var(--cmn-muted); }",
+    ".cmf-job-v, .cmf-job-o { font-size:.78rem; color:var(--cmn-muted); }",
     ".cmf-jobs .cmn-word { min-height:24px; }",
     /* The Priority List (Sam, 2026-11-30): Detailed View beside the name, the prompt under its own row, a close × on
        every surface, each control a 24px target at least. */
