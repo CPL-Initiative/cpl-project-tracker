@@ -16,7 +16,8 @@ WHAT THIS GUARDS (each a way the approved saves would be lost, widened or misapp
   (4) the held list, measured in-test (the committed held file follows the daily sync, so it cannot be the base):
       the saves applied to the committed decisions release the 51 credit ordinary-title courses pinned below and,
       since S763 (Sam, 2026-12-02: course-level saves reach the mint), the three Hancock PHTO noncredit courses by
-      their course saves, so the held count drops by exactly 54; Coastline SPED C022N stays held; the four PHOT-minted Hancock PHTO
+      their course saves, and since S764 Coastline SPED C022N and Berkeley City MM/DI 550 by their noncredit-band saves,
+      so the held count drops by exactly 56; the four PHOT-minted Hancock PHTO
       noncredit courses are not re-minted;
   (5) the SQL: INSERT only under one cohort, its declared-rows line equal to its rows, the rollback deleting that
       cohort alone, and both files current with the CSVs.
@@ -276,22 +277,28 @@ RELEASED = {
     "SUBJ:santa_monica|DESIGN|credit": 1, "SUBJ:skyline|ESTI|credit": 4,
     # S763 (Sam, 2026-12-02, 5:44 AM PT): the pile mint reads course-level saves, so these three release (VOCE).
     "CRS:allan_hancock|PHTO|7200": 1, "CRS:allan_hancock|PHTO|7202B": 1, "CRS:allan_hancock|PHTO|7204B": 1,
+    # S764: the pile mint routes a noncredit course by its band's save (for_noncredit_course), so these two release.
+    "SUBJ:berkeley_city|MM/DI|nc:short-term-vocational": 1,
+    "SUBJ:coastline_community|SPED|nc:courses-for-persons-with-substantial-disabilities": 1,
 }
 got = {k: e["courses"] for k, e in rel.items()}
 check("(4) the saves release the pinned credit ordinary-title courses, key by key", got == RELEASED,
       sorted(set(got.items()) ^ set(RELEASED.items()))[:4])
-check("(4) 54 released (51, and since S763 the three Hancock course saves)", sum(got.values()) == 54, sum(got.values()))
+check("(4) 56 released (51, since S763 the three Hancock course saves, since S764 the two noncredit-band saves)",
+      sum(got.values()) == 56, sum(got.values()))
 released_cns = {cn for e in rel.values() for cn in e["control_numbers"]}
-check("(4) the held count drops by exactly 54, and the courses that left are the released ones",
-      len(held_b) - len(held_a) == 54 and held_b - held_a == released_cns and not (held_a - held_b),
+check("(4) the held count drops by exactly 56, and the courses that left are the released ones",
+      len(held_b) - len(held_a) == 56 and held_b - held_a == released_cns and not (held_a - held_b),
       (len(held_b), len(held_a)))
 NC_HELD = {"CCC000582454": "Hancock PHTO 7200", "CCC000608222": "Hancock PHTO 7202B",
            "CCC000588306": "Hancock PHTO 7204B", "CCC000444207": "Coastline SPED C022N"}
 HANCOCK_CRS = {"CCC000582454", "CCC000608222", "CCC000588306"}
 check("(4) since S763 the three Hancock PHTO noncredit courses leave the held list by their course saves",
       not (HANCOCK_CRS & held_a), sorted(HANCOCK_CRS & held_a))
-check("(4) Coastline SPED C022N (noncredit, no course save) stays held", "CCC000444207" in held_a)
-check("(4) Berkeley City MM/DI 550 (noncredit) stays held", "CCC000591970" in held_a)
+check("(4) since S764 Coastline SPED C022N leaves the held list by its noncredit-band save (DSPN)",
+      "CCC000444207" not in held_a)
+check("(4) since S764 Berkeley City MM/DI 550 leaves the held list by its noncredit-band save (VOCE)",
+      "CCC000591970" not in held_a)
 mid_cns = {"CCC000608028", "CCC000582453", "CCC000582452", "CCC000583582"}
 
 

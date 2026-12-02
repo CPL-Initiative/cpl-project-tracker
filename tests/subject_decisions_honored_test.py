@@ -223,6 +223,31 @@ check("(11) a shell title still never takes a decision, course-level or not", h2
 check("(11) ⭐ on the committed files, Allan Hancock PHTO 7200, 7202B and 7204B are released by their course saves",
       {"CRS:allan_hancock|PHTO|7200", "CRS:allan_hancock|PHTO|7202B", "CRS:allan_hancock|PHTO|7204B"}
       <= {e["key"] for e in _held_now.get("released") or []}, [e["key"] for e in _held_now.get("released") or [] if "PHTO" in e["key"]])
+# (12) S764: a noncredit course takes its college's save for the code under the course's own noncredit category
+# (SUBJ:<slug>|<code>|nc:<category>), as kb/_mid_readiness.py reads it. Until S764 the pile mint asked for_course,
+# which answers None for every noncredit course, so 503 noncredit-band saves released none. The worked case is Sam's
+# Dec 1 band save SUBJ:berkeley_city|MM/DI|nc:short-term-vocational (Berkeley City MM/DI 550, Design Studio Practice).
+NC = {"workforce-preparation": "Workforce Preparation", "short-term-vocational": "Short-term Vocational"}
+inp3 = pmf.fixture()
+inp3["subject_decisions"] = sd.Decisions({"decisions": [
+    {"key": "SUBJ:c|MATH|nc:short-term-vocational", "common_code": "VOCE", "who": "Sam", "at": "2026-12-01"},
+]}, json.load(open(os.path.join(ROOT, "kb", "discipline_canonical_subj4.json"), encoding="utf-8")),
+    nc_slugs=NC, nc_codes=sd.nc_codes_table())     # the real canonical file: the fixture's holds no VOCE
+inp3["decision_slugs"] = inp1["decision_slugs"]
+inp3["noncredit_categories"] = {"P3": "Short-term Vocational"}
+plan3 = pm.compute_plan(inp3, "2026-11-22")
+dec3 = {d["control_number"]: d for d in plan3["decided"]}
+check("(12) ⭐ a noncredit-band save routes the noncredit course of its own category",
+      dec3.get("P3", {}).get("key") == "SUBJ:c|MATH|nc:short-term-vocational", dec3.get("P3"))
+inp3["noncredit_categories"] = {"P3": "Workforce Preparation"}
+dec3b = {d["control_number"]: d for d in pm.compute_plan(inp3, "2026-11-22")["decided"]}
+check("(12) a noncredit-band save never routes a course of another category, nor a credit course",
+      "P3" not in dec3b and not any(d["key"].startswith("SUBJ:c|MATH|nc:") and d["control_number"] != "P3"
+                                    for d in plan3["decided"]), sorted(dec3b))
+check("(12) ⭐ on the committed files, Berkeley City MM/DI and Coastline SPED are released by their noncredit-band saves",
+      {"SUBJ:berkeley_city|MM/DI|nc:short-term-vocational",
+       "SUBJ:coastline_community|SPED|nc:courses-for-persons-with-substantial-disabilities"}
+      <= {e["key"] for e in _held_now.get("released") or []})
 plan_none = pm.compute_plan(dict(pmf.fixture(), subject_decisions=sd.Decisions({}, canon)), "2026-11-22")
 check("(6) with no decision the plan is the plan without the resolver, section for section",
       all(json.dumps(plan_none[k], sort_keys=True) == json.dumps(plan0[k], sort_keys=True) for k in plan0))
