@@ -20,6 +20,10 @@ The method, the one the test proved in Postgres, so a reader can check a score:
   4. Every pair's cosine. A pair at THRESHOLD or more is a neighbor, unless the two share an articulated course or
      two of their courses print identical SLO text: that overlap exists by construction, so it is articulation
      evidence, never outcome evidence. Those pairs go in "s" (marked "course" or "text"), never in the hints ("n").
+  4b. A pair whose titles name two different languages is no hint (S764, Sam's Commons review of 2026-12-02: American
+     Sign Language 1 read "Outcomes match: Elementary Spanish 1" at 0.517). Elementary language courses print the same
+     learning words (vocabulary, pronunciation, greet, culture, simple sentences) whatever the language, and those words
+     sit under the 15% cap, so any two first-semester languages score alike. Two languages are never one credential.
   5. Each neighbor carries its group in kb/exhibits_ai_sort.json (null when the AI sort leaves it alone); the List
      lays a reviewer's kept groups over it, as it does for the rows.
 
@@ -346,6 +350,33 @@ def ai_groups(ai):
     return out
 
 
+# ── Languages (step 4b) ──────────────────────────────────────────────────────────────────────
+
+# The languages colleges grant credit in by exam, AP, IB or CLEP. Longest name first, so "American Sign Language"
+# wins over a bare "Sign Language" and "Mandarin Chinese" over "Chinese".
+LANGUAGES = sorted([
+    "american sign language", "sign language", "asl", "spanish", "french", "german", "italian", "portuguese", "latin",
+    "greek", "russian", "ukrainian", "polish", "arabic", "hebrew", "armenian", "farsi", "persian", "turkish", "hindi",
+    "punjabi", "urdu", "bengali", "japanese", "korean", "chinese", "mandarin", "mandarin chinese", "cantonese",
+    "vietnamese", "tagalog", "filipino", "hmong", "khmer", "lao", "thai", "indonesian", "swahili", "dutch", "swedish",
+], key=lambda x: (-len(x), x))
+SAME_LANGUAGE = {"sign language": "american sign language", "asl": "american sign language",
+                 "mandarin": "chinese", "mandarin chinese": "chinese", "farsi": "persian", "filipino": "tagalog"}
+# "Latin American" names a region, never the language.
+_LANG_RE = re.compile(r"\b(" + "|".join(re.escape(x) for x in LANGUAGES) + r")\b(?!\s+america)", re.I)
+
+
+def language_of(title):
+    """The one language a credential title names, or None (no language, or two of them, as in a translation course)."""
+    found = {SAME_LANGUAGE.get(m.lower(), m.lower()) for m in _LANG_RE.findall(str(title or ""))}
+    return found.pop() if len(found) == 1 else None
+
+
+def across_languages(a, b):
+    la, lb = language_of(a), language_of(b)
+    return bool(la and lb and la != lb)
+
+
 # ── The build ──────────────────────────────────────────────────────────────────────────────────────────────────────
 
 def build(adopt, ai, rows):
@@ -402,12 +433,15 @@ def build(adopt, ai, rows):
 
     group = ai_groups(ai)
     near, shared = defaultdict(list), defaultdict(list)
-    pairs_n = pairs_s = 0
+    pairs_n = pairs_s = pairs_lang = 0
     for (a, b), d in dot.items():
         if not norm[a] or not norm[b]:
             continue
         s = d / (norm[a] * norm[b])
         if s + 1e-12 < THRESHOLD:
+            continue
+        if across_languages(a, b):
+            pairs_lang += 1
             continue
         s = round(s, 3)
         kind = "course" if (a, b) in shared_course else "text" if (a, b) in shared_text else None
@@ -446,6 +480,7 @@ def build(adopt, ai, rows):
         "counts": {"credentials_articulated": len(creds), "credentials_reached": n, "colleges": len(colleges),
                    "courses_with_slos": len({k for ks in reached.values() for k in ks}),
                    "pairs_distinct": pairs_n, "pairs_distinct_split_by_ai_sort": split, "pairs_shared": pairs_s,
+                   "pairs_across_languages_dropped": pairs_lang,
                    "credentials_with_hint": sum(1 for e in out.values() if e.get("n")),
                    "credentials_with_hint_across_groups": sum(
                        1 for e in out.values() if any(not (e["g"] and e["g"] == x[2]) for x in e.get("n", [])))},

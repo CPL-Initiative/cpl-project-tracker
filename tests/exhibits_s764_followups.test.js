@@ -1,0 +1,190 @@
+// Three Exhibits follow-ups from Sam's Commons review of 2026-12-02 (S764, relayed by COBIx).
+//
+// WHAT THIS GUARDS:
+//   (1) ⭐ one held list: the Review view's held list (#exhibits/held), its top line, the Progress view's Needs
+//        attention, the Queue's whole-reference lens and the Commons Priority List (commons_front.js heldLive) count
+//        the same titles from kb/exhibits_review.json, less each title saved since and less the conflicts; the held
+//        view lists them by name. The committed run log's next step carries no typed count (it read "Name the 4 held
+//        titles" beside the 7 the Priority List counted).
+//        Turns red when: heldTitles() counts conflict cards (stepCount("") again), the held list box leaves, its line
+//        counts anything but the list it draws, or heldLive's rule drifts from the tab's.
+//   (2) ⭐ a credential saved since the daily build reads as reviewed at once: a person's live save reads Person (over
+//        a cohort's stamp in the reference), a cohort's live save reads Cohort, a cleared value or a flag is no review.
+//        Turns red when: loadCredOverlay stops calling liveStamp, listStatus reads only the reference's stamp, or a
+//        cohort's row outranks a person's.
+//   (3) ⭐ #exhibits and #coci-lookup/list/doubt carry Back to CPL Commons and Back to Priority List; College Data
+//        Collection still carries only the first.
+//        Turns red when: ALSO_JOBS leaves commons_front.js placeBack, or either address leaves it.
+//
+// Run from repo root: `npm test` (or `node tests/exhibits_s764_followups.test.js`).
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+
+const results = [];
+function check(name, cond, why) { results.push([name, !!cond, why]); }
+function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
+const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+const tick = () => new Promise((r) => setTimeout(r, 0));
+async function settle(n) { for (let i = 0; i < (n || 40); i++) await tick(); }
+
+// ── the fixtures: four held cards, one saved since the build, one in conflict ──
+const REVIEW = { schema: 1, written_at: "2026-12-02T05:03:55Z", sources: { procedures_run: "2026-12-02T05:03:49Z" },
+  tiles: { names: { n: 10, of: 14, waiting: 4 }, aligned: { n: 1, of: 3 }, saved_not_folded: 0 },
+  colleges: ["Norco College"],
+  held: [
+    { raw: "Adult Nursing Military", step: "Proposed", why: "the classifier is unsure (0.7)", colleges: [0], title: "Adult Nursing", issuer: "", from: "the classifier", ids: ["X-1"], art: [0], could: [], basis: "", same: false },
+    { raw: "Credit by Exam-- CFPL ABT 131", step: "Wording check", why: "a course code left in", colleges: [0], title: "ABT 131", issuer: "", from: "the classifier", ids: ["X-2"], art: [0], could: [], basis: "", same: false },
+    { raw: "Health & Wellness Military", step: "Proposed", why: "the classifier is unsure (0.6)", colleges: [0], title: "Health and Wellness", issuer: "", from: "the classifier", ids: ["X-3"], art: [0], could: [], basis: "", same: false },
+    { raw: "ADJU 232", step: "Conflict with the reference", why: "the fold held the saved assignment", colleges: [], title: "Juvenile Law", issuer: "", from: "the reference", saved: "Juvenile Justice", ids: ["X-4"], art: [0], could: [], basis: "", same: false, exists: true }
+  ] };
+const SAVED_SINCE = [{ course_id: "_UNCLASSIFIED::Health & Wellness Military", field: "unified_title_assignment", value: "Health and Wellness",
+  reviewed_at: "2026-12-02T16:00:00Z", reviewer_email: "sam@example.org" },
+  // The conflict's saved title predates the build, so the conflict card stays open (in its own list, never a held title).
+  { course_id: "_UNCLASSIFIED::ADJU 232", field: "unified_title_assignment", value: "Juvenile Justice",
+    reviewed_at: "2026-11-01T16:00:00Z", reviewer_email: "sam@example.org" }];
+const OPEN = ["Adult Nursing Military", "Credit by Exam-- CFPL ABT 131"];
+
+const CREDREF = { _generated_at: "2026-12-02T03:30:44Z", unified_titles: [
+  { ut: "AP Physics", issuer: "College Board", raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [], curated_by: null, curated_at: null },
+  { ut: "Principles of Emergency Services", issuer: "California Community Colleges", raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [], curated_by: null, curated_at: null },
+  { ut: "Principles of Fire and Emergency Services Safety and Survival", issuer: "California Community Colleges", raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [],
+    curated_by: "ccc-bulk-s108@bot", curated_at: "2026-07-09T00:13:56Z" },
+  { ut: "California Real Estate Salesperson License", issuer: "California Department of Real Estate (DRE)", raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [], curated_by: null, curated_at: null },
+  { ut: "Elementary American Sign Language 1", issuer: "California Community Colleges", raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [], curated_by: null, curated_at: null }
+] };
+const P = "_CREDENTIAL_REVIEW::";
+const OVERLAY = [
+  // A person's issuer save since the build: the row reads Person at once.
+  { course_id: P + "AP Physics", field: "issuing_agency_override", value: "College Board", reviewed_at: "2026-12-02T05:10:00Z", reviewer_email: "sam@example.org" },
+  // A procedure's save: Cohort, never Person.
+  { course_id: P + "Principles of Emergency Services", field: "issuing_agency_override", value: "California Community Colleges", reviewed_at: "2026-12-02T05:03:51Z", reviewer_email: "cer-procedure-course-identity@bot" },
+  // A person's save over a cohort's stamp in the reference: the person's wins.
+  { course_id: P + "Principles of Fire and Emergency Services Safety and Survival", field: "training_sites_override", value: "[{\"site\":\"Ben Clark Training Center\"}]", reviewed_at: "2026-12-02T05:12:00Z", reviewer_email: "sam@example.org" },
+  // A cleared title (an undo) and a flag are no review.
+  { course_id: P + "California Real Estate Salesperson License", field: "unified_title_override", value: "", reviewed_at: "2026-12-02T05:13:00Z", reviewer_email: "sam@example.org" },
+  { course_id: P + "Elementary American Sign Language 1", field: "list_flag", value: "2026-12-02", reviewed_at: "2026-12-02T05:14:00Z", reviewer_email: "sam@example.org" }
+];
+
+function rest(url) {
+  if (/kb_curation/.test(url) && /unified_title_assignment/.test(url) && /_UNCLASSIFIED/.test(decodeURIComponent(url))) return SAVED_SINCE;
+  if (/kb_curation/.test(url) && /_CREDENTIAL_REVIEW/.test(decodeURIComponent(url))) return OVERLAY;
+  return [];
+}
+
+// ── the Exhibits tab alone ──
+function loadExhibits(hash) {
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div id="exhibits-root">Loading</div></body></html>',
+    { url: "https://example.org/" + hash, runScripts: "dangerously" });
+  const w = dom.window;
+  const files = { "kb/exhibits_review.json": REVIEW, "kb/status/commons.json": J("kb/status/commons.json"), "kb/status/exhibit.json": J("kb/status/exhibit.json") };
+  w.fetch = function (url) {
+    url = String(url);
+    const ok = (o) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(o))) });
+    if (/\/rest\/v1\//.test(url)) return ok(rest(url));
+    const f = files[url.split("?")[0]];
+    return f ? ok(f) : Promise.resolve({ ok: false, status: 404, json: () => Promise.resolve({}) });
+  };
+  w.CPL_SESSION = { ensureFresh: () => Promise.resolve(null), authHeaders: (x) => Object.assign({ apikey: "anon-key" }, x || {}) };
+  w.CPL_TABS = { loadScript: function (s, name, cb) {
+    if (s === "credential_reference_data.js") w[name] = JSON.parse(JSON.stringify(CREDREF));
+    else if (fs.existsSync(s) && /^commons_(list|page)\.js$/.test(s)) { const e = w.document.createElement("script"); e.textContent = fs.readFileSync(s, "utf8"); w.document.body.appendChild(e); }
+    setTimeout(cb, 0);
+  } };
+  const s = w.document.createElement("script"); s.textContent = fs.readFileSync("exhibits.js", "utf8"); w.document.body.appendChild(s);
+  return { w, d: w.document, X: w.CPL_EXHIBITS };
+}
+
+// ── the Commons front page, as tests/commons_way_back.test.js loads it ──
+const PANES = ["commons", "exhibits", "program-requirements", "coci-lookup"];
+const COMMONS_SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data_sharing.js", "commons_data_integrations.js",
+  "commons_data.js", "commons_front.js", "commons.js"].map((f) => fs.readFileSync(f, "utf8"));
+function loadCommons(hash) {
+  const files = {};
+  ["kb/status/commons.json", "kb/status/program-requirements.json", "kb/status/commons_data.json", "kb/reference/industry_credential_skills.json",
+    "kb/status/held_subject_codes.json", "kb/status/local_subject_titles.json"].forEach((f) => { files[f] = J(f); });
+  ["exhibit", "cr", "course", "subjects"].forEach((k) => { files["kb/status/" + k + ".json"] = J("kb/status/" + k + ".json"); });
+  files["kb/status/cdc_integrations.json"] = { integrations: [] };
+  files["kb/exhibits_review.json"] = REVIEW;
+  const body = '<a class="skip-link" href="#main">Skip to the content</a>' + PANES.map((t) => '<div class="cpl-tab-pane" id="tab-' + t + '" data-tab="' + t + '"><div class="main-container"><div id="' + t + '-root">Loading</div></div></div>').join("");
+  const dom = new JSDOM("<!doctype html><html><head></head><body>" + body + "</body></html>", { url: "https://example.org/index.html" + hash, runScripts: "dangerously", pretendToBeVisual: true });
+  const w = dom.window, store = {};
+  Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
+  w.Element.prototype.scrollIntoView = function () {};
+  w.scrollTo = () => {};
+  w.CPL_SESSION = { get: () => null, isFresh: () => true, authHeaders: (x) => Object.assign({ apikey: "anon-key" }, x || {}) };
+  w.fetch = function (url) {
+    url = String(url);
+    const ok = (o) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(o))) });
+    if (/rpc\/commons_handover_summary/.test(url)) return ok([]);
+    if (/rest\/v1\//.test(url)) return ok(rest(url));
+    const hit = files[url.split("?")[0]];
+    return hit ? ok(hit) : Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
+  };
+  COMMONS_SCRIPTS.forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
+  return { w, d: w.document, M: w.CPL_COMMONS, F: w.CPL_COMMONS_FRONT };
+}
+
+(async function () {
+  // ── (1) one held list ──
+  const x = loadExhibits("#exhibits/held");
+  await x.X.boot(); await settle();
+  const held = x.X._heldTitles().map((h) => h.raw);
+  check("(1) the held titles are the file's cards less the one saved since and the conflict", JSON.stringify(held) === JSON.stringify(OPEN), JSON.stringify(held));
+  check("(1) the conflict stays open in its own list", x.X._state.data.held.some((h) => h.raw === "ADJU 232" && !x.X._state.done[h.raw]));
+  const box = x.d.getElementById("exh-held-list");
+  const items = box ? Array.from(box.querySelectorAll("ol > li")) : [];
+  check("(1) ⭐ the held view lists its titles by name", items.length === OPEN.length && OPEN.every((t, i) => txt(items[i]).indexOf(t) === 0),
+    items.map(txt).join(" | "));
+  check("(1) ⭐ its top line counts the list it draws", txt(x.d.getElementById("exh-held-h")) === "Name the " + OPEN.length + " held titles:", txt(x.d.getElementById("exh-held-h")));
+  check("(1) a title opens its card", !!(items[0] && items[0].querySelector("button.exh-w")));
+  const spec = x.X._progressSpec();
+  const att = spec.attention.items.filter((i) => /held for a curator/.test(i.words))[0];
+  check("(1) ⭐ Progress's Needs attention counts the same list", att && att.n === OPEN.length, JSON.stringify(att));
+  check("(1) the next step it shows carries no typed count", !/\d/.test(String(spec.attention.next || "").split(". ")[0]), spec.attention.next);
+  x.w.location.hash = "#exhibits/queue/all"; x.X._routeFromHash(); x.X.render(); await settle();
+  const q = txt(x.d.getElementById("exhibits-root"));
+  check("(1) ⭐ the Queue's whole-reference lens counts the same list", new RegExp("(^|\\D)" + OPEN.length + " titles the nightly run held for a curator").test(q),
+    (q.match(/.{0,20}titles the nightly run held.{0,10}/) || [""])[0]);
+  const c = loadCommons("#commons");
+  const live = await c.F.heldLive();
+  check("(1) ⭐ the Commons Priority List (heldLive) counts the same titles", live.open === OPEN.length && live.first === OPEN[0], JSON.stringify(live));
+  const run = J("kb/status/exhibit.json");
+  check("(1) the committed run log's next step names no count", !/\d/.test(run.next_step.title), run.next_step.title);
+
+  // ── (2) a save is the review ──
+  const y = loadExhibits("#exhibits/list");
+  await y.X.boot(); await settle();
+  await y.X.loadCredentials(); await settle();
+  const byUt = {};
+  y.X._state.cs.rows.forEach((r) => { byUt[r.ut] = r; });
+  const st = (t) => y.X._listStatus(byUt[t]);
+  check("(2) ⭐ a person's save since the build reads Person (AP Physics, College Board)", st("AP Physics") === "Person", st("AP Physics"));
+  check("(2) a procedure's save since the build reads Cohort, never Person", st("Principles of Emergency Services") === "Cohort", st("Principles of Emergency Services"));
+  check("(2) ⭐ a person's save outranks a cohort's stamp in the reference", st("Principles of Fire and Emergency Services Safety and Survival") === "Person",
+    st("Principles of Fire and Emergency Services Safety and Survival"));
+  check("(2) a cleared value is no review", st("California Real Estate Salesperson License") === "Unreviewed", st("California Real Estate Salesperson License"));
+  check("(2) a flag is no review", st("Elementary American Sign Language 1") === "Unreviewed", st("Elementary American Sign Language 1"));
+  const stamp = y.X._listStamp(byUt["AP Physics"]);
+  check("(2) the stamp names who and when", stamp && stamp.by === "sam@example.org" && stamp.at === "2026-12-02T05:10:00Z", JSON.stringify(stamp));
+
+  // ── (3) both ways back ──
+  for (const hash of ["#exhibits", "#exhibits/held", "#coci-lookup/list/doubt"]) {
+    const z = loadCommons(hash);
+    await z.M.boot(); await settle();
+    const tab = hash.replace(/^#/, "").split("/")[0];
+    z.w.dispatchEvent(new z.w.CustomEvent("cpl-tab-activated", { detail: { tab } })); await settle();
+    const nav = z.d.querySelector("#tab-" + tab + " > #cpl-back-needs");
+    const links = nav ? Array.from(nav.querySelectorAll("a")).map((l) => txt(l) + "=" + l.getAttribute("href")) : [];
+    check("(3) ⭐ " + hash + " carries Back to CPL Commons, then Back to Priority List",
+      links.join(" ") === "Back to CPL Commons=#commons Back to Priority List=#commons/jobs" && z.d.querySelectorAll("#cpl-back-needs").length === 1, links.join(" "));
+  }
+  const cd = loadCommons("#collect");
+  await cd.M.boot(); await settle();
+  const cdl = Array.from(cd.d.querySelectorAll("#tab-commons > #cpl-back-needs a")).map(txt);
+  check("(3) College Data Collection still carries only Back to CPL Commons", cdl.join("|") === "Back to CPL Commons", cdl.join("|"));
+
+  let pass = 0;
+  for (const [name, ok, why] of results) { console.log((ok ? "  ok  " : "  FAIL ") + name + (ok || why === undefined ? "" : "  — " + why)); if (ok) pass++; }
+  console.log("\nexhibits_s764_followups.test.js: " + pass + "/" + results.length + " checks passed");
+  process.exit(pass === results.length ? 0 : 1);
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -11,7 +11,9 @@ Guards, on fixture data:
   (5) GE-area and unit pseudo-codes are skipped even when course_outcomes holds a row under that code;
   (6) the newest read_run of a course is the one read;
   (7) the lexemes match what Postgres 17's to_tsvector('english') made of the same text (measured 2026-11-01);
-  (8) the build is deterministic, so --check can compare.
+  (8) the build is deterministic, so --check can compare;
+  (9) a pair across two languages is no hint (S764: American Sign Language 1 read "Outcomes match: Elementary
+      Spanish 1"), while two levels of one language still pair.
 Run from repo root: python3 tests/exhibit_slo_neighbors_build_test.py
 """
 import importlib.util
@@ -131,6 +133,29 @@ PG = {
 bad = {s: " ".join(sorted(set(slo.lexemes(s)))) for s, want in PG.items() if " ".join(sorted(set(slo.lexemes(s)))) != want}
 check("(7) the lexemes match Postgres's to_tsvector('english')", not bad, json.dumps(bad, ensure_ascii=False))
 check("(8) the build is deterministic", slo.render(slo.build(adopt, ai, rows)) == slo.render(data))
+
+# (9) S764 (Sam's Commons review, 2026-12-02): American Sign Language 1 read "Outcomes match: Elementary Spanish 1".
+# First-semester language courses print the same learning words whatever the language; two languages are never one
+# credential, so the pair is dropped and counted, while two levels of one language still pair.
+LANG = ["Use basic vocabulary to greet people and introduce yourself in the target language.",
+        "Ask and answer simple questions about family, school and daily routines.",
+        "Describe the culture and customs of communities where the language is used."]
+adopt9, ai9, rows9 = fixture()
+for title, college, code in (("American Sign Language 1", 0, "ASL 1"), ("Elementary Spanish 1", 1, "SPAN 1"),
+                             ("Elementary Spanish 2", 2, "SPAN 2")):
+    adopt9["credentials"][title] = cred(college, [code])
+    # Each course words its SLOs its own way: identical text would be articulation evidence, never a hint (3).
+    rows9.append({"college": COLLEGES[college], "course_code": code, "read_run": 5, "outcomes": [x + " (" + code + ")" for x in LANG]})
+nb9 = slo.build(adopt9, ai9, rows9)
+asl, sp1 = nb9["neighbors"].get("American Sign Language 1", {}), nb9["neighbors"].get("Elementary Spanish 1", {})
+check("(9) two languages are no outcomes match (American Sign Language 1 and Elementary Spanish 1)",
+      not any(x[0] == "Elementary Spanish 1" for x in asl.get("n", [])) and not any(x[0] == "American Sign Language 1" for x in sp1.get("n", []))
+      and nb9["counts"]["pairs_across_languages_dropped"] >= 2, json.dumps([asl, sp1, nb9["counts"]]))
+check("(9) two levels of one language still pair", any(x[0] == "Elementary Spanish 2" for x in sp1.get("n", [])), json.dumps(sp1))
+check("(9) a language is read from the title, a region is not one",
+      slo.language_of("ASL 1") == "american sign language" == slo.language_of("Elementary American Sign Language 1")
+      and slo.language_of("Latin American History") is None and slo.language_of("Medical Terminology") is None
+      and not slo.across_languages("CLEP Spanish Language", "Elementary Spanish 1"))
 
 passed = sum(1 for _, ok, _ in results if ok)
 for name, ok, why in results:
