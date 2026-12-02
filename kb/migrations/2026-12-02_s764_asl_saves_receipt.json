@@ -1,0 +1,42 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-02_s764_asl_saves.sql (S764): Sam's answers of 2026-12-02 on two Exhibits titles; one guarded update and two guarded deletes of his own kb_curation rows.",
+ "migration": "kb/migrations/2026-12-02_s764_asl_saves.sql",
+ "rollback": "kb/migrations/2026-12-02_s764_asl_saves_rollback.sql",
+ "table": "public.kb_curation",
+ "declared_rows": "-- declared-rows: public.kb_curation 3",
+ "approval": "Sam in session S764, 2026-12-02: \"1&2 yes to your recs\"",
+ "status": "not applied",
+ "before": [
+  {
+   "course_id": "_UNCLASSIFIED::American Sign Language Beginner Level - Credit by Exam",
+   "field": "unified_title_assignment",
+   "value": "American Sign Language 1",
+   "reviewer_email": "slee@cccco.edu",
+   "change": "update value to Elementary American Sign Language 1"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::Intermediate American Sign Language II ASL 004 Cx",
+   "field": "unified_title_supersedes",
+   "value": "American Sign Language Intermediate",
+   "reviewer_email": "slee@cccco.edu",
+   "change": "delete"
+  },
+  {
+   "course_id": "_UNCLASSIFIED::American Sign Language Intermediate Level - Credit by Exam",
+   "field": "unified_title_supersedes",
+   "value": "American Sign Language Intermediate",
+   "reviewer_email": "slee@cccco.edu",
+   "change": "delete"
+  }
+ ],
+ "kept": [
+  {
+   "course_id": "_UNCLASSIFIED::Intermediate American Sign Language I ASL 003 Cx",
+   "field": "unified_title_supersedes",
+   "value": "American Sign Language Intermediate",
+   "note": "Sam's pick: Intermediate American Sign Language 1"
+  }
+ ],
+ "undo": "The runner's backup table public.kb_curation_backup_m<version> holds the three rows; kb/migrations/2026-12-02_s764_asl_saves_rollback.sql restores them from the values above.",
+ "verify_sql": "select course_id, field, value, reviewer_email from public.kb_curation where course_id in ('_UNCLASSIFIED::American Sign Language Beginner Level - Credit by Exam','_UNCLASSIFIED::Intermediate American Sign Language II ASL 004 Cx','_UNCLASSIFIED::American Sign Language Intermediate Level - Credit by Exam') and field in ('unified_title_assignment','unified_title_supersedes') order by course_id, field;"
+}

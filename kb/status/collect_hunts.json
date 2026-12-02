@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 239,
+  "rows": 243,
   "frees": 49071,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,8 +10,8 @@
    "colleges": 8,
    "courses": 49071,
    "credentials": 349,
-   "other": 0,
-   "programs": 1258
+   "other": 345,
+   "programs": 1181
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -55,12 +55,8 @@
     "frees": 71
    },
    "programs_item1_page_not_found": {
-    "rows": 21,
-    "frees": 187
-   },
-   "programs_rule_a_recall": {
-    "rows": 3,
-    "frees": 80
+    "rows": 18,
+    "frees": 159
    },
    "programs_finder_not_found": {
     "rows": 4,
@@ -86,6 +82,10 @@
     "rows": 25,
     "frees": 50
    },
+   "programs_blocked_site": {
+    "rows": 3,
+    "frees": 28
+   },
    "subject_noncredit_category": {
     "rows": 2,
     "frees": 12
@@ -98,6 +98,10 @@
     "rows": 1,
     "frees": 6
    },
+   "programs_rule_a_recall": {
+    "rows": 1,
+    "frees": 3
+   },
    "programs_read_failed": {
     "rows": 1,
     "frees": 0
@@ -109,6 +113,10 @@
    "programs_collection_lane": {
     "rows": 1,
     "frees": 0
+   },
+   "outline_blocked_site": {
+    "rows": 6,
+    "frees": 345
    }
   }
  },
@@ -254,7 +262,7 @@
      "key": "hunt-courses-sbcc-curriqunet",
      "source": "sbcc.sbcc.edu/curriculumcommittee/curricunet/ (the 'Santa Barbara City College Course Outline' report)",
      "reason": "currIQunet reader not yet run for SBCC (Sam ruled Keep, 2026-12-02 6:57 AM PT); the public report carries every course SLO and answered HTTP 200 at 6:57 AM. Nothing goes to the college.",
-     "owner": "Sky",
+     "owner": "COBI",
      "recheck_on": "2026-12-03"
     }
    ]
@@ -506,7 +514,7 @@
      "key": "elumen_guest|Glendale Community College",
      "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
      "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-     "owner": "Sky, as Sam's eLumen delegate",
+     "owner": "COBI, as Sam's eLumen delegate",
      "recheck_on": "2026-12-09"
     }
    ]
@@ -839,7 +847,7 @@
      "key": "elumen_guest|Merced College",
      "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
      "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-     "owner": "Sky, as Sam's eLumen delegate",
+     "owner": "COBI, as Sam's eLumen delegate",
      "recheck_on": "2026-12-09"
     }
    ]
@@ -1280,7 +1288,7 @@
      "key": "elumen_guest|Compton College",
      "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
      "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-     "owner": "Sky, as Sam's eLumen delegate",
+     "owner": "COBI, as Sam's eLumen delegate",
      "recheck_on": "2026-12-09"
     }
    ]
@@ -1649,7 +1657,7 @@
      "key": "hunt-courses-acalog-parser",
      "source": "Palo Verde's 2026-27 Acalog catalog course pages",
      "reason": "no Acalog course-page parser yet; until one exists Palo Verde is read from its public 2025-26 eLumen catalog (Sam's named exception, 2026-12-02 6:58-6:59 AM PT)",
-     "owner": "Sky",
+     "owner": "COBI",
      "recheck_on": "2026-12-09"
     }
    ]
@@ -1798,7 +1806,7 @@
      "key": "elumen_guest|Coalinga College",
      "source": "eLumen public view (trial shell), read with the guest sign-in as Sam's delegate",
      "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
-     "owner": "Sky, as Sam's eLumen delegate",
+     "owner": "COBI, as Sam's eLumen delegate",
      "recheck_on": "2026-12-09"
     }
    ]
@@ -2242,7 +2250,7 @@
     "ATHL G236 (HTTP 404)"
    ],
    "recheck_on": "2026-11-19",
-   "owner": "Sky (reader fix)",
+   "owner": "COBI (reader fix)",
    "pillar": "Build",
    "actions": [
     "Paste a URL",
@@ -2435,7 +2443,7 @@
     "ARTH C1200 (HTTP 404)"
    ],
    "recheck_on": "2026-11-10",
-   "owner": "Sky (reader fix)",
+   "owner": "COBI (reader fix)",
    "pillar": "Build",
    "actions": [
     "Paste a URL",
@@ -2514,7 +2522,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 35,
     "what": "programs"
@@ -2527,34 +2535,6 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-rulea-hartnell",
-   "key": "hunt-programs-rulea-hartnell",
-   "kind": "programs_rule_a_recall",
-   "college": "Hartnell College",
-   "source": "Rule A heading check, claude/s763n-stale-hartnell",
-   "reason": "rule A heading recall under floor: the Coursedog program code (CT., AS., AA., AST., AAT.) in the page title or URL is the award",
-   "examples": [
-    "03539",
-    "17977"
-   ],
-   "found_on": "2026-12-02",
-   "owner": "Sky",
-   "recheck_on": "2026-12-03",
-   "frees": {
-    "n": 33,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "kind": "outline_reread",
@@ -2618,7 +2598,7 @@
    "reason": "An eLumen trial shell; Sky reads it with eLumen's guest sign-in as Sam's delegate (Sam, 2026-11-29, 6:10 AM PT; collection waited for the Nov 30 card move, Sam 2026-11-28). Nothing is sent to anyone; the eLumen API email stays unsent.",
    "found_on": "2026-11-28",
    "recheck_on": "2026-12-09",
-   "owner": "Sky, as Sam's eLumen delegate",
+   "owner": "COBI, as Sam's eLumen delegate",
    "examples": [],
    "frees": {
     "n": 30,
@@ -2655,7 +2635,7 @@
    "reason": "the page went to a sibling program; PR 6 (rule A and rule B found pages) settles it",
    "examples": [],
    "found_on": "2026-12-02",
-   "owner": "Sky",
+   "owner": "COBI",
    "recheck_on": "2026-12-09",
    "frees": {
     "n": 29,
@@ -2686,7 +2666,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 28,
     "what": "programs"
@@ -2699,35 +2679,6 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-rulea-citrus",
-   "key": "hunt-programs-rulea-citrus",
-   "kind": "programs_rule_a_recall",
-   "college": "Citrus College",
-   "source": "Rule A heading check, claude/s763n-lookup-citrus",
-   "reason": "rule A heading recall under floor: the award reads 'A.A- T Degree' or 'A.S. T Degree' and the h1 'ADT in <title>'",
-   "examples": [
-    "30830",
-    "30877",
-    "30937"
-   ],
-   "found_on": "2026-12-02",
-   "owner": "Sky",
-   "recheck_on": "2026-12-03",
-   "frees": {
-    "n": 27,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "exhibits",
@@ -2837,7 +2788,7 @@
     "CHEM C185 (HTTP 404)"
    ],
    "recheck_on": "2026-11-18",
-   "owner": "Sky (reader fix)",
+   "owner": "COBI (reader fix)",
    "pillar": "Build",
    "actions": [
     "Paste a URL",
@@ -2907,34 +2858,6 @@
    "key": "outline_reread|Merritt College"
   },
   {
-   "area": "programs",
-   "id": "hunt-programs-rulea-morenovalley",
-   "key": "hunt-programs-rulea-morenovalley",
-   "kind": "programs_rule_a_recall",
-   "college": "Moreno Valley College",
-   "source": "Rule A heading check, claude/s763n-lookup-morenovalley",
-   "reason": "rule A heading recall under floor: '&' against 'and', and a spelled-out award ('Associate of Arts Degree - MAA494/C')",
-   "examples": [
-    "30165",
-    "30166"
-   ],
-   "found_on": "2026-12-02",
-   "owner": "Sky",
-   "recheck_on": "2026-12-03",
-   "frees": {
-    "n": 20,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
-  },
-  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-issuer-united-association-ua-local-342",
    "kind": "exhibit_no_signal",
@@ -2979,7 +2902,7 @@
     "05863"
    ],
    "found_on": "2026-12-02",
-   "owner": "Sky",
+   "owner": "COBI",
    "recheck_on": "2026-12-09",
    "frees": {
     "n": 17,
@@ -3073,7 +2996,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 15,
     "what": "programs"
@@ -3097,7 +3020,7 @@
    "reason": "a near-miss page under the finder's floor; PR 6 settles it",
    "examples": [],
    "found_on": "2026-12-02",
-   "owner": "Sky",
+   "owner": "COBI",
    "recheck_on": "2026-12-09",
    "frees": {
     "n": 15,
@@ -3128,7 +3051,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 15,
     "what": "programs"
@@ -3339,7 +3262,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 11,
     "what": "programs"
@@ -3445,33 +3368,56 @@
    "key": "outline_by_hand|Allan Hancock College"
   },
   {
+   "kind": "programs_blocked_site",
    "area": "programs",
-   "id": "hunt-programs-item1-crafton-hills",
-   "key": "programs_item1_page_not_found|crafton_hills",
-   "kind": "programs_item1_page_not_found",
    "college": "Crafton Hills College",
-   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code N: no listing route) against the harvest's committed capture",
-   "reason": "10 Active programs with no page found. The sort's own reader was stopped at this host (no listing route); the harvest's capture of 2026-12-01 read 229 pages, so the catalog is on file: 10 with no closed list the title-and-award lookup has not searched there.",
+   "slug": "crafton_hills",
+   "source": "Program pages in the college's catalog",
+   "reason": "its SmartCatalog site (craftonhills.smartcatalogiq.com) does not answer the reader for these program pages",
+   "counts": [
+    {
+     "label": "Programs on a blocked host",
+     "count": 10,
+     "source": "COBIx's item 1 CSV, bucket c (item1_sort_20261202.csv, not yet committed), 2026-12-02"
+    },
+    {
+     "label": "Active programs with no page found",
+     "count": 1,
+     "source": "Active programs with no page found in kb/program_requirements_college/crafton_hills/summary.json, 2026-12-02"
+    }
+   ],
+   "counts_note": "The two counts measure different sets and reconcile once item1_sort_20261202.csv is committed under kb/reference/programs/: then the blocked-host count is read from that file, not from this one. Reconciled: kb/reference/programs/item1_reconcile.md.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "COBI",
+   "frees": {
+    "n": 10,
+    "what": "programs (on a blocked host, COBIx's count)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
    "examples": [
     "04823 Biology",
     "04829 Computer Information Systems",
     "04840 Speech"
    ],
-   "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
-   "owner": "Sky",
-   "frees": {
-    "n": 10,
-    "what": "programs"
-   },
+   "from": "kb/reference/blocked_program_colleges.json and kb/program_requirements_college/crafton_hills/summary.json",
+   "also": [
+    {
+     "key": "programs_item1_page_not_found|crafton_hills",
+     "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code N: no listing route) against the harvest's committed capture",
+     "reason": "10 Active programs with no page found. The sort's own reader was stopped at this host (no listing route); the harvest's capture of 2026-12-01 read 229 pages, so the catalog is on file: 10 with no closed list the title-and-award lookup has not searched there.",
+     "owner": "COBI",
+     "recheck_on": "2026-12-09"
+    }
+   ],
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
     "Needs a sign-in",
     "No source"
    ],
-   "pillar": "Build",
-   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+   "key": "programs_blocked_site|Crafton Hills College"
   },
   {
    "area": "exhibits",
@@ -3600,62 +3546,108 @@
    "note": "credentials: Building Plans Examiner; California Building Code Certification; California Residential Code Certification; Certified Building Official; Commercial Building Inspector; Commercial Mechanical Inspector; Mechanical Plans Examiner; Residential Building Inspector; Residential Mechanical Inspector; Residential Plans Examiner"
   },
   {
+   "kind": "programs_blocked_site",
    "area": "programs",
-   "id": "hunt-programs-item1-cerro-coso-community",
-   "key": "programs_item1_page_not_found|cerro_coso_community",
-   "kind": "programs_item1_page_not_found",
    "college": "Cerro Coso Community College",
-   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code E: robots.txt disallows) against the harvest's committed capture",
-   "reason": "9 Active programs with no page found. The sort's own reader was stopped at this host (robots.txt disallows); the harvest's capture of 2026-11-20 read the 212-page PDF catalog, so the catalog is on file: 9 with a closed list no page bound.",
+   "slug": "cerro_coso_community",
+   "source": "Program pages in the college's catalog",
+   "reason": "the college's robots.txt disallows the pages that hold these programs",
+   "counts": [
+    {
+     "label": "Programs on a blocked host",
+     "count": 9,
+     "source": "COBIx's item 1 CSV, bucket c (item1_sort_20261202.csv, not yet committed), 2026-12-02"
+    },
+    {
+     "label": "Active programs with no page found",
+     "count": 16,
+     "source": "Active programs with no page found in kb/program_requirements_college/cerro_coso_community/summary.json, 2026-12-02"
+    }
+   ],
+   "counts_note": "The two counts measure different sets and reconcile once item1_sort_20261202.csv is committed under kb/reference/programs/: then the blocked-host count is read from that file, not from this one. Reconciled: kb/reference/programs/item1_reconcile.md.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "COBI",
+   "frees": {
+    "n": 9,
+    "what": "programs (on a blocked host, COBIx's count)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
    "examples": [
     "38705 History",
     "20629 Business Office Technology",
     "01933 Business Office Technology"
    ],
-   "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
-   "owner": "Sky",
-   "frees": {
-    "n": 9,
-    "what": "programs"
-   },
+   "from": "kb/reference/blocked_program_colleges.json and kb/program_requirements_college/cerro_coso_community/summary.json",
+   "also": [
+    {
+     "key": "programs_item1_page_not_found|cerro_coso_community",
+     "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code E: robots.txt disallows) against the harvest's committed capture",
+     "reason": "9 Active programs with no page found. The sort's own reader was stopped at this host (robots.txt disallows); the harvest's capture of 2026-11-20 read the 212-page PDF catalog, so the catalog is on file: 9 with a closed list no page bound.",
+     "owner": "COBI",
+     "recheck_on": "2026-12-09"
+    }
+   ],
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
     "Needs a sign-in",
     "No source"
    ],
-   "pillar": "Build",
-   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+   "key": "programs_blocked_site|Cerro Coso Community College"
   },
   {
+   "kind": "programs_blocked_site",
    "area": "programs",
-   "id": "hunt-programs-item1-clovis-community",
-   "key": "programs_item1_page_not_found|clovis_community",
-   "kind": "programs_item1_page_not_found",
    "college": "Clovis Community College",
-   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code B: bot check) against the harvest's committed capture",
-   "reason": "9 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-11-22 read the 297-page PDF catalog, so the catalog is on file: 9 with a closed list no page bound.",
+   "slug": "clovis_community",
+   "source": "Program pages in the college's catalog",
+   "reason": "the college's site blocks automated reading of these program pages",
+   "counts": [
+    {
+     "label": "Programs on a blocked host",
+     "count": 9,
+     "source": "COBIx's item 1 CSV, bucket c (item1_sort_20261202.csv, not yet committed), 2026-12-02"
+    },
+    {
+     "label": "Active programs with no page found",
+     "count": 13,
+     "source": "Active programs with no page found in kb/program_requirements_college/clovis_community/summary.json, 2026-12-02"
+    }
+   ],
+   "counts_note": "The two counts measure different sets and reconcile once item1_sort_20261202.csv is committed under kb/reference/programs/: then the blocked-host count is read from that file, not from this one. Reconciled: kb/reference/programs/item1_reconcile.md.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "COBI",
+   "frees": {
+    "n": 9,
+    "what": "programs (on a blocked host, COBIx's count)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
    "examples": [
     "33434 Business Administration Marketing",
     "33461 Business Administration: Information Systems Management",
     "33460 Business Administration: Accounting"
    ],
-   "found_on": "2026-12-02",
-   "recheck_on": "2026-12-09",
-   "owner": "Sky",
-   "frees": {
-    "n": 9,
-    "what": "programs"
-   },
+   "from": "kb/reference/blocked_program_colleges.json and kb/program_requirements_college/clovis_community/summary.json",
+   "also": [
+    {
+     "key": "programs_item1_page_not_found|clovis_community",
+     "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code B: bot check) against the harvest's committed capture",
+     "reason": "9 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-11-22 read the 297-page PDF catalog, so the catalog is on file: 9 with a closed list no page bound.",
+     "owner": "COBI",
+     "recheck_on": "2026-12-09"
+    }
+   ],
+   "pillar": "Collect",
    "actions": [
     "Paste a URL",
     "Name a contact",
     "Needs a sign-in",
     "No source"
    ],
-   "pillar": "Build",
-   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+   "key": "programs_blocked_site|Clovis Community College"
   },
   {
    "area": "exhibits",
@@ -3704,7 +3696,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 8,
     "what": "programs"
@@ -3760,7 +3752,7 @@
    "reason": "eight capture-only census-wave colleges with no land PR: land each or close it with a pointer (named in handoff ce0cf998)",
    "examples": [],
    "found_on": "2026-12-02",
-   "owner": "Sky",
+   "owner": "COBI",
    "recheck_on": "2026-12-03",
    "frees": {
     "n": 8,
@@ -3887,7 +3879,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 6,
     "what": "programs"
@@ -3916,7 +3908,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 6,
     "what": "programs"
@@ -3945,7 +3937,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 6,
     "what": "programs"
@@ -4006,7 +3998,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 5,
     "what": "programs"
@@ -4062,7 +4054,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 5,
     "what": "programs"
@@ -4091,7 +4083,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 5,
     "what": "programs"
@@ -4238,7 +4230,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 4,
     "what": "programs"
@@ -4363,7 +4355,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 4,
     "what": "programs"
@@ -4504,6 +4496,35 @@
    "rank": 27,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Game Scripting; Introduction to Spanish English Translation; Math for Engineering Technology; Video Game Development"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-rulea-hartnell",
+   "key": "hunt-programs-rulea-hartnell",
+   "kind": "programs_rule_a_recall",
+   "college": "Hartnell College",
+   "source": "Rule A heading check after #4084 and the land #4087",
+   "reason": "rule A refuses three right pages: the heading prints 'Info' for the title's 'Information' (Computer Science and Info Systems); each already has a filed passing record",
+   "examples": [
+    "08871",
+    "31592",
+    "31593"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "COBI",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 3,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "kind": "outline_by_hand",
@@ -4847,7 +4868,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 2,
     "what": "programs"
@@ -5100,7 +5121,7 @@
    ],
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 2,
     "what": "programs"
@@ -5444,7 +5465,7 @@
    "examples_note": "the row holds one program",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 1,
     "what": "programs"
@@ -5472,7 +5493,7 @@
    "examples_note": "the row holds one program",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
-   "owner": "Sky",
+   "owner": "COBI",
    "frees": {
     "n": 1,
     "what": "programs"
@@ -5839,7 +5860,7 @@
    "reason": "No credited course, no issuer family, and no GE area on the subject-fill worklist (why=no signal). An American Council on Exercise family mapped to KINE would clear only this one credential (MAPICI-ACOE-1-001), and only after Sky confirms every ACE Exercise credential sits in Kinesiology. This is the Exercise ACE, not military ACE.",
    "found_on": "2026-12-01",
    "recheck_on": "2026-12-09",
-   "owner": "Sky (one-discipline check, then an American Council on Exercise family mapped to KINE if every ACE Exercise credential sits in Kinesiology); Exhibits rechecks the worklist",
+   "owner": "COBI (one-discipline check, then an American Council on Exercise family mapped to KINE if every ACE Exercise credential sits in Kinesiology); Exhibits rechecks the worklist",
    "examples": [
     "ACE Certified Personal Trainer; exhibit MAPICI-ACOE-1-001; at Los Angeles Pierce College"
    ],
@@ -6856,7 +6877,7 @@
     "45036"
    ],
    "found_on": "2026-12-02",
-   "owner": "Sky",
+   "owner": "COBI",
    "recheck_on": "2026-12-03",
    "frees": {
     "n": 0,
@@ -6912,7 +6933,7 @@
     "capture 46824695902"
    ],
    "found_on": "2026-12-02",
-   "owner": "Sky",
+   "owner": "COBI",
    "recheck_on": "2026-12-03",
    "frees": {
     "n": 0,
@@ -7017,6 +7038,184 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4h (routed, not landed)"
+  },
+  {
+   "kind": "outline_blocked_site",
+   "college": "North Orange Continuing Education",
+   "slug": "north_orange_continuing_education",
+   "source": "Course outlines behind a bot check or robots.txt refusal (catalog: https://catalog.nocccd.edu/noce/)",
+   "reason": "bot challenge or robots.txt refusal; set aside by the Nov 20 order, a hunt row since Sam's Dec 2 ruling",
+   "found_on": "2026-11-17",
+   "recheck_on": "2026-12-09",
+   "hunt_since": "2026-12-02",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "frees": {
+    "n": 207,
+    "what": "blocked outlines (local courses)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "from": "kb/reference/blocked_catalog_hunt.json",
+   "examples": [
+    "HLTH 167",
+    "PARN 170"
+   ],
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_blocked_site|North Orange Continuing Education"
+  },
+  {
+   "kind": "outline_blocked_site",
+   "college": "Grossmont College",
+   "slug": "grossmont",
+   "source": "Course outlines behind a bot check or robots.txt refusal (catalog: https://catalog.gcccd.edu/grossmont/)",
+   "reason": "bot challenge or robots.txt refusal; set aside by the Nov 20 order, a hunt row since Sam's Dec 2 ruling",
+   "found_on": "2026-11-17",
+   "recheck_on": "2026-12-09",
+   "hunt_since": "2026-12-02",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "frees": {
+    "n": 42,
+    "what": "blocked outlines (local courses)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "from": "kb/reference/blocked_catalog_hunt.json",
+   "examples": [
+    "OT 110"
+   ],
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_blocked_site|Grossmont College",
+   "examples_note": "one item"
+  },
+  {
+   "kind": "outline_blocked_site",
+   "college": "Southwestern College",
+   "slug": "southwestern",
+   "source": "Course outlines behind a bot check or robots.txt refusal (catalog: https://catalog.swccd.edu/)",
+   "reason": "bot challenge or robots.txt refusal; set aside by the Nov 20 order, a hunt row since Sam's Dec 2 ruling",
+   "found_on": "2026-11-17",
+   "recheck_on": "2026-12-09",
+   "hunt_since": "2026-12-02",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "frees": {
+    "n": 34,
+    "what": "blocked outlines (local courses)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "from": "kb/reference/blocked_catalog_hunt.json",
+   "examples": [
+    "CI 65",
+    "CIS 10A",
+    "ELEC 10A"
+   ],
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_blocked_site|Southwestern College"
+  },
+  {
+   "kind": "outline_blocked_site",
+   "college": "Ohlone College",
+   "slug": "ohlone",
+   "source": "Course outlines behind a bot check or robots.txt refusal (catalog: https://www.ohlone.edu/sites/default/files/group/Catalog/20262027/chapter_7-curriculum_guides.pdf)",
+   "reason": "bot challenge or robots.txt refusal; set aside by the Nov 20 order, a hunt row since Sam's Dec 2 ruling",
+   "found_on": "2026-11-17",
+   "recheck_on": "2026-12-09",
+   "hunt_since": "2026-12-02",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "frees": {
+    "n": 32,
+    "what": "blocked outlines (local courses)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "from": "kb/reference/blocked_catalog_hunt.json",
+   "examples": [
+    "BRDC 127A",
+    "BRDC 127B",
+    "BRDC 127C"
+   ],
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_blocked_site|Ohlone College"
+  },
+  {
+   "kind": "outline_blocked_site",
+   "college": "El Camino College",
+   "slug": "el_camino",
+   "source": "Course outlines behind a bot check or robots.txt refusal (catalog: http://catalog.elcamino.edu/)",
+   "reason": "bot challenge or robots.txt refusal; set aside by the Nov 20 order, a hunt row since Sam's Dec 2 ruling",
+   "found_on": "2026-11-17",
+   "recheck_on": "2026-12-09",
+   "hunt_since": "2026-12-02",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "frees": {
+    "n": 20,
+    "what": "blocked outlines (local courses)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "from": "kb/reference/blocked_catalog_hunt.json",
+   "examples": [
+    "ACR 21",
+    "ACR 23",
+    "ACR 25"
+   ],
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_blocked_site|El Camino College"
+  },
+  {
+   "kind": "outline_blocked_site",
+   "college": "Fullerton College",
+   "slug": "fullerton",
+   "source": "Course outlines behind a bot check or robots.txt refusal (catalog: https://catalog.nocccd.edu/fullerton-college/)",
+   "reason": "bot challenge or robots.txt refusal; set aside by the Nov 20 order, a hunt row since Sam's Dec 2 ruling",
+   "found_on": "2026-11-17",
+   "recheck_on": "2026-12-09",
+   "hunt_since": "2026-12-02",
+   "owner": "COBI (a public route first; if none answers, a hand fetch in Sam's Collect lightning round)",
+   "frees": {
+    "n": 10,
+    "what": "blocked outlines (local courses)"
+   },
+   "if_recheck_fails": "a hand fetch in Sam's Collect lightning round",
+   "from": "kb/reference/blocked_catalog_hunt.json",
+   "examples": [
+    "ACCT 001",
+    "ACCT 100",
+    "ACCT 100BF"
+   ],
+   "pillar": "Collect",
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_blocked_site|Fullerton College"
   }
  ]
 }

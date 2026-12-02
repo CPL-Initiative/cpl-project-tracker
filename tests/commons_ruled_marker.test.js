@@ -37,6 +37,14 @@ HELD_FIX.codes = HELD_FIX.codes.filter((c) => c.code !== "SPED").concat([{ code:
   by_reason: { no_route_gives_a_subj4: 1 }, near_entries: [], statewide_vote: null, subject_map: {}, suggestion: null,
   colleges: [{ college: "Coastline Community College", control_numbers: ["CCC000444207"], held: 1, printed_name: "Special Education",
     reasons: ["no_route_gives_a_subj4"] }], examples: [{ college: "Coastline Community College", title: "Art" }] }]);
+/* S764 (Sam, 2026-12-02): only CCSF HLTH 5000 CPR goes to HLSN, by a course-level save, so once the nightly sync
+   reads it the real held list drops CCSF's HLTH row too. The unruled row the checks need is pinned here as it stood
+   (CCC000613705, route_i_below_its_floor), so (R1) to (R3) do not move with the sync. */
+HELD_FIX.codes = HELD_FIX.codes.filter((c) => c.code !== "HLTH").concat([{ code: "HLTH", key: "HLTH", held: 1, pairs: 1,
+  spellings: ["HLTH"], printed_names: ["Community & Public Health"], by_reason: { route_i_below_its_floor: 1 }, near_entries: [],
+  statewide_vote: null, subject_map: {}, suggestion: null,
+  colleges: [{ college: "City College of San Francisco", control_numbers: ["CCC000613705"], held: 1, printed_name: "Community & Public Health",
+    reasons: ["route_i_below_its_floor"] }], examples: [{ college: "City College of San Francisco", title: "CPR" }] }]);
 const FIX = { "kb/status/held_subject_codes.json": HELD_FIX };
 const REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/";
 const ME = { email: "a@rccd.edu", access_token: "tok.en.x", refresh_token: "r" };

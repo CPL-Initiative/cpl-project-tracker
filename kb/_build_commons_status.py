@@ -27,6 +27,9 @@ import traceback
 
 SCHEMA = 1
 OUT = "kb/status/commons.json"
+# Sam, 2026-12-02 (3:31 AM PT, relayed by COBIx to S764): nothing waits without a visible reason, owner and recheck date.
+# An issue that names no computed recheck takes this one; the queue and the stall list carry it beside the owner.
+RECHECK_DEFAULT = "2026-12-09"
 
 
 def iso_now():
@@ -271,11 +274,13 @@ def row_exhibit(root):
              "words": "credentials with no Common SUBJ" + (
                  " (%s exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait "
                  "on a person in the worklist" % fmt((nosubj["n"] or {}).get("left_exhibits")) if nosubj["n"] else ""),
-             "owner": "the subject fill, then a curator (kb/exhibit_subject_out/worklist.json)",
+             # Sam, 2026-12-02 (S764): an owner and a recheck date on every waiting row; the person's part is curation.
+             "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+             "recheck_on": RECHECK_DEFAULT,
              "carry": "routine", "open": tab + "/list/nosubj", "error": nosubj["error"]},
             {"n": left["n"], "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, "
                                       "or keep one a college may enter again",
-             "owner": "a curator",
+             "owner": "Sam (retire or keep each, as curator)", "recheck_on": RECHECK_DEFAULT,
              "carry": "keep_call", "open": tab + "/list/left", "error": left["error"]},
             {"n": review_n,
              "words": "renamed titles on the Exhibits review list (%s brought back, %s dead ends, %s dead retires); "
@@ -863,6 +868,8 @@ def build_queue(rows):
         for i in r.get("issues") or []:
             item = {"ref": r.get("key"), "title": r.get("title"), "n": i.get("n"), "words": i.get("words"),
                     "owner": i.get("owner"), "open": i.get("open")}
+            if i.get("recheck_on"):
+                item["recheck_on"] = i["recheck_on"]
             if i.get("error"):
                 item["error"] = i["error"]
             c = i.get("carry")
@@ -1191,6 +1198,8 @@ def build_stalled(rows, history, now):
                 out.append({"ref": r.get("key"), "title": r.get("title"), "kind": "not_shrinking", "n": n,
                             "was": days[then[-1]][k], "since": then[-1], "words": i.get("words"),
                             "owner": i.get("owner"), "open": i.get("open")})
+                if i.get("recheck_on"):
+                    out[-1]["recheck_on"] = i["recheck_on"]
     return out
 
 

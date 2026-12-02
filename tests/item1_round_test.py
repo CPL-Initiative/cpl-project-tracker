@@ -123,6 +123,13 @@ if os.path.exists(I.OUT_C):
     import _collect_hunts as H  # noqa: E402
     seeds = {x["key"] for x in H.seed_rows(ROOT)}
     check({x["key"] for x in R} <= seeds, "kb/_collect_hunts.py reads the item 1 rows")
+    built = H.build(ROOT)["rows"]
+    blocked = {x["college"] for x in built if x["kind"] == "programs_blocked_site"}
+    both = blocked & {x["college"] for x in built if x["kind"] == "programs_item1_page_not_found"}
+    check(not both, "a college's programs are counted once: an item 1 row folds into its blocked-host row (%r)" % both)
+    cr = [x for x in built if x["college"] == "Crafton Hills College" and x["kind"].startswith("programs_")]
+    check(cr and all([e.split()[0] for e in x["examples"]] == ["04823", "04829", "04840"] for x in cr),
+          "Crafton Hills' program row shows 04823, 04829 and 04840")
 
 print("%d failed" % len(FAILS) if FAILS else "all passed")
 sys.exit(1 if FAILS else 0)
