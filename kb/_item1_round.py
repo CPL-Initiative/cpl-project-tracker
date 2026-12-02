@@ -321,6 +321,7 @@ def build_c(rows: list[dict]) -> dict:
             "reason": "%d Active programs with no page found. The sort's own reader was stopped at this host (%s); %s, "
                       "so the catalog is on file: %s." % (len(cns), CODE_WORDS.get(code, code), read, "; ".join(parts)),
             "examples": ["%s %s" % (r["cn"].strip(), r["title"]) for r in sorted(rs, key=lambda r: -_int(r["mids"]))[:3]],
+            **({"examples_note": "the row holds one program"} if len(cns) < 2 else {}),
             "found_on": "2026-12-02", "recheck_on": RECHECK, "owner": "Sky",
             "frees": {"n": len(cns), "what": "programs"},
             "actions": ["Paste a URL", "Name a contact", "Needs a sign-in", "No source"],

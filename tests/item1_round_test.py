@@ -115,6 +115,11 @@ if os.path.exists(I.OUT_C):
     check({"Crafton Hills College", "West Valley College", "Merced College"} <= {x["college"] for x in R},
           "Crafton Hills, West Valley and Merced have rows")
     check(len({x["key"] for x in R}) == len(R), "hunt keys are distinct")
+    check(all(len(x["examples"]) >= min(2, x["frees"]["n"]) and (len(x["examples"]) >= 2 or x.get("examples_note"))
+              for x in R), "each row names 2 or 3 examples, or says why it has fewer (COBIx on #4089)")
+    crafton = next(x for x in R if x["college"] == "Crafton Hills College")
+    check([e.split()[0] for e in crafton["examples"]] == ["04823", "04829", "04840"],
+          "Crafton Hills names Biology, Computer Information Systems and Speech, never 30347 (COBIx on #4089)")
     import _collect_hunts as H  # noqa: E402
     seeds = {x["key"] for x in H.seed_rows(ROOT)}
     check({x["key"] for x in R} <= seeds, "kb/_collect_hunts.py reads the item 1 rows")

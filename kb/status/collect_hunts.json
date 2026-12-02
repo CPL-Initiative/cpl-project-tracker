@@ -2,16 +2,16 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 218,
-  "frees": 49065,
+  "rows": 239,
+  "frees": 49071,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 49065,
+   "courses": 49071,
    "credentials": 349,
    "other": 0,
-   "programs": 1071
+   "programs": 1258
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -20,7 +20,7 @@
    },
    "outline_source": {
     "rows": 54,
-    "frees": 42098
+    "frees": 42104
    },
    "outline_reread": {
     "rows": 27,
@@ -53,6 +53,10 @@
    "programs_addenda_unread": {
     "rows": 1,
     "frees": 71
+   },
+   "programs_item1_page_not_found": {
+    "rows": 21,
+    "frees": 187
    },
    "programs_rule_a_recall": {
     "rows": 3,
@@ -568,7 +572,7 @@
    "reason": "the census recorded sign_in at login.microsoftonline.com",
    "found_on": "2026-10-12",
    "frees": {
-    "n": 1023,
+    "n": 1029,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
@@ -2497,6 +2501,35 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-item1-southwestern",
+   "key": "programs_item1_page_not_found|southwestern",
+   "kind": "programs_item1_page_not_found",
+   "college": "Southwestern College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code B: bot check) against the harvest's committed capture",
+   "reason": "35 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-11-30 read 451 pages, so the catalog is on file: 21 with no closed list the title-and-award lookup has not searched there; 14 with a closed list no page bound.",
+   "examples": [
+    "31826 English",
+    "40246 Law, Public Policy, and Society",
+    "32754 Art History"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 35,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "programs",
    "id": "hunt-programs-rulea-hartnell",
    "key": "hunt-programs-rulea-hartnell",
    "kind": "programs_rule_a_recall",
@@ -2637,6 +2670,35 @@
    "pillar": "Build",
    "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
    "examples_note": "no examples on file yet"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-grossmont",
+   "key": "programs_item1_page_not_found|grossmont",
+   "kind": "programs_item1_page_not_found",
+   "college": "Grossmont College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code B: bot check) against the harvest's committed capture",
+   "reason": "28 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-11-30 read 160 pages, so the catalog is on file: 28 with no closed list the title-and-award lookup has not searched there.",
+   "examples": [
+    "04984 Business, General",
+    "05000 Dance",
+    "05004 German"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 28,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
    "area": "programs",
@@ -2998,6 +3060,35 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-item1-los-angeles-trade-technical",
+   "key": "programs_item1_page_not_found|los_angeles_trade_technical",
+   "kind": "programs_item1_page_not_found",
+   "college": "Los Angeles Trade Technical College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
+   "reason": "15 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-19 read the 376-page PDF catalog, so the catalog is on file: 15 with a closed list no page bound.",
+   "examples": [
+    "08493 Visual Communications",
+    "08469 Small Business Entrepreneurship",
+    "30002 Correctional Science"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 15,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "programs",
    "id": "hunt-programs-finder-near-miss",
    "key": "hunt-programs-finder-near-miss",
    "kind": "programs_finder_not_found",
@@ -3021,6 +3112,35 @@
    "pillar": "Build",
    "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
    "examples_note": "no examples on file yet"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-west-los-angeles",
+   "key": "programs_item1_page_not_found|west_los_angeles",
+   "kind": "programs_item1_page_not_found",
+   "college": "West Los Angeles College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
+   "reason": "15 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-21 read the 358-page PDF catalog, so the catalog is on file: 15 with a closed list no page bound.",
+   "examples": [
+    "40106 Environmental Science",
+    "43074 Interactive Design II",
+    "44669 Aviation Maintenance Technology - Avionics"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 15,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
    "kind": "outline_reread",
@@ -3205,6 +3325,35 @@
    "note": "credentials: Darkroom 1; Horticultural & Landscape Photography; Introduction to Geospatial Technology; Landscape Design: Perspective Sketching; Landscape Design: Planting; Landscaping with Edibles; Photojournalism; Photoshop for Photographers; Remote Sensing & Digital Image Processing; Sketchup for Landscape Designers; Studio Photography Techniques 1"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-item1-los-angeles-mission",
+   "key": "programs_item1_page_not_found|los_angeles_mission",
+   "kind": "programs_item1_page_not_found",
+   "college": "Los Angeles Mission College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
+   "reason": "11 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-19 read the 238-page PDF catalog, so the catalog is on file: 11 with a closed list no page bound.",
+   "examples": [
+    "18463 General Studies: Arts and Humanities",
+    "43930 ESL Pathway to Health Occupations Careers",
+    "43929 ESL Pathway to Biotechnology Careers"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 11,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-merced-college",
    "kind": "exhibit_no_signal",
@@ -3294,6 +3443,35 @@
     "No source"
    ],
    "key": "outline_by_hand|Allan Hancock College"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-crafton-hills",
+   "key": "programs_item1_page_not_found|crafton_hills",
+   "kind": "programs_item1_page_not_found",
+   "college": "Crafton Hills College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code N: no listing route) against the harvest's committed capture",
+   "reason": "10 Active programs with no page found. The sort's own reader was stopped at this host (no listing route); the harvest's capture of 2026-12-01 read 229 pages, so the catalog is on file: 10 with no closed list the title-and-award lookup has not searched there.",
+   "examples": [
+    "04823 Biology",
+    "04829 Computer Information Systems",
+    "04840 Speech"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 10,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
    "area": "exhibits",
@@ -3422,6 +3600,64 @@
    "note": "credentials: Building Plans Examiner; California Building Code Certification; California Residential Code Certification; Certified Building Official; Commercial Building Inspector; Commercial Mechanical Inspector; Mechanical Plans Examiner; Residential Building Inspector; Residential Mechanical Inspector; Residential Plans Examiner"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-item1-cerro-coso-community",
+   "key": "programs_item1_page_not_found|cerro_coso_community",
+   "kind": "programs_item1_page_not_found",
+   "college": "Cerro Coso Community College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code E: robots.txt disallows) against the harvest's committed capture",
+   "reason": "9 Active programs with no page found. The sort's own reader was stopped at this host (robots.txt disallows); the harvest's capture of 2026-11-20 read the 212-page PDF catalog, so the catalog is on file: 9 with a closed list no page bound.",
+   "examples": [
+    "38705 History",
+    "20629 Business Office Technology",
+    "01933 Business Office Technology"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 9,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-clovis-community",
+   "key": "programs_item1_page_not_found|clovis_community",
+   "kind": "programs_item1_page_not_found",
+   "college": "Clovis Community College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code B: bot check) against the harvest's committed capture",
+   "reason": "9 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-11-22 read the 297-page PDF catalog, so the catalog is on file: 9 with a closed list no page bound.",
+   "examples": [
+    "33434 Business Administration Marketing",
+    "33461 Business Administration: Information Systems Management",
+    "33460 Business Administration: Accounting"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 9,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-no-exhibit",
    "kind": "exhibit_no_signal",
@@ -3452,6 +3688,35 @@
    "rank": 14,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Adobe Illustrator 2; Construction Industry Certification; DSLR and Lighting for Professional Production 1 Beginning; English as a Second Language; Human Anatomy and Physiology 3; Introduction to Energy Surveying; Marine Technology Apprenticeship Work Experience; Photography (PHOT 5 — local); Photography (PHOT 6A — local)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-fullerton",
+   "key": "programs_item1_page_not_found|fullerton",
+   "kind": "programs_item1_page_not_found",
+   "college": "Fullerton College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code B: bot check) against the harvest's committed capture",
+   "reason": "8 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-12-02 read 434 pages, so the catalog is on file: 8 with a closed list no page bound.",
+   "examples": [
+    "44110 Drone and Autonomous Systems",
+    "46098 Drone and Autonomous Systems",
+    "46122 Drone and Precision Agriculture Technician"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 8,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
    "area": "exhibits",
@@ -3609,6 +3874,93 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-item1-east-los-angeles",
+   "key": "programs_item1_page_not_found|east_los_angeles",
+   "kind": "programs_item1_page_not_found",
+   "college": "East Los Angeles College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
+   "reason": "6 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-26 read the 521-page PDF catalog, so the catalog is on file: 6 with a closed list no page bound.",
+   "examples": [
+    "44374 Data Science",
+    "38165 Cloud Computing",
+    "36534 Biotechnology"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 6,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-los-angeles-harbor",
+   "key": "programs_item1_page_not_found|los_angeles_harbor",
+   "kind": "programs_item1_page_not_found",
+   "college": "Los Angeles Harbor College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
+   "reason": "6 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-20 read the 454-page PDF catalog, so the catalog is on file: 6 with a closed list no page bound.",
+   "examples": [
+    "08305 Child Development",
+    "32810 Physics",
+    "46353 Business Management"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 6,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-los-angeles-pierce",
+   "key": "programs_item1_page_not_found|los_angeles_pierce",
+   "kind": "programs_item1_page_not_found",
+   "college": "Los Angeles Pierce College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
+   "reason": "6 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-19 read the 363-page PDF catalog, so the catalog is on file: 6 with a closed list no page bound.",
+   "examples": [
+    "19183 General Studies: Social and Behavioral Sciences",
+    "19182 General Studies: Science, Technology, Engineering & Mathematics",
+    "45479 Health Science"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 6,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "programs",
    "id": "hunt-programs-f",
    "kind": "programs_ccsf_held",
    "college": "Statewide",
@@ -3640,6 +3992,35 @@
    "note": "suggested owner in the Programs check: Sky fix 4f (routed, not landed)"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-item1-ca-ada",
+   "key": "programs_item1_page_not_found|ca_ada",
+   "kind": "programs_item1_page_not_found",
+   "college": "Cañada College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code E: robots.txt disallows) against the harvest's committed capture",
+   "reason": "5 Active programs with no page found. The sort's own reader was stopped at this host (robots.txt disallows); the harvest's capture of 2026-11-19 read the 358-page PDF catalog, so the catalog is on file: 5 with a closed list no page bound.",
+   "examples": [
+    "32861 Elementary Teacher Education",
+    "32833 Political Science",
+    "38442 Cloud Computing"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 5,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
    "kind": "outline_by_hand",
    "college": "Cerritos College",
    "source": "The course outline of record for ACCT 280, CIS 160, SLP 105, ART 189, BCOT 131",
@@ -3665,6 +4046,64 @@
     "No source"
    ],
    "key": "outline_by_hand|Cerritos College"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-ohlone",
+   "key": "programs_item1_page_not_found|ohlone",
+   "kind": "programs_item1_page_not_found",
+   "college": "Ohlone College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code B: bot check) against the harvest's committed capture",
+   "reason": "5 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-11-22 read the 100-page PDF catalog, so the catalog is on file: 5 with a closed list no page bound.",
+   "examples": [
+    "01285 Administration of Justice",
+    "35797 Bioengineering",
+    "36533 Journalism"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 5,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-porterville",
+   "key": "programs_item1_page_not_found|porterville",
+   "kind": "programs_item1_page_not_found",
+   "college": "Porterville College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code E: robots.txt disallows) against the harvest's committed capture",
+   "reason": "5 Active programs with no page found. The sort's own reader was stopped at this host (robots.txt disallows); the harvest's capture of 2026-11-19 read the 213-page PDF catalog, so the catalog is on file: 5 with a closed list no page bound.",
+   "examples": [
+    "37239 Social Science",
+    "44014 Entrepreneurship",
+    "36021 High Beginning English as a Second Language (ESL)"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 5,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
    "area": "exhibits",
@@ -3785,6 +4224,35 @@
    "key": "outline_by_hand|City College of San Francisco"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-item1-los-angeles-city",
+   "key": "programs_item1_page_not_found|los_angeles_city",
+   "kind": "programs_item1_page_not_found",
+   "college": "Los Angeles City College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
+   "reason": "4 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-19 read the 367-page PDF catalog, so the catalog is on file: 4 with a closed list no page bound.",
+   "examples": [
+    "45008 Essential Skills",
+    "37221 FILM, TELEVISION, AND ELECTRONIC MEDIA",
+    "40566 Economics"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 4,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-modesto-junior-college",
    "kind": "exhibit_no_signal",
@@ -3879,6 +4347,35 @@
    "rank": 24,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: CNC Operation; Introduction to CNC Programming; Introduction to Mechanical Principles; Print Reading and Shop Practice"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-north-orange-continuing-education",
+   "key": "programs_item1_page_not_found|north_orange_continuing_education",
+   "kind": "programs_item1_page_not_found",
+   "college": "North Orange Continuing Education",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code B: bot check) against the harvest's committed capture",
+   "reason": "4 Active programs with no page found. The sort's own reader was stopped at this host (bot check); the harvest's capture of 2026-11-13 read 135 pages, so the catalog is on file: 4 with a closed list no page bound.",
+   "examples": [
+    "46260 Workforce Foundations Skills",
+    "46110 Career Exploration: Essential Employment Skills",
+    "24033 Construction Technology - Electrical Program"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 4,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
    "area": "exhibits",
@@ -4337,6 +4834,34 @@
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
   },
   {
+   "area": "programs",
+   "id": "hunt-programs-item1-los-angeles-valley",
+   "key": "programs_item1_page_not_found|los_angeles_valley",
+   "kind": "programs_item1_page_not_found",
+   "college": "Los Angeles Valley College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
+   "reason": "2 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-10-31 read the 346-page PDF catalog, so the catalog is on file: 2 with a closed list no page bound.",
+   "examples": [
+    "40989 ESL Milestone - Pathway to Environmental Science",
+    "24315 English as a Second Language III"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 2,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-moreno-valley-college",
    "kind": "exhibit_no_signal",
@@ -4560,6 +5085,34 @@
    "pillar": "Collect",
    "rank": 34,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-west-valley",
+   "key": "programs_item1_page_not_found|west_valley",
+   "kind": "programs_item1_page_not_found",
+   "college": "West Valley College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code E: robots.txt disallows) against the harvest's committed capture",
+   "reason": "2 Active programs with no page found. The sort's own reader was stopped at this host (robots.txt disallows); the harvest's capture of 2026-11-25 read 147 pages, so the catalog is on file: 2 with a closed list no page bound.",
+   "examples": [
+    "44126 Web Programming",
+    "44070 iOS App Development with Swift"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 2,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
    "kind": "outline_by_hand",
@@ -4876,6 +5429,62 @@
    ],
    "key": "outline_by_hand|Feather River College",
    "examples_note": "one item"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-los-angeles-southwest",
+   "key": "programs_item1_page_not_found|los_angeles_southwest",
+   "kind": "programs_item1_page_not_found",
+   "college": "Los Angeles Southwest College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code R: LACCD blocks) against the harvest's committed capture",
+   "reason": "1 Active programs with no page found. The sort's own reader was stopped at this host (LACCD blocks); the harvest's capture of 2026-11-24 read the 250-page PDF catalog, so the catalog is on file: 1 with a closed list no page bound.",
+   "examples": [
+    "18798 Interdisciplinary Studies: Social And Behavioral Science"
+   ],
+   "examples_note": "the row holds one program",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 1,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-item1-merced",
+   "key": "programs_item1_page_not_found|merced",
+   "kind": "programs_item1_page_not_found",
+   "college": "Merced College",
+   "source": "Sam's item 1 sort (kb/reference/programs/item1_sort_20261202.csv, bucket c, code N: no listing route) against the harvest's committed capture",
+   "reason": "1 Active programs with no page found. The sort's own reader was stopped at this host (no listing route); the harvest's capture of 2026-11-29 read 188 pages, so the catalog is on file: 1 with a closed list no page bound.",
+   "examples": [
+    "17943 International Studies"
+   ],
+   "examples_note": "the row holds one program",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky",
+   "frees": {
+    "n": 1,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
   },
   {
    "kind": "outline_by_hand",

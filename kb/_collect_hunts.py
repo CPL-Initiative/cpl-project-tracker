@@ -108,20 +108,29 @@ def failed_pages(kb, run, slug, n=3):
 
 
 SEEDS = os.path.join("kb", "reference", "area_hunt_seeds.json")
+# More seed files in the same row shape: the Programs lightning round's item 1 hunt rows (S765, kb/_item1_round.py).
+MORE_SEEDS = (os.path.join("kb", "reference", "item1_hunt_rows_2026-12-02.json"),)
 SEED_RECHECK = "2026-12-09"     # COBIx, 2026-12-02: a seed with no recheck date takes this one
 AREA_BOT = {"exhibits": "Exhibits area bot", "subjects": "Subjects area bot", "common_crs": "Common CRs area bot",
             "courses": "Courses area bot", "programs": "Programs area bot"}
 
 
 def seed_rows(root):
-    path = os.path.join(root, SEEDS)
+    out = []
+    for rel in (SEEDS,) + MORE_SEEDS:
+        out += _seed_file_rows(root, rel)
+    return out
+
+
+def _seed_file_rows(root, rel):
+    path = os.path.join(root, rel)
     if not os.path.exists(path):
         return []
     with open(path, encoding="utf-8") as f:
         d = json.load(f)
     out = []
     for r in d.get("rows") or []:
-        x = dict(r)
+        x = {k: v for k, v in r.items() if k not in ("match", "new_row", "first_match", "mid_links")}
         fr = dict(x.get("frees") or {})
         fr["n"] = fr.get("n") or 0
         fr["what"] = fr.get("what") or "items"
@@ -134,7 +143,7 @@ def seed_rows(root):
             x.pop("examples_note", None)
         x["key"] = x.get("key") or x.get("id")
         x["college"] = x.get("college") or "Statewide"
-        x["from"] = x.get("from") or SEEDS.replace(os.sep, "/")
+        x["from"] = x.get("from") or rel.replace(os.sep, "/")
         out.append(x)
     return out
 
