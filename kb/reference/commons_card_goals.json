@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "about": "What 100 percent means on each CPL Commons card, in Sam's words, and the measures under it. commons_front.js reads this file and draws, under each card's headline, the goal line and one line per measure. A line with a metric shows the figure the page computes from a committed file or a live read (GOAL_METRICS in commons_front.js names each one and its source); a line marked not_measured reads \"not measured yet\" until a source lands, and then gains a metric here. The goal text lives here, never in code. Guard: tests/commons_card_goals.test.js.",
+  "ruled": "Sam, December 2, 2026, relayed by COBIx to session S764: every Commons card gets a one-line 100 percent means statement with its live metric under it; the goal text lives in this file; every number is computed; a field with no source reads not measured yet.",
+  "cards": {
+    "colleges": {
+      "goal": "Every college's current catalog and any addendums collected, read and unblocked, with a refresh procedure on a schedule, recommended connection improvements, and a known course outline source.",
+      "lines": [
+        { "label": "Catalogs collected", "metric": "catalogs_collected" },
+        { "label": "Catalogs read in full", "metric": "catalogs_read_in_full" },
+        { "label": "Catalogs blocked", "metric": "catalogs_blocked" },
+        { "label": "Course outline source known", "metric": "outline_sources" },
+        { "label": "Addendums collected", "not_measured": true },
+        { "label": "Refresh procedure on a schedule", "not_measured": true },
+        { "label": "Recommended connection improvements", "not_measured": true }
+      ]
+    },
+    "programs": {
+      "goal": "Every Active program complete, or collected with a named gap and a confidence score, plus recommended connection improvements.",
+      "lines": [
+        { "label": "Complete or collected with a named gap", "metric": "programs_collected" },
+        { "label": "Neither yet", "metric": "programs_neither" },
+        { "label": "Confidence score on each collected program", "not_measured": true },
+        { "label": "Recommended connection improvements", "not_measured": true }
+      ]
+    },
+    "courses-data": {
+      "goal": "Every course in an Active program has its SLOs and objectives loaded, or a visible hunt row with its reason, owner and recheck date.",
+      "lines": [
+        { "label": "SLOs loaded", "metric": "slo_courses" },
+        { "label": "Objectives loaded", "metric": "objective_courses" },
+        { "label": "Hunt rows for course outlines", "metric": "course_hunt_rows" }
+      ]
+    },
+    "subjects": {
+      "goal": "Every local code has its college title and a common code at 90 or better, and no course is held for want of a code.",
+      "lines": [
+        { "label": "Local codes with the college's title", "metric": "local_codes_titled" },
+        { "label": "Common code at 90 or better", "metric": "subject_pairs_90" },
+        { "label": "Courses held for want of a code", "metric": "courses_held_for_code" }
+      ]
+    },
+    "courses": {
+      "goal": "Every M-ID has a consolidated or recommended description, SLOs, objectives, units or a unit range, CIP and skills, and is assigned credit, noncredit-enhanced or noncredit; every card sits under an M-ID, scores ready, has a confidence score, and every in-doubt card is ruled.",
+      "lines": [
+        { "label": "Cards that score ready", "metric": "cards_ready" },
+        { "label": "In-doubt cards to rule on", "metric": "cards_in_doubt" },
+        { "label": "Cards missing from the M-ID membership list", "metric": "cards_missing_membership" },
+        { "label": "Description", "metric": "cards_blank_description" },
+        { "label": "SLOs", "not_measured": true },
+        { "label": "Objectives", "not_measured": true },
+        { "label": "Units or unit range", "metric": "cards_unit_anomaly" },
+        { "label": "CIP", "not_measured": true },
+        { "label": "Skills", "not_measured": true },
+        { "label": "Credit, noncredit-enhanced or noncredit", "not_measured": true }
+      ]
+    },
+    "exhibit": {
+      "goal": "Every local MAP title reviewed and filed under one credential name, and every credential has a common subject code and skills, and where possible training locations, issuing agency, and CIP and SOC sectors.",
+      "lines": [
+        { "label": "Local titles reviewed and filed", "metric": "titles_filed" },
+        { "label": "Credentials with no common subject code", "metric": "credentials_no_subject" },
+        { "label": "Skills on each credential", "not_measured": true },
+        { "label": "Training locations", "not_measured": true },
+        { "label": "Issuing agency", "not_measured": true },
+        { "label": "CIP and SOC sectors", "not_measured": true }
+      ]
+    },
+    "credentials": {
+      "goal": "Every credential counted once, with a stable id, a credit status (potential, has a credit recommendation, or articulated) and skills, and where possible training locations, issuing agency, and CIP and SOC sectors.",
+      "lines": [
+        { "label": "Credit at one or more colleges", "metric": "credentials_with_credit" },
+        { "label": "Issuer-published skills", "metric": "industry_skills" },
+        { "label": "Stable id", "not_measured": true },
+        { "label": "Credit status (potential, or has a credit recommendation)", "not_measured": true },
+        { "label": "Training locations", "not_measured": true },
+        { "label": "Issuing agency", "not_measured": true },
+        { "label": "CIP and SOC sectors", "not_measured": true }
+      ]
+    },
+    "cr": {
+      "goal": "Every CR row has one settled wording: MAP matches ACE, a logged light fix makes it match, or the difference is recorded with its cause.",
+      "lines": [
+        { "label": "Rows of the full CR inventory settled (the cr_inventory table)", "not_measured": true },
+        { "label": "Wordings the Commons tracks, settled", "metric": "cr_wordings_settled" },
+        { "label": "Rows under those wordings, settled", "metric": "cr_rows_settled" }
+      ]
+    },
+    "interconnect": {
+      "goal": "Every dataset on the integrations list is live or ruled not needed, and nothing on it is blocked.",
+      "lines": [
+        { "label": "Live", "metric": "integrations_live" },
+        { "label": "Not live yet", "metric": "integrations_not_live" },
+        { "label": "Ruled not needed", "not_measured": true },
+        { "label": "Blocked", "not_measured": true }
+      ]
+    },
+    "plan": {
+      "goal": "Every phase finished by its date: Phase 1 by January 1, 2027, and Phases 2 and 3 by May 28, 2027.",
+      "phases": [
+        { "name": "Phase 1", "due": "2027-01-01", "measure": "phase_1_left" },
+        { "name": "Phase 2", "due": "2027-05-28", "integrations": ["comis_datamart", "ppm", "assist", "cvc", "credential_registry"] },
+        { "name": "Phase 3", "due": "2027-05-28", "integrations": ["curriculum_system_api", "sis_api", "co_data_lake", "cccstart_jst", "etranscript"] }
+      ],
+      "lines": [
+        { "label": "Phases finished", "metric": "phases_finished" },
+        { "label": "Phase 1, due January 1, 2027", "metric": "phase_1" },
+        { "label": "Phase 2, due May 28, 2027", "metric": "phase_2" },
+        { "label": "Phase 3, due May 28, 2027", "metric": "phase_3" }
+      ]
+    }
+  }
+}
