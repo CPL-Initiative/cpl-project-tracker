@@ -187,15 +187,38 @@
   "title": "Microbiology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/microbiology/microbiology-associate-science-degree/",
+   "title": "Microbiology Associate in Science Degree < Fullerton College",
+   "h1": "Microbiology Associate in Science Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4211,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 287 of 304 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/microbiology/microbiology-associate-science-degree/",
+    "title": "Microbiology Associate in Science Degree < Fullerton College",
+    "h1": "Microbiology Associate in Science Degree",
+    "awards": [
+     "as"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 297 of 311 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -386,15 +409,38 @@
   "title": "Journalism",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/journalism-associate-arts-degree/",
+   "title": "Journalism Associate in Arts Degree < Fullerton College",
+   "h1": "Journalism Associate in Arts Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 3785,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 287 of 304 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/journalism/journalism-associate-arts-degree/",
+    "title": "Journalism Associate in Arts Degree < Fullerton College",
+    "h1": "Journalism Associate in Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 297 of 311 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -2063,15 +2109,38 @@
   "title": "Radio Production",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/cinema-radio-tv/radio-production-associate-arts-degree/",
+   "title": "Radio Production Associate in Arts Degree < Fullerton College",
+   "h1": "Radio Production Associate in Arts Degree",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4151,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 287 of 304 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/cinema-radio-tv/radio-production-associate-arts-degree/",
+    "title": "Radio Production Associate in Arts Degree < Fullerton College",
+    "h1": "Radio Production Associate in Arts Degree",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 297 of 311 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -5336,15 +5405,39 @@
   "title": "International Business Skills",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/business/international-business-skills-certificate/",
+   "title": "International Business Skills Certificate < Fullerton College",
+   "h1": "International Business Skills Certificate",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4657,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 287 of 304 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/business/international-business-skills-certificate/",
+    "title": "International Business Skills Certificate < Fullerton College",
+    "h1": "International Business Skills Certificate",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 297 of 311 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -9284,15 +9377,39 @@
   "title": "Automotive Maintenance",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-maintenance-certificate/",
+   "title": "Automotive Maintenance Certificate < Fullerton College",
+   "h1": "Automotive Maintenance Certificate",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4278,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 287 of 304 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-maintenance-certificate/",
+    "title": "Automotive Maintenance Certificate < Fullerton College",
+    "h1": "Automotive Maintenance Certificate",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 297 of 311 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -9358,15 +9475,39 @@
   "title": "Automotive Manual Drive Train",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-manual-drive-train-certificate/",
+   "title": "Automotive Manual Drive Train Certificate < Fullerton College",
+   "h1": "Automotive Manual Drive Train Certificate",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 4424,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 287 of 304 closed-list programs on their own page, 1 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-manual-drive-train-certificate/",
+    "title": "Automotive Manual Drive Train Certificate < Fullerton College",
+    "h1": "Automotive Manual Drive Train Certificate",
+    "awards": [
+     "coa",
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 95,
+   "below_floor": "the matcher found 297 of 311 closed-list programs on their own page, 0 on another program's and 1 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
