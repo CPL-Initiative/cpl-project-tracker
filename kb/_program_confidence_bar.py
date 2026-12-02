@@ -172,7 +172,7 @@ CLOSE_MATCH = "close_match_verify"
 # Bucket a's candidate pages: EXACT (85 or more) adds no factor; UNCERTAIN (50 to 84) carries the sort's confidence as
 # its factor with ITEM1_UNCERTAIN. Bucket b: letter D of NOT_IN_CATALOG, beside the 385 round's letters.
 ITEM1_UNCERTAIN = "item1_candidate_uncertain"
-ITEM1_ROUND_A = os.path.join(HERE, "college_reads", "item1_round_a_2026-12-02.json")
+ITEM1_ROUND_A = os.path.join(HERE, "reference", "programs", "item1_round_a_2026-12-02.json")
 RETIRED_CAL_GETC = "retired_replaced_by_cal_getc"
 FLAG_WORDS.update({
     "likely_discontinued": "Likely discontinued: the college's 2026-27 catalog does not print this program, and the "

@@ -52,7 +52,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 CSV = os.path.join(HERE, "reference", "programs", "item1_sort_20261202.csv")
-OUT_A = os.path.join(HERE, "college_reads", "item1_round_a_2026-12-02.json")
+OUT_A = os.path.join(HERE, "reference", "programs", "item1_round_a_2026-12-02.json")
 OUT_B = os.path.join(HERE, "reference", "item1_round_b_2026-12-02.json")
 OUT_C = os.path.join(HERE, "reference", "item1_hunt_rows_2026-12-02.json")
 OUTS = {"a": OUT_A, "b": OUT_B, "c": OUT_C}

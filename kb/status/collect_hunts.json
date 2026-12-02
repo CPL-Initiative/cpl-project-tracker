@@ -2178,7 +2178,7 @@
    "key": "programs_item1_page_held|statewide",
    "kind": "programs_item1_page_held",
    "college": "Statewide",
-   "source": "Item 1 bucket a, page held by another program (kb/college_reads/item1_round_a_2026-12-02.json)",
+   "source": "Item 1 bucket a, page held by another program (kb/reference/programs/item1_round_a_2026-12-02.json)",
    "reason": "97 candidate pages are already another program's filed source at the college, usually a sister award (25 colleges; Mt. San Antonio College 18, Pasadena City College 14, Rio Hondo College 11). Each needs its own page found, or a call that it shares one. Mt. San Antonio 24088 Landscape Irrigation is on 08049's page with the same title and award: it looks like a duplicate control number, not a sister award.",
    "examples": [
     "Mt. San Antonio 24088 Landscape Irrigation on 08049's page",
@@ -2706,7 +2706,7 @@
    "key": "programs_item1_pdf_page_candidate|statewide",
    "kind": "programs_item1_pdf_page_candidate",
    "college": "Statewide",
-   "source": "Item 1 bucket a, PDF catalog page to file (kb/college_reads/item1_round_a_2026-12-02.json)",
+   "source": "Item 1 bucket a, PDF catalog page to file (kb/reference/programs/item1_round_a_2026-12-02.json)",
    "reason": "29 candidates are a page of a whole-catalog PDF (10 colleges; Mendocino College 6, American River College 5, City College of San Francisco 4). The PDF route binds a page range from a pdf_pages entry; only 3 have one (City College of San Francisco 09178, City College of San Francisco 17952, City College of San Francisco 31602), so the other 26 wait on filing theirs, Santa Monica College's 3 with no page number.",
    "examples": [
     "American River 39663 Plumbers/Pipefitters Apprenticeship Level I p.154",
@@ -2914,7 +2914,7 @@
    "key": "programs_item1_other_college_page|statewide",
    "kind": "programs_item1_other_college_page",
    "college": "Statewide",
-   "source": "Item 1 bucket a, page in another college's catalog section (kb/college_reads/item1_round_a_2026-12-02.json)",
+   "source": "Item 1 bucket a, page in another college's catalog section (kb/reference/programs/item1_round_a_2026-12-02.json)",
    "reason": "21 candidates sit in another college's section of a district catalog (Golden West College 15, Orange Coast College 3, Coastline Community College 2, Moorpark College 1). Each needs the right college's page found.",
    "examples": [
     "Coastline 18050 Business Administration",
@@ -3482,7 +3482,7 @@
    "key": "programs_item1_weak_heading|statewide",
    "kind": "programs_item1_weak_heading",
    "college": "Statewide",
-   "source": "Item 1 bucket a, page heading names another program (kb/college_reads/item1_round_a_2026-12-02.json)",
+   "source": "Item 1 bucket a, page heading names another program (kb/reference/programs/item1_round_a_2026-12-02.json)",
    "reason": "11 pins were dropped before the paid read: the page's heading names another program (confidence 60 or below and no distinctive title word shared, or a page COBIx read by hand; College of Marin 6, Pasadena City College 2, Foothill College 1). Each needs its own page found.",
    "examples": [
     "Victor Valley 38575 Basic Firefighter",
