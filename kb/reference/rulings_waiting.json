@@ -1,0 +1,542 @@
+{
+ "_what": "Sam's rulings approved but not yet filed as a live row: the page marks each as waiting while no live kb_curation row matches item_key (and value, where given), and as applied once one does. kb_curation stays the truth for anything filed; this file never makes a figure right by hand. A later load PR may delete its own lines once its rows are live.",
+ "_written_by": "S762 (PR C1), from kb/reference/subjects_held_saves_2026-12-01.csv on #4057 and Sam's Accounting ruling of 2:35 PM PT, 2026-12-01",
+ "_rule": "Each entry: job (the Priority List job key, or a surface key with no job), item_key and field (the kb_curation row that files it), value (what the row must hold to count as applied; for a replace, the live row holds the earlier value until then), date, who, words, source (a #address or https link), applies_in, replaces.",
+ "rulings": [
+  {
+   "job": "held",
+   "item_key": "SUBJ:allan_hancock|PHTO|credit",
+   "field": "subject_decision",
+   "slug": "allan_hancock",
+   "college": "Allan Hancock College",
+   "code": "PHTO",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: PHTO at Allan Hancock College files under PHOT.",
+   "value": {
+    "common_code": "PHOT"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:citrus|PHTO|credit",
+   "field": "subject_decision",
+   "slug": "citrus",
+   "college": "Citrus College",
+   "code": "PHTO",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: PHTO at Citrus College files under PHOT.",
+   "value": {
+    "common_code": "PHOT"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:los_angeles_trade_technical|SGNGRPH|credit",
+   "field": "subject_decision",
+   "slug": "los_angeles_trade_technical",
+   "college": "Los Angeles Trade-Technical College",
+   "code": "SGNGRPH",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: SGNGRPH at Los Angeles Trade-Technical College files under GFCD.",
+   "value": {
+    "common_code": "GFCD"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:sacramento_city|TAFILM|credit",
+   "field": "subject_decision",
+   "slug": "sacramento_city",
+   "college": "Sacramento City College",
+   "code": "TAFILM",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: TAFILM at Sacramento City College files under FTVE.",
+   "value": {
+    "common_code": "FTVE"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:american_river|TAFILM|credit",
+   "field": "subject_decision",
+   "slug": "american_river",
+   "college": "American River College",
+   "code": "TAFILM",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: TAFILM at American River College files under FTVE.",
+   "value": {
+    "common_code": "FTVE"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:folsom_lake|TAFILM|credit",
+   "field": "subject_decision",
+   "slug": "folsom_lake",
+   "college": "Folsom Lake College",
+   "code": "TAFILM",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: TAFILM at Folsom Lake College files under FTVE.",
+   "value": {
+    "common_code": "FTVE"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:skyline|ESTI|credit",
+   "field": "subject_decision",
+   "slug": "skyline",
+   "college": "Skyline College",
+   "code": "ESTI",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: ESTI at Skyline College files under COSM.",
+   "value": {
+    "common_code": "COSM"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:sacramento_city|FLTEC|credit",
+   "field": "subject_decision",
+   "slug": "sacramento_city",
+   "college": "Sacramento City College",
+   "code": "FLTEC",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: FLTEC at Sacramento City College files under AVIA.",
+   "value": {
+    "common_code": "AVIA"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:glendale_community|FTVM|credit",
+   "field": "subject_decision",
+   "slug": "glendale_community",
+   "college": "Glendale Community College",
+   "code": "FTVM",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: FTVM at Glendale Community College files under FTVE.",
+   "value": {
+    "common_code": "FTVE"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:mt_san_antonio|ARTC|credit",
+   "field": "subject_decision",
+   "slug": "mt_san_antonio",
+   "college": "Mt. San Antonio College",
+   "code": "ARTC",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: ARTC at Mt. San Antonio College files under GFCD.",
+   "value": {
+    "common_code": "GFCD"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:mt_san_antonio|ARTG|credit",
+   "field": "subject_decision",
+   "slug": "mt_san_antonio",
+   "college": "Mt. San Antonio College",
+   "code": "ARTG",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: ARTG at Mt. San Antonio College files under ARTS.",
+   "value": {
+    "common_code": "ARTS"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:palomar|ARTI|credit",
+   "field": "subject_decision",
+   "slug": "palomar",
+   "college": "Palomar College",
+   "code": "ARTI",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: ARTI at Palomar College files under ARTS.",
+   "value": {
+    "common_code": "ARTS"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:american_river|ARTNM|credit",
+   "field": "subject_decision",
+   "slug": "american_river",
+   "college": "American River College",
+   "code": "ARTNM",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: ARTNM at American River College files under MULT.",
+   "value": {
+    "common_code": "MULT"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:college_of_san_mateo|DGME|credit",
+   "field": "subject_decision",
+   "slug": "college_of_san_mateo",
+   "college": "College of San Mateo",
+   "code": "DGME",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: DGME at College of San Mateo files under MULT.",
+   "value": {
+    "common_code": "MULT"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:santa_barbara_city|RT|credit",
+   "field": "subject_decision",
+   "slug": "santa_barbara_city",
+   "college": "Santa Barbara City College",
+   "code": "RT",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: RT at Santa Barbara City College files under RADT.",
+   "value": {
+    "common_code": "RADT"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:coastline_community|SPED|nc:courses-for-persons-with-substantial-disabilities",
+   "field": "subject_decision",
+   "slug": "coastline_community",
+   "college": "Coastline Community College",
+   "code": "SPED",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: SPED at Coastline Community College files under DSPN.",
+   "value": {
+    "common_code": "DSPN"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:bakersfield|BSAD|credit",
+   "field": "subject_decision",
+   "slug": "bakersfield",
+   "college": "Bakersfield College",
+   "code": "BSAD",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: BSAD at Bakersfield College files under BUSI.",
+   "value": {
+    "common_code": "BUSI"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:porterville|CGRA|credit",
+   "field": "subject_decision",
+   "slug": "porterville",
+   "college": "Porterville College",
+   "code": "CGRA",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: CGRA at Porterville College files under MULT.",
+   "value": {
+    "common_code": "MULT"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:saddleback|CTVR|credit",
+   "field": "subject_decision",
+   "slug": "saddleback",
+   "college": "Saddleback College",
+   "code": "CTVR",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: CTVR at Saddleback College files under FTVE.",
+   "value": {
+    "common_code": "FTVE"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:golden_west|DART|credit",
+   "field": "subject_decision",
+   "slug": "golden_west",
+   "college": "Golden West College",
+   "code": "DART",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: DART at Golden West College files under MULT.",
+   "value": {
+    "common_code": "MULT"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:santa_monica|DESIGN|credit",
+   "field": "subject_decision",
+   "slug": "santa_monica",
+   "college": "Santa Monica College",
+   "code": "DESIGN",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: DESIGN at Santa Monica College files under GFCD.",
+   "value": {
+    "common_code": "GFCD"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:moorpark|FTMA|credit",
+   "field": "subject_decision",
+   "slug": "moorpark",
+   "college": "Moorpark College",
+   "code": "FTMA",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: FTMA at Moorpark College files under FTVE.",
+   "value": {
+    "common_code": "FTVE"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:college_of_alameda|HLTED|credit",
+   "field": "subject_decision",
+   "slug": "college_of_alameda",
+   "college": "College of Alameda",
+   "code": "HLTED",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: HLTED at College of Alameda files under HLTH.",
+   "value": {
+    "common_code": "HLTH"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "SUBJ:los_angeles_trade_technical|VISCOM|credit",
+   "field": "subject_decision",
+   "slug": "los_angeles_trade_technical",
+   "college": "Los Angeles Trade-Technical College",
+   "code": "VISCOM",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: VISCOM at Los Angeles Trade-Technical College files under GFCD.",
+   "value": {
+    "common_code": "GFCD"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "CRS:allan_hancock|PHTO|7200",
+   "field": "course_subject_decision",
+   "slug": "allan_hancock",
+   "college": "Allan Hancock College",
+   "code": "PHTO",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: PHTO 7200 (Digital Photos and the Computer) at Allan Hancock College moves to VOCE.",
+   "value": {
+    "common_code": "VOCE"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "CRS:allan_hancock|PHTO|7202B",
+   "field": "course_subject_decision",
+   "slug": "allan_hancock",
+   "college": "Allan Hancock College",
+   "code": "PHTO",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: PHTO 7202B (Digital Photo Editing and Post-Processing) at Allan Hancock College moves to VOCE.",
+   "value": {
+    "common_code": "VOCE"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "held",
+   "item_key": "CRS:allan_hancock|PHTO|7204B",
+   "field": "course_subject_decision",
+   "slug": "allan_hancock",
+   "college": "Allan Hancock College",
+   "code": "PHTO",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "Approved: PHTO 7204B (Phonetography) at Allan Hancock College moves to VOCE.",
+   "value": {
+    "common_code": "VOCE"
+   },
+   "source": "https://github.com/CPL-Initiative/cpl-project-tracker/pull/4057",
+   "applies_in": "#4057",
+   "replaces": null
+  },
+  {
+   "job": "statewide",
+   "item_key": "_SUBJ_DISC::ACC",
+   "field": "subject_discipline_confirm",
+   "slug": null,
+   "college": null,
+   "code": "ACC",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "move them to acct",
+   "value": "Accounting",
+   "source": "#commons/subjects/statewide/code/ACCT",
+   "applies_in": "plan PR A (not opened yet)",
+   "replaces": {
+    "date": "2026-11-24",
+    "value": "Business",
+    "words": "Business save"
+   }
+  },
+  {
+   "job": "statewide",
+   "item_key": "_SUBJ_DISC::ACCT",
+   "field": "subject_discipline_confirm",
+   "slug": null,
+   "college": null,
+   "code": "ACCT",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "move them to acct",
+   "value": "Accounting",
+   "source": "#commons/subjects/statewide/code/ACCT",
+   "applies_in": "plan PR A (not opened yet)",
+   "replaces": {
+    "date": "2026-11-24",
+    "value": "Business",
+    "words": "Business save"
+   }
+  },
+  {
+   "job": "statewide",
+   "item_key": "_SUBJ_DISC::ACCTG",
+   "field": "subject_discipline_confirm",
+   "slug": null,
+   "college": null,
+   "code": "ACCTG",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "move them to acct",
+   "value": "Accounting",
+   "source": "#commons/subjects/statewide/code/ACCT",
+   "applies_in": "plan PR A (not opened yet)",
+   "replaces": {
+    "date": "2026-11-24",
+    "value": "Business",
+    "words": "Business save"
+   }
+  },
+  {
+   "job": "statewide",
+   "item_key": "_SUBJ_DISC::ACTG",
+   "field": "subject_discipline_confirm",
+   "slug": null,
+   "college": null,
+   "code": "ACTG",
+   "date": "2026-12-01",
+   "who": "Sam",
+   "words": "move them to acct",
+   "value": "Accounting",
+   "source": "#commons/subjects/statewide/code/ACCT",
+   "applies_in": "plan PR A (not opened yet)",
+   "replaces": {
+    "date": "2026-11-24",
+    "value": "Business",
+    "words": "Business save"
+   }
+  }
+ ]
+}
