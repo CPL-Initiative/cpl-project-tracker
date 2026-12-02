@@ -37,7 +37,8 @@ Writes kb/ccr_seed_recheck_dryrun/{plan.json, report.md}; `--discipline NAME` ad
 `--doubt` also writes kb/ccr_doubt.json, the Courses List's *Discipline in doubt* job (Sam, 2026-11-09: "make a built
 in way for me to rule on them so our procedures can be adjusted to handle similar edge cases"): the active discipline's
 cards (kb/ccr_procedures.json `active_discipline`, or `--discipline`) where the description points elsewhere (the
-`for_a_curator` verdict) or TOP alone does. A card a person has ruled on is curated, so the next run leaves it out.
+`for_a_curator` verdict) or TOP alone does. A card a person has ruled on is curated, so the next run leaves it out
+of `cards` and names it under `settled`, with how a save, a merge or a review settled it (nothing drops silently).
 """
 import argparse
 import json
@@ -141,17 +142,51 @@ def doubt_cards(discipline, rows):
     return cards
 
 
-def write_doubt(discipline, rows, generated_at=None, cur=None):
+def settled_how(cid, rec, c):
+    """How a person's save, a merge or a review settled a card, in data the page turns into words (no reviewer named)."""
+    c = c or {}
+    at = str(c.get("reviewed_at") or rec.get("reviewed_at") or "")[:10] or None
+    if c.get("merge_into"):
+        return {"merged_into": c["merge_into"], "at": at}
+    d = c.get("discipline")
+    if d and d != rec.get("discipline"):
+        return {"moved_to": d, "at": at}
+    return {"kept": rec.get("discipline"), "at": at}
+
+
+def settled_cards(discipline, courses, memberships, topmap, cur, model=None, desc=None):
+    """Nothing drops silently (Sam's Commons review, 2026-12-02, #3447: KINE M1142 and M1656 appeared nowhere): the
+    active discipline's seed cards whose signals point elsewhere as a doubt card's do, but which a save, a merge or a
+    review has settled, so the doubt list leaves them out. The page names each and how it was settled."""
+    sub = {k: v for k, v in courses.items()
+           if isinstance(v, dict) and not k.startswith("_") and v.get("discipline") == discipline
+           and not v.get("discipline_source") and curated(k, v, cur)}
+    rows = classify(sub, memberships, topmap, {}, model, desc).get(discipline) or {}
+    out = []
+    for c in doubt_cards(discipline, rows):
+        out.append(dict({"id": c["id"], "title": c.get("title"), "why": c["why"]},
+                        **settled_how(c["id"], courses[c["id"]], cur.get(c["id"]))))
+    out.sort(key=lambda x: x["id"])
+    return out
+
+
+def write_doubt(discipline, rows, generated_at=None, cur=None, settled=None):
     # Second guard (issue 3447): a card with a ruling never returns to the doubt list, whatever classify() did.
     ruled = {cid for cid, c in (cur or {}).items() if isinstance(c, dict) and c.get("ruling")}
     cards = [c for c in doubt_cards(discipline, rows) if c["id"] not in ruled]
+    # A card the second guard drops is settled too: its ruling names how.
+    known = {s["id"] for s in (settled or [])}
+    settled = list(settled or []) + [{"id": c["id"], "title": c.get("title"), "why": c["why"], "kept": discipline,
+                                      "at": (str((cur or {}).get(c["id"], {}).get("reviewed_at") or "")[:10] or None)}
+                                     for c in doubt_cards(discipline, rows) if c["id"] in ruled and c["id"] not in known]
+    settled.sort(key=lambda x: x["id"])
     doc = {"_about": "The Courses List's Discipline in doubt job (#coci-lookup/list/doubt), written by "
                      "kb/_ccr_seed_recheck_dryrun.py --doubt. Each card's description points to another discipline, or "
                      "TOP alone does. A person rules on each in the List's side panel and says why; a reason marked for "
                      "similar cards is a proposed procedure (kb/ccr_procedures.json). Read-only: the ruling is the write.",
-           "schema": 1, "discipline": discipline, "cards": cards,
+           "schema": 1, "discipline": discipline, "cards": cards, "settled": settled,
            "counts": {"description": sum(1 for c in cards if "description" in c["why"]),
-                      "top_only": sum(1 for c in cards if c["why"] == ["top"])}}
+                      "top_only": sum(1 for c in cards if c["why"] == ["top"]), "settled": len(settled)}}
     with open(os.path.join(HERE, "ccr_doubt.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, sort_keys=True, ensure_ascii=False)
         f.write("\n")
@@ -246,7 +281,8 @@ def main():
     with open(os.path.join(OUT, "report.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     if args.doubt:
-        write_doubt(args.discipline, out.get(args.discipline) or {}, plan.get("_generated_at"), cur)
+        write_doubt(args.discipline, out.get(args.discipline) or {}, plan.get("_generated_at"), cur,
+                    settled_cards(args.discipline, courses, mem, topmap, cur, model, desc))
     print("seed re-check dry run:", tot)
     return 0
 

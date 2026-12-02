@@ -501,8 +501,143 @@
  ],
  "counts": {
   "description": 14,
+  "settled": 14,
   "top_only": 4
  },
  "discipline": "Kinesiology",
- "schema": 1
+ "schema": 1,
+ "settled": [
+  {
+   "at": "2026-11-28",
+   "id": "KINE M1142",
+   "moved_to": "Health",
+   "title": "First Aid and CPR",
+   "why": [
+    "description",
+    "top"
+   ]
+  },
+  {
+   "at": "2026-11-24",
+   "id": "KINE M1267",
+   "moved_to": "Physical Education Disabled Students",
+   "title": "Adapted: Beginning Stretching and Stress Reduction",
+   "why": [
+    "description",
+    "top"
+   ]
+  },
+  {
+   "at": "2026-06-13",
+   "id": "KINE M1283",
+   "merged_into": "KINE M1655",
+   "title": "Beginner Hatha Chair Yoga",
+   "why": [
+    "top"
+   ]
+  },
+  {
+   "at": "2026-11-24",
+   "id": "KINE M1481",
+   "kept": "Kinesiology",
+   "title": "Intermediate Aquatic Calisthenics",
+   "why": [
+    "top"
+   ]
+  },
+  {
+   "at": "2026-06-12",
+   "id": "KINE M1556",
+   "merged_into": "KINE M1596",
+   "title": "Fitness",
+   "why": [
+    "description"
+   ]
+  },
+  {
+   "at": "2026-11-28",
+   "id": "KINE M1568",
+   "moved_to": "Physical Education Disabled Students",
+   "title": "Low Impact Fitness",
+   "why": [
+    "description",
+    "top"
+   ]
+  },
+  {
+   "at": "2026-11-09",
+   "id": "KINE M1663",
+   "moved_to": "Nutritional Science/Dietetics",
+   "title": "Nutrition for Sports and Human Performance",
+   "why": [
+    "description"
+   ]
+  },
+  {
+   "at": "2026-06-12",
+   "id": "KINE M1732",
+   "merged_into": "ROBO M1001",
+   "title": "Robotics, Industrial - Introduction.",
+   "why": [
+    "description",
+    "top"
+   ]
+  },
+  {
+   "at": "2026-11-28",
+   "id": "KINE M1762",
+   "moved_to": "Recreation Administration",
+   "title": "Introduction to Sport and Recreation Management",
+   "why": [
+    "description"
+   ]
+  },
+  {
+   "at": "2026-11-09",
+   "id": "KINE M1765",
+   "kept": "Kinesiology",
+   "title": "Introduction to Sports Medicine",
+   "why": [
+    "top"
+   ]
+  },
+  {
+   "at": "2026-11-24",
+   "id": "KINE M1933",
+   "moved_to": "Physical Education Disabled Students",
+   "title": "Core Strengthening and Flexibility",
+   "why": [
+    "description",
+    "top"
+   ]
+  },
+  {
+   "at": "2026-11-09",
+   "id": "KINE M9020",
+   "moved_to": "Health and Safety: Noncredit",
+   "title": "Balance & Yoga for the Mature Adult",
+   "why": [
+    "description",
+    "top"
+   ]
+  },
+  {
+   "at": "2026-11-25",
+   "id": "KINE M9023",
+   "kept": "Kinesiology",
+   "title": "Body Dynamics/Aging Process-Older Adults",
+   "why": [
+    "top"
+   ]
+  },
+  {
+   "at": "2026-07-12",
+   "id": "LSKL M1040",
+   "moved_to": "Learning Assistance or Learning Skills",
+   "title": "Academic Study Skills for Student Athletes",
+   "why": [
+    "description"
+   ]
+  }
+ ]
 }
