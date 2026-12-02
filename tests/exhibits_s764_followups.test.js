@@ -11,7 +11,12 @@
 //   (2) ⭐ a credential saved since the daily build reads as reviewed at once: a person's live save reads Person (over
 //        a cohort's stamp in the reference), a cohort's live save reads Cohort, a cleared value or a flag is no review.
 //        Turns red when: loadCredOverlay stops calling liveStamp, listStatus reads only the reference's stamp, or a
-//        cohort's row outranks a person's.
+//        cohort's row outranks a person's. A title save on a MAP title (_UNCLASSIFIED::) stamps the credential it
+//        names the same way: Sam's read Person, the procedures run's Cohort.
+//   (2b) ⭐ a title Sam's saves replaced (unified_title_supersedes) folds into its successor: American Sign Language 1
+//        leaves the List and its MAP titles count under Elementary American Sign Language 1; a title his saves send
+//        two ways stays, and a procedure's supersedes folds nothing.
+//        Turns red when: listVisible stops folding, or a bot's supersedes folds a title.
 //   (3) ⭐ #exhibits and #coci-lookup/list/doubt carry Back to CPL Commons and Back to Priority List; College Data
 //        Collection still carries only the first.
 //        Turns red when: ALSO_JOBS leaves commons_front.js placeBack, or either address leaves it.
@@ -50,8 +55,39 @@ const CREDREF = { _generated_at: "2026-12-02T03:30:44Z", unified_titles: [
   { ut: "Principles of Fire and Emergency Services Safety and Survival", issuer: "California Community Colleges", raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [],
     curated_by: "ccc-bulk-s108@bot", curated_at: "2026-07-09T00:13:56Z" },
   { ut: "California Real Estate Salesperson License", issuer: "California Department of Real Estate (DRE)", raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [], curated_by: null, curated_at: null },
-  { ut: "Elementary American Sign Language 1", issuer: "California Community Colleges", raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [], curated_by: null, curated_at: null }
+  { ut: "Elementary American Sign Language 1", issuer: "California Community Colleges", raw_count: 4, raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [], curated_by: null, curated_at: null },
+  // Sam superseded it on 2026-11-01 (three of his saves name it); one older save of his still lands a MAP title on it.
+  { ut: "American Sign Language 1", issuer: "California Community Colleges", raw_count: 1, raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [],
+    curated_by: "map@rccd.edu", curated_at: "2026-07-08T22:45:14Z" },
+  // Two of his saves replace it with different titles: it stays.
+  { ut: "American Sign Language Intermediate", issuer: "California Community Colleges", raw_count: 2, raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [], curated_by: null, curated_at: null },
+  { ut: "Intermediate American Sign Language 1", issuer: "California Community Colleges", raw_count: 1, raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [], curated_by: null, curated_at: null },
+  { ut: "Intermediate American Sign Language 2", issuer: "California Community Colleges", raw_count: 1, raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [], curated_by: null, curated_at: null },
+  // A procedure's supersedes never folds a title.
+  { ut: "Medical Assistant", issuer: "California Community Colleges", raw_count: 1, raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [], curated_by: null, curated_at: null },
+  { ut: "Clinical Medical Assistant", issuer: "California Community Colleges", raw_count: 1, raw_variants: [], articulations: [], potential_colleges: [], cpl_types: [], curated_by: null, curated_at: null }
 ] };
+// The title saves on MAP's own titles (kb_curation _UNCLASSIFIED::), as the conductor read them live on 2026-12-02.
+const U = "_UNCLASSIFIED::", SAM = "slee@cccco.edu";
+const ASSIGN = [
+  { course_id: U + "AP Physics 1 & 2", value: "AP Physics", reviewed_at: "2026-10-31T16:25:09Z", reviewer_email: SAM },
+  { course_id: U + "DRE Real Estate Salesperson License (Post Jan. 2024)", value: "California Real Estate Salesperson License", reviewed_at: "2026-12-02T05:03:51Z", reviewer_email: "cer-procedure-classifier@bot" },
+  { course_id: U + "ASL 1: Beginning American Sign Language", value: "Elementary American Sign Language 1", reviewed_at: "2026-11-01T22:12:49Z", reviewer_email: SAM },
+  { course_id: U + "Credit by Exam-Elementary American Sign Language 1", value: "Elementary American Sign Language 1", reviewed_at: "2026-11-01T22:12:49Z", reviewer_email: SAM },
+  { course_id: U + "Elementary American Sign Language I ASL 001 Cx", value: "Elementary American Sign Language 1", reviewed_at: "2026-11-01T22:12:49Z", reviewer_email: SAM },
+  { course_id: U + "American Sign Language Beginner Level - Credit by Exam", value: "American Sign Language 1", reviewed_at: "2026-10-31T15:39:18Z", reviewer_email: SAM },
+  { course_id: U + "Intermediate American Sign Language I ASL 003 Cx", value: "Intermediate American Sign Language 1", reviewed_at: "2026-11-01T22:12:55Z", reviewer_email: SAM },
+  { course_id: U + "Intermediate American Sign Language II ASL 004 Cx", value: "Intermediate American Sign Language 2", reviewed_at: "2026-11-01T22:12:56Z", reviewer_email: SAM },
+  { course_id: U + "MA 101 Medical Assistant", value: "Clinical Medical Assistant", reviewed_at: "2026-11-20T05:00:00Z", reviewer_email: "cer-procedure-classifier@bot" }
+];
+const SUPERSEDES = [
+  { course_id: U + "ASL 1: Beginning American Sign Language", value: "American Sign Language 1", reviewed_at: "2026-11-01T22:12:49Z", reviewer_email: SAM },
+  { course_id: U + "Credit by Exam-Elementary American Sign Language 1", value: "American Sign Language 1", reviewed_at: "2026-11-01T22:12:49Z", reviewer_email: SAM },
+  { course_id: U + "Elementary American Sign Language I ASL 001 Cx", value: "American Sign Language 1", reviewed_at: "2026-11-01T22:12:49Z", reviewer_email: SAM },
+  { course_id: U + "Intermediate American Sign Language I ASL 003 Cx", value: "American Sign Language Intermediate", reviewed_at: "2026-11-01T22:12:55Z", reviewer_email: SAM },
+  { course_id: U + "Intermediate American Sign Language II ASL 004 Cx", value: "American Sign Language Intermediate", reviewed_at: "2026-11-01T22:12:56Z", reviewer_email: SAM },
+  { course_id: U + "MA 101 Medical Assistant", value: "Medical Assistant", reviewed_at: "2026-11-20T05:00:00Z", reviewer_email: "cer-procedure-classifier@bot" }
+];
 const P = "_CREDENTIAL_REVIEW::";
 const OVERLAY = [
   // A person's issuer save since the build: the row reads Person at once.
@@ -62,11 +98,14 @@ const OVERLAY = [
   { course_id: P + "Principles of Fire and Emergency Services Safety and Survival", field: "training_sites_override", value: "[{\"site\":\"Ben Clark Training Center\"}]", reviewed_at: "2026-12-02T05:12:00Z", reviewer_email: "sam@example.org" },
   // A cleared title (an undo) and a flag are no review.
   { course_id: P + "California Real Estate Salesperson License", field: "unified_title_override", value: "", reviewed_at: "2026-12-02T05:13:00Z", reviewer_email: "sam@example.org" },
-  { course_id: P + "Elementary American Sign Language 1", field: "list_flag", value: "2026-12-02", reviewed_at: "2026-12-02T05:14:00Z", reviewer_email: "sam@example.org" }
+  { course_id: P + "Intermediate American Sign Language 2", field: "list_flag", value: "2026-12-02", reviewed_at: "2026-12-02T05:14:00Z", reviewer_email: "sam@example.org" }
 ];
 
 function rest(url) {
-  if (/kb_curation/.test(url) && /unified_title_assignment/.test(url) && /_UNCLASSIFIED/.test(decodeURIComponent(url))) return SAVED_SINCE;
+  const u = decodeURIComponent(url);
+  if (/kb_curation/.test(url) && /field=eq\.unified_title_supersedes/.test(u) && /course_id=like\._UNCLASSIFIED/.test(u)) return SUPERSEDES;
+  if (/kb_curation/.test(url) && /field=eq\.unified_title_assignment/.test(u) && /course_id=like\._UNCLASSIFIED/.test(u)) return ASSIGN;
+  if (/kb_curation/.test(url) && /unified_title_assignment/.test(url) && /_UNCLASSIFIED/.test(u)) return SAVED_SINCE;
   if (/kb_curation/.test(url) && /_CREDENTIAL_REVIEW/.test(decodeURIComponent(url))) return OVERLAY;
   return [];
 }
@@ -162,10 +201,24 @@ function loadCommons(hash) {
   check("(2) a procedure's save since the build reads Cohort, never Person", st("Principles of Emergency Services") === "Cohort", st("Principles of Emergency Services"));
   check("(2) ⭐ a person's save outranks a cohort's stamp in the reference", st("Principles of Fire and Emergency Services Safety and Survival") === "Person",
     st("Principles of Fire and Emergency Services Safety and Survival"));
-  check("(2) a cleared value is no review", st("California Real Estate Salesperson License") === "Unreviewed", st("California Real Estate Salesperson License"));
-  check("(2) a flag is no review", st("Elementary American Sign Language 1") === "Unreviewed", st("Elementary American Sign Language 1"));
+  check("(2) ⭐ a procedure's title save on a MAP title reads Cohort, never Unreviewed (the 9:03 PM batch)",
+    st("California Real Estate Salesperson License") === "Cohort", st("California Real Estate Salesperson License"));
+  check("(2) ⭐ Sam's title saves on MAP titles read Person (Elementary American Sign Language 1)", st("Elementary American Sign Language 1") === "Person",
+    st("Elementary American Sign Language 1"));
+  check("(2) a flag is no review", st("Intermediate American Sign Language 2") === "Person" && st("Medical Assistant") === "Unreviewed",
+    st("Intermediate American Sign Language 2") + " " + st("Medical Assistant"));
   const stamp = y.X._listStamp(byUt["AP Physics"]);
   check("(2) the stamp names who and when", stamp && stamp.by === "sam@example.org" && stamp.at === "2026-12-02T05:10:00Z", JSON.stringify(stamp));
+
+  // ── (2b) a title Sam superseded folds into its successor ──
+  const vis = y.X._listVisible().map((r) => r.ut);
+  check("(2b) ⭐ American Sign Language 1, which Sam's saves replaced, no longer shows as its own row", vis.indexOf("American Sign Language 1") < 0, vis.join(" | "));
+  const eas = byUt["Elementary American Sign Language 1"];
+  check("(2b) ⭐ its MAP titles count under Elementary American Sign Language 1", vis.indexOf("Elementary American Sign Language 1") >= 0 && y.X._listRawCount(eas) === 5,
+    String(y.X._listRawCount(eas)));
+  check("(2b) a title his saves send two ways stays (American Sign Language Intermediate)", vis.indexOf("American Sign Language Intermediate") >= 0);
+  check("(2b) a procedure's supersedes folds nothing (Medical Assistant)", vis.indexOf("Medical Assistant") >= 0);
+  check("(2b) the List counts what it shows", vis.length === CREDREF.unified_titles.length - 1);
 
   // ── (3) both ways back ──
   for (const hash of ["#exhibits", "#exhibits/held", "#coci-lookup/list/doubt"]) {
