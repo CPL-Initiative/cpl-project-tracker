@@ -72,7 +72,7 @@ night's land: Ventura, Fullerton, Riverside City, Moorpark lookups; Modesto, Cer
    pushed `11871e20`; `test` green; waits on COBIx's re-verdict, then merge.
 2. **#4070 folded:** done in this checkpoint (handoff 763, *Night run (S763n)*; the night's lane, lessons and receipt
    ported). Its land PR #4071 merged (`a278214e`).
-3. **The hunt rows, #4077** (`claude/s763-collect-hunts`, `7ef97535`): 218 rows, freeing 52,783 courses, 31,055 CR rows,
+3. **The hunt rows, #4077** (`claude/s763-collect-hunts`, `7ef97535`): 218 rows, freeing 52,783 courses on its own head (about 49,065 once the daily build rebuilds it on today's main, per COBIx: #4071 and newer outcome counts move 28 rows), 31,055 CR rows,
    1,071 programs, 349 credentials, 71 addenda, 8 colleges; new since 206: Santa Monica (run 46824485307, catalog PDF
    ETIMEDOUT), Mission (2026-27 link, read from a runner), the unlanded branches (Imperial Valley 45036 rule B,
    Saddleback capture 46824695902, the eight capture-only census-wave colleges: land each or close with a pointer), the
@@ -85,6 +85,8 @@ night's land: Ventura, Fullerton, Riverside City, Moorpark lookups; Modesto, Cer
    about 618; about 2,414 courses), as Sam's delegate under his Nov 29 ruling
    (`r-elumen-guest-access-as-delegate-sam-2026-11-29`). Nothing is sent to anyone; the eLumen API email stays unsent
    (Nov 28). The hunt rows recheck 2026-12-09.
+3a. **#4077 follow-ups (COBIx, not blocking):** date `elumen_guest|Calbright College` 2026-11-28 with the note "shell not
+   read yet"; set `examples_note` only when a row has fewer than 2 examples, and show a seed's `note` under its own label.
 4a. **Santa Barbara City College through the currIQunet outline reader** (Sam ruled Keep, 2026-12-02 6:57 AM PT, relayed by
    COBIx): source `sbcc.sbcc.edu/curriculumcommittee/curricunet/` (public, no login, HTTP 200 at 6:57 AM); the "Santa
    Barbara City College Course Outline" report carries every course SLO; 1,397 Active-program courses, at 0 since #4060
