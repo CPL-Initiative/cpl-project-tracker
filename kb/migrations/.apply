@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-01_s761_subjects_college_saves.sql
-name=s761_subjects_college_saves
+file=kb/migrations/2026-12-02_s764_asl_saves.sql
+name=s764_asl_saves
