@@ -1,0 +1,130 @@
+{
+ "college": "Hartnell College",
+ "run": "46826368962",
+ "written": "2026-12-02T06:43:59Z",
+ "rule": "a checked live row restores, or is held where the base files none; then own program (a heading sharing a title word, or a generic heading on a page the address or the capture shows is the program's own; then heading_award_check), where a failing re-read is restored, or held where the base files none or the live row already holds this run; then a live row holding this run keeps its record and names no dispatch; then a supplied live run other than the filed record's is held for a person; then first difference decides: score.pass, passes_live, coverage.pass, none_placed false, higher share, arithmetic equal / unstated passing / unequal / unstated failing / incomplete; a tie keeps the re-read; no filed record keeps the new one (d-reread-keep-the-better-s683; COBIx on #3544 and #3547)",
+ "checked": [],
+ "live_runs": "not supplied",
+ "dispatch": [
+  {
+   "workflow": "program-requirements-college.yml",
+   "ref": "claude/s763n-stale-hartnell",
+   "inputs": {
+    "college": "Hartnell College",
+    "step": "reread",
+    "force": "46826368962"
+   },
+   "posts": 2,
+   "control_numbers": [
+    "43883",
+    "45096"
+   ]
+  }
+ ],
+ "carried_runs": {},
+ "counts": {
+  "reread": 2,
+  "kept": 1,
+  "restored": 0,
+  "restored_filed_pass": 0,
+  "restored_not_own_program": 0,
+  "held_for_person": 0,
+  "held_checked": 0,
+  "held_live_run": 0,
+  "new": 1,
+  "already_live": 0,
+  "kept_on_own_page": 0,
+  "plain_reread_would_lose_pass": 0,
+  "kept_by_extraction_guard": 1,
+  "run_places_none_after": 0,
+  "folder_places_none_after": 0,
+  "records_after": 95,
+  "dropped_by_filing": 0,
+  "dropped_filed_passes": 0
+ },
+ "runs": {
+  "46826368962": {
+   "base": "origin/main",
+   "base_sha": "f993163039781cee8fb2f411e292b1ecbcdd5052",
+   "decided": "2026-12-02T06:43:59Z",
+   "counts": {
+    "reread": 2,
+    "kept": 1,
+    "restored": 0,
+    "restored_filed_pass": 0,
+    "restored_not_own_program": 0,
+    "held_for_person": 0,
+    "held_checked": 0,
+    "held_live_run": 0,
+    "new": 1,
+    "already_live": 0,
+    "kept_on_own_page": 0,
+    "plain_reread_would_lose_pass": 0,
+    "kept_by_extraction_guard": 1,
+    "run_places_none_after": 0,
+    "folder_places_none_after": 0,
+    "records_after": 95,
+    "dropped_by_filing": 0,
+    "dropped_filed_passes": 0
+   },
+   "kept_by_extraction_guard": {
+    "32375": "passes_less"
+   },
+   "next_read_pays": [],
+   "dropped_by_filing": [],
+   "programs": [
+    {
+     "control_number": "43883",
+     "title": "Environmental Science",
+     "award": "A.S. T Degree",
+     "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/AST.ES/requirements-ipyf8",
+     "filed_source_url": null,
+     "filed_run": null,
+     "reread": {
+      "pass": false,
+      "passes_live": false,
+      "coverage_pass": false,
+      "none_placed": false,
+      "share": null,
+      "placed": 0,
+      "listed": 0,
+      "arithmetic": "incomplete"
+     },
+     "outcome": "new",
+     "why": "no filed record on origin/main"
+    },
+    {
+     "control_number": "45096",
+     "title": "CalGETC",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CALGETC/requirements-ipyf8",
+     "filed_source_url": "https://hartnell.catalog.prod.coursedog.com/programs/CT.CALGETC/requirements-ipyf8",
+     "filed_run": 40452134609,
+     "reread": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.994,
+      "placed": 158,
+      "listed": 159,
+      "arithmetic": "equal"
+     },
+     "filed": {
+      "pass": true,
+      "passes_live": true,
+      "coverage_pass": true,
+      "none_placed": false,
+      "share": 0.987,
+      "placed": 157,
+      "listed": 159,
+      "arithmetic": "equal"
+     },
+     "plain_reread_loses_pass": false,
+     "outcome": "kept",
+     "why": "the re-read covers more (share 0.994 against 0.987)"
+    }
+   ]
+  }
+ }
+}
