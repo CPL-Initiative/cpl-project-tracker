@@ -8,7 +8,9 @@ WHAT THIS GUARDS (each a way the count would call an M-ID ready that is not, or 
       with no category in the export are held by name, never as plain "no settled code";
   (4) a college with no subject_courses file is "college not read", and a read college missing the course is
       "course not found";
-  (5) a compare that counts fewer rows than the reads holds every M-ID, however settled;
+  (5) per M-ID (PR 14, S763; changed on purpose from "the row total must match", which held every M-ID after any
+      load): a member the reads now give text that the compare did not see holds that M-ID, however settled, and
+      only that M-ID; a member the compare saw is current; no compare at all holds every M-ID;
   (6) a strong or partial Split holds; a limited Split and Not enough text pass (a missing SLO counts against no one);
   (7) two settled codes read "splits along code" and pass;
   (8) the gzipped compare is found and preferred by its date over an older plain one;
@@ -81,7 +83,7 @@ check("(4) a read college missing the course is course not found", st("Alpha Col
 
 
 # (5)-(7): build() on injected members, courses and compare.
-def run_build(compare_doc, reads_rows, members):
+def run_build(compare_doc, reads_text, members):
     saved = (R.load_slugs, R.load_courses, R.load_map, R.newest_compare, R.sd.load, R.SCOPES, R.load_calls, R.load_state)
     R.load_slugs, R.load_courses, R.load_map = (lambda root=ROOT: SLUG_OF), (lambda root=ROOT: COURSES), (lambda root=ROOT: MAP)
     # The fixture build reads no calls and no state list: test (1) to (9) measure the person-decision path.
@@ -90,7 +92,7 @@ def run_build(compare_doc, reads_rows, members):
     R.sd.load = lambda root=ROOT: D
     R.SCOPES = {"t": {"college": "Alpha College", "code": "AED", "why": "fixture"}}
     try:
-        return R.build(members=members, members_at="fixture", reads_rows=reads_rows)["scopes"]["t"]
+        return R.build(members=members, members_at="fixture", reads_rows=15, reads_text=reads_text)["scopes"]["t"]
     finally:
         R.load_slugs, R.load_courses, R.load_map, R.newest_compare, R.sd.load, R.SCOPES, R.load_calls, R.load_state = saved
 
@@ -107,10 +109,21 @@ members = {
 cmp = {"inventory": {"rows": {"slo": 10, "objective": 5}},
        "mids": {"VOCE M3": {"cls": "Split", "level": "strong"}, "VOCE M4": {"cls": "Split", "level": "limited"},
                 "VOCE M5": {"cls": "Not enough text", "level": None}}}
-stale = run_build(cmp, 16, members)
-check("(5) a compare short of the reads holds every M-ID", stale["ready"] == 0 and stale["held"] == 6, stale["ready"])
-check("(5) ... and says why", all("not run on the current reads" in " ".join(v["reasons"]) for v in stale["by_mid"].values()))
-cur = run_build(cmp, 15, members)
+CK = R._compare_module().course_key
+AED1 = CK("Alpha College", "AED 1")
+stale = run_build(cmp, {AED1}, members)
+sb = stale["by_mid"]
+check("(5) a member read since the compare holds each M-ID it sits in",
+      all(sb[m]["ready"] is False for m in ("VOCE M1", "VOCE M2", "VOCE M3", "VOCE M4", "VOCE M5")), stale["ready"])
+check("(5) ... and says why, with the count",
+      all("not run on the current reads (1 member read since)" in " ".join(sb[m]["reasons"]) for m in ("VOCE M1", "VOCE M5")))
+check("(5) an M-ID none of whose members was read since is not held as stale",
+      not any("current reads" in r for r in sb["OLAD M1"]["reasons"]))
+seen = json.loads(json.dumps(cmp))
+seen["mids"]["VOCE M1"] = {"cls": "Not enough text", "level": None, "members_with_text": [["Alpha College", "AED 1", "t", 3, None, 0, 1]]}
+check("(5) a member the compare saw is current", run_build(seen, {AED1}, members)["by_mid"]["VOCE M1"]["ready"] is True)
+check("(5) no compare at all holds every M-ID", run_build(None, set(), members)["ready"] == 0)
+cur = run_build(cmp, set(), members)
 b = cur["by_mid"]
 check("(6) a strong split holds", b["VOCE M3"]["ready"] is False and "strong" in " ".join(b["VOCE M3"]["reasons"]))
 check("(6) a limited split passes", b["VOCE M4"]["ready"] is True)
