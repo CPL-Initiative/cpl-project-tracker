@@ -1,5 +1,5 @@
 -- cpl_memory rows for S758, Part A of Sam's Sky note of 2026-11-30: the four Subjects rule families.
--- Drafted by the rule-families worker; the conductor applies them. Not yet applied.
+-- Drafted by the rule-families worker. Applied 2026-12-01 by S761 (conductor): 4 rows live, each with a create log row.
 -- One decision row per family, Sam's words verbatim from the note; status proposed until he merges the PR.
 -- INSERT ... ON CONFLICT (slug) DO NOTHING, author 'S758 (rule families)'; each summary is 400 characters or fewer.
 -- ROLLBACK (removes the rows and their log rows):

@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 610,
+   "count": 611,
    "docs": [
     {
      "created": "2026-08-14",
@@ -1549,6 +1549,25 @@
      "title": "A failed read is not an empty result \u2014 and an optimistic write must precede its repaint",
      "type": "methodology",
      "updated": "2026-10-03"
+    },
+    {
+     "created": "2026-12-01",
+     "governs": [
+      "scripts/ci_fast_select.py",
+      ".github/workflows/js-tests.yml",
+      "tests/pages_allowlist.test.js"
+     ],
+     "path": "docs/kb-notes/methodology-a-fast-test-set-cannot-see-a-new-path.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "ci",
+      "testing",
+      "merge"
+     ],
+     "title": "A fast test set cannot see a new path, and a new CI mode needs one run per fault class",
+     "type": "methodology",
+     "updated": "2026-12-01"
     },
     {
      "created": "2026-09-11",
@@ -14249,7 +14268,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-11-30"
+     "updated": "2026-12-01"
     },
     {
      "created": "2026-11-14",
@@ -17792,8 +17811,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 711,
+   "count": 712,
    "docs": [
+    {
+     "created": "2026-12-01",
+     "governs": [],
+     "n": 762,
+     "path": "docs/session_762_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 762 handoff (from S761 SkyKittiwake, 2026-12-01: the hidden-blockers sweep, COBIx's plan, PR 1 merged)",
+     "type": null,
+     "updated": "2026-12-01"
+    },
     {
      "created": "2026-12-01",
      "governs": [],
@@ -29520,5 +29553,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1617
+ "total": 1619
 }

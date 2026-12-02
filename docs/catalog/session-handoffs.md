@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-711 document(s).
+712 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 762 | [Session 762 handoff (from S761 SkyKittiwake, 2026-12-01: the hidden-blockers sweep, COBIx's plan, PR 1 merged)](../session_762_handoff.md) | 2026-12-01 |
 | 761 | [Session 761 handoff (from S760 SkyFulmar, 2026-12-01: main green, the merge machinery on main, the Commons data moves to main)](../session_761_handoff.md) | 2026-12-01 |
 | 760 | [Session 760 handoff (from S759 SkyPetrel, 2026-12-01: the read ranking, the 377 saves applied, the merge machinery, a red main)](../session_760_handoff.md) | 2026-12-01 |
 | 759 | [Session 759 handoff (from S758 SkyShearwater, Sam's plain session of 2026-11-30: the seven falses, the merge rules, fifteen open PRs)](../session_759_handoff.md) | 2026-11-30 |

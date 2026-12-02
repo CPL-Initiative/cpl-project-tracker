@@ -1098,3 +1098,9 @@ Riverside's Colleague is the only other schedule system on file; no other colleg
 - **A family rule's diff must be restamped after every merge of `main` that moves saves.** #4008's *In the 377* column was
   written before the saves landed; after two merges of main it reads 349 in, 121 out, and four rows where the person's
   save beats the family (Crafton Hills CIS/N and HSE/N, Santa Ana SAFE, Siskiyous HOSP). A save always wins.
+
+## Moved from the lane (S761)
+
+**LIVE (#4010, #4030, S759): Sam's 377 noncredit saves** (`kb/reference/subjects_nc_saves_2026-11-30.csv`, keyed `SUBJ:<slug>|<code>|nc:<category slug>`, the band always the row's own COCI category, no TOP read, no M-ID reminted; Cabrillo `TEST` excluded, `r-cabrillo-test-not-a-subject-sam-2026-11-30`; Pierce `OLD` takes OLAD, `r-pierce-old-takes-olad-sam-2026-11-30`). Applied on Sam's word (*"Fine. Run kb/migrations/2026-11-30_s758_nc_subject_saves.sql"*): the two before-images read live and matched; Cerritos AED OLAD to VOCE and Pierce `OLD` takes OLAD (one row each); 373 rows under `subjects-nc-s758@bot`; subject rows 60 to 433. Undo: `kb/migrations/2026-11-30_s758_nc_subject_saves_rollback.sql`; receipt #4030. The S758 paragraph: verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S759)*.
+
+**The re-mint for the new joins** (`r-full-remint-for-new-joins-sam-2026-11-28`; Sam on the dry run's defaults, *"fine on defaults"*, `r-remint-dryrun-defaults-sam-2026-11-28`). The dry run (#3955, `kb/_alignment_remint_dryrun.py`) moves 346 M-IDs: NUTR to FDNT 320, AERO to MILS 9 (Fresno's Air Force ROTC), PHTC to PHOT 4, PUBR to PREL 1, TOUR to TRVL 12. The apply, #3958, merged at 18:51Z on 2026-11-28 (the rollback aborts when person rows sit on new ids).
