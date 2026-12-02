@@ -324,7 +324,14 @@ else:
     run("select wipe_u();", False, "rolls back: a function that writes a table the header does not name")
     run("-- declared-rows: public.t 2\ninsert into t values (1, 100), (11, 11) on conflict (id) do update set v = excluded.v;",
         True, "commits: an upsert counts its insert and its update; the updated row is backed up with its old value",
-        lambda db: cnt(db, "select _op || ' ' || v from t_backup_m20261201120000") == "UPDATE 1")
+        lambda db: cnt(db, "select _op || ' ' || v from t_backup_m20261201120000") == "UPDATE 1"
+        and cnt(db, "select v from t where id = 1") == "100")
+    # S765: the backup trigger returned OLD on UPDATE, so Postgres wrote the old row back and a guarded UPDATE did
+    # nothing while its count and backup said it ran (#4090's ASL save). The live row must take the new value.
+    run("-- declared-rows: public.c 1\nupdate c set title = 'y' where subj = 'MATH' and title = 'x';", True,
+        "commits: a guarded UPDATE changes the live row (the backup trigger returns NEW on UPDATE), and backs up the old",
+        lambda db: cnt(db, "select title from c where subj = 'MATH'") == "y"
+        and cnt(db, "select _op || ' ' || title from c_backup_m20261201120000") == "UPDATE x")
     run("-- declared-rows: public.t 5\ninsert into t select g, g from generate_series(11, 15) g;", True,
         "commits: an insert-only file; its empty backup table is dropped",
         lambda db: cnt(db, "select to_regclass('t_backup_m20261201120000')") == "")

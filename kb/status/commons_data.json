@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-02T20:05:11Z",
+ "written_at": "2026-12-02T21:48:56Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -18769,7 +18769,8 @@
       "on": "2026-11-20"
      }
     ],
-    "hunted": false
+    "hunted": false,
+    "hunt_row": true
    },
    {
     "slug": "grossmont",
@@ -18791,7 +18792,8 @@
       "on": "2026-11-20"
      }
     ],
-    "hunted": false
+    "hunted": false,
+    "hunt_row": true
    },
    {
     "slug": "southwestern",
@@ -18849,7 +18851,8 @@
       "on": "2026-11-20"
      }
     ],
-    "hunted": false
+    "hunted": false,
+    "hunt_row": true
    },
    {
     "slug": "ohlone",
@@ -18898,7 +18901,8 @@
       "on": "2026-11-20"
      }
     ],
-    "hunted": false
+    "hunted": false,
+    "hunt_row": true
    },
    {
     "slug": "el_camino",
@@ -18910,7 +18914,8 @@
     "filed_file": null,
     "still_taught": [],
     "answered": [],
-    "hunted": false
+    "hunted": false,
+    "hunt_row": true
    },
    {
     "slug": "fullerton",
@@ -18922,13 +18927,14 @@
     "filed_file": null,
     "still_taught": [],
     "answered": [],
-    "hunted": false
+    "hunted": false,
+    "hunt_row": true
    }
   ],
   "open": 0,
   "done": 4,
   "hunted": 0,
-  "set_aside": 2,
+  "on_hunt_list": 6,
   "local_courses": 345,
   "local_courses_open": 0,
   "still_taught_total": 12,
