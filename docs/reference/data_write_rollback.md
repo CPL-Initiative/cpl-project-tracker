@@ -82,6 +82,41 @@ database reports them.
 
 `tests/supabase_migrate_test.py` runs each case against a real Postgres (CI's runner starts one).
 
+## An add-only load declares a maximum (Sam, 2026-12-01)
+
+Sam, relayed by COBIx at 2:59 PM PT: *"An INSERT-only load declares a `max` row count, and the runner accepts any count
+from 0 up to that max. The receipt lists every skipped row and why ... Rows past the max go to a flagged holding table,
+not the live table. Every other migration (deletes, overwrites and updates) keeps exact counts."* Without it, one save
+a person makes between the dry run and the apply rolls a whole `ON CONFLICT DO NOTHING` load back.
+
+- **The header.** `-- declared-rows: public.subjects 148 max`. Allowed only for a file that only inserts: the runner
+  refuses `max` beside UPDATE, DELETE, MERGE, TRUNCATE, DROP, ALTER, `ON CONFLICT DO UPDATE`, a DO block, a function
+  body or CALL, and each INSERT into the table must end `on conflict (<key columns>) do nothing`. Those columns are the
+  key the receipt names rows by; a file without a readable conflict target is refused, never guessed at.
+- **Skipped rows.** The runner adds two row triggers on the table for its one transaction, created after its `begin;`
+  and dropped before its `commit;`, so no other session ever fires them. BEFORE INSERT records each proposed key and
+  whether a row with that key is already present; AFTER INSERT records each inserted key. Skipped = proposed minus
+  inserted, each with the reason `key already present`. The file needs no RETURNING: the receipt's `load` block
+  (`max`, `loaded`, `inserted`, `skipped`, `overflow`) is the transaction's last result. `CREATE TRIGGER` holds a
+  SHARE ROW EXCLUSIVE lock on the table until the transaction ends, as the backup trigger already does: a curator's
+  save to that table waits for the load, then proceeds.
+- **Rows past the max** go to `public.load_overflow` (load name, version, file, table, key, the row as jsonb, reason
+  `over_declared_max`), never to the live table: the BEFORE trigger counts the rows that would insert and returns
+  NULL for each one past N. A person or a bot promotes them later by a normal reviewed load with its own counts. Until
+  `kb/migrations/2026-12-01_s761_load_overflow.sql` is applied, a load that goes past its max rolls back whole.
+- **A computed load orders by its key.** An `INSERT ... SELECT` under `max` ends its SELECT with `ORDER BY` the
+  conflict key, so which rows load and which go to `load_overflow` is reproducible (COBIx on #4061).
+- **A table the file creates is filled by a second file.** The nets back up and count only tables that existed before
+  the file, so a declared count on a table the same file creates fails at the apply; the lint below fails it at review.
+- **Before merge.** `tests/migration_declared_rows_test.py` (a lints step) counts the literal VALUES rows per table on
+  the runner's own blanking: over a `max` fails, as a wrong header; different from an exact N fails in a file that
+  only inserts. An INSERT ... SELECT is computed: it declares `max` and names its dry-run receipt
+  (`-- requires-check-receipt:`), and its rows past the max are diverted at the apply.
+- **At the nets.** A `max` table must show no update or delete, at most N inserts, and as many inserts as the runner's
+  trigger saw (a write with triggers off rolls back); `load_overflow` may hold exactly the rows the runner diverted,
+  and any other write there is an undeclared write. **The undo** is the cohort delete by the keys under
+  `load.inserted`; the held rows stay in `load_overflow` until a reviewed load promotes them.
+
 ## Boundaries
 
 - **`cpl_memory` rows are never rolled back by delete** — supersede, or file

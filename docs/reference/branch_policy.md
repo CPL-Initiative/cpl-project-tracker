@@ -245,7 +245,9 @@ The safety nets every data write carries:
   `<table>_backup_m<version>` before the row changes (a trigger it adds for the one transaction).
 - **A declared row count.** The migration names each table it writes and the rows it touches there in all,
   `-- declared-rows: <schema.table> <N>`; the runner rolls the whole migration back when a count differs, or when a
-  table the header does not name was written.
+  table the header does not name was written. An add-only load declares `<schema.table> <N> max` instead: 0 to N
+  load, each skipped key is named on the receipt, and rows past N go to `public.load_overflow` (Sam, 2026-12-01,
+  relayed by COBIx; [`data_write_rollback`](data_write_rollback.md#an-add-only-load-declares-a-maximum-sam-2026-12-01)).
 - **An undo line.** The receipt carries the line that restores the rows from the backup table (and, for an insert,
   the cohort delete), per [`data_write_rollback`](data_write_rollback.md).
 - **The hard stops**, rolled back at apply whatever the review said: dropping or truncating a table that existed

@@ -1,2 +1,2 @@
-file=kb/migrations/2026-12-01_s761_course_outcomes_flags.sql
-name=s761_course_outcomes_flags
+file=kb/migrations/2026-12-01_s761_load_overflow.sql
+name=s761_load_overflow
