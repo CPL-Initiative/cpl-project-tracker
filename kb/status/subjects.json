@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 756,
-  "moniker": "SkyTern",
+  "session": 762,
+  "moniker": "SkyShearwater",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_757_handoff.md",
+  "handoff": "docs/session_763_handoff.md",
   "calls": [
     {
       "title": "The noncredit subject title list",
@@ -62,13 +62,17 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-11-30T00:28:23Z",
+  "written_at": "2026-12-02T02:04:49Z",
   "project": "subjects",
   "next_step": {
-    "title": "Confirm the picks after the re-mint",
-    "text": "The next build should show all 1,663 of COBI's common-subject picks applying; then file COBIx's titles and the rest of his list. Sam's three CTE remint intents are recorded and wait for their dry run."
+    "title": "Check the Subjects sync",
+    "text": "Confirm the nightly Subjects sync carries the 148 saves into the decisions file and the held list drops by about 51; plan PR A then moves the Accounting codes."
   },
   "changes": [
+    {
+      "at": "2026-12-02T01:18:22Z",
+      "text": "Sam's 148 Subjects saves merged and loaded live, none skipped (#4057)."
+    },
     {
       "at": "2026-11-29T22:20:00Z",
       "text": "Sam's three CTE remint intents and two rules were recorded, not applied: Family and Consumer Sciences M1020 to Child Development, Biology M1022 to Dental, and Health M1157's credit courses to Nursing."

@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-01T17:20:25Z",
-  "session": 760,
-  "moniker": "SkyFulmar",
+  "written_at": "2026-12-02T02:04:44Z",
+  "session": 762,
+  "moniker": "SkyShearwater",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_761_handoff.md",
+  "handoff": "docs/session_763_handoff.md",
   "next_step": {
     "title": "The plan's remaining rows",
-    "text": "#4061 (PR 18), #4057 (PR S, 148 Subjects saves live), #4063 (PR C1) and #4064 (PR C2) merged on 2026-12-02. Next from COBIx's plan: PR 14, PR 19, PR 20, then PR 2 onward; PR 4 carries the Los Rios SLO read."
+    "text": "PR 14, PR 19, PR 20, then PR 2 onward from COBIx's plan; PR 4 carries the Los Rios SLO read, committed to its branch."
   },
   "calls": [
     {
@@ -337,6 +337,18 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-02T00:35:54Z",
+      "text": "The runner change merged (#4061): an add-only load declares a max, and rows past it go to a holding table, now live."
+    },
+    {
+      "at": "2026-12-02T01:18:22Z",
+      "text": "Sam's 148 Subjects saves merged and loaded live, none skipped (#4057)."
+    },
+    {
+      "at": "2026-12-02T01:21:09Z",
+      "text": "The Commons shows what Sam already ruled, and every card reads done of total (#4063, #4064)."
+    },
     {
       "at": "2026-12-01T16:23:00Z",
       "text": "Irvine Valley's stale reread merged: 11 new records and 13 rows replaced, receipts with their undo lines (#4037)."
@@ -1335,6 +1347,13 @@
     },
     {
       "day": "2026-12-01",
+      "active": 20282,
+      "complete": 15739,
+      "colleges": 118,
+      "gaps_noted": 2093
+    },
+    {
+      "day": "2026-12-02",
       "active": 20282,
       "complete": 15739,
       "colleges": 118,
