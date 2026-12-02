@@ -29,6 +29,8 @@
   var ROUTING_MODEL = 'claude-haiku-4-5-20251001';
   var MAX_TOKENS = 256;                     // routing JSON is small
   var STORAGE_KEY = 'cpl_quickstart_last';  // last user input (for /reuse niceties)
+  // The one sentence the box shows when neither the router nor its directory finds a place.
+  var NO_PLACE = 'No page matches that yet. Try a tab or project name, or sign in to ask in your own words.';
 
   // Tabs known to the router — keep in sync with VALID_TABS in CPL_Dashboard.html (~line 13091).
   var TABS = [
@@ -362,8 +364,10 @@
       activeIdx = -1;
     }
     function refreshSuggest() {
-      var q = (input.value || '').trim();
-      activeSuggestions = matchSuggestions(directory, q, 6);
+      showSuggestions(matchSuggestions(directory, (input.value || '').trim(), 6));
+    }
+    function showSuggestions(list) {
+      activeSuggestions = list || [];
       if (!activeSuggestions.length) { closeSuggest(); return; }
       suggestList.innerHTML = '';
       activeSuggestions.forEach(function (s, i) {
@@ -446,9 +450,33 @@
           resetBox();
         }, 350);
       } catch (e) {
-        setStatus(e.message || 'Sorry — could not route that. Try rephrasing.', 'error');
+        // Signed out, the drafting proxy refuses (Sam's Commons review, 2026-12-02: a red proxy error showed). The
+        // box answers from its own directory instead, or in one plain sentence; no error text and no red.
         input.disabled = false;
+        var hits = localMatches(q);
+        if (hits.length) {
+          showSuggestions(hits);
+          setStatus('Pick one of these places.', '');
+        } else {
+          setStatus(NO_PLACE, '');
+        }
       }
+    }
+    // The directory's own answer to a typed request: the whole phrase first; else the places whose name or description
+    // hold the most of its words (three letters or more, less the asking words), a word in the name counting twice.
+    var ASKING = {show: 1, the: 1, and: 1, for: 1, with: 1, what: 1, where: 1, find: 1, open: 1, take: 1, want: 1, need: 1, see: 1, about: 1, please: 1, can: 1, you: 1, our: 1};
+    function localMatches(q) {
+      var hits = matchSuggestions(directory, q, 6);
+      if (hits.length) return hits;
+      var words = String(q || '').toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length >= 3 && !ASKING[w]; });
+      if (!words.length) return [];
+      return directory.map(function (e, i) {
+        var label = e.label.toLowerCase(), score = 0;
+        words.forEach(function (w) { score += label.indexOf(w) >= 0 ? 2 : e.searchable.indexOf(w) >= 0 ? 1 : 0; });
+        return {e: e, score: score, i: i};
+      }).filter(function (x) { return x.score > 0; })
+        .sort(function (a, b) { return b.score - a.score || a.i - b.i; })
+        .slice(0, 6).map(function (x) { return x.e; });
     }
 
     input.addEventListener('input', refreshSuggest);
