@@ -33,12 +33,14 @@ college in state gap with its gap, the gaps ranked largest first after the colle
 rows yet; --next still takes one college a night. A queue.json verdict holds a college only
 when no read of it is filed: once a read is filed, the files outrank the note.
 
-BACK OFF A REREAD THAT GAINED NOTHING (PR 20 of COBIx's plan, S763; S761 lesson 23, "read the stored counts before
-building new ones"). A loaded college with a gap is offered a reread every night. When its newest complete read found
-no course with SLOs that its earlier complete reads lacked (read from the filed reads' own rows, reread_gains()), the
-offer is withheld for BACKOFF_DAYS after that read, then expires; a newer filed read ends it sooner. The row stays in
-state gap and says why and until when. On 2026-12-02 it backed off Norco, Moreno Valley and Riverside City (RCCD's
-second read, Nov 14, found 1,605 courses with SLOs, all in the first) and Chabot (Nov 19).
+A REREAD THAT FOUND NOTHING NEW RANKS LOWER, AND NEVER WAITS (PR 20 of COBIx's plan, S763; Sam, 2026-12-02:
+"We don't want any rules that cause sources to go silent or dormant or on hold and then forgotten"). A loaded college
+with a gap keeps its nightly reread offer. reread_gains() reads each college's own rows (named_by) in its complete
+reads, and each read's stored summary (pages read, pages not HTTP 200): a course counts once per kind (SLO, objective)
+on kb/course_key.py's key. When the newest healthy reread found no (course, kind) its earlier reads lacked, the college
+ranks behind the gap colleges whose last reread found something, and its row says so with the runs and counts. Three
+such rereads in a row add "a source hunt is due". A read with pages not HTTP 200, no pages, or nothing parsed is a read
+fault: its row says so, and it is never ranked lower. Nothing here holds a college or sets a date.
 
 Each college gets one state, in this order: done, gap (loaded, Active courses left), a verdict
 from queue.json (no read filed), load (a complete read is filed and not loaded), reading (part
@@ -56,7 +58,6 @@ Usage, from the repo root:
 from __future__ import annotations
 
 import argparse
-import datetime as dt
 import glob
 import importlib.util
 import json
@@ -72,7 +73,7 @@ PAGES_PER_PART = 400        # a slice of about 40 minutes at the census's 3 s be
 TRIAL_PAGES = 12
 ACTIONS = ("load", "reading", "reindex", "read", "trial", "index", "gap")
 VERDICTS = {"none", "held", "parser"}
-BACKOFF_DAYS = 30
+HUNT_AFTER = 3              # rereads in a row that found nothing new before the row asks for a source hunt
 CCCD = "catalog.cccd.edu"
 
 
@@ -177,11 +178,21 @@ def filed(root=KB):
     return reads, trials
 
 
+def _course_key_mod():
+    spec = importlib.util.spec_from_file_location("course_key", os.path.join(KB, "course_key.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def reread_gains(root=KB):
-    """Slug -> its newest complete read and what it gained: {run, at, reads, courses, gain, earlier}. courses counts the
-    course codes the read's rows printed SLOs for; gain counts those no earlier complete read of the slug printed.
-    Read from the filed reads (kb/course_outcomes/<host>/read_*.json), never from a list kept here. A read is
-    complete when every part is filed and marked complete; trials and queue.json's never_load runs are left out."""
+    """Slug -> what its complete reads found, newest last: {reads: [{run, at, pages, not_200, found, new}], zero_streak,
+    fault}. found counts the (course key, kind) pairs the slug's own rows (named_by, or every row when a read names no
+    college per row) printed SLOs or objectives for; new counts those no earlier complete read of the slug printed.
+    pages and not_200 come from each part's stored summary. zero_streak counts the newest healthy rereads in a row that
+    found nothing new; fault names what is wrong with the newest read, or None. Read from the filed reads, never from a
+    list kept here; trials and queue.json's never_load runs are left out."""
+    ck = _course_key_mod()
     void = {str(k) for k in never_load(root)}
     runs = {}
     for path in glob.glob(os.path.join(root, "course_outcomes", "*", "read_*.json")):
@@ -191,48 +202,75 @@ def reread_gains(root=KB):
         run = str(d.get("run"))
         if run in void:
             continue
-        r = runs.setdefault(run, {"slugs": set(), "codes": set(), "at": d.get("at") or "", "of": d.get("of"), "done": set()})
+        r = runs.setdefault(run, {"slugs": set(), "rows": [], "at": d.get("at") or "", "of": d.get("of"), "done": set(),
+                                  "pages": 0, "not_200": 0})
         r["slugs"].update(x.strip() for x in str(d.get("slugs") or "").split(",") if x.strip())
-        r["at"] = min(r["at"], d.get("at") or r["at"]) or (d.get("at") or "")
+        if d.get("at") and (not r["at"] or d["at"] < r["at"]):
+            r["at"] = d["at"]
         if d.get("complete"):
             r["done"].add(d.get("part"))
-        for row in d.get("rows") or []:
-            if row.get("outcomes") and row.get("code"):
-                r["codes"].add(row["code"])
+        sm = d.get("summary") or {}
+        r["pages"] += int(sm.get("read") or 0)
+        r["not_200"] += int(sm.get("status_not_200") or 0)
+        r["rows"].extend(d.get("rows") or [])
     by_slug = {}
     for run, r in runs.items():
-        if not r["of"] or len(r["done"]) != r["of"]:
-            continue
-        for s in r["slugs"]:
-            by_slug.setdefault(s, []).append((r["at"], run))
+        if r["of"] and len(r["done"]) == r["of"]:
+            for s in r["slugs"]:
+                by_slug.setdefault(s, []).append((r["at"], run))
     out = {}
     for s, lst in by_slug.items():
         lst.sort()
-        at, run = lst[-1]
-        earlier = set()
-        for _a, k in lst[:-1]:
-            earlier |= runs[k]["codes"]
-        codes = runs[run]["codes"]
-        out[s] = {"run": run, "at": at, "reads": len(lst), "courses": len(codes), "gain": len(codes - earlier),
-                  "earlier": [k for _a, k in lst[:-1]]}
+        mine = {}
+        for _at, run in lst:
+            mine[run] = [row for row in runs[run]["rows"]
+                         if not row.get("named_by") or s in (row.get("named_by") or [])]
+        keyer = ck.Keyer({ck.raw_key(row.get("code")) for rows in mine.values() for row in rows})
+        seen, reads = set(), []
+        for at, run in lst:
+            found = set()
+            for row in mine[run]:
+                k = keyer.key(ck.raw_key(row.get("code")))
+                if not k:
+                    continue
+                if row.get("outcomes"):
+                    found.add((k, "slo"))
+                if row.get("objectives"):
+                    found.add((k, "objective"))
+            new = found - seen
+            seen |= found
+            reads.append({"run": run, "at": at, "pages": runs[run]["pages"], "not_200": runs[run]["not_200"],
+                          "found": len(found), "new": len(new)})
+        newest = reads[-1]
+        fault = ("%d pages not HTTP 200" % newest["not_200"] if newest["not_200"]
+                 else "no pages read" if not newest["pages"]
+                 else "no SLO or objective parsed from %d pages" % newest["pages"] if not newest["found"] else None)
+        streak = 0
+        for x in reversed(reads[1:]):
+            if x["new"] or x["not_200"] or not x["pages"] or not x["found"]:
+                break
+            streak += 1
+        out[s] = {"reads": reads, "zero_streak": streak, "fault": fault}
     return out
 
 
-def backoff(g, today):
-    """(until, why) when a gap college's reread is withheld, else None: two or more complete reads, the newest gained no
-    course with SLOs, and BACKOFF_DAYS have not passed since it."""
-    if not g or g["reads"] < 2 or g["gain"] > 0 or not g["at"]:
+def reread_note(g):
+    """(rank_lower, hunt, words) for a gap college with a reread to offer, from reread_gains(); None when nothing to say."""
+    if not g:
         return None
-    try:
-        read_on = dt.date.fromisoformat(g["at"][:10])
-    except ValueError:
+    n = g["reads"][-1]
+    if g["fault"]:
+        return False, False, "its newest read (run %s) shows a read fault, %s: look at the read; it is not ranked lower" % (
+            n["run"], g["fault"])
+    if not g["zero_streak"]:
         return None
-    until = read_on + dt.timedelta(days=BACKOFF_DAYS)
-    if today >= until:
-        return None
-    return until.isoformat(), ("backed off until %s: its newest reread (run %s, %s) printed SLOs for %d courses, none "
-                               "new over run%s %s" % (until.isoformat(), g["run"], read_on.isoformat(), g["courses"],
-                                                      "s" if len(g["earlier"]) > 1 else "", ", ".join(g["earlier"])))
+    z = g["zero_streak"]
+    words = ("its last %s found nothing new (newest run %s, %s: SLOs or objectives on %d of its course kinds, all in "
+             "earlier reads); it ranks behind the colleges whose last reread found something" % (
+                 "reread" if z == 1 else "%d rereads" % z, n["run"], (n["at"] or "undated")[:10], n["found"]))
+    if z >= HUNT_AFTER:
+        words += "; a source hunt is due (%d rereads in a row found nothing new)" % z
+    return True, z >= HUNT_AFTER, words
 
 
 def indexes(root=KB):
@@ -356,7 +394,7 @@ def trigger(kind, slug, codes, host=None, index=None, trial=False, report=None):
     return "kb/course_outcomes/.run", lines
 
 
-def queue(root=KB, today=None):
+def queue(root=KB):
     arts = articulations(root)
     folders = colleges(root)
     cen, census_file = census(root)
@@ -368,7 +406,6 @@ def queue(root=KB, today=None):
     live, read_at = live_counts(root)
     none_printed = prints_no_slos(root)
     gains = reread_gains(root)
-    today = today or dt.date.today()
     out = []
     for name, n in arts.items():
         folder = folders.get(name)
@@ -396,10 +433,10 @@ def queue(root=KB, today=None):
                     row["trigger"] = trigger("read", slug, row["courses"], index=idx[where]["path"])
                 else:
                     row["why"] += "; no reread to offer: " + (where if kind is None else "no course index for %s names it" % where)
-                held = backoff(gains.get(slug), today) if row["trigger"] else None
-                if held:
-                    row.update(trigger=None, backoff_until=held[0])
-                    row["why"] += "; " + held[1]
+                note = reread_note(gains.get(slug)) if row["trigger"] else None
+                if note:
+                    row.update(nothing_new=note[0], hunt=note[1])
+                    row["why"] += "; " + note[2]
             continue
         if slug in notes and not reads.get(slug):
             v = notes[slug]
@@ -462,10 +499,11 @@ def queue(root=KB, today=None):
 
 def todo(rows, skip=()):
     """The actions, in order: the colleges with no rows yet by articulations (Sam, 2026-11-01), then the loaded
-    colleges with a gap, largest gap first (those with a reread to offer before those without)."""
+    colleges with a gap, largest gap first: those with a reread to offer, then those whose last reread found nothing
+    new (PR 20: lower, never held), then those with no reread to offer."""
     act = [r for r in rows if r["state"] in ACTIONS and r["slug"] not in skip]
     first = [r for r in act if r["state"] != "gap"]
-    gaps = sorted((r for r in act if r["state"] == "gap"), key=lambda r: (r["trigger"] is None, -r["gap"], r["college"]))
+    gaps = sorted((r for r in act if r["state"] == "gap"), key=lambda r: (r["trigger"] is None, bool(r.get("nothing_new")), -r["gap"], r["college"]))
     return first + gaps
 
 
