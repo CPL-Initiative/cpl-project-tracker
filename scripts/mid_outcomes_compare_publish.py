@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Keep one outcomes comparison in the tree (PR 14 of COBIx's plan, S763).
 
-mid-outcomes-compare.yml now runs nightly and after each outcomes load, and each run writes about 1 MB
-(kb/status/mid_outcomes_compare_<date>.json.gz plus its .md). kb/_mid_readiness.py reads only the newest, so after a
+mid-outcomes-compare.yml now runs nightly and after each successful outcomes load, and each run writes about 1.5 MB
+(kb/status/mid_outcomes_compare_<date>.json.gz plus its .md; 1.48 MB on 2026-12-02). The bound: the tree holds one
+report; history grows by one report per run that changed something, so at most one per successful load plus the
+nightly run (runs on main are serialized by one concurrency group, and a run that changed nothing commits nothing). kb/_mid_readiness.py reads only the newest, so after a
 run this script:
   - drops the new report when its M-ID records and inventory equal the previous report's (nothing to commit), and
   - otherwise removes every older dated report, so the tree holds the newest alone (git history keeps the rest).
 A report in PINNED is read by name elsewhere and stays.
 
 Usage: python3 scripts/mid_outcomes_compare_publish.py [--root DIR]
-Prints what it kept and removed; it runs no git command (the workflow stages with `git add -A kb/status`).
+Prints what it kept and removed; it runs no git command (the workflow stages with
+`git add -A -- 'kb/status/mid_outcomes_compare_*'`, so the removals are staged too).
 """
 import argparse
 import gzip

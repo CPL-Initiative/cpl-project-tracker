@@ -90,7 +90,7 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
   click(x, job(x, "held").querySelector(".cmf-job-dv"));
   await settle();
   const marks = Array.from(x.d.querySelectorAll("#cmf-bar .cmf-ruled"));
-  check("(R2) ⭐ the ruled rows in Detailed View carry Sam ruled Dec 1, waiting for COBI to apply", marks.length >= N && N >= 1 && marks.every((m) => txt(m) === "Sam ruled Dec 1, waiting for COBI to apply."), marks.length + " " + txt(marks[0]));
+  check("(R2) ⭐ the ruled rows in Detailed View carry Sam ruled Dec 1, waiting for COBI to apply", marks.length === N && N >= 1 && marks.every((m) => txt(m) === "Sam ruled Dec 1, waiting for COBI to apply."), marks.length + " " + txt(marks[0]));
   check("(R2) ⭐ each marker links its source, and the link passes safeHref", marks.length && marks.every((m) => { const a = m.querySelector("a"); return a && safeHref(a.getAttribute("href")); }));
   const unruled = Array.from(x.d.querySelectorAll("#cmf-bar tbody tr[data-item]")).filter((tr) => !tr.querySelector(".cmf-ruled")).map((tr) => tr.getAttribute("data-item")).sort();
   check("(R2) the two rows with no ruling are CCSF's HLTH and Berkeley City's MMDI", unruled.join(",") === "HLTH,MMDI", unruled.join(","));

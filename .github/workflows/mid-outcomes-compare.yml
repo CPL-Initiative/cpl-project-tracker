@@ -25,7 +25,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: mid-outcomes-compare-${{ github.event_name == 'workflow_dispatch' && github.ref || 'main' }}
+  # One group per branch name: a dispatch on main, the nightly run and a load-triggered run all queue as "main".
+  group: mid-outcomes-compare-${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'main' }}
   cancel-in-progress: false
 
 jobs:

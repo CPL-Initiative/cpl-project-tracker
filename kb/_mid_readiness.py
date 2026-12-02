@@ -29,7 +29,9 @@ THE GATE, three tests per M-ID:
      kb/status/mid_outcomes_compare_<date>.json saw outcome text for every member the committed reads under
      kb/course_outcomes/ now give text (one copy of that reader: the compare's outcome_rows_from_files and
      build_courses). A load at another college no longer holds this M-ID; a load that reaches one of its members does,
-     until the nightly compare runs. Before S763 the gate asked the whole row total to match, so every load held all. A strong or partial Split there holds the M-ID until a person answers it; no answer
+     until the nightly compare runs. Before S763 the gate asked the whole row total to match, so every load held all.
+     KNOWN MISS: the rule sees only a member that newly has text. A member whose text was edited, or whose text was
+     removed, after the compare reads as current until the next compare runs (nightly and after each load). A strong or partial Split there holds the M-ID until a person answers it; no answer
      store exists yet, so every such split holds. Not enough text and a limited split pass: a missing SLO counts
      against no one, and an SLO never decides alone (Sam, 2026-11-09, on #2962).
 

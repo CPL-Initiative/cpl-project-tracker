@@ -86,7 +86,8 @@ check("(4) the readiness and outline-hunt files are rebuilt after the publish an
       wf.index("scripts/mid_outcomes_compare_publish.py") < wf.index("python3 kb/_mid_readiness.py")
       < wf.index("python3 kb/_outline_hunt.py") < wf.index("git add kb/status/mid_readiness.json kb/status/outline_hunt.json")
       < wf.index("git commit"))
-check("(4) a scheduled or load-triggered run reads and pushes main", wf.count("&& github.ref_name || 'main'") == 1 and "&& github.ref || 'main'" in wf)
+check("(4) every run on main shares one concurrency group", "github.ref_name || 'main' }}" in wf.split("concurrency:")[1].split("jobs:")[0])
+check("(4) a scheduled or load-triggered run reads and pushes main", wf.count("&& github.ref_name || 'main'") == 2 and "&& github.ref || 'main'" in wf)
 
 print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))
 sys.exit(1 if FAILS else 0)
