@@ -144,6 +144,11 @@ def faults(q, root=ROOT, parts=None):
     if isinstance(ns, dict):
         text(ns.get("title"), "next_step.title")
         text(ns.get("text"), "next_step.text")
+        # No typed-in figures (CLAUDE.md, Collection rules): the title shows bare as a card's "Next:" line, beside the
+        # live count it would contradict by morning (S764: "Name the 4 held titles" beside the 7 the Priority List
+        # counted). A count belongs to the view that computes it; the text may cite one "as of" with its source.
+        need(not re.search(r"\d", ns.get("title") or ""),
+             "next_step.title carries a figure; name the work and let its view count it (put an 'as of' figure in next_step.text)")
     calls = q.get("calls")
     need(isinstance(calls, list), "calls must be a list (empty when nothing waits on Sam)")
     for i, c in enumerate(calls if isinstance(calls, list) else []):

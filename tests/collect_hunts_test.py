@@ -8,7 +8,7 @@ WHAT THIS GUARDS:
   (2) a read fault reaches it as outline_read_fault with the read's run and date;
   (3) a census skip carries its census date and a recheck date RECHECK_DAYS later; a verdict carries its `on`;
   (4) every row names an owner and carries at most three examples, and the rows rank by what they free;
-  (5) a quiet trial (pages answer, print nothing) is a hunt row for Sky, rechecked the next nightly.
+  (5) a quiet trial (pages answer, print nothing) is a hunt row for COBI (reader fix), rechecked the next nightly.
 
 Run from repo root: python3 tests/collect_hunts_test.py
 """
@@ -71,8 +71,8 @@ check("(3) a census skip carries its census date and a recheck 7 days later",
 check("(3) a verdict carries its own date", by["Verdict C"]["found_on"] == "2026-11-01" and by["Verdict C"]["recheck_on"] == "2026-11-08")
 check("(3) a gap college with a reread to offer and nothing to say is no hunt row", "Fine C" not in by)
 q = by.get("Quiet C") or {}
-check("(5) a quiet trial is a hunt row for Sky, rechecked the next nightly, never an undated verdict ask (COBIx on #4077)",
-      q.get("kind") == "outline_trial_quiet" and q.get("owner") == "Sky (reader fix)" and q.get("recheck_on") == "2026-12-01"
+check("(5) a quiet trial is a hunt row for COBI (reader fix), rechecked the next nightly, never an undated verdict ask (COBIx on #4077)",
+      q.get("kind") == "outline_trial_quiet" and q.get("owner") == "COBI (reader fix)" and q.get("recheck_on") == "2026-12-01"
       and "queue.json" not in q.get("reason", ""), q)
 check("(4) every row names an owner and at most three examples",
       all(r["owner"] and len(r["examples"]) <= 3 for r in doc["rows"]), [(r["college"], r["owner"], r["examples"]) for r in doc["rows"]])
