@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 227,
+  "rows": 225,
   "frees": 49065,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -11,7 +11,7 @@
    "courses": 49065,
    "credentials": 349,
    "other": 345,
-   "programs": 1099
+   "programs": 1022
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -54,10 +54,6 @@
     "rows": 1,
     "frees": 71
    },
-   "programs_rule_a_recall": {
-    "rows": 3,
-    "frees": 80
-   },
    "programs_finder_not_found": {
     "rows": 4,
     "frees": 92
@@ -97,6 +93,10 @@
    "programs_ccsf_held": {
     "rows": 1,
     "frees": 6
+   },
+   "programs_rule_a_recall": {
+    "rows": 1,
+    "frees": 3
    },
    "programs_read_failed": {
     "rows": 1,
@@ -2504,34 +2504,6 @@
    "key": "outline_reread|West Los Angeles College"
   },
   {
-   "area": "programs",
-   "id": "hunt-programs-rulea-hartnell",
-   "key": "hunt-programs-rulea-hartnell",
-   "kind": "programs_rule_a_recall",
-   "college": "Hartnell College",
-   "source": "Rule A heading check, claude/s763n-stale-hartnell",
-   "reason": "rule A heading recall under floor: the Coursedog program code (CT., AS., AA., AST., AAT.) in the page title or URL is the award",
-   "examples": [
-    "03539",
-    "17977"
-   ],
-   "found_on": "2026-12-02",
-   "owner": "COBI",
-   "recheck_on": "2026-12-03",
-   "frees": {
-    "n": 33,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
-  },
-  {
    "kind": "outline_reread",
    "college": "Solano Community College",
    "source": "Course outlines (SLOs and objectives)",
@@ -2645,35 +2617,6 @@
    "pillar": "Build",
    "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky",
    "examples_note": "no examples on file yet"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-rulea-citrus",
-   "key": "hunt-programs-rulea-citrus",
-   "kind": "programs_rule_a_recall",
-   "college": "Citrus College",
-   "source": "Rule A heading check, claude/s763n-lookup-citrus",
-   "reason": "rule A heading recall under floor: the award reads 'A.A- T Degree' or 'A.S. T Degree' and the h1 'ADT in <title>'",
-   "examples": [
-    "30830",
-    "30877",
-    "30937"
-   ],
-   "found_on": "2026-12-02",
-   "owner": "COBI",
-   "recheck_on": "2026-12-03",
-   "frees": {
-    "n": 27,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "exhibits",
@@ -2851,34 +2794,6 @@
     "No source"
    ],
    "key": "outline_reread|Merritt College"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-rulea-morenovalley",
-   "key": "hunt-programs-rulea-morenovalley",
-   "kind": "programs_rule_a_recall",
-   "college": "Moreno Valley College",
-   "source": "Rule A heading check, claude/s763n-lookup-morenovalley",
-   "reason": "rule A heading recall under floor: '&' against 'and', and a spelled-out award ('Associate of Arts Degree - MAA494/C')",
-   "examples": [
-    "30165",
-    "30166"
-   ],
-   "found_on": "2026-12-02",
-   "owner": "COBI",
-   "recheck_on": "2026-12-03",
-   "frees": {
-    "n": 20,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "area": "exhibits",
@@ -4143,6 +4058,35 @@
    "rank": 27,
    "what_is_unreachable": "A Common SUBJ (the four-letter shared subject code) for this credential",
    "note": "credentials: Game Scripting; Introduction to Spanish English Translation; Math for Engineering Technology; Video Game Development"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-rulea-hartnell",
+   "key": "hunt-programs-rulea-hartnell",
+   "kind": "programs_rule_a_recall",
+   "college": "Hartnell College",
+   "source": "Rule A heading check after #4084 and the land #4087",
+   "reason": "rule A refuses three right pages: the heading prints 'Info' for the title's 'Information' (Computer Science and Info Systems); each already has a filed passing record",
+   "examples": [
+    "08871",
+    "31592",
+    "31593"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "COBI",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 3,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
   },
   {
    "kind": "outline_by_hand",

@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 114,
+  "rows": 112,
   "by_area": {
    "exhibits": 81,
    "subjects": 2,
    "common_crs": 2,
    "courses": 6,
-   "programs": 21
+   "programs": 19
   },
   "exhibit_credentials": 349
  },
@@ -3481,74 +3481,18 @@
    "key": "hunt-programs-rulea-hartnell",
    "kind": "programs_rule_a_recall",
    "college": "Hartnell College",
-   "source": "Rule A heading check, claude/s763n-stale-hartnell",
-   "reason": "rule A heading recall under floor: the Coursedog program code (CT., AS., AA., AST., AAT.) in the page title or URL is the award",
+   "source": "Rule A heading check after #4084 and the land #4087",
+   "reason": "rule A refuses three right pages: the heading prints 'Info' for the title's 'Information' (Computer Science and Info Systems); each already has a filed passing record",
    "examples": [
-    "03539",
-    "17977"
+    "08871",
+    "31592",
+    "31593"
    ],
    "found_on": "2026-12-02",
    "owner": "Sky",
-   "recheck_on": "2026-12-03",
+   "recheck_on": "2026-12-09",
    "frees": {
-    "n": 33,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-rulea-citrus",
-   "key": "hunt-programs-rulea-citrus",
-   "kind": "programs_rule_a_recall",
-   "college": "Citrus College",
-   "source": "Rule A heading check, claude/s763n-lookup-citrus",
-   "reason": "rule A heading recall under floor: the award reads 'A.A- T Degree' or 'A.S. T Degree' and the h1 'ADT in <title>'",
-   "examples": [
-    "30830",
-    "30877",
-    "30937"
-   ],
-   "found_on": "2026-12-02",
-   "owner": "Sky",
-   "recheck_on": "2026-12-03",
-   "frees": {
-    "n": 27,
-    "what": "programs"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "pillar": "Build",
-   "from": "COBIx, 2026-12-02, 6:35 AM PT (the S763n night run); added by Sky"
-  },
-  {
-   "area": "programs",
-   "id": "hunt-programs-rulea-morenovalley",
-   "key": "hunt-programs-rulea-morenovalley",
-   "kind": "programs_rule_a_recall",
-   "college": "Moreno Valley College",
-   "source": "Rule A heading check, claude/s763n-lookup-morenovalley",
-   "reason": "rule A heading recall under floor: '&' against 'and', and a spelled-out award ('Associate of Arts Degree - MAA494/C')",
-   "examples": [
-    "30165",
-    "30166"
-   ],
-   "found_on": "2026-12-02",
-   "owner": "Sky",
-   "recheck_on": "2026-12-03",
-   "frees": {
-    "n": 20,
+    "n": 3,
     "what": "programs"
    },
    "actions": [
@@ -3851,5 +3795,5 @@
    "from": "COBIx, 2026-12-02 (Sam's Keep on Palo Verde); added by Sky"
   }
  ],
- "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages)."
+ "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09."
 }
