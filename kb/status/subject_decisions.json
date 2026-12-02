@@ -3,23 +3,23 @@
  "_rule": "A person's save wins over the catalog, the subject map and any recommendation (r-subject-save-path-kb-curation-sam-2026-11-22). Precedence for a college's code and band: its decision, then a statewide filing, then the subject map, then a recommendation. A credit decision reads the code's credit courses only; whole reads a code COCI lists no course under; nc:<slug> reads the code's noncredit courses in that COCI noncredit category only.",
  "statewide_read": true,
  "totals": {
-  "decisions": 433,
+  "decisions": 578,
   "by_band": {
-   "credit": 50,
-   "nc:citizenship-for-immigrants": 13,
-   "nc:courses-for-older-adults": 64,
-   "nc:courses-for-persons-with-substantial-disabilities": 19,
-   "nc:elementary-and-secondary-basic-skills": 114,
-   "nc:english-as-a-second-language-esl": 27,
+   "credit": 74,
+   "nc:citizenship-for-immigrants": 14,
+   "nc:courses-for-older-adults": 77,
+   "nc:courses-for-persons-with-substantial-disabilities": 25,
+   "nc:elementary-and-secondary-basic-skills": 154,
+   "nc:english-as-a-second-language-esl": 50,
    "nc:health-and-safety": 9,
-   "nc:home-economics": 6,
-   "nc:parenting": 12,
-   "nc:short-term-vocational": 118,
+   "nc:home-economics": 7,
+   "nc:parenting": 13,
+   "nc:short-term-vocational": 154,
    "whole": 1
   },
-  "colleges": 77,
+  "colleges": 99,
   "statewide": 1320,
-  "courses": 5,
+  "courses": 8,
   "unreadable": 0
  },
  "decisions": [
@@ -33,6 +33,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:allan_hancock|ELDN|nc:english-as-a-second-language-esl",
+   "college": "allan_hancock",
+   "code": "ELDN",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:allan_hancock|ELDV|nc:english-as-a-second-language-esl",
@@ -57,6 +68,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:allan_hancock|PHTO|credit",
+   "college": "allan_hancock",
+   "code": "PHTO",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "PHOT",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:allan_hancock|TRCK|nc:short-term-vocational",
    "college": "allan_hancock",
    "code": "TRCK",
@@ -66,6 +88,28 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:american_river|ARTNM|credit",
+   "college": "american_river",
+   "code": "ARTNM",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:american_river|TAFILM|credit",
+   "college": "american_river",
+   "code": "TAFILM",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:antelope_valley|ESL|nc:english-as-a-second-language-esl",
@@ -88,6 +132,50 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:bakersfield|BSAD|credit",
+   "college": "bakersfield",
+   "code": "BSAD",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "BUSI",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:bakersfield|EMLS|nc:english-as-a-second-language-esl",
+   "college": "bakersfield",
+   "code": "EMLS",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:bakersfield|LIBR|nc:elementary-and-secondary-basic-skills",
+   "college": "bakersfield",
+   "code": "LIBR",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:bakersfield|MCAG|nc:short-term-vocational",
+   "college": "bakersfield",
+   "code": "MCAG",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:barstow_community|CUST|nc:short-term-vocational",
@@ -134,6 +222,61 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:barstow_community|NUAS|nc:short-term-vocational",
+   "college": "barstow_community",
+   "code": "NUAS",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:barstow_community|SDEV|nc:elementary-and-secondary-basic-skills",
+   "college": "barstow_community",
+   "code": "SDEV",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:berkeley_city|LIS|nc:elementary-and-secondary-basic-skills",
+   "college": "berkeley_city",
+   "code": "LIS",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:berkeley_city|MM/DI|credit",
+   "college": "berkeley_city",
+   "code": "MM/DI",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:berkeley_city|MM/DI|nc:short-term-vocational",
+   "college": "berkeley_city",
+   "code": "MM/DI",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:butte|CPE|nc:courses-for-persons-with-substantial-disabilities",
    "college": "butte",
    "code": "CPE",
@@ -154,6 +297,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:cabrillo|ESL|nc:english-as-a-second-language-esl",
+   "college": "cabrillo",
+   "code": "ESL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:cabrillo|TEST|nc:short-term-vocational",
@@ -662,6 +816,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:chabot|ESYS|nc:short-term-vocational",
+   "college": "chabot",
+   "code": "ESYS",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:chabot|HEAG|nc:courses-for-older-adults",
    "college": "chabot",
    "code": "HEAG",
@@ -772,6 +937,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:citrus|PHTO|credit",
+   "college": "citrus",
+   "code": "PHTO",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "PHOT",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:city_of_san_francisco|CSST|nc:short-term-vocational",
    "college": "city_of_san_francisco",
    "code": "CSST",
@@ -803,6 +979,28 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|OLAD|nc:courses-for-older-adults",
+   "college": "city_of_san_francisco",
+   "code": "OLAD",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:city_of_san_francisco|TRST|nc:elementary-and-secondary-basic-skills",
+   "college": "city_of_san_francisco",
+   "code": "TRST",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:clovis_community|ANTHRO|credit",
@@ -882,6 +1080,39 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:coastline_community|SPED|nc:courses-for-persons-with-substantial-disabilities",
+   "college": "coastline_community",
+   "code": "SPED",
+   "band": "nc:courses-for-persons-with-substantial-disabilities",
+   "local_title": null,
+   "common_code": "DSPN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:college_of_alameda|HLTED|credit",
+   "college": "college_of_alameda",
+   "code": "HLTED",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "HLTH",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:college_of_alameda|MAKR|nc:short-term-vocational",
+   "college": "college_of_alameda",
+   "code": "MAKR",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:college_of_marin|ESBS|nc:elementary-and-secondary-basic-skills",
    "college": "college_of_marin",
    "code": "ESBS",
@@ -915,6 +1146,28 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:college_of_marin|VOCN|nc:short-term-vocational",
+   "college": "college_of_marin",
+   "code": "VOCN",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:college_of_san_mateo|DGME|credit",
+   "college": "college_of_san_mateo",
+   "code": "DGME",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:college_of_the_canyons|NC.ART|nc:short-term-vocational",
    "college": "college_of_the_canyons",
    "code": "NC.ART",
@@ -924,6 +1177,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:college_of_the_canyons|NC.BCSK|nc:elementary-and-secondary-basic-skills",
+   "college": "college_of_the_canyons",
+   "code": "NC.BCSK",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:college_of_the_canyons|NC.CIAC|nc:short-term-vocational",
@@ -959,6 +1223,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:college_of_the_canyons|NC.ESL|nc:english-as-a-second-language-esl",
+   "college": "college_of_the_canyons",
+   "code": "NC.ESL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:college_of_the_canyons|NC.GNST|nc:courses-for-persons-with-substantial-disabilities",
    "college": "college_of_the_canyons",
    "code": "NC.GNST",
@@ -979,6 +1254,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:college_of_the_canyons|NC.OAD|nc:courses-for-older-adults",
+   "college": "college_of_the_canyons",
+   "code": "NC.OAD",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:college_of_the_canyons|NC.PHOT|nc:short-term-vocational",
@@ -1069,6 +1355,28 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:college_of_the_desert|BIT|nc:short-term-vocational",
+   "college": "college_of_the_desert",
+   "code": "BIT",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|COLL|nc:elementary-and-secondary-basic-skills",
+   "college": "college_of_the_desert",
+   "code": "COLL",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:college_of_the_desert|DPSP|nc:courses-for-persons-with-substantial-disabilities",
    "college": "college_of_the_desert",
    "code": "DPSP",
@@ -1078,6 +1386,50 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|ESL|nc:english-as-a-second-language-esl",
+   "college": "college_of_the_desert",
+   "code": "ESL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|GIS|nc:short-term-vocational",
+   "college": "college_of_the_desert",
+   "code": "GIS",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_desert|LIS|nc:elementary-and-secondary-basic-skills",
+   "college": "college_of_the_desert",
+   "code": "LIS",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:college_of_the_redwoods|READ|nc:elementary-and-secondary-basic-skills",
+   "college": "college_of_the_redwoods",
+   "code": "READ",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:college_of_the_sequoias|LA|nc:elementary-and-secondary-basic-skills",
@@ -1102,6 +1454,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:college_of_the_siskiyous|FCS|nc:courses-for-older-adults",
+   "college": "college_of_the_siskiyous",
+   "code": "FCS",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:college_of_the_siskiyous|HOSP|nc:courses-for-older-adults",
    "college": "college_of_the_siskiyous",
    "code": "HOSP",
@@ -1113,6 +1476,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:columbia|SKLDV|nc:citizenship-for-immigrants",
+   "college": "columbia",
+   "code": "SKLDV",
+   "band": "nc:citizenship-for-immigrants",
+   "local_title": null,
+   "common_code": "CTZN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:compton|HSED|nc:elementary-and-secondary-basic-skills",
    "college": "compton",
    "code": "HSED",
@@ -1122,6 +1496,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:copper_mountain|CNST|nc:short-term-vocational",
+   "college": "copper_mountain",
+   "code": "CNST",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:crafton_hills|CIS/N|nc:english-as-a-second-language-esl",
@@ -1223,6 +1608,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:cuesta|BSNC|nc:elementary-and-secondary-basic-skills",
+   "college": "cuesta",
+   "code": "BSNC",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:cuesta|NAWD|nc:courses-for-persons-with-substantial-disabilities",
    "college": "cuesta",
    "code": "NAWD",
@@ -1278,6 +1674,50 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:diablo_valley|BUSEN|nc:short-term-vocational",
+   "college": "diablo_valley",
+   "code": "BUSEN",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:diablo_valley|ESL|nc:english-as-a-second-language-esl",
+   "college": "diablo_valley",
+   "code": "ESL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:east_los_angeles|ACAD PR|nc:elementary-and-secondary-basic-skills",
+   "college": "east_los_angeles",
+   "code": "ACAD PR",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:east_los_angeles|BSICSKL|nc:elementary-and-secondary-basic-skills",
+   "college": "east_los_angeles",
+   "code": "BSICSKL",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:east_los_angeles|CITIZN|nc:citizenship-for-immigrants",
    "college": "east_los_angeles",
    "code": "CITIZN",
@@ -1287,6 +1727,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:east_los_angeles|ESL NC|nc:english-as-a-second-language-esl",
+   "college": "east_los_angeles",
+   "code": "ESL NC",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:east_los_angeles|MATH NC|nc:elementary-and-secondary-basic-skills",
@@ -1377,6 +1828,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:folsom_lake|TAFILM|credit",
+   "college": "folsom_lake",
+   "code": "TAFILM",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:fullerton|F|credit",
    "college": "fullerton",
    "code": "F",
@@ -1430,6 +1892,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:glendale_community|FTVM|credit",
+   "college": "glendale_community",
+   "code": "FTVM",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:glendale_community|HOM|nc:home-economics",
@@ -1553,6 +2026,28 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:golden_west|DART|credit",
+   "college": "golden_west",
+   "code": "DART",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:golden_west|ELL|nc:english-as-a-second-language-esl",
+   "college": "golden_west",
+   "code": "ELL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:golden_west|GED|nc:elementary-and-secondary-basic-skills",
    "college": "golden_west",
    "code": "GED",
@@ -1575,6 +2070,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:golden_west|STAT|nc:elementary-and-secondary-basic-skills",
+   "college": "golden_west",
+   "code": "STAT",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:grossmont|IDS|nc:elementary-and-secondary-basic-skills",
    "college": "grossmont",
    "code": "IDS",
@@ -1595,6 +2101,28 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:hartnell|IDS|nc:courses-for-older-adults",
+   "college": "hartnell",
+   "code": "IDS",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:hartnell|INS|nc:elementary-and-secondary-basic-skills",
+   "college": "hartnell",
+   "code": "INS",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:imperial_valley|CITZ|nc:citizenship-for-immigrants",
@@ -1630,6 +2158,28 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:irvine_valley|TU|nc:elementary-and-secondary-basic-skills",
+   "college": "irvine_valley",
+   "code": "TU",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:lake_tahoe_community|BOT|nc:short-term-vocational",
+   "college": "lake_tahoe_community",
+   "code": "BOT",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:laney|LIS|nc:elementary-and-secondary-basic-skills",
    "college": "laney",
    "code": "LIS",
@@ -1652,6 +2202,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:las_positas|NKIN|nc:courses-for-older-adults",
+   "college": "las_positas",
+   "code": "NKIN",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:las_positas|NMAT|nc:elementary-and-secondary-basic-skills",
    "college": "las_positas",
    "code": "NMAT",
@@ -1672,6 +2233,28 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:las_positas|NTUT|nc:short-term-vocational",
+   "college": "las_positas",
+   "code": "NTUT",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:lassen|BS|nc:elementary-and-secondary-basic-skills",
+   "college": "lassen",
+   "code": "BS",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:lassen|CDL|nc:short-term-vocational",
@@ -1705,6 +2288,28 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:long_beach_city|BARB|nc:short-term-vocational",
+   "college": "long_beach_city",
+   "code": "BARB",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:long_beach_city|CDFDC|nc:short-term-vocational",
+   "college": "long_beach_city",
+   "code": "CDFDC",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:long_beach_city|CDPE|nc:parenting",
@@ -1773,6 +2378,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:long_beach_city|LEARN|nc:elementary-and-secondary-basic-skills",
+   "college": "long_beach_city",
+   "code": "LEARN",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:long_beach_city|MONEY|nc:elementary-and-secondary-basic-skills",
    "college": "long_beach_city",
    "code": "MONEY",
@@ -1804,6 +2420,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:los_angeles_city|ESLCVCS|nc:english-as-a-second-language-esl",
+   "college": "los_angeles_city",
+   "code": "ESLCVCS",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:los_angeles_city|OLD ADL|nc:courses-for-older-adults",
@@ -1938,6 +2565,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:los_angeles_pierce|ESL NC|nc:english-as-a-second-language-esl",
+   "college": "los_angeles_pierce",
+   "code": "ESL NC",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:los_angeles_pierce|OLD ADL|nc:courses-for-older-adults",
    "college": "los_angeles_pierce",
    "code": "OLD ADL",
@@ -2048,6 +2686,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:los_angeles_trade_technical|ESL NC|nc:english-as-a-second-language-esl",
+   "college": "los_angeles_trade_technical",
+   "code": "ESL NC",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:los_angeles_trade_technical|ESLCVCS|nc:english-as-a-second-language-esl",
    "college": "los_angeles_trade_technical",
    "code": "ESLCVCS",
@@ -2057,6 +2706,28 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:los_angeles_trade_technical|SGNGRPH|credit",
+   "college": "los_angeles_trade_technical",
+   "code": "SGNGRPH",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "GFCD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:los_angeles_trade_technical|VISCOM|credit",
+   "college": "los_angeles_trade_technical",
+   "code": "VISCOM",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "GFCD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:los_angeles_valley|ACAD PR|nc:elementary-and-secondary-basic-skills",
@@ -2178,6 +2849,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:madera|VESL|nc:english-as-a-second-language-esl",
+   "college": "madera",
+   "code": "VESL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:mendocino|BSK|nc:elementary-and-secondary-basic-skills",
@@ -2378,6 +3060,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:miracosta|HSENG|nc:elementary-and-secondary-basic-skills",
+   "college": "miracosta",
+   "code": "HSENG",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:miracosta|HSETHN|nc:elementary-and-secondary-basic-skills",
    "college": "miracosta",
    "code": "HSETHN",
@@ -2387,6 +3080,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:miracosta|HSIFA|nc:elementary-and-secondary-basic-skills",
+   "college": "miracosta",
+   "code": "HSIFA",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:miracosta|HSSCI|nc:elementary-and-secondary-basic-skills",
@@ -2444,6 +3148,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:modesto_junior|ELIC|nc:english-as-a-second-language-esl",
+   "college": "modesto_junior",
+   "code": "ELIC",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:modesto_junior|IIS|nc:courses-for-persons-with-substantial-disabilities",
    "college": "modesto_junior",
    "code": "IIS",
@@ -2488,6 +3203,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:monterey_peninsula|BUSC|nc:short-term-vocational",
+   "college": "monterey_peninsula",
+   "code": "BUSC",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:monterey_peninsula|INDS|nc:short-term-vocational",
    "college": "monterey_peninsula",
    "code": "INDS",
@@ -2497,6 +3223,39 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:moorpark|ESL|nc:english-as-a-second-language-esl",
+   "college": "moorpark",
+   "code": "ESL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:moorpark|FTMA|credit",
+   "college": "moorpark",
+   "code": "FTMA",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:moorpark|MAKR|nc:short-term-vocational",
+   "college": "moorpark",
+   "code": "MAKR",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:moreno_valley|CDL|nc:short-term-vocational",
@@ -2510,6 +3269,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:moreno_valley|ENP|nc:short-term-vocational",
+   "college": "moreno_valley",
+   "code": "ENP",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:moreno_valley|SCE|nc:courses-for-older-adults",
    "college": "moreno_valley",
    "code": "SCE",
@@ -2521,6 +3291,28 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:mt_san_antonio|ARTC|credit",
+   "college": "mt_san_antonio",
+   "code": "ARTC",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "GFCD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|ARTG|credit",
+   "college": "mt_san_antonio",
+   "code": "ARTG",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "ARTS",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:mt_san_antonio|CITZ|nc:citizenship-for-immigrants",
    "college": "mt_san_antonio",
    "code": "CITZ",
@@ -2530,6 +3322,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:mt_san_antonio|OAD|nc:courses-for-older-adults",
+   "college": "mt_san_antonio",
+   "code": "OAD",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:mt_san_antonio|ZOOL|credit",
@@ -2686,6 +3489,28 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:norco|ENP|nc:short-term-vocational",
+   "college": "norco",
+   "code": "ENP",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:north_orange_continuing_education|ACAR|nc:short-term-vocational",
+   "college": "north_orange_continuing_education",
+   "code": "ACAR",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:north_orange_continuing_education|APR|nc:short-term-vocational",
    "college": "north_orange_continuing_education",
    "code": "APR",
@@ -2741,6 +3566,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:north_orange_continuing_education|DSSS|nc:courses-for-persons-with-substantial-disabilities",
+   "college": "north_orange_continuing_education",
+   "code": "DSSS",
+   "band": "nc:courses-for-persons-with-substantial-disabilities",
+   "local_title": null,
+   "common_code": "DSPN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:north_orange_continuing_education|ECED|nc:short-term-vocational",
    "college": "north_orange_continuing_education",
    "code": "ECED",
@@ -2774,6 +3610,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:north_orange_continuing_education|EDEN|nc:courses-for-older-adults",
+   "college": "north_orange_continuing_education",
+   "code": "EDEN",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:north_orange_continuing_education|ELEC|nc:short-term-vocational",
    "college": "north_orange_continuing_education",
    "code": "ELEC",
@@ -2783,6 +3630,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:north_orange_continuing_education|ELET|nc:short-term-vocational",
+   "college": "north_orange_continuing_education",
+   "code": "ELET",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:north_orange_continuing_education|ENED|nc:short-term-vocational",
@@ -2851,6 +3709,28 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:north_orange_continuing_education|IHSS|nc:elementary-and-secondary-basic-skills",
+   "college": "north_orange_continuing_education",
+   "code": "IHSS",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:north_orange_continuing_education|MEOC|nc:short-term-vocational",
+   "college": "north_orange_continuing_education",
+   "code": "MEOC",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:north_orange_continuing_education|MOER|nc:short-term-vocational",
    "college": "north_orange_continuing_education",
    "code": "MOER",
@@ -2917,6 +3797,28 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:orange_coast|COS|nc:short-term-vocational",
+   "college": "orange_coast",
+   "code": "COS",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:orange_coast|ELL|nc:english-as-a-second-language-esl",
+   "college": "orange_coast",
+   "code": "ELL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:orange_coast|PHMT|nc:short-term-vocational",
    "college": "orange_coast",
    "code": "PHMT",
@@ -2926,6 +3828,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:palomar|ARTI|credit",
+   "college": "palomar",
+   "code": "ARTI",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "ARTS",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:palomar|N ABED|nc:elementary-and-secondary-basic-skills",
@@ -2950,6 +3863,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:palomar|N BASC|nc:elementary-and-secondary-basic-skills",
+   "college": "palomar",
+   "code": "N BASC",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:palomar|N BUS|nc:courses-for-older-adults",
    "college": "palomar",
    "code": "N BUS",
@@ -2970,6 +3894,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:palomar|N ESL|nc:english-as-a-second-language-esl",
+   "college": "palomar",
+   "code": "N ESL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:palomar|N GEOG|nc:short-term-vocational",
@@ -3192,6 +4127,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:pasadena_city|OLAD|nc:courses-for-older-adults",
+   "college": "pasadena_city",
+   "code": "OLAD",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:pasadena_city|PAR|nc:parenting",
    "college": "pasadena_city",
    "code": "PAR",
@@ -3223,6 +4169,39 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:porterville|CGRA|credit",
+   "college": "porterville",
+   "code": "CGRA",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "MULT",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:porterville|VESL|nc:english-as-a-second-language-esl",
+   "college": "porterville",
+   "code": "VESL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:reedley|LITEC|nc:elementary-and-secondary-basic-skills",
+   "college": "reedley",
+   "code": "LITEC",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:reedley|ST|nc:elementary-and-secondary-basic-skills",
@@ -3269,6 +4248,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:rio_hondo|NBAS|nc:elementary-and-secondary-basic-skills",
+   "college": "rio_hondo",
+   "code": "NBAS",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:rio_hondo|NCHS|nc:health-and-safety",
    "college": "rio_hondo",
    "code": "NCHS",
@@ -3302,6 +4292,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:rio_hondo|NESL|nc:english-as-a-second-language-esl",
+   "college": "rio_hondo",
+   "code": "NESL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:rio_hondo|NGBD|nc:short-term-vocational",
    "college": "rio_hondo",
    "code": "NGBD",
@@ -3324,6 +4325,72 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:rio_hondo|NVOC|nc:short-term-vocational",
+   "college": "rio_hondo",
+   "code": "NVOC",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:riverside_city|SCE|nc:courses-for-older-adults",
+   "college": "riverside_city",
+   "code": "SCE",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:sacramento_city|FLTEC|credit",
+   "college": "sacramento_city",
+   "code": "FLTEC",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "AVIA",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:sacramento_city|TAFILM|credit",
+   "college": "sacramento_city",
+   "code": "TAFILM",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:saddleback|AEBE|nc:elementary-and-secondary-basic-skills",
+   "college": "saddleback",
+   "code": "AEBE",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:saddleback|CNA|nc:short-term-vocational",
+   "college": "saddleback",
+   "code": "CNA",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:saddleback|COS|nc:short-term-vocational",
    "college": "saddleback",
    "code": "COS",
@@ -3333,6 +4400,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:saddleback|CTVR|credit",
+   "college": "saddleback",
+   "code": "CTVR",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "FTVE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:saddleback|EACT|nc:courses-for-older-adults",
@@ -3544,6 +4622,39 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:saddleback|PHIT|nc:short-term-vocational",
+   "college": "saddleback",
+   "code": "PHIT",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:saddleback|PH|nc:short-term-vocational",
+   "college": "saddleback",
+   "code": "PH",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:saddleback|SPS|nc:courses-for-persons-with-substantial-disabilities",
+   "college": "saddleback",
+   "code": "SPS",
+   "band": "nc:courses-for-persons-with-substantial-disabilities",
+   "local_title": null,
+   "common_code": "DSPN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:saddleback|TU|nc:elementary-and-secondary-basic-skills",
    "college": "saddleback",
    "code": "TU",
@@ -3553,6 +4664,28 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:san_bernardino_valley|ESL|nc:english-as-a-second-language-esl",
+   "college": "san_bernardino_valley",
+   "code": "ESL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:san_diego_miramar|EDUC|nc:elementary-and-secondary-basic-skills",
+   "college": "san_diego_miramar",
+   "code": "EDUC",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:san_diego_of_continuing_education|ABED|nc:elementary-and-secondary-basic-skills",
@@ -3608,6 +4741,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:san_diego_of_continuing_education|CEMR|nc:short-term-vocational",
+   "college": "san_diego_of_continuing_education",
+   "code": "CEMR",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "HMEN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:san_diego_of_continuing_education|CLTX|nc:short-term-vocational",
@@ -3687,6 +4831,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:san_diego_of_continuing_education|FDNT|nc:short-term-vocational",
+   "college": "san_diego_of_continuing_education",
+   "code": "FDNT",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "HMEN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:san_diego_of_continuing_education|HLTH|nc:short-term-vocational",
    "college": "san_diego_of_continuing_education",
    "code": "HLTH",
@@ -3698,6 +4853,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:san_diego_of_continuing_education|HMDV|nc:short-term-vocational",
+   "college": "san_diego_of_continuing_education",
+   "code": "HMDV",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "PARN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:san_diego_of_continuing_education|HMID|nc:short-term-vocational",
    "college": "san_diego_of_continuing_education",
    "code": "HMID",
@@ -3707,6 +4873,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:san_diego_of_continuing_education|HSDP|nc:elementary-and-secondary-basic-skills",
+   "college": "san_diego_of_continuing_education",
+   "code": "HSDP",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:san_diego_of_continuing_education|HSEP|nc:elementary-and-secondary-basic-skills",
@@ -3874,6 +5051,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:san_jose_city|DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS)|nc:courses-for-persons-with-substantial-disabilities",
+   "college": "san_jose_city",
+   "code": "DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS)",
+   "band": "nc:courses-for-persons-with-substantial-disabilities",
+   "local_title": null,
+   "common_code": "DSPN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:san_jose_city|EMERGING TECHNOLOGIES (ETEC)|nc:short-term-vocational",
    "college": "san_jose_city",
    "code": "EMERGING TECHNOLOGIES (ETEC)",
@@ -3883,6 +5071,39 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:san_jose_city|ENGLISH AS A SECOND LANGUAGE (ESL)|nc:english-as-a-second-language-esl",
+   "college": "san_jose_city",
+   "code": "ENGLISH AS A SECOND LANGUAGE (ESL)",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:san_jose_city|ENGLISH SECOND LANGUAGE (ESL)|nc:english-as-a-second-language-esl",
+   "college": "san_jose_city",
+   "code": "ENGLISH SECOND LANGUAGE (ESL)",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:santa_ana|ABE|nc:elementary-and-secondary-basic-skills",
+   "college": "santa_ana",
+   "code": "ABE",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:santa_ana|CTZN|nc:citizenship-for-immigrants",
@@ -3905,6 +5126,17 @@
    "not_a_subject": null,
    "who": "a reviewer",
    "at": "2026-11-23T08:57:51."
+  },
+  {
+   "key": "SUBJ:santa_ana|HSENG|nc:elementary-and-secondary-basic-skills",
+   "college": "santa_ana",
+   "code": "HSENG",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:santa_ana|HSGED|nc:elementary-and-secondary-basic-skills",
@@ -4039,6 +5271,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_ana|VAUTO|nc:short-term-vocational",
+   "college": "santa_ana",
+   "code": "VAUTO",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:santa_ana|VCNST|nc:short-term-vocational",
    "college": "santa_ana",
    "code": "VCNST",
@@ -4083,6 +5326,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_ana|VFPA|nc:short-term-vocational",
+   "college": "santa_ana",
+   "code": "VFPA",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:santa_ana|VHOSP|nc:short-term-vocational",
    "college": "santa_ana",
    "code": "VHOSP",
@@ -4116,6 +5370,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_barbara_city|CRAO|nc:courses-for-older-adults",
+   "college": "santa_barbara_city",
+   "code": "CRAO",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:santa_barbara_city|CREO|nc:courses-for-older-adults",
    "college": "santa_barbara_city",
    "code": "CREO",
@@ -4125,6 +5390,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|CRMO|nc:courses-for-older-adults",
+   "college": "santa_barbara_city",
+   "code": "CRMO",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:santa_barbara_city|CRTO|nc:courses-for-older-adults",
@@ -4149,6 +5425,28 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_barbara_city|ECEP|nc:parenting",
+   "college": "santa_barbara_city",
+   "code": "ECEP",
+   "band": "nc:parenting",
+   "local_title": null,
+   "common_code": "PARN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|EHV|nc:short-term-vocational",
+   "college": "santa_barbara_city",
+   "code": "EHV",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:santa_barbara_city|ESLN|nc:english-as-a-second-language-esl",
    "college": "santa_barbara_city",
    "code": "ESLN",
@@ -4171,6 +5469,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_barbara_city|HMEC|nc:home-economics",
+   "college": "santa_barbara_city",
+   "code": "HMEC",
+   "band": "nc:home-economics",
+   "local_title": null,
+   "common_code": "HMEN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:santa_barbara_city|HSCA|nc:elementary-and-secondary-basic-skills",
    "college": "santa_barbara_city",
    "code": "HSCA",
@@ -4191,6 +5500,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|HSEN|nc:elementary-and-secondary-basic-skills",
+   "college": "santa_barbara_city",
+   "code": "HSEN",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:santa_barbara_city|HSHE|nc:elementary-and-secondary-basic-skills",
@@ -4248,6 +5568,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_barbara_city|HSSC|nc:elementary-and-secondary-basic-skills",
+   "college": "santa_barbara_city",
+   "code": "HSSC",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:santa_barbara_city|HSVA|nc:elementary-and-secondary-basic-skills",
    "college": "santa_barbara_city",
    "code": "HSVA",
@@ -4279,6 +5610,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_barbara_city|RT|credit",
+   "college": "santa_barbara_city",
+   "code": "RT",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "RADT",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:santa_barbara_city|WELO|nc:courses-for-older-adults",
@@ -4325,6 +5667,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_monica|DESIGN|credit",
+   "college": "santa_monica",
+   "code": "DESIGN",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "GFCD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:santa_monica|HME EC|nc:courses-for-older-adults",
    "college": "santa_monica",
    "code": "HME EC",
@@ -4345,6 +5698,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_monica|OCC|nc:courses-for-older-adults",
+   "college": "santa_monica",
+   "code": "OCC",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:santa_monica|SECRTR|nc:short-term-vocational",
@@ -4380,6 +5744,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santa_rosa_junior|APE|nc:courses-for-persons-with-substantial-disabilities",
+   "college": "santa_rosa_junior",
+   "code": "APE",
+   "band": "nc:courses-for-persons-with-substantial-disabilities",
+   "local_title": null,
+   "common_code": "DSPN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:santa_rosa_junior|BOT|nc:elementary-and-secondary-basic-skills",
    "college": "santa_rosa_junior",
    "code": "BOT",
@@ -4389,6 +5764,28 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|CSKL|nc:elementary-and-secondary-basic-skills",
+   "college": "santa_rosa_junior",
+   "code": "CSKL",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:santa_rosa_junior|LIR|nc:elementary-and-secondary-basic-skills",
+   "college": "santa_rosa_junior",
+   "code": "LIR",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:santa_rosa_junior|LL|nc:courses-for-older-adults",
@@ -4446,6 +5843,39 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santiago_canyon|HSART|nc:elementary-and-secondary-basic-skills",
+   "college": "santiago_canyon",
+   "code": "HSART",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:santiago_canyon|HSENG|nc:elementary-and-secondary-basic-skills",
+   "college": "santiago_canyon",
+   "code": "HSENG",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:santiago_canyon|HSMTH|nc:elementary-and-secondary-basic-skills",
+   "college": "santiago_canyon",
+   "code": "HSMTH",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:santiago_canyon|HSOTH|nc:elementary-and-secondary-basic-skills",
    "college": "santiago_canyon",
    "code": "HSOTH",
@@ -4455,6 +5885,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santiago_canyon|HSSOC|nc:elementary-and-secondary-basic-skills",
+   "college": "santiago_canyon",
+   "code": "HSSOC",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:santiago_canyon|HSS|nc:elementary-and-secondary-basic-skills",
@@ -4479,6 +5920,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santiago_canyon|OAP|nc:courses-for-older-adults",
+   "college": "santiago_canyon",
+   "code": "OAP",
+   "band": "nc:courses-for-older-adults",
+   "local_title": null,
+   "common_code": "OLAD",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:santiago_canyon|PRNT|nc:parenting",
    "college": "santiago_canyon",
    "code": "PRNT",
@@ -4499,6 +5951,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:santiago_canyon|VBUS|nc:short-term-vocational",
+   "college": "santiago_canyon",
+   "code": "VBUS",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:santiago_canyon|VCST|nc:short-term-vocational",
@@ -4523,6 +5986,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:santiago_canyon|VMED|nc:short-term-vocational",
+   "college": "santiago_canyon",
+   "code": "VMED",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:santiago_canyon|VRE|nc:short-term-vocational",
    "college": "santiago_canyon",
    "code": "VRE",
@@ -4532,6 +6006,50 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:skyline|ESTI|credit",
+   "college": "skyline",
+   "code": "ESTI",
+   "band": "credit",
+   "local_title": null,
+   "common_code": "COSM",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:skyline|LSKL|nc:elementary-and-secondary-basic-skills",
+   "college": "skyline",
+   "code": "LSKL",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:solano_community|COSM|nc:short-term-vocational",
+   "college": "solano_community",
+   "code": "COSM",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:solano_community|TUTR|nc:elementary-and-secondary-basic-skills",
+   "college": "solano_community",
+   "code": "TUTR",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:southwestern|ESL|credit",
@@ -4600,6 +6118,28 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:victor_valley|BSKL|nc:elementary-and-secondary-basic-skills",
+   "college": "victor_valley",
+   "code": "BSKL",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "SUBJ:victor_valley|CDL|nc:short-term-vocational",
+   "college": "victor_valley",
+   "code": "CDL",
+   "band": "nc:short-term-vocational",
+   "local_title": null,
+   "common_code": "VOCE",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:victor_valley|ENVT|nc:short-term-vocational",
    "college": "victor_valley",
    "code": "ENVT",
@@ -4633,6 +6173,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:victor_valley|TUTR|nc:elementary-and-secondary-basic-skills",
+   "college": "victor_valley",
+   "code": "TUTR",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:west_los_angeles|ACAD PR|nc:elementary-and-secondary-basic-skills",
    "college": "west_los_angeles",
    "code": "ACAD PR",
@@ -4642,6 +6193,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:west_los_angeles|ESL NC|nc:english-as-a-second-language-esl",
+   "college": "west_los_angeles",
+   "code": "ESL NC",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   },
   {
    "key": "SUBJ:west_los_angeles|ESLCVCS|nc:english-as-a-second-language-esl",
@@ -4754,6 +6316,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:west_valley|NCPE|nc:courses-for-persons-with-substantial-disabilities",
+   "college": "west_valley",
+   "code": "NCPE",
+   "band": "nc:courses-for-persons-with-substantial-disabilities",
+   "local_title": null,
+   "common_code": "DSPN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:west_valley|NCPM|nc:short-term-vocational",
    "college": "west_valley",
    "code": "NCPM",
@@ -4776,6 +6349,17 @@
    "at": "2026-11-30"
   },
   {
+   "key": "SUBJ:woodland_community|ESOL|nc:english-as-a-second-language-esl",
+   "college": "woodland_community",
+   "code": "ESOL",
+   "band": "nc:english-as-a-second-language-esl",
+   "local_title": null,
+   "common_code": "ESLN",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
    "key": "SUBJ:woodland_community|LEARN|nc:elementary-and-secondary-basic-skills",
    "college": "woodland_community",
    "code": "LEARN",
@@ -4785,6 +6369,17 @@
    "not_a_subject": null,
    "who": "Sam",
    "at": "2026-11-30"
+  },
+  {
+   "key": "SUBJ:yuba|LEARN|nc:elementary-and-secondary-basic-skills",
+   "college": "yuba",
+   "code": "LEARN",
+   "band": "nc:elementary-and-secondary-basic-skills",
+   "local_title": null,
+   "common_code": "BSKL",
+   "not_a_subject": null,
+   "who": "Sam",
+   "at": "2026-12-01"
   }
  ],
  "statewide": [
@@ -14030,6 +15625,42 @@
   }
  ],
  "courses": [
+  {
+   "key": "CRS:allan_hancock|PHTO|7200",
+   "college": "allan_hancock",
+   "code": "PHTO",
+   "number": "7200",
+   "common_code": "VOCE",
+   "from_mid": null,
+   "title": "Digital Photos and the Computer",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "CRS:allan_hancock|PHTO|7202B",
+   "college": "allan_hancock",
+   "code": "PHTO",
+   "number": "7202B",
+   "common_code": "VOCE",
+   "from_mid": null,
+   "title": "Digital Photo Editing and Post-Processing",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
+  {
+   "key": "CRS:allan_hancock|PHTO|7204B",
+   "college": "allan_hancock",
+   "code": "PHTO",
+   "number": "7204B",
+   "common_code": "VOCE",
+   "from_mid": null,
+   "title": "Phonetography",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-01"
+  },
   {
    "key": "CRS:north_orange_continuing_education|ACAR|100",
    "college": "north_orange_continuing_education",

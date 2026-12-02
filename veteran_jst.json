@@ -1,18 +1,18 @@
 {
-  "scraped_at": "2026-12-01T02:36:47.814720+00:00",
+  "scraped_at": "2026-12-02T02:44:47.705052+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 32781,
-    "star_colleges": 72
+    "jst": 32948,
+    "star_colleges": 73
   },
-  "computed_star_colleges": 72,
+  "computed_star_colleges": 73,
   "colleges": {
     "Los Angeles Pierce College": {
       "vets": 286,
-      "jst": 176,
+      "jst": 177,
       "star": false
     },
     "Santiago Canyon College": {
@@ -22,42 +22,42 @@
     },
     "Chaffey College": {
       "vets": 207,
-      "jst": 420,
+      "jst": 423,
       "star": true
     },
     "City College of San Francisco": {
       "vets": 1326,
-      "jst": 1851,
+      "jst": 1860,
       "star": true
     },
     "San Diego Mesa College": {
       "vets": 1151,
-      "jst": 1684,
+      "jst": 1692,
       "star": true
     },
     "San Diego City College": {
       "vets": 810,
-      "jst": 1587,
+      "jst": 1596,
       "star": true
     },
     "Moreno Valley College": {
       "vets": 938,
-      "jst": 1084,
+      "jst": 1085,
       "star": true
     },
     "San Diego Miramar College": {
       "vets": 1172,
-      "jst": 1734,
+      "jst": 1737,
       "star": true
     },
     "Bakersfield College": {
       "vets": 431,
-      "jst": 611,
+      "jst": 612,
       "star": true
     },
     "Norco College": {
       "vets": 686,
-      "jst": 587,
+      "jst": 588,
       "star": true
     },
     "Cabrillo College": {
@@ -122,7 +122,7 @@
     },
     "College of the Desert": {
       "vets": 264,
-      "jst": 441,
+      "jst": 442,
       "star": true
     },
     "Saddleback College": {
@@ -137,7 +137,7 @@
     },
     "Modesto Junior College": {
       "vets": 223,
-      "jst": 156,
+      "jst": 158,
       "star": false
     },
     "Mt. San Jacinto College": {
@@ -192,7 +192,7 @@
     },
     "Glendale Community College": {
       "vets": 192,
-      "jst": 227,
+      "jst": 231,
       "star": true
     },
     "Los Angeles Trade Technical College": {
@@ -292,7 +292,7 @@
     },
     "Oxnard College": {
       "vets": 149,
-      "jst": 166,
+      "jst": 167,
       "star": true
     },
     "San Jose City College": {
@@ -412,7 +412,7 @@
     },
     "Madera College": {
       "vets": 59,
-      "jst": 50,
+      "jst": 52,
       "star": true
     },
     "Crafton Hills College": {
@@ -462,7 +462,7 @@
     },
     "Chabot College": {
       "vets": 293,
-      "jst": 69,
+      "jst": 131,
       "star": false
     },
     "Moorpark College": {
@@ -495,9 +495,14 @@
       "jst": 259,
       "star": true
     },
+    "Cuyamaca College": {
+      "vets": 144,
+      "jst": 153,
+      "star": true
+    },
     "Ohlone College": {
       "vets": 56,
-      "jst": 137,
+      "jst": 138,
       "star": true
     },
     "Sacramento City College": {
@@ -508,11 +513,6 @@
     "Butte College": {
       "vets": 315,
       "jst": 123,
-      "star": false
-    },
-    "Cuyamaca College": {
-      "vets": 144,
-      "jst": 95,
       "star": false
     },
     "Santa Barbara City College": {
