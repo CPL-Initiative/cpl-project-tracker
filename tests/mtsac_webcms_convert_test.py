@@ -226,6 +226,26 @@ def _():
                                "Antonio College' and read_run = %s;" % RUN)
 
 
+@check("hunt rows tell the current story: the WebCMS ask is retired, Mt. SAC's reread row names the SLO fetch, and the "
+       "compare wait frees 6 M-IDs")
+def _():
+    hunts = _mod("collect_hunts", "kb/_collect_hunts.py")
+    doc = hunts.build(ROOT)
+    keys = {x["key"]: x for x in doc["rows"]}
+    also = {a["key"] for x in doc["rows"] for a in x.get("also") or []}
+    assert "outline_access_ask|hunt-courses-mtsac-webcms" not in also and "hunt-courses-mtsac-webcms" not in keys
+    row = keys["outline_reread|Mt. San Antonio College"]
+    assert row["reworded_by"] == "hunt-courses-mtsac-slo-fetch" and "_SLOLink" in row["reason"], row["reason"]
+    assert row["recheck_on"] == "2026-12-09" and row["owner"].startswith("Courses"), row
+    assert row["frees"]["n"] > 0, "a reworded row keeps its derived count"
+    wait = keys["hunt-courses-mid-compare-mtsac"]
+    assert wait["frees"] == {"n": 6, "what": "M-IDs"} and wait["recheck_on"] == "2026-12-09"
+    assert "hunt-courses-mtsac-slo-fetch" not in keys, "a rewording seed is no row of its own"
+    routes = json.load(open(os.path.join(ROOT, "kb", "cor_routes.json")))
+    note = [c for g in routes["groups"] for c in g.get("colleges") or [] if c["college"] == "Mt. San Antonio College"]
+    assert note and "#4096" in note[0]["note"] and "no objectives on file" not in note[0]["note"]
+
+
 def main():
     failed = 0
     for name, fn in checks:

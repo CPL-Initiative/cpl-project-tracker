@@ -1695,5 +1695,6 @@
    ]
   }
  ],
+ "slo_attach_key": "The SLO load keys on each row's course_code and its trimmed report (source_url), never the raw _SLOLink: 12 rows differ from the raw link (a stray trailing %20, or the subject COCI supplied).",
  "undo": "delete from public.course_outcomes where kind='objective' and college='Mt. San Antonio College' and read_run = 20261202215206;"
 }

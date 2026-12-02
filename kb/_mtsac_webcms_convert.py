@@ -243,6 +243,7 @@ def build(root: str, run: str, at: str) -> dict[str, str]:
     """{repo path: file text} for the read parts and the receipt."""
     records, snapshot, codes_by_cn, slo_codes, record_codes, norm = load_inputs(root)
     rows, facts = convert(records, snapshot, codes_by_cn, slo_codes, record_codes, norm)
+    by_id = {int(r["OutlineID"]): r for r in records}
     head = {"run": run, "index": "webcms:%s" % SLUG, "host": "https://webcms10.mtsac.edu/", "system": "other",
             "source_kind": "course_outline", "slugs": SLUG, "collects": ["objective"], "objectives_printed": True,
             "at": at, "complete": True,
@@ -275,6 +276,10 @@ def build(root: str, run: str, at: str) -> dict[str, str]:
         "skipped": facts["skipped"], "two_cb00_outlines": facts["two_cb00_outlines"],
         "older_outlines_held": facts["older_outlines_held"],
         NOT_IN_SNAPSHOT: facts[NOT_IN_SNAPSHOT], RENAMED: facts[RENAMED],
+        "slo_attach_key": "The SLO load keys on each row's course_code and its trimmed report (source_url), never the "
+                          "raw _SLOLink: %d rows differ from the raw link (a stray trailing %%20, or the subject "
+                          "COCI supplied)." % sum(1 for r in rows if not r.get("why_none") and r["report"] !=
+                                                  (by_id.get(r["outline_id"], {}).get("_SLOLink") or "").split("#")[0]),
         "undo": "delete from public.course_outcomes where kind='objective' and college='%s' and read_run = %s;"
                 % (COLLEGE, run),
     }
