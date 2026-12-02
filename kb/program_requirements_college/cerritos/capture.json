@@ -5,77 +5,85 @@
  "catalog_year": "2026-2027",
  "programs": 325,
  "with_closed_list": 321,
- "started": "2026-11-19T13:39:12Z",
+ "started": "2026-12-02T06:26:13Z",
  "scope": null,
  "sitemap": {
   "url": "https://cerritos-public.courseleaf.com/sitemap.xml",
   "status": 200,
-  "listed": 522,
+  "listed": 531,
   "nested": 0,
-  "program_pages": 366,
+  "program_pages": 365,
   "refused": null,
   "errors": null,
   "failed": null,
   "challenged": null
  },
  "listing_failed": 0,
- "pages_read": 367,
- "pages_listed": 367,
- "pages_answered": 367,
+ "pages_read": 366,
+ "pages_listed": 366,
+ "pages_answered": 366,
  "child_pages": 1,
  "banner_h1": "Academic Catalog",
  "catalog_lookup": {
   "self_test": {
    "tested": 263,
-   "hits": 142,
-   "recall": 0.54,
-   "false": 1,
-   "false_off_own": 1,
-   "false_no_claims": 1,
+   "hits": 150,
+   "recall": 0.57,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
    "shared": 6,
-   "false_matches": [
-    {
-     "control_number": "33556",
-     "title": "GED Test Preparation in English",
-     "page": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/ged-test-preparation-english-certificate-competency/"
-    },
-    {
-     "control_number": "33556",
-     "title": "GED Test Preparation in English",
-     "award": "Noncredit program",
-     "page": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/ged-test-preparation-english-certificate-competency/",
-     "h1": ""
-    }
-   ],
-   "no_claims_matches": [
-    {
-     "control_number": "33556",
-     "title": "GED Test Preparation in English",
-     "award": "Noncredit program",
-     "page": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/ged-test-preparation-english-certificate-competency/",
-     "h1": ""
-    }
-   ],
+   "false_matches": [],
+   "no_claims_matches": [],
    "searches": false,
+   "oracle_suspects": 1,
+   "oracle_suspect_matches": [
+    {
+     "control_number": "33556",
+     "title": "GED Test Preparation in English",
+     "award": "Noncredit program",
+     "own_page": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/courses-in-ged-test-prep-english/",
+     "own_h1": "Cerritos College Academic Catalog",
+     "found_page": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/ged-test-preparation-english-certificate-competency/",
+     "found_h1": "Cerritos College Academic Catalog",
+     "why": "the filed page names another program or award"
+    }
+   ],
+   "score": 57,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 4,
   "by_result": {
-   "not_searched": 2,
-   "not_matched": 2
+   "not_matched": 3,
+   "found": 1
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
+  "found": 1,
+  "found_active": 1,
+  "found_pages": 1,
+  "found_programs": [
+   {
+    "control_number": "32353",
+    "title": "Philosophy",
+    "award": "A.A- T Degree",
+    "status": "Active",
+    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/philosophy-aa-t/",
+    "h1": "",
+    "page_title": "Cerritos College Academic Catalog",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
+   }
+  ],
   "other_programs": [
    {
     "control_number": "18996",
     "title": "CSU General Education-Breadth",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
     "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 142 of 263 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "18997",
@@ -84,14 +92,6 @@
     "status": "Active - Teachout Only",
     "result": "not_matched",
     "why": "title_has_no_words"
-   },
-   {
-    "control_number": "32353",
-    "title": "Philosophy",
-    "award": "A.A- T Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 142 of 263 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
    },
    {
     "control_number": "45455",
@@ -104,16 +104,66 @@
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 283,
+   "right": 138,
+   "wrong": 2,
+   "not_found": 143,
+   "recall": 0.488,
+   "wrongs": [
+    {
+     "control_number": "09907",
+     "title": "Real Estate",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/real-estate-certificate-achievement/",
+     "read_from": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/california-real-estate-certificate-achievement/"
+    },
+    {
+     "control_number": "33556",
+     "title": "GED Test Preparation in English",
+     "award": "Noncredit program",
+     "found": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/ged-test-preparation-english-certificate-competency/",
+     "read_from": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/courses-in-ged-test-prep-english/"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "09907",
+     "title": "Real Estate",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/real-estate-certificate-achievement/",
+     "read_from": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/california-real-estate-certificate-achievement/"
+    },
+    {
+     "control_number": "33556",
+     "title": "GED Test Preparation in English",
+     "award": "Noncredit program",
+     "found": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/ged-test-preparation-english-certificate-competency/",
+     "read_from": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/noncredit-career-development-college-preparation/courses-in-ged-test-prep-english/"
+    }
+   ],
+   "raw_wrong": 2,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 49,
+   "filed": 1,
+   "unfiled": {}
+  }
  },
  "loads": 368,
- "seconds": 1784.6,
- "found": 303,
+ "seconds": 1789.0,
+ "found": 305,
  "by_method": {
-  "no_closed_list": 4,
-  "not_found": 7,
+  "catalog_lookup": 1,
+  "no_closed_list": 3,
+  "not_found": 6,
   "page_claimed": 11,
-  "sitemap_page": 303
+  "sitemap_page": 304
  },
  "shared_pages": {
   "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/california-real-estate-certificate-achievement/": [
@@ -207,7 +257,8 @@
      "content": 28047,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -266,38 +317,12 @@
    "status": "Active"
   },
   {
-   "control_number": "32485",
-   "title": "Political Science",
-   "award": "A.A- T Degree",
-   "near_miss": {
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/political-science-aa-t/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.438,
-    "body": 0.438,
-    "content": 0.312,
-    "net": 7,
-    "listed": 16,
-    "why": "coverage 0.44 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 16927,
-     "content": 18640,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "41071",
    "title": "Automotive Technology: Automotive Electrical & Engine Performance Technician",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active - Teachout Only"
   }
@@ -427,223 +452,50 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/cerritos",
-  "kept": 282,
+  "kept": 302,
   "kept_moved": 0,
-  "programs": 20,
+  "programs": 2,
   "list": [
    {
-    "control_number": "02202",
-    "title": "Natural Sciences - General",
-    "award": "A.S. Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/natural-sciences-general-as/",
-    "coverage": 0.987,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/natural-sciences-general-as/",
-    "was_coverage": 0.973,
-    "was_method": "sitemap_page"
+    "control_number": "32353",
+    "title": "Philosophy",
+    "award": "A.A- T Degree",
+    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/philosophy-aa-t/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "02249",
-    "title": "Communication Studies",
-    "award": "A.A. Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/communication-studies-aa/",
-    "coverage": 1.0,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/communication-studies-aa/",
-    "was_coverage": 0.938,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "14565",
-    "title": "Administration of Justice",
-    "award": "A.A. Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/administration-justice-aa/",
-    "coverage": 0.95,
+    "control_number": "32485",
+    "title": "Political Science",
+    "award": "A.A- T Degree",
+    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/political-science-aa-t/",
+    "coverage": 0.438,
     "was_url": null,
     "was_coverage": 0.0,
     "was_method": "not_found"
-   },
-   {
-    "control_number": "16308",
-    "title": "Esthetician",
-    "award": "A.S. Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/esthetician-aa/",
-    "coverage": 1.0,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/esthetician-aa/",
-    "was_coverage": 0.75,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "20535",
-    "title": "Esthetician",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/esthetician-ceritifcate-achievement/",
-    "coverage": 1.0,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/esthetician-ceritifcate-achievement/",
-    "was_coverage": 0.75,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31111",
-    "title": "Communication Studies",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/communication-studies-certificate-achievement/",
-    "coverage": 0.941,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/communication-studies-certificate-achievement/",
-    "was_coverage": 0.882,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "31749",
-    "title": "History",
-    "award": "A.A- T Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/history-aa-t/",
-    "coverage": 0.858,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/history-aa-t/",
-    "was_coverage": 0.849,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "32766",
-    "title": "Elementary Teacher Education",
-    "award": "A.A- T Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/elementary-teacher-education-aa-t/",
-    "coverage": 0.708,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/elementary-teacher-education-aa-t/",
-    "was_coverage": 0.667,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "33093",
-    "title": "Geology",
-    "award": "A.S. T Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/geology-as-t/",
-    "coverage": 1.0,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/geology-as-t/",
-    "was_coverage": 0.875,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "33343",
-    "title": "Geography",
-    "award": "A.A- T Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/geography-aa-t/",
-    "coverage": 1.0,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/geography-aa-t/",
-    "was_coverage": 0.909,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "37223",
-    "title": "Creative Writer's Studio",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/creative-writers-studio-certificate-achievement/",
-    "coverage": 0.96,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/creative-writers-studio-certificate-achievement/",
-    "was_coverage": 0.92,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "39132",
-    "title": "Film, Television and Electronic Media",
-    "award": "A.S. T Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/film-television-electronic-media-as-t/",
-    "coverage": 1.0,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/film-television-electronic-media-as-t/",
-    "was_coverage": 0.909,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43486",
-    "title": "Communication Studies 2.0",
-    "award": "A.A- T Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/communication-studies-aa-t/",
-    "coverage": 0.952,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/communication-studies-aa-t/",
-    "was_coverage": 0.905,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43535",
-    "title": "Social Justice Studies: Chicano Studies",
-    "award": "A.A- T Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/socialjustice-chicano-studies-aa-t/",
-    "coverage": 0.886,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/socialjustice-chicano-studies-aa-t/",
-    "was_coverage": 0.857,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44153",
-    "title": "Dental Hygiene",
-    "award": "Baccalaureate of Science (B.S.) Degree.",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/dental_hygience_bachelor-of-science_baccalaureate/",
-    "coverage": 0.92,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/dental_hygience_bachelor-of-science_baccalaureate/",
-    "was_coverage": 0.9,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44491",
-    "title": "Law, Public Policy, and Society",
-    "award": "A.A- T Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/law-publicpolicy-society/",
-    "coverage": 0.905,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/law-publicpolicy-society/",
-    "was_coverage": 0.873,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44982",
-    "title": "Education Studies",
-    "award": "A.A. Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/education-studies-aa/",
-    "coverage": 0.977,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/education-studies-aa/",
-    "was_coverage": 0.955,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44983",
-    "title": "Education Studies: Special Education",
-    "award": "A.A. Degree",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/special-education-aa/",
-    "coverage": 0.979,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/special-education-aa/",
-    "was_coverage": 0.917,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44984",
-    "title": "Education Studies: Special Education",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/special-education-cert/",
-    "coverage": 0.765,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/special-education-cert/",
-    "was_coverage": 0.706,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "45886",
-    "title": "Pathway to Law School",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/pathway-to-law-school-cert/",
-    "coverage": 1.0,
-    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/pathway-to-law-school-cert/",
-    "was_coverage": 0.929,
-    "was_method": "sitemap_page"
    }
   ],
-  "held_worse_window": [
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "32353",
+   "32485"
+  ],
+  "not_named": [
    {
     "control_number": "15512",
     "title": "Woodworking Manufacturing Technologies: Cabinetmaking",
     "award": "A.S. Degree",
     "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/woodworking-manufacturing-technologies/",
     "coverage": 0.579,
-    "was_coverage": 0.947
+    "was_url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/woodworking-manufacturing-technologies/",
+    "was_coverage": 0.579,
+    "was_method": "sitemap_page"
    }
   ],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1320,6 +1172,10 @@
    "sha256": "dc8ee7f7a233be874f30152105ecc2f514822841898f767b495ac027b2f7596a",
    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/religious-studies-certificate-achievement/"
   },
+  "32353": {
+   "sha256": "0753628add0c1ca0a1fd0a5e62362a9b7faf3c305715744f4fbf6d3c24f1567d",
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/philosophy-aa-t/"
+  },
   "32355": {
    "sha256": "e15f72e6ebc49c063d4647054e7754a899bfa0aa8e3b6e4df79ef6733772824c",
    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/anthropology-aa-t/"
@@ -1331,6 +1187,10 @@
   "32476": {
    "sha256": "fd483859ee59f3165e7c0fb1a9b2c11c4305d7037a5a86911115d86de256d49c",
    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/early-childhood-education-as-t/"
+  },
+  "32485": {
+   "sha256": "c1344c6399aa7d953690763cf974f7267e7f0e0fb7ae574a7839aff8223ecbe0",
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/political-science-aa-t/"
   },
   "32489": {
    "sha256": "2571c59bdbe8f786db423676a0020b47648c4d0b3be89f806c81fac86310847c",
@@ -1862,9 +1722,9 @@
   }
  },
  "staged_from": {
-  "run": "44535432583",
-  "proof": "text sha256 of 303 programs",
+  "run": "46824496890",
+  "proof": "text sha256 of 305 programs",
   "pages_loaded": 0
  },
- "run": "44540824017"
+ "run": "46828866280"
 }
