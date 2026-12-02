@@ -1,0 +1,2781 @@
+{
+ "college": "Shasta College",
+ "catalog_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf",
+ "platform": "pdf",
+ "catalog_year": "2026-2027",
+ "programs": 150,
+ "with_closed_list": 137,
+ "started": "2026-12-02T06:26:14Z",
+ "pdf": {
+  "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf",
+  "access": "ok",
+  "status": 200,
+  "bytes": 7350868,
+  "pages_total": 265,
+  "error": null,
+  "chars_total": 1818259,
+  "pypdf_accepted": 135,
+  "sample": [
+   "p80: '1. Demonstrate the basic knowledge, skills and abilities to safely \\nperform the tasks required to become an entry level firefighter. \\nCERTIFICATE REQUIREMENTS: \\nFIRS 104 Fire Fighter Academy 21.5 \\n TOTAL UNITS FOR CERTIFICATE 21.5 \\nStudents'",
+   "p160: 'flammable liquids and gas fire fighting, and hazardous materials/WMD. \\nThis academy is an Accredited Regional Training Program approved by \\nthe California State Board of Fire Services. Final certification as an \\nIFSAC/Pro Board certified Fi'"
+  ],
+  "extractor": "pypdf",
+  "numbers_after": {
+   "after": 0,
+   "before": 0,
+   "after_mode": false,
+   "gated": false,
+   "read": "heading"
+  },
+  "picks": [
+   {
+    "control_number": "06409",
+    "pages": [
+     49,
+     50,
+     51,
+     52
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 49] Associate in Science for Transfer: SC Program: AS-T.2003 PROGRAM DESCRIPTION: The Associate in Science in Agricultural Business for Transfer Degree (AS-T in Agricultural Business) provides students with the"
+   },
+   {
+    "control_number": "06412",
+    "pages": [
+     60,
+     61,
+     62,
+     63
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 60] In addition to the 34-unit general education pattern for Cal-GETC, students must complete the core courses listed below for the Associate in Science in Business Administration 2.0 for Transfer degree. Student"
+   },
+   {
+    "control_number": "06423",
+    "pages": [
+     92,
+     93,
+     94
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 92] *May be used to fulfill General Education requirements. See a counselor. ASSOCIATE IN SCIENCE DEGREE REQUIREMENTS: Major 41 General Education 15 Additional Electives 4* Degree Total 60 ♦Number "
+   },
+   {
+    "control_number": "06424",
+    "pages": [
+     91,
+     92,
+     93,
+     94
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 91] The Humanities emphasis permits students to explore the arts, ideas, values, and cultural expressions of the world’s peoples as a foundation for lifelong learning or as an introduction to fine arts, literatur"
+   },
+   {
+    "control_number": "06430",
+    "pages": [
+     94
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 94] • Associate in Science Degree in Welding Technology • Certificate from Shasta College in Welding Technology • Certification by the American Welding Society as a certified welder This degree is approved thr"
+   },
+   {
+    "control_number": "06433",
+    "pages": [
+     56,
+     57
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 56] AA degree in Art. Students interested in transferring should check course requirements with counselors or the transfer college. This degree is approved through the California Community College Chancellor’s O"
+   },
+   {
+    "control_number": "06434",
+    "pages": [
+     98,
+     99
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.765,
+    "opens": "[page 98] PROGRAM DESCRIPTION: The Associate in Arts in Music for Transfer Degree is designed to prepare the student for transfer to four-year institutions of higher education and specifically intended to satisfy the "
+   },
+   {
+    "control_number": "06440",
+    "pages": [
+     87,
+     88,
+     89,
+     90
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 87] mental, and social well-being of clients, families and the community. GRADUATION REQUIREMENTS: Local GE pattern is a component of the graduation requirements REQUIREMENTS FOR ENROLLMENT IN THE PROGRAM: Spac"
+   },
+   {
+    "control_number": "06444",
+    "pages": [
+     89,
+     90
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 89] support services. Students with an A.S. Degree in Human Services will have the opportunity to enter the Human Services field in a number of paraprofessional positions, and with additional coursework, would be"
+   },
+   {
+    "control_number": "06453",
+    "pages": [
+     71,
+     72,
+     73
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 71] ASSOCIATE IN SCIENCE IN EARLY CHILDHOOD EDUCATION FOR TRANSFER DEGREE REQUIREMENTS: Major 24 General Education (Cal-GETC) 34 Additional Electives 5* Degree Total Will Not Exceed 60 Units ♦Numbe"
+   },
+   {
+    "control_number": "06454",
+    "pages": [
+     80,
+     81
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 80] 1. Demonstrate the basic knowledge, skills and abilities to safely perform the tasks required to become an entry level firefighter. CERTIFICATE REQUIREMENTS: FIRS 104 Fire Fighter Academy 21.5 TOTAL UNITS "
+   },
+   {
+    "control_number": "06457",
+    "pages": [
+     69,
+     70
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 69] requirements are also required for the degree. Hands-on work experience education provides the student additional experience in the field. This degree is approved through the California Community College Ch"
+   },
+   {
+    "control_number": "09113",
+    "pages": [
+     65
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 65] BSOT 80 Outlook 1 BSOT 114 Healthcare Billing and Reimbursement 3 BSOT 150 Electronic Medical Records 3 BSOT 152 Keyboarding for Speed and Accuracy 0.5 BSOT 158 Office Procedures for Admin Assistants 3 BS"
+   },
+   {
+    "control_number": "09115",
+    "pages": [
+     65
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 65] BSOT 80 Outlook 1 BSOT 114 Healthcare Billing and Reimbursement 3 BSOT 150 Electronic Medical Records 3 BSOT 152 Keyboarding for Speed and Accuracy 0.5 BSOT 158 Office Procedures for Admin Assistants 3 BS"
+   },
+   {
+    "control_number": "09477",
+    "pages": [
+     67,
+     68
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 67] TRANSFER DEGREE REQUIREMENTS: Major 18 General Education (Cal-GETC) 34 Additional Electives 14-17* Degree Total Will Not Exceed 60 Units ♦Number will vary depending on units that double count. "
+   },
+   {
+    "control_number": "09478",
+    "pages": [
+     61,
+     62,
+     63,
+     64
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 61] Business Administration – Business Entrepreneurship Certificate: SC Program: CT.3055 PROGRAM DESCRIPTION: Students completing this certificate will have the foundation necessary to begin building a small "
+   },
+   {
+    "control_number": "09485",
+    "pages": [
+     63,
+     64,
+     65
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 63] 2. Recognize conflict styles and manage conflict situations utilizing conflict resolution skills. 3. List ways to maintain/change your attitude in order to provide superior customer service. 4. Embrace chan"
+   },
+   {
+    "control_number": "09497",
+    "pages": [
+     47,
+     48,
+     49
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 47] Degrees and Certificates NOTE: Check with your counselor and/or division office regarding sequence of course offerings for degrees and certificates ADMINISTRATION OF JUSTICE Administration of Justice Associ"
+   },
+   {
+    "control_number": "09501",
+    "pages": [
+     50,
+     51,
+     52,
+     53
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 50] SC Program: AS.1494 PROGRAM DESCRIPTION: The job market in forestry is strong with respect to both permanent and seasonal employment. On average, 70- 80% of seasonal Natural Resources job openings in northern "
+   },
+   {
+    "control_number": "09505",
+    "pages": [
+     52,
+     53,
+     54
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 52] 5. Be able to evaluate basic theory, concepts, and ecological principles as they apply to Forestry, Wildlife, Water Resources, and Ecosystem Restoration and will use his/her cumulative skills to think critica"
+   },
+   {
+    "control_number": "09506",
+    "pages": [
+     93
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 93] Diesel Technology Certificate: SC Program: CT.3134 PROGRAM DESCRIPTION: This curriculum prepares the student for entry into the mechanic trade related to heavy equipment and diesel engines. Award of appr"
+   },
+   {
+    "control_number": "09513",
+    "pages": [
+     82
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 82] All courses in the program will employ an integrated teaching strategy that will include development of critical thinking and clinical skills requiring competence in oral and written English communication, an"
+   },
+   {
+    "control_number": "10718",
+    "pages": [
+     69,
+     70
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 69] requirements are also required for the degree. Hands-on work experience education provides the student additional experience in the field. This degree is approved through the California Community College Ch"
+   },
+   {
+    "control_number": "11074",
+    "pages": [
+     80
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 80] 1. Demonstrate the basic knowledge, skills and abilities to safely perform the tasks required to become an entry level firefighter. CERTIFICATE REQUIREMENTS: FIRS 104 Fire Fighter Academy 21.5 TOTAL UNITS "
+   },
+   {
+    "control_number": "13196",
+    "pages": [
+     61,
+     62,
+     63,
+     64
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 61] Business Administration – Business Entrepreneurship Certificate: SC Program: CT.3055 PROGRAM DESCRIPTION: Students completing this certificate will have the foundation necessary to begin building a small "
+   },
+   {
+    "control_number": "17479",
+    "pages": [
+     50,
+     51,
+     52,
+     53
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 50] SC Program: AS.1494 PROGRAM DESCRIPTION: The job market in forestry is strong with respect to both permanent and seasonal employment. On average, 70- 80% of seasonal Natural Resources job openings in northern "
+   },
+   {
+    "control_number": "17964",
+    "pages": [
+     43,
+     44,
+     45,
+     46
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.922,
+    "opens": "[page 43] Shasta College 2026-2027 Cal-GETC CT.3461 California General Education Transfer Curriculum Completion of the California General Education Transfer Curriculum (Cal-GETC) will permit a student to transfer fro"
+   },
+   {
+    "control_number": "17965",
+    "pages": [
+     41,
+     42,
+     43,
+     44
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": false,
+    "coverage": 0.994,
+    "opens": "[page 41] Shasta College 2026-2027 Associate Degree – General Education General Education - 21 units (plus a major field of study = 60 units) 1. ENGLISH COMPOSITION, ORAL COMMUNICATION, AND CRITICAL THINKING (minimum "
+   },
+   {
+    "control_number": "18063",
+    "pages": [
+     52,
+     53,
+     54
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 52] 5. Be able to evaluate basic theory, concepts, and ecological principles as they apply to Forestry, Wildlife, Water Resources, and Ecosystem Restoration and will use his/her cumulative skills to think critica"
+   },
+   {
+    "control_number": "18064",
+    "pages": [
+     91,
+     92,
+     93,
+     94
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 91] The Humanities emphasis permits students to explore the arts, ideas, values, and cultural expressions of the world’s peoples as a foundation for lifelong learning or as an introduction to fine arts, literatur"
+   },
+   {
+    "control_number": "18065",
+    "pages": [
+     94
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 94] • Certificate from Shasta College in Welding Technology • Certification by the American Welding Society as a certified welder This degree is approved through the California Community College Chancellor’s Of"
+   },
+   {
+    "control_number": "18080",
+    "pages": [
+     53,
+     54,
+     55
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.982,
+    "opens": "[page 53] #May be used to fulfill Cal-GETC requirements. See a counselor. ASSOCIATE IN SCIENCE IN AGRICULTURE PLANT SCIENCE FOR TRANSFER DEGREE REQUIREMENTS: Major 28-33 General Education (Cal-GETC) 34 Additio"
+   },
+   {
+    "control_number": "18081",
+    "pages": [
+     81,
+     82,
+     83
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 81] FTWO 128 Emergency Medical Services Classes: FAID 75, 130, 132, 133 *May be used to fulfill General Education requirements. ASSOCIATE IN SCIENCE DEGREE REQUIREMENTS: Major 39 General Education (SCGE) "
+   },
+   {
+    "control_number": "18084",
+    "pages": [
+     59,
+     60,
+     61,
+     62
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 59] This certificate is approved through the California Community College Chancellor’s Office. Upon satisfactory completion of the listed requirements and filing an application for graduation with Admissions and"
+   },
+   {
+    "control_number": "18087",
+    "pages": [
+     79
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 79] Engineering. See a counselor for the complete list of courses required for your engineering field and university – the requirements typically total many more than 26 units and the general education areas are "
+   },
+   {
+    "control_number": "18090",
+    "pages": [
+     96,
+     97
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 96] JAPN 2 Japanese 2 (5) JAPN 3 Japanese 3 (5) JAPN 4 Japanese 4 (5) SPAN 1 Spanish 1 (5) SPAN 2 Spanish 2 (5) SPAN 3 Spanish 3 (4) SPAN 4 Spanish 4 (4) Select the remaining 0 – 8 units from: Any course no"
+   },
+   {
+    "control_number": "18093",
+    "pages": [
+     97
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 97] PROGRAM LEARNING OUTCOMES: For University Studies Degree Learning Outcomes, see page 28. Complete the following 22 units: BIOL 1 Principles of Biology (4) BOT 1 General Botany (4) CHEM 1A General Chemistr"
+   },
+   {
+    "control_number": "18094",
+    "pages": [
+     100,
+     101,
+     102,
+     103
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 100] 4. Identify and apply the scientific principles of movement, exercise, and sport including the knowledge and skill in the listed activity course families of fitness, aquatics, individual sport and team sport"
+   },
+   {
+    "control_number": "18095",
+    "pages": [
+     97,
+     98,
+     99,
+     100
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 97] PROGRAM LEARNING OUTCOMES: For University Studies Degree Learning Outcomes, see page 28. Complete the following 22 units: BIOL 1 Principles of Biology (4) BOT 1 General Botany (4) CHEM 1A General Chemistr"
+   },
+   {
+    "control_number": "18098",
+    "pages": [
+     95,
+     96
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 95] requirements and filing an application for graduation with Admissions and Records, the student’s transcript will reflect completion of this degree. PROGRAM LEARNING OUTCOMES: Upon successful completion of t"
+   },
+   {
+    "control_number": "18143",
+    "pages": [
+     61,
+     62,
+     63,
+     64
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 61] Business Administration – Business Entrepreneurship Certificate: SC Program: CT.3055 PROGRAM DESCRIPTION: Students completing this certificate will have the foundation necessary to begin building a small "
+   },
+   {
+    "control_number": "18144",
+    "pages": [
+     68,
+     69
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.797,
+    "opens": "[page 68] Option 2: CISCO Networking Option (9 units) CIS 32 CCNA 2 Routing and Switching – Routing and Switching Essentials 3 CIS 33 CCNA 3 Routing and Switching – Scaling Networks 3 CIS 34 CCNA 4 Routing and S"
+   },
+   {
+    "control_number": "18145",
+    "pages": [
+     79,
+     80,
+     81,
+     82
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 79] Engineering. See a counselor for the complete list of courses required for your engineering field and university – the requirements typically total many more than 26 units and the general education areas are "
+   },
+   {
+    "control_number": "18153",
+    "pages": [
+     61,
+     62,
+     63,
+     64
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": false,
+    "coverage": 0.5,
+    "opens": "[page 61] Business Administration – Business Entrepreneurship Certificate: SC Program: CT.3055 PROGRAM DESCRIPTION: Students completing this certificate will have the foundation necessary to begin building a small "
+   },
+   {
+    "control_number": "18154",
+    "pages": [
+     73
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 73] ECE 7 Early Childhood Observation and Assessment 3 ECE 8 Teaching Practicum for Young Children 3 ECE 9 Child, Growth and Development 3 ECE 17 Principles/Practices of Teaching Young Children 3 ECE 20 Introdu"
+   },
+   {
+    "control_number": "18155",
+    "pages": [
+     91
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.885,
+    "opens": "[page 91] The Humanities emphasis permits students to explore the arts, ideas, values, and cultural expressions of the world’s peoples as a foundation for lifelong learning or as an introduction to fine arts, literatur"
+   },
+   {
+    "control_number": "18156",
+    "pages": [
+     93,
+     94
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 93] Diesel Technology Certificate: SC Program: CT.3134 PROGRAM DESCRIPTION: This curriculum prepares the student for entry into the mechanic trade related to heavy equipment and diesel engines. Award of appr"
+   },
+   {
+    "control_number": "18159",
+    "pages": [
+     48
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 48] ADJU 17 Principles and Procedures of the Justice System 3 ADJU 18 Community Relations & Multicultural Issues for Law Enforcement 3 ADJU 20 Principles of Investigation 3 ADJU 23 Career Planning for Administr"
+   },
+   {
+    "control_number": "18625",
+    "pages": [
+     78
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.75,
+    "opens": "[page 78] Select 3 units from the following: ESCI 18 Global Climate Change: Past, Present and Future (3) GEOG 1A Physical Geography (3) AND GEOG 1AL Physical Geography Lab (1) GEOG 2A Field Studies in Physical Geogra"
+   },
+   {
+    "control_number": "18626",
+    "pages": [
+     77,
+     78,
+     79
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.882,
+    "opens": "[page 77] 3. Practice critical thinking to evaluate internal and surface Earth processes and their results. 4. Utilize geologic concepts and theory to analyze and interpret field situations supported by lab and field-"
+   },
+   {
+    "control_number": "18655",
+    "pages": [
+     74,
+     75,
+     76,
+     77
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 74] Middle/High School teachers and Elementary School teachers, respectively. In addition, the degree core includes a course in Earth History needed for the Single Subject path but also NGSS-relevant at several "
+   },
+   {
+    "control_number": "18658",
+    "pages": [
+     78,
+     79
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 78] Select 3 units from the following: ESCI 18 Global Climate Change: Past, Present and Future (3) GEOG 1A Physical Geography (3) AND GEOG 1AL Physical Geography Lab (1) GEOG 2A Field Studies in Physical Geogra"
+   },
+   {
+    "control_number": "18659",
+    "pages": [
+     74,
+     75,
+     76,
+     77
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.979,
+    "opens": "[page 74] Middle/High School teachers and Elementary School teachers, respectively. In addition, the degree core includes a course in Earth History needed for the Single Subject path but also NGSS-relevant at several "
+   },
+   {
+    "control_number": "19640",
+    "pages": [
+     58,
+     59,
+     60,
+     61
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 58] THTR 13 Acting II (3) THTR 30 Stagecraft (3) THTR 34 Makeup (2) AND THTR 38 Makeup Lab (1) THTR 81 Script Analysis and Playwriting (3) Any Rehearsal and Performance or Technical Theatre Practicum course l"
+   },
+   {
+    "control_number": "19642",
+    "pages": [
+     63,
+     64,
+     65
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 63] 2. Recognize conflict styles and manage conflict situations utilizing conflict resolution skills. 3. List ways to maintain/change your attitude in order to provide superior customer service. 4. Embrace chan"
+   },
+   {
+    "control_number": "19647",
+    "pages": [
+     69,
+     70
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 69] requirements are also required for the degree. Hands-on work experience education provides the student additional experience in the field. This degree is approved through the California Community College Ch"
+   },
+   {
+    "control_number": "19650",
+    "pages": [
+     92,
+     93,
+     94
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 92] TOTAL UNITS FOR CERTIFICATE: 17 Diesel Technology Associate in Science: SC Program: AS.1175 PROGRAM DESCRIPTION: This curriculum prepares the student for entry into the mechanic trade related to heav"
+   },
+   {
+    "control_number": "30491",
+    "pages": [
+     53,
+     54
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 53] #May be used to fulfill Cal-GETC requirements. See a counselor. ASSOCIATE IN SCIENCE IN AGRICULTURE PLANT SCIENCE FOR TRANSFER DEGREE REQUIREMENTS: Major 28-33 General Education (Cal-GETC) 34 Additio"
+   },
+   {
+    "control_number": "30579",
+    "pages": [
+     103
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 103] in Arts in Sociology for Transfer Degree. Students must also obtain a minimum grade point average of 2.0 and a C or better in each major course, or a “P\" if the course is taken on a Pass/No Pass basis. REQU"
+   },
+   {
+    "control_number": "30580",
+    "pages": [
+     66
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 66] Communication Studies 2.0 for Transfer degree aligns with the CSU Bachelor of Arts in Communication Studies. This degree is approved through the California Community College Chancellor’s Office. Upon satisfa"
+   },
+   {
+    "control_number": "31130",
+    "pages": [
+     81
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 81] FTWO 128 Emergency Medical Services Classes: FAID 75, 130, 132, 133 *May be used to fulfill General Education requirements. ASSOCIATE IN SCIENCE DEGREE REQUIREMENTS: Major 39 General Education (SCGE) "
+   },
+   {
+    "control_number": "31267",
+    "pages": [
+     71,
+     72,
+     73
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 71] in Science in Early Childhood Education for Transfer degree. Students must also obtain a minimum grade point average of 2.0 and a C or better in each major course, or a “P\" if the course is taken on a Pass/No"
+   },
+   {
+    "control_number": "31844",
+    "pages": [
+     75,
+     76,
+     77,
+     78
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 75] and ESCI 34L The Modoc Plateau Lab/Field Studies (0.5) ESCI 35 Lassen Volcanic National Park (1.5) and ESCI 35L Lassen Volcanic Nat’l Park Lab/Field Studies (0.5) ESCI 36 The Mount Shasta Region (1.5"
+   },
+   {
+    "control_number": "31845",
+    "pages": [
+     75,
+     76,
+     77,
+     78
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 75] and ESCI 34L The Modoc Plateau Lab/Field Studies (0.5) ESCI 35 Lassen Volcanic National Park (1.5) and ESCI 35L Lassen Volcanic Nat’l Park Lab/Field Studies (0.5) ESCI 36 The Mount Shasta Region (1.5"
+   },
+   {
+    "control_number": "31846",
+    "pages": [
+     72,
+     73
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 72] PROGRAM DESCRIPTION: The Early Childhood Education Certificate prepares students to work effectively with young children (ages 0-8) in a variety of care and education settings. After completion of the 24-unit"
+   },
+   {
+    "control_number": "31988",
+    "pages": [
+     102,
+     103
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 102] social issues. The Associate in Arts in Psychology for Transfer degree is designed to provide students with a common core of lower division courses required to transfer and pursue a baccalaureate (4-year) de"
+   },
+   {
+    "control_number": "32039",
+    "pages": [
+     47,
+     48,
+     49
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 47] in Science in Administration of Justice for Transfer Degree. Students must also obtain a minimum grade point average of 2.0 and a C or better in each major course, or a “P\" if the course is taken on a Pass/No"
+   },
+   {
+    "control_number": "32051",
+    "pages": [
+     57,
+     58
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 57] 8. Transfer to a California State University with a major in Theatre Arts. REQUIREMENTS: In addition to the 34-unit general education pattern or Cal-GETC, students must complete the core courses listed below"
+   },
+   {
+    "control_number": "32162",
+    "pages": [
+     100,
+     101,
+     102,
+     103
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 100] in Arts in Kinesiology for Transfer Degree. Students must also obtain a minimum grade point average of 2.0 and a C or better in each major course, or a “P\" if the course is taken on a Pass/No Pass basis. RE"
+   },
+   {
+    "control_number": "32173",
+    "pages": [
+     57
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 57] PROGRAM DESCRIPTION: The AA-T in Studio Arts program provides a solid foundation in the fundamentals of art, including conceptual awareness of current issues in art, technical competencies, visual aptitudes,"
+   },
+   {
+    "control_number": "32213",
+    "pages": [
+     54,
+     55
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 54] PROGRAM DESCRIPTION: Pest Control Advisors (PCAs) are licensed professional production consultants who serve California agriculture, natural resource and horticulture producers. PCAs specialize in pest manag"
+   },
+   {
+    "control_number": "32493",
+    "pages": [
+     94,
+     95,
+     96
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 94] Transfer degree introduces students to English or English Education study and preparation, including the appreciation and understanding of literary works through intellectual and cultural movements, such as "
+   },
+   {
+    "control_number": "32573",
+    "pages": [
+     98,
+     99
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 98] PROGRAM DESCRIPTION: The Associate in Arts in Music for Transfer Degree is designed to prepare the student for transfer to four-year institutions of higher education and specifically intended to satisfy the "
+   },
+   {
+    "control_number": "32755",
+    "pages": [
+     91
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 91] nature of the universe. The Associate in Arts in Philosophy for Transfer degree is designed to provide students with a common core of lower division courses required to transfer and pursue a baccalaureate (4-"
+   },
+   {
+    "control_number": "33268",
+    "pages": [
+     76,
+     77,
+     78,
+     79
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 76] in Science in Geology for Transfer Degree. Students must also obtain a minimum grade point average of 2.0 and a C or better in each major course, or a “P\" if the course is taken on a Pass/No Pass basis. REQU"
+   },
+   {
+    "control_number": "33929",
+    "pages": [
+     84,
+     85,
+     86
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 84] graduated with an Associate in Science degree in Health Information Technology from CAHIIM. Students who did not follow the Cal-GETC general education pattern for the associate degree applying for tracks 2 "
+   },
+   {
+    "control_number": "34005",
+    "pages": [
+     84
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 84] Students can enter the health information management bachelor degree program through the following pathways: 1. Entering as a Freshman (1st year): Designed for students admitted to the Health Information Tec"
+   },
+   {
+    "control_number": "35160",
+    "pages": [
+     102,
+     103
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 102] Arts in Political Science for Transfer degree provides the student with the problem solving skills to become active participants in the world around them. This degree is approved through the California Comm"
+   },
+   {
+    "control_number": "35244",
+    "pages": [
+     76,
+     77,
+     78
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 76] Arts in Geography for Transfer degree is designed to prepare students for a seamless transfer into the CSU system to complete a baccalaureate degree in Geography or a similar major. This degree is approved t"
+   },
+   {
+    "control_number": "35407",
+    "pages": [
+     86
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 86] CERTIFICATE REQUIREMENTS: ALH 101 Medical Assisting Core 4.5 ALH 101L Medical Assisting Core Lab 1.5 ALH 103 Clinical Medical Assisting I 4.5 ALH 103L Clinical Medical Assisting I Lab 1.5 ALH 104 Clinical "
+   },
+   {
+    "control_number": "35606",
+    "pages": [
+     52,
+     53,
+     54,
+     55
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 52] PROGRAM DESCRIPTION: The AS-T in Agriculture-Plant Science is designed to prepare students for transfer to a Bachelor’s degree program in Plant Science, Horticulture or related major at a CSU campus. A Bache"
+   },
+   {
+    "control_number": "35607",
+    "pages": [
+     49,
+     50,
+     51,
+     52
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 49] Associate in Science for Transfer: SC Program: AS-T.2003 PROGRAM DESCRIPTION: The Associate in Science in Agricultural Business for Transfer Degree (AS-T in Agricultural Business) provides students with the"
+   },
+   {
+    "control_number": "35817",
+    "pages": [
+     96,
+     97
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.85,
+    "opens": "[page 96] in Arts in Elementary Teacher Education for Transfer degree. Students must also obtain a minimum grade point average of 2.0 and a C or better in each major course, or a “P\" if the course is taken on a Pass/No"
+   },
+   {
+    "control_number": "35896",
+    "pages": [
+     48,
+     49,
+     50,
+     51
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 48] ADJU 17 Principles and Procedures of the Justice System 3 ADJU 18 Community Relations & Multicultural Issues for Law Enforcement 3 ADJU 20 Principles of Investigation 3 ADJU 23 Career Planning for Administr"
+   },
+   {
+    "control_number": "35929",
+    "pages": [
+     101,
+     102,
+     103
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 101] History for Transfer Degree is designed to provide students with a common core of lower division courses required to transfer and pursue a baccalaureate (4-year) degree in History in the CSU system. This de"
+   },
+   {
+    "control_number": "36060",
+    "pages": [
+     197,
+     198,
+     199
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.885,
+    "opens": "[page 197] PHYSICAL THERAPIST ASSISTANT (PTA) PTA 1 PHYSICAL THERAPY PRACTICE FOR THE PTA – 2 Units Corequisites: PTA 2, PTA 3, PTA 3L, PTA 4, and PTA 4L Limitation on Enrollment: Enrollment in the Physical Therap"
+   },
+   {
+    "control_number": "37749",
+    "pages": [
+     68
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 68] Science for Transfer Degree (AS-T in Computer Science) provides students with the opportunity to meet the requirements for transfer to the California State University system in Computer Science or a similar "
+   },
+   {
+    "control_number": "37774",
+    "pages": [
+     70
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 70] Management for Transfer Degree (AS-T Hospitality Management) provides students with the opportunity to meet the requirements for transfer to the California State University system in Hospitality Management. "
+   },
+   {
+    "control_number": "38138",
+    "pages": [
+     61,
+     62,
+     63,
+     64
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 61] Business Administration – Business Entrepreneurship Certificate: SC Program: CT.3055 PROGRAM DESCRIPTION: Students completing this certificate will have the foundation necessary to begin building a small "
+   },
+   {
+    "control_number": "39682",
+    "pages": [
+     93
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 93] Diesel Technology Certificate: SC Program: CT.3134 PROGRAM DESCRIPTION: This curriculum prepares the student for entry into the mechanic trade related to heavy equipment and diesel engines. Award of appr"
+   },
+   {
+    "control_number": "39683",
+    "pages": [
+     61,
+     62
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 61] Business Administration – Business Entrepreneurship Certificate: SC Program: CT.3055 PROGRAM DESCRIPTION: Students completing this certificate will have the foundation necessary to begin building a small "
+   },
+   {
+    "control_number": "39957",
+    "pages": [
+     54,
+     55
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 54] PROGRAM DESCRIPTION: Pest Control Advisors (PCAs) are licensed professional production consultants who serve California agriculture, natural resource and horticulture producers. PCAs specialize in pest manag"
+   },
+   {
+    "control_number": "41382",
+    "pages": [
+     70
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 70] HOSP 40 Human Res. Mgmt. in the Hospitality Industry 3 HOSP 45 Restaurants, Hotels, and Lawful Management 3 HOSP 50 Hospitality Marketing, Sales and Advertising 3 HOSP 55 Customer Srvc Skills for a Multicult"
+   },
+   {
+    "control_number": "41514",
+    "pages": [
+     79
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 79] Engineering. See a counselor for the complete list of courses required for your engineering field and university – the requirements typically total many more than 26 units and the general education areas are "
+   },
+   {
+    "control_number": "41515",
+    "pages": [
+     63
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 63] 2. Recognize conflict styles and manage conflict situations utilizing conflict resolution skills. 3. List ways to maintain/change your attitude in order to provide superior customer service. 4. Embrace chan"
+   },
+   {
+    "control_number": "41811",
+    "pages": [
+     90,
+     91,
+     92
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 0.875,
+    "opens": "[page 90] certificate also serves as a pathway to the Level 2 Case Management certificate and other associate degrees including Human Services and Sociology. The content of this certificate provides students with an i"
+   },
+   {
+    "control_number": "42267",
+    "pages": [
+     99,
+     100,
+     101,
+     102
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 99] Dietetics for Transfer degree (AS-T in Nutrition and Dietetics) prepares students for success in a baccalaureate degree in Nutrition and Dietetics with the lower-division coursework required to transfer into "
+   },
+   {
+    "control_number": "42346",
+    "pages": [
+     63
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": false,
+    "coverage": 1.0,
+    "opens": "[page 63] 2. Recognize conflict styles and manage conflict situations utilizing conflict resolution skills. 3. List ways to maintain/change your attitude in order to provide superior customer service. 4. Embrace chan"
+   },
+   {
+    "control_number": "42367",
+    "pages": [
+     60,
+     61,
+     62
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 60] in Science in Business Administration 2.0 for Transfer degree. Students must also obtain a minimum grade point average of 2.0 and a C or better in each major course, or a “P\" if the course is taken on a Pass/"
+   },
+   {
+    "control_number": "43618",
+    "pages": [
+     66
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 66] Communication Studies 2.0 for Transfer degree aligns with the CSU Bachelor of Arts in Communication Studies. This degree is approved through the California Community College Chancellor’s Office. Upon satisfa"
+   },
+   {
+    "control_number": "43879",
+    "pages": [
+     56
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 56] evidenced by written supervisor review in both Supervised Internships, ADS 94 and ADS 21. 2. By the completion of the Alcohol and Drug Studies Program, students will clearly identify themselves as profession"
+   },
+   {
+    "control_number": "43880",
+    "pages": [
+     55,
+     56
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 55] Upon successful completion of the certificate, the student should be able to: 4. Demonstrate the skills required to successfully pass the CLCA Certified Landscape Technician Exam. 5. Properly identify and p"
+   },
+   {
+    "control_number": "43972",
+    "pages": [
+     65,
+     66
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 65] BSOT 80 Outlook 1 BSOT 114 Healthcare Billing and Reimbursement 3 BSOT 150 Electronic Medical Records 3 BSOT 152 Keyboarding for Speed and Accuracy 0.5 BSOT 158 Office Procedures for Admin Assistants 3 BS"
+   },
+   {
+    "control_number": "44358",
+    "pages": [
+     85,
+     86,
+     87,
+     88
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 85] businesses. The Integrative Health and Wellness Coaching Certificate of Achievement is intended for those working or planning to work as health coaches, personal trainers, registered dietitians, registered n"
+   },
+   {
+    "control_number": "44492",
+    "pages": [
+     83
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 83] ALH 94, 101, 101L 102, 103, 103L, 104, 104L, 110 DAN (activity)* 15, 20A, 20B, 20C, 20D, 30A, 30B, 30C, 30D, 40A, 40B, 40C, 40D ETHS 11 FAID 75, 76, 130, 132, 133 HLTH 1, 2, 3, 4, 6, 7 HEOC 10, 11, 1"
+   },
+   {
+    "control_number": "44718",
+    "pages": [
+     81,
+     82,
+     83
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 81] FTWO 128 Emergency Medical Services Classes: FAID 75, 130, 132, 133 *May be used to fulfill General Education requirements. ASSOCIATE IN SCIENCE DEGREE REQUIREMENTS: Major 39 General Education (SCGE) "
+   },
+   {
+    "control_number": "45111",
+    "pages": [
+     54
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 54] PROGRAM DESCRIPTION: Pest Control Advisors (PCAs) are licensed professional production consultants who serve California agriculture, natural resource and horticulture producers. PCAs specialize in pest manag"
+   },
+   {
+    "control_number": "45360",
+    "pages": [
+     43,
+     44,
+     45,
+     46
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 43] Shasta College 2026-2027 Cal-GETC CT.3461 California General Education Transfer Curriculum Completion of the California General Education Transfer Curriculum (Cal-GETC) will permit a student to transfer fro"
+   },
+   {
+    "control_number": "45747",
+    "pages": [
+     96,
+     97,
+     98,
+     99
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 96] JAPN 2 Japanese 2 (5) JAPN 3 Japanese 3 (5) JAPN 4 Japanese 4 (5) SPAN 1 Spanish 1 (5) SPAN 2 Spanish 2 (5) SPAN 3 Spanish 3 (4) SPAN 4 Spanish 4 (4) Select the remaining 0 – 8 units from: Any course no"
+   },
+   {
+    "control_number": "45839",
+    "pages": [
+     58,
+     59,
+     60,
+     61
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 58] Accounting Foundations Certificate, providing additional depth in accounting systems, technology, and specialized procedures. This certificate equips students to pursue roles such as accounting clerk or book"
+   },
+   {
+    "control_number": "45847",
+    "pages": [
+     58,
+     59,
+     60,
+     61
+    ],
+    "named": true,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 58] being the Accounting Specialist Certificate. It addresses the evolving needs of the accounting profession, enhances student employability, and provides a strong foundation for further academic and professiona"
+   },
+   {
+    "control_number": "46491",
+    "pages": [
+     99
+    ],
+    "named": false,
+    "code": null,
+    "cn_printed": false,
+    "titled": true,
+    "coverage": 1.0,
+    "opens": "[page 99] REQUIRED CORE: MUS 2 Diatonic Harmony and Musicianship 4 MUS 3 Advanced Diatonic Harmony and Musicianship 4 MUS 11 History of Jazz and Early Rock OR MUS 15 History of Rock 3 MUS 17 Computer Softwa"
+   }
+  ],
+  "page_checks": {
+   "read": 23,
+   "own_page": 2,
+   "no_own_page": 21,
+   "not_printed": 0
+  },
+  "unproven": []
+ },
+ "loads": 1,
+ "pages_listed": 1,
+ "pages_answered": 1,
+ "seconds": 132.0,
+ "found": 112,
+ "by_method": {
+  "no_closed_list": 13,
+  "not_found": 25,
+  "pdf_pages": 112
+ },
+ "shared_pages": {
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=49": [
+   "06409",
+   "35607"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=60": [
+   "06412",
+   "42367"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=92": [
+   "06423",
+   "19650"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=91": [
+   "06424",
+   "18064",
+   "18155",
+   "32755"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=94": [
+   "06430",
+   "18065",
+   "32493"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=56": [
+   "06433",
+   "43879"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=98": [
+   "06434",
+   "32573"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=71": [
+   "06453",
+   "31267"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=80": [
+   "06454",
+   "11074"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=69": [
+   "06457",
+   "10718",
+   "19647"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=65": [
+   "09113",
+   "09115",
+   "43972"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61": [
+   "09478",
+   "13196",
+   "18143",
+   "18153",
+   "38138",
+   "39683"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=63": [
+   "09485",
+   "19642",
+   "41515",
+   "42346"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=47": [
+   "09497",
+   "32039"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=50": [
+   "09501",
+   "17479"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=52": [
+   "09505",
+   "18063",
+   "35606"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=93": [
+   "09506",
+   "18156",
+   "39682"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=43": [
+   "17964",
+   "45360"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=53": [
+   "18080",
+   "30491"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=81": [
+   "18081",
+   "31130",
+   "44718"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=79": [
+   "18087",
+   "18145",
+   "41514"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=96": [
+   "18090",
+   "35817",
+   "45747"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=97": [
+   "18093",
+   "18095"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=100": [
+   "18094",
+   "32162"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=68": [
+   "18144",
+   "37749"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=48": [
+   "18159",
+   "35896"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=78": [
+   "18625",
+   "18658"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=74": [
+   "18655",
+   "18659"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=58": [
+   "19640",
+   "45839",
+   "45847"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=66": [
+   "30580",
+   "43618"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=75": [
+   "31844",
+   "31845"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=102": [
+   "31988",
+   "35160"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=57": [
+   "32051",
+   "32173"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=54": [
+   "32213",
+   "39957",
+   "45111"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=76": [
+   "33268",
+   "35244"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=84": [
+   "33929",
+   "34005"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=70": [
+   "37774",
+   "41382"
+  ],
+  "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=99": [
+   "42267",
+   "46491"
+  ]
+ },
+ "not_found": [
+  {
+   "control_number": "06441",
+   "title": "Vocational Nursing",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "rule B then A: the pages printing the program's title with its award are course descriptions or general-education pages",
+    "rule": "A",
+    "refused_b": 1,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "13483",
+   "title": "CIS - Network Administration",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "18082",
+   "title": "University Studies: Behavioral Science",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "18083",
+   "title": "University Studies - Biological Sciences",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18088",
+   "title": "University Studies - Humanities",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18089",
+   "title": "University Studies - Language Arts",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18092",
+   "title": "University Studies - Multicultural Studies",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=89",
+    "coverage": 0.45
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18096",
+   "title": "University Studies - Quantitative Reasoning",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18097",
+   "title": "University Studies - Social Sciences",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "plain_named": true,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18142",
+   "title": "General Studies - Agriculture Trades",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "18146",
+   "title": "General Studies - Fire - Fire Investigation",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18147",
+   "title": "General Studies - Fire - Fire Service Command, Company Officer",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18150",
+   "title": "General Studies - Fire - Wildland Fire Behavior",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18152",
+   "title": "General Studies - Health",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18157",
+   "title": "General Studies - Language Arts",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18158",
+   "title": "General Studies - Natural Sciences",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18160",
+   "title": "General Studies - Social Sciences",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18624",
+   "title": "General Studies: Climatological & Meteorological Studies",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "18657",
+   "title": "University Studies: Meteorology/Climatology",
+   "award": "A.A. Degree",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "19643",
+   "title": "Computer and Information Systems - Network Administration",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=139",
+    "coverage": 0.4
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "30486",
+   "title": "Agriculture Business",
+   "award": "A.S. Degree",
+   "near_miss": {
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=25",
+    "coverage": 0.0,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "32486",
+   "title": "Physics",
+   "award": "A.S. T Degree",
+   "near_miss": {
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=18",
+    "coverage": 0.333,
+    "page_checks": true
+   },
+   "status": "Active"
+  },
+  {
+   "control_number": "35921",
+   "title": "Maintenance Mechanic",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "39382",
+   "title": "Web Master",
+   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  },
+  {
+   "control_number": "39409",
+   "title": "Smog Inspection and Repair Technician",
+   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+   "near_miss": {
+    "why": "rule A: no page prints the program's title with its award",
+    "rule": "A",
+    "refused_b": 0,
+    "page_checks": true
+   },
+   "status": "Active - Teachout Only"
+  }
+ ],
+ "page_claimed": [],
+ "page_challenged": [],
+ "coverage_bands": {
+  "0.5-0.8": 4,
+  "0.8-1.0": 9,
+  "1.0": 99
+ },
+ "would_extract": {
+  "against": "kb/program_requirements_college/shasta",
+  "kept": 82,
+  "kept_moved": 0,
+  "programs": 18,
+  "list": [
+   {
+    "control_number": "09506",
+    "title": "Water/Wastewater Treatment",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=93",
+    "coverage": 1.0,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=93",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "13196",
+    "title": "Business Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61",
+    "coverage": 1.0,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "18080",
+    "title": "University Studies - Agriculture Sciences",
+    "award": "A.A. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=53",
+    "coverage": 0.982,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=53",
+    "was_coverage": 0.982,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "18095",
+    "title": "University Studies: Physical Sciences",
+    "award": "A.A. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=97",
+    "coverage": 1.0,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=97",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "18143",
+    "title": "General Studies - Business - General Business",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61",
+    "coverage": 1.0,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "18144",
+    "title": "General Studies - Office and Computer Technologies",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=68",
+    "coverage": 0.797,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=68",
+    "was_coverage": 0.797,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "18153",
+    "title": "General Studies: Food & Beverage & Lodging Management",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61",
+    "coverage": 0.5,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61",
+    "was_coverage": 0.5,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "18625",
+    "title": "General Studies - Coastal Oceanographic Studies",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=78",
+    "coverage": 0.75,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=78",
+    "was_coverage": 0.75,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "18626",
+    "title": "General Studies - Geosciences Technician",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=77",
+    "coverage": 0.882,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=77",
+    "was_coverage": 0.882,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "18655",
+    "title": "University Studies - Earth Sciences",
+    "award": "A.A. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=74",
+    "coverage": 1.0,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=74",
+    "was_coverage": 0.98,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "18659",
+    "title": "University Studies - Earth Science Teacher",
+    "award": "A.A. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=74",
+    "coverage": 0.979,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=74",
+    "was_coverage": 0.979,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "31846",
+    "title": "Early Childhood Education",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=72",
+    "coverage": 1.0,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=72",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "32493",
+    "title": "English",
+    "award": "A.A- T Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=94",
+    "coverage": 1.0,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=94",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "33268",
+    "title": "Geology",
+    "award": "A.S. T Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=76",
+    "coverage": 1.0,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=76",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "33929",
+    "title": "Health Information Technology",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=84",
+    "coverage": 1.0,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=84",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "35244",
+    "title": "Geography",
+    "award": "A.A- T Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=76",
+    "coverage": 1.0,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=76",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "38138",
+    "title": "Business - Marketing and Finance",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61",
+    "coverage": 1.0,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61",
+    "was_coverage": 1.0,
+    "was_method": "pdf_pages"
+   },
+   {
+    "control_number": "41811",
+    "title": "Level 2 Case Management",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=90",
+    "coverage": 0.875,
+    "was_url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=90",
+    "was_coverage": 0.875,
+    "was_method": "pdf_pages"
+   }
+  ],
+  "held_worse_window": [
+   {
+    "control_number": "36060",
+    "title": "Physical Therapist Assistant",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=197",
+    "coverage": 0.885,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_no_gain": [
+   {
+    "control_number": "06454",
+    "title": "Fire Technology",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=80",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "09497",
+    "title": "Administration of Justice",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=47",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18093",
+    "title": "University Studies - Natural Sciences",
+    "award": "A.A. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=97",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18094",
+    "title": "University Studies - Physical Education",
+    "award": "A.A. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=100",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18154",
+    "title": "General Studies - Human Development",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=73",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18155",
+    "title": "General Studies - Humanities",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=91",
+    "coverage": 0.885,
+    "was_coverage": 0.885
+   },
+   {
+    "control_number": "18156",
+    "title": "General Studies - Industrial Technologies",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=93",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18159",
+    "title": "General Studies - Public Safety and Services",
+    "award": "A.S. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=48",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "18658",
+    "title": "University Studies - Oceanography and Marine Sciences",
+    "award": "A.A. Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=78",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "19640",
+    "title": "Accounting Professional",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=58",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   },
+   {
+    "control_number": "31988",
+    "title": "Psychology",
+    "award": "A.A- T Degree",
+    "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=102",
+    "coverage": 1.0,
+    "was_coverage": 1.0
+   }
+  ],
+  "held_opens_on_list": [],
+  "refused_passing": [],
+  "forced_unbound": []
+ },
+ "fingerprints": {
+  "06409": {
+   "sha256": "c5fd1da28053a4a31a819d30648c5d7e45c125082c787bfccc213f6acebeb68b",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=49"
+  },
+  "06412": {
+   "sha256": "c825c626ac59190d4c17a6404053331aadfec456241bc3ab6f74a0c713d53e36",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=60"
+  },
+  "06423": {
+   "sha256": "915ee7aec1e81e416a9f54e7df7521e2ab544bdca64479c8f6016040fd87ac29",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=92"
+  },
+  "06424": {
+   "sha256": "0b0079b8bead379535bbb1537f942e6ac6927528773ec607740dec5c1f7dfa2d",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=91"
+  },
+  "06430": {
+   "sha256": "aa4a8b6a9e09520371fa3d1508f1ce0ee36630d8ba96180c8478f309bdd53184",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=94"
+  },
+  "06433": {
+   "sha256": "80e1c3f37465a8361645819551dbf9a6e774261c6b4fbca241cc91f3e0d28b07",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=56"
+  },
+  "06434": {
+   "sha256": "f2def00d1612652bc337ab100fe908a4fc3aed8caf5754d2799c123e8e8cccf4",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=98"
+  },
+  "06440": {
+   "sha256": "0abdf70e3c75e8e9b180ea4d71e49332b9806154582de8462d18d1a7d3065477",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=87"
+  },
+  "06444": {
+   "sha256": "af76ef0cfebd19ceb0d52f9e47f9249c34b5ed50a860e48b70341e444e588276",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=89"
+  },
+  "06453": {
+   "sha256": "7cff76eb70dcfec12dca734c64add3005b1e2cacb897695fb41e5653b3ec0899",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=71"
+  },
+  "06454": {
+   "sha256": "7b2a20b00fa612cdd84d571c4542451e92ae00917574c409fd7029e0e8cd35df",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=80"
+  },
+  "06457": {
+   "sha256": "6c396336b38c7d8aef321e393b126bc934ae8dc755fa3aac421295faac3bf6ab",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=69"
+  },
+  "09113": {
+   "sha256": "c97799a3166b052c77eebc4fb1d1a67cdf06186d0369585e3bd0d5908b1df4bd",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=65"
+  },
+  "09115": {
+   "sha256": "c97799a3166b052c77eebc4fb1d1a67cdf06186d0369585e3bd0d5908b1df4bd",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=65"
+  },
+  "09477": {
+   "sha256": "b8786eeff0573d1131225e28256ad6ca2cbdc2676921f9bebbd57023db081a01",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=67"
+  },
+  "09478": {
+   "sha256": "d920fe36fba2535c81b525f2556a6d425bf72620b525d60a8ae3adac00975fc1",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61"
+  },
+  "09485": {
+   "sha256": "4b4403476f5cd7e88bf6eb615f8fa5e921591124aa4230d5d57391463d497181",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=63"
+  },
+  "09497": {
+   "sha256": "0a60a41d535bdca50e121f3025ead6a7426ac928cad006c5b713ef427d4c853a",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=47"
+  },
+  "09501": {
+   "sha256": "0279e0c752a1ad2d5f65850870bbcb32c0af62f7ea4f77754e0cc9c91bfaba94",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=50"
+  },
+  "09505": {
+   "sha256": "5611439d05a679429931542a121898f22bc8176a20ad4c3cecdaacf16b56ff4a",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=52"
+  },
+  "09506": {
+   "sha256": "49454a5a9306742ec715bbaaf28272973ac0ce60102c0c74e7bb68e176ddd7bb",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=93"
+  },
+  "09513": {
+   "sha256": "c730c470dea180fabc1f1d51f1d2827924ad144cee95f318c5eddd88a05a3c9a",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=82"
+  },
+  "10718": {
+   "sha256": "6c396336b38c7d8aef321e393b126bc934ae8dc755fa3aac421295faac3bf6ab",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=69"
+  },
+  "11074": {
+   "sha256": "1174009c956635162a9749f41635535c6a25ec9d3d478e09d396e2de57000971",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=80"
+  },
+  "13196": {
+   "sha256": "d920fe36fba2535c81b525f2556a6d425bf72620b525d60a8ae3adac00975fc1",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61"
+  },
+  "17479": {
+   "sha256": "0279e0c752a1ad2d5f65850870bbcb32c0af62f7ea4f77754e0cc9c91bfaba94",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=50"
+  },
+  "17964": {
+   "sha256": "218495ac0eafd359851e459a72d03bbe73c13bd21299b2379277ae18e5fd6491",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=43"
+  },
+  "17965": {
+   "sha256": "f4e1469440d1aa36a9460802b290030af7825193b15d7774da94de7b9838f038",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=41"
+  },
+  "18063": {
+   "sha256": "5611439d05a679429931542a121898f22bc8176a20ad4c3cecdaacf16b56ff4a",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=52"
+  },
+  "18064": {
+   "sha256": "0b0079b8bead379535bbb1537f942e6ac6927528773ec607740dec5c1f7dfa2d",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=91"
+  },
+  "18065": {
+   "sha256": "f7c593fd8c2d9cb2125d56562470231cf48394aecb22f2cdbe8ce47d37d5d4fd",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=94"
+  },
+  "18080": {
+   "sha256": "d0c24683cf3d002411f6f2b3d0998848f427adcd3d3b7fcb010301cb12cdeb67",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=53"
+  },
+  "18081": {
+   "sha256": "9b814a9cdc4b886b9d46a8c28c9eff8a57482032938f6d8c2abb3355ccf708cd",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=81"
+  },
+  "18084": {
+   "sha256": "aae31d7079a3c2d2286c007c9b92c6f4952459e4a387d81539e4f669cf586bdb",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=59"
+  },
+  "18087": {
+   "sha256": "a44c9a36cf542b744c93be1e9a3b69f50351dc4c3ea32c3ffaa8b3b3e4461db0",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=79"
+  },
+  "18090": {
+   "sha256": "109ebdc6e41f91b1714de893c172b6dec2efd4ccca04fbda4647cb7dd0d14546",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=96"
+  },
+  "18093": {
+   "sha256": "14525171dc1e6510815e9a95ef7c79856b4befa26eacc9e1b9a7ba61f469aa4d",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=97"
+  },
+  "18094": {
+   "sha256": "4e413f8362c1bfcf78f9794067195b706d7d8f9c5581e40ebeb100f26eca0fd5",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=100"
+  },
+  "18095": {
+   "sha256": "0c2dd0dbe5da97228f606274921a4084672e489129336742700e332123b6611f",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=97"
+  },
+  "18098": {
+   "sha256": "b2cc7ba00fe51f83694755e95bfb12219365e44fabf923e42998f8ae3177dc37",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=95"
+  },
+  "18143": {
+   "sha256": "d920fe36fba2535c81b525f2556a6d425bf72620b525d60a8ae3adac00975fc1",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61"
+  },
+  "18144": {
+   "sha256": "9ae6e44f57d561fae1d9062e9e3749f7755b84c99ada47ed4db16a817e89f457",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=68"
+  },
+  "18145": {
+   "sha256": "55e7a589e01309abae0434f207123409992f78992c80a58e169088408375aacf",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=79"
+  },
+  "18153": {
+   "sha256": "d920fe36fba2535c81b525f2556a6d425bf72620b525d60a8ae3adac00975fc1",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61"
+  },
+  "18154": {
+   "sha256": "276206b94bef3a5c971b00b89e4cf23fb5e90a349499073768230ba2423c7bd7",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=73"
+  },
+  "18155": {
+   "sha256": "7867858bda45fd9da6e6b81b563dcf4b04a5407d401f10c3af09859c24486ca7",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=91"
+  },
+  "18156": {
+   "sha256": "ee142b348831635d12e38ed97a5360593a0954a12da825a6fe0fd55b297973ce",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=93"
+  },
+  "18159": {
+   "sha256": "a322d4901e2b8acd2b56ec3d2a3b1413e3fc46feff661c72ed1e28178249e07b",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=48"
+  },
+  "18625": {
+   "sha256": "992dc8c82fb62e9eadfeaf790e94326f42d49a8441042ac5b9e259e32c8df38a",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=78"
+  },
+  "18626": {
+   "sha256": "0c4bac3cb27db63a3168cecc61b4b4550bde01996bd9e0486f36af32b010c24e",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=77"
+  },
+  "18655": {
+   "sha256": "86b251dffa1dd13f9291f4c0176e1f079da9c8405b480d2f8a8c0349f9739fbf",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=74"
+  },
+  "18658": {
+   "sha256": "68d81ac5f20609d07dd113a70648e452e49c8d5b570db7dd9ce61160a2681739",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=78"
+  },
+  "18659": {
+   "sha256": "86b251dffa1dd13f9291f4c0176e1f079da9c8405b480d2f8a8c0349f9739fbf",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=74"
+  },
+  "19640": {
+   "sha256": "ca71b961606e7e6871a201d8c8985b4a33e3172e45c7b869dcb91a530d4e2e78",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=58"
+  },
+  "19642": {
+   "sha256": "4b4403476f5cd7e88bf6eb615f8fa5e921591124aa4230d5d57391463d497181",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=63"
+  },
+  "19647": {
+   "sha256": "6c396336b38c7d8aef321e393b126bc934ae8dc755fa3aac421295faac3bf6ab",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=69"
+  },
+  "19650": {
+   "sha256": "4e3bd85d5266fd1776bd852749048862e05f95b30c666a365a53573752d8e796",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=92"
+  },
+  "30491": {
+   "sha256": "8364cf71b066e4e09bfb985f6281cdfb68ad806559407622768be0ee8aacfeba",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=53"
+  },
+  "30579": {
+   "sha256": "c5eeaa2850f8248545f7f838c2b47a93ba0aed6485c101d199ae160d001c1042",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=103"
+  },
+  "30580": {
+   "sha256": "83caf2fddc1d718a5532ab3e5735ba44bf02c2952af7eb459458a07c2ae45234",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=66"
+  },
+  "31130": {
+   "sha256": "1e825b1f5eee79f3853bb5a9730919476e90488804977c5dbf8d7465e4d777fb",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=81"
+  },
+  "31267": {
+   "sha256": "48be9464f6b7a3b3874e4c7c01c99178f99652681bfaee70bb33512b14ac72d8",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=71"
+  },
+  "31844": {
+   "sha256": "1f05ab2db51a7f7c914458f2dc1610cc46bbc368ee78468f7219fd71150cb001",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=75"
+  },
+  "31845": {
+   "sha256": "1f05ab2db51a7f7c914458f2dc1610cc46bbc368ee78468f7219fd71150cb001",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=75"
+  },
+  "31846": {
+   "sha256": "c297f6200724ed24f65348e59ed231dac5ed14abecd689555f352cb1a28351ce",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=72"
+  },
+  "31988": {
+   "sha256": "02d994de2953cb1b87f67a256125fbe4a8d00170c627f4293ca6d687349ce5b7",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=102"
+  },
+  "32039": {
+   "sha256": "c0dac5c69ff5ad3465aae2c6d761f9d8d1530833aec57695858b5ee68b4932c9",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=47"
+  },
+  "32051": {
+   "sha256": "e95deb20e73ac65230915dcb4696c405f78a9180547a3b2850407a8345cc3515",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=57"
+  },
+  "32162": {
+   "sha256": "6dd0f28e7337743132b0d8762976ab5397e18ea8dfa299ff2ec1c7d3d65a205a",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=100"
+  },
+  "32173": {
+   "sha256": "bd266275017a0464fc0891560020a33dc1f21f17e53d8ea038eefbd6453b02e2",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=57"
+  },
+  "32213": {
+   "sha256": "dfca1bab89079868b18a7621b25192fbe39e0a286011a80aef8e05c47a23025b",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=54"
+  },
+  "32493": {
+   "sha256": "a5b569196ec646a339f57aff6e0a98fe98bf3d5cda03973f1dab00672cc074c5",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=94"
+  },
+  "32573": {
+   "sha256": "f2def00d1612652bc337ab100fe908a4fc3aed8caf5754d2799c123e8e8cccf4",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=98"
+  },
+  "32755": {
+   "sha256": "fbfded01a57c0c9304f6c33bfd2dc4f861124f130929e54c1751db02a3e23d0a",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=91"
+  },
+  "33268": {
+   "sha256": "45057ef2bbd27571cdc388f8492c3ab2d9c830ab05715a9d89c09ef8ab3ae933",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=76"
+  },
+  "33929": {
+   "sha256": "f0591594a53621fcf0816cf792defb800e1085e646dab5a293ea7ffd009dde9a",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=84"
+  },
+  "34005": {
+   "sha256": "502d6ee85833490ea5351cc010fd8765c39b6039c7aa8cd80c72b0b744211183",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=84"
+  },
+  "35160": {
+   "sha256": "19a2d7901b19b36565733bd39b92e5db3424a2a00ff45637a710cc215c3e3f1f",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=102"
+  },
+  "35244": {
+   "sha256": "27d48cd3ef3b52583e4ace742a05a87d5b4be10fc634ae3099000b4fb709a460",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=76"
+  },
+  "35407": {
+   "sha256": "4651ae8ea2ded683258d9c3ee67b05e4a8bd4b63691dcf958c1a9a2ce9f41229",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=86"
+  },
+  "35606": {
+   "sha256": "54e94e930824f15597ed352debb276994c3da2c0966a97293c4c31f0d1ec665f",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=52"
+  },
+  "35607": {
+   "sha256": "c5fd1da28053a4a31a819d30648c5d7e45c125082c787bfccc213f6acebeb68b",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=49"
+  },
+  "35817": {
+   "sha256": "fd43d4dc477cc6671ef35505381761b974e889ca8bb70a516258db3c6ae891ef",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=96"
+  },
+  "35896": {
+   "sha256": "5a86aea072e9b6704146088d7093d0baf83abf1f42998a5a3bdb7fbd055fde0b",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=48"
+  },
+  "35929": {
+   "sha256": "4c5b2f216e7c0a96d3b90261c68b1df0aff6edb8cafd84f8574a483dc0ffc797",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=101"
+  },
+  "36060": {
+   "sha256": "502ba84798a976bf5eb2c60dfd84911166729be2807319c897eb2dc33a64bb48",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=197"
+  },
+  "37749": {
+   "sha256": "0dd7ce7ce4671a9f1642610a4b0643c1817fb26c41d842242deee2f06e50887b",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=68"
+  },
+  "37774": {
+   "sha256": "feff6e5130067bf1e64e6c4a2c8b620d8dc18f9d6733db1697d9c2fef7c7abc9",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=70"
+  },
+  "38138": {
+   "sha256": "d920fe36fba2535c81b525f2556a6d425bf72620b525d60a8ae3adac00975fc1",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61"
+  },
+  "39682": {
+   "sha256": "49454a5a9306742ec715bbaaf28272973ac0ce60102c0c74e7bb68e176ddd7bb",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=93"
+  },
+  "39683": {
+   "sha256": "cd8b893da5eee2b23c0553008939dec90b95660f916982117418aeea3206e49f",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=61"
+  },
+  "39957": {
+   "sha256": "dfca1bab89079868b18a7621b25192fbe39e0a286011a80aef8e05c47a23025b",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=54"
+  },
+  "41382": {
+   "sha256": "7ea901c40bc8faa09972da33777d495f26de20de5a8a88ada28317f4300c4097",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=70"
+  },
+  "41514": {
+   "sha256": "a44c9a36cf542b744c93be1e9a3b69f50351dc4c3ea32c3ffaa8b3b3e4461db0",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=79"
+  },
+  "41515": {
+   "sha256": "16086065d0ca8f93780ec93ba57fa8cde594e87b6c51dab17b4d83d1785ba95d",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=63"
+  },
+  "41811": {
+   "sha256": "342e98448aa9ae098ac1e23af3079b630adc048b42e6e101644e0e2e9814171a",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=90"
+  },
+  "42267": {
+   "sha256": "7565dc54200822aaa5faddb2da5db968b6f9601b940f43a60fc8c356a5cf3abc",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=99"
+  },
+  "42346": {
+   "sha256": "16086065d0ca8f93780ec93ba57fa8cde594e87b6c51dab17b4d83d1785ba95d",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=63"
+  },
+  "42367": {
+   "sha256": "6ad62ea1d6b1b615587fe67e87ad879f33246612242ff8aeb61d4f9eb6a812a4",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=60"
+  },
+  "43618": {
+   "sha256": "83caf2fddc1d718a5532ab3e5735ba44bf02c2952af7eb459458a07c2ae45234",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=66"
+  },
+  "43879": {
+   "sha256": "fe83a76a57af407d692fe0df10c79dbb5f9a6ca785d1855b64a2154b769a6f82",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=56"
+  },
+  "43880": {
+   "sha256": "61d9befce870fae514f4ebc2359801dcf2f6689ceb433798baaecda48c173920",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=55"
+  },
+  "43972": {
+   "sha256": "e65153d66655a050eff846cfa23ca620625a5d29519706e290f750b22041f900",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=65"
+  },
+  "44358": {
+   "sha256": "5931646a4fb4fc07539eb7c3169179c7b0a502999c466f108e732b1b02b96625",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=85"
+  },
+  "44492": {
+   "sha256": "783bfcccff8dac37b3c0d9f87ec29a9d0575f393143ace96f85e6c3ee4f4022e",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=83"
+  },
+  "44718": {
+   "sha256": "9b814a9cdc4b886b9d46a8c28c9eff8a57482032938f6d8c2abb3355ccf708cd",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=81"
+  },
+  "45111": {
+   "sha256": "6ae99e7b64213d1bebcaafcb6bc2443e329f2d4130ddcb41c2fbdb19e30f1041",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=54"
+  },
+  "45360": {
+   "sha256": "218495ac0eafd359851e459a72d03bbe73c13bd21299b2379277ae18e5fd6491",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=43"
+  },
+  "45747": {
+   "sha256": "1211763ffeff95a12b9d790290bf3c69fbaeb93263cc3650e04ca9584f7870d0",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=96"
+  },
+  "45839": {
+   "sha256": "5c7364bc08ae290c666826593fa18c3bb701b08192e6a377aa8c4c88a414f411",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=58"
+  },
+  "45847": {
+   "sha256": "90aa6deb511429830dec7824ecb4a29b8149c923f3f115f310d3895624224d3e",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=58"
+  },
+  "46491": {
+   "sha256": "ca75cddb6f10c6a8752b017add33b7ab74b52e87290d27ccc6b488b00f33d630",
+   "url": "https://scmainweb.s3.us-west-1.amazonaws.com/files/resources/catalog-2026-2027-compressed.pdf#page=99"
+  }
+ },
+ "run": "46824470938"
+}
