@@ -322,15 +322,38 @@
   "title": "Theatre Arts: Acting",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/theatre-arts/theatre-arts-acting-aa/",
+   "title": "Theatre Arts: Acting, Associate in Arts < Moorpark College",
+   "h1": "2026-2027\nAcademic Catalog",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 8481,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 111 of 125 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/theatre-arts/theatre-arts-acting-aa/",
+    "title": "Theatre Arts: Acting, Associate in Arts < Moorpark College",
+    "h1": "",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 113 of 127 closed-list programs on their own page, 0 on another program's and 4 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -1122,15 +1145,38 @@
   "title": "Administration of Justice",
   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/criminal-justice/administration-justice-coa/",
+   "title": "Administration of Justice, Certificate of Achievement < Moorpark College",
+   "h1": "2026-2027\nAcademic Catalog",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6380,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 111 of 125 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/criminal-justice/administration-justice-coa/",
+    "title": "Administration of Justice, Certificate of Achievement < Moorpark College",
+    "h1": "",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 113 of 127 closed-list programs on their own page, 0 on another program's and 4 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -5856,15 +5902,38 @@
   "title": "English as a Second Language: Advanced Writing and Communication",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/english-second-language-advanced-cocy/",
+   "title": "English as a Second Language: Advanced Writing and Communication < Moorpark College",
+   "h1": "2026-2027\nAcademic Catalog",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6732,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 111 of 125 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/english-second-language-advanced-cocy/",
+    "title": "English as a Second Language: Advanced Writing and Communication < Moorpark College",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 113 of 127 closed-list programs on their own page, 0 on another program's and 4 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -5872,15 +5941,38 @@
   "title": "English as a Second Language: Reading and Writing Skills for College",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/english-second-language-reading-cocy/",
+   "title": "English as a Second Language: Reading and Writing Skills for College < Moorpark College",
+   "h1": "2026-2027\nAcademic Catalog",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 6590,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 111 of 125 closed-list programs on their own page, 0 on another program's and 4 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.vcccd.edu/moorpark/programs-courses/noncredit-programs-courses/english-second-language-reading-cocy/",
+    "title": "English as a Second Language: Reading and Writing Skills for College < Moorpark College",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 86,
+   "below_floor": "the matcher found 113 of 127 closed-list programs on their own page, 0 on another program's and 4 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
