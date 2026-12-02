@@ -1,0 +1,85 @@
+{
+ "_what": "Receipt for a direct Rule 10 write (S764, 2026-12-02): Sam's ruling that only CCSF HLTH 5000 CPR goes to HLSN. One course-level kb_curation row inserted under a new cohort; the band-key row #4083 loaded (cohort subjects-s764@bot) deleted. Written through the Supabase connector, not the migrations runner, because kb/migrations/.apply is held by #4090.",
+ "ruling": "Sam, 2026-12-02 (relayed by COBIx): only CCSF HLTH 5000 CPR (CCC000613705) goes to HLSN; the other 11 HLTH Short-term Vocational courses stay at VOCE, the noncredit category default; HLTH at CCSF stays mixed and is not a whole-code or band save.",
+ "table": "public.kb_curation",
+ "written_at": "2026-12-02",
+ "written_by": "S764 (SkyPrion) via the Supabase connector",
+ "inserted": [
+  {
+   "course_id": "CRS:city_of_san_francisco|HLTH|5000",
+   "field": "course_subject_decision",
+   "value": {
+    "band": "N",
+    "common_code": "HLSN",
+    "decided_at": "2026-12-02",
+    "decided_by": "Sam",
+    "from_mid": null,
+    "source": "Sam's ruling of 2026-12-02 (relayed by COBIx): only HLTH 5000 CPR goes to HLSN; supersedes the band save SUBJ:city_of_san_francisco|HLTH|nc:short-term-vocational (#4083)",
+    "title": "CPR"
+   },
+   "reviewer_email": "subjects-s764b@bot",
+   "shape": "INSERT ... ON CONFLICT (course_id, field) DO NOTHING"
+  }
+ ],
+ "deleted": [
+  {
+   "course_id": "SUBJ:city_of_san_francisco|HLTH|nc:short-term-vocational",
+   "field": "subject_decision",
+   "value": {
+    "common_code": "HLSN",
+    "decided_at": "2026-12-02",
+    "decided_by": "Sam",
+    "source": "Sam's save, dated 2026-12-02 (the Subjects job-1 saves, COBIx addendum relayed by Sam); handoff 764 item 7"
+   },
+   "reviewer_email": "subjects-s764@bot",
+   "loaded_by": "#4083, run 46956941361",
+   "guard": "course_id, field and reviewer_email (the S764 cohort's own row)"
+  }
+ ],
+ "courses_before": {
+  "HLSN": [
+   "5000",
+   "5010",
+   "5019",
+   "5036",
+   "5037",
+   "5100",
+   "5115",
+   "5118",
+   "5410",
+   "5430",
+   "5500",
+   "5900"
+  ],
+  "VOCE": []
+ },
+ "courses_after": {
+  "HLSN": [
+   "5000"
+  ],
+  "VOCE": [
+   "5010",
+   "5019",
+   "5036",
+   "5037",
+   "5100",
+   "5115",
+   "5118",
+   "5410",
+   "5430",
+   "5500",
+   "5900"
+  ]
+ },
+ "courses_source": "kb/reference/coci_course_list.xlsx: CCSF HLTH, Non_Credit_Category Short-term Vocational (the 12 COBIx listed on #4083)",
+ "live_select_after": {
+  "sql": "select course_id, field, value, reviewer_email from public.kb_curation where course_id in ('CRS:city_of_san_francisco|HLTH|5000','SUBJ:city_of_san_francisco|HLTH|nc:short-term-vocational');",
+  "rows": 1,
+  "result": "the CRS row only, HLSN, subjects-s764b@bot; the band row is gone"
+ },
+ "undo": [
+  "delete from public.kb_curation where reviewer_email = 'subjects-s764b@bot' and course_id = 'CRS:city_of_san_francisco|HLTH|5000' and field = 'course_subject_decision';",
+  "insert into public.kb_curation (course_id, field, value, reviewer_email) values ('SUBJ:city_of_san_francisco|HLTH|nc:short-term-vocational', 'subject_decision', '{\"common_code\":\"HLSN\",\"decided_at\":\"2026-12-02\",\"decided_by\":\"Sam\",\"source\":\"Sam''s save, dated 2026-12-02 (the Subjects job-1 saves, COBIx addendum relayed by Sam); handoff 764 item 7\"}', 'subjects-s764@bot') on conflict (course_id, field) do nothing;"
+ ],
+ "follow": "kb/status/subject_decisions.json and kb/status/held_subject_codes.json catch up at the nightly sync (the sandbox cannot read supabase.co); then HLTH 5000 leaves the held list."
+}
