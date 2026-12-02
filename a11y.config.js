@@ -4172,6 +4172,15 @@ module.exports = {
     seed: (page) => seedCommonsDataView(page, "light", "apis"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
+  /* S763: the Collect hunt rows, every source COBI cannot read (commons_hunts.js; Sam, 2026-12-02). */
+  "commons-data-hunts": {
+    file: "index.html",
+    title: "CPL Commons: the data dashboard, sources COBI cannot read",
+    routes: [{ hash: "collect/hunts", name: "data-hunts" }],
+    widths: [320, 390, 768, 1440],
+    seed: (page) => seedCommonsDataView(page, "light", "hunts"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
   /* #3310: Data elements and sharing, the data dictionary by sharing class (commons_data_sharing.js). */
   "commons-data-sharing": {
     file: "index.html",

@@ -166,7 +166,7 @@ def filed(root=KB):
         if os.path.basename(os.path.dirname(path)).startswith("trial_"):
             for s in slugs:
                 if s not in trials or int(d.get("run") or 0) > int(trials[s].get("run") or 0):
-                    trials[s] = {k: d.get(k) for k in ("run", "index", "summary", "complete", "wanted")}
+                    trials[s] = {k: d.get(k) for k in ("run", "index", "summary", "complete", "wanted", "at")}
                     trials[s]["rows"] = [{"status": r.get("status"), "shape": r.get("shape")} for r in d.get("rows") or []]
             continue
         if str(d.get("run")) in void:
@@ -540,7 +540,21 @@ def queue(root=KB):
             continue
         if trial:
             verdict, hits, pages = trial_verdict(trial)
-            row.update(state="trial", why="trial %s: %s, %d of %d pages parsed; record a verdict in queue.json"
+            codes = {}
+            for r in trial.get("rows") or []:
+                codes[r.get("status")] = codes.get(r.get("status"), 0) + 1
+            blocked = sum(n for st, n in codes.items() if st != 200)
+            if verdict == "none" and blocked * 2 > sum(codes.values()):
+                # Most pages did not answer (a WAF challenge, a refusal): a hunt row, never a verdict to record and never
+                # routed around; the trial is offered again each night at the back of the line (Sam, 2026-12-02;
+                # COBIx on #4074: Long Beach City's route answers HTTP 202 with an AWS WAF challenge).
+                row.update(state="trial", hunt=True, trial_at=str(trial.get("at") or "")[:10] or None, trigger=trigger("trial", slug, row["courses"], index=index_file, trial=True),
+                           why="trial %s: %d of %d pages did not answer HTTP 200 (%s): a hunt row; the trial is offered "
+                               "again each night, behind the other work" % (trial.get("run"), blocked, sum(codes.values()),
+                               ", ".join("HTTP %s: %d" % (k, v) for k, v in sorted(codes.items(), key=lambda kv: str(kv[0])))))
+                continue
+            row.update(state="trial", trial_at=str(trial.get("at") or "")[:10] or None,
+                       why="trial %s: %s, %d of %d pages parsed; record a verdict in queue.json"
                        % (trial.get("run"), verdict, hits, pages))
             continue
         row.update(state="trial", why="host %s unproven: 12 pages first" % folder_name,
@@ -554,9 +568,10 @@ def todo(rows, skip=()):
     colleges with a gap, largest gap first: those with a reread to offer, then those whose last reread found nothing
     new (PR 20: lower, never held), then those with no reread to offer."""
     act = [r for r in rows if r["state"] in ACTIONS and r["slug"] not in skip]
-    first = [r for r in act if r["state"] != "gap"]
+    first = [r for r in act if r["state"] != "gap" and not r.get("hunt")]
+    hunts = [r for r in act if r["state"] != "gap" and r.get("hunt")]
     gaps = sorted((r for r in act if r["state"] == "gap"), key=lambda r: (r["trigger"] is None, bool(r.get("nothing_new")), -r["gap"], r["college"]))
-    return first + gaps
+    return first + gaps + hunts
 
 
 def main(argv=None):
