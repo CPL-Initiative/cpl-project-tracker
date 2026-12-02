@@ -62,11 +62,11 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-02T02:04:49Z",
+  "written_at": "2026-12-02T02:16:16Z",
   "project": "subjects",
   "next_step": {
-    "title": "Check the Subjects sync",
-    "text": "Confirm the nightly Subjects sync carries the 148 saves into the decisions file and the held list drops by about 51; plan PR A then moves the Accounting codes."
+    "title": "The 63 noncredit saves, then the sync check",
+    "text": "Load Sam's 63 noncredit Subjects saves (approved 5:41 PM PT, Dec 1) as one add-only load of at most 63; confirm the nightly sync carries the 148 and the held list drops by about 51; plan PR A then moves the Accounting codes."
   },
   "changes": [
     {

@@ -40,7 +40,7 @@ Spend: not available; 2026-12-01T23:50Z to 2026-12-02T02:10Z.
   name `C:\Users\samuel.lee\Downloads\20261201-losrios-slo-read-bundle.tgz` in the handoff so Sam hands it back. The
   master copy stays on COBIx's computer at `/workspace/cobix/notes/20261201-losrios-slo-read-bundle.tgz`.
   `american_river.jsonl` is 6.3 MB, over the size guard's 5 MB per file: commit each file gzipped (about 2.5 MB in all).
-- **2026-12-02:** go on all four steps without waiting for Sam between them (green tests plus No blockers rule).
+- **2026-12-02:** go on S762's four steps (the `load_overflow` receipt, PR C1's live proof, #4057 to `148 max`, PR C2) without waiting for Sam between them; all four are done.
 
 ## What shipped
 
@@ -64,6 +64,15 @@ none; `SUBJ:skyline|ESTI|%` reads 1), #4064 (PR C2, the cards' format, `87517d56
    16. Each data PR names its apply step and a live SELECT proof on its receipt; titles and bodies name the plan number.
    **PR A** (Accounting) must write `subject_discipline_confirm` as the plain string `Accounting`, or the four Commons
    markers never flip.
+1a. **The 63 noncredit Subjects saves** (Sam, Subjects chat, 5:41 PM PT, 2026-12-01; the Sky note
+   `20261201-subjects-nc-63-sky-note.md`, also in Sam's Downloads): one add-only `kb_curation` load,
+   `-- declared-rows: public.kb_curation 63 max`, keys `SUBJ:<slug>|<code>|nc:<category>`, the #4057 cohort style.
+   Palomar N CTED and MiraCosta NCART stay held; adult HS* codes stay BSKL (5:35 PM); NOCE BUSA is VOCE and is not part
+   of PR A. Re-check that none of the 63 keys is already a Sam save; share no files with PR A if it is open.
+1b. **The Exhibits subject fill, preview to write** (COBIx's consolidated list, 3:43 PM PT, 2026-12-01): a one-area PR
+   switches the nightly credential subject fill to write, loading the 232 credentials whose subject comes from the
+   courses colleges credit, each with a flag and a 0-100 confidence; the 196 fills under titles Sam stamped load with a
+   flag and never overwrite his save.
 2. **`common-subjects-reference`:** confirm the nightly Subjects sync carries #4057's 148 rows into
    `kb/status/subject_decisions.json` and the held list drops by about 51; report the real drop.
 3. **`commons` NEXT:** (1) Interconnectivity's headline, pill and sign-in job read `kb/status/cdc_integrations.json`;

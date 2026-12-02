@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1634,
-    "bytes": 18628860,
+    "bytes": 18630155,
     "over_budget": 5,
     "handoff_max": 763,
     "always_loaded_files": 1,
@@ -46,12 +46,12 @@
       },
       "roadmap_lane": {
         "files": 44,
-        "bytes": 559586,
+        "bytes": 559883,
         "over": 2
       },
       "handoff": {
         "files": 713,
-        "bytes": 5675623,
+        "bytes": 5676621,
         "over": 0
       }
     },
@@ -63,8 +63,8 @@
     },
     "vault": {
       "files": 32413,
-      "bytes": 1747583200,
-      "heavy_bytes": 1340117271,
+      "bytes": 1747584573,
+      "heavy_bytes": 1340117349,
       "heavy_share": 0.767,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -265,10 +265,10 @@
       "fixable": false,
       "path": "kb/reference",
       "detail": {
-        "bytes": 88046273,
+        "bytes": 88046351,
         "kind": "dir"
       },
-      "message": "directory totals 88,046,273 B inside the vault"
+      "message": "directory totals 88,046,351 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
