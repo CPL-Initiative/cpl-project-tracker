@@ -8,8 +8,8 @@
   "decider": "Sam",
   "handoff": "docs/session_761_handoff.md",
   "next_step": {
-    "title": "Land the load PRs once the Commons data is built on main",
-    "text": "When #4047 is on main, each of #4040, #4041, #4038 and #4039 drops its copy of commons_data.json, takes a fresh COBIx verdict and merges. Then the COR collection's first load and its waves."
+    "title": "The plan's remaining rows",
+    "text": "#4061 (PR 18), #4057 (PR S, 148 Subjects saves live), #4063 (PR C1) and #4064 (PR C2) merged on 2026-12-02. Next from COBIx's plan: PR 14, PR 19, PR 20, then PR 2 onward; PR 4 carries the Los Rios SLO read."
   },
   "calls": [
     {
