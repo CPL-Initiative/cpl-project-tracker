@@ -2,21 +2,21 @@
  "college": "Cerritos College",
  "programs": 325,
  "with_closed_list": 321,
- "found": 303,
- "extracted": 303,
+ "found": 305,
+ "extracted": 305,
  "errors": 0,
- "passed_machine_checks": 281,
+ "passed_machine_checks": 282,
  "failed": {
-  "coverage": 4,
+  "coverage": 5,
   "invented": 0,
   "arithmetic": 18,
   "repeated": 2,
   "outcomes": 0
  },
- "cost_usd_run": 1.92,
- "cost_usd_filed": 16.86,
- "cost_per_program": 0.0556,
- "extract_calls": 20,
+ "cost_usd_run": 0.17,
+ "cost_usd_filed": 17.01,
+ "cost_per_program": 0.0558,
+ "extract_calls": 2,
  "extract_failed": [],
  "not_found": [
   {
@@ -96,7 +96,8 @@
      "content": 28047,
      "tabs": 0
     },
-    "tab_panels": []
+    "tab_panels": [],
+    "page_checks": true
    },
    "status": "Active"
   },
@@ -155,41 +156,15 @@
    "status": "Active"
   },
   {
-   "control_number": "32485",
-   "title": "Political Science",
-   "award": "A.A- T Degree",
-   "near_miss": {
-    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/political-science-aa-t/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.438,
-    "body": 0.438,
-    "content": 0.312,
-    "net": 7,
-    "listed": 16,
-    "why": "coverage 0.44 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 16927,
-     "content": 18640,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "41071",
    "title": "Automotive Technology: Automotive Electrical & Engine Performance Technician",
    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
    "near_miss": {
-    "why": "no page read names the program"
+    "why": "no page read names the program",
+    "page_checks": true
    },
    "status": "Active - Teachout Only"
   }
  ],
- "run": "44540824017"
+ "run": "46828866280"
 }
