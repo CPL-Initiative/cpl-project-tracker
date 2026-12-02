@@ -2,22 +2,22 @@
  "college": "Moorpark College",
  "programs": 151,
  "with_closed_list": 145,
- "found": 144,
- "extracted": 139,
+ "found": 148,
+ "extracted": 143,
  "errors": 0,
  "passed_machine_checks": 125,
  "failed": {
-  "coverage": 3,
+  "coverage": 7,
   "invented": 1,
   "arithmetic": 13,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.05,
- "cost_usd_filed": 10.14,
- "cost_per_program": 0.0729,
- "extract_calls": 1,
+ "cost_usd_run": 0.22,
+ "cost_usd_filed": 10.36,
+ "cost_per_program": 0.0724,
+ "extract_calls": 4,
  "extract_failed": [],
  "not_found": [],
- "run": "45575123718"
+ "run": "46831106381"
 }
