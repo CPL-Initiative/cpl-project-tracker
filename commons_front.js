@@ -2562,7 +2562,7 @@
      a job can never disagree; a ruled item has already left its job (PR C1), and a fully ruled job is not open. */
   var JOB_CARD = { held: "subjects", titles: "subjects", doubt: "courses", owed: "courses", nosubj: "exhibit", exhibit: "exhibit",
     skills: "credentials", cor: "colleges", catalogs: "colleges", programs: "programs", terms: "courses-data", hunt: "courses-data",
-    stuck: "cdc", topfix: "cdc", signin: "interconnect" };
+    stuck: "cdc", topfix: "cdc", hunts: "cdc", signin: "interconnect" };
   function jobCard(it) { return it.card || JOB_CARD[it.key] || null; }
   function cardMarks(items) {
     var by = {};
