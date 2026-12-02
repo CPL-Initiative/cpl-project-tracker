@@ -339,13 +339,13 @@
           : "<code>" + esc(r.kb_note) + "</code>")
         : esc("Its substance is knowledge and no KB note links it yet: promote it through the curation pipeline, then link the note with Edit.");
     }
-    if (r.knowledge === false) return esc("A deck, film or data piece; no KB note needed.");
+    if (r.knowledge === false) return esc("A deck, video or data piece; no KB note needed.");
     return esc("Not set. Say with Edit whether this piece's substance is knowledge.");
   }
   function knowledgeFields(p, r) {
     var k = r && r.knowledge === true ? "yes" : r && r.knowledge === false ? "no" : "";
     return '<div class="lib-field"><label for="' + p + '-knowledge">Knowledge</label><select id="' + p + '-knowledge">' +
-      opt("", "Not set", k) + opt("yes", "Yes, its substance is knowledge", k) + opt("no", "No, a deck, film or data piece", k) + "</select></div>" +
+      opt("", "Not set", k) + opt("yes", "Yes, its substance is knowledge", k) + opt("no", "No, a deck, video or data piece", k) + "</select></div>" +
       '<div class="lib-field wide"><label for="' + p + '-kbnote">KB note</label><input id="' + p + '-kbnote" type="text" maxlength="300" value="' + esc((r && r.kb_note) || "") +
       '" placeholder="The note\'s path in cpl-knowledge-base, or its link"></div>';
   }
