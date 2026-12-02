@@ -1314,7 +1314,7 @@
       '<div class="lib-field wide"><label for="la-url">Link to the file</label><input id="la-url" type="url" required placeholder="https://studentrcc.sharepoint.com/..." value="' + esc(f.url || "") + '"></div>' +
       (filing ? "" :
         '<div class="lib-field wide"><label for="la-title">Title</label><input id="la-title" type="text" required value="' + esc(f.title || "") + '"></div>' +
-        '<div class="lib-field"><label for="la-kind">Kind</label><select id="la-kind">' + opt("visual", "Visual (a page opened in a browser)", f.kind) + opt("deck", "Deck", f.kind) + opt("spreadsheet", "Spreadsheet", f.kind) + opt("film", "Film", f.kind) + opt("document", "Document (Word, PDF)", f.kind) + "</select></div>" +
+        '<div class="lib-field"><label for="la-kind">Kind</label><select id="la-kind">' + opt("visual", "Visual (a page opened in a browser)", f.kind) + opt("deck", "Deck", f.kind) + opt("spreadsheet", "Spreadsheet", f.kind) + opt("film", "Video", f.kind) + opt("document", "Document (Word, PDF)", f.kind) + "</select></div>" +
         '<div class="lib-field"><label for="la-occasion">Occasion</label><input id="la-occasion" type="text" placeholder="Vision 2030 Noncredit Summit" value="' + esc(f.occasion || "") + '"></div>' +
         forFields("la", f) + knowledgeFields("la", f) +
         '<div class="lib-field"><label for="la-seen">Seen by</label><select id="la-seen">' + opt("", "Not set", f.seen_by || "") + opt("team", "Team", f.seen_by) + opt("colleges", "Colleges", f.seen_by) + opt("public", "Public", f.seen_by) + "</select></div>" +
@@ -3761,7 +3761,7 @@
       '<div class="lib-field"><label for="ls-by">Your name</label><input id="ls-by" type="text" required value="' + esc(storedAuthor()) + '"></div></div>' +
       '<details class="lib-more" id="ls-more"' + (state.moreOpen || state.forPick.ls ? " open" : "") + '><summary>More about it (optional)</summary><div class="lib-grid">' +
       '<div class="lib-field"><label for="ls-kind">Kind</label><select id="ls-kind">' + opt("", "From the instructions", f.kind) + opt("visual", "Visual (a page opened in a browser)", f.kind) + opt("deck", "Deck", f.kind) +
-      opt("spreadsheet", "Spreadsheet", f.kind) + opt("film", "Film", f.kind) + opt("document", "Document (Word, PDF)", f.kind) + "</select></div>" +
+      opt("spreadsheet", "Spreadsheet", f.kind) + opt("film", "Video", f.kind) + opt("document", "Document (Word, PDF)", f.kind) + "</select></div>" +
       '<div class="lib-field"><label for="ls-occasion">Occasion</label><input id="ls-occasion" type="text" placeholder="Vision 2030 Noncredit Summit"></div>' +
       forFields("ls", {}) +
       '<div class="lib-field"><label for="ls-due">Needed by</label><input id="ls-due" type="text" placeholder="The week of the summit"></div>' +
@@ -4212,6 +4212,7 @@
   // player for a video file, or an image; a site that will not show in a frame still opens on its own.
   function docHtml(r) {
     if (!r.url) return '<p class="lib-line">No file is linked yet.</p>';
+    if (!/^https:\/\//.test(String(r.url))) return '<p class="lib-line">This file has no https address, so it does not show here.</p>';
     var u = esc(r.url), path = String(r.url).split(/[?#]/)[0];
     var body = /\.(mp4|m4v|webm|mov)$/i.test(path) ? '<video class="lib-doc" controls preload="metadata" src="' + u + '"></video>'
       : /\.(png|jpe?g|gif|webp|svg)$/i.test(path) ? '<img class="lib-doc" alt="' + esc(r.title) + '" src="' + u + '">'

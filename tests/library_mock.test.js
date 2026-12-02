@@ -193,6 +193,10 @@ function load(hash, opts) {
   // ── The Ask Sierra chip ──
   check("the Ask Sierra chip keeps the seal-blue pill", /--sierra-bar-chip-bg:var\(--seal-blue\)/.test(SRC));
 
+  // ── Video, never Film, in every pick list (Sam: the database keeps kind = film) ──
+  check("no Kind pick list labels film as Film", !/opt\("film", "Film"/.test(SRC) && (SRC.match(/opt\("film", "Video"/g) || []).length === 2);
+  check("the taller bar embeds only an https file", /if \(!\/\^https:\\\/\\\/\/\.test\(String\(r\.url\)\)\) return/.test(SRC));
+
   let pass = 0;
   results.forEach(([n, ok, why]) => { if (ok) pass += 1; console.log((ok ? "ok   " : "FAIL ") + n + (ok || !why ? "" : "  — " + why)); });
   console.log("\nlibrary_mock.test.js: " + pass + "/" + results.length + " checks passed");
