@@ -68,7 +68,7 @@ LATER_PINS = {"Antelope Valley College": {"43150"}}
 
 
 def s721_pins(college):
-    pins = C.site_pin_entries(college)
+    pins = C.site_pin_entries(college, item1=False)
     return {cn: pin for cn, pin in pins.items() if cn not in LATER_PINS.get(college, set())}
 
 
@@ -148,7 +148,7 @@ conf = R.load_steps().get(SB) or {}
 sb_progs = C.with_renumbers([prog(cn, p) for cn, p in SBF["programs"].items()], R.course_renumbers(SB),
                             conf.get("prefix_aliases"))
 p32 = next(p for p in sb_progs if p["control_number"] == "32317")
-pin32 = {"32317": C.site_pin_entries(SB)["32317"]}
+pin32 = {"32317": C.site_pin_entries(SB, item1=False)["32317"]}
 pg32 = next(pg for pg in sb_pages if C._page_key(pg["url"]) == C._page_key(pin32["32317"]["url"]))
 b32 = (C.site_pinned(sb_progs, sb_pages, pin32).get("32317") or {}).get("best") or {}
 check(C.RC.page_type(pg32["body"]) == "ge" and b32.get("coverage", 0) >= C.P.ACCEPT_SHARE

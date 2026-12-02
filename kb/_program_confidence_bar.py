@@ -165,6 +165,11 @@ NOT_IN_CATALOG = {"A": ("likely_discontinued", 10), "B": ("not_in_current_catalo
 # COBIx named weakest lower) with the close-match flag, the catalog's title beside ours; an IGETC or CSU-GE
 # certificate retired for Cal-GETC scores 0 on its old title and is flagged, never renamed.
 CLOSE_MATCH = "close_match_verify"
+# THE ITEM 1 ROUND (S765, handoff 765 item 2; kb/_item1_round.py): Sam's sort of the 719 page-not-found programs.
+# Bucket a's candidate pages: EXACT (85 or more) adds no factor; UNCERTAIN (50 to 84) carries the sort's confidence as
+# its factor with ITEM1_UNCERTAIN. Bucket b: letter D of NOT_IN_CATALOG, beside the 385 round's letters.
+ITEM1_UNCERTAIN = "item1_candidate_uncertain"
+ITEM1_ROUND_A = os.path.join(HERE, "college_reads", "item1_round_a_2026-12-02.json")
 RETIRED_CAL_GETC = "retired_replaced_by_cal_getc"
 FLAG_WORDS.update({
     "likely_discontinued": "Likely discontinued: the college's 2026-27 catalog does not print this program, and the "
@@ -174,6 +179,8 @@ FLAG_WORDS.update({
     "not_in_current_catalog_verify": "Not in the current catalog, to verify: the college's 2026-27 catalog does not "
                                      "print this program, and nothing yet shows whether it still runs.",
     CLOSE_MATCH: "Close match, verify: the catalog prints a program close to this one under another title.",
+    ITEM1_UNCERTAIN: "Uncertain candidate page: a title-and-award search of the college's catalog found this page "
+                     "with a confidence under 85, so it may be a neighboring program's page.",
     RETIRED_CAL_GETC: "Retired and replaced by Cal-GETC: the college's 2026-27 catalog prints the Cal-GETC "
                       "certificate in place of this one, so this title scores 0. It is not renamed.",
 })
@@ -215,18 +222,26 @@ def not_in_catalog_fields(entry: dict) -> dict:
 _CHECKS_CACHE: dict = {}
 
 
-def catalog_checks(path: str = CATALOG_CHECK_ROUND) -> dict:
+def catalog_checks(path: str = CATALOG_CHECK_ROUND, item1: str | None = ITEM1_ROUND_A) -> dict:
     """{(slug, control number): {"verdict", "bar", "catalog_title", "our_title", "url"}} for the blocked-120 round's
-    EXACT, CLOSE and RETIRED rows; {} where the file is absent."""
-    if path not in _CHECKS_CACHE:
+    EXACT, CLOSE and RETIRED rows, and beneath them the item 1 round's bucket a (EXACT at 85 or more, UNCERTAIN at 50
+    to 84 with the sort's confidence as its bar; S765), which the blocked-120 round replaces for the same program; {}
+    where the files are absent."""
+    key = (path, item1)
+    if key not in _CHECKS_CACHE:
         out = {}
+        for p in ((_read_json(item1) or {}).get("programs") or []) if item1 else []:
+            if p.get("verdict") in ("EXACT", "UNCERTAIN") and p.get("slug") and p.get("cn"):
+                out[(p["slug"], str(p["cn"]).strip())] = dict(
+                    {k: p.get(k) for k in ("verdict", "bar", "url", "action")}, our_title=p.get("title"),
+                    round="item1")
         for p in (_read_json(path) or {}).get("programs") or []:
             if p.get("verdict") in ("EXACT", "CLOSE", "RETIRED") and p.get("slug") and p.get("cn"):
                 out[(p["slug"], str(p["cn"]).strip())] = {k: p.get(k) for k in
                                                           ("verdict", "bar", "catalog_title", "catalog_heading",
                                                            "our_title", "url", "action", "holder")}
-        _CHECKS_CACHE[path] = out
-    return _CHECKS_CACHE[path]
+        _CHECKS_CACHE[key] = out
+    return _CHECKS_CACHE[key]
 
 
 def close_words(check: dict) -> str:
@@ -247,6 +262,10 @@ def apply_catalog_check(factors: dict, flags: list, check: dict | None) -> None:
     if check["verdict"] == "CLOSE":
         factors["catalog_check"] = int(check.get("bar") or 0)
         flags.append(flag(CLOSE_MATCH, close_words(check)))
+    elif check["verdict"] == "UNCERTAIN":
+        # The item 1 sort's candidate page at 50 to 84 (S765): its confidence is the record's item1_candidate factor.
+        factors["item1_candidate"] = int(check.get("bar") or 0)
+        flags.append(flag(ITEM1_UNCERTAIN))
     elif check["verdict"] == "RETIRED":
         factors["catalog_check"] = 0
         flags.append(flag(RETIRED_CAL_GETC))
