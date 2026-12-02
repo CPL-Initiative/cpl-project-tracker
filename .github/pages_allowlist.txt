@@ -479,6 +479,7 @@ publish kb/reference/mis_district_college_codes.json
 publish kb/reference/model_spend_daily.json
 publish kb/reference/mq_disciplines.json
 publish kb/reference/mq_sections.json
+publish kb/reference/rulings_waiting.json
 publish kb/reference/subject_discipline_map.json
 publish kb/reference/swp_region_map.json
 publish kb/reference/swp_region_roster.json
