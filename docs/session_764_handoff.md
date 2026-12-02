@@ -19,10 +19,9 @@ load, readiness per M-ID, two stale fixtures fixed) at 04:29Z and left no handof
 
 **A light checkpoint** (the routine's prompt asks for one), though the run wrote data: the lint, the lane
 `program-requirements-harvest` (compacted to 19,922 bytes), the lessons section *S763 night*, INDEX, this handoff, the
-drafted memory receipt `kb/receipts/cpl_memory_s763n_rows_2026-12-02.sql` (6 rows, for the conductor to run), the
-status file. The vault note is written but not committed: the harness refused the docs worker any git in the
-vault checkout and the proxy refused a REST write, so the conductor commits it to `claude/bold-carson-l3f1vh` in
-`CPLBrain` as `07-session-notes/2026-12-02-s763-night-collection.md`. Skipped: 2 (`kb/README.md`), 3 (`README.md`), 5 (no KB note), 7 (the Pipeline tab).
+memory receipt `kb/receipts/cpl_memory_s763n_rows_2026-12-02.sql` (6 rows, applied by the conductor and read back), the
+status file. The vault note `07-session-notes/2026-12-02-s763-night-collection.md` is on `CPLBrain` draft PR #893
+(`claude/bold-carson-l3f1vh`), which waits for a person to merge. Skipped: 2 (`kb/README.md`), 3 (`README.md`), 5 (no KB note), 7 (the Pipeline tab).
 Not refreshed in step 12, because they need Supabase or `get_trigger`: the headline pair, the whole-harvest measure
 and the routine's next run. The lanes `commons` and `common-subjects-reference` were not edited (see Open work 2, 3).
 No `## Conductor settings` block (checkpoint step 8; Sam, 2026-11-15).

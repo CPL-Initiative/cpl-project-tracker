@@ -1,8 +1,8 @@
 -- cpl_memory rows for S763 night (SkyNoddy), the CPL Queue routine's 06:12Z run of 2026-12-02: the Rule 9 checkpoint.
 -- 6 rows: the run's milestone, three findings, one pitfall, one decision (the conductor's). INSERT ... ON CONFLICT (slug) DO NOTHING, status
 -- 'proposed', author 'SkyNoddy (S763 night)'; every summary is 400 characters or fewer.
--- DRAFTED 2026-12-02 about 08:40Z by the checkpoint's docs worker; NOT YET APPLIED. The conductor runs it through
--- execute_sql and records the time here.
+-- DRAFTED 2026-12-02 about 08:40Z by the checkpoint's docs worker; APPLIED 2026-12-02 08:56Z by the conductor through
+-- execute_sql: 6 rows read back, each status proposed.
 -- ROLLBACK:
 --   delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where author = 'SkyNoddy (S763 night)' and slug in ('m-collection-s763n','f-finder-exhausted-at-clean-cohort-s763n','f-hartnell-capture-reads-short-s763n','f-mission-saved-address-may-be-current-s763n','p-worker-worktree-path-is-harness-set-s763n','d-three-captures-held-off-land-rule-a-floor-s763n'));
 --   delete from public.cpl_memory where author = 'SkyNoddy (S763 night)' and slug in ('m-collection-s763n','f-finder-exhausted-at-clean-cohort-s763n','f-hartnell-capture-reads-short-s763n','f-mission-saved-address-may-be-current-s763n','p-worker-worktree-path-is-harness-set-s763n','d-three-captures-held-off-land-rule-a-floor-s763n');
