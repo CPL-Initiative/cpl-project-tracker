@@ -5,7 +5,9 @@ WHAT THIS GUARDS:
   (1) a new report that changed something replaces every older dated report (the tree holds the newest alone);
   (2) a new report that equals the previous one is dropped, and the previous one stays;
   (3) one report alone is kept, and a PINNED report (read by name elsewhere) is never removed;
-  (4) the workflow runs nightly and after each outcomes load, on main, and stages removals with the report.
+  (4) the workflow runs nightly and after each outcomes load, on main, stages removals with the report, and rebuilds
+      mid_readiness.json and outline_hunt.json into the same commit (check_generated.sh checks both against the newest
+      compare).
 
 Run from repo root: python3 tests/mid_outcomes_compare_publish_test.py
 """
@@ -80,6 +82,10 @@ check("(4) the workflow runs on a schedule", "schedule:" in wf and "cron:" in wf
 check("(4) the workflow runs after each outcomes load", "workflow_run:" in wf and "Course outcomes load" in wf)
 check("(4) the workflow publishes through the keep-newest script and stages removals",
       "scripts/mid_outcomes_compare_publish.py" in wf and "git add -A -- 'kb/status/mid_outcomes_compare_*'" in wf)
+check("(4) the readiness and outline-hunt files are rebuilt after the publish and staged in the same commit (COBIx on #4069)",
+      wf.index("scripts/mid_outcomes_compare_publish.py") < wf.index("python3 kb/_mid_readiness.py")
+      < wf.index("python3 kb/_outline_hunt.py") < wf.index("git add kb/status/mid_readiness.json kb/status/outline_hunt.json")
+      < wf.index("git commit"))
 check("(4) a scheduled or load-triggered run reads and pushes main", wf.count("&& github.ref_name || 'main'") == 1 and "&& github.ref || 'main'" in wf)
 
 print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))

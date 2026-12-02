@@ -202,6 +202,40 @@ check("9 a whole read across three pages returns every row",
       len(moc.outcome_rows_live(get_page=pager(live_rows, 2500), env={"SUPABASE_ANON_KEY": "a"})) == 2500)
 check("9 a live read that returns zero rows stops the run (an empty count matches an empty read)",
       raises(lambda: moc.outcome_rows_live(get_page=pager([], 0), env={"SUPABASE_ANON_KEY": "a"})))
+import urllib.error  # noqa: E402
+
+
+def flaky(rows, total, fails, code=500):
+    """A pager whose page at offset 1000 raises HTTP <code> the first <fails> times it is asked."""
+    seen = {"n": 0}
+
+    def get(endpoint, key, start, page):
+        if start == 1000 and seen["n"] < fails:
+            seen["n"] += 1
+            raise urllib.error.HTTPError(endpoint, code, "boom", {}, None)
+        return rows[start:start + page], total
+    return get
+
+
+def raises_http(fn):
+    try:
+        fn()
+    except urllib.error.HTTPError:
+        return True
+    return False
+
+
+waits = []
+check("9 a page that fails once with a 500 is retried and the read is whole (COBIx on #4069)",
+      len(moc.outcome_rows_live(get_page=flaky(live_rows, 2500, 1), env={"SUPABASE_ANON_KEY": "a"},
+                                sleep=waits.append)) == 2500 and waits == [5])
+check("9 a page that keeps failing stops the run after three retries",
+      raises_http(lambda: moc.outcome_rows_live(get_page=flaky(live_rows, 2500, 9), env={"SUPABASE_ANON_KEY": "a"},
+                                           sleep=lambda s: None)))
+waits = []
+check("9 a 4xx is not retried",
+      raises_http(lambda: moc.outcome_rows_live(get_page=flaky(live_rows, 2500, 1, code=401), env={"SUPABASE_ANON_KEY": "a"},
+                                           sleep=waits.append)) and waits == [])
 wf = open(os.path.join(REPO, ".github", "workflows", "mid-outcomes-compare.yml")).read()
 check("9 the workflow names no service key", "SERVICE" not in wf and "secrets." not in wf)
 check("9 the workflow runs the live source with no fallback branch",
