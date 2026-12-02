@@ -2,20 +2,20 @@
  "college": "Moreno Valley College",
  "programs": 149,
  "with_closed_list": 144,
- "found": 139,
- "extracted": 139,
+ "found": 141,
+ "extracted": 141,
  "errors": 0,
  "passed_machine_checks": 135,
  "failed": {
-  "coverage": 0,
+  "coverage": 2,
   "invented": 0,
   "arithmetic": 4,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.29,
- "cost_usd_filed": 9.55,
- "cost_per_program": 0.0687,
+ "cost_usd_run": 0.07,
+ "cost_usd_filed": 9.62,
+ "cost_per_program": 0.0682,
  "extract_calls": 2,
  "extract_failed": [],
  "not_found": [
@@ -156,5 +156,5 @@
    "status": "Active"
   }
  ],
- "run": "44763594152"
+ "run": "46828595361"
 }
