@@ -127,10 +127,12 @@ SEED_RECHECK = "2026-12-09"     # COBIx, 2026-12-02: a seed with no recheck date
 # full census or the reader fix moves it, and the rows fall due again on this date if nobody does.
 RECHECK_FLOOR = "2026-12-09"
 STALE_CAUSE = {
-    "outline_source": "outcome not recorded: the outline census runs only when dispatched (course-outline-census.yml) "
-                      "and last covered this college on %s, and the nightly SLO read skips a college with no route",
+    "outline_source": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a "
+                      "claude/** push that changes kb/course_outline_census/.run, and last covered this college on %s; "
+                      "the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
     "outline_reread": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which "
-                      "runs only when dispatched, last covered this college on %s",
+                      "runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last "
+                      "covered this college on %s. COBI triggers a full census before the recheck",
     "outline_read_fault": "outcome not recorded: no newer read of this college has been filed since the faulted read "
                           "of %s, and the reader fix that read needs is COBI's",
     "outline_verdict": "outcome not recorded: a recorded verdict holds the row and nothing reopens it on a schedule; the "

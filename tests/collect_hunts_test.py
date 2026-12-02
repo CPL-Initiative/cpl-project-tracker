@@ -71,7 +71,7 @@ check("(2) a read fault reaches it with the read's run and date", f.get("kind") 
 # floor (COBIx on the Kinesiology doubt page, 2026-12-02).
 check("(3) a census skip carries its census date; its passed recheck 7 days later is kept, with a cause and a new date",
       by["Skip C"]["found_on"] == "2026-10-12" and by["Skip C"]["recheck_was"] == "2026-10-19"
-      and by["Skip C"]["recheck_on"] == H.RECHECK_FLOOR and "dispatched" in by["Skip C"]["recheck_cause"]
+      and by["Skip C"]["recheck_on"] == H.RECHECK_FLOOR and "a dispatch or a claude/** push" in by["Skip C"]["recheck_cause"]
       and "2026-10-12" in by["Skip C"]["recheck_cause"], by["Skip C"])
 check("(3) a verdict carries its own date, and its passed recheck its cause",
       by["Verdict C"]["found_on"] == "2026-11-01" and by["Verdict C"]["recheck_was"] == "2026-11-08"

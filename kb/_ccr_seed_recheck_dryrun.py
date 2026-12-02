@@ -180,11 +180,21 @@ def write_doubt(discipline, rows, generated_at=None, cur=None, settled=None, pre
     # A card leaves the doubt list only when a person rules on it or curates it (S766, 2026-12-02): four new rulings
     # retrained the description model and seven untouched Kinesiology cards dropped off with no ruling and no word.
     # A card the last file listed that is neither curated nor ruled now is carried, marked, with its old signals.
-    have = {c["id"] for c in cards} | {s["id"] for s in (settled or [])} | ruled
     curd = {cid for cid, c in (cur or {}).items() if isinstance(c, dict) and (c.get("discipline") or c.get("merge_into"))}
     for c in (prev or {}).get("cards") or []:
-        if prev.get("discipline") == discipline and c.get("id") and c["id"] not in have and c["id"] not in curd:
+        named = {x["id"] for x in cards} | {x["id"] for x in (settled or [])}
+        if prev.get("discipline") != discipline or not c.get("id") or c["id"] in named:
+            continue
+        if c["id"] not in curd and c["id"] not in ruled:
             cards.append(dict(c, carried=True))
+        else:
+            # A prior card a person ruled on or curated since leaves the list by name (COBIx on #4098): the model may no
+            # longer flag it, so settled_cards() alone would drop it from both lists.
+            cc = (cur or {}).get(c["id"]) or {}
+            how = settled_how(c["id"], {"discipline": discipline}, cc)
+            if not how.get("at") and isinstance(cc.get("ruling"), dict):
+                how["at"] = str(cc["ruling"].get("at") or "")[:10] or None
+            settled = list(settled or []) + [dict({"id": c["id"], "title": c.get("title"), "why": c.get("why")}, **how)]
     cards.sort(key=lambda c: (0 if "description" in c["why"] else 1, -(c.get("colleges") or 0), c["id"]))
     # A card the second guard drops is settled too: its ruling names how.
     known = {s["id"] for s in (settled or [])}

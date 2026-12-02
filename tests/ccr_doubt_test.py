@@ -91,6 +91,23 @@ check("(6) a card the model stopped doubting, with no ruling and no curation, is
 check("(6) a curated card is not carried, and a card still in doubt is not doubled",
       "KINE M0902" not in by3 and [c["id"] for c in doc3["cards"]].count("KINE M0007") == 1 and not by3["KINE M0007"].get("carried"))
 check("(6) the file says when it was built, in UTC", str(doc3.get("generated_at", "")).endswith("Z"))
+# COBIx on #4098: a prior card a person ruled on or curated since, which the model no longer flags, is named under
+# settled with how, never dropped from both lists.
+with tempfile.TemporaryDirectory() as d:
+    R.HERE = d
+    try:
+        prev4 = {"discipline": "Kinesiology", "cards": [{"id": "KINE M0901", "why": ["description"]}, {"id": "KINE M0902", "why": ["description"]},
+                                                        {"id": "KINE M0903", "why": ["top"]}]}
+        cur4 = {"KINE M0902": {"discipline": "Health", "reviewed_at": "2026-12-02T23:09:00Z"},
+                "KINE M0903": {"ruling": {"ruling": "keep", "at": "2026-11-09T15:01:58Z"}}}
+        doc4 = R.write_doubt("Kinesiology", {}, "2026-12-02T23:00:00Z", cur4, [], prev4)
+    finally:
+        R.HERE = old
+st4 = {x["id"]: x for x in doc4["settled"]}
+check("(6) ⭐ a carried card ruled or curated since is named in settled with how and its date, never dropped",
+      [c["id"] for c in doc4["cards"]] == ["KINE M0901"] and st4.get("KINE M0902", {}).get("moved_to") == "Health"
+      and st4["KINE M0902"].get("at") == "2026-12-02" and st4.get("KINE M0903", {}).get("kept") == "Kinesiology"
+      and st4["KINE M0903"].get("at") == "2026-11-09")
 store = json.load(open(os.path.join(ROOT, "kb", "ccr_procedures.json"), encoding="utf-8"))
 check("(7) every ruling marked for similar cards and not yet written has an owner and a recheck date",
       all(q.get("owner") and q.get("recheck_on") for q in store.get("requests") or [] if q.get("state") != "written"))
