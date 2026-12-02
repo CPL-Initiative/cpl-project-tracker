@@ -64,6 +64,8 @@ cases = [
     ("a note for a part the view does not have", lambda q: q.setdefault("notes", {}).__setitem__("funding", "x"), "names no part"),
     ("a glyph in a call", lambda q: q["calls"].append({"title": "Check ✅", "text": "x"}), "glyph"),
     ("markdown in the next step", lambda q: q["next_step"].__setitem__("text", "**Bold** words"), "markdown"),
+    # S764: a typed count in the title ("Name the 4 held titles") read beside the live 7 on the Commons.
+    ("a figure in the next step's title", lambda q: q["next_step"].__setitem__("title", "Name the 4 held titles"), "next_step.title carries a figure"),
     ("a change with no time", lambda q: q["changes"].append({"text": "x"}), "changes"),
     ("a link that is not https", lambda q: q["calls"].append({"title": "t", "text": "x", "link": "http://example.org"}), "link"),
     ("a view that is neither https nor a bare tab hash", lambda q: q["calls"].append({"title": "t", "text": "x", "view": {"href": "#tab=x&y", "text": "See it"}}), "view.href"),

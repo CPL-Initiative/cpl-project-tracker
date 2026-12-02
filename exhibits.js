@@ -445,6 +445,14 @@
     if (!state.data) return 0;
     return state.data.held.filter(function (h) { return !state.done[h.raw] && (!step || h.step === step); }).length;
   }
+  /* The held titles, one list (Sam's Commons review, 2026-12-02: the Priority List and the Review tab said 7 while the
+     held view's top line said 4). A held title is a card of the review file a person has not decided, conflicts apart
+     (they wait in their own list): the rule commons_front.js heldLive counts for the Priority List. Every count of
+     held titles on this tab reads this list, and the held view lists its titles. */
+  function heldTitles() {
+    if (!state.data) return [];
+    return state.data.held.filter(function (h) { return !state.done[h.raw] && h.step !== CONFLICT && h.step !== SWEEP; });
+  }
 
   /* ── reads ── */
   function load() {
@@ -2508,6 +2516,21 @@
     box.addEventListener("toggle", function () { state.rlOpen = box.open; });
     return box;
   }
+  /* The held view's top line names its titles (Sam, 2026-12-02: "list the titles on the held view"): the count is the
+     list's length, so the line and the list cannot disagree, and each title opens its card. */
+  function heldListBox() {
+    var list = heldTitles();
+    if (!list.length) return el("p", { cls: "exh-note", id: "exh-held-list", text: "No title is held for a person." });
+    var order = shown();
+    return el("div", { cls: "exh-note", id: "exh-held-list" }, [
+      el("p", { cls: "exh-strong", id: "exh-held-h", text: "Name the " + fmt(list.length) + " held title" + (list.length === 1 ? "" : "s") + ":" }),
+      el("ol", { cls: "exh-l-rxlist", "aria-labelledby": "exh-held-h" }, list.map(function (h) {
+        var k = order.indexOf(h);
+        return el("li", null, [k < 0 ? el("span", { text: h.raw }) : word(h.raw, function () {
+          state.cur = k; state.note = ""; state.openCollege = null; state.teach = false; render();
+        }, { cls: "exh-w", "aria-label": "Open the card for " + h.raw }), el("span", { cls: "exh-muted", text: ", " + h.step + (h.why ? ": " + h.why : "") })]);
+      }))]);
+  }
   function stepTile(step, label) {
     var n = step === "Saved, not folded" ? savedNotFolded() : stepCount(step);
     var b = el("button", {
@@ -3348,7 +3371,7 @@
           || credName(a).toLowerCase().localeCompare(credName(b).toLowerCase());
       });
       cs.rows = rows; cs.generated = d._generated_at; cs.error = null;
-      return Promise.all([loadCredOverlay(), loadAdoption(), loadLinks(), loadCertLinks()]);
+      return Promise.all([loadCredOverlay().then(loadAssignments), loadAdoption(), loadLinks(), loadCertLinks()]);
     }).then(function () { cs.loading = null; });
     return cs.loading;
   }
@@ -3379,18 +3402,107 @@
     });
     return out;
   }
+  /* A save is the review (Sam's Commons review, 2026-12-02: rows saved since the daily build still read Unreviewed).
+     The reference's stamp (curated_by, curated_at) lags a day; the live _CREDENTIAL_REVIEW:: rows carry who saved a
+     credential's title, issuer, sites, subject, family or fold, so the newest one stamps the row at once. A cleared
+     value (an undo) and a flag or a display group are not reviews. A person's row outranks a cohort's whatever its age:
+     a person's save is terminal (CLAUDE.md, Person-settled wins). */
+  var FIELD_REVIEWED_MARKER = "reviewed_marker";   // the retired Credential Reference tab's Mark reviewed
+  var REVIEW_FIELDS = {};
+  [FIELD_TITLE, FIELD_CRED_TITLE, FIELD_CRED_ISSUER, FIELD_CRED_TRAINER, FIELD_CRED_SITES, FIELD_CRED_SUBJ, FIELD_CRED_FAMILY,
+    FIELD_MERGE_CONFIRM, FIELD_FOLD_RESOLUTION, FIELD_REVIEWED_MARKER].forEach(function (f) { REVIEW_FIELDS[f] = true; });
+  function liveStamp(o, field, value, by, at) {
+    if (!REVIEW_FIELDS[field] || !String(value == null ? "" : value).trim() || !by) return;
+    var person = !/@bot$/.test(String(by)), was = o.stamp;
+    if (was && was.person && !person) return;
+    if (was && was.person === person && String(was.at || "") >= String(at || "")) return;
+    o.stamp = { by: String(by), at: at || "", person: person };
+  }
+  /* The title saves on MAP's own titles, read live (S764, Sam's Commons review of 2026-12-02). Two things follow:
+     1. A credential a MAP title was saved to is reviewed by that save: a person's assignment stamps it Person, a
+        procedure's Cohort, so a row someone saved never reads Unreviewed while the nightly build catches up.
+     2. A person's unified_title_supersedes names the title the save replaces (Change to Proposed Title, Another look,
+        a conflict card). That title folds into the one saved in its place: its row stops showing on its own and its MAP
+        titles count under the successor, while the nightly fold (kb/_fold_unclassified.py, its revise lane) catches
+        up. Person-settled wins: only a person's row folds a title, and a title two of his saves send to different
+        successors stays as it is (cs.supAmbiguous names it). Both are read-only, Range-paged (Rule 10 b). */
+  function readUnclassified(field) {
+    var PAGE = 1000, key = anonKey(), out = [];
+    var url = SUPABASE_URL + "/rest/v1/kb_curation?select=course_id,value,reviewed_at,{who}&field=eq." + field
+      + "&course_id=like." + encodeURIComponent(UNCLASS_PREFIX) + "%25&order=course_id.asc", st = { W: curationWho() };
+    /* Signed out the read asks for reviewer_label, never the email (S614); a person's label is not a cohort id, so a
+       person's save still reads Person and a procedure's still reads Cohort. */
+    function page(from) {
+      return curationFetch(url, { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + PAGE - 1) }, st)
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (arr) { out = out.concat(curationRows(arr || [])); return arr && arr.length === PAGE ? page(from + PAGE) : out; });
+    }
+    return key ? page(0) : Promise.reject(new Error("no key"));
+  }
+  function loadAssignments() {
+    var cs = state.cs;
+    return Promise.all([readUnclassified(FIELD_TITLE), readUnclassified(FIELD_SUPERSEDES)]).then(function (got) {
+      foldSupersedes(got[0], got[1]);
+    }).catch(function () { cs.sup = {}; cs.supAmbiguous = {}; cs.supOk = false; });
+  }
+  function foldSupersedes(assigned, sups) {
+    var cs = state.cs, ov = cs.overlay = cs.overlay || {}, inRef = {}, to = {}, by = {};
+    (cs.rows || []).forEach(function (r) { inRef[r.ut] = true; });
+    (assigned || []).forEach(function (a) {
+      var t = String(a.value || "").trim();
+      to[a.course_id] = { t: t, by: a.reviewer_email || "", at: a.reviewed_at || "" };
+      if (t && inRef[t]) liveStamp(ov[t] = ov[t] || {}, FIELD_TITLE, t, a.reviewer_email, a.reviewed_at);
+    });
+    (sups || []).forEach(function (x) {
+      var old = String(x.value || "").trim(), a = to[x.course_id];
+      if (!old || /@bot$/.test(String(x.reviewer_email || "")) || !a || !a.t || a.t === old) return;
+      (by[old] = by[old] || {})[a.t] = true;
+    });
+    var map = {}, amb = {};
+    Object.keys(by).forEach(function (old) {
+      var succ = Object.keys(by[old]);
+      if (!inRef[old]) return;
+      if (succ.length > 1) { amb[old] = succ.sort(); return; }
+      if (inRef[succ[0]]) map[old] = succ[0];
+    });
+    cs.sup = map; cs.supAmbiguous = amb; cs.supOk = true; cs.supRows = null;
+  }
+  /* Where a superseded title lands: its successor, followed while that one is superseded too (a loop stays put). */
+  function supEnd(ut) {
+    var m = state.cs.sup || {}, seen = {}, t = ut;
+    while (Object.prototype.hasOwnProperty.call(m, t) && !seen[t]) { seen[t] = true; t = m[t]; }
+    return seen[t] ? ut : t;
+  }
+  /* The List's rows: the reference less each title a person's save superseded; each successor carries what folded in. */
+  function listVisible() {
+    var cs = state.cs, rows = cs.rows || [];
+    if (!cs.sup || !Object.keys(cs.sup).length) return rows;
+    if (cs.supRows && cs.supRows.of === rows && cs.supRows.sup === cs.sup) return cs.supRows.rows;
+    var byUt = {}, out = [];
+    rows.forEach(function (r) { byUt[r.ut] = r; r._folded = []; });
+    rows.forEach(function (r) {
+      var end = supEnd(r.ut);
+      if (end !== r.ut && byUt[end]) byUt[end]._folded.push(r);
+      else out.push(r);
+    });
+    cs.supRows = { of: rows, sup: cs.sup, rows: out };
+    return out;
+  }
+  function listRawCount(r) {
+    return (r.raw_count || 0) + (r._folded || []).reduce(function (n, x) { return n + listRawCount(x); }, 0);
+  }
   /* The live _CREDENTIAL_REVIEW:: rows for the three fields, paginated (PostgREST caps a response at 1,000). */
   function loadCredOverlay() {
     var PAGE = 1000, key = anonKey();
-    var url = SUPABASE_URL + "/rest/v1/kb_curation?select=course_id,field,value,reviewed_at"
+    var url = SUPABASE_URL + "/rest/v1/kb_curation?select=course_id,field,value,reviewed_at,{who}"
       + "&course_id=like." + encodeURIComponent(CRED_PREFIX) + "%25"
-      + "&field=in.(" + [FIELD_CRED_ISSUER, FIELD_CRED_TRAINER, FIELD_CRED_SITES, FIELD_CRED_TITLE, FIELD_LIST_FLAG, FIELD_LIST_GROUP, FIELD_MERGE_CONFIRM, FIELD_FOLD_RESOLUTION, FIELD_CRED_SUBJ, FIELD_CRED_FAMILY].join(",") + ")"
+      + "&field=in.(" + [FIELD_CRED_ISSUER, FIELD_CRED_TRAINER, FIELD_CRED_SITES, FIELD_CRED_TITLE, FIELD_LIST_FLAG, FIELD_LIST_GROUP, FIELD_MERGE_CONFIRM, FIELD_FOLD_RESOLUTION, FIELD_CRED_SUBJ, FIELD_REVIEWED_MARKER, FIELD_CRED_FAMILY].join(",") + ")"
       + "&order=course_id.asc,field.asc";
-    var out = [];
+    var out = [], st = { W: curationWho() };
     function page(from) {
-      return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + PAGE - 1) } })
+      return curationFetch(url, { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + PAGE - 1) }, st)
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (arr) { out = out.concat(arr || []); return arr && arr.length === PAGE ? page(from + PAGE) : out; });
+        .then(function (arr) { out = out.concat(curationRows(arr || [])); return arr && arr.length === PAGE ? page(from + PAGE) : out; });
     }
     if (!key) { state.cs.overlayOk = false; return Promise.resolve(); }
     return page(0).then(function (rows) {
@@ -3409,6 +3521,7 @@
         else if (row.field === FIELD_MERGE_CONFIRM) o.merge = row.value || "";
         else if (row.field === FIELD_CRED_SUBJ) o.subj = row.value || "";
         else if (row.field === FIELD_CRED_FAMILY) o.family = row.value || "";
+        liveStamp(o, row.field, row.value, row.reviewer_email, row.reviewed_at);
       });
       resolveFoldIssuers(m);
       state.cs.overlay = m; state.cs.overlayOk = true;
@@ -3438,6 +3551,7 @@
     });
   }
   function saveCredRow(sess, ut, field, value) {
+    state.cs.who = sess && sess.email || "";
     return fetch(SUPABASE_URL + "/rest/v1/kb_curation", {
       method: "POST",
       headers: headers(sess, { "Prefer": "resolution=merge-duplicates,return=minimal" }),
@@ -3449,6 +3563,7 @@
   }
   /* Many credentials, one field, one request: [[title, value], ...], each an upsert on (course_id, field). */
   function saveCredRows(sess, field, pairs) {
+    state.cs.who = sess && sess.email || "";
     return fetch(SUPABASE_URL + "/rest/v1/kb_curation", {
       method: "POST",
       headers: headers(sess, { "Prefer": "resolution=merge-duplicates,return=minimal" }),
@@ -3488,6 +3603,7 @@
         if (w[0] === FIELD_CRED_ISSUER) { o.issuer = w[1]; o.issuerAt = now; }
         else if (w[0] === FIELD_CRED_TRAINER) { o.trainer = w[1]; o.trainerAt = now; }
         else { o.sites = w[1]; o.sitesAt = now; }
+        liveStamp(o, w[0], w[1], state.cs.who, now);
       });
       var one = {}; one[r.ut] = o; resolveFoldIssuers(one);  // a newer row: the person's save wins
       delete cs.drafts[r.ut];
@@ -4080,7 +4196,7 @@
       { h: "Common SUBJ", w: 5, v: listSubj },
       { h: "CIP family (from TOP)", w: 7, v: listCip },
       { h: "Colleges", w: 5, n: true, v: function (r) { return credColleges(r).length; } },
-      { h: "MAP titles", w: 5, n: true, v: function (r) { return r.raw_count || 0; } },
+      { h: "MAP titles", w: 5, n: true, v: listRawCount },
       // Students who hold credit for it (Sam, 2026-11-03, on the side-panel mock): the reference's own count, with a
       // suppressed one reading Too few.
       { h: "Students", w: 5, n: true, v: function (r) { return r.students_served != null ? r.students_served : null; },
@@ -4162,9 +4278,16 @@
     var dec = listDecision(r);
     if (dec) return dec.status;
     if (listFamily(r)) return STATUS_FAMILY;
-    var by = String(r.curated_by || "");
-    if (!r.curated_at && !by) return "Unreviewed";
-    return /@bot$/.test(by) ? "Cohort" : "Person";
+    var st = listStamp(r);
+    if (!st) return "Unreviewed";
+    return st.person ? "Person" : "Cohort";
+  }
+  /* The stamp a row reads: a live person's save, else the reference's stamp, else a live cohort's save. */
+  function listStamp(r) {
+    var live = ((state.cs.overlay || {})[r.ut] || {}).stamp || null, by = String(r.curated_by || "");
+    var ref = r.curated_at || by ? { by: by, at: r.curated_at || "", person: !/@bot$/.test(by) } : null;
+    if (live && live.person) return live;
+    return ref || live;
   }
   /* The Common SUBJ, read as the Catalog reads it (credential_reference.js subjOf; Sam, 2026-11-11): a stored
      subj_override on _CREDENTIAL_REVIEW::<title> wins; else every articulation's subject token, M-ID and C-ID
@@ -4349,6 +4472,7 @@
       else if (w[0] === FIELD_CRED_SITES) { o.sites = w[1]; o.sitesAt = now; }
       else if (w[0] === FIELD_MERGE_CONFIRM) o.merge = w[1];
       else if (w[0] === FIELD_CRED_TITLE) o.title = w[1];
+      liveStamp(o, w[0], w[1], state.cs.who, now);
     });
     var one = {}; one[r.ut] = o; resolveFoldIssuers(one);  // a newer row: the person's save wins
     if (L.changed.indexOf(r.ut) === -1) L.changed.push(r.ut);
@@ -4646,8 +4770,8 @@
       else if (dec) line("Saved: " + (dec.fold ? "the combination into " : "the rename to ") + dec.to
         + " is the review. The apply runs it with no click from you.");
       else if (listStatus(r) === STATUS_FAMILY) line("Family set: " + listFamily(r) + ", from a person's decision. The title stays its own credential, adopted on its own.");
-      else line(listStatus(r) === "Unreviewed" ? "No review stamp yet." : "Reviewed " + (stamp(r.curated_at) || "") + " by " +
-        (listStatus(r) === "Cohort" ? "the cohort " + r.curated_by : "a person") + ".");
+      else line(listStatus(r) === "Unreviewed" ? "No review stamp yet." : "Reviewed " + (stamp(listStamp(r).at) || "") + " by " +
+        (listStatus(r) === "Cohort" ? "the cohort " + listStamp(r).by : "a person") + ".");
       var tags = r.audit_tags || {};
       if (Object.keys(tags).length) { line("The audit's tags:"); list(Object.keys(tags).map(function (k) { return k.replace(/_/g, " ") + ": " + tags[k]; })); }
       if (r.conf_title != null) line("Title confidence " + Math.round(r.conf_title * 100) + "%" + (r.conf_issuer != null ? ", issuer " + Math.round(r.conf_issuer * 100) + "%" : "") + ".");
@@ -4718,7 +4842,7 @@
       cls: { w: "exh-w", muted: "exh-muted", small: "exh-small", note: "exh-note", search: "exh-search", on: "exh-view-on", vh: "exh-vh", empty: "exh-empty" },
       noun: { many: "credentials", region: "Every credential, A to Z", keyHeader: "Credential key", file: "exhibits-list",
         placeholder: "Title, local title, issuer, training site, college, district, SWP region, ASCCC area, discipline, subject or CPL type", findLabel: "Find in the list" },
-      state: listState, rows: function () { return state.cs.rows || []; }, cols: listCols,
+      state: listState, rows: listVisible, cols: listCols,
       panel: { label: function (r) { return "Exhibit: " + listTitle(r); }, body: listPanelBody },
       trail: { home: [["CPL Commons", "#commons"]], name: "Exhibits" },
       key: function (r) { return r.ut; }, title: listTitle, render: function () { render(); }, session: session,
@@ -4837,6 +4961,10 @@
           : [pf.to + " now combines into " + pf.end + ", so this combination would stall. ",
             word("Re-point to " + pf.end, function () { listRepoint(r, pf); }, { "aria-label": "Re-point the combination of " + r.ut + " to " + pf.end })]));
         else if (o.title) out.push(el("span", { cls: "exh-l-sub", text: "renamed from " + r.ut + "; pending the apply" }));
+        if (r._folded && r._folded.length) out.push(el("span", { cls: "exh-l-sub exh-l-sup", text: "takes in " + r._folded.map(function (x) { return x.ut; }).join(", ")
+          + ", which a person's save replaced with this title; the nightly fold retires " + (r._folded.length === 1 ? "it" : "them") }));
+        if ((state.cs.supAmbiguous || {})[r.ut]) out.push(el("span", { cls: "exh-l-sub", text: "a person's saves replace this title with "
+          + state.cs.supAmbiguous[r.ut].join(" and ") + ", so it stays until a person picks one" }));
         var fm = famOf(r.ut);
         if (fm) out.push(el("span", { cls: "exh-l-sub exh-l-fam" }, ["Family: ", word(famWords(fm.name), function () {
           L.fam = fm.name; L.f = ""; L.open = null; L.limit = LIST_LIMIT; render(); }, { "aria-label": "Show the family " + fm.name })]));
@@ -5341,7 +5469,7 @@
       v("queue", "Queue", null),
       v("progress", "Progress", null),
       v("review", "Review", state.data ? stepCount("") : null),
-      v("list", "List", state.cs.rows ? state.cs.rows.length : null),
+      v("list", "List", state.cs.rows ? listVisible().length : null),
       v("rules", "Rules", state.rq.rows ? requestsWaitingOnYou() : null),
       v("requests", "Requests", state.pq.rows ? requestsOpen() + submissionsOpen() : null),
       v("cpl-ai", "CPL-AI recommendations", cplAiCount()),
@@ -5378,7 +5506,7 @@
 
     var items = [];
     if (state.data) {
-      var held = stepCount("") - stepCount(CONFLICT) - stepCount(SWEEP);
+      var held = heldTitles().length;
       items.push({ n: held, words: held === 1 ? "title the nightly run held for a curator." : "titles the nightly run held for a curator.",
         action: { words: "Review them", go: function () { cmGo("held"); } } });
       var conf = stepCount(CONFLICT);
@@ -5846,7 +5974,7 @@
   }
   function queueSpec(lens) {
     var lc = queueListCounts(), have = !!state.data, cm = state.cm || {}, Q = cm.Q || null;
-    var held = have ? stepCount("") : null;
+    var held = have ? heldTitles().length : null;
     if (lens === "needs-sam") {
       var calls = Q && Array.isArray(Q.calls) ? Q.calls.filter(function (c) { return !(c.answer && c.answer.words); }).length : null;
       return { lead: "The judgments only a person can make, one small batch at a time. Each card says what is decided and on what evidence; Keep holds the title, Change records the correction, and the batch stops after its last card.",
@@ -5989,6 +6117,7 @@
            list, S746 to S747). */
         savedNotFolded() > 0 ? [stepTile("Saved, not folded", "Saved, waiting for the nightly run")] : [], [sweepTile(), renameTile()]));
     group.appendChild(steps);
+    if (!state.filter && !state.reviewReading) group.appendChild(heldListBox());
     wrap.appendChild(group);
 
     wrap.appendChild(viewsNav());
@@ -6489,12 +6618,12 @@
 
   window.CPL_EXHIBITS = {
     boot: boot, render: render, load: load, loadStudents: loadStudents, ensureCss: ensureCss,
-    _state: state, _shown: shown, _teachText: teachText, _TIPS: TIPS,
+    _state: state, _shown: shown, _heldTitles: heldTitles, _teachText: teachText, _TIPS: TIPS,
     _reviewTimeout: function (ms) { REVIEW_TIMEOUT_MS = ms; },
     loadCredentials: loadCredentials, openCredential: openCredential,
     _parseSites: parseSites, _joinSites: joinSites, _resolveSites: resolveSites, _credCurrent: credCurrent,
     _credCould: credCould, _routeFromHash: routeFromHash, loadSweep: loadSweep, _sweepShown: sweepShown, _sweepRows: sweepRows,
-    _aseIssuer: aseIssuer, _issuerFor: issuerFor, _nameOptions: nameOptions, _nameMatches: nameMatches, _bulkItems: bulkItems,
+    _aseIssuer: aseIssuer, _loadCredOverlay: loadCredOverlay, _listVisible: listVisible, _listRawCount: listRawCount, _listStamp: listStamp, _issuerFor: issuerFor, _nameOptions: nameOptions, _nameMatches: nameMatches, _bulkItems: bulkItems,
     _sweepIssuer: sweepIssuer,
     loadRules: loadRules, _requestRows: requestRows, _requestState: requestState, _sendRequest: sendRequest,
     _switchRequest: switchRequest, _dryRunLines: dryRunLines, _listCsv: listCsv, _listRows: listRows,
