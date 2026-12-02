@@ -14,6 +14,9 @@ This first build reads two committed sources, so every row is derived, dated and
                                  college with a gap and no reread to offer, and (PR 20) a newest read with a read
                                  fault or three rereads in a row that found nothing new (recheck: the next nightly)
   kb/status/outline_hunt.json    the course outlines worth finding by hand, one row per college
+  kb/reference/area_hunt_seeds.json  the area bots' hunt rows (Exhibits, Subjects, Common CRs, Courses, Programs; COBIx,
+                                 2026-12-02), each with its own leave rule: a read succeeds or Sam resolves it. A seed
+                                 for a college that already has an outline row folds into that row (`also`).
 A row's recheck date is RECHECK_DAYS after the date its reason was recorded; the page marks a passed date as due.
 Later builds add the other areas' hunts (subjects, exhibits, CRs, programs) to the same file.
 
@@ -36,7 +39,7 @@ RECHECK_DAYS = 7
 NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the next nightly read (Sam, 2026-12-02)
 OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_reread": "COBI (the nightly SLO read)",
          "outline_verdict": "COBI (the nightly SLO read)", "outline_read_fault": "COBI (the reader)",
-         "outline_no_gain": "COBI (the source hunt)", "outline_by_hand": "Sam's lightning round"}
+         "outline_no_gain": "COBI (the source hunt)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round"}
 ACTIONS = ["Paste a URL", "Name a contact", "Needs a sign-in", "No source"]
 
 
@@ -103,6 +106,52 @@ def failed_pages(kb, run, slug, n=3):
     return out
 
 
+SEEDS = os.path.join("kb", "reference", "area_hunt_seeds.json")
+SEED_RECHECK = "2026-12-09"     # COBIx, 2026-12-02: a seed with no recheck date takes this one
+AREA_BOT = {"exhibits": "Exhibits area bot", "subjects": "Subjects area bot", "common_crs": "Common CRs area bot",
+            "courses": "Courses area bot", "programs": "Programs area bot"}
+
+
+def seed_rows(root):
+    path = os.path.join(root, SEEDS)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    out = []
+    for r in d.get("rows") or []:
+        x = dict(r)
+        fr = dict(x.get("frees") or {})
+        fr["n"] = fr.get("n") or 0
+        fr["what"] = fr.get("what") or "items"
+        x["frees"] = fr
+        x["owner"] = x.get("owner") or AREA_BOT.get(x.get("area"), "COBI")
+        x["recheck_on"] = x.get("recheck_on") or SEED_RECHECK
+        x["examples"] = (x.get("examples") or [])[:3]
+        x["key"] = x.get("key") or x.get("id")
+        x["college"] = x.get("college") or "Statewide"
+        x["from"] = x.get("from") or SEEDS.replace(os.sep, "/")
+        out.append(x)
+    return out
+
+
+def unit(x):
+    """The unit a row's count is in, from the start of its `what`: courses, credentials, CR rows, programs and so on."""
+    w = str(x["frees"].get("what") or "").lower()
+    for u, words in (("courses", ("course",)), ("credentials", ("credential",)), ("CR rows", ("cr row",)),
+                     ("programs", ("program", "no-list program")), ("addenda", ("addend",)), ("colleges", ("college",))):
+        if w.startswith(words):
+            return u
+    return "other"
+
+
+def by_unit(out):
+    t = {}
+    for x in out:
+        t[unit(x)] = t.get(unit(x), 0) + x["frees"]["n"]
+    return dict(sorted(t.items()))
+
+
 def build(root=ROOT):
     kb = os.path.join(root, "kb")
     S = _scheduler()
@@ -116,6 +165,12 @@ def build(root=ROOT):
         name, why, state = r["college"], r.get("why") or "", r["state"]
         g = gains.get(r.get("slug")) or {}
         newest = (g.get("reads") or [{}])[-1]
+        if state == "trial" and r.get("hunt"):
+            out.append({"kind": "outline_trial_blocked", "college": name, "source": "Course outlines, its recorded route",
+                        "reason": why, "found_on": r.get("trial_at"), "recheck_days": NIGHTLY,
+                        "frees": {"n": r.get("courses") or 0, "what": "courses"},
+                        "from": "scripts/next_slo_colleges.py, the trial's own rows"})
+            continue
         if state == "gap" and r.get("trigger") and ("shows a read fault" in why or r.get("hunt")):
             fault = "shows a read fault" in why
             out.append({"kind": "outline_read_fault" if fault else "outline_no_gain", "college": name,
@@ -152,7 +207,17 @@ def build(root=ROOT):
             x["examples"] = sorted((codes_of([slug]).get(slug) or []))[:3] if slug else []
         x["actions"] = ACTIONS
         x["key"] = "%s|%s" % (x["kind"], x["college"])
-    out.sort(key=lambda x: (-x["frees"]["n"], x["college"], x["kind"]))
+    # The area bots' seeds: a college seed folds into that college's outline row; the rest stand as rows.
+    outline_by_college = {x["college"]: x for x in out if x["kind"].startswith("outline_")}
+    for sd in seed_rows(root):
+        host = outline_by_college.get(sd["college"]) if sd["kind"].startswith("outline_") else None
+        if host:
+            host.setdefault("also", []).append({k: sd.get(k) for k in ("key", "source", "reason", "owner", "recheck_on")})
+            if sd["recheck_on"] and (not host.get("recheck_on") or sd["recheck_on"] < host["recheck_on"]):
+                host["recheck_on"] = sd["recheck_on"]
+            continue
+        out.append(sd)
+    out.sort(key=lambda x: (-x["frees"]["n"], x["college"], x["kind"], x["key"]))
     kinds = {}
     for x in out:
         k = kinds.setdefault(x["kind"], {"rows": 0, "frees": 0})
@@ -163,7 +228,8 @@ def build(root=ROOT):
                      "4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
             "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck "
                      "date is %d days after the reason was recorded; a row with no recorded date says so." % RECHECK_DAYS,
-            "totals": {"rows": len(out), "frees": sum(x["frees"]["n"] for x in out), "kinds": kinds},
+            "totals": {"rows": len(out), "frees": sum(x["frees"]["n"] for x in out if unit(x) == "courses"),
+                       "frees_by_unit": by_unit(out), "kinds": kinds},
             "rows": out}
 
 
@@ -183,7 +249,7 @@ def main(argv):
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
     d = json.loads(text)
-    print("%d hunt rows, freeing %d; %s" % (d["totals"]["rows"], d["totals"]["frees"], json.dumps(d["totals"]["kinds"])))
+    print("%d hunt rows, freeing %d courses; %s" % (d["totals"]["rows"], d["totals"]["frees"], json.dumps(d["totals"]["frees_by_unit"])))
     return 0
 
 

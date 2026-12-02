@@ -21,13 +21,21 @@ function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim
 const FILE = JSON.parse(fs.readFileSync("kb/status/collect_hunts.json", "utf8"));
 const rows = FILE.rows || [];
 check("(1) the committed file holds hunt rows", rows.length > 0, rows.length);
-check("(1) every row has a source, a reason, a recheck date or none with no found date, what it frees and the four actions",
+check("(1) every row has a source, a reason, a recheck date or none with no found date, what it frees and its quick actions",
   rows.every((r) => r.source && r.reason && (r.recheck_on || !r.found_on) && r.frees && typeof r.frees.n === "number"
-    && JSON.stringify(r.actions) === JSON.stringify(["Paste a URL", "Name a contact", "Needs a sign-in", "No source"])));
+    && Array.isArray(r.actions) && r.actions.length > 0));
+check("(1) a derived row offers the four quick actions (a seed row brings its own)",
+  rows.filter((r) => !r.area).every((r) => JSON.stringify(r.actions) === JSON.stringify(["Paste a URL", "Name a contact", "Needs a sign-in", "No source"])));
 check("(1) every row names its owner and carries up to three examples",
   rows.every((r) => r.owner && Array.isArray(r.examples) && r.examples.length <= 3));
 check("(1) a read fault reaches the list with the pages that failed (PR 20's hunt and fault rows, S763)",
   rows.filter((r) => r.kind === "outline_read_fault").every((r) => r.recheck_on && r.examples.every((x) => /HTTP \d+/.test(x))));
+check("(1) the area bots' seeds are read: Exhibits, Subjects, Common CRs, Courses and Programs rows reach the file",
+  ["exhibits", "subjects", "common_crs", "courses", "programs"].every((a) => rows.some((r) => r.area === a)));
+check("(1) the stale eLumen row is gone, Calbright stands alone, and the four shells with outline rows fold in",
+  !rows.some((r) => r.key === "hunt-courses-elumen-8" || r.id === "hunt-courses-elumen-8") && rows.some((r) => r.college === "Calbright College")
+    && ["Glendale Community College", "Merced College", "Compton College", "Coalinga College"].every((c) => rows.some((r) => r.college === c && (r.also || []).length)));
+check("(1) the Hancock subjects row is gone (released by #4075)", !rows.some((r) => r.id === "hunt-subjects-3"));
 check("(1) the rows are ranked by what they free, largest first", rows.every((r, i) => i === 0 || rows[i - 1].frees.n >= r.frees.n));
 check("(1) each key is unique", new Set(rows.map((r) => r.key)).size === rows.length);
 
@@ -39,7 +47,7 @@ function draw(data, ok) {
   return H.ext.ready(fetcher).then(() => ({ w: d.window, sec: H.ext.view("hunts") }));
 }
 
-const FIX = { totals: { rows: 2, frees: 30 }, rows: [
+const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, credentials: 4 } }, rows: [
   { key: "outline_source|A", kind: "outline_source", college: "A College", source: "Course outlines", reason: "the census found no course outline system",
     found_on: "2026-10-12", recheck_on: "2026-10-19", frees: { n: 20, what: "courses" }, actions: [], owner: "COBI (the reader)", examples: ["ART C100 (HTTP 404)"] },
   { key: "outline_by_hand|B", kind: "outline_by_hand", college: "B College", source: "The outline for X 1", reason: "no machine read",
@@ -57,7 +65,7 @@ const FIX = { totals: { rows: 2, frees: 30 }, rows: [
   check("(2) a future recheck date is not due", trs[2].getAttribute("data-due") === "no" && txt(trs[2]).includes("2999-01-08"), txt(trs[2]));
   check("(2) every header cell is scoped and the table sits in a labeled region",
     Array.from(a.sec.querySelectorAll("th")).every((th) => th.getAttribute("scope")) && a.sec.querySelector('[role="region"][aria-label]'));
-  check("(2) the lede counts the rows, what they free and the due rows", /3 sources COBI cannot read; reading them frees 30 courses\. 2 rows are due/.test(txt(a.sec)), txt(a.sec).slice(0, 160));
+  check("(2) the lede counts the rows, what they free and the due rows", /3 sources COBI cannot read; reading them frees 30 courses, and 4 credentials\. 2 rows are due/.test(txt(a.sec)), txt(a.sec).slice(0, 160));
   const b = await draw(null, false);
   check("(2) an unread file says so", /could not be read/.test(txt(b.sec)), txt(b.sec));
 

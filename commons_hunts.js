@@ -20,6 +20,8 @@
     outline_verdict: "Held by a recorded verdict",
     outline_read_fault: "Its newest read has pages that did not answer",
     outline_no_gain: "Three rereads in a row found nothing new",
+    outline_elumen_guest: "eLumen trial shell, read as Sam's delegate",
+    outline_trial_blocked: "Its pages refuse a machine read",
     outline_by_hand: "Outlines to find by hand"
   };
   var ST = { data: null, error: "" };
@@ -42,6 +44,12 @@
     if (!r.recheck_on) return "Due now (no date recorded)";
     return r.recheck_on <= t ? "Due since " + r.recheck_on : r.recheck_on;
   }
+  /* The other units the rows free, beside the courses: "and 349 credentials, 31,055 CR rows". */
+  function unitsTail(D) {
+    var u = (D.totals || {}).frees_by_unit || {}, parts = [];
+    Object.keys(u).forEach(function (k) { if (k !== "courses" && k !== "other" && u[k] > 0) parts.push(fmt(u[k]) + " " + k); });
+    return parts.length ? ", and " + parts.join(", ") : "";
+  }
   function td(label, kids) { return el("td", { "data-label": label }, Array.isArray(kids) ? kids : [kids]); }
 
   function view(key) {
@@ -55,7 +63,7 @@
     var t = today(), rows = D.rows || [];
     var due = rows.filter(function (r) { return !r.recheck_on || r.recheck_on <= t; }).length;
     sec.appendChild(el("p", { cls: "cdd-src", text: plural(rows.length, "source", "sources") + " COBI cannot read; reading them frees "
-      + plural((D.totals || {}).frees || 0, "course", "courses") + ". " + plural(due, "row is", "rows are") + " due for a recheck. Built by kb/_collect_hunts.py from committed files; the largest first." }));
+      + plural((D.totals || {}).frees || 0, "course", "courses") + unitsTail(D) + ". " + plural(due, "row is", "rows are") + " due for a recheck. Built by kb/_collect_hunts.py from committed files and the area bots' seeds; the largest first." }));
     sec.appendChild(el("p", { cls: "cdd-of", text: "To clear a row: paste a URL, name a contact, say it needs a sign-in, or say there is no source, in this job's note on the Jobs list. A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI." }));
     var table = el("table", { cls: "cdd-table hunt-table", id: "hunt-table" }, [
       el("caption", { cls: "cdd-sr", text: "Each source COBI cannot read: the college, what it holds, the reason, the date found, the recheck date and what reading it frees" }),
@@ -69,7 +77,7 @@
           td("Reason", [r.reason, (r.examples || []).length ? el("span", { cls: "cdd-of hunt-ex", text: "For example: " + r.examples.join("; ") }) : null]),
           td("Found", r.found_on || "Not recorded"),
           td("Recheck", el("span", { cls: isDue ? "hunt-due" : "", text: recheckWord(r, t) })),
-          td("Frees", plural(r.frees.n, "course", "courses"))]);
+          td("Frees", r.frees.n ? fmt(r.frees.n) + " " + (r.frees.what || "items") : "Not counted" + (r.frees.what ? " (" + r.frees.what + ")" : ""))]);
       }))]);
     sec.appendChild(el("div", { cls: "cdd-wrap", role: "region", "aria-label": TITLE, tabindex: "0" }, [table]));
     return sec;
