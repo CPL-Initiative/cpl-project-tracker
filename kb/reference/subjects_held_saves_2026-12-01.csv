@@ -1,0 +1,30 @@
+group,key,slug,college,code,band,number,common_code,title,held_non_shell,note
+held_save,SUBJ:allan_hancock|PHTO|credit,allan_hancock,Allan Hancock College,PHTO,credit,,PHOT,,5,"The other 3 held are the noncredit courses PHTO 7200, 7202B and 7204B, filed as the three course moves below."
+held_save,SUBJ:citrus|PHTO|credit,citrus,Citrus College,PHTO,credit,,PHOT,,1,PHTO 213.
+held_save,SUBJ:los_angeles_trade_technical|SGNGRPH|credit,los_angeles_trade_technical,Los Angeles Trade-Technical College,SGNGRPH,credit,,GFCD,,7,Sam reconfirmed GFCD on 2026-12-01; the statewide ARTS filing gives way.
+held_save,SUBJ:sacramento_city|TAFILM|credit,sacramento_city,Sacramento City College,TAFILM,credit,,FTVE,,3,
+held_save,SUBJ:american_river|TAFILM|credit,american_river,American River College,TAFILM,credit,,FTVE,,2,
+held_save,SUBJ:folsom_lake|TAFILM|credit,folsom_lake,Folsom Lake College,TAFILM,credit,,FTVE,,2,
+held_save,SUBJ:skyline|ESTI|credit,skyline,Skyline College,ESTI,credit,,COSM,,4,All 4.
+held_save,SUBJ:sacramento_city|FLTEC|credit,sacramento_city,Sacramento City College,FLTEC,credit,,AVIA,,4,All 4; 294 and 499 are not shell titles.
+held_save,SUBJ:glendale_community|FTVM|credit,glendale_community,Glendale Community College,FTVM,credit,,FTVE,,3,3 of 8; five practicum shells stay held. No save on San Bernardino Valley FTVM (shells only).
+held_save,SUBJ:mt_san_antonio|ARTC|credit,mt_san_antonio,Mt. San Antonio College,ARTC,credit,,GFCD,,3,The statewide ARTS filing gives way.
+held_save,SUBJ:mt_san_antonio|ARTG|credit,mt_san_antonio,Mt. San Antonio College,ARTG,credit,,ARTS,,2,Agrees with the statewide filing.
+held_save,SUBJ:palomar|ARTI|credit,palomar,Palomar College,ARTI,credit,,ARTS,,2,Agrees with the statewide filing.
+held_save,SUBJ:american_river|ARTNM|credit,american_river,American River College,ARTNM,credit,,MULT,,2,The statewide ARTS filing gives way.
+held_save,SUBJ:college_of_san_mateo|DGME|credit,college_of_san_mateo,College of San Mateo,DGME,credit,,MULT,,2,"MULT, not BRDC. The statewide ARTS filing gives way."
+held_save,SUBJ:santa_barbara_city|RT|credit,santa_barbara_city,Santa Barbara City College,RT,credit,,RADT,,1,1 of 7: RT 100; six practicum shells stay held.
+held_save,SUBJ:coastline_community|SPED|nc:courses-for-persons-with-substantial-disabilities,coastline_community,Coastline Community College,SPED,nc:courses-for-persons-with-substantial-disabilities,,DSPN,,1,"SPED C022N Art, noncredit (stays held under today's mint rules). The credit band stays as it is (EDUC, COBI pick)."
+held_save,SUBJ:bakersfield|BSAD|credit,bakersfield,Bakersfield College,BSAD,credit,,BUSI,,1,Credit band only; its 5 Short-term Vocational noncredit courses are left alone.
+held_save,SUBJ:porterville|CGRA|credit,porterville,Porterville College,CGRA,credit,,MULT,,1,The statewide ARTS filing gives way.
+held_save,SUBJ:saddleback|CTVR|credit,saddleback,Saddleback College,CTVR,credit,,FTVE,,1,"FTVE, not BRDC."
+held_save,SUBJ:golden_west|DART|credit,golden_west,Golden West College,DART,credit,,MULT,,1,Credit band only; its 1 uncategorized noncredit course is left alone.
+held_save,SUBJ:santa_monica|DESIGN|credit,santa_monica,Santa Monica College,DESIGN,credit,,GFCD,,1,The statewide ARTS filing gives way.
+held_save,SUBJ:moorpark|FTMA|credit,moorpark,Moorpark College,FTMA,credit,,FTVE,,1,Directors and Genres.
+held_save,SUBJ:college_of_alameda|HLTED|credit,college_of_alameda,College of Alameda,HLTED,credit,,HLTH,,1,Unrelated to the CCSF HLTH hold.
+held_save,SUBJ:los_angeles_trade_technical|VISCOM|credit,los_angeles_trade_technical,Los Angeles Trade-Technical College,VISCOM,credit,,GFCD,,1,The statewide ARTS filing gives way.
+berkeley_split,SUBJ:berkeley_city|MM/DI|credit,berkeley_city,Berkeley City College,MM/DI,credit,,MULT,,0,"Sam's credit / noncredit split (2026-11-30, reconfirmed 2026-12-01): the credit side MULT, not the statewide ARTS filing."
+berkeley_split,SUBJ:berkeley_city|MM/DI|nc:short-term-vocational,berkeley_city,Berkeley City College,MM/DI,nc:short-term-vocational,,VOCE,,0,Sam's credit / noncredit split: all 8 noncredit courses are Short-term Vocational. MM/DI 550 (noncredit enhanced) stays held under today's mint rules.
+course_move,CRS:allan_hancock|PHTO|7200,allan_hancock,Allan Hancock College,PHTO,N,7200,VOCE,Digital Photos and the Computer,1,"Noncredit, CCC000582454; Sam's credit / noncredit split rule (2026-11-30). Stays held under today's mint rules."
+course_move,CRS:allan_hancock|PHTO|7202B,allan_hancock,Allan Hancock College,PHTO,N,7202B,VOCE,Digital Photo Editing and Post-Processing,1,"Noncredit, CCC000608222; Sam's credit / noncredit split rule (2026-11-30). Stays held under today's mint rules."
+course_move,CRS:allan_hancock|PHTO|7204B,allan_hancock,Allan Hancock College,PHTO,N,7204B,VOCE,Phonetography,1,"Noncredit, CCC000588306; Sam's credit / noncredit split rule (2026-11-30). Stays held under today's mint rules."

@@ -1,0 +1,55 @@
+key,slug,college,code,local_title,credit_keeps,noncredit_new_common,nc_total,credit_total,categories
+SUBJ:solano_community|COSM|nc:short-term-vocational,solano_community,Solano Community College,COSM,Cosmetology,COSM,VOCE,25,21,Short-term Vocational 25
+SUBJ:diablo_valley|ESL|nc:english-as-a-second-language-esl,diablo_valley,Diablo Valley College,ESL,English as a Second Language,ESOL,ESLN,24,20,English as a Second Language (ESL) 24
+SUBJ:college_of_alameda|MAKR|nc:short-term-vocational,college_of_alameda,College of Alameda,MAKR,Modern Making,ARTS,VOCE,19,3,Short-term Vocational 19
+SUBJ:cabrillo|ESL|nc:english-as-a-second-language-esl,cabrillo,Cabrillo College,ESL,English as a Second Language,ESOL,ESLN,16,11,English as a Second Language (ESL) 16
+SUBJ:college_of_the_desert|BIT|nc:short-term-vocational,college_of_the_desert,College of the Desert,BIT,Building Inspection Technology,BSOT,VOCE,16,8,Short-term Vocational 16
+SUBJ:san_jose_city|ENGLISH AS A SECOND LANGUAGE (ESL)|nc:english-as-a-second-language-esl,san_jose_city,San Jose City College,ENGLISH AS A SECOND LANGUAGE (ESL),English as a Second Language,ESOL,ESLN,16,11,English as a Second Language (ESL) 16
+SUBJ:modesto_junior|ELIC|nc:english-as-a-second-language-esl,modesto_junior,Modesto Junior College,ELIC,English Language Instruction for College,ESOL,ESLN,15,9,English as a Second Language (ESL) 15
+SUBJ:bakersfield|MCAG|nc:short-term-vocational,bakersfield,Bakersfield College,MCAG,Mechanized Agriculture,AGRI,VOCE,14,13,Short-term Vocational 14
+SUBJ:san_bernardino_valley|ESL|nc:english-as-a-second-language-esl,san_bernardino_valley,San Bernardino Valley College,ESL,English as a Second Language,ESOL,ESLN,14,4,English as a Second Language (ESL) 14
+SUBJ:bakersfield|EMLS|nc:english-as-a-second-language-esl,bakersfield,Bakersfield College,EMLS,English for Multilingual Students,ESOL,ESLN,13,11,English as a Second Language (ESL) 13
+SUBJ:moreno_valley|ENP|nc:short-term-vocational,moreno_valley,Moreno Valley College,ENP,Entrepreneurship,ENTR,VOCE,13,8,Short-term Vocational 13
+SUBJ:norco|ENP|nc:short-term-vocational,norco,Norco College,ENP,Entrepreneurship,ENTR,VOCE,13,8,Short-term Vocational 13
+SUBJ:santa_rosa_junior|CSKL|nc:elementary-and-secondary-basic-skills,santa_rosa_junior,Santa Rosa Junior College,CSKL,College Skills,LSKL,BSKL,12,10,Elementary and Secondary Basic Skills 12
+SUBJ:woodland_community|ESOL|nc:english-as-a-second-language-esl,woodland_community,Woodland Community College,ESOL,English for Speakers of Other Languages,ESOL,ESLN,12,7,English as a Second Language (ESL) 12
+SUBJ:chabot|ESYS|nc:short-term-vocational,chabot,Chabot College,ESYS,Electronic Systems Technology,ELCT,VOCE,10,8,Short-term Vocational 10
+SUBJ:moorpark|MAKR|nc:short-term-vocational,moorpark,Moorpark College,MAKR,MakerSpace,ARTS,VOCE,10,2,Short-term Vocational 10
+SUBJ:lake_tahoe_community|BOT|nc:short-term-vocational,lake_tahoe_community,Lake Tahoe Community College,BOT,Business Office Technology,BSOT,VOCE,8,8,Short-term Vocational 8
+SUBJ:moorpark|ESL|nc:english-as-a-second-language-esl,moorpark,Moorpark College,ESL,English as a Second Language,ESOL,ESLN,8,5,English as a Second Language (ESL) 8
+SUBJ:saddleback|PH|nc:short-term-vocational,saddleback,Saddleback College,PH,Public Health,HLTH,VOCE,8,7,Short-term Vocational 8
+SUBJ:san_jose_city|DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS)|nc:courses-for-persons-with-substantial-disabilities,san_jose_city,San Jose City College,DISABLED STUDENTS PROGRAMS AND SERVICES (DSPS),Disabled Students Programs and Services,DSPS,DSPN,8,6,Courses for Persons with Substantial Disabilities 8
+SUBJ:long_beach_city|BARB|nc:short-term-vocational,long_beach_city,Long Beach City College,BARB,Barbering,BARB,VOCE,7,7,Short-term Vocational 7
+SUBJ:college_of_the_desert|ESL|nc:english-as-a-second-language-esl,college_of_the_desert,College of the Desert,ESL,English as a Second Language,ESOL,ESLN,6,6,English as a Second Language (ESL) 6
+SUBJ:bakersfield|LIBR|nc:elementary-and-secondary-basic-skills,bakersfield,Bakersfield College,LIBR,Library Sciences,LIBR,BSKL,5,1,Elementary and Secondary Basic Skills 5
+SUBJ:college_of_the_desert|GIS|nc:short-term-vocational,college_of_the_desert,College of the Desert,GIS,Geographic Information Systems,GEOG,VOCE,5,4,Short-term Vocational 5
+SUBJ:copper_mountain|CNST|nc:short-term-vocational,copper_mountain,Copper Mountain College,CNST,Construction,CNST,VOCE,5,5,Short-term Vocational 5
+SUBJ:las_positas|NKIN|nc:courses-for-older-adults,las_positas,Las Positas College,NKIN,Noncredit Kinesiology,KINE,OLAD,5,1,Courses for Older Adults 5
+SUBJ:skyline|LSKL|nc:elementary-and-secondary-basic-skills,skyline,Skyline College,LSKL,Learning Skills,LSKL,BSKL,5,2,Elementary and Secondary Basic Skills 5
+SUBJ:college_of_the_desert|LIS|nc:elementary-and-secondary-basic-skills,college_of_the_desert,College of the Desert,LIS,Library & Information Studies,BSKL,BSKL,4,1,Elementary and Secondary Basic Skills 4
+SUBJ:monterey_peninsula|BUSC|nc:short-term-vocational,monterey_peninsula,Monterey Peninsula College,BUSC,Business Skills,BSOT,VOCE,4,4,Short-term Vocational 4
+SUBJ:saddleback|PHIT|nc:short-term-vocational,saddleback,Saddleback College,PHIT,Public Health Informatics and Technology,HEIT,VOCE,4,4,Short-term Vocational 4
+SUBJ:san_diego_miramar|EDUC|nc:elementary-and-secondary-basic-skills,san_diego_miramar,San Diego Miramar College,EDUC,Education,EDUC,BSKL,4,1,Elementary and Secondary Basic Skills 4
+SUBJ:santa_rosa_junior|APE|nc:courses-for-persons-with-substantial-disabilities,santa_rosa_junior,Santa Rosa Junior College,APE,Adapted Physical Education,KINE,DSPN,4,1,Courses for Persons with Substantial Disabilities 4
+SUBJ:barstow_community|NUAS|nc:short-term-vocational,barstow_community,Barstow Community College,NUAS,Nursing Assistant,NRSR,VOCE,3,3,Short-term Vocational 3
+SUBJ:berkeley_city|LIS|nc:elementary-and-secondary-basic-skills,berkeley_city,Berkeley City College,LIS,Library Information Studies,LIBR,BSKL,3,1,Elementary and Secondary Basic Skills 3
+SUBJ:golden_west|STAT|nc:elementary-and-secondary-basic-skills,golden_west,Golden West College,STAT,Mathematics,MATH,BSKL,3,2,Elementary and Secondary Basic Skills 3
+SUBJ:madera|VESL|nc:english-as-a-second-language-esl,madera,Madera College,VESL,Vocational English as a Second Language,ESOL,ESLN,3,1,English as a Second Language (ESL) 3
+SUBJ:diablo_valley|BUSEN|nc:short-term-vocational,diablo_valley,Diablo Valley College,BUSEN,Business Entrepreneurship,ENTR,VOCE,2,2,Short-term Vocational 2
+SUBJ:hartnell|IDS|nc:courses-for-older-adults,hartnell,Hartnell College,IDS,,,OLAD,2,2,Courses for Older Adults 2
+SUBJ:long_beach_city|CDFDC|nc:short-term-vocational,long_beach_city,Long Beach City College,CDFDC,Child Development-Family Day Care,CDEV,VOCE,2,2,Short-term Vocational 2
+SUBJ:long_beach_city|LEARN|nc:elementary-and-secondary-basic-skills,long_beach_city,Long Beach City College,LEARN,Learning and Academic Resources,LSKL,BSKL,2,2,Elementary and Secondary Basic Skills 2
+SUBJ:orange_coast|COS|nc:short-term-vocational,orange_coast,Orange Coast College,COS,Consumer Studies,COSM,VOCE,2,2,Short-term Vocational 2
+SUBJ:san_jose_city|ENGLISH SECOND LANGUAGE (ESL)|nc:english-as-a-second-language-esl,san_jose_city,San Jose City College,ENGLISH SECOND LANGUAGE (ESL),English Second Language,ESOL,ESLN,2,2,English as a Second Language (ESL) 2
+SUBJ:yuba|LEARN|nc:elementary-and-secondary-basic-skills,yuba,Yuba College,LEARN,Learning and Development,BSKL,BSKL,2,2,Elementary and Secondary Basic Skills 2
+SUBJ:college_of_the_desert|COLL|nc:elementary-and-secondary-basic-skills,college_of_the_desert,College of the Desert,COLL,College,COUN,BSKL,1,1,Elementary and Secondary Basic Skills 1
+SUBJ:college_of_the_redwoods|READ|nc:elementary-and-secondary-basic-skills,college_of_the_redwoods,College of the Redwoods,READ,Reading,READ,BSKL,1,1,Elementary and Secondary Basic Skills 1
+SUBJ:college_of_the_siskiyous|FCS|nc:courses-for-older-adults,college_of_the_siskiyous,College of the Siskiyous,FCS,Family and Consumer Science: Non-Credit,FCSH,OLAD,1,1,Courses for Older Adults 1
+SUBJ:columbia|SKLDV|nc:citizenship-for-immigrants,columbia,Columbia College,SKLDV,Skills Development,LSKL,CTZN,1,1,Citizenship for Immigrants 1
+SUBJ:hartnell|INS|nc:elementary-and-secondary-basic-skills,hartnell,Hartnell College,INS,,,BSKL,1,1,Elementary and Secondary Basic Skills 1
+SUBJ:irvine_valley|TU|nc:elementary-and-secondary-basic-skills,irvine_valley,Irvine Valley College,TU,Tutoring,IDST,BSKL,1,1,Elementary and Secondary Basic Skills 1
+SUBJ:reedley|LITEC|nc:elementary-and-secondary-basic-skills,reedley,Reedley College,LITEC,Library Technology,LIBT,BSKL,1,1,Elementary and Secondary Basic Skills 1
+SUBJ:santa_rosa_junior|LIR|nc:elementary-and-secondary-basic-skills,santa_rosa_junior,Santa Rosa Junior College,LIR,Library & Information Resource,LIBR,BSKL,1,1,Elementary and Secondary Basic Skills 1
+SUBJ:solano_community|TUTR|nc:elementary-and-secondary-basic-skills,solano_community,Solano Community College,TUTR,Tutoring,IDST,BSKL,1,1,Elementary and Secondary Basic Skills 1
+SUBJ:victor_valley|BSKL|nc:elementary-and-secondary-basic-skills,victor_valley,Victor Valley College,BSKL,Basic Skills,EDUC,BSKL,1,1,Elementary and Secondary Basic Skills 1
+SUBJ:victor_valley|TUTR|nc:elementary-and-secondary-basic-skills,victor_valley,Victor Valley College,TUTR,Tutor,IDST,BSKL,1,1,Elementary and Secondary Basic Skills 1

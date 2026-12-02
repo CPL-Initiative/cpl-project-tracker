@@ -217,10 +217,16 @@ check("enable row level security" in _lo and "from public, anon, authenticated" 
       "load_overflow: RLS on, revoked from public, anon and authenticated, the service role granted and checked, "
       "and the governance map says why it adds no decision right (Rule 10 a3, b2)")
 _rb = open(os.path.join(ROOT, "kb", "migrations", "2026-12-01_s761_load_overflow_rollback.sql"), encoding="utf-8").read()
-check("2026-12-01_s761_load_overflow.sql" in open(os.path.join(ROOT, "kb", "migrations", ".apply")).read()
-      and "rollback" not in open(os.path.join(ROOT, "kb", "migrations", ".apply")).read()
+# Before its merge the trigger names the migration; once supabase-migrate.yml applied it from main, its receipt stands
+# for it and .apply moves on (as course_outcomes_delete_by_flag_sql_test does for the flags migration).
+import glob as _glob
+_apply = open(os.path.join(ROOT, "kb", "migrations", ".apply")).read()
+_lo_receipts = [json.load(open(f)) for f in _glob.glob(os.path.join(ROOT, "kb", "receipts", "migration_s761_load_overflow_*.json"))]
+check(("2026-12-01_s761_load_overflow.sql" in _apply
+       or any(r.get("file") == "kb/migrations/2026-12-01_s761_load_overflow.sql" and r.get("name") == "s761_load_overflow" for r in _lo_receipts))
+      and "rollback" not in _apply
       and M.declarations(_rb)[0] == {("public", "load_overflow"): 0},
-      "the trigger names the load_overflow migration, never its rollback, which declares its rows like any file")
+      "the trigger names the load_overflow migration (or its receipt shows it applied), never its rollback, which declares its rows like any file")
 
 
 # The nets against a real Postgres: CI's runner has the server installed (initdb as its own user); a local run uses
