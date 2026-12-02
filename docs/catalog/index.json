@@ -17115,7 +17115,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-01"
+     "updated": "2026-12-02"
     },
     {
      "created": "2026-08-28",
@@ -17811,8 +17811,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 713,
+   "count": 714,
    "docs": [
+    {
+     "created": "2026-12-02",
+     "governs": [],
+     "n": 764,
+     "path": "docs/session_764_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 764 handoff (from S763 night, SkyNoddy, 2026-12-02: the routine's 06:12Z run, 34 rows for $1.91, the page finder exhausted at the clean cohort)",
+     "type": null,
+     "updated": "2026-12-02"
+    },
     {
      "created": "2026-12-02",
      "governs": [],
@@ -29567,5 +29581,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1620
+ "total": 1621
 }
