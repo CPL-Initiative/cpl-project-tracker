@@ -2084,7 +2084,7 @@
     /* A module's band at the top of the list (the College Collections ETA, #3360). */
     extCall("top", [M, extHost()]).forEach(function (n) { wrap.appendChild(n); });
     wrap.appendChild(el("p", { cls: "cdd-stamp", id: "cdd-stamp" }, [el("strong", { text: "From the committed files. " }),
-      "These figures were gathered " + (day(M.written) || "on a date the file does not give") + "; the Last Updated date in the page header is when the whole site was last published. A program count here is the programs each college's capture listed; the Program Requirements tab counts the live Active programs. Dates are Pacific time.",
+      "These figures were gathered " + (day(M.written) || "on a date the file does not give") + "; the Dashboard last updated date in the page header is when the whole site was last published. A program count here is the programs each college's capture listed; the Program Requirements tab counts the live Active programs. Dates are Pacific time.",
       el("span", { cls: "cdd-stamp-live", id: "cdd-stamp-live" }, [el("strong", { text: "From the database count. " }), "COBI counts the program and course tables in its database each night. ",
         liveRead(M) ? "The overall bar and every figure marked live come from the " + liveWords(M) + ", kept apart from the committed files' figures." + (keptWords(M) ? " " + keptWords(M) : "")
           : "The overall bar and the live counts read TBA. " + liveReason(M)])]));

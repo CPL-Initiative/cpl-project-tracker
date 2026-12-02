@@ -1285,7 +1285,22 @@
     var due = H.rows.filter(function (r) { return !r.recheck_on || r.recheck_on <= t; }).length;
     /* The job's own recheck is computed: the soonest date a row comes due after today (S764). */
     var next = H.rows.map(function (r) { return r.recheck_on; }).filter(function (d) { return d && d > t; }).sort()[0] || null;
-    return { rows: H.rows.length, frees: (H.totals && H.totals.frees) || 0, due: due, first: H.rows[0], next: next };
+    var dueRows = H.rows.filter(function (r) { return !r.recheck_on || r.recheck_on <= t; });
+    var moved = H.rows.filter(function (r) { return r.recheck_was; });
+    return { rows: H.rows.length, frees: (H.totals && H.totals.frees) || 0, due: due, first: H.rows[0], next: next,
+      dueBy: huntBreakdown(dueRows), moved: moved.length, movedBy: huntBreakdown(moved),
+      movedTo: moved.map(function (r) { return r.recheck_on; }).sort()[0] || null };
+  }
+  /* What a count of hunt rows is made of, by kind, largest first (COBIx on the Kinesiology doubt page, 2026-12-02: "86
+     due for a recheck" named no source): "54 outline sites with no route, 27 with no reread to offer". */
+  var HUNT_KIND = { outline_source: "outline sites with no route", outline_reread: "outline sites with no reread to offer",
+    outline_read_fault: "outline reads with a fault", outline_verdict: "outline sites held by a verdict" };
+  function huntBreakdown(rows) {
+    var n = {};
+    rows.forEach(function (r) { n[r.kind] = (n[r.kind] || 0) + 1; });
+    return Object.keys(n).sort(function (a, b) { return n[b] - n[a] || (a < b ? -1 : 1); }).map(function (k) {
+      return fmt(n[k]) + " " + (HUNT_KIND[k] || String(k).replace(/_/g, " "));
+    }).join(", ");
   }
   /* Every Priority List row names an owner and a recheck date (Sam, 2026-12-02, 3:31 AM PT: nothing waits without a
      visible reason, owner and recheck date; relayed by COBIx to S764). A row whose work is a person's curation is
@@ -1340,7 +1355,9 @@
       holds: "A college leaves once its outlines load and its verdict is lifted." });
     var HU = M.hunts;
     if (HU && HU.rows > 0) add({ key: "hunts", pillar: "Collect", n: HU.rows, to: "#collect/hunts", recheck: HU.next || JOB_RECHECK,
-      metric: plural(HU.rows, "source", "sources") + "; reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck",
+      metric: plural(HU.rows, "source", "sources") + "; reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck" +
+        (HU.due ? " (" + HU.dueBy + ")" : "") +
+        (HU.moved ? "; " + fmt(HU.moved) + " whose recheck passed with no outcome recorded, each with its cause, now set for " + (HU.movedTo ? ruledDay(HU.movedTo) : "TBA") + " (" + HU.movedBy + ")" : ""),
       counted: "kb/status/collect_hunts.json (kb/_collect_hunts.py): one row per source COBI cannot read, each with its reason, the date found and a recheck date",
       first: HU.first ? HU.first.college + ": " + HU.first.reason + "." : "The first row on the view.",
       rule: "Per source: paste a URL, name a contact, say it needs a sign-in, or say there is no source.",
@@ -1367,7 +1384,7 @@
       first: "The first row on the view.", rule: "Per code: the local title from the college's own source, or not in catalog; the common subject code; or Not a subject.",
       holds: "Never fill a title from the M-ID or a course title." });
     if (M.doubtN > 0) add({ key: "doubt", pillar: "Curate", n: M.doubtN, to: "#coci-lookup/list/doubt",
-      metric: plural(M.doubtN, "card", "cards") + " to rule on" + (M.doubtRuled ? "; " + ruledTail(M.doubtRuled, [{ date: M.doubtLast, state: "applied" }]) : ""),
+      metric: plural(M.doubtN, "card", "cards") + " to rule on" + (M.doubtRuled ? "; " + doubtRuledTail(M) : ""),
       counted: "kb/ccr_doubt.json, less each card a person ruled on since (read live)",
       first: M.doubtFile && M.doubtFile[0] ? "Card " + M.doubtFile[0] + "." : "The first card on the view.",
       rule: "Per card: keep, move to another common subject, or not sure, with a reason.", holds: "A ruling never changes a college's local subject code." });
@@ -2111,8 +2128,11 @@
       var at = {};
       rows.forEach(function (x) { var v; try { v = JSON.parse(x.value); } catch (e) { return; } if (v && v.mid) at[v.mid] = x.reviewed_at || at[v.mid]; });
       var left = M.doubtFile.filter(function (id) { var v = by[id]; return !(v && v.ruling && v.ruling !== "unsure"); });
-      var last = M.doubtFile.filter(function (id) { return left.indexOf(id) < 0; }).map(function (id) { return String(at[id] || "").slice(0, 10); }).sort().pop() || null;
-      return { left: left, ruled: M.doubtFile.length - left.length, last: last };
+      var gone = M.doubtFile.filter(function (id) { return left.indexOf(id) < 0; });
+      var last = gone.map(function (id) { return String(at[id] || "").slice(0, 10); }).sort().pop() || null;
+      /* Each ruled card with its own date (COBIx, 2026-12-02: "2 more ruled Nov 10" was wrong for M1524, ruled Nov 9). */
+      var each = gone.map(function (id) { return { id: id, date: String(at[id] || "").slice(0, 10) }; });
+      return { left: left, ruled: M.doubtFile.length - left.length, last: last, each: each };
     });
   }
   function setDoubt(M, ids) {
@@ -2204,6 +2224,13 @@
     var C = window.CPL_COMMONS;
     if (C && typeof C.safeHref === "function") return C.safeHref(h);
     return typeof h === "string" && (/^#[A-Za-z0-9_.~\/-]+$/.test(h) || /^https:\/\//.test(h)) ? h : null;
+  }
+  /* The doubt job's tail: each card ruled since the file was built, with its own date ("2 more ruled: KINE M1524 Nov 9,
+     KINE M1847 Nov 10"); the file's next build takes them off the list. */
+  function doubtRuledTail(M) {
+    var each = M.doubtEach || [];
+    if (!each.length) return ruledTail(M.doubtRuled, [{ date: M.doubtLast, state: "applied" }]);
+    return fmt(M.doubtRuled) + " more ruled: " + each.map(function (e) { return e.id + (e.date ? " " + ruledDay(e.date) : ""); }).join(", ");
   }
   /* The tail a job's metric gains: the items ruled, by their latest date, and whether any waits to apply. */
   function ruledTail(n, entries) {
@@ -3417,7 +3444,7 @@
     var doubt = doubtLive(M).then(function (D) {
       if (!D) return null;
       var was = M.doubtN;
-      M.doubtRuled = D.ruled; M.doubtLast = D.last;
+      M.doubtRuled = D.ruled; M.doubtLast = D.last; M.doubtEach = D.each || [];
       setDoubt(M, D.left);
       redrawJobs(M);   /* the owed job waited for this read */
       if (M.doubtN !== was) { redrawJobs(M); redrawCards(M, ["courses"]); }   /* the job, Ask COBI to find the rulings and the card move together */

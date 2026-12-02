@@ -13879,8 +13879,10 @@ def main():
 
             # ── Update the last-updated timestamp ──
             html = re.sub(
-                r'(<div class="last-updated">)Last Updated:.*?(</div>)',
-                r'\1Last Updated: ' + data["last_updated"] + r'\2',
+                # "Dashboard last updated" (COBIx on the Kinesiology doubt page, 2026-12-02): the stamp is the
+                # dashboard's publish time, not any one tab's data date. The pattern still matches the old label.
+                r'(<div class="last-updated">)(?:Dashboard last updated|Last Updated):.*?(</div>)',
+                r'\1Dashboard last updated: ' + data["last_updated"] + r'\2',
                 html
             )
 
@@ -13899,8 +13901,8 @@ def main():
             # accretes on every regen (idempotency — Session 26 audit IDEM-1).
             html = re.sub(r'\n\s*<button id="refreshBtn".*?</button>', '', html)
             html = html.replace(
-                '<div class="last-updated">Last Updated: ' + data["last_updated"] + '</div>',
-                '<div class="last-updated">Last Updated: ' + data["last_updated"] + '</div>\n        ' + refresh_btn
+                '<div class="last-updated">Dashboard last updated: ' + data["last_updated"] + '</div>',
+                '<div class="last-updated">Dashboard last updated: ' + data["last_updated"] + '</div>\n        ' + refresh_btn
             )
 
             # ── Update footer date ──

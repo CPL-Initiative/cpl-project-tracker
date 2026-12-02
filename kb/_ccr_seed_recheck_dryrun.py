@@ -39,8 +39,11 @@ in way for me to rule on them so our procedures can be adjusted to handle simila
 cards (kb/ccr_procedures.json `active_discipline`, or `--discipline`) where the description points elsewhere (the
 `for_a_curator` verdict) or TOP alone does. A card a person has ruled on is curated, so the next run leaves it out
 of `cards` and names it under `settled`, with how a save, a merge or a review settled it (nothing drops silently).
+A card the last file listed stays, marked `carried`, until a person rules on it or curates it: a shift in the
+description model never takes a card off a person's list (S766).
 """
 import argparse
+import datetime
 import json
 import os
 import sys
@@ -170,10 +173,19 @@ def settled_cards(discipline, courses, memberships, topmap, cur, model=None, des
     return out
 
 
-def write_doubt(discipline, rows, generated_at=None, cur=None, settled=None):
+def write_doubt(discipline, rows, generated_at=None, cur=None, settled=None, prev=None):
     # Second guard (issue 3447): a card with a ruling never returns to the doubt list, whatever classify() did.
     ruled = {cid for cid, c in (cur or {}).items() if isinstance(c, dict) and c.get("ruling")}
     cards = [c for c in doubt_cards(discipline, rows) if c["id"] not in ruled]
+    # A card leaves the doubt list only when a person rules on it or curates it (S766, 2026-12-02): four new rulings
+    # retrained the description model and seven untouched Kinesiology cards dropped off with no ruling and no word.
+    # A card the last file listed that is neither curated nor ruled now is carried, marked, with its old signals.
+    have = {c["id"] for c in cards} | {s["id"] for s in (settled or [])} | ruled
+    curd = {cid for cid, c in (cur or {}).items() if isinstance(c, dict) and (c.get("discipline") or c.get("merge_into"))}
+    for c in (prev or {}).get("cards") or []:
+        if prev.get("discipline") == discipline and c.get("id") and c["id"] not in have and c["id"] not in curd:
+            cards.append(dict(c, carried=True))
+    cards.sort(key=lambda c: (0 if "description" in c["why"] else 1, -(c.get("colleges") or 0), c["id"]))
     # A card the second guard drops is settled too: its ruling names how.
     known = {s["id"] for s in (settled or [])}
     settled = list(settled or []) + [{"id": c["id"], "title": c.get("title"), "why": c["why"], "kept": discipline,
@@ -184,8 +196,12 @@ def write_doubt(discipline, rows, generated_at=None, cur=None, settled=None):
                      "kb/_ccr_seed_recheck_dryrun.py --doubt. Each card's description points to another discipline, or "
                      "TOP alone does. A person rules on each in the List's side panel and says why; a reason marked for "
                      "similar cards is a proposed procedure (kb/ccr_procedures.json). Read-only: the ruling is the write.",
+           # The page's "as of" line reads this (COBIx on the Kinesiology doubt page, 2026-12-02): the file's own build
+           # time, in UTC, never the dashboard header's stamp.
+           "generated_at": generated_at or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "schema": 1, "discipline": discipline, "cards": cards, "settled": settled,
            "counts": {"description": sum(1 for c in cards if "description" in c["why"]),
+                      "carried": sum(1 for c in cards if c.get("carried")),
                       "top_only": sum(1 for c in cards if c["why"] == ["top"]), "settled": len(settled)}}
     with open(os.path.join(HERE, "ccr_doubt.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, sort_keys=True, ensure_ascii=False)
@@ -281,8 +297,12 @@ def main():
     with open(os.path.join(OUT, "report.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     if args.doubt:
+        try:
+            prev = load("ccr_doubt.json")
+        except (OSError, ValueError):
+            prev = None
         write_doubt(args.discipline, out.get(args.discipline) or {}, plan.get("_generated_at"), cur,
-                    settled_cards(args.discipline, courses, mem, topmap, cur, model, desc))
+                    settled_cards(args.discipline, courses, mem, topmap, cur, model, desc), prev)
     print("seed re-check dry run:", tot)
     return 0
 

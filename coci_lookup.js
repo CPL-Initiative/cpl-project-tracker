@@ -711,8 +711,8 @@
           var v; try { v = JSON.parse(x.value); } catch (e) { return; }
           if (v && v.mid) by[v.mid] = { v: v, who: token ? x.reviewer_email : null, at: String(x.reviewed_at || "").slice(0, 10) };
         });
-        JOBS.rulings = by;
-      }, function () { JOBS.rulings = {}; });
+        JOBS.rulings = by; JOBS.rulingsAt = new Date();
+      }, function () { JOBS.rulings = {}; JOBS.rulingsAt = null; });
   }
   function isJob(f) { return JOB_FILTERS.some(function (j) { return j[0] === f; }); }
   function readJson(url) { return fetch(url, { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(url + " answered " + r.status); return r.json(); }); }
@@ -738,8 +738,10 @@
         if (!D || !Array.isArray(D.cards)) throw new Error("kb/ccr_doubt.json has no cards");
         var map = new Map();
         D.cards.forEach(function (c) { if (c && c.id) map.set(c.id, c); });
-        JOBS.doubt = { discipline: D.discipline || "", map: map, settled: Array.isArray(D.settled) ? D.settled : [] };
+        JOBS.doubt = { discipline: D.discipline || "", map: map, settled: Array.isArray(D.settled) ? D.settled : [], built: D.generated_at || null };
       }).catch(function (e) { JOBS.doubtError = String(e && e.message || e); }),
+      /* The rulings marked for similar cards, each with its owner and recheck date (kb/ccr_procedures.json requests). */
+      readJson("kb/ccr_procedures.json").then(function (P) { JOBS.procs = P && Array.isArray(P.requests) ? P : null; }, function () { JOBS.procs = null; }),
       loadRulings()
     ]).then(function () { JOBS.loading = null; if (state.view === "courses") mountList(); });
     return JOBS.loading;
@@ -827,25 +829,30 @@
     if (!JOBS.doubt) return el("p", { "class": "cplcoci-meta", role: "status" }, ["Reading the cards in doubt for this filter…"]);
     var D = JOBS.doubt, P = doubtParts(), n = P.listed.length, common = state.grain === "common";
     var isDesc = function (id) { return ((D.map.get(id) || {}).why || []).indexOf("description") >= 0; };
-    var nDesc = P.listed.filter(isDesc).length, nTop = n - nDesc, taught = 0;
+    var taught = 0;
     P.ruled.forEach(function (id) { var R = JOBS.rulings[id]; if (R.v.similar) taught++; });
-    var waiting = P.listed.concat(P.unlisted), descAll = P.all.filter(isDesc).length;
+    /* The headline counts every card that waits, listed or not, as the Commons does (COBIx on the Kinesiology doubt page,
+       2026-12-02: the row said 16, the page 14), and its description and TOP-only split covers the unlisted too. */
+    var waiting = P.listed.concat(P.unlisted), descAll = P.all.filter(isDesc).length, nWait = waiting.length;
+    var nDesc = waiting.filter(isDesc).length, nTop = nWait - nDesc;
+    var ruledOn = function (id) { var R = JOBS.rulings[id]; return id + (R && R.at ? " on " + R.at : ""); };
     // The reference is read only when a waiting card has no band, to say where its local courses went.
     if (P.unlisted.length && !CC.byId && !CC.failed) { JOBS.wantUC = true; ccLoad(); }
     var name = function (id) { var t = (D.map.get(id) || {}).title; return id + (t ? ", " + t : ""); };
     var whys = P.unlisted.map(function (id) { var w = doubtWhere(id); return name(id) + (w ? ": " + w : ": reading where its local courses sit"); });
     var tail = "The daily re-check left " + fmt(P.all.length) + (P.all.length === 1 ? " common course" : " common courses") + " in doubt: " +
       (n === P.all.length ? "all " : "") + fmt(n) + " listed below" +
-      (P.ruled.length ? "; " + fmt(P.ruled.length) + " ruled so far (" + P.ruled.join(", ") + ")" + (taught ? ", " + fmt(taught) + " with a reason marked for similar cards" : "") +
+      (P.ruled.length ? "; " + fmt(P.ruled.length) + " ruled so far (" + P.ruled.map(ruledOn).join(", ") + ")" + (taught ? ", " + fmt(taught) + " with a reason marked for similar cards" : "") +
         "; a ruled card leaves this list, and its ruling stays on its panel" : "") +
       (P.unlisted.length ? "; and " + fmt(P.unlisted.length) + " waiting for a ruling but not listed, because " + whys.join("; ") : "") + ".";
     var kids = [
       el("p", { "class": "cplcoci-meta", "data-doubt-all": String(P.all.length), "data-doubt-listed": String(n), "data-doubt-unlisted": String(P.unlisted.length),
         "data-doubt-ruled": String(P.ruled.length), "data-doubt-open": String(waiting.length), "data-doubt-desc": String(descAll),
         "data-doubt-desc-open": String(waiting.filter(isDesc).length), "data-doubt-desc-ruled": String(P.ruled.filter(isDesc).length) },
-        ["Common subject in doubt, " + ccName(D.discipline) + ": " + fmt(n) + (n === 1 ? " common course waits" : " common courses wait") + " for a ruling" +
-          (common ? ", one row each below." : ", and the list below shows their local courses, banded by M-ID.") +
-          (n ? " On " + fmt(nDesc) + " the catalog description reads as another discipline; on " + fmt(nTop) +
+        ["Common subject in doubt, " + ccName(D.discipline) + ": " + fmt(nWait) + (nWait === 1 ? " common course waits" : " common courses wait") + " for a ruling" +
+          (P.unlisted.length ? ": " + fmt(n) + " listed here, and " + fmt(P.unlisted.length) + " more not listed (" + P.unlisted.join(", ") + ")" : "") +
+          (common ? ", one row each below." : ", and the list below shows " + (P.unlisted.length ? "the listed ones'" : "their") + " local courses, banded by M-ID.") +
+          (nWait ? " On " + fmt(nDesc) + " the catalog description reads as another discipline; on " + fmt(nTop) +
             " only the colleges' TOP codes do, and TOP is a last-in-line signal." : "")]),
       el("p", { "class": "cplcoci-meta ccl-doubt-tally" }, [tail])];
     // Nothing drops silently: the cards a save, a merge or a review settled, named with how (kb/ccr_doubt.json settled).
@@ -858,7 +865,32 @@
       }).join("; ") + "."]));
     kids.push(el("p", { "class": "cplcoci-meta" }, ["Open a course to see both signals and rule on its common course's common subject: keep it, move it to another common subject, or say you are not sure, and say why. A ruling never changes a college's local subject code. " +
         "A reason marked for similar cards becomes a proposed procedure: a session writes it as a rule, counts the waiting cards it would settle, and switches it on with your word, so the next card like it settles without reaching you."]));
+    var Q = JOBS.procs && JOBS.procs.requests.filter(function (q) { return q.state !== "written"; });
+    if (Q && Q.length) {
+      var dates = Q.map(function (q) { return q.recheck_on || ""; }).filter(Boolean).sort();
+      kids.push(el("p", { "class": "cplcoci-meta ccl-doubt-similar", "data-similar-open": String(Q.length) }, [
+        fmt(Q.length) + (Q.length === 1 ? " ruling is" : " rulings are") + " marked for similar cards and " + (Q.length === 1 ? "waits" : "wait") + " to be written as rules (" +
+        Q.map(function (q) { return q.mid; }).join(", ") + "). Owner: " + String(Q[0].owner || "COBI").replace(/\s*\(.*$/, "") + "; recheck " + (dates[0] || "not recorded") + "."]));
+    }
+    /* A card the model stopped doubting stays until a person rules (kb/_ccr_seed_recheck_dryrun.py, S766); say which. */
+    var carried = waiting.filter(function (id) { return (D.map.get(id) || {}).carried; });
+    if (carried.length) kids.push(el("p", { "class": "cplcoci-meta ccl-doubt-carried", "data-doubt-carried": String(carried.length) }, [
+      "Of these, " + fmt(carried.length) + (carried.length === 1 ? " stays" : " stay") + " on the list though the latest re-check no longer reads " + (carried.length === 1 ? "its" : "their") +
+      " description as another discipline (" + carried.join(", ") + "); a card leaves only when a person rules on it."]));
+    kids.push(doubtAsOf(D));
     return el("div", { "class": "ccl-doubt-note" }, kids);
+  }
+  /* The page's own dates (COBIx on the Kinesiology doubt page, 2026-12-02): the header's stamp is the dashboard's publish
+     time, so this list says when its file was built and when the rulings were read, each with its zone. */
+  function ptTime(d) {
+    if (!d || isNaN(d.getTime())) return null;
+    return d.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) + " PT";
+  }
+  function doubtAsOf(D) {
+    var built = D.built ? ptTime(new Date(D.built)) : null, read = JOBS.rulingsAt ? ptTime(JOBS.rulingsAt) : null;
+    return el("p", { "class": "cplcoci-meta ccl-doubt-asof", "data-doubt-built": D.built || "" }, [
+      "As of: the cards in doubt, kb/ccr_doubt.json, built " + (built || "on a date the file does not give") + "; the rulings read live from COBI " +
+      (read ? "at " + read : "could not be read, so none is subtracted") + ". The Dashboard last updated time in the page header is when the whole dashboard was last published."]);
   }
   /* The evidence and the ruling, on a common course in the job. */
   function doubtBlock(c, card, sess, h) {
@@ -1350,7 +1382,8 @@
     var row = pg.row;
     if (row && JOBS.doubt && Array.isArray(row.issues)) row = Object.assign({}, row, { issues: row.issues.map(function (i) {
       if (!i || i.open !== "#coci-lookup/list/doubt") return i;
-      return Object.assign({}, i, { n: doubtParts().listed.length,
+      // Every waiting card, listed or not, as the note's headline and the Commons count it (COBIx, 2026-12-02).
+      return Object.assign({}, i, { n: (function (P) { return P.listed.length + P.unlisted.length; })(doubtParts()),
         words: "common courses (cards) in doubt wait for a ruling on their common subject (" + (JOBS.doubt.discipline || "the active discipline") + ")" });
     }) });
     wrap.appendChild(api.line({ row: row, error: pg.error != null ? pg.error : (pg.done && !pg.row ? "" : null), folded: folded, foldId: "ccl-fold", top: ["#tab-coci-lookup .cplcoci-lede"],
