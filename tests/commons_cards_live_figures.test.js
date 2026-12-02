@@ -7,10 +7,11 @@
 // needsModel, crLive), and the card draws again in place when the person comes back to the tab (againLive).
 //
 // WHAT THIS GUARDS, per card (each a way a save would leave a figure behind the list it opens):
-//   Exhibit titles (a held title a person names on the Exhibits tab):
-//     (E1) with no save since the build, the headline, the stamp check and the held link read the committed counts;
-//     (E2) ⭐ a save moves them at once on the return to the tab: one more reviewed, one fewer unstamped, one fewer held,
-//          and the held link equals the titles Jobs list says are still to name;
+//   Exhibit titles (a held title a person names on the Exhibits tab; the card names no held count since Sam's card
+//   goals of 2026-12-02, so the held count is the Jobs list's row):
+//     (E1) with no save since the build, the headline and the stamp check read the committed counts, and the card shows
+//          no held count or held link;
+//     (E2) ⭐ a save moves them at once on the return to the tab: one more reviewed, one fewer unstamped, one fewer held;
 //     (E3) ⭐ Take it back (the save's row removed) moves every one of them back;
 //     (E4) ⭐ a save made before the fold's last report adds no second stamp.
 //   Courses data (a course outline handed over):
@@ -107,18 +108,15 @@ const fig = (x, k, n) => txt(x.d.querySelector("#cmf-" + k + "-check-" + n + " .
 const job = (x, key) => { const li = x.d.querySelector('#cmf-jobs-list > li[data-job="' + key + '"]'); return li ? num(txt(li.querySelector(".cmf-job-m"))) : 0; };
 const ofLeft = (s) => { const m = /([\d,]+) of ([\d,]+)/.exec(s || ""); return m ? Number(m[2].replace(/,/g, "")) - Number(m[1].replace(/,/g, "")) : null; };
 function exhibit(x) {
-  const c = cardOf(x, "exhibit"), heldLink = Array.from(c.querySelectorAll(".cmf-links a")).filter((a) => a.getAttribute("href") === "#exhibits/held")[0];
-  /* S723: check 1 is now "Every held title named" (its figure is the live held count); the stamp check is 2. */
-  return { big: txt(c.querySelector(".cmf-big")), stamp: fig(x, "exhibit", 2), unstamped: ofLeft(fig(x, "exhibit", 2)),
-    held: heldLink ? num(txt(heldLink)) : null, heldFig: num(fig(x, "exhibit", 1)), heldQuick: job(x, "exhibit"),
-    line: txt(x.d.querySelector("#cmf-exhibit-check-2 .cmf-check-line")) };
+  const c = cardOf(x, "exhibit");
+  /* Sam's card goals (2026-12-02) dropped "held" from the card: the stamp check is 1, and the held count lives on the
+     Jobs list's row alone. The card must name no held count and link no held list. */
+  return { big: txt(c.querySelector(".cmf-big")), stamp: fig(x, "exhibit", 1), unstamped: ofLeft(fig(x, "exhibit", 1)),
+    held: job(x, "exhibit"), cardHeld: /held/i.test(txt(c)) || !!c.querySelector('a[href="#exhibits/held"]'),
+    line: txt(x.d.querySelector("#cmf-exhibit-check-1 .cmf-check-line")) };
 }
-/* The Jobs list's row for the held titles (S756): the titles still to name, or 0 when the row is gone. Its count must
-   agree with the card's held check. */
-function needsHeld(x) {
-  const n = job(x, "exhibit"), f = num(fig(x, "exhibit", 1));
-  return n === (f || 0) ? n : "Jobs " + n + ", card " + f;
-}
+/* The Jobs list's row for the held titles (S756): the titles still to name, or 0 when the row is gone. */
+function needsHeld(x) { return job(x, "exhibit"); }
 function outlines(x) { return { fig: num(fig(x, "courses-data", 3)), quick: job(x, "hunt") }; }
 /* The Courses data card's Course Outline Fixes: one link a course still to find. */
 function needsOutlines(x) { return x.d.querySelectorAll("#cmf-outline-list a[data-course]").length; }
@@ -129,15 +127,16 @@ function needsOutlines(x) { return x.d.querySelectorAll("#cmf-outline-list a[dat
   let x = load("#commons", ex);
   await x.M.boot(); await settle();
   let e0 = exhibit(x);
-  check("(E1) with no save, the Exhibit titles card reads the committed counts: 30 of 50 reviewed, 20 unstamped, 3 held",
+  check("(E1) with no save, the Exhibit titles card reads the committed counts: 30 of 50 reviewed, 20 unstamped; the Jobs list 3 held",
     e0.big === "30 of 50" && num(e0.stamp) === 30 && e0.unstamped === 20 && e0.held === 3 && needsHeld(x) === 3, JSON.stringify(e0));
+  check("(E1) ⭐ the card names no held count and links no held list (Sam's card goals, 2026-12-02: drop held from this card)", !e0.cardHeld, JSON.stringify(e0));
   ex.saves = [saveOf("Beta Nursing Card", NOW)];
   await comeBack(x);
   let e1 = exhibit(x);
   check("(E2) ⭐ a save moves the card at once: 31 of 50 reviewed, 19 unstamped, 2 held",
     e1.big === "31 of 50" && num(e1.stamp) === 31 && e1.unstamped === 19 && e1.held === 2, JSON.stringify(e1));
-  check("(E2) ⭐ the held link equals the titles Jobs list says are still to name, and the stamp line names the save with no person or cohort split (S758)",
-    e1.held === needsHeld(x) && !/person’s stamp|review group/.test(e1.line) && /holds 1 held title a person named since the last nightly build/.test(e1.line), needsHeld(x) + " | " + e1.line);
+  check("(E2) ⭐ the stamp line names the save with no person or cohort split (S758), and the card still names no held count",
+    !e1.cardHeld && !/person’s stamp|review group/.test(e1.line) && /holds 1 title a person named since the last nightly build/.test(e1.line), needsHeld(x) + " | " + e1.line);
   ex.saves = [];
   await comeBack(x);
   let e2 = exhibit(x);

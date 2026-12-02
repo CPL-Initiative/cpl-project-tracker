@@ -11,9 +11,9 @@
 //   (B) ⭐ every the Jobs list link resolves to a view whose address is in the router, and that view carries one
 //       "Back to the Jobs list" link to #commons/needs-you, gone again once the person is back; #commons/needs-you
 //       scrolls to the section and focuses its heading.
-//   (C) ⭐ the held exhibit titles read live: with the 36 saves in kb_curation the line reads as saved by a person and
-//       waiting for the nightly fold, with no link to work, and the five titles COBIx could not find are listed under it;
-//       with no live read the status file's count stands, named with its time in Pacific time.
+//   (C) ⭐ the held exhibit titles read live: with the 36 saves in kb_curation the Jobs list holds no held row, and the
+//       Exhibit titles card holds no held check (Sam's card goals, 2026-12-02: drop held from that card); with no live
+//       read the status file's count stands on the Jobs list.
 //   (6) ⭐ #collect and the Commons show one program-records date and count from one input, computed in one file.
 //
 // Run from repo root: `npm test` (or `node tests/commons_needs_you.test.js`).
@@ -136,26 +136,23 @@ const count = (hay, needle) => hay.split(needle).length - 1;
     && /different list from the 36 exhibit titles a person saved/.test(txt(recLi)));
 
   // ── (C) the held titles, live ──
-  /* S723: the held titles live on the Exhibit titles card's held check; the Jobs list links to it only while one waits. */
+  /* Sam's card goals (2026-12-02): the Exhibit titles card holds no held check; the held titles are the Jobs list's row
+     alone, there only while one waits. */
   const heldCheck = (x) => x.d.querySelector('.cmf-card[data-key="exhibit"] .cmf-check[data-ref="held"]');
   const heldRank = (x) => x.d.querySelector('#cmf-jobs-list > li[data-job="exhibit"]');
-  const held = heldCheck(f);
-  check("(C) ⭐ with the saves in kb_curation, the held check reads as saved by a person, waiting for the nightly build",
-    held && new RegExp(HELD.length + " saved titles wait for the nightly build, which adds them to the reference; no one needs to act\\.").test(txt(held.querySelector(".cmf-check-line"))));
-  check("(C) and it is work for no one: no the Jobs list link, and the held figure reads 0", !heldRank(f) && /^0 held for a person/.test(txt(held.querySelector(".cmf-check-fig"))));
-  check("(C) ⭐ the five titles COBIx could not find are findable from the check", /Completed NC\.NURSNG-089 at College of the Canyons is saved as Success in Fundamental Nursing/.test(txt(held)) && held.querySelectorAll(".cmf-saved-list li").length === HELD.length);
+  check("(C) ⭐ the Exhibit titles card holds no held check", !heldCheck(f));
+  check("(C) ⭐ with the saves in kb_curation it is work for no one: no Jobs list row", !heldRank(f));
   const live = f.calls.filter((c) => c[0].indexOf("/rest/v1/kb_curation") >= 0);
   check("(C) the read is Range-paged and read-only, in chunks of 40", live.length === Math.ceil(HELD.length / 40)
     && live.every((c) => c[1] && c[1].headers && c[1].headers.Range === "0-999" && c[1].headers["Range-Unit"] === "items" && !c[1].method));
   const off = load("#commons", { liveFails: true });
   await off.M.boot(); await settle();
-  check("(C) ⭐ a failed live read leaves the status file's count, named with its time in Pacific time",
-    /^36 held for a person/.test(txt(heldCheck(off).querySelector(".cmf-check-fig"))) && /\(it is unsure on 12, a merge would join two issuers on 19, a course code is left in the title on 5\); this count is as of 8:53 AM PT on November 19 until the live read answers\./.test(txt(heldCheck(off).querySelector(".cmf-check-line")))
-    && /^36 titles to name$/.test(txt(heldRank(off).querySelector(".cmf-job-m"))));
+  check("(C) ⭐ a failed live read leaves the status file's count on the Jobs list",
+    /^36 titles to name$/.test(txt(heldRank(off).querySelector(".cmf-job-m"))));
   const some = load("#commons", { files: { "kb/exhibits_review.json": Object.assign({}, REVIEW, { held: REVIEW.held.concat([{ raw: "A title no one saved", step: "Proposed" }]) }) } });
   await some.M.boot(); await settle();
   check("(C) a title still unsaved keeps its job, its view the held titles, opened in place by Detailed View", /^1 title to name$/.test(txt(heldRank(some).querySelector(".cmf-job-m")))
-    && txt(heldRank(some).querySelector(".cmf-job-v")) === "view: #exhibits/held" && !!heldRank(some).querySelector("button.cmf-job-dv") && !heldRank(some).querySelector(".cmf-job-name a") && /^1 held for a person/.test(txt(heldCheck(some).querySelector(".cmf-check-fig"))));
+    && txt(heldRank(some).querySelector(".cmf-job-v")) === "view: #exhibits/held" && !!heldRank(some).querySelector("button.cmf-job-dv") && !heldRank(some).querySelector(".cmf-job-name a") && !heldCheck(some));
   const folded = load("#commons", { files: { "kb/exhibits_review.json": Object.assign({}, REVIEW, { held: [] }) } });
   await folded.M.boot(); await settle();
   check("(C) once the fold lands the the Jobs list link goes", !heldRank(folded));
