@@ -129,6 +129,7 @@ def seed_rows(root):
         x["owner"] = x.get("owner") or AREA_BOT.get(x.get("area"), "COBI")
         x["recheck_on"] = x.get("recheck_on") or SEED_RECHECK
         x["examples"] = (x.get("examples") or [])[:3]
+        x["examples_note"] = x.get("examples_note") or x.get("note")
         x["key"] = x.get("key") or x.get("id")
         x["college"] = x.get("college") or "Statewide"
         x["from"] = x.get("from") or SEEDS.replace(os.sep, "/")
