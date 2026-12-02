@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 193,
  "with_closed_list": 185,
- "started": "2026-11-19T07:44:14Z",
+ "started": "2026-12-02T06:22:38Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.citruscollege.edu/sitemap.xml",
@@ -17,7 +17,8 @@
   "errors": [
    "https://catalog.citruscollege.edu/sitemap.xml: APIRequestContext.get: unable to verify the first certificate; if the root CA is installed locally, try running Node.js with --use-system-ca"
   ],
-  "failed": null
+  "failed": null,
+  "challenged": null
  },
  "index_fallback": 286,
  "index_failed": [],
@@ -27,605 +28,427 @@
  "pages_answered": 354,
  "child_pages": 68,
  "banner_h1": null,
+ "site_pins": {
+  "11242": {
+   "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-certificate-achievement/",
+   "bound": false,
+   "why": "the pinned page is no candidate: coarse net: the page's code tokens name 4 of 20 listed courses"
+  },
+  "11234": {
+   "url": "https://catalog.citruscollege.edu/disciplines/architecture/architectural-design-certificate-achievement/",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 6 of 16 listed courses"
+  },
+  "11240": {
+   "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-early-intervention-certificate-achievement/",
+   "bound": true
+  },
+  "31430": {
+   "url": "https://catalog.citruscollege.edu/disciplines/english/english-adt/",
+   "bound": true
+  },
+  "31431": {
+   "url": "https://catalog.citruscollege.edu/disciplines/physics/physics-adt/",
+   "bound": true
+  },
+  "36543": {
+   "url": "https://catalog.citruscollege.edu/disciplines/information-technology-information-systems/it-technician-support-specialist-certificate-achievement/",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coverage 0.40 in innerText+tabs, below 0.50"
+  },
+  "44410": {
+   "url": "https://catalog.citruscollege.edu/disciplines/cosmetology/hairstyling-certificate-achievement/",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 2 listed courses"
+  },
+  "44462": {
+   "url": "https://catalog.citruscollege.edu/disciplines/cosmetology/hairstyling-as/",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 2 listed courses"
+  },
+  "46167": {
+   "url": "https://catalog.citruscollege.edu/disciplines/biotechnology/environmental-monitoring-biomanufacturing-certificate-achievement/",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 1 of 9 listed courses"
+  }
+ },
  "catalog_lookup": {
   "self_test": {
-   "tested": 175,
-   "hits": 172,
-   "recall": 0.983,
-   "false": 2,
-   "false_off_own": 2,
-   "false_no_claims": 2,
+   "tested": 181,
+   "hits": 179,
+   "recall": 0.989,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
    "shared": 0,
-   "false_matches": [
-    {
-     "control_number": "11242",
-     "title": "Child Development Master Teacher",
-     "page": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-certificate-achievement/"
-    },
-    {
-     "control_number": "11244",
-     "title": "Public Works Administration",
-     "page": "https://catalog.citruscollege.edu/disciplines/public-works/public-works-administration-certificate-achievement/"
-    },
-    {
-     "control_number": "11242",
-     "title": "Child Development Master Teacher",
-     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-     "page": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-certificate-achievement/",
-     "h1": "Certificate in Child Development Master Teacher"
-    },
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "oracle_suspects": 1,
+   "oracle_suspect_matches": [
     {
      "control_number": "11244",
      "title": "Public Works Administration",
      "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-     "page": "https://catalog.citruscollege.edu/disciplines/public-works/public-works-administration-certificate-achievement/",
-     "h1": "Certificate in Public Works Administration"
+     "own_page": "https://catalog.citruscollege.edu/disciplines/public-works/",
+     "own_h1": "Public Works",
+     "found_page": "https://catalog.citruscollege.edu/disciplines/public-works/public-works-administration-certificate-achievement/",
+     "found_h1": "Certificate in Public Works Administration",
+     "why": "the filed page is no program page (landing: the parent of another page read)"
     }
    ],
-   "no_claims_matches": [
-    {
-     "control_number": "11242",
-     "title": "Child Development Master Teacher",
-     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-     "page": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-certificate-achievement/",
-     "h1": "Certificate in Child Development Master Teacher"
-    },
-    {
-     "control_number": "11244",
-     "title": "Public Works Administration",
-     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-     "page": "https://catalog.citruscollege.edu/disciplines/public-works/public-works-administration-certificate-achievement/",
-     "h1": "Certificate in Public Works Administration"
-    }
-   ],
-   "searches": false,
+   "score": 99,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 8,
   "by_result": {
-   "not_searched": 8
+   "not_matched": 2,
+   "found": 6
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
-   {
-    "control_number": "02357",
-    "title": "Social and Behavioral Sciences",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
+  "found": 6,
+  "found_active": 6,
+  "found_pages": 6,
+  "found_programs": [
    {
     "control_number": "14642",
     "title": "Digital and Web Design",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.citruscollege.edu/disciplines/visual-arts/digital-web-design-as/",
+    "h1": "A.S. in Digital and Web Design",
+    "page_title": "A.S. in Digital and Web Design | Citrus College Academic Catalog",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "30269",
     "title": "Child Development",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "32762",
-    "title": "Heating, Ventilation and Air Conditioning Technician",
-    "award": null,
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-as/",
+    "h1": "A.S. in Child Development",
+    "page_title": "A.S. in Child Development | Citrus College Academic Catalog",
+    "awards": [
+     "as"
+    ],
+    "filed": true
    },
    {
     "control_number": "37813",
     "title": "English as a Second Language - Speaking",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/english-second-language-speaking-certificate-competency/",
+    "h1": "Certificate of Competency in English as a Second Language - Speaking",
+    "page_title": "Certificate of Competency in English as a Second Language - Speaking | Citrus College Academic Catalog",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
    },
    {
     "control_number": "40286",
     "title": "Customer Service",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-certificate-competency/",
+    "h1": "Certificate of Competency in Customer Service",
+    "page_title": "Certificate of Competency in Customer Service | Citrus College Academic Catalog",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
    },
    {
     "control_number": "40287",
     "title": "Customer Service and Call Center",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-call-center-certificate-competency/",
+    "h1": "Certificate of Competency in Customer Service and Call Center",
+    "page_title": "Certificate of Competency in Customer Service and Call Center | Citrus College Academic Catalog",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
    },
    {
     "control_number": "40288",
     "title": "Customer Service for Retail",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 172 of 175 closed-list programs on their own page, 2 on another program's and 2 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-retail-certificate-competency/",
+    "h1": "Certificate of Competency in Customer Service for Retail",
+    "page_title": "Certificate of Competency in Customer Service for Retail | Citrus College Academic Catalog",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "02357",
+    "title": "Social and Behavioral Sciences",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "32762",
+    "title": "Heating, Ventilation and Air Conditioning Technician",
+    "award": null,
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 163,
+   "right": 160,
+   "wrong": 1,
+   "not_found": 2,
+   "recall": 0.982,
+   "wrongs": [
+    {
+     "control_number": "11242",
+     "title": "Child Development Master Teacher",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-certificate-achievement/",
+     "read_from": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-early-intervention-certificate-achievement/"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "11242",
+     "title": "Child Development Master Teacher",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-certificate-achievement/",
+     "read_from": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-early-intervention-certificate-achievement/"
+    }
+   ],
+   "raw_wrong": 1,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 98,
+   "filed": 6,
+   "unfiled": {}
+  }
  },
  "loads": 356,
- "seconds": 1771.3,
- "found": 177,
+ "seconds": 1822.1,
+ "found": 190,
  "by_method": {
-  "no_closed_list": 8,
-  "not_found": 5,
-  "page_claimed": 3,
-  "sitemap_page": 177
+  "catalog_lookup": 6,
+  "no_closed_list": 2,
+  "not_found": 1,
+  "sitemap_page": 184
  },
  "shared_pages": {},
  "not_found": [
   {
-   "control_number": "11240",
-   "title": "Child Develop. Master Teacher: Early Intervention Specialty",
+   "control_number": "11242",
+   "title": "Child Development Master Teacher",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
-    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-early-intervention-certificate-achievement/",
-    "label": {
-     "award": 1,
-     "title": 0.714
-    },
-    "field": "innerText+tabs",
-    "coverage": 1.0,
-    "body": 0.0,
-    "content": 0.067,
-    "net": 15,
-    "listed": 15,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 5228,
-     "content": 22360,
-     "tabs": 1720
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      753
-     ],
-     [
-      "Requirements",
-      1700
-     ],
-     [
-      "Career Information",
-      162
-     ],
-     [
-      "Close this window",
-      147
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "31430",
-   "title": "English",
-   "award": "A.A- T Degree",
-   "near_miss": {
-    "url": "https://catalog.citruscollege.edu/disciplines/english/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.969,
-    "body": 0.0,
-    "content": 0.656,
-    "net": 31,
-    "listed": 32,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 6685,
-     "content": 46960,
-     "tabs": 25109
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      358
-     ],
-     [
-      "GE for Transfer",
-      2085
-     ],
-     [
-      "Courses",
-      22984
-     ],
-     [
-      "Programs",
-      117
-     ],
-     [
-      "Close this window",
-      147
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "31431",
-   "title": "Physics",
-   "award": "A.S. T Degree",
-   "near_miss": {
-    "url": "https://catalog.citruscollege.edu/disciplines/physics/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 1.0,
-    "body": 0.0,
-    "content": 0.6,
-    "net": 5,
-    "listed": 5,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 4989,
-     "content": 29969,
-     "tabs": 9045
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      1040
-     ],
-     [
-      "Courses",
-      9030
-     ],
-     [
-      "Close this window",
-      147
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "44410",
-   "title": "Hairstyling Program",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://catalog.citruscollege.edu/disciplines/cosmetology/hairstyling-certificate-achievement/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4949,
-     "content": 21211,
-     "tabs": 335
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      496
-     ],
-     [
-      "Requirements",
-      315
-     ],
-     [
-      "Career Information",
-      664
-     ],
-     [
-      "Close this window",
-      147
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "44462",
-   "title": "Hairstyling Program",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.citruscollege.edu/disciplines/cosmetology/hairstyling-as/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 4930,
-     "content": 21744,
-     "tabs": 912
-    },
-    "tab_panels": [
-     [
-      "Learning Outcomes",
-      466
-     ],
-     [
-      "Requirements",
-      892
-     ],
-     [
-      "Career Information",
-      664
-     ],
-     [
-      "Close this window",
-      147
-     ]
-    ]
+    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-certificate-achievement/",
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page is no candidate: coarse net: the page's code tokens name 4 of 20 listed courses"
    },
    "status": "Active"
   }
  ],
- "page_claimed": [
-  {
-   "control_number": "11234",
-   "title": "Architectural Design",
-   "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-   "pages": [
-    "https://catalog.citruscollege.edu/disciplines/architecture/computer-aided-design-cad-architecture-drafting-certificate-achievement/",
-    "https://catalog.citruscollege.edu/disciplines/drafting-design-technology/design-engineering-drawing-technology-as/",
-    "https://catalog.citruscollege.edu/disciplines/architecture/architecture-as/",
-    "https://catalog.citruscollege.edu/disciplines/architecture/architecture-as/"
-   ],
-   "status": "Active"
-  },
-  {
-   "control_number": "36543",
-   "title": "IT Technician: Support Specialist",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "pages": [
-    "https://catalog.citruscollege.edu/disciplines/information-technology-information-systems/it-technican-computer-retail-certificate-achievement/",
-    "https://catalog.citruscollege.edu/disciplines/accounting/cpa-exam-preparation-business-related-subjects-requirement-certificate-achievement/",
-    "https://catalog.citruscollege.edu/disciplines/accounting/cpa-licensure-accounting-study-ethics-certificate-achievement/",
-    "https://catalog.citruscollege.edu/disciplines/accounting/cpa-exam-preparation-business-related-subjects-requirement-certificate-achievement/",
-    "https://catalog.citruscollege.edu/disciplines/accounting/cpa-licensure-accounting-study-ethics-certificate-achievement/",
-    "https://catalog.citruscollege.edu/disciplines/information-technology-information-systems/information-technology-certificate-achievement/"
-   ],
-   "status": "Active"
-  },
-  {
-   "control_number": "46167",
-   "title": "Environmental Monitoring in Biomanufacturing",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "pages": [
-    "https://catalog.citruscollege.edu/disciplines/biotechnology/biomanufacturing-certificate-achievement/",
-    "https://catalog.citruscollege.edu/disciplines/biotechnology/biotechnology-as/",
-    "https://catalog.citruscollege.edu/disciplines/biotechnology/biotechnology-as/"
-   ],
-   "status": "Active"
-  }
- ],
+ "page_claimed": [],
  "page_challenged": [],
  "coverage_bands": {
   "0.5-0.8": 6,
-  "0.8-1.0": 16,
-  "1.0": 155
+  "0.8-1.0": 17,
+  "1.0": 156
  },
  "would_extract": {
   "against": "kb/program_requirements_college/citrus",
-  "kept": 159,
+  "kept": 175,
   "kept_moved": 0,
-  "programs": 18,
+  "programs": 6,
   "list": [
    {
-    "control_number": "02312",
-    "title": "Business",
+    "control_number": "14642",
+    "title": "Digital and Web Design",
     "award": "A.S. Degree",
-    "url": "https://catalog.citruscollege.edu/disciplines/business/business-as/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.citruscollege.edu/disciplines/business/business-as/",
-    "was_coverage": 0.966,
-    "was_method": "sitemap_page"
+    "url": "https://catalog.citruscollege.edu/disciplines/visual-arts/digital-web-design-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "02356",
-    "title": "Criminal Justice",
+    "control_number": "30269",
+    "title": "Child Development",
     "award": "A.S. Degree",
-    "url": "https://catalog.citruscollege.edu/disciplines/administration-justice/criminal-justice-as/",
-    "coverage": 1.0,
+    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-as/",
+    "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "not_found"
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "19636",
-    "title": "Liberal Arts - Humanities",
-    "award": "A.A. Degree",
-    "url": "https://catalog.citruscollege.edu/disciplines/multidisciplinary/liberal-arts-humanities-aa/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.citruscollege.edu/disciplines/multidisciplinary/liberal-arts-humanities-aa/",
-    "was_coverage": 0.989,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "20037",
-    "title": "Criminal Justice",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.citruscollege.edu/disciplines/administration-justice/criminal-justice-certificate-achievement/",
-    "coverage": 1.0,
+    "control_number": "37813",
+    "title": "English as a Second Language - Speaking",
+    "award": "Noncredit program",
+    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/english-second-language-speaking-certificate-competency/",
+    "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "page_claimed"
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "30937",
-    "title": "Administration of Justice",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.citruscollege.edu/disciplines/administration-justice/administration-justice-adt/",
-    "coverage": 1.0,
+    "control_number": "40286",
+    "title": "Customer Service",
+    "award": "Noncredit program",
+    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-certificate-competency/",
+    "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "not_found"
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "31572",
-    "title": "History",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.citruscollege.edu/disciplines/history/history-adt/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.citruscollege.edu/disciplines/history/history-adt/",
-    "was_coverage": 0.971,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "33327",
-    "title": "Correctional Science",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.citruscollege.edu/disciplines/administration-justice/correctional-science-certificate-achievement/",
-    "coverage": 1.0,
+    "control_number": "40287",
+    "title": "Customer Service and Call Center",
+    "award": "Noncredit program",
+    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-call-center-certificate-competency/",
+    "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "page_claimed"
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "33599",
-    "title": "Correctional Science",
-    "award": "A.S. Degree",
-    "url": "https://catalog.citruscollege.edu/disciplines/administration-justice/correctional-science-as/",
-    "coverage": 1.0,
+    "control_number": "40288",
+    "title": "Customer Service for Retail",
+    "award": "Noncredit program",
+    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-retail-certificate-competency/",
+    "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "page_claimed"
-   },
+    "was_method": "no_closed_list"
+   }
+  ],
+  "held_worse_window": [
    {
     "control_number": "35368",
     "title": "Website Development",
     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
     "url": "https://catalog.citruscollege.edu/disciplines/information-technology-information-systems/website-development-certificate-achievement/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.citruscollege.edu/disciplines/information-technology-information-systems/website-development-certificate-achievement/",
-    "was_coverage": 0.5,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "35453",
-    "title": "Social Sciences",
-    "award": "A.A. Degree",
-    "url": "https://catalog.citruscollege.edu/disciplines/multidisciplinary/social-sciences-aa/",
-    "coverage": 0.982,
-    "was_url": "https://catalog.citruscollege.edu/disciplines/multidisciplinary/social-sciences-aa/",
-    "was_coverage": 0.945,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41679",
-    "title": "Business Administration 2.0",
-    "award": "A.S. T Degree",
-    "url": "https://catalog.citruscollege.edu/disciplines/business/business-administration-adt/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.citruscollege.edu/disciplines/business/business-administration-adt/",
-    "was_coverage": 0.923,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41842",
-    "title": "CPA Exam Preparation: Business-Related Subjects Requirement",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://catalog.citruscollege.edu/disciplines/accounting/cpa-exam-preparation-business-related-subjects-requirement-certificate-achievement/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.citruscollege.edu/disciplines/accounting/cpa-exam-preparation-business-related-subjects-requirement-certificate-achievement/",
-    "was_coverage": 0.977,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "41843",
-    "title": "CPA Licensure: Accounting Study and Ethics",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.citruscollege.edu/disciplines/accounting/cpa-licensure-accounting-study-ethics-certificate-achievement/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.citruscollege.edu/disciplines/accounting/cpa-licensure-accounting-study-ethics-certificate-achievement/",
-    "was_coverage": 0.987,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "42170",
-    "title": "Business - Accounting Emphasis",
-    "award": "A.S. Degree",
-    "url": "https://catalog.citruscollege.edu/disciplines/business/business-accounting-emphasis-as/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.citruscollege.edu/disciplines/business/business-accounting-emphasis-as/",
-    "was_coverage": 0.963,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "42713",
-    "title": "Educational Teaching Studies",
-    "award": "A.A. Degree",
-    "url": "https://catalog.citruscollege.edu/disciplines/counseling-instruction/teacher-education-studies-aa/",
-    "coverage": 0.889,
-    "was_url": "https://catalog.citruscollege.edu/disciplines/counseling-instruction/teacher-education-studies-aa/",
-    "was_coverage": 0.833,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "42837",
-    "title": "Law, Public Policy, and Society",
-    "award": "A.A- T Degree",
-    "url": "https://catalog.citruscollege.edu/disciplines/multidisciplinary/law-public-policy-society-adt/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.citruscollege.edu/disciplines/multidisciplinary/law-public-policy-society-adt/",
-    "was_coverage": 0.939,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "45031",
-    "title": "Cal-GETC",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.citruscollege.edu/programs-study/graduation-requirements-associate-degree/general-education-requirements-option-i/",
-    "coverage": 0.987,
-    "was_url": "https://catalog.citruscollege.edu/programs-study/graduation-requirements-associate-degree/general-education-requirements-option-i/",
-    "was_coverage": 0.979,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "46565",
-    "title": "Mathematics",
-    "award": "A.S. Degree",
-    "url": "https://catalog.citruscollege.edu/disciplines/mathematics/mathematics-as/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.citruscollege.edu/disciplines/mathematics/mathematics-as/",
-    "was_coverage": 0.944,
-    "was_method": "sitemap_page"
+    "coverage": 0.5,
+    "was_coverage": 1.0
    }
   ],
-  "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
+  "only": [
+   "14642",
+   "30269",
+   "37813",
+   "40286",
+   "40287",
+   "40288"
+  ],
+  "not_named": [
+   {
+    "control_number": "11234",
+    "title": "Architectural Design",
+    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
+    "url": "https://catalog.citruscollege.edu/disciplines/architecture/architectural-design-certificate-achievement/",
+    "coverage": 0.375,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "page_claimed"
+   },
+   {
+    "control_number": "11240",
+    "title": "Child Develop. Master Teacher: Early Intervention Specialty",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-early-intervention-certificate-achievement/",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "31430",
+    "title": "English",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.citruscollege.edu/disciplines/english/english-adt/",
+    "coverage": 0.906,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "31431",
+    "title": "Physics",
+    "award": "A.S. T Degree",
+    "url": "https://catalog.citruscollege.edu/disciplines/physics/physics-adt/",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "36543",
+    "title": "IT Technician: Support Specialist",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://catalog.citruscollege.edu/disciplines/information-technology-information-systems/it-technician-support-specialist-certificate-achievement/",
+    "coverage": 0.4,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "page_claimed"
+   },
+   {
+    "control_number": "44410",
+    "title": "Hairstyling Program",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.citruscollege.edu/disciplines/cosmetology/hairstyling-certificate-achievement/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "44462",
+    "title": "Hairstyling Program",
+    "award": "A.S. Degree",
+    "url": "https://catalog.citruscollege.edu/disciplines/cosmetology/hairstyling-as/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "46167",
+    "title": "Environmental Monitoring in Biomanufacturing",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://catalog.citruscollege.edu/disciplines/biotechnology/environmental-monitoring-biomanufacturing-certificate-achievement/",
+    "coverage": 0.111,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "page_claimed"
+   }
+  ],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -710,6 +533,10 @@
    "sha256": "a90418f6f790519e8f7dce203ec8aa78cca7baff2fe306a8567dabafb070c20c",
    "url": "https://catalog.citruscollege.edu/disciplines/automotive-technology/toyota-lexus-technician-certificate-achievement/"
   },
+  "11234": {
+   "sha256": "8b71cc718eca7e71b9e2464ba286301d0495121b2c3775e568e948832e348cbb",
+   "url": "https://catalog.citruscollege.edu/disciplines/architecture/architectural-design-certificate-achievement/"
+  },
   "11235": {
    "sha256": "8c201797a53a91b67d76227b8d265eacae272a07d4d59c39ec9f4dc3631fba68",
    "url": "https://catalog.citruscollege.edu/disciplines/architecture/computer-aided-design-cad-architecture-drafting-certificate-achievement/"
@@ -722,7 +549,7 @@
    "sha256": "abb15566b5cabc5760a6802090ec87286b2b1f03f53da11a637a097c9006d17f",
    "url": "https://catalog.citruscollege.edu/disciplines/water-technology/water-technology-as/"
   },
-  "11242": {
+  "11240": {
    "sha256": "c5217b66c402cf0d1cb4c98d27a35876561ae09ce42ca812c71c38582e79e076",
    "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-master-teacher-early-intervention-certificate-achievement/"
   },
@@ -737,6 +564,10 @@
   "12397": {
    "sha256": "7d5b4fdc48e71ae89f2ea93191975dee6754405c0cbd1e07767724f76f74e568",
    "url": "https://catalog.citruscollege.edu/disciplines/dance/commercial-dance-certificate-achievement/"
+  },
+  "14642": {
+   "sha256": "92f1ed7421db620dc4251abdeb5ce9e979f0c778024ef754f51c7d6ce2a1a065",
+   "url": "https://catalog.citruscollege.edu/disciplines/visual-arts/digital-web-design-as/"
   },
   "14643": {
    "sha256": "7e0b8804311646b7669ae29db920e43d6a918e5bc74b6251de0bb5ff27b11720",
@@ -818,6 +649,10 @@
    "sha256": "29ff74d5e4832769c51de38ead16738d0fb7cc2dd73b13bf10b3e1ca213308e9",
    "url": "https://catalog.citruscollege.edu/disciplines/english/writing-competency-certificate-achievement/"
   },
+  "30269": {
+   "sha256": "dda2045970b35d57a77dbe23d784ad79479a56061ffb1b6c8e5ec414d695b8fa",
+   "url": "https://catalog.citruscollege.edu/disciplines/child-development/child-development-as/"
+  },
   "30365": {
    "sha256": "9f8b7a13779376d564ca1b03247b3f2f41b5f6da6cf3a63758ad59f20b603dca",
    "url": "https://catalog.citruscollege.edu/disciplines/music/music-aa/"
@@ -861,6 +696,14 @@
   "31205": {
    "sha256": "01d9e21e6021d6c7ebc9225df86e5dcdcb2b132e2a764aff607899c65bedfa74",
    "url": "https://catalog.citruscollege.edu/disciplines/recording-technology/recording-technology-as/"
+  },
+  "31430": {
+   "sha256": "dd5c8b12a588eff3a26e2e66ea66faca7c3203e661925f26a167da792d9a256c",
+   "url": "https://catalog.citruscollege.edu/disciplines/english/english-adt/"
+  },
+  "31431": {
+   "sha256": "0cf43935a8eeb3a6433a55d8c77440e789acf05e340ddf4aa9cb8ccf86169f39",
+   "url": "https://catalog.citruscollege.edu/disciplines/physics/physics-adt/"
   },
   "31539": {
    "sha256": "f662dd89bef06de076f8000fb9beacec1c6952eb1267a2d29dd040c1763e09cb",
@@ -939,7 +782,7 @@
    "url": "https://catalog.citruscollege.edu/disciplines/biology/biology-adt/"
   },
   "35368": {
-   "sha256": "85ab97df0d421407c55f0ea2e48291c8520582b694356c94da786a44671b704d",
+   "sha256": "91d20f03b1eaf93b703778235dfa2c81de320f6111eeb38389c2b009a63171ed",
    "url": "https://catalog.citruscollege.edu/disciplines/information-technology-information-systems/website-development-certificate-achievement/"
   },
   "35453": {
@@ -973,6 +816,10 @@
   "36542": {
    "sha256": "2fde211f542ed884ae42a630a985e845d77886d1df895ecad41e87ebd039bda6",
    "url": "https://catalog.citruscollege.edu/disciplines/information-technology-information-systems/it-technican-computer-retail-certificate-achievement/"
+  },
+  "36543": {
+   "sha256": "7f7e51c6e61d8f43c03c38e42fb100727a864faea367e23c49bd6d03525081b8",
+   "url": "https://catalog.citruscollege.edu/disciplines/information-technology-information-systems/it-technician-support-specialist-certificate-achievement/"
   },
   "36626": {
    "sha256": "bf6313f63b085006d94957dc5b431194accee217887bcda5bc6218f92e4b086f",
@@ -1030,6 +877,10 @@
    "sha256": "be078f3b05108cb518dc27e4c9d6aff282a778d1bcdd5ee978a68a996737ccb7",
    "url": "https://catalog.citruscollege.edu/disciplines/construction-management/construction-inspection-certificate-achievement/"
   },
+  "37813": {
+   "sha256": "8d70cbef0b001bea010f15d6ebc9885a5a734f2f9ceb5ec911bea51beda43da0",
+   "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/english-second-language-speaking-certificate-competency/"
+  },
   "37814": {
    "sha256": "f56325486cc06155c11865416d9869b4b4d341dd5e4befaaa3476da891bfa6d4",
    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/english-second-language-pronunciation-certificate-competency/"
@@ -1077,6 +928,18 @@
   "40285": {
    "sha256": "44b5fe749c67716c2608a835de07e0226cb4c08a51e37220c0745ecb3026f780",
    "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/business-information-worker-certificate-competency/"
+  },
+  "40286": {
+   "sha256": "b53e99d6eec9551225f2742fab5952444cb8b5298bfa85660d2ba20875de0507",
+   "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-certificate-competency/"
+  },
+  "40287": {
+   "sha256": "65b6db592737abc5bf9b5e086ae73ce0c2207fdd7635b5b15286eeda714a218e",
+   "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-call-center-certificate-competency/"
+  },
+  "40288": {
+   "sha256": "360b863e3f1e19afdb2610f6ef1a526232a3a7b4c59e10c1b89f91ed1e974afd",
+   "url": "https://catalog.citruscollege.edu/disciplines/noncredit-community-education/customer-service-retail-certificate-competency/"
   },
   "40436": {
    "sha256": "da3bde463da7932eab95403c63c02137f573e3a9ed54093fc4bd3b0db6401191",
@@ -1254,9 +1117,17 @@
    "sha256": "67b2c768e2756b0204e23e81eae3290bfd0ace0ab29659c20ea67d528aba3590",
    "url": "https://catalog.citruscollege.edu/disciplines/engineering/engineering-fundamentals-certificate-achievement/"
   },
+  "44410": {
+   "sha256": "dd2fba00e2d2760a1318fa7ca016ef4d157d32d7d5aa6252221be0dd47bc0334",
+   "url": "https://catalog.citruscollege.edu/disciplines/cosmetology/hairstyling-certificate-achievement/"
+  },
   "44427": {
    "sha256": "6895e86b86ef6db03e581653646de9d98e44a551b2c24e4db00fca13c504c4d0",
    "url": "https://catalog.citruscollege.edu/disciplines/construction-management/construction-health-safety-specialist-certificate-achievement/"
+  },
+  "44462": {
+   "sha256": "9278a84e89268ac73387b72d26da20cf44c23e879b16edef96fa0b7a78c3cab4",
+   "url": "https://catalog.citruscollege.edu/disciplines/cosmetology/hairstyling-as/"
   },
   "44940": {
    "sha256": "bf64bfdbac846ad68a2f9ce42e325255695ba2bb5299d6817753d3a98452eb5d",
@@ -1326,6 +1197,10 @@
    "sha256": "fd5f2b8e3f6d4f78d707b7e8850e7e6589edaa8005e1c3707b989596d144098f",
    "url": "https://catalog.citruscollege.edu/disciplines/automotive-technology/heavy-truck-maintenance-certificate-achievement/"
   },
+  "46167": {
+   "sha256": "35ebfc933feeb42db89bd397927a77fec7208b38b63c4fdcd6d2d4648f8f4cb1",
+   "url": "https://catalog.citruscollege.edu/disciplines/biotechnology/environmental-monitoring-biomanufacturing-certificate-achievement/"
+  },
   "46195": {
    "sha256": "7d8e08ca5c901186bb03cb461f463a652c2898694de435b0cc4a67a6dc162d85",
    "url": "https://catalog.citruscollege.edu/disciplines/kinesiology-physical-education-competitive-athletics/athletics-skill-award/"
@@ -1339,5 +1214,10 @@
    "url": "https://catalog.citruscollege.edu/disciplines/mathematics/mathematics-as/"
   }
  },
- "run": "44481520157"
+ "staged_from": {
+  "run": "46824001829",
+  "proof": "text sha256 of 190 programs",
+  "pages_loaded": 0
+ },
+ "run": "46828239688"
 }
