@@ -65,7 +65,7 @@ none; `SUBJ:skyline|ESTI|%` reads 1), #4064 (PR C2, the cards' format, `87517d56
    **PR A** (Accounting) must write `subject_discipline_confirm` as the plain string `Accounting`, or the four Commons
    markers never flip.
 1a. **The 63 noncredit Subjects saves** (Sam, Subjects chat, 5:41 PM PT, 2026-12-01; the Sky note
-   `20261201-subjects-nc-63-sky-note.md`, also in Sam's Downloads): one add-only `kb_curation` load,
+   `20261201-subjects-nc-63-sky-note.md` and its CSV `20261201-subjects-nc-63.csv`, both in Sam's Downloads; ask him to hand them over, they are not in the repo): one add-only `kb_curation` load,
    `-- declared-rows: public.kb_curation 63 max`, keys `SUBJ:<slug>|<code>|nc:<category>`, the #4057 cohort style.
    Palomar N CTED and MiraCosta NCART stay held; adult HS* codes stay BSKL (5:35 PM); NOCE BUSA is VOCE and is not part
    of PR A. Re-check that none of the 63 keys is already a Sam save; share no files with PR A if it is open.
