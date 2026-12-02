@@ -2,22 +2,22 @@
  "college": "Ventura College",
  "programs": 184,
  "with_closed_list": 178,
- "found": 174,
- "extracted": 173,
+ "found": 176,
+ "extracted": 175,
  "errors": 0,
  "passed_machine_checks": 152,
  "failed": {
-  "coverage": 1,
+  "coverage": 3,
   "invented": 0,
   "arithmetic": 21,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.44,
- "cost_usd_filed": 12.5,
- "cost_per_program": 0.0723,
- "extract_calls": 7,
+ "cost_usd_run": 0.16,
+ "cost_usd_filed": 12.66,
+ "cost_per_program": 0.0724,
+ "extract_calls": 2,
  "extract_failed": [],
  "not_found": [],
- "run": "45964322406"
+ "run": "46827650446"
 }
