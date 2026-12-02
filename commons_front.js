@@ -1227,10 +1227,15 @@
      that hold one. */
   var SHELL_HOLD = "shell_title_no_convention";
   function heldSplit(HS) {
-    var t = HS.totals, d = 0, dc = 0, first = null, best = null;
+    var t = HS.totals, d = 0, dc = 0, first = null, best = null, rc = 0, rw = [];
     (HS.codes || []).forEach(function (c) {
       var n = 0, r = c.by_reason || {};
       for (var k in r) if (k !== SHELL_HOLD) n += r[k] || 0;
+      /* A held code Sam ruled on leaves the count (PR C1): its ruled colleges' courses come off, and a code with none
+         left counts in the metric's tail. */
+      var rd = heldRuled(c, null, null), was = n;
+      n = Math.max(0, n - rd.n);
+      if (was > 0 && n === 0 && rd.any) { rc++; rw = rw.concat(rd.entries); }
       d += n; if (n > 0) dc++;
       /* The first record is the held view's first row (commons_subjects.js heldModel): the most courses a decision
          frees, then the most held, then the key; its college is the first the row lists (Sam, 2026-11-29: the note's
@@ -1239,7 +1244,8 @@
         best = { n: n, held: c.held || 0, key: String(c.key), code: c.code, college: ((c.colleges || [])[0] || {}).college || "" };
     });
     if (best) first = { code: best.code, college: best.college };
-    return { held: t.held, codes: t.codes, pairs: t.pairs, decidable: d, decidableCodes: dc, shell: (t.by_reason || {})[SHELL_HOLD] || 0, first: first };
+    return { held: t.held, codes: t.codes, pairs: t.pairs, decidable: d, decidableCodes: dc, shell: (t.by_reason || {})[SHELL_HOLD] || 0, first: first,
+      ruledCodes: rc, ruledEntries: rw };
   }
   /* ── Jobs (Sam, 2026-11-29: "take Needs you off the page. The ranked Jobs sidebar replaces it. One name, one click,
      land on the work. Don't redesign the cards."; the look, the order and the note column from his mock of the same day)
@@ -1273,7 +1279,8 @@
     var HC = M.heldCodes;
     var dn = HC ? (HC.decidable != null ? HC.decidable : HC.held) : 0, dk = HC ? (HC.decidableCodes != null ? HC.decidableCodes : HC.codes) : 0;
     if (dn > 0) add({ key: "held", wave: true, pillar: "Curate", n: dn, to: "#commons/subjects/held",
-      metric: plural(dk, "local code", "local codes") + "; a decision frees " + plural(dn, "course", "courses") + " for an M-ID",
+      metric: plural(dk, "local code", "local codes") + "; a decision frees " + plural(dn, "course", "courses") + " for an M-ID"
+        + (HC.ruledCodes ? "; " + ruledTail(HC.ruledCodes, HC.ruledEntries) : ""),
       sub: "One save is for one local code at one college.",
       counted: "kb/status/held_subject_codes.json: the held courses less those held for a shell title = " + fmt(dn) + " under " + fmt(dk) + " codes (" + fmt(HC.held) + " held under " + fmt(HC.codes) + " codes in all)",
       first: HC.first ? "First row a decision frees: " + HC.first.code + " at " + HC.first.college + "." : "The first row on the view.",
@@ -1325,7 +1332,7 @@
       first: "The first row on the view.", rule: "Per code: the local title from the college's own source, or not in catalog; the common subject code; or Not a subject.",
       holds: "Never fill a title from the M-ID or a course title." });
     if (M.doubtN > 0) add({ key: "doubt", pillar: "Curate", n: M.doubtN, to: "#coci-lookup/list/doubt",
-      metric: plural(M.doubtN, "card", "cards") + " to rule on",
+      metric: plural(M.doubtN, "card", "cards") + " to rule on" + (M.doubtRuled ? "; " + ruledTail(M.doubtRuled, [{ date: M.doubtLast, state: "applied" }]) : ""),
       counted: "kb/ccr_doubt.json, less each card a person ruled on since (read live)",
       first: M.doubtFile && M.doubtFile[0] ? "Card " + M.doubtFile[0] + "." : "The first card on the view.",
       rule: "Per card: keep, move to another common subject, or not sure, with a reason.", holds: "A ruling never changes a college's local subject code." });
@@ -1350,7 +1357,9 @@
       add({ key: "decision-" + i, pillar: "Curate", n: 1, name: "Decision waiting: " + t, metric: "one decision", to: x.href || "#commons/details/decisions",
         todo: x.call && x.call.todo_id || null, counted: "an open call in the decision record", first: t + ".", rule: "The decision itself.", holds: "None." });
     });
-    var owed = owedNow(M);
+    /* Until the live read answers, a card it would show as ruled is not called unruled (PR C1): the job waits for it,
+       or for its failure, when the file's list stands. */
+    var owed = M.doubtRuled != null || M.doubtLiveError || !M.doubtFile ? owedNow(M) : [];
     if (owed.length) add({ key: "owed", pillar: "Curate", n: owed.length, name: "Ask COBI to find the rulings", to: owedAsk(owed), external: true,
       metric: plural(owed.length, "card", "cards") + " named as ruled on, with no ruling on file",
       counted: "the shared course IDs an earlier figure named as already ruled on that are still on kb/ccr_doubt.json",
@@ -1693,7 +1702,8 @@
     if (sig === PL.figs) return;
     PL.figs = sig;
     if (F.decidable != null && M.heldCodes) M.heldCodes = { held: F.held, codes: F.codes, pairs: M.heldCodes.pairs, released: F.released,
-      decidable: F.decidable, decidableCodes: F.decidableCodes, shell: F.shell, first: M.heldCodes.first };
+      decidable: F.decidable, decidableCodes: F.decidableCodes, shell: F.shell, first: M.heldCodes.first,
+      ruledCodes: F.ruledCodes != null ? F.ruledCodes : M.heldCodes.ruledCodes, ruledEntries: F.ruledEntries || M.heldCodes.ruledEntries };
     if (F.untitled != null && M.localTitles) {
       var LT = {};
       for (var k in M.localTitles) LT[k] = M.localTitles[k];
@@ -2061,14 +2071,157 @@
         var v; try { v = JSON.parse(x.value); } catch (e) { return; }
         if (v && v.mid) by[v.mid] = v;   /* ordered by key, whose time stamp sorts: the newest ruling on a card stands */
       });
+      var at = {};
+      rows.forEach(function (x) { var v; try { v = JSON.parse(x.value); } catch (e) { return; } if (v && v.mid) at[v.mid] = x.reviewed_at || at[v.mid]; });
       var left = M.doubtFile.filter(function (id) { var v = by[id]; return !(v && v.ruling && v.ruling !== "unsure"); });
-      return { left: left, ruled: M.doubtFile.length - left.length };
+      var last = M.doubtFile.filter(function (id) { return left.indexOf(id) < 0; }).map(function (id) { return String(at[id] || "").slice(0, 10); }).sort().pop() || null;
+      return { left: left, ruled: M.doubtFile.length - left.length, last: last };
     });
   }
   function setDoubt(M, ids) {
     M.doubtIds = {}; ids.forEach(function (id) { M.doubtIds[id] = true; });
     M.doubtN = ids.length;
   }
+
+  /* ── Sam's rulings, shown where he ruled (PR C1; Sam, 2026-12-01: the Priority List did not show that he ruled on a
+     card or on items inside it, and he does not want to re-open settled calls) ──
+     One reader. kb_curation holds every filed ruling; kb/reference/rulings_waiting.json holds the approvals no load has
+     filed yet, each naming the row (item_key, field and, where given, the value) that will file it. An entry reads
+     waiting while no live row matches it and applied once one does, so nobody edits the file to make the page right.
+     A ruled item leaves its job's count either way, and the job's metric gains its tail ("21 more ruled Dec 1, waiting
+     to apply"); a job with every item ruled leaves the list. The marker names the date and links the source; it never
+     counts a person's confirm as progress, and nothing here reads reviewer_email. A failed live read leaves every
+     entry waiting, as the file says. Read-only, Range-paged (Rule 10 b), through the anon key the page holds. */
+  var RULED = { file: "kb/reference/rulings_waiting.json", url: LIVE.url, page: 1000, chunk: 40, list: null, at: null, error: "" };
+  function rulingsFile(d) {
+    return ((d && d.rulings) || []).filter(function (e) { return e && e.job && e.item_key && e.field; })
+      .map(function (e) { var x = copyOf(e); x.state = "waiting"; x.live_at = null; return x; });
+  }
+  function rulingValueOk(e, raw) {
+    if (e.value == null) return true;
+    var v = raw;
+    if (typeof v === "string") { try { v = JSON.parse(v); } catch (err) { v = raw; } }
+    if (typeof e.value !== "object") return String(v == null ? "" : v).trim() === String(e.value).trim();
+    if (!v || typeof v !== "object") return false;
+    for (var k in e.value) if (Object.prototype.hasOwnProperty.call(e.value, k) && v[k] !== e.value[k]) return false;
+    return true;
+  }
+  /* Each entry's state from the rows read live: applied when a row with its key, its field and its value exists. */
+  function rulingsApply(list, rows) {
+    var by = {};
+    (rows || []).forEach(function (r) { if (r && r.course_id) (by[r.course_id] = by[r.course_id] || []).push(r); });
+    return list.map(function (e) {
+      var x = copyOf(e), hit = (by[e.item_key] || []).filter(function (r) { return r.field === e.field && rulingValueOk(e, r.value); })[0];
+      x.state = hit ? "applied" : "waiting"; x.live_at = hit ? hit.reviewed_at || null : null;
+      return x;
+    });
+  }
+  function rulingsLive(list) {
+    if (!list || !list.length) return Promise.resolve(list || []);
+    var key = anonKey();
+    if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
+    var keys = list.map(function (e) { return e.item_key; }).filter(function (k, i, all) { return all.indexOf(k) === i; }), chunks = [];
+    for (var i = 0; i < keys.length; i += RULED.chunk) chunks.push(keys.slice(i, i + RULED.chunk));
+    function page(url, from, acc) {
+      return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + RULED.page - 1) } })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < RULED.page ? acc : page(url, from + RULED.page, acc); });
+    }
+    return Promise.all(chunks.map(function (c) {
+      var q = c.map(function (k) { return encodeURIComponent('"' + k.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"'); });
+      return page(RULED.url + "?select=course_id,field,value,reviewed_at&course_id=in.(" + q.join(",") + ")&order=course_id.asc", 0, []);
+    })).then(function (parts) { return rulingsApply(list, [].concat.apply([], parts)); });
+  }
+  function normName(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  /* The entries of one job that name a code (any of its spellings) at one college; an entry that names no college
+     (a statewide filing) matches the code anywhere. */
+  function rulingsAt(job, names, slug, college) {
+    var up = (names || []).filter(Boolean).map(function (n) { return String(n).toUpperCase(); });
+    return (RULED.list || []).filter(function (e) {
+      if (e.job !== job || up.indexOf(String(e.code || "").toUpperCase()) < 0) return false;
+      if (!e.slug && !e.college) return true;
+      return (slug && e.slug === slug) || (!!college && normName(e.college) === normName(college));
+    });
+  }
+  /* What a ruling holds at one held code: the held courses with ordinary titles at each college an entry names, less
+     those a live save already released (they are counted once, as released, and only marked here). */
+  function heldRuled(c, slugOf, releasedAt) {
+    var out = { n: 0, at: [], entries: [], any: false, waiting: false };
+    (c.colleges || []).forEach(function (x) {
+      var es = rulingsAt("held", [c.code, c.key].concat(c.spellings || []), slugOf ? slugOf(x.college) : "", x.college);
+      if (!es.length) return;
+      out.any = true; out.entries = out.entries.concat(es);
+      if (es.some(function (e) { return e.state !== "applied"; })) out.waiting = true;
+      if (releasedAt && releasedAt.indexOf(x.college) >= 0) return;
+      var k = (x.reasons || []).filter(function (r) { return r !== SHELL_HOLD; }).length;
+      if (k) { out.n += k; out.at.push(x.college); }
+    });
+    return out;
+  }
+  function ruledDay(s) {
+    var d = new Date(String(s || "").slice(0, 10) + "T12:00:00Z");
+    if (isNaN(d.getTime())) return String(s || "");
+    return d.toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+  }
+  function safeLink(h) {
+    var C = window.CPL_COMMONS;
+    if (C && typeof C.safeHref === "function") return C.safeHref(h);
+    return typeof h === "string" && (/^#[A-Za-z0-9_.~\/-]+$/.test(h) || /^https:\/\//.test(h)) ? h : null;
+  }
+  /* The tail a job's metric gains: the items ruled, by their latest date, and whether any waits to apply. */
+  function ruledTail(n, entries) {
+    if (!n) return "";
+    var last = (entries || []).map(function (e) { return e.date || ""; }).sort().pop();
+    var waiting = (entries || []).some(function (e) { return e.state !== "applied"; });
+    return fmt(n) + " more ruled " + ruledDay(last) + (waiting ? ", waiting to apply" : "");
+  }
+  /* The marker on an item: "Sam ruled Dec 1", linked to its source, then "waiting for COBI to apply" or what it
+     replaces. The page names the actor, Sam, for every reader; it holds no sign-in address to tell him from another. */
+  function rulingMark(entries) {
+    entries = (entries || []).slice().sort(function (x, y) { return String(y.date).localeCompare(String(x.date)); });
+    var e = entries[0];
+    if (!e) return null;
+    var who = e.who || "Sam", when = ruledDay(e.date), href = safeLink(e.source);
+    var span = document.createElement("span");
+    span.className = "cmf-ruled csb-sub";
+    span.setAttribute("data-ruled", e.state || "waiting");
+    var lead = who + " ruled " + when;
+    if (href) { var link = document.createElement("a"); link.href = href; link.textContent = lead; span.appendChild(link); }
+    else span.appendChild(document.createTextNode(lead));
+    var rest = "";
+    if (e.replaces) rest = ": " + e.value + ". Replaces the " + ruledDay(e.replaces.date) + " " + (e.replaces.value || "") + " save" + (e.state === "applied" ? "" : ", waiting for COBI to apply") + ".";
+    else rest = e.state === "applied" ? "." : ", waiting for COBI to apply.";
+    span.appendChild(document.createTextNode(rest));
+    return span;
+  }
+  /* Load the file once, then the live read; each answer calls back so the page redraws its counts and markers. */
+  /* Returns the file's read (what the first draw needs); RULED.live is the live read that follows it. */
+  function rulingsLoad(onChange) {
+    if (RULED.promise) return RULED.promise;
+    RULED.promise = readJson(RULED.file).then(function (d) {
+      RULED.list = rulingsFile(d);
+      RULED.live = rulingsLive(RULED.list).then(function (list) { RULED.list = list; RULED.at = new Date().toISOString(); if (onChange) onChange(); return list; },
+        function (e) { RULED.error = String(e && e.message || e); return RULED.list; });
+      return RULED.list;
+    }, function (e) { RULED.error = String(e && e.message || e); RULED.list = []; RULED.live = Promise.resolve([]); return []; });
+    return RULED.promise;
+  }
+  /* The live read answered: the held line counts again from the file with each entry's state, then the Subjects
+     module's live figures (which read the same entries) redraw the card and the list. */
+  function rulingsMoved() {
+    var M = NOW.M;
+    if (!M) return;
+    if (M._heldFile) M.heldCodes = heldSplit(M._heldFile);
+    redrawJobs(M);
+    if (window.CPL_COMMONS_SUBJECTS && window.CPL_COMMONS_SUBJECTS.liveFigures) subjectsLive(M).then(null, function () { return null; });
+  }
+  function rulingsNow() {
+    var by = {};
+    (RULED.list || []).forEach(function (e) { (by[e.job] = by[e.job] || []).push({ item: e.item_key, at: e.live_at || e.date, source: e.source, state: e.state }); });
+    return by;
+  }
+  window.CPL_COMMONS_RULINGS = { load: rulingsLoad, list: function () { return RULED.list || []; }, at: rulingsAt, heldRuled: heldRuled,
+    mark: rulingMark, tail: ruledTail, now: rulingsNow, day: ruledDay, apply: rulingsApply, RULED: RULED };
 
   /* ── The cards answer their own edits (S719; Sam, 2026-11-23: "when I make edits or decisions, they are immediately
      reflected in the numbers (going in the right direction) shown in the links. Then I will want to apply the same
@@ -2359,7 +2512,8 @@
         }
         if (M.heldCodes && F.held != null) M.heldCodes = { held: F.held, codes: F.heldCodes, pairs: M.heldCodes.pairs, released: F.released,
           decidable: F.heldDecidable != null ? F.heldDecidable : M.heldCodes.decidable, decidableCodes: F.heldDecidableCodes != null ? F.heldDecidableCodes : M.heldCodes.decidableCodes,
-          shell: F.heldShell != null ? F.heldShell : M.heldCodes.shell, first: M.heldCodes.first };
+          shell: F.heldShell != null ? F.heldShell : M.heldCodes.shell, first: M.heldCodes.first,
+          ruledCodes: F.heldRuledCodes != null ? F.heldRuledCodes : M.heldCodes.ruledCodes, ruledEntries: F.heldRuledEntries || M.heldCodes.ruledEntries };
         if (F.levels) { M.subjLevels = F.levels; M.subjStatewide = F.statewide; } else M.subjLevelsError = "the statewide list could not be read";
         redrawSubjects(M);
         redrawJobs(M);   /* the Jobs list takes the live count of codes the mint holds */
@@ -2978,8 +3132,13 @@
     var doubt = readJson(FILES.doubt).then(null, function () { return null; });
     var integ = readJson(FILES.integ).then(null, function () { return null; });
     var bots = readJson(FILES.bots).then(null, function () { return null; });   /* the Priority List's area bots; none read, the COBI chat line */
-    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots]).then(function (r) {
+    /* Sam's rulings not yet filed (PR C1): read before the model, so the first draw already leaves them out; the live
+       read then marks each applied or waiting and the counts draw again. */
+    RULED.promise = null;
+    var ruled = rulingsLoad(rulingsMoved).then(null, function () { return []; });
+    return Promise.all([readJson(FILES.program), readJson(FILES.data), readJson(FILES.skills), titles, heldCodes, history, spend, readiness, doubt, integ, bots, ruled]).then(function (r) {
       var M = model(C, r[0], r[1], r[2], r[3], r[4], r[5], r[6]);
+      M._heldFile = r[4] && r[4].totals ? r[4] : null;
       M.laOutlines = laOutlines(r[9]);
       M.elumenGuest = elumenGuest(r[9], r[1]);
       /* Fixes owed reads the doubt list itself, so a carried ruling takes its card off Jobs (owedNow). */
@@ -2996,6 +3155,7 @@
       PAGE.noted = opts.onCard || null;
       if (opts.card && !foldCard(opts.card)) setFoldAddress("", false);   /* an unknown card, or one with no list: all cards */
       NOW.M = M;
+      if (RULED.live) RULED.live.then(rulingsMoved);
       if (opts.focus) { focusJobs(); if (opts.jobView && opts.jobView.view) jobsArrive(JOBS_PICK.n, opts.jobView); }
       if (opts.course) openCourse(opts.course);
       var round = liveReads(M);
@@ -3023,8 +3183,9 @@
     var doubt = doubtLive(M).then(function (D) {
       if (!D) return null;
       var was = M.doubtN;
-      M.doubtRuled = D.ruled;
+      M.doubtRuled = D.ruled; M.doubtLast = D.last;
       setDoubt(M, D.left);
+      redrawJobs(M);   /* the owed job waited for this read */
       if (M.doubtN !== was) { redrawJobs(M); redrawCards(M, ["courses"]); }   /* the job, Ask COBI to find the rulings and the card move together */
       return D;
     }, function (e) { M.doubtLiveError = String(e && e.message || e); return null; });
@@ -3570,7 +3731,7 @@
   window.CPL_COMMONS_FRONT = { boot: boot, model: model, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
-    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldLine: heldLine, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldLine: heldLine, heldSplit: heldSplit, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED };
 })();

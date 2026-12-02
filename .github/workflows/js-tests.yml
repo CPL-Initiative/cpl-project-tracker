@@ -319,6 +319,11 @@ jobs:
       - name: Docs-reading jsdom tests (run even when the suite is skipped)
         if: matrix.shard == 1 && (needs.gate.outputs.decision == 'skip')
         run: node tests/governance_docs_panel.test.js
+      # A migration's declared row counts agree with the VALUES rows it lists (S761, PR 18): over a `max`, or off an
+      # exact N, fails before merge; a computed INSERT ... SELECT declares `max` and names its dry-run receipt.
+      - name: Migration declared rows (literal counts against the header)
+        if: matrix.shard == 6
+        run: python3 tests/migration_declared_rows_test.py
       # A state-list subject written as its title and code takes its title from the label (S737, San Jose City).
       - name: Subject titles from a state-list label (TITLE (CODE))
         if: matrix.shard == 3
@@ -2961,6 +2966,15 @@ jobs:
       - name: Next SLO colleges (the order, the trial gate, the verdicts)
         if: matrix.shard == 5 && (needs.gate.outputs.decision == 'run')
         run: python3 tests/next_slo_colleges_test.py
+      # Loaded records outrank stale notes (S761; Sam, 2026-12-01: "Load, don't hold"): the folded course key, misfiled
+      # rows left out of every loaded count, the precedence rule, and COR still needed's done test. Fixtures only.
+      - name: Loaded outranks notes (kb/course_key.py, kb/loaded_outranks_notes.py)
+        if: matrix.shard == 5
+        run: python3 tests/loaded_outranks_notes_test.py
+      # The batch delete by flag (S761): a dry run by default, a backup first, the two misfiled flags refused.
+      - name: course_outcomes_delete_by_flag (the migration, read statically)
+        if: matrix.shard == 5
+        run: python3 tests/course_outcomes_delete_by_flag_sql_test.py
       # One browser install for every workflow (2026-11-11, the runners' DNS fault): a workflow that writes
       # `playwright install` itself fails here, so the next fix lands in scripts/install_browser.sh alone.
       - name: Browser install has one source

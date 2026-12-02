@@ -82,6 +82,8 @@ withhold kb/exhibit_blocker_rules_list.json
 withhold kb/row_audit/*.md
 # Data-write receipts (Rule 10 a2): 2.0 GB of the 2.9 GB site on 2026-11-10 (COBIx on #3077).
 withhold kb/receipts
+# Session reports (S761, the hidden-blockers sweep): internal working notes, no page reads them.
+withhold kb/reports
 # The CareerOneStop registry (tracker-internal under its terms), the MOC crosswalk registry, workbooks.
 withhold kb/reference/*.xlsx
 withhold kb/reference/cip_taxonomy_2026-09.pdf
@@ -480,6 +482,7 @@ publish kb/reference/mis_district_college_codes.json
 publish kb/reference/model_spend_daily.json
 publish kb/reference/mq_disciplines.json
 publish kb/reference/mq_sections.json
+publish kb/reference/rulings_waiting.json
 publish kb/reference/subject_discipline_map.json
 publish kb/reference/swp_region_map.json
 publish kb/reference/swp_region_roster.json

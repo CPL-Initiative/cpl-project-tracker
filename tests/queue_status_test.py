@@ -152,23 +152,34 @@ fs = M.harvest_faults(bad)
 check("have past of, and a missing part, are named", any("coci" in f for f in fs) and any("careers" in f for f in fs), fs)
 check("the query reads every key the block needs, and the active programs from COCI",
       all(k in M.HARVEST_SQL for k in M.HARVEST_KEYS) and "status = 'Active'" in M.HARVEST_SQL, M.HARVEST_SQL[:80])
-# One course key in both places (d-course-key-normalized-s648): the harvest row counted raw (college, code)
-# pairs and matched SLOs on the raw code (89,192 and 12,815 on 2026-11-13), the Commons dashboard the key
-# (88,736 and 13,293). A raw-code distinct or match must not return.
+# One course key in every place (S761, PR 1, superseding d-course-key-normalized-s648 on purpose): the harvest row,
+# the Commons dashboard's live read and the SLO scheduler's gap read kb/course_key.py's key. d-course-key-normalized-s648
+# (upper case, spaces and hyphens removed) stays its first step; S761 adds the leading-zero fold, kept only where it is
+# unambiguous at the college, because Solano's ACCT 1 (COCI) and ACCT 001 (its outline) read as two courses and about
+# 4,700 loaded SLO courses counted as missing (sweep finding 1). A raw-code distinct or match must not return, and a
+# misfiled outline row never counts as an SLO.
 _hs = re.sub(r"\s+", " ", M.HARVEST_SQL)
-check("the harvest row counts a course by its key and matches an SLO on the key, never on the raw code",
+check("the harvest row counts a course by the folded key and matches an SLO on it, never on the raw code",
       M.COURSE_KEY_SQL == "upper(regexp_replace(%s, '[\\s-]+', '', 'g'))"
-      and "select distinct pc.college, upper(regexp_replace(pc.course_code, '[\\s-]+', '', 'g')) code_key" in _hs
-      and "upper(regexp_replace(o.course_code, '[\\s-]+', '', 'g')) = c.code_key" in _hs
-      and "<> ''" in _hs
+      and M.FOLD_SQL == "regexp_replace(%s, '(^|[^0-9.])0+([0-9])', '\\1\\2', 'g')"
+      and "select distinct pc.college, upper(regexp_replace(pc.course_code, '[\\s-]+', '', 'g')) raw" in _hs
+      and "case when m.f is null then regexp_replace(p.raw, '(^|[^0-9.])0+([0-9])', '\\1\\2', 'g') else p.raw end code_key" in _hs
+      and "having count(*) > 1" in _hs
+      and "s.code_key = c.code_key" in _hs and "<> ''" in _hs
       and not re.search(r"distinct pc\.college, pc\.course_code\b", _hs)
       and not re.search(r"o\.course_code = c\.course_code", _hs), _hs[:400])
+check("the harvest row leaves misfiled outline rows out of the SLO match",
+      "not (coalesce(o.flags, '{}'::text[]) && array['tenant_college_differs', 'control_number_conflict']::text[])" in _hs, _hs[:200])
 sys.path.insert(0, os.path.join(ROOT, "kb"))
 import _commons_data_live as _CDL  # noqa: E402
-_key = lambda c: re.sub(r"[\s-]+", "", c).upper()   # what the SQL key does, in Python
-check("the SQL key and the Commons dashboard's code_key agree on spelling variants",
+import course_key as _CK  # noqa: E402
+_key = lambda c: re.sub(r"[\s-]+", "", c).upper()   # the SQL raw key, in Python
+_fold = lambda c: re.sub(M.CK.FOLD_PATTERN, r"\1\2", c)   # the SQL fold, in Python
+check("the SQL key and the Commons dashboard's key agree on spelling variants and on the fold",
       all(_CDL.code_key(c) == (_key(c) or None) for c in ("ANTH C141", "ANTHC 141", "anth-c 141", " ", "CS/IS 101"))
-      and _CDL.code_key("ANTH C141") == _CDL.code_key("ANTHC 141") and _CDL.code_key(" ") is None, "")
+      and _CDL.code_key("ANTH C141") == _CDL.code_key("ANTHC 141") and _CDL.code_key(" ") is None
+      and all(_CK.fold(_key(c)) == _fold(_key(c)) for c in ("ACCT 001", "ACCT010", "ACCT 100", "MATH 1.05", "A01B02", "ESL 000"))
+      and _CK.fold("ACCT001") == _CK.fold("ACCT1") == "ACCT1" and _CK.fold("ACCT010") == "ACCT10", "")
 check("the view draws the same five parts the block holds",
       set(re.findall(r'\{ id: "([a-z]+)", title: "[^"]+", note:', open(os.path.join(ROOT, "program_requirements.js"), encoding="utf-8").read()))
       == set(M.WHOLE_PARTS), sorted(M.WHOLE_PARTS))

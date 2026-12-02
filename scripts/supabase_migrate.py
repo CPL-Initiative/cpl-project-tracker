@@ -40,6 +40,25 @@ The runner reads no SQL to find the writes; the database reports them (wrap()):
     <schema.table>` line names it), raises. Tables the file creates itself are its own to fill or drop.
 A file that writes no rows needs no header. The backup table stays (an empty one is dropped); the receipt names it.
 
+AN ADD-ONLY LOAD DECLARES A MAXIMUM (Sam, 2026-12-01, 2:59 and 3:01 PM PT, relayed by COBIx): `-- declared-rows:
+<schema.table> <N> max`. One save a person makes by hand between the dry run and the apply must not roll back a whole
+load, so the runner accepts any count from 0 to N there:
+  - add-only, checked before it runs (insert_only()): a `max` file carries no UPDATE, DELETE, MERGE, TRUNCATE, DROP,
+    ALTER, DO block, function body or CALL, and each INSERT into a `max` table ends `on conflict (<key columns>) do
+    nothing`. Those columns are the key the receipt names; a file with no such target is refused, never guessed at;
+  - skipped rows named: a BEFORE INSERT trigger the runner adds records every row the file proposes (its key, and
+    whether a row with that key is already present), an AFTER INSERT trigger records every row the database inserted, and
+    skipped = proposed - inserted, by key, each with its reason;
+  - rows past N go to public.load_overflow (kb/migrations/2026-12-01_s761_load_overflow.sql), flagged with the load's
+    name, version and reason, never to the live table: the BEFORE trigger counts the rows that would insert and
+    returns NULL for each one past N after copying it there. A literal VALUES file that lists more than N rows is a
+    wrong header, caught before merge (static_overflow(), run by tests/supabase_migrate_test.py on every committed
+    migration);
+  - at the nets, a `max` table must show no update or delete, at most N inserts, and as many inserts as the runner's
+    own trigger saw; load_overflow may hold exactly the rows diverted. The report (loaded, skipped, overflow) is the
+    transaction's last result, and the receipt carries it whole.
+Every other declared table keeps its exact count and rolls back on any mismatch.
+
 Usage (runner): python3 scripts/supabase_migrate.py --trigger kb/migrations/.apply
                 python3 scripts/supabase_migrate.py --trigger kb/migrations/.apply --dry
 """
@@ -185,9 +204,10 @@ def declarations(sql: str) -> tuple[dict, set, str | None]:
     rows, rewrites = {}, set()
     for line in DECLARED.findall(sql or ""):
         parts = line.split()
-        if len(parts) != 2 or not parts[1].isdigit() or not _table(parts[0]):
-            return {}, set(), ("a declared-rows line reads `-- declared-rows: <schema.table> <N>`, one per table "
-                               "written; got %r" % line[:80])
+        if (len(parts) not in (2, 3) or not parts[1].isdigit() or not _table(parts[0])
+                or (len(parts) == 3 and parts[2] != "max")):
+            return {}, set(), ("a declared-rows line reads `-- declared-rows: <schema.table> <N>`, or `<schema.table> "
+                               "<N> max` for an add-only load, one per table written; got %r" % line[:80])
         t = _table(parts[0])
         if t in rows:
             return {}, set(), "%s.%s is declared twice" % t
@@ -200,9 +220,10 @@ def declarations(sql: str) -> tuple[dict, set, str | None]:
     return rows, rewrites, None
 
 
-def _code(sql: str) -> str:
+def _code(sql: str, dollar: str = " x ") -> str:
     """The file with comments, quoted strings, quoted identifiers and dollar-quoted bodies blanked, so a statement's
-    first word can be read without parsing SQL."""
+    first word can be read without parsing SQL. `dollar` is what a dollar-quoted body becomes (insert_only() marks
+    them, since a body hides its statements from the scan)."""
     out, i, n = [], 0, len(sql)
     while i < n:
         c, two = sql[i], sql[i:i + 2]
@@ -235,7 +256,7 @@ def _code(sql: str) -> str:
         elif c == "$" and re.match(r"\$([A-Za-z_][A-Za-z0-9_]*)?\$", sql[i:]):
             tag = re.match(r"\$([A-Za-z_][A-Za-z0-9_]*)?\$", sql[i:]).group(0)
             j = sql.find(tag, i + len(tag))
-            out.append(" x ")
+            out.append(dollar)
             i = n if j < 0 else j + len(tag)
         else:
             out.append(c)
@@ -254,6 +275,193 @@ def transaction_control(sql: str) -> str | None:
     return None
 
 
+MAX_FORBIDDEN = re.compile(r"\b(update|delete|merge|truncate|drop|alter|call)\b")
+MAX_STMT_FORBIDDEN = re.compile(r"^(do|create\s+(or\s+replace\s+)?(function|procedure|trigger|rule))\b")
+INSERT_INTO = re.compile(r"\binsert\s+into\s+([a-z_][a-z0-9_]*(?:\s*\.\s*[a-z_][a-z0-9_]*)?)")
+CONFLICT = re.compile(r"\bon\s+conflict\b")
+CONFLICT_NOTHING = re.compile(r"\bon\s+conflict\s*\(\s*([a-z_][a-z0-9_]*(?:\s*,\s*[a-z_][a-z0-9_]*)*)\s*\)\s*"
+                              r"do\s+nothing\b")
+
+
+def max_tables(sql: str) -> set:
+    """The tables a `-- declared-rows: <schema.table> <N> max` line names (an add-only load's ceiling)."""
+    out = set()
+    for line in DECLARED.findall(sql or ""):
+        parts = line.split()
+        if len(parts) == 3 and parts[2] == "max" and _table(parts[0]):
+            out.add(_table(parts[0]))
+    return out
+
+
+def _inserts(code: str):
+    """(statement, target table, the text after the target) for each INSERT INTO a plainly named table."""
+    for stmt in code.split(";"):
+        for m in INSERT_INTO.finditer(stmt):
+            yield stmt, _table(re.sub(r"\s+", "", m.group(1))), stmt[m.end():]
+
+
+def insert_only(sql: str, maxes: set) -> tuple[dict, str | None]:
+    """({(schema, table): (key columns)}, why a `max` file may not run). A `max` declaration is for an add-only load
+    (Sam, 2026-12-01): the file may only insert, each INSERT into a `max` table ends `on conflict (<columns>) do
+    nothing`, and those columns are the key the receipt names a skipped row by. Read statically with comments, strings
+    and quoted identifiers blanked; a dollar-quoted body (a DO block, a function) is refused because it hides its
+    statements. Anything the scan cannot read refuses, never guesses."""
+    if not maxes:
+        return {}, None
+    code = _code(sql or "", dollar=" $body$ ").lower()
+    if "$body$" in code:
+        return {}, "a `max` file is add-only and may not carry a dollar-quoted body (a DO block or a function)"
+    for stmt in code.split(";"):
+        m = MAX_STMT_FORBIDDEN.match(stmt.strip())
+        if m:
+            return {}, "a `max` file is add-only and may not carry `%s`" % " ".join(m.group(1).split()).upper()
+    m = MAX_FORBIDDEN.search(code)
+    if m:
+        what = "ON CONFLICT DO UPDATE" if re.search(r"\bdo\s+update\b", code) else m.group(1).upper()
+        return {}, ("a `max` file is add-only: it carries %s, so it declares an exact count "
+                    "(`-- declared-rows: <schema.table> <N>`)" % what)
+    keys = {}
+    for stmt, table, _rest in _inserts(code):
+        if table not in maxes:
+            continue
+        c = CONFLICT_NOTHING.search(stmt)
+        if len(CONFLICT.findall(stmt)) != 1 or not c:
+            return {}, ("an INSERT into %s.%s, declared `max`, must end `on conflict (<key columns>) do nothing`; "
+                        "the runner names each skipped row by those columns" % table)
+        cols = tuple(x.strip() for x in c.group(1).split(","))
+        if keys.setdefault(table, cols) != cols:
+            return {}, "the INSERTs into %s.%s name different conflict keys" % table
+    for table in sorted(maxes - set(keys)):
+        return {}, ("%s.%s is declared `max` and the file has no INSERT INTO it with a conflict target the runner "
+                    "can read (a quoted name, a function or dynamic SQL)" % table)
+    return keys, None
+
+
+def _values_rows(rest: str) -> int | None:
+    """The rows a literal `[(<columns>)] values (...), (...)` lists, or None when the INSERT is not literal."""
+    i, n = 0, len(rest)
+
+    def group(i):
+        depth = 0
+        while i < n:
+            depth += {"(": 1, ")": -1}.get(rest[i], 0)
+            i += 1
+            if depth == 0:
+                return i
+        return None
+    rest = rest.lstrip()
+    n = len(rest)
+    if rest.startswith("("):
+        i = group(0)
+        if i is None:
+            return None
+    tail = rest[i:].lstrip()
+    if re.match(r"default\s+values\b", tail):
+        return 1
+    m = re.match(r"values\b", tail)
+    if not m:
+        return None
+    rest, n, i, count = tail, len(tail), m.end(), 0
+    while True:
+        while i < n and rest[i].isspace():
+            i += 1
+        if i >= n or rest[i] != "(":
+            return count or None
+        i = group(i)
+        if i is None:
+            return None
+        count += 1
+        while i < n and rest[i].isspace():
+            i += 1
+        if i < n and rest[i] == ",":
+            i += 1
+            continue
+        return count
+
+
+def literal_rows(sql: str, table: tuple) -> int | None:
+    """The rows the file's literal VALUES lists insert into table in all, or None when any INSERT into it is not a
+    literal VALUES list (an INSERT ... SELECT, whose count only the database knows)."""
+    total, seen = 0, False
+    for _stmt, t, rest in _inserts(_code(sql or "").lower()):
+        if t != table:
+            continue
+        k = _values_rows(rest)
+        if k is None:
+            return None
+        total, seen = total + k, True
+    return total if seen else None
+
+
+def static_overflow(sql: str) -> list:
+    """Why a `max` file's header is wrong before it merges: a literal VALUES file listing more rows than its declared
+    max (Sam, 2026-12-01: rows past the max never touch the live table; from a literal file they are a wrong header,
+    caught at review). An INSERT ... SELECT is counted at the apply instead."""
+    rows, _rw, why = declarations(sql)
+    if why:
+        return [why]
+    out = []
+    for t in sorted(max_tables(sql)):
+        k = literal_rows(sql, t)
+        if k is not None and k > rows[t]:
+            out.append("%s.%s lists %d rows in VALUES and declares at most %d: fix the header" % (t + (k, rows[t])))
+    return out
+
+
+def count_lint(sql: str) -> list:
+    """Why a migration's declared counts are wrong before it merges (tests/migration_declared_rows_test.py, a lints
+    step; COBIx's consolidated list, PR 18). Literal VALUES rows are counted per table on _code()'s blanking:
+      - a `max` table: the file must read as add-only (insert_only()); a literal count above the max fails
+        (static_overflow()); an INSERT ... SELECT into it is computed and must name its dry-run receipt
+        (`-- requires-check-receipt:`, which the runner enforces at the apply);
+      - an exact table, in a file that only inserts: a literal count that differs from N fails (fewer than N when the
+        INSERT skips conflicts), and a computed INSERT ... SELECT fails, since a computed load declares `max`.
+    A file that also updates, deletes or runs a body is counted by the database at the apply, not here."""
+    rows, _rw, why = declarations(sql)
+    if why:
+        return [why]
+    maxes = max_tables(sql)
+    out = list(static_overflow(sql))
+    # A table the file creates has no rows to back up, and the nets do not count it, so a declared count on it fails
+    # at the apply (the backup's `like` finds no table). Say so at review (COBIx on #4061): fill it in a second file.
+    made = {(m.group(1) or "public", m.group(2))
+            for m in re.finditer(r"\bcreate\s+table\s+(?:if\s+not\s+exists\s+)?(?:\"?(\w+)\"?\.)?\"?(\w+)\"?",
+                                 _code(sql or "").lower())}
+    for t in sorted(rows):
+        if tuple(t) in made:
+            out.append("%s.%s is created by this file: a declared count on it fails at the apply; create it here and "
+                       "fill it in a second file" % tuple(t))
+    if maxes:
+        why = insert_only(sql, maxes)[1]
+        if why:
+            out.append(why)
+    code = _code(sql or "", dollar=" $body$ ").lower()
+    only_inserts = "$body$" not in code and not MAX_FORBIDDEN.search(code) and not any(
+        MAX_STMT_FORBIDDEN.match(st.strip()) for st in code.split(";"))
+    for t in sorted(rows):
+        ins = [(stmt, rest) for stmt, tt, rest in _inserts(code) if tt == t]
+        if not ins:
+            continue
+        computed = any(_values_rows(rest) is None for _stmt, rest in ins)
+        if t in maxes:
+            if computed and not RECEIPT_LINE.search(sql or ""):
+                out.append("%s.%s is loaded by INSERT ... SELECT: a computed load names its dry-run receipt "
+                           "(`-- requires-check-receipt: <path>`)" % t)
+            continue
+        if not only_inserts:
+            continue
+        if computed:
+            out.append("%s.%s is loaded by INSERT ... SELECT under an exact count: a computed load declares `max` "
+                       "(`-- declared-rows: %s.%s <N> max`) and names its dry-run receipt" % (t + t))
+            continue
+        k = literal_rows(sql, t)
+        skips = any(CONFLICT.search(stmt) for stmt, _rest in ins)
+        if (k < rows[t]) if skips else (k != rows[t]):
+            out.append("%s.%s lists %d rows in VALUES and declares exactly %d: fix the header%s"
+                       % (t + (k, rows[t], ", or declare `max` for an add-only load" if skips else "")))
+    return out
+
+
 def backup_name(schema: str, table: str, version: str) -> tuple[str, str]:
     suffix = "_backup_m" + version
     return schema, table[:63 - len(suffix)] + suffix
@@ -267,14 +475,74 @@ def _lit(s: str) -> str:
     return "'" + s.replace("'", "''") + "'"
 
 
-def wrap(sql: str, rows: dict, rewrites: set, version: str) -> str:
+LOAD_FN = """create function %(fn)s() returns trigger language plpgsql as $mig_load$
+declare v_k jsonb; v_existed boolean; v_n bigint; v_w bigint; v_id bigint;
+begin
+  -- tg_argv: the declared table's label, its key columns, its quoted name, the load's name, its version, its file.
+  select jsonb_object_agg(c, to_jsonb(new) -> c) into v_k from unnest(tg_argv[1]::text[]) c;
+  if tg_when = 'AFTER' then
+    insert into _mig_load (tbl, key, kind) values (tg_argv[0], v_k, 'inserted');
+    return null;
+  end if;
+  execute format('select exists (select 1 from %%s x where (%%s) = (%%s))', tg_argv[2],
+                 (select string_agg(format('x.%%I', c), ', ') from unnest(tg_argv[1]::text[]) c),
+                 (select string_agg(format('($1).%%I', c), ', ') from unnest(tg_argv[1]::text[]) c))
+    into v_existed using new;
+  if v_existed then
+    insert into _mig_load (tbl, key, kind, reason) values (tg_argv[0], v_k, 'proposed', 'key already present');
+    return new;
+  end if;
+  update _mig_cap set n = n + 1 where tbl = tg_argv[0] returning _mig_cap.n, _mig_cap.want into v_n, v_w;
+  if v_n > v_w then
+    if to_regclass('public.load_overflow') is null then
+      raise exception 'supabase-migrate: %% has rows past its declared max of %% and public.load_overflow does not exist: apply kb/migrations/2026-12-01_s761_load_overflow.sql first', tg_argv[0], v_w;
+    end if;
+    insert into public.load_overflow (load_name, load_version, file, target_table, key, row, reason)
+      values (tg_argv[3], tg_argv[4], tg_argv[5], tg_argv[0], v_k, to_jsonb(new), 'over_declared_max')
+      returning id into v_id;
+    insert into _mig_load (tbl, key, kind, reason, overflow_id)
+      values (tg_argv[0], v_k, 'overflow', 'over_declared_max', v_id);
+    return null;
+  end if;
+  insert into _mig_load (tbl, key, kind) values (tg_argv[0], v_k, 'proposed');
+  return new;
+end $mig_load$;"""
+
+# A temp table lasts for the session, and the report is read after commit, so the next load on a pooled connection
+# would find it (COBIx on #4061): drop it first, inside the transaction.
+REPORT = """drop table if exists pg_temp._mig_report;
+create temp table _mig_report as
+with p as (select tbl, key, reason, seq, row_number() over (partition by tbl, key order by seq) rn
+           from _mig_load where kind = 'proposed'),
+     i as (select tbl, key, row_number() over (partition by tbl, key order by seq) rn
+           from _mig_load where kind = 'inserted')
+select jsonb_build_object(
+  'max', (select jsonb_object_agg(tbl, want) from _mig_cap),
+  'loaded', (select jsonb_object_agg(c.tbl, (select count(*) from _mig_load l where l.tbl = c.tbl and l.kind = 'inserted'))
+             from _mig_cap c),
+  'skipped', coalesce((select jsonb_agg(jsonb_build_object('table', p.tbl, 'key', p.key, 'reason',
+                        coalesce(p.reason, 'not inserted: a row with this key was written while the load ran')) order by p.seq)
+                       from p left join i on i.tbl = p.tbl and i.key = p.key and i.rn = p.rn where i.tbl is null), '[]'),
+  'inserted', coalesce((select jsonb_agg(jsonb_build_object('table', tbl, 'key', key) order by seq)
+                        from _mig_load where kind = 'inserted'), '[]'),
+  'overflow', coalesce((select jsonb_agg(jsonb_build_object('table', tbl, 'key', key, 'load_overflow_id', overflow_id,
+                        'reason', reason) order by seq) from _mig_load where kind = 'overflow'), '[]')) as migrate_report;"""
+
+
+def wrap(sql: str, rows: dict, rewrites: set, version: str, keys: dict | None = None, load: str = "",
+         file: str = "") -> str:
     """The file between the nets, as one transaction (see THE SAFETY NETS above). Every name here comes from the
-    header's checked `<schema.table>` form, never from the file's SQL."""
+    header's checked `<schema.table>` form, never from the file's SQL. keys, from insert_only(), names the tables
+    declared `max` and their conflict columns; with none, the wrap is the exact-count one."""
+    keys = keys or {}
     fn = "public._migrate_backup_row_m" + version
-    vals = ", ".join("(%s, %s, %d, %s, %s)" % (_lit(s), _lit(t), n, _lit(backup_name(s, t, version)[0]),
-                                              _lit(backup_name(s, t, version)[1])) for (s, t), n in sorted(rows.items()))
-    declared = ("(values %s) d(sch, tbl, want, bsch, btbl)" % vals if vals else
-                "(select null::text sch, null::text tbl, null::bigint want, null::text bsch, null::text btbl where false) d")
+    lfn = "public._migrate_load_row_m" + version
+    vals = ", ".join("(%s, %s, %d, %s, %s, %s)" % (_lit(s), _lit(t), n, _lit(backup_name(s, t, version)[0]),
+                                                  _lit(backup_name(s, t, version)[1]), "true" if (s, t) in keys else "false")
+                     for (s, t), n in sorted(rows.items()))
+    declared = ("(values %s) d(sch, tbl, want, bsch, btbl, ismax)" % vals if vals else
+                "(select null::text sch, null::text tbl, null::bigint want, null::text bsch, null::text btbl, "
+                "null::boolean ismax where false) d")
     rw = ", ".join("(%s, %s)" % (_lit(s), _lit(t)) for s, t in sorted(rewrites)) or "(null::text, null::text)"
     pre = ["begin;",
            "create temp table _mig_before on commit drop as select c.oid as relid, c.relfilenode, n.nspname, c.relname "
@@ -284,6 +552,23 @@ def wrap(sql: str, rows: dict, rewrites: set, version: str) -> str:
            "execute format('insert into %%s select ($1).*, $2, now()', tg_argv[0]) using old, tg_op; "
            "return old; end $mig_fn$;" % fn]
     post = []
+    if keys:
+        pre += ["create temp table _mig_load (seq bigserial, tbl text, key jsonb, kind text, reason text, "
+                "overflow_id bigint) on commit drop;",
+                "create temp table _mig_cap (tbl text primary key, want bigint, n bigint) on commit drop;",
+                "insert into _mig_cap values %s;" % ", ".join("(%s, %d, 0)" % (_lit("%s.%s" % k), rows[k])
+                                                            for k in sorted(keys)),
+                LOAD_FN % {"fn": lfn}]
+        for (s, t), cols in sorted(keys.items()):
+            args = ", ".join(_lit(a) for a in ("%s.%s" % (s, t), "{%s}" % ",".join(cols), _q(s, t), load, version,
+                                                file))
+            pre += ["create trigger zzz_migrate_cap_m%s before insert on %s for each row execute function %s(%s);"
+                    % (version, _q(s, t), lfn, args),
+                    "create trigger zzz_migrate_seen_m%s after insert on %s for each row execute function %s(%s);"
+                    % (version, _q(s, t), lfn, args)]
+            post += ["drop trigger zzz_migrate_cap_m%s on %s;" % (version, _q(s, t)),
+                     "drop trigger zzz_migrate_seen_m%s on %s;" % (version, _q(s, t))]
+        post.append("drop function %s();" % lfn)
     for (s, t) in sorted(rows):
         bs, bt = backup_name(s, t, version)
         pre += ["create table %s (like %s);" % (_q(bs, bt), _q(s, t)),
@@ -295,7 +580,7 @@ def wrap(sql: str, rows: dict, rewrites: set, version: str) -> str:
                "from pg_stat_xact_user_tables;")
     post.append("drop function %s();" % fn)
     check = """do $mig_check$
-declare bad text := ''; r record; nb bigint;
+declare bad text := ''; r record; nb bigint; ni bigint;
 begin
   for r in select b.nspname, b.relname from _mig_before b left join pg_class c on c.oid = b.relid where c.oid is null loop
     bad := bad || format('dropped %%I.%%I; ', r.nspname, r.relname);
@@ -309,14 +594,26 @@ begin
            s.n_tup_upd + s.n_tup_del as changed
     from pg_stat_xact_user_tables s join _mig_before b on b.relid = s.relid left join _mig_stat0 z on z.relid = s.relid;
   create temp table _mig_tree on commit drop as
-    select d.sch, d.tbl, d.want, d.bsch, d.btbl, x.relid from %(declared)s,
+    select d.sch, d.tbl, d.want, d.bsch, d.btbl, d.ismax, x.relid from %(declared)s,
            lateral (select format('%%I.%%I', d.sch, d.tbl)::regclass::oid as relid
                     union select pt.relid from pg_partition_tree(format('%%I.%%I', d.sch, d.tbl)::regclass) pt) x;
-  for r in select d.sch, d.tbl, d.want, d.bsch, d.btbl, coalesce(sum(t.n), 0) as got, coalesce(sum(t.changed), 0) as changed
-           from (select distinct sch, tbl, want, bsch, btbl from _mig_tree) d
+  for r in select d.sch, d.tbl, d.want, d.bsch, d.btbl, d.ismax, coalesce(sum(t.n), 0) as got,
+                  coalesce(sum(t.changed), 0) as changed
+           from (select distinct sch, tbl, want, bsch, btbl, ismax from _mig_tree) d
            left join _mig_tree x on x.sch = d.sch and x.tbl = d.tbl left join _mig_touched t on t.relid = x.relid
-           group by d.sch, d.tbl, d.want, d.bsch, d.btbl loop
-    if r.got <> r.want then
+           group by d.sch, d.tbl, d.want, d.bsch, d.btbl, d.ismax loop
+    if r.ismax then
+      if r.got > r.want then
+        bad := bad || format('%%I.%%I touched %%s rows, declared at most %%s; ', r.sch, r.tbl, r.got, r.want);
+      end if;
+      if r.changed > 0 then
+        bad := bad || format('%%I.%%I is declared max (add-only) and had %%s rows updated or deleted; ', r.sch, r.tbl, r.changed);
+      end if;
+      execute 'select count(*) from _mig_load where tbl = $1 and kind = $2' into ni using r.sch || '.' || r.tbl, 'inserted';
+      if ni <> r.got then
+        bad := bad || format('%%I.%%I: the runner saw %%s of %%s inserted rows; ', r.sch, r.tbl, ni, r.got);
+      end if;
+    elsif r.got <> r.want then
       bad := bad || format('%%I.%%I touched %%s rows, declared %%s; ', r.sch, r.tbl, r.got, r.want);
     end if;
     execute format('select count(*) from %%I.%%I', r.bsch, r.btbl) into nb;
@@ -325,13 +622,21 @@ begin
     end if;
     if nb = 0 then execute format('drop table %%I.%%I', r.bsch, r.btbl); end if;
   end loop;
-  for r in select t.nspname, t.relname, t.n from _mig_touched t where t.n <> 0 and t.relid not in (select relid from _mig_tree) loop
+  for r in select t.nspname, t.relname, t.n from _mig_touched t where t.n <> 0 and t.relid not in (select relid from _mig_tree)
+           %(overflow)s loop
     bad := bad || format('%%I.%%I touched %%s rows, declared none; ', r.nspname, r.relname, r.n);
   end loop;
   if bad <> '' then
     raise exception 'supabase-migrate safety nets, rolled back: %%', bad;
   end if;
-end $mig_check$;""" % {"rw": rw, "declared": declared}
+end $mig_check$;""" % {"rw": rw, "declared": declared, "overflow": (
+        "and not coalesce(t.relid = to_regclass('public.load_overflow') and t.n = (select count(*) from _mig_load "
+        "where kind = 'overflow'), false)" if keys else "")}
+    if keys:
+        # The report is the transaction's last result: a temp table without ON COMMIT DROP outlives the commit for
+        # the one select after it, which the Management API returns as its response.
+        return ("\n".join(pre) + "\n-- the file\n" + sql.rstrip().rstrip(";") + ";\n-- the nets\n" + "\n".join(post)
+                + "\n" + check + "\n" + REPORT + "\ncommit;\nselect migrate_report from _mig_report;\n")
     return "\n".join(pre) + "\n-- the file\n" + sql.rstrip().rstrip(";") + ";\n-- the nets\n" + "\n".join(post) + "\n" + check + "\ncommit;\n"
 
 
@@ -354,6 +659,21 @@ def post(query: str, token: str, ref: str = PROJECT_REF) -> tuple[int, str]:
         return e.code, e.read().decode("utf-8", "replace")
 
 
+def load_report(body: str) -> dict:
+    """The add-only load's report (loaded, skipped, overflow) from the response: the transaction's last result, one
+    row with one column, migrate_report. Kept whole, never cut to the response's 4000 characters."""
+    try:
+        res = json.loads(body)
+        rows = res if isinstance(res, list) else [res]
+        for row in reversed(rows):
+            if isinstance(row, dict) and isinstance(row.get("migrate_report"), dict):
+                return row["migrate_report"]
+    except ValueError:
+        pass
+    return {"unread": "the response carried no migrate_report row; the load committed, and its skipped and overflow "
+                      "rows are not listed here: read public.load_overflow for this load's version"}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--trigger", required=True)
@@ -373,6 +693,8 @@ def main(argv=None) -> int:
         return 2
     rows, rewrites, why = declarations(sql)
     why = why or transaction_control(sql)
+    keys, why_max = insert_only(sql, max_tables(sql)) if not why else ({}, None)
+    why = why or why_max
     if why:
         print("refused: " + why)
         return 2
@@ -386,18 +708,29 @@ def main(argv=None) -> int:
                         "rewrites": sorted("%s.%s" % k for k in rewrites),
                         "backup_tables": {"%s.%s" % k: "%s.%s" % backup_name(k[0], k[1], version) for k in sorted(rows)},
                         "note": "a backup table with no rows is dropped; one that holds rows is the undo's source"}}
+    if keys:
+        receipt["nets"]["declared_max"] = {
+            "%s.%s" % k: {"max": rows[k], "key": list(c), "literal_rows": literal_rows(sql, k)}
+            for k, c in sorted(keys.items())}
+        receipt["nets"]["max_note"] = ("add-only: any count from 0 to the max loads; each skipped row is named with "
+                                       "its reason under load.skipped; rows past the max went to public.load_overflow, "
+                                       "never the live table, and are named under load.overflow")
     if a.dry:
+        for k in sorted(rows):
+            print("declared: %s.%s %s" % (k + ("max %d" % rows[k] if k in keys else "exactly %d" % rows[k],)))
         print(json.dumps(receipt, indent=1))
         if a.print_sql:
-            print(wrap(sql, rows, rewrites, version))
+            print(wrap(sql, rows, rewrites, version, keys, t["name"], t["file"]))
         return 0
     token = os.environ.get("SUPABASE_ACCESS_TOKEN", "")
     if not token.startswith("sbp_"):
         print("refused: SUPABASE_ACCESS_TOKEN is not a personal access token (sbp_)")
         return 2
     ref = project_ref(t)
-    status, body = post(wrap(sql, rows, rewrites, version), token, ref)
+    status, body = post(wrap(sql, rows, rewrites, version, keys, t["name"], t["file"]), token, ref)
     receipt.update(status=status, response=body[:4000])
+    if keys and status < 300:
+        receipt["load"] = load_report(body)
     if status < 300:
         lstatus, lbody = post(ledger_sql(version, t["name"], sql), token, ref)
         receipt.update(ledger_status=lstatus, ledger_response=lbody[:1000])

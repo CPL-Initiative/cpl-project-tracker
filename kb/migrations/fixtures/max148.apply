@@ -1,0 +1,3 @@
+# A fixture trigger for tests/migration_declared_rows_test.py; the workflow reads only kb/migrations/.apply.
+file=kb/migrations/fixtures/2026-12-01_s761_max148_fixture.sql
+name=s761_max148_fixture

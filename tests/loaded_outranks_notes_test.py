@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Loaded records outrank stale notes (S761, PR 1 of COBIx's plan; Sam, 2026-12-01: "Load, don't hold").
+
+Fixtures only, never the nightly live counts, so a load or a rebuild never moves these checks. The failure modes:
+  (1) a course loaded under a zero-padded code (Solano's ACCT 001 for COCI's ACCT 1) counted as missing, or two
+      distinct courses that fold to one key (ACCT 10 and ACCT 010 at one college) merged into one;
+  (2) a misfiled row (tenant_college_differs, control_number_conflict) counted as loaded: Cerritos read "in progress"
+      on East LA's PUBSERV 155 filed as its AUTO 205;
+  (3) a note deciding "stuck" beside loaded records, or a past-dated note printed as a promise;
+  (4) "Nothing needed for SLOs now" taken from a bare count instead of the scheduler's done/gap test; SDCCE and Santa
+      Barbara City pinned (addendum 2); a college with SLOs loaded left in elumen_live, laccd or blocked; a curated
+      next sentence that says "none loaded yet" or "load the reader".
+
+Run from repo root: python3 tests/loaded_outranks_notes_test.py
+"""
+import datetime as dt
+import importlib.util
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "kb"))
+import course_key as CK  # noqa: E402
+import loaded_outranks_notes as LO  # noqa: E402
+import _commons_data_live as L  # noqa: E402
+import _cor_still_needed as COR  # noqa: E402
+
+spec = importlib.util.spec_from_file_location("next_slo_colleges_t", os.path.join(ROOT, "scripts", "next_slo_colleges.py"))
+SCH = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(SCH)
+
+results = []
+
+
+def check(name, cond, detail=""):
+    results.append(bool(cond))
+    print(("PASS " if cond else "FAIL ") + name + ("" if cond or not detail else "  -- " + str(detail)[:400]))
+
+
+# (1) the key
+check("the fold drops leading zeros in each numeric run",
+      [CK.fold(CK.raw_key(c)) for c in ("ACCT 001", "ACCT010", "ACCT 100", "A01B02", "ESL 000", "MATH 1.05")]
+      == ["ACCT1", "ACCT10", "ACCT100", "A1B2", "ESL0", "MATH1.05"])
+k = CK.Keyer({"ACCT1", "ACCT2", "ACCT50"}, {"ACCT001", "ACCT002"})
+check("⭐ ACCT 1 and ACCT 001 are one course across the two sources (Solano)", k.key("ACCT1") == k.key("ACCT001") == "ACCT1")
+k = CK.Keyer({"ACCT10", "ACCT010", "BUS1"}, {"ACCT010"})
+check("⭐ a colliding pair in one source stays unfolded: ACCT 10 and ACCT 010 stay two courses, matched only exactly",
+      k.key("ACCT10") == "ACCT10" and k.key("ACCT010") == "ACCT010" and k.key("BUS01") == "BUS1", k.ambiguous)
+k = CK.Keyer({"ACCT1"}, {"ACCT1", "ACCT01"})
+check("a collision inside the outlines keeps those raw too, so neither stands in for the other",
+      k.key("ACCT01") == "ACCT01" and k.key("ACCT1") == "ACCT1")
+check("the Python fold is the SQL fold's own pattern", CK.FOLD_RE.pattern == CK.FOLD_PATTERN and CK.FOLD_PATTERN in CK.FOLD_SQL)
+
+# (1, 2) the live read over a fixture: Solano (zero-padded outlines), a collision, and a Cerritos whose only row is misfiled
+SOL, WV, CER, HAN = "Solano Community College", "West Valley College", "Cerritos College", "Allan Hancock College"
+progs = [{"college": n, "control_number": "P" + str(i), "status": "Active"} for i, n in enumerate((SOL, WV, CER, HAN))]
+courses = ([{"college": SOL, "program_control_number": "P0", "course_code": c, "course_control_number": c} for c in ("ACCT 1", "ACCT 2", "ACCT 50")]
+           + [{"college": WV, "program_control_number": "P1", "course_code": c, "course_control_number": c} for c in ("ACCT 10", "ACCT 010", "BUS 1")]
+           + [{"college": CER, "program_control_number": "P2", "course_code": c, "course_control_number": c} for c in ("AUTO 205", "AUTO 206")]
+           + [{"college": HAN, "program_control_number": "P3", "course_code": c, "course_control_number": c} for c in ("ART 1", "ART 2")])
+outs, i = [], 0
+for college, code, kind, flags in ((SOL, "ACCT 001", "slo", None), (SOL, "ACCT 002", "objective", ["missing_slos"]),
+                                   (WV, "ACCT010", "slo", None), (WV, "BUS 01", "slo", []),
+                                   (CER, "AUTO 205", "slo", ["tenant_college_differs"]),
+                                   (CER, "AUTO 206", "objective", ["control_number_conflict", "missing_slos"]),
+                                   (HAN, "ART 1", "slo", ["queue_verdict_stale"])):
+    i += 1
+    outs.append({"id": i, "college": college, "course_code": code, "kind": kind, "loaded_at": "2026-11-%02dT00:00:00Z" % i, "flags": flags})
+src = L.Fixture({"coci_college_programs": progs, "coci_program_courses": courses, "course_outcomes": outs,
+                 "program_requirement_records": [], "program_source_registry": []})
+resolve = L.resolver(ROOT)
+block = L.read(src, resolve)
+by = {resolve(n): block["colleges"].get(str(resolve(n))) for n in (SOL, WV, CER, HAN)}
+sol, wv, cer, han = (by[resolve(n)] for n in (SOL, WV, CER, HAN))
+check("the live read selects flags, and only the columns its guard allows", "flags" in L.OUTCOMES_QS and "flags" in L.COLUMN_READS["course_outcomes"])
+check("⭐ Solano: ACCT 001 and ACCT 002 meet ACCT 1 and ACCT 2 on Active programs",
+      sol["program_courses"]["active_courses"] == 3 and sol["outcomes"]["slo_courses_on_active"] == 1
+      and sol["outcomes"]["objective_courses_on_active"] == 1, sol["outcomes"])
+check("⭐ West Valley: the colliding ACCT 10 / ACCT 010 stay two courses; ACCT010 meets only itself; BUS 01 meets BUS 1",
+      wv["program_courses"]["active_courses"] == 3 and wv["outcomes"]["slo_courses_on_active"] == 2
+      and wv["program_courses"]["key_collisions"] == 1 and sol["program_courses"]["key_collisions"] == 0, (wv["program_courses"], wv["outcomes"]))
+check("⭐ GUARD: a Cerritos whose only rows are misfiled stays at 0 loaded (tenant_college_differs, control_number_conflict)",
+      cer["outcomes"]["slo_courses_on_active"] == 0 and cer["outcomes"]["objective_courses_on_active"] == 0
+      and cer["outcomes"]["slo_courses"] == 0, cer["outcomes"])
+check("a row with another flag (a batch flag) still counts as loaded", han["outcomes"]["slo_courses_on_active"] == 1, han["outcomes"])
+check("counts_toward_loaded names exactly the two misfiled flags",
+      not LO.counts_toward_loaded(["tenant_college_differs"]) and not LO.counts_toward_loaded(["x", "control_number_conflict"])
+      and LO.counts_toward_loaded(["queue_verdict_stale"]) and LO.counts_toward_loaded(None))
+
+# (3) precedence and dated notes
+check("⭐ state: a held note with loaded courses is progress; held with 0 loaded is stuck; all loaded is done",
+      LO.state([612, 613], 620, "held") == "progress" and LO.state([0, 0], 620, "held") == "stuck"
+      and LO.state([620, 620], 620, "held") == "done" and LO.state([0, 0], 620, None) == "progress"
+      and LO.state([0, 5], 620, "none") == "progress")
+mt = {"college": "Mt. San Antonio College", "note": "Sam asks Pedro about WebCMS on November 30. Its SLOs come from its SLO pages.",
+      "on": "2026-11-29"}
+check("⭐ a note whose date has passed with no outcome says so, never a past date as a promise",
+      LO.note_words(mt, dt.date(2026, 12, 1)).endswith(LO.PAST_WORDS) and LO.note_words(mt, dt.date(2026, 11, 30)) == mt["note"]
+      and LO.note_words(dict(mt, outcome="Pedro answered"), dt.date(2026, 12, 1)) == mt["note"])
+check("a note with no date stays as written", LO.note_words({"note": "North Orange district; Sam is trying it himself.", "on": "2026-11-29"},
+                                                           dt.date(2026, 12, 1)) == "North Orange district; Sam is trying it himself.")
+
+# (4) the shared done/gap test, and COR still needed over fixture live counts
+check("slo_standing: done at a zero gap, or where the outline prints none; else the gap",
+      SCH.slo_standing({"program_courses": {"active_courses": 10}, "outcomes": {"slo_courses_on_active": 10}})["done"]
+      and not SCH.slo_standing({"program_courses": {"active_courses": 10}, "outcomes": {"slo_courses_on_active": 9}})["done"]
+      and SCH.slo_standing({"program_courses": {"active_courses": 10}, "outcomes": {"slo_courses_on_active": 0}}, "x.json")["done"]
+      and SCH.slo_standing({}) is None)
+cer_st = SCH.slo_standing(cer)
+check("⭐ the Cerritos fixture's standing reads its whole Active list as the gap, never done",
+      cer_st and not cer_st["done"] and cer_st["gap"] == cer_st["of"] == 2, cer_st)
+check("SDCCE's page census says the outline prints no SLOs (kb/course_outcomes/sdcce_recall.json)",
+      SCH.prints_no_slos().get("san_diego_of_continuing_education") == "kb/course_outcomes/sdcce_recall.json")
+
+
+def lv(of, slo, obj, link):
+    return {"program_courses": {"active_courses": of}, "outcomes": {"slo_courses_on_active": slo, "objective_courses_on_active": obj},
+            "registry": {"course_outline_link": link}}
+
+
+FIX = [  # (id, name, slug, live)
+    (1, "San Diego College of Continuing Education", "san_diego_of_continuing_education", lv(267, 0, 191, True)),
+    (2, "Santa Barbara City College", "santa_barbara_city", lv(1397, 0, 0, False)),
+    (3, "Mt. San Antonio College", "mt_san_antonio", lv(1458, 917, 0, True)),
+    (4, "Antelope Valley College", "antelope_valley", lv(620, 612, 613, True)),
+    (5, "East Los Angeles College", "east_los_angeles", lv(816, 587, 593, False)),
+    (6, "Berkeley City College", "berkeley_city", lv(346, 183, 183, True)),
+    (7, "Lemoore College", "lemoore", lv(288, 0, 0, True)),
+    (8, "Los Angeles Valley College", "los_angeles_valley", lv(700, 0, 0, True)),
+    (9, "Norco College", "norco", lv(1080, 1080, 900, True)),
+    (10, "Riverside City College", "riverside_city", lv(1098, 990, 900, True)),
+]
+cols = [{"id": i, "name": n, "slug": s, "outcomes_file": None, "slo_queue": None} for i, n, s, _ in FIX]
+live = {"colleges": {str(i): v for i, _, _, v in FIX}, "statewide": {}}
+out = COR.status(ROOT, cols, live, outcomes={}, today="2026-12-01")
+where = {r["college"]: (g["id"], r) for g in out["groups"] for r in g["colleges"]}
+g = lambda n: where[n][0]
+row = lambda n: where[n][1]
+check("⭐ SDCCE: Nothing needed for SLOs now, and the row reads the outline prints none with its objectives",
+      g("San Diego College of Continuing Education") == "on_file"
+      and row("San Diego College of Continuing Education").get("note") == "SLOs: the outline prints none. Objectives: 191 of 267 Active.",
+      where.get("San Diego College of Continuing Education"))
+check("⭐ Santa Barbara City (0 of 1,397 live, its one row misfiled) is never on file, and no registry link is proposed for it",
+      g("Santa Barbara City College") not in ("on_file", "on_file_no_link", "on_file_gap")
+      and not any(p["college"] == "Santa Barbara City College" for p in out["proposed_registry"]), where.get("Santa Barbara City College"))
+check("⭐ GUARD: a college with loaded SLOs is never in elumen_live, laccd or blocked",
+      g("Antelope Valley College") == "on_file_gap" and g("East Los Angeles College") == "on_file_no_link"
+      and g("Berkeley City College") == "on_file_gap"
+      and all(gid not in ("elumen_live", "laccd", "blocked") for gid, r in where.values() if r["slo"]), {n: g(n) for n in where})
+check("colleges with no SLOs loaded keep their curated group (Lemoore in elumen_live, LA Valley in laccd)",
+      g("Lemoore College") == "elumen_live" and g("Los Angeles Valley College") == "laccd")
+check("a college that left a curated group carries the group it left and its gap",
+      row("Antelope Valley College").get("left") == "elumen_live" and row("Antelope Valley College")["gap"] == 8
+      and "8 Active-program courses still without SLOs." in row("Antelope Valley College")["note"])
+check("⭐ GUARD: on_file takes the scheduler's done test: every Active course covered is on_file, a gap is on_file_gap",
+      g("Norco College") == "on_file" and g("Riverside City College") == "on_file_gap"
+      and row("Riverside City College")["gap"] == 108, (g("Norco College"), g("Riverside City College")))
+mts = row("Mt. San Antonio College")
+check("⭐ Mt. San Antonio stays in Sam's group with its live figures and an outcome-not-recorded note",
+      g("Mt. San Antonio College") == "sam" and mts.get("figures") == "SLOs 917 of 1,458 Active; objectives 0."
+      and mts.get("note", "").endswith(LO.PAST_WORDS), mts)
+nexts = [gr.get("next") or "" for gr in out["groups"]]
+check("no next sentence says none loaded yet or load the reader", not any(re.search(r"none loaded yet|load the reader", n, re.I) for n in nexts),
+      [n for n in nexts if re.search(r"none loaded yet|load the reader", n, re.I)])
+
+print("%d of %d passed" % (sum(results), len(results)))
+sys.exit(0 if all(results) else 1)
