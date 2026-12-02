@@ -3,7 +3,9 @@
 //
 // WHAT THIS GUARDS (each a way a settled call would read as open, or a figure would count it twice):
 //   (R1) ⭐ with the 24 approved held-code saves waiting (kb/reference/rulings_waiting.json) and no live row, job 1
-//        reads 2 codes and 2 courses, with "21 more ruled Dec 1, waiting to apply" in its metric (the real files);
+//        reads 2 codes and 2 courses, with "N more ruled Dec 1, waiting to apply" in its metric (the real files). N
+//        was 21 when written; the nightly sync of 2026-12-02 (be0fd9d2) released 51 courses from the held list once
+//        #4057's saves landed, so N is read from the page and must equal the Detailed View's marked rows (S763);
 //   (R2) ⭐ a ruled row in Detailed View carries "Sam ruled Dec 1", linked to a source that passes safeHref, with the
 //        words "waiting for COBI to apply" while no live row matches;
 //   (R3) ⭐ once the live rows exist the entries read applied and the count does not move (no double subtraction);
@@ -77,8 +79,10 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
   /* (R1) the real files, no live row */
   let x = load("#commons");
   await x.M.boot(); await settle();
-  const want = "2 local codes; a decision frees 2 courses for an M-ID; 21 more ruled Dec 1, waiting to apply";
-  check("(R1) ⭐ job 1 reads 2 codes and 2 courses, 21 more ruled Dec 1 and waiting to apply", metric(x, "held") === want, metric(x, "held"));
+  const want = metric(x, "held");
+  const m1 = /^2 local codes; a decision frees 2 courses for an M-ID; (\d+) more ruled Dec 1, waiting to apply$/.exec(want || "");
+  const N = m1 ? Number(m1[1]) : -1;
+  check("(R1) ⭐ job 1 reads 2 codes and 2 courses, N more ruled Dec 1 and waiting to apply", N >= 1 && N <= 21, want);
   const R = x.w.CPL_COMMONS_RULINGS;
   check("(R1) every held entry reads waiting while no live row exists", R.list().filter((e) => e.job === "held").every((e) => e.state === "waiting") && R.list().length === RULINGS.rulings.length);
 
@@ -86,7 +90,7 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
   click(x, job(x, "held").querySelector(".cmf-job-dv"));
   await settle();
   const marks = Array.from(x.d.querySelectorAll("#cmf-bar .cmf-ruled"));
-  check("(R2) ⭐ the ruled rows in Detailed View carry Sam ruled Dec 1, waiting for COBI to apply", marks.length >= 21 && marks.every((m) => txt(m) === "Sam ruled Dec 1, waiting for COBI to apply."), marks.length + " " + txt(marks[0]));
+  check("(R2) ⭐ the ruled rows in Detailed View carry Sam ruled Dec 1, waiting for COBI to apply", marks.length === N && N >= 1 && marks.every((m) => txt(m) === "Sam ruled Dec 1, waiting for COBI to apply."), marks.length + " " + txt(marks[0]));
   check("(R2) ⭐ each marker links its source, and the link passes safeHref", marks.length && marks.every((m) => { const a = m.querySelector("a"); return a && safeHref(a.getAttribute("href")); }));
   const unruled = Array.from(x.d.querySelectorAll("#cmf-bar tbody tr[data-item]")).filter((tr) => !tr.querySelector(".cmf-ruled")).map((tr) => tr.getAttribute("data-item")).sort();
   check("(R2) the two rows with no ruling are CCSF's HLTH and Berkeley City's MMDI", unruled.join(",") === "HLTH,MMDI", unruled.join(","));
@@ -96,7 +100,7 @@ const click = (x, el) => { el.dispatchEvent(new x.w.MouseEvent("click", { bubble
   await x.M.boot(); await settle();
   const L = x.w.CPL_COMMONS_RULINGS.list();
   check("(R3) ⭐ with a live row for each key, every held entry reads applied", L.filter((e) => e.job === "held").every((e) => e.state === "applied"), L.filter((e) => e.state !== "applied").map((e) => e.item_key).join(","));
-  check("(R3) ⭐ the count does not move and the tail loses waiting", metric(x, "held") === "2 local codes; a decision frees 2 courses for an M-ID; 21 more ruled Dec 1", metric(x, "held"));
+  check("(R3) ⭐ the count does not move and the tail loses waiting", metric(x, "held") === "2 local codes; a decision frees 2 courses for an M-ID; " + N + " more ruled Dec 1", metric(x, "held"));
   check("(R5) a Business row is not the Accounting ruling: those entries stay waiting", L.filter((e) => e.job === "statewide").every((e) => e.state === "waiting"));
 
   /* (R4) every item ruled: the job leaves */

@@ -39,6 +39,7 @@ on:
       - "JS tests"
       - "Library — publish approved drafts"
       - "MAP Custom Report load (staging)"
+      - "MID outcomes compare (read-only)"
       - "My College public layer"
       - "Program source census"
       - "Repo size guard"

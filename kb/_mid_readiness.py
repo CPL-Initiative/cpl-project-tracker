@@ -25,14 +25,18 @@ THE GATE, three tests per M-ID:
      noncredit category (the export names none).
   2. The settled codes give the shape: one code, or a split along the codes. Both pass; the shape is what the dry run
      mints.
-  3. The outcomes comparison ran on the current reads: the newest kb/status/mid_outcomes_compare_<date>.json counts
-     the same rows the committed reads under kb/course_outcomes/ hold now (one copy of that reader: the compare's
-     outcome_rows_from_files). A strong or partial Split there holds the M-ID until a person answers it; no answer
+  3. The outcomes comparison ran on the current reads, judged per M-ID (PR 14 of COBIx's plan, S763): the newest
+     kb/status/mid_outcomes_compare_<date>.json saw outcome text for every member the committed reads under
+     kb/course_outcomes/ now give text (one copy of that reader: the compare's outcome_rows_from_files and
+     build_courses). A load at another college no longer holds this M-ID; a load that reaches one of its members does,
+     until the nightly compare runs. Before S763 the gate asked the whole row total to match, so every load held all.
+     KNOWN MISS: the rule sees only a member that newly has text. A member whose text was edited, or whose text was
+     removed, after the compare reads as current until the next compare runs (nightly and after each load). A strong or partial Split there holds the M-ID until a person answers it; no answer
      store exists yet, so every such split holds. Not enough text and a limited split pass: a missing SLO counts
      against no one, and an SLO never decides alone (Sam, 2026-11-09, on #2962).
 
 KEYS. Members come from unified_courses_members.js, rebuilt nightly in the current era, and the compare reads the same
-file, so a current compare shares its keys; a stale compare fails test 3 for every M-ID before any key is looked up.
+file, so a current compare shares its keys; a member's key is the compare's course_key (college, code).
 No stored id is compared, so kb/alias_chain.py has nothing to resolve here.
 
 SCOPES. A scope is every M-ID that holds a member under one college's local code. The first is AED at Cerritos
@@ -245,20 +249,28 @@ def sd_clean(name):
     return name
 
 
-def build(root=ROOT, members=None, members_at=None, reads_rows=None):
+def text_keys_seen(entry, comp):
+    """The course keys one compare record saw with outcome text (members_with_text rows start [college, code])."""
+    return {comp.course_key(r[0], r[1]) for r in (entry or {}).get("members_with_text") or [] if len(r) >= 2}
+
+
+def build(root=ROOT, members=None, members_at=None, reads_rows=None, reads_text=None):
     comp = _compare_module()
     if members is None:
         members, members_at = comp.load_members(root)
-    if reads_rows is None:
-        reads_rows = len(comp.outcome_rows_from_files(root)[0])
+    if reads_text is None:
+        rows_now = comp.outcome_rows_from_files(root)[0]
+        if reads_rows is None:
+            reads_rows = len(rows_now)
+        reads_text = {k for k, c in comp.build_courses(rows_now)[0].items() if c["lines"]}
     slugs, courses = load_slugs(root), load_courses(root)
     calls, state = load_calls(root), load_state(root)
     decisions, subject_map, nc_codes = sd.load(root), load_map(root), sd.nc_codes_table()
     cmp_path, cmp_doc = newest_compare(root)
     cmp_rows = compare_rows(cmp_doc)
-    current = bool(cmp_doc) and cmp_rows == reads_rows
     cmp_mids = (cmp_doc or {}).get("mids") or {}
 
+    stale_mids = 0
     scopes = {}
     for name, sc in SCOPES.items():
         in_scope = sorted(mid for mid, rows in members.items()
@@ -281,7 +293,12 @@ def build(root=ROOT, members=None, members_at=None, reads_rows=None):
                         held_codes[(sd_clean(x["college"]), split_code(x["code"])[0], status,
                                     detail.get("category") or "credit", detail.get("map"))] += 1
             subjects_ok = st["settled"] == len(rows)
-            entry = cmp_mids.get(mid) if current else None
+            raw = cmp_mids.get(mid)
+            missed = sorted({k for x in rows for k in [comp.course_key(x["college"], x["code"])] if k and k in reads_text}
+                            - text_keys_seen(raw, comp), key=str)
+            current = bool(cmp_doc) and not missed
+            stale_mids += 0 if current else 1
+            entry = raw if current else None
             cls, level = (entry or {}).get("cls"), (entry or {}).get("level")
             outcomes_hold = bool(entry) and cls == "Split" and level in SPLIT_HOLDS
             reasons = []
@@ -289,7 +306,8 @@ def build(root=ROOT, members=None, members_at=None, reads_rows=None):
                 if st[h]:
                     reasons.append("%d %s" % (st[h], h))
             if not current:
-                reasons.append("the outcomes comparison has not run on the current reads")
+                reasons.append("the outcomes comparison has not run on the current reads"
+                               + (" (%d member%s read since)" % (len(missed), "" if len(missed) == 1 else "s") if missed else ""))
             elif outcomes_hold:
                 reasons.append("a %s outcomes split waits on a person's answer" % level)
             ready = subjects_ok and current and not outcomes_hold
@@ -325,7 +343,8 @@ def build(root=ROOT, members=None, members_at=None, reads_rows=None):
                   "that course, a person's save for that college's code (noncredit under its own category), a person's "
                   "statewide filing, a noncredit course's COCI category code, or the code's statewide call at 90% or more",
                   "the settled codes give one code or a split along the codes; both pass",
-                  "the outcomes comparison ran on the current reads, and no strong or partial split waits on an answer"],
+                  "the outcomes comparison saw every member the reads now give text (per M-ID), and no strong or "
+                  "partial split waits on an answer"],
         "_sources": {"members": "unified_courses_members.js generated %s" % members_at,
                      "courses": COURSES_DIR.replace(os.sep, "/") + "/<slug>.json",
                      "decisions": sd.STATUS.replace(os.sep, "/"),
@@ -333,7 +352,8 @@ def build(root=ROOT, members=None, members_at=None, reads_rows=None):
                      "calls": CALLS.replace(os.sep, "/"), "confident_from": CONFIDENT,
                      "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
                      "outcomes_compare": cmp_path, "outcomes_compare_rows": cmp_rows,
-                     "outcomes_reads_rows": reads_rows, "outcomes_current": current},
+                     "outcomes_reads_rows": reads_rows, "outcomes_current": bool(cmp_doc) and not stale_mids,
+                     "outcomes_stale_mids": stale_mids},
         "scopes": scopes,
     }
 
@@ -341,9 +361,9 @@ def build(root=ROOT, members=None, members_at=None, reads_rows=None):
 def summary(doc):
     lines = []
     s = doc["_sources"]
-    lines.append("outcomes compare %s: %d rows against %d in the reads (%s)" % (
-        s["outcomes_compare"], s["outcomes_compare_rows"], s["outcomes_reads_rows"],
-        "current" if s["outcomes_current"] else "not current"))
+    lines.append("outcomes compare %s: %d rows against %d in the reads; %d scope M-IDs read since it ran" % (
+        s["outcomes_compare"], s["outcomes_compare_rows"], s["outcomes_reads_rows"] or 0,
+        s.get("outcomes_stale_mids") or 0))
     for name, sc in doc["scopes"].items():
         lines.append("%s (%s %s): %d M-IDs, %d ready, %d held; %d members %s; %d M-IDs fully settled" % (
             name, sc["college"], sc["code"], sc["mids"], sc["ready"], sc["held"], sc["members"],

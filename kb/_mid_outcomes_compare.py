@@ -63,6 +63,8 @@ import math
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from collections import Counter, defaultdict
 
@@ -261,7 +263,30 @@ def _get_page(endpoint, key, start, page):
     return got or [], int(total) if total.isdigit() else None
 
 
-def outcome_rows_live(get_page=None, env=None):
+# A page retries on a 5xx or a timeout only (COBIx on #4069, S763: about half of the live reads on 2026-12-02 hit one
+# transient HTTP 500 across ~86 pages). A 4xx, a short read or a missing count still stops the run.
+RETRY_WAITS = (5, 15, 45)
+
+
+def _retryable(err):
+    if isinstance(err, urllib.error.HTTPError):
+        return 500 <= err.code < 600
+    return isinstance(err, (TimeoutError, urllib.error.URLError, ConnectionError))
+
+
+def get_page_retrying(get_page, endpoint, key, start, page, waits=RETRY_WAITS, sleep=time.sleep):
+    """get_page with up to len(waits) retries on a 5xx or a timeout, waiting each listed number of seconds."""
+    for i in range(len(waits) + 1):
+        try:
+            return get_page(endpoint, key, start, page)
+        except Exception as err:  # noqa: BLE001 - re-raised below unless it is a transient fault
+            if i == len(waits) or not _retryable(err):
+                raise
+            print("page at %d: %s; retry %d of %d in %ds" % (start, err, i + 1, len(waits), waits[i]), file=sys.stderr)
+            sleep(waits[i])
+
+
+def outcome_rows_live(get_page=None, env=None, sleep=time.sleep):
     """course_outcomes through PostgREST with the anon key only (the table grants select to anon,
     chatbox/supabase_course_outcomes.sql), Range-paginated; the newest read_run per college, code and kind.
     A missing key or a read short of the table's exact count stops the run: it never falls back to the committed
@@ -276,7 +301,7 @@ def outcome_rows_live(get_page=None, env=None):
                 "source_url&order=id.asc")
     rows, start, page, total = [], 0, 1000, None
     while True:
-        got, n = get_page(endpoint, key, start, page)
+        got, n = get_page_retrying(get_page, endpoint, key, start, page, sleep=sleep)
         total = n if n is not None else total
         rows.extend(got)
         if not got or len(got) < page:

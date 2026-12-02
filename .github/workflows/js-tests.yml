@@ -1693,10 +1693,15 @@ jobs:
         if: matrix.shard == 6
         run: python3 tests/mid_outcomes_compare_test.py
       # The re-mint readiness count (S709, #3655) by the draft gate d-remint-ready-gate-draft-s707: the subject map
-      # alone settles nothing, a stale compare holds every M-ID, a strong or partial split holds. Pure-stdlib python.
+      # alone settles nothing, a compare that missed a member's new text holds that M-ID (per M-ID since PR 14, S763),
+      # a strong or partial split holds. Pure-stdlib python.
       - name: Re-mint readiness (the draft gate)
         if: matrix.shard == 1
         run: python3 tests/mid_readiness_test.py
+      # PR 14 (S763): the compare runs nightly and after each outcomes load, and the tree keeps its newest report only.
+      - name: MID outcomes compare publish (keep the newest, the schedule)
+        if: matrix.shard == 1
+        run: python3 tests/mid_outcomes_compare_publish_test.py
       # The scope re-mint dry run (S710, #3655): a ready M-ID takes its settled code and that code's discipline,
       # never onto a vacated or SkyView-drawn slot; a cross-listed pair stays; a split across courses is held.
       - name: Scope re-mint dry run (the ready M-IDs)
