@@ -67,7 +67,7 @@ GitHub repo folder: `cpl-project-tracker/`
 
 ### Environment Variables (encrypted in Cloudflare dashboard)
 - `ANTHROPIC_API_KEY` — for Claude API proxy (Custom Reports)
-- `SCRAPE_SECRET` — shared secret for scrape endpoint (currently `CPL_SCRAPE_2026`)
+- `SCRAPE_SECRET` — shared secret for scrape endpoint (currently `$CPL_SCRAPE_SECRET`)
 
 ### Endpoints
 
@@ -215,7 +215,7 @@ The user pushes via **GitHub Desktop** (git is not on PATH in their terminal). S
 A Cowork scheduled task named `cpl-dashboard-scraper` runs daily at 7:06 AM.
 
 ### Task Steps
-1. Scrape live metrics via the Cloudflare Worker (`GET /scrape?secret=CPL_SCRAPE_2026`)
+1. Scrape live metrics via the Cloudflare Worker (`GET /scrape?secret=$CPL_SCRAPE_SECRET`)
 2. Save response to `live_metrics.json`
 3. Run the Python pipeline (`python3 excel_to_dashboard.py`)
 4. Copy updated files to the GitHub repo folder (with CPL_Dashboard.html → index.html rename)

@@ -17810,8 +17810,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 713,
+   "count": 714,
    "docs": [
+    {
+     "created": "2026-12-02",
+     "governs": [],
+     "n": 764,
+     "path": "docs/session_764_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 764 handoff (from S763 SkyNoddy, 2026-12-02: PR 14 and PR 20 live, the dormancy audit, hunt rows ruled and built)",
+     "type": null,
+     "updated": "2026-12-02"
+    },
     {
      "created": "2026-12-02",
      "governs": [],
@@ -29566,5 +29580,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1620
+ "total": 1621
 }

@@ -91,7 +91,7 @@ DESC_PATH = re.compile(r"course[-_ ]?descriptions?", re.I)
 # a credit certificate's word never stands for a noncredit certificate of completion or competency.
 _ABBR_END = r"(?=\s*(?:$|[),;:.\]]|(?i:degree)\b|-\s*(?![Tt]\b)))"
 AWARD_WORDS = {
-    "adt": re.compile(r"(?i:\bfor\s+transfer\b|\b(?:aa|as)\s?-\s?t\b|\ba\.\s?[as]\.\s?-\s?t\b|\ba[as]t\b|\btransfer\s+degree\b)"),
+    "adt": re.compile(r"(?i:\bfor\s+transfer\b|\badt\b|\b(?:aa|as)\s?-\s?t\b|\ba\.\s?[as]\.\s?-\s?t\b|\ba[as]t\b|\btransfer\s+degree\b)"),
     "as": re.compile(r"(?i:associate\s+(?:in|of)\s+science)(?!\s+(?i:degree\s+)?(?i:for\s+transfer))"
                      r"|\bA\.\s?S\.(?!\s?-\s?T)|\bAS\b" + _ABBR_END),
     "aa": re.compile(r"(?i:associate\s+(?:in|of)\s+arts)(?!\s+(?i:degree\s+)?(?i:for\s+transfer))"
@@ -109,13 +109,13 @@ NAV_LINE = re.compile(r"\s>\s|\u00bb|\u203a")   # a breadcrumb ("Home > Degrees 
 HEADING_FILLER = STOP | {
     "degrees", "certificates", "achievement",
     "accomplishment", "completion", "competency", "proficiency", "recognition", "transfer", "as", "aa", "ast", "aat",
-    "ba", "bs", "bachelor", "baccalaureate", "noncredit", "credit", "cert", "coa", "ca", "major", "programs", "requirements",
+    "ba", "bs", "bachelor", "baccalaureate", "noncredit", "credit", "adt", "cert", "coa", "ca", "major", "programs", "requirements",
     "required", "units", "unit", "total", "fall", "spring", "summer", "catalog", "year", "code", "home", "overview",
 }
 AWARD_PHRASE = re.compile(r"\bassociates?\s+(?:in|of)\s+(?:science|arts)\b|\bassociates?\s+degree\b"
                           r"|\bbachelors?\s+of\s+(?:science|arts)\b")
 AWARD_TOKENS = {"degree", "certificate", "achievement", "accomplishment", "completion",
-                "competency", "proficiency", "transfer", "as", "aa", "ast", "aat", "ba", "bs", "bachelor",
+                "competency", "proficiency", "transfer", "as", "aa", "ast", "aat", "adt", "ba", "bs", "bachelor",
                 "baccalaureate", "noncredit", "cert", "coa", "ca"}
 TOKEN = re.compile(r"[a-z0-9]+")
 # pypdf keeps a PDF's typographic ligatures, so a line can print "Certiﬁcate" with U+FB01, and no award pattern reads
@@ -426,9 +426,13 @@ def _sister_words(seg: str, words: list[str], title: str | None) -> bool:
     if not all(plain(t, lead=True) for t in toks[:start]) or not all(
             plain(t) for k, t in enumerate(toks[start:end + 1], start) if k not in at):
         return True
-    awarded = option = False
+    awarded = option = coded = False
     for t in toks[end + 1:]:
-        if t in AWARD_TOKENS:
+        if awarded and PROGRAM_CODE.match(t):
+            coded = True      # the catalog's own code for the program ("- MAA494/C"), never a sister's name
+        elif coded and len(t) == 1:
+            pass              # the code's suffix ("/C")
+        elif t in AWARD_TOKENS:
             awarded, option = True, False
         elif t in ":-\u2013\u2014":
             option = awarded or option
@@ -439,12 +443,26 @@ def _sister_words(seg: str, words: list[str], title: str | None) -> bool:
     return False
 
 
+# S764 (the S763 night's three held colleges; COBIx, 2026-12-02 6:35 AM PT). Rule A refused 80 right pages and no
+# wrong one, on three forms a heading prints its award in:
+#   Citrus heads a transfer degree "ADT in Sociology" (30830, 30877, 30937): "ADT" is the transfer degree's word.
+#   Moreno Valley ends a heading with the catalog's code, "Administration and Information Systems - Associate of Arts
+#   Degree - MAA494/C" (30165, 30166): a code after the award is no sister's name, and adds no length (PROGRAM_CODE).
+#   Hartnell's Coursedog tab titles itself by the program's code, "CT.AGR Program" (03539, 17977): the code's prefix
+#   (NCCT., CT., AS., AA., AST., AAT.) is the award (CD_AWARD_CODE), read only for the program's own kind.
+PROGRAM_CODE = re.compile(r"^[a-z]{2,4}\d{3,}[a-z]?$")
+CODE_TAIL = re.compile(r"\s[-\u2013\u2014]\s*[a-z]{2,4}\d{3,}[a-z]?(?:/(?:[a-z]{2,4}\d{3,})?[a-z]?)?\s*$", re.I)
+CD_AWARD_CODE = re.compile(r"(?:^|\s)(NCCT|CT|AS|AA|AST|AAT)\.[A-Z0-9]{2,}\b")
+CD_AWARD_KIND = {"ncct": "noncredit", "ct": "coa", "as": "as", "aa": "aa", "ast": "adt", "aat": "adt"}
+
+
 def _prints_title(line: str, words: list[str], title_len: int, toc_ok: bool = False,
                   level: str | None = None, title: str | None = None) -> bool:
     if not toc_ok and TOC_LINE.search(line):
         return False
     seg = _segment(line, words)
-    if not (all(re.search(r"\b" + re.escape(w), seg) for w in words) and len(seg) <= title_len + HEADING_SLACK):
+    span = len(CODE_TAIL.sub("", ACRONYM.sub("", seg)).rstrip())   # a trailing program code and "(ADT)" add no words
+    if not (all(re.search(r"\b" + re.escape(w), seg) for w in words) and span <= title_len + HEADING_SLACK):
         return False
     if title is not None and _sister_words(seg, words, title):
         return False
@@ -472,6 +490,9 @@ def heading_line(lines: list[str], title: str | None, award: str | None) -> int:
     tlen, level = len(title or ""), _level(title)
 
     def names_award(x: str) -> bool:
+        cd = CD_AWARD_CODE.search(x or "")
+        if cd and not NAV_LINE.search(x):
+            return CD_AWARD_KIND[cd.group(1).lower()] == ("coa" if arx is AWARD_WORDS["coa"] else kind)
         if not x or NAV_LINE.search(x) or not arx.search(x):
             return False
         if kind in ("as", "aa") and AWARD_WORDS["adt"].search(x):

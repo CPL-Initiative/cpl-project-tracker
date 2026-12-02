@@ -101,7 +101,7 @@ scraping proved unreliable.
 
 **Env vars (encrypted in Cloudflare dashboard)**
 - `ANTHROPIC_API_KEY` — for Claude API proxy (Custom Reports)
-- `SCRAPE_SECRET` — shared secret for scrape endpoint (currently `CPL_SCRAPE_2026`)
+- `SCRAPE_SECRET` — shared secret for scrape endpoint (currently `$CPL_SCRAPE_SECRET`)
 
 **Endpoints**
 - `POST /` — proxies to `https://api.anthropic.com/v1/messages`. CORS restricted
