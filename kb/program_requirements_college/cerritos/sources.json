@@ -7203,15 +7203,38 @@
   "title": "Philosophy",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/philosophy-aa-t/",
+   "title": "Cerritos College Academic Catalog",
+   "h1": "Academic Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 16000,
+  "text_truncated": true,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 142 of 263 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/philosophy-aa-t/",
+    "title": "Cerritos College Academic Catalog",
+    "h1": "",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 57,
+   "below_floor": "the matcher found 150 of 263 closed-list programs on their own page, 0 on another program's and 0 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -7323,12 +7346,30 @@
   "title": "Political Science",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.438,
+  "codes_found": [
+   "ETHN280",
+   "ETHN281",
+   "ETHN282",
+   "POL280",
+   "POLSC1000",
+   "STATC1000",
+   "STATC1000E"
+  ],
+  "source": {
+   "url": "https://cerritos-public.courseleaf.com/degrees-certificates-courses/degrees-certificates-programs-majors/political-science-aa-t/",
+   "title": "Cerritos College Academic Catalog",
+   "h1": "Academic Catalog",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 16,
-  "text_chars": 0
+  "text_chars": 4506,
+  "text_truncated": false
  },
  {
   "control_number": "32489",

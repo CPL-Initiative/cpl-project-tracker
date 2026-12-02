@@ -5441,15 +5441,38 @@
   "title": "Law, Public Policy, and Society",
   "award": "A.A- T Degree",
   "shape": "adt",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.vcccd.edu/ventura/programs-courses/political-science/law-public-policy-and-society-aat/",
+   "title": "Law, Public Policy, and Society, Associate in Arts for Transfer < Ventura College",
+   "h1": "2026-2027\nAcademic Catalog",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 13754,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 148 of 161 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.vcccd.edu/ventura/programs-courses/political-science/law-public-policy-and-society-aat/",
+    "title": "Law, Public Policy, and Society, Associate in Arts for Transfer < Ventura College",
+    "h1": "",
+    "awards": [
+     "adt"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 89,
+   "below_floor": "the matcher found 154 of 161 closed-list programs on their own page, 0 on another program's and 11 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {
@@ -5523,15 +5546,38 @@
   "title": "Precision Machining Essentials",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.vcccd.edu/ventura/programs-courses/manufacturing-technology/precision-machining-essentials-cocn/",
+   "title": "Precision Machining Essentials (Noncredit), Certificate of Completion < Ventura College",
+   "h1": "2026-2027\nAcademic Catalog",
+   "text_from": "innerText+tabs",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 7006,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 148 of 161 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://catalog.vcccd.edu/ventura/programs-courses/manufacturing-technology/precision-machining-essentials-cocn/",
+    "title": "Precision Machining Essentials (Noncredit), Certificate of Completion < Ventura College",
+    "h1": "",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 89,
+   "below_floor": "the matcher found 154 of 161 closed-list programs on their own page, 0 on another program's and 11 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {

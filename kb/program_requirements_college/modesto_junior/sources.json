@@ -1082,12 +1082,45 @@
   "title": "Animal Science",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.458,
+  "codes_found": [
+   "AG115",
+   "AG249",
+   "AG259A",
+   "AG259B",
+   "AG259C",
+   "AG259D",
+   "AGEC200",
+   "AGEC210",
+   "AGEC220",
+   "AGEC225",
+   "AGM200",
+   "AGM235",
+   "ANSC200",
+   "ANSC201",
+   "ANSC202",
+   "ANSC203",
+   "ANSC207",
+   "ANSC214",
+   "ANSC215",
+   "ANSC230",
+   "NR200",
+   "PLSC200"
+  ],
+  "source": {
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/animal-science-mjc-fall-2025",
+   "title": "Animal Science",
+   "h1": "Animal Science",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   }
+  },
   "listed": 48,
-  "text_chars": 0
+  "text_chars": 3617,
+  "text_truncated": false
  },
  {
   "control_number": "08018",
@@ -2772,15 +2805,36 @@
   "title": "Computer Network Technician",
   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/computer-network-technician-mjc-fall-2026",
+   "title": "Computer Network Technician",
+   "h1": "Computer Network Technician",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0,
+  "text_chars": 2222,
+  "text_truncated": false,
   "catalog_lookup": {
-   "result": "not_searched",
-   "why": "the matcher found 150 of 186 closed-list programs on their own page, 0 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+   "result": "found",
+   "page": {
+    "url": "https://mjc.elumenapp.com/catalog/2026-2027/program/computer-network-technician-mjc-fall-2026",
+    "title": "Computer Network Technician",
+    "h1": "Computer Network Technician",
+    "awards": [],
+    "award": "unprinted",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 83,
+   "below_floor": "the matcher found 158 of 187 closed-list programs on their own page, 0 on another program's and 2 off their own page (the old floor: 80% of at least 10, none false)"
   }
  },
  {

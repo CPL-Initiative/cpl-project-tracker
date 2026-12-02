@@ -1,0 +1,199 @@
+{
+ "college": "Fullerton College",
+ "control_number": "40655",
+ "shape": "certificate",
+ "title": "Automotive Manual Drive Train",
+ "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+ "source_url": "https://catalog.nocccd.edu/fullerton-college/degrees-certificates/automotive-technology/automotive-manual-drive-train-certificate/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7589,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7589,
+    "output_tokens": 946,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 946,
+  "output_tokens_details": {
+   "thinking_tokens": 223
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.04928,
+ "ms": 8488,
+ "seconds": 9.2,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 4,
+   "codes": [
+    "AUTO130F",
+    "AUTO140F",
+    "AUTO160F",
+    "AUTO195F"
+   ],
+   "flagged": [
+    "AUTO130F",
+    "AUTO140F",
+    "AUTO160F",
+    "AUTO195F"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    20.0,
+    20.0
+   ],
+   "stated": [
+    20.0,
+    20.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Automotive Manual Drive Train Certificate",
+   "measure": "units",
+   "total_units": {
+    "min": 20,
+    "max": 20
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Identify and practice safe work habits when using tools and equipment in an automotive repair shop",
+    "Inspect, identify, and repair vehicle malfunctions following manufacturer specifications and procedures.",
+    "Using a vehicle repair order, explain and record vehicle inspection and repair procedures performed in compliance with automotive industry standards.",
+    "Perform a wide array of preventative maintenance, service, and repair procedures related to manual transmissions, manual transaxles, clutch systems, drivelines, and differentials."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses (20 units)",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 20,
+     "max": 20
+    },
+    "courses": [
+     {
+      "code": "AUTO 130 F",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 140 F",
+      "units": 8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 160 F",
+      "units": 5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "AUTO 195 F",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed list is empty; all courses recorded as catalog additions.",
+   "Outcome labels 'OUTCOME 1:' etc. were removed; outcome 1 is printed without a final period and is copied as printed.",
+   "The description names workplaces (new car dealerships, specialty repair shops, franchise automotive repair facilities) rather than careers or job titles, so careers is left empty; a reviewer may wish to check this.",
+   "Course titles mention former codes (e.g., formerly AUTO 060 F); only the current codes are recorded."
+  ]
+ },
+ "extracted_run": "46828853894",
+ "catalog_year": "2026-2027"
+}

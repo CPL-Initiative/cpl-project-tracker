@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 184,
  "with_closed_list": 178,
- "started": "2026-11-27T07:04:56Z",
+ "started": "2026-12-02T06:22:35Z",
  "scope": "/ventura/",
  "sitemap": {
   "url": "https://catalog.vcccd.edu/sitemap.xml",
@@ -27,18 +27,39 @@
  "catalog_lookup": {
   "self_test": {
    "tested": 161,
-   "hits": 148,
-   "recall": 0.919,
+   "hits": 154,
+   "recall": 0.957,
    "false": 0,
-   "false_off_own": 5,
-   "false_no_claims": 5,
+   "false_off_own": 11,
+   "false_no_claims": 11,
    "shared": 12,
    "false_matches": [
+    {
+     "control_number": "06947",
+     "title": "Accounting",
+     "award": "A.S. Degree",
+     "page": "https://catalog.vcccd.edu/ventura/programs-courses/accounting/",
+     "h1": ""
+    },
+    {
+     "control_number": "20560",
+     "title": "Accounting",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://catalog.vcccd.edu/ventura/programs-courses/accounting/",
+     "h1": ""
+    },
     {
      "control_number": "31362",
      "title": "Early Childhood Education",
      "award": "A.S. T Degree",
      "page": "https://catalog.vcccd.edu/ventura/programs-courses/early-childhood-education/",
+     "h1": ""
+    },
+    {
+     "control_number": "31437",
+     "title": "Art History",
+     "award": "A.A- T Degree",
+     "page": "https://catalog.vcccd.edu/ventura/programs-courses/art-history/",
      "h1": ""
     },
     {
@@ -67,15 +88,57 @@
      "title": "Chemistry",
      "award": "A.S. Degree",
      "page": "https://catalog.vcccd.edu/ventura/programs-courses/chemistry/",
+     "h1": ""
+    },
+    {
+     "control_number": "46415",
+     "title": "Medical Interpretation in Spanish (Noncredit)",
+     "award": "Noncredit program",
+     "page": "https://catalog.vcccd.edu/ventura/programs-courses/spanish/medical-interpretation-cocn/",
+     "h1": ""
+    },
+    {
+     "control_number": "46417",
+     "title": "Spanish for Medical Personnel",
+     "award": "Noncredit program",
+     "page": "https://catalog.vcccd.edu/ventura/programs-courses/spanish/spanish-medical-personnel-cocn/",
+     "h1": ""
+    },
+    {
+     "control_number": "46481",
+     "title": "Art History",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "page": "https://catalog.vcccd.edu/ventura/programs-courses/art-history/",
      "h1": ""
     }
    ],
    "no_claims_matches": [
     {
+     "control_number": "06947",
+     "title": "Accounting",
+     "award": "A.S. Degree",
+     "page": "https://catalog.vcccd.edu/ventura/programs-courses/accounting/",
+     "h1": ""
+    },
+    {
+     "control_number": "20560",
+     "title": "Accounting",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "page": "https://catalog.vcccd.edu/ventura/programs-courses/accounting/",
+     "h1": ""
+    },
+    {
      "control_number": "31362",
      "title": "Early Childhood Education",
      "award": "A.S. T Degree",
      "page": "https://catalog.vcccd.edu/ventura/programs-courses/early-childhood-education/",
+     "h1": ""
+    },
+    {
+     "control_number": "31437",
+     "title": "Art History",
+     "award": "A.A- T Degree",
+     "page": "https://catalog.vcccd.edu/ventura/programs-courses/art-history/",
      "h1": ""
     },
     {
@@ -105,78 +168,163 @@
      "award": "A.S. Degree",
      "page": "https://catalog.vcccd.edu/ventura/programs-courses/chemistry/",
      "h1": ""
+    },
+    {
+     "control_number": "46415",
+     "title": "Medical Interpretation in Spanish (Noncredit)",
+     "award": "Noncredit program",
+     "page": "https://catalog.vcccd.edu/ventura/programs-courses/spanish/medical-interpretation-cocn/",
+     "h1": ""
+    },
+    {
+     "control_number": "46417",
+     "title": "Spanish for Medical Personnel",
+     "award": "Noncredit program",
+     "page": "https://catalog.vcccd.edu/ventura/programs-courses/spanish/spanish-medical-personnel-cocn/",
+     "h1": ""
+    },
+    {
+     "control_number": "46481",
+     "title": "Art History",
+     "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+     "page": "https://catalog.vcccd.edu/ventura/programs-courses/art-history/",
+     "h1": ""
     }
    ],
    "searches": false,
+   "score": 89,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 6,
   "by_result": {
-   "not_searched": 6
+   "not_matched": 4,
+   "found": 2
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
-   {
-    "control_number": "37831",
-    "title": "Innovative Cognitive Achievement Network/Journey Overcoming Barriers (ICAN-JOB)",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 148 of 161 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "41927",
-    "title": "English as a Second Language - Level 2: Intermediate",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 148 of 161 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "41990",
-    "title": "English as a Second Language - Level 1: Beginning",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 148 of 161 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
-   },
+  "found": 2,
+  "found_active": 2,
+  "found_pages": 2,
+  "found_programs": [
    {
     "control_number": "44557",
     "title": "Law, Public Policy, and Society",
     "award": "A.A- T Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 148 of 161 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.vcccd.edu/ventura/programs-courses/political-science/law-public-policy-and-society-aat/",
+    "h1": "",
+    "page_title": "Law, Public Policy, and Society, Associate in Arts for Transfer < Ventura College",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
    },
    {
     "control_number": "44818",
     "title": "Precision Machining Essentials",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 148 of 161 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://catalog.vcccd.edu/ventura/programs-courses/manufacturing-technology/precision-machining-essentials-cocn/",
+    "h1": "",
+    "page_title": "Precision Machining Essentials (Noncredit), Certificate of Completion < Ventura College",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "37831",
+    "title": "Innovative Cognitive Achievement Network/Journey Overcoming Barriers (ICAN-JOB)",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://catalog.vcccd.edu/ventura/programs-courses/educational-assistance-center/ican-job-coc/, https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/ican-job-cocn/"
+   },
+   {
+    "control_number": "41927",
+    "title": "English as a Second Language - Level 2: Intermediate",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://catalog.vcccd.edu/ventura/programs-courses/english-second-language/english-as-a-second-language-intermediate-cocy-noncredit/, https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/english-as-a-second-language-intermediate-cocy-noncredit/"
+   },
+   {
+    "control_number": "41990",
+    "title": "English as a Second Language - Level 1: Beginning",
+    "award": "Noncredit program",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "two pages name it: https://catalog.vcccd.edu/ventura/programs-courses/english-second-language/english-as-a-second-language-beginning-cocy-noncredit/, https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/english-as-a-second-language-beginning-cocy-noncredit/"
    },
    {
     "control_number": "45741",
     "title": "Chicana/o Studies",
     "award": "A.A- T Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 148 of 161 closed-list programs on their own page, 0 on another program's and 5 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 150,
+   "right": 136,
+   "wrong": 2,
+   "not_found": 12,
+   "recall": 0.907,
+   "wrongs": [
+    {
+     "control_number": "33842",
+     "title": "Architectural Science",
+     "award": "A.S. Degree",
+     "found": "https://catalog.vcccd.edu/ventura/programs-courses/architecture/architectural-science-as/",
+     "read_from": "https://catalog.vcccd.edu/ventura/programs-courses/architecture/architectural-design-as/"
+    },
+    {
+     "control_number": "45199",
+     "title": "Intercollegiate Athletics: 2-Year",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://catalog.vcccd.edu/ventura/programs-courses/intercollegiate-athletics/2-year-coa/",
+     "read_from": "https://catalog.vcccd.edu/ventura/programs-courses/intercollegiate-athletics/1-year-coa/"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "33842",
+     "title": "Architectural Science",
+     "award": "A.S. Degree",
+     "found": "https://catalog.vcccd.edu/ventura/programs-courses/architecture/architectural-science-as/",
+     "read_from": "https://catalog.vcccd.edu/ventura/programs-courses/architecture/architectural-design-as/"
+    },
+    {
+     "control_number": "45199",
+     "title": "Intercollegiate Athletics: 2-Year",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://catalog.vcccd.edu/ventura/programs-courses/intercollegiate-athletics/2-year-coa/",
+     "read_from": "https://catalog.vcccd.edu/ventura/programs-courses/intercollegiate-athletics/1-year-coa/"
+    }
+   ],
+   "raw_wrong": 2,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 91,
+   "filed": 2,
+   "unfiled": {}
+  }
  },
  "loads": 298,
- "seconds": 1461.7,
- "found": 174,
+ "seconds": 1540.6,
+ "found": 176,
  "by_method": {
-  "no_closed_list": 6,
+  "catalog_lookup": 2,
+  "no_closed_list": 4,
   "page_claimed": 4,
   "sitemap_page": 174
  },
@@ -257,72 +405,37 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/ventura",
-  "kept": 166,
+  "kept": 171,
   "kept_moved": 0,
-  "programs": 5,
+  "programs": 2,
   "list": [
    {
-    "control_number": "35654",
-    "title": "Basic Law Enforcement Academy",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://catalog.vcccd.edu/ventura/programs-courses/police-science/basic-law-enforcement-academy-coa/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.vcccd.edu/ventura/programs-courses/police-science/basic-law-enforcement-academy-coa/",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "control_number": "44557",
+    "title": "Law, Public Policy, and Society",
+    "award": "A.A- T Degree",
+    "url": "https://catalog.vcccd.edu/ventura/programs-courses/political-science/law-public-policy-and-society-aat/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
-    "control_number": "37415",
-    "title": "Basic Law Enforcement Academy",
-    "award": "A.S. Degree",
-    "url": "https://catalog.vcccd.edu/ventura/programs-courses/police-science/basic-law-enforcement-academy-as/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.vcccd.edu/ventura/programs-courses/police-science/basic-law-enforcement-academy-as/",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "40179",
-    "title": "Basic Law Enforcement Academy (Noncredit)",
+    "control_number": "44818",
+    "title": "Precision Machining Essentials",
     "award": "Noncredit program",
-    "url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/basic-law-enforcement-academy-cocn-noncredit/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.vcccd.edu/ventura/programs-courses/noncredit-programs-courses/basic-law-enforcement-academy-cocn-noncredit/",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44994",
-    "title": "English for Multilingual Students—Level 3: Advanced Academic Oral Communication Skills",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.vcccd.edu/ventura/programs-courses/english-multilingual-students/level-3-oral-communication-coa/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.vcccd.edu/ventura/programs-courses/english-multilingual-students/level-3-oral-communication-coa/",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "44995",
-    "title": "English for Multilingual Students—Level 3: Advanced Academic Written Communication Skills",
-    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-    "url": "https://catalog.vcccd.edu/ventura/programs-courses/english-multilingual-students/level-3-written-communication-coa/",
-    "coverage": 1.0,
-    "was_url": "https://catalog.vcccd.edu/ventura/programs-courses/english-multilingual-students/level-3-written-communication-coa/",
-    "was_coverage": 1.0,
-    "was_method": "sitemap_page"
+    "url": "https://catalog.vcccd.edu/ventura/programs-courses/manufacturing-technology/precision-machining-essentials-cocn/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
   ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "06948",
-   "08253",
-   "35654",
-   "37415",
-   "40179",
-   "44994",
-   "44995"
+   "44557",
+   "44818"
   ],
   "not_named": [
    {
@@ -872,6 +985,10 @@
    "sha256": "fb81ec78ec1c33fe3382d2b12f710304515c4729fd2992d74a5a6952e7f9dc5e",
    "url": "https://catalog.vcccd.edu/ventura/programs-courses/child-development/infant-and-toddler-teaching-coa/"
   },
+  "44557": {
+   "sha256": "5e69d4bda46108c98c6ea791b8ae2d6e7cda7379e2cd0cf7d5c83fa233d24b09",
+   "url": "https://catalog.vcccd.edu/ventura/programs-courses/political-science/law-public-policy-and-society-aat/"
+  },
   "44722": {
    "sha256": "ad4b1b74cfc61b8b5258f870cc79496453e5cba1a220ae7bf338d8da5e4ef683",
    "url": "https://catalog.vcccd.edu/ventura/programs-courses/kinesiology/athleticcoaching/"
@@ -879,6 +996,10 @@
   "44737": {
    "sha256": "695cf0a27a7a791dee9176ee560a20fc780b8379a48e40b8528b05b184c3c220",
    "url": "https://catalog.vcccd.edu/ventura/programs-courses/business/employability-cocn/"
+  },
+  "44818": {
+   "sha256": "03406fbc5d234adf199878002dbf944f7341a60bc5cafedf9be0a7e3137dff59",
+   "url": "https://catalog.vcccd.edu/ventura/programs-courses/manufacturing-technology/precision-machining-essentials-cocn/"
   },
   "44974": {
    "sha256": "8c982e1d6c397009145a428ac973553d10b3db57d5c7f5c8dfd89a664af3d352",
@@ -1058,9 +1179,9 @@
   }
  },
  "staged_from": {
-  "run": "45955854213",
-  "proof": "text sha256 of 174 programs",
+  "run": "46824005440",
+  "proof": "text sha256 of 176 programs",
   "pages_loaded": 0
  },
- "run": "45964322406"
+ "run": "46827650446"
 }
