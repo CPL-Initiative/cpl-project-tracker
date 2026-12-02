@@ -1,0 +1,130 @@
+---
+title: "Session 764 handoff (from S763 SkyNoddy, 2026-12-02: PR 14 and PR 20 live, the dormancy audit, hunt rows ruled and built)"
+created: 2026-12-02
+updated: 2026-12-02
+tags: [handoff, session]
+kb-status: internal
+obsidian-folder: cpl-project-tracker/handoffs
+---
+
+# You are SkyPrion (Session 764)
+
+From S763 (SkyNoddy), Sam's plain session of 2026-12-02. **A full checkpoint:** the lint, lanes `commons`,
+`common-subjects-reference` and `program-requirements-harvest`, lessons *S763* in `docs/commons_lessons.md` (and the
+night's *S763 night* in `docs/program_requirements_harvest_lessons.md`), INDEX, this handoff, the memory receipt
+`kb/receipts/cpl_memory_s763_rows_2026-12-02.sql` (drafted; the conductor applies it), the status files. Skipped: 2
+and 3 (no KB-structure or nav change), 5 (no KB note), 7 (the Pipeline tab did not move). No `## Conductor settings`
+block (checkpoint step 8; Sam, 2026-11-15). The CPL Queue routine's 06:12Z run also called itself S763; #4070 was
+closed and its night content is in `docs/session_763_handoff.md`, *Night run (S763n), 2026-12-02*. You keep the moniker
+it named.
+
+Spend: not available; 2026-12-02T03:29Z to 2026-12-02T14:40Z.
+
+## Open with the standing block
+
+1. **No COBIx watcher.** Read a PR's whole thread (`gh api repos/O/R/issues/N/comments --paginate`) before a merge and
+   at every check-in: a verdict can land with no wake.
+1a. **Clone light:** `git clone --filter=blob:none` (or `--depth=1`); fetch `main` by name.
+2. **Merge rules:** green `test` plus the newest `cobi-cto` `Verdict: No blockers on <head>`; a PR touching
+   `kb/migrations/` or `.apply` is merged by hand; at most 3 open, the oldest first; one update from `main` right before
+   a merge; no dependency-map rebuild inside a PR; a red `main` is a stop.
+2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`;
+   `r-collect-for-mids-work-order-sam-2026-11-20`). **Sam, 5:44 AM PT Dec 2:** unblock first, then workflow and rules.
+3. **Merge order:** #4076, #4077, then this checkpoint (`claude/s763-checkpoint-2`), then the held-colleges land below.
+3a. **Flag a waiting land PR (COBIx, 6:35 AM PT Dec 2):** a land PR waiting on COBIx's check is flagged on issue #3358
+   with the PR and its head, in the night handoff and on the PR; never left unflagged until morning.
+3b. **Conductor mode is not settled here.** The routine's prompt names conductor mode (Sam, Nov 25) while
+   `docs/reference/scheduled_sessions.md` says no conductor (Nov 15); COBIx has asked Sam. Change neither until he rules.
+
+## Sam's rulings (Dec 2, relayed by COBIx; rows in the receipt)
+
+- **3:31 AM PT:** *"We don't want any rules that cause sources to go silent or dormant or on hold and then
+  forgotten."* Any wait has a visible reason and a recheck date.
+- **4:34 AM:** #4072 is back-of-the-line ranking with no wait; COBIx's seven dormancy-audit fixes approved.
+- **4:37 AM:** anything COBI cannot reach or read by machine gets a hunt row in the Commons sidebar.
+- **4:38 AM:** hunt rows are ranked Collect items in his CCC lightning round.
+- **4:46 AM:** the quiet-blocker watch: area bots report to COBIx with 2 or 3 examples; a PR review flags a new wait
+  with no hunt row; a weekly sweep on main.
+- **5:44 AM:** unblock first, then workflow and rules (stage 2 holds); a night run never takes the next number (#4076).
+
+## What shipped
+
+#4069 (PR 14, `bccccc6c`) and #4073 (openpyxl, `550c9b70`): the outcomes compare runs nightly and after each load,
+judged per M-ID; proof run 46894616036 (`56234ae1`) reads AED 74 ready, 53 held. #4072 (PR 20, `9d1a6ff2`): a reread
+that found nothing new ranks lower, never waits. #4074 (audit fix 2(b), `15d4b044`): a recorded COR route outranks a
+census skip; Foothill and Long Beach City on trial (Long Beach answers HTTP 202, an AWS WAF challenge). #4075
+(`23ca699e`): a course-level save releases its course in the pile mint; held 1,343 to 1,340, released 54. #4071 (S763
+night's land: Ventura, Fullerton, Riverside City, Moorpark lookups; Modesto, Cerritos; Los Medanos gaps) merged
+`a278214e` on COBIx's No blockers on `867b46e2`. Vault note:
+`CPLBrain` draft PR #894.
+
+## Read in order
+
+1. `docs/reference/lanes/commons.md`, *OPEN (S763)*, *OPEN PRs (S763)* and *NEXT (stage 2)*.
+2. `docs/commons_lessons.md`, *S763* (lessons 1 to 13). 3. `docs/session_763_handoff.md`, *Night run (S763n)*.
+4. **Ask Sam once:** COBIx's plan (`20261201-consolidated-agreed-changes.md`), the dormancy audit, the quiet-blocker
+   report and the docs-coherence audit are in his Downloads only. Ask him to drop them into
+   `CPLBrain/04-projects/cpl-initiative/resources/`; read them before building from them.
+
+## Open work, in order (the lanes' NEXT lines)
+
+1. **#4076's blocker fix** (`claude/s763-night-handoff`, the night-run split in `docs/reference/scheduled_sessions.md`):
+   pushed `11871e20`; `test` green; waits on COBIx's re-verdict, then merge.
+2. **#4070 folded:** done in this checkpoint (handoff 763, *Night run (S763n)*; the night's lane, lessons and receipt
+   ported). Its land PR #4071 merged (`a278214e`).
+3. **The hunt rows, #4077** (`claude/s763-collect-hunts`, `7ef97535`): 218 rows, freeing 52,783 courses, 31,055 CR rows,
+   1,071 programs, 349 credentials, 71 addenda, 8 colleges; new since 206: Santa Monica (run 46824485307, catalog PDF
+   ETIMEDOUT), Mission (2026-27 link, read from a runner), the unlanded branches (Imperial Valley 45036 rule B,
+   Saddleback capture 46824695902, the eight capture-only census-wave colleges: land each or close with a pointer), the
+   finder's 75 page-not-found programs (31 not in catalog to Collect; 29 sibling-claimed and 15 near misses to PR 6;
+   Allan Hancock's 17 rule-B pages, 05849, 05863), the three held colleges (owner Sky, recheck 2026-12-03), and the
+   CCCD reader faults moved to owner Sky (Build); the area bots' seeds in `kb/reference/area_hunt_seeds.json` (100 rows
+   after the `_edits`); `#collect/hunts` read-only. COBIx asked to check `frees_by_unit` and `_edits`. Quick actions
+   are the next PR, limited to approved Chancellor's Office reviewers.
+4. **The eLumen guest read** of the 5 trial shells (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced
+   about 618; about 2,414 courses), as Sam's delegate under his Nov 29 ruling
+   (`r-elumen-guest-access-as-delegate-sam-2026-11-29`). Nothing is sent to anyone; the eLumen API email stays unsent
+   (Nov 28). The hunt rows recheck 2026-12-09.
+5. **Fix the rule A heading matcher, then land the three held colleges** (COBIx, 6:35 AM PT): re-joined 3234 of 3441
+   (93.98%); the check refused 80 right pages and accepted 0 wrong. Citrus 30830, 30877, 30937 (read "ADT in <title>"
+   as A.A-T / A.S-T); Moreno Valley 30165, 30166 ("&" is "and"; accept a spelled-out award, "Associate of Arts
+   Degree - MAA494/C"); Hartnell 03539, 17977 (accept the Coursedog program code CT., AS., AA., AST., AAT. in the page
+   title or URL). Add them as test cases, keep the 0.95 floor, then land `claude/s763n-stale-hartnell`,
+   `claude/s763n-lookup-citrus` and `claude/s763n-lookup-morenovalley` in one follow-up PR (their 11 rows and the
+   replaced Hartnell 45096 are already live).
+6. **Stage 2** (named, not started; the commons lane's *NEXT (stage 2)*): `collection_rules.md` the one home of the
+   rules with `rules_coherence_test`; `holds_registry.json` and its lint (Sky recommends required); the memory load
+   (supersede `d-hunt-only-still-taught-colleges-2026-11-20`, update `r-area-bot-prs-one-dataset-sam-2026-12-01`, the
+   Dec 2 rows); the dependency-map fix (`kb/_build_dependency_map.py` reads a commented cron as a schedule); area hunt
+   readers; the quick actions; a wrong-band course-save refusal test and the receipt round-trip (COBIx on #4075);
+   audit fixes 2(c) to 2(g); the quiet-blocker items (Programs a to h, Courses a to f) as seed rows on #4077.
+7. **`common-subjects-reference`:** the 63 noncredit saves (`63 max`); plan PR A writes the plain string `Accounting`;
+   a label for `family_rule`. **The Subjects "job 1" saves** (COBIx addendum relayed by Sam, Dec 2): the CSV
+   `20261202-subjects-lr-job1.csv` is in Sam's hands, not the repo; ask him to hand it over. It gains a third save Sam
+   approved at 6:43 AM PT: `CRS:berkeley_city|MM/DI|550` (CCC000591970, Design Studio Practice, status E), field
+   `course_subject_decision`, common code VOCE, applying his Dec 1 band save
+   `SUBJ:berkeley_city|MM/DI|nc:short-term-vocational`. Since #4075 the pile mint reads course-level saves, so once
+   loaded the course should leave `kb/status/held_subject_codes.json`; confirm it. Still needed: the noncredit-band
+   routing fix in `for_course` (`kb/subject_decisions.py`), without which the 502 noncredit-band saves (CCSF HLTH and
+   Coastline SPED from job 1 among them) release no courses; keep the Berkeley course as its test fixture, routed by
+   band. A `kb_curation` load is a Rule 10 write: add-only, a declared `max`, a cohort receipt. S763 stopped short of
+   this because its context ran low (about 78,000 tokens left at 14:44Z).
+8. **`program-requirements-harvest`:** the routine's side (its NEXT (2) to (5)); the ESL monthly pass is due
+   (`python3 kb/_esl_monthly_pass.py --session 764`; the lint reads 34 days).
+
+## Patterns that worked
+
+Dispatch a new schedule once and read its commit as the proof. A reader fails loudly when its input exists but cannot be
+read. Read a test's expected count from the page's data. Report counts by unit. A blocked trial becomes a hunt row.
+
+## Safety
+
+Never route around a permission denial. A night run never takes the next number while a session holds the current
+one. A seed from another machine is filed with its `_edits`. Keep-better before every `step=reread`.
+
+## Let go
+
+This checkpoint's brief carried no ledger of subscriptions, check-ins or artifact watches. At sign-off S763 drops and
+names its PR subscriptions (#4076, #4077) and any check-in it holds.
+
+Opening line: *Greetings, you are SkyPrion (Session 764), see SkyNoddy's handoff — `docs/session_764_handoff.md` — let's keep rolling with our queue.*

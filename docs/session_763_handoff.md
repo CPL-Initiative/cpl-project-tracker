@@ -103,3 +103,54 @@ for `cpl_memory_summary_check`.
 S762 drops every PR subscription (all its PRs merged), and holds no check-ins or artifact watches.
 
 Opening line: *Greetings, you are SkyNoddy (Session 763), see SkyShearwater's handoff — `docs/session_763_handoff.md` — let's keep rolling with our queue.*
+
+## Night run (S763n), 2026-12-02
+
+*Folded in by S763's checkpoint (2026-12-02): the CPL Queue routine's 06:12Z run called itself S763 and wrote its own
+`session_764_handoff.md` naming SkyPrion (#4070, branch `claude/relaxed-pasteur-l3f1vh`, head `ce0cf998`). Sky closed
+#4070 with a pointer; its night content stands here, and S763's checkpoint wrote `docs/session_764_handoff.md` (SkyPrion
+kept). From now on a night run that finds a live or recent holder of the newest number runs as `S<N>n` and appends a
+section like this one (#4076).*
+
+Conductor mode, collection only, as the routine's prompt names it (Sam, 2026-11-25); model as configured
+claude-fable-5-2. A light checkpoint: the lane `program-requirements-harvest`, the lessons section *S763 night* in
+`docs/program_requirements_harvest_lessons.md`, the memory receipt `kb/receipts/cpl_memory_s763n_rows_2026-12-02.sql`
+(6 rows, applied 08:56Z by the conductor and read back), the vault note on `CPLBrain` draft PR #893. Spend: not
+available; 2026-12-02T06:12Z to 2026-12-02T08:42Z; about $100 in model use estimated, $1.91 in paid reads.
+
+**What it collected (live):** 34 rows inserted (26 new program reads plus 8 older no-placement records the loads posted)
+and 1 replaced, for $1.91. The live table read 19,138 at 06:18Z and 19,172 at 07:40Z; `course_outcomes` 85,139,
+unchanged. Lookup $1.12 (Citrus 6, Ventura 2, Fullerton 6, Riverside City 1, Moorpark 4, Moreno Valley 2; Imperial
+Valley 0); stale rereads $0.45 (Hartnell 43883 new, 45096 replaced); census wave $0.34 (Modesto 08017, 18763; Cerritos
+32353, 32485). The page finder read nothing: it searches no-closed-list programs only, and the clean cohort's 75
+page-not-found programs all have closed lists (`f-finder-exhausted-at-clean-cohort-s763n`). Per college with run ids:
+the lessons, *S763 night*.
+
+**The land PR #4071** (`claude/s763n-land`, open) lands Ventura, Fullerton, Riverside City, Moorpark, Modesto, Cerritos
+and Los Medanos' `named_gaps_s763.json`. **Held off it** (`d-three-captures-held-off-land-rule-a-floor-s763n`): with
+the night's captures joined, rule A's heading test read 3234 of 3441 (94.0%), under its 0.95 floor (Hartnell 37 of 70,
+Citrus 133 of 160, Moreno Valley 57 of 77). The floor stays. Their 11 rows and Hartnell's replaced 45096 are live;
+their files stay on `claude/s763n-stale-hartnell` (`8ef017b0`), `claude/s763n-lookup-citrus` (`e5b17637`) and
+`claude/s763n-lookup-morenovalley` (`5af88adc`) until a person reads those headings. Do not discard those branches.
+
+**For a person:** Hartnell's capture reads short (72 pages against October's 94; 23 filed records unread); Mission's
+2026-27 link (the sandbox proxy refused both hosts; the saved address may be current); San Jose City 22225 (the worker
+recommends loading it); Moorpark 39413 and 39414 both point at `/transfer-information/c-id/`; Saddleback's free capture
+46824695902 (`claude/s763n-finder-saddleback`) is the next run's to read. The older no-placement records stay by
+default; the undo per college: `delete from public.program_requirement_records where college = '<college>' and checked
+= false and control_number in (...)` for Citrus 11244, 45031; Ventura 06947; Fullerton 17369; Moorpark 12383, 45352;
+Modesto 06678; Cerritos 45259.
+
+**For Sam:** `docs/reference/scheduled_sessions.md` says "No conductor (Sam, 2026-11-15)" while the routine's prompt
+names conductor mode (Sam, 2026-11-25); the run followed the prompt.
+
+**The college split** (one writer per college, written before any worker started): cheap piles (Los Medanos, Canyons
+37868, Cosumnes River's guard, parked tags at Los Angeles Valley and Monterey Peninsula, Southwestern's scout); finder
+(Allan Hancock, Cabrillo, Coastline, Feather River, Napa Valley, Lemoore, Saddleback, West Valley); lookup (Citrus,
+Ventura, Imperial Valley, Fullerton, Riverside City, Moorpark, Moreno Valley); stale (Hartnell, San Diego Mesa, San
+Diego Miramar, Merritt, Oxnard, Calbright; Mission's link only); census wave (Shasta, Golden West, Cerritos, Clovis,
+Cuyamaca, Los Angeles Mission, Los Angeles Trade Technical, Modesto). Off: Skyline, San Mateo, Diablo Valley, San
+Joaquin Delta, Gavilan, Glendale (the work order); College of the Desert (robots); Long Beach City (the WAF challenge).
+
+**Patterns:** a free capture first, a paid read only on found pages; run the land PR's recall test over the joined
+captures before the land; a brief names a branch, never a worktree path (`p-worker-worktree-path-is-harness-set-s763n`).

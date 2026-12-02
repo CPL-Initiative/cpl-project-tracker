@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 756,
-  "moniker": "SkyTern",
+  "session": 763,
+  "moniker": "SkyNoddy",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_757_handoff.md",
+  "handoff": "docs/session_764_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,29 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-11-30T00:28:23Z",
+  "written_at": "2026-12-02T14:33:30Z",
   "project": "course",
   "next_step": {
-    "title": "Finish the eLumen guest colleges",
-    "text": "West Valley, De Anza, Marin and Solano are loaded on a branch; Antelope Valley, Porterville and Lemoore were still reading. Load each, open the change with the Commons data rebuild, then look at why De Anza's D-prefixed codes score 30."
+    "title": "Hunt rows in Collect, then the eLumen guest read",
+    "text": "Merge the hunt rows (#4077, 206 rows, read-only), then read the five eLumen trial colleges as Sam's delegate (about 2,414 courses); nothing is sent to anyone, and the rows recheck on December 9."
   },
   "changes": [
+    {
+      "at": "2026-12-02T14:18:16Z",
+      "text": "A COR route a person recorded now outranks a census skip (#4074); Long Beach City's route answers with a challenge page instead of its outlines, so it becomes a hunt row."
+    },
+    {
+      "at": "2026-12-02T13:48:01Z",
+      "text": "The outcomes compare ran on main with the openpyxl fix (#4073, run 46894616036): Adult Education reads 74 M-IDs ready and 53 held."
+    },
+    {
+      "at": "2026-12-02T13:43:16Z",
+      "text": "A reread that found nothing new ranks lower and never waits (#4072, PR 20)."
+    },
+    {
+      "at": "2026-12-02T04:29:18Z",
+      "text": "The outcomes compare now runs nightly and after each Course outcomes load, and judges each M-ID (#4069, PR 14)."
+    },
     {
       "at": "2026-11-30T00:05:00Z",
       "text": "eLumen guest reads loaded on a branch: West Valley 1,958 rows, De Anza 3,571, Marin 2,289 (203 outlines with no SLOs or objectives held out), Solano 1,800."
