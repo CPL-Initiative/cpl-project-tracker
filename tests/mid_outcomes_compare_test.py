@@ -232,6 +232,21 @@ check("9 a page that fails once with a 500 is retried and the read is whole (COB
 check("9 a page that keeps failing stops the run after three retries",
       raises_http(lambda: moc.outcome_rows_live(get_page=flaky(live_rows, 2500, 9), env={"SUPABASE_ANON_KEY": "a"},
                                            sleep=lambda s: None)))
+def flaky_timeout(rows, total):
+    seen = {"n": 0}
+
+    def get(endpoint, key, start, page):
+        if start == 0 and not seen["n"]:
+            seen["n"] += 1
+            raise TimeoutError("read timed out")
+        return rows[start:start + page], total
+    return get
+
+
+waits = []
+check("9 a page that times out once is retried and the read is whole",
+      len(moc.outcome_rows_live(get_page=flaky_timeout(live_rows, 2500), env={"SUPABASE_ANON_KEY": "a"},
+                                sleep=waits.append)) == 2500 and waits == [5])
 waits = []
 check("9 a 4xx is not retried",
       raises_http(lambda: moc.outcome_rows_live(get_page=flaky(live_rows, 2500, 1, code=401), env={"SUPABASE_ANON_KEY": "a"},

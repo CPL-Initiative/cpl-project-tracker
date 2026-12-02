@@ -77,19 +77,23 @@ def catalog_number(row):
 
 
 def read_categories(root):
-    """{course control number: Non_Credit_Category} for the export's noncredit courses; {} where it cannot be read."""
+    """{course control number: Non_Credit_Category} for the export's noncredit courses; {} only when no export is filed.
+    An export that is filed but cannot be read stops the run (S763, COBIx on run 46872145665): a runner without
+    openpyxl read {} here, and kb/_mid_readiness.py moved four ready M-IDs to held with no error."""
     path = os.path.join(root, EXPORT)
     if not os.path.exists(path):
         return {}
     try:
         import openpyxl
     except ImportError:
-        return {}
+        raise SystemExit("%s is filed but openpyxl is not installed (pip install -r requirements.txt): the noncredit "
+                         "categories cannot be read, and an empty read would hold courses wrongly." % EXPORT)
     wb = openpyxl.load_workbook(path, read_only=True)
     it = wb[wb.sheetnames[0]].iter_rows(values_only=True)
     ix = {str(h or "").strip(): i for i, h in enumerate(next(it))}
-    if "CourseControlNumber" not in ix or "Non_Credit_Category" not in ix or "CreditType" not in ix:
-        return {}
+    missing = [h for h in ("CourseControlNumber", "Non_Credit_Category", "CreditType") if h not in ix]
+    if missing:
+        raise SystemExit("%s has no column %s: the noncredit categories cannot be read." % (EXPORT, ", ".join(missing)))
     out = {}
     for r in it:
         ctl, ct = str(r[ix["CourseControlNumber"]] or "").strip(), str(r[ix["CreditType"]] or "").strip().lower()

@@ -2,14 +2,16 @@ name: MID outcomes compare (read-only)
 # MID re-clustering Step 1 (#2962, S642): kb/_mid_outcomes_compare.py reads public.course_outcomes through
 # PostgREST (GET only, Range-paginated) beside the committed members and descriptions, and writes the dated
 # comparison under kb/status/. It writes no table, no M-ID and no generated artifact. This job commits only
-# kb/status/mid_outcomes_compare_<date>.md and .json, to the branch it was dispatched on (main for the nightly run
-# and the run after a load).
+# kb/status/mid_outcomes_compare_<date>.md and .json, with the two files that name the newest compare
+# (kb/status/mid_readiness.json and kb/status/outline_hunt.json), to the branch it was dispatched on (main for the
+# nightly run and the run after a load).
 #
 # PR 14 of COBIx's plan (S763; lesson 20 of S761, "a job nobody runs is not a gate"): it ran only by hand, so the
-# readiness gate held 75 settled M-IDs on a Nov 23 compare. It now runs nightly at 05:11 UTC, before the dashboard's
-# 06:17 run rebuilds kb/status/mid_readiness.json, and after each Course outcomes load finishes. A scheduled or
+# readiness gate held 75 settled M-IDs on a Nov 23 compare. It now runs nightly at 05:11 UTC and after each Course
+# outcomes load finishes, and rebuilds the two files that name the newest compare in its own commit (the dashboard
+# rebuilds them too; a late overlap retries its rebase three times, and the failure watch reports a failure). A scheduled or
 # load-triggered run reads and commits main. scripts/mid_outcomes_compare_publish.py keeps one report in the tree
-# (about 1 MB each): it drops a run that changed nothing and removes the older dated reports. The job holds no secret: course_outcomes grants select to anon
+# (about 1.5 MB each): it drops a run that changed nothing and removes the older dated reports. The job holds no secret: course_outcomes grants select to anon
 # (chatbox/supabase_course_outcomes.sql), so it reads with the public anon key every COBI page already ships
 # (reviewer_signin.js), passed as SUPABASE_ANON_KEY. A missing key, or a read short of the table's exact count,
 # fails the step; it never falls back to the committed reads (COBIx on #3165, 2026-11-12).
@@ -58,6 +60,11 @@ jobs:
       - name: Keep the newest report only
         run: python3 scripts/mid_outcomes_compare_publish.py
 
+      # kb/_mid_readiness.py reads the noncredit categories from kb/reference/coci_course_list.xlsx, which needs
+      # openpyxl; run 46872145665 had none and held four ready M-IDs (COBIx, 2026-12-02). Pinned as requirements.txt.
+      - name: Install openpyxl
+        run: pip install openpyxl==3.1.5
+
       # Both files name the newest compare, and scripts/check_generated.sh checks both, so they land in the same
       # commit as the report; otherwise every other PR reads them stale until the dashboard runs (COBIx on #4069).
       - name: Rebuild what reads the newest compare
@@ -65,7 +72,7 @@ jobs:
           python3 kb/_mid_readiness.py
           python3 kb/_outline_hunt.py
 
-      - name: Commit the report only
+      - name: Commit the report and the two files that name it
         run: |
           # Quoted, so git's pathspec stages the removed reports too.
           git add -A -- 'kb/status/mid_outcomes_compare_*'
