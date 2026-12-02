@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""kb/_collect_hunts.py on a stubbed scheduler (S763; Sam, 2026-12-02: every source COBI cannot read gets a dated
+hunt row, with a reason, examples, the date found, an owner and a recheck date).
+
+WHAT THIS GUARDS:
+  (1) a gap college whose row carries hunt: true (three rereads in a row found nothing new, PR 20) reaches the file
+      as an outline_no_gain row, rechecked the next nightly, still counted by what it frees;
+  (2) a read fault reaches it as outline_read_fault with the read's run and date;
+  (3) a census skip carries its census date and a recheck date RECHECK_DAYS later; a verdict carries its `on`;
+  (4) every row names an owner and carries at most three examples, and the rows rank by what they free;
+  (5) a quiet trial (pages answer, print nothing) is a hunt row for Sky, rechecked the next nightly.
+
+Run from repo root: python3 tests/collect_hunts_test.py
+"""
+import importlib.util
+import json
+import os
+import sys
+import tempfile
+import types
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+spec = importlib.util.spec_from_file_location("collect_hunts", os.path.join(ROOT, "kb", "_collect_hunts.py"))
+H = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(H)
+FAILS = []
+
+
+def check(name, ok, got=None):
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok else "  got: %r" % (got,)))
+    if not ok:
+        FAILS.append(name)
+
+
+root = tempfile.mkdtemp()
+kb = os.path.join(root, "kb")
+os.makedirs(os.path.join(kb, "course_outline_census"))
+os.makedirs(os.path.join(kb, "status"))
+json.dump({"at": "2026-10-12T00:00:00Z", "rows": [{"college": "Skip C"}]},
+          open(os.path.join(kb, "course_outline_census", "census_1.json"), "w"))
+ROWS = [
+    {"college": "Hunt C", "slug": "hunt_c", "state": "gap", "gap": 40, "trigger": ("read",), "hunt": True, "nothing_new": True,
+     "why": "loaded: SLOs on 1 of 41; its last 3 rereads found nothing new (newest run 9); a source hunt is due (3 rereads in a row found nothing new)"},
+    {"college": "Fault C", "slug": "fault_c", "state": "gap", "gap": 30, "trigger": ("read",),
+     "why": "loaded: SLOs on 1 of 31; its newest read (run 8) shows a read fault, 5 pages not HTTP 200: look at the read"},
+    {"college": "Skip C", "slug": "skip_c", "state": "skip", "courses": 100, "trigger": None,
+     "why": "the census found no course outline system"},
+    {"college": "Verdict C", "slug": "verdict_c", "state": "none", "courses": 50, "trigger": None, "why": "prints none (S1, 2026-11-01)"},
+    {"college": "Fine C", "slug": "fine_c", "state": "gap", "gap": 10, "trigger": ("read",), "why": "loaded: SLOs on 1 of 11"},
+    {"college": "Quiet C", "slug": "quiet_c", "state": "trial", "courses": 5, "trigger": None, "trial_at": "2026-11-30",
+     "why": "trial 7: none, 0 of 12 pages parsed; record a verdict in queue.json"},
+]
+stub = types.SimpleNamespace(
+    VERDICTS={"none", "held", "parser"},
+    queue=lambda kbdir: (ROWS, "census_1.json"),
+    ledger=lambda kbdir: {"verdict_c": {"on": "2026-11-01"}},
+    reread_gains=lambda kbdir: {"hunt_c": {"reads": [{"run": "9", "at": "2026-11-20T00:00:00Z"}]},
+                                "fault_c": {"reads": [{"run": "8", "at": "2026-11-21T00:00:00Z"}]}},
+    _record_codes=lambda kbdir: (lambda slugs: {s: ["ABC 1", "ABC 2", "ABC 3", "ABC 4"] for s in slugs}))
+H._scheduler = lambda: stub
+doc = H.build(root)
+by = {r["college"]: r for r in doc["rows"]}
+h = by.get("Hunt C") or {}
+check("(1) a hunt: true row reaches the file, rechecked the next nightly", h.get("kind") == "outline_no_gain"
+      and h.get("found_on") == "2026-11-20" and h.get("recheck_on") == "2026-11-21" and h["frees"]["n"] == 40, h)
+f = by.get("Fault C") or {}
+check("(2) a read fault reaches it with the read's run and date", f.get("kind") == "outline_read_fault"
+      and f.get("source") == "Course outlines, read run 8" and f.get("recheck_on") == "2026-11-22", f)
+check("(3) a census skip carries its census date and a recheck 7 days later",
+      by["Skip C"]["found_on"] == "2026-10-12" and by["Skip C"]["recheck_on"] == "2026-10-19", by["Skip C"])
+check("(3) a verdict carries its own date", by["Verdict C"]["found_on"] == "2026-11-01" and by["Verdict C"]["recheck_on"] == "2026-11-08")
+check("(3) a gap college with a reread to offer and nothing to say is no hunt row", "Fine C" not in by)
+q = by.get("Quiet C") or {}
+check("(5) a quiet trial is a hunt row for Sky, rechecked the next nightly, never an undated verdict ask (COBIx on #4077)",
+      q.get("kind") == "outline_trial_quiet" and q.get("owner") == "Sky (reader fix)" and q.get("recheck_on") == "2026-12-01"
+      and "queue.json" not in q.get("reason", ""), q)
+check("(4) every row names an owner and at most three examples",
+      all(r["owner"] and len(r["examples"]) <= 3 for r in doc["rows"]), [(r["college"], r["owner"], r["examples"]) for r in doc["rows"]])
+check("(4) ranked by what they free", [r["college"] for r in doc["rows"]] == ["Skip C", "Verdict C", "Hunt C", "Fault C", "Quiet C"],
+      [r["college"] for r in doc["rows"]])
+print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))
+sys.exit(1 if FAILS else 0)

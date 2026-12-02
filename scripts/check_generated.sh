@@ -85,6 +85,9 @@ report "dependency map"       "python3 kb/_build_dependency_map.py --check" \
 # before the tests that read it. A PR leaves both paths as main has them; the guard at the top fails one that does not.
 report "status: commons_data.json"   "python3 kb/_build_commons_data_status.py --check --quiet" \
   "behind this tree (notice only: the main job rebuilds it after each merge; do not commit it)"
+# The Collect hunt rows (S763) read the Commons data's live counts, which main builds: notice only, rebuilt daily.
+report "status: collect_hunts.json"   "python3 kb/_collect_hunts.py --check" \
+  "behind this tree (notice only: the daily build rebuilds it from main's Commons data)"
 run "re-mint blast radius"    "python3 kb/_build_remint_blast_radius.py --check"
 run "docs corpus lint"        "python3 tests/docs_audit_test.py"
 run "docs index builder"      "python3 tests/docs_index_build_test.py"

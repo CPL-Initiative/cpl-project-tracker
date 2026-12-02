@@ -2975,6 +2975,10 @@ jobs:
       - name: Recorded COR routes (kb/cor_route_templates.py)
         if: matrix.shard == 5
         run: python3 tests/cor_route_templates_test.py
+      # The Collect hunt rows (S763; Sam, 2026-12-02): every source COBI cannot read, dated, with an owner and examples.
+      - name: Collect hunt rows (kb/_collect_hunts.py)
+        if: matrix.shard == 5
+        run: python3 tests/collect_hunts_test.py
       # Loaded records outrank stale notes (S761; Sam, 2026-12-01: "Load, don't hold"): the folded course key, misfiled
       # rows left out of every loaded count, the precedence rule, and COR still needed's done test. Fixtures only.
       - name: Loaded outranks notes (kb/course_key.py, kb/loaded_outranks_notes.py)
