@@ -1,10 +1,4 @@
-{"schema":1,"college":"Fullerton College","slug":"fullerton","basis":"live","census_at":"2026-12-01 22:02Z","correction_rules":true,"programs":[
-{"cn":"40648","title":"Automotive Maintenance","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"40655","title":"Automotive Manual Drive Train","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"21258","title":"International Business Skills","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"03829","title":"Journalism","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"03821","title":"Microbiology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"08397","title":"Radio Production","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"Fullerton College","slug":"fullerton","basis":"live","census_at":"2026-12-02 14:41Z","correction_rules":true,"programs":[
 {"cn":"46115","title":"Autonomous Industrial Inspection","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"41372","title":"Autonomous Systems Technician","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"44110","title":"Drone and Autonomous Systems","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
@@ -13,6 +7,5 @@
 {"cn":"46119","title":"Drone Maintenance and Repair Technician","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"46124","title":"Solar Panel Inspection Technician","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"42402","title":"Uncrewed Aerial Systems Piloting","award":"Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"17369","title":"Physical Education","award":"A.A. Degree","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.nocccd.edu/fullerton-college/degrees-certificates/physical-education/"},
 {"cn":"18750","title":"Technical Theatre","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"places_none","lever":"reader_page_assignment","url":"https://catalog.nocccd.edu/fullerton-college/degrees-certificates/theatre-arts-drama/advanced-technical-theatre-certificate/"}
 ]}

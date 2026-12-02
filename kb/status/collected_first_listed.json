@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "what": "Each program ever listed in the gap census's collected_with_gaps: the UTC day of the first census that listed it, and 1 when that listing named a gap (checks.gaps), 0 when it carried only flags and a bar.",
- "census_day": "2026-12-01",
+ "census_day": "2026-12-02",
  "first": {
   "Allan Hancock College|05874": [
    "2026-11-28",
@@ -675,6 +675,10 @@
    "2026-11-29",
    0
   ],
+  "Cerritos College|32353": [
+   "2026-12-02",
+   0
+  ],
   "Cerritos College|32563": [
    "2026-11-29",
    0
@@ -701,6 +705,10 @@
   ],
   "Cerritos College|44497": [
    "2026-11-29",
+   0
+  ],
+  "Cerritos College|45259": [
+   "2026-12-02",
    0
   ],
   "Cerritos College|45455": [
@@ -911,6 +919,10 @@
    "2026-11-29",
    0
   ],
+  "Citrus College|14642": [
+   "2026-12-02",
+   0
+  ],
   "Citrus College|17502": [
    "2026-11-22",
    1
@@ -921,6 +933,10 @@
   ],
   "Citrus College|30176": [
    "2026-11-29",
+   0
+  ],
+  "Citrus College|30269": [
+   "2026-12-02",
    0
   ],
   "Citrus College|33165": [
@@ -934,6 +950,22 @@
   "Citrus College|37502": [
    "2026-11-22",
    1
+  ],
+  "Citrus College|37813": [
+   "2026-12-02",
+   0
+  ],
+  "Citrus College|40286": [
+   "2026-12-02",
+   0
+  ],
+  "Citrus College|40287": [
+   "2026-12-02",
+   0
+  ],
+  "Citrus College|40288": [
+   "2026-12-02",
+   0
   ],
   "Citrus College|40436": [
    "2026-11-29",
@@ -3043,6 +3075,14 @@
    "2026-11-22",
    1
   ],
+  "Fullerton College|03821": [
+   "2026-12-02",
+   0
+  ],
+  "Fullerton College|03829": [
+   "2026-12-02",
+   0
+  ],
   "Fullerton College|03853": [
    "2026-11-24",
    1
@@ -3050,6 +3090,10 @@
   "Fullerton College|03866": [
    "2026-11-24",
    1
+  ],
+  "Fullerton College|08397": [
+   "2026-12-02",
+   0
   ],
   "Fullerton College|08420": [
    "2026-11-24",
@@ -3059,12 +3103,20 @@
    "2026-11-24",
    1
   ],
+  "Fullerton College|17369": [
+   "2026-12-02",
+   0
+  ],
   "Fullerton College|18163": [
    "2026-11-24",
    1
   ],
   "Fullerton College|18166": [
    "2026-11-29",
+   0
+  ],
+  "Fullerton College|21258": [
+   "2026-12-02",
    0
   ],
   "Fullerton College|30885": [
@@ -3090,6 +3142,14 @@
   "Fullerton College|36563": [
    "2026-11-22",
    1
+  ],
+  "Fullerton College|40648": [
+   "2026-12-02",
+   0
+  ],
+  "Fullerton College|40655": [
+   "2026-12-02",
+   0
   ],
   "Fullerton College|42394": [
    "2026-11-24",
@@ -3589,6 +3649,10 @@
   ],
   "Hartnell College|43119": [
    "2026-11-29",
+   0
+  ],
+  "Hartnell College|43883": [
+   "2026-12-02",
    0
   ],
   "Hartnell College|44161": [
@@ -5011,6 +5075,14 @@
    "2026-11-25",
    1
   ],
+  "Modesto Junior College|06678": [
+   "2026-12-02",
+   0
+  ],
+  "Modesto Junior College|08017": [
+   "2026-12-02",
+   0
+  ],
   "Modesto Junior College|08109": [
    "2026-11-25",
    1
@@ -5018,6 +5090,10 @@
   "Modesto Junior College|10602": [
    "2026-11-25",
    1
+  ],
+  "Modesto Junior College|18763": [
+   "2026-12-02",
+   0
   ],
   "Modesto Junior College|35127": [
    "2026-11-27",
@@ -5087,8 +5163,16 @@
    "2026-11-29",
    0
   ],
+  "Moorpark College|06865": [
+   "2026-12-02",
+   0
+  ],
   "Moorpark College|12383": [
    "2026-11-29",
+   0
+  ],
+  "Moorpark College|18367": [
+   "2026-12-02",
    0
   ],
   "Moorpark College|18399": [
@@ -5135,6 +5219,14 @@
    "2026-11-29",
    0
   ],
+  "Moorpark College|44794": [
+   "2026-12-02",
+   0
+  ],
+  "Moorpark College|44795": [
+   "2026-12-02",
+   0
+  ],
   "Moorpark College|45352": [
    "2026-11-29",
    0
@@ -5157,6 +5249,14 @@
   ],
   "Moreno Valley College|32638": [
    "2026-11-29",
+   0
+  ],
+  "Moreno Valley College|38799": [
+   "2026-12-02",
+   0
+  ],
+  "Moreno Valley College|40329": [
+   "2026-12-02",
    0
   ],
   "Moreno Valley College|45914": [
@@ -6381,6 +6481,10 @@
   ],
   "Riverside City College|38790": [
    "2026-11-29",
+   0
+  ],
+  "Riverside City College|39008": [
+   "2026-12-02",
    0
   ],
   "Riverside City College|41749": [
@@ -8075,6 +8179,10 @@
    "2026-11-29",
    0
   ],
+  "Ventura College|06947": [
+   "2026-12-02",
+   0
+  ],
   "Ventura College|06957": [
    "2026-11-24",
    1
@@ -8146,6 +8254,14 @@
   "Ventura College|42967": [
    "2026-11-26",
    1
+  ],
+  "Ventura College|44557": [
+   "2026-12-02",
+   0
+  ],
+  "Ventura College|44818": [
+   "2026-12-02",
+   0
   ],
   "Ventura College|45348": [
    "2026-11-29",

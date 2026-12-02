@@ -1,10 +1,4 @@
-{"schema":1,"college":"Citrus College","slug":"citrus","basis":"live","census_at":"2026-12-01 22:02Z","correction_rules":true,"programs":[
-{"cn":"30269","title":"Child Development","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"40286","title":"Customer Service","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"40287","title":"Customer Service and Call Center","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"40288","title":"Customer Service for Retail","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"14642","title":"Digital and Web Design","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"37813","title":"English as a Second Language - Speaking","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"Citrus College","slug":"citrus","basis":"live","census_at":"2026-12-02 14:41Z","correction_rules":true,"programs":[
 {"cn":"32762","title":"Heating, Ventilation and Air Conditioning Technician","award":null,"cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"02357","title":"Social and Behavioral Sciences","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11234","title":"Architectural Design","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
