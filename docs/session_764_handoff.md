@@ -33,8 +33,18 @@ Spend: not available; 2026-12-02T03:29Z to 2026-12-02T14:40Z.
 3. **Merge order:** #4076, #4077, then this checkpoint (`claude/s763-checkpoint-2`), then the held-colleges land below.
 3a. **Flag a waiting land PR (COBIx, 6:35 AM PT Dec 2):** a land PR waiting on COBIx's check is flagged on issue #3358
    with the PR and its head, in the night handoff and on the PR; never left unflagged until morning.
-3b. **Conductor mode is not settled here.** The routine's prompt names conductor mode (Sam, Nov 25) while
-   `docs/reference/scheduled_sessions.md` says no conductor (Nov 15); COBIx has asked Sam. Change neither until he rules.
+3b. **Conductor mode and the schedule (Sam, 2026-12-02, relayed by COBIx):** 6:37 AM PT, conductor mode (Fable 5.2
+   directing workers) runs only when the queue is full, otherwise a single session, decided at the start from the count
+   of work due; the handoff names the mode and why in one line. 6:48 AM PT, the CPL Queue returns to hourly firings
+   10:12 PM to 6:12 AM PT (`CRON_TZ=America/Los_Angeles 12 22,23,0,1,2,3,4,5,6 * * *`), Fable 5.2 at medium, replacing
+   the Nov 28 single run; Sam already updated the routine. 6:48-6:49 AM PT, his Nov 28 no-per-college-gate ruling clears
+   the page finder's sample-read wait (`d-finder-clean-cohort-only-s754` superseded).
+3c. **The queue-docs PR** (owner Sky; branch `claude/s763-queue-docs`, written by S763's worker; open it if it is not
+   open, then the COBIx loop; by 2026-12-03): `scheduled_sessions.md` (conductor rule, hourly schedule, verdicts and
+   holds as dated hunt rows, parks, the 1 AM and 5 AM COBIx reviews, the #3358 flag), `conductor_mode.md`,
+   `sam_rulings.md` (Dec 2 at 3:31, 4:34, 4:37, 4:38, 4:46, 5:44, 6:37, 6:48 and 6:49 AM; the Palo Verde exception;
+   Nov 25, Nov 28 and Dec 1 rows), `blocked_sources.md`, `cobix_pr_loop.md`, `collection_rules.md`, the
+   program-requirements lane, and `ROUTINE_SETUP_GUIDE.md:54` (remove the Worker scrape secret; Sam rotates it).
 
 ## Sam's rulings (Dec 2, relayed by COBIx; rows in the receipt)
 
@@ -120,13 +130,14 @@ night's land: Ventura, Fullerton, Riverside City, Moorpark lookups; Modesto, Cer
    readers; the quick actions; a wrong-band course-save refusal test and the receipt round-trip (COBIx on #4075);
    audit fixes 2(c) to 2(g); the quiet-blocker items (Programs a to h, Courses a to f) as seed rows on #4077.
 7. **`common-subjects-reference`:** the 63 noncredit saves (`63 max`); plan PR A writes the plain string `Accounting`;
-   a label for `family_rule`. **The Subjects "job 1" saves** (COBIx addendum relayed by Sam, Dec 2): the CSV
-   `20261202-subjects-lr-job1.csv` is in Sam's hands, not the repo; ask him to hand it over. It gains a third save Sam
-   approved at 6:43 AM PT: `CRS:berkeley_city|MM/DI|550` (CCC000591970, Design Studio Practice, status E), field
+   a label for `family_rule`. **The Subjects "job 1" saves** (COBIx addendum relayed by Sam, Dec 2): all three are Sam's,
+   dated 2026-12-02, carried here so nothing waits: `SUBJ:city_of_san_francisco|HLTH|nc:short-term-vocational` to HLSN
+   (HLTH 5000 CPR, CCC000613705); `SUBJ:coastline|SPED|nc:persons-with-substantial-disabilities` to DSPN (SPED C022N
+   Art, CCC000444207); and, approved at 6:43 AM PT, `CRS:berkeley_city|MM/DI|550` (CCC000591970, Design Studio Practice, status E), field
    `course_subject_decision`, common code VOCE, applying his Dec 1 band save
    `SUBJ:berkeley_city|MM/DI|nc:short-term-vocational`. Since #4075 the pile mint reads course-level saves, so once
    loaded the course should leave `kb/status/held_subject_codes.json`; confirm it. Still needed: the noncredit-band
-   routing fix in `for_course` (`kb/subject_decisions.py`), without which the 502 noncredit-band saves (CCSF HLTH and
+   routing fix in `for_course` (`kb/subject_decisions.py`), without which the noncredit-band saves (count them live) (CCSF HLTH and
    Coastline SPED from job 1 among them) release no courses; keep the Berkeley course as its test fixture, routed by
    band. A `kb_curation` load is a Rule 10 write: add-only, a declared `max`, a cohort receipt. S763 stopped short of
    this because its context ran low (about 78,000 tokens left at 14:44Z).

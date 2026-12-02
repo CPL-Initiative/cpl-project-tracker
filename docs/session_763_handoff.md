@@ -142,7 +142,8 @@ default; the undo per college: `delete from public.program_requirement_records w
 Modesto 06678; Cerritos 45259.
 
 **For Sam:** `docs/reference/scheduled_sessions.md` says "No conductor (Sam, 2026-11-15)" while the routine's prompt
-names conductor mode (Sam, 2026-11-25); the run followed the prompt.
+names conductor mode (Sam, 2026-11-25); the run followed the prompt. **Settled since:** Sam, 2026-12-02 6:37 AM PT, conductor mode only when the queue is full,
+otherwise one session (handoff 764, 3b).
 
 **The college split** (one writer per college, written before any worker started): cheap piles (Los Medanos, Canyons
 37868, Cosumnes River's guard, parked tags at Los Angeles Valley and Monterey Peninsula, Southwestern's scout); finder

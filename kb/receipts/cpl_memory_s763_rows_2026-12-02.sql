@@ -26,3 +26,13 @@ from public.cpl_memory m where m.slug in ('r-no-source-goes-silent-sam-2026-12-0
 
 select json_agg(json_build_object('slug', slug, 'status', status, 'summary_len', length(summary)) order by slug)
 from public.cpl_memory where slug in ('r-no-source-goes-silent-sam-2026-12-02','r-dormancy-audit-fixes-approved-sam-2026-12-02','r-unreadable-source-gets-hunt-row-sam-2026-12-02','r-hunt-rows-are-collect-items-sam-2026-12-02','d-pr20-reread-nothing-new-ranks-lower-sam-2026-12-02','p-handoff-plan-file-pointer-unchecked-s763','r-quiet-blocker-watch-sam-2026-12-02','r-unblock-first-then-rules-sam-2026-12-02','d-night-run-never-takes-next-number-s763') and author = 'SkyNoddy (S763)';
+
+-- Supersede (Sam, 2026-12-02 6:48-6:49 AM PT, relayed by COBIx on #4078): his Nov 28 no-per-college-gate ruling clears
+-- the page finder's sample-read wait. Guarded UPDATE; before-value: status 'proposed' (id 7ce52234-bbe8-48f3-b880-f21f27ed5c6d).
+-- Undo: update public.cpl_memory set status = 'proposed' where slug = 'd-finder-clean-cohort-only-s754' and status = 'superseded';
+update public.cpl_memory set status = 'superseded'
+where slug = 'd-finder-clean-cohort-only-s754' and status = 'proposed';
+insert into public.cpl_memory_log (memory_id, actor, action, note)
+select id, 'SkyNoddy (S763)', 'supersede', 'Sam, 2026-12-02 6:48-6:49 AM PT: the Nov 28 no-gate ruling clears the sample-read wait'
+from public.cpl_memory where slug = 'd-finder-clean-cohort-only-s754' and status = 'superseded'
+  and not exists (select 1 from public.cpl_memory_log l where l.memory_id = cpl_memory.id and l.action = 'supersede');
