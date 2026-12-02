@@ -13,7 +13,7 @@ From S764 (SkyPrion), Sam's plain session of 2026-12-02; a single session (the q
 conductor). **A full checkpoint** (the run wrote data: two migrations and one direct `kb_curation` write): the lint, lanes
 `program-requirements-harvest`, `commons` and `common-subjects-reference` (each compacted under 20,000 bytes), lessons
 *S764* in `docs/commons_lessons.md`, INDEX, this handoff, the memory receipt `kb/receipts/cpl_memory_s764_rows_2026-12-02.sql`
-(drafted; the conductor applies it), the status files. Skipped: 2 and 3 (no KB-structure or nav change), 5 (no KB note),
+(applied about 21:00Z; all nine rows live), the status files. Skipped: 2 and 3 (no KB-structure or nav change), 5 (no KB note),
 7 (the Pipeline tab did not move). No `## Conductor settings` block (checkpoint step 8).
 
 Spend: not available; 2026-12-02T15:31Z to 2026-12-02T21:07Z.
@@ -28,7 +28,7 @@ Spend: not available; 2026-12-02T15:31Z to 2026-12-02T21:07Z.
    merge; no dependency-map rebuild inside a PR; a red `main` is a stop.
 2a. **Work order (2026-11-20):** collection first, data waves before fixes (`r-collection-first-sam-2026-11-20`;
    `r-collect-for-mids-work-order-sam-2026-11-20`); Sam, Dec 2: unblock first, then workflow and rules.
-3. **Merge order:** #4089, #4090 (by hand), #4091 (the CCSF record), then this checkpoint (`claude/s764-checkpoint`).
+3. **Merge order:** #4088, #4089, #4090 and #4091 merged (S765). #4092 first (by hand: the runner's backup trigger fix and the ASL re-apply), then this checkpoint (`claude/s764-checkpoint`).
 3a. Flag a land PR waiting on COBIx on issue #3358 with its head. Conductor mode only when the queue is full (handoff 764, 3b).
 
 ## Sam's decisions this run (rows in the receipt)
@@ -59,9 +59,10 @@ page, 14 listed of 18), #4087 (Citrus, Moreno Valley, Hartnell landed; recall re
 
 ## Open work, in order (the lanes' NEXT lines)
 
-1. **Merges:** #4089 and #4090 on COBIx's verdicts (#4090 by hand; its migration applies from main; then one live
-   SELECT on its receipt); #4091 (the CCSF HLTH 5000-only record; the write is live, re-read after a container restart
-   at about 20:55Z: the CRS row only, HLSN) on COBIx's verdict.
+1. **Merges:** #4092 first, by hand: the runner's backup trigger returned OLD on UPDATE, so #4090's guarded UPDATE
+   (run 46976095990) wrote the old row back and its receipt reads applied. The Beginner rename ("Elementary American Sign
+   Language 1") is live only after #4092 merges and applies; read the row back. #4088, #4089, #4090 (its two DELETEs live)
+   and #4091 (the CCSF HLTH 5000-only record) merged in S765.
 2. **Programs lightning round, item 1:** `item1_sort_20261202.csv` (+ `.md`) is on Sam's machine only
    (`C:\Users\samuel.lee\Downloads`); no computer folder is shared with cloud sessions. Ask him to commit or share it. Then,
    under `kb/reference/programs/`: bucket a (380: pin 59 at 85 or more, load 321 at 50 to 84 flagged uncertain; paid read
@@ -74,7 +75,7 @@ page, 14 listed of 18), #4087 (Citrus, Moreno Valley, Hartnell landed; recall re
 4. **a11y:** the Commons front trend table's row buttons (Programs, Courses with SLOs, Curate ETA) are 15px, under 24px
    (commons-front-open, commons-fold(-dark), commons-priority-list fail): one a11y PR.
 5. **Subjects:** the 63 noncredit saves (`63 max`); plan PR A writes the plain string `Accounting`; a label for `family_rule`.
-6. **Carried from handoff 764 (not touched; full text there):** 3c the queue-docs PR (`claude/s763-queue-docs`); 3d to 3f
+6. **Carried from handoff 764 (not touched; full text there):** 3d to 3f
    Programs job 4 items 2 to 5; 4 the eLumen guest read of the 5 shells; 4a SBCC's currIQunet outline reader; 4b Chaffey,
    Long Beach City, Palo Verde; 6 stage 2 (commons lane, *NEXT (stage 2)*); 8 the ESL monthly pass, due (lint: 34 days):
    `python3 kb/_esl_monthly_pass.py --session 765`.
