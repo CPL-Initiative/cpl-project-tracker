@@ -476,7 +476,11 @@ against, and the toggle history are in
   Manual artifact commits only when the workflow itself is broken.
 - **Always watch PRs.** Subscribe to activity and follow through — fixing
   small/clear issues, asking when ambiguous — until merged or closed.
-- **Merge every PR you open on its gates; Sam's review is not a gate (2026-05-30).** A tracker PR merges once `test`
+- **The COBIx merge workflow merges; sessions do not (Sam, 2026-12-03, 11:30 AM PT, with `MERGE_BOT_TOKEN`).**
+  `cobix-merge.yml` sweeps at :07 and :37, after each JS tests run and after each cobi-cto comment; never race it with
+  a session merge. A session posts "Ready for COBIx review on <head SHA>" once `test` passes on its head, and names
+  to Sam any cleared PR the workflow holds (a migration, funding figures for colleges, `hold`).
+- **Every PR merges on its gates; Sam's review is not a gate (2026-05-30).** A tracker PR merges once `test`
   succeeded on its current head and the newest `cobi-cto` `<!-- cobix -->` comment says "No blockers" and names the
   current head SHA, or a head the current one only merged `main` into; never on silence, an older head's own change, or
   another login. It supersedes the signed-in Commons rule in scope for the merge. Squash; branches auto-delete (never `git push origin --delete`); never force-push `main`. Beyond `test`,
@@ -489,8 +493,8 @@ against, and the toggle history are in
   to people's saves ([`branch_policy`](docs/reference/branch_policy.md#data-writes-the-safety-nets-sam-2026-12-01)).
   Tracker PRs only; the public KB repo is outside it.
 - **End the review/merge loop (Sam, 2026-12-03, 5:23 AM PT).** No PR commits a generated status file
-  (`commons_data.json`, `priority_items.json`, `collect_hunts.json`: main builds them). Merge a PR the moment `test` is
-  green and COBIx's No blockers names its head, in arrival order; re-merge main only on a real conflict; wake on
+  (`commons_data.json`, `priority_items.json`, `collect_hunts.json`: main builds them). The workflow merges a PR the
+  moment `test` is green and COBIx's No blockers names its head; re-merge main only on a real conflict; wake on
   COBIx's comment, never a timer ([`branch_policy`](docs/reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)).
 - **A red `main` is a stop:** fix `main` first (label the fix `fixes-main`), before any new load PR.
 

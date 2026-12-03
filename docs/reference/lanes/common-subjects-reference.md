@@ -87,6 +87,8 @@ view retired into it, 2026-11-04) and `#canonical-subj4/local[/<filter>]` (one r
 [`docs/roadmap_archive_8.md`](../../roadmap_archive_8.md), *Moved from lanes/common-subjects-reference.md (S719
 checkpoint)*. Guards `tests/csr_list.test.js`, `tests/csr_list_panel.test.js`, `tests/csr_list_reference_port.test.js`,
 `tests/csr_local_subjects.test.js`. **Sync:** `phase-1e-sync.yml` is manual, and a code change lands with its re-mint.
+**NEXT (S770): Subjects job 6, Sam-approved Dec 3, 12:36 PM PT, one PR.** All 130 codes on `#commons/subjects/disagree` are ruled: the 17 codes of section A and the 113 rows of section B, kept as recommended (North Orange ACRT AUTO to VOCE; MiraCosta NCART OLAD closes his hold). Section C asks for a "Generated" title chip; `kb/_build_local_subject_titles.py` giving a generated title on the fly to any code with no printed heading, so none reaches the to-check queue; the two reader misses (Bakersfield's catalog index "Art - ART"; Marin read from the 2024-25 PDF instead of the 2026-27 eLumen catalog); and HUMA M10AA..M10BK, M1001 and M10BH saved as a discipline ruling (Counseling/Human Services), never a validated_at PATCH (#3447), after checking whether any other college's members are truly Humanities (those split). The note (sky-note-subjects-job6-2026-12-03.txt) reached S770 as an upload and is not in a repo: the next session asks for it again before building.
+
 **NEXT:** ECONMT and Electricity's adult-education codes, his refile in Local subjects; the Commons card's second count
 (local codes confirmed by a person) needs the confirms synced to a committed file.
 
