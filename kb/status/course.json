@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 765,
-  "moniker": "SkyPetrel",
+  "session": 769,
+  "moniker": "SkyKowari",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_766_handoff.md",
+  "handoff": "docs/session_770_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-02T22:48:29Z",
+  "written_at": "2026-12-03T15:54:00Z",
   "project": "course",
   "next_step": {
-    "title": "Load Mt. San Antonio's course outlines",
-    "text": "Merge pull request 4096, Mt. San Antonio's outline objectives from the college's own extract (2,086 outlines), read the live rows, load them, and read them back; then its student learning outcomes in a pull request of their own."
+    "title": "Merge the Kinesiology rulings",
+    "text": "Merge pull request 4127, Sam's fourteen Kinesiology rulings of December 3 and the two course moves off M9026, once its tests pass and the reviewer clears its head; then read the doubt page after main's rebuild, which should list none."
   },
   "changes": [
+    {
+      "at": "2026-12-03T15:43:00Z",
+      "text": "Sam ruled the fourteen Kinesiology doubt cards: nine stay in Kinesiology and five move to Health under the first aid and CPR rule; two courses moved off M9026 to M1801. The 30 rows are live; the pull request (4127) waits on review."
+    },
+    {
+      "at": "2026-12-03T15:24:00Z",
+      "text": "A card Sam acted on now says so with the date, read from the settled doubt file, the statewide rulings and the exhibit saves (4123)."
+    },
     {
       "at": "2026-12-02T22:35:00Z",
       "text": "Mt. San Antonio's course outlines from the college's own extract are in review (4096): 2,086 outlines with 60,655 objective items; a course with no program record loads with its flag."
