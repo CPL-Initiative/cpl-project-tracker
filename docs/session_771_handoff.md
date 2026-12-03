@@ -90,3 +90,10 @@ Opening line: *Greetings, you are SkyDibbler (Session 771), see SkyNumbat's hand
 `r-pre-push-fast-job-tests-2026-12-03`, `r-cobix-workflow-merges-sessions-do-not-2026-12-03`,
 `d-subjects-job6-approved-sam-2026-12-03`, `p-stored-snippet-is-not-the-page-2026-12-03` (each logged in
 `cpl_memory_log`). Undo: `delete from cpl_memory where slug in (...)`.
+
+## Emergency note (S770, 20:59Z)
+
+S770 hit the context EMERGENCY line after this checkpoint. Not done since: posting "Ready for COBIx review" on #4136
+and #4137 once `test` passes (both are out of draft with COBIx's No blockers); the merge-trigger PR (branch pushed,
+full `npm test` not finished); the Butte PR (branch pushed). COBIx asked Sam who merges a migration PR (#4137 comment):
+follow the ruling once relayed.
