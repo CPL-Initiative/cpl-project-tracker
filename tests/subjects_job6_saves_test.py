@@ -8,8 +8,9 @@ WHAT THIS GUARDS (each a way the approved batch would be lost, widened or misapp
   (2) the keys: each reads SUBJ:<slug>|<code>|<band> for a slug the Subjects status file lists, no key twice, every
       common code one a save may name, no common code on Workforce Preparation or nc:uncategorized;
   (3) the SQL: rebuilt from the CSV it matches the committed files byte for byte; its keys are the CSV's keys, so a
-      row dropped from the SQL goes red; INSERT only under one cohort; the declared max equals the rows; the rollback
-      deletes that cohort alone;
+      row dropped from the SQL goes red; one write per key under an exact count; the guarded UPDATE (S771, DECIDED)
+      touches exactly the keys the INSERT skips, carries every guard (red when one is removed), and never writes
+      common_code; the rollback strips what it added and deletes the cohort's inserts;
   (4) the sync and the build honor every row: none unreadable, none refused, and each key the receipt does not list
       as a person's save reads back with its title and common code;
   (5) the receipt: its md5, its counts and its expected skips agree with the filing.
@@ -173,26 +174,71 @@ dropped = "\n".join(ln for ln in fwd.splitlines() if "|NESL|" not in ln) + "\n"
 check("(3) red: a row dropped from the SQL no longer matches the CSV", sorted(sql_keys(dropped)) != sorted(filed_keys)
       and not F.current(F.FORWARD, dropped))
 decl, _rw, why = M.declarations(fwd)
-check("(3) the declared max equals the rows (131, an add-only load)",
+check("(3) the declared count is exact and equals the keys (131: one write per key, an INSERT or the guarded UPDATE)",
       not why and decl == {("public", "kb_curation"): len(rows)} and len(rows) == 131
-      and fwd.startswith("-- declared-rows: public.kb_curation 131 max\n") and M.max_tables(fwd) == {("public", "kb_curation")}
-      and M.insert_only(fwd, M.max_tables(fwd))[1] is None and not M.static_overflow(fwd))
-check("(3) INSERT only, ON CONFLICT DO NOTHING, one cohort, no transaction control",
-      "on conflict (course_id, field) do nothing;" in fwd and not M.transaction_control(fwd)
-      and fwd.count("'%s')" % F.COHORT) == len(rows)
-      and not any(w in M._code(fwd).lower() for w in ("update ", "delete ", "truncate", "drop ", "alter ")))
-check("(3) the rollback deletes the cohort's rows alone and declares the same count",
+      and fwd.startswith("-- declared-rows: public.kb_curation 131\n") and not M.max_tables(fwd))
+check("(3) a max could not carry the UPDATE: the runner refuses it, so the file is exact",
+      M.insert_only(fwd.replace("kb_curation 131\n", "kb_curation 131 max\n", 1), {("public", "kb_curation")})[1]
+      is not None)
+code = M._code(fwd).lower()
+check("(3) one guarded UPDATE, then the INSERT, ON CONFLICT DO NOTHING, one cohort; no delete, drop or transaction "
+      "control", code.count("update public.kb_curation") == 1 and code.index("update ") < code.index("insert into")
+      and "on conflict (course_id, field) do nothing;" in fwd and not M.transaction_control(fwd)
+      and fwd[fwd.index("insert into"):fwd.index("on conflict")].count("'%s')" % F.COHORT) == len(rows)
+      and not any(w in code for w in ("delete ", "truncate", "drop ", "alter ")))
+
+# The guarded UPDATE (S771, DECIDED: it completes Sam's own saves with the titles he approved).
+upd = fwd[fwd.index("update public.kb_curation"):fwd.index("insert into")]
+upd_keys = re.findall(r"^    \('(SUBJ:[^']*)', ", upd, re.M)
+receipt = json.loads(text(F.RECEIPT))
+skip_keys = {s["key"] for s in receipt["skips"]}
+check("(3) the update set equals the insert-skip set exactly (77 keys a person's save holds with no title)",
+      set(upd_keys) == skip_keys == {u["course_id"] for u in receipt["updates"]} and len(upd_keys) == 77
+      and len(set(upd_keys)) == len(upd_keys), (len(upd_keys), len(skip_keys)))
+
+
+def guard_ok(sql):
+    """Every guard clause is present in the UPDATE's WHERE."""
+    u = sql[sql.index("update public.kb_curation"):sql.index("insert into")]
+    where = u[u.index(" where "):]
+    return all(g in where for g in F.GUARD)
+
+
+check("(3) the UPDATE carries every guard: field, key, no title yet, the common code read, no title_added, not ours",
+      guard_ok(fwd) and len(F.GUARD) == 6)
+for g in F.GUARD:
+    check("(3) red: removing the guard `%s` fails" % g, not guard_ok(fwd.replace("   and " + g, "", 1).replace(
+        " where " + g + "\n   and ", " where ", 1)))
+set_clause = upd[upd.index(" set "):upd.index(" from ")]
+check("(3) the UPDATE writes only local_title, title_generated and title_added: never common_code or reviewer_email",
+      re.findall(r"'([a-z_]+)', v\.|'([a-z_]+)', '", set_clause) and "common_code" not in set_clause
+      and "reviewer_email" not in set_clause and set(re.findall(r"jsonb_build_object\('(\w+)'.*?'(\w+)'.*?'(\w+)'",
+                                                                  set_clause, re.S)[0]) ==
+      {"local_title", "title_generated", "title_added"} and "value = (k.value::jsonb ||" in set_clause)
+check("(3) the title_added block names the cohort, the date and the note",
+      json.loads(re.search(r"'title_added', '(\{.*?\})'::jsonb", upd).group(1).replace("''", "'"))
+      == {"by": F.COHORT, "at": "2026-12-03", "source": "Sam's approval of 12:36 PM PT, 2026-12-03; %s" % F.NOTE})
+read_common = dict(re.findall(r"^    \('(SUBJ:[^']*)', (?:'([A-Z]+)'|null::text), ", upd, re.M))
+check("(3) each UPDATE row guards on the common code the committed read gave (CCSF LIS on Sam's BSKL)",
+      all(read_common[u["course_id"]] == (u["before"]["common_code"] or "") for u in receipt["updates"])
+      and read_common["SUBJ:city_of_san_francisco|LIS|nc:elementary-and-secondary-basic-skills"] == "BSKL")
+check("(3) every update's before-value is recorded: no title, its common code, who and when, sourced to the read",
+      all(u["before"]["local_title"] is None and u["before"]["who"] and u["before"]["at"] and "common_code" in u["before"]
+          for u in receipt["updates"]) and F.STATUS in receipt["before_value"])
+check("(3) the rollback strips only the added keys, where the title is still ours, then deletes the cohort's inserts, "
+      "and declares the same count",
       M.declarations(rb)[0] == {("public", "kb_curation"): len(rows)}
+      and "- 'local_title' - 'title_generated' - 'title_added'" in rb
+      and "k.value::jsonb->'title_added'->>'by' = '%s'" % F.COHORT in rb and "k.value::jsonb->>'local_title' = v.title" in rb
+      and sorted(re.findall(r"^    \('(SUBJ:[^']*)', ", rb, re.M)) == sorted(upd_keys)
       and rb.count("delete from public.kb_curation where reviewer_email = '%s'" % F.COHORT) == 1
-      and "update " not in rb.lower())
+      and "common_code" not in rb)
 gov = json.loads(text("kb/governance_surface_map.json"))
 check("(3) kb/governance_surface_map.json maps subject_decision (DR-25): no new write surface",
       "field:kb_curation.subject_decision" in json.dumps(gov))
 
 # (4) The sync and the build honor them.
-receipt = json.loads(text(F.RECEIPT))
-skip_keys = {s["key"] for s in receipt["skips"]}
-api = [{"course_id": r["course_id"], "field": r["field"], "value": r["value"], "reviewed_at": "2026-12-03T21:00:00Z",
+api =[{"course_id": r["course_id"], "field": r["field"], "value": r["value"], "reviewed_at": "2026-12-03T21:00:00Z",
         "reviewer_label": sync.label_of(F.COHORT)} for r in rows]
 shaped = sync.shape(api, slugs=sd.read_slugs(ROOT))
 check("(4) the sync reads 131 decisions, none unreadable", shaped["totals"]["decisions"] == 131 and not shaped["unreadable"],
@@ -200,6 +246,12 @@ check("(4) the sync reads 131 decisions, none unreadable", shaped["totals"]["dec
 committed = sd.read_status(ROOT)
 after = copy.deepcopy(committed)
 have = {d["key"] for d in after.get("decisions") or []}
+# The guarded UPDATE, as the sync would read it: a held save with no title takes the approved title, its common code
+# and who unchanged (after the apply the committed read already holds it, so this is then a no-op).
+ups = {u["course_id"]: u["adds"]["local_title"] for u in receipt["updates"]}
+for d in after.get("decisions") or []:
+    if d["key"] in ups and not d.get("local_title"):
+        d["local_title"] = ups[d["key"]]
 after["decisions"] = sorted((after.get("decisions") or []) + [d for d in shaped["decisions"] if d["key"] not in have],
                             key=lambda d: d["key"])
 tmp = tempfile.mkdtemp()
@@ -224,7 +276,10 @@ def honored(r):
     if not m or m["key"] != r["course_id"] and r["course_id"] not in skip_keys:
         return False
     if r["course_id"] in skip_keys:
-        return m["who"] == "Sam"      # a person's save holds the key and stands
+        # a person's save holds the key and stands; the UPDATE adds the approved title and keeps its common code
+        before = [u["before"] for u in receipt["updates"] if u["course_id"] == r["course_id"]][0]
+        return (m["who"] == "Sam" and m["local_title"] == r["local_title"]
+                and (m["common_code"] or None) == (before["common_code"] or None))
     return m["common_code"] == r["common_code"] and m["local_title"] == r["local_title"] and m["at"] == "2026-12-03"
 
 

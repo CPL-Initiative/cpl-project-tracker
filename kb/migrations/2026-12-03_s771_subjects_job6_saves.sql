@@ -1,20 +1,113 @@
--- declared-rows: public.kb_curation 131 max
+-- declared-rows: public.kb_curation 131
 -- Subjects job 6 (Subject titles to check): the batch Sam approved at 12:36 PM PT on 2026-12-03 (relayed by
 -- COBIx; d-subjects-job6-approved-sam-2026-12-03), as kb_curation rows (S771).
--- Written by kb/_file_subjects_job6_saves.py from kb/reference/subjects_job6_2026-12-03.csv (the note docs/notes/subjects-job6-2026-12-03.md):
--- 131 rows (section A 21, section B 110), rows md5 3c1e2e4393ad6d641521eb974f3bdb13; 3 CSV rows flagged and left out.
+-- Written by kb/_file_subjects_job6_saves.py from kb/reference/subjects_job6_2026-12-03.csv (the note docs/notes/subjects-job6-2026-12-03.md)
+-- and the update set pinned in kb/migrations/2026-12-03_s771_subjects_job6_saves_receipt.json:
+-- 131 keys (section A 21, section B 110), rows md5 3c1e2e4393ad6d641521eb974f3bdb13; 3 CSV rows flagged and left out.
 -- By band: credit 5, whole 1, noncredit 125. By common code: keep 98, set 29, change 2, blank 2.
--- Each row is subject_decision on SUBJ:<slug>|<code>|<band>, decided_by Sam, decided_at 2026-12-03, with
--- title_generated true for every [generated] title. No M-ID is re-minted.
--- Rule 10: INSERT only, ON CONFLICT (course_id, field) DO NOTHING, under one cohort, reviewer_email subjects-s771@bot.
--- An add-only load declares a max: any count from 0 to 131 loads. A key a person saved first keeps their row
--- (a person's save stands), and the runner's apply receipt names it as skipped, with its reason; the committed
--- receipt lists the keys expected to skip. Rows past the max would go to public.load_overflow.
+-- One write per key, exact count 131: 77 guarded UPDATEs complete a person's held save that has no title, and
+-- 54 INSERTs file the rest under one cohort, reviewer_email subjects-s771@bot, ON CONFLICT DO NOTHING.
+-- The UPDATE adds only local_title, title_generated and title_added (S771, DECIDED: Sam approved these titles,
+-- so it completes his own saves), and only where the row still has no title, its common_code is the one the
+-- committed read gave (kb/status/subject_decisions.json), and no title_added is there. It never writes
+-- common_code or reviewer_email. A max cannot carry an UPDATE (scripts/supabase_migrate.py), so the count is
+-- exact: where the live table differs from the committed read, a key takes no write and the runner rolls the
+-- whole file back with nothing written; refile from a fresh read. The runner's backup table holds each updated
+-- row's before-value byte for byte.
 -- Applies from main through kb/migrations/.apply (supabase-migrate.yml) once the PR merges.
 -- Privacy (Rule 10 a3): a college slug, a subject code, a title and a common code per row, and the cohort id;
 -- no student or staff detail. kb/governance_surface_map.json maps subject_decision to DR-25.
 -- RECEIPT: kb/migrations/2026-12-03_s771_subjects_job6_saves_receipt.json
 -- ROLLBACK: kb/migrations/2026-12-03_s771_subjects_job6_saves_rollback.sql
+
+update public.kb_curation k
+   set value = (k.value::jsonb || jsonb_build_object('local_title', v.title, 'title_generated', v.gen,
+                'title_added', '{"at":"2026-12-03","by":"subjects-s771@bot","source":"Sam''s approval of 12:36 PM PT, 2026-12-03; docs/notes/subjects-job6-2026-12-03.md"}'::jsonb))::text
+  from (values
+    ('SUBJ:city_of_san_francisco|LIS|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Library Information Science', true),
+    ('SUBJ:college_of_marin|ESBS|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Basic Skills (Noncredit)', true),
+    ('SUBJ:college_of_marin|PEN|nc:courses-for-persons-with-substantial-disabilities', 'DSPN', 'Physical Education (Noncredit)', true),
+    ('SUBJ:college_of_marin|VOCH|nc:short-term-vocational', 'VOCE', 'Vocational Hospitality', true),
+    ('SUBJ:college_of_the_canyons|NC.TUTR|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Tutoring', true),
+    ('SUBJ:college_of_the_canyons|NC.WATR|nc:short-term-vocational', 'VOCE', 'Water Technology', true),
+    ('SUBJ:crafton_hills|READ/N|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Reading (Noncredit)', true),
+    ('SUBJ:crafton_hills|WRIT/N|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Writing (Noncredit)', true),
+    ('SUBJ:glendale_community|BASIC|nc:home-economics', 'HMEN', 'Basic Home Economics', true),
+    ('SUBJ:glendale_community|ESLT|nc:english-as-a-second-language-esl', 'ESLN', 'ESL Testing', true),
+    ('SUBJ:glendale_community|HOM|nc:home-economics', 'HMEN', 'Home Economics', true),
+    ('SUBJ:glendale_community|LAW|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Law', true),
+    ('SUBJ:glendale_community|MATHL|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Mathematics (Noncredit)', true),
+    ('SUBJ:glendale_community|NCCS|nc:short-term-vocational', 'VOCE', 'Computer Science (Noncredit)', true),
+    ('SUBJ:glendale_community|NCECT|nc:short-term-vocational', 'VOCE', 'Electronics Technology (Noncredit)', true),
+    ('SUBJ:glendale_community|NCSOT|nc:health-and-safety', 'HLSN', 'Office Technology (Noncredit)', true),
+    ('SUBJ:glendale_community|SCIL|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Life Science (Noncredit)', true),
+    ('SUBJ:glendale_community|SCI|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Science (Noncredit)', true),
+    ('SUBJ:glendale_community|SPECD|nc:courses-for-persons-with-substantial-disabilities', 'DSPN', 'Special Education', true),
+    ('SUBJ:glendale_community|TLADV|nc:home-economics', 'HMEN', 'Advanced Tailoring', true),
+    ('SUBJ:los_angeles_southwest|BASIC SKILLS|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Basic Skills', true),
+    ('SUBJ:miracosta|HSAGT|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School Government', true),
+    ('SUBJ:miracosta|HSENG|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School English', true),
+    ('SUBJ:miracosta|HSETHN|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School Ethnic Studies', true),
+    ('SUBJ:miracosta|HSIFA|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School Fine Arts', true),
+    ('SUBJ:miracosta|HSSCI|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School Science', true),
+    ('SUBJ:napa_valley|ABEN|nc:english-as-a-second-language-esl', 'ESLN', 'Adult Basic Education-Noncredit', true),
+    ('SUBJ:napa_valley|AGN|nc:short-term-vocational', 'VOCE', 'Agriculture-Noncredit', true),
+    ('SUBJ:napa_valley|LRNSNC|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Learning Skills-Noncredit', true),
+    ('SUBJ:north_orange_continuing_education|ACAR|nc:short-term-vocational', 'VOCE', 'Air Conditioning and Refrigeration', true),
+    ('SUBJ:north_orange_continuing_education|CONS|nc:short-term-vocational', 'VOCE', 'Construction', true),
+    ('SUBJ:north_orange_continuing_education|ECE|nc:short-term-vocational', 'VOCE', 'Early Childhood Education', true),
+    ('SUBJ:north_orange_continuing_education|ECNO|nc:courses-for-older-adults', 'OLAD', 'Economics', true),
+    ('SUBJ:north_orange_continuing_education|ELEC|nc:short-term-vocational', 'VOCE', 'Electronics', true),
+    ('SUBJ:north_orange_continuing_education|ENED|nc:short-term-vocational', 'VOCE', 'Environmental Education', true),
+    ('SUBJ:north_orange_continuing_education|FLOR|nc:short-term-vocational', 'VOCE', 'Floral Design', true),
+    ('SUBJ:north_orange_continuing_education|GPHY|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Geography', true),
+    ('SUBJ:north_orange_continuing_education|GUNS|nc:short-term-vocational', 'VOCE', 'Gunsmithing', true),
+    ('SUBJ:north_orange_continuing_education|MOER|nc:short-term-vocational', 'VOCE', 'Marine Engine Repair', true),
+    ('SUBJ:north_orange_continuing_education|PHSY|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Philosophy', true),
+    ('SUBJ:north_orange_continuing_education|PSYC|nc:home-economics', 'OLAD', 'Psychology', true),
+    ('SUBJ:north_orange_continuing_education|SHOP|nc:short-term-vocational', 'VOCE', 'Shop', true),
+    ('SUBJ:san_diego_of_continuing_education|BIOL|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Biology', true),
+    ('SUBJ:san_diego_of_continuing_education|DIES|nc:short-term-vocational', 'VOCE', 'Diesel Technology', true),
+    ('SUBJ:san_diego_of_continuing_education|ENGE|nc:short-term-vocational', 'VOCE', 'Engineering', true),
+    ('SUBJ:san_diego_of_continuing_education|MARK|nc:short-term-vocational', 'VOCE', 'Marketing', true),
+    ('SUBJ:san_diego_of_continuing_education|OFBA|nc:short-term-vocational', 'VOCE', 'Office Bilingual', true),
+    ('SUBJ:san_diego_of_continuing_education|PHYN|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Physical Science', true),
+    ('SUBJ:santa_barbara_city|ESLN|nc:english-as-a-second-language-esl', 'ESLN', 'English as a Second Language (Noncredit)', true),
+    ('SUBJ:santa_barbara_city|ESLV|nc:english-as-a-second-language-esl', 'ESLN', 'Vocational ESL', true),
+    ('SUBJ:santa_barbara_city|HSCA|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School Computer Applications', true),
+    ('SUBJ:santa_barbara_city|HSEC|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School Economics', true),
+    ('SUBJ:santa_barbara_city|HSEN|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School English', true),
+    ('SUBJ:santa_barbara_city|HSHE|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School Health', true),
+    ('SUBJ:santa_barbara_city|HSHI|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School History', true),
+    ('SUBJ:santa_barbara_city|HSMA|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School Math', true),
+    ('SUBJ:santa_barbara_city|HSPD|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School Personal Development', true),
+    ('SUBJ:santa_barbara_city|HSPS|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School Political Science', true),
+    ('SUBJ:santa_barbara_city|HSSC|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School Science', true),
+    ('SUBJ:santa_barbara_city|HSVA|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School Visual Arts', true),
+    ('SUBJ:santa_barbara_city|HSWH|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Adult High School World History', true),
+    ('SUBJ:santa_barbara_city|MATNC|nc:short-term-vocational', 'VOCE', 'Multimedia Arts and Technologies (Noncredit)', true),
+    ('SUBJ:santa_monica|BILING|nc:courses-for-older-adults', 'OLAD', 'Bilingual - Noncredit', true),
+    ('SUBJ:santa_monica|CT|nc:courses-for-older-adults', 'OLAD', 'Construction Technology - Noncredit', true),
+    ('SUBJ:santa_monica|HME EC|nc:courses-for-older-adults', 'OLAD', 'Home Economics - Noncredit', true),
+    ('SUBJ:santa_monica|HUMREL|nc:courses-for-older-adults', 'OLAD', 'Human Relations - Noncredit', true),
+    ('SUBJ:santa_monica|OCC|nc:courses-for-older-adults', 'OLAD', 'Occupational Skills - Noncredit', true),
+    ('SUBJ:santa_monica|SECRTR|nc:short-term-vocational', 'VOCE', 'Secretarial - Noncredit', true),
+    ('SUBJ:santa_monica|SPEECH|nc:courses-for-older-adults', 'OLAD', 'Speech - Noncredit', true),
+    ('SUBJ:santiago_canyon|CTZN|nc:citizenship-for-immigrants', 'CTZN', 'Citizenship', true),
+    ('SUBJ:santiago_canyon|HSART|nc:elementary-and-secondary-basic-skills', 'BSKL', 'High School Subjects - Arts', true),
+    ('SUBJ:santiago_canyon|HSENG|nc:elementary-and-secondary-basic-skills', 'BSKL', 'High School Subjects - English', true),
+    ('SUBJ:santiago_canyon|HSMTH|nc:elementary-and-secondary-basic-skills', 'BSKL', 'High School Subjects - Math', true),
+    ('SUBJ:santiago_canyon|HSOTH|nc:elementary-and-secondary-basic-skills', 'BSKL', 'High School Subjects - Other', true),
+    ('SUBJ:santiago_canyon|HSSOC|nc:elementary-and-secondary-basic-skills', 'BSKL', 'High School Subjects - Social Sciences', true),
+    ('SUBJ:santiago_canyon|HSS|nc:elementary-and-secondary-basic-skills', 'BSKL', 'High School Subjects', true),
+    ('SUBJ:santiago_canyon|MUSCE|nc:elementary-and-secondary-basic-skills', 'BSKL', 'Music (Noncredit)', true)
+  ) as v(course_id, read_common, title, gen)
+ where k.field = 'subject_decision'
+   and k.course_id = v.course_id
+   and coalesce(k.value::jsonb->>'local_title', '') = ''
+   and k.value::jsonb->>'common_code' is not distinct from v.read_common
+   and k.value::jsonb->'title_added' is null
+   and k.reviewer_email is distinct from 'subjects-s771@bot';
 
 insert into public.kb_curation (course_id, field, value, reviewer_email) values
   ('SUBJ:allan_hancock|COM SCI|nc:uncategorized', 'subject_decision', '{"decided_at":"2026-12-03","decided_by":"Sam","local_title":"Computer Science","note":"retired, single N course","source":"Sam''s approval of 12:36 PM PT, 2026-12-03 (relayed by COBIx); docs/notes/subjects-job6-2026-12-03.md","title_generated":true}', 'subjects-s771@bot'),
@@ -150,8 +243,7 @@ insert into public.kb_curation (course_id, field, value, reviewer_email) values
   ('SUBJ:los_angeles_trade_technical|HLTHHOC|whole', 'subject_decision', '{"common_code":"HTEC","decided_at":"2026-12-03","decided_by":"Sam","local_title":"Health Occupations","note":"probable typo of HLTHOCC (Health Occupations, HTEC); 2 skill-set courses, not in COCI","source":"Sam''s approval of 12:36 PM PT, 2026-12-03 (relayed by COBIx); docs/notes/subjects-job6-2026-12-03.md","title_generated":true}', 'subjects-s771@bot')
 on conflict (course_id, field) do nothing;
 
--- Read back (expect cohort_rows 131 less the skipped keys the apply receipt names):
-select json_build_object('cohort_rows', count(*),
-  'titled', count(*) filter (where value like '%"local_title"%'),
-  'md5', md5(string_agg(course_id || chr(9) || value, chr(10) order by course_id)))
-from public.kb_curation where reviewer_email = 'subjects-s771@bot';
+-- Read back (expect cohort_rows 54 and completed 77):
+select json_build_object('cohort_rows', count(*) filter (where reviewer_email = 'subjects-s771@bot'),
+  'completed', count(*) filter (where value like '%"title_added"%' and value like '%subjects-s771@bot%'))
+from public.kb_curation where field = 'subject_decision' and course_id like 'SUBJ:%';

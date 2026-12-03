@@ -37,19 +37,34 @@ ADDS -> COUN on 13 courses; LATTC DEISLTK and DIESEL onto DIESLTK, AUTO -> DIES 
 The three filed saves a fold carries (Hancock GEOGR -> GEOG, HUMAN -> HUSV, LATTC HLTHHOC -> HLTHOCC) name the code the
 folded code already reads (tests/subjects_job6_saves_test.py pins it).
 
-THE FILING. Rule 10: INSERT only, ON CONFLICT (course_id, field) DO NOTHING, under one cohort, subjects-s771@bot,
-declared `-- declared-rows: public.kb_curation <N> max` (an add-only load: any count from 0 to N loads). A key a
-person saved first keeps their row, and the runner's apply receipt names it as skipped with its reason; the committed
-receipt lists the keys expected to skip, read from kb/status/subject_decisions.json when it was written (--receipt).
-The rollback deletes that cohort's subject_decision rows and nothing else. No clock is read; the same CSV writes the
-same bytes.
+THE FILING. One write per key, in one file, one transaction:
+  1. a guarded UPDATE completes the keys a person's save already holds without a title (S771, DECIDED: Sam approved
+     these exact titles, so the UPDATE completes his own saves). It adds ONLY local_title, title_generated and a
+     title_added block ({by, at, source}) with `value::jsonb || ...`, and only where the stored value still has no
+     non-empty local_title, its common_code is the one the committed read gave, and no title_added is there. It never
+     writes common_code, reviewer_email or any other key, so CCSF LIS keeps Sam's BSKL and takes its title;
+  2. the INSERT files every key under one cohort, subjects-s771@bot, ON CONFLICT (course_id, field) DO NOTHING; the
+     keys the UPDATE completed already hold a row, so their INSERT does nothing.
+The update set is the receipt's `updates`: the keys kb/status/subject_decisions.json (the committed read of the live
+saves; this filer has no live read) showed held when --receipt last ran, each with its before-value. Pinning it in the
+receipt keeps --check stable after the apply.
 
-  python3 kb/_file_subjects_job6_saves.py             write the SQL and the rollback from the committed CSV
-  python3 kb/_file_subjects_job6_saves.py --receipt   also rewrite the receipt (reads kb/status/subject_decisions.json)
-  python3 kb/_file_subjects_job6_saves.py --check     exit 1 if either SQL file differs from what the CSV gives
+THE DECLARED COUNT. `-- declared-rows: public.kb_curation <N>`, exact: N is the rows filed, since every key takes one
+write, an INSERT where no row is there or the guarded UPDATE where a held save has no title. The runner refuses an
+UPDATE in a `max` file and a table declared twice (scripts/supabase_migrate.py insert_only, declarations), so the
+add-only max cannot carry the UPDATE. The cost: where the live table differs from the committed read (a person saved a
+title, changed a common code, or saved one of the inserted keys first), a key takes no write, the count falls short,
+and the runner rolls the whole file back with nothing written; refile from a fresh read. The runner's backup net copies
+each updated row, byte for byte, into its backup table before the UPDATE (the apply receipt names the table).
+
+The rollback strips the three added keys from the rows this file updated (where the title is still the one it added)
+and deletes the cohort's inserts. No clock is read; the same CSV and receipt write the same bytes.
+
+  python3 kb/_file_subjects_job6_saves.py             write the SQL and the rollback from the CSV and the receipt
+  python3 kb/_file_subjects_job6_saves.py --receipt   rewrite the receipt first (reads kb/status/subject_decisions.json)
+  python3 kb/_file_subjects_job6_saves.py --check     exit 1 if either SQL file differs from what they give
 """
 import csv
-import glob
 import json
 import os
 import sys
@@ -153,115 +168,188 @@ def band_kind(band):
     return "noncredit" if band.startswith(sd.NC_PREFIX) else band
 
 
-def render(rows, flagged, use_receipt=True):
+TITLE_ADDED = {"by": COHORT, "at": DECIDED_AT,
+               "source": "Sam's approval of 12:36 PM PT, 2026-12-03; %s" % NOTE}
+# The guard every UPDATE carries, one clause per line, so the test can name each (tests/subjects_job6_saves_test.py).
+GUARD = (
+    "k.field = %s" % sql_text(FIELD),
+    "k.course_id = v.course_id",
+    "coalesce(k.value::jsonb->>'local_title', '') = ''",
+    "k.value::jsonb->>'common_code' is not distinct from v.read_common",
+    "k.value::jsonb->'title_added' is null",
+    "k.reviewer_email is distinct from %s" % sql_text(COHORT),
+)
+
+
+def read_receipt():
+    p = os.path.join(ROOT, RECEIPT)
+    if not os.path.exists(p):
+        return {}
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def held_saves(rows, status):
+    """The keys a person's save already holds in the committed read, each with its before-value."""
+    held = {d["key"]: d for d in status.get("decisions") or []}
+    out = []
+    for r in rows:
+        d = held.get(r["course_id"])
+        if not d:
+            continue
+        out.append({"course_id": r["course_id"], "item": r["item"],
+                    "before": {"common_code": d.get("common_code"), "local_title": d.get("local_title"),
+                               "not_a_subject": d.get("not_a_subject"), "who": d.get("who"), "at": d.get("at"),
+                               "reviewer_email": None, "value": None},
+                    "adds": {"local_title": r["local_title"], "title_generated": r["title_generated"]}})
+    return out
+
+
+def updates_of(rows, rec=None):
+    """The guarded UPDATE's rows, from the receipt's pinned update set: each held key whose save has no title and
+    whose approved row carries one. [(filed row, before)]"""
+    rec = read_receipt() if rec is None else rec
+    by = {r["course_id"]: r for r in rows}
+    out = []
+    for u in rec.get("updates") or []:
+        r = by.get(u["course_id"])
+        if r and r["local_title"] and not (u["before"].get("local_title") or "").strip():
+            out.append((r, u["before"]))
+    return sorted(out, key=lambda x: x[0]["course_id"])
+
+
+def update_sql(ups):
+    """One guarded UPDATE over a VALUES list: adds local_title, title_generated and title_added, nothing else."""
+    if not ups:
+        return ""
+    vals = ["    (%s, %s, %s, %s)" % (sql_text(r["course_id"]),
+                                     sql_text(b["common_code"]) if b.get("common_code") else "null::text",
+                                     sql_text(r["local_title"]), "true" if r["title_generated"] else "false")
+            for r, b in ups]
+    return ("update public.kb_curation k\n"
+            "   set value = (k.value::jsonb || jsonb_build_object('local_title', v.title, 'title_generated', v.gen,\n"
+            "                'title_added', %s::jsonb))::text\n"
+            "  from (values\n%s\n  ) as v(course_id, read_common, title, gen)\n"
+            " where %s;\n" % (sql_text(dumps(TITLE_ADDED)), ",\n".join(vals), "\n   and ".join(GUARD)))
+
+
+def render(rows, flagged, rec=None):
     n = len(rows)
+    ups = updates_of(rows, rec)
     by_band = Counter(band_kind(r["band"]) for r in rows)
     by_change = Counter(r["change"] for r in rows)
     sections = Counter(r["item"][0] for r in rows)
     head = [
-        "-- declared-rows: public.kb_curation %d max" % n,
+        "-- declared-rows: public.kb_curation %d" % n,
         "-- Subjects job 6 (Subject titles to check): the batch Sam approved at 12:36 PM PT on 2026-12-03 (relayed by",
         "-- COBIx; d-subjects-job6-approved-sam-2026-12-03), as kb_curation rows (S771).",
-        "-- Written by kb/_file_subjects_job6_saves.py from %s (the note %s):" % (CSV, NOTE),
-        "-- %d rows (section A %d, section B %d), rows md5 %s; %d CSV rows flagged and left out." % (
+        "-- Written by kb/_file_subjects_job6_saves.py from %s (the note %s)" % (CSV, NOTE),
+        "-- and the update set pinned in %s:" % RECEIPT,
+        "-- %d keys (section A %d, section B %d), rows md5 %s; %d CSV rows flagged and left out." % (
             n, sections.get("A", 0), sections.get("B", 0), rows_md5(rows), len(flagged)),
         "-- By band: %s. By common code: %s." % (
             ", ".join("%s %d" % (b, by_band.get(b, 0)) for b in ("credit", "whole", "noncredit")),
             ", ".join("%s %d" % (c, by_change.get(c, 0)) for c in CHANGES)),
-        "-- Each row is subject_decision on SUBJ:<slug>|<code>|<band>, decided_by Sam, decided_at %s, with" % DECIDED_AT,
-        "-- title_generated true for every [generated] title. No M-ID is re-minted.",
-        "-- Rule 10: INSERT only, ON CONFLICT (course_id, field) DO NOTHING, under one cohort, reviewer_email %s." % COHORT,
-        "-- An add-only load declares a max: any count from 0 to %d loads. A key a person saved first keeps their row" % n,
-        "-- (a person's save stands), and the runner's apply receipt names it as skipped, with its reason; the committed",
-        "-- receipt lists the keys expected to skip. Rows past the max would go to public.load_overflow.",
+        "-- One write per key, exact count %d: %d guarded UPDATEs complete a person's held save that has no title, and" % (
+            n, len(ups)),
+        "-- %d INSERTs file the rest under one cohort, reviewer_email %s, ON CONFLICT DO NOTHING." % (n - len(ups), COHORT),
+        "-- The UPDATE adds only local_title, title_generated and title_added (S771, DECIDED: Sam approved these titles,",
+        "-- so it completes his own saves), and only where the row still has no title, its common_code is the one the",
+        "-- committed read gave (kb/status/subject_decisions.json), and no title_added is there. It never writes",
+        "-- common_code or reviewer_email. A max cannot carry an UPDATE (scripts/supabase_migrate.py), so the count is",
+        "-- exact: where the live table differs from the committed read, a key takes no write and the runner rolls the",
+        "-- whole file back with nothing written; refile from a fresh read. The runner's backup table holds each updated",
+        "-- row's before-value byte for byte.",
         "-- Applies from main through kb/migrations/.apply (supabase-migrate.yml) once the PR merges.",
         "-- Privacy (Rule 10 a3): a college slug, a subject code, a title and a common code per row, and the cohort id;",
         "-- no student or staff detail. kb/governance_surface_map.json maps subject_decision to DR-25.",
         "-- RECEIPT: %s" % RECEIPT,
         "-- ROLLBACK: %s" % ROLLBACK,
         "",
-        "insert into public.kb_curation (course_id, field, value, reviewer_email) values",
     ]
     vals = ["  (%s, %s, %s, %s)" % (sql_text(r["course_id"]), sql_text(r["field"]), sql_text(r["value"]),
                                     sql_text(COHORT)) for r in rows]
-    body = ",\n".join(vals) + "\non conflict (course_id, field) do nothing;\n"
-    tail = ("\n-- Read back (expect cohort_rows %d less the skipped keys the apply receipt names):\n"
-            "select json_build_object('cohort_rows', count(*),\n"
-            "  'titled', count(*) filter (where value like '%%\"local_title\"%%'),\n"
-            "  'md5', md5(string_agg(course_id || chr(9) || value, chr(10) order by course_id)))\n"
-            "from public.kb_curation where reviewer_email = %s;\n" % (n, sql_text(COHORT)))
+    body = (update_sql(ups) + "\ninsert into public.kb_curation (course_id, field, value, reviewer_email) values\n"
+            + ",\n".join(vals) + "\non conflict (course_id, field) do nothing;\n")
+    tail = ("\n-- Read back (expect cohort_rows %d and completed %d):\n"
+            "select json_build_object('cohort_rows', count(*) filter (where reviewer_email = %s),\n"
+            "  'completed', count(*) filter (where value like '%%\"title_added\"%%' and value like '%%%s%%'))\n"
+            "from public.kb_curation where field = %s and course_id like 'SUBJ:%%';\n"
+            % (n - len(ups), len(ups), sql_text(COHORT), COHORT, sql_text(FIELD)))
     forward = "\n".join(head) + "\n" + body + tail
-    loaded, src = applied_count(n) if use_receipt else (n, "%d, the max, until the apply receipt is on main" % n)
+    strip = ""
+    if ups:
+        strip = ("update public.kb_curation k\n"
+                 "   set value = (k.value::jsonb - 'local_title' - 'title_generated' - 'title_added')::text\n"
+                 "  from (values\n%s\n  ) as v(course_id, title)\n"
+                 " where k.field = %s and k.course_id = v.course_id\n"
+                 "   and k.value::jsonb->'title_added'->>'by' = %s and k.value::jsonb->>'local_title' = v.title;\n"
+                 % (",\n".join("    (%s, %s)" % (sql_text(r["course_id"]), sql_text(r["local_title"])) for r, _b in ups),
+                    sql_text(FIELD), sql_text(COHORT)))
     rollback = (
         "-- declared-rows: public.kb_curation %d\n"
         "-- Rollback of %s (S771). Per docs/reference/data_write_rollback.md, read live first and hold out any\n"
-        "-- row changed since the apply. Deletes only the cohort's rows, so a row a person saved under the same key\n"
-        "-- (their own reviewer_email) stays.\n"
-        "-- The declared count is the rows the forward file loaded: %s. Read the cohort's count first\n"
-        "-- and set it to that number when a person took one of these rows back since the apply.\n"
+        "-- row changed since the apply, then set the count to the rows this will touch. It strips the three keys the\n"
+        "-- forward file added from the %d rows it completed (where the title is still the one it added), which gives back\n"
+        "-- each row's before-value as content (the receipt's updates[].before); the runner's backup table, named in the\n"
+        "-- apply receipt (kb/receipts/migration_s771_subjects_job6_saves_<run>.json), holds the byte-exact text. It\n"
+        "-- deletes the cohort's %d inserts; a row a person saved under the same key (their own reviewer_email) stays.\n"
+        "%s"
         "delete from public.kb_curation where reviewer_email = %s\n"
         "  and field = %s and course_id like 'SUBJ:%%';\n"
-        % (loaded, FORWARD, src, sql_text(COHORT), sql_text(FIELD)))
+        % (n, FORWARD, len(ups), n - len(ups), strip, sql_text(COHORT), sql_text(FIELD)))
     return forward, rollback
 
 
-def applied_count(n):
-    """The rows the forward file loaded, from the runner's apply receipt on main once it exists; else the max, n."""
-    for f in sorted(glob.glob(os.path.join(ROOT, APPLY_GLOB))):
-        with open(f, encoding="utf-8") as fh:
-            rep = json.load(fh)
-        loaded = ((rep.get("load") or rep.get("report") or rep).get("loaded") or {})
-        if isinstance(loaded, dict) and loaded:
-            v = loaded.get("public.kb_curation", loaded.get("kb_curation", list(loaded.values())[0]))
-            return int(v), "%d, the apply receipt's loaded (%s)" % (int(v), os.path.relpath(f, ROOT))
-    return n, "%d, the max, until the apply receipt is on main" % n
-
-
-def outputs(use_receipt=True):
+def outputs(rec=None):
     rows, flagged = plan()
-    forward, rollback = render(rows, flagged, use_receipt)
+    forward, rollback = render(rows, flagged, rec)
     return {FORWARD: forward, ROLLBACK: rollback}
 
 
 def current(rel, text):
-    """Current when it matches what the CSV gives; the rollback may still carry the max from before the apply
-    receipt landed, so the receipt reaching main never turns this red (rerun the filer to take it)."""
-    if text == outputs()[rel]:
-        return True
-    return rel == ROLLBACK and text == outputs(False)[rel]
+    """Current when it matches what the CSV and the receipt's pinned update set give."""
+    return text == outputs()[rel]
 
 
 def receipt(rows, flagged, status=None):
-    """The committed receipt: what the file writes, by band and change, and the keys a person's save already holds."""
+    """The committed receipt: what the file writes, by band and change, and the held keys the UPDATE completes, each
+    with its before-value from the committed read."""
     status = read_json(STATUS) if status is None else status
-    held = {d["key"]: d for d in status.get("decisions") or []}
-    skips = []
-    for r in rows:
-        d = held.get(r["course_id"])
-        if not d:
-            continue
-        why = "a person's save holds the key (%s, %s): common %s, %s" % (
-            d.get("who") or "?", d.get("at") or "?", d.get("common_code") or "none",
-            ("title %r" % d["local_title"]) if d.get("local_title") else "no title")
-        if (d.get("common_code") or None) != r["common_code"]:
-            why += "; the approved common code was %s, and the person's save stands" % (r["common_code"] or "blank")
-        if r["local_title"] and not d.get("local_title"):
-            why += "; the approved title %r does not land" % r["local_title"]
-        skips.append({"key": r["course_id"], "item": r["item"], "why": why})
+    held = held_saves(rows, status)
     n = len(rows)
+    skips = []
+    for h in held:
+        b, r = h["before"], [x for x in rows if x["course_id"] == h["course_id"]][0]
+        why = "a person's save holds the key (%s, %s): common %s, %s" % (
+            b.get("who") or "?", b.get("at") or "?", b.get("common_code") or "none",
+            ("title %r" % b["local_title"]) if b.get("local_title") else "no title")
+        if (b.get("common_code") or None) != r["common_code"]:
+            why += "; the approved common code was %s, and the person's save stands" % (r["common_code"] or "blank")
+        why += ("; the INSERT does nothing and the guarded UPDATE adds the approved title %r" % r["local_title"]
+                if r["local_title"] and not b.get("local_title") else "; nothing to add")
+        skips.append({"key": h["course_id"], "item": h["item"], "why": why})
+    rec = {"updates": [h for h in held if h["adds"]["local_title"] and not (h["before"].get("local_title") or "")]}
+    ups = updates_of(rows, rec)
     return {
         "_what": ("Receipt for %s (S771): Subjects job 6, the batch Sam approved at 12:36 PM PT on 2026-12-03 "
-                  "(relayed by COBIx), %d kb_curation subject_decision rows under one INSERT-only cohort." % (FORWARD, n)),
+                  "(relayed by COBIx): %d kb_curation subject_decision keys, one write each: %d guarded UPDATEs that "
+                  "add the approved title to a person's held save, and %d INSERTs under one cohort."
+                  % (FORWARD, n, len(ups), n - len(ups))),
         "migration": FORWARD, "rollback": ROLLBACK, "filer": "kb/_file_subjects_job6_saves.py",
         "source_csv": CSV, "source_note": NOTE, "table": "public.kb_curation", "field": FIELD,
-        "shape": "INSERT-only cohort, ON CONFLICT (course_id, field) DO NOTHING",
+        "shape": ("guarded UPDATE (adds local_title, title_generated, title_added only) on the held keys, then an "
+                  "INSERT-only cohort, ON CONFLICT (course_id, field) DO NOTHING"),
         "cohort_reviewer_email": COHORT,
-        "declared_rows": "-- declared-rows: public.kb_curation %d max (an add-only load's ceiling)" % n,
+        "declared_rows": ("-- declared-rows: public.kb_curation %d (exact: one write per key; a max may not carry an "
+                          "UPDATE, scripts/supabase_migrate.py insert_only)" % n),
+        "decided": ("S771 DECIDED: Sam approved these exact titles at 12:36 PM PT on 2026-12-03, so the UPDATE completes "
+                    "his own saves and overrides none; common_code is never written (CCSF LIS keeps his BSKL)."),
         "decided_by": DECIDED_BY, "decided_at": DECIDED_AT, "status": "not applied",
         "apply_how": ("From main, after the PR merges on a green test and COBIx's No blockers, through "
-                      "kb/migrations/.apply (supabase-migrate.yml), which this PR points at the file. Any count from 0 "
-                      "to %d loads; the runner's apply receipt (%s) names every skipped key with its reason."
-                      % (n, APPLY_GLOB.replace("*", "<run>"))),
+                      "kb/migrations/.apply (supabase-migrate.yml), which this PR points at the file. The count is exact: "
+                      "a key that takes no write (the live table moved since the committed read) rolls the whole file "
+                      "back with nothing written; refile from a fresh read."),
         "rows": n, "rows_md5": rows_md5(rows),
         "rows_md5_rule": "md5 of each row's course_id, a tab and its value, joined by newline, in course_id order",
         "by_section": dict(sorted(Counter(r["item"][0] for r in rows).items())),
@@ -276,17 +364,29 @@ def receipt(rows, flagged, status=None):
         "expected_skips_read_from": "%s as committed when this receipt was written" % STATUS,
         "expected_skips": len(skips),
         "expected_loaded": n - len(skips),
+        "expected_updated": len(ups),
         "skips": skips,
-        "before_value": ("None: INSERT only. A key a person saved first keeps their row (ON CONFLICT DO NOTHING) and "
-                         "is named as skipped on the apply receipt."),
-        "undo_all": ("%s: deletes the cohort's subject_decision rows and nothing else; read live first and hold out "
-                     "any row changed since the apply." % ROLLBACK),
-        "proof": ("select count(*) from public.kb_curation where reviewer_email = '%s'; then the Subjects sync "
-                  "(kb/_sync_subject_decisions.py) carries the rows into %s." % (COHORT, STATUS)),
+        "before_value": ("Each updated row's before-value is in updates[].before, derived from %s (the committed read "
+                         "of the live saves; the filer has no live database read): common_code, local_title, who and at. "
+                         "The raw value text and reviewer_email are not in that read (null here); the runner's backup "
+                         "table, named in the apply receipt, holds each updated row byte for byte. The UPDATE's guard "
+                         "makes a stale before-value harmless: a row whose title or common code moved takes no write, "
+                         "and the exact count then stops the apply." % STATUS),
+        "updates": rec["updates"],
+        "undo_all": ("%s: strips local_title, title_generated and title_added from the updated rows (where the title is "
+                     "still the one added) and deletes the cohort's inserts; read live first and hold out any row "
+                     "changed since the apply." % ROLLBACK),
+        "proof": ("the read-back select at the end of %s; then the Subjects sync (kb/_sync_subject_decisions.py) carries "
+                  "the rows into %s." % (FORWARD, STATUS)),
     }
 
 
 def main(argv):
+    rows, flagged = plan()
+    if "--receipt" in argv:
+        with open(os.path.join(ROOT, RECEIPT), "w", encoding="utf-8") as f:
+            json.dump(receipt(rows, flagged), f, ensure_ascii=False, indent=2)
+            f.write("\n")
     files = outputs()
     if "--check" in argv:
         stale = []
@@ -305,15 +405,10 @@ def main(argv):
     for rel, text in files.items():
         with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as f:
             f.write(text)
-    rows, flagged = plan()
     for r in flagged:
         print("FLAGGED, not filed: %s %s|%s: %s" % (r.get("item"), r.get("slug"), r.get("code"), r.get("flag")))
-    if "--receipt" in argv:
-        with open(os.path.join(ROOT, RECEIPT), "w", encoding="utf-8") as f:
-            json.dump(receipt(rows, flagged), f, ensure_ascii=False, indent=2)
-            f.write("\n")
-    print("%s and %s written: %d rows, %d flagged, md5 %s" % (FORWARD, ROLLBACK, len(rows), len(flagged),
-                                                             rows_md5(rows)))
+    print("%s and %s written: %d keys, %d guarded updates, %d flagged, md5 %s" % (
+        FORWARD, ROLLBACK, len(rows), len(updates_of(rows)), len(flagged), rows_md5(rows)))
     return 0
 
 

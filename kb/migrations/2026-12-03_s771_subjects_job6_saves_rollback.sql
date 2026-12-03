@@ -1,8 +1,92 @@
 -- declared-rows: public.kb_curation 131
 -- Rollback of kb/migrations/2026-12-03_s771_subjects_job6_saves.sql (S771). Per docs/reference/data_write_rollback.md, read live first and hold out any
--- row changed since the apply. Deletes only the cohort's rows, so a row a person saved under the same key
--- (their own reviewer_email) stays.
--- The declared count is the rows the forward file loaded: 131, the max, until the apply receipt is on main. Read the cohort's count first
--- and set it to that number when a person took one of these rows back since the apply.
+-- row changed since the apply, then set the count to the rows this will touch. It strips the three keys the
+-- forward file added from the 77 rows it completed (where the title is still the one it added), which gives back
+-- each row's before-value as content (the receipt's updates[].before); the runner's backup table, named in the
+-- apply receipt (kb/receipts/migration_s771_subjects_job6_saves_<run>.json), holds the byte-exact text. It
+-- deletes the cohort's 54 inserts; a row a person saved under the same key (their own reviewer_email) stays.
+update public.kb_curation k
+   set value = (k.value::jsonb - 'local_title' - 'title_generated' - 'title_added')::text
+  from (values
+    ('SUBJ:city_of_san_francisco|LIS|nc:elementary-and-secondary-basic-skills', 'Library Information Science'),
+    ('SUBJ:college_of_marin|ESBS|nc:elementary-and-secondary-basic-skills', 'Basic Skills (Noncredit)'),
+    ('SUBJ:college_of_marin|PEN|nc:courses-for-persons-with-substantial-disabilities', 'Physical Education (Noncredit)'),
+    ('SUBJ:college_of_marin|VOCH|nc:short-term-vocational', 'Vocational Hospitality'),
+    ('SUBJ:college_of_the_canyons|NC.TUTR|nc:elementary-and-secondary-basic-skills', 'Tutoring'),
+    ('SUBJ:college_of_the_canyons|NC.WATR|nc:short-term-vocational', 'Water Technology'),
+    ('SUBJ:crafton_hills|READ/N|nc:elementary-and-secondary-basic-skills', 'Reading (Noncredit)'),
+    ('SUBJ:crafton_hills|WRIT/N|nc:elementary-and-secondary-basic-skills', 'Writing (Noncredit)'),
+    ('SUBJ:glendale_community|BASIC|nc:home-economics', 'Basic Home Economics'),
+    ('SUBJ:glendale_community|ESLT|nc:english-as-a-second-language-esl', 'ESL Testing'),
+    ('SUBJ:glendale_community|HOM|nc:home-economics', 'Home Economics'),
+    ('SUBJ:glendale_community|LAW|nc:elementary-and-secondary-basic-skills', 'Law'),
+    ('SUBJ:glendale_community|MATHL|nc:elementary-and-secondary-basic-skills', 'Mathematics (Noncredit)'),
+    ('SUBJ:glendale_community|NCCS|nc:short-term-vocational', 'Computer Science (Noncredit)'),
+    ('SUBJ:glendale_community|NCECT|nc:short-term-vocational', 'Electronics Technology (Noncredit)'),
+    ('SUBJ:glendale_community|NCSOT|nc:health-and-safety', 'Office Technology (Noncredit)'),
+    ('SUBJ:glendale_community|SCIL|nc:elementary-and-secondary-basic-skills', 'Life Science (Noncredit)'),
+    ('SUBJ:glendale_community|SCI|nc:elementary-and-secondary-basic-skills', 'Science (Noncredit)'),
+    ('SUBJ:glendale_community|SPECD|nc:courses-for-persons-with-substantial-disabilities', 'Special Education'),
+    ('SUBJ:glendale_community|TLADV|nc:home-economics', 'Advanced Tailoring'),
+    ('SUBJ:los_angeles_southwest|BASIC SKILLS|nc:elementary-and-secondary-basic-skills', 'Basic Skills'),
+    ('SUBJ:miracosta|HSAGT|nc:elementary-and-secondary-basic-skills', 'Adult High School Government'),
+    ('SUBJ:miracosta|HSENG|nc:elementary-and-secondary-basic-skills', 'Adult High School English'),
+    ('SUBJ:miracosta|HSETHN|nc:elementary-and-secondary-basic-skills', 'Adult High School Ethnic Studies'),
+    ('SUBJ:miracosta|HSIFA|nc:elementary-and-secondary-basic-skills', 'Adult High School Fine Arts'),
+    ('SUBJ:miracosta|HSSCI|nc:elementary-and-secondary-basic-skills', 'Adult High School Science'),
+    ('SUBJ:napa_valley|ABEN|nc:english-as-a-second-language-esl', 'Adult Basic Education-Noncredit'),
+    ('SUBJ:napa_valley|AGN|nc:short-term-vocational', 'Agriculture-Noncredit'),
+    ('SUBJ:napa_valley|LRNSNC|nc:elementary-and-secondary-basic-skills', 'Learning Skills-Noncredit'),
+    ('SUBJ:north_orange_continuing_education|ACAR|nc:short-term-vocational', 'Air Conditioning and Refrigeration'),
+    ('SUBJ:north_orange_continuing_education|CONS|nc:short-term-vocational', 'Construction'),
+    ('SUBJ:north_orange_continuing_education|ECE|nc:short-term-vocational', 'Early Childhood Education'),
+    ('SUBJ:north_orange_continuing_education|ECNO|nc:courses-for-older-adults', 'Economics'),
+    ('SUBJ:north_orange_continuing_education|ELEC|nc:short-term-vocational', 'Electronics'),
+    ('SUBJ:north_orange_continuing_education|ENED|nc:short-term-vocational', 'Environmental Education'),
+    ('SUBJ:north_orange_continuing_education|FLOR|nc:short-term-vocational', 'Floral Design'),
+    ('SUBJ:north_orange_continuing_education|GPHY|nc:elementary-and-secondary-basic-skills', 'Geography'),
+    ('SUBJ:north_orange_continuing_education|GUNS|nc:short-term-vocational', 'Gunsmithing'),
+    ('SUBJ:north_orange_continuing_education|MOER|nc:short-term-vocational', 'Marine Engine Repair'),
+    ('SUBJ:north_orange_continuing_education|PHSY|nc:elementary-and-secondary-basic-skills', 'Philosophy'),
+    ('SUBJ:north_orange_continuing_education|PSYC|nc:home-economics', 'Psychology'),
+    ('SUBJ:north_orange_continuing_education|SHOP|nc:short-term-vocational', 'Shop'),
+    ('SUBJ:san_diego_of_continuing_education|BIOL|nc:elementary-and-secondary-basic-skills', 'Biology'),
+    ('SUBJ:san_diego_of_continuing_education|DIES|nc:short-term-vocational', 'Diesel Technology'),
+    ('SUBJ:san_diego_of_continuing_education|ENGE|nc:short-term-vocational', 'Engineering'),
+    ('SUBJ:san_diego_of_continuing_education|MARK|nc:short-term-vocational', 'Marketing'),
+    ('SUBJ:san_diego_of_continuing_education|OFBA|nc:short-term-vocational', 'Office Bilingual'),
+    ('SUBJ:san_diego_of_continuing_education|PHYN|nc:elementary-and-secondary-basic-skills', 'Physical Science'),
+    ('SUBJ:santa_barbara_city|ESLN|nc:english-as-a-second-language-esl', 'English as a Second Language (Noncredit)'),
+    ('SUBJ:santa_barbara_city|ESLV|nc:english-as-a-second-language-esl', 'Vocational ESL'),
+    ('SUBJ:santa_barbara_city|HSCA|nc:elementary-and-secondary-basic-skills', 'Adult High School Computer Applications'),
+    ('SUBJ:santa_barbara_city|HSEC|nc:elementary-and-secondary-basic-skills', 'Adult High School Economics'),
+    ('SUBJ:santa_barbara_city|HSEN|nc:elementary-and-secondary-basic-skills', 'Adult High School English'),
+    ('SUBJ:santa_barbara_city|HSHE|nc:elementary-and-secondary-basic-skills', 'Adult High School Health'),
+    ('SUBJ:santa_barbara_city|HSHI|nc:elementary-and-secondary-basic-skills', 'Adult High School History'),
+    ('SUBJ:santa_barbara_city|HSMA|nc:elementary-and-secondary-basic-skills', 'Adult High School Math'),
+    ('SUBJ:santa_barbara_city|HSPD|nc:elementary-and-secondary-basic-skills', 'Adult High School Personal Development'),
+    ('SUBJ:santa_barbara_city|HSPS|nc:elementary-and-secondary-basic-skills', 'Adult High School Political Science'),
+    ('SUBJ:santa_barbara_city|HSSC|nc:elementary-and-secondary-basic-skills', 'Adult High School Science'),
+    ('SUBJ:santa_barbara_city|HSVA|nc:elementary-and-secondary-basic-skills', 'Adult High School Visual Arts'),
+    ('SUBJ:santa_barbara_city|HSWH|nc:elementary-and-secondary-basic-skills', 'Adult High School World History'),
+    ('SUBJ:santa_barbara_city|MATNC|nc:short-term-vocational', 'Multimedia Arts and Technologies (Noncredit)'),
+    ('SUBJ:santa_monica|BILING|nc:courses-for-older-adults', 'Bilingual - Noncredit'),
+    ('SUBJ:santa_monica|CT|nc:courses-for-older-adults', 'Construction Technology - Noncredit'),
+    ('SUBJ:santa_monica|HME EC|nc:courses-for-older-adults', 'Home Economics - Noncredit'),
+    ('SUBJ:santa_monica|HUMREL|nc:courses-for-older-adults', 'Human Relations - Noncredit'),
+    ('SUBJ:santa_monica|OCC|nc:courses-for-older-adults', 'Occupational Skills - Noncredit'),
+    ('SUBJ:santa_monica|SECRTR|nc:short-term-vocational', 'Secretarial - Noncredit'),
+    ('SUBJ:santa_monica|SPEECH|nc:courses-for-older-adults', 'Speech - Noncredit'),
+    ('SUBJ:santiago_canyon|CTZN|nc:citizenship-for-immigrants', 'Citizenship'),
+    ('SUBJ:santiago_canyon|HSART|nc:elementary-and-secondary-basic-skills', 'High School Subjects - Arts'),
+    ('SUBJ:santiago_canyon|HSENG|nc:elementary-and-secondary-basic-skills', 'High School Subjects - English'),
+    ('SUBJ:santiago_canyon|HSMTH|nc:elementary-and-secondary-basic-skills', 'High School Subjects - Math'),
+    ('SUBJ:santiago_canyon|HSOTH|nc:elementary-and-secondary-basic-skills', 'High School Subjects - Other'),
+    ('SUBJ:santiago_canyon|HSSOC|nc:elementary-and-secondary-basic-skills', 'High School Subjects - Social Sciences'),
+    ('SUBJ:santiago_canyon|HSS|nc:elementary-and-secondary-basic-skills', 'High School Subjects'),
+    ('SUBJ:santiago_canyon|MUSCE|nc:elementary-and-secondary-basic-skills', 'Music (Noncredit)')
+  ) as v(course_id, title)
+ where k.field = 'subject_decision' and k.course_id = v.course_id
+   and k.value::jsonb->'title_added'->>'by' = 'subjects-s771@bot' and k.value::jsonb->>'local_title' = v.title;
 delete from public.kb_curation where reviewer_email = 'subjects-s771@bot'
   and field = 'subject_decision' and course_id like 'SUBJ:%';
