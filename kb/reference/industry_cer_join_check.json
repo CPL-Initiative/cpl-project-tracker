@@ -1,0 +1,214 @@
+{
+ "_about": "Industry catalog rows marked 'not in MAP' that share a title with a CER credential, each checked by hand (COBIx, 2026-12-02). Keyed by issuer and name, never by ITC id (ids renumber each build); the builder matches a row by issuer_key(issuer) and name_key(name). Read the same way as credential_engine_top50_map_check.json: in_map joins the row to map_title; related keeps the row out of MAP and off the shares-a-CER-title flag; person waits for a person (hunt row hunt-credentials-x1-review) and changes nothing.",
+ "_checked_on": "2026-12-02",
+ "checks": [
+  {
+   "issuer": "Microsoft",
+   "name": "Microsoft Office Specialist: Access Expert (Office 2019)",
+   "verdict": "in_map",
+   "map_title": "Microsoft Office Specialist — Access Expert"
+  },
+  {
+   "issuer": "Microsoft",
+   "name": "Microsoft Office Specialist: Associate (Microsoft 365 Apps)",
+   "verdict": "in_map",
+   "map_title": "Microsoft Office Specialist — Associate"
+  },
+  {
+   "issuer": "Microsoft",
+   "name": "Microsoft Office Specialist: Excel (Office 2016)",
+   "verdict": "in_map",
+   "map_title": "Microsoft Office Specialist — Excel"
+  },
+  {
+   "issuer": "Microsoft",
+   "name": "Microsoft Office Specialist: Excel Expert (Office 2019)",
+   "verdict": "in_map",
+   "map_title": "Microsoft Office Specialist — Excel Expert"
+  },
+  {
+   "issuer": "Microsoft",
+   "name": "Microsoft Office Specialist: Expert (Office 2019)",
+   "verdict": "in_map",
+   "map_title": "Microsoft Office Specialist — Expert"
+  },
+  {
+   "issuer": "Microsoft",
+   "name": "Microsoft Office Specialist: Outlook (Office 2016)",
+   "verdict": "in_map",
+   "map_title": "Microsoft Office Specialist — Outlook"
+  },
+  {
+   "issuer": "Microsoft",
+   "name": "Microsoft Office Specialist: PowerPoint (Office 2016)",
+   "verdict": "in_map",
+   "map_title": "Microsoft Office Specialist — PowerPoint"
+  },
+  {
+   "issuer": "Microsoft",
+   "name": "Microsoft Office Specialist: Word (Office 2016)",
+   "verdict": "in_map",
+   "map_title": "Microsoft Office Specialist — Word"
+  },
+  {
+   "issuer": "Microsoft",
+   "name": "Microsoft Office Specialist: Word Expert (Office 2019)",
+   "verdict": "in_map",
+   "map_title": "Microsoft Office Specialist — Word Expert"
+  },
+  {
+   "issuer": "ISACA",
+   "name": "Certified Information Security Manager",
+   "verdict": "in_map",
+   "map_title": "Certified Information Security Manager (CISM)"
+  },
+  {
+   "issuer": "ISACA",
+   "name": "Certified Information Systems Auditor",
+   "verdict": "in_map",
+   "map_title": "Certified Information Systems Auditor (CISA)"
+  },
+  {
+   "issuer": "Autodesk, Inc.",
+   "name": "Autodesk Certified Associate in CAD for Mechanical Design",
+   "verdict": "in_map",
+   "map_title": "Autodesk Certified Associate in CAD for Mechanical Design"
+  },
+  {
+   "issuer": "Autodesk, Inc.",
+   "name": "Autodesk Certified User",
+   "verdict": "in_map",
+   "map_title": "Autodesk Certified User"
+  },
+  {
+   "issuer": "Intuit, Inc.",
+   "name": "Intuit QuickBooks Certified User",
+   "verdict": "in_map",
+   "map_title": "Intuit QuickBooks Certified User"
+  },
+  {
+   "issuer": "National Board for Certification in Occupational Therapy, Inc.",
+   "name": "Certified Occupational Therapy Assistant",
+   "verdict": "in_map",
+   "map_title": "Certified Occupational Therapy Assistant (COTA)"
+  },
+  {
+   "issuer": "Federal Aviation Administration (FAA)",
+   "name": "Private Pilot Certificate",
+   "verdict": "in_map",
+   "map_title": "Private Pilot Certificate"
+  },
+  {
+   "issuer": "National Healthcareer Association",
+   "name": "Certified Pharmacy Technician",
+   "verdict": "related",
+   "map_title": "Certified Pharmacy Technician (CPhT)",
+   "note": "The reference's row is PTCB's CPhT; another issuer is another credential."
+  },
+  {
+   "issuer": "American Red Cross",
+   "name": "Basic Life Support Certification",
+   "verdict": "related",
+   "map_title": "Basic Life Support (BLS) Certification",
+   "note": "The reference's row is the American Heart Association's BLS."
+  },
+  {
+   "issuer": "International Code Council",
+   "name": "Fire Inspector I",
+   "verdict": "related",
+   "map_title": "Fire Inspector I",
+   "note": "The reference's row is IFSAC / Pro Board."
+  },
+  {
+   "issuer": "International Code Council",
+   "name": "Fire Inspector II",
+   "verdict": "related",
+   "map_title": "Fire Inspector II",
+   "note": "The reference's row is IFSAC / Pro Board."
+  },
+  {
+   "issuer": "National Registry of Emergency Medical Technicians",
+   "name": "Emergency Medical Technician",
+   "verdict": "related",
+   "map_title": "Emergency Medical Technician",
+   "note": "The reference's issuer is Fontana Adult School."
+  },
+  {
+   "issuer": "The National Certification Corporation",
+   "name": "Maternal Newborn Nursing",
+   "verdict": "related",
+   "map_title": "Maternal-Newborn Nursing",
+   "note": "The reference's row is an ACE-reviewed course."
+  },
+  {
+   "issuer": "NOCTI",
+   "name": "Aerospace Engineering",
+   "verdict": "related",
+   "map_title": "Aerospace Engineering",
+   "note": "The reference's row is a college course."
+  },
+  {
+   "issuer": "American Education Certification Association",
+   "name": "Personal Trainer",
+   "verdict": "related",
+   "map_title": "Personal Trainer",
+   "note": "The reference's row is a college course."
+  },
+  {
+   "issuer": "Certiport",
+   "name": "Microsoft Office Specialist Expert (Office 2019)",
+   "verdict": "person",
+   "note": "Certiport delivers the exam; Microsoft issues the credential.",
+   "hunt": "hunt-credentials-x1-review"
+  },
+  {
+   "issuer": "SOLIDWORKS",
+   "name": "Certified SOLIDWORKS Associate",
+   "verdict": "person",
+   "note": "The reference's issuer is Dassault Systèmes.",
+   "hunt": "hunt-credentials-x1-review"
+  },
+  {
+   "issuer": "Dassault Systems/Solidworks Corporation",
+   "name": "Certified SOLIDWORKS Associate",
+   "verdict": "person",
+   "note": "The reference's issuer is Dassault Systèmes.",
+   "hunt": "hunt-credentials-x1-review"
+  },
+  {
+   "issuer": "Association of Nutrition and Food Service Professionals",
+   "name": "Certified Dietary Manager",
+   "verdict": "person",
+   "note": "The reference's issuer is a two-body string (ANFP / CBDM).",
+   "hunt": "hunt-credentials-x1-review"
+  },
+  {
+   "issuer": "National Restaurant Association Educational Foundation",
+   "name": "ServSafe Food Protection Manager Certification",
+   "verdict": "person",
+   "note": "The reference's issuer is the National Restaurant Association.",
+   "hunt": "hunt-credentials-x1-review"
+  },
+  {
+   "issuer": "National Board",
+   "name": "Certified Occupational Therapy Assistant (COTA®)",
+   "verdict": "person",
+   "note": "The issuer string is garbled.",
+   "hunt": "hunt-credentials-x1-review"
+  },
+  {
+   "issuer": "National Able Network, Inc",
+   "name": "CompTIA Network+",
+   "verdict": "person",
+   "note": "A trainer, not the issuer.",
+   "hunt": "hunt-credentials-x1-review"
+  },
+  {
+   "issuer": "CompTIA",
+   "name": "CompTIA Network a+",
+   "verdict": "person",
+   "note": "The name is garbled.",
+   "hunt": "hunt-credentials-x1-review"
+  }
+ ]
+}
