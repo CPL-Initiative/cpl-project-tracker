@@ -3110,7 +3110,7 @@
           { ref: "outline", name: "A COR source at every college", fig: figOf(corKnown, " of " + fmt(corOf) + " colleges"), meter: meterOf(corKnown, corOf, "colleges"),
             line: ["A COR carries the course’s student learning outcomes and objectives; the ", onPage("courses-data", "Courses data"), " card counts them. A source is known when its SLOs are on file, a link is in the registry, or a route is named on COR still needed."],
             act: [["COR still needed", "#collect/outlines-blocked"], ["Hand over a file or link", "#collect"]] }].concat(CDC.checks) },
-        method: [p(["“Collected” means we have saved a program-requirements catalog read for the college — the catalog has been read at least once. “Not collected yet” would mean no such saved read exists; today that count is " + fmt(Cl.total - Cl.collected) + ", and catalog blocked is " + fmt(Cl.blocked) + ". Some adoption lists also include " + fmt(Cl.ce) + " continuing-education campuses, which is why ASE coverage uses " + fmt(Cl.total + Cl.ce) + " names. The statewide district count is " + fmt(Cl.districts) + ": " + fmt(Cl.districts - 1) + " districts plus Calbright. Open the ", a("#collect", fmt(Cl.total) + "-college list"), " for the college-by-college view."])].concat(CDC.method),
+        method: [p(["“Collected” means we have saved a program-requirements catalog read for the college — the catalog has been read at least once. “Not collected yet” would mean no such saved read exists; today that count is " + fmt(Cl.total - Cl.collected) + ", and catalog blocked is " + fmt(Cl.blocked) + ". Some adoption lists also include " + fmt(Cl.ce) + " continuing-education campuses, which is why ASE coverage uses " + fmt(Cl.total + Cl.ce) + " names. The statewide district count is " + fmt(Cl.districts) + ": " + fmt(Cl.districts - 1) + " districts plus Calbright. Open the ", a("#commons/bar/more", fmt(Cl.total) + "-college list"), " for the college-by-college view."])].concat(CDC.method),
         links: [[fmt(Cl.total) + "-college list", "#collect"]] }),
       /* One denominator on the card and its job (Sam's card goals, 2026-12-02): the target, every Active program in its
          college's current catalog, leaving out the programs found only on the CO curriculum inventory (COCI). */
@@ -3458,9 +3458,9 @@
       : fmt(c.passing) + " of " + fmt(c.programs) + " programs pass (" + c.progLabel + "); " + fmt(c.gap) + " still to pass. ");
     else if (tab === "outlines") kids.push("course outlines " + stateWords(c.outline) + (c.nothing ? "; nothing loaded yet" : "") + ". ");
     else kids.push("catalog " + stateWords(c.catalog) + "; course outlines " + stateWords(c.outline) + ". ");
-    var out = a("#collect/college/" + c.slug, "Open " + c.name + " on College Data Collection");
-    out.setAttribute("data-leave", "cdc");
-    kids.push(out);
+    /* That college's College Data Collection row opens here, in the bottom bar's Colleges tab, never another page
+       (Sam, 2026-12-03, 6:58 AM PT: a click that opens a new view opens it in a side or bottom bar). */
+    kids.push(a("#commons/bar/colleges/college/" + encodeURIComponent(c.slug), "Open " + c.name + "'s College Data Collection row"));
     return p(kids, "cmf-cview-college-line");
   }
   function barMarks(k) { return el("p", { cls: "cmf-cardmarks", "data-card-marks": BAR_SPEC[k] || "colleges" }); }
@@ -3523,7 +3523,7 @@
     OPEN["cbar-more"] = OPEN["cbar-more"] || { Collect: true };
     return [p([el("strong", { text: "Credentials: " }), NOT_MEASURED + ". College Data Collection holds no count of credentials by college yet."]),
       cdc.length ? checksBody("cbar-more", { stages: { Collect: cdc } }) : null,
-      p([el("strong", { text: "More collection detail. " }), "The ", a("#collect", fmt(Cl.total) + "-college list"), ", districts, the data dictionary, APIs, sharing and ", a("#collect/integrations", "integrations"), " sit on College Data Collection."], "cmf-line")];
+      p([el("strong", { text: "More collection detail. " }), "The ", a("#commons/bar/more", fmt(Cl.total) + "-college list"), ", districts, the data dictionary, APIs, sharing and ", a("#commons/bar/more", "integrations"), " sit on College Data Collection."], "cmf-line")];
   }
   function barPanels(M) {
     var specs = cards(M).specs;
@@ -3581,8 +3581,8 @@
     var body = el("div", { cls: "cmf-cview-body", id: "cmf-cview-body" }, [tabs].concat(panels));
     bar.appendChild(grip); bar.appendChild(head); bar.appendChild(body);
     close.addEventListener("click", function () { closeCollectBar({ push: true, focus: true }); });
-    /* A college's name in a table narrows the view to that college, in place; the one link out is the per-college
-       line's "Open ... on College Data Collection". */
+    /* A college's name in a table narrows the view to that college, in place, and the per-college
+       line opens that college in the Colleges tab. */
     body.addEventListener("click", function (e) {
       var l = e.target && e.target.closest ? e.target.closest('a[href^="#collect/college/"]') : null;
       if (!l || l.hasAttribute("data-leave") || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -3734,7 +3734,7 @@
       el("div", { cls: "cmf-groups" }, [C.collect.length ? group("collect", "Collect", C.collect) : null, group("curate", "Curate", C.curate), group("connect", "Connect", C.connect)]),
       el("div", { cls: "cmf-planrow" }, [C.plan]),
       p([el("strong", { text: "Building. " }), "Skills — issuer-published skills on " + fmt(B.skillsCreds) + " credentials so far. Also underway: " + fmt(B.industry) + " industry credentials from " + fmt(B.issuers) + " issuers, and a deeper outcomes read (" + fmt(B.outcomes) + " outcomes from " + fmt(B.outcomeCourses) + " courses at " + fmt(B.outcomeColleges) + " colleges so far)."], "cmf-line"),
-      p([el("strong", { text: "More collection detail. " }), "The ", a("#collect", fmt(M.colleges.total) + "-college list"), ", districts, the data dictionary, APIs, sharing, and integrations move here from the old College Data Collection page."], "cmf-line"),
+      p([el("strong", { text: "More collection detail. " }), "The ", a("#commons/bar/more", fmt(M.colleges.total) + "-college list"), ", districts, the data dictionary, APIs, sharing, and integrations move here from the old College Data Collection page."], "cmf-line"),
       p(["Scorecard (coverage and student outcomes) fills in here once both are built."], "cmf-line cmf-muted")
     ]);
     /* The fold in place (#commons/card/<key>): the page shows the trail and one card, in a view beside the page's

@@ -134,6 +134,15 @@ function key(w, el, k) { el.dispatchEvent(new w.KeyboardEvent("keydown", { key: 
   check("(V7) a reload on #commons/bar/outlines/college/<slug> opens there, the college picked, one table row",
     !!picked && picked.value !== "" && z.d.getElementById("cmf-cview-tab-outlines").getAttribute("aria-selected") === "true"
       && z.d.querySelectorAll("#cmf-cview-outlines tbody tr").length === 1, z.w.location.hash);
+  /* (V8) The links COBIx found leaving the page (#4126 follow-up): the per-college line opens that college's row in
+     the Colleges tab, and "More collection detail" and the Colleges method send to the More tab. */
+  const line = z.d.querySelector(".cmf-cview-college-line a");
+  check("(V8) ⭐ the per-college line opens that college in the Colleges tab, never another page",
+    !!line && /^#commons\/bar\/colleges\/college\//.test(line.getAttribute("href")) && !line.hasAttribute("data-leave"), line && line.getAttribute("href"));
+  const leaving = Array.from(z.d.querySelectorAll('#cmf-cview-more a, .cmf-line a, .cmf-card[data-key="colleges"] .cmf-method a'))
+    .filter((l) => /^#collect(\/integrations)?$/.test(l.getAttribute("href") || ""));
+  check("(V8) ⭐ More collection detail and the Colleges method send to the More tab", !leaving.length, leaving.map((l) => l.getAttribute("href")).join());
+
   const pv = picked && picked.value;
   z.d.getElementById("cmf-cview-toggle").click();
   check("(V7) the pick leaves with the view and nothing is stored", JSON.stringify(z.w.__store).indexOf(pv) < 0 && !/bar|cview/i.test(Object.keys(z.w.__store).join()) && z.w.location.hash === "#commons");

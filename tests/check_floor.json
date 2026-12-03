@@ -461,7 +461,7 @@
     "priority_items.test.js": 39,
     "commons_subjects_mq.test.js": 60,
     "commons_card_goals.test.js": 30,
-    "commons_collect_view.test.js": 26,
+    "commons_collect_view.test.js": 28,
     "commons_bar_program_base.test.js": 7,
     "commons_cards_checks.test.js": 14,
     "commons_cards_live_figures.test.js": 23,
