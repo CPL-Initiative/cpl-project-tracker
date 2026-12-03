@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 226,
-  "frees": 46967,
+  "rows": 225,
+  "frees": 46971,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 46967,
+   "courses": 46971,
    "credentials": 349,
    "other": 611,
    "programs": 1022
@@ -19,12 +19,12 @@
     "frees": 31055
    },
    "outline_source": {
-    "rows": 49,
-    "frees": 39564
+    "rows": 50,
+    "frees": 40004
    },
    "outline_reread": {
-    "rows": 29,
-    "frees": 6027
+    "rows": 27,
+    "frees": 5591
    },
    "outline_verdict": {
     "rows": 2,
@@ -472,7 +472,7 @@
    "kind": "outline_source",
    "college": "Fresno City College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census recorded sign_in at fresno.curriqunet.com",
+   "reason": "the census's fresno.curriqunet.com outline printed no SLO heading",
    "found_on": "2026-12-03",
    "frees": {
     "n": 1139,
@@ -1194,7 +1194,7 @@
    "kind": "outline_source",
    "college": "Imperial Valley College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "the census recorded sign_in at imperial.curriqunet.com",
+   "reason": "the census's imperial.curriqunet.com outline printed no SLO heading",
    "found_on": "2026-12-03",
    "frees": {
     "n": 558,
@@ -1479,23 +1479,23 @@
    "key": "outline_reread|Napa Valley College"
   },
   {
-   "kind": "outline_reread",
-   "college": "Moreno Valley College",
+   "kind": "outline_source",
+   "college": "Evergreen Valley College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census recorded sign_in at rccd.curriqunet.com",
+   "reason": "the census's evc.curriqunet.com outline printed no SLO heading",
    "found_on": "2026-12-03",
    "frees": {
-    "n": 393,
+    "n": 440,
     "what": "courses"
    },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
    "recheck_on": "2026-12-10",
    "owner": "COBI (the nightly SLO read)",
    "pillar": "Collect",
    "examples": [
-    "ACC 1A",
-    "ACC 1B",
-    "ACC 200"
+    "ACCTG 001A",
+    "ACCTG 001B",
+    "ACCTG 022"
    ],
    "actions": [
     "Paste a URL",
@@ -1503,7 +1503,7 @@
     "Needs a sign-in",
     "No source"
    ],
-   "key": "outline_reread|Moreno Valley College"
+   "key": "outline_source|Evergreen Valley College"
   },
   {
    "kind": "outline_source",
@@ -1987,7 +1987,7 @@
    "kind": "outline_reread",
    "college": "Laney College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census recorded sign_in at lan.curriqunet.com",
+   "reason": "SLOs are loaded with courses left, and the census's lan.curriqunet.com outline printed no SLO heading",
    "found_on": "2026-12-03",
    "frees": {
     "n": 110,
@@ -2014,7 +2014,7 @@
    "kind": "outline_reread",
    "college": "Irvine Valley College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census recorded sign_in at irvine.curriqunet.com",
+   "reason": "SLOs are loaded with courses left, and the census's irvine.curriqunet.com outline printed no SLO heading",
    "found_on": "2026-12-03",
    "frees": {
     "n": 106,
@@ -2290,7 +2290,7 @@
    "kind": "outline_reread",
    "college": "College of Alameda",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and no course index for www.curricunet.com names it",
+   "reason": "SLOs are loaded with courses left, and the census's coa.curriqunet.com outline printed no SLO heading",
    "found_on": "2026-12-03",
    "frees": {
     "n": 52,
@@ -2422,33 +2422,6 @@
     "No source"
    ],
    "key": "outline_reread|East Los Angeles College"
-  },
-  {
-   "kind": "outline_reread",
-   "college": "Feather River College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census recorded sign_in at frc.curriqunet.com",
-   "found_on": "2026-12-03",
-   "frees": {
-    "n": 43,
-    "what": "courses"
-   },
-   "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
-   "recheck_on": "2026-12-10",
-   "owner": "COBI (the nightly SLO read)",
-   "pillar": "Collect",
-   "examples": [
-    "ADMJ 102",
-    "ADMJ 105",
-    "ADMJ 106"
-   ],
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_reread|Feather River College"
   },
   {
    "kind": "outline_reread",
@@ -2748,7 +2721,7 @@
    "kind": "outline_reread",
    "college": "Merritt College",
    "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census recorded sign_in at mc.curriqunet.com",
+   "reason": "SLOs are loaded with courses left, and the census's mc.curriqunet.com outline printed no SLO heading",
    "found_on": "2026-12-03",
    "frees": {
     "n": 20,
