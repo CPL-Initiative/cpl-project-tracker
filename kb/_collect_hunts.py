@@ -120,6 +120,8 @@ def failed_pages(kb, run, slug, n=3):
 
 
 SEEDS = os.path.join("kb", "reference", "area_hunt_seeds.json")
+# More seed files in the same row shape: the Programs lightning round's item 1 hunt rows (S765, kb/_item1_round.py).
+MORE_SEEDS = (os.path.join("kb", "reference", "item1_hunt_rows_2026-12-02.json"),)
 SEED_RECHECK = "2026-12-09"     # COBIx, 2026-12-02: a seed with no recheck date takes this one
 # A recheck that passed with nothing scheduled to make it (COBIx on the Kinesiology doubt page, 2026-12-02: 75 of the
 # 86 due rows read 2026-10-19). The row keeps the passed date (`recheck_was`), says why no outcome was recorded
@@ -143,14 +145,21 @@ AREA_BOT = {"exhibits": "Exhibits area bot", "subjects": "Subjects area bot", "c
 
 
 def seed_rows(root):
-    path = os.path.join(root, SEEDS)
+    out = []
+    for rel in (SEEDS,) + MORE_SEEDS:
+        out += _seed_file_rows(root, rel)
+    return out
+
+
+def _seed_file_rows(root, rel):
+    path = os.path.join(root, rel)
     if not os.path.exists(path):
         return []
     with open(path, encoding="utf-8") as f:
         d = json.load(f)
     out = []
     for r in d.get("rows") or []:
-        x = dict(r)
+        x = {k: v for k, v in r.items() if k not in ("match", "new_row", "first_match", "mid_links")}
         fr = dict(x.get("frees") or {})
         fr["n"] = fr.get("n") or 0
         fr["what"] = fr.get("what") or "items"
@@ -163,8 +172,37 @@ def seed_rows(root):
             x.pop("examples_note", None)
         x["key"] = x.get("key") or x.get("id")
         x["college"] = x.get("college") or "Statewide"
-        x["from"] = x.get("from") or SEEDS.replace(os.sep, "/")
+        x["from"] = x.get("from") or rel.replace(os.sep, "/")
         out.append(x)
+    return out
+
+
+FALSE_CN_QUEUE = os.path.join("kb", "coci_false_college_rows_dropped.json")
+
+
+def false_college_rows(root):
+    """A Citrus + Desert control number the ingest found but the pinned list does not hold: both rows are kept, and
+    COBIx confirms it on live COCI before it is pinned (COBIx's review of #4108). One row per number, dated by the
+    queue's first_seen; it leaves when the number is pinned or stops pairing."""
+    path = os.path.join(root, FALSE_CN_QUEUE)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        q = json.load(f)
+    out = []
+    for u in q.get("unlisted_pairs") or []:
+        cn = u["control_number"]
+        out.append({"area": "skyview", "kind": "coci_false_college_unlisted", "id": "hunt-skyview-unlisted-" + cn,
+                    "college": "College of the Desert", "source": "Live COCI, Control Number filter",
+                    "reason": "%s is filed under both Citrus College (%s) and College of the Desert (%s) in the COCI list "
+                              "export but is not on kb/reference/coci_false_college_rows.json, so both rows are kept"
+                              % (cn, ", ".join(u.get("citrus") or []) or "no code", ", ".join(u.get("desert") or []) or "no code"),
+                    "found_on": u.get("first_seen"), "recheck_on": recheck(u["first_seen"]) if u.get("first_seen") else None,
+                    "owner": "COBIx", "pillar": "Collect", "examples": [cn],
+                    "frees": {"n": 1, "what": "control numbers"},
+                    "actions": ["Check the number on live COCI", "Desert alone: pin it with its evidence",
+                                "Citrus's own course: leave it off the list"],
+                    "key": "coci_false_college_unlisted|" + cn, "from": FALSE_CN_QUEUE.replace(os.sep, "/")})
     return out
 
 
@@ -314,7 +352,19 @@ def build(root=ROOT):
     for x in out:   # the college's largest outline row takes a folded seed (COBIx on #4077)
         if x["kind"].startswith("outline_") and x["frees"]["n"] >= outline_by_college.get(x["college"], {"frees": {"n": -1}})["frees"]["n"]:
             outline_by_college[x["college"]] = x
+    by_key = {x["key"]: x for x in out}
     for sd in seed_rows(root):
+        # A seed that names a derived row's key in "rewords" restates that row's wait where the derived reason is
+        # stale (Mt. SAC, S765: its census reason predates Pedro's WebCMS extract; COBIx on #4096). It keeps the row's
+        # frees and examples, and says which seed reworded it.
+        target = by_key.get(sd.get("rewords") or "")
+        if target:
+            for k in ("source", "reason", "found_on", "owner", "recheck_on"):
+                if sd.get(k):
+                    target[k] = sd[k]
+            target["reworded_by"] = sd["key"]
+            target.pop("recheck_basis", None)
+            continue
         host = outline_by_college.get(sd["college"]) if sd["kind"].startswith("outline_") else None
         if host:
             host.setdefault("also", []).append({k: sd.get(k) for k in ("key", "source", "reason", "owner", "recheck_on")})
@@ -323,12 +373,24 @@ def build(root=ROOT):
             continue
         out.append(sd)
     # The blocked outline sites the Nov 20 order set aside, and the colleges whose program pages are blocked (S764).
+    # The item 1 sort's row for a college (S765, kb/_item1_round.py) counts the same programs as its blocked-host row
+    # (kb/reference/blocked_program_colleges.json: Crafton Hills, Cerro Coso, Clovis), so it folds into that row under
+    # "also" and the programs are counted once; the blocked-host row names the sort's programs as its examples, the
+    # programs it counts (COBIx on #4089: Crafton Hills' 04823, 04829, 04840, never the Teachout 30347).
+    item1 = {x["college"]: x for x in out if x.get("kind") == "programs_item1_page_not_found"}
     for x in blocked_outline_rows(root) + blocked_program_rows(root):
+        if x["kind"] == "programs_blocked_site" and x["college"] in item1:
+            sd = item1.pop(x["college"])
+            out.remove(sd)
+            x["examples"] = sd["examples"]
+            x["counts_note"] = "%s Reconciled: kb/reference/programs/item1_reconcile.md." % (x.get("counts_note") or "")
+            x.setdefault("also", []).append({k: sd.get(k) for k in ("key", "source", "reason", "owner", "recheck_on")})
         if "examples" not in x:
             slug = x.get("slug") or slug_of.get(x["college"])
             x["examples"] = sorted((codes_of([slug]).get(slug) or []))[:3] if slug else []
         x.update(pillar="Collect", actions=ACTIONS, key="%s|%s" % (x["kind"], x["college"]))
         out.append(x)
+    out.extend(false_college_rows(root))
     for x in out:
         if len(x.get("examples") or []) < 2 and not x.get("examples_note"):
             x["examples_note"] = "one item" if len(x.get("examples") or []) == 1 else "no examples on file yet"

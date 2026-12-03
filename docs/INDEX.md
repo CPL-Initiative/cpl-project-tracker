@@ -1,7 +1,7 @@
 ---
 title: cpl-project-tracker docs — Index
 created: 2026-05-27
-updated: 2026-12-02
+updated: 2026-12-03
 tags: [meta, index, obsidian-target]
 kb-status: internal
 obsidian-folder: cpl-project-tracker
@@ -70,10 +70,10 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Doctrine (behavior-shaping) | 6 | [`catalog/doctrine.md`](catalog/doctrine.md) |
 | KB notes | 612 | [`catalog/kb-notes.md`](catalog/kb-notes.md) |
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
-| Workstream docs | 115 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
-| Reference (pull-side) | 79 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 716 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1624** | |
+| Workstream docs | 116 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
+| Reference (pull-side) | 80 | [`catalog/reference.md`](catalog/reference.md) |
+| Session handoffs | 718 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1628** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,8 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-03 (S767 SkyNumbat, checkpointed by S768 SkyBilby, light): #4108 (the false Citrus copies of College of the Desert courses) and #4105 (SkyView batch 1) merged; S766's checkpoint #4103 carried with COBIx's nine items fixed (the re-mint hold as a hunt row, the 4:23 PM attribution, the memory dump, S766's rulings in `sam_rulings.md`); handoff 768.
+- 2026-12-03 (S766 SkyQuoll, Sam's plain session, full checkpoint): #4097, #4098 (Priority List three-pillar marks, the Kinesiology doubt page), #4099 (SkyView's college filter) merged; 7 `kb_curation` rows (`sam-rulings-s766@bot`); open #4094, #4096, #4100, #4101, #4102; lanes compacted into the new `roadmap_archive_9`; handoff 767 (SkyNumbat).
 - 2026-12-02 (S765 SkyPetrel, Sam's plain session, full checkpoint): #4091, #4090, #4089, #4092 (the runner's backup trigger returns NEW on UPDATE; the ASL rename re-applied and read back), #4093 merged; #4094 (Programs item 1), #4095 (Library part A), #4096 (Mt. SAC outlines) open; the noncredit pair table ready; lanes program-requirements-harvest, commons, nc-learning-partners, library; KB note on count checks; handoff `docs/session_766_handoff.md` (SkyQuoll).
 - 2026-12-02 (S764 SkyPrion, Sam's plain session, full checkpoint): #4078, #4081, #4084 (rule A's matcher, recall 96.2%, 0 wrong), #4082 (noncredit band route; held 1,338), #4083, #4085 (the cards' goals), #4086 (Kinesiology doubt page), #4087 (Citrus, Moreno Valley, Hartnell landed) merged; #4088, #4089, #4090 and #4091 merged in S765 (the ASL rename live only after #4092); the CCSF HLTH 5000-only correction live by direct write. Lanes `program-requirements-harvest`, `commons`, `common-subjects-reference` compacted; lessons *S764* in `docs/commons_lessons.md`; handoff 765 (SkyPetrel).
 - 2026-12-02 (S763 SkyNoddy, Sam's plain session, full checkpoint; the night run S763n folded in): #4069 (PR 14) and #4073 (the compare live, AED 74 ready, 53 held), #4072 (PR 20, no wait), #4074 (audit fix 2(b)), #4075 (course saves release; held 1,340); #4076 and #4077 (hunt rows) open; #4070 closed and folded into handoff 763. Lanes commons, common-subjects-reference and program-requirements-harvest under 20,000 bytes.
@@ -131,5 +133,4 @@ Authoritative external sources we've cached:
 - 2026-12-01 (S761 SkyKittiwake, Sam's plain session, full checkpoint): #4052, #4053, #4054 (the fast job's three faults), #4048, #4047 (Commons data built on main), S759's loads #4038, #4039, #4041, #4040, #4050, #4051, #4056 (the hidden-blockers sweep), #4058 (`fixes-main`); COBIx's plan filed in the vault as `04-projects/cpl-initiative/resources/20261201_cobix_consolidated_agreed_changes.md`; #4060 (PR 1, applied by run 46772133834); open #4061 (PR 18), #4057 (PR S). Lanes commons, common-subjects-reference, program-requirements-harvest; lessons ci_merge (S761) and commons (lessons 11 to 23); KB note `methodology-a-fast-test-set-cannot-see-a-new-path`; handoff 762 (SkyShearwater).
 - 2026-12-01 (S760 SkyFulmar, Sam's plain session, full checkpoint): #4042 (main green: a missed census day no longer blanks the widget's pace), #4044, #4045 (the migrate runner's nets), #4036, #4035, #4008, #4043 (fast set, merge bot, red-main stop), #4037, #4046 (CLAUDE.md 57,197 bytes) merged; #4047 (the Commons data built on main) and #4048 open, S759's four load PRs waiting on #4047. Lanes `commons`, `program-requirements-harvest`, `common-subjects-reference`; `ci_merge_lessons` (*S760*); an *S760* section in the chain-PRs KB note; memory draft `kb/receipts/cpl_memory_s760_rows_2026-12-01.sql` (14); handoff 761 (SkyKittiwake).
 - 2026-12-01 (S759 SkyPetrel, full checkpoint): #4027 the COR read ranking, #4010's 377 noncredit saves applied (receipt #4030), #4011, #4028 merged; #4043 the merge machinery open for Sam; main red on three Commons tests. Lanes `commons` and `common-subjects-reference`, the subjects lessons, new `ci_merge_lessons`, the pinned-figure KB note's fifth instance, handoff 760 (SkyFulmar).
-- 2026-11-30 (S758 SkyShearwater, Sam's plain session, conductor, full checkpoint with named skips): #4004, #4006, #4007 (the seven falses), #4009, #4024, #4012, #4016, #4018, #4019, #4021 merged; eleven PRs open with their merge rules; lanes program-requirements-harvest, common-subjects-reference and commons compacted under 20,000 bytes; memory draft `kb/receipts/cpl_memory_s758_rows_2026-11-30.sql` (7); handoff `docs/session_759_handoff.md` (SkyPetrel). KB notes: none.
 

@@ -1934,13 +1934,14 @@ async function seedLibrary(page, theme, view) {
     window.CPL_LIBRARY.activate();
   });
   if (view === "list") {
-    // The List: a row's title opens its card in the side panel, with What changed and its check.
+    // The List: a row's Open puts its card in the bottom bar, with What changed and its check (Sam's mock, 2026-12-02).
     await page.waitForFunction(() => !!document.querySelector("#libl-host tbody tr"), null, { timeout: 20000 });
     await page.evaluate(() => {
-      const t = Array.prototype.filter.call(document.querySelectorAll("#libl-host tbody button"), (b) => /Seed Starting Points/.test(b.textContent))[0];
+      const tr = Array.prototype.filter.call(document.querySelectorAll("#libl-host tbody tr"), (r) => /Seed Starting Points/.test(r.textContent))[0];
+      const t = tr && tr.querySelector("[data-baropen]");
       if (t) t.click();
     });
-    await page.waitForFunction(() => /Accessibility checked/.test((document.getElementById("libl-panel") || {}).textContent || ""), null, { timeout: 20000 });
+    await page.waitForFunction(() => /Accessibility checked/.test((document.getElementById("lib-bar") || {}).textContent || ""), null, { timeout: 20000 });
     // The create box open, a new piece's fields and More about it shown (one form, 2026-11-06).
     await page.evaluate(() => { ["lib-boxfold", "ls-more"].forEach((id) => { const d = document.getElementById(id); if (d) d.open = true; }); });
     await page.waitForTimeout(150);
@@ -3365,7 +3366,7 @@ module.exports = {
   },
   "library-list": {
     file: "index.html",
-    title: "Library List with the team phrase: every piece a row, a card open in the side panel",
+    title: "Library List with the team phrase: every piece a row, a piece open in the bottom bar",
     routes: [{ hash: "library", name: "list" }],
     widths: [390, 1440],
     seed: (page) => seedLibrary(page, "light", "list"),
@@ -3373,7 +3374,7 @@ module.exports = {
   },
   "library-list-dark": {
     file: "index.html",
-    title: "Library List with the team phrase: every piece a row, a card open in the side panel, dark",
+    title: "Library List with the team phrase: every piece a row, a piece open in the bottom bar, dark",
     routes: [{ hash: "library", name: "list" }],
     widths: [390, 1440],
     seed: (page) => seedLibrary(page, "dark", "list"),

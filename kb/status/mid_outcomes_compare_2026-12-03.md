@@ -1,4 +1,4 @@
-# MID re-clustering, Step 1: outcomes and objectives against the M-IDs (2026-12-02)
+# MID re-clustering, Step 1: outcomes and objectives against the M-IDs (2026-12-03)
 
 Issue #2962, COBIx's operational brief of 2026-11-12, Sam's go relayed by COBIx ("yes, let's roll!", cpl_memory sam-mid-reclustering-step-1-go-2026-11-12). A no-write comparison: nothing here changes an M-ID, a table or a generated file. Built by `kb/_mid_outcomes_compare.py`; every M-ID's result is in the JSON beside this file.
 
@@ -25,7 +25,7 @@ Each course's outcome and objective statements become word stems, with the lead-
 
 Thresholds: agree at 0.30; strong confirmation at a mean of 0.50 with a second signal; merge candidate at 0.55 across two M-IDs of one Common SUBJ; descriptions agree at 0.30; titles agree at a stem overlap of 0.50, and a strong merge of two titles that each name something the other lacks needs descriptions at 0.50. A course with fewer than 12 stems after stripping is thin and treated as having no text; 5244 statements printed word for word by 4 or more courses were dropped as outline boilerplate.
 
-Where the data is strong, the method agrees with the M-IDs: 70246 pairs of same-titled courses at two colleges inside one M-ID score a median of 0.293, and 48% of them reach the agree line. 1164 sampled pairs of differently titled courses in different M-IDs of one Common SUBJ score a median of 0.054, and 2% of them reach it (95th percentile 0.225).
+Where the data is strong, the method agrees with the M-IDs: 70246 pairs of same-titled courses at two colleges inside one M-ID score a median of 0.293, and 48% of them reach the agree line. 1159 sampled pairs of differently titled courses in different M-IDs of one Common SUBJ score a median of 0.053, and 2% of them reach it (95th percentile 0.223).
 
 Confidence uses Sam's three match levels (Open Asks Sheet 181, 2026-11-11): strong, partial and limited. A split the outcomes alone propose is limited, a flag for a person, since an SLO never overrides on its own. A member with no text joins no group and is never the reason for a split. TOP and units are shown and read by nothing.
 

@@ -111,7 +111,7 @@ SITE = [
      "Economics for Transfer Associate in Arts Degree for Transfer"),
 ]
 for college, cn, title, award, url, own_h1, handed_h1 in SITE:
-    pins = C.site_pin_entries(college)
+    pins = C.site_pin_entries(college, item1=False)
     check(sorted(pins) == [cn] and pins[cn]["url"] == url and "S739" in (STEPS[college].get("site_pages_why") or ""),
           "%s's reconcile entry pins %s alone, to its own page (S739)" % (college, cn))
     prog = {"title": title, "award": award}
@@ -127,7 +127,7 @@ held, _ = C.site_heading_names({"url": "https://example.edu/x", "title": "Associ
                                 "h1": "Associate Teacher, Certificate of Achievement", "body": ""},
                                {"title": "Early Childhood Education: Assistant Teacher",
                                 "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units"})
-check(not held and "30465" not in C.site_pin_entries("Reedley College"),
+check(not held and "30465" not in C.site_pin_entries("Reedley College", item1=False),
       "Reedley 30465: rule A refuses its entry's heading, and it is not pinned")
 
 # ── 4. named gaps and relists ─────────────────────────────────────────────────────────────────────────
@@ -157,7 +157,7 @@ for slug, want in sorted(NAMED.items()):
           "%s: the named gaps are %s, each once with a defined reason and a note" % (slug, sorted(want)))
     check(all(want[g["control_number"]] == g["reason"] for g in ng["programs"]),
           "%s: each gap carries the reason its page read supports (%s)" % (slug, sorted(set(want.values()))))
-    check(not (set(got_cns) & set(C.site_pin_entries(ng["college"])))
+    check(not (set(got_cns) & set(C.site_pin_entries(ng["college"], item1=False)))
           and not (set(got_cns) & set(((STEPS.get(ng["college"]) or {}).get("pdf_pages") or {}))),
           "%s: no named gap is also pinned" % slug)
     check(re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", ng.get("written") or "") is not None and ng.get("capture"),

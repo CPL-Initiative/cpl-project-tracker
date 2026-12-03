@@ -244,10 +244,12 @@
    "cpr-nc-voce": {
     "already": 2,
     "already_course_level_only": 2,
-    "apply": 51,
+    "apply": 50,
     "apply_course_level_only": 9,
-    "apply_mixed": 42,
+    "apply_mixed": 41,
     "courses_flags": 50,
+    "guarded": 1,
+    "guarded_mixed": 1,
     "matched": 53
    },
    "film-studies-ftve": {
@@ -8756,8 +8758,8 @@
      "N",
      null,
      "VOCE",
-     "apply",
-     null,
+     "guarded",
+     "course_move",
      "mixed"
     ],
     [

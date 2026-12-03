@@ -34,6 +34,14 @@ umem = open(os.path.join(HERE, "ccr_universe_members.json"), encoding="utf-8").r
 json.loads(umem)
 umem = umem.replace("</", "<\\/")
 
+# The pinned Citrus / College of the Desert false rows (COBIx's review of #4108): ccr_universe.js drops a
+# Citrus member row only on a number this list holds. Prefixed to the client in both outputs, so the served
+# page and the built one agree, and ccr_universe.js stays verbatim in each (skyview_built_from_source_test).
+_fl = json.load(open(os.path.join(os.path.dirname(HERE), "kb", "reference", "coci_false_college_rows.json"),
+                     encoding="utf-8"))
+ujs = ("window.CPL_COCI_FALSE_COLLEGE_ROWS=" +
+       json.dumps(sorted(r["control_number"] for r in _fl["rows"]), separators=(",", ":")) + ";\n" + ujs)
+
 json.loads(data)                     # fail loudly on a malformed payload
 # </script> inside a JSON string would close the host tag
 data = data.replace("</", "<\\/")

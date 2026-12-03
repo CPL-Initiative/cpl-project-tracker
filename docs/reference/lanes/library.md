@@ -18,6 +18,12 @@ CPLLibrary folder on the MAP team's SharePoint site; the repos keep only the sou
 
 ## Status
 
+**The tab follows Sam's approved mock of 2026-12-02** ([spec](library_mock/library-mock-spec.md), the source of
+truth for wording and behavior; path `docs/reference/library_mock/library-mock-spec.md`). PR A built every approved
+change except the replace step: the gold view tabs, one 13px size, Find a document, the six-column List with None and
+the Public tag, the bottom bar with Copy link, the Publish step on `cpl_library_set_public()`, and Ask a session to
+redraft. Replace with a new version opens a panel that says the step ships in PR B, which holds the database work.
+
 **OPEN (S765): the Library tab to Sam's mock, part A (the UI), #4095** on `claude/focused-keller-s4nslm` (main merged in; its push pending at the checkpoint); the spec is `docs/reference/library_mock/` on that branch. **NEXT:** part B starts from `main` after A merges: the Replace engineering (a migration with `cpl_library_replace_version` and `cpl_library_restore_version`, `kb/reference/library_replace_config.json`, a Now/New preview, version history with Restore, and the optional "Your edits were saved; the listing was not made" message). COBIx's Film to Video blocker is fixed. **RULED (Sam, S765):** keep both departures from the mock: no Note field in Publish, and the Knowledge Base view keeps its magic-link sign-in.
 
 **The check run, the S735 pitfalls and the publish prefill (#3865):** the check-run paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S765 checkpoint)*.
