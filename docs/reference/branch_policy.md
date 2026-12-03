@@ -327,9 +327,10 @@ push and the full set in the queue; no CI restart for a main-only merge; a red m
   only merged main into (`Verdict: Blockers` or no verdict line holds it); no reviewer's latest review requests
   changes; no `hold` label; no funding figures for colleges. A PR under `kb/migrations/` merges the same way, COBIx having
   read its SQL (Sam, 2026-12-03, 12:59 PM PT; [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). The
-  sweep skips a draft, and the workflow runs again when a PR leaves draft (`pull_request_target` on
-  `ready_for_review`, which runs main's scripts), so a PR COBIx cleared as a draft merges once it is marked ready
-  (S770: #4134). While main's last full JS tests run is
+  sweep skips a draft, and the workflow runs again when a PR leaves draft (the relay `cobix-ready-ping.yml` runs on
+  `pull_request` `ready_for_review` with no permissions, and its completion starts the sweep through `workflow_run`,
+  which runs main's scripts; `pull_request_target` ended every run in startup_failure, S771), so a PR COBIx cleared as
+  a draft merges once it is marked ready (S770: #4134). While main's last full JS tests run is
   anything but a success, only a `fixes-main` PR merges, and only after a full-mode `test` on its head: `test` and
   all six `lints (N)` shards green. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no

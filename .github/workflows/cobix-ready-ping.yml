@@ -1,0 +1,20 @@
+name: COBIx ready ping
+
+# A relay for cobix-merge.yml (S771, 2026-12-03). When a PR into main leaves draft, this run finishes, and its
+# completion starts cobix-merge.yml through workflow_run, which runs main's copy of that file with its secrets.
+# cobix-merge.yml listened for pull_request_target on ready_for_review from #4139, and every such run ended in
+# startup_failure with no job (five on 2026-12-03), while the same file ran on issue_comment, workflow_run and
+# schedule. This run holds no token, reads no secret and checks out nothing: it names the PR and exits.
+on:
+  pull_request:
+    types: [ready_for_review]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Name the PR that left draft
+        run: echo "PR ${{ github.event.pull_request.number }} is ready for review; cobix-merge.yml sweeps next."

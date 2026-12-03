@@ -17,18 +17,17 @@ name: COBIx merge
 # schedule check out the default branch, never a pull request's code.
 #
 # A draft is never swept, so a PR COBIx cleared as a draft waits for its next event once it leaves draft (S770: #4134
-# was cleared at 19:47 UTC as a draft, and no comment, run or schedule came after it was marked ready). The
-# ready_for_review event starts a run. It is pull_request_target, never pull_request: pull_request_target runs this
-# file as main holds it and its checkout takes main's commit, so no pull request's code ever runs here (the job sets
-# no ref:, and the sweep reads the PR through the API only).
+# was cleared at 19:47 UTC as a draft, and no comment, run or schedule came after it was marked ready). A PR leaving
+# draft starts a run through cobix-ready-ping.yml: that relay runs on pull_request ready_for_review with no
+# permissions, no secret and no checkout, and its completion reaches this file through workflow_run, which runs
+# main's copy with main's scripts. From #4139 this file listened for pull_request_target on ready_for_review itself,
+# and every such run ended in startup_failure with no job (S771, 2026-12-03: five runs), while issue_comment,
+# workflow_run and schedule ran it fine; the relay replaces that trigger.
 on:
-  pull_request_target:
-    types: [ready_for_review]
-    branches: [main]
   issue_comment:
     types: [created]
   workflow_run:
-    workflows: ["JS tests"]
+    workflows: ["JS tests", "COBIx ready ping"]
     types: [completed]
   schedule:
     - cron: '7,37 * * * *'
@@ -46,7 +45,7 @@ permissions:
 
 jobs:
   decide:
-    # Not on a comment from anyone but cobi-cto, or a JS tests run that was not on a pull request.
+    # Not on a comment from anyone but cobi-cto, or a JS tests or ready-ping run that was not on a pull request.
     if: >-
       (github.event_name != 'issue_comment' || (github.event.issue.pull_request && github.event.comment.user.login == 'cobi-cto'))
       && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request')

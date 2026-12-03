@@ -169,10 +169,21 @@ check("the workflow merges only with MERGE_BOT_TOKEN, and otherwise runs --dry",
 check("every run sweeps all open PRs, and a schedule sweeps too (no event is lost to the concurrency group)",
       "schedule:" in code and "open_prs" in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read())
 check("it never checks out a pull request's code (issue_comment and workflow_run run main's scripts)",
-      "ref:" not in code and "\n  pull_request:" not in code and "pull_request_target" in code)
-check("a PR leaving draft starts a run: pull_request_target on ready_for_review into main, and no other type (S770)",
-      re.search(r"\n  pull_request_target:\n    types: \[ready_for_review\]\n    branches: \[main\]\n", code) is not None
-      and code.count("pull_request_target") == 1)
+      "ref:" not in code and "\n  pull_request:" not in code and "pull_request_target" not in code)
+check("a PR leaving draft reaches the sweep through the relay's name under workflow_run, never pull_request_target (S771)",
+      re.search(r'\n  workflow_run:\n    workflows: \[[^\]]*"COBIx ready ping"[^\]]*\]\n', code) is not None
+      and '"JS tests"' in code)
+relay_path = os.path.join(HERE, "..", ".github", "workflows", "cobix-ready-ping.yml")
+relay = open(relay_path, encoding="utf-8").read() if os.path.exists(relay_path) else ""
+relay_code = "\n".join(l for l in relay.splitlines() if not l.lstrip().startswith("#"))
+check("the relay is named COBIx ready ping and runs on pull_request ready_for_review into main, and nothing else",
+      re.search(r"^name: COBIx ready ping\n", relay_code) is not None
+      and re.search(r"\non:\n  pull_request:\n    types: \[ready_for_review\]\n    branches: \[main\]\n\n", relay_code)
+      is not None and "pull_request_target" not in relay_code)
+check("the relay holds no permission, no secret, no checkout and no action: one echo step",
+      "\npermissions: {}\n" in relay_code and "secrets." not in relay_code and "uses:" not in relay_code
+      and "checkout" not in relay_code and "GITHUB_TOKEN" not in relay_code and "github.token" not in relay_code
+      and relay_code.count("run:") == 1 and re.search(r"run: echo ", relay_code) is not None)
 check("it squash-merges pinned to the head SHA, after reading comments and reviews to the last page",
       'merge_method=squash' in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
       and '"sha=" + head' in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
