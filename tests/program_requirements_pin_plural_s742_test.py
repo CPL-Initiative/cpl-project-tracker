@@ -180,7 +180,7 @@ programs = [program(cn, marked=(cn == "43057")) for cn in sorted(CC_SRC) if PC.c
 pg20 = page(PAGE_20["url"], "", PAGE_20["title"], body)
 landing = page(LANDING_URL, "", "Communication Studies < Coastline College",
                "Communication Studies\n" + body.split("\n", 1)[1])
-PINS = C.site_pin_entries(CC)
+PINS = C.site_pin_entries(CC, item1=False)
 check((placed_none and not ON_ITS_PAGE or ON_ITS_PAGE) and len(PC.closed_list(CC, "43057")) == 9,
       "43057's filed record places none of the nine courses the state lists, or a read through the pin has since "
       "filed it from the 2.0 page")
@@ -338,7 +338,7 @@ for folder in sorted(glob.glob(os.path.join(ROOT, "kb", "program_requirements_co
     # catalog-check round's pins where the entry names none (C.site_pin_entries; Delta's pins, capture 46294016198).
     # A pin is compared as the page it names (C.page_stem): Acalog's road reads a pin written without &print as the
     # print view it loads (ac_site_pins), so the filed address carries &print where the round's pin does not.
-    site_entry = {str(cn): C.page_stem(pin.get("url")) for cn, pin in C.site_pin_entries(college).items()}
+    site_entry = {str(cn): C.page_stem(pin.get("url")) for cn, pin in C.site_pin_entries(college, item1=False).items()}
     for kind, srcs in staged_sets:
         after = set(C.stage_held(srcs, standing))
         for s in srcs:

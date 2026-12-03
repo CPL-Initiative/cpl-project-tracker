@@ -89,14 +89,14 @@ PINS = (
       "h1": "AVIATION MECHANIC - AIRFRAME & POWERPLANT - Certificate of Achievement"}),
 )
 for college, cn, tail, prog, own, handed in PINS:
-    pin = C.site_pin_entries(college).get(cn) or {}
+    pin = C.site_pin_entries(college, item1=False).get(cn) or {}
     check(pin.get("url", "").endswith(tail) and "S739" not in pin.get("url", "") and bool(pin.get("evidence")),
           "%s pins %s to its own page (%s)" % (college, cn, tail))
     named, _ = C.site_heading_names(dict(own, url=pin.get("url"), body=""), prog)
     refused, _ = C.site_heading_names(dict(handed, url="https://example.edu/handed", body=""), prog)
     check(named and not refused, "%s: rule A binds its own heading and refuses the page the filed capture handed it" % cn)
-check(sorted(C.site_pin_entries("Grossmont College")) == ["32879"]
-      and sorted(C.site_pin_entries("Cuesta College")) == ["21050", "43053"],
+check(sorted(C.site_pin_entries("Grossmont College", item1=False)) == ["32879"]
+      and sorted(C.site_pin_entries("Cuesta College", item1=False)) == ["21050", "43053"],
       "the wave pins these three alone at Grossmont and Cuesta")
 check(len((STEPS.get("Grossmont College") or {}).get("steps") or []) == 2
       and (STEPS.get("Cuesta College") or {}).get("steps") == [],
@@ -144,7 +144,7 @@ for slug, want in NAMED:
               and all(v is None or (isinstance(v, int) and 0 <= v <= 100) for v in g["confidence"].values())
               for g in ng["programs"]),
           "%s: each named gap carries the five confidence scores, 0 to 100 or none" % slug)
-    check(not (set(got) & set(C.site_pin_entries(ng["college"])))
+    check(not (set(got) & set(C.site_pin_entries(ng["college"], item1=False)))
           and not (set(got) & set(((STEPS.get(ng["college"]) or {}).get("pdf_pages") or {}))),
           "%s: no named gap is also pinned" % slug)
 

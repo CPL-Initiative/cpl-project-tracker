@@ -15,7 +15,7 @@ related:
 
 Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build-status pare-downs, and one file per §11 roadmap lane under `reference/lanes/`. PULL — read the one lane you are working.
 
-79 document(s).
+80 document(s).
 
 | Title | Group | File | Created | Updated |
 |---|---|---|---|---|
@@ -63,6 +63,7 @@ Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build
 | [SkyView / the CCR curation interface — lane state](../reference/lanes/skyview-ccr-interface.md) | lanes | `skyview-ccr-interface.md` | 2026-08-28 | 2026-09-29 |
 | [The Commons — one tracking system for the common references, and a Commons dash — lane state](../reference/lanes/commons.md) | lanes | `commons.md` | 2026-10-18 | 2026-12-03 |
 | [Title 5 §55050 → Ed. Code Article 9 — lane state](../reference/lanes/t5-55050-article-9.md) | lanes | `t5-55050-article-9.md` | 2026-08-28 | 2026-08-30 |
+| [COBI Library mock: handoff for Sky](../reference/library_mock/library-mock-spec.md) | library_mock | `library-mock-spec.md` |  |  |
 | [Primary-source statutory and regulatory text](../reference/statute/README.md) | statute | `README.md` |  |  |
 | [Approval-prompt guards — why the allowlist never worked, and where the hooks must live](../reference/approval_prompt_hooks.md) | — | `approval_prompt_hooks.md` | 2026-09-19 | 2026-11-14 |
 | [Blocked sources: what a session does before a refused read becomes a hunt row](../reference/blocked_sources.md) | — | `blocked_sources.md` | 2026-11-11 | 2026-12-02 |

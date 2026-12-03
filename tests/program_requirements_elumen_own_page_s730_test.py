@@ -152,7 +152,7 @@ check((dec == "insert" and r43.get("source_url") == LST["pin"]["url"] and SC.pas
       % dec)
 
 # ── 5. 43150's pin ───────────────────────────────────────────────────────────────────────────────
-pins = C.site_pin_entries(AV)
+pins = C.site_pin_entries(AV, item1=False)
 AS = LST["pin"]["url"]
 check(pins.get("43150", {}).get("url") == AS and AS.endswith("all-automotive-systems-as-fall-2026"),
       "5 43150 is pinned to the All Automotive Systems A.S. page")

@@ -1474,6 +1474,11 @@ jobs:
       - name: The blocked-120 catalog check, pins, bars and flags (S755)
         if: matrix.shard == 5
         run: python3 tests/catalog_check_round_test.py
+      # S765 (handoff 765 item 2): the Programs lightning round, item 1: bucket a's pins, bars and flags, b's letter D,
+      # c's hunt rows, each file against its builder (kb/_item1_round.py).
+      - name: Programs item 1 round (S765)
+        if: matrix.shard == 5
+        run: python3 tests/item1_round_test.py
       # S755 (Sam, 2026-11-29): a round pin refused only by the coarse net or the share binds low, flagged
       # low_page_coverage; a hand pin, a held page, the wrong document and a failed load stay refused; Citrus's pair.
       - name: Round pins bind at low coverage (S755)

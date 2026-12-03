@@ -153,7 +153,7 @@ block("(3)", function () {
     check("(3) reads cpl_library, live rows only", /\/rest\/v1\/cpl_library\?/.test(c.url) && /retired_at=is\.null/.test(c.url), c.url);
     check("(3) the read carries the team phrase", c.init.headers && c.init.headers["x-team-pass"] === "open-sesame");
     const t = m.root.textContent;
-    check("(3) the count line names pieces and occasions", /5 pieces across 3 occasions/.test(t), t.slice(0, 600));
+    check("(3) the count line counts every piece in one number (Sam's mock, 2026-12-02)", /5 pieces/.test(t) && !/across 3 occasions/.test(t), t.slice(0, 600));
     check("(3) Needs attention counts not filed", /1\s*not filed/.test(t));
     check("(3) a public file with no audience is counted, a public one cleared for colleges is not",
       /2\s*public files with no audience set/.test(t), t.slice(0, 800));
@@ -161,8 +161,8 @@ block("(3)", function () {
     const card = function (id) { return m.root.querySelector('#lib-t-' + id).closest("article"); };
     check("(3) a not-filed piece offers File it and no Open",
       !!card("a1").querySelector("[data-file]") && !card("a1").querySelector("a.lib-word"));
-    const open = card("a4").querySelector("a.lib-word");
-    check("(3) a filed piece opens its own link in a new tab", open && open.getAttribute("href") === ROWS[3].url && open.getAttribute("target") === "_blank");
+    const open = card("a4").querySelector('[data-baropen="a4"]');
+    check("(3) a filed piece offers Open, which opens it in the bar below (Sam's mock, 2026-12-02)", !!open && open.tagName === "BUTTON" && /^Open/.test(open.textContent));
     check("(3) a film shows its title frame", !!card("a2").querySelector('img[src="library/posters/noncredit-summit-in-motion.jpg"]'));
     check("(3) an unset status and audience say Not set in words", /Status: Not set/.test(card("a5").textContent) && /Seen by: Not set/.test(card("a5").textContent));
     const groups = Array.prototype.map.call(m.root.querySelectorAll(".lib-group h2"), function (h) { return h.textContent; });
@@ -329,7 +329,7 @@ block("(9)", function () {
     const t = m.root.textContent;
     const dev = m.root.querySelector(".lib-dev");
     check("(9) In development lists the briefs that are not yet approved", dev && dev.querySelectorAll(".lib-devitem").length === 2, dev && dev.textContent);
-    check("(9) the register leaves them out", /5 pieces across 3 occasions/.test(t) && !m.root.querySelector("#lib-register #lib-t-b1"), t.slice(0, 600));
+    check("(9) the register leaves them out", /7 pieces/.test(t) && !m.root.querySelector("#lib-register #lib-t-b1"), t.slice(0, 600));
     check("(9) a Requested piece is not counted as Not filed", /1\s*not filed/.test(t));
     const steps = function (id) { return m.root.querySelector("#lib-t-" + id).closest("article").querySelectorAll("ol.lib-steps li"); };
     const s1 = steps("b1"), s2 = steps("b2");
@@ -756,7 +756,7 @@ block("(14)", function () {
     click(m.w, card("a5").querySelector('[data-revise="a5"]'));
     const box = card("a5").querySelector('form[data-cboxform="a5"]');
     check("(14) ⭐ Revise opens its box on the card it was pressed on, named for the piece (Version 22)",
-      !!box && /Revise Update to the Board of Governors/.test(box.textContent) && doc.activeElement === doc.getElementById("cb-instr-a5") && !doc.getElementById("lc-pu-revise"),
+      !!box && /Ask a session to redraft: Update to the Board of Governors/.test(box.textContent) && doc.activeElement === doc.getElementById("cb-instr-a5") && !doc.getElementById("lc-pu-revise"),
       box ? box.textContent.slice(0, 300) : m.root.textContent.slice(0, 300));
     check("(14) the box says a session makes a deck, and keeps a student's record out", /A Claude session makes the revision/.test(box.textContent) &&
       /Never add a student's record/.test(box.textContent) && /Send to a session/.test(box.textContent));
@@ -835,22 +835,20 @@ block("(15)", function () {
   const doc = m.w.document, M = m.M;
   return Promise.resolve(M.activate()).then(settle).then(function () {
     const cards = m.root.querySelectorAll("#lib-register article");
-    check("(15) two pieces sharing a project draw as one card, a project of one as its own", cards.length === 2, cards.length);
-    const proj = m.root.querySelector("article.lib-proj");
-    check("(15) the project card names the project and counts its pieces", !!proj && /ELL IET CPL/.test(proj.querySelector("h3").textContent) && /2 pieces/.test(proj.textContent) && /visual and document/i.test(proj.textContent), proj && proj.textContent.slice(0, 200));
-    check("(15) the count is a small label beside the title, not a tile, and takes no focus",
-      !proj.querySelector(".lib-thumb") && !!proj.querySelector(".lib-projhead h3 + .lib-projcount") &&
-      proj.querySelector(".lib-projcount").tagName === "SPAN" && !proj.querySelector(".lib-projcount").hasAttribute("tabindex"));
-    check("(15) the card carries the In the Public Library badge when a piece is listed", /In the Public Library/.test(proj.querySelector(".lib-body > .lib-chips").textContent));
-    const rows = proj.querySelectorAll("li.lib-piece");
-    check("(15) a row per piece, its title the link", rows.length === 2 && rows[0].querySelector("a#lib-t-p1").getAttribute("href") === PROJ_ROWS[0].url);
-    check("(15) the unlisted piece offers Publish to Public Library, the listed one does not", !!rows[1].querySelector("[data-pubtop]") && !rows[0].querySelector("[data-pubtop]"));
-    check("(15) the lone piece keeps the plain card with File it", !doc.getElementById("lib-t-p3").closest("article").classList.contains("lib-proj") && !!doc.getElementById("lib-t-p3").closest("article").querySelector("[data-file]"));
-    click(m.w, rows[1].querySelector("[data-toggle]"));
-    check("(15) Details opens under its own row", !doc.getElementById("lib-d-p2").hidden && doc.getElementById("lib-d-p2").closest("li.lib-piece") !== null);
+    check("(15) ⭐ every piece draws its own card, so the Cards count the List's rows (Sam's mock, 2026-12-02)", cards.length === 3, cards.length);
+    check("(15) no project card is left", !m.root.querySelector("article.lib-proj"));
+    const cardOf = function (id) { return doc.getElementById("lib-t-" + id).closest("article"); };
+    check("(15) each card says what it is Grouped with, and None when nothing",
+      /Grouped with: ELL IET CPL/.test(cardOf("p1").textContent) && /Grouped with: ELL IET CPL/.test(cardOf("p2").textContent) && /Grouped with: Only me/.test(cardOf("p3").textContent));
+    check("(15) the listed piece carries the Public tag on its title and offers Unpublish; the other does not",
+      /· Public/.test(doc.getElementById("lib-t-p1").textContent) && !!cardOf("p1").querySelector('[data-unpub="p1"]') &&
+      !/· Public/.test(doc.getElementById("lib-t-p2").textContent) && !cardOf("p2").querySelector("[data-unpub]"));
+    check("(15) the piece with no file keeps File it", !!cardOf("p3").querySelector("[data-file]"));
+    click(m.w, cardOf("p2").querySelector("[data-toggle]"));
+    check("(15) Details opens under its own card", !doc.getElementById("lib-d-p2").hidden && doc.getElementById("lib-d-p2").closest("article") === cardOf("p2"));
     openEdit(m, "p2");
     const pf = doc.getElementById("le-project");
-    check("(15) Edit offers Project, filled, with the known projects to pick from", !!pf && pf.value === "ELL IET CPL" && /ELL IET CPL/.test((doc.getElementById("lib-projects") || {}).innerHTML || ""));
+    check("(15) Edit offers Grouped with, filled, with the known projects to pick from", !!pf && pf.value === "ELL IET CPL" && /Grouped with/.test((doc.querySelector('label[for="le-project"]') || {}).textContent || "") && /ELL IET CPL/.test((doc.getElementById("lib-projects") || {}).innerHTML || ""));
     pf.value = "";
     submit(m, 'form[data-editform="p2"]');
     return settle();
@@ -1330,7 +1328,7 @@ block("(19)", function () {
     type("lc-piece", "ELL IET CPL Starting Points (Visual, Version 2)");
     const cbox = function () { return m.root.querySelector('form[data-cboxform="p1"]'); };
     check("(19) choosing one opens its card's box, its documents listed, the finder emptied (Version 22)",
-      !!cbox() && /Revise ELL IET CPL Starting Points/.test(cbox().textContent) && /ELL IET Ideas/.test(cbox().querySelector(".lib-srcs").textContent) &&
+      !!cbox() && /Ask a session to redraft: ELL IET CPL Starting Points/.test(cbox().textContent) && /ELL IET Ideas/.test(cbox().querySelector(".lib-srcs").textContent) &&
       doc.getElementById("lc-piece").value === "" && doc.activeElement === doc.getElementById("cb-instr-p1"));
     check("(19) the top box no longer offers the four radios", !doc.getElementById("lc-pu-revise") && !doc.getElementById("lc-pu-details"));
     check("(19) a public piece drafts on its card, and the box says the public copy stays until replaced",
@@ -1392,8 +1390,8 @@ block("(19)", function () {
     const ls = w19.body.sources || [];
     check("(19) Start something new from it saves at once, the piece's own link first, a deck",
       !doc.getElementById("lib-startform") && w19.body.status === "requested" && ls.length >= 1 && ls[0].url === PROJ_ROWS[1].url && w19.body.kind === "deck", JSON.stringify(w19.body).slice(0, 300));
-    check("(19) every row offers its next step: Revise, or Change what you asked once a request waits",
-      rows.every(function (r) { return /^(Revise|Change what you asked)/.test((m.root.querySelector('[data-revise="' + r.id + '"], [data-change="' + r.id + '"]') || {}).textContent || ""); }));
+    check("(19) every row offers its next step: Ask a session to redraft, or Change what you asked once a request waits",
+      rows.every(function (r) { return /^(Ask a session to redraft|Change what you asked)/.test((m.root.querySelector('[data-revise="' + r.id + '"], [data-change="' + r.id + '"]') || {}).textContent || ""); }));
   });
 });
 
