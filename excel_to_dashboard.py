@@ -8244,7 +8244,11 @@ def write_false_college_queue(root, result, today=None):
             with open(path, encoding="utf-8") as f:
                 seen = {u["control_number"]: u.get("first_seen")
                         for u in json.load(f).get("unlisted_pairs") or []}
-        except (ValueError, KeyError, TypeError):
+        except (ValueError, KeyError, TypeError, OSError) as e:
+            # Never silent (COBIx on #4108): an unreadable queue resets every unlisted pair's first_seen to today,
+            # which moves its hunt row's recheck date later.
+            print(f"  ⚠️ {FALSE_CN_QUEUE} could not be read ({e.__class__.__name__}); "
+                  f"first_seen dates of unlisted Citrus / Desert pairs reset to today")
             seen = {}
     day = today or _d.date.today().isoformat()
     unlisted = [dict(u, first_seen=seen.get(u["control_number"]) or day) for u in result["unlisted_pairs"]]
