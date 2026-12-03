@@ -120,6 +120,9 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
     && txt(held.querySelector(".cmf-job-name .cmf-job-dv")) === "Detailed View" && txt(held.querySelector(".cmf-job-v")) === "view: #commons/subjects/held", hl && held.outerHTML.slice(0, 300));
   check("(J3) ⭐ its metric is what a decision frees (4 courses under 2 codes), never the 10 held in all",
     /^2 local codes; a decision frees 4 courses for an M-ID$/.test(txt(held.querySelector(".cmf-job-m"))) && !/\b10\b/.test(txt(held.querySelector(".cmf-job-m"))), txt(held));
+  /* The row opens collapsed (Sam, 2026-12-03); the metric is a block of its own once the row is expanded. */
+  const fold = held.querySelector("button.cmf-job-fold");
+  if (fold && held.classList.contains("cmf-job-shut")) fold.click();
   const parts = Array.from(held.children);
   check("(J3) ⭐ the name, the metric and the one-save line are separate blocks, so they never run together beside the number",
     parts[0].tagName === "DIV" && parts[0].contains(hl) && parts[1].tagName === "DIV" && parts[1].classList.contains("cmf-job-m") && !held.querySelector(".cmf-job-s")
