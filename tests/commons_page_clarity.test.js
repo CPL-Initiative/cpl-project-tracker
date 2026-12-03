@@ -114,16 +114,16 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   ];
   x = load({ files: { "kb/status/commons_data.json": noCatalog }, summary: SUMMARY });
   await x.M.boot(); await settle();
-  const outline = x.d.querySelector('.cmf-card[data-key="courses-data"] .cmf-check[data-ref="outlines"]');
+  const outline = x.d.querySelector('#cmf-cbar-outlines .cmf-check[data-ref="outlines"]');
   check("(2) ⭐ a course handed over leaves the outline list on the live read",
     !Array.from(outline.querySelectorAll("a[data-course]")).some((l) => txt(l) === C0.still_taught[0].course && l.closest("li").getAttribute("data-hunt-college") === C0.slug));
   check("(2) a hand-over our reader could not read still waits", Array.from(outline.querySelectorAll('li[data-hunt-college="' + C1.slug + '"] a[data-course]')).some((l) => txt(l) === C1.still_taught[0].course));
   check("(2) ⭐ the Jobs list holds only what waits: no Handed over chip, no list of its own", !x.d.querySelector("#cmf-jobs .cmf-handed, #cmf-jobs [data-hunt-college], #cmf-jobs [data-catalog-college]"));
-  const colCard = x.d.querySelector('.cmf-card[data-key="colleges"]');
+  const colCard = x.d.querySelector('#cmf-cbar-catalogs');
   check("(2) ⭐ the catalog list lives in its card: a college with no catalog stays, a college handed one leaves",
     !!colCard.querySelector('[data-catalog-college="' + (noCatalog.colleges[1].slug) + '"]') && !colCard.querySelector('[data-catalog-college="' + noCatalog.colleges[0].slug + '"]'), txt(colCard));
   check("(2) ⭐ the card holds no quick list (S756: a card summarizes where it stands)", !colCard.querySelector(".cmf-quick"));
-  const termFig = (d) => txt(d.querySelector('.cmf-card[data-key="courses-data"] .cmf-check[data-ref="terms"] .cmf-check-fig'));
+  const termFig = (d) => txt(d.querySelector('#cmf-cbar-outlines .cmf-check[data-ref="terms"] .cmf-check-fig'));
   check("(2) ⭐ with as many term reports handed over as are wanted, the wanted terms leave", !/Spring 2026/.test(txt(x.d.getElementById("cmf-term-wanted"))) && termFig(x.d) === "7 handed over"
     && !Array.from(x.d.querySelectorAll("#cmf-jobs-list > li")).some((li) => /Term reports/.test(txt(li))), txt(x.d.getElementById("cmf-term-wanted")));
   check("(2) the answered list is gone from the Jobs list", !x.d.querySelector(".cmf-answered, [data-hunt-answered]"));
@@ -191,7 +191,7 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   await x.M.boot(); await settle();
   const groups = {};
   Array.from(x.d.querySelectorAll(".cmf-group")).forEach((g) => { groups[txt(g.querySelector(".cmf-group-h"))] = Array.from(g.querySelectorAll(".cmf-card")).map((c) => c.getAttribute("data-key")).join(","); });
-  check("(4) ⭐ each card under its own header", groups.Collect === "colleges,programs,courses-data" && groups.Curate === "subjects,courses,exhibit,credentials,cr" && groups.Connect === "interconnect", JSON.stringify(groups));
+  check("(4) ⭐ each card under its own header", !("Collect" in groups) && !!x.d.getElementById("cmf-cbar") && groups.Curate === "subjects,courses,exhibit,credentials,cr" && groups.Connect === "interconnect", JSON.stringify(groups));
   check("(4) the headers are larger than the cards' titles", /\.cmf-group-h \{[^}]*font-size:clamp\(1\.35rem/.test(SRC) && /\.cmf-card-t \{[^}]*font-size:1\.25rem/.test(SRC));
 
   // ── (5) the Plan ──
@@ -205,7 +205,7 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   check("(6) ⭐ no Counting Method, Calculation Method or More detail control survives", !Array.from(x.d.querySelectorAll(".cmf summary, .cmf button")).some((b) => /Counting Method|Calculation Method|^More detail$/i.test(txt(b))));
   const mores = Array.from(x.d.querySelectorAll(".cmf button.cmf-more"));
   check("(6) every card with notes carries ...(more), a button with aria-expanded", mores.length >= 10 && mores.every((b) => txt(b) === "...(more)" && b.getAttribute("aria-expanded") === "false" && x.d.getElementById(b.getAttribute("aria-controls")).hasAttribute("hidden")));
-  const pc = x.d.querySelector('.cmf-card[data-key="programs"]'), pm = pc.querySelector(".cmf-more");
+  const pc = x.d.querySelector('.cmf-card[data-key="courses"]'), pm = pc.querySelector(".cmf-more");
   click(x.w, pm);
   check("(6) ⭐ pressed, it opens the card text and its notes and reads (less)", txt(pm) === "(less)" && pm.getAttribute("aria-expanded") === "true" && !x.d.getElementById(pm.getAttribute("aria-controls")).hasAttribute("hidden") && pc.classList.contains("cmf-unclamped"));
   click(x.w, pm);
@@ -261,8 +261,8 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   await x.M.boot(); await settle();
   check("⭐ the rendered page never names COBIx or Sky", !/COBIx|\bSky\b/.test(txt(x.d.querySelector(".cmf"))), (txt(x.d.querySelector(".cmf")).match(/.{40}(COBIx|\bSky\b).{20}/) || [""])[0]);
 
-  // ── (8) College Data Collection, folded into the Colleges and catalogs card (Sam's card goals, 2026-12-02) ──
-  const cdc = x.d.getElementById("cmf-card-colleges"), X = x.w.CPL_COMMONS_DATA, CM = X.model(BASE["kb/status/commons_data.json"]);
+  // ── (8) College Data Collection, on the Collect bar's tabs (Sam, 2026-12-02, 3:30 PM PT) ──
+  const cdc = x.d.getElementById("cmf-cbar"), X = x.w.CPL_COMMONS_DATA, CM = X.model(BASE["kb/status/commons_data.json"]);
   check("(8) ⭐ the folded checks link Open College Data Collection", cdc && Array.from(cdc.querySelectorAll(".cmf-act a")).some((l) => txt(l) === "Open College Data Collection" && l.getAttribute("href") === "#collect") && !x.d.getElementById("cmf-card-cdc"));
   const lineLis = Array.from(cdc.querySelectorAll(".cmf-cdc-lines li"));
   check("(8) one line per dataset: catalogs, course outlines, credentials", lineLis.map((l) => l.getAttribute("data-dataset")).join(",") === "catalogs,outlines,credentials");
