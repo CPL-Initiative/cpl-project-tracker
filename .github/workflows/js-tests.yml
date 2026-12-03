@@ -2963,6 +2963,12 @@ jobs:
       - name: Course outcomes load (rows, fingerprint, receipt, insert-only)
         if: matrix.shard == 4
         run: python3 tests/course_outcomes_load_test.py
+      # Mt. SAC's WebCMS extract (S765; COBIx's load note, 2026-12-02): the file kept byte for byte, the key rule (trimmed
+      # code, fragment cut), the dedupe rules, the four example courses, the committed read's counts, and the loader
+      # keeping a course no program record names as a flagged row or a counted skip. Pure-stdlib python.
+      - name: Mt. SAC WebCMS objectives (converter, key rule, dedupe, loader skip and flag)
+        if: matrix.shard == 4
+        run: python3 tests/mtsac_webcms_convert_test.py
       # The newer read wins by its date, never by the run number's size (Sam, 2026-11-30): a 14-digit Grok run must
       # not outrank a later tracker reread, in the loader or in the builders that pick a course's newest read.
       # Made-up records, no network. Pure-stdlib python.

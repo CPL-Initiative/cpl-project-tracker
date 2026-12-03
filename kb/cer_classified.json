@@ -20999,6 +20999,25 @@
    "hints": "4f53cda18c",
    "asked": "2026-11-11"
   },
+  "Industry Training Evidence for VWT 45": {
+   "raw_title": "Industry Training Evidence for VWT 45",
+   "unified_title": "Viticulture and Winery Technology (VWT 45)",
+   "issuing_agency": "California Community Colleges",
+   "training_agency": null,
+   "confidence_title": 0.45,
+   "confidence_issuer": 0.4,
+   "confidence_trainer": 0.5,
+   "procedures": [
+    "course-identity",
+    "Rule 5c",
+    "Rule 1",
+    "Rule 9"
+   ],
+   "_notes": "The title names only a Las Positas course code (VWT, Viticulture and Winery Technology) and no industry credential, so it falls back to discipline plus code. A COCI lookup of LPC VWT 45 should supply the real course title. The issuer is a guess: the exhibit is typed Industry Certification but names no outside issuer, so the CCC default is used pending review.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-03"
+  },
   "Industry for AJ 50": {
    "raw_title": "Industry for AJ 50",
    "unified_title": "Introduction to Administration of Justice",
@@ -27487,6 +27506,25 @@
    "rules": "e9d6bb7f8641",
    "hints": "4f53cda18c",
    "asked": "2026-10-31"
+  },
+  "OSHA Hazardous Waste Operations 40-hour": {
+   "raw_title": "OSHA Hazardous Waste Operations 40-hour",
+   "unified_title": "Hazardous Waste Operations and Emergency Response (HAZWOPER)",
+   "issuing_agency": "U.S. Occupational Safety and Health Administration (OSHA)",
+   "training_agency": null,
+   "confidence_title": 0.82,
+   "confidence_issuer": 0.92,
+   "confidence_trainer": 0.8,
+   "procedures": [
+    "brand-family",
+    "issuer-issues-the-card",
+    "join-when-likely-one",
+    "Rule 1"
+   ],
+   "_notes": "The 40-hour HAZWOPER course is the standard initial training, so the row joins the base HAZWOPER house family. A reviewer may instead prefer the '— Initial' family variant.",
+   "rules": "75e72fb99f8c",
+   "hints": "4f53cda18c",
+   "asked": "2026-12-03"
   },
   "Obstetrical Patients and the Newborn - Credit by Exam (NURS 232 )": {
    "raw_title": "Obstetrical Patients and the Newborn - Credit by Exam (NURS 232 )",

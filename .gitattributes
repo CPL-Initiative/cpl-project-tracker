@@ -48,3 +48,7 @@
 *.otf             binary
 *.mp4             binary
 *.mov             binary
+
+# Pedro's Mt. SAC WebCMS extract is kept byte for byte inside its gzip (sha256 of the unzipped file 71810d03...f8c5;
+# S765); -text keeps an unzipped copy, if one is ever committed, from CRLF conversion too
+kb/reference/mtsac/MtSACOfficialCORs.json* -text

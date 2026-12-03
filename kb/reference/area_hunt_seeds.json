@@ -2,12 +2,12 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 123,
+  "rows": 125,
   "by_area": {
    "exhibits": 81,
    "subjects": 3,
    "common_crs": 2,
-   "courses": 8,
+   "courses": 10,
    "programs": 25,
    "skyview": 4
   },
@@ -2983,37 +2983,6 @@
   },
   {
    "area": "courses",
-   "id": "hunt-courses-mtsac-webcms",
-   "kind": "outline_access_ask",
-   "college": "Mt. San Antonio College",
-   "source": "Mt. SAC WebCMS course outlines (read-only access via Pedro, ITPI)",
-   "reason": "Sam was to ask Pedro on Nov 30; the outcome is not recorded",
-   "found_on": null,
-   "recheck_on": "2026-12-09",
-   "owner": "Sam, via COBIx",
-   "examples": [],
-   "frees": {
-    "n": null,
-    "what": "courses (part of group G, 4,246 at 4 colleges)"
-   },
-   "actions": [
-    "Paste a URL",
-    "Name a contact",
-    "Needs a sign-in",
-    "No source"
-   ],
-   "key": "outline_access_ask|hunt-courses-mtsac-webcms",
-   "from": "/workspace/commons-bots/courses/cor-slo-lightning-round.md:179",
-   "pillar": "Connect",
-   "rank": null,
-   "what_is_unreachable": null,
-   "overlap": [
-    "outline_reread|Mt. San Antonio College (541)",
-    "outline_by_hand|Mt. San Antonio College (2)"
-   ]
-  },
-  {
-   "area": "courses",
    "id": "hunt-courses-elumen-guest-calbright",
    "kind": "outline_elumen_guest",
    "college": "Calbright College",
@@ -3825,6 +3794,81 @@
    "from": "COBIx, 2026-12-02 (Sam's Keep on Palo Verde); added by Sky"
   },
   {
+   "area": "courses",
+   "id": "hunt-courses-mtsac-outline-42543",
+   "key": "hunt-courses-mtsac-outline-42543",
+   "kind": "outline_subject_missing",
+   "college": "Mt. San Antonio College",
+   "source": "Mt. SAC outline 42543, Work Experience in Office Technology, number 81: subject blank in Pedro's extract",
+   "reason": "Subject missing in the WebCMS extract; no COCI match for CCC000606893 in program courses or the CB file; cannot key a course_code. Ask Pedro or read the Mt. SAC catalog for the subject.",
+   "examples": [
+    "Outline 42543, CCC000606893, Work Experience in Office Technology, number 81"
+   ],
+   "examples_note": "one outline: the extract's only blank subject COCI does not resolve",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Courses (resolves the subject); the Collect hunt is Sam's",
+   "frees": {
+    "n": 1,
+    "what": "courses"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "leaves_when": "a subject is confirmed and the row is loaded (kb/_mtsac_webcms_convert.py BLANK_SUBJECTS)",
+   "pillar": "Collect",
+   "from": "COBIx's Mt. SAC WebCMS load note, 2026-12-02 (section 5); kb/receipts/course_outcomes_mtsac_webcms_convert_20261202215206.json"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-mtsac-slo-fetch",
+   "key": "hunt-courses-mtsac-slo-fetch",
+   "kind": "outline_slo_fetch",
+   "college": "Mt. San Antonio College",
+   "rewords": "outline_reread|Mt. San Antonio College",
+   "source": "Mt. SAC's SLO pages, one per course, from each outline's _SLOLink in Pedro's WebCMS extract",
+   "reason": "Objectives are on file from the WebCMS extract (#4096); the SLOs come from the fetch of each course's _SLOLink page, which loads as its own pull request after #4096 (kind slo, same course code and source URL, the 1,073 loaded SLO rows untouched)",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Courses (Sky)",
+   "frees": {
+    "n": 0,
+    "what": "courses (the derived row's count stands)"
+   },
+   "pillar": "Collect",
+   "from": "COBIx on #4096 (review comment 7361267408, finding 1), 2026-12-02"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-mid-compare-mtsac",
+   "key": "hunt-courses-mid-compare-mtsac",
+   "kind": "mid_compare_wait",
+   "college": null,
+   "source": "The nightly M-ID outcomes compare (mid-outcomes-compare.yml), on the Mt. SAC objective reads",
+   "reason": "The Mt. SAC objective reads (#4096) are newer than mid_outcomes_compare_2026-12-02, so kb/status/mid_readiness.json holds 6 AED M-IDs (ELEC M9001, M9003, M9005, M9007, M9009, IDST M9053) until the compare runs on them. The compare reads the live table, so it runs after the load, not in the pull request.",
+   "examples": [
+    "ELEC M9001",
+    "ELEC M9003",
+    "IDST M9053"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Courses",
+   "frees": {
+    "n": 6,
+    "what": "M-IDs"
+   },
+   "actions": [
+    "No source"
+   ],
+   "leaves_when": "the nightly compare runs on the Mt. SAC reads and kb/status/mid_readiness.json reads current",
+   "pillar": "Collect",
+   "from": "COBIx on #4096 (review comment 7361267408, finding 2), 2026-12-02"
+  },
+  {
    "area": "skyview",
    "found_on": "2026-12-02",
    "recheck_on": "2026-12-09",
@@ -4123,5 +4167,5 @@
    "from": "kb/_item1_round.py (S765, COBIx's review of #4094, comment 7360780518)"
   }
  ],
- "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09. Added 2026-12-03 by Sky (S767), from COBIx's 2026-12-02 note on the Citrus / College of the Desert shared control numbers: three skyview rows (confirm the 98 unsampled numbers on live COCI; CCC000572195, a live COCI collision to flag upstream; CCC000546118, a Riverside City / Norco check before any drop rule). COBIx's review of #4108: hunt-skyview-citrus-desert-confirm-98 narrowed to the five numbers neither MIS CB fall 2025 nor the live COCI sample confirms, renamed hunt-skyview-citrus-desert-confirm. S768 (COBIx on #4103, 2026-12-03): added hunt-subjects-remint-evidence-bar, the re-mint evidence hold from the S766 lane's NEXT (4), owner Subjects (Sam rules), recheck 2026-12-09. S768n (night run, 2026-12-03): added hunt-courses-rule-w-wrong-accept (area skyview, owner Sky), held rule W's one wrong auto-accept on the decided cards (KINE M1663) after the nightly sync carried Sam's Dec 2 saves, recheck 2026-12-05."
+ "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09. Added 2026-12-03 by Sky (S767), from COBIx's 2026-12-02 note on the Citrus / College of the Desert shared control numbers: three skyview rows (confirm the 98 unsampled numbers on live COCI; CCC000572195, a live COCI collision to flag upstream; CCC000546118, a Riverside City / Norco check before any drop rule). COBIx's review of #4108: hunt-skyview-citrus-desert-confirm-98 narrowed to the five numbers neither MIS CB fall 2025 nor the live COCI sample confirms, renamed hunt-skyview-citrus-desert-confirm. S768 (COBIx on #4103, 2026-12-03): added hunt-subjects-remint-evidence-bar, the re-mint evidence hold from the S766 lane's NEXT (4), owner Subjects (Sam rules), recheck 2026-12-09. S765 (COBIx's Mt. SAC WebCMS load note, 2026-12-02): added hunt-courses-mtsac-outline-42543, the one outline whose blank subject COCI does not resolve, recheck 2026-12-09. S765 (COBIx on #4096, 2026-12-02): retired hunt-courses-mtsac-webcms (Pedro delivered the extract on 2026-12-02, #4096); added hunt-courses-mtsac-slo-fetch, which rewords Mt. SAC's outline_reread row to the SLO fetch, and hunt-courses-mid-compare-mtsac (6 AED M-IDs held until the nightly compare). S768n (night run, 2026-12-03): added hunt-courses-rule-w-wrong-accept (area skyview, owner Sky), held rule W's one wrong auto-accept on the decided cards (KINE M1663) after the nightly sync carried Sam's Dec 2 saves, recheck 2026-12-05."
 }

@@ -539,7 +539,10 @@ def college_outcomes(root: str, harvested: dict) -> dict:
             k = course_key(row.get("code"))
             if not k:
                 continue
-            for slug in row.get("named_by") or []:
+            # A read whose source file names its college (Mt. SAC's WebCMS extract, S765) counts every course for
+            # that college, as the loader loads it, whether or not a loaded record names the course.
+            from_file = [row["college_slug"]] if row.get("college_from_file") and row.get("college_slug") else []
+            for slug in row.get("named_by") or from_file:
                 if slug not in harvested:
                     continue
                 s = slo.setdefault(slug, {"slo": set(), "obj": set(), "at": None, "files": set(), "systems": set()})
