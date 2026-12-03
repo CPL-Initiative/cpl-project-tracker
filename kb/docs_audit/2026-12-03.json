@@ -11,7 +11,7 @@
   },
   "summary": {
     "files": 1644,
-    "bytes": 18837437,
+    "bytes": 18843559,
     "over_budget": 4,
     "handoff_max": 768,
     "always_loaded_files": 1,
@@ -46,25 +46,25 @@
       },
       "roadmap_lane": {
         "files": 44,
-        "bytes": 558919,
+        "bytes": 559045,
         "over": 1
       },
       "handoff": {
         "files": 718,
-        "bytes": 5748851,
+        "bytes": 5754847,
         "over": 0
       }
     },
     "by_rule": {
       "oversized_doc": 4,
       "kb_note_dialect": 1,
-      "vault_heavy_path": 101,
+      "vault_heavy_path": 104,
       "esl_monthly_pass_due": 1
     },
     "vault": {
-      "files": 32532,
-      "bytes": 1758758978,
-      "heavy_bytes": 1331327427,
+      "files": 32543,
+      "bytes": 1768055776,
+      "heavy_bytes": 1338566636,
       "heavy_share": 0.757,
       "ignore_filters": [
         "cpl-project-tracker/kb/program_requirements_college",
@@ -155,13 +155,16 @@
         "cpl-project-tracker/kb/course_outcomes/elumen_bakersfield/read_46306454606_p1of2.json",
         "cpl-project-tracker/kb/reference/cip_taxonomy_2026-09.pdf",
         "cpl-project-tracker/kb/exhibit_audit/latest.json",
+        "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json",
         "cpl-project-tracker/kb/receipts/course_outcomes_laccd_46294292032.json",
         "cpl-project-tracker/kb/remint_out/alias_map.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_solano/read_46312672023_p1of1.json",
         "cpl-project-tracker/kb/unified_titles.json",
         "cpl-project-tracker/coci_programs_data.js",
+        "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p1of3.json",
         "cpl-project-tracker/kb/cr_reference_worklist.json",
         "cpl-project-tracker/coci_lookup_desc_F.js",
+        "cpl-project-tracker/kb/course_outcomes/mtsac_webcms/read_20261202215206_p2of3.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_deanza/read_46312672023_p2of2.json",
         "cpl-project-tracker/kb/receipts/program_requirement_records_named_gaps_2026-11-22_s703.json",
         "cpl-project-tracker/kb/course_outcomes/elumen_deanza/read_46312672023_p1of2.json",
@@ -320,10 +323,10 @@
       "fixable": false,
       "path": "tests",
       "detail": {
-        "bytes": 20441413,
+        "bytes": 20458665,
         "kind": "dir"
       },
-      "message": "directory totals 20,441,413 B inside the vault"
+      "message": "directory totals 20,458,665 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -380,10 +383,10 @@
       "fixable": false,
       "path": "kb/status/commons_data_programs",
       "detail": {
-        "bytes": 10038832,
+        "bytes": 10053480,
         "kind": "dir"
       },
-      "message": "directory totals 10,038,832 B inside the vault"
+      "message": "directory totals 10,053,480 B inside the vault"
     },
     {
       "rule": "vault_heavy_path",
@@ -1118,6 +1121,16 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/course_outcomes/mtsac_webcms/read_20261202215206_p3of3.json",
+      "detail": {
+        "bytes": 2506928,
+        "kind": "file"
+      },
+      "message": "2,506,928 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/receipts/course_outcomes_laccd_46294292032.json",
       "detail": {
         "bytes": 2503402,
@@ -1168,6 +1181,16 @@
     {
       "rule": "vault_heavy_path",
       "fixable": false,
+      "path": "kb/course_outcomes/mtsac_webcms/read_20261202215206_p1of3.json",
+      "detail": {
+        "bytes": 2402831,
+        "kind": "file"
+      },
+      "message": "2,402,831 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
       "path": "kb/cr_reference_worklist.json",
       "detail": {
         "bytes": 2358228,
@@ -1184,6 +1207,16 @@
         "kind": "file"
       },
       "message": "2,302,831 B single file inside the vault"
+    },
+    {
+      "rule": "vault_heavy_path",
+      "fixable": false,
+      "path": "kb/course_outcomes/mtsac_webcms/read_20261202215206_p2of3.json",
+      "detail": {
+        "bytes": 2297550,
+        "kind": "file"
+      },
+      "message": "2,297,550 B single file inside the vault"
     },
     {
       "rule": "vault_heavy_path",
