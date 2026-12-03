@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 265,
+  "rows": 267,
   "frees": 47871,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -179,6 +179,14 @@
     "frees": 0
    },
    "cr_ace_military_guide": {
+    "rows": 1,
+    "frees": 0
+   },
+   "map_landing_exhibit_search": {
+    "rows": 1,
+    "frees": 0
+   },
+   "map_landing_no_course_param": {
     "rows": 1,
     "frees": 0
    },
@@ -7634,6 +7642,64 @@
    "rank": null,
    "what_is_unreachable": "ACE credit recommendation text for military exhibits MAP does not send",
    "note": "examples are status checks, not records"
+  },
+  {
+   "area": "library",
+   "id": "hunt-library-map-landing-exhibit-search-slow",
+   "key": "hunt-library-map-landing-exhibit-search-slow",
+   "kind": "map_landing_exhibit_search",
+   "college": "Statewide",
+   "source": "MAP college landing page with ?Exhibit=<MAP ID>, which loads courses from /api/cpl-courses?searchTerm=<MAP ID>",
+   "reason": "With ?Exhibit=, MAP's landing page loads its courses from /api/cpl-courses?searchTerm=<MAP ID>, which often takes over 60 seconds or returns too few courses, so a student sent to the exhibit can see an empty or thin page. Controls: Cabrillo's landing page unfiltered loads in 2 s, and /api/cpl-exhibits?creditCollegeId=23&searchTerm=MAPICI-EMTN-1-001 answers in 0.9 s.",
+   "examples": [
+    "Cabrillo CABC?Exhibit=MAPICI-EMTN-1-001 (60 s timeout)",
+    "LA Mission LAMC?Exhibit=MAPICI-EMT(3-1-001 (60 s timeout)",
+    "Chabot ?Exhibit=MAPICA-EMTR-1-001 (54 s, only EMS 1)"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "MAP / Pedro (Sam has the ask)",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 0,
+    "what": "student links (not counted; 253 Send a student links on Adult Ed CPL Starting Points carry ?Exhibit=)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02 (bug on Adult Ed CPL Starting Points, confirmed on main and live MAP); added by Sky"
+  },
+  {
+   "area": "library",
+   "id": "hunt-library-map-landing-no-course-param",
+   "key": "hunt-library-map-landing-no-course-param",
+   "kind": "map_landing_no_course_param",
+   "college": "Statewide",
+   "source": "MAP college landing page URL parameters",
+   "reason": "MAP's landing page takes ?Exhibit= but no course-level parameter, so a Library page cannot send a student to one course under an exhibit. None of the forms tried filter to the course.",
+   "examples": [
+    "CABC?Course=FT%20183",
+    "CABC?course=FT%20183",
+    "CABC?Exhibit=MAPICI-EMTN-1-001&Course=FT%20183"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "MAP / Pedro (same ask)",
+   "recheck_on": "2026-12-09",
+   "frees": {
+    "n": 0,
+    "what": "course-level student links (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx, 2026-12-02 (bug on Adult Ed CPL Starting Points, confirmed on main and live MAP); added by Sky"
   },
   {
    "area": "programs",
