@@ -123,6 +123,23 @@ SEEDS = os.path.join("kb", "reference", "area_hunt_seeds.json")
 # More seed files in the same row shape: the Programs lightning round's item 1 hunt rows (S765, kb/_item1_round.py).
 MORE_SEEDS = (os.path.join("kb", "reference", "item1_hunt_rows_2026-12-02.json"),)
 SEED_RECHECK = "2026-12-09"     # COBIx, 2026-12-02: a seed with no recheck date takes this one
+# A recheck that passed with nothing scheduled to make it (COBIx on the Kinesiology doubt page, 2026-12-02: 75 of the
+# 86 due rows read 2026-10-19). The row keeps the passed date (`recheck_was`), says why no outcome was recorded
+# (`recheck_cause`) and takes RECHECK_FLOOR. Kept a constant so --check stays deterministic: the session that runs the
+# full census or the reader fix moves it, and the rows fall due again on this date if nobody does.
+RECHECK_FLOOR = "2026-12-09"
+STALE_CAUSE = {
+    "outline_source": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a "
+                      "claude/** push that changes kb/course_outline_census/.run, and last covered this college on %s; "
+                      "the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+    "outline_reread": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which "
+                      "runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last "
+                      "covered this college on %s. COBI triggers a full census before the recheck",
+    "outline_read_fault": "outcome not recorded: no newer read of this college has been filed since the faulted read "
+                          "of %s, and the reader fix that read needs is COBI's",
+    "outline_verdict": "outcome not recorded: a recorded verdict holds the row and nothing reopens it on a schedule; the "
+                       "verdict was recorded on %s",
+}
 AREA_BOT = {"exhibits": "Exhibits area bot", "subjects": "Subjects area bot", "common_crs": "Common CRs area bot",
             "courses": "Courses area bot", "programs": "Programs area bot"}
 
@@ -157,6 +174,35 @@ def _seed_file_rows(root, rel):
         x["college"] = x.get("college") or "Statewide"
         x["from"] = x.get("from") or rel.replace(os.sep, "/")
         out.append(x)
+    return out
+
+
+FALSE_CN_QUEUE = os.path.join("kb", "coci_false_college_rows_dropped.json")
+
+
+def false_college_rows(root):
+    """A Citrus + Desert control number the ingest found but the pinned list does not hold: both rows are kept, and
+    COBIx confirms it on live COCI before it is pinned (COBIx's review of #4108). One row per number, dated by the
+    queue's first_seen; it leaves when the number is pinned or stops pairing."""
+    path = os.path.join(root, FALSE_CN_QUEUE)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        q = json.load(f)
+    out = []
+    for u in q.get("unlisted_pairs") or []:
+        cn = u["control_number"]
+        out.append({"area": "skyview", "kind": "coci_false_college_unlisted", "id": "hunt-skyview-unlisted-" + cn,
+                    "college": "College of the Desert", "source": "Live COCI, Control Number filter",
+                    "reason": "%s is filed under both Citrus College (%s) and College of the Desert (%s) in the COCI list "
+                              "export but is not on kb/reference/coci_false_college_rows.json, so both rows are kept"
+                              % (cn, ", ".join(u.get("citrus") or []) or "no code", ", ".join(u.get("desert") or []) or "no code"),
+                    "found_on": u.get("first_seen"), "recheck_on": recheck(u["first_seen"]) if u.get("first_seen") else None,
+                    "owner": "COBIx", "pillar": "Collect", "examples": [cn],
+                    "frees": {"n": 1, "what": "control numbers"},
+                    "actions": ["Check the number on live COCI", "Desert alone: pin it with its evidence",
+                                "Citrus's own course: leave it off the list"],
+                    "key": "coci_false_college_unlisted|" + cn, "from": FALSE_CN_QUEUE.replace(os.sep, "/")})
     return out
 
 
@@ -290,6 +336,9 @@ def build(root=ROOT):
         x["recheck_on"] = recheck(x["found_on"], x.pop("recheck_days", RECHECK_DAYS)) if x["found_on"] else None
         if not x["recheck_on"]:   # no recorded date: the default recheck, said as such (S764)
             x["recheck_on"], x["recheck_basis"] = SEED_RECHECK, "default: no date recorded"
+        elif x["kind"] in STALE_CAUSE and x["recheck_on"] < RECHECK_FLOOR:
+            x["recheck_was"], x["recheck_cause"] = x["recheck_on"], STALE_CAUSE[x["kind"]] % x["found_on"]
+            x["recheck_on"] = RECHECK_FLOOR
         x["owner"] = OWNER.get(x["kind"], "COBI")
         # A reader bug is Sky's build item, never one of Sam's Collect items (COBIx, 2026-12-02, 6:35 AM PT).
         x["pillar"] = "Build" if x["kind"] in ("outline_read_fault", "outline_trial_quiet") else "Collect"
@@ -329,6 +378,7 @@ def build(root=ROOT):
             x["examples"] = sorted((codes_of([slug]).get(slug) or []))[:3] if slug else []
         x.update(pillar="Collect", actions=ACTIONS, key="%s|%s" % (x["kind"], x["college"]))
         out.append(x)
+    out.extend(false_college_rows(root))
     for x in out:
         if len(x.get("examples") or []) < 2 and not x.get("examples_note"):
             x["examples_note"] = "one item" if len(x.get("examples") or []) == 1 else "no examples on file yet"

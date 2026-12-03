@@ -82,6 +82,15 @@ database reports them.
 
 `tests/supabase_migrate_test.py` runs each case against a real Postgres (CI's runner starts one).
 
+**The backup trigger returns OLD on DELETE and NEW on UPDATE (#4092, S765).** Until then it ended `return old;`, so a
+guarded UPDATE (#4090) wrote the old row back while the count net counted the row and the receipt read applied. A count
+cannot see an UPDATE that changes nothing, so a guarded UPDATE's receipt is checked by reading the row back.
+
+### Follow-ups (open)
+
+- **After an UPDATE file, fail when a backup row still equals its live row** (COBIx's non-blocking note on #4092): the
+  old row written back is the case the count nets cannot see.
+
 ## An add-only load declares a maximum (Sam, 2026-12-01)
 
 Sam, relayed by COBIx at 2:59 PM PT: *"An INSERT-only load declares a `max` row count, and the runner accepts any count

@@ -28,6 +28,7 @@ Run from repo root: python3 tests/commons_data_main_built_test.py
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -114,8 +115,14 @@ check("never rebases: a lost push resets to the new main and rebuilds there",
 check("pushes HEAD to main in a five-attempt loop", "for i in 1 2 3 4 5; do" in script
       and "git push origin HEAD:main && exit 0" in script)
 adds = re.findall(r"git add[^\n]*", script)
-check("stages the two paths and nothing else",
-      sorted(adds) == ["git add -A kb/status/commons_data_programs", "git add kb/status/commons_data.json"], adds)
+check("stages the two paths and the Priority List, and nothing else",
+      sorted(adds) == ["git add -A kb/status/commons_data_programs", "git add kb/status/commons_data.json",
+                       "git add kb/status/priority_items.json"], adds)
+check("writes the Priority List from the page's code after the data, with Node set up first (COBIx, 2026-12-02)",
+      "node scripts/build_priority_items.js" in script
+      and script.find("node scripts/build_priority_items.js") > script.find("python3 kb/_build_commons_data_status.py --quiet")
+      and any(str(s.get("uses", "")).startswith("actions/setup-node") for s in steps)
+      and any("npm install" in str(s.get("run", "")) for s in steps))
 check("asks the builder's --check first (written_at aside), so a quiet merge commits nothing",
       "python3 kb/_build_commons_data_status.py --check --quiet" in script and "git diff --cached --quiet" in script)
 check("commits as github-actions[bot] with the run in the message",
@@ -160,6 +167,7 @@ def scratch():
     write(seed, "kb/_build_commons_data_status.py", STUB)
     write(seed, "src/a.txt", "a1\n")
     subprocess.run([sys.executable, "kb/_build_commons_data_status.py"], cwd=seed, check=True)
+    subprocess.run([sys.executable, "-c", PRIORITY], cwd=seed, check=True)
     git(seed, "add", "-A")
     git(seed, "commit", "-qm", "seed")
     git(seed, "push", "-q", "origin", "HEAD:main")
@@ -181,9 +189,18 @@ def land(clone, files, msg):
     git(clone, "push", "-q", "origin", "HEAD:main")
 
 
+# A stand-in for scripts/build_priority_items.js: the Priority List follows the Commons data it is built from.
+PRIORITY = r'''import json, pathlib
+r = pathlib.Path(".")
+d = json.loads((r / "kb" / "status" / "commons_data.json").read_text())
+(r / "kb" / "status" / "priority_items.json").write_text(json.dumps({"items": d["colleges"]}, sort_keys=True) + "\n")
+'''
+
+
 def run_step(runner, busy=0):
     body = script.replace("${{ github.run_id }}", "1")
-    sh = "sleep() { :; }\npython3() { %s \"$@\"; }\ngh() { echo %d; }\n%s" % (sys.executable, busy, body)
+    sh = "sleep() { :; }\npython3() { %s \"$@\"; }\nnode() { %s -c %s; }\ngh() { echo %d; }\n%s" % (
+        sys.executable, sys.executable, shlex.quote(PRIORITY), busy, body)
     env = dict(os.environ, GITHUB_REPOSITORY="example/repo")
     return subprocess.run(["bash", "-c", sh], cwd=runner, capture_output=True, text=True, env=env)
 
@@ -221,10 +238,12 @@ if shutil.which("git") and script:
     git(runner, "pull", "-q", "origin", "main")
     before = count(remote)
     r = run_step(runner)
-    check("job (b): a moved tree pushes one commit with the rebuilt file and its new sidecar, and only those",
+    check("job (b): a moved tree pushes one commit with the rebuilt file, its new sidecar and the Priority List, and only those",
           r.returncode == 0 and count(remote) == before + 1
           and (main_json(remote) or {}).get("colleges") == ["a", "b"]
-          and last_files(remote) == ["kb/status/commons_data.json", "kb/status/commons_data_programs/b.json"],
+          and last_files(remote) == ["kb/status/commons_data.json", "kb/status/commons_data_programs/b.json",
+                                     "kb/status/priority_items.json"]
+          and (main_json(remote, "kb/status/priority_items.json") or {}).get("items") == ["a", "b"],
           (last_files(remote), r.stdout[-300:] + r.stderr[-300:]))
     shutil.rmtree(d)
 
@@ -381,6 +400,7 @@ def gate_run(paths):
 check("the gate fails a pull request that commits commons_data.json",
       gate_run(["kb/program_requirements_college/x/records/a.json", "kb/status/commons_data.json"]) == 1)
 check("the gate fails a pull request that commits a sidecar", gate_run(["kb/status/commons_data_programs/x.json"]) == 1)
+check("the gate fails a pull request that commits the Priority List", gate_run(["kb/status/priority_items.json"]) == 1)
 check("the gate passes a pull request that changes the builder or a neighbor file but not the data",
       gate_run(["kb/_build_commons_data_status.py", "kb/status/commons.json", "kb/status/commons_history.json"]) == 0)
 

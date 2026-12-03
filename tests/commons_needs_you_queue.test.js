@@ -110,7 +110,7 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
   check("(J2) ⭐ the order is wave, then Collect, then Curate, then Connect", R.length > 3 && R.every((li, i) => i === 0 || band(R[i - 1]) <= band(li)) && R.every((li) => band(li) >= 0),
     R.map((li) => band(li) + ":" + li.getAttribute("data-job")).join(" "));
   check("(J2) each pillar the list holds shows up: a wave job, Collect, Curate and Connect", [0, 1, 2, 3].every((b) => R.some((li) => band(li) === b)), R.map(band).join(""));
-  check("(J2) each row names its pillar in a word", R.every((li) => txt(li.querySelector(".cmf-pill")) === li.getAttribute("data-pillar")));
+  check("(J2) each row names its pillar in a word: its own pillar's mark reads needs action", R.every((li) => { const m = li.querySelector('.cmf-job-mark[data-pillar="' + li.getAttribute("data-pillar") + '"]'); return m && txt(m) === li.getAttribute("data-pillar") + ": needs action"; }));
 
   /* ── the worked case: one name, one click ── */
   const held = row(x, "held"), hl = held && held.querySelector(".cmf-job-t");

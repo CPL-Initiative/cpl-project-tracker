@@ -449,7 +449,8 @@ function exLineHtml(){
   var c=U.counts;
   return "<strong>"+num(c.identities)+"</strong> credential"+(c.identities===1?"":"s")+" folding "+num(c.members)+" local MAP exhibit"+(c.members===1?"":"s")+" across "+
     num(c.disciplines)+" discipline"+(c.disciplines===1?"":"s")+"; <strong>"+num(c.articulated)+"</strong>"+(c.articulated===1?" carries":" carry")+" an articulation and <strong>"+
-    num(c.statewide)+"</strong>"+(c.statewide===1?" is":" are")+" statewide"+(c.no_discipline?"; "+num(c.no_discipline)+" wait for a discipline":"")+".";
+    num(c.statewide)+"</strong>"+(c.statewide===1?" is":" are")+" statewide"+(c.no_discipline?"; "+num(c.no_discipline)+" wait for a discipline":"")+"."+
+    (colOn() ? " These are whole-universe counts; the map is filtered to "+esc(colLabel())+"." : "");
 }
 /* The hash follows the WORD, not the payload: a reader who pressed CPL and
  * reloads while it loads should land on CPL. syncHash is a no-op off the map. */
@@ -545,6 +546,7 @@ function renderExhibitNode(){
       (nd.ar?" \u00b7 "+num(nd.ar)+" articulation"+(nd.ar===1?"":"s"):"")+"</p>"+
     '<p class="sub">'+(nd.g?'Issued by <strong>'+esc(nd.g)+'</strong>':'Issuing agency not recorded')+
       (types.length?' \u00b7 '+esc(types.join(" \u00b7 ")):'')+(nd.ss?' \u00b7 '+num(nd.ss)+' students served':'')+'</p>';
+  h+=colCardHtml(nd, mine);
   h+='<h4 style="margin:.9em 0 .3em">Courses articulated to it ('+num(crs.length)+' course identit'+(crs.length===1?'y':'ies')+
     (nd.ar?' \u00b7 '+num(nd.ar)+' receiving college course'+(nd.ar===1?'':'s'):'')+')</h4>';
   if(crs.length){
@@ -1544,8 +1546,8 @@ function exTypeOK(nd){
 }
 function swOK(nd){ return nd.sw ? !!show.sw : !!show.nsw; }
 function creditShown(nd){
-  if(isExhibits()) return exTypeOK(nd) && artOK(nd) && swOK(nd) && isoNodeOK(nd);
-  return creditOK(nd) && systemOK(nd) && kindOK(nd) && artOK(nd) && cteOK(nd) && isoNodeOK(nd);
+  if(isExhibits()) return exTypeOK(nd) && artOK(nd) && swOK(nd) && isoNodeOK(nd) && (colIsoOK(nd) || colDropGhost(nd));
+  return creditOK(nd) && systemOK(nd) && kindOK(nd) && artOK(nd) && cteOK(nd) && isoNodeOK(nd) && (colIsoOK(nd) || colDropGhost(nd));
 }
 /* ── an island answers to the Show switches TOO (Sam, 2026-09-05: "Show:All box
  * does not respond when making changes") ─────────────────────────────────────
@@ -1580,17 +1582,391 @@ function showSig(){
   if(isoActive()){ isoMark();
     t+="|iso"+_isoStamp+":"+searchHits.length+":"+(searchHits[0]?searchHits[0].id:"")+
        ":"+(selNode?selNode.i:"")+":"+(selIsl?selIsl.d:""); }
+  /* ⚠️ THE COLLEGE FILTER IS IN THE SIGNATURE TOO (2026-12-02): Isolate by
+   * college changes which points pass without touching a switch, the same
+   * stale-count trap the selection Isolate fell into. */
+  if(colOn()) t+="|col"+colStamp+":"+colMode;
+  t+="|drop"+(drag&&drag.kind==="course"&&drag.fromIsl&&colIso()?drag.fromIsl.d:"");   // Isolate's drop ghosts
   return t;
 }
 function islandPass(isl){
   var sig=showSig();
   if(isl._passSig!==sig){
     var n=0;
-    for(var i=0;i<isl.p.length;i++) if(creditShown(isl.p[i])) n++;
+    _colCounting=true;                   // a drop ghost is drawn, never counted
+    try{ for(var i=0;i<isl.p.length;i++) if(creditShown(isl.p[i])) n++; } finally { _colCounting=false; }
     isl._pass=n; isl._passSig=sig;
   }
   return isl._pass;
 }
+/* ── the college filter (Sam, 2026-12-02: "i want to add a college filter to
+ * skyview") ──────────────────────────────────────────────────────────────────
+ * One control on both faces, each face reading its own index:
+ *   · Courses: ccr_universe_members.json m[id] rows are [cn, code, collegeIdx];
+ *     a point carries every college one of its member courses is taught at.
+ *   · CPL: ccr_cpl_universe_members.json courses[credId] -> course identities
+ *     -> receiving local courses -> college NAMES, mapped onto the same list.
+ *     A credential's local exhibits (its ring) take the credential's set.
+ * ⚠️ potential_colleges is never read: a college that COULD adopt is not a
+ * college that teaches or articulates.
+ * ⚠️ A POINT WITH NO COLLEGE IS NEVER GIVEN ONE. It fades in Highlight, is
+ * hidden in Isolate, and the row counts it ("243 points carry no college").
+ *
+ * Two modes, and the mode lives in the URL: Highlight (the default) keeps the
+ * whole field and fades everything that is not the chosen colleges' through the
+ * click highlight's own dimmed path (never searchHits, which is the search's);
+ * Isolate draws only the chosen colleges' points through creditShown, so the
+ * Show count and islandPass follow — which is why showSig carries both.
+ *
+ * TWO LAYERS OF NAME. colNames are the RAW labels (trimmed), the match key
+ * against roster rows. The picker lists GROUPS (colG): one entry per college as
+ * a reader knows it — a "X Credit" label folds into "X" (collegeKey), and a
+ * mojibake label is repaired for display (colFixText). Selection is by group;
+ * a group matches every raw label it holds. */
+var colNames=null, colRawByName=null;  // raw labels (trimmed) and label -> raw index
+var colG=null, colGOf=null, colByName=null;   // groups {key, name, cis}, raw index -> group, any name -> group
+var colOfPt={}, colPts={};             // per universe: pointId -> [raw index], raw index -> {pointId:1}
+var colSel=[], colSet={}, colNameSet={}, colMode="highlight", colStamp=1, colIgnored=[], _colCnt=null;
+/* Accents fold, so Cañada gives canada-college. */
+function colSlug(n){
+  var t=String(n||""); try{ t=t.normalize("NFD").replace(/[̀-ͯ]/g,""); }catch(e){}
+  return colSlugRaw(t);
+}
+function colSlugRaw(n){ return String(n||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""); }
+/* ⚠️ MOJIBAKE IN THE PAYLOAD (2026-12-02): ccr_universe_members.json writes
+ * Cañada College as UTF-8 bytes read as Latin-1 ("CaÃ±ada"). The raw string
+ * stays the match key, because roster rows carry it; only what a reader sees
+ * is repaired, and only when the string carries the Ã or Â tell-tale. The
+ * builder is fixed upstream, never here. */
+function colFixText(n){
+  var t=String(n||"");
+  if(!/[ÃÂ]/.test(t)) return t;
+  try{ return decodeURIComponent(escape(t)); }catch(e){ return t; }
+}
+/* ⭐ ONE COLLEGE, TWO LABELS (Sam, 2026-12-02, 4:23 PM PT): MAP files a continuing
+ * education college's credit courses under "X Credit" beside "X". The key
+ * trims, lower-cases and drops a trailing " credit" ONLY when both "x" and
+ * "x credit" are in the list — data-driven, so "Calbright College Credit",
+ * which has no plain twin, keeps its own entry. Measured on the payload: it
+ * folds exactly North Orange Continuing Education and San Diego College of
+ * Continuing Education. Reusable: `list` defaults to the loaded colleges. */
+function collegeKey(name, list){
+  var k=String(name==null?"":name).trim().toLowerCase();
+  var L=list || colNames || [], m=/^(.*\S)\s+credit$/.exec(k);
+  if(!m) return k;
+  for(var i=0;i<L.length;i++) if(String(L[i]==null?"":L[i]).trim().toLowerCase()===m[1]) return m[1];
+  return k;
+}
+function colNamesList(){
+  if(colNames) return colNames;
+  var mem=(UNIVERSES.courses&&UNIVERSES.courses.mem) || (!isExhibits()?window.CPL_CCR_UNIVERSE_MEMBERS:null);
+  if(!mem || !mem.colleges || !mem.colleges.length) return null;
+  /* ⚠️ TRIMMED: the course payload writes "Cypress College " and "San Jose City
+   * College " with a trailing space, and the CPL payload writes them without —
+   * an exact match drops both colleges from the CPL face. */
+  var raw=mem.colleges.map(function(n){ return String(n==null?"":n).trim(); });
+  var G=[], gOf=[], byKey={}, rawBy={}, by={};
+  raw.forEach(function(n, i){
+    rawBy[n]=i;
+    var k=collegeKey(n, raw), g=byKey[k];
+    if(g==null){ g=byKey[k]=G.length; G.push({key:k, name:null, cis:[]}); }
+    G[g].cis.push(i); gOf[i]=g;
+  });
+  G.forEach(function(gr){
+    /* The name without "Credit": the plain label where the group holds one. */
+    var plain=gr.cis.filter(function(ci){ return raw[ci].toLowerCase()===gr.key; })[0];
+    gr.name=colFixText(raw[plain!=null?plain:gr.cis[0]]);
+  });
+  raw.forEach(function(n, i){ by[n]=gOf[i]; });
+  G.forEach(function(gr, g){ if(!(gr.name in by)) by[gr.name]=g; });
+  colNames=raw; colRawByName=rawBy; colG=G; colGOf=gOf; colByName=by;
+  /* The CPL payload's names are clean UTF-8: let the repaired name find its raw label. */
+  G.forEach(function(gr){ if(!(gr.name in colRawByName)) colRawByName[gr.name]=gr.cis[0]; });
+  return colNames;
+}
+function colName(g){ return colG[g].name; }
+/* Built once per universe, on first use, and kept: a re-bind is a lookup. */
+function colIndex(){
+  var u=universe; if(colOfPt[u]) return colOfPt[u];
+  if(!colNamesList()) return null;
+  var of={}, pts={};
+  var add=function(id, ci){
+    var a=of[id]||(of[id]=[]);
+    if(a.indexOf(ci)<0){ a.push(ci); (pts[ci]||(pts[ci]={}))[id]=1; }
+  };
+  if(u==="cpl"){
+    var crs=exCourses || (UNIVERSES.cpl && UNIVERSES.cpl.mem && UNIVERSES.cpl.mem.courses) || {};
+    Object.keys(crs).forEach(function(id){
+      (crs[id]||[]).forEach(function(c){ (c[4]||[]).forEach(function(l){ (l[2]||[]).forEach(function(nm){
+        var ci=colRawByName[String(nm).trim()]; if(ci!=null) add(id, ci);
+      }); }); });
+    });
+  } else {
+    var mem=(UNIVERSES.courses && UNIVERSES.courses.mem) || window.CPL_CCR_UNIVERSE_MEMBERS;
+    if(!mem || !mem.m) return null;
+    Object.keys(mem.m).forEach(function(id){
+      mem.m[id].forEach(function(r){ var ci=r[2]; if(ci!=null && colNames[ci]!=null && !falseCollegeRow(mem, r)) add(id, ci); });
+    });
+  }
+  colOfPt[u]=of; colPts[u]=pts;
+  return of;
+}
+function colOn(){ return colSel.length>0 && !!colIndex(); }
+function colIso(){ return colMode==="isolate" && colOn(); }
+/* Stamped onto the node like the Isolate stamp: draw() asks per point per frame. */
+function colHit(nd){
+  if(nd._colS===colStamp) return nd._colH;
+  var a=colOfPt[universe] && colOfPt[universe][nd.i], h=false;
+  if(a) for(var i=0;i<a.length;i++) if(colSet[a[i]]){ h=true; break; }
+  nd._colS=colStamp; nd._colH=h;
+  return h;
+}
+function colIsoOK(nd){ return !colIso() || colHit(nd); }
+/* ⭐ ISOLATE KEEPS THE DROP TARGETS (Sam, 2026-12-02, 8:16 PM PT; first built from the SkyView bot's probe of #4099). While
+ * a course is carried, the identity groups on its own island (M-ID, C-ID and
+ * CCN points, never a stand-alone) stay drawn, faded and unringed, and pick()
+ * can land on them: an identity no chosen college teaches is exactly where a
+ * course may belong (Chabot's MUSL 2A onto MUSI M1532). They go when the carry
+ * ends. Ghosts are never COUNTED: islandPass sets _colCounting, so Show, the
+ * island counts and colCounts read the same with and without a carry. */
+var _colCounting=false;
+function colDropGhost(nd){
+  if(_colCounting || nd.a || !(nd.s<=2) || !drag || drag.kind!=="course" || !drag.fromIsl || !colIso()) return false;
+  // The C-ID rule (S766): a carried course that carries a C-ID offers only C-ID/CCN ghosts (nd.s 1 or 2), never an M-ID it may not join.
+  if(nd.s===0){ if(drag._cid===undefined) drag._cid=!!cidOf(drag.cn); if(drag._cid) return false; }
+  var I=drag.fromIsl;
+  if(I._ghDrag!==drag){ I._ghDrag=drag; for(var i=0;i<I.p.length;i++) I.p[i]._ghDrag=drag; }
+  return nd._ghDrag===drag;
+}
+function colGhostIsl(isl){ return !!(isl && drag && drag.kind==="course" && drag.fromIsl===isl && colIso()); }
+function colFade(nd){ return colMode!=="isolate" && colOn() && !colHit(nd); }
+function colRing(nd){ return colMode!=="isolate" && colOn() && colHit(nd); }
+/* A member star: a college course is its college's; a local exhibit takes its
+ * credential's set. */
+function colMemHit(m, nd){ return isExhibits() ? colHit(nd) : !!colNameSet[String(m.c).trim()]; }
+function islColHits(isl){
+  if(isl._colS!==colStamp+":"+universe){
+    var n=0; for(var i=0;i<isl.p.length;i++) if(colHit(isl.p[i])) n++;
+    isl._colN=n; isl._colS=colStamp+":"+universe;
+  }
+  return isl._colN;
+}
+function colCounts(){
+  var key=universe+":"+colStamp+":"+(U?U.islands.length:0);
+  if(_colCnt && _colCnt.key===key) return _colCnt;
+  var o={key:key, total:0, withCollege:0, noCollege:0, hit:0}, of=colIndex()||{}, on=colOn();
+  if(U) U.islands.forEach(function(I){ I.p.forEach(function(nd){
+    o.total++;
+    if(of[nd.i]) o.withCollege++; else o.noCollege++;
+    if(on && colHit(nd)) o.hit++;
+  }); });
+  _colCnt=o; return o;
+}
+function colLabel(){
+  var n=colSel.map(function(g){ return colName(g); });
+  if(!n.length) return "All colleges";
+  if(n.length<=2) return n.join(", ");
+  return n[0]+" and "+(n.length-1)+" more";
+}
+function colRowText(){
+  if(!colOn()) return "";
+  var c=colCounts();
+  return num(c.hit)+" of "+num(c.total)+" points ("+colLabel()+")";
+}
+function colHintHtml(){
+  var c=colCounts(), noun=isExhibits()?"credential":"point";
+  if(!colOn()) return "Every college is shown. "+num(c.noCollege)+" "+noun+(c.noCollege===1?" carries":"s carry")+" no college.";
+  return (colMode==="isolate"?"Isolating":"Highlighting")+" <strong>"+num(c.hit)+"</strong> of "+num(c.total)+
+    " · "+esc(colLabel())+". "+num(c.noCollege)+" "+noun+(c.noCollege===1?" carries":"s carry")+" no college; "+
+    (colMode==="isolate"?"they are hidden":"they stay faded")+", never assigned one.";
+}
+/* The card: how many of this identity's courses are the chosen colleges'. */
+function colCardHtml(nd, mine){
+  if(!colOn() || !nd) return "";
+  if(isExhibits()){
+    var a=(colOfPt[universe]&&colOfPt[universe][nd.i])||[], gs=[];
+    a.forEach(function(ci){ var g=colGOf[ci]; if(colSet[ci] && gs.indexOf(g)<0) gs.push(g); });
+    return '<p class="sub u-colcard">'+(gs.length
+      ? "Courses at <strong>"+esc(gs.map(colName).join(", "))+"</strong> are articulated to this credential."
+      : (a.length ? "None of the chosen colleges articulates a course to this credential."
+                  : "No college articulates a course to this credential in MAP’s record."))+"</p>";
+  }
+  var all=mine||[], n=0;
+  all.forEach(function(m){ if(colNameSet[String(m.c).trim()]) n++; });
+  var owner = colSel.length===1 ? esc(colName(colSel[0]))+"’s" : "from "+esc(colLabel());
+  return '<p class="sub u-colcard"><strong>'+num(n)+"</strong> of "+num(all.length)+" course"+(all.length===1?"":"s")+
+    " here "+(all.length===1?"is ":"are ")+owner+".</p>";
+}
+/* A slug names a group: its folded display slug, or (aliases, so an old link
+ * keeps working and rewrites) any member label's slug folded or not —
+ * ca-ada-college, north-orange-continuing-education-credit. */
+function colGroupOfSlug(x){
+  var s=colSlugRaw(x);
+  for(var g=0;g<colG.length;g++){
+    var gr=colG[g];
+    if(colSlug(gr.name)===s || colSlugRaw(gr.name)===s) return g;
+    for(var j=0;j<gr.cis.length;j++){ var r=colNames[gr.cis[j]]; if(colSlug(r)===s || colSlugRaw(r)===s) return g; }
+  }
+  return null;
+}
+/* The one setter. Group indexes, names (raw or shown) or slugs; anything
+ * unknown is ignored and named, never guessed at. */
+function setColleges(list, opts){
+  opts=opts||{};
+  if(!colNamesList()){ colSel=[]; colSet={}; colNameSet={}; colStamp++; paintCollege(); return; }
+  var seen={}, out=[], bad=[];
+  (list||[]).forEach(function(x){
+    var g = typeof x==="number" ? x : (String(x).trim() in colByName) ? colByName[String(x).trim()] : colGroupOfSlug(x);
+    if(g==null || !colG[g]){ if(String(x)) bad.push(String(x)); return; }
+    if(!seen[g]){ seen[g]=1; out.push(g); }
+  });
+  out.sort(function(a,b){ return colName(a)<colName(b)?-1:colName(a)>colName(b)?1:0; });
+  colSel=out; colSet={}; colNameSet={};
+  out.forEach(function(g){ colG[g].cis.forEach(function(ci){ colSet[ci]=1; colNameSet[colNames[ci]]=1; }); });
+  if(opts.mode) colMode = opts.mode==="isolate" ? "isolate" : "highlight";
+  if(!colSel.length) colMode="highlight";        // nothing chosen: nothing to isolate
+  colIgnored=bad;
+  colStamp++; _colCnt=null;
+  paintCollege();
+  if(!opts.noHash) syncHash(curArg||undefined, true);
+  if(!opts.quiet){
+    setHint(colHintHtml()+(bad.length?" Ignored from the link: "+esc(bad.join(", "))+" (no college by that name).":""));
+    if(cvs && document.getElementById("u-cvs")===cvs) draw();
+    if(selNode && document.getElementById("u-detail")) repaintSelection();
+  }
+}
+function setColMode(m){
+  if(!colSel.length){ paintCollege(); return; }
+  setColleges(colSel.slice(), {mode:m});
+}
+function colQuery(){
+  if(!colSel.length || !colNames) return "";
+  return "?college="+colSel.map(function(g){ return colSlug(colName(g)); }).join(",")+
+    (colMode==="isolate"?"&mode=isolate":"");
+}
+/* What the hash asks for: {slugs, mode}. */
+function colFromHash(){
+  var h=String(location.hash||""), q=h.indexOf("?"), out={slugs:[], mode:"highlight"};
+  if(q<0) return out;
+  h.slice(q+1).split("&").forEach(function(kv){
+    var p=kv.split("="), k=p[0], v=p.slice(1).join("=");
+    try{ v=decodeURIComponent(v); }catch(e){}
+    if(k==="college") out.slugs=v.split(",").map(function(s){ return s.trim(); }).filter(Boolean);
+    if(k==="mode") out.mode=(v==="isolate")?"isolate":"highlight";
+  });
+  return out;
+}
+function applyColHash(quiet){
+  var want=colFromHash();
+  var now=colNames ? colSel.map(function(g){ return colSlug(colName(g)); }).join(",") : "";
+  if(want.slugs.join(",")===now && (want.slugs.length?want.mode:"highlight")===colMode) return false;
+  if(!want.slugs.length && !colSel.length) return false;
+  setColleges(want.slugs, {mode:want.mode, noHash:true, quiet:!!quiet});
+  /* The address is rewritten to what the map shows: an alias becomes the
+   * college's own slug, and a slug that names no college leaves (the hint
+   * names what was dropped). */
+  syncHash(curArg||undefined, true);
+  if(colIgnored.length)
+    setHint("Ignored from the link: "+esc(colIgnored.join(", "))+" (no college by that name). "+colHintHtml());
+  return true;
+}
+function collegeMenuHtml(){
+  var names=colNamesList();
+  var body = names
+    ? '<div class="u-show-all u-col-tools">'+
+        '<label class="u-col-qlab" for="u-col-q">Find a college</label>'+
+        '<input type="text" id="u-col-q" list="u-col-list" autocomplete="off" placeholder="Type a college name">'+
+        '<datalist id="u-col-list">'+colG.map(function(gr){ return gr.name; }).sort().map(function(n){ return '<option value="'+esc(n)+'">'; }).join('')+'</datalist>'+
+        '<button class="linkish" type="button" id="u-col-clear">Clear</button></div>'+
+      '<fieldset><legend>Colleges</legend>'+
+        colG.map(function(gr, g){ return [gr.name, g]; }).sort(function(a,b){ return a[0]<b[0]?-1:a[0]>b[0]?1:0; }).map(function(p){
+          return '<label data-colname="'+esc(p[0].toLowerCase())+'"><input type="checkbox" data-col="'+p[1]+'"'+(colSel.indexOf(p[1])>=0?' checked':'')+'> <span>'+esc(p[0])+'</span></label>';
+        }).join('')+'</fieldset>'
+    : '<p class="sub">No college list is loaded, so the map cannot be filtered by college.</p>';
+  return '<details class="u-show u-college" id="u-col">'+
+      '<summary class="btn u-show-sum" id="u-col-sum" aria-controls="u-col-menu">College: <b id="u-col-word">'+esc(names?colLabel():"All colleges")+'</b></summary>'+
+      '<div class="u-show-menu u-col-menu" id="u-col-menu" role="group" aria-label="Filter the map by college">'+body+'</div>'+
+    '</details>'+
+    '<span class="u-modes u-colmode" role="group" aria-label="College filter: highlight or isolate">'+
+      '<button class="btn mode" type="button" id="u-col-hl" aria-pressed="true">Highlight</button>'+
+      '<button class="btn mode" type="button" id="u-col-iso" aria-pressed="false">Isolate</button>'+
+    '</span>'+
+    '<span class="u-col-count" id="u-col-count" aria-live="polite" hidden></span>';
+}
+function paintCollege(){
+  var on=colOn(), w=document.getElementById("u-col-word");
+  if(w) w.textContent=colNames?colLabel():"All colleges";
+  Array.prototype.forEach.call(document.querySelectorAll("#u-col-menu input[data-col]"), function(i){
+    i.checked=colSel.indexOf(+i.getAttribute("data-col"))>=0;
+  });
+  [["u-col-hl","highlight"],["u-col-iso","isolate"]].forEach(function(p){
+    var b=document.getElementById(p[0]); if(!b) return;
+    b.setAttribute("aria-pressed", (colSel.length ? colMode===p[1] : p[1]==="highlight") ? "true" : "false");
+    b.disabled=!colSel.length;
+    b.setAttribute("aria-disabled", colSel.length?"false":"true");
+    b.title = !colSel.length ? "Choose a college first"
+            : p[1]==="isolate" ? "Draw only the chosen colleges’ points"
+            : "Keep every point; fade the ones that are not the chosen colleges’";
+  });
+  var ct=document.getElementById("u-col-count");
+  if(ct){ ct.hidden=!on; ct.textContent=on?colRowText():""; }
+  var line=document.getElementById("u-face-line");
+  if(line && isExhibits() && !line.hidden) line.innerHTML=exLineHtml();
+}
+function colNarrow(v){
+  var s=String(v||"").toLowerCase();
+  Array.prototype.forEach.call(document.querySelectorAll("#u-col-menu label[data-colname]"), function(l){
+    l.hidden = !!s && l.getAttribute("data-colname").indexOf(s)<0;
+  });
+}
+function wireCollege(){
+  var menu=document.getElementById("u-col-menu");
+  var hl=document.getElementById("u-col-hl"), is=document.getElementById("u-col-iso");
+  if(hl) hl.onclick=function(){ setColMode("highlight"); };
+  if(is) is.onclick=function(){ setColMode("isolate"); };
+  if(menu){
+    menu.addEventListener("change", function(e){
+      var t=e.target; if(!t || !t.hasAttribute || !t.hasAttribute("data-col")) return;
+      var g=+t.getAttribute("data-col"), next=colSel.filter(function(x){ return x!==g; });
+      if(t.checked) next.push(g);
+      setColleges(next);
+    });
+    var clr=document.getElementById("u-col-clear");
+    if(clr) clr.onclick=function(){ var qq=document.getElementById("u-col-q"); if(qq) qq.value=""; colNarrow(""); setColleges([]); };
+    var qb=document.getElementById("u-col-q");
+    if(qb){
+      /* The datalist pick: an exact name ticks it, as coci_lookup's picker does. */
+      qb.oninput=function(){
+        var v=this.value.trim();
+        if(colByName && (v in colByName)){ if(colSel.indexOf(colByName[v])<0) setColleges(colSel.concat([colByName[v]])); this.value=""; colNarrow(""); return; }
+        colNarrow(v);
+      };
+      qb.onkeydown=function(e){
+        if(e.key!=="Enter") return;
+        e.preventDefault();
+        var first=menu.querySelector("label[data-colname]:not([hidden]) input[data-col]:not(:checked)");
+        if(first){ setColleges(colSel.concat([+first.getAttribute("data-col")])); this.value=""; colNarrow(""); }
+      };
+    }
+  }
+  paintCollege();
+}
+window.__ccrCollege=function(list, mode){
+  if(list!==undefined && list!==null) setColleges(list, {mode:mode});
+  else if(mode) setColMode(mode);
+  var c=colCounts();
+  return {sel:colSel.map(colName), slugs:colSel.map(function(g){ return colSlug(colName(g)); }),
+          raw:[].concat.apply([], colSel.map(function(g){ return colG[g].cis.map(function(ci){ return colNames[ci]; }); })),
+          mode:colMode, on:colOn(), hit:c.hit, total:c.total, withCollege:c.withCollege, noCollege:c.noCollege,
+          ignored:colIgnored.slice(), names:colNames?colNames.length:0, entries:colG?colG.length:0,
+          groups:colG?colG.map(function(gr){ return {name:gr.name, raw:gr.cis.map(function(ci){ return colNames[ci]; })}; }):[],
+          key:collegeKey, sig:showSig(),
+          shown:function(id){ var r=nodeById(id); return r?creditShown(r.nd):null; },
+          fades:function(id){ var r=nodeById(id); return r?colFade(r.nd):null; },
+          rings:function(id){ var r=nodeById(id); return r?colRing(r.nd):null; },
+          /* Points one RAW label reaches — a group's count is the union of its labels'. */
+          pointsOfRaw:function(name){ colIndex(); var ci=colRawByName[String(name).trim()], p=ci!=null&&colPts[universe]&&colPts[universe][ci]; return p?Object.keys(p):[]; }};
+};
 /* ── a pick switches on what it needs to be seen (Sam, 2026-09-05, with
  * "Show: 1 of 12" in the row: "Courses are no longer visible when I filter for
  * welding subject"). A pick that lands on a hidden point is a ring around
@@ -1734,10 +2110,64 @@ function nodeRad(nd, kk){
  * expressed by `CN:<cn>` at all, so it is REFUSED rather than written wrong —
  * see canMove().
  */
-function noteCourse(cn, rec){
+/* ⚠️ CITRUS / COLLEGE OF THE DESERT SHARED CONTROL NUMBERS (COBIx, 2026-12-02,
+ * COB-89 item 6). The ingested COCI list files 110 College of the Desert courses
+ * under BOTH colleges' names, and the members payload copies it: MUS 2 "Music
+ * Theory II" on CCC000184388 reads as a Citrus course and a Desert course, so
+ * canMove refused it as two courses on one key. Live COCI's Control Number
+ * filter returns one row, school DESERT, for 12 of 12 sampled numbers, and
+ * Citrus carries its own counterpart under its own number (MUSE 104 on
+ * CCC000419209). The Citrus rows are false. Dropped here, on read: a control
+ * number whose colleges are EXACTLY {Citrus College, College of the Desert}
+ * keeps its Desert rows only. This is one data error, never a rule for two
+ * colleges sharing a number: collegeKey does not fold these two, and any third
+ * college on the number leaves every row alone. The ingest drops them at the
+ * next members rebuild (skyview-ccr-interface lane). Memoized per payload.
+ *
+ * ⚠️ PINNED (COBIx's review of #4108): only a number in
+ * kb/reference/coci_false_college_rows.json drops, which build_ccr_atlas.py
+ * embeds as window.CPL_COCI_FALSE_COLLEGE_ROWS. An unlisted Citrus + Desert
+ * number keeps both rows, so canMove still refuses it; the ingest's queue files
+ * it as a hunt row. No list on the page drops nothing. */
+var FALSE_CN_DROP="Citrus College", FALSE_CN_KEEP="College of the Desert";
+var _fcMem=null, _fcSet=null;
+function falseCollegeCns(mem){
+  if(!mem || !mem.m || !mem.colleges) return {};
+  if(_fcMem===mem) return _fcSet;
+  var cols=mem.colleges.map(function(n){ return String(n==null?"":n).trim(); });
+  var pin={}, seen={}, out={};
+  (window.CPL_COCI_FALSE_COLLEGE_ROWS||[]).forEach(function(cn){
+    var h=/^CCC(\d{9})$/.exec(String(cn||"").trim().toUpperCase()); if(h) pin[String(parseInt(h[1],10))]=1;
+  });
+  Object.keys(mem.m).forEach(function(id){
+    (mem.m[id]||[]).forEach(function(r){
+      var c=cols[r[2]]; if(c==null) c="";
+      (seen[r[0]]||(seen[r[0]]={}))[c]=1;
+    });
+  });
+  Object.keys(seen).forEach(function(d){
+    var k=Object.keys(seen[d]);
+    if(pin[d] && k.length===2 && seen[d][FALSE_CN_DROP] && seen[d][FALSE_CN_KEEP]) out[d]=1;
+  });
+  _fcMem=mem; _fcSet=out;
+  return out;
+}
+/* Is this members row one of the false Citrus copies? */
+function falseCollegeRow(mem, r){
+  var c=mem.colleges[r[2]];
+  return c!=null && String(c).trim()===FALSE_CN_DROP && !!falseCollegeCns(mem)[r[0]];
+}
+/* ⭐ ONE COLLEGE UNDER TWO LABELS IS ONE COURSE (S766). MAP files a continuing
+ * education college's credit courses under "X Credit" beside "X", so 1,322
+ * control numbers (2,644 courses: North Orange Continuing Education and San
+ * Diego College of Continuing Education) read as naming two courses and were
+ * refused as "cannot re-home". The dedupe keys on collegeKey(), the one fold
+ * the college filter uses (#4099); `list` is the members' college list. */
+function noteCourse(cn, rec, list){
   var l=cnCourses[cn]||(cnCourses[cn]=[]);
-  for(var i=0;i<l.length;i++) if(l[i].n===rec.n && l[i].c===rec.c) return;
-  l.push({n:rec.n, c:rec.c});
+  var k=collegeKey(rec.c, list);
+  for(var i=0;i<l.length;i++) if(l[i].n===rec.n && l[i].k===k) return;
+  l.push({n:rec.n, c:rec.c, k:k});
 }
 /* ⭐ AN ENTRY THAT IS NOT THE MAP STILL NEEDS THE CORPUS. `buildMemberIndex()`
  * ran only inside __ccrUniverse, so a reader who arrived on `#outline/<id>` —
@@ -1779,12 +2209,13 @@ function buildMemberIndex(){
   }
   if(MEM && MEM.m){
     var cols=MEM.colleges||[];
+    var colL=cols.map(function(n){ return String(n==null?"":n).trim(); });
     Object.keys(MEM.m).forEach(function(id){
-      roster[id]=MEM.m[id].map(function(r){
+      roster[id]=MEM.m[id].filter(function(r){ return !falseCollegeRow(MEM, r); }).map(function(r){
         var digits=String(r[0]);
         var cn="CCC"+digits.padStart(9,"0");
         var rec={cn:cn, d:digits, n:r[1]||"", c:cols[r[2]]||"—"};
-        noteCourse(cn, rec);
+        noteCourse(cn, rec, colL);
         if(!(cn in byCn)){ byCn[cn]=rec; cnHome[cn]=id; }
         // The search index: every college course by code and by control number.
         memIndex.push({id:id, cn:cn, d:digits, code:rec.n, lc:rec.n.toLowerCase(), c:rec.c});
@@ -1792,6 +2223,7 @@ function buildMemberIndex(){
       });
     });
     memberSource="universe";
+    loadCid();                    // the C-ID sidecar rides with the members
     return;
   }
   if(!A||!A.detail) return;
@@ -1823,10 +2255,22 @@ function coursesOn(cn){ return (cnCourses&&cnCourses[cn])||[]; }
 function sharedKeyReason(cn, code, others){
   if(isExhibits()) return "Exhibits are curated in the Credential Reference; nothing is moved from the CPL map. "+
     "Switch to <strong>Courses</strong> to move a course.";
-  var them=(others||coursesOn(cn)).filter(function(o){return o.n!==code;});
+  var all=others||coursesOn(cn);
+  var them=all.filter(function(o){return o.n!==code;});
+  /* Every course the key names is this code at different college labels (103
+   * control numbers, e.g. one code at two colleges). The old sentence printed
+   * "also  ()" here; say what the key holds instead. */
+  if(!them.length){
+    var labels=all.map(function(o){ return String(o.c||"").trim(); });
+    return "Cannot re-home <strong>"+esc(code)+"</strong>: control number "+esc(cn)+
+      " names this course "+(all.length===2?"twice under two":all.length+" times under "+all.length)+
+      " college labels ("+esc(labels.join(", "))+"). The write is <code>CN:"+esc(cn)+"</code>, "+
+      "which cannot say which college's course moves. Fix the duplicate control number "+
+      "upstream in COCI, or widen the write key.";
+  }
   var list=them.slice(0,3).map(function(o){return o.n+" ("+o.c+")";}).join(", ");
   return "Cannot re-home <strong>"+esc(code)+"</strong>: control number "+esc(cn)+
-    " names "+((others||coursesOn(cn)).length)+" courses — also "+esc(list)+
+    " names "+all.length+" courses — also "+esc(list)+
     (them.length>3?" and "+(them.length-3)+" more":"")+
     ". The write is <code>CN:"+esc(cn)+"</code>, which cannot say which one, so "+
     "the move would land whichever course is indexed first. Fix the duplicate "+
@@ -1836,6 +2280,59 @@ function sharedKeyReason(cn, code, others){
  * say WHICH course, and the receiving end picks the first one it finds. So for
  * an ambiguous key a move is not merely risky, it is INEXPRESSIBLE. Refusing is
  * the honest answer. Widening the key is a schema decision. */
+/* ══ THE C-ID/CCN RULE (S766) ═══════════════════════════════════════════════
+ * C-ID and CCN courses are not mapped to M-IDs. A course with no C-ID may fold
+ * INTO a C-ID or CCN group (one patterned on a never-submitted descriptor
+ * included); that direction stays allowed. The members payload carries no C-ID
+ * flag, so the flag rides in a sidecar, prototype/ccr_universe_cid.json
+ * ({cid:{"<control number int>":["PH 100", ...]}}), built by an EXACT join of
+ * the members to kb/reference/cid_articulations.json
+ * (kb/_build_ccr_universe.py --cid-only). A missing sidecar means no chip,
+ * never a guess, and it is SAID (COBIx on #4105): the hint names that the rule
+ * is not checked, and Save holds every move into an M-ID until the list is read
+ * (saveStagedMerges), so the rule never switches off in silence. */
+var cidMap=null, cidState="";
+var CID_MISSING="The C-ID list could not be read, so the C-ID rule is not checked.";
+function cidFailed(){
+  cidState="missing";
+  if(!isExhibits()) setHint(CID_MISSING);
+}
+function loadCid(){
+  if(cidMap || cidState) return;              // one try per page; a missing sidecar stays missing
+  var inl=window.CPL_CCR_UNIVERSE_CID;
+  if(inl && inl.cid){ cidMap=inl.cid; cidState="ok"; return; }
+  if(typeof fetch!=="function"){ cidFailed(); return; }
+  cidState="loading";
+  fetch("ccr_universe_cid.json").then(function(r){
+    if(!r.ok) throw new Error("http "+r.status); return r.json();
+  }).then(function(j){
+    cidMap=(j&&j.cid)||{}; cidState="ok";
+    if(selNode && !isExhibits()) renderNode();
+  }).catch(cidFailed);
+}
+/* The C-ID numbers a course carries, or null. `cn` is the CCC… write key. */
+function cidOf(cn){
+  if(!cidMap || isExhibits()) return null;
+  var hit=/^CCC0*(\d+)$/.exec(String(cn||""));
+  var l=hit ? cidMap[hit[1]] : null;
+  return (l && l.length) ? l : null;
+}
+function cidChip(cn){
+  var l=cidOf(cn); if(!l) return "";
+  return ' <span class="chip cid" title="This course carries C-ID '+esc(l.join(", "))+
+    '. C-ID and CCN courses are not mapped to M-IDs.">C-ID '+esc(l.join(", "))+'</span>';
+}
+/* The refusal, in one place: a C-ID course onto an M-ID (nd.s 0). */
+function cidRefusal(cn, code, toNd){
+  var l=cidOf(cn);
+  if(!l || !toNd || toNd.s!==0) return "";
+  var open=l.map(function(c){
+    return nodeById(c) ? '<button type="button" class="linkish" data-hint-go="'+esc(c)+'">Open '+esc(c)+'</button>'
+                       : 'Open '+esc(c);
+  }).join(" · ");
+  return "<strong>"+esc(code)+"</strong> carries C-ID "+esc(l.join(", "))+
+    "; C-ID and CCN courses are not mapped to M-IDs. "+open+".";
+}
 function canMove(cn){
   if(isExhibits()) return {ok:false, others:[], exhibits:true};
   var l=coursesOn(cn);
@@ -1924,7 +2421,7 @@ function emptied(nd){
    * heuristic — and it is the usual case. Without it this ran a roster lookup
    * per point, ~50,000 a frame, and measured 7.0% of the profile with nothing
    * staged at all. */
-  if(!moves.length) return false;
+  if(!moves.length && !savedN) return false;
   if(!nd.a) return false;
   var rs=roster&&roster[nd.i]; if(!rs||!rs.length) return false;
   var m=rs[0];
@@ -1992,7 +2489,7 @@ window.__ccrRung = { rung: curationRung, canStage: canStage, canExecute: canExec
  * the same words. A view that reads movedTo directly to decide what to SAY is
  * the drift this exists to prevent. `home` on a record is the course's original
  * identity, so a course moved twice still shows as gone from where it began. */
-function stagedHere(cn, id){ return (cn in movedTo) && movedTo[cn]===id; }
+function stagedHere(cn, id){ return (cn in movedTo) && movedTo[cn]===id && !(saved[cn] && !stagedMoveOf(cn)); }
 function stagedMoveOf(cn){ for(var i=0;i<moves.length;i++) if(moves[i].cn===cn) return moves[i]; return null; }
 function stagedAwayFrom(id){
   return moves.filter(function(m){ return m.from===id || m.home===id; });
@@ -2013,13 +2510,154 @@ function unstageMove(cn){
   parkClear(cn);
   if(!(cn in movedTo)) return false;
   var mv=stagedMoveOf(cn);
-  delete movedTo[cn];
+  /* A SAVED move is not this page's to undo: it is a kb_curation row. */
+  if(!mv && saved[cn]){
+    setHint("<strong>"+esc(saved[cn].code)+"</strong> is "+SAVED_WORDS+"; undo it in COBI’s Common Course Reference tab.");
+    return false;
+  }
+  if(saved[cn]) movedTo[cn]=saved[cn].to; else delete movedTo[cn];
   moves=moves.filter(function(m){ return m.cn!==cn; });
   setHint("Put back <strong>"+esc(mv?mv.code:cn)+"</strong> \u2014 nothing is staged for it now."+
           (moves.length?" "+moves.length+" move"+(moves.length===1?"":"s")+" still staged.":""));
   drawWrites(); if(selNode) renderNode(); draw();
   return true;
 }
+
+/* ══ STAGED MOVES SURVIVE A RELOAD; SAVED MOVES STAY VISIBLE (S766) ═════════
+ * `moves` lived in memory only, so a reload lost every staged move, and Save
+ * deleted movedTo for the rows it wrote, so a saved move vanished from the map
+ * until the next rebuild (CCC000005358 is saved to PEDS M1029 and the map still
+ * drew it in PEDS M10CP).
+ *
+ *  · Staged moves persist to localStorage under "skyview:staged:<members
+ *    _generated_from>": the moves only, never a token or an email. A new
+ *    payload is a new key, so a stale list never lands on a rebuilt map.
+ *    Restore runs once, after the roster loads; an entry whose target is off
+ *    the map or whose course is no longer under its recorded home is dropped
+ *    and named in the hint. Unstage and Save rewrite the list (drawWrites).
+ *  · A beforeunload guard is registered only while a move is staged.
+ *  · A saved move stays where it was saved, in its own tone, reading
+ *    "saved, waiting for the next rebuild". On load one anon GET of
+ *    kb_curation (public SELECT) overlays saved merge_into rows the map does
+ *    not yet show. Saved rows are undone in COBI, never here. */
+var saved={}, savedN=0, stagedRestored=false, overlayState="", unloadOn=false;
+var SAVED_WORDS="saved, waiting for the next rebuild";
+function savedRec(cn){ return saved[cn]||null; }
+function savedAwayFrom(id){
+  var out=[];
+  Object.keys(saved).forEach(function(cn){
+    var s=saved[cn];
+    if((s.home===id || s.from===id) && !stagedMoveOf(cn)) out.push(s);
+  });
+  return out;
+}
+function stagedKey(){
+  var M=(UNIVERSES.courses&&UNIVERSES.courses.mem)||window.CPL_CCR_UNIVERSE_MEMBERS;
+  return "skyview:staged:"+((M&&M._generated_from)||"unstamped");
+}
+function unloadGuard(e){
+  if(!moves.length) return undefined;
+  e.preventDefault();
+  e.returnValue="";
+  return "";
+}
+function syncUnloadGuard(){
+  var want=moves.length>0;
+  if(want===unloadOn) return;
+  unloadOn=want;
+  if(want) window.addEventListener("beforeunload", unloadGuard);
+  else window.removeEventListener("beforeunload", unloadGuard);
+}
+function persistStaged(){
+  syncUnloadGuard();
+  if(!stagedRestored || isExhibits()) return;   // never overwrite the list before it is read back
+  try{
+    if(!moves.length) localStorage.removeItem(stagedKey());
+    else localStorage.setItem(stagedKey(), JSON.stringify(moves.map(function(m){
+      return {cn:m.cn, d:m.d, code:m.code, college:m.college, to:m.to, from:m.from, home:m.home};
+    })));
+  }catch(e){}
+}
+function restoreStaged(){
+  if(stagedRestored) return;
+  stagedRestored=true;
+  var list=null;
+  try{ list=JSON.parse(localStorage.getItem(stagedKey())||"null"); }catch(e){ list=null; }
+  if(!Array.isArray(list) || !list.length) return;
+  var kept=0, dropped=[];
+  list.forEach(function(m){
+    if(!m || !m.cn || !m.to) return;
+    var home=m.home||m.from;
+    var under=!!home && (roster&&roster[home]||[]).some(function(r){ return r.cn===m.cn; });
+    var why = !nodeById(m.to) ? "its target "+m.to+" is not on the map"
+            : !under ? "it is no longer under "+(home||"its recorded home")
+            : !canMove(m.cn).ok ? "its control number names more than one course"
+            : cidRefusal(m.cn, m.code, nodeById(m.to).nd) ? "it carries a C-ID and "+m.to+" is an M-ID"
+            : "";
+    if(why){ dropped.push((m.code||m.cn)+" ("+why+")"); return; }
+    movedTo[m.cn]=m.to;
+    moves=moves.filter(function(x){ return x.cn!==m.cn; });
+    moves.push({cn:m.cn, d:m.d||"", code:m.code||"", college:m.college||"", to:m.to, from:m.from||home, home:home});
+    kept++;
+  });
+  setHint((kept ? "Restored <strong>"+kept+"</strong> staged move"+(kept===1?"":"s")+" from this browser — not saved. " : "")+
+          (dropped.length ? "Dropped "+dropped.length+" staged move"+(dropped.length===1?"":"s")+
+            " that no longer fit"+(dropped.length===1?"s":"")+" the map: "+esc(dropped.join("; "))+"." : ""));
+  drawWrites(); if(selNode) renderNode(); draw();
+}
+/* One GET, Range-paginated (Rule 10 b): the saved SkyView merges. */
+function loadSavedOverlay(){
+  if(overlayState) return;
+  if(typeof fetch!=="function"){ overlayState="missing"; return; }
+  overlayState="loading";
+  var rows=[], PAGE=1000;
+  var base=ASK_URL+"/rest/v1/kb_curation?select=course_id,value&field=eq.merge_into&course_id=like.CN:*&order=course_id";   // a stable order, so Range pages never overlap or skip (COBIx on #4105)
+  function page(from){
+    return fetch(base, {headers:{apikey:ASK_ANON, Authorization:"Bearer "+ASK_ANON,
+                                 "Range-Unit":"items", Range:from+"-"+(from+PAGE-1)}})
+      .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
+      .then(function(j){
+        if(!Array.isArray(j)) throw new Error("shape");
+        rows=rows.concat(j);
+        return j.length===PAGE ? page(from+PAGE) : rows;
+      });
+  }
+  page(0).then(function(all){ overlayState="ok"; applySavedOverlay(all); })
+    .catch(function(){
+      overlayState="failed";
+      var el=document.getElementById("u-hint");
+      if(el) el.innerHTML+=" Saved moves could not be read, so the map shows the last rebuild only.";
+    });
+}
+function applySavedOverlay(rows){
+  var n=0;
+  (rows||[]).forEach(function(r){
+    var cn=String(r&&r.course_id||"").replace(/^CN:/, ""), to=String(r&&r.value||"").trim();
+    if(!cn || !to || !byCn || !byCn[cn]) return;           // a course this map does not carry
+    if(!nodeById(to)) return;                               // a dead target
+    if((roster&&roster[to]||[]).some(function(m){ return m.cn===cn; })) return;   // already true on the map
+    var rec=byCn[cn], home=originOf(cn);
+    saved[cn]={cn:cn, d:rec.d||"", code:rec.n||"", college:rec.c||"", to:to, from:home, home:home, saved:true};
+    if(!(cn in movedTo)) movedTo[cn]=to;
+    n++;
+  });
+  savedN=Object.keys(saved).length;
+  if(n){
+    var el=document.getElementById("u-hint");
+    if(el) el.innerHTML+=" "+n+" saved move"+(n===1?" is":"s are")+" shown at "+(n===1?"its":"their")+
+      " new home"+(n===1?"":"s")+", "+SAVED_WORDS+"; undo one in COBI’s Common Course Reference tab.";
+    if(selNode) renderNode();
+    draw();
+  }
+}
+window.__ccrSavedOverlay=function(rows){ applySavedOverlay(rows); };
+/* The one staging route every gesture meets, for the suites: the real gates
+ * (rung, shared key, C-ID rule) run exactly as a drop runs them. */
+window.__ccrApplyMove=function(cn, toId){
+  ensureCorpus();
+  var r=byCn&&byCn[cn];
+  applyMove(cn, r?r.n:cn, r?r.c:"", toId, r?r.d:"");
+};
 /* What an identity's label and hover add when a move touches it. */
 function stagedLabelSuffix(nd){
   var here=stagedCountHere(nd.i), away=stagedAwayFrom(nd.i).length;
@@ -2093,7 +2731,7 @@ function drawFrame(){
    * filled once. Anything decorated — lit, ringed by a search or the selection,
    * halo-sized, a broken noncredit ring, an emptied shell, a label — keeps the
    * per-node path, so nothing the reader can see at that size changes. */
-  var starBatches={}, starOrder=[], allShown=showKeys().every(function(kk){ return show[kk]; });
+  var starBatches={}, starOrder=[], allShown=!colIso() && showKeys().every(function(kk){ return show[kk]; });
   function starPush(color, alpha, x, y, r){
     var b=Math.round(alpha*8), key=color+"|"+b, B=starBatches[key];
     if(!B){ B=starBatches[key]={color:color, alpha:b/8, pts:[]}; starOrder.push(B); }
@@ -2120,7 +2758,11 @@ function drawFrame(){
     if(c[0]+r<-60||c[0]-r>W+60||c[1]+r<-60||c[1]-r>H+60) return;   // cull
     // Every course in this discipline is switched off — so is the discipline.
     // This is the line that makes Show answer below NODE_ZOOM (see islandPass).
-    if(!islandPass(isl)) return;
+    if(!islandPass(isl) && !colGhostIsl(isl)) return;
+    /* Highlight by college: a discipline holding none of the chosen colleges'
+     * points fades with them, so the filter answers at the opening zoom too. */
+    var colIslFade = colMode!=="isolate" && colOn() && islColHits(isl)===0;
+    if(colIslFade){ ctx.save(); ctx.globalAlpha=ctx.globalAlpha*DIM_ALPHA; }
 
     ctx.beginPath(); ctx.arc(c[0],c[1],r,0,6.2832);
     /* ⭐ A TINT THAT FILLS THE WINDOW IS NOT A TINT — IT IS THE SKY (Sam,
@@ -2147,6 +2789,7 @@ function drawFrame(){
     ctx.lineWidth = isl===selIsl?2:1;
     ctx.strokeStyle = isl===selIsl ? pal.sys0Stroke : pal.islandStroke;
     ctx.stroke();
+    if(colIslFade) ctx.restore();
     if(tokenIsl[isl.d]){                                   // a discipline in the selection
       ctx.beginPath(); ctx.arc(c[0],c[1],r+4,0,6.2832);
       ctx.lineWidth=2.4; ctx.strokeStyle=pal.ringToken; ctx.stroke();
@@ -2199,9 +2842,9 @@ function drawFrame(){
       isl.p.forEach(function(nd){
         if(!allShown && !creditShown(nd)) return;  // the CR / NC filter (item 9)
         var rad=nodeRad(nd, k), dr=dotRad(nd, rad);
-        var dimmed = !!(focus && !focus[nd.i]);   // outside the clicked neighborhood
+        var dimmed = !!(focus && !focus[nd.i]) || colFade(nd) || (colIso() && !colHit(nd) && colDropGhost(nd));   // outside the clicked neighborhood, or not the chosen colleges'
         var tw=twOn ? twinkleOf(nd) : 1;
-        if(fast && !(lit && nd.ar>0) && !hitSet[nd.i] && nd!==selNode && !(isNC(nd) && dr>1.8) &&
+        if(fast && !(lit && nd.ar>0) && !hitSet[nd.i] && nd!==selNode && !colRing(nd) && !(isNC(nd) && dr>1.8) &&
            !(emitsLight(nd) && dr>=2.2 && !dimmed) && !(nd.a && emptied(nd))){
           var ddx=nd.x-ox, ddy=nd.y-oy;
           var sx=S.px+ddx*S.ex[0]+ddy*S.ey[0], sy=S.py+ddx*S.ex[1]+ddy*S.ey[1];
@@ -2273,6 +2916,10 @@ function drawFrame(){
         if(hitSet[nd.i]){                                  // search match ring
           ctx.beginPath(); ctx.arc(p[0],p[1],dr+4.5,0,6.2832);
           ctx.lineWidth=2.4; ctx.strokeStyle=pal.ringSearch; ctx.stroke();
+        }
+        if(colRing(nd)){                                   // the chosen colleges' ring (Highlight)
+          ctx.beginPath(); ctx.arc(p[0],p[1],dr+3,0,6.2832);
+          ctx.lineWidth=1.6; ctx.strokeStyle=pal.ringToken; ctx.stroke();
         }
         if(nd===selNode){
           ctx.beginPath(); ctx.arc(p[0],p[1],dr+7,0,6.2832);
@@ -2463,6 +3110,10 @@ function islandLit(isl){
 
 function drawMembers(nd, isl, p, rad, k, queue, focus){
   var all=membersOf(nd.i); if(!all.length) return;
+  /* By college (2026-12-02): Isolate leaves the other colleges' stars off the
+   * ring altogether (the ring is laid out from what is left); Highlight keeps
+   * them on their spokes, faded, below. */
+  if(colIso()){ all=all.filter(function(m){ return colMemHit(m, nd); }); if(!all.length) return; }
   // A filtered or carried course is always among the drawn ones.
   var ms=all.slice(0, MEMBER_CAP), rest=all.length-ms.length;
   if(rest>0) all.slice(MEMBER_CAP).forEach(function(m){
@@ -2585,6 +3236,8 @@ function drawMembers(nd, isl, p, rad, k, queue, focus){
     /* A college's own course is a small star on its spoke. Muted: it is evidence
      * for the identity at the centre, never a competitor for attention. */
     var artic=!!(artSet && artSet[m.c]);
+    var mFade=colOn() && !colMemHit(m, nd);
+    if(mFade){ ctx.save(); ctx.globalAlpha=ctx.globalAlpha*DIM_ALPHA; }
     if(inQueue && !park){
       // In line at the door: the circle it had out on the map, a little larger
       // than a ring star so the eye finds it first on a crowded identity.
@@ -2593,6 +3246,7 @@ function drawMembers(nd, isl, p, rad, k, queue, focus){
     ctx.fillStyle=movedHere?pal.sqMoved:carried?pal.sqCarried:artic?pal.litFill:pal.hollow; ctx.fill();
     ctx.lineWidth=(inQueue&&!park)?2:(artic?1.6:1.2);
     ctx.strokeStyle=movedHere?pal.sqMovedStroke:artic?pal.lit:sys[1]; ctx.stroke();
+    if(mFade) ctx.restore();
     memberPts.push({x:x, y:y, m:m, nd:nd, isl:isl});
     if(k>MEMBER_ZOOM || focus)
       // Short college names on the map (Sam, 2026-09-05: "Could use the short
@@ -2951,15 +3605,34 @@ function pick(px,py,forDrop){
     // and clicking where a credit course used to sit opened the inspector on an
     // invisible point — the filter would have been honored by the eye and not by
     // the hand, which is worse than no filter at all.
-    if(!islandPass(isl)) continue;
+    if(!islandPass(isl) && !colGhostIsl(isl)) continue;
     if(nodesOnScreen(isl,kk)){
       var found=null, fd=1e9, inside=false;
+      /* ⭐ A DROP AIMS AT AN IDENTITY, NOT AT THE NEAREST DOT (S766). On MUSI
+       * M1532 "Musicianship" its orbiters sit 9.3 world units out, so at zoom
+       * 1.0 a pointer 6 px above the centre was nearer an orbiter than the
+       * circle and MUSL 2A landed on a stand-alone. For a drop, in order:
+       * (1) inside an identity's drawn circle takes it; (2) an identity within
+       * radius+6 px beats a stand-alone; (3) a stand-alone wins only with the
+       * pointer inside its own dot; (4) else the nearest within rad+3, as for
+       * reading. Reading is unchanged. */
+      var dIn=null, dInD=1e9, dNear=null, dNearD=1e9, dSat=null, dSatD=1e9;
       for(var j=0;j<isl.p.length;j++){
         var nd=isl.p[j], p=w2s(nd.x+(isl.dx||0), nd.y+(isl.dy||0), isl);
         if(!creditShown(nd)) continue;
         var rad=Math.max(3.2,nodeRad(nd, kk));
         var d=Math.hypot(px-p[0],py-p[1]);
         if(d<=rad+3 && d<fd){ found=nd; fd=d; inside=d<=rad; }
+        if(forDrop){
+          if(!nd.a){
+            if(d<=rad && d<dInD){ dIn=nd; dInD=d; }
+            if(d<=rad+6 && d<dNearD){ dNear=nd; dNearD=d; }
+          } else if(d<=rad && d<dSatD){ dSat=nd; dSatD=d; }
+        }
+      }
+      if(forDrop){
+        var dPick=dIn||dNear||dSat;
+        if(dPick) return {isl:isl, nd:dPick};
       }
       /* ⚠️ THE OPEN IDENTITY'S MEMBERS WIN OVER A NEIGHBOR'S CIRCLE. The rule
        * below is right on the open map and wrong the moment an identity is
@@ -3152,6 +3825,7 @@ window.__ccrUniverse = function(opts){
             '<button class="u-ico" type="button" id="u-reset" aria-label="Reset the view" title="Reset the view">\u21BA</button>'+
           '</span>'+
           showMenuHtml()+
+          collegeMenuHtml()+
           /* ── the CPL face and the articulations light (Sam, 2026-09-07) ──
            * Next to Show, as the sheet drew them. Each is a word; the pressed
            * state is painted from module memory by paintFace/paintLit, never
@@ -3319,6 +3993,7 @@ window.__ccrUniverse = function(opts){
   rebound=false;
   restoreTokens();              // a selection parked by a trip off the map comes back
   drawWrites();                 // the staged moves survive every re-render (a trip off the map, a universe swap) — the pane is seeded empty
+  if(!isExhibits()){ restoreStaged(); loadSavedOverlay(); }   // once per page: a reload keeps staged moves, and saved ones show (S766)
   /* The course jump from an exhibit card: the other universe is drawn now, so
    * open the identity it named and say where the reader came from. */
   if(pendingOpen){ var po=pendingOpen; pendingOpen=null; if(nodeById(po.id)){ goNode(po.id); if(po.words) setHint(po.words); } }
@@ -3372,9 +4047,19 @@ function fitCanvas(){
     var top=rect.top+(window.scrollY||window.pageYOffset||0);
     h=Math.max(420, window.innerHeight-top-fh);
   }
+  /* ⭐ THE MAP HOLDS STILL WHEN THE FOOT GROWS (S766). Picking a course up
+   * writes a longer hint, the foot wraps one more line, the observer below
+   * re-fits, and the flat map re-centred on the shorter canvas: everything
+   * jumped half a line (about 9.5 px at zoom 1) under the hand that had just
+   * pressed. On the flat map the top edge is the anchor now, so what is on
+   * screen stays where it was; the sphere keeps its own centring. */
+  var h0=(cvs && cvs.clientHeight) || 0;
   wrap.style.height=h+"px";
   if(stage!==full && window.innerWidth>=700) stage.style.height=h+"px"; else if(stage!==full) stage.style.height="";
   sizeCanvas();
+  var h1=(cvs && cvs.clientHeight) || 0;
+  if(h0>0 && h1>0 && h1!==h0 && Math.abs(h1-h0)<=160 && !sphereOn() && view.k>0)
+    view.y-=(h1-h0)/2/view.k;
 }
 function sizeCanvas(){
   DPR=Math.min(2, window.devicePixelRatio||1);
@@ -4327,7 +5012,7 @@ window.__ccrUniverseState = function(){
   return {view:view, moves:moves, sel:selNode?selNode.i:null,
           members:roster?Object.keys(roster).length:0, memberSource:memberSource,
           memberIndex:memIndex?memIndex.length:0,
-          sharedKeys:shared, canMove:canMove,
+          sharedKeys:shared, canMove:canMove, membersOf:membersOf, falseCollegeCns:function(){ return Object.keys(falseCollegeCns(window.CPL_CCR_UNIVERSE_MEMBERS)); },
           staged:{awayFrom:stagedAwayFrom, here:stagedHere, countHere:stagedCountHere, of:stagedMoveOf, words:stagedWords, unstage:unstageMove},
           proj:proj, sph:{yaw:sph.yaw, pitch:sph.pitch, half:sph.half, dist:sph.dist, spin:sph.spin}, rotating:rotating, reduceMotion:reduceMotion,
           dark:dark, day:dayOn(), darkChoice:darkChoice, namesOn:namesOn, skyState:skyState,
@@ -4372,6 +5057,10 @@ window.__ccrUniverseState = function(){
           // land at all — the state Sam had no reading of when he reported the
           // map dead ("no go", 2026-09-07).
           dropTarget:(drag&&drag.kind==="course"&&drag.over)?drag.over.i:null,
+          saved:Object.keys(saved).map(function(cn){ return {cn:cn, to:saved[cn].to}; }),
+          unloadGuard:unloadOn, overlayState:overlayState, cidState:cidState,
+          movedTo:Object.assign({}, movedTo),
+          cidOf:function(cn){ return cidOf(cn); },
           descBases:DESC_BASES.slice(), descBasesFor:descBasesFor, descState:descState,
           placedBoxes:placedBoxes, titlesQueued:titlesQueued,
           // The zoom ceiling and the radius taper are here because a canvas
@@ -4391,6 +5080,7 @@ window.__ccrUniverseState = function(){
           memberOwners:memberPts.reduce(function(o,mp){ o[mp.nd.i]=(o[mp.nd.i]||0)+1; return o; }, {}),
           hover:hoverNode?hoverNode.i:null,
           face:face, lit:lit, cpl:cplState, cplLine:(face==="cpl"?exLineText():null),
+          college:window.__ccrCollege(),
           universe:universe, exhibits:exState, exCourses:exCourses?Object.keys(exCourses).length:0,
           cplReached:(CPL&&CPL.by)?Object.keys(CPL.by).length:0};
 };
@@ -4483,6 +5173,13 @@ function hideTip(){ var tip=document.getElementById("u-tip"); if(tip) tip.hidden
 
 function wire(){
   window.addEventListener("resize", function(){ if(document.getElementById("u-cvs")===cvs){ fitCanvas(); syncViewK(); draw(); } });
+  /* "Open PH 100" in a C-ID refusal: the hint is rewritten by innerHTML, so
+   * the button is wired here, once, on the hint itself. */
+  var hintEl=document.getElementById("u-hint");
+  if(hintEl) hintEl.addEventListener("click", function(e){
+    var b=e.target && e.target.closest ? e.target.closest("[data-hint-go]") : null;
+    if(b){ e.preventDefault(); goNode(b.getAttribute("data-hint-go")); }
+  });
   /* ⚠️ THE CANVAS HEIGHT IS DERIVED FROM THE ROW'S HEIGHT, SO IT GOES STALE THE
    * MOMENT THE ROW CHANGES HEIGHT — and until 2026-09-09 nothing re-ran it.
    * Measured at 390x844: fitCanvas ran while the row was still 393px tall (the
@@ -4543,7 +5240,7 @@ function wire(){
   if(lb) lb.onclick=function(){ setLit(!lit); };
   var ib=document.getElementById("u-iso");
   if(ib) ib.onclick=function(){ setIsolate(!isolate); };
-  paintFace(); paintLit(); paintIso();
+  paintFace(); paintLit(); paintIso(); wireCollege();
   /* The Views menu is built and wired by viewsMenuInto() — one builder for
    * the map's row and for every other view's crumbs row (item 9). */
 
@@ -5786,7 +6483,7 @@ function memberRow(m, isl, nd, moved){
   var st=descState[isl&&isl.sh];
   var shared=coursesOn(m.cn).length>1;
   var open=!!openDesc[m.cn];
-  var cls=(moved?"moved ":"")+(shared?"shared":"");
+  var cls=(moved?((savedRec(m.cn)&&!stagedMoveOf(m.cn))?"saved ":"moved "):"")+(shared?"shared":"");
   var h='<li'+(cls.trim()?' class="'+cls.trim()+'"':"")+' data-cn="'+esc(m.cn)+'">'+
     // The code is a button: click it for the catalog description (Sam: "course
     // descriptions on click of a course title").
@@ -5795,7 +6492,11 @@ function memberRow(m, isl, nd, moved){
     (info&&info.title?'<span class="mt">'+esc(info.title)+"</span>":"")+
     '<span class="co" title="'+esc(m.c)+'">'+esc(shortCollege(m.c))+"</span>"+
     (info&&info.units!=null?'<span class="un">'+esc(unitsWord(info.units))+"</span>":"")+
-    (moved?' <span class="chip ok">'+esc(stagedWords(stagedMoveOf(m.cn),"here"))+'</span>':"")+
+    (moved?(savedRec(m.cn)&&!stagedMoveOf(m.cn)
+      ? ' <span class="chip saved" title="Saved to the Common Course Reference; the map moves it at the next rebuild. Undo it in COBI’s Common Course Reference tab.">'+esc(SAVED_WORDS)+'</span>'
+      : ' <span class="chip ok">'+esc(stagedWords(stagedMoveOf(m.cn),"here"))+'</span>'):"")+
+    cidChip(m.cn)+
+    ((nd && nd.s===0 && cidOf(m.cn))?' <span class="cidnote">carries a C-ID; does not belong in an M-ID</span>':"")+
     (shared?' <span class="chip warn" title="Control number '+esc(m.cn)+
       ' names '+coursesOn(m.cn).length+' different courses, so the '+
       'CN: write key cannot say which one to move.">shared key</span>':"")+
@@ -5982,6 +6683,7 @@ function renderNode(){
      * and nothing on screen said so. A word, not a badge — the count is the
      * whole message. */
     (nd.ar ? " · "+num(nd.ar)+" articulation"+(nd.ar===1?"":"s") : "")+"</p>";
+  h+=colCardHtml(nd, mine);
   // On the CPL face the credentials LEAD; on the Courses face they follow the
   // college courses (below), and only for a course that carries an articulation.
   // The Articulations chip names the exhibits up here, since the block itself
@@ -5999,7 +6701,11 @@ function renderNode(){
           : " This course is filed under <strong>"+esc(nd.h)+"</strong>; the closest match in the whole reference is here, in "+esc(isl.d)+".")
           :"")+
         ' A suggestion only — nothing is written until you move it.</p>'+
-        '<p class="row">'+(m0 && !emptied(nd)
+        (m0 && cidOf(m0.cn)
+          ? '<p>'+cidChip(m0.cn)+(nd.s===0?' <span class="cidnote">carries a C-ID; does not belong in an M-ID</span>':'')+
+            (par.nd.s===0?' C-ID and CCN courses are not mapped to M-IDs, so this orbit is not offered as a move.':'')+'</p>'
+          : '')+
+        '<p class="row">'+(m0 && !emptied(nd) && !cidRefusal(m0.cn, m0.n, par.nd)
           ? '<button class="btn small primary" type="button" id="u-accept" data-cn="'+esc(m0.cn)+'" data-d="'+esc(m0.d||"")+
             '" data-code="'+esc(m0.n)+'" data-col="'+esc(m0.c)+'" data-to="'+esc(par.nd.i)+'">Move '+esc(m0.n)+' into '+esc(par.nd.i)+'</button> '
           : "")+
@@ -6073,6 +6779,20 @@ function renderNode(){
           '<button class="putback" type="button" data-putback="'+esc(mv.cn)+'" title="Drop the staged move; the course is home again">Put back</button></li>';
       }).join("")+'</ul>';
   }
+  /* Saved moves away from here (S766): written to kb_curation, waiting for the
+   * next rebuild. Named so a saved course is never a silent absence; undone
+   * in COBI, so there is no Put back. */
+  var savedAway=savedAwayFrom(nd.i);
+  if(savedAway.length){
+    h+='<h4 style="margin:.9em 0 .3em">Saved to move away ('+num(savedAway.length)+')</h4>'+
+      '<p class="sub">Each is '+esc(SAVED_WORDS)+'. Undo one in COBI’s Common Course Reference tab.</p>'+
+      '<ul class="mlist">'+savedAway.map(function(s){
+        var t=nodeById(s.to);
+        return '<li class="saved" data-cn="'+esc(s.cn)+'"><span class="cd">'+esc(s.code)+'</span>'+
+          '<span class="co" title="'+esc(s.college)+'">'+esc(shortCollege(s.college))+'</span>'+
+          ' <span class="chip saved">saved to '+esc(t?(t.nd.t||s.to):s.to)+', waiting for the next rebuild</span></li>';
+      }).join("")+'</ul>';
+  }
   if(nd.ar>0) h+=cplPanelHtml(nd, isl);
   // The stand-alone courses in orbit around this identity: the map's suggestions,
   // each with the verb that accepts it.
@@ -6093,8 +6813,10 @@ function renderNode(){
           (m?'<span class="co" title="'+esc(m.c)+'">'+esc(shortCollege(m.c))+"</span>":"")+
           '<span class="un">'+esc(unitsWord(s.u))+"</span>"+
           '<span class="why">'+esc(whyWords(s.w))+"</span>"+
+          (m?cidChip(m.cn):"")+
           (gone?' <span class="chip ok">moved</span>':
            m?(shared?'<span class="chip warn" title="'+esc(sharedKeyReason(m.cn,m.n).replace(/<[^>]+>/g,""))+'">shared key</span>':
+             cidRefusal(m.cn, m.n, nd)?'':
              '<button class="btn small accept" type="button" data-accept="1" data-cn="'+esc(m.cn)+'" data-d="'+esc(m.d||"")+
              '" data-code="'+esc(m.n)+'" data-col="'+esc(m.c)+'" data-to="'+esc(nd.i)+'">Move here</button>'):"")+
           "</li>";
@@ -6206,8 +6928,11 @@ function renderNode(){
         setHint(sharedKeyReason(b.dataset.cn, b.dataset.code, coursesOn(b.dataset.cn)));
         return false;
       }
+      /* fromNode/fromIsl as the two map pickups set them: the identity the
+       * panel shows, or the course's first home (Isolate's drop ghosts read it). */
+      var home=(selNode&&selIsl)?{nd:selNode, isl:selIsl}:nodeById(originOf(b.dataset.cn));
       drag={kind:"course", cn:b.dataset.cn, d:b.dataset.d, code:b.dataset.code, college:b.dataset.col,
-            px:cw()/2, py:ch()/2};
+            px:cw()/2, py:ch()/2, fromNode:home?home.nd:null, fromIsl:home?home.isl:null};
       setHint("Carrying <strong>"+esc(b.dataset.code)+"</strong> — drop it on the identity it "+
               "belongs to, or click that identity. <kbd>Esc</kbd> puts it back. Drag a discipline first if it is far away.");
       draw();
@@ -6268,6 +6993,13 @@ function applyMove(cn, code, college, toId, d){
   }
   var gate=canMove(cn);
   if(!gate.ok){ setHint(sharedKeyReason(cn, code, gate.others)); return; }
+  /* ⭐ THE C-ID/CCN RULE REFUSES OUT LOUD (S766): a course that carries a C-ID
+   * never stages into an M-ID. Nothing is staged; like the gates above, the
+   * carry stays live so a C-ID group can still be chosen, and the hint names
+   * the C-ID group to open. */
+  var toHit=nodeById(toId);
+  var cidNo=cidRefusal(cn, code, toHit?toHit.nd:null);
+  if(cidNo){ setHint(cidNo); return; }
   var from=movedTo[cn]||originOf(cn);
   if(from===toId){ setHint("That course is already there."); return; }
   movedTo[cn]=toId;
@@ -6297,6 +7029,8 @@ function applyMove(cn, code, college, toId, d){
   var solo=document.body.classList.contains("u-solo");
   setHint("Staged to move <strong>"+esc(code)+"</strong> ("+esc(college)+") to <strong>"+
           esc(t?(t.nd.t||toId):toId)+"</strong>"+(t?" in "+esc(t.isl.d):"")+" \u2014 not saved. "+
+          ((t && (t.nd.s===1||t.nd.s===2) && !cidOf(cn))
+            ? "A course without a C-ID may fold into a C-ID or CCN group; that direction is fine. " : "")+
           (solo ? moves.length+" move"+(moves.length===1?"":"s")+" staged in this browser, listed under the map in the comprehensive view."
                 : "Recorded below the map."));
   drawWrites();
@@ -6308,6 +7042,7 @@ function drawWrites(){
    * #u-full and has to update even when #u-writes is absent or hidden, which
    * is every solo view — the one this band exists for. */
   renderCurationLine();
+  persistStaged();              // every route that changes `moves` ends here (S766)
   var el=document.getElementById("u-writes"); if(!el) return;
   if(!moves.length){ el.innerHTML='<p class="empty">No moves yet.</p>'; return; }
   el.innerHTML='<div class="writes">'+moves.map(function(m){
@@ -6418,6 +7153,24 @@ function openSigninSheet(){
   }
 }
 
+/* ⭐ THE C-ID RULE IS CHECKED AGAIN AT SAVE (COBIx on #4105). applyMove checks
+ * it once, at staging; a move staged before the sidecar loaded, or restored
+ * from the stored list, never was. A move into an M-ID (nd.s 0) is held, still
+ * staged and still stored, when its course carries a C-ID or the C-ID list is
+ * not read; the rest save. */
+function cidHold(list){
+  var held=[], batch=list.filter(function(m){
+    var t=nodeById(m.to), toM=!!(t && t.nd.s===0);
+    if(toM && (cidState!=="ok" || cidRefusal(m.cn, m.code, t.nd))){ held.push(m); return false; }
+    return true;
+  });
+  var words = held.length
+    ? " Held, still staged: "+held.map(function(m){ return "<strong>"+esc(m.code)+"</strong> into "+esc(m.to); }).join(", ")+
+      " — "+(cidState!=="ok" ? CID_MISSING.replace(/\.$/,"")+", and a move into an M-ID waits until it is."
+                             : "C-ID and CCN courses are not mapped to M-IDs.")
+    : "";
+  return {held:held, batch:batch, words:words};
+}
 /* ══ THE WRITE ══════════════════════════════════════════════════════════════
  * The SAME row unified_courses.js has always written: kb_curation, one
  * merge_into row per member, course_id "CN:<cn>", under a magic-link reviewer
@@ -6437,7 +7190,12 @@ function saveStagedMerges(){
   if(!canExecute()){ setHint("Sign in to save a staged merge."); return; }
   var btn=document.getElementById("u-save-merges");
   if(btn){ btn.disabled=true; btn.textContent="Saving…"; }
-  var batch=moves.slice();
+  var hold=cidHold(moves), batch=hold.batch, heldWords=hold.words;
+  if(!batch.length){
+    if(btn){ btn.disabled=false; }
+    setHint("Nothing saved."+heldWords); renderCurationLine();
+    return;
+  }
   window.CPL_SESSION.ensureFresh().then(function(sess){
     if(!sess || !sess.access_token) throw new Error("no-session");
     var body=batch.map(function(m){
@@ -6453,13 +7211,20 @@ function saveStagedMerges(){
   }).then(function(r){
     if(!r.ok) throw new Error("status "+r.status);
     /* Saved rows stop being STAGED — they are now curation awaiting the next
-     * sync, the same state a merge made in COBI is in. Clearing them is what
-     * makes the count honest; leaving them would offer to save them twice. */
-    batch.forEach(function(m){ delete movedTo[m.cn]; });
+     * sync, the same state a merge made in COBI is in. Leaving them staged
+     * would offer to save them twice. ⭐ BUT THEY STAY WHERE THEY WERE PUT
+     * (S766): deleting movedTo here sent each saved course back to its old
+     * home on the map until the next rebuild. movedTo keeps the new home, and
+     * `saved` gives the row its own words and tone. */
+    batch.forEach(function(m){
+      saved[m.cn]={cn:m.cn, d:m.d, code:m.code, college:m.college, to:m.to, from:m.from, home:m.home, saved:true};
+      movedTo[m.cn]=m.to;
+    });
+    savedN=Object.keys(saved).length;
     moves=moves.filter(function(m){ return batch.indexOf(m)<0; });
     setHint("Saved <strong>"+batch.length+"</strong> merge"+(batch.length===1?"":"s")+
-            " to the Common Course Reference. They materialize on the next daily sync; "+
-            "undo one in COBI’s Common Course Reference tab.");
+            " to the Common Course Reference. Each stays where you put it, "+SAVED_WORDS+"; "+
+            "undo one in COBI’s Common Course Reference tab."+heldWords);
     drawWrites(); if(selNode) renderNode(); draw();
   }).catch(function(e){
     var why=(e&&e.message)||"network error";
@@ -6674,14 +7439,18 @@ document.addEventListener("pointerdown", function(e){
  * subject pushes. Either way the hash tracks the screen, which is what the
  * Views menu, a refresh and a shared link actually read. The way back is a
  * CRUMB in both, because a crumb is visible and Back is not. */
-function syncHash(arg){
+function syncHash(arg, replace){
   if(!curView || !HASH_OF[curView]) return;
   var key = curView==="skyview" ? projKeyOf(proj) : HASH_OF[curView];
-  var h="#"+key+(arg ? "/"+encodeURIComponent(arg) : "");
+  /* The college filter rides the hash query on the map's own views
+   * (#skyview?college=norco-college&mode=isolate); `replace` is the filter's
+   * own write, which never adds a history entry per tick. */
+  var h="#"+key+(arg ? "/"+encodeURIComponent(arg) : "")+
+        ((curView==="skyview"||curView==="comprehensive") ? colQuery() : "");
   if(String(location.hash||"")===h) return;
   try{
     if(!window.history) return;
-    if(arg && !framed() && history.pushState) history.pushState(null, "", h);
+    if(arg && !replace && !framed() && history.pushState) history.pushState(null, "", h);
     else if(history.replaceState) history.replaceState(null, "", h);
   }catch(e){}
 }
@@ -6714,6 +7483,7 @@ var GATED_ROUTES={comprehensive:1, disciplines:1, subjects:1, esl:1, work:1};
 window.__ccrRoute=function(){
   if(!window.CPL_CCR_UNIVERSE){ if(typeof window.__ccrForest==="function") window.__ccrForest(); return; }
   var k=routeKey(), arg=routeArg();
+  if(k==="skyview"||k==="globe"||k==="map"||k==="comprehensive") applyColHash(true);   // ?college=…&mode=…
   if(GATED_ROUTES[k] && !canStage()){
     window.__ccrUniverse({solo:true});
     try{ if(window.history && history.replaceState) history.replaceState(null, "", "#skyview"); }catch(e){}
@@ -6740,6 +7510,7 @@ window.__ccrRoute=function(){
 window.addEventListener("hashchange", function(){
   var k=routeKey(), v=(k==="globe"||k==="map")?"skyview":k;
   if(v!==curView || routeArg()!==curArg || (v==="skyview" && projOfKey(k)!==proj)) window.__ccrRoute();
+  else if((v==="skyview"||v==="comprehensive") && applyColHash(false)){}   // only the college query moved
 });
 
 /* ── the face and the light: state painted from every path that changes it ─

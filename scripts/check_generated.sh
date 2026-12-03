@@ -29,17 +29,19 @@ report() {
 # The Commons data is main's to build (Sam, S760, 2026-12-01: "Stop committing commons_data.json in PRs. Rebuild it
 # on main in a job that runs after each merge, and have the PR checks build it but not commit it."). A branch whose
 # commits or index change kb/status/commons_data.json or kb/status/commons_data_programs/ against its merge base
-# with origin/main fails here, with the fix. Without origin/main, or with no merge base in a shallow clone, it passes:
+# with origin/main fails here, with the fix. kb/status/priority_items.json is main's to build too (COBIx, 2026-12-02):
+# scripts/build_priority_items.js writes it in the same job. Without origin/main, or with no merge base in a shallow clone, it passes:
 # js-tests.yml's gate fails such a pull request in CI. It runs first, before any check below touches the index.
 commons_data_left_to_main() {
   git rev-parse -q --verify origin/main >/dev/null || return 0
   local mb hit
   mb=$(git merge-base origin/main HEAD 2>/dev/null) || return 0
-  hit=$(git diff --cached --name-only "$mb" -- kb/status/commons_data.json kb/status/commons_data_programs)
+  hit=$(git diff --cached --name-only "$mb" -- kb/status/commons_data.json kb/status/commons_data_programs kb/status/priority_items.json)
   [ -z "$hit" ] && return 0
   echo "$(echo "$hit" | wc -l) Commons data file(s) changed on this branch; .github/workflows/commons-data-main.yml builds them after each merge"
   echo "fix: git fetch origin main && git merge origin/main, then (a conflict on these files included)"
   echo "  git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs"
+  echo "  and for kb/status/priority_items.json (main builds it too): git checkout origin/main -- kb/status/priority_items.json, or git rm -q --cached kb/status/priority_items.json while main has none"
   return 1
 }
 run "Commons data left to main" "commons_data_left_to_main"

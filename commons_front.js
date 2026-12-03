@@ -1285,7 +1285,22 @@
     var due = H.rows.filter(function (r) { return !r.recheck_on || r.recheck_on <= t; }).length;
     /* The job's own recheck is computed: the soonest date a row comes due after today (S764). */
     var next = H.rows.map(function (r) { return r.recheck_on; }).filter(function (d) { return d && d > t; }).sort()[0] || null;
-    return { rows: H.rows.length, frees: (H.totals && H.totals.frees) || 0, due: due, first: H.rows[0], next: next };
+    var dueRows = H.rows.filter(function (r) { return !r.recheck_on || r.recheck_on <= t; });
+    var moved = H.rows.filter(function (r) { return r.recheck_was; });
+    return { rows: H.rows.length, frees: (H.totals && H.totals.frees) || 0, due: due, first: H.rows[0], next: next,
+      dueBy: huntBreakdown(dueRows), moved: moved.length, movedBy: huntBreakdown(moved),
+      movedTo: moved.map(function (r) { return r.recheck_on; }).sort()[0] || null };
+  }
+  /* What a count of hunt rows is made of, by kind, largest first (COBIx on the Kinesiology doubt page, 2026-12-02: "86
+     due for a recheck" named no source): "54 outline sites with no route, 27 with no reread to offer". */
+  var HUNT_KIND = { outline_source: "outline sites with no route", outline_reread: "outline sites with no reread to offer",
+    outline_read_fault: "outline reads with a fault", outline_verdict: "outline sites held by a verdict" };
+  function huntBreakdown(rows) {
+    var n = {};
+    rows.forEach(function (r) { n[r.kind] = (n[r.kind] || 0) + 1; });
+    return Object.keys(n).sort(function (a, b) { return n[b] - n[a] || (a < b ? -1 : 1); }).map(function (k) {
+      return fmt(n[k]) + " " + (HUNT_KIND[k] || String(k).replace(/_/g, " "));
+    }).join(", ");
   }
   /* Every Priority List row names an owner and a recheck date (Sam, 2026-12-02, 3:31 AM PT: nothing waits without a
      visible reason, owner and recheck date; relayed by COBIx to S764). A row whose work is a person's curation is
@@ -1340,7 +1355,9 @@
       holds: "A college leaves once its outlines load and its verdict is lifted." });
     var HU = M.hunts;
     if (HU && HU.rows > 0) add({ key: "hunts", pillar: "Collect", n: HU.rows, to: "#collect/hunts", recheck: HU.next || JOB_RECHECK,
-      metric: plural(HU.rows, "source", "sources") + "; reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck",
+      metric: plural(HU.rows, "source", "sources") + "; reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck" +
+        (HU.due ? " (" + HU.dueBy + ")" : "") +
+        (HU.moved ? "; " + fmt(HU.moved) + " whose recheck passed with no outcome recorded, each with its cause, now set for " + (HU.movedTo ? ruledDay(HU.movedTo) : "TBA") + " (" + HU.movedBy + ")" : ""),
       counted: "kb/status/collect_hunts.json (kb/_collect_hunts.py): one row per source COBI cannot read, each with its reason, the date found and a recheck date",
       first: HU.first ? HU.first.college + ": " + HU.first.reason + "." : "The first row on the view.",
       rule: "Per source: paste a URL, name a contact, say it needs a sign-in, or say there is no source.",
@@ -1367,7 +1384,7 @@
       first: "The first row on the view.", rule: "Per code: the local title from the college's own source, or not in catalog; the common subject code; or Not a subject.",
       holds: "Never fill a title from the M-ID or a course title." });
     if (M.doubtN > 0) add({ key: "doubt", pillar: "Curate", n: M.doubtN, to: "#coci-lookup/list/doubt",
-      metric: plural(M.doubtN, "card", "cards") + " to rule on" + (M.doubtRuled ? "; " + ruledTail(M.doubtRuled, [{ date: M.doubtLast, state: "applied" }]) : ""),
+      metric: plural(M.doubtN, "card", "cards") + " to rule on" + (M.doubtRuled ? "; " + doubtRuledTail(M) : ""),
       counted: "kb/ccr_doubt.json, less each card a person ruled on since (read live)",
       first: M.doubtFile && M.doubtFile[0] ? "Card " + M.doubtFile[0] + "." : "The first card on the view.",
       rule: "Per card: keep, move to another common subject, or not sure, with a reason.", holds: "A ruling never changes a college's local subject code." });
@@ -1413,6 +1430,19 @@
      start, what Sam can rule on, and what holds. */
   function jobNote(it, n, of) {
     var where = it.on ? SITE + "#commons/jobs/" + n : it.to && it.to.charAt(0) === "#" ? SITE + it.to : it.to || "";
+    /* Once Sam acted on a job (Sam, 2026-12-02, 3:22 PM PT), its prompt opens with what he did, drops the finished parts
+       (the metric already counts only what is open) and asks only for the next need, read from the same pillar states
+       as the marks. */
+    var acts = jobActs(it);
+    if (acts.length) return ["COBI, lightning round: job " + n + " of " + of + " on CPL Commons (" + it.pillar + ").",
+      "Sam acted on this " + actDay(acts[0].date) + ": " + acts.map(function (a, i) { return (i && a.date !== acts[i - 1].date ? actDay(a.date) + ": " : "") + a.what; }).join("; ") + ".",
+      "Job: " + it.name + ", what is still open.",
+      "Metric: " + it.metric + "."].concat(it.sub ? [it.sub] : [], [
+      "View: " + where,
+      "Next need: " + nextNeed(it) + ".",
+      "Start with: " + it.first,
+      "Holds: " + it.holds,
+      LIGHTNING]).join("\n");
     return ["COBI, lightning round: job " + n + " of " + of + " on CPL Commons (" + it.pillar + ").",
       "Job: " + it.name + ".",
       "Metric: " + it.metric + "."].concat(it.sub ? [it.sub] : [], [   /* the one-save line, its own line under the metric */
@@ -1423,7 +1453,6 @@
       "Holds: " + it.holds,
       LIGHTNING]).join("\n");
   }
-  var PILL_CLS = { Collect: "cmf-pill-collect", Curate: "cmf-pill-curate", Connect: "cmf-pill-connect" };
   /* ── The Priority List (Sam, 2026-11-30, his calls of 6:12, 6:18 and 6:19 AM PT): the Jobs sidebar renamed, each job
      a plain name with Detailed View beside it and Write a Bot Prompt under it. Detailed View opens the job's work in a
      bar at the foot of the page, filtered to what the job counts with its first item selected; a row's Open puts the
@@ -1484,6 +1513,16 @@
       if (b.getAttribute("data-job-n") === String(JOBS_PICK.n)) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
     });
   }
+  /* "Sam acted on this 12-2-26" on an item he acted on (Sam, 2026-12-02, 3:20 PM PT): the latest action shows with the
+     item collapsed; "Earlier actions" opens the rest, each with its date. */
+  function actedLine(it) {
+    var acts = jobActs(it);
+    if (!acts.length) return null;
+    var kids = [el("span", { cls: "cmf-acted-lead", text: "Sam acted on this " + actDay(acts[0].date) + ": " + acts[0].what + "." })];
+    if (acts.length > 1) kids.push(el("details", { cls: "cmf-acted-more" }, [el("summary", { text: "Earlier actions" }),
+      el("ul", null, acts.slice(1).map(function (a) { return el("li", { text: actDay(a.date) + ": " + a.what }); }))]));
+    return el("div", { cls: "cmf-job-acted", "data-acted": actDay(acts[0].date) }, kids);
+  }
   function drawJobs(box, M, N, opts) {
     box.textContent = "";
     var items = jobItems(M, N, opts);
@@ -1503,8 +1542,10 @@
         el("div", { cls: "cmf-job-name" }, [el("span", { cls: "cmf-job-t", text: it.name }), dv ? " " : null, dv]),
         el("div", { cls: "cmf-job-m", text: it.metric }),
         el("div", { cls: "cmf-job-o", "data-owner": it.owner || "", "data-recheck": it.recheck || "", text: "Owner: " + it.owner + " · recheck " + it.recheck }),
-        el("div", { cls: "cmf-job-tags" }, [el("span", { cls: "cmf-pill " + PILL_CLS[it.pillar], text: it.pillar }),
-          it.wave ? el("span", { cls: "cmf-job-w", text: "blocks the next wave" }) : null, write].filter(Boolean)),
+        /* The three pillar marks replace the single pillar tag (COBIx's Priority List marks note, 2026-12-02). */
+        el("div", { cls: "cmf-job-tags" }, pillarMarks(jobStates(it), "cmf-mark cmf-job-mark").concat([
+          it.wave ? el("span", { cls: "cmf-job-w", text: "blocks the next wave" }) : null, write]).filter(Boolean)),
+        actedLine(it),
         el("div", { cls: "cmf-job-v" }, [view])]);
       write.addEventListener("click", function () { writePrompt(n); });
       if (dv) dv.addEventListener("click", function () { openView(n, null, { push: true, focus: true }); });
@@ -2111,8 +2152,17 @@
       var at = {};
       rows.forEach(function (x) { var v; try { v = JSON.parse(x.value); } catch (e) { return; } if (v && v.mid) at[v.mid] = x.reviewed_at || at[v.mid]; });
       var left = M.doubtFile.filter(function (id) { var v = by[id]; return !(v && v.ruling && v.ruling !== "unsure"); });
-      var last = M.doubtFile.filter(function (id) { return left.indexOf(id) < 0; }).map(function (id) { return String(at[id] || "").slice(0, 10); }).sort().pop() || null;
-      return { left: left, ruled: M.doubtFile.length - left.length, last: last };
+      var gone = M.doubtFile.filter(function (id) { return left.indexOf(id) < 0; });
+      var last = gone.map(function (id) { return String(at[id] || "").slice(0, 10); }).sort().pop() || null;
+      /* Each ruled card with its own date (COBIx, 2026-12-02: "2 more ruled Nov 10" was wrong for M1524, ruled Nov 9). */
+      var each = gone.map(function (id) { return { id: id, date: String(at[id] || "").slice(0, 10) }; });
+      /* What Sam did on each, for the job's bot prompt (Sam, 2026-12-02, 3:22 PM PT). */
+      var acts = gone.map(function (id) {
+        var v = by[id], what = v.ruling === "move" ? "ruled " + id + " to " + v.to : v.ruling === "crosslist" ? "kept " + id + " and also listed it as " + v.to
+          : "kept " + id + " in " + (v.discipline_was || "its common subject");
+        return { date: String(at[id] || "").slice(0, 10), what: what };
+      });
+      return { left: left, ruled: M.doubtFile.length - left.length, last: last, each: each, acts: acts };
     });
   }
   function setDoubt(M, ids) {
@@ -2205,31 +2255,68 @@
     if (C && typeof C.safeHref === "function") return C.safeHref(h);
     return typeof h === "string" && (/^#[A-Za-z0-9_.~\/-]+$/.test(h) || /^https:\/\//.test(h)) ? h : null;
   }
+  /* The doubt job's tail: each card ruled since the file was built, with its own date ("2 more ruled: KINE M1524 Nov 9,
+     KINE M1847 Nov 10"); the file's next build takes them off the list. */
+  function doubtRuledTail(M) {
+    var each = M.doubtEach || [];
+    if (!each.length) return ruledTail(M.doubtRuled, [{ date: M.doubtLast, state: "applied" }]);
+    return "Sam acted on " + fmt(M.doubtRuled) + " more: " + each.map(function (e) { return e.id + (e.date ? " " + actDay(e.date) : ""); }).join(", ");
+  }
   /* The tail a job's metric gains: the items ruled, by their latest date, and whether any waits to apply. */
   function ruledTail(n, entries) {
     if (!n) return "";
     var last = (entries || []).map(function (e) { return e.date || ""; }).sort().pop();
     var waiting = (entries || []).some(function (e) { return e.state !== "applied"; });
-    return fmt(n) + " more ruled " + ruledDay(last) + (waiting ? ", waiting to apply" : "");
+    return "Sam acted on " + fmt(n) + " more, latest " + actDay(last) + (waiting ? ", waiting to apply" : "");
   }
-  /* The marker on an item: "Sam ruled Dec 1", linked to its source, then "waiting for COBI to apply" or what it
-     replaces. The page names the actor, Sam, for every reader; it holds no sign-in address to tell him from another. */
+  /* Sam's actions read as one phrase everywhere (Sam, 2026-12-02, 3:20 PM PT): "Sam acted on this 12-2-26". A ruling,
+     a save, an approval or a Replace each counts as acting; the date is M-D-YY. */
+  function actDay(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+    return m ? (+m[2]) + "-" + (+m[3]) + "-" + m[1].slice(2) : String(s || "");
+  }
+  /* The marker on an item: "Sam acted on this 12-1-26", linked to its source, then "waiting for COBI to apply" or what
+     it replaces. Collapsed, it shows the latest action; "Earlier actions" opens the rest, each with its date. The page
+     names the actor, Sam, for every reader; it holds no sign-in address to tell him from another. */
   function rulingMark(entries) {
     entries = (entries || []).slice().sort(function (x, y) { return String(y.date).localeCompare(String(x.date)); });
     var e = entries[0];
     if (!e) return null;
-    var who = e.who || "Sam", when = ruledDay(e.date), href = safeLink(e.source);
+    var who = e.who || "Sam", when = actDay(e.date), href = safeLink(e.source);
     var span = document.createElement("span");
     span.className = "cmf-ruled csb-sub";
     span.setAttribute("data-ruled", e.state || "waiting");
-    var lead = who + " ruled " + when;
+    var lead = who + " acted on this " + when;
     if (href) { var link = document.createElement("a"); link.href = href; link.textContent = lead; span.appendChild(link); }
     else span.appendChild(document.createTextNode(lead));
     var rest = "";
-    if (e.replaces) rest = ": " + e.value + ". Replaces the " + ruledDay(e.replaces.date) + " " + (e.replaces.value || "") + " save" + (e.state === "applied" ? "" : ", waiting for COBI to apply") + ".";
+    if (e.replaces) rest = ": " + e.value + ". Replaces the " + actDay(e.replaces.date) + " " + (e.replaces.value || "") + " save" + (e.state === "applied" ? "" : ", waiting for COBI to apply") + ".";
     else rest = e.state === "applied" ? "." : ", waiting for COBI to apply.";
     span.appendChild(document.createTextNode(rest));
+    if (entries.length > 1) {
+      var more = document.createElement("details"), sum = document.createElement("summary"), ul = document.createElement("ul");
+      more.className = "cmf-acted-more"; sum.textContent = "Earlier actions";
+      entries.slice(1).forEach(function (x) {
+        var li = document.createElement("li");
+        li.textContent = actDay(x.date) + ": " + (x.words || x.value || "acted") + (x.state === "applied" ? "" : ", waiting for COBI to apply");
+        ul.appendChild(li);
+      });
+      more.appendChild(sum); more.appendChild(ul); span.appendChild(more);
+    }
     return span;
+  }
+  /* What Sam did on a job, newest first: the filed rulings and approvals (RULED) and, for the doubt job, the rulings
+     read live. Each act names its date and what he did. */
+  function jobActs(it) {
+    var out = [];
+    (RULED.list || []).forEach(function (e) { if (e.job === it.key) out.push({ date: e.live_at ? String(e.live_at).slice(0, 10) : e.date, what: actWhat(e) }); });
+    if (it.key === "doubt" && NOW.M) (NOW.M.doubtActs || []).forEach(function (a) { out.push(a); });
+    return out.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+  }
+  function actWhat(e) {
+    var w = String(e.words || "").replace(/\.$/, "");
+    if (w) return w.charAt(0).toLowerCase() + w.slice(1);
+    return "acted on " + (e.code || e.item_key) + (e.college ? " at " + e.college : "");
   }
   /* Load the file once, then the live read; each answer calls back so the page redraws its counts and markers. */
   /* Returns the file's read (what the first draw needs); RULED.live is the live read that follows it. */
@@ -2258,7 +2345,7 @@
     return by;
   }
   window.CPL_COMMONS_RULINGS = { load: rulingsLoad, list: function () { return RULED.list || []; }, at: rulingsAt, heldRuled: heldRuled,
-    mark: rulingMark, tail: ruledTail, now: rulingsNow, day: ruledDay, apply: rulingsApply, RULED: RULED };
+    mark: rulingMark, tail: ruledTail, now: rulingsNow, day: ruledDay, actDay: actDay, apply: rulingsApply, RULED: RULED };
 
   /* ── The cards answer their own edits (S719; Sam, 2026-11-23: "when I make edits or decisions, they are immediately
      reflected in the numbers (going in the right direction) shown in the links. Then I will want to apply the same
@@ -2596,6 +2683,48 @@
     for (var k in by) by[k].sort(function (a, b) { return PILLARS.indexOf(a) - PILLARS.indexOf(b); });
     return by;
   }
+  /* ── One rule for every pillar mark (Sam, 2026-12-01, 3:34 to 3:42 PM PT: one item can need action in all three
+     pillars; COBIx's Priority List marks note, 2026-12-02) ──
+     A job's state in each of Collect, Curate and Connect: the pillar it leads with needs action, a pillar before it
+     is done, and a pillar after it waits on it ("Course outlines (COR): no source found yet" reads Collect needs action,
+     Curate waits on Collect, Connect waits on Collect). JOB_STATES holds a job whose states differ from that rule. The
+     item marks, the card marks, the "Sam acted on this" line and the bot prompt all read jobStates(), so none can
+     disagree with another. */
+  var JOB_STATES = {};
+  var STATE_RANK = { needs: 2, waits: 1, done: 0 };
+  function jobStates(it) {
+    if (JOB_STATES[it.key]) return JOB_STATES[it.key];
+    var lead = PILLARS.indexOf(it.pillar), out = {};
+    PILLARS.forEach(function (pl, i) { out[pl] = lead < 0 ? (pl === it.pillar ? "needs action" : "done") : i < lead ? "done" : i === lead ? "needs action" : "waits on " + it.pillar; });
+    return out;
+  }
+  function stateKind(st) { return st === "needs action" ? "needs" : st === "done" ? "done" : "waits"; }
+  /* A card's state per pillar over its open jobs: needs action if any job needs it, else waits if any waits, else done. */
+  function cardStates(items) {
+    var by = {};
+    (items || []).forEach(function (it) {
+      var k = jobCard(it);
+      if (!k) return;
+      var st = jobStates(it), cur = by[k] = by[k] || {};
+      PILLARS.forEach(function (pl) {
+        var was = cur[pl], now = st[pl];
+        if (!was || STATE_RANK[stateKind(now)] > STATE_RANK[stateKind(was)]) cur[pl] = now;
+      });
+    });
+    return by;
+  }
+  /* The three marks, in words: "Collect: needs action", "Curate: waits on Collect", "Connect: done". */
+  function pillarMarks(st, cls) {
+    return PILLARS.map(function (pl) {
+      var v = st[pl] || "done";
+      return el("span", { cls: (cls || "cmf-mark") + " cmf-mark-" + stateKind(v), "data-pillar": pl, "data-state": v, "aria-label": pl + ": " + v, text: pl + ": " + v });
+    });
+  }
+  /* A job's next need: every pillar still open on it, in order ("Curate: needs action; Connect: waits on Curate"). */
+  function nextNeed(it) {
+    var st = jobStates(it);
+    return PILLARS.filter(function (pl) { return st[pl] !== "done"; }).map(function (pl) { return pl + ": " + st[pl]; }).join("; ");
+  }
   function subline(sub) {
     var href = sub[1] && safeLink(sub[1]);
     /* [link words, address, words after the link]: a link to a job's own view reads the job's name alone (JOB_NAMES). */
@@ -2603,12 +2732,12 @@
   }
   /* Write each card's marks and each column's total from the Priority List's current items. */
   function drawMarks() {
-    var by = cardMarks(JOBS.items);
+    var by = cardMarks(JOBS.items), states = cardStates(JOBS.items);
     Array.prototype.forEach.call(document.querySelectorAll(".cmf-cardmarks[data-card-marks]"), function (m) {
       var k = m.getAttribute("data-card-marks"), ps = by[k] || [];
       m.textContent = "";
       if (!ps.length) { m.appendChild(el("span", { cls: "cmf-mark-none", text: "Nothing waits on you" })); return; }
-      ps.forEach(function (pl) { m.appendChild(el("span", { cls: "cmf-mark", "aria-label": pl + ": needs action", text: pl })); });
+      pillarMarks(states[k]).forEach(function (x) { m.appendChild(x); });
     });
     Array.prototype.forEach.call(document.querySelectorAll(".cmf-group[data-group]"), function (g) {
       var cards = g.querySelectorAll(".cmf-card[data-key]"), n = 0;
@@ -3417,7 +3546,7 @@
     var doubt = doubtLive(M).then(function (D) {
       if (!D) return null;
       var was = M.doubtN;
-      M.doubtRuled = D.ruled; M.doubtLast = D.last;
+      M.doubtRuled = D.ruled; M.doubtLast = D.last; M.doubtEach = D.each || []; M.doubtActs = D.acts || [];
       setDoubt(M, D.left);
       redrawJobs(M);   /* the owed job waited for this read */
       if (M.doubtN !== was) { redrawJobs(M); redrawCards(M, ["courses"]); }   /* the job, Ask COBI to find the rulings and the card move together */
@@ -3903,6 +4032,11 @@
     ".cmf-goal-nm .cmf-goal-v { color:var(--cmn-muted); font-style:italic; }",
     ".cmf-cardmarks { margin:4px 0 0; display:flex; flex-wrap:wrap; gap:6px; font-size:.8rem; }",
     ".cmf-mark { color:var(--cmn-ask-fg); background:var(--cmn-ask-bg); border-radius:4px; padding:1px 6px; font-weight:600; }",
+    /* The state is in the words; the weight only echoes it: needs action reads bold, waits and done read quiet. */
+    ".cmf-mark-waits, .cmf-mark-done { color:var(--cmn-ink-2); background:transparent; font-weight:400; padding:1px 0; }",
+    ".cmf-mark-done { color:var(--cmn-muted); }",
+    ".cmf-job-mark { font-size:.8rem; }",
+    ".cmf-job-acted { margin:2px 0 0; font-size:.85rem; color:var(--cmn-ink-2); } .cmf-acted-more summary { cursor:pointer; text-decoration:underline; }",
     ".cmf-mark-none { color:var(--cmn-muted); }",
     ".cmf-group-total { margin:0 0 8px; color:var(--cmn-ink-2); font-size:.9rem; }",
     ".cmf-big { font-family:var(--cmn-serif); font-size:1.75rem; font-weight:700; color:var(--cmn-title); letter-spacing:-0.02em; margin-right:4px; }",
@@ -3982,7 +4116,11 @@
   window.CPL_COMMONS_FRONT = { boot: boot, model: model, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
-    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED };
+  /* scripts/build_priority_items.js writes kb/status/priority_items.json from this same code on main (COBIx, Dec 2). */
+  window.CPL_COMMONS_FRONT.jobCard = jobCard;
+  window.CPL_COMMONS_FRONT.PILLARS = PILLARS;
+  window.CPL_COMMONS_FRONT.SITE = SITE;
 })();
