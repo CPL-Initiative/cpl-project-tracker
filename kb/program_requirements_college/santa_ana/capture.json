@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 370,
  "with_closed_list": 359,
- "started": "2026-11-26T14:51:09Z",
+ "started": "2026-12-03T09:49:48Z",
  "curriqunet": {
   "catalog": 28,
   "view_prefix": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/",
@@ -20,6 +20,10 @@
   "entries": 374,
   "stopped_at_cap": false,
   "same_title_entries": 1,
+  "group_ends": {
+   "pages": 121,
+   "lines": 217
+  },
   "entries_read": 374,
   "twin_ids": {
    "36269": [
@@ -33,61 +37,133 @@
  "pages_answered": 374,
  "listing_failed": 0,
  "banner_h1": null,
+ "site_pins": {
+  "04197": {
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36016",
+   "bound": false,
+   "why": "the pinned page's heading ('Computer Science : A.S.-T Degree for Transfer') does not print the program's title, or prints another award"
+  }
+ },
  "catalog_lookup": {
   "self_test": {
    "tested": 337,
-   "hits": 186,
-   "recall": 0.552,
+   "hits": 327,
+   "recall": 0.97,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
    "shared": 11,
    "false_matches": [],
    "no_claims_matches": [],
-   "searches": false,
+   "searches": true,
+   "score": 97,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 11,
   "by_result": {
-   "not_searched": 10,
-   "not_matched": 1
+   "found": 6,
+   "not_matched": 5
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 6,
+  "found_active": 6,
+  "found_pages": 6,
+  "found_programs": [
    {
     "control_number": "04254",
     "title": "Anthropology",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 186 of 337 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "04264",
-    "title": "Science",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 186 of 337 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36102/36085",
+    "h1": "Anthropology : A.A. Degree",
+    "page_title": "Anthropology : A.A. Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "10565",
     "title": "Business Administration",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 186 of 337 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36106/36271",
+    "h1": "Business Administration: A.A. Degree",
+    "page_title": "Business Administration: A.A. Degree",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "24362",
+    "title": "Childcare Workers",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36246",
+    "h1": "Childcare Workers: Certificate of Completion (Noncredit)",
+    "page_title": "Childcare Workers: Certificate of Completion (Noncredit)",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "32272",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "status": "Active",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36084",
+    "h1": "Studio Arts: A.A.-T Degree for Transfer",
+    "page_title": "Studio Arts: A.A.-T Degree for Transfer",
+    "awards": [
+     "adt"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "43223",
+    "title": "Bus Operator/Driver",
+    "award": "Noncredit program",
+    "status": "Active",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36257",
+    "h1": "Bus Operator/Driver: Certificate of Completion (Noncredit)",
+    "page_title": "Bus Operator/Driver: Certificate of Completion (Noncredit)",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   },
+   {
+    "control_number": "44846",
+    "title": "California General Education Transfer Curriculum (Cal-GETC)",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "status": "Active",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36269",
+    "h1": "California General Education Transfer Curriculum (Cal-GETC): Certificate of Achievement (Transcripted)",
+    "page_title": "California General Education Transfer Curriculum (Cal-GETC): Certificate of Achievement (Transcripted)",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "04264",
+    "title": "Science",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "18115",
     "title": "CSU General Education",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 186 of 337 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "18116",
@@ -98,63 +174,81 @@
     "why": "title_has_no_words"
    },
    {
-    "control_number": "24362",
-    "title": "Childcare Workers",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 186 of 337 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "32272",
-    "title": "Studio Arts",
-    "award": "A.A- T Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 186 of 337 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
     "control_number": "35217",
     "title": "Transition to College Certificate of Competency",
     "award": null,
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 186 of 337 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "43223",
-    "title": "Bus Operator/Driver",
-    "award": "Noncredit program",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 186 of 337 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "43832",
     "title": "Science - Biology Emphasis",
     "award": "A.S. Degree",
     "status": "Approved",
-    "result": "not_searched",
-    "why": "the matcher found 186 of 337 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "44846",
-    "title": "California General Education Transfer Curriculum (Cal-GETC)",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 186 of 337 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 331,
+   "right": 317,
+   "wrong": 2,
+   "not_found": 12,
+   "recall": 0.958,
+   "wrongs": [
+    {
+     "control_number": "04244",
+     "title": "Physics",
+     "award": "A.S. Degree",
+     "found": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36148/35857",
+     "read_from": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36148/36342"
+    },
+    {
+     "control_number": "04245",
+     "title": "Chemistry",
+     "award": "A.S. Degree",
+     "found": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36108/36008",
+     "read_from": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36108/36007"
+    }
+   ],
+   "not_read": 2,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "04244",
+     "title": "Physics",
+     "award": "A.S. Degree",
+     "found": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36148/35857",
+     "read_from": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36148/36342"
+    },
+    {
+     "control_number": "04245",
+     "title": "Chemistry",
+     "award": "A.S. Degree",
+     "found": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36108/36008",
+     "read_from": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36108/36007"
+    }
+   ],
+   "raw_wrong": 2,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 96,
+   "filed": 6,
+   "unfiled": {}
+  }
  },
  "loads": 1636,
- "seconds": 7344.7,
- "found": 348,
+ "seconds": 7437.1,
+ "found": 354,
  "by_method": {
-  "no_closed_list": 11,
+  "catalog_lookup": 6,
+  "no_closed_list": 5,
   "not_found": 4,
   "page_claimed": 7,
   "sitemap_page": 348
@@ -189,24 +283,7 @@
    "award": "A.S. Degree",
    "near_miss": {
     "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36016",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 1,
-    "why": "coarse net: the page's code tokens name 0 of 1 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2591,
-     "content": 2591,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "why": "the reconcile entry's site_pages pin is refused: the pinned page's heading ('Computer Science : A.S.-T Degree for Transfer') does not print the program's title, or prints another award"
    },
    "status": "Active"
   },
@@ -367,19 +444,49 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/santa_ana",
-  "kept": 286,
+  "kept": 287,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 4,
   "list": [
    {
-    "control_number": "12242",
-    "title": "Speech-Language Pathology Assistant",
-    "award": "A.S. Degree",
-    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36152/36210",
-    "coverage": 1.0,
-    "was_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36152/36210",
-    "was_coverage": 0.941,
-    "was_method": "sitemap_page"
+    "control_number": "10565",
+    "title": "Business Administration",
+    "award": "A.A. Degree",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36106/36271",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "24362",
+    "title": "Childcare Workers",
+    "award": "Noncredit program",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36246",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "32272",
+    "title": "Studio Arts",
+    "award": "A.A- T Degree",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36084",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "43223",
+    "title": "Bus Operator/Driver",
+    "award": "Noncredit program",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36257",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    }
   ],
   "held_worse_window": [
@@ -403,7 +510,10 @@
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "12242"
+   "10565",
+   "24362",
+   "32272",
+   "43223"
   ],
   "not_named": [
    {
@@ -505,6 +615,16 @@
     "was_url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36027",
     "was_coverage": 0.97,
     "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "04254",
+    "title": "Anthropology",
+    "award": "A.A. Degree",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36102/36085",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
    },
    {
     "control_number": "04256",
@@ -947,6 +1067,16 @@
     "was_method": "sitemap_page"
    },
    {
+    "control_number": "44846",
+    "title": "California General Education Transfer Curriculum (Cal-GETC)",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36269",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
     "control_number": "45272",
     "title": "Child and Adolescent Development",
     "award": "A.A- T Degree",
@@ -1002,7 +1132,7 @@
  },
  "fingerprints": {
   "04185": {
-   "sha256": "94f2b5749819dfaaea5824c74e4d50ac29e901ca0d2bded5b33b0a76f80440c4",
+   "sha256": "88e10f44ea17fc3d88f41b68202b01e68c3bb30c2982bd6a6d26e4cbe7ec2323",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36038"
   },
   "04187": {
@@ -1010,15 +1140,15 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36089"
   },
   "04188": {
-   "sha256": "f74e80f0bd8c2764501749d7c30aae216c4df96620a732044f1b6ec70b55269e",
+   "sha256": "836a8898a9e6c8dc0a651937e5e3738e9ed355fb7b640a2ac2db9918e8398dfc",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36134/35904"
   },
   "04189": {
-   "sha256": "95842c5da93d69708a6e4739742ab8e67845fcfff94b4a8158ba957f5b8cc3ca",
+   "sha256": "7faa95756bb465a183706f8c23be99db03ef404be400a822a225d36bc4c13e74",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36056"
   },
   "04190": {
-   "sha256": "bc74ec8847bd8d243e2f029cb1a77afabb889a8650cf46341a32478011bcdd95",
+   "sha256": "2e4f9b919871bbf95d792323a64d8432ce3e81ecf12d763fd16f7dfe11b3cbf6",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36136/35887"
   },
   "04193": {
@@ -1034,7 +1164,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36012"
   },
   "04200": {
-   "sha256": "e66aef904d28428cc18a018db1f5b9fe48089f89fb8675dd5b23fb0e6342489d",
+   "sha256": "9b5066958c90c295e71b66b607dde82298219ad1f39c38b83b28de3a985cc0f0",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36131/35919"
   },
   "04201": {
@@ -1042,11 +1172,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36121/35958"
   },
   "04202": {
-   "sha256": "61eed575f2a55c57ba3bd6c060bfc07fc9361ec57e64f1a7f0efe586ce57d775",
+   "sha256": "5cea81ffc027e4464a5ff05774ccc3d29c496a59ab7d9202ccbdbbd947f29e56",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36121/35964"
   },
   "04203": {
-   "sha256": "5924aa76e58e177a5b670a0230abe658cf316f2cfe06084849df0c719a351e2f",
+   "sha256": "682cfa6cbb14614c80c5c9e09fcaabd8b9e2be564555b05e0ec9929696dd23fe",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36121/35968"
   },
   "04207": {
@@ -1058,7 +1188,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36104/36067"
   },
   "04212": {
-   "sha256": "6be580ad8fc8929fd8ca0cc9fc2441262c064bf1aca5a0c5c4c542f93ccd268c",
+   "sha256": "9f91607fa0695d170dbbe0e1b8a29a6ed24266514064ad67be3e16e09e82f6ee",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36121/35962"
   },
   "04213": {
@@ -1070,15 +1200,15 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36154/36206"
   },
   "04218": {
-   "sha256": "0292ac772f1652a162868169975ffb6a551fc875ab3ae90276a9b540b1f6263e",
+   "sha256": "b7e4df1b029dc0e8f2054b160b4d065b585072eee210d76a3dbfcc9569902197",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36080"
   },
   "04219": {
-   "sha256": "b4c923bb4d0043b0e8873381421bf31a956606f8a00d64845a91a2d42c3a6794",
+   "sha256": "ff54213addfdccdc381f69b2f9f489abcf381028affe781217c94db132efd547",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36140/35880"
   },
   "04220": {
-   "sha256": "c606f5e1287b462a8f308996f4ec1ceeab20a74097ef9e26dd4ecb3cb99c18b1",
+   "sha256": "1a58dc3c316d9021f9db0aab01d6c5da082067aa10371826d254c213e24559af",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36153/36224"
   },
   "04221": {
@@ -1090,15 +1220,15 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36115/35999"
   },
   "04224": {
-   "sha256": "9fb808adffdc5ad15e7157c64fe8c6e1baa608e282213c2d2e8d03c3c684d06d",
+   "sha256": "ee2f2be59cdf5c8edec70af17a9ee1194908a8528cd99aa669fc98e0b32630ae",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36147/35862"
   },
   "04225": {
-   "sha256": "8498fa1e1eb50d153f7773b824206315105c26848c8acd9fb87893057bd7df6f",
+   "sha256": "1e491945ff3ec2c18a298a026700af21d772c2b47a11db0e46c9a67103563eed",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36139/35878"
   },
   "04226": {
-   "sha256": "6523c493c3cabdbb75ed06fd8ace27c3d2ba1a6e70cbcabf16b4c6b630b9fed0",
+   "sha256": "cea59670c4e86eea8549044c2f42d7895d8aba77e7f8d9690328fee2a62ea728",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36141/35877"
   },
   "04227": {
@@ -1110,7 +1240,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36145/35864"
   },
   "04235": {
-   "sha256": "64d2ffa94339f3f654d7135372004db0aae10f1585f97c86746a4633469d4575",
+   "sha256": "ec39d43b38a6b6218845d90407c7422813e887a287fbbe9733ca10971ad6de78",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36025"
   },
   "04236": {
@@ -1122,19 +1252,19 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36144/35868"
   },
   "04238": {
-   "sha256": "782f85060fbb2cf5834b12d966df4dfc505e95dba6fff502a3b128c73438d440",
+   "sha256": "0d00287094ab05b28ab631c541095ba201e8788e5cfa75502f08e886214f7b2b",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35925"
   },
   "04239": {
-   "sha256": "a66e697b85c3f75cf0fd938027232d8d142521d8c5cd5c63711a596d617026c3",
+   "sha256": "e8a2edf51e3e09b9ded5a83dd16620cc6ccc1dd10d2cdf77b21e8156357d0296",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36110/36010"
   },
   "04240": {
-   "sha256": "f72ce0998e0d6d023b4c77782d8f6bf15f294c098a4951be5c750a47669730f8",
+   "sha256": "3f26c0334d19d35cbe4c837458829000f28292d5519320d3c18af0588c91ff73",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36146/35859"
   },
   "04241": {
-   "sha256": "07617dc9c8a45bead24289c4a86b5b25d1db89ec41139a8eb683b9f1204d3b01",
+   "sha256": "1804cecb4d3a3095818e5348d113aecc439c775223ff5c18d7251d0da99842db",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36133/35909"
   },
   "04242": {
@@ -1142,35 +1272,39 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36137/35884"
   },
   "04244": {
-   "sha256": "093a1720c9f77b95ec2f8572647f92fb918ae54b900efd48aecae43c94fa250d",
+   "sha256": "205f8d2b5eb6badbc187f85fa1756b8067d1b7a3ac1a4f48c9b82a536427dae5",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36148/36342"
   },
   "04245": {
-   "sha256": "0b81245c3130b4f716ba8a986824ff8bdbceee40b645fb67a0d5b3bb0fc815d1",
+   "sha256": "ee12f02a190a9d08f8d04f774d58b3fc9e1dfcbaf7a85014a3e9887357d2ebc1",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36108/36007"
   },
   "04246": {
-   "sha256": "9ec0134414eaa663186d9a8f8e06f8c5331d952ba56614cdd8e966bd99f3edb4",
+   "sha256": "61af82c2de7c266248b86e759500fe6f8d2fa1c6be535e110ec98c1461d715d0",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36128/35578"
   },
   "04247": {
-   "sha256": "c86fbd6e7f44888395f46d7f4c27eef2b1b7f0994f619fc1581d7fad72ae424a",
+   "sha256": "e166caed0e0867fc645a4e21996fe7b0496ffcf8d63ea5e69afc73fd86b91088",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36150/35854"
   },
   "04249": {
-   "sha256": "59fafddc445c52ef1eba62754e5bde0c84d5971ea18abbd5b1510f98af1bb128",
+   "sha256": "7c884e43500ead3f0294b275e24f00e669186bb11a2ffa629b5013ccf383b362",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36113/36004"
   },
   "04250": {
-   "sha256": "225669a9812b7f60b84526a57457ac04edeb151beb07ab46a837092c7f6c5193",
+   "sha256": "273d3e9f15f000210ece59d281b22d0fb2857e91a2d95abc2c642564c55af772",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36027"
   },
   "04253": {
    "sha256": "fd581d834ace983ff66deffd4079a5a21104138f70a7fcdd26e032d8c4548ac4",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36155/36176"
   },
+  "04254": {
+   "sha256": "a33d795a6a4aca5862f34fe68b6e89c442ea3ef522a10ce26ad03ab748070ecc",
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36102/36085"
+  },
   "04255": {
-   "sha256": "e11d64d54fc81ae5620c14327d0b1b7b0efaf59f07878224ffeea0a4ea009a89",
+   "sha256": "7a46365aec06e706da5d466820ebb6b38072560fe877b9b60178f40ae6764bfe",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35955"
   },
   "04256": {
@@ -1178,23 +1312,23 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36119/35976"
   },
   "04257": {
-   "sha256": "6052b6c7575d22c745ef2433fddd3461b119a47288c3b5a5517d1da9322fa918",
+   "sha256": "ab43c44e644cb213f7beb78e3baa65dabb7baea5bfef90958032ad1bace1fad4",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36129/35911"
   },
   "04258": {
-   "sha256": "157346c5fcaa2afb5d25af33aec8c9595ba88ceccd3f15221ccb8bbcb95db5d0",
+   "sha256": "bdfff4ccf2a1b22b2aca9a654677f78bd411d7ca6e64ca7fad31106513e90a2f",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36127/35922"
   },
   "04259": {
-   "sha256": "13a400d5493c3f28353e1a769a90e1a28fe72b78abd6e357e3e79f287c2c0b83",
+   "sha256": "b1f1a9b8cb72e3db9b725342a346d81a8177726a3a8a31013b2d57079aa2e09b",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36149/35856"
   },
   "04260": {
-   "sha256": "ede8f6afb03711bb4d0cf438e0ac689336e52114048de089137cbe5f046533bc",
+   "sha256": "ae4fe71b0a14566b4099554c090f5007e3aee6901d65b27b81ce4cec5d06ba05",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36151/36212"
   },
   "07485": {
-   "sha256": "42c67d5cc6fdc5f323cbbd16065378789109f24d4c00b02afdc953c98f7a5137",
+   "sha256": "d27303edbafe0630a14d45624b6cb1ec9304f6bdf85a03139d398b33e13c44a2",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36143/35869"
   },
   "08692": {
@@ -1234,7 +1368,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36104/36073"
   },
   "08720": {
-   "sha256": "93731db97656e0968e5a2042ed08d4f1953e04822b8a6fc15cf71383de9f86cc",
+   "sha256": "864cf372d0d947fd665c094a1c6c6c37f4da384201d601b21d3a29060a5ff5b1",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36121/35960"
   },
   "08722": {
@@ -1246,11 +1380,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35980"
   },
   "08737": {
-   "sha256": "eb0c1481d33caa6a647165e3cc9903abf9c5c30fa137f92ece7085021f4dfd33",
+   "sha256": "17a6be6b20b7fb443a2b397d8e03f4d9f04cf06bbe4113d947479ccae21d4aab",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36141/35876"
   },
   "08739": {
-   "sha256": "e5b8e5d38cbc6b848222664898a15896f2f830bda17e9fd16587a11c23819c56",
+   "sha256": "3a3a36e55541136eb3637dbbfa8757a8cd0129c2f4a03a932426db9b5429a832",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36125/35948"
   },
   "08740": {
@@ -1262,11 +1396,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36125/35943"
   },
   "08743": {
-   "sha256": "a840fb81f61729d0fe7759b8599acf961fc49b23cea70bc9dd7730a6322f0276",
+   "sha256": "e66efce6257daf1ba473623faf219c18bf70ffeed6e9ea2a22bed928a6386f9a",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36026"
   },
   "08745": {
-   "sha256": "f04de411545d498136ddd316540b5ed9aef5fc686531d113bbb803e99a1a3c5b",
+   "sha256": "23d48c9135df7b16dbc6006df1668a37de6ddcb74631413893e6bdaaf5cc85e5",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35871"
   },
   "08747": {
@@ -1282,20 +1416,24 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36126/35941"
   },
   "08754": {
-   "sha256": "78961f7d0a30a4562cd2eeb36b81e5b26895effa1b4e435b48ce5a16786f1196",
+   "sha256": "cfa9a5dbdb07eda35198851ee1ac3d99f3666c84f31fa538d2fe5dca1fd53afd",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35953"
   },
   "08755": {
-   "sha256": "811ee3c420bcf4c577f9f5e3feeb9b3ad1575dda844853038bbc9eeb4e7bd652",
+   "sha256": "fa03cf546265197fae915d5c612187931b247e38d63764db1e4b5ec5948bc3a5",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36124/35954"
   },
   "09209": {
-   "sha256": "727012bc20db8b2abeb2330e4e00b8ed5702c81e95cb5df8f0da9e507f794c85",
+   "sha256": "ff7735b0233e10c34d9bb0bf142dadd99402c2c1516645ebc51e779dc2691bdd",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36174/36164"
   },
   "10549": {
    "sha256": "876de31c3b279b0e56cb8c2b30415d847b4867c7bb389533349f6f442892cdef",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36126/35934"
+  },
+  "10565": {
+   "sha256": "ae4ca977ae1daaa4478c694e23544dc07bd0e5dbef39b0125a3207a23d579f26",
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36106/36271"
   },
   "10629": {
    "sha256": "085f80b0f41e44d199b68fee30607383a89160e32c75884b1ba3f5829782cc75",
@@ -1318,7 +1456,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36135/35896"
   },
   "10665": {
-   "sha256": "5a7a15b4857a86391f63b92fcafa83239c36f9efcd1e1ab1d4f7e1a357610146",
+   "sha256": "b83a588c93f369152a95d92971cced495b3540d1fd957634f702dbb8aacd4e31",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36082"
   },
   "10667": {
@@ -1330,11 +1468,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35872"
   },
   "12242": {
-   "sha256": "1872b67f589c619bb55df1baa6fd12d6617925736c6928126fab99eb59c17d3d",
+   "sha256": "bfb642eb0ef05417aad19958f2413428b3d1a3181a7f0c0ec5c8bfeaebf377fc",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36152/36210"
   },
   "13446": {
-   "sha256": "3b712e8525dd61b68f4155eea3774b5c414e8e33ffd04b48c04b831e674484cd",
+   "sha256": "84244c3480bf0cb8945ea5eac3cc7909756a10cf5b5f9327b874279dff1d5a71",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36097"
   },
   "13462": {
@@ -1342,15 +1480,15 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36104/36072"
   },
   "15242": {
-   "sha256": "01314df42c304e3b4262f2935c0a0b3b22c5cc104e5250f425eb2f08595d16f4",
+   "sha256": "feafd6bbe6a8a9ca27922249ec4b6604ed499339e188a8b05644cf211ab47d0f",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36134/35907"
   },
   "16525": {
-   "sha256": "a5ef5d1b12d932358c52c8a05b2bf7fdab6c05383d5bdfb8c3f2f75ed2eda17e",
+   "sha256": "b96879855f4292152cca43d20625e0fc86b76ef8b62bf2df94e87789f0febdee",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36134/35906"
   },
   "16536": {
-   "sha256": "34c9721b2f02cbbea7f13a85eb6fdc61dbd295d0b37708f79da369d5bcadeb85",
+   "sha256": "a02932856fe6b04cdac9edbe6ce9c17484b16f0b68a7b86c8aa6d90186c04348",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36140/35879"
   },
   "16538": {
@@ -1378,15 +1516,15 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36126/35938"
   },
   "17761": {
-   "sha256": "e594acfe6ab7a160e38f8ed7e61552a82a7285cab4ecf69c67fcefd3ebee4c6b",
+   "sha256": "1c253b8f52233d3e6dee09bfa3ba89817d1bde8cf1d0e1393ecf9696e4333d37",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36120/35974"
   },
   "18580": {
-   "sha256": "71af3246c08f6625a74cee17fa66296034d6deb8ee14029a6e10deeec2510688",
+   "sha256": "cdd8d799e1ebea0e4a1ff47d2953fe591052f57172750ca8de4197bf86f6c277",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36263"
   },
   "18581": {
-   "sha256": "123358e66cdfef2202211f2f95d9ea56946a9f9968ef1e4d055710365d178690",
+   "sha256": "17ab71e1d1d23e94330e30ed8235702b75e3fc21a3cea73de0117864460ccab9",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36264"
   },
   "18582": {
@@ -1394,11 +1532,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36265"
   },
   "18583": {
-   "sha256": "ef1c11ef58bc7ccf029b99ef63eff96429e1780aaa960448b0bf80dd5adabcef",
+   "sha256": "07b7a91df7a0d1f7a8bd1822a6476b93b8959e5e4523821883508e0d7dee3f16",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36267"
   },
   "18584": {
-   "sha256": "5b1cfda6154c52ba15ae8a3f651cbe013047bed93a115b6362c4572a9f559632",
+   "sha256": "a539679ca37b8e4504b99333ef68c6ef31b4e2313e1833d85d269d1d532e63f6",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36268"
   },
   "18780": {
@@ -1406,7 +1544,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36145/35866"
   },
   "19268": {
-   "sha256": "af9308921d64b58ab9caa16b8a0bdea3b6e14dbfb890d6d00f3d90fdf32b26ae",
+   "sha256": "609e33d7f61eb23cda2110aec284eb51c655087ffaa070c859bd4354ce176aae",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36283/36266"
   },
   "19391": {
@@ -1442,7 +1580,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36054"
   },
   "21753": {
-   "sha256": "62c8274123a35eba0760dec6ac3f094766636a4fe2621b5c0be3c0e6d572d106",
+   "sha256": "d1d0d6a3b5efaaff637800102e068a7f3645c307095985fd6b24d72833eab2ae",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36130/35929"
   },
   "21754": {
@@ -1454,7 +1592,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36051"
   },
   "21756": {
-   "sha256": "b078414816f22e29de2e99fb2accd3f1c0c9e88491063b6b818b89cb2836c2cf",
+   "sha256": "ab2c75e5820a2b79dac2a4d816b4d3966b32470dcb27bb539074ca84f2461e48",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35984"
   },
   "21757": {
@@ -1466,7 +1604,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36015"
   },
   "21766": {
-   "sha256": "dcdf5b355c0b45379cfc10c2ca204912251f5fadf72d5369fb548142fb0a2956",
+   "sha256": "b84695409294fe9e1e174cfbb0d13f417351bc4454a9a2891b763ceda257882b",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36121/35965"
   },
   "21770": {
@@ -1478,15 +1616,15 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36116/35994"
   },
   "21773": {
-   "sha256": "07e06bf6ef7a20332ddc10037467c7033c4008716968faecaeedbe7b5ace7824",
+   "sha256": "9e4389acf50a6db516535fb814369867819a12f8c4aea519f0cb742fe707f144",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36121/35961"
   },
   "21774": {
-   "sha256": "a13bf1f95e2a704dc6a1e730f32df5e08cf0d43ba0a4a440a98a0ee5fb1f348f",
+   "sha256": "60212254f0d8dea44af90de34d44be15c5561cd7093fd93c9e0a9ddab7fcbfb8",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36121/35967"
   },
   "21775": {
-   "sha256": "85ec1be3ed8e6e11c4c3b1e1b40c521e1a2c109cee5dc71530961ce31b3b7391",
+   "sha256": "2fc1a271bd8c42cf70bcfa8d530e0e67fdb1ff6da8a125f3b5031054d0320581",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36121/35963"
   },
   "21776": {
@@ -1498,7 +1636,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36135/35890"
   },
   "21779": {
-   "sha256": "103dee009d5b113f5518ac79d308b2e7b06332c35c1bf2ae263a085d9b70139a",
+   "sha256": "7847f673659fab03980cdf3459574546c92b97aa1775d68b06b884ec1fc1b7d0",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36135/35893"
   },
   "21782": {
@@ -1538,11 +1676,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36125/35944"
   },
   "21793": {
-   "sha256": "7aad71361d37c9497848017fc45bbec8eff3c7033bb9f200081abec2eef9b641",
+   "sha256": "fa1df3d7d8a9466aeccc25b7d41a2a907db3b81b140d2d3af7c72ca8fc7cdcab",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36032"
   },
   "21794": {
-   "sha256": "b8598fc5143232082468968bc22bbbe2a6b59e93af303cbeacf46e040e112bd8",
+   "sha256": "7958866d1254755392d0d7b048355115c9fda87cca36d27b577a5c37eafcadd0",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36033"
   },
   "21795": {
@@ -1550,7 +1688,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36133/35910"
   },
   "21796": {
-   "sha256": "ff40308f2f0e6e9e06902a1f3a6f5d5be8ca68de9d085dc73a90db677234be6f",
+   "sha256": "75f7a7c24e86fa7a268ce54c8e171c44ab545381bf7078c9771ca38cc9671ddd",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36113/36005"
   },
   "21797": {
@@ -1564,6 +1702,10 @@
   "24264": {
    "sha256": "62aa5f43205662e3e22935adc96a508aa63c1de14aba52ebe15c33d0bea2cf0f",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36227/36178"
+  },
+  "24362": {
+   "sha256": "97758f3e5cc6c3d94968948cafd73e5c00873de07f7a711d3be3088ee35c8099",
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36246"
   },
   "24364": {
    "sha256": "03af3c14b444ae3fd8f6ae8fd14097ea1fa376ea70034a494ab236a6ec0c6639",
@@ -1586,7 +1728,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36151/36211"
   },
   "30670": {
-   "sha256": "dbec457dab9f30cb63ab06851fe741b100ea4559dade0d7f3fd16b61d45f0815",
+   "sha256": "21f109d45bf7f39076e7170491cbd58148a77761db05ee3e39019114f671a8f1",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36150/35853"
   },
   "30752": {
@@ -1594,19 +1736,19 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36461/36478"
   },
   "31137": {
-   "sha256": "c9bf3db54602a1069794b36d78636b95be5e668252b59d4e2ca22ba6c9553e26",
+   "sha256": "6e614ff59d97f41751346967070986c6d6a9aabcf5e01279d06c7bafe8d97546",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36153/36222"
   },
   "31859": {
-   "sha256": "88f7c03cccd4eaef914fc95881d6b004755550cfa40cd8fff66c5fe4ad586603",
+   "sha256": "01dc61564878c7e44bbf4f66910941944450ed38bc7ea1964e6b1947a6e5c074",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36149/35855"
   },
   "31887": {
-   "sha256": "77463adcd7906e9a1c269404fb8369ca07a2de854d20ffb2760667e3a5cdac45",
+   "sha256": "fd5da0dc9e4f977dce06bffc4c730c8e904d3a41c597f89dd723e29f5a3daff8",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36120/36952"
   },
   "31980": {
-   "sha256": "5b217b854b193e33c8122e643009c0678bdeecb82ca804cb65deaaedd43dfe8a",
+   "sha256": "bafc17a0178a63c577f0283106a33287b3d44b1dc83b813745855222164970de",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36118/35978"
   },
   "32050": {
@@ -1622,11 +1764,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36031"
   },
   "32096": {
-   "sha256": "beb597e26121a7e94e4497824e2269f5dd66689a6e31c050df0a532ea84a85fc",
+   "sha256": "3cd1c1719d184d0bff1878af3f28ad67fbd441302c9c801fa962c843fa122a53",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36131/35920"
   },
   "32144": {
-   "sha256": "483e116fde154f4b94c75df8956543a8b11ff64ec3d8602f02e020fc0280cff8",
+   "sha256": "58ade3ce30ef3ef8a21116a8f3359b67fe56f1c71029fdd24ef8dac27cb600f2",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36128/35577"
   },
   "32146": {
@@ -1634,12 +1776,16 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36081"
   },
   "32148": {
-   "sha256": "bcb412e04724ccebe26e0d83ce646471e6f238804a7293eab745c4f32be7b83b",
+   "sha256": "2aceab0f2c29a28a616d304bc6fb44edc3cd34f79bb215bf5d5a71f957d49643",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36130/35927"
   },
   "32255": {
-   "sha256": "2a900df493be7b875209bcc5f0df769ab5b955e0b9177c349c7a7b569b3e3568",
+   "sha256": "87e55a896765575744cb3eadc725c368861a6fc3dbd81d4ddd91b0c7283c2485",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36113/36002"
+  },
+  "32272": {
+   "sha256": "e57f80da8c05acc69b7e5553487e35f9da6736e9d28fd51fca70e4661c3cb6e4",
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36084"
   },
   "32343": {
    "sha256": "6b04d6a36b7ef813d699533256c6ef1309d71a714ceff46f441e686fb2e3a39d",
@@ -1654,7 +1800,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36016"
   },
   "32436": {
-   "sha256": "bfcff2bffa3027daf2348105225760cb39025899bc934768caa5a36447c20942",
+   "sha256": "5df0e09a58533384c89f9e93a7d1534be173b3c85b75e59747fa11230929f91f",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36122/35925"
   },
   "32533": {
@@ -1670,11 +1816,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36243"
   },
   "32959": {
-   "sha256": "055f6a768191149bdfb1d459caa6ec97d9e8c4206aac9b9b64491fa4bf7127e3",
+   "sha256": "601634a1d12408a4ba15d66c15b4662181aabb8142c51c82a9c0ea5968b3f6ae",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36043"
   },
   "32989": {
-   "sha256": "093a1720c9f77b95ec2f8572647f92fb918ae54b900efd48aecae43c94fa250d",
+   "sha256": "205f8d2b5eb6badbc187f85fa1756b8067d1b7a3ac1a4f48c9b82a536427dae5",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36148/36342"
   },
   "32998": {
@@ -1690,7 +1836,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36102/36086"
   },
   "33169": {
-   "sha256": "739c9d016b11891c1b2e2f68975dce92a7671fc071ccf6a5e7799d6ffe942ff4",
+   "sha256": "644e9e885f39d5eb075b31b4598e5021f90c99ba74733cd11227613426b15d45",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36131/35918"
   },
   "33187": {
@@ -1710,7 +1856,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36146/35860"
   },
   "33333": {
-   "sha256": "5c91ad2e10b9293e0b7e81402edd3ea86e947f8c9c06a1a2fc5d4299f4ae6ebe",
+   "sha256": "9ba17b9a0700d4d7b889b45d8cdb8e8f599d906a86c7d64629e0dac5e6f56e1c",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36134/35905"
   },
   "33452": {
@@ -1730,15 +1876,15 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36154/36204"
   },
   "34014": {
-   "sha256": "4d85a5daf4743e9329d02ca2aade35da63f81592f5301a805594c984f01ea99c",
+   "sha256": "2b8404e9c03de6f4c7a2b71b1d609a48cdabd6f61b5d2d055aa25a69c4e7b32b",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/35541/36502"
   },
   "35021": {
-   "sha256": "958d6244a93df8a3ad51dc3be653b0a097c7d0f0b76718bc50cf565ac1118375",
+   "sha256": "4ef2b97e59bfc5e58a5305f4d1db5a31982133011af015b75bdd30195b2707e9",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36108/36007"
   },
   "35134": {
-   "sha256": "b3f080a0b4eb959e78161658879623afa7e0b3b392747c2628d684f9ac978a4c",
+   "sha256": "84838c0dbfef2621ea0a1f0810793a0d6926a0db5f1c1862ff3b74623b2af7ef",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36105/36039"
   },
   "35555": {
@@ -1750,7 +1896,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36103/36408"
   },
   "35673": {
-   "sha256": "c07517bf426c3a3619de68037493dd654da9556f9e7f89432ca875bee1f67d17",
+   "sha256": "32c255b8f86b80b25e951394b36063cdcfbc2fad7917100b9d1425e1156f1a9d",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36132/35916"
   },
   "35674": {
@@ -1758,7 +1904,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36094"
   },
   "35675": {
-   "sha256": "b200d3b119b15dae6afeb68dc4767c9aafd7f4329de2c7d1dc3cf2f0845e4d4c",
+   "sha256": "973d1a5717a07adce73b6bec76cbdf6a77ad4256238cf68642ca6988c51b5b26",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36093"
   },
   "35698": {
@@ -1766,11 +1912,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36117/35987"
   },
   "35703": {
-   "sha256": "c87ab6b177e533090aefb02902353c76013b4801600545829b0398449aa2040d",
+   "sha256": "1f13d629639a8bcdae4be80341bb7f5cdbacb19ac8ea421948fc1c20fbd80feb",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36095"
   },
   "35705": {
-   "sha256": "8173a3ae664793c38ffb99ea53a57052dcd6ae1ccb7f091039e0d9ba8b59eb4d",
+   "sha256": "5190592178e787e214c167e9dec3e0572db8d3cb62333f94c37c473a9e93c3fb",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36132/35914"
   },
   "35983": {
@@ -1914,7 +2060,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36110/36009"
   },
   "40412": {
-   "sha256": "7f728462fff09432aa594dae1355c356209a2948f4606d98eac61362bfabb32b",
+   "sha256": "7c2dfe2c4f74269b7a2bf0affd255775255d063b936a2e6edb1d4b5d8e2a1b36",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35870"
   },
   "40473": {
@@ -1922,7 +2068,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36225/36180"
   },
   "40485": {
-   "sha256": "67abb915bfa88de0e0e22dfbd8327a5ed5b34ca4f9f92264595df22874ce0c3d",
+   "sha256": "da06f5c663b09cbbadac6fdcb0645a64eba8ed4d196ad2ef753f2cb8cae407f7",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36059"
   },
   "40490": {
@@ -1930,11 +2076,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36053"
   },
   "40501": {
-   "sha256": "4965a220082c6e4538a4baa2e44dc22bd5bf6e54642b81ea47f69c40a21647cb",
+   "sha256": "74876ed496ed2df6bad9cdab0e18e2a9cfa973596e70620a1d7723ac1830b970",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36060"
   },
   "40502": {
-   "sha256": "a3495359a3dc0b89b4074acd58ad606db327837f3d629221c62bdc6c89b1eba9",
+   "sha256": "e369a9017f08513171c83a51210d07de9cccc8d66633aab9ab1de629ab3dadd3",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36062"
   },
   "40503": {
@@ -1970,7 +2116,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36125/35942"
   },
   "40528": {
-   "sha256": "60d2be1c25cef8469826d13919fce5769890ebf48f74f9774453a602b03c195c",
+   "sha256": "ee2296c32b67bf6146d8c955f3c9074b406d36c8f0f27001d13267e6e9ddf9c2",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36120/36285"
   },
   "40541": {
@@ -1986,7 +2132,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35873"
   },
   "40726": {
-   "sha256": "80b6cb139d09cabe8bf88c3c4315071e3aebf947ecb0b7dd95667e3986157770",
+   "sha256": "51c1877b85216110bec43b3bab6b8a7deb8c137294c8c713d3421b531f6ebc60",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36061"
   },
   "40732": {
@@ -2006,7 +2152,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36046"
   },
   "40937": {
-   "sha256": "baead8218b2313e839abf297ad9dff4935f83c5d79bd30a8b9384cbd80fe6671",
+   "sha256": "94a56562c06e3cbe2e37a0b20f83bd361bc0be8a7a45b2257a079ba8f899a1db",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36057"
   },
   "40949": {
@@ -2030,11 +2176,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36130/35933"
   },
   "41536": {
-   "sha256": "5fe818d4c93323a62acade1ede6fc0a0c23c1e656b4718e89bd843a331bde149",
+   "sha256": "ddfcc5b1e8898602edc597111141418bfa360d0a130b60cdc992e7deaa26afcb",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36130/35932"
   },
   "41537": {
-   "sha256": "15704241f7e7cb5fd4b646496527fe7544fd7b978613cba69e7b98014f6e8486",
+   "sha256": "55895960f1b8d786bdeff2dd5d2538143ffcf5db087b08d129228ee4af6cb1b4",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36153/36218"
   },
   "41538": {
@@ -2058,7 +2204,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36154/36207"
   },
   "41686": {
-   "sha256": "fa04e4ea276a6537875400c396433f0f3148e9ef3b9ec06ecaf750c3d8cd13bf",
+   "sha256": "a38ea1bc8f63cd346e2e742f7755551081b3d60d7083d68a2a89851e6c972ef0",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/36017"
   },
   "41687": {
@@ -2070,11 +2216,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36058"
   },
   "41697": {
-   "sha256": "3613439d67b1d6ad7b3e0ea29be35a02930a9e9e38733f2152512cd23d0461db",
+   "sha256": "cddccd13b3a18850d47ad477827216f4f07e0de8a165eac067a3c3b97276634b",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36134/35903"
   },
   "41698": {
-   "sha256": "09b5bc414c9881b984bc45b8829ccb9e15916950eef02491bf7568772fe46b35",
+   "sha256": "c7f29347cc454c3cda79f70bb5f66c130516ae563f8c8ddf84df3a1240d6e439",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36028"
   },
   "41699": {
@@ -2082,7 +2228,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36030"
   },
   "41700": {
-   "sha256": "ea3a665e98581e22c4d557bb615cb8642839d857aac43b29bdfef0caf894de2b",
+   "sha256": "b66caad98caba6306f331c1f1c11a250d2cdfbde5fb6dfceb71bf53fc9729185",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36037"
   },
   "41701": {
@@ -2090,7 +2236,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36035"
   },
   "41703": {
-   "sha256": "30cade740d468898b302509947250d578e4c18b19bbb6b3d0d9881e5e2b982d9",
+   "sha256": "da6074033c78119859068d0c50dc5b3824cf3de1b3e99d979099421af0f781a0",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36109/36036"
   },
   "41704": {
@@ -2122,11 +2268,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36226/36203"
   },
   "41954": {
-   "sha256": "710419f324b9ac7562a844c62bbc3845d9fb869191002b4d7b9061f077afafff",
+   "sha256": "1af2ea53c3199066b7c41bf82eae8058adbc998cbe2f31a832529651eab44813",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36235"
   },
   "41955": {
-   "sha256": "19b9e69e6c2051768eaea3586b3672b1c03c21c966a25c264e2483a4488cf01f",
+   "sha256": "0bb18a1ce111a36fe62db8c4d49bf62a7afc600e020b2cb6926ade94d4dc3903",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36236"
   },
   "41957": {
@@ -2134,7 +2280,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36226/36201"
   },
   "42660": {
-   "sha256": "d13d5a28d0ff9a0f7e2abe9f617db5c5908af6849b28f5c4f7807445f00da6c4",
+   "sha256": "98c76b91b8bce82afe7e75475cca2d35894b9a36455eef578e1f2665607ad035",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36153/36219"
   },
   "42661": {
@@ -2142,11 +2288,11 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36153/36221"
   },
   "42733": {
-   "sha256": "33e4bf189a4b9fa495b9040447a59b872da1bcd6b91b357c759d5636b38d05de",
+   "sha256": "590cfbce95b0d230d3935964da4c44dc8217fa013b0f1b63cd85766dcd3c3e68",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36153/36213"
   },
   "42818": {
-   "sha256": "3936b462144d34f61feede5e63d0398bdaf2721d4f9fcaedcdfa9377d84b81d6",
+   "sha256": "a7326e445c38fdaa143a8640733a8ea5d776db8c3f6a25fa20df14e162b1386f",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36101/36088"
   },
   "42819": {
@@ -2178,23 +2324,27 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36154/36205"
   },
   "42867": {
-   "sha256": "350d69bd4a20021ef4a968340b695a5f25f69d9ebb3701d43a2949583cd49776",
+   "sha256": "384b26524e77e059d7d1a1fdc7d7fe30b2295f3069a742a48f26eefc74584a57",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36136/35886"
   },
   "42879": {
-   "sha256": "4a858f335670db590653ae04ff3c1469f04afe7cd426668449406efdaa9a3b7e",
+   "sha256": "49affd18b68a3fc3061be2d6129a9feefdd3809d3aabee09e6f091d2f885ec52",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36153/36215"
   },
   "42880": {
-   "sha256": "e598f69d8d3bcb16b190bfeaacbedf7e1b3af6738c237134cfc51e7610b728ad",
+   "sha256": "d04bb0251cc64dc6aebcabe660bba0be7da46ea11dbfa695f8f86884f5b8d3af",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36153/36217"
   },
   "42941": {
    "sha256": "b84bb4410a8cc3c95f0eed4d4cdfba6f6dc05e144fc61a8aac4fa5e60f124023",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36240"
   },
+  "43223": {
+   "sha256": "cd11eb144265821f7a1103f5b810a2c9305a9deb88c7876eda2ea220fa8df1b7",
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36257"
+  },
   "43224": {
-   "sha256": "2ac0f386f723f7291c9ca7afd739cd4ac8d0142702f51097b91c1d3dd6590a95",
+   "sha256": "00c395bf3888802809250cb21210084974f4e2c0ffb45ecc13cd9f27662ee622",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36110/36011"
   },
   "43234": {
@@ -2218,7 +2368,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36259"
   },
   "43717": {
-   "sha256": "88e3fa2524c7be83827a9dea10eef2548fbbe59e5fb8e158969b26cd12e5fbe4",
+   "sha256": "ea97e2359bb713364a655968885fe8662c196fb6ae252290256e27d230543a90",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36147/35863"
   },
   "43721": {
@@ -2234,7 +2384,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36104/36065"
   },
   "43991": {
-   "sha256": "962f1c2b88d7006192215acc49bd74e308ebfcbef68646d7b050b02190772bfe",
+   "sha256": "0528d884614b9c87cbc6259429f886df04eb5600a4e163126b9a52e08deaf9f1",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36132/35915"
   },
   "44403": {
@@ -2246,7 +2396,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/35560"
   },
   "44529": {
-   "sha256": "27becd621307a9a5eb44784f007c6b7fe187a9989ba6f734e816c2d4ed558f0a",
+   "sha256": "6334df0f33aa6b0f53d57964951bb2d56b4c0f2f090dcc4dab79b3dda45a352b",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36142/35562"
   },
   "44668": {
@@ -2270,16 +2420,20 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36115/35566"
   },
   "44691": {
-   "sha256": "1dc1cde7ae59df9ddfdd7d5ff4bfd5b9244e0a2cb3806099537a80e5d95daa96",
+   "sha256": "a350737fc794484b56434d4de06128613ee5fa5453aa8d289403814b2b0aa570",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36114/36286"
   },
   "44692": {
-   "sha256": "63fe92cdae29dab0d00848ac63b443a8dbd58ca61c782e257d5602ae25a84133",
+   "sha256": "4a577677e9812e588d3e7dbf761d2bd7e7cbbcff0330063c540dff1488081f74",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36134/35902"
   },
   "44796": {
    "sha256": "34cf735c3c69a5dcb562c60f83bfe3fd94b87e7e570eab284ced3abfd31da4ba",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36133/35576"
+  },
+  "44846": {
+   "sha256": "006a7dcfab03a07c9b4d94200d498a5a01e83dd9663de15ebe5fc3d405ad372c",
+   "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36269"
   },
   "44923": {
    "sha256": "190c5a01e3bc8760828342427ed747c1ec8f5166607a7e8f692b6106a8dd163a",
@@ -2290,7 +2444,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36111/35565"
   },
   "44976": {
-   "sha256": "b2baad5d2e4bd8640ecbab1694aebfecd6ac831140c8c16d424c4d76d0ad885f",
+   "sha256": "4babcafcbccfa8d8b6466c811f2fae85b64c01e94bc4207838fb08ebc370e256",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36134/35571"
   },
   "45019": {
@@ -2318,7 +2472,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36144/35543"
   },
   "45643": {
-   "sha256": "beb1605e261ca3be92296b0ca94c8117c2729f45b87a5592aea3effb322238f3",
+   "sha256": "0a42e1706336ec9592e623cb11a5bfd3fd0acea0e35b3092c4a66f4b3326f3d8",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36107/36334"
   },
   "45644": {
@@ -2354,7 +2508,7 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36380"
   },
   "46111": {
-   "sha256": "cde1dafda1412d4e8bb150709b3518018ceb8b7c3d40d9c5852dc0fa42999de0",
+   "sha256": "72c0afcec96e3d63c415cd8a1e2cc94e9364b8179bd81ac6d8ea4fc55773d522",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36368"
   },
   "46112": {
@@ -2362,23 +2516,23 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34298/36163/36372"
   },
   "46120": {
-   "sha256": "50226b789e0e5f8b57f0cf69bb93db4fbf85e0f83f7f95b35c9682ca2fdaa8db",
+   "sha256": "d6228fcbce984aa8db41e8586ced64a2d7d0063d4d2621e80dd24c79ee5cf018",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36115/36384"
   },
   "46121": {
-   "sha256": "50226b789e0e5f8b57f0cf69bb93db4fbf85e0f83f7f95b35c9682ca2fdaa8db",
+   "sha256": "d6228fcbce984aa8db41e8586ced64a2d7d0063d4d2621e80dd24c79ee5cf018",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36115/36384"
   },
   "46132": {
-   "sha256": "fd1814b8ff00ef93fdce5f1c1005039f3fad66bbf3734424026c0e931f779fd0",
+   "sha256": "d403bea41fca81f4d9b60d518b2975d9488b38bd685f4e3d68769d4dce59bb81",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36120/35975"
   },
   "46216": {
-   "sha256": "69902723faca9bd3d194844f6202796730197b07467d0ce4a1b273a809f045f6",
+   "sha256": "0fdae6527e6171f4f22cdcff01016deb04d8f9a721125593b2b2eea2d0dbd205",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36461/36463"
   },
   "46226": {
-   "sha256": "b7cb337dd063351e9ed581b9e9770e597e1bd43a358c91f191e748fa224de0a8",
+   "sha256": "a153d98b6f586bcbe3f9641df2b8c68b912c1e4a7e76439a02622b6aa3ab45f6",
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36148/36342"
   },
   "46269": {
@@ -2394,5 +2548,10 @@
    "url": "https://sac.curriqunet.com/catalog/alias/santaanacollegecatalog/iq/34297/36100/36318"
   }
  },
- "run": "45842667274"
+ "staged_from": {
+  "run": "47079732307",
+  "proof": "text sha256 of 354 programs",
+  "pages_loaded": 0
+ },
+ "run": "47108492076"
 }
