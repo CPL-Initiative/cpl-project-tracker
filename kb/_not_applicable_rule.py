@@ -43,9 +43,9 @@ courses is; a card's own title never decides it (ETHS M1171 is titled "Individua
 import re
 import sys
 
-RULE_VERSION = "2026-11-21.1"
+RULE_VERSION = "2026-12-03.1"
 
-KINDS = ("independent", "internship", "topics", "code_only")
+KINDS = ("independent", "internship", "topics", "code_only", "placeholder")
 
 _STUDY_OBJ = r"(?:stud(?:y|ies)|research|readings?|projects?|problems?)"
 _INDEPENDENT = [
@@ -67,6 +67,10 @@ _TOPICS = re.compile(r"\b(?:special|selected|spec|sel)\s+topic", re.I)
 # A course code and nothing else: letters (with an optional second letter group, "WLD T"), then a number with an
 # optional letter suffix. Capitals only; the case test is done on the raw title.
 _CODE_ONLY = re.compile(r"^\s*([A-Z]{1,8}(?:[ /&-]?[A-Z]{1,4})?)\s*[-.]?\s*(\d{1,4}[A-Z]{0,3}(?:\.\d{1,2})?)\s*$")
+# A placeholder record: a title made of the word "test" and nothing else (Cabrillo's noncredit "TEST test -- test", 2.0
+# units; Sam in session, 2026-11-30: "test test is not a subject. flag and exclude it."; the stray-code cleanup row,
+# Sam via the Courses bot, 2026-12-03). "Test Preparation" and "Weld Test FCAW" are real courses and stay.
+_PLACEHOLDER = re.compile(r"^\W*test(?:\W+test)*\W*$", re.I)
 
 
 def _norm_code(s):
@@ -81,6 +85,8 @@ def kind_of(title, subject_codes=frozenset(), topics=False):
     t = str(title or "").strip()
     if not t:
         return None
+    if _PLACEHOLDER.match(t):
+        return "placeholder"
     if any(p.search(t) for p in _INDEPENDENT):
         return "independent"
     if any(p.search(t) for p in _INTERNSHIP):
@@ -124,6 +130,10 @@ CHECKS = [
     ("PHYSICS 1", "code_only"),
     ("GEOMETRY 2", None),
     ("French 1", None),
+    ("TEST test \u2014 test", "placeholder"),
+    ("test", "placeholder"),
+    ("Test Preparation", None),
+    ("Weld Test FCAW", None),
 ]
 # The topics checks, asked with topics=True. Independent study keeps its kind when a title carries both.
 TOPICS_CHECKS = [
