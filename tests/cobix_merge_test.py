@@ -167,7 +167,10 @@ check("the workflow merges only with MERGE_BOT_TOKEN, and otherwise runs --dry",
 check("every run sweeps all open PRs, and a schedule sweeps too (no event is lost to the concurrency group)",
       "schedule:" in code and "open_prs" in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read())
 check("it never checks out a pull request's code (issue_comment and workflow_run run main's scripts)",
-      "ref:" not in code and "pull_request_target" not in code)
+      "ref:" not in code and "\n  pull_request:" not in code and "pull_request_target" in code)
+check("a PR leaving draft starts a run: pull_request_target on ready_for_review into main, and no other type (S770)",
+      re.search(r"\n  pull_request_target:\n    types: \[ready_for_review\]\n    branches: \[main\]\n", code) is not None
+      and code.count("pull_request_target") == 1)
 check("it squash-merges pinned to the head SHA, after reading comments and reviews to the last page",
       'merge_method=squash' in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
       and '"sha=" + head' in open(os.path.join(HERE, "..", "scripts", "cobix_merge.py")).read()
