@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-716 document(s).
+717 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 767 | [Session 767 handoff (from S766 SkyQuoll, 2026-12-02: Priority List marks, SkyView's college filter, C-ID pattern folds, the weekly census)](../session_767_handoff.md) | 2026-12-03 |
 | 766 | [Session 766 handoff (from S765 SkyPetrel, 2026-12-02: the runner's UPDATE fix, item 1 in review, Mt. SAC's outlines, the noncredit chip)](../session_766_handoff.md) | 2026-12-02 |
 | 765 | [Session 765 handoff (from S764 SkyPrion, 2026-12-02: rule A's matcher, the held three landed, the cards' goals, CCSF HLTH 5000 only)](../session_765_handoff.md) | 2026-12-02 |
 | 764 | [Session 764 handoff (from S763 SkyNoddy, 2026-12-02: PR 14 and PR 20 live, the dormancy audit, hunt rows ruled and built)](../session_764_handoff.md) | 2026-12-02 |

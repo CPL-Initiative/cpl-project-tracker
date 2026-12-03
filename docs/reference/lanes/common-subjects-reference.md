@@ -1,7 +1,7 @@
 ---
 title: "Common Subjects Reference (CSR) — one Common SUBJ per MQ discipline — lane state"
 created: 2026-10-19
-updated: 2026-12-02
+updated: 2026-12-03
 tags: [reference, roadmap-lane, csr, commons, subjects, mq-disciplines]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -119,9 +119,7 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 
 ## NEXT
 
-**LIVE (S744 to S746): the campus letter fold, the Chabot glue fold and COBIx's subject-parse bundle** (`kb/coci_campus_letter.py`; **RULED** `r-folds-take-the-colleges-own-codes-sam-2026-11-28`): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S756)*.
-
-**LIVE (S749, #3947 to #3952): titles, folds, COBI's picks and Sam's alignment** (untitled codes 1,032 to 137; 56 minted codes; HMEN stands on a memory ruling, `p-person-settled-lives-in-memory-too-s749`; the September 2026 CIP Taxonomy is the CTE authority): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S758)*.
+**LIVE (S744 to S749 and S764):** the campus letter and Chabot glue folds, S749's titles and folds, and the noncredit band saves (#4082, #4083; CCSF HLTH 5000 only to HLSN): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S766 checkpoint), S744 to S764*. **NEXT (from S764):** (1) the 63 noncredit saves (Sam, 5:41 PM PT, Dec 1): one load, `63 max`, keys `SUBJ:<slug>|<code>|nc:<category>`, no key already a Sam save; (2) plan PR A writes `subject_discipline_confirm` as the plain string `Accounting`.
 
 **LIVE (#4010, #4030, S759): Sam's 377 noncredit saves** (373 rows under `subjects-nc-s758@bot`; undo `kb/migrations/2026-11-30_s758_nc_subject_saves_rollback.sql`): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S761)*.
 
@@ -129,13 +127,14 @@ The stray-codes paragraph (S730 to S733: `r-no-mid-on-a-stray-code-sam-2026-11-2
 
 **LIVE (#4057, PR S, S762): Sam's 148 Subjects college saves** (`subjects-s761@bot`, run 46786135819; the #4063 ruled markers): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S764)*.
 
-**LIVE (S764, SkyPrion, 2026-12-02): the noncredit band saves release courses.** #4082 routes a noncredit course by its band's save (`for_noncredit_course` in `kb/subject_decisions.py`; Berkeley City MM/DI 550 the fixture): held 1,340 to 1,338, released 54 to 56 (Berkeley City MM/DI 550, Coastline SPED C022N). #4083 saved CCSF HLTH's Short-term Vocational band to HLSN (migration run 46956941361). **RULED (Sam, Dec 2, relayed by COBIx):** only CCSF HLTH 5000 CPR goes to HLSN; the other 11 HLTH band courses stay VOCE. It supersedes `cpr-nc-voce` for that course and the morning band save. **Live, written directly** through the connector because #4090 holds `kb/migrations/.apply`: one `course_subject_decision` row `CRS:city_of_san_francisco|HLTH|5000` (cohort `subjects-s764b@bot`), the #4083 band row deleted; receipt `kb/receipts/kb_curation_s764_ccsf_hlth_5000_only_2026-12-02.json` and the `sam_rulings` rows on main through #4091 (merged S765). **NEXT:** (1) the 63 noncredit saves (Sam, 5:41 PM PT, Dec 1; Sky note `20261201-subjects-nc-63-sky-note.md`): one load, `63 max`, keys `SUBJ:<slug>|<code>|nc:<category>`; Palomar N CTED, MiraCosta NCART stay held; adult HS* stay BSKL; NOCE BUSA is VOCE (not PR A); no key may already be a Sam save; (2) plan PR A writes `subject_discipline_confirm` as the plain string `Accounting`.
-
 **The re-mint for the new joins** (`r-full-remint-for-new-joins-sam-2026-11-28`; the dry run #3955 moved 346 M-IDs, the apply #3958 merged 2026-11-28): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S761)*.
 
 **LIVE (#3976, S755): the held ask counts what a decision frees** (57 held courses under 23 codes, not 1,394): verbatim in [`docs/common_subject_code_tab_lessons.md`](../../common_subject_code_tab_lessons.md), *Moved from the lane (S756)*.
 
-**RECORDED, not applied (#3991, S756): Sam's CTE remint intents** in `kb/cte_remint/intents_2026-11-29.json`: FCSH M1020 to CDEV, retitled *Care and Education for Infants and Toddlers*, never merged with CDEV M1185; BIOL M1022 to DENT, ANAT 115 and BMS 119A kept and flagged; HLTH M1157's credit courses to NRSR, noncredit out first. No M-ID or membership is written. **RULED** `r-cte-remint-both-needs-vocational-top-sam-2026-11-29`, `r-cte-remint-nc-leaves-credit-mid-sam-2026-11-29`, `i-cte-remint-three-intents-sam-2026-11-29` (receipt `kb/cte_remint/memory_receipt_s756.md`). The CTE remint 200 rebuilt on COBIx's recipe matched his (lessons, *S756*). Read memberships from `unified_courses_members.js`, never the state course list's M-ID column (FCSH M1020: 2 courses there, 35 in the membership file). **NEXT:** its dry run under the playbook ([`mid_lifecycle`](../mid_lifecycle.md)).
+**RECORDED, not applied (#3991, S756): Sam's CTE remint intents** (`kb/cte_remint/intents_2026-11-29.json`; FCSH M1020, BIOL M1022, HLTH M1157): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/common-subjects-reference.md (S766 checkpoint)*. **NEXT:** its dry run under the playbook ([`mid_lifecycle`](../mid_lifecycle.md)).
+
+**OPEN (S766): C-ID pattern folds, #4101** (head `84d9af1c`; Sam's rule 3:35 PM PT, approved 4:18 PM PT, `r-cid-pattern-fold-sam-2026-12-02`): `kb/reference/cid_pattern_folds.json`, 808 folds from 302 M-IDs, 85 M-IDs emptied (not about 101), 238 flagged for a person, labeled "Pattern-folded into <C-ID>, not C-ID approved."; Priority List jobs `foldretire` and `foldlook`. **On its next push:** the owner text reads Courses, not "Sam (curator)". Bar P: no committed bar-P rule was found; COBIx names the source of the 259. It merges after coordinating with SkyView batch 1.
+**NEXT, the re-mint readiness, in order:** (1) after #4096 merges, rerun `kb/_mid_outcomes_compare.py --source live` without writing (expect ready 259 to 280, 8 needs-text to ready) and confirm `mid_readiness.json`; (2) credit M-IDs count only COCI type C members, and C-ID or CCN carriers leave the scoring (191 in 111 M-IDs); (3) Collect hunt rows for the 151 M-IDs that need outline text (American River, El Camino, Santa Rosa, Canyons, Cypress, Monterey Peninsula, then Santa Barbara, San Joaquin Delta, Southwestern, Gavilan; owner, 2026-12-09 recheck, examples); (4) HELD: the re-mint evidence records wait for Sam to adopt the bar; the 49 C-ID/CCN candidates are review-only.
 
 **NEXT (S749), in order:**
 1. **After #3958:** confirm 1,663 picks apply, 0 refused, on the next dashboard build. Not blocking: SkyView's leftover *Dietetics/Nutritional Science* island; stale `_machine_cluster_members` and `current_home` fields.

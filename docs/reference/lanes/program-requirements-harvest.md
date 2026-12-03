@@ -1,7 +1,7 @@
 ---
 title: "Program requirements harvest — lane state"
 created: 2026-10-03
-updated: 2026-12-02
+updated: 2026-12-03
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -81,7 +81,8 @@ The plan is a Claude Doc Sam edits and comments on:
 
 **S764's posts** (SkyPrion: #4084 rule A's matcher, #4087 the three held colleges, #4089 blocked docs): verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/program-requirements-harvest (S765 checkpoint)*.
 
-**S765's posts** (SkyPetrel, Sam's plain session of 2026-12-02): **#4089 merged** (`735eb7a9`). **#4094, open** (head `ce6dcbdf`, waiting on COBIx's re-review): the Programs lightning round's item 1, all three buckets. Bucket a, 380: 222 pinned; 158 with no pin, each under a hunt row (`page_held` 97, `pdf_page_candidate` 29, `other_college_page` 21, `weak_heading` 11). Bucket b, 134 flagged `coci_only_not_in_catalog`. Bucket c, 187 as 21 hunt rows, plus one row for the 18 short-listing programs (Irvine Valley, Feather River, San Bernardino Valley); recheck 2026-12-09. **The paid read** of the first 233 pins: 35 sequential runs from `claude/s765-item1-paid-read`, $16.47, first run 46984555809; its records commit to that branch and reach `main` in their own records PR after #4094 merges, a PR that names the 11 `weak_heading` pins it still read. Lessons: [`commons_lessons`](../../commons_lessons.md), *S765*.
+
+**S766's posts** (SkyQuoll, 2026-12-02): **#4094 open** (head `2d7597e2`): the paid read is a hunt row (`hunt-programs-unlanded-item1-paid-read`) and `_item1_round` is fixed; it waits on COBIx and merges before #4096. **The weekly census (Sam, 3:43 PM PT, `r-weekly-outline-census-sam-2026-12-02`: no wait to Dec 9):** `claude/s766-weekly-census` schedules the census Sundays 10:13 UTC with a dispatch, and a hunt row's recheck is the Sunday after the newest census; `.run` run=6 started a full census (run 46997695085); the PR opens after the census commits back, then main is merged in. **Allan Hancock's paid read:** 34 dispatches left at about 2 hours each; recommended: reuse `sources_from`. S765's posts: verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md).
 
 **DECIDED (S753, #3971)** `d-places-none-held-only-s753`: only `HARD_RULES` keep a record out; a label or heading miss is a bar and a flag (guard `tests/no_hard_gates_guard_test.py`); the paragraph verbatim in [`roadmap_archive_8`](../../roadmap_archive_8.md), *Moved from lanes/program-requirements-harvest (S758 checkpoint)*. **NEXT before the next capture wave:** conversion 7's label gate becomes a flag (`f-conversion7-label-gate-s753`).
 

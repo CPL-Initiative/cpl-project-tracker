@@ -1,0 +1,13 @@
+-- cpl_memory rows for SkyQuoll (S766), checkpoint of 2026-12-03: six of Sam's rulings of 2026-12-02, each relayed by COBIx.
+-- Author 'SkyQuoll (S766)'; kind 'decision'; status 'verified'; verified_by 'Sam Lee'.
+-- APPLIED: the INSERT ran via the Supabase MCP on 2026-12-03 ~00:47Z with ON CONFLICT (slug) DO NOTHING; 6 rows returned.
+-- The full INSERT text is not kept here; one line per row (slug: title):
+--   r-cid-pattern-fold-sam-2026-12-02: Sam's C-ID pattern-fold rule (3:35 PM PT, approved 4:18 PM PT), labeled "Pattern-folded into <C-ID>, not C-ID approved."
+--   r-weekly-outline-census-sam-2026-12-02: the outline census runs weekly, no wait to Dec 9 (3:43 PM PT)
+--   r-skyview-college-filter-sam-2026-12-02: SkyView college filter over courses and exhibits, Highlight default and Isolate, mode in the URL (3:45 PM PT; Credit-label fold and Isolate drop targets 4:23 PM PT)
+--   r-cdc-bottom-bar-sam-2026-12-02: College Data Collection becomes a Commons bottom bar (3:30 PM PT)
+--   r-priority-list-marks-sam-2026-12-02: Priority List Collect, Curate, Connect marks, "Sam acted on this", rebuilt prompt after he acts (3:20 and 3:22 PM PT)
+--   r-sierra-ghost-delete-89-sam-2026-12-02: Sheet 183 card 6's delete covers Sierra's 89 ghost rows (Dec 2)
+-- ROLLBACK: delete from public.cpl_memory where author = 'SkyQuoll (S766)' and slug in ('r-cid-pattern-fold-sam-2026-12-02','r-weekly-outline-census-sam-2026-12-02','r-skyview-college-filter-sam-2026-12-02','r-cdc-bottom-bar-sam-2026-12-02','r-priority-list-marks-sam-2026-12-02','r-sierra-ghost-delete-89-sam-2026-12-02');
+-- VERIFY:
+select slug, kind, status, verified_by from public.cpl_memory where author = 'SkyQuoll (S766)' and slug like 'r-%-sam-2026-12-02' order by slug;

@@ -14513,7 +14513,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 115,
+   "count": 116,
    "docs": [
     {
      "created": "2026-05-30",
@@ -15206,6 +15206,21 @@
       "session-history"
      ],
      "title": "CPL Project Tracker \u2014 Roadmap Archive, part 8",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "path": "docs/roadmap_archive_9.md",
+     "status": null,
+     "tags": [
+      "archive",
+      "roadmap",
+      "project-memory",
+      "session-history"
+     ],
+     "title": "CPL Project Tracker \u2014 Roadmap Archive, part 9",
      "type": null,
      "updated": ""
     },
@@ -16736,7 +16751,7 @@
      ],
      "title": "CER procedures and the simpler CER tab \u2014 lane state",
      "type": null,
-     "updated": "2026-11-18"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-09-08",
@@ -16807,7 +16822,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-08-28",
@@ -17134,7 +17149,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-08-28",
@@ -17257,7 +17272,7 @@
      ],
      "title": "SkyView / the CCR curation interface \u2014 lane state",
      "type": null,
-     "updated": "2026-09-29"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-10-18",
@@ -17276,7 +17291,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-08-28",
@@ -17829,8 +17844,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 716,
+   "count": 717,
    "docs": [
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "n": 767,
+     "path": "docs/session_767_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 767 handoff (from S766 SkyQuoll, 2026-12-02: Priority List marks, SkyView's college filter, C-ID pattern folds, the weekly census)",
+     "type": null,
+     "updated": "2026-12-03"
+    },
     {
      "created": "2026-12-02",
      "governs": [],
@@ -29627,5 +29656,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1624
+ "total": 1626
 }

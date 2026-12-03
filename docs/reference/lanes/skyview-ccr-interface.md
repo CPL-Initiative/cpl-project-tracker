@@ -1,7 +1,7 @@
 ---
 title: "SkyView / the CCR curation interface — lane state"
 created: 2026-08-28
-updated: 2026-09-29
+updated: 2026-12-03
 tags: [reference, roadmap-lane]
 kb-status: internal
 obsidian-folder: cpl-project-tracker/reference/lanes
@@ -46,7 +46,8 @@ Isolate keeps the identity groups on its island drawn faded as drop targets, nev
 names are matched trimmed, because the course payload writes two of them with a trailing space.
 Cañada's mojibake label is repaired for display only. "X Credit" folds into "X" where both exist
 (`collegeKey`: the North Orange and San Diego continuing education pairs, Sam 2026-12-02).
-`tests/ccr_skyview_college.test.js` checks both indexes against the payloads.
+`tests/ccr_skyview_college.test.js` checks both indexes against the payloads. Shipped in #4099 (S766);
+Cañada's slug is accent-folded; the picker counts the no-college points (243 courses, 1,347 credentials).
 
 **Swept end to end:** `npm run sweep` drives the served page through every reader
 and curator action — **230 of 231 as of 2026-09-19**. The one failure is
@@ -175,43 +176,9 @@ administration strip, placeholder text, and C-ID/CCN being unhandled. **Read the
 before touching the outline**; they are the kind of rule you only look up once you
 already suspect it, which is why the pointer is here.
 
-## Sam's three rulings of 2026-09-22
+## Standing notes
 
-⚠️ **TWO OF THESE THREE WERE ALREADY BUILT WHEN SAM RULED ON THEM (verified
-2026-09-22, open-asks sheet items 14-16).** They stayed on this list after the
-work landed, so the sheet carried them to him and he spent a ruling on each.
-
-- **① the statewide treatment — ALREADY SHIPPED.** `ccr_universe.js` draws the
-  second ring today, and its comment cites the ask by date: *"A statewide
-  exhibit wears a second ring (Sam, 2026-09-10: 'shown visibly on the sky') — a
-  mark, not a color, so it reads by day and by night; the word rides the label
-  and the card."* The word is on the label (`nd.sw` in the head line) and on the
-  card. Sam's ruling — a persistent mark on the node — describes what exists.
-- **② the `sierra_guidance` CHECK constraint — ALREADY ALIGNED.** Read live:
-  `sierra_guidance_surface_ck` allows `my-college · cobi-assistant · public ·
-  fact-sheet · memory-autogen · memory-briefing · gr-analysis · skyview-ask`.
-  There is no migration to run and no save failure to fix.
-- **③ the phone opening — DONE (S301, 2026-09-29).** See below.
-
-
-③ **The opening width on a phone — RULED "narrow" (Sam, 2026-09-22), DONE
-(S301, 2026-09-29).** Measured on the served page at 390×844 (`__ccrSkyAcross`,
-`skyWindow`): the stereographic scale is proportional to the canvas's width, so
-188° across drew 100 of the 117 islands in view with no stars, and cut 11 of 17
-names at the edges. Every island in view shows its stars at 75° and narrower,
-through a turn of the sky; 80° loses 10 of 43. Narrowing alone never fixed the
-names: about half ran past an edge at every width.
-
-So a phone (a viewport under 700px) opens at the desktop opening's SCALE, 65°
-across at 390px (31 of 31 with stars), and a name there is drawn whole or not at
-all. At 700px and wider the opening stays 188°. The test reads the viewport,
-because the canvas has not settled when the view resets (a tablet read 489px). Screenshots before and after: the S301
-session note. Mechanics: [`skyview_invariants`](../skyview_invariants.md).
-
-⚠️ **Measured, not changed:** a 768px tablet still opens at 188°, where the
-center islands sit below `NODE_ZOOM` (the scale there is about half the
-desktop's), and the desktop cuts 6 of 34 names at 188°. The phone rules would
-apply to both unchanged; neither was in Sam's ruling.
+**Sam's three rulings of 2026-09-22** (the statewide ring, the `sierra_guidance` constraint, the phone opening at 65°; all done by S301): verbatim in [`roadmap_archive_9`](../../roadmap_archive_9.md), *Moved from lanes/skyview-ccr-interface.md (S766 checkpoint)*.
 
 ⚠️ **"An emptied discipline stays DRAWN" is a BUILDER change, not a renderer
 tweak.** `build_islands()` walks `all_discs`, so an emptied discipline is absent
@@ -232,6 +199,13 @@ hover, Put back's hover and the pressed Night word; no route reaches those state
 `tests/ccr_skyview_first_light.test.js`.
 
 ## NEXT
+
+**IN FLIGHT (S766): mapping batch 1, `claude/s766-skyview-batch1`** (COBIx's blockers A to D): drop-target priority;
+staged moves persist, with an overlay of saved moves read from `kb_curation`; a C-ID or CCN course refuses a move,
+with the sidecar `prototype/ccr_universe_cid.json`; the `collegeKey` dedupe in `noteCourse`, which unlocks 2,644
+courses; and #4099's citation fixed to "Sam, 2026-12-02, 4:23 PM PT". It coordinates with #4101 (the C-ID pattern
+folds) before either merges. **Later batch** (COBIx's list): stale map ids, fold-in flags, dragging a cluster, the
+counts, CPL jump links, speed, and proximity.
 
 **The CCR list's UI pass (S378) left two items:** the Merge, Unify and worklist dialogs still paint about 90 inline hex colors in `unified_courses.js`, and the list's 15 column headers clip (*Commo*, *Memb*). Measure with `npm run a11y ccr-list ccr-list-dark` (the cobi sweep sees only the map).
 
