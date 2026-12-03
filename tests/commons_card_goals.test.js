@@ -62,10 +62,7 @@ function load(files) {
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
 async function settle() { for (let i = 0; i < 40; i++) await tick(); }
-/* The Colleges and catalogs, Programs and Courses data cards moved to the Collect bar's tabs (Sam, 2026-12-02, 3:30 PM
-   PT); their figures and goals are read there. */
-const BAR_TAB = { colleges: "catalogs", programs: "programs", "courses-data": "outlines" };
-const cardOf = (x, k) => BAR_TAB[k] ? x.d.getElementById("cmf-cbar-" + BAR_TAB[k]) : x.d.querySelector('.cmf-card[data-key="' + k + '"]');
+const cardOf = (x, k) => x.d.querySelector('.cmf-card[data-key="' + k + '"]');
 const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k + '"] .cmf-goal-sub[data-metric="' + metric + '"]');
 
 (async function () {
@@ -94,8 +91,7 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
 
   /* ── (G3) not measured yet ── */
   const nm = Array.from(x.d.querySelectorAll(".cmf-goal-nm"));
-  const nmWant = named.reduce((n, k) => n + (GOALS.cards[k].lines || []).filter((l) => l.not_measured).length, 0)
-    + Object.keys(GOALS.bar).reduce((n, k) => n + (GOALS.bar[k].lines || []).filter((l) => l.not_measured).length, 0);
+  const nmWant = named.reduce((n, k) => n + (GOALS.cards[k].lines || []).filter((l) => l.not_measured).length, 0);
   check("(G3) ⭐ every not_measured line draws, " + nmWant + " of them", nm.length === nmWant, nm.length);
   check("(G3) ⭐ each reads exactly \"not measured yet\", with no digit on its line", nm.every((li) => txt(li.querySelector(".cmf-goal-v")) === "not measured yet" && !/\d/.test(txt(li))),
     nm.filter((li) => !(txt(li.querySelector(".cmf-goal-v")) === "not measured yet" && !/\d/.test(txt(li)))).map(txt).join(" | "));
@@ -112,7 +108,7 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
   /* ── (G4) every metric is known ── */
   const known = x.w.CPL_COMMONS_FRONT.GOAL_METRICS || {};
   const missing = [];
-  named.map((k) => [k, GOALS.cards[k]]).concat(Object.keys(GOALS.bar).map((k) => ["bar/" + k, GOALS.bar[k]])).forEach(([k, G]) => (G.lines || []).forEach((l) => { if (!l.not_measured && !known[l.metric]) missing.push(k + ":" + l.metric); if (l.not_measured && l.metric) missing.push(k + ":" + l.metric + " (marked not measured)"); }));
+  named.forEach((k) => (GOALS.cards[k].lines || []).forEach((l) => { if (!l.not_measured && !known[l.metric]) missing.push(k + ":" + l.metric); if (l.not_measured && l.metric) missing.push(k + ":" + l.metric + " (marked not measured)"); }));
   check("(G4) ⭐ every measure the goals file names is one the page computes", !missing.length, missing.join(", "));
   const tba = Array.from(x.d.querySelectorAll(".cmf-goal-sub:not(.cmf-goal-nm)")).filter((li) => txt(li.querySelector(".cmf-goal-v")) === "TBA").map((li) => li.getAttribute("data-metric"));
   check("(G4) with the committed files, a measured line reads TBA only where a live read is needed (the Subjects confidence read)", tba.every((m) => m === "subject_pairs_90"), tba.join());
@@ -151,7 +147,7 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
 
   /* ── (G8) College Data Collection folded in ── */
   const col = cardOf(x, "colleges"), CD = J("kb/status/commons_data.json");
-  check("(G8) no College Data Collection card; its checks sit on the Collect bar's Catalogs and Outlines tabs", !cardOf(x, "cdc") && !!col.querySelector('.cmf-check[data-ref="cdc-catalogs"]') && !!cardOf(x, "courses-data").querySelector('.cmf-check[data-ref="cdc-outlines"]'));
+  check("(G8) no College Data Collection card; its checks sit on Colleges and catalogs", !cardOf(x, "cdc") && !!col.querySelector('.cmf-check[data-ref="cdc-catalogs"]') && !!col.querySelector('.cmf-check[data-ref="cdc-outlines"]'));
   const sw = CD.statewide || {};
   check("(G8) the Colleges headline is the catalogs collected, from the statewide file", sw.harvested == null || txt(col.querySelector(".cmf-big")) === sw.harvested.toLocaleString("en-US") + " of " + sw.colleges.toLocaleString("en-US"),
     txt(col.querySelector(".cmf-big")));

@@ -80,7 +80,7 @@ function withHunt() { const d = JSON.parse(JSON.stringify(FILES["kb/status/commo
   await front.M.boot(); await settle();
   check("(9) the front page itself carries no back link", !front.d.getElementById("cpl-back-needs"));
   // a tab opened from a Commons card carries it; the same tab from the side menu does not
-  const fromCard = front.d.querySelector('#cmf-cbar-programs a[href="#program-requirements/list"]');
+  const fromCard = front.d.querySelector('.cmf-card[data-key="programs"] .cmf-links a[href="#program-requirements/list"]');
   fromCard.dispatchEvent(new front.w.MouseEvent("click", { bubbles: true, cancelable: true }));
   await go(front, "#program-requirements/list");
   const pl = back(front, "program-requirements");
