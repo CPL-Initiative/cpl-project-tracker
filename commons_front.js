@@ -1323,13 +1323,17 @@
   }
   /* What a count of hunt rows is made of, by kind, largest first (COBIx on the Kinesiology doubt page, 2026-12-02: "86
      due for a recheck" named no source): "54 outline sites with no route, 27 with no reread to offer". */
-  var HUNT_KIND = { outline_source: "outline sites with no route", outline_reread: "outline sites with no reread to offer",
-    outline_read_fault: "outline reads with a fault", outline_verdict: "outline sites held by a verdict" };
+  /* Each kind as [one, many], so a count of one reads "1 outline site", never "1 outline sites" (S770). */
+  var HUNT_KIND = { outline_source: ["outline site with no route", "outline sites with no route"],
+    outline_reread: ["outline site with no reread to offer", "outline sites with no reread to offer"],
+    outline_read_fault: ["outline read with a fault", "outline reads with a fault"],
+    outline_verdict: ["outline site held by a verdict", "outline sites held by a verdict"] };
   function huntBreakdown(rows) {
     var n = {};
     rows.forEach(function (r) { n[r.kind] = (n[r.kind] || 0) + 1; });
     return Object.keys(n).sort(function (a, b) { return n[b] - n[a] || (a < b ? -1 : 1); }).map(function (k) {
-      return fmt(n[k]) + " " + (HUNT_KIND[k] || String(k).replace(/_/g, " "));
+      var w = HUNT_KIND[k];
+      return fmt(n[k]) + " " + (w ? w[n[k] === 1 ? 0 : 1] : String(k).replace(/_/g, " "));
     }).join(", ");
   }
   /* Every Priority List row names an owner and a recheck date (Sam, 2026-12-02, 3:31 AM PT: nothing waits without a
@@ -1387,7 +1391,9 @@
     if (HU && HU.rows > 0) add({ key: "hunts", pillar: "Collect", n: HU.rows, to: "#collect/hunts", recheck: HU.next || JOB_RECHECK,
       metric: plural(HU.rows, "source", "sources") + "; reading them frees " + plural(HU.frees, "course", "courses") + "; " + fmt(HU.due) + " due for a recheck" +
         (HU.due ? " (" + HU.dueBy + ")" : "") +
-        (HU.moved ? "; " + fmt(HU.moved) + " whose recheck passed with no outcome recorded, each with its cause, now set for " + (HU.movedTo ? ruledDay(HU.movedTo) : "TBA") + " (" + HU.movedBy + ")" : ""),
+        /* The row's recheck is the one date on it (S770: the line said "now set for Dec 9" beside a Dec 4 recheck); the
+           moved rows' own new dates stay on the view. */
+        (HU.moved ? "; " + fmt(HU.moved) + " whose recheck passed with no outcome recorded, each with its cause and a new recheck date on the view (" + HU.movedBy + ")" : ""),
       counted: "kb/status/collect_hunts.json (kb/_collect_hunts.py): one row per source COBI cannot read, each with its reason, the date found and a recheck date",
       first: HU.first ? HU.first.college + ": " + HU.first.reason + "." : "The first row on the view.",
       rule: "Per source: paste a URL, name a contact, say it needs a sign-in, or say there is no source.",
@@ -1413,8 +1419,11 @@
       counted: "kb/status/local_subject_titles.json with the saved decisions on top (commons_subjects.js); lightning round at #commons/subjects/rapid",
       first: "The first row on the view.", rule: "Per code: the local title from the college's own source, or not in catalog; the common subject code; or Not a subject.",
       holds: "Never fill a title from the M-ID or a course title." });
-    if (M.doubtN > 0) add({ key: "doubt", pillar: "Curate", n: M.doubtN, to: "#coci-lookup/list/doubt",
-      metric: plural(M.doubtN, "card", "cards") + " to rule on" + (M.doubtRuled ? "; " + doubtRuledTail(M) : ""),
+    /* The live overlay (S770): until main's rebuild takes the ruled cards off kb/ccr_doubt.json, a row whose cards were
+       all ruled live stays and reads "0 cards to rule on" with Sam's acts, as the doubt page reads "0 wait, 14 ruled".
+       Until the live read answers (or when it fails), the file's count names the file's build day. */
+    if (M.doubtN > 0 || (M.doubtRuled > 0 && M.doubtFile && M.doubtFile.length)) add({ key: "doubt", pillar: "Curate", n: M.doubtN, to: "#coci-lookup/list/doubt",
+      metric: plural(M.doubtN, "card", "cards") + " to rule on" + (M.doubtRuled ? "; " + doubtRuledTail(M) : "") + doubtAsOf(M),
       counted: "kb/ccr_doubt.json, less each card a person ruled on since (read live)",
       first: M.doubtFile && M.doubtFile[0] ? "Card " + M.doubtFile[0] + "." : "The first card on the view.",
       rule: "Per card: keep, move to another common subject, or not sure, with a reason.", holds: "A ruling never changes a college's local subject code." });
@@ -1484,7 +1493,7 @@
       LIGHTNING]).join("\n");
   }
   /* ── The Priority List (Sam, 2026-11-30, his calls of 6:12, 6:18 and 6:19 AM PT): the Jobs sidebar renamed, each job
-     a plain name with Detailed View beside it and Write a Bot Prompt under it. Detailed View opens the job's work in a
+     a plain name with Detailed View beside it and Prompt Bot under it. Detailed View opens the job's work in a
      bar at the foot of the page, filtered to what the job counts with its first item selected; a row's Open puts the
      row's panel beside the Priority List, and where the window cannot hold both, the list shrinks to its numbers. The
      place lives in the address: #commons/jobs/<n>[/view[/<item>[/panel[/<college>/<code>]]]], so a reload keeps it and
@@ -1566,7 +1575,7 @@
     if (JOBS_PICK.n > items.length) JOBS_PICK.n = 1;
     var rows = items.map(function (it, i) {
       var n = i + 1;
-      var write = el("button", { type: "button", cls: "cmn-word cmf-job-pick", "aria-label": "Write a Bot Prompt for " + it.name, text: "Write a Bot Prompt" });
+      var write = el("button", { type: "button", cls: "cmn-word cmf-job-pick", "aria-label": "Prompt Bot for " + it.name, text: "Prompt Bot" });   /* Sam, 2026-12-02: "Prompt Bot" */
       var fold = el("button", { type: "button", cls: "cmf-job-fold" });
       var dv = it.external ? null : el("button", { type: "button", cls: "cmn-word cmf-job-dv", "aria-label": "Detailed View: " + it.name, text: "Detailed View" });
       var view = it.external ? el("a", { cls: "cmf-job-x", href: it.to, target: "_blank", rel: "noopener", text: "Open a new tracker issue" })
@@ -1576,7 +1585,7 @@
       var card = jobCard(it);
       var li = el("li", { "data-job": it.key, "data-job-n": String(n), "data-pillar": it.pillar, "data-wave": it.wave ? "yes" : "no", "data-todo": it.todo || null }, [
         /* Each part is a block of its own, so the name and the metric never run together beside the list number
-           (Sam, 2026-11-29, on #3992): the title row (the disclosure, the name, Detailed View, Write a Bot Prompt), then
+           (Sam, 2026-11-29, on #3992): the title row (the disclosure, the name, Detailed View, Prompt Bot), then
            the metric, then the tags. Collapsed hides the cmf-job-more parts by class; they stay in the DOM. */
         el("div", { cls: "cmf-job-name" }, [fold, el("span", { cls: "cmf-job-t", text: it.name }), dv ? " " : null, dv, " ", write].filter(Boolean)),
         el("div", { cls: "cmf-job-m cmf-job-more", text: it.metric }),
@@ -1609,6 +1618,7 @@
     var it = JOBS.items[n - 1], li = jobRow(n);
     if (!it) return;
     if (open) JOBS_OPEN.keys[it.key] = true; else delete JOBS_OPEN.keys[it.key];
+    if (!open && PL.prompt === n) closePrompt(false);   /* collapsing a row closes a prompt open under it (S770) */
     if (li) shutRow(li, it, !open);
     allLabel();
   }
@@ -1633,7 +1643,7 @@
     });
     markJob();
   }
-  /* Write a Bot Prompt: the prompt opens under its own row, is copied, and a status line always says where it goes. */
+  /* Prompt Bot: the prompt opens under its own row, is copied, and a status line always says where it goes. */
   function drawPrompt(n) {
     var it = JOBS.items[n - 1], li = jobRow(n);
     var old = document.getElementById("cmf-prompt");
@@ -1712,7 +1722,7 @@
     if (it.key === "catalogs" && C) return C.catalogs.stuckList.map(college);
     if (it.key === "stuck" && C) return C.outlines.stuckList.map(college);
     if (it.key === "terms") return N.term.wanted.map(function (t) { return { key: t, label: t, sub: "Hand over this term's course file on the Courses data card.", href: null }; });
-    if (it.key === "doubt" && M.doubtFile) return M.doubtFile.map(function (id) { return { key: id, label: id, sub: "", href: "#coci-lookup/list/doubt" }; });
+    if (it.key === "doubt" && M.doubtFile) return M.doubtFile.filter(function (id) { return !M.doubtIds || M.doubtIds[id]; }).map(function (id) { return { key: id, label: id, sub: "", href: "#coci-lookup/list/doubt" }; });
     return [{ key: it.key, label: it.first, sub: "What you can rule on: " + it.rule, href: it.to && it.to.charAt(0) === "#" ? it.to : null }];
   }
   function barHost() {
@@ -2207,9 +2217,13 @@
     if (!M.doubtFile) return Promise.resolve(null);
     var key = anonKey();
     if (!key) return Promise.reject(new Error("COBI could not be reached from this page"));
+    /* The same headers the doubt page sends (coci_lookup.js loadRulings): apikey and Authorization, so both pages read
+       the rulings the same way (S770). */
+    var S = window.CPL_SESSION, base = S && typeof S.authHeaders === "function" ? S.authHeaders() : null;
     var url = DOUBT.url + "?select=course_id,value,reviewed_at&field=eq." + DOUBT.field + "&course_id=like." + encodeURIComponent(DOUBT.prefix) + "%25&order=course_id.asc";
     function page(from, acc) {
-      return fetch(url, { headers: { "apikey": key, "Range-Unit": "items", "Range": from + "-" + (from + DOUBT.page - 1) } })
+      var h = { "apikey": key, "Authorization": (base && base.Authorization) || "Bearer " + key, "Range-Unit": "items", "Range": from + "-" + (from + DOUBT.page - 1) };
+      return fetch(url, { headers: h })
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
         .then(function (rows) { rows = rows || []; acc = acc.concat(rows); return rows.length < DOUBT.page ? acc : page(from + DOUBT.page, acc); });
     }
@@ -2235,6 +2249,21 @@
       });
       return { left: left, ruled: M.doubtFile.length - left.length, last: last, each: each, acts: acts };
     });
+  }
+  /* The doubt count's source while no live read has answered: the file, as of its build. */
+  function doubtAsOf(M) {
+    if (M.doubtRuled != null) return "";
+    var built = M.doubtBuilt ? " built " + builtDay(M.doubtBuilt) : "";
+    return " (as of the list" + built + ")";   /* the live read's answer redraws the row without it */
+  }
+  /* A build stamp in UTC read as Sam's day, M-D-YY in Pacific time (06:41Z on Dec 3 is 12-2-26). */
+  function builtDay(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return actDay(iso);
+    try {
+      var f = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "2-digit", month: "numeric", day: "numeric" }).format(d);
+      return f.replace(/\//g, "-");
+    } catch (e) { return actDay(iso); }
   }
   function setDoubt(M, ids) {
     M.doubtIds = {}; ids.forEach(function (id) { M.doubtIds[id] = true; });
@@ -3957,7 +3986,7 @@
       M.laOutlines = laOutlines(r[9]);
       M.elumenGuest = elumenGuest(r[9], r[1]);
       /* Fixes owed reads the doubt list itself, so a carried ruling takes its card off Jobs (owedNow). */
-      if (r[8] && Array.isArray(r[8].cards)) { M.doubtFile = r[8].cards.filter(function (c) { return c && c.id; }).map(function (c) { return c.id; }); setDoubt(M, M.doubtFile); M.doubtN = r[8].cards.length; }
+      if (r[8] && Array.isArray(r[8].cards)) { M.doubtFile = r[8].cards.filter(function (c) { return c && c.id; }).map(function (c) { return c.id; }); setDoubt(M, M.doubtFile); M.doubtN = r[8].cards.length; M.doubtBuilt = r[8].generated_at || null; }
       /* The rulings the build already filed (settled) stay Sam's acts on the doubt job, so its marker never waits on a
          live read and never leaves when the file is rebuilt (Sam, 2026-12-03, 5:58 AM PT). */
       M.doubtSettled = r[8] && Array.isArray(r[8].settled) ? r[8].settled.filter(function (x) { return x && x.id && x.at; }) : [];

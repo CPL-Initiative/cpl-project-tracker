@@ -6,7 +6,7 @@
 // commons_ruled_marker.test.js's HELD_FIX fails here.
 //   (A1) ⭐ the doubt list item shows "Sam acted on this 12-2-26" from kb/ccr_doubt.json settled (KINE M1656, M1806),
 //        with no live read needed; every earlier settled ruling sits in the collapsed "Earlier actions";
-//   (A2) ⭐ its Write a Bot Prompt opens its acts with "Sam acted on this 12-2-26" and asks only the next need;
+//   (A2) ⭐ its Prompt Bot opens its acts with "Sam acted on this 12-2-26" and asks only the next need;
 //   (A3) ⭐ the Subjects card shows "Sam acted on this 12-1-26" from kb/reference/rulings_waiting.json, held job absent;
 //   (A4) ⭐ a held-exhibit-title save marks the exhibit item and the Exhibit titles card on its date;
 //   (A5) the general guard: every job or card a durable record names an act for renders the marker.

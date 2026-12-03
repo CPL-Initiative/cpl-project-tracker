@@ -13,7 +13,7 @@
 //        in-page job carries Detailed View, which opens its bar on the front page (#commons/jobs/<n>/view/<item>) with
 //        the first item selected, and never sends the address to the job's view; an external job carries none;
 //   (J5) ⭐ the November 19 constants (859 rule rows, 25,984 ACE rows) never appear on the Jobs list;
-//   (J6) ⭐ Write a Bot Prompt writes the job's prompt under its own row (the job, the metric, how it was counted, where
+//   (J6) ⭐ Prompt Bot writes the job's prompt under its own row (the job, the metric, how it was counted, where
 //        to start, what Sam can rule on, what holds), copies it, says "Copied, paste it into the Subjects bot", offers
 //        Open Subjects bot from kb/reference/cobi_area_bots.json, and names the actor COBI, never an internal name;
 //        Next job closes it and lands on the next row;
@@ -154,12 +154,12 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
   check("(J5) the constants still stand on their cards as dated figures", /25,984/.test(txt(x.d.querySelector('.cmf-card[data-key="cr"]'))));
 
   /* ── the note for COBI ── */
-  check("(J6) the row's button reads Write a Bot Prompt", txt(held.querySelector(".cmf-job-pick")) === "Write a Bot Prompt" && !/\bNote\b|Copy the note/.test(txt(x.d.getElementById("cmf-jobs-list"))));
+  check("(J6) the row's button reads Prompt Bot", txt(held.querySelector(".cmf-job-pick")) === "Prompt Bot" && !/\bNote\b|Copy the note/.test(txt(x.d.getElementById("cmf-jobs-list"))));
   click(x, held.querySelector(".cmf-job-pick"));
   await settle();
   const note = txt(x.d.getElementById("cmf-note")), nh = txt(x.d.getElementById("cmf-note-h"));
   check("(J6) ⭐ the prompt box is inside the numbered row, not in a sibling column", held.contains(x.d.getElementById("cmf-prompt")) && !x.d.querySelector(".cmf-jobs-cols, .cmf-notebox"));
-  check("(J6) ⭐ Write a Bot Prompt writes the job's prompt: job, metric, view, count, start, ruling, holds", nh === "Bot prompt for job 1"
+  check("(J6) ⭐ Prompt Bot writes the job's prompt: job, metric, view, count, start, ruling, holds", nh === "Bot prompt for job 1"
     && /^COBI, lightning round: job 1 of \d+ on CPL Commons \(Curate\)\./.test(note) && note.indexOf("Job: " + NAME + ".") > 0
     && /Metric: 2 local codes; a decision frees 4 courses for an M-ID\./.test(note) && /View: https:\/\/cpl-initiative\.github\.io\/cpl-project-tracker\/#commons\/subjects\/held/.test(note)
     && /How it was counted: kb\/status\/held_subject_codes\.json/.test(note) && /Start with: First row a decision frees: RT at Ohlone College\./.test(note)
@@ -172,7 +172,7 @@ const click = (x, el) => { const e = new x.w.MouseEvent("click", { bubbles: true
     && !!x.d.querySelector('a[href="grokbot://app/v1/agent?id=fc69e60c-acc4-43ab-a643-bdcb91bc21f2"]') && !bot.hasAttribute("target"), bot && bot.outerHTML);
   check("(J6) the prompt box has a close × named Close", x.d.getElementById("cmf-prompt-close").getAttribute("aria-label") === "Close" && txt(x.d.getElementById("cmf-prompt-close")) === "×");
   click(x, x.d.getElementById("cmf-prompt-close"));
-  check("(J6) ⭐ closing the prompt returns focus to Write a Bot Prompt on that row", !x.d.getElementById("cmf-prompt") && x.d.activeElement === held.querySelector(".cmf-job-pick"));
+  check("(J6) ⭐ closing the prompt returns focus to Prompt Bot on that row", !x.d.getElementById("cmf-prompt") && x.d.activeElement === held.querySelector(".cmf-job-pick"));
   click(x, held.querySelector(".cmf-job-pick")); await settle();
   click(x, x.d.getElementById("cmf-note-next"));
   check("(J6) ⭐ Next job closes the prompt, selects the second job, opens nothing, and lands on its row",

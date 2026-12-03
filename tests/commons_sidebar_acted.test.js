@@ -2,14 +2,15 @@
 // (Sam, 2026-12-03, 7:52 AM PT; his Dec 2 3:20 PM PT ruling: the latest action shows with the item collapsed).
 // Booted over the REAL committed files, then with live rows ruling every card on kb/ccr_doubt.json, the state of
 // Dec 3 once Sam ruled the last 14 doubt cards (commons_acted_durable.test.js never boots it). No HELD_FIX.
-//   (S1) ⭐ the doubt row leaves the list once every card is ruled;
+//   (S1) ⭐ with every card ruled live, the doubt row reads 0 cards to rule on with Sam acted on this 12-3-26 (S770: it
+//        stays until main's rebuild empties kb/ccr_doubt.json, as the doubt page reads "0 wait, 14 ruled");
 //   (S2) ⭐ the titles row shows "Sam acted on this 12-1-26" from its Subjects card, 30 earlier in Earlier actions;
 //   (S3) ⭐ every row whose card holds acts renders the marker, and every row whose card holds none renders none;
 //   (S4) the Courses card shows "Sam acted on this 12-3-26";
-//   (S5) Write a Bot Prompt sits on the title row, after Detailed View;
+//   (S5) Prompt Bot sits on the title row, after Detailed View;
 //   (S6) ⭐ the sb opens collapsed: details hidden (never removed), the acted lead visible, Earlier actions closed;
 //   (S7) ⭐ Collapse all after expanding two rows collapses every row and closes the prompt; it then reads Expand all;
-//   (S8) ⭐ Detailed View, Write a Bot Prompt and Next job each expand their row; a redraw keeps an expanded row open;
+//   (S8) ⭐ Detailed View, Prompt Bot and Next job each expand their row; a redraw keeps an expanded row open;
 //   (S9) a hash naming a job (#commons/jobs/<n>) opens with that row expanded;
 //   (S10) the sb has no .cmf-jobs-sub and no "What blocks the next wave first" sentence.
 // Run from repo root: `npm test` (or `node tests/commons_sidebar_acted.test.js`).
@@ -88,8 +89,12 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
   const toggle = (li) => li.querySelector("button.cmf-job-fold");
 
   // (S1)
-  check("(S1) ⭐ with every doubt card ruled live, the doubt row is gone from the list", DOUBT.cards.length > 0 && rows().length > 0 && !job(x, "doubt"),
-    rows().map((li) => li.getAttribute("data-job")).join());
+  const dRow = job(x, "doubt"), dLead = lead(dRow && dRow.querySelector(".cmf-job-acted"));
+  check("(S1) ⭐ with every doubt card ruled live, the doubt row reads 0 cards to rule on", DOUBT.cards.length > 0 && !!dRow
+    && metric(x, "doubt").indexOf("0 cards to rule on; Sam acted on " + DOUBT.cards.length + " more:") === 0 && metric(x, "doubt").indexOf("as of the list") < 0,
+    metric(x, "doubt") || rows().map((li) => li.getAttribute("data-job")).join());
+  check("(S1) ⭐ …with Sam acted on this 12-3-26 on its collapsed row", dLead.indexOf("Sam acted on this 12-3-26:") === 0, dLead);
+  check("(S1) the Courses card's in-doubt figure reads 0 at once", x.w.CPL_COMMONS_FRONT && (function () { const c = card(x, "courses"); return c && !/\b14 in doubt\b/.test(txt(c)); })(), txt(card(x, "courses")).slice(0, 300));
 
   // (S2)
   const W = RULINGS.rulings, wDates = W.map((e) => e.date).sort();
@@ -124,9 +129,9 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
   const first = rows()[0];
   const nm = first && first.querySelector(".cmf-job-name");
   const kids = nm ? Array.from(nm.children).map((c) => c.className) : [];
-  check("(S5) Write a Bot Prompt sits in the title row after Detailed View, and not among the tags",
+  check("(S5) Prompt Bot sits in the title row after Detailed View, and not among the tags",
     rows().every((li) => li.querySelector(".cmf-job-name > button.cmf-job-pick") && !li.querySelector(".cmf-job-tags .cmf-job-pick")
-      && /^Write a Bot Prompt for /.test(li.querySelector(".cmf-job-pick").getAttribute("aria-label")))
+      && /^Prompt Bot for /.test(li.querySelector(".cmf-job-pick").getAttribute("aria-label")))
       && kids.indexOf("cmn-word cmf-job-pick") > kids.indexOf("cmn-word cmf-job-dv"), kids.join(" , "));
 
   // (S6)
@@ -170,7 +175,7 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
     !shut(job(x, dvKey)) && rows().filter((li) => li.getAttribute("data-job") !== dvKey).every(shut), rows().map((li) => li.getAttribute("data-job") + ":" + shut(li)).join());
   const w2 = rows()[2] || rows()[rows().length - 1];
   if (w2) click(x, w2.querySelector(".cmf-job-pick")); await settle();
-  check("(S8) Write a Bot Prompt expands its row", !shut(job(x, w2.getAttribute("data-job"))));
+  check("(S8) Prompt Bot expands its row", !shut(job(x, w2.getAttribute("data-job"))));
   const nb = x.d.getElementById("cmf-note-next");
   if (nb) click(x, nb); await settle();
   const nx = x.d.querySelector("#cmf-jobs-list > li.cmf-job-on");
