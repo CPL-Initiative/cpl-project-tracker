@@ -1327,7 +1327,8 @@
   var HUNT_KIND = { outline_source: ["outline site with no route", "outline sites with no route"],
     outline_reread: ["outline site with no reread to offer", "outline sites with no reread to offer"],
     outline_read_fault: ["outline read with a fault", "outline reads with a fault"],
-    outline_verdict: ["outline site held by a verdict", "outline sites held by a verdict"] };
+    outline_verdict: ["outline site held by a verdict", "outline sites held by a verdict"],
+    outline_index: ["public outline site awaiting its course index", "public outline sites awaiting their course index"] };
   function huntBreakdown(rows) {
     var n = {};
     rows.forEach(function (r) { n[r.kind] = (n[r.kind] || 0) + 1; });

@@ -116,6 +116,23 @@ check("6 an SLO heading starts its own line: a catalog menu item and a sentence 
                           "methods of evaluation which may include the following activities: term projects.") is None
       and cor.slo_snippet("DE Modality Limit: 21\nStudent Learning Outcomes\nAnalyze, diagnose and apply safe and "
                           "efficient methods for repairing auto body collision damage.") is not None)
+check("6 an Objectives heading with its 'Upon successful completion' lead-in is no SLO (Butte report 213, S770)",
+      cor.slo_snippet("Units: 3.0\nObjectives\nUpon successful completion of this course, the student should be able to: "
+                      "explain the principles of cell biology and apply them in the laboratory setting.") is None
+      and cor.slo_snippet("Objectives\nDescribe the cell.\nStudent Learning Outcomes\nUpon successful completion of this "
+                          "course, the student will be able to analyze cell structures and explain their functions.") is not None)
+check("6 a stored snippet that is an Objectives heading and its lead-in printed no SLOs; an outcomes heading did (S770)",
+      cor.objectives_lead_in("atural resources industries. Objectives Upon successful completion of this course, the student")
+      and cor.objectives_lead_in(".00 108.00 Measurable Objectives: Upon completion of this course, the student should")
+      and cor.objectives_lead_in("Specific Course Objectives Objective Upon successful completion of the course, the")
+      and not cor.objectives_lead_in("Student Learning Outcomes Upon successful completion of this course, students should "
+                                     "be able to: Course Objectives Identify and assess")
+      and not cor.objectives_lead_in("Student Learning Outcomes Objectives Upon completion of the course")
+      and not cor.objectives_lead_in(None)
+      and cor.row_for("Butte College", [{"system": "curriqunet", "url": "https://butte.curriqunet.com/", "access": "public",
+                                         "outline": {"verdict": "outline_with_slos", "url": "u",
+                                                     "slo": "Objectives Upon successful completion of this course, the student"}}],
+                      [], [])["cor_prints_slos"] is False)
 dash_pw = dict(dash, title="Dashboard", body="Log in to continue. Course Outline Reports",
                html='<input type="password" name="p">')
 check("6 a curriQunet dashboard with a sign-in form beside public outline reports reads public; one without them, sign_in",

@@ -36,6 +36,8 @@ from datetime import date
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import _course_outline_census as CENSUS  # noqa: E402  (objectives_lead_in, S770)
 SYSTEMS = {"curriqunet", "curricunet", "elumen", "coursedog", "courseleaf_cim", "kuali", "webcms", "none_found"}
 ACCESS = {"public", "sign_in", "refused", "unreached", "not_found"}
 OPENED = {"outline_with_slos", "slos", "outline"}
@@ -85,6 +87,8 @@ def fields(row: dict, run: str) -> dict:
     # Known only where an outline or a course page was read: true when it printed
     # outcomes, false when an outline printed none, null where none was reached.
     slos = True if verdict in ("outline_with_slos", "slos") else False if verdict == "outline" else None
+    if slos and CENSUS.objectives_lead_in(row.get("cor_slo")):
+        slos = False   # an Objectives heading read as SLOs (S770: Butte's report 213)
     if verdict in OPENED:
         access = "public"
     elif verdict in ("sign_in", "refused", "unreached"):
