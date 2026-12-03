@@ -108,6 +108,6 @@ review has read the SQL and posted No blockers on the head. No person or session
    replace the hold test with a migration PR that merges on No blockers. Keep the funding-to-colleges hold exactly.
    Leave the safety nets in `scripts/supabase_migrate.py` (#4045) alone. CI plumbing: full `npm test` first.
 2. In that PR (or the next checkpoint) fix the `commons` lane's Butte line the same way.
-3. Open the Butte PR once main is green; no "Sam merges by hand" on it.
+3. Open the Butte PR once main is green; no "Sam merges by hand" on it. Its full `npm test` passed locally at 21:1xZ on Dec 3 (exit 0, no FAIL), so it needs only a rerun if main moved.
 4. #4136: leave it alone (full-mode run 47200357475; COBIx starts the sweep when it passes).
 5. #4106: merge main into it and fix only the conflict.
