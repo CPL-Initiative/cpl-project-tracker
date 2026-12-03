@@ -1,12 +1,12 @@
 {
  "_about": "The CER procedures run (kb/_cer_procedures.py): what each procedure settled and held, and the titles that need a person. A pre-fill no reason holds saves under its procedure (Open Asks Sheet 94 card 2); a held one pre-fills the tab and waits for a person.",
- "_generated_at": "2026-12-02T05:03:49Z",
+ "_generated_at": "2026-12-03T09:31:00Z",
  "procedures_hash": "75e72fb99f8c",
- "queue": 12,
+ "queue": 9,
  "saved_not_folded": 0,
- "waiting": 12,
- "proposed": 10,
- "needs_you_count": 7,
+ "waiting": 9,
+ "proposed": 6,
+ "needs_you_count": 9,
  "not_yet_asked": 0,
  "fold_held": 0,
  "procedures": [
@@ -21,14 +21,9 @@
     "words": "it would be helpful to have a procedure that pre-seeds the common exhibit titles and issuing agencies -- all the APs should be an easy win, right?",
     "skill": "Rule 5d"
    },
-   "settled": 3,
-   "held": 2,
-   "sample": [
-    [
-     "AP Physics",
-     "AP Physics"
-    ]
-   ]
+   "settled": 0,
+   "held": 3,
+   "sample": []
   },
   {
    "id": "statewide-catalog",
@@ -116,18 +111,9 @@
     "words": "Sam's Cx procedure: CCN title, then C-ID, then the course's own title",
     "skill": "Rule 5c"
    },
-   "settled": 3,
-   "held": 2,
-   "sample": [
-    [
-     "FIRETEC 1: Emergency Services HSA",
-     "Principles of Emergency Services"
-    ],
-    [
-     "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA",
-     "Principles of Fire and Emergency Services Safety & Survival"
-    ]
-   ]
+   "settled": 0,
+   "held": 3,
+   "sample": []
   },
   {
    "id": "high-school-rop",
@@ -157,7 +143,7 @@
     "also": "Open Asks Sheet 39 card 2 (2026-10-05): the OSHA issuer's name across the CER"
    },
    "settled": 0,
-   "held": 0,
+   "held": 1,
    "sample": []
   },
   {
@@ -216,7 +202,7 @@
     "words": "Many exhibits use I, II, III and I skipped adjusting some of those to 1,2,3 for consistency.",
     "skill": "Rule 5h"
    },
-   "settled": 1,
+   "settled": 0,
    "held": 0,
    "sample": []
   },
@@ -231,7 +217,7 @@
     "words": "look for beginning labels that should be elementary (our canonical term for 1,2 or 1A,1B and intermediate should be often 2,3 or 2A,2B",
     "skill": "Rule 5h"
    },
-   "settled": 1,
+   "settled": 0,
    "held": 0,
    "sample": []
   },
@@ -262,7 +248,7 @@
     "skill": null
    },
    "settled": 0,
-   "held": 2,
+   "held": 3,
    "sample": []
   },
   {
@@ -275,33 +261,24 @@
     "date": "2026-10-18",
     "words": "have you classify and complete common exhibit titles"
    },
-   "settled": 2,
-   "held": 7,
-   "sample": [
-    [
-     "Credit by Exam: Elementary American Sign Language I",
-     "Elementary American Sign Language 1"
-    ],
-    [
-     "DRE Real Estate Salesperson License (Post Jan. 2024)",
-     "California Real Estate Salesperson License"
-    ]
-   ]
+   "settled": 0,
+   "held": 9,
+   "sample": []
   }
  ],
  "classifier_run": {
   "calls": 1,
   "answered": 1,
   "errors": [],
-  "cost_usd": 0.44,
+  "cost_usd": 0.4,
   "spend": {
-   "estimate_usd": 5.85,
+   "estimate_usd": 5.83,
    "limit_usd": 40.0,
    "calls_priced": 1,
-   "asked": 9,
+   "asked": 2,
    "remaining": 0,
    "ceiling_usd": 40.0,
-   "charge_usd": 0.43966,
+   "charge_usd": 0.40056,
    "in_flight_usd": 0.0,
    "stopped": false,
    "sent": 1,
@@ -388,6 +365,19 @@
    ]
   },
   {
+   "raw_title": "Industry Training Evidence for VWT 45",
+   "why": "the classifier's title has a course code left in",
+   "proposal": {
+    "title": "Viticulture and Winery Technology (VWT 45)",
+    "issuer": "California Community Colleges",
+    "confidence": 0.4,
+    "note": "The title names only a Las Positas course code (VWT, Viticulture and Winery Technology) and no industry credential, so it falls back to discipline plus code. A COCI lookup of LPC VWT 45 should supply the real course title. The issuer is a guess: the exhibit is typed Industry Certification but names no outside issuer, so the CCC default is used pending review."
+   },
+   "colleges": [
+    "Las Positas College"
+   ]
+  },
+  {
    "raw_title": "Linux Operating System and Apache Web Server - CompTIA",
    "why": "the classifier is unsure (0.72)",
    "proposal": {
@@ -395,6 +385,19 @@
     "issuer": "CompTIA",
     "confidence": 0.72,
     "note": "A CompTIA industry cert on Linux most plausibly means Linux+. The Apache Web Server wording is not a CompTIA exam name, so this needs review."
+   },
+   "colleges": [
+    "Southwestern College"
+   ]
+  },
+  {
+   "raw_title": "OSHA Hazardous Waste Operations 40-hour",
+   "why": "the classifier is unsure (0.82)",
+   "proposal": {
+    "title": "Hazardous Waste Operations and Emergency Response (HAZWOPER)",
+    "issuer": "U.S. Occupational Safety and Health Administration (OSHA)",
+    "confidence": 0.82,
+    "note": "The 40-hour HAZWOPER course is the standard initial training, so the row joins the base HAZWOPER house family. A reviewer may instead prefer the '— Initial' family variant."
    },
    "colleges": [
     "Southwestern College"

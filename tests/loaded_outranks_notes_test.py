@@ -123,7 +123,7 @@ def lv(of, slo, obj, link):
 FIX = [  # (id, name, slug, live)
     (1, "San Diego College of Continuing Education", "san_diego_of_continuing_education", lv(267, 0, 191, True)),
     (2, "Santa Barbara City College", "santa_barbara_city", lv(1397, 0, 0, False)),
-    (3, "Mt. San Antonio College", "mt_san_antonio", lv(1458, 917, 0, True)),
+    (3, "Mt. San Antonio College", "mt_san_antonio", lv(1458, 917, 0, False)),
     (4, "Antelope Valley College", "antelope_valley", lv(620, 612, 613, True)),
     (5, "East Los Angeles College", "east_los_angeles", lv(816, 587, 593, False)),
     (6, "Berkeley City College", "berkeley_city", lv(346, 183, 183, True)),
@@ -158,9 +158,11 @@ check("⭐ GUARD: on_file takes the scheduler's done test: every Active course c
       g("Norco College") == "on_file" and g("Riverside City College") == "on_file_gap"
       and row("Riverside City College")["gap"] == 108, (g("Norco College"), g("Riverside City College")))
 mts = row("Mt. San Antonio College")
-check("⭐ Mt. San Antonio stays in Sam's group with its live figures and an outcome-not-recorded note",
-      g("Mt. San Antonio College") == "sam" and mts.get("figures") == "SLOs 917 of 1,458 Active; objectives 0."
-      and mts.get("note", "").endswith(LO.PAST_WORDS), mts)
+# Group G's rule is met for Mt. SAC (Pedro's WebCMS extract was the hand-over, #4096; the SLO fetch is COBI's), so it
+# left kb/cor_routes.json and falls to its derived group: SLOs loaded and no registry link (COBIx on #4096).
+check("⭐ Mt. San Antonio, out of Sam's group, falls to its derived group with its live gap and no objectives",
+      g("Mt. San Antonio College") == "on_file_no_link" and "left" not in mts and "figures" not in mts
+      and mts.get("note") == "541 Active-program courses still without SLOs. No objectives on file.", mts)
 nexts = [gr.get("next") or "" for gr in out["groups"]]
 check("no next sentence says none loaded yet or load the reader", not any(re.search(r"none loaded yet|load the reader", n, re.I) for n in nexts),
       [n for n in nexts if re.search(r"none loaded yet|load the reader", n, re.I)])
