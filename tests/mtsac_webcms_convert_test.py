@@ -226,8 +226,8 @@ def _():
                                "Antonio College' and read_run = %s;" % RUN)
 
 
-@check("hunt rows tell the current story: the WebCMS ask is retired, Mt. SAC's reread row names the SLO fetch, and the "
-       "compare wait frees 6 M-IDs")
+@check("hunt rows tell the current story: the WebCMS ask is retired, Mt. SAC's reread row names the SLO fetch, the "
+       "compare wait frees 6 M-IDs, and Mt. SAC has left Sam's group in kb/cor_routes.json")
 def _():
     hunts = _mod("collect_hunts", "kb/_collect_hunts.py")
     doc = hunts.build(ROOT)
@@ -243,7 +243,7 @@ def _():
     assert "hunt-courses-mtsac-slo-fetch" not in keys, "a rewording seed is no row of its own"
     routes = json.load(open(os.path.join(ROOT, "kb", "cor_routes.json")))
     note = [c for g in routes["groups"] for c in g.get("colleges") or [] if c["college"] == "Mt. San Antonio College"]
-    assert note and "#4096" in note[0]["note"] and "no objectives on file" not in note[0]["note"]
+    assert not note, "group G's rule is met (the extract was the hand-over; the SLO fetch is COBI's): Mt. SAC is derived"
 
 
 def main():

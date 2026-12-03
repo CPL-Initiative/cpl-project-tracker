@@ -9,7 +9,6 @@
     { "id": "sam", "letter": "G", "title": "Sam is on these",
       "next": "Sam asks each college or district himself. Nothing for COBI to do until he hands over a file or a link.",
       "colleges": [
-        { "college": "Mt. San Antonio College", "note": "Objectives are on file from Pedro's WebCMS extract of 2,123 official outlines, delivered 2026-12-02 (#4096). Its SLOs come from its SLO pages (mtsac.edu/slo), fetched from each outline's link, and load as their own pull request.", "source": "Sam, 2026-11-29 spec, G; Pedro's WebCMS extract, 2026-12-02 (#4096)", "on": "2026-12-02" },
         { "college": "Cypress College", "note": "North Orange district; Sam is trying it himself.", "source": "Sam, 2026-11-29 spec, G", "on": "2026-11-29" },
         { "college": "Fullerton College", "note": "North Orange district; Sam is trying it himself.", "source": "Sam, 2026-11-29 spec, G", "on": "2026-11-29" },
         { "college": "North Orange Continuing Education", "note": "North Orange district; Sam is trying it himself.", "source": "Sam, 2026-11-29 spec, G", "on": "2026-11-29" } ] },
