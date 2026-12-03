@@ -1,7 +1,7 @@
 ---
 title: CI and merge machinery — Decisions & Lessons
 date: 2026-12-01
-prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061]
+prs: [4011, 4027, 4028, 4032, 4042, 4043, 4045, 4046, 4047, 4048, 4052, 4053, 4054, 4056, 4058, 4061, 4138, 4139, 4144]
 tags: [lessons, ci, merge, branch-policy, cobix, testing, migrations]
 artifacts:
   - .github/workflows/js-tests.yml
@@ -157,3 +157,26 @@ checkpoint: #4061 (PR 18, main merged, waiting on its verdict), #4057 (PR S, dra
   fixed by dropping it first, with a two-loads-in-one-session test.
 - **One shared `.apply` makes every migration PR collide.** #4060, #4061 and #4057 each need it the same day; the
   plan's PR 19 (a per-file `-- apply-on-merge` marker) ends that.
+
+
+## S771 (SkyDibbler, 2026-12-03): migration PRs merge on the check, a trigger that never starts, the token's Workflows permission
+
+Sam's session; the merges were the COBIx workflow's.
+
+**What landed.** #4138 (`scripts/cobix_merge.py` drops its `kb/migrations/` hold: a migration PR merges on COBIx's
+No blockers, Sam, 2026-12-03, 12:59 PM PT; the funding-to-colleges hold stays), #4139 (`cobix-merge.yml` gains
+`pull_request_target: types: [ready_for_review]`), #4144 (this doc's pointer: S760's migration hand merge is
+superseded), and through the workflow #4106, #4141 (Butte), #4142 and #4143.
+
+**Lessons.**
+
+- **`pull_request_target` on `ready_for_review` ends in `startup_failure`, zero jobs, every run** (relayed after
+  3:26 PM PT). The workflow file parsed and its tests passed; only a live event shows a trigger that never starts. The
+  fix in flight: a relay workflow on `pull_request` that hands off through `workflow_run`
+  (`claude/cobix-ready-relay`). Until it lands, a PR leaving draft waits for the next sweep.
+- **A merge token needs the Workflows permission for any PR that edits `.github/workflows/*`.** The sweeps of #4142
+  failed until Sam added it to `MERGE_BOT_TOKEN` (3:26 PM PT); contents and pull-requests write are not enough.
+- **Two migration PRs share `kb/migrations/.apply`, so the second needs a main merge.** #4140 conflicted with the Butte
+  migration #4141 on that one line and took `main` in (head `1148b29c`); a real conflict, so the re-merge was due.
+- **A new committed `kb/reference` file needs its `pages_allowlist` line** in the same PR, or main's full set fails.
+

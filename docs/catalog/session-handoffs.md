@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-720 document(s).
+721 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 772 | [Session 772 handoff (from S771 SkyDibbler, 2026-12-03: job 6 saves, migration merges, noncredit chip A)](../session_772_handoff.md) | 2026-12-03 |
 | 771 | [Session 771 handoff (from S770 SkyNumbat, 2026-12-03: the doubt overlay, the merge workflow, Butte outlines, fixing main)](../session_771_handoff.md) | 2026-12-03 |
 | 770 | [Session 770 handoff (from S769 SkyKowari, 2026-12-03: the acted marker, Collect keeps its cards, Kinesiology job 7)](../session_770_handoff.md) | 2026-12-03 |
 | 768 | [Session 768 handoff (from S767 SkyNumbat, 2026-12-03: SkyView batch 1 merged, the false Citrus copies dropped, S766's checkpoint fixed)](../session_768_handoff.md) | 2026-12-03 |

@@ -123,3 +123,24 @@ apply to both unchanged; neither was in Sam's ruling.
 
 - 2026-12-01 (S760 SkyFulmar, Sam's plain session, full checkpoint): #4042 (main green: a missed census day no longer blanks the widget's pace), #4044, #4045 (the migrate runner's nets), #4036, #4035, #4008, #4043 (fast set, merge bot, red-main stop), #4037, #4046 (CLAUDE.md 57,197 bytes) merged; #4047 (the Commons data built on main) and #4048 open, S759's four load PRs waiting on #4047. Lanes `commons`, `program-requirements-harvest`, `common-subjects-reference`; `ci_merge_lessons` (*S760*); an *S760* section in the chain-PRs KB note; memory draft `kb/receipts/cpl_memory_s760_rows_2026-12-01.sql` (14); handoff 761 (SkyKittiwake).
 - 2026-12-01 (S759 SkyPetrel, full checkpoint): #4027 the COR read ranking, #4010's 377 noncredit saves applied (receipt #4030), #4011, #4028 merged; #4043 the merge machinery open for Sam; main red on three Commons tests. Lanes `commons` and `common-subjects-reference`, the subjects lessons, new `ci_merge_lessons`, the pinned-figure KB note's fifth instance, handoff 760 (SkyFulmar).
+
+## Moved from lanes/common-subjects-reference.md (S771 checkpoint, 2026-12-03)
+
+**LIVE: the 20th edition and the MQ view's data (#3726).** `kb/_mq_handbook_parse.py` writes `kb/reference/mq_handbook_20th.json`
+from the CO's PDF (address and sha256 recorded, the PDF out of the repo): 251 disciplines, 3 new since the 19th
+(Counseling: Mental Health is printed in the master's list and missing from the index), each with its list type per CCR 53407(a)(2)-(4)
+(master's 91, a degree in the discipline plus experience 20, any degree plus experience 146) and the Title 5
+provisions read from printed pages 56-67 (printed page = PDF page - 6: 53410.1 licenses, 53412 to 53417). The
+19th-edition `kb/reference/mq_sections.json` folds the second list into the third (`f-mq-20th-edition-vs-dataset-s717`).
+`kb/_mq_view.py` writes `kb/status/mq_view.json` nightly: each discipline's list type, provisions, code and confidence,
+M-IDs, vocational TOP share, local codes, noncredit categories and *To look at* (46 today: 26 list type against
+vocational share, 15 names, 4 codes on a C-ID or CCN prefix attributed elsewhere, 3 new). Guards
+`tests/mq_view_test.py`, `tests/csr_code_history_test.py`. Mock: https://claude.ai/artifact/SHS5eNN4nb5vLkNCzzWvVE.
+The COBI view, `#commons/subjects/mq`, is live (#3745, `48d67aa4`; [`commons`](commons.md)), and Pages now
+serves `kb/status/mq_view.json`. **FINDING** `f-mq-sections-still-19th-s719` (informational): the quarterly probe's
+`committed_edition` still reads 19, because `kb/reference/mq_sections.json` was read from the 19th edition. **FINDING** `f-mq-sections-reread-reaches-the-vocabulary-s722`: the re-read is its own planned pass. `mq_handbook_20th.json`'s parse checks against the PDF (sha256 matches; Physics/Astronomy and Theater Arts carry one mark, master's only, where the 19th listed both), but `mq_sections.json` shares its 248 names with `mq_disciplines.json`, which about ten builders read (the discipline list, M-ID seeding, the auditor's fire-gate vocabulary), and `tests/mq_sections.test.js` pins the 19th's both-lists rows. Plan it: keep the 19th file under its own name for `_mq_view.py`'s *new in the 20th* check, map 20th names to the 19th keys, then measure each reader's change.
+
+## Moved from docs/INDEX.md Update history (S771 checkpoint)
+
+- 2026-12-02 (S762 SkyShearwater, Sam's plain session, full checkpoint): #4061 (PR 18; `load_overflow` live), #4063 (PR C1, the ruled marker), #4057 (PR S; 148 Subjects saves live, none skipped), #4064 (PR C2, cards read done of total), #4065, #4062 merged; one guarded `cpl_memory` UPDATE with its receipt. Lanes commons and common-subjects-reference; commons lessons *S762* (1 to 10); memory receipt `kb/receipts/cpl_memory_s762_rows_2026-12-02.sql` (4); handoff 763 (SkyNoddy).
+- 2026-12-01 (S761 SkyKittiwake, Sam's plain session, full checkpoint): #4052, #4053, #4054 (the fast job's three faults), #4048, #4047 (Commons data built on main), S759's loads #4038, #4039, #4041, #4040, #4050, #4051, #4056 (the hidden-blockers sweep), #4058 (`fixes-main`); COBIx's plan filed in the vault as `04-projects/cpl-initiative/resources/20261201_cobix_consolidated_agreed_changes.md`; #4060 (PR 1, applied by run 46772133834); open #4061 (PR 18), #4057 (PR S). Lanes commons, common-subjects-reference, program-requirements-harvest; lessons ci_merge (S761) and commons (lessons 11 to 23); KB note `methodology-a-fast-test-set-cannot-see-a-new-path`; handoff 762 (SkyShearwater).
