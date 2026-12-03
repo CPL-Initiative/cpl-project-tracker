@@ -38,6 +38,13 @@ keyboard path. **`#skyview` OPENS AS THE SKY** since S239 — **Sky · Globe** a
 places to stand on ONE canvas. A course opens its outline of record (S235); a
 staged move is marked on the course itself (S239).
 
+**College filter (S766, Sam 2026-12-02).** *College:* in the Show row, a searchable multi-select on both
+faces, with **Highlight** (default: chosen colleges' points ringed, the rest faded) and **Isolate** (only
+theirs drawn; `showSig` carries it). The URL holds it (`#skyview?college=norco-college&mode=isolate`).
+Points with no college are counted, faded or hidden, never assigned one. College names are matched
+trimmed, because the course payload writes two of them with a trailing space.
+`tests/ccr_skyview_college.test.js` checks both indexes against the payloads.
+
 **Swept end to end:** `npm run sweep` drives the served page through every reader
 and curator action — **230 of 231 as of 2026-09-19**. The one failure is
 INHERITED, not this lane's recent work: *"one finger after the pinch still turns
