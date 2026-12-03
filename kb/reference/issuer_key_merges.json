@@ -1,0 +1,3108 @@
+{
+ "_about": "Each issuer pair the issuer key (R1 to R5 in kb/_build_it_ai_credential_catalog.py) merges into one catalog row. The builder merges only the pairs listed here; any other key match stays two rows and goes to issuer_review_groups.json. tests/credential_catalog_issuer_key_test.py asserts this exact set.",
+ "merges": [
+  {
+   "issuers": [
+    "Academy for Certification of Vision Rehabilitation and Education Professionals",
+    "Academy for Certification of Vision Rehabilitation and Education Professionals (ACVREP)"
+   ],
+   "names": [
+    "Certified Assistive Technology Instructional Specialist for People with Visual Impairments",
+    "Certified Assistive Technology Instructional Specialist for People with Visual Impairments"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Academy of Board Certified Environmental Professionals",
+    "Academy of Board Certified Environmental Professionals (ABCEP)"
+   ],
+   "names": [
+    "Certified Environmental Professional",
+    "Certified Environmental Professional"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Academy of Internal Medicine for Veterinary Technicians",
+    "Academy of Internal Medicine for Veterinary Technicians (AIMVT)"
+   ],
+   "names": [
+    "Veterinary Internal Medicine Technician - Neurology",
+    "Veterinary Internal Medicine Technician - Neurology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Academy of Professional Funeral Service Practice",
+    "Academy of Professional Funeral Service Practice (APFSP)"
+   ],
+   "names": [
+    "Certified Funeral Service Practitioner",
+    "Certified Funeral Service Practitioner"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Accreditation Council for Accountancy and Taxation",
+    "Accreditation Council for Accountancy and Taxation (ACAT)"
+   ],
+   "names": [
+    "Accredited Tax Advisor",
+    "Accredited Tax Advisor"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Academy of Financial Management",
+    "American Academy of Financial Management (AAFM)"
+   ],
+   "names": [
+    "Certified Chartered Wealth Manager",
+    "Certified Chartered Wealth Manager"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Academy of Financial Management",
+    "American Academy of Financial Management (AAFM)"
+   ],
+   "names": [
+    "Certified Transfer Pricing Specialist",
+    "Certified Transfer Pricing Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Academy of Financial Management",
+    "American Academy of Financial Management (AAFM)"
+   ],
+   "names": [
+    "Chartered Certified Risk Analyst",
+    "Chartered Certified Risk Analyst"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Academy of Professional Coders",
+    "American Academy of Professional Coders (AAPC)"
+   ],
+   "names": [
+    "Certified Documentation Expert Outpatient",
+    "Certified Documentation Expert Outpatient"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Academy of Professional Coders",
+    "American Academy of Professional Coders (AAPC)"
+   ],
+   "names": [
+    "Certified Family Practice Coder",
+    "Certified Family Practice Coder"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Academy of Professional Coders",
+    "American Academy of Professional Coders (AAPC)"
+   ],
+   "names": [
+    "Certified Gastroenterology Coder",
+    "Certified Gastroenterology Coder"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Academy of Professional Coders (AAPC)",
+    "American Academy of Professional Coders"
+   ],
+   "names": [
+    "Certified Professional Coder (CPC)",
+    "Certified Professional Coder"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Academy of Project Management",
+    "The American Academy of Project Management (AAPM)"
+   ],
+   "names": [
+    "Certified Marketing Analyst",
+    "Certified Marketing Analyst"
+   ],
+   "rules": [
+    "R1",
+    "R3"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Anesthesiology",
+    "American Board of Anesthesiology (ABA)"
+   ],
+   "names": [
+    "Certification in Pediatric Anesthesiology",
+    "Certification in Pediatric Anesthesiology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Emergency Medicine",
+    "American Board of Emergency Medicine (ABEM)"
+   ],
+   "names": [
+    "Surgical Critical Care",
+    "Surgical Critical Care"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Family Medicine",
+    "American Board of Family Medicine (ABFM)"
+   ],
+   "names": [
+    "Certificate of Added Qualifications in Family Medicine: Sleep Medicine",
+    "Certificate of Added Qualifications in Family Medicine: Sleep Medicine"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Family Medicine",
+    "American Board of Family Medicine (ABFM)"
+   ],
+   "names": [
+    "Certificate of Added Qualifications in Family Practice: Pain Medicine",
+    "Certificate of Added Qualifications in Family Practice: Pain Medicine"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Family Medicine",
+    "American Board of Family Medicine (ABFM)"
+   ],
+   "names": [
+    "Certificate of Added Qualifications in Family Practice: Sports Medicine",
+    "Certificate of Added Qualifications in Family Practice: Sports Medicine"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Foot and Ankle Surgery",
+    "American Board of Foot and Ankle Surgery (ABFAS)"
+   ],
+   "names": [
+    "Reconstructive Rearfoot/Ankle Surgery",
+    "Reconstructive Rearfoot/Ankle Surgery"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Independent Medical Examiners",
+    "American Board of Independent Medical Examiners (ABIME)"
+   ],
+   "names": [
+    "Certified Independent Medical Examiner",
+    "Certified Independent Medical Examiner"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Internal Medicine",
+    "American Board of Internal Medicine (ABIM)"
+   ],
+   "names": [
+    "Dual Certification in Hematology and Medical Oncology",
+    "Dual Certification in Hematology and Medical Oncology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Internal Medicine",
+    "American Board of Internal Medicine (ABIM)"
+   ],
+   "names": [
+    "Interventional Cardiology",
+    "Interventional Cardiology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Internal Medicine",
+    "American Board of Internal Medicine (ABIM)"
+   ],
+   "names": [
+    "Nephrology",
+    "Nephrology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Nuclear Medicine",
+    "American Board of Nuclear Medicine (ABNM)"
+   ],
+   "names": [
+    "Nuclear Medicine Certification",
+    "Nuclear Medicine Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Obstetrics and Gynecology",
+    "American Board of Obstetrics and Gynecology (ABOG)"
+   ],
+   "names": [
+    "Female Pelvic Medicine and Reconstructive Surgery",
+    "Female Pelvic Medicine and Reconstructive Surgery"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Pathology",
+    "American Board of Pathology (ABP)"
+   ],
+   "names": [
+    "Certification in Clinical Pathology",
+    "Certification in Clinical Pathology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Pathology",
+    "American Board of Pathology (ABP)"
+   ],
+   "names": [
+    "Certification in Pathology: Chemical Pathology",
+    "Certification in Pathology: Chemical Pathology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Pathology",
+    "American Board of Pathology (ABP)"
+   ],
+   "names": [
+    "Certification in Pathology: Medical Microbiology",
+    "Certification in Pathology: Medical Microbiology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Pediatrics",
+    "American Board of Pediatrics (ABP)"
+   ],
+   "names": [
+    "Certification in Pediatric Hospital Medicine",
+    "Certification in Pediatric Hospital Medicine"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Pediatrics",
+    "American Board of Pediatrics (ABP)"
+   ],
+   "names": [
+    "Certification in Pediatrics: Pediatrics/Neurology",
+    "Certification in Pediatrics: Pediatrics/Neurology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Physical Medicine & Rehabilitation",
+    "American Board of Physical Medicine & Rehabilitation (ABPM\\&R)"
+   ],
+   "names": [
+    "Certification in Physical Medicine & Rehabilitation: Pediatric Rehabilitation Medicine",
+    "Certification in Physical Medicine & Rehabilitation: Pediatric Rehabilitation Medicine"
+   ],
+   "rules": [
+    "R1",
+    "R4"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Psychiatry and Neurology, Inc.",
+    "American Board of Psychiatry and Neurology (ABPN)"
+   ],
+   "names": [
+    "Certification in Clinical Neurophysiology",
+    "Certification in Clinical Neurophysiology"
+   ],
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Psychiatry and Neurology, Inc.",
+    "American Board of Psychiatry and Neurology (ABPN)"
+   ],
+   "names": [
+    "Certification in Hospice and Palliative Medicine",
+    "Certification in Hospice and Palliative Medicine"
+   ],
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Psychiatry and Neurology, Inc.",
+    "American Board of Psychiatry and Neurology (ABPN)"
+   ],
+   "names": [
+    "Certification in Neurology",
+    "Certification in Neurology"
+   ],
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Psychiatry and Neurology, Inc.",
+    "American Board of Psychiatry and Neurology (ABPN)"
+   ],
+   "names": [
+    "Certification in Neurology/Child Neurology",
+    "Certification in Neurology/Child Neurology"
+   ],
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Psychiatry and Neurology, Inc.",
+    "American Board of Psychiatry and Neurology (ABPN)"
+   ],
+   "names": [
+    "Psychiatry",
+    "Psychiatry"
+   ],
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Radiology",
+    "American Board of Radiology (ABR)"
+   ],
+   "names": [
+    "Diagnostic Radiology: Pediatric Radiology Subspecialty",
+    "Diagnostic Radiology: Pediatric Radiology Subspecialty"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Science in Nuclear Medicine",
+    "American Board of Science in Nuclear Medicine (ABSNM)"
+   ],
+   "names": [
+    "Certification in Nuclear Medicine Physics and Instrumentation",
+    "Certification in Nuclear Medicine Physics and Instrumentation"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Toxicology, Inc.",
+    "American Board of Toxicology (ABT)"
+   ],
+   "names": [
+    "Diplomate of the American Board of Toxicology",
+    "Diplomate of the American Board of Toxicology"
+   ],
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "American Board of Wound Management",
+    "American Board of Wound Management (ABWM)"
+   ],
+   "names": [
+    "Certified Wound Care Associate",
+    "Certified Wound Care Associate"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American College of Chest Physicians",
+    "American College of Chest Physicians (ACCP)"
+   ],
+   "names": [
+    "Certificate of Completion - Point-of-Care Ultrasound",
+    "Certificate of Completion - Point-of-Care Ultrasound"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American College of Healthcare Executives",
+    "American College of Healthcare Executives (ACHE)"
+   ],
+   "names": [
+    "Fellow of the American College of Healthcare Executives",
+    "Fellow of the American College of Healthcare Executives"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American College of Veterinary Radiology",
+    "American College of Veterinary Radiology (ACVR)"
+   ],
+   "names": [
+    "Diplomate of the ACVR  - Veterinary Radiation Oncology",
+    "Diplomate of the ACVR - Veterinary Radiation Oncology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American College of Veterinary Surgeons",
+    "American College of Veterinary Surgeons (ACVS)"
+   ],
+   "names": [
+    "Diplomate, American College of Veterinary Surgeons - Phase I",
+    "Diplomate, American College of Veterinary Surgeons - Phase I"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Construction Inspectors Association",
+    "American Construction Inspectors Association (ACIA)"
+   ],
+   "names": [
+    "Registered Construction Inspector - Concrete",
+    "Registered Construction Inspector - Concrete"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Culinary Federation, Inc.",
+    "American Culinary Federation"
+   ],
+   "names": [
+    "Certified Culinarian",
+    "Certified Culinarian®"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "American Culinary Federation, Inc.",
+    "American Culinary Federation"
+   ],
+   "names": [
+    "Certified Culinary Educator",
+    "Certified Culinary Educator®"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "American Culinary Federation, Inc.",
+    "American Culinary Federation"
+   ],
+   "names": [
+    "Personal Certified Executive Chef",
+    "Personal Certified Executive Chef™"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "American Fitness Professionals and Associates",
+    "American Fitness Professionals and Associates (AFPA)"
+   ],
+   "names": [
+    "Advanced Personal Training Certification",
+    "Advanced Personal Training Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Fitness Professionals and Associates",
+    "American Fitness Professionals and Associates (AFPA)"
+   ],
+   "names": [
+    "Senior Nutrition Specialist Certification",
+    "Senior Nutrition Specialist Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Fitness Professionals and Associates",
+    "American Fitness Professionals and Associates (AFPA)"
+   ],
+   "names": [
+    "Sports Nutritionist Certification",
+    "Sports Nutritionist Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Gem Society",
+    "American Gem Society (AGS)"
+   ],
+   "names": [
+    "Certified Gemologist",
+    "Certified Gemologist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Gem Society",
+    "American Gem Society (AGS)"
+   ],
+   "names": [
+    "Independent Certified Gemologist Appraiser",
+    "Independent Certified Gemologist Appraiser"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Heart Association",
+    "American Heart Association (AHA)"
+   ],
+   "names": [
+    "Pediatric Advanced Life Support",
+    "Pediatric Advanced Life Support"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Hospital Association",
+    "American Hospital Association (AHA)"
+   ],
+   "names": [
+    "Certified Professional in Healthcare Risk Management",
+    "Certified Professional in Healthcare Risk Management"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Jail Association",
+    "American Jail Association (AJA)"
+   ],
+   "names": [
+    "Certified Jail Manager",
+    "Certified Jail Manager"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Lighting Association",
+    "American Lighting Association (ALA)"
+   ],
+   "names": [
+    "Certified Lighting Manufacturers Representative",
+    "Certified Lighting Manufacturers Representative"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Osteopathic Board of Emergency Medicine",
+    "American Osteopathic Board of Emergency Medicine (AOBEM)"
+   ],
+   "names": [
+    "Certification in Medical Toxicology",
+    "Certification in Medical Toxicology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Osteopathic Board of Emergency Medicine",
+    "American Osteopathic Board of Emergency Medicine (AOBEM)"
+   ],
+   "names": [
+    "Primary Certification in Emergency Medicine",
+    "Primary Certification in Emergency Medicine"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Osteopathic Board of Family Physicians",
+    "American Osteopathic Board of Family Physicians (AOBFP)"
+   ],
+   "names": [
+    "Certification of Added Qualifications in Hospice and Palliative Medicine",
+    "Certification of Added Qualifications in Hospice and Palliative Medicine"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Osteopathic Board of Internal Medicine",
+    "American Osteopathic Board of Internal Medicine (AOBIM)"
+   ],
+   "names": [
+    "Subspecialty Certification in Interventional Cardiology",
+    "Subspecialty Certification in Interventional Cardiology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Osteopathic Board of Obstetricians and Gynecologists",
+    "American Osteopathic Board of Obstetricians and Gynecologists (AOBOG)"
+   ],
+   "names": [
+    "Certification in Gynecologic Oncology",
+    "Certification in Gynecologic Oncology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Osteopathic Board of Obstetricians and Gynecologists",
+    "American Osteopathic Board of Obstetricians and Gynecologists (AOBOG)"
+   ],
+   "names": [
+    "Certification in Maternal and Fetal Medicine",
+    "Certification in Maternal and Fetal Medicine"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Planning Association",
+    "American Planning Association (APA)"
+   ],
+   "names": [
+    "Certified Planner",
+    "Certified Planner"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Public Works Association",
+    "American Public Works Association (APWA)"
+   ],
+   "names": [
+    "Certified Public Fleet Professional",
+    "Certified Public Fleet Professional"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Purchasing Society",
+    "American Purchasing Society (APS)"
+   ],
+   "names": [
+    "Certified Green Purchasing Professional",
+    "Certified Green Purchasing Professional"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Society for Quality",
+    "American Society for Quality (ASQ)"
+   ],
+   "names": [
+    "Certified Medical Device Auditor",
+    "Certified Medical Device Auditor"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Society for Quality",
+    "American Society for Quality (ASQ)"
+   ],
+   "names": [
+    "Certified Software Quality Engineer",
+    "Certified Software Quality Engineer"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
+    "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)"
+   ],
+   "names": [
+    "Building Energy Modeling Professional Certification",
+    "Building Energy Modeling Professional"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
+    "American Society of Heating, Refrigerating and Air-Conditioning Engineers (ASHRAE)"
+   ],
+   "names": [
+    "Operations and Performance Management Professional",
+    "Operations and Performance Management Professional"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Association for Death Education and Counseling",
+    "Association for Death Education and Counseling (ADEC)"
+   ],
+   "names": [
+    "Certified In Thanatology",
+    "Certified In Thanatology"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Association for Financial Professionals",
+    "Association for Financial Professionals (AFP)"
+   ],
+   "names": [
+    "Certified Treasury Professional",
+    "Certified Treasury Professional"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Association of Clinical Research Professionals",
+    "Association of Clinical Research Professionals (ACRP)"
+   ],
+   "names": [
+    "ACRP Project Manager (ACRP-PM)",
+    "ACRP Project Manager (ACRP-PM)"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Association of Credit and Collection Professionals",
+    "Association of Credit and Collection Professionals (ACA)"
+   ],
+   "names": [
+    "Professional Collection Manager",
+    "Professional Collection Manager"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Association of Diving Contractors International",
+    "Association of Diving Contractors International (ADCI)"
+   ],
+   "names": [
+    "Air Diver",
+    "Air Diver"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Association of Diving Contractors International",
+    "Association of Diving Contractors International (ADCI)"
+   ],
+   "names": [
+    "Mixed Gas Diving Supervisor",
+    "Mixed Gas Diving Supervisor"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Association of Energy Engineers",
+    "Association of Energy Engineers (AEE)"
+   ],
+   "names": [
+    "Energy Efficiency Practitioner",
+    "Energy Efficiency Practitioner (EEP™)"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Association of Sewing and Design Professionals",
+    "Association of Sewing and Design Professionals (ASDP)"
+   ],
+   "names": [
+    "Master Sewing and Design Professional",
+    "Master Sewing and Design Professional"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Association of Technology, Management, and Applied Engineering",
+    "Association of Technology, Management and Applied Engineering (ATMAE)"
+   ],
+   "names": [
+    "Certified Senior in Engineering Graphics",
+    "Certified Senior in Engineering Graphics"
+   ],
+   "rules": [
+    "R1",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Autodesk, Inc.",
+    "Autodesk"
+   ],
+   "names": [
+    "AutoCAD Certified Professional",
+    "AutoCAD Certified Professional"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "Autodesk, Inc.",
+    "Autodesk"
+   ],
+   "names": [
+    "Autodesk Certified Associate in CAD for Mechanical Design",
+    "Autodesk Certified Associate in CAD for Mechanical Design"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "Autodesk, Inc.",
+    "Autodesk"
+   ],
+   "names": [
+    "Autodesk Certified Professional in Design for Manufacturing",
+    "Autodesk Certified Professional in Design for Manufacturing"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "Autodesk, Inc.",
+    "Autodesk"
+   ],
+   "names": [
+    "Autodesk Certified Professional in Revit for Electrical Design",
+    "Autodesk Certified Professional in Revit for Electrical Design"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "Autodesk, Inc.",
+    "Autodesk"
+   ],
+   "names": [
+    "Autodesk Certified Professional in Revit for Mechanical Design",
+    "Autodesk Certified Professional in Revit for Mechanical Design"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "Autodesk, Inc.",
+    "Autodesk"
+   ],
+   "names": [
+    "Autodesk Certified User",
+    "Autodesk Certified User"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "Autodesk, Inc.",
+    "Autodesk"
+   ],
+   "names": [
+    "Autodesk Certified User - 3DS Max",
+    "Autodesk Certified User (ACU) 3ds Max"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "Biofeedback Certification International Alliance",
+    "Biofeedback Certification International Alliance (BCIA)"
+   ],
+   "names": [
+    "Board Certified in Biofeedback",
+    "Board Certified in Biofeedback"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Biofeedback Certification International Alliance",
+    "Biofeedback Certification International Alliance (BCIA)"
+   ],
+   "names": [
+    "Technician Certification in Biofeedback",
+    "Technician Certification in Biofeedback"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Biofeedback Certification International Alliance",
+    "Biofeedback Certification International Alliance (BCIA)"
+   ],
+   "names": [
+    "Technician Certification in Neurofeedback",
+    "Technician Certification in Neurofeedback"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Bioscience Core Skills Institute",
+    "Bioscience Core Skills Institute (BCSI)"
+   ],
+   "names": [
+    "BCSI Safety- Hazard Assessment",
+    "BCSI Safety- Hazard Assessment"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Board of Certification in Professional Ergonomics",
+    "Board of Certification in Professional Ergonomics (BCPE)"
+   ],
+   "names": [
+    "Certified Professional Ergonomist",
+    "Certified Professional Ergonomist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Board of Nephrology Examiners Technology Nursing",
+    "Board of Nephrology Examiners Technology Nursing (BONENT)"
+   ],
+   "names": [
+    "Certified Hemodialysis Technician",
+    "Certified Hemodialysis Technician"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Building Industry Consulting Service International",
+    "Building Industry Consulting Service International (BICSI)"
+   ],
+   "names": [
+    "BICSI Installer 2, Optical Fiber",
+    "BICSI Installer 2, Optical Fiber"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Career Directors International",
+    "Career Directors International (CDI)"
+   ],
+   "names": [
+    "Certified Resume Specialist: Financial Services",
+    "Certified Resume Specialist: Financial Services"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Center for Credentialing & Education, Inc.",
+    "Center for Credentialing and Education (CCE)"
+   ],
+   "names": [
+    "Board Certified-TeleMental Health Provider",
+    "Board Certified-TeleMental Health Provider"
+   ],
+   "rules": [
+    "R1",
+    "R2",
+    "R4",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Chimney Safety Institute of America",
+    "Chimney Safety Institute of America (CSIA)"
+   ],
+   "names": [
+    "Certified Chimney Specialist",
+    "Certified Chimney Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Commission for Case Manager Certification",
+    "Commission for Case Manager Certification (CCMC)"
+   ],
+   "names": [
+    "Certified Case Manager",
+    "Certified Case Manager"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Commission on Graduates of Foreign Nursing Schools",
+    "Commission on Graduates of Foreign Nursing Schools (CGFNS)"
+   ],
+   "names": [
+    "Certification for Foreign Nurses",
+    "Certification for Foreign Nurses"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Commission on Rehabilitation Counselor Certification",
+    "Commission on Rehabilitation Counselor Certification (CRCC)"
+   ],
+   "names": [
+    "Certified Vocational Evaluation Specialist",
+    "Certified Vocational Evaluation Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Competency and Credentialing Institute",
+    "Competency and Credentialing Institute (CCI)"
+   ],
+   "names": [
+    "Certified Ambulatory Surgery Nurse",
+    "Certified Ambulatory Surgery Nurse"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Crane Institute of America",
+    "Crane Institute of America (CIA)"
+   ],
+   "names": [
+    "Aerial Lift Operator & Inspector",
+    "Aerial Lift Operator & Inspector"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Credit Union National Association",
+    "Credit Union National Association (CUNA)"
+   ],
+   "names": [
+    "CUNA Certified Credit Union Executive",
+    "CUNA Certified Credit Union Executive"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Credit Union National Association",
+    "Credit Union National Association (CUNA)"
+   ],
+   "names": [
+    "Credit Union Business Development Professional",
+    "Credit Union Business Development Professional"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Credit Union National Association",
+    "Credit Union National Association (CUNA)"
+   ],
+   "names": [
+    "Credit Union Compliance Expert",
+    "Credit Union Compliance Expert"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Dental Assisting National Board",
+    "Dental Assisting National Board (DANB)"
+   ],
+   "names": [
+    "Certified in Dental Infection Prevention and Control",
+    "Certified in Dental Infection Prevention and Control"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Dental Assisting National Board (DANB)",
+    "Dental Assisting National Board"
+   ],
+   "names": [
+    "Certified Dental Assistant (CDA)",
+    "Certified Dental Assistant"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Design-Build Institute of America",
+    "Design Build Institute of America (DBIA)"
+   ],
+   "names": [
+    "Associate Design Build Professional",
+    "Associate Design Build Professional"
+   ],
+   "rules": [
+    "R1",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Design-Build Institute of America",
+    "Design Build Institute of America (DBIA)"
+   ],
+   "names": [
+    "Designated Design-Build Professional Certification",
+    "Designated Design-Build Professional Certification"
+   ],
+   "rules": [
+    "R1",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Door and Hardware Institute",
+    "Door and Hardware Institute (DHI)"
+   ],
+   "names": [
+    "Door + Hardware Industry Associate - Level I",
+    "Door + Hardware Industry Associate - Level I"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Electronic Security Association",
+    "Electronic Security Association (ESA)"
+   ],
+   "names": [
+    "Certified Fire Alarm Designer",
+    "Certified Fire Alarm Designer"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Electronic Security Association",
+    "Electronic Security Association (ESA)"
+   ],
+   "names": [
+    "Certified Service Technician",
+    "Certified Service Technician"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Employers Council on Flexible Compensation",
+    "Employers Council on Flexible Compensation (ECFC)"
+   ],
+   "names": [
+    "Certified COBRA Administration Specialist",
+    "Certified COBRA Administration Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Environmental Protection Agency",
+    "Environmental Protection Agency (EPA)"
+   ],
+   "names": [
+    "Section 608 Technician Certification (Type I)",
+    "Section 608 Technician Certification (Type II)"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Environmental Protection Agency",
+    "Environmental Protection Agency (EPA)"
+   ],
+   "names": [
+    "Section 609 Certification - Chlorofluorocarbon (Clean Air Act)",
+    "Section 609 Certification - Chlorofluorocarbon (Clean Air Act)"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Eye Bank Association of America",
+    "Eye Bank Association of America (EBAA)"
+   ],
+   "names": [
+    "Certified Eye Bank Technician",
+    "Certified Eye Bank Technician"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Federal Aviation Administration",
+    "Federal Aviation Administration (FAA)"
+   ],
+   "names": [
+    "Airplane Airman Certification",
+    "Airplane Airman Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Federal Aviation Administration",
+    "Federal Aviation Administration (FAA)"
+   ],
+   "names": [
+    "Commercial Pilot, Airplane Single Engine (ASE) Rating",
+    "Commercial Pilot, Airplane Single Engine (ASE) Rating"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Federal Aviation Administration",
+    "Federal Aviation Administration (FAA)"
+   ],
+   "names": [
+    "Mechanic-Inspection Authorization",
+    "Mechanic-Inspection Authorization"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Federal Aviation Administration",
+    "Federal Aviation Administration (FAA)"
+   ],
+   "names": [
+    "Private Pilot",
+    "Private Pilot Certificate"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Federal Aviation Administration",
+    "Federal Aviation Administration (FAA)"
+   ],
+   "names": [
+    "Private Pilot, Helicopter Rating",
+    "Private Pilot, Helicopter Rating"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Federal Aviation Administration",
+    "Federal Aviation Administration (FAA)"
+   ],
+   "names": [
+    "Repairman Certificate for Amateur-Built Aircraft",
+    "Repairman Certificate for Amateur-Built Aircraft"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Federal Aviation Administration",
+    "Federal Aviation Administration (FAA)"
+   ],
+   "names": [
+    "Single-engine Seaplane Rating",
+    "Single-engine Seaplane Rating"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Federal Aviation Administration",
+    "Federal Aviation Administration (FAA)"
+   ],
+   "names": [
+    "Sport Pilot Certificate",
+    "Sport Pilot Certificate"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Fenestration and Glazing Industry Alliance",
+    "Fenestration and Glazing Industry Alliance (FGIA)"
+   ],
+   "names": [
+    "FenestrationMaster",
+    "FenestrationMaster"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Festo",
+    "FESTO"
+   ],
+   "names": [
+    "Fundamentals of Mechanical Systems",
+    "Fundamentals of Mechanical Systems"
+   ],
+   "rules": [
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Flexographic Technical Association",
+    "Flexographic Technical Association (FTA)"
+   ],
+   "names": [
+    "Implementation Specialist Certification",
+    "Implementation Specialist Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Health Care Compliance Association",
+    "Healthcare Compliance Association (HCCA)"
+   ],
+   "names": [
+    "Certified in Health Care Compliance",
+    "Certified in Health Care Compliance"
+   ],
+   "rules": [
+    "R1",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Healthcare Sterile Processing Association (HSPA)",
+    "Healthcare Sterile Processing Association"
+   ],
+   "names": [
+    "Certified Registered Central Service Technician (CRCST)",
+    "Certified Registered Central Service Technician"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Independent Community Bankers of America",
+    "Independent Community Bankers of America (ICBA)"
+   ],
+   "names": [
+    "Certified Community Bank Auditor",
+    "Certified Community Bank Auditor"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Independent Community Bankers of America",
+    "Independent Community Bankers of America (ICBA)"
+   ],
+   "names": [
+    "Certified Community Bank Compliance Officer",
+    "Certified Community Bank Compliance Officer"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Independent Community Bankers of America",
+    "Independent Community Bankers of America (ICBA)"
+   ],
+   "names": [
+    "Certified Community Bank Risk Specialist",
+    "Certified Community Bank Risk Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Institute of Business & Finance",
+    "Institute of Business & Finance (IBF)"
+   ],
+   "names": [
+    "Certified Income Specialist",
+    "Certified Income Specialist"
+   ],
+   "rules": [
+    "R1",
+    "R4"
+   ]
+  },
+  {
+   "issuers": [
+    "Institute of Business Forecasting & Planning",
+    "Institute of Business Forecasting & Planning (IBF)"
+   ],
+   "names": [
+    "Advanced Certified Professional Forecaster",
+    "Advanced Certified Professional Forecaster"
+   ],
+   "rules": [
+    "R1",
+    "R4"
+   ]
+  },
+  {
+   "issuers": [
+    "Institute of Inspection Cleaning and Restoration Certification",
+    "Institute of Inspection, Cleaning, and Restoration Certification (IICRC)"
+   ],
+   "names": [
+    "Carpet Cleaning Technician",
+    "Carpet Cleaning Technician"
+   ],
+   "rules": [
+    "R1",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Institute of Inspection Cleaning and Restoration Certification",
+    "Institute of Inspection, Cleaning, and Restoration Certification (IICRC)"
+   ],
+   "names": [
+    "Contents Processing Technician",
+    "Contents Processing Technician"
+   ],
+   "rules": [
+    "R1",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Institute of Inspection Cleaning and Restoration Certification",
+    "Institute of Inspection, Cleaning, and Restoration Certification (IICRC)"
+   ],
+   "names": [
+    "Rug Cleaning Technician",
+    "Rug Cleaning Technician"
+   ],
+   "rules": [
+    "R1",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Institute of Internal Auditors",
+    "Institute of Internal Auditors (IIA)"
+   ],
+   "names": [
+    "Certified Internal Auditor",
+    "Certified Internal Auditor"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Institute of Real Estate Management",
+    "Institute of Real Estate Management (IREM)"
+   ],
+   "names": [
+    "Accredited Commercial Manager",
+    "Accredited Commercial Manager"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Association for Colon Hydrotherapy",
+    "International Association for Colon Hydrotherapy (I-ACT)"
+   ],
+   "names": [
+    "Certified Colon Hydrotherapist - Foundation",
+    "Certified Colon Hydrotherapist - Foundation"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Association for Identification",
+    "International Association for Identification (IAI)"
+   ],
+   "names": [
+    "Bloodstain Pattern Examiner Certification",
+    "Bloodstain Pattern Examiner Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Association for Identification",
+    "International Association for Identification (IAI)"
+   ],
+   "names": [
+    "Forensic Photography & Imaging Certification",
+    "Forensic Photography & Imaging Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Association of Administrative Professionals",
+    "International Association of Administrative Professionals (IAAP)"
+   ],
+   "names": [
+    "Certified Administrative Professional",
+    "Certified Administrative Professional"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Association of Assessing Officers",
+    "International Association of Assessing Officers (IAAO)"
+   ],
+   "names": [
+    "Residential Evaluation Specialist",
+    "Residential Evaluation Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Association of Eating Disorders Professionals",
+    "International Association of Eating Disorders Professionals (IAEDP)"
+   ],
+   "names": [
+    "Certified Eating Disorders Specialist",
+    "Certified Eating Disorders Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Association of Healthcare Security and Safety",
+    "International Association of Healthcare Security and Safety (IAHSS)"
+   ],
+   "names": [
+    "Certified Healthcare Protection Administrator",
+    "Certified Healthcare Protection Administrator"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Association of Law Enforcement Intelligence Analysts",
+    "International Association of Law Enforcement Intelligence Analysts (IALEIA)"
+   ],
+   "names": [
+    "Criminal Intelligence Certified Analyst",
+    "Criminal Intelligence Certified Analyst"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Business Training Association",
+    "International Business Training Association (IBTA)"
+   ],
+   "names": [
+    "Certified Business Professional - Project Management",
+    "Certified Business Professional - Project Management"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Certification & Reciprocity Consortium",
+    "International Certification & Reciprocity Consortium (IC\\&RC)"
+   ],
+   "names": [
+    "Prevention Specialist",
+    "Prevention Specialist"
+   ],
+   "rules": [
+    "R1",
+    "R4"
+   ]
+  },
+  {
+   "issuers": [
+    "International Childbirth Education Association",
+    "International Childbirth Education Association (ICEA)"
+   ],
+   "names": [
+    "Experienced Postpartum Doula Certification",
+    "Experienced Postpartum Doula Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Council for Machinery Lubrication",
+    "International Council for Machinery Lubrication (ICML)"
+   ],
+   "names": [
+    "Level I Laboratory Lubricant Analyst",
+    "Level I Laboratory Lubricant Analyst"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Council for Machinery Lubrication",
+    "International Council for Machinery Lubrication (ICML)"
+   ],
+   "names": [
+    "Level II Machine Lubricant Analyst",
+    "Level II Machine Lubricant Analyst"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Executive Housekeeping Association",
+    "International Executive Housekeeping Association (IEHA)"
+   ],
+   "names": [
+    "Certified Environmental Services Specialist",
+    "Certified Environmental Services Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Fitness Professionals Association",
+    "International Fitness Professionals Association (IFPA)"
+   ],
+   "names": [
+    "High Intensity Training Certification",
+    "High Intensity Training Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Fitness Professionals Association",
+    "International Fitness Professionals Association (IFPA)"
+   ],
+   "names": [
+    "IFPA Indoor Cycling Instructor Course",
+    "IFPA Indoor Cycling Instructor Course"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Fitness Professionals Association",
+    "International Fitness Professionals Association (IFPA)"
+   ],
+   "names": [
+    "Master Personal Trainer Certification - Track",
+    "Master Personal Trainer Certification - Track"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Fitness Professionals Association",
+    "International Fitness Professionals Association (IFPA)"
+   ],
+   "names": [
+    "Sports Nutrition Specialist",
+    "Sports Nutrition Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Foundation of Employee Benefit Plans",
+    "International Foundation of Employee Benefit Plans (IFEBP)"
+   ],
+   "names": [
+    "Certified Employee Benefit Specialist",
+    "Certified Employee Benefit Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Municipal Signal Association",
+    "International Municipal Signal Association (IMSA)"
+   ],
+   "names": [
+    "Electronics in Traffic Signal Technician",
+    "Electronics in Traffic Signal Technician"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Municipal Signal Association",
+    "International Municipal Signal Association (IMSA)"
+   ],
+   "names": [
+    "Fiber Optic Technician for ITS, Traffic, Fire Alarm, and Communication Systems",
+    "Fiber Optic Technician for ITS, Traffic, Fire Alarm, and Communication Systems"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Municipal Signal Association",
+    "International Municipal Signal Association (IMSA)"
+   ],
+   "names": [
+    "Traffic Signal Construction Level II",
+    "Traffic Signal Construction Level II"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Municipal Signal Association",
+    "International Municipal Signal Association (IMSA)"
+   ],
+   "names": [
+    "Traffic Signal Field Technician Level II",
+    "Traffic Signal Field Technician Level II"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Municipal Signal Association",
+    "International Municipal Signal Association (IMSA)"
+   ],
+   "names": [
+    "Traffic Signal Senior Bench Technician Level III",
+    "Traffic Signal Senior Bench Technician Level III"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Municipal Signal Association",
+    "International Municipal Signal Association (IMSA)"
+   ],
+   "names": [
+    "Transportation Center System Specialist Level I",
+    "Transportation Center System Specialist Level I"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Parking & Mobility Institute",
+    "International Parking and Mobility Institute (IPMI)"
+   ],
+   "names": [
+    "Parking, Transportation & Mobility Professionals",
+    "Parking, Transportation & Mobility Professionals"
+   ],
+   "rules": [
+    "R1",
+    "R4",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "International Society for Clinical Densitometry",
+    "International Society for Clinical Densitometry (ISCD)"
+   ],
+   "names": [
+    "Certified Bone Densitometry Technologist",
+    "Certified Bone Densitometry Technologist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Society of Automation",
+    "International Society of Automation (ISA)"
+   ],
+   "names": [
+    "Certified Control Systems Technician - Level II",
+    "Certified Control Systems Technician - Level II"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Society of Certified Electronics Technicians",
+    "International Society of Certified Electronics Technicians (ISCET)"
+   ],
+   "names": [
+    "Certified Electronics Technician - Journeyman-Level",
+    "Certified Electronics Technician - Journeyman-Level"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Sports Sciences Association",
+    "International Sports Sciences Association (ISSA)"
+   ],
+   "names": [
+    "Senior Fitness Certification",
+    "Senior Fitness Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "International Union of Operating Engineers",
+    "International Union of Operating Engineers (IUOE)"
+   ],
+   "names": [
+    "Telescopic Boom Crane",
+    "Telescopic Boom Crane"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Intuit, Inc.",
+    "Intuit"
+   ],
+   "names": [
+    "Intuit QuickBooks Certified User",
+    "Intuit QuickBooks Certified User"
+   ],
+   "rules": [
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "Mail Systems Management Association",
+    "Mail Systems Management Association (MSMA)"
+   ],
+   "names": [
+    "Certified Mail and Distribution Systems Manager",
+    "Certified Mail and Distribution Systems Manager"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Mile2",
+    "Mile 2"
+   ],
+   "names": [
+    "Certified Secure Web Application Engineer",
+    "Certified Secure Web Application Engineer"
+   ],
+   "rules": [
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Mile2",
+    "Mile 2"
+   ],
+   "names": [
+    "Vulnerability Assessor",
+    "Vulnerability Assessor"
+   ],
+   "rules": [
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Mortgage Bankers Association of America",
+    "Mortgage Bankers Association of America (MBAA)"
+   ],
+   "names": [
+    "Certified Residential Underwriter - Intermediate",
+    "Certified Residential Underwriter - Intermediate"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Affordable Housing Management Association",
+    "National Affordable Housing Management Association (NAHMA)"
+   ],
+   "names": [
+    "National Affordable Housing Professional - Executive",
+    "National Affordable Housing Professional - Executive"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Apartment Association",
+    "National Apartment Association (NAA)"
+   ],
+   "names": [
+    "Certified Apartment Portfolio Supervisor",
+    "Certified Apartment Portfolio Supervisor"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Apartment Association",
+    "National Apartment Association (NAA)"
+   ],
+   "names": [
+    "Certified Apartment Supplier",
+    "Certified Apartment Supplier"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Association Medical Staff Services",
+    "National Association Medical Staff Services (NAMSS)"
+   ],
+   "names": [
+    "Certified Provider Credentialing Specialist",
+    "Certified Provider Credentialing Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Association of Credit Management",
+    "National Association of Credit Management (NACM)"
+   ],
+   "names": [
+    "Credit Business Associate",
+    "Credit Business Associate"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Association of Forensic Counselors",
+    "National Association of Forensic Counselors (NAFC)"
+   ],
+   "names": [
+    "Certified Forensic Interviewer",
+    "Certified Forensic Interviewer"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Association of Forensic Counselors",
+    "National Association of Forensic Counselors (NAFC)"
+   ],
+   "names": [
+    "Certified Forensic Social Worker",
+    "Certified Forensic Social Worker"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Association of Housing and Redevelopment Officials",
+    "National Association of Housing and Redevelopment Officials (NAHRO)"
+   ],
+   "names": [
+    "Certified Management Executive",
+    "Certified Management Executive"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Association of Housing and Redevelopment Officials",
+    "National Association of Housing and Redevelopment Officials (NAHRO)"
+   ],
+   "names": [
+    "Certified Specialist of Inspection - NSPIRE",
+    "Certified Specialist of Inspection - NSPIRE"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Association of Landscape Professionals",
+    "National Association of Landscape Professionals (NALP)"
+   ],
+   "names": [
+    "Landscape Industry Certified Technician - Exterior (Hardscape Installation)",
+    "Landscape Industry Certified Technician - Exterior (Hardscape Installation)"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Association of Personnel Services",
+    "National Association of Personnel Services (NAPS)"
+   ],
+   "names": [
+    "Certified Temporary-Staffing Specialist",
+    "Certified Temporary-Staffing Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Association of Safety Professionals",
+    "National Association of Safety Professionals (NASP)"
+   ],
+   "names": [
+    "Certified Safety Director",
+    "Certified Safety Director"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Auctioneers Association",
+    "National Auctioneers Association (NAA)"
+   ],
+   "names": [
+    "Graduate Personal Property Appraiser",
+    "Graduate Personal Property Appraiser"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Board for Certification of School Nurses",
+    "National Board for Certification of School Nurses (NBCSN)"
+   ],
+   "names": [
+    "Nationally Certified School Nurse",
+    "Nationally Certified School Nurse"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Board for Certified Counselors",
+    "National Board for Certified Counselors, Inc. (NBCC)"
+   ],
+   "names": [
+    "Master Addictions Counselor",
+    "Master Addictions Counselor"
+   ],
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "National Board for Professional Teaching Standards",
+    "National Board for Professional Teaching Standards (NBPTS)"
+   ],
+   "names": [
+    "National Board Certification - Early Adolescence through Young Adulthood - Music",
+    "National Board Certification - Early Adolescence through Young Adulthood - Music"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Board for Professional Teaching Standards",
+    "National Board for Professional Teaching Standards (NBPTS)"
+   ],
+   "names": [
+    "National Board Certification - Early Adolescence through Young Adulthood - Physical Education",
+    "National Board Certification - Early Adolescence through Young Adulthood - Physical Education"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Board for Professional Teaching Standards",
+    "National Board for Professional Teaching Standards (NBPTS)"
+   ],
+   "names": [
+    "National Board Certification - Early Adolescence through Young Adulthood - World Languages",
+    "National Board Certification - Early Adolescence through Young Adulthood - World Languages"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Board for Professional Teaching Standards",
+    "National Board for Professional Teaching Standards (NBPTS)"
+   ],
+   "names": [
+    "National Board Certification - Early and Middle Childhood Certificate - Art",
+    "National Board Certification - Early and Middle Childhood Certificate - Art"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Board for Professional Teaching Standards",
+    "National Board for Professional Teaching Standards (NBPTS)"
+   ],
+   "names": [
+    "National Board Certification - English Language Arts - Adolescence and Young Adulthood",
+    "National Board Certification - English Language Arts - Adolescence and Young Adulthood"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Board for Professional Teaching Standards",
+    "National Board for Professional Teaching Standards (NBPTS)"
+   ],
+   "names": [
+    "National Board Certification - Middle Childhood - Generalist",
+    "National Board Certification - Middle Childhood - Generalist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Board of Examiners in Optometry",
+    "National Board of Examiners in Optometry (NBEO)"
+   ],
+   "names": [
+    "Advanced Competency in Medical Optometry",
+    "Advanced Competency in Medical Optometry"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Board of Examiners in Optometry",
+    "National Board of Examiners in Optometry (NBEO)"
+   ],
+   "names": [
+    "Patient Assessment & Management Exam",
+    "Patient Assessment & Management Exam"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Board of Nutrition Support Certification, Inc.",
+    "The National Board of Nutrition Support Certification (NBNSC)"
+   ],
+   "names": [
+    "Certified Nutrition Support Clinician",
+    "Certified Nutrition Support Clinician"
+   ],
+   "rules": [
+    "R1",
+    "R2",
+    "R3"
+   ]
+  },
+  {
+   "issuers": [
+    "National Career Development Association",
+    "National Career Development Association (NCDA)"
+   ],
+   "names": [
+    "Certified Career Services Provider",
+    "Certified Career Services Provider"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Center for Construction Education and Research",
+    "National Center for Construction Education and Research (NCCER)"
+   ],
+   "names": [
+    "Basic Rigger",
+    "Basic Rigger"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Center for Construction Education and Research",
+    "National Center for Construction Education and Research (NCCER)"
+   ],
+   "names": [
+    "Heavy Equipment Operator - Compaction Equipment Roller",
+    "Heavy Equipment Operator - Compaction Equipment Roller"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Center for Construction Education and Research",
+    "National Center for Construction Education and Research (NCCER)"
+   ],
+   "names": [
+    "Math for Crane Operators",
+    "Math for Crane Operators"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Center for Construction Education and Research",
+    "National Center for Construction Education and Research (NCCER)"
+   ],
+   "names": [
+    "Tower Crane Operator Certification",
+    "Tower Crane Operator Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Certification Commission for Acupuncture and Oriental Medicine",
+    "National Certification Commission for Acupuncture and Oriental Medicine (NCCAOM)"
+   ],
+   "names": [
+    "Diplomate in Oriental Medicine",
+    "Diplomate in Oriental Medicine"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Council on Laser Certification",
+    "National Council on Laser Certification (NCLC)"
+   ],
+   "names": [
+    "Certified Laser Hair Removal Specialist",
+    "Certified Laser Hair Removal Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Council on Strength and Fitness",
+    "National Council on Strength and Fitness (NCSF)"
+   ],
+   "names": [
+    "Personal Trainer Certification",
+    "Personal Trainer Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Fire Protection Association",
+    "National Fire Protection Association (NFPA)"
+   ],
+   "names": [
+    "Certified Electrical Safety Worker",
+    "Certified Electrical Safety Worker"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Healthcareer Association (NHA)",
+    "National Healthcareer Association"
+   ],
+   "names": [
+    "Certified Clinical Medical Assistant (CCMA)",
+    "Certified Clinical Medical Assistant"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Healthcareer Association (NHA)",
+    "National Healthcareer Association"
+   ],
+   "names": [
+    "Certified EKG Technician (CET)",
+    "Certified EKG Technician"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Healthcareer Association (NHA)",
+    "National Healthcareer Association"
+   ],
+   "names": [
+    "Certified Medical Administrative Assistant (CMAA)",
+    "Certified Medical Administrative Assistant"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Healthcareer Association (NHA)",
+    "National Healthcareer Association"
+   ],
+   "names": [
+    "Certified Patient Care Technician/Assistant (CPCT/A)",
+    "Certified Patient Care Technician/Assistant"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Healthcareer Association (NHA)",
+    "National Healthcareer Association"
+   ],
+   "names": [
+    "Certified Phlebotomy Technician (CPT)",
+    "Certified Phlebotomy Technician"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Institute for Automotive Service Excellence",
+    "National Institute for Automotive Service Excellence (ASE)"
+   ],
+   "names": [
+    "Automobile & Light Truck Certification - A4 Suspension & Steering",
+    "Automobile & Light Truck Certification - A4 Suspension & Steering"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Institute for Automotive Service Excellence",
+    "National Institute for Automotive Service Excellence (ASE)"
+   ],
+   "names": [
+    "Transit Bus Certification - H8 Preventive Maintenance & Inspection (PMI)",
+    "Transit Bus Certification - H8 Preventive Maintenance & Inspection (PMI)"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Institute for Certification in Engineering Technologies",
+    "National Institute for Certification in Engineering Technologies (NICET)"
+   ],
+   "names": [
+    "Construction Materials Testing: Soil - Level IV",
+    "Construction Materials Testing: Soil - Level IV"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Institute for Certification in Engineering Technologies",
+    "National Institute for Certification in Engineering Technologies (NICET)"
+   ],
+   "names": [
+    "Video Security Systems Designer II",
+    "Video Security Systems Designer II"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Institute for Certification in Engineering Technologies",
+    "National Institute for Certification in Engineering Technologies (NICET)"
+   ],
+   "names": [
+    "Water-Based Systems - Level III",
+    "Water-Based Systems - Level III"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Kitchen & Bath Association",
+    "National Kitchen & Bath Association (NKBA)"
+   ],
+   "names": [
+    "Certified Master Kitchen & Bath Designer",
+    "Certified Master Kitchen & Bath Designer"
+   ],
+   "rules": [
+    "R1",
+    "R4"
+   ]
+  },
+  {
+   "issuers": [
+    "National Registry of Environmental Professionals",
+    "National Registry of Environmental Professionals (NREP)"
+   ],
+   "names": [
+    "Associate Environmental Professional",
+    "Associate Environmental Professional"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Registry of Environmental Professionals",
+    "National Registry of Environmental Professionals (NREP)"
+   ],
+   "names": [
+    "Mold Awareness Specialist",
+    "Mold Awareness Specialist"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Sheriffs' Association",
+    "National Sheriffs' Association (NSA)"
+   ],
+   "names": [
+    "Basic Court Security Certification",
+    "Basic Court Security Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "National Sheriffs' Association",
+    "National Sheriffs' Association (NSA)"
+   ],
+   "names": [
+    "Certified Jail Officer",
+    "Certified Jail Officer"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Nuclear Medicine Technology Certification Board",
+    "Nuclear Medicine Technology Certification Board (NMTCB)"
+   ],
+   "names": [
+    "Radiation Safety Certification",
+    "Radiation Safety Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Pediatric Nursing Certification Board",
+    "Pediatric Nursing Certification Board (PNCB)"
+   ],
+   "names": [
+    "Certified Pediatric Nurse Practitioner - Primary Care",
+    "Certified Pediatric Nurse Practitioner - Primary Care"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Pet Sitters International",
+    "Pet Sitters International (PSI)"
+   ],
+   "names": [
+    "Certified Professional Pet Sitter",
+    "Certified Professional Pet Sitter"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Professional Grounds Management Society",
+    "Professional Grounds Management Society (PGMS)"
+   ],
+   "names": [
+    "Certified Grounds Technician",
+    "Certified Grounds Technician"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Regulatory Affairs Professionals Society",
+    "Regulatory Affairs Professionals Society (RAPS)"
+   ],
+   "names": [
+    "Regulatory Affairs Certification",
+    "Regulatory Affairs Certification"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Society for Human Resource Management",
+    "Society For Human Resource Management (SHRM)"
+   ],
+   "names": [
+    "SHRM Certified Professional",
+    "SHRM Certified Professional"
+   ],
+   "rules": [
+    "R1",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Society for Human Resource Management",
+    "Society For Human Resource Management (SHRM)"
+   ],
+   "names": [
+    "SHRM Senior Certified Professional",
+    "SHRM Senior Certified Professional"
+   ],
+   "rules": [
+    "R1",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Society for Mining, Metallurgy and Exploration",
+    "Society for Mining, Metallurgy, and Exploration, Inc."
+   ],
+   "names": [
+    "Certified Mine Safety Professional",
+    "Certified Mine Safety Professional"
+   ],
+   "rules": [
+    "R2",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Society for Simulation in Healthcare",
+    "Society for Simulation in Healthcare (SSIH)"
+   ],
+   "names": [
+    "Certified Healthcare Simulation Educator-Advanced",
+    "Certified Healthcare Simulation Educator-Advanced"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Society of Actuaries",
+    "Society of Actuaries (SOA)"
+   ],
+   "names": [
+    "Associate of the Society of Actuaries",
+    "Associate of the Society of Actuaries"
+   ],
+   "rules": [
+    "R1"
+   ]
+  },
+  {
+   "issuers": [
+    "Society of Broadcast Engineers, Inc.",
+    "Society of Broadcast Engineers, Inc. (SBE)"
+   ],
+   "names": [
+    "Certified Professional Broadcast Engineer",
+    "Certified Professional Broadcast Engineer"
+   ],
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "Society of Broadcast Engineers, Inc.",
+    "Society of Broadcast Engineers, Inc. (SBE)"
+   ],
+   "names": [
+    "Certified Television Operator",
+    "Certified Television Operator"
+   ],
+   "rules": [
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "issuers": [
+    "The National Customs Brokers & Forwarders Association of America",
+    "National Customs Brokers and Forwarders Association of America (NCBFAA)"
+   ],
+   "names": [
+    "Certified Customs Specialist",
+    "Certified Customs Specialist"
+   ],
+   "rules": [
+    "R1",
+    "R3",
+    "R4",
+    "R5"
+   ]
+  },
+  {
+   "issuers": [
+    "Transcultural Nursing Certification Commission",
+    "Transcultural Nursing Certification Commission (TCNS)"
+   ],
+   "names": [
+    "Certified Transcultural Nursing - Advanced",
+    "Certified Transcultural Nursing - Advanced"
+   ],
+   "rules": [
+    "R1"
+   ]
+  }
+ ]
+}

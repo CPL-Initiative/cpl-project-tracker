@@ -350,6 +350,17 @@ function pick(d, id, key, on) {
   const nd = await load("", { data: Object.assign({}, DATA, { review: [] }) });
   check("review: no rows, no section", nd.d.getElementById("review").hidden);
 
+  // A broken issuer link (kb/_check_credential_links.py, S766): plain words with the date, no link; u stays on the card.
+  const brk = Object.assign({}, DATA, { review: [Object.assign({}, DATA.review[0], { lk: "broken", lc: "2026-12-03" })] });
+  const bd = (await load("", { data: brk })).d;
+  const bc = bd.querySelector("#ad-review .cred");
+  bc.querySelector("h3 button").click();
+  const bl = Array.from(bc.querySelectorAll("a.chip"));
+  check("review: a broken issuer link is named as not found, with the date and no link",
+    /The issuer’s page \(not found when checked on 2026-12-03\)/.test(bc.textContent)
+    && bl.length === 1 && bl[0].href === "https://credentialengineregistry.org/resources/ce-1"
+    && !bc.querySelector('a[href="https://aws.example/cw"]'));
+
   // Lazy loading in place of Show more (Sam, 2026-11-06).
   const many = Object.assign({}, DATA, { review: [], credentials: Array.from({ length: 100 }, (_, i) => ({ t: "Cred " + String(i).padStart(3, "0"), i: "X", y: [1], s: "11", p: 3, a: [[1, 3, ""]] })) });
   const ios = [];
