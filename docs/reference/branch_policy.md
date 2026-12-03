@@ -318,14 +318,17 @@ push and the full set in the queue; no CI restart for a main-only merge; a red m
   head whose `test` passed (`scripts/pr_change_same.py`: GitHub's compare, each head's own files, previous names,
   statuses and blobs), so nothing runs and `test` passes. In practice the fast set is the data and load PRs' path; a
   code PR that registers a step in `js-tests.yml` runs full.
-- **The merge.** `cobix-merge.yml` (on a cobi-cto comment, a finished PR run, a half-hourly schedule, or dispatch)
-  sweeps every open, ready PR on main with `scripts/cobix_merge.py` (main's copy). A PR merges, squash, pinned to its
+- **The merge.** `cobix-merge.yml` (on a cobi-cto comment, a finished PR run, a PR leaving draft, a half-hourly
+  schedule, or dispatch) sweeps every open, ready PR on main with `scripts/cobix_merge.py` (main's copy). A PR merges, squash, pinned to its
   head, only when: open and ready, based on main, its head in this repository, `clean` or `unstable`; the GitHub
   Actions `test` check succeeded on the head; the newest cobi-cto (a User) `<!-- cobix -->` comment, never edited,
   carries one anchored line `Verdict: No blockers on <40-hex>` naming the head or one of the PR's commits the head
   only merged main into (`Verdict: Blockers` or no verdict line holds it); no reviewer's latest review requests
-  changes; no `hold` label; no funding figures for colleges; nothing under `kb/migrations/`, which a session merges
-  by hand ([the safety nets](#data-writes-the-safety-nets-sam-2026-12-01); since 2026-12-03 a person, not a session). While main's last full JS tests run is
+  changes; no `hold` label; no funding figures for colleges. A PR under `kb/migrations/` merges the same way, COBIx having
+  read its SQL (Sam, 2026-12-03, 12:59 PM PT; [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). The
+  sweep skips a draft, and the workflow runs again when a PR leaves draft (`pull_request_target` on
+  `ready_for_review`, which runs main's scripts), so a PR COBIx cleared as a draft merges once it is marked ready
+  (S770: #4134). While main's last full JS tests run is
   anything but a success, only a `fixes-main` PR merges, and only after a full-mode `test` on its head: `test` and
   all six `lints (N)` shards green. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no
