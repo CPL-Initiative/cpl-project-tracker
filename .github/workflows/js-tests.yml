@@ -505,6 +505,11 @@ jobs:
       - name: Local subject titles (kb/_build_local_subject_titles.py)
         if: matrix.shard == 5
         run: python3 tests/local_subject_titles_test.py
+      # The generated titles (Sam's standing rule, job 6, 2026-12-03): every code with no printed heading takes one, so
+      # none reaches the to-check queue; a printed heading and a person's save win. Pure stdlib.
+      - name: Generated subject titles (kb/_build_local_subject_titles.py)
+        if: matrix.shard == 5
+        run: python3 tests/local_subject_titles_generated_test.py
       # The post-apply chain's csr-seed step keeps every common subject the committed file carries (S733): the seeder
       # once dropped the 99 the CSR assigned ahead of any M-ID, with the sync stamps. Runs the real seeder on a temp copy.
       - name: csr-seed keeps assigned common subjects (kb/_seed_canonical_subj4.py)

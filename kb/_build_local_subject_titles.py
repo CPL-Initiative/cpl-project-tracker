@@ -60,7 +60,7 @@ DEPARTMENT_TITLE = "the college's department list"
 COLUMNS = ["code", "printed_name", "catalog_courses", "state_courses", "side", "common", "discipline",
            "title_state", "title_source", "candidate", "address", "credit_courses", "noncredit_courses", "page_codes",
            "noncredit_plain", "noncredit_enhanced", "categories", "common_source", "decision", "noncredit_decisions",
-           "renamed_to", "history", "common_confidence", "family"]
+           "renamed_to", "history", "common_confidence", "family", "generated"]
 CODE_HISTORY = "the college's code history"
 # A state-list subject written as its title and code, "ADAPTED PHYSICAL EDUCATION (APE)" (San Jose City College, S737):
 # the label carries the title, so a code the catalog gives none takes it from the label.
@@ -175,6 +175,219 @@ def read_state(root):
     src = open(os.path.join(root, STATE), encoding="utf-8").read()
     j = json.loads(src[src.index("{"):src.rindex("}") + 1])
     return j
+
+
+# ── The generated title (Sam's standing rule, approved with Subjects job 6, Dec 3, 2026, 12:36 PM PT: "give any code
+# without a printed heading a generated title on the fly, chipped generated, so those codes never reach the to-check
+# queue"). A code with no printed heading, no person's title and no Not a subject takes a generated title in the column
+# `generated` ({title, from, why, confidence}); title_source reads GENERATED, printed_name stays null (the catalog
+# printed nothing) and title_state keeps the reason it has none. A printed heading or a person's save always wins.
+# The title follows, first that answers:
+#   derived          the recommender's top title at STANDS (80) or more: the title the Subjects page already let stand;
+#   college_pattern  the college's own pattern for a code family, learned from its titled codes (Canyons NC.ART is Art,
+#                    so NC.BUS is Business; Santiago Canyon's HS codes read "High School Subjects - <subject>");
+#   code_pattern     a family mark the college shows no pattern for, in the plain words for the mark (HS: Adult High
+#                    School <subject>; NC or N first: Noncredit <subject>; NC, /N, CE, N or L last: <subject> (Noncredit),
+#                    or the college's own noncredit ending where its noncredit titles carry one);
+#   recommendation   the recommender's top title below 80;
+#   letters          the code's letters run through a title other colleges print, each word starting on the next letter
+#                    (HUMREL: Human Relations), most colleges first;
+#   discipline       the common subject code's discipline, else the dominant COCI noncredit category;
+#   code             the code itself, in Title Case.
+# Never from a TOP code, an M-ID or a course title. The recommendations file is read as it was committed: the recommender
+# reads printed_name only, so a generated title never feeds back into it.
+GENERATED = "generated"
+GENERATED_FROM = ("derived", "college_pattern", "code_pattern", "recommendation", "letters", "same_code", "discipline", "code")
+STANDS = 80
+REC_FILE = os.path.join("kb", "status", "local_subject_recommendations.json")
+PREFIX_MARKS = ("NC.", "NC", "HS", "N")
+SUFFIX_MARKS = ("/N", "NC", "CE", "N", "L", "W")
+NONCREDIT_MARKS = {("p", "NC."), ("p", "NC"), ("p", "N"), ("s", "/N"), ("s", "NC"), ("s", "CE"), ("s", "N"), ("s", "L")}
+DEFAULT_AFFIX = {("p", "HS"): ("p", "Adult High School "), ("s", "W"): ("s", " Workforce")}
+NC_FORM = re.compile(r"(\s*[-–]\s*|\s+\(|\s+)(noncredit)\)?$", re.I)
+WORD_SKIP = SMALL | {"and"}
+
+
+def _fold(t):
+    t = (t or "").lower().replace("&", " and ")
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()
+
+
+def splits(code):
+    """(side, mark, stem) for each family mark the code carries: NC.BUS is (p, NC., BUS), READ/N is (s, /N, READ)."""
+    out = []
+    for m in PREFIX_MARKS:
+        stem = code[len(m):].strip(" .-/")
+        if code.startswith(m) and len(map_key(stem)) >= (3 if len(m) == 1 else 2):
+            out.append(("p", m, stem))
+    for m in SUFFIX_MARKS:
+        stem = code[:-len(m)].strip(" .-/")
+        if code.endswith(m) and len(map_key(stem)) >= (3 if len(m) == 1 else 2):
+            out.append(("s", m, stem))
+    return out
+
+
+def letters_fit(code, title, least=4):
+    """The code's letters run through the title in order, each word (less the small joining words) starting on the next
+    letter: HUMREL fits Human Relations, ECT fits Electronics Technology, BILING fits Bilingual, not Bilingual Education."""
+    letters = re.sub(r"[^a-z]", "", code.lower())
+    words = [w for w in _fold(title).split() if w not in WORD_SKIP]
+    if len(letters) < least or not words:
+        return False
+
+    def go(i, j):
+        if j == len(words):
+            return i == len(letters)
+        if i == len(letters) or words[j][0] != letters[i]:
+            return False
+        w, ends = words[j], []
+        pos, k = 1, i + 1
+        ends.append(k)
+        while k < len(letters):
+            p = w.find(letters[k], pos)
+            if p < 0:
+                break
+            pos, k = p + 1, k + 1
+            ends.append(k)
+        return any(go(e, j + 1) for e in reversed(ends))
+    return go(0, 0)
+
+
+def generate_titles(root, colleges, columns):
+    """Fill `generated` on every row with no title, no person's title and no Not a subject; return how many."""
+    ci = {c: i for i, c in enumerate(columns)}
+    recs = {}
+    p = os.path.join(root, REC_FILE)
+    if os.path.exists(p):
+        for c in read_json(root, REC_FILE).get("colleges") or []:
+            for r in c.get("rows") or []:
+                t = r.get("title") or {}
+                top = (t.get("candidates") or [t])[0] if t.get("title") else None
+                if top and top.get("title"):
+                    recs[(c["slug"], r["code"])] = top
+    titled = lambda r: r[ci["printed_name"]] and r[ci["title_state"]] in ("catalog", "person")
+    by_code, vocab, local = {}, {}, {}
+    for c in colleges:
+        local[c["slug"]] = {r[0]: r[ci["printed_name"]] for r in c["rows"] if titled(r)}
+        for code, t in local[c["slug"]].items():
+            by_code.setdefault(map_key(code), {}).setdefault(_fold(t), {}).setdefault(t, set()).add(c["slug"])
+            vocab.setdefault(_fold(t), {}).setdefault(t, set()).add(c["slug"])
+
+    def shown(groups):
+        """(title, colleges) of the group most colleges print, in its most printed spelling; ties A to Z."""
+        best = sorted(groups.items(), key=lambda kv: (-len(set().union(*kv[1].values())), kv[0]))[0][1]
+        t = sorted(best.items(), key=lambda kv: (-len(kv[1]), kv[0]))[0][0]
+        return t, len(set().union(*best.values()))
+
+    words = sorted((shown({k: v})[0], shown({k: v})[1]) for k, v in vocab.items())
+
+    def stem_title(slug, stem, expand=True, least=4):
+        here = local[slug].get(code_key(stem))
+        if here:
+            return here, "the college's code %s" % code_key(stem)
+        g = by_code.get(map_key(stem)) if len(map_key(stem)) >= 3 else None
+        if g:
+            t, n = shown(g)
+            if n >= 2 or len(g) == 1:
+                return t, "code %s at %d other college%s" % (code_key(stem), n, "" if n == 1 else "s")
+        if expand:
+            fit = sorted((w for w in words if letters_fit(stem, w[0], least)), key=lambda w: (-w[1], len(w[0].split()), w[0]))
+            if fit:
+                return fit[0][0], "the letters of %s run through %s, printed at %d college%s" % (
+                    code_key(stem), fit[0][0], fit[0][1], "" if fit[0][1] == 1 else "s")
+        return None, None
+
+    def apply(affix, base):
+        side, a = affix
+        return title_case((a + base) if side == "p" else (base + a))
+
+    n = 0
+    for c in colleges:
+        slug, rows = c["slug"], c["rows"]
+        # The college's own pattern per family mark: each titled code with a mark whose stem has a title elsewhere.
+        learned = {}
+        for r in rows:
+            if not titled(r):
+                continue
+            t = r[ci["printed_name"]]
+            for side, mark, stem in splits(r[0]):
+                base, _ = stem_title(slug, stem, expand=False)
+                if not base:
+                    continue
+                if t.lower().startswith(base.lower()):
+                    learned.setdefault((side, mark), {}).setdefault(("s", t[len(base):]), 0)
+                    learned[(side, mark)][("s", t[len(base):])] += 1
+                elif t.lower().endswith(base.lower()):
+                    learned.setdefault((side, mark), {}).setdefault(("p", t[:len(t) - len(base)]), 0)
+                    learned[(side, mark)][("p", t[:len(t) - len(base)])] += 1
+        # A one-letter mark (READ/N's N, MATHL's L) is a pattern only where two codes show it.
+        learned = {k: sorted(v.items(), key=lambda kv: (-kv[1], kv[0]))[0] for k, v in learned.items()}
+        learned = {k: a for k, (a, cnt) in learned.items() if len(k[1]) > 1 or cnt >= 2}
+        # The college's own noncredit ending ("English-Noncredit"), where most of its titled noncredit-only codes carry one.
+        nc_titled = [r[ci["printed_name"]] for r in rows if titled(r) and r[ci["noncredit_courses"]] and not r[ci["credit_courses"]]]
+        forms = {}
+        for t in nc_titled:
+            m = NC_FORM.search(t)
+            if m and m.start() > 0:
+                f = " (Noncredit)" if "(" in m.group(1) else m.group(1) + "Noncredit"
+                forms[f] = forms.get(f, 0) + 1
+        nc_form = None
+        if forms and sum(forms.values()) >= 2 and 2 * sum(forms.values()) >= len(nc_titled):
+            nc_form = ("s", sorted(forms.items(), key=lambda kv: (-kv[1], kv[0]))[0][0])
+        for r in rows:
+            if r[ci["printed_name"]] or r[ci["title_state"]] in ("person", "not_a_subject"):
+                continue
+            code, nc_only = r[0], bool(r[ci["noncredit_courses"]]) and not r[ci["credit_courses"]]
+            top = recs.get((slug, code))
+            got = None
+            if top and top.get("confidence") is not None and top["confidence"] >= STANDS:
+                got = (top["title"], "derived", "the recommender's top title, at %d of 100" % top["confidence"], top["confidence"])
+            # A family stem is short (HSMA's MA), so its letters may run through a title from two letters up; a one-letter
+            # mark counts only where the stem is a code of the college itself; a stem the college titles comes first.
+            marked = [(side, mark, stem) + stem_title(slug, stem, least=2) for side, mark, stem in splits(code)]
+            marked = [m for m in marked if m[3] and (len(m[1]) > 1 or m[4].startswith("the college's code"))]
+            marked.sort(key=lambda m: not m[4].startswith("the college's code"))
+            for side, mark, stem, base, how in ([] if got else marked):
+                aff = learned.get((side, mark))
+                if aff is not None:
+                    got = (apply(aff, base), "college_pattern", "the college titles its %s codes %s; %s is %s, from %s" % (
+                        ("%s-first" if side == "p" else "%s-last") % mark, apply(aff, "<subject>"), code_key(stem), base, how), None)
+                    break
+            if not got and top:
+                got = (top["title"], "recommendation", "the recommender's top title, at %s of 100" % top.get("confidence"), top.get("confidence"))
+            for side, mark, stem, base, how in ([] if got else marked):
+                if len(mark) == 1 and not how.startswith("the college's code"):
+                    continue
+                if (side, mark) in NONCREDIT_MARKS:
+                    aff = nc_form if (nc_form and side == "s") else (("p", "Noncredit ") if side == "p" else ("s", " (Noncredit)"))
+                else:
+                    aff = DEFAULT_AFFIX.get((side, mark))
+                if aff is None:
+                    continue
+                got = (apply(aff, base), "code_pattern", "the code reads %s with %s; %s is %s, from %s" % (
+                    code_key(stem), mark, code_key(stem), base, how), None)
+                break
+            if not got:
+                base, how = stem_title(slug, code)
+                if base:
+                    if nc_only and nc_form and "noncredit" not in base.lower():
+                        base = apply(nc_form, base)
+                    got = (title_case(base), "letters" if how.startswith("the letters") else "same_code", how, None)
+            if not got:
+                disc = r[ci["discipline"]]
+                parts = [p for p in (r[ci["categories"]] or []) if p and p[0] and p[0] != "(no category in the export)"]
+                if disc:
+                    d = re.sub(r":\s*noncredit$", "", disc, flags=re.I).strip()
+                    got = (title_case(d + (" (Noncredit)" if nc_only and d != disc else "")), "discipline",
+                           "the discipline of its common subject code %s" % r[ci["common"]], None)
+                elif parts:
+                    got = (title_case(parts[0][0]), "discipline", "its dominant COCI noncredit category", None)
+                else:
+                    got = (code, "code", "nothing names it; the code itself", None)
+            r[ci["generated"]] = {"title": got[0], "from": got[1], "why": got[2], "confidence": got[3]}
+            r[ci["title_source"]] = GENERATED
+            n += 1
+    return n
 
 
 def build(root=ROOT):
@@ -342,7 +555,8 @@ def build(root=ROOT):
                            "local_title": t_rec["local_title"] if t_rec else None,
                            "common_code": c_rec["common_code"] if c_rec else None,
                            "discipline": c_rec["discipline"] if c_rec else None,
-                           "title_key": t_key, "title_moved": bool(t_rec and t_rec["moved"])}
+                           "title_key": t_key, "title_moved": bool(t_rec and t_rec["moved"]),
+                           "title_generated": bool(t_rec and t_rec.get("title_generated"))}
                     by = "subject_decision"
             if ncd:
                 held = {n for n, cnt in (parts or []) if cnt}
@@ -396,6 +610,9 @@ def build(root=ROOT):
                     common_src = "person" if by == "subject_decision" else "statewide_filing"
                 decision = {"key": rec["key"], "from": rec["from"], "who": rec.get("who"), "at": rec.get("at"),
                             "title": took_title, "common": bool(rec.get("common_code")), "was": was}
+                if took_title and rec.get("title_generated"):
+                    # A person saved a generated title (job 6, Dec 3, 2026): the page chips it Generated.
+                    decision["title_generated"] = True
                 if by == "subject_decision":
                     decision["band"], decision["moved"] = rec["band"], rec["moved"]
                     applied.add(rec["key"])
@@ -411,7 +628,7 @@ def build(root=ROOT):
             out.append([k, name, e["n"] if e else 0, st.get(k, 0), side, common, disc, state_, source,
                         (h or {}).get("candidate") if not name else None, addr, cr_n, nc_n, page_codes or None,
                         nc_n - ens.get(k, 0), ens.get(k, 0), parts or None, common_src, decision, nc_list, renamed_to, history,
-                        common_conf, family])
+                        common_conf, family, None])
         n = {"codes": len(out), "catalog_codes": len(set(cat) | listed), "named": sum(1 for r in out if r[1]),
              "both": sum(1 for r in out if r[4] == "both"), "catalog_only": sum(1 for r in out if r[4] == "catalog"),
              "state_only": sum(1 for r in out if r[4] == "state"), "with_common": sum(1 for r in out if r[5]),
@@ -434,6 +651,14 @@ def build(root=ROOT):
         T["colleges_named"] += 1 if n["named"] else 0
         T["colleges_not_in_state_list"] += 0 if si is not None else 1
 
+    # The generated titles (Sam's standing rule, job 6): every code still without a title takes one, after every row is
+    # built, so a college's own pattern and the other colleges' titles are all in sight.
+    T["generated"] = generate_titles(root, out_colleges, COLUMNS)
+    gi = COLUMNS.index("generated")
+    for c in out_colleges:
+        c["generated"] = sum(1 for r in c["rows"] if r[gi])
+    T["generated_by_from"] = {k: sum(1 for c in out_colleges for r in c["rows"] if r[gi] and r[gi]["from"] == k)
+                              for k in GENERATED_FROM}
     for (slug, code, band), r in sorted(dec.college.items()):
         if r["key"] not in applied:
             not_applied.append({"key": r["key"], "why": "no Subjects row of %s under %s takes it (a noncredit row, or "
@@ -465,7 +690,11 @@ def build(root=ROOT):
                   "naming the rule with the code the row held without it (was, was_source); "
                   "an unmapped code takes no statewide filing. renamed_to names the code a college renamed this one to, from "
                   "its code history (kb/reference/subject_code_history/), which also titles it; history lists each "
-                  "change of code or title that names this code, with its source and who recorded it. "
+                  "change of code or title that names this code, with its source and who recorded it. generated is the "
+                  "title COBI generated for a code with no printed heading, no person's title and no Not a subject (Sam's "
+                  "standing rule, job 6, 2026-12-03): {title, from, why, confidence}, with title_source generated; "
+                  "printed_name stays null and title_state keeps why the catalog gives none, and a person's save replaces "
+                  "it. A save of a generated title says so in decision.title_generated. "
                   "Built by kb/_build_local_subject_titles.py; "
                   "no clock is read, so read_at is each catalog's own."),
         "_rule": RULE,
@@ -473,7 +702,8 @@ def build(root=ROOT):
                      "code_history": SCH.DIR.replace(os.sep, "/"),
                      "state_list_built_at": state.get("_built_at"), "subject_map": SUBJECT_MAP.replace(os.sep, "/"),
                      "canonical_subj": CANONICAL.replace(os.sep, "/"), "subject_decisions": SD.STATUS.replace(os.sep, "/"),
-                     "department_lists": DEPARTMENTS.replace(os.sep, "/")},
+                     "department_lists": DEPARTMENTS.replace(os.sep, "/"),
+                     "recommendations": REC_FILE.replace(os.sep, "/")},
         # The saved decisions this build honors (kb/subject_decisions.py): how many took a row, and each one refused
         # (never applied) or matched by no row, with the reason.
         "decisions": {"applied": len(applied), "refused": dec.refused, "not_applied": not_applied,
