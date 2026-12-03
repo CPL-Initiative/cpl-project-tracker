@@ -2,59 +2,23 @@
  "college": "Napa Valley College",
  "programs": 127,
  "with_closed_list": 111,
- "found": 109,
- "extracted": 106,
+ "found": 111,
+ "extracted": 108,
  "errors": 0,
- "passed_machine_checks": 92,
+ "passed_machine_checks": 93,
  "failed": {
-  "coverage": 5,
+  "coverage": 6,
   "invented": 0,
-  "arithmetic": 12,
+  "arithmetic": 13,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.07,
- "cost_usd_filed": 6.83,
- "cost_per_program": 0.0644,
- "extract_calls": 1,
+ "cost_usd_run": 0.1,
+ "cost_usd_filed": 6.92,
+ "cost_per_program": 0.0641,
+ "extract_calls": 2,
  "extract_failed": [],
  "not_found": [
-  {
-   "control_number": "03685",
-   "title": "Digital Design Graphics Technology",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.napavalley.edu//areas-of-study/digital-design-graphics-technology/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 8,
-    "why": "coarse net: the page's code tokens name 0 of 8 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2404,
-     "content": 5905,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Curriculum",
-      49
-     ],
-     [
-      "Contact Information",
-      508
-     ]
-    ]
-   },
-   "status": "Active"
-  },
   {
    "control_number": "03696",
    "title": "Vocational Nursing",
@@ -89,60 +53,7 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "url": "https://catalog.napavalley.edu//areas-of-study/digital-design-graphics-technology/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 9,
-    "why": "coarse net: the page's code tokens name 0 of 9 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2404,
-     "content": 5905,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Curriculum",
-      49
-     ],
-     [
-      "Contact Information",
-      508
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36505",
-   "title": "Entrepreneurship",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "near_miss": {
-    "url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/business-marketing-coa/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.062,
-    "body": 0.062,
-    "content": 0.0,
-    "net": 1,
-    "listed": 16,
-    "why": "coarse net: the page's code tokens name 1 of 16 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2748,
-     "content": 4267,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "why": "the reconcile entry's site_pages pin is refused: listed_twice: program 03685's pin binds the pinned page"
    },
    "status": "Active"
   },
@@ -165,5 +76,5 @@
    "status": "Active"
   }
  ],
- "run": "46374790877"
+ "run": "47059689995"
 }
