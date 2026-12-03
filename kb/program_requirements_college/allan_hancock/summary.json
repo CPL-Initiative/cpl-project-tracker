@@ -2,21 +2,21 @@
  "college": "Allan Hancock College",
  "programs": 226,
  "with_closed_list": 179,
- "found": 168,
- "extracted": 166,
+ "found": 170,
+ "extracted": 171,
  "errors": 0,
- "passed_machine_checks": 139,
+ "passed_machine_checks": 142,
  "failed": {
-  "coverage": 12,
+  "coverage": 13,
   "invented": 0,
-  "arithmetic": 19,
+  "arithmetic": 20,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.69,
- "cost_usd_filed": 13.11,
- "cost_per_program": 0.079,
- "extract_calls": 10,
+ "cost_usd_run": 0.34,
+ "cost_usd_filed": 13.45,
+ "cost_per_program": 0.0787,
+ "extract_calls": 5,
  "extract_failed": [],
  "not_found": [
   {
@@ -49,33 +49,6 @@
     "chars": {
      "body": 7369,
      "content": 7369,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "31100",
-   "title": "Kinesiology",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30997",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.244,
-    "body": 0.244,
-    "content": 0.244,
-    "net": 11,
-    "listed": 45,
-    "why": "coarse net: the page's code tokens name 11 of 45 listed courses",
-    "error": null,
-    "chars": {
-     "body": 10104,
-     "content": 10104,
      "tabs": 0
     },
     "tab_panels": []
@@ -144,33 +117,6 @@
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "44646",
-   "title": "Advanced English Language Development",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31406",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.385,
-    "body": 0.385,
-    "content": 0.385,
-    "net": 5,
-    "listed": 13,
-    "why": "coarse net: the page's code tokens name 5 of 13 listed courses",
-    "error": null,
-    "chars": {
-     "body": 8466,
-     "content": 8466,
-     "tabs": 0
-    },
-    "tab_panels": []
    },
    "status": "Active"
   },
@@ -346,7 +292,7 @@
    "status": "Active"
   }
  ],
- "run": "46254428490",
+ "run": "47078673351",
  "kept_no_read": [
   {
    "control_number": "42208",
