@@ -410,6 +410,11 @@ jobs:
       - name: Every-PR merge rule doctrine
         if: matrix.shard == 1
         run: python3 tests/every_pr_merge_rule_test.py
+      # Noncredit mirror pairs (S765, the Courses PR): the scorer's caps on synthetic courses, the pins on the
+      # committed table (Cabrillo ACCT 151A/451A at 100, no AP 54/AP 454 pair), and its inputs unchanged. Pure stdlib.
+      - name: Noncredit mirror pairs
+        if: matrix.shard == 2
+        run: python3 tests/noncredit_mirror_pairs_test.py
       # First Light contrast lint (Session 49) — verifies the live :root in
       # both HTMLs matches the blessed spec (prototype v1.6) and measures AA
       # on worst-case backdrops. Pure-stdlib python; part of this same
@@ -505,6 +510,11 @@ jobs:
       - name: Local subject titles (kb/_build_local_subject_titles.py)
         if: matrix.shard == 5
         run: python3 tests/local_subject_titles_test.py
+      # The generated titles (Sam's standing rule, job 6, 2026-12-03): every code with no printed heading takes one, so
+      # none reaches the to-check queue; a printed heading and a person's save win. Pure stdlib.
+      - name: Generated subject titles (kb/_build_local_subject_titles.py)
+        if: matrix.shard == 5
+        run: python3 tests/local_subject_titles_generated_test.py
       # The post-apply chain's csr-seed step keeps every common subject the committed file carries (S733): the seeder
       # once dropped the 99 the CSR assigned ahead of any M-ID, with the sync stamps. Runs the real seeder on a temp copy.
       - name: csr-seed keeps assigned common subjects (kb/_seed_canonical_subj4.py)

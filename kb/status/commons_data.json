@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-03T19:10:25Z",
+ "written_at": "2026-12-03T23:00:30Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -20452,6 +20452,31 @@
     "courses": 5104
    },
    {
+    "id": "source_found",
+    "letter": "M",
+    "title": "COR source found, not loaded",
+    "next": "The nightly SLO read builds the site's course index and loads what its outlines print; a hand-over or a load moves it on.",
+    "defined": "The course outline census found a public outline site, the registry holds no course outline link, and no SLOs are loaded on the college's Active-program courses.",
+    "url": null,
+    "colleges": [
+     {
+      "college": "Butte College",
+      "id": 22,
+      "slug": "butte",
+      "courses": 623,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "CurrIQunet",
+      "gap": 623,
+      "url": "https://butte.curriqunet.com/Catalog/",
+      "note": "Its outline report prints objectives under an Objectives heading and no SLOs."
+     }
+    ],
+    "count": 1,
+    "courses": 623
+   },
+   {
     "id": "none_found",
     "letter": "I",
     "title": "No COR source found yet",
@@ -20625,17 +20650,6 @@
       "gap": 632
      },
      {
-      "college": "Butte College",
-      "id": 22,
-      "slug": "butte",
-      "courses": 623,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": "CurrIQunet",
-      "gap": 623
-     },
-     {
       "college": "Sierra College",
       "id": 107,
       "slug": "sierra",
@@ -20713,8 +20727,8 @@
       "gap": 266
      }
     ],
-    "count": 23,
-    "courses": 18798
+    "count": 22,
+    "courses": 18175
    },
    {
     "id": "on_file",

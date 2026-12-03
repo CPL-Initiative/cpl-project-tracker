@@ -195,6 +195,7 @@ withhold kb/docs_audit
 withhold kb/memory_audit
 withhold kb/migrations
 withhold kb/mid_forwarding.csv
+withhold kb/noncredit_mirror_pairs.json
 withhold kb/supabase_*.sql
 withhold map
 # Python scripts at the root and in kb/ (both already split): build and sync tooling, never fetched by a page.

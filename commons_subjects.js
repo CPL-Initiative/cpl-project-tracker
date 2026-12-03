@@ -269,7 +269,8 @@
       var slug = parts[0], band = parts[parts.length - 1], code = parts.slice(1, -1).join("|");
       by[slug + "|" + code + "|" + band] = { title: v.local_title || "", common: v.common_code || "", source: v.source_url || "",
         at: v.decided_at || row.reviewed_at || "", by: row.reviewer_email || "", label: row.reviewer_label || "",
-        decidedBy: v.decided_by || "", key: id, mapKey: slug + "|" + code + "|" + band, notSubject: v.not_a_subject === true };
+        decidedBy: v.decided_by || "", key: id, mapKey: slug + "|" + code + "|" + band, notSubject: v.not_a_subject === true,
+        generated: v.title_generated === true };
     });
     return by;
   }
@@ -423,7 +424,7 @@
         if (live) { revert(r); return; }
         var who = whoOf(d.who);
         SAVED[mk] = { title: d.title ? r.printed_name || "" : "", common: d.common ? r.common || "" : "", at: d.at || "",
-          by: "", label: "", decidedBy: who, key: d.key, mapKey: mk, fromFile: true };
+          by: "", label: "", decidedBy: who, key: d.key, mapKey: mk, fromFile: true, generated: !!(d.title && d.title_generated) };
       });
     });
   }
@@ -512,7 +513,7 @@
     catalog: ["in the catalog only", function (r) { return r.side === "catalog"; }],
     state: ["in COCI only", function (r) { return r.side === "state"; }],
     incat: ["in the catalog", function (r) { return r.side !== "state"; }],
-    titled: ["with a local title", function (r) { var sv = savedOf(r), sk = skyTitle(r); return !needsTitle(r) || !!(sv && sv.title) || !!(sk && sk.stands); }],
+    titled: ["with a local title", function (r) { var sv = savedOf(r), sk = skyTitle(r); return !needsTitle(r) || !!(sv && sv.title) || !!(sk && sk.stands) || !!genOf(r); }],
     common: ["with a common subject code", function (r) { var sv = savedOf(r); return !!r.common || !!(sv && sv.common); }],
     saved: ["with a person’s save", function (r) { return !!savedOf(r); }],
     attention: ["that need attention", function (r) { return !!VIEW.W && needsAttention(r); }]
@@ -539,7 +540,23 @@
   }
   /* A person's Not a subject (Sam, 2026-11-26: TEST "stays on the list as not having been acted upon...needs to pop off
      the list") takes a code off the untitled list for good, like a title would. */
-  function untitledNow(r) { var sv = savedOf(r), sk = skyTitle(r); return needsTitle(r) && r.title_state !== "not_a_subject" && !(sv && (sv.title || sv.notSubject)) && !(sk && sk.stands); }
+  /* The generated title (Sam's standing rule, approved with Subjects job 6, Dec 3, 2026, 12:36 PM PT: "give any code
+     without a printed heading a generated title on the fly, chipped generated, so those codes never reach the to-check
+     queue"). kb/_build_local_subject_titles.py writes it in `generated` with title_source "generated"; a printed heading
+     or a person's save wins over it. A person's save of a generated title carries title_generated in its value, and
+     keeps the chip. The chip is a plain word, muted, and says what it means in its label. */
+  var GEN_WORD = "Generated", GEN_TIP = "No heading is printed for this code, so COBI generated this title. A person’s save replaces it.";
+  function genOf(r) {
+    if (!r || !needsTitle(r)) return null;
+    var sv = savedOf(r);
+    if (sv && (sv.title || sv.notSubject)) return null;
+    var g = r.generated;
+    return g && g.title ? g : null;
+  }
+  function genChip() {
+    return el("span", { cls: "csb-chip csb-gen", role: "note", tabindex: "0", "data-state": "generated", "aria-label": GEN_WORD + ". " + GEN_TIP, title: GEN_TIP, text: GEN_WORD });
+  }
+  function untitledNow(r) { var sv = savedOf(r), sk = skyTitle(r); return needsTitle(r) && r.title_state !== "not_a_subject" && !(sv && (sv.title || sv.notSubject)) && !(sk && sk.stands) && !genOf(r); }
   function figures(M) {
     var F = { named: 0, withCommon: 0, untitled: 0, notInCatalog: 0, notRead: 0, blocked: 0, saved: 0, colleges: 0, collegesNamed: 0, by: {} };
     ((M && M.list) || []).forEach(function (x) {
@@ -785,6 +802,8 @@
   function acceptValue(r, title, withCommon) {
     var v = {}, rec = recOf(r), sv = savedOf(r);
     if (title) v.local_title = titleCase(String(title).trim().replace(/\s+/g, " "));
+    var gen = genOf(r);
+    if (title && gen && v.local_title === titleCase(String(gen.title).trim().replace(/\s+/g, " "))) v.title_generated = true;
     var k = withCommon && !r.common && rec.common && rec.common.code ? rec.common.code : sv && sv.common ? sv.common : "";
     if (k && COMMON && COMMON[k]) v.common_code = k;
     var srch = rec.title && rec.title.search;
@@ -803,7 +822,7 @@
       if (!res.ok) { btn.disabled = false; say(res.lapsed ? "Not saved: your sign-in has ended. Sign in again, then accept." : "Not saved: the server answered " + res.status + ". Only a reviewer on the list may save."); return; }
       LAPSED = false;
       SAVED[k.mapKey] = { title: value.local_title || "", common: value.common_code || "", source: value.source_url || "", at: new Date().toISOString(), by: res.email || "",
-        label: "a reviewer", decidedBy: "", key: k.key, mapKey: k.mapKey };
+        label: "a reviewer", decidedBy: "", key: k.key, mapKey: k.mapKey, generated: value.title_generated === true };
       SAID["acc:" + r.slug + "|" + r.code] = "Accepted.";
       if (VIEW.root && VIEW.M) render(VIEW.root, VIEW.M, viewPath());
       var back = VIEW.root && VIEW.root.querySelector('tr[data-code="' + r.code + '"] .csb-acc-msg');
@@ -812,7 +831,8 @@
   }
   function acceptRow(r) {
     var sv = savedOf(r), rec = recOf(r), top = candidatesOf(rec.title)[0];
-    var t = untitledNow(r) && top ? top.title : "";
+    var gen = genOf(r);
+    var t = untitledNow(r) && top ? top.title : gen ? gen.title : "";
     var v = acceptValue(r, t, true);
     if (!v.local_title && !(v.common_code && !(sv && sv.common) && !r.common)) return null;
     var what = [v.local_title, v.common_code].filter(Boolean).join(" and ");
@@ -840,9 +860,10 @@
           : fmt(r.catalog_courses) + (r.side === "both" ? " in the catalog, " + fmt(r.state_courses) + " in COCI" + bands(r) : "")
             + (r.address && !r.catalog_courses ? (r.page_codes && r.page_codes.length ? "; its page prints its courses under " + r.page_codes.join(" and ") : "; its page is not read yet") : "");
         var sv = savedOf(r);
-        var sk = skyTitle(r);
+        var sk = skyTitle(r), gen = genOf(r);
         var st = untitledNow(r) ? stateOf(r) : null;
-        var title = sv && sv.title ? el("td", { "data-saved": "title" }, [sv.title, " ", savedLine(sv)])
+        var title = sv && sv.title ? el("td", { "data-saved": "title" }, [sv.title, " ", sv.generated ? genChip() : null, sv.generated ? " " : null, savedLine(sv)])
+          : gen ? el("td", { "data-generated": "title" }, [gen.title, " ", gen.confidence != null ? bar(gen.confidence, gen.title) : null, gen.confidence != null ? " " : null, genChip()])
           : sk && sk.stands ? el("td", { "data-sky": "title" }, [sk.title, " ", bar(sk.confidence, sk.title), " ", el("span", { cls: "csb-sub csb-sky", text: "Derived title" })])
           : st ? el("td", { cls: "csb-tba" }, [
           titleCands(r),
@@ -2241,6 +2262,7 @@
       if (bad) return;
       var value = {};
       if (t) value.local_title = t;
+      if (t && genOf(row) && t === titleCase(String(genOf(row).title).trim().replace(/\s+/g, " "))) value.title_generated = true;
       if (k) value.common_code = k;
       if (src) value.source_url = src;
       save.disabled = true;
@@ -2249,7 +2271,7 @@
         if (!res.ok) { save.disabled = false; status.textContent = failed(res); return; }
         LAPSED = false;
         SAVED[f.mapKey] = { title: value.local_title || "", common: value.common_code || "", source: value.source_url || "", at: new Date().toISOString(), by: res.email || "",
-          label: "a reviewer", decidedBy: "", key: key, mapKey: f.mapKey };
+          label: "a reviewer", decidedBy: "", key: key, mapKey: f.mapKey, generated: value.title_generated === true };
         SAID[key] = "Saved. The list shows your decision in place of the files.";
         redraw(I.status);
       }, function (e) { save.disabled = false; status.textContent = "Not saved: " + ((e && e.message) || "the network failed") + "."; });
@@ -2276,10 +2298,10 @@
   /* The credit form: band credit, or whole where COCI lists no course under the code. */
   function creditForm(c, row, box, band) {
     var key = saveKey(c.slug, row.code, band), sv = savedOf(row), rec = recOf(row);
-    var tVal = sv && sv.title ? sv.title : row.printed_name || (rec.title && rec.title.title) || "";
+    var tVal = sv && sv.title ? sv.title : row.printed_name || (genOf(row) || {}).title || (rec.title && rec.title.title) || "";
     var kVal = sv && sv.common ? sv.common : row.common || (rec.common && rec.common.code) || "";
     var fromRec = [];
-    if (!(sv && sv.title) && !row.printed_name && rec.title && rec.title.title) fromRec.push("the local title");
+    if (!(sv && sv.title) && !row.printed_name && !genOf(row) && rec.title && rec.title.title) fromRec.push("the local title");
     if (!(sv && sv.common) && !row.common && rec.common && rec.common.code) fromRec.push("the common subject code");
     var nc = (row.noncredit_courses || 0) > 0, forms = nc && ncParts(row).length > 0;
     return form(c, row, { ids: ids("csb-ed", "csb-edit"), key: key, mapKey: c.slug + "|" + row.code + "|" + band, sv: sv, wrap: box,
@@ -2319,7 +2341,7 @@
           + (hasCode ? "Its common subject code is " + m.common_code + "." : "It has no common subject code yet.") });
       var tVal = "", fromRec = [];
       if (holder) {
-        tVal = sv && sv.title ? sv.title : held && held.title ? held.title : row.printed_name || (rec.title && rec.title.title) || "";
+        tVal = sv && sv.title ? sv.title : held && held.title ? held.title : row.printed_name || (genOf(row) || {}).title || (rec.title && rec.title.title) || "";
         if (!(sv && sv.title) && !held && !row.printed_name && rec.title && rec.title.title) fromRec.push("the local title");
       }
       var kVal = hasCode ? (sv && sv.common ? sv.common : m.common_code) : "";
@@ -2701,7 +2723,7 @@
     close.addEventListener("click", function () { open(back); });
     var body = el("div", { id: "csb-panel-body" }, [el("p", { cls: "csb-note", role: "status", text: "Reading the courses…" })]);
     var sv = row ? savedOf(row) : null;
-    var name = sv && sv.title ? sv.title : row && row.printed_name ? row.printed_name : "";
+    var name = sv && sv.title ? sv.title : row && row.printed_name ? row.printed_name : row && genOf(row) ? genOf(row).title : "";
     var common = sv && sv.common ? sv.common + (COMMON && COMMON[sv.common] ? " " + COMMON[sv.common] : "")
       : row && row.common ? row.common + (row.discipline ? " " + row.discipline : "") : "";
     /* The top row (the eyebrow, Close and the heading) stays frozen at the panel's top while its body scrolls, and the
@@ -3399,6 +3421,7 @@
     ".csb-chip { display:inline-block; font-size:.78rem; font-weight:600; color:var(--cmn-ink-2); border:1px solid var(--cmn-line); border-radius:999px; padding:1px 9px; background:var(--cmn-surface); white-space:nowrap; cursor:help; }",
     ".csb-chip[data-state='not_in_catalog'] { color:var(--cmn-heading); border-color:var(--cmn-accent); }",
     ".csb-chip:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; }",
+    ".csb-chip[data-state='generated'] { font-weight:500; color:var(--cmn-ink-2); border-color:var(--cmn-line); }",
     ".csb-word { font:inherit; font-weight:600; color:var(--cmn-link); background:none; border:0; padding:0; min-width:24px; min-height:24px; line-height:24px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; overflow-wrap:anywhere; text-align:left; }",
     ".csb-bands { margin:0; display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; color:var(--cmn-ink-2); }",
     ".csb-bands .csb-word[aria-pressed='true'] { color:var(--cmn-heading); text-decoration:none; border-bottom:2px solid var(--cmn-accent); }",
