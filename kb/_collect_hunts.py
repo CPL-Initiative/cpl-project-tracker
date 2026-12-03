@@ -41,6 +41,19 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join("kb", "status", "collect_hunts.json")
+# The scheduler's skips that are no hunt: each named with its reason, so a skip is a hunt row or is listed here and
+# nothing else (tests/collect_hunts_test.py reads next_slo_colleges --all against both).
+SKIP_EXEMPT = {
+    "North Orange Continuing Education Credit":
+        "a label, not a college: it merges with North Orange Continuing Education (Sam, 2026-12-02, 4:23 PM PT, #4105), "
+        "whose own row stands",
+    "San Diego College of Continuing Education Credit":
+        "a label, not a college: it merges with San Diego College of Continuing Education (Sam, 2026-12-02, 4:23 PM PT, "
+        "#4105)",
+    "California State University Los Angeles":
+        "out of scope: not a California community college; it has no program records and none are collected",
+}
+
 RECHECK_DAYS = 7
 NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the next nightly read (Sam, 2026-12-02)
 OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_reread": "COBI (the nightly SLO read)",
@@ -120,37 +133,59 @@ def failed_pages(kb, run, slug, n=3):
 
 
 SEEDS = os.path.join("kb", "reference", "area_hunt_seeds.json")
+# More seed files in the same row shape: the Programs lightning round's item 1 hunt rows (S765, kb/_item1_round.py).
+MORE_SEEDS = (os.path.join("kb", "reference", "item1_hunt_rows_2026-12-02.json"),)
 SEED_RECHECK = "2026-12-09"     # COBIx, 2026-12-02: a seed with no recheck date takes this one
 # A recheck that passed with nothing scheduled to make it (COBIx on the Kinesiology doubt page, 2026-12-02: 75 of the
-# 86 due rows read 2026-10-19). The row keeps the passed date (`recheck_was`), says why no outcome was recorded
-# (`recheck_cause`) and takes RECHECK_FLOOR. Kept a constant so --check stays deterministic: the session that runs the
-# full census or the reader fix moves it, and the rows fall due again on this date if nobody does.
+# 86 due rows read 2026-10-19). The row keeps the passed date (`recheck_was`) and says why no outcome was recorded
+# (`recheck_cause`). A census row (outline_source, outline_reread) then takes the next weekly census
+# (course-outline-census.yml, Sundays about 2 AM PT; Sam, 2026-12-02, 3:43 PM PT): the first Sunday after the newest
+# census file, so the date moves when a census lands and --check stays deterministic. A row no census answers
+# (a read fault, a verdict) takes RECHECK_FLOOR, which the session that runs the reader fix moves.
 RECHECK_FLOOR = "2026-12-09"
+CENSUS_WEEKDAY = 6               # Sunday (date.weekday()); the cron in course-outline-census.yml is '13 10 * * 0'
+CENSUS_KINDS = ("outline_source", "outline_reread")
 STALE_CAUSE = {
-    "outline_source": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a "
-                      "claude/** push that changes kb/course_outline_census/.run, and last covered this college on %s; "
-                      "the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
-    "outline_reread": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which "
-                      "runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last "
-                      "covered this college on %s. COBI triggers a full census before the recheck",
+    "outline_source": "outcome not recorded: the outline census last covered this college on %s, and the nightly SLO "
+                      "read skips a college with no route. The weekly census (course-outline-census.yml, Sundays about "
+                      "2 AM PT) next runs on %s, and the recheck reads its result",
+    "outline_reread": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census last "
+                      "covered this college on %s. The weekly census (course-outline-census.yml, Sundays about 2 AM PT) "
+                      "next runs on %s, and the recheck reads its result",
     "outline_read_fault": "outcome not recorded: no newer read of this college has been filed since the faulted read "
                           "of %s, and the reader fix that read needs is COBI's",
     "outline_verdict": "outcome not recorded: a recorded verdict holds the row and nothing reopens it on a schedule; the "
                        "verdict was recorded on %s",
 }
+
+
+def next_census(cdates):
+    """The first scheduled census day (Sunday) after the newest census file, or None with no census on file."""
+    days = sorted(d for d in cdates.values() if d)
+    if not days:
+        return None
+    last = dt.date.fromisoformat(days[-1])
+    return (last + dt.timedelta(days=(CENSUS_WEEKDAY - last.weekday() - 1) % 7 + 1)).isoformat()
 AREA_BOT = {"exhibits": "Exhibits area bot", "subjects": "Subjects area bot", "common_crs": "Common CRs area bot",
             "courses": "Courses area bot", "programs": "Programs area bot"}
 
 
 def seed_rows(root):
-    path = os.path.join(root, SEEDS)
+    out = []
+    for rel in (SEEDS,) + MORE_SEEDS:
+        out += _seed_file_rows(root, rel)
+    return out
+
+
+def _seed_file_rows(root, rel):
+    path = os.path.join(root, rel)
     if not os.path.exists(path):
         return []
     with open(path, encoding="utf-8") as f:
         d = json.load(f)
     out = []
     for r in d.get("rows") or []:
-        x = dict(r)
+        x = {k: v for k, v in r.items() if k not in ("match", "new_row", "first_match", "mid_links")}
         fr = dict(x.get("frees") or {})
         fr["n"] = fr.get("n") or 0
         fr["what"] = fr.get("what") or "items"
@@ -163,8 +198,37 @@ def seed_rows(root):
             x.pop("examples_note", None)
         x["key"] = x.get("key") or x.get("id")
         x["college"] = x.get("college") or "Statewide"
-        x["from"] = x.get("from") or SEEDS.replace(os.sep, "/")
+        x["from"] = x.get("from") or rel.replace(os.sep, "/")
         out.append(x)
+    return out
+
+
+FALSE_CN_QUEUE = os.path.join("kb", "coci_false_college_rows_dropped.json")
+
+
+def false_college_rows(root):
+    """A Citrus + Desert control number the ingest found but the pinned list does not hold: both rows are kept, and
+    COBIx confirms it on live COCI before it is pinned (COBIx's review of #4108). One row per number, dated by the
+    queue's first_seen; it leaves when the number is pinned or stops pairing."""
+    path = os.path.join(root, FALSE_CN_QUEUE)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        q = json.load(f)
+    out = []
+    for u in q.get("unlisted_pairs") or []:
+        cn = u["control_number"]
+        out.append({"area": "skyview", "kind": "coci_false_college_unlisted", "id": "hunt-skyview-unlisted-" + cn,
+                    "college": "College of the Desert", "source": "Live COCI, Control Number filter",
+                    "reason": "%s is filed under both Citrus College (%s) and College of the Desert (%s) in the COCI list "
+                              "export but is not on kb/reference/coci_false_college_rows.json, so both rows are kept"
+                              % (cn, ", ".join(u.get("citrus") or []) or "no code", ", ".join(u.get("desert") or []) or "no code"),
+                    "found_on": u.get("first_seen"), "recheck_on": recheck(u["first_seen"]) if u.get("first_seen") else None,
+                    "owner": "COBIx", "pillar": "Collect", "examples": [cn],
+                    "frees": {"n": 1, "what": "control numbers"},
+                    "actions": ["Check the number on live COCI", "Desert alone: pin it with its evidence",
+                                "Citrus's own course: leave it off the list"],
+                    "key": "coci_false_college_unlisted|" + cn, "from": FALSE_CN_QUEUE.replace(os.sep, "/")})
     return out
 
 
@@ -244,6 +308,7 @@ def build(root=ROOT):
     S = _scheduler()
     rows, _census = S.queue(kb)
     cdates = census_dates(kb)
+    census_next = next_census(cdates)
     notes = S.ledger(kb)
     gains = S.reread_gains(kb) if hasattr(S, "reread_gains") else {}
     codes_of = S._record_codes(kb)
@@ -282,7 +347,10 @@ def build(root=ROOT):
             out.append({"kind": "outline_verdict", "college": name, "source": "Course outlines (SLOs and objectives)",
                         "reason": why, "found_on": str(v.get("on") or "")[:10] or None,
                         "frees": {"n": r.get("courses") or 0, "what": "courses"}, "from": "kb/course_outcomes/queue.json"})
-        elif state == "skip" and (why.startswith("the census") or why.startswith("the read has no reader")):
+        elif state == "skip" and name in SKIP_EXEMPT:
+            continue   # a named exemption, with its reason: never a quiet skip
+        elif state == "skip":
+            # Every skip is a hunt row (COBIx on #4110: Yuba and Woodland were skipped with none), whatever its reason.
             out.append({"kind": "outline_source", "college": name, "source": "Course outlines (SLOs and objectives)",
                         "reason": why, "found_on": cdates.get(name),
                         "frees": {"n": r.get("courses") or 0, "what": "courses"},
@@ -298,7 +366,10 @@ def build(root=ROOT):
         x["recheck_on"] = recheck(x["found_on"], x.pop("recheck_days", RECHECK_DAYS)) if x["found_on"] else None
         if not x["recheck_on"]:   # no recorded date: the default recheck, said as such (S764)
             x["recheck_on"], x["recheck_basis"] = SEED_RECHECK, "default: no date recorded"
-        elif x["kind"] in STALE_CAUSE and x["recheck_on"] < RECHECK_FLOOR:
+        elif x["kind"] in CENSUS_KINDS and census_next and x["recheck_on"] < census_next:
+            x["recheck_was"], x["recheck_cause"] = x["recheck_on"], STALE_CAUSE[x["kind"]] % (x["found_on"], census_next)
+            x["recheck_on"] = census_next
+        elif x["kind"] in STALE_CAUSE and x["kind"] not in CENSUS_KINDS and x["recheck_on"] < RECHECK_FLOOR:
             x["recheck_was"], x["recheck_cause"] = x["recheck_on"], STALE_CAUSE[x["kind"]] % x["found_on"]
             x["recheck_on"] = RECHECK_FLOOR
         x["owner"] = OWNER.get(x["kind"], "COBI")
@@ -314,7 +385,19 @@ def build(root=ROOT):
     for x in out:   # the college's largest outline row takes a folded seed (COBIx on #4077)
         if x["kind"].startswith("outline_") and x["frees"]["n"] >= outline_by_college.get(x["college"], {"frees": {"n": -1}})["frees"]["n"]:
             outline_by_college[x["college"]] = x
+    by_key = {x["key"]: x for x in out}
     for sd in seed_rows(root):
+        # A seed that names a derived row's key in "rewords" restates that row's wait where the derived reason is
+        # stale (Mt. SAC, S765: its census reason predates Pedro's WebCMS extract; COBIx on #4096). It keeps the row's
+        # frees and examples, and says which seed reworded it.
+        target = by_key.get(sd.get("rewords") or "")
+        if target:
+            for k in ("source", "reason", "found_on", "owner", "recheck_on"):
+                if sd.get(k):
+                    target[k] = sd[k]
+            target["reworded_by"] = sd["key"]
+            target.pop("recheck_basis", None)
+            continue
         host = outline_by_college.get(sd["college"]) if sd["kind"].startswith("outline_") else None
         if host:
             host.setdefault("also", []).append({k: sd.get(k) for k in ("key", "source", "reason", "owner", "recheck_on")})
@@ -323,12 +406,24 @@ def build(root=ROOT):
             continue
         out.append(sd)
     # The blocked outline sites the Nov 20 order set aside, and the colleges whose program pages are blocked (S764).
+    # The item 1 sort's row for a college (S765, kb/_item1_round.py) counts the same programs as its blocked-host row
+    # (kb/reference/blocked_program_colleges.json: Crafton Hills, Cerro Coso, Clovis), so it folds into that row under
+    # "also" and the programs are counted once; the blocked-host row names the sort's programs as its examples, the
+    # programs it counts (COBIx on #4089: Crafton Hills' 04823, 04829, 04840, never the Teachout 30347).
+    item1 = {x["college"]: x for x in out if x.get("kind") == "programs_item1_page_not_found"}
     for x in blocked_outline_rows(root) + blocked_program_rows(root):
+        if x["kind"] == "programs_blocked_site" and x["college"] in item1:
+            sd = item1.pop(x["college"])
+            out.remove(sd)
+            x["examples"] = sd["examples"]
+            x["counts_note"] = "%s Reconciled: kb/reference/programs/item1_reconcile.md." % (x.get("counts_note") or "")
+            x.setdefault("also", []).append({k: sd.get(k) for k in ("key", "source", "reason", "owner", "recheck_on")})
         if "examples" not in x:
             slug = x.get("slug") or slug_of.get(x["college"])
             x["examples"] = sorted((codes_of([slug]).get(slug) or []))[:3] if slug else []
         x.update(pillar="Collect", actions=ACTIONS, key="%s|%s" % (x["kind"], x["college"]))
         out.append(x)
+    out.extend(false_college_rows(root))
     for x in out:
         if len(x.get("examples") or []) < 2 and not x.get("examples_note"):
             x["examples_note"] = "one item" if len(x.get("examples") or []) == 1 else "no examples on file yet"

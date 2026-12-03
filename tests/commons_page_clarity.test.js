@@ -80,9 +80,25 @@ function click(w, el) { el.dispatchEvent(new w.MouseEvent("click", { bubbles: tr
   (BASE["kb/status/held_subject_codes.json"].codes || []).forEach((c) => { let n = 0; for (const k in (c.by_reason || {})) if (k !== "shell_title_no_convention") n += c.by_reason[k]; dec += n; if (n) decCodes++; });
   const shellHeld = (hc.by_reason || {}).shell_title_no_convention || 0;
   const heldLi = x.d.querySelector('#cmf-jobs-list > li[data-job="held"]');
-  check("(1) ⭐ the codes the M-ID mint holds on show only what a decision frees",
-    dec > 0 && heldLi && txt(heldLi.querySelector(".cmf-job-m")) === decCodes.toLocaleString("en-US") + " local code" + (decCodes === 1 ? "" : "s") + "; a decision frees " + dec.toLocaleString("en-US") + " course" + (dec === 1 ? "" : "s") + " for an M-ID",
-    dec + " in " + decCodes + " | " + txt(heldLi));
+  /* S768n (2026-12-03): the nightly sync carried Sam's Dec 2 saves, and the committed file now holds shell titles
+     only. With nothing a decision frees, the job is off the list; it never promises a shell-title course. */
+  check("(1) ⭐ the codes the M-ID mint holds on show only what a decision frees, and no job when a decision frees none",
+    dec > 0
+      ? !!heldLi && txt(heldLi.querySelector(".cmf-job-m")) === decCodes.toLocaleString("en-US") + " local code" + (decCodes === 1 ? "" : "s") + "; a decision frees " + dec.toLocaleString("en-US") + " course" + (dec === 1 ? "" : "s") + " for an M-ID"
+      : !heldLi && shellHeld === hc.held,
+    dec + " in " + decCodes + " | " + (heldLi ? txt(heldLi) : "no held job"));
+  /* The promise itself stays pinned on a fixture that always has a decision to make. */
+  {
+    const fx = JSON.parse(JSON.stringify(BASE["kb/status/held_subject_codes.json"]));
+    fx.codes[0].by_reason = { no_route_gives_a_subj4: 2, shell_title_no_convention: 1 };
+    fx.totals.by_reason = Object.assign({}, fx.totals.by_reason, { no_route_gives_a_subj4: 2 });
+    fx.totals.held = (fx.totals.held || 0) + 2;
+    const y = load({ files: { "kb/status/commons_data.json": withData((d) => { d.blocked_hunt = OPEN_HUNT; }), "kb/status/held_subject_codes.json": fx } });
+    await y.M.boot(); await settle();
+    const li = y.d.querySelector('#cmf-jobs-list > li[data-job="held"]');
+    check("(1) ⭐ with two courses a decision frees under one code, the job promises exactly those",
+      !!li && txt(li.querySelector(".cmf-job-m")).indexOf("1 local code; a decision frees 2 courses for an M-ID") === 0, li ? txt(li.querySelector(".cmf-job-m")) : "no held job");
+  }
   check("(1) ⭐ the shell-title courses a decision cannot release are never promised", shellHeld === 0 || !rank.some((li) => txt(li).indexOf("frees " + hc.held.toLocaleString("en-US") + " course") >= 0));
   const open = hunted.reduce((n, c) => n + c.still_taught.length, 0);
   /* The Priority List (Sam, 2026-11-30): a job's name is plain text; Detailed View opens its work in place, and the

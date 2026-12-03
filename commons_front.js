@@ -4513,4 +4513,8 @@
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, barAddress: barAddress, barNeeds: barNeeds, barFigures: barFigures, redrawBar: redrawBar,
     BAR_TABS: BAR_TABS, BAR_LINES: BAR_LINES, BAR_H: BAR_H, BAR_FROM_CARD: BAR_FROM_CARD, CBAR: CBAR };
+  /* scripts/build_priority_items.js writes kb/status/priority_items.json from this same code on main (COBIx, Dec 2). */
+  window.CPL_COMMONS_FRONT.jobCard = jobCard;
+  window.CPL_COMMONS_FRONT.PILLARS = PILLARS;
+  window.CPL_COMMONS_FRONT.SITE = SITE;
 })();

@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 249,
  "with_closed_list": 241,
- "started": "2026-11-26T10:35:43Z",
+ "started": "2026-12-03T07:12:50Z",
  "elumen": {
   "catalog": "2026-2027-Catalog",
   "read": "publish/content",
@@ -24,127 +24,246 @@
  "pages_answered": 283,
  "listing_failed": 0,
  "banner_h1": null,
+ "site_pins": {
+  "02090": {
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/liberal-arts-associate-of-arts-fall-2025",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 179 listed courses"
+  },
+  "43364": {
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sheet-metal-apprenticeship-certificate-of-achievement-spring-2024",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 1 of 10 listed courses"
+  },
+  "43365": {
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-certificate-of-achievement-spring-2024",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 1 of 10 listed courses"
+  }
+ },
  "catalog_lookup": {
   "self_test": {
-   "tested": 222,
-   "hits": 212,
-   "recall": 0.955,
-   "false": 1,
-   "false_off_own": 1,
-   "false_no_claims": 1,
+   "tested": 224,
+   "hits": 217,
+   "recall": 0.969,
+   "false": 0,
+   "false_off_own": 0,
+   "false_no_claims": 0,
    "shared": 6,
-   "false_matches": [
-    {
-     "control_number": "39560",
-     "title": "UCTP Physics",
-     "page": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/uctp-physics-summer-2020"
-    },
-    {
-     "control_number": "39560",
-     "title": "UCTP Physics",
-     "award": "A.S. T Degree",
-     "page": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/uctp-physics-summer-2020",
-     "h1": "UCTP Physics"
-    }
-   ],
-   "no_claims_matches": [
+   "false_matches": [],
+   "no_claims_matches": [],
+   "searches": true,
+   "oracle_suspects": 1,
+   "oracle_suspect_matches": [
     {
      "control_number": "39560",
      "title": "UCTP Physics",
      "award": "A.S. T Degree",
-     "page": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/uctp-physics-summer-2020",
-     "h1": "UCTP Physics"
+     "own_page": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/physics-2-0-associate-in-science-for-transfer-fall-2026",
+     "own_h1": "Physics 2.0 Associate in Science for Transfer",
+     "found_page": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/uctp-physics-summer-2020",
+     "found_h1": "UCTP Physics",
+     "why": "the filed page names another program or award"
     }
    ],
-   "searches": false,
+   "score": 97,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 8,
   "by_result": {
-   "not_searched": 8
+   "found": 5,
+   "not_matched": 3
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
+  "found": 5,
+  "found_active": 5,
+  "found_pages": 5,
+  "found_programs": [
    {
     "control_number": "02023",
     "title": "Electrician Apprenticeship",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 212 of 222 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "09247",
-    "title": "Sheetmetal Apprencticeship",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 212 of 222 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "09248",
-    "title": "Industrial Technology (General)",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 212 of 222 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-associate-of-arts-summer-2018",
+    "h1": "Electrician Apprenticeship Associate of Arts",
+    "page_title": "Electrician Apprenticeship Associate of Arts",
+    "awards": [
+     "aa"
+    ],
+    "filed": true
    },
    {
     "control_number": "20265",
     "title": "Welding",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 212 of 222 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "35045",
-    "title": "Commercial Music",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 212 of 222 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/welding-certificate-of-achievement-summer-2019",
+    "h1": "Welding Certificate of Achievement",
+    "page_title": "Welding Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "36703",
     "title": "ASL Interpreter Training Program",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 212 of 222 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/asl-interpreter-training-program-certificate-of-achievement-summer-2019",
+    "h1": "ASL Interpreter Training Program Certificate of Achievement",
+    "page_title": "ASL Interpreter Training Program Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "filed": true
    },
    {
     "control_number": "39559",
     "title": "Recruiting and Managing Employees",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 212 of 222 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/recruiting-and-managing-employees-certificate-of-completion-fall-2020",
+    "h1": "Recruiting and Managing Employees Certificate of Completion",
+    "page_title": "Recruiting and Managing Employees Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
    },
    {
     "control_number": "42075",
     "title": "Small Business Development",
     "award": "Noncredit program",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 212 of 222 closed-list programs on their own page, 1 on another program's and 1 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/small-business-development-certificate-of-completion-summer-2022",
+    "h1": "Small Business Development Certificate of Completion",
+    "page_title": "Small Business Development Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "filed": true
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "09247",
+    "title": "Sheetmetal Apprencticeship",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "09248",
+    "title": "Industrial Technology (General)",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "35045",
+    "title": "Commercial Music",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    }
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 210,
+   "right": 198,
+   "wrong": 4,
+   "not_found": 8,
+   "recall": 0.943,
+   "wrongs": [
+    {
+     "control_number": "09258",
+     "title": "Child Development Teacher",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/child-development-teacher-certificate-of-achievement-summer-2019",
+     "read_from": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/child-development-master-teacher-infant-toddler-certificate-of-achievement-summer-2019"
+    },
+    {
+     "control_number": "33173",
+     "title": "Elementary Teacher Education",
+     "award": "A.A- T Degree",
+     "found": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/elementary-teacher-education-associate-in-arts-for-transfer-summer-2020",
+     "read_from": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/elementary-teacher-education-integrated-programs-associate-in-arts-for-transfer-fall-2026"
+    },
+    {
+     "control_number": "39560",
+     "title": "UCTP Physics",
+     "award": "A.S. T Degree",
+     "found": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/uctp-physics-summer-2020",
+     "read_from": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/physics-2-0-associate-in-science-for-transfer-fall-2026"
+    },
+    {
+     "control_number": "40359",
+     "title": "Electrical Safety",
+     "award": "Noncredit program",
+     "found": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrical-safety-certificate-of-completion-summer-2021",
+     "read_from": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/advanced-electrical-safety-and-arc-flash-certificate-of-completion-summer-2021"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "09258",
+     "title": "Child Development Teacher",
+     "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+     "found": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/child-development-teacher-certificate-of-achievement-summer-2019",
+     "read_from": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/child-development-master-teacher-infant-toddler-certificate-of-achievement-summer-2019"
+    },
+    {
+     "control_number": "33173",
+     "title": "Elementary Teacher Education",
+     "award": "A.A- T Degree",
+     "found": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/elementary-teacher-education-associate-in-arts-for-transfer-summer-2020",
+     "read_from": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/elementary-teacher-education-integrated-programs-associate-in-arts-for-transfer-fall-2026"
+    },
+    {
+     "control_number": "39560",
+     "title": "UCTP Physics",
+     "award": "A.S. T Degree",
+     "found": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/uctp-physics-summer-2020",
+     "read_from": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/physics-2-0-associate-in-science-for-transfer-fall-2026"
+    },
+    {
+     "control_number": "40359",
+     "title": "Electrical Safety",
+     "award": "Noncredit program",
+     "found": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrical-safety-certificate-of-completion-summer-2021",
+     "read_from": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/advanced-electrical-safety-and-arc-flash-certificate-of-completion-summer-2021"
+    }
+   ],
+   "raw_wrong": 4,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 94,
+   "filed": 5,
+   "unfiled": {}
+  }
  },
  "loads": 284,
- "seconds": 1162.1,
- "found": 230,
+ "seconds": 1175.3,
+ "found": 238,
  "by_method": {
-  "no_closed_list": 8,
-  "not_found": 9,
+  "catalog_lookup": 5,
+  "no_closed_list": 3,
+  "not_found": 6,
   "page_claimed": 2,
-  "sitemap_page": 230
+  "sitemap_page": 233
  },
  "shared_pages": {
   "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/child-development-master-teacher-infant-toddler-certificate-of-achievement-summer-2019": [
@@ -161,33 +280,6 @@
   ]
  },
  "not_found": [
-  {
-   "control_number": "02090",
-   "title": "Liberal Arts",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/liberal-arts-associate-of-arts-fall-2025",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 179,
-    "why": "coarse net: the page's code tokens name 0 of 179 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2138,
-     "content": 2138,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
   {
    "control_number": "09237",
    "title": "Animal Science",
@@ -298,60 +390,6 @@
    "status": "Active"
   },
   {
-   "control_number": "43364",
-   "title": "Sheet Metal Apprenticeship",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sheet-metal-apprenticeship-certificate-of-achievement-spring-2024",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 1,
-    "listed": 10,
-    "why": "coarse net: the page's code tokens name 1 of 10 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2651,
-     "content": 2651,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "43365",
-   "title": "Electrician Apprenticeship",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-certificate-of-achievement-spring-2024",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 1,
-    "listed": 10,
-    "why": "coarse net: the page's code tokens name 1 of 10 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2796,
-     "content": 2796,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "45809",
    "title": "California General Education Transfer Curriculum (Cal-GETC)",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
@@ -413,19 +451,107 @@
  "coverage_bands": {
   "0.5-0.8": 7,
   "0.8-1.0": 20,
-  "1.0": 203
+  "1.0": 205
  },
  "would_extract": {
   "against": "kb/program_requirements_college/bakersfield",
   "kept": 230,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 8,
+  "list": [
+   {
+    "control_number": "02023",
+    "title": "Electrician Apprenticeship",
+    "award": "A.A. Degree",
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-associate-of-arts-summer-2018",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "02090",
+    "title": "Liberal Arts",
+    "award": "A.A. Degree",
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/liberal-arts-associate-of-arts-fall-2025",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "20265",
+    "title": "Welding",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/welding-certificate-of-achievement-summer-2019",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "36703",
+    "title": "ASL Interpreter Training Program",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/asl-interpreter-training-program-certificate-of-achievement-summer-2019",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "39559",
+    "title": "Recruiting and Managing Employees",
+    "award": "Noncredit program",
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/recruiting-and-managing-employees-certificate-of-completion-fall-2020",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "42075",
+    "title": "Small Business Development",
+    "award": "Noncredit program",
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/small-business-development-certificate-of-completion-summer-2022",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "no_closed_list"
+   },
+   {
+    "control_number": "43364",
+    "title": "Sheet Metal Apprenticeship",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sheet-metal-apprenticeship-certificate-of-achievement-spring-2024",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "43365",
+    "title": "Electrician Apprenticeship",
+    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-certificate-of-achievement-spring-2024",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   }
+  ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "09968"
+   "02023",
+   "02090",
+   "20265",
+   "36703",
+   "39559",
+   "42075",
+   "43364",
+   "43365"
   ],
   "not_named": [],
   "refused_passing": [],
@@ -459,6 +585,10 @@
   "02015": {
    "sha256": "9fa57fdb32d7d0211fca664e7ce5c164810abd9a6160650c3f9e2de9317478e5",
    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electronics-associate-of-science-summer-2019"
+  },
+  "02023": {
+   "sha256": "592f867c1556119ce7ff1b639e6c6318c94bab9bbb5e23f444a2e7b945bf70d7",
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-associate-of-arts-summer-2018"
   },
   "02027": {
    "sha256": "a8e222ae21c720909e8153e3b3bf256afa8fee3edea7a65053c44044a0082192",
@@ -495,6 +625,10 @@
   "02081": {
    "sha256": "7d2cece114eefccf05107872dafb0b5eb22390e7fe545ceb149f9e6e90292ed1",
    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/culinary-arts-associate-of-science-fall-2026"
+  },
+  "02090": {
+   "sha256": "3a94950572a68389c9a0dc1a52050058380cea7e1903410be3b77f827e45c4a6",
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/liberal-arts-associate-of-arts-fall-2025"
   },
   "09241": {
    "sha256": "1d893c6f0276624871cf70292b652e64c3b2829b4dd6b0f0cd41749e7eda5705",
@@ -571,6 +705,10 @@
   "20262": {
    "sha256": "5cfc10004aabcff3403efab51e544fdf1c6dadfc1ea7b84400cead047cc52d97",
    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/manufacturing-technology-certificate-of-achievement-summer-2026"
+  },
+  "20265": {
+   "sha256": "9b2db9a7cba009172a14977be4e99da7c01b2459dbf4c93ff366f6542bda3135",
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/welding-certificate-of-achievement-summer-2019"
   },
   "20268": {
    "sha256": "7120a59c4c989c7347192f56cd0f576cfde854ac795504c3c574c48ddac18511",
@@ -796,6 +934,10 @@
    "sha256": "26f68660ad761ec04390d75c06913030614358bccf10cb32553024048de4f024",
    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/construction-management-associate-of-science-summer-2018"
   },
+  "36703": {
+   "sha256": "0159e9ce813c43ec9495c0ce80cba0ae9f56073b400de7c814fb3acccd083cd2",
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/asl-interpreter-training-program-certificate-of-achievement-summer-2019"
+  },
   "36772": {
    "sha256": "5e59d04702c752842d4b1d84ae8f08588cd3e22767cfae4e3db96c9b62337f25",
    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/manufacturing-metal-fabrication-technology-associate-of-science-summer-2018"
@@ -940,6 +1082,10 @@
    "sha256": "dcb7ff5f206655a228ce4138a919a08af5ae1f07b8f09729fc43706ad8cbd23a",
    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/quickbooks-basics-for-small-business-certificate-of-completion-spring-2020"
   },
+  "39559": {
+   "sha256": "552f93f6fa76a57a13689141ef90e6e6d49296858d96a596805cae3b78dabdb0",
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/recruiting-and-managing-employees-certificate-of-completion-fall-2020"
+  },
   "39560": {
    "sha256": "a0ff198a874f41bb823c7597f34f4ff8df9d9a491e8227e5e6396e9001470210",
    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/physics-2-0-associate-in-science-for-transfer-fall-2026"
@@ -1076,6 +1222,10 @@
    "sha256": "02693ab79e4bbc45362f3c2ddd7a362ff043554305b68444e870d39c63a963f4",
    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/modern-energy-certificate-of-completion-summer-2022"
   },
+  "42075": {
+   "sha256": "bc28a24998014ef62ab0f96b38a2e244db7b72f674b2b6b13f6c7ee523854b3b",
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/small-business-development-certificate-of-completion-summer-2022"
+  },
   "42076": {
    "sha256": "45d6c593d62b7aafde999a3a39fd18aa78c510def37a442adbf26df6b1aace1e",
    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/small-business-execution-certificate-of-completion-summer-2022"
@@ -1175,6 +1325,14 @@
   "43270": {
    "sha256": "0d90ca5e86ce05d8dfec96269edb18cd21c009b88fe208f40df0175ef68482b3",
    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sports-medicine-certificate-of-achievement-summer-2024"
+  },
+  "43364": {
+   "sha256": "a400e4797ba8caaaead1d1cb1b89e567dfcee8a3021c4f4faaa941d118bc3642",
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sheet-metal-apprenticeship-certificate-of-achievement-spring-2024"
+  },
+  "43365": {
+   "sha256": "3096501225c5a56fa1958fdf304a11c9454ec7ef0889cdce1846b421639a2102",
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-certificate-of-achievement-spring-2024"
   },
   "43434": {
    "sha256": "4aadf48ceb5f7328c80375333c4eeb66b206198dc2492b51e183f1fcc1a842ff",
@@ -1353,5 +1511,10 @@
    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/human-resource-management-certificate-of-achievement-fall-2026"
   }
  },
- "run": "45802578239"
+ "staged_from": {
+  "run": "47055557095",
+  "proof": "text sha256 of 238 programs",
+  "pages_loaded": 0
+ },
+ "run": "47059682102"
 }

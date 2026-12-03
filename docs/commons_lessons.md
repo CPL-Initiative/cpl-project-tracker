@@ -812,3 +812,11 @@ What shipped: #4091 (`31175562`, the CCSF HLTH 5000-only record), #4090 (`0d3d66
 4. **A spec's sample counts are tested, not copied.** The Courses bot's note gave Mt. SAC EMT 90 / VOC EMT90 a 40, Cabrillo ACCT 151A/451A an M1019 and "all 59 at 100"; the built table reads 100, M1020, and 142 rows with 77 at 100. The PR body flags each difference for the reviewer rather than tuning the builder to the note.
 5. **Three open PRs is the limit, so a finished branch waits ready.** The noncredit pair table sat built and tested at `4586df42` while #4094, #4095 and #4096 were open; the handoff names its head so the next session opens it first when one merges.
 6. **A college's own extract outranks a scrape when it arrives.** Pedro's Mt. SAC WebCMS extract (2,086 outlines, 60,655 items) loads with courses absent from program records kept and flagged `not_in_program_records`; the SLO fetch from the public pages (1,348 of 2,104 with text) is a second kind under the same course and source keys, in its own PR.
+
+## S766 (SkyQuoll, Sam's plain session, 2026-12-02): Priority List marks, SkyView's college filter, C-ID pattern folds
+
+- A regeneration that retrains a model can silently drop listed cards; the doubt page now carries a listed card until a person rules (`d-doubt-card-leaves-only-by-a-person-s766`).
+- A "passed recheck" needs a scheduled cause; a hunt row names why no outcome was recorded and takes a floor (`d-hunt-passed-recheck-cause-and-floor-s766`); the weekly census now gives it one.
+- The stash stack is shared across worktrees: never a bare `git stash`.
+- A merge-read guard needs the PR's comments read in a separate call within 3 minutes before the merge.
+- A test that compares a committed main-built file cannot be carved out on PRs when CI builds that file first (#4100).

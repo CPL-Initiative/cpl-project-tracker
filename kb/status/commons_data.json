@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-02T21:48:56Z",
+ "written_at": "2026-12-03T13:07:26Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -159,7 +159,7 @@
   "loaded": "The load time is a column of the live program requirements table, which this file does not carry.",
   "owners": "The gap census names the change that would move each program, not who makes it; an owner joins each ask when the asks are filed with one.",
   "slo": "Course SLO reads are committed for 36 hosts under kb/course_outcomes/<host>/, not yet read per college here; the SLO queue's state shows where the queue holds a college.",
-  "objectives": "Course objectives are committed for 26 hosts (ccc, cccd, chabot, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_solano, elumen_westhillslemoore, elumen_westvalley, hancockcollege, laccd, lan, laspositas, palomar, rccd, redwoods, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
+  "objectives": "Course objectives are committed for 27 hosts (ccc, cccd, chabot, craftonhills, cuesta, elumen_avc, elumen_bakersfield, elumen_deanza, elumen_marin, elumen_porterville, elumen_solano, elumen_westhillslemoore, elumen_westvalley, hancockcollege, laccd, lan, laspositas, mtsac_webcms, palomar, rccd, redwoods, riohondo, sac, saddleback, sdccd, shasta, siskiyous) under kb/course_outcomes/<host>/, not yet read per college here."
  },
  "statewide": {
   "colleges": 118,
@@ -7849,11 +7849,11 @@
      "platform": "courseleaf"
     },
     "slo_read": {
-     "run": "44710704435",
-     "at": "2026-11-20T11:37:28Z",
+     "run": "20261202215206",
+     "at": "2026-12-02T21:52:06Z",
      "system": "other",
      "source_kind": "course_outline",
-     "file": "kb/course_outcomes/mtsac/read_44710704435_p5of5.json"
+     "file": "kb/course_outcomes/mtsac_webcms/read_20261202215206_p1of3.json"
     },
     "plo_programs": 276,
     "ppm_member": null,
@@ -19144,19 +19144,6 @@
     "defined": "Named in kb/cor_routes.json (Sam, 2026-11-29 spec, G).",
     "colleges": [
      {
-      "college": "Mt. San Antonio College",
-      "id": 86,
-      "slug": "mt_san_antonio",
-      "courses": 1458,
-      "slo": 917,
-      "obj": 0,
-      "link": false,
-      "system": null,
-      "gap": 541,
-      "note": "Sam asks Pedro about WebCMS on November 30. Its SLOs come from its SLO pages (mtsac.edu/slo), not from a COR, and it has no objectives on file. That date has passed; outcome not recorded.",
-      "figures": "SLOs 917 of 1,458 Active; objectives 0."
-     },
-     {
       "college": "Fullerton College",
       "id": 56,
       "slug": "fullerton",
@@ -19196,8 +19183,8 @@
       "figures": "SLOs 0 of 309 Active; objectives 0."
      }
     ],
-    "count": 4,
-    "courses": 4246
+    "count": 3,
+    "courses": 2788
    },
    {
     "id": "laccd",
@@ -19237,7 +19224,7 @@
       "slo": 0,
       "obj": 0,
       "link": false,
-      "system": null,
+      "system": "Coursedog",
       "gap": 1004
      },
      {
@@ -19326,7 +19313,7 @@
       "slo": 0,
       "obj": 0,
       "link": false,
-      "system": null,
+      "system": "eLumen",
       "gap": 443,
       "note": "Address not found; it may share an eLumen tenant with Woodland."
      },
@@ -19349,7 +19336,7 @@
       "slo": 0,
       "obj": 0,
       "link": false,
-      "system": null,
+      "system": "eLumen",
       "gap": 242,
       "note": "Address guessed: wcc.elumenapp.com."
      }
@@ -19373,7 +19360,7 @@
       "slo": 0,
       "obj": 0,
       "link": false,
-      "system": "eLumen",
+      "system": null,
       "gap": 342,
       "url": "https://pvc.elumenapp.com/catalog/2025-2026/"
      }
@@ -19599,32 +19586,6 @@
       "access": "refused"
      },
      {
-      "college": "Reedley College",
-      "id": 93,
-      "slug": "reedley",
-      "courses": 689,
-      "slo": 0,
-      "obj": 0,
-      "link": true,
-      "system": "CurrIQunet",
-      "gap": 689,
-      "note": "Its CurrIQunet behind a sign-in.",
-      "access": "sign_in"
-     },
-     {
-      "college": "Butte College",
-      "id": 22,
-      "slug": "butte",
-      "courses": 623,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": "CurrIQunet",
-      "gap": 623,
-      "note": "Its CurrIQunet behind a sign-in.",
-      "access": "sign_in"
-     },
-     {
       "college": "Gavilan College",
       "id": 57,
       "slug": "gavilan",
@@ -19677,8 +19638,8 @@
       "access": "refused"
      }
     ],
-    "count": 9,
-    "courses": 5920
+    "count": 7,
+    "courses": 4608
    },
    {
     "id": "on_file_no_link",
@@ -19713,6 +19674,19 @@
       "gap": 52,
       "url": "https://catalog.cccd.edu/orange-coast/",
       "note": "52 Active-program courses still without SLOs."
+     },
+     {
+      "college": "Mt. San Antonio College",
+      "id": 86,
+      "slug": "mt_san_antonio",
+      "courses": 1458,
+      "slo": 917,
+      "obj": 0,
+      "link": false,
+      "system": null,
+      "gap": 541,
+      "url": "https://www.mtsac.edu/slo/",
+      "note": "541 Active-program courses still without SLOs. No objectives on file."
      },
      {
       "college": "San Diego Mesa College",
@@ -19920,8 +19894,8 @@
       "note": "89 Active-program courses still without SLOs."
      }
     ],
-    "count": 17,
-    "courses": 14382
+    "count": 18,
+    "courses": 15840
    },
    {
     "id": "on_file_gap",
@@ -20419,6 +20393,17 @@
       "note": "The census or a read recorded that its public view prints no SLOs."
      },
      {
+      "college": "Reedley College",
+      "id": 93,
+      "slug": "reedley",
+      "courses": 689,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "gap": 689
+     },
+     {
       "college": "Imperial Valley College",
       "id": 62,
       "slug": "imperial_valley",
@@ -20454,8 +20439,8 @@
       "note": "The census or a read recorded that its public view prints no SLOs."
      }
     ],
-    "count": 6,
-    "courses": 4415
+    "count": 7,
+    "courses": 5104
    },
    {
     "id": "none_found",
@@ -20631,6 +20616,17 @@
       "gap": 632
      },
      {
+      "college": "Butte College",
+      "id": 22,
+      "slug": "butte",
+      "courses": 623,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "CurrIQunet",
+      "gap": 623
+     },
+     {
       "college": "Sierra College",
       "id": 107,
       "slug": "sierra",
@@ -20708,8 +20704,8 @@
       "gap": 266
      }
     ],
-    "count": 22,
-    "courses": 18175
+    "count": 23,
+    "courses": 18798
    },
    {
     "id": "on_file",
@@ -20863,6 +20859,12 @@
     "cor_url": "https://portalapi-laccd.elumenapp.com/public/courses",
     "cor_system": "elumen",
     "source": "the host of its own outcomes read, kb/course_outcomes/laccd/read_46277024152_p1of9.json"
+   },
+   {
+    "college": "Mt. San Antonio College",
+    "cor_url": "https://www.mtsac.edu/slo/",
+    "cor_system": "other",
+    "source": "the host of its own outcomes read, kb/course_outcomes/mtsac/read_44710704435_p1of5.json"
    },
    {
     "college": "Mt. San Jacinto College",

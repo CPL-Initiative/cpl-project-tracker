@@ -67608,5 +67608,45 @@
     "classified_by": "curator (CER unclassified-triage)",
     "reviewed_at": "2026-11-28T15:28:16.418437+00:00",
     "reviewed_by": "sam-rulings-s749@bot"
+  },
+  "AP Physics": {
+    "unified_title": "AP Physics",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-03",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
+    "reviewed_by": "cer-procedure-brand-family@bot"
+  },
+  "Credit by Exam: Elementary American Sign Language I": {
+    "unified_title": "Elementary American Sign Language 1",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-03",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "DRE Real Estate Salesperson License (Post Jan. 2024)": {
+    "unified_title": "California Real Estate Salesperson License",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-03",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
+    "reviewed_by": "cer-procedure-classifier@bot"
+  },
+  "FIRETEC 1: Emergency Services HSA": {
+    "unified_title": "Principles of Emergency Services",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-03",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
+    "reviewed_by": "cer-procedure-course-identity@bot"
+  },
+  "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA": {
+    "unified_title": "Principles of Fire and Emergency Services Safety & Survival",
+    "confidence_title": 1.0,
+    "classified_at": "2026-12-03",
+    "classified_by": "curator (CER unclassified-triage)",
+    "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
+    "reviewed_by": "cer-procedure-course-identity@bot"
   }
 }

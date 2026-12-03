@@ -6,14 +6,17 @@
 // focus stayed on the top button and the form drew out of sight, so the top press looked like nothing; the lower button
 // sits beside the form, so its press showed.
 //
-// Guards the failure mode on both surfaces (the List's side panel and the Cards): pressing the top Publish to Public
-// Library draws the form, and focus lands inside it, on the Public summary.
+// Sam's mock of 2026-12-02 moved the top press into the Publish step in the bottom bar: Publish on a row (the List) or
+// a card (the Cards) opens the step with every field filled in from the record, a preview, the safety box in its exact
+// words, and Publish, which stays off until the box is ticked. Publish runs today's path: cpl_library_set_public() when
+// the page check has passed, else the piece waits for the check run with its public summary saved.
 //
-// Every publish form carries that summary, certified or not, prefilled from the internal one (Sam, 2026-11-25: "can you
-// have library auto add a summary I can edit so if I forget and click publish, we'll still have a summary?"). Before,
-// the not-yet-certified form had none, so a press saved publish_target 'public' with public_summary null, and the check
-// run (scripts/library_check.py) lists a passing piece only when it holds a summary. Submitting with the field emptied
-// sends the internal summary, through cpl_library_set_public with p_listed false.
+// Guards the failure mode on both surfaces: pressing Publish draws the step and focus lands inside it, on its Title.
+//
+// Every publish step carries a summary, certified or not, prefilled from the internal one (Sam, 2026-11-25: "can you
+// have library auto add a summary I can edit so if I forget and click publish, we'll still have a summary?"). The
+// check run (scripts/library_check.py) lists a passing piece only when it holds a summary. Submitting with the field
+// emptied sends the internal summary, through cpl_library_set_public with p_listed false.
 //
 // Run from repo root: `npm test` (or `node tests/library_pubtop.test.js`).
 const fs = require("fs");
@@ -62,49 +65,57 @@ function load(hash) {
   return { w: w, doc: w.document, calls: calls, M: w.CPL_LIBRARY, root: w.document.getElementById("library-root") };
 }
 
-// Open the piece's card on the surface, press its top Publish to Public Library, and report what the press drew.
+// Press Publish on the piece's row (the List) or card (the Cards), and report what the press drew.
 async function pressTop(hash, r) {
   const m = load(hash);
   await m.M.activate(); await settle();
-  let top;
-  if (hash === "#library") {
-    const t = Array.prototype.filter.call(m.doc.querySelectorAll("#lib-list tbody button"), function (b) { return b.textContent.indexOf(r.title) === 0; })[0];
-    if (t) click(m.w, t);
-    await settle();
-    const panel = m.doc.getElementById("libl-panel");
-    top = panel && panel.querySelector('.lib-next [data-pubtop="' + r.id + '"]');
-  } else {
-    top = m.root.querySelector('.lib-acts [data-pubtop="' + r.id + '"]');
-  }
+  const top = m.root.querySelector((hash === "#library" ? "#lib-list tbody" : "#lib-register") + ' [data-barpub="' + r.id + '"]');
   if (top) click(m.w, top);
   await settle();
-  const form = m.root.querySelector('form[data-pubform="' + r.id + '"]');
+  const form = m.root.querySelector('#lib-bar form[data-barpubform="' + r.id + '"]');
   const at = m.doc.activeElement;
   return { m: m, top: !!top, form: form, at: at, inForm: !!(form && at && form.contains(at)),
     why: at ? at.outerHTML.slice(0, 120) : "nothing focused" };
 }
+function tick(m) { const c = m.doc.getElementById("lb-safe"); c.checked = true; c.dispatchEvent(new m.w.Event("change", { bubbles: true })); }
 
 (async function () {
-  for (const [hash, where] of [["#library", "the List's card (its side panel)"], ["#library/cards", "the Cards' card"]]) {
+  for (const [hash, where] of [["#library", "the List's row"], ["#library/cards", "the Cards' card"]]) {
     const a = await pressTop(hash, ROWS[0]);
-    check(where + " offers Publish to Public Library at its top", a.top);
-    check("⭐ " + where + ": the top press draws the form and focuses the Public summary",
-      !!a.form && a.inForm && a.at.id === "lp-sum", a.why);
+    check(where + " offers Publish", a.top);
+    check("⭐ " + where + ": the press draws the Publish step in the bar and focuses its Title",
+      !!a.form && a.inForm && a.at.id === "lb-title" && a.at.value === ROWS[0].title, a.why);
     const b = await pressTop(hash, ROWS[1]);
     check(where + " offers it for a piece not yet certified too", b.top);
-    check("⭐ " + where + ": for a piece not yet certified the press draws the form and focuses its Public summary",
-      !!b.form && b.inForm && b.at.id === "lp-sum" && /Not yet certified/.test(b.form.textContent), b.why);
-    check("⭐ " + where + ": that summary starts from the internal one, to edit", !!b.at && b.at.value === ROWS[1].summary, b.at && b.at.value);
+    check("⭐ " + where + ": for a piece not yet certified the step says it waits for the check run",
+      !!b.form && b.inForm && /has not passed yet/.test(b.form.textContent), b.form ? b.form.textContent.slice(0, 200) : b.why);
+    check("⭐ " + where + ": its summary starts from the internal one, to edit", !!b.form && b.m.doc.getElementById("lp-sum").value === ROWS[1].summary);
+    check(where + ": Publish stays off until the safety box is ticked", b.m.doc.getElementById("lb-go").disabled);
+    tick(b.m);
+    check(where + ": ticking the box turns Publish on", !b.m.doc.getElementById("lb-go").disabled);
+  }
+  // A passing piece lists at once, through cpl_library_set_public.
+  {
+    const a = await pressTop("#library", ROWS[0]);
+    tick(a.m);
+    a.form.dispatchEvent(new a.m.w.Event("submit", { bubbles: true, cancelable: true }));
+    await settle(); await settle(); await settle();
+    const rpc = a.m.calls.filter(function (c) { return /rpc\/cpl_library_set_public$/.test(c.url); });
+    check("⭐ a piece whose check passed lists through cpl_library_set_public with its summary",
+      rpc.length === 1 && rpc[0].body.p_listed === true && rpc[0].body.p_summary === ROWS[0].summary, JSON.stringify(rpc.map(function (c) { return c.body; })));
   }
   // A forgotten summary still lands: the field emptied, the press saves the internal summary, and lists nothing.
   {
     const b = await pressTop("#library/cards", ROWS[1]);
-    b.at.value = "";
+    const sum = b.m.doc.getElementById("lp-sum");
+    sum.value = ""; sum.dispatchEvent(new b.m.w.Event("input", { bubbles: true }));
+    tick(b.m);
     b.form.dispatchEvent(new b.m.w.Event("submit", { bubbles: true, cancelable: true }));
-    await settle(); await settle();
-    const patch = b.m.calls.filter(function (c) { return c.method === "PATCH" && /\/cpl_library\?/.test(c.url); })[0];
+    await settle(); await settle(); await settle();
+    const patch = b.m.calls.filter(function (c) { return c.method === "PATCH" && /\/cpl_library\?/.test(c.url) && c.body.publish_target; })[0];
     const rpc = b.m.calls.filter(function (c) { return /rpc\/cpl_library_set_public$/.test(c.url); });
-    check("the press keeps the choice to publish (publish_target public)", !!patch && patch.body.publish_target === "public" && !("public_summary" in patch.body));
+    check("the press keeps the choice to publish (publish_target public)", !!patch && patch.body.publish_target === "public" && !("public_summary" in patch.body),
+      JSON.stringify(b.m.calls.map(function (c) { return c.url.slice(-40) + " " + JSON.stringify(c.body).slice(0, 80); })));
     check("⭐ an emptied summary saves the internal summary in its place, unlisted until the check passes",
       rpc.length === 1 && rpc[0].body.p_listed === false && rpc[0].body.p_summary === ROWS[1].summary && rpc[0].body.p_slug === "brief",
       JSON.stringify(rpc.map(function (c) { return c.body; })));
