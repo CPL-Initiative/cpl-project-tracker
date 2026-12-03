@@ -39,7 +39,9 @@ NEVER_ALLOW_PREFIXES = ("create_", "merge_", "update_", "delete_", "push_",
 # A mutating tool joins the allow list only by Sam's word, named here with it.
 # apply_migration: "Add apply migrations to allow list" (2026-10-05, S332); a
 # session's write waits on his go on a decision sheet and a committed receipt.
-RULED_EXCEPTIONS = {"mcp__Supabase__apply_migration"}
+# The REST merge: "merging ... a permanent permission" (2026-12-03, S770), paired with the merge-read guard.
+MERGE_RULE = "Bash(gh api -X PUT repos/CPL-Initiative/cpl-project-tracker/pulls/*/merge *)"
+RULED_EXCEPTIONS = {"mcp__Supabase__apply_migration", MERGE_RULE}
 
 
 def load_installer():
@@ -69,6 +71,14 @@ def main():
          "mcp__Supabase__apply_migration" in ipg.ALLOW_TOOLS),
         ("every ruled exception names its ruling beside the rule in the installer",
          all(("SAM'S RULING" in open(INSTALLER, encoding="utf-8").read()) for _ in RULED_EXCEPTIONS)),
+        ("the REST merge is on the allow list (Sam, 2026-12-03: merging a permanent permission)",
+         MERGE_RULE in ipg.ALLOW_TOOLS),
+        ("the merge rule ships only beside the merge-read guard (PreToolUse on Bash and PostToolUse on Bash)",
+         MERGE_RULE not in ipg.ALLOW_TOOLS or (
+             any(ev == "PreToolUse" and "Bash" in m.split("|") and rel == "scripts/merge_read_guard.py" for ev, m, rel in ipg.LESSONS)
+             and any(ev == "PostToolUse" and "Bash" in m.split("|") and rel == "scripts/merge_read_guard.py" for ev, m, rel in ipg.LESSONS))),
+        ("no other Bash rule is on the allow list (blanket and interpreter rules are what auto mode drops)",
+         [t for t in ipg.ALLOW_TOOLS if t.startswith("Bash(")] == [MERGE_RULE]),
         ("the allow list has no duplicates",
          len(ipg.ALLOW_TOOLS) == len(set(ipg.ALLOW_TOOLS))),
     ]

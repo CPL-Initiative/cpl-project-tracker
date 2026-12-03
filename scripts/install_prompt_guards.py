@@ -190,6 +190,14 @@ ALLOW_TOOLS = [
     # receipt whose before-values roll it back. Memory rows still go through
     # execute_sql, under the guard's cpl_memory carve-out.
     "mcp__Supabase__apply_migration",
+    # ⚠️ SAM'S RULING, 2026-12-03 (relayed to S770): merging is a permanent permission, so a new session cannot
+    # silently lose it. The one merge route left is the REST call (the GitHub MCP server is retired and gh porcelain
+    # is refused); without this rule auto mode's classifier decides each call, and it refused #4132's squash-merge
+    # once ("[Destructive or Unwanted Actions]") on gates CLAUDE.md says merge on. Safe only beside the merge-read
+    # guard in LESSONS, which fires first and denies a merge whose comments were not read in the last 3 minutes;
+    # tests/install_prompt_guards_test.py pins the pairing. The gates themselves (test green on the head, COBIx's
+    # No blockers naming it) stay the session's to check: docs/reference/branch_policy.md.
+    "Bash(gh api -X PUT repos/CPL-Initiative/cpl-project-tracker/pulls/*/merge *)",
 ]
 
 # ── the two hooks a rule cannot replace ────────────────────────────────────
