@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-03T06:41:05Z",
+ "written_at": "2026-12-03T09:31:16Z",
  "rows": [
   {
    "key": "requirements",
@@ -102,15 +102,15 @@
    ],
    "issues": [
     {
-     "n": 7,
+     "n": 9,
      "words": "titles held for a person",
-     "owner": "a curator (the classifier is unsure 5, the classifier's title has a course code left in 2)",
+     "owner": "a curator (the classifier is unsure 6, the classifier's title has a course code left in 3)",
      "carry": "unsure",
      "open": "#exhibits/held",
      "error": null
     },
     {
-     "n": 600,
+     "n": 601,
      "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
      "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
      "recheck_on": "2026-12-09",
@@ -172,7 +172,7 @@
     "left_map": 814,
     "below_80": 1117,
     "below_60": 235,
-    "no_subject": 600,
+    "no_subject": 601,
     "review_list": 12,
     "returned_unacknowledged": 0
    },
@@ -700,9 +700,9 @@
      {
       "ref": "exhibit",
       "title": "Common Exhibit Reference",
-      "n": 7,
+      "n": 9,
       "words": "titles held for a person",
-      "owner": "a curator (the classifier is unsure 5, the classifier's title has a course code left in 2)",
+      "owner": "a curator (the classifier is unsure 6, the classifier's title has a course code left in 3)",
       "open": "#exhibits/held"
      },
      {
@@ -779,7 +779,7 @@
    {
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
-    "n": 600,
+    "n": 601,
     "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
     "open": "#exhibits/list/nosubj",
@@ -810,7 +810,7 @@
     "ref": "exhibit",
     "title": "Common Exhibit Reference",
     "kind": "not_shrinking",
-    "n": 600,
+    "n": 601,
     "was": 597,
     "since": "2026-11-26",
     "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",

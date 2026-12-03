@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 252,
+  "rows": 253,
   "frees": 47696,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,7 +10,7 @@
    "colleges": 8,
    "courses": 47696,
    "credentials": 349,
-   "other": 611,
+   "other": 617,
    "programs": 1357
   },
   "kinds": {
@@ -117,6 +117,10 @@
    "programs_unlanded_branch": {
     "rows": 4,
     "frees": 8
+   },
+   "mid_compare_wait": {
+    "rows": 1,
+    "frees": 6
    },
    "programs_ccsf_held": {
     "rows": 1,
@@ -1284,16 +1288,16 @@
   {
    "kind": "outline_reread",
    "college": "Mt. San Antonio College",
-   "source": "Course outlines (SLOs and objectives)",
-   "reason": "SLOs are loaded with courses left, and the census found no course outline system",
-   "found_on": "2026-12-03",
+   "source": "Mt. SAC's SLO pages, one per course, from each outline's _SLOLink in Pedro's WebCMS extract",
+   "reason": "Objectives are on file from the WebCMS extract (#4096); the SLOs come from the fetch of each course's _SLOLink page, which loads as its own pull request after #4096 (kind slo, same course code and source URL, the 1,073 loaded SLO rows untouched)",
+   "found_on": "2026-12-02",
    "frees": {
     "n": 541,
     "what": "courses"
    },
    "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json",
    "recheck_on": "2026-12-09",
-   "owner": "COBI (the nightly SLO read)",
+   "owner": "Courses (COBI)",
    "pillar": "Collect",
    "examples": [
     "AABS 1",
@@ -1309,13 +1313,14 @@
    "key": "outline_reread|Mt. San Antonio College",
    "also": [
     {
-     "key": "outline_access_ask|hunt-courses-mtsac-webcms",
-     "source": "Mt. SAC WebCMS course outlines (read-only access via Pedro, ITPI)",
-     "reason": "Sam was to ask Pedro on Nov 30; the outcome is not recorded",
-     "owner": "Sam, via COBIx",
+     "key": "hunt-courses-mtsac-outline-42543",
+     "source": "Mt. SAC outline 42543, Work Experience in Office Technology, number 81: subject blank in Pedro's extract",
+     "reason": "Subject missing in the WebCMS extract; no COCI match for CCC000606893 in program courses or the CB file; cannot key a course_code. Ask Pedro or read the Mt. SAC catalog for the subject.",
+     "owner": "Courses (resolves the subject); the Collect hunt is Sam's",
      "recheck_on": "2026-12-09"
     }
-   ]
+   ],
+   "reworded_by": "hunt-courses-mtsac-slo-fetch"
   },
   {
    "kind": "outline_source",
@@ -4122,6 +4127,33 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-mid-compare-mtsac",
+   "key": "hunt-courses-mid-compare-mtsac",
+   "kind": "mid_compare_wait",
+   "college": "Statewide",
+   "source": "The nightly M-ID outcomes compare (mid-outcomes-compare.yml), on the Mt. SAC objective reads",
+   "reason": "The Mt. SAC objective reads (#4096) are newer than mid_outcomes_compare_2026-12-02, so kb/status/mid_readiness.json holds 6 AED M-IDs (ELEC M9001, M9003, M9005, M9007, M9009, IDST M9053) until the compare runs on them. The compare reads the live table, so it runs after the load, not in the pull request.",
+   "examples": [
+    "ELEC M9001",
+    "ELEC M9003",
+    "IDST M9053"
+   ],
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Courses",
+   "frees": {
+    "n": 6,
+    "what": "M-IDs"
+   },
+   "actions": [
+    "No source"
+   ],
+   "leaves_when": "the nightly compare runs on the Mt. SAC reads and kb/status/mid_readiness.json reads current",
+   "pillar": "Collect",
+   "from": "COBIx on #4096 (review comment 7361267408, finding 2), 2026-12-02"
   },
   {
    "area": "programs",

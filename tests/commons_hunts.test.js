@@ -36,8 +36,12 @@ check("(1) the stale eLumen row is gone, Calbright stands alone, and the four sh
   !rows.some((r) => r.key === "hunt-courses-elumen-8" || r.id === "hunt-courses-elumen-8") && rows.some((r) => r.college === "Calbright College")
     && ["Glendale Community College", "Merced College", "Compton College", "Coalinga College"].every((c) => rows.some((r) => r.college === c && (r.also || []).length)));
 check("(1) the Hancock subjects row is gone (released by #4075)", !rows.some((r) => r.id === "hunt-subjects-3"));
-check("(1) Mt. SAC's WebCMS seed folds into its largest outline row (COBIx on #4077)",
-  rows.some((r) => r.college === "Mt. San Antonio College" && r.kind === "outline_reread" && (r.also || []).some((x) => /webcms/.test(x.key || ""))));
+// Pedro delivered the WebCMS extract on 2026-12-02 (#4096): the WebCMS ask is retired, and the SLO fetch seed rewords
+// Mt. SAC's outline_reread row rather than folding in as its own ask (COBIx on #4096).
+check("(1) no WebCMS seed is left, as a row or folded into one (#4096)",
+  !rows.some((r) => /webcms/.test(r.key || "") || (r.also || []).some((x) => /webcms/.test(x.key || ""))));
+check("(1) Mt. SAC's outline_reread row is reworded by the SLO fetch seed (#4096)",
+  rows.some((r) => r.college === "Mt. San Antonio College" && r.kind === "outline_reread" && r.reworded_by === "hunt-courses-mtsac-slo-fetch"));
 check("(1) every row with fewer than two examples says why", rows.every((r) => (r.examples || []).length >= 2 || r.examples_note));
 check("(1) the outline-by-hand rows carry a found date and a recheck date", rows.filter((r) => r.kind === "outline_by_hand").every((r) => r.found_on && r.recheck_on));
 check("(1) the read faults are build items for COBI (the reader fix), not Collect items", rows.filter((r) => r.kind === "outline_read_fault").every((r) => r.pillar === "Build" && /^COBI \(reader fix\)/.test(r.owner)));
