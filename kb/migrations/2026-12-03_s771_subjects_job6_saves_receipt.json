@@ -1,0 +1,465 @@
+{
+  "_what": "Receipt for kb/migrations/2026-12-03_s771_subjects_job6_saves.sql (S771): Subjects job 6, the batch Sam approved at 12:36 PM PT on 2026-12-03 (relayed by COBIx), 131 kb_curation subject_decision rows under one INSERT-only cohort.",
+  "migration": "kb/migrations/2026-12-03_s771_subjects_job6_saves.sql",
+  "rollback": "kb/migrations/2026-12-03_s771_subjects_job6_saves_rollback.sql",
+  "filer": "kb/_file_subjects_job6_saves.py",
+  "source_csv": "kb/reference/subjects_job6_2026-12-03.csv",
+  "source_note": "docs/notes/subjects-job6-2026-12-03.md",
+  "table": "public.kb_curation",
+  "field": "subject_decision",
+  "shape": "INSERT-only cohort, ON CONFLICT (course_id, field) DO NOTHING",
+  "cohort_reviewer_email": "subjects-s771@bot",
+  "declared_rows": "-- declared-rows: public.kb_curation 131 max (an add-only load's ceiling)",
+  "decided_by": "Sam",
+  "decided_at": "2026-12-03",
+  "status": "not applied",
+  "apply_how": "From main, after the PR merges on a green test and COBIx's No blockers, through kb/migrations/.apply (supabase-migrate.yml), which this PR points at the file. Any count from 0 to 131 loads; the runner's apply receipt (kb/receipts/migration_s771_subjects_job6_saves_<run>.json) names every skipped key with its reason.",
+  "rows": 131,
+  "rows_md5": "3c1e2e4393ad6d641521eb974f3bdb13",
+  "rows_md5_rule": "md5 of each row's course_id, a tab and its value, joined by newline, in course_id order",
+  "by_section": {
+    "A": 21,
+    "B": 110
+  },
+  "by_band": {
+    "credit": 5,
+    "noncredit": 125,
+    "whole": 1
+  },
+  "by_noncredit_band": {
+    "nc:citizenship-for-immigrants": 3,
+    "nc:courses-for-older-adults": 11,
+    "nc:courses-for-persons-with-substantial-disabilities": 2,
+    "nc:elementary-and-secondary-basic-skills": 53,
+    "nc:english-as-a-second-language-esl": 10,
+    "nc:health-and-safety": 3,
+    "nc:home-economics": 4,
+    "nc:parenting": 1,
+    "nc:short-term-vocational": 37,
+    "nc:uncategorized": 1
+  },
+  "by_change": {
+    "keep": 98,
+    "set": 29,
+    "change": 2,
+    "blank": 2
+  },
+  "title_generated": {
+    "true": 126,
+    "false": 5
+  },
+  "with_title": 127,
+  "flagged_not_filed": [
+    {
+      "item": "B1",
+      "slug": "glendale_community",
+      "code": "AD ST",
+      "flag": "held, not filed: kb/subject_decisions.py base_code folds AD ST into ADST, so the save would carry to ADST and move its 13 credit courses from ADDS to COUN; Sam ruled AD ST's 5 courses, not ADST"
+    },
+    {
+      "item": "B111",
+      "slug": "los_angeles_trade_technical",
+      "code": "DEISLTK",
+      "flag": "held, not filed: kb/subject_decisions.py base_code folds DEISLTK into DIESLTK, so the whole-band save would carry to DIESLTK and move its 38 credit courses (and their mint routing) from AUTO to DIES; Sam noted DIESLTK -> AUTO looks wrong but did not rule it"
+    },
+    {
+      "item": "B112",
+      "slug": "los_angeles_trade_technical",
+      "code": "DIESEL",
+      "flag": "held, not filed: kb/subject_decisions.py base_code folds DIESEL into DIESLTK, so the whole-band save would carry to DIESLTK and move its 38 credit courses (and their mint routing) from AUTO to DIES; Sam noted DIESLTK -> AUTO looks wrong but did not rule it"
+    }
+  ],
+  "expected_skips_read_from": "kb/status/subject_decisions.json as committed when this receipt was written",
+  "expected_skips": 77,
+  "expected_loaded": 54,
+  "skips": [
+    {
+      "key": "SUBJ:city_of_san_francisco|LIS|nc:elementary-and-secondary-basic-skills",
+      "item": "A5",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved common code was blank, and the person's save stands; the approved title 'Library Information Science' does not land"
+    },
+    {
+      "key": "SUBJ:college_of_marin|ESBS|nc:elementary-and-secondary-basic-skills",
+      "item": "A7",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Basic Skills (Noncredit)' does not land"
+    },
+    {
+      "key": "SUBJ:college_of_marin|PEN|nc:courses-for-persons-with-substantial-disabilities",
+      "item": "A8",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common DSPN, no title; the approved title 'Physical Education (Noncredit)' does not land"
+    },
+    {
+      "key": "SUBJ:college_of_marin|VOCH|nc:short-term-vocational",
+      "item": "A9",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Vocational Hospitality' does not land"
+    },
+    {
+      "key": "SUBJ:college_of_the_canyons|NC.TUTR|nc:elementary-and-secondary-basic-skills",
+      "item": "A10",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Tutoring' does not land"
+    },
+    {
+      "key": "SUBJ:college_of_the_canyons|NC.WATR|nc:short-term-vocational",
+      "item": "A11",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Water Technology' does not land"
+    },
+    {
+      "key": "SUBJ:crafton_hills|READ/N|nc:elementary-and-secondary-basic-skills",
+      "item": "A12",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Reading (Noncredit)' does not land"
+    },
+    {
+      "key": "SUBJ:crafton_hills|WRIT/N|nc:elementary-and-secondary-basic-skills",
+      "item": "A12",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Writing (Noncredit)' does not land"
+    },
+    {
+      "key": "SUBJ:glendale_community|BASIC|nc:home-economics",
+      "item": "B3",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common HMEN, no title; the approved title 'Basic Home Economics' does not land"
+    },
+    {
+      "key": "SUBJ:glendale_community|ESLT|nc:english-as-a-second-language-esl",
+      "item": "B6",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common ESLN, no title; the approved title 'ESL Testing' does not land"
+    },
+    {
+      "key": "SUBJ:glendale_community|HOM|nc:home-economics",
+      "item": "B7",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common HMEN, no title; the approved title 'Home Economics' does not land"
+    },
+    {
+      "key": "SUBJ:glendale_community|LAW|nc:elementary-and-secondary-basic-skills",
+      "item": "B8",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Law' does not land"
+    },
+    {
+      "key": "SUBJ:glendale_community|MATHL|nc:elementary-and-secondary-basic-skills",
+      "item": "B9",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Mathematics (Noncredit)' does not land"
+    },
+    {
+      "key": "SUBJ:glendale_community|NCCS|nc:short-term-vocational",
+      "item": "B10",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Computer Science (Noncredit)' does not land"
+    },
+    {
+      "key": "SUBJ:glendale_community|NCECT|nc:short-term-vocational",
+      "item": "B11",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Electronics Technology (Noncredit)' does not land"
+    },
+    {
+      "key": "SUBJ:glendale_community|NCSOT|nc:health-and-safety",
+      "item": "B12",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common HLSN, no title; the approved title 'Office Technology (Noncredit)' does not land"
+    },
+    {
+      "key": "SUBJ:glendale_community|SCI|nc:elementary-and-secondary-basic-skills",
+      "item": "B17",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Science (Noncredit)' does not land"
+    },
+    {
+      "key": "SUBJ:glendale_community|SCIL|nc:elementary-and-secondary-basic-skills",
+      "item": "B18",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Life Science (Noncredit)' does not land"
+    },
+    {
+      "key": "SUBJ:glendale_community|SPECD|nc:courses-for-persons-with-substantial-disabilities",
+      "item": "B19",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common DSPN, no title; the approved title 'Special Education' does not land"
+    },
+    {
+      "key": "SUBJ:glendale_community|TLADV|nc:home-economics",
+      "item": "B20",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common HMEN, no title; the approved title 'Advanced Tailoring' does not land"
+    },
+    {
+      "key": "SUBJ:los_angeles_southwest|BASIC SKILLS|nc:elementary-and-secondary-basic-skills",
+      "item": "B21",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Basic Skills' does not land"
+    },
+    {
+      "key": "SUBJ:miracosta|HSAGT|nc:elementary-and-secondary-basic-skills",
+      "item": "B22",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Adult High School Government' does not land"
+    },
+    {
+      "key": "SUBJ:miracosta|HSENG|nc:elementary-and-secondary-basic-skills",
+      "item": "B24",
+      "why": "a person's save holds the key (Sam, 2026-12-01): common BSKL, no title; the approved title 'Adult High School English' does not land"
+    },
+    {
+      "key": "SUBJ:miracosta|HSETHN|nc:elementary-and-secondary-basic-skills",
+      "item": "B25",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Adult High School Ethnic Studies' does not land"
+    },
+    {
+      "key": "SUBJ:miracosta|HSIFA|nc:elementary-and-secondary-basic-skills",
+      "item": "B26",
+      "why": "a person's save holds the key (Sam, 2026-12-01): common BSKL, no title; the approved title 'Adult High School Fine Arts' does not land"
+    },
+    {
+      "key": "SUBJ:miracosta|HSSCI|nc:elementary-and-secondary-basic-skills",
+      "item": "B28",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Adult High School Science' does not land"
+    },
+    {
+      "key": "SUBJ:napa_valley|ABEN|nc:english-as-a-second-language-esl",
+      "item": "B41",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common ESLN, no title; the approved title 'Adult Basic Education-Noncredit' does not land"
+    },
+    {
+      "key": "SUBJ:napa_valley|AGN|nc:short-term-vocational",
+      "item": "B42",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Agriculture-Noncredit' does not land"
+    },
+    {
+      "key": "SUBJ:napa_valley|LRNSNC|nc:elementary-and-secondary-basic-skills",
+      "item": "B44",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Learning Skills-Noncredit' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|ACAR|nc:short-term-vocational",
+      "item": "B45",
+      "why": "a person's save holds the key (Sam, 2026-12-01): common VOCE, no title; the approved title 'Air Conditioning and Refrigeration' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|CONS|nc:short-term-vocational",
+      "item": "B48",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Construction' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|ECE|nc:short-term-vocational",
+      "item": "B50",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Early Childhood Education' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|ECNO|nc:courses-for-older-adults",
+      "item": "B51",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common OLAD, no title; the approved title 'Economics' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|ELEC|nc:short-term-vocational",
+      "item": "B52",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Electronics' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|ENED|nc:short-term-vocational",
+      "item": "B53",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Environmental Education' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|FLOR|nc:short-term-vocational",
+      "item": "B54",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Floral Design' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|GPHY|nc:elementary-and-secondary-basic-skills",
+      "item": "B55",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Geography' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|GUNS|nc:short-term-vocational",
+      "item": "B56",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Gunsmithing' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|MOER|nc:short-term-vocational",
+      "item": "B58",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Marine Engine Repair' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|PHSY|nc:elementary-and-secondary-basic-skills",
+      "item": "B59",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Philosophy' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|PSYC|nc:home-economics",
+      "item": "B60",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common OLAD, no title; the approved title 'Psychology' does not land"
+    },
+    {
+      "key": "SUBJ:north_orange_continuing_education|SHOP|nc:short-term-vocational",
+      "item": "B63",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Shop' does not land"
+    },
+    {
+      "key": "SUBJ:san_diego_of_continuing_education|BIOL|nc:elementary-and-secondary-basic-skills",
+      "item": "B64",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Biology' does not land"
+    },
+    {
+      "key": "SUBJ:san_diego_of_continuing_education|DIES|nc:short-term-vocational",
+      "item": "B65",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Diesel Technology' does not land"
+    },
+    {
+      "key": "SUBJ:san_diego_of_continuing_education|ENGE|nc:short-term-vocational",
+      "item": "B66",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Engineering' does not land"
+    },
+    {
+      "key": "SUBJ:san_diego_of_continuing_education|MARK|nc:short-term-vocational",
+      "item": "B67",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Marketing' does not land"
+    },
+    {
+      "key": "SUBJ:san_diego_of_continuing_education|OFBA|nc:short-term-vocational",
+      "item": "B68",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Office Bilingual' does not land"
+    },
+    {
+      "key": "SUBJ:san_diego_of_continuing_education|PHYN|nc:elementary-and-secondary-basic-skills",
+      "item": "B69",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Physical Science' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|ESLN|nc:english-as-a-second-language-esl",
+      "item": "B71",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common ESLN, no title; the approved title 'English as a Second Language (Noncredit)' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|ESLV|nc:english-as-a-second-language-esl",
+      "item": "B73",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common ESLN, no title; the approved title 'Vocational ESL' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|HSCA|nc:elementary-and-secondary-basic-skills",
+      "item": "B76",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Adult High School Computer Applications' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|HSEC|nc:elementary-and-secondary-basic-skills",
+      "item": "B77",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Adult High School Economics' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|HSEN|nc:elementary-and-secondary-basic-skills",
+      "item": "B78",
+      "why": "a person's save holds the key (Sam, 2026-12-01): common BSKL, no title; the approved title 'Adult High School English' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|HSHE|nc:elementary-and-secondary-basic-skills",
+      "item": "B79",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Adult High School Health' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|HSHI|nc:elementary-and-secondary-basic-skills",
+      "item": "B80",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Adult High School History' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|HSMA|nc:elementary-and-secondary-basic-skills",
+      "item": "B81",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Adult High School Math' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|HSPD|nc:elementary-and-secondary-basic-skills",
+      "item": "B82",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Adult High School Personal Development' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|HSPS|nc:elementary-and-secondary-basic-skills",
+      "item": "B83",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Adult High School Political Science' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|HSSC|nc:elementary-and-secondary-basic-skills",
+      "item": "B84",
+      "why": "a person's save holds the key (Sam, 2026-12-01): common BSKL, no title; the approved title 'Adult High School Science' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|HSVA|nc:elementary-and-secondary-basic-skills",
+      "item": "B85",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Adult High School Visual Arts' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|HSWH|nc:elementary-and-secondary-basic-skills",
+      "item": "B86",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Adult High School World History' does not land"
+    },
+    {
+      "key": "SUBJ:santa_barbara_city|MATNC|nc:short-term-vocational",
+      "item": "B87",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Multimedia Arts and Technologies (Noncredit)' does not land"
+    },
+    {
+      "key": "SUBJ:santa_monica|BILING|nc:courses-for-older-adults",
+      "item": "B89",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common OLAD, no title; the approved title 'Bilingual - Noncredit' does not land"
+    },
+    {
+      "key": "SUBJ:santa_monica|CT|nc:courses-for-older-adults",
+      "item": "B91",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common OLAD, no title; the approved title 'Construction Technology - Noncredit' does not land"
+    },
+    {
+      "key": "SUBJ:santa_monica|HME EC|nc:courses-for-older-adults",
+      "item": "B93",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common OLAD, no title; the approved title 'Home Economics - Noncredit' does not land"
+    },
+    {
+      "key": "SUBJ:santa_monica|HUMREL|nc:courses-for-older-adults",
+      "item": "B94",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common OLAD, no title; the approved title 'Human Relations - Noncredit' does not land"
+    },
+    {
+      "key": "SUBJ:santa_monica|OCC|nc:courses-for-older-adults",
+      "item": "B96",
+      "why": "a person's save holds the key (Sam, 2026-12-01): common OLAD, no title; the approved title 'Occupational Skills - Noncredit' does not land"
+    },
+    {
+      "key": "SUBJ:santa_monica|SECRTR|nc:short-term-vocational",
+      "item": "B97",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common VOCE, no title; the approved title 'Secretarial - Noncredit' does not land"
+    },
+    {
+      "key": "SUBJ:santa_monica|SPEECH|nc:courses-for-older-adults",
+      "item": "B98",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common OLAD, no title; the approved title 'Speech - Noncredit' does not land"
+    },
+    {
+      "key": "SUBJ:santiago_canyon|CTZN|nc:citizenship-for-immigrants",
+      "item": "B99",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common CTZN, no title; the approved title 'Citizenship' does not land"
+    },
+    {
+      "key": "SUBJ:santiago_canyon|HSART|nc:elementary-and-secondary-basic-skills",
+      "item": "B100",
+      "why": "a person's save holds the key (Sam, 2026-12-01): common BSKL, no title; the approved title 'High School Subjects - Arts' does not land"
+    },
+    {
+      "key": "SUBJ:santiago_canyon|HSENG|nc:elementary-and-secondary-basic-skills",
+      "item": "B101",
+      "why": "a person's save holds the key (Sam, 2026-12-01): common BSKL, no title; the approved title 'High School Subjects - English' does not land"
+    },
+    {
+      "key": "SUBJ:santiago_canyon|HSMTH|nc:elementary-and-secondary-basic-skills",
+      "item": "B103",
+      "why": "a person's save holds the key (Sam, 2026-12-01): common BSKL, no title; the approved title 'High School Subjects - Math' does not land"
+    },
+    {
+      "key": "SUBJ:santiago_canyon|HSOTH|nc:elementary-and-secondary-basic-skills",
+      "item": "B104",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'High School Subjects - Other' does not land"
+    },
+    {
+      "key": "SUBJ:santiago_canyon|HSS|nc:elementary-and-secondary-basic-skills",
+      "item": "B105",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'High School Subjects' does not land"
+    },
+    {
+      "key": "SUBJ:santiago_canyon|HSSOC|nc:elementary-and-secondary-basic-skills",
+      "item": "B107",
+      "why": "a person's save holds the key (Sam, 2026-12-01): common BSKL, no title; the approved title 'High School Subjects - Social Sciences' does not land"
+    },
+    {
+      "key": "SUBJ:santiago_canyon|MUSCE|nc:elementary-and-secondary-basic-skills",
+      "item": "B109",
+      "why": "a person's save holds the key (Sam, 2026-11-30): common BSKL, no title; the approved title 'Music (Noncredit)' does not land"
+    }
+  ],
+  "before_value": "None: INSERT only. A key a person saved first keeps their row (ON CONFLICT DO NOTHING) and is named as skipped on the apply receipt.",
+  "undo_all": "kb/migrations/2026-12-03_s771_subjects_job6_saves_rollback.sql: deletes the cohort's subject_decision rows and nothing else; read live first and hold out any row changed since the apply.",
+  "proof": "select count(*) from public.kb_curation where reviewer_email = 'subjects-s771@bot'; then the Subjects sync (kb/_sync_subject_decisions.py) carries the rows into kb/status/subject_decisions.json."
+}
