@@ -193,8 +193,21 @@ plain = [r for r in rows.values() if bad.search(r.get("reasons", "") + " " + r.g
 check("(7) ⭐ reasons and notes are plain words", not plain, plain[:1] and plain[0].get("reasons"))
 
 cal = M.calibrate(inp)
-check("(6) ⭐ held out (own label and own ruling taken out), no rule makes a wrong auto-accept on the decided cards",
-      all(v.get("wrong", 0) == 0 for k, v in cal["per_rule"].items() if k != "base"), json.dumps(cal))
+# A rule run() applies never makes a wrong auto-accept on the decided cards. A rule that does stays in HELD_RULES,
+# where run() never reads it, and Collect hunts names it until its fix lands. S768n, 2026-12-03: with Sam's Dec 2
+# saves in the folds, rule W accepts Kinesiology for KINE M1663, which Sam moved to Nutritional Science/Dietetics on
+# 2026-11-09 (hunt-courses-rule-w-wrong-accept). W's count is not waved through: it keeps W held.
+applied_wrong = {k: v.get("wrong", 0) for k, v in cal["per_rule"].items() if k in M.DEFAULT_RULES and v.get("wrong", 0)}
+check("(6) ⭐ held out (own label and own ruling taken out), no applied rule makes a wrong auto-accept on the decided cards",
+      set(M.DEFAULT_RULES) <= set(cal["per_rule"]) and not applied_wrong, json.dumps(cal))
+wrong_rules = sorted(k for k, v in cal["per_rule"].items() if k != "base" and v.get("wrong", 0))
+check("(6) ⭐ a rule with a wrong auto-accept is a held rule, never one run() applies",
+      all(k in M.HELD_RULES and k not in M.DEFAULT_RULES for k in wrong_rules), json.dumps(wrong_rules))
+_seeds = json.load(open(os.path.join(ROOT, "kb", "reference", "area_hunt_seeds.json"), encoding="utf-8"))["rows"]
+_named = {r["id"]: r for r in _seeds if r.get("kind") == "confidence_rule_wrong_accept"}
+check("(6) ⭐ each held rule with a wrong auto-accept has its hunt row, with an owner and a recheck date; none lingers",
+      sorted(r.get("rule") for r in _named.values()) == wrong_rules
+      and all(r.get("owner") and r.get("recheck_on") for r in _named.values()), json.dumps([wrong_rules, sorted(_named)]))
 
 fails = [r for r in results if not r[1]]
 for name, ok, why in results:
