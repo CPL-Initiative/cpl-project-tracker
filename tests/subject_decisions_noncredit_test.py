@@ -160,7 +160,20 @@ check("(3) ⭐ a code with credit courses keeps its credit row: its title, its c
       # noncredit decisions injected here never become the row's decision.
       and (ESL["decision"] is None or ESL["decision"]["band"] == "credit")
       and [(d["category"], d["holds"]) for d in ESL["noncredit_decisions"]] == [("English as a Second Language (ESL)", True), ("Parenting", False)])
-changed = sorted(k for k in after if [x for i, x in enumerate(after[k]) if i != NCD] != [x for i, x in enumerate(before.get(k, [])) if i != NCD])
+# Rows compare by the committed file's own columns, so a column the builder added since (generated, job 6 of
+# 2026-12-03) and the title_source a generated title sets are not read as a move before main rebuilds the file.
+BCOLS = titles["columns"]
+
+
+def _same(k):
+    a, b = dict(zip(cols, after[k])), dict(zip(BCOLS, before.get(k, [])))
+    if k not in before:
+        return False
+    return all(a.get(c) == b.get(c) or (c == "title_source" and a.get(c) == lst.GENERATED) or (c == "generated")
+               for c in BCOLS if c != "noncredit_decisions")
+
+
+changed = sorted(k for k in after if not _same(k))
 listed = sorted(k for k in after if after[k][NCD])
 # The rows that already list a person's noncredit decision in the committed file (live saves the daily sync carries,
 # such as Sam's Cerritos AED of 2026-11-22) list it here too; only the injected rows may be added beside them.

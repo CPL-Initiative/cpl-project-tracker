@@ -282,7 +282,9 @@ class Decisions:
             rec = {"key": d["key"], "slug": k[0], "code": code_key(k[1]), "band": k[2], "common_code": common,
                    "discipline": self.by_code.get(common) if common else None, "local_title": title,
                    "who": d.get("who"), "at": d.get("at"), "from": "subject_decision",
-                   "not_a_subject": bool(d.get("not_a_subject"))}
+                   "not_a_subject": bool(d.get("not_a_subject")),
+                   # A person saved a title COBI generated (job 6, Dec 3, 2026); the Subjects page chips it Generated.
+                   "title_generated": bool(d.get("title_generated"))}
             # A save on a code COCI glued a campus letter to (Cerro Coso's ADMJC) carries to the folded code (ADMJ),
             # unless a save on that code itself exists: kb/coci_campus_letter.py, S744.
             base = code_key(base_code(k[0], k[1]))
