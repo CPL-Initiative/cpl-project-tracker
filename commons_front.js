@@ -1491,6 +1491,10 @@
      browser Back closes the panel, then the bar. Escape closes the topmost surface only. ── */
   var JOBS_PICK = { n: 1 };
   var JOBS = { items: [] };
+  /* Each row opens collapsed on every page load (Sam, 2026-12-03, 7:52 AM PT): the title row shows, with the latest
+     "Sam acted on this" line under it. A row the person expands stays expanded across a redraw in the same visit; the
+     memory is this object only, nothing stored. pick: the job a #commons/jobs/<n> address names, expanded on its draw. */
+  var JOBS_OPEN = { keys: {}, pick: 0 };
   var PL = { prompt: 0, view: false, n: 0, key: "", item: "", panel: false, at: "", code: "", from: null, figs: "" };
   /* Each job's area bot (kb/reference/cobi_area_bots.json): its area names the status line and the Open link. A job
      entry ending in * matches by prefix (decision-*). The ids live in that file only. */
@@ -1563,27 +1567,59 @@
     var rows = items.map(function (it, i) {
       var n = i + 1;
       var write = el("button", { type: "button", cls: "cmn-word cmf-job-pick", "aria-label": "Write a Bot Prompt for " + it.name, text: "Write a Bot Prompt" });
+      var fold = el("button", { type: "button", cls: "cmf-job-fold" });
       var dv = it.external ? null : el("button", { type: "button", cls: "cmn-word cmf-job-dv", "aria-label": "Detailed View: " + it.name, text: "Detailed View" });
       var view = it.external ? el("a", { cls: "cmf-job-x", href: it.to, target: "_blank", rel: "noopener", text: "Open a new tracker issue" })
         : it.on ? "on this page: " + it.on.id : "view: " + it.to;
+      /* A row draws the acts of its card, as the card's own marker does (Sam, 2026-12-03, 7:52 AM PT): a job's acts
+         stay on the card's other rows after the job leaves the list. A row with no card reads its own. */
+      var card = jobCard(it);
       var li = el("li", { "data-job": it.key, "data-job-n": String(n), "data-pillar": it.pillar, "data-wave": it.wave ? "yes" : "no", "data-todo": it.todo || null }, [
         /* Each part is a block of its own, so the name and the metric never run together beside the list number
-           (Sam, 2026-11-29, on #3992): the name with Detailed View beside it, then the metric, then the tags. */
-        el("div", { cls: "cmf-job-name" }, [el("span", { cls: "cmf-job-t", text: it.name }), dv ? " " : null, dv]),
-        el("div", { cls: "cmf-job-m", text: it.metric }),
-        el("div", { cls: "cmf-job-o", "data-owner": it.owner || "", "data-recheck": it.recheck || "", text: "Owner: " + it.owner + " · recheck " + it.recheck }),
+           (Sam, 2026-11-29, on #3992): the title row (the disclosure, the name, Detailed View, Write a Bot Prompt), then
+           the metric, then the tags. Collapsed hides the cmf-job-more parts by class; they stay in the DOM. */
+        el("div", { cls: "cmf-job-name" }, [fold, el("span", { cls: "cmf-job-t", text: it.name }), dv ? " " : null, dv, " ", write].filter(Boolean)),
+        el("div", { cls: "cmf-job-m cmf-job-more", text: it.metric }),
+        el("div", { cls: "cmf-job-o cmf-job-more", "data-owner": it.owner || "", "data-recheck": it.recheck || "", text: "Owner: " + it.owner + " · recheck " + it.recheck }),
         /* The three pillar marks replace the single pillar tag (COBIx's Priority List marks note, 2026-12-02). */
-        el("div", { cls: "cmf-job-tags" }, pillarMarks(jobStates(it), "cmf-mark cmf-job-mark").concat([
-          it.wave ? el("span", { cls: "cmf-job-w", text: "blocks the next wave" }) : null, write]).filter(Boolean)),
-        actedLine(it),
-        el("div", { cls: "cmf-job-v" }, [view])]);
+        el("div", { cls: "cmf-job-tags cmf-job-more" }, pillarMarks(jobStates(it), "cmf-mark cmf-job-mark").concat([
+          it.wave ? el("span", { cls: "cmf-job-w", text: "blocks the next wave" }) : null]).filter(Boolean)),
+        actedLine(it, card ? cardActs(card) : jobActs(it)),
+        el("div", { cls: "cmf-job-v cmf-job-more" }, [view])]);
+      if (JOBS_OPEN.pick === n) { JOBS_OPEN.keys[it.key] = true; JOBS_OPEN.pick = 0; }
+      shutRow(li, it, !JOBS_OPEN.keys[it.key]);
+      fold.addEventListener("click", function () { setRowOpen(n, !JOBS_OPEN.keys[it.key]); });
       write.addEventListener("click", function () { writePrompt(n); });
       if (dv) dv.addEventListener("click", function () { openView(n, null, { push: true, focus: true }); });
       return li;
     });
     box.appendChild(el("ol", { cls: "cmf-jobs-list", id: "cmf-jobs-list" }, rows));
+    JOBS_OPEN.pick = 0;
+    allLabel();
     markJob();
     if (PL.prompt) { if (PL.prompt <= items.length) drawPrompt(PL.prompt); else PL.prompt = 0; }
+  }
+  /* Collapse and expand: a class on the row hides its details; the disclosure says which way it goes. */
+  function shutRow(li, it, shut) {
+    li.classList.toggle("cmf-job-shut", !!shut);
+    var b = li.querySelector("button.cmf-job-fold");
+    if (b) { b.setAttribute("aria-expanded", shut ? "false" : "true"); b.setAttribute("aria-label", (shut ? "Show details for " : "Hide details for ") + it.name); }
+  }
+  function setRowOpen(n, open) {
+    var it = JOBS.items[n - 1], li = jobRow(n);
+    if (!it) return;
+    if (open) JOBS_OPEN.keys[it.key] = true; else delete JOBS_OPEN.keys[it.key];
+    if (li) shutRow(li, it, !open);
+    allLabel();
+  }
+  /* The header control reads Collapse all while any row is open, and Expand all once every row is collapsed. */
+  function anyOpen() { return JOBS.items.some(function (it) { return JOBS_OPEN.keys[it.key]; }); }
+  function allLabel() { var b = document.getElementById("cmf-jobs-all"); if (b) b.textContent = anyOpen() ? "Collapse all" : "Expand all"; }
+  function toggleAll() {
+    var open = !anyOpen();
+    if (!open) closePrompt(false);
+    JOBS.items.forEach(function (it, i) { setRowOpen(i + 1, open); });
+    allLabel();
   }
   /* The number rail: the list's numbers only, shown when the window cannot hold the list beside a row's panel. */
   function drawRail(items) {
@@ -1635,6 +1671,7 @@
     var it = JOBS.items[n - 1];
     if (!it) return null;
     JOBS_PICK.n = n; PL.prompt = n;
+    setRowOpen(n, true);
     markJob();
     var box = drawPrompt(n);
     if (onJobsHash()) setAddress(false);
@@ -1654,6 +1691,7 @@
     closePrompt(false);
     closeBar(false, true);
     JOBS_PICK.n = n;
+    setRowOpen(n, true);
     markJob();
     if (onJobsHash()) setAddress(false);
     var li = jobRow(n); if (li && li.scrollIntoView) li.scrollIntoView({ block: "nearest" });
@@ -1699,7 +1737,7 @@
     if (!it || it.external || !main) return null;
     if (LINE_PANEL) closeLinePanel();
     closeBar(false, true);
-    JOBS_PICK.n = n; markJob();
+    JOBS_PICK.n = n; setRowOpen(n, true); markJob();
     PL.view = true; PL.n = n; PL.key = it.key; PL.item = place.item || ""; PL.panel = !!place.panel; PL.at = place.at || ""; PL.code = place.code || ""; PL.from = null;
     var close = closeX("cmf-bar-close");
     var body = el("div", { cls: "cmf-bar-body", id: "cmf-bar-body" });
@@ -1856,6 +1894,7 @@
   /* An address on the front page already drawn (or on its first draw): the job, and the bar's place where it names one. */
   function jobsArrive(n, v) {
     if (n && n !== JOBS_PICK.n) { JOBS_PICK.n = n; markJob(); }
+    if (n) setRowOpen(n, true);
     setJobsOpen(true, false);
     if (v && v.view) {
       var X = window.CPL_COMMONS_SUBJECTS;
@@ -2087,13 +2126,14 @@
     drawJobs(box, M, N, opts);
     var close = el("button", { type: "button", cls: "cmf-close-x cmf-jobs-close", id: "cmf-jobs-close", "aria-label": "Close", text: "×" });
     close.addEventListener("click", function () { setJobsOpen(false, true); });
+    var all = el("button", { type: "button", cls: "cmn-word cmf-jobs-all", id: "cmf-jobs-all", text: anyOpen() ? "Collapse all" : "Expand all" });
+    all.addEventListener("click", toggleAll);
     var aside = el("aside", { cls: "cmf-jobs", id: "cmf-jobs", "aria-labelledby": "cmf-jobs-h" });
     aside.appendChild(jobsGrip(aside));
     aside.appendChild(el("div", { cls: "cmf-jobs-col" }, [
-      el("div", { cls: "cmf-jobs-head" }, [el("div", { cls: "cmf-jobs-top" }, [p([a("#commons", "CPL Commons"), " / Priority List"], "cmf-jobs-path"), close]),
+      el("div", { cls: "cmf-jobs-head" }, [el("div", { cls: "cmf-jobs-top" }, [p([a("#commons", "CPL Commons"), " / Priority List"], "cmf-jobs-path"), all, close]),
         el("h2", { id: "cmf-jobs-h", cls: "cmf-jobs-h", tabindex: "-1", text: "Your priority list, in order" })]),
       el("div", { cls: "cmf-jobs-in", id: "cmf-jobs-in" }, [
-        p(["What blocks the next wave first, then Collect, Curate in your Nov 20 order (subject code, local title, M-ID, exhibit, credential, skills), then Connect. A job's Detailed View opens the work in the bar below; Write a Bot Prompt writes the prompt under that item. A finished job leaves the list at the next read."], "cmf-jobs-sub"),
         box, note, p([a("#commons/details/decisions", "Decision record")], "cmf-need-links")].filter(Boolean))]));
     aside.appendChild(el("nav", { cls: "cmf-jobs-rail", id: "cmf-jobs-rail", "aria-label": "Priority List, by number" }));
     if (JOBS_W.closed) aside.setAttribute("hidden", "");
@@ -3930,7 +3970,7 @@
       M.goals = r[13] && r[13].cards ? r[13] : null;
       M.cdcWritten = r[1] && r[1].written_at || null;   /* the Collect bar's "as of" */
       if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: botScheme(r[10].scheme), bots: r[10].bots };
-      if (opts.job) JOBS_PICK.n = opts.job;   /* #commons/jobs/<n>: the job the Priority List selects */
+      if (opts.job) JOBS_PICK.n = JOBS_OPEN.pick = opts.job;   /* #commons/jobs/<n>: the job the Priority List selects, expanded */
       render(root, M, opts);
       /* The Subjects card's figures, with the live saves on top; a failed read keeps the status files' lines. */
       M.subjectsReady = subjectsLive(M).then(null, function (e) { M.subjectsLiveError = String(e && e.message || e); return null; });
@@ -4343,7 +4383,6 @@
     ".cmf-jobs-h { margin:2px 0 0; font-family:var(--cmn-serif); font-size:clamp(1.15rem, 1rem + .6vw, 1.4rem); color:var(--cmn-heading); }",
     ".cmf-jobs-h:focus { outline:none; } .cmf-jobs-h:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:3px; }",
     ".cmf-jobs-in { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:10px 16px 18px 6px; display:grid; gap:10px; align-content:start; }",
-    ".cmf-jobs-sub { margin:0; font-size:.9rem; color:var(--cmn-muted); }",
     ".cmf-jobs-list { margin:0; padding-left:22px; }",
     /* list-item, not grid: a grid li drops its number, and the mock numbers the jobs (Sam, 2026-11-29). */
     ".cmf-jobs-list li { padding:8px 4px; border-bottom:1px solid var(--cmn-line-soft); display:list-item; min-width:0; overflow-wrap:anywhere; }",
@@ -4364,6 +4403,14 @@
        every surface, each control a 24px target at least. */
     ".cmf-job-name { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; }",
     ".cmf-jobs-list li > div.cmf-job-name { display:flex; }",
+    /* Collapsed (Sam, 2026-12-03): the title row and the acted line show; the details hide by class, never removed. */
+    ".cmf-jobs-list li.cmf-job-shut > .cmf-job-more { display:none; }",
+    ".cmf-page button.cmf-job-fold { all:unset; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; min-width:24px; min-height:24px; cursor:pointer; color:var(--cmn-muted); border-radius:4px; align-self:center; }",
+    ".cmf-page button.cmf-job-fold::before { content:''; width:0; height:0; border-style:solid; border-width:5px 0 5px 7px; border-color:transparent transparent transparent currentColor; transition:transform .15s; }",
+    ".cmf-page button.cmf-job-fold[aria-expanded=true]::before { transform:rotate(90deg); }",
+    ".cmf-page button.cmf-job-fold:hover { background:var(--cmn-pill-bg); } .cmf-page button.cmf-job-fold:focus-visible { outline:2px solid var(--cmn-accent); outline-offset:2px; }",
+    "@media (prefers-reduced-motion: reduce) { .cmf-page button.cmf-job-fold::before { transition:none; } }",
+    ".cmf-page button.cmf-jobs-all { display:inline-block; min-height:24px; line-height:24px; margin-left:auto; white-space:nowrap; }",
     ".cmf-page button.cmf-job-dv, .cmf-page button.cmf-job-pick, .cmf-page button.cmf-rail-n, .cmf-page button.cmf-bar-pick { display:inline-block; min-height:24px; min-width:24px; line-height:24px; }",
     ".cmf-job-x, .cmf-bot-link, .cmf-bar-open, .cmf-bar-full a { display:inline-block; min-height:24px; line-height:24px; }",
     ".cmf-close-x { all:unset; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; min-width:24px; min-height:24px; padding:0 4px; font-size:1.25rem; line-height:1; cursor:pointer; color:var(--cmn-heading); border-radius:4px; }",
@@ -4566,8 +4613,8 @@
   }
 
   window.CPL_COMMONS_FRONT = { boot: boot, model: model, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
-    focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
-    jobsArrive: jobsArrive, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
+    focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = JOBS_OPEN.pick = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
+    jobsArrive: jobsArrive, JOBS_OPEN: JOBS_OPEN, toggleAll: toggleAll, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
     layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
