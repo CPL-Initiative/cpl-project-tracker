@@ -90,7 +90,7 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
   await y.M.boot(); await settle();
   const builtPT = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "2-digit", month: "numeric", day: "numeric" }).format(new Date(DOUBT.generated_at)).replace(/\//g, "-");
   check("(D3) ⭐ when the live read fails, the doubt row names the list's build day in Pacific time",
-    metric(y, "doubt") === DOUBT.cards.length + " cards to rule on (as of the list built " + builtPT + "; Sam's live rulings could not be read)", metric(y, "doubt"));
+    metric(y, "doubt") === DOUBT.cards.length + " cards to rule on (as of the list built " + builtPT + ")", metric(y, "doubt"));
 
   // (D4) collapsing a single row closes the prompt open under it
   const r0 = y.d.querySelector("#cmf-jobs-list > li");

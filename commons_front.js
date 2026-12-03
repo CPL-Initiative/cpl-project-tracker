@@ -1421,7 +1421,7 @@
       holds: "Never fill a title from the M-ID or a course title." });
     /* The live overlay (S770): until main's rebuild takes the ruled cards off kb/ccr_doubt.json, a row whose cards were
        all ruled live stays and reads "0 cards to rule on" with Sam's acts, as the doubt page reads "0 wait, 14 ruled".
-       Before the live read answers, or when it fails, the file's count names the file's date. */
+       Until the live read answers (or when it fails), the file's count names the file's build day. */
     if (M.doubtN > 0 || (M.doubtRuled > 0 && M.doubtFile && M.doubtFile.length)) add({ key: "doubt", pillar: "Curate", n: M.doubtN, to: "#coci-lookup/list/doubt",
       metric: plural(M.doubtN, "card", "cards") + " to rule on" + (M.doubtRuled ? "; " + doubtRuledTail(M) : "") + doubtAsOf(M),
       counted: "kb/ccr_doubt.json, less each card a person ruled on since (read live)",
@@ -2253,11 +2253,11 @@
   /* The doubt count's source while no live read has answered: the file, as of its build. */
   function doubtAsOf(M) {
     if (M.doubtRuled != null) return "";
-    var built = M.doubtBuilt ? " built " + ptDay(M.doubtBuilt) : "";
-    return M.doubtLiveError ? " (as of the list" + built + "; Sam's live rulings could not be read)" : " (as of the list" + built + "; reading Sam's live rulings)";
+    var built = M.doubtBuilt ? " built " + builtDay(M.doubtBuilt) : "";
+    return " (as of the list" + built + ")";   /* the live read's answer redraws the row without it */
   }
   /* A build stamp in UTC read as Sam's day, M-D-YY in Pacific time (06:41Z on Dec 3 is 12-2-26). */
-  function ptDay(iso) {
+  function builtDay(iso) {
     var d = new Date(iso);
     if (isNaN(d)) return actDay(iso);
     try {
@@ -4041,7 +4041,7 @@
       redrawJobs(M);   /* the owed job waited for this read */
       if (M.doubtN !== was) { redrawJobs(M); redrawCards(M, ["courses"]); }   /* the job, Ask COBI to find the rulings and the card move together */
       return D;
-    }, function (e) { M.doubtLiveError = String(e && e.message || e); redrawJobs(M); return null; });   /* the row names the file's date */
+    }, function (e) { M.doubtLiveError = String(e && e.message || e); return null; });
     M.ready = held; M.crReady = cr; M.doubtReady = doubt;
     var round = M._round = { held: held, cr: cr, doubt: doubt, done: Promise.all([held, cr, doubt]).then(function () { M._round = null; }) };
     return round;
