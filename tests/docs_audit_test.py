@@ -706,6 +706,7 @@ _ALL = [
     "- **A SIDEBAR OPENS BESIDE THE VIEW, NEVER OVER IT.**",
     "- **CONFIDENCE IS ONE 0-100 BAR.**",
     "- **SIDEBAR FOR NARROW WORK, BOTTOM BAR FOR WIDE WORK, ON ONE ANCHOR PAGE PER COMMONS CARD.**",
+    "- **A CLICK THAT OPENS A NEW VIEW OPENS IT IN A SIDE OR BOTTOM BAR ON THE PAGE, NEVER ANOTHER PAGE.** `r-sbbar-views-sam-2026-12-03`.",
 ]
 _e = _claude_presentation(_ALL)
 check("presentation doctrine: silent when every rule is stated",

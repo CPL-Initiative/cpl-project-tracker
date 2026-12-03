@@ -60,7 +60,8 @@ import _program_requirements_college as C  # noqa: E402
 
 FAILS = []
 N = [0]
-RIGHT = 18                   # own pages the plural reading names (2026-11-27); a later capture may move it a little
+RIGHT = 23                   # own pages the plural reading names (2026-12-03, after item 1's captures; 18 on
+                             # 2026-11-27); a later capture may move it a little
 RIGHT_BAND = 4
 LANDING_URL = "https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"
 
@@ -180,7 +181,7 @@ programs = [program(cn, marked=(cn == "43057")) for cn in sorted(CC_SRC) if PC.c
 pg20 = page(PAGE_20["url"], "", PAGE_20["title"], body)
 landing = page(LANDING_URL, "", "Communication Studies < Coastline College",
                "Communication Studies\n" + body.split("\n", 1)[1])
-PINS = C.site_pin_entries(CC)
+PINS = C.site_pin_entries(CC, item1=False)
 check((placed_none and not ON_ITS_PAGE or ON_ITS_PAGE) and len(PC.closed_list(CC, "43057")) == 9,
       "43057's filed record places none of the nine courses the state lists, or a read through the pin has since "
       "filed it from the 2.0 page")
@@ -306,7 +307,10 @@ STAGE_CASE = ("coastline_community", "43057")   # the one page the rule before S
 # San Joaquin Delta 19752 Spanish Language AA is the same case (S755): the catalog-check round pins it, the capture
 # 46294016198 bound the page, and sendable() held it out of read 46297780396 until the bound round pin sends (Sam,
 # r-delta-unlock-sendable-joins-sam-2026-11-29); the five-degree read through the pin files it.
-PINNED_UNREAD = {("college_of_the_canyons", "37868"), ("san_joaquin_delta", "19752")}
+# Victor Valley 33025 Geography A.A.-T (S768n): the item 1 round pins it (Sam's sort, #4094), capture 47055534705
+# staged the pinned page, and read 47059686015 filed a record that places none of its seven listed courses, so the
+# program still stands refused (hunt-programs-i1read-own-page-places-none, recheck 2026-12-05).
+PINNED_UNREAD = {("college_of_the_canyons", "37868"), ("san_joaquin_delta", "19752"), ("victor_valley", "33025")}
 st = collections.Counter()
 wrong_before, wrong_after, pin_not_entry = [], [], []
 for folder in sorted(glob.glob(os.path.join(ROOT, "kb", "program_requirements_college", "*", ""))):
@@ -338,7 +342,11 @@ for folder in sorted(glob.glob(os.path.join(ROOT, "kb", "program_requirements_co
     # catalog-check round's pins where the entry names none (C.site_pin_entries; Delta's pins, capture 46294016198).
     # A pin is compared as the page it names (C.page_stem): Acalog's road reads a pin written without &print as the
     # print view it loads (ac_site_pins), so the filed address carries &print where the round's pin does not.
-    site_entry = {str(cn): C.page_stem(pin.get("url")) for cn, pin in C.site_pin_entries(college).items()}
+    site_entry = {str(cn): C.page_stem(pin.get("url")) for cn, pin in C.site_pin_entries(college, item1=False).items()}
+    # S768n: item 1's captures file pinned pages the round names (kb/_item1_round.py a_pins; Sam's sort of the 719,
+    # #4094). The evidence check reads a filed pinned page against every named pin, the round's among them; the
+    # counts above keep the pins a person or the blocked-120 round named.
+    site_round = {str(cn): C.page_stem(pin.get("url")) for cn, pin in C.site_pin_entries(college, item1=True).items()}
     for kind, srcs in staged_sets:
         after = set(C.stage_held(srcs, standing))
         for s in srcs:
@@ -348,7 +356,7 @@ for folder in sorted(glob.glob(os.path.join(ROOT, "kb", "program_requirements_co
             st["answers"] += 1
             st["pinned"] += bool(src.get("pinned"))
             st["refused"] += cn in standing
-            if src.get("pinned") and not (site_entry.get(cn) == C.page_stem(src.get("url"))
+            if src.get("pinned") and not (C.page_stem(src.get("url")) in (site_entry.get(cn), site_round.get(cn))
                                           or cn in (entry.get("pdf_pages") or {})):
                 pin_not_entry.append((slug, cn, kind))
             own = bool(src.get("pinned") or src.get("page_check"))      # the answer: stage it
@@ -367,10 +375,10 @@ print("   %d colleges, %d previews; %d held answers (%d pinned pages, %d pages o
 check(st["colleges"] >= 100 and st["pinned"] >= 100 and st["refused"] >= 50,
       "the recall read every filed capture (%d colleges, %d pinned pages, %d pages of refused programs)"
       % (st["colleges"], st["pinned"], st["refused"]))
-check(not pin_not_entry, "every pinned page filed is one the college's reconcile entry pins for its program (%s)"
+check(not pin_not_entry, "every pinned page filed is one the college's reconcile entry or the item 1 round pins for its program (%s)"
       % pin_not_entry[:5])
 check(set(wrong_before) <= {STAGE_CASE} | PINNED_UNREAD and (ON_ITS_PAGE or STAGE_CASE in wrong_before),
-      "the rule before S742 held only the named pinned pages (Coastline 43057, preview 46008933093; Canyons 37868, S752), until a read through the "
+      "the rule before S742 held only the named pinned pages (Coastline 43057, preview 46008933093; Canyons 37868, S752; Victor Valley 33025, S768n), until a read through the "
       "pin files it (%s)" % wrong_before)
 check(not wrong_after and st["held_after"] == st["held_before"] - len(wrong_before),
       "as it stands the rule stages every pinned page and holds every other page of a refused program: no wrong "
@@ -459,7 +467,7 @@ for r in against:
 check(colleges >= 70 and pairs > 2000000, "the recall read every site catalog's filed sources (%d colleges, %d pairs)"
       % (colleges, pairs))
 check(abs(len(right) - RIGHT) <= RIGHT_BAND, "the plural reading names %d own pages the exact reading refuses "
-      "(%d on 2026-11-27, within %d)" % (len(right), RIGHT, RIGHT_BAND))
+      "(%d on 2026-12-03, within %d)" % (len(right), RIGHT, RIGHT_BAND))
 # Once 43057 is filed on the 2.0 page it shares that page with 33014, so the page is no program's alone and leaves
 # the held answers; before, it is the first of the two.
 want = ([] if ON_ITS_PAGE else [("coastline_community", "43057")]) + [("grossmont", "19823")]

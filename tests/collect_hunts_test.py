@@ -38,6 +38,9 @@ os.makedirs(os.path.join(kb, "course_outline_census"))
 os.makedirs(os.path.join(kb, "status"))
 json.dump({"at": "2026-10-12T00:00:00Z", "rows": [{"college": "Skip C"}]},
           open(os.path.join(kb, "course_outline_census", "census_1.json"), "w"))
+# A later partial census that covers another college: the next weekly census is the Sunday after it (2026-12-06).
+json.dump({"at": "2026-12-02T03:00:00Z", "rows": [{"college": "Other C"}]},
+          open(os.path.join(kb, "course_outline_census", "census_2.json"), "w"))
 ROWS = [
     {"college": "Hunt C", "slug": "hunt_c", "state": "gap", "gap": 40, "trigger": ("read",), "hunt": True, "nothing_new": True,
      "why": "loaded: SLOs on 1 of 41; its last 3 rereads found nothing new (newest run 9); a source hunt is due (3 rereads in a row found nothing new)"},
@@ -65,10 +68,27 @@ check("(1) a hunt: true row reaches the file, rechecked the next nightly", h.get
       and h.get("found_on") == "2026-11-20" and h.get("recheck_on") == "2026-11-21" and h["frees"]["n"] == 40, h)
 f = by.get("Fault C") or {}
 check("(2) a read fault reaches it with the read's run and date", f.get("kind") == "outline_read_fault"
-      and f.get("source") == "Course outlines, read run 8" and f.get("recheck_on") == "2026-11-22", f)
-check("(3) a census skip carries its census date and a recheck 7 days later",
-      by["Skip C"]["found_on"] == "2026-10-12" and by["Skip C"]["recheck_on"] == "2026-10-19", by["Skip C"])
-check("(3) a verdict carries its own date", by["Verdict C"]["found_on"] == "2026-11-01" and by["Verdict C"]["recheck_on"] == "2026-11-08")
+      and f.get("source") == "Course outlines, read run 8" and f.get("recheck_was") == "2026-11-22"
+      and f.get("recheck_on") == H.RECHECK_FLOOR and "faulted read of 2026-11-21" in f.get("recheck_cause", ""), f)
+# A recheck that passed with nothing scheduled to make it keeps that date as recheck_was and names its cause; a census
+# row then takes the next weekly census, the Sunday after the newest census file (Sam, 2026-12-02, 3:43 PM PT).
+check("(3) a census skip carries its census date; its passed recheck 7 days later is kept, with a cause naming the "
+      "schedule, and it takes the next weekly census",
+      by["Skip C"]["found_on"] == "2026-10-12" and by["Skip C"]["recheck_was"] == "2026-10-19"
+      and by["Skip C"]["recheck_on"] == "2026-12-06" and "Sundays about 2 AM PT" in by["Skip C"]["recheck_cause"]
+      and "next runs on 2026-12-06" in by["Skip C"]["recheck_cause"]
+      and "2026-10-12" in by["Skip C"]["recheck_cause"], by["Skip C"])
+check("(6) the next census is the Sunday after the newest census file, never that day itself",
+      H.next_census({"a": "2026-11-20", "b": "2026-10-12"}) == "2026-11-22"
+      and H.next_census({"a": "2026-12-06"}) == "2026-12-13" and H.next_census({"a": None}) is None)
+_wf = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github", "workflows",
+                        "course-outline-census.yml"), encoding="utf-8").read()
+check("(6) the census workflow runs weekly on the day next_census names, and on a dispatch",
+      "cron: '13 10 * * 0'" in _wf and "workflow_dispatch:" in _wf and H.CENSUS_WEEKDAY == 6
+      and "kb/_collect_hunts.py" in _wf)
+check("(3) a verdict carries its own date, and its passed recheck its cause",
+      by["Verdict C"]["found_on"] == "2026-11-01" and by["Verdict C"]["recheck_was"] == "2026-11-08"
+      and by["Verdict C"]["recheck_on"] == H.RECHECK_FLOOR and by["Verdict C"]["recheck_cause"].startswith("outcome not recorded"), by["Verdict C"])
 check("(3) a gap college with a reread to offer and nothing to say is no hunt row", "Fine C" not in by)
 q = by.get("Quiet C") or {}
 check("(5) a quiet trial is a hunt row for COBI (reader fix), rechecked the next nightly, never an undated verdict ask (COBIx on #4077)",
@@ -78,5 +98,23 @@ check("(4) every row names an owner and at most three examples",
       all(r["owner"] and len(r["examples"]) <= 3 for r in doc["rows"]), [(r["college"], r["owner"], r["examples"]) for r in doc["rows"]])
 check("(4) ranked by what they free", [r["college"] for r in doc["rows"]] == ["Skip C", "Verdict C", "Hunt C", "Fault C", "Quiet C"],
       [r["college"] for r in doc["rows"]])
+# (7) On the committed files: every college next_slo_colleges --all skips is a hunt row or a named exemption (COBIx
+# on #4110: Yuba and Woodland were skipped with no row).
+import json as _json  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
+import next_slo_colleges as _N  # noqa: E402
+_skips = [r for r in _N.queue()[0] if r.get("state") == "skip"]
+_built = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kb", "status",
+                                      "collect_hunts.json"), encoding="utf-8"))
+_hunted = {r.get("college") for r in _built["rows"] if str(r.get("kind") or "").startswith("outline_")}
+_quiet = sorted(r["college"] for r in _skips if r["college"] not in _hunted and r["college"] not in H.SKIP_EXEMPT)
+check("(7) every skip in the outline queue is a hunt row or a named exemption", len(_skips) >= 40 and not _quiet,
+      (len(_skips), _quiet))
+check("(7) Yuba and Woodland, skipped for a catalog mismatch, each hold a row with an owner and a recheck date",
+      all(any(r.get("college") == c and r.get("owner") and r.get("recheck_on") and r.get("examples")
+              for r in _built["rows"]) for c in ("Yuba College", "Woodland Community College")))
+check("(7) an exemption states its reason and is a college the queue really skips",
+      all(len(v) > 30 for v in H.SKIP_EXEMPT.values()) and set(H.SKIP_EXEMPT) <= {r["college"] for r in _skips},
+      sorted(set(H.SKIP_EXEMPT) - {r["college"] for r in _skips}))
 print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))
 sys.exit(1 if FAILS else 0)

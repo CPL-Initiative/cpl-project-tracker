@@ -12,15 +12,15 @@
 },
 "credential_reference":{
 "path":"credential_reference_data.js",
-"sha256":"ed7047ad9dd0b226d136bf712ac722b38ba33f255ecac31120640b2c66102dbc"
+"sha256":"9b995a6974b602dcc4d34a67140a4f668dca3d10e397581d8908b51e79bd93a8"
 },
 "curation":{
 "path":"kb/coci_curation.json",
-"sha256":"c1bdad5bfdbecb2b893f530ea2bb913f90c6748642908bc073e6bd80aa6ef2ad"
+"sha256":"e045454815016b15fc23ddcee00882ebec0178c0a1d3a26b6f485585e487c7af"
 },
 "list_members":{
 "path":"unified_courses_members.js",
-"sha256":"e14f944df0e6027bb599b9ccbaca5b85a4357c3dfb1246ea7e1fa08f69025363"
+"sha256":"270ddc890303004200b80f9cec59d95dd9d14b94a12ff692a9d39f1552391b44"
 },
 "memberships":{
 "path":"kb/coci_minted_memberships.json",
@@ -1035,9 +1035,7 @@
 [
 "Citrus College",
 "CCC000306065",
-[
-"ANTH 110"
-]
+[]
 ],
 [
 "College of the Desert",
@@ -1296,9 +1294,7 @@
 [
 "Citrus College",
 "CCC000304215",
-[
-"ANTH 120"
-]
+[]
 ],
 [
 "College of the Desert",
@@ -5491,9 +5487,7 @@
 [
 "Citrus College",
 "CCC000338149",
-[
-"ARTS 110"
-]
+[]
 ],
 [
 "College of the Desert",
@@ -5529,9 +5523,7 @@
 [
 "Citrus College",
 "CCC000296894",
-[
-"ARTS 200"
-]
+[]
 ],
 [
 "City College of San Francisco",
@@ -19849,9 +19841,7 @@
 [
 "Citrus College",
 "CCC000297849",
-[
-"COMM 140"
-]
+[]
 ],
 [
 "Citrus College",
@@ -21082,9 +21072,7 @@
 [
 "Citrus College",
 "CCC000575154",
-[
-"COMM 190"
-]
+[]
 ],
 [
 "College of the Desert",
@@ -22462,9 +22450,7 @@
 [
 "Citrus College",
 "CCC000587414",
-[
-"COMP 132"
-]
+[]
 ],
 [
 "College of the Desert",
@@ -33342,9 +33328,7 @@
 [
 "Citrus College",
 "CCC000641914",
-[
-"ENGR 220"
-]
+[]
 ],
 [
 "College of the Desert",
@@ -35239,9 +35223,7 @@
 [
 "Citrus College",
 "CCC000231857",
-[
-"SOCI 150"
-]
+[]
 ],
 [
 "College of the Desert",
@@ -37940,9 +37922,7 @@
 [
 "Citrus College",
 "CCC000282163",
-[
-"GEOG 120"
-]
+[]
 ],
 [
 "Citrus College",
@@ -45422,9 +45402,7 @@
 [
 "Citrus College",
 "CCC000525441",
-[
-"COMP 132"
-]
+[]
 ],
 [
 "College of Marin",
@@ -52337,9 +52315,7 @@
 [
 "Citrus College",
 "CCC000570136",
-[
-"MATH 140"
-]
+[]
 ],
 [
 "College of the Desert",
@@ -53510,9 +53486,7 @@
 [
 "Citrus College",
 "CCC000642456",
-[
-"MATH 130"
-]
+[]
 ],
 [
 "College of Marin",
@@ -54596,9 +54570,7 @@
 [
 "Citrus College",
 "CCC000570139",
-[
-"MUS 160"
-]
+[]
 ],
 [
 "College of the Desert",
@@ -54814,9 +54786,7 @@
 [
 "Citrus College",
 "CCC000570140",
-[
-"MUS 160"
-]
+[]
 ],
 [
 "College of the Desert",
@@ -60531,9 +60501,7 @@
 [
 "Citrus College",
 "CCC000611424",
-[
-"CMUS 110 X"
-]
+[]
 ],
 [
 "College of the Desert",
@@ -62362,9 +62330,7 @@
 [
 "Citrus College",
 "CCC000611426",
-[
-"CMUS 120 X"
-]
+[]
 ],
 [
 "College of the Desert",
@@ -65881,9 +65847,7 @@
 [
 "Citrus College",
 "CCC000646058",
-[
-"PHIL 110"
-]
+[]
 ],
 [
 "College of the Desert",

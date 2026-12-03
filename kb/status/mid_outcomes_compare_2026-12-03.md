@@ -1,8 +1,8 @@
-# MID re-clustering, Step 1: outcomes and objectives against the M-IDs (2026-12-02)
+# MID re-clustering, Step 1: outcomes and objectives against the M-IDs (2026-12-03)
 
 Issue #2962, COBIx's operational brief of 2026-11-12, Sam's go relayed by COBIx ("yes, let's roll!", cpl_memory sam-mid-reclustering-step-1-go-2026-11-12). A no-write comparison: nothing here changes an M-ID, a table or a generated file. Built by `kb/_mid_outcomes_compare.py`; every M-ID's result is in the JSON beside this file.
 
-Source of the outcomes text: the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 85139 rows after the newest read per course, the exact count matched). Membership: `unified_courses_members.js` (generated 2026-12-02 03:30), descriptions `unified_courses_member_desc.js`, titles `unified_courses_index.js`, exhibit reach `unified_courses_aligned.js` and `kb/exhibits_review.json`, districts `kb/college_identity/2026-11-10/crosswalk.json`, subjects `kb/reference/subject_discipline_map.json`.
+Source of the outcomes text: the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 87605 rows after the newest read per course, the exact count matched). Membership: `unified_courses_members.js` (generated 2026-12-03 06:34), descriptions `unified_courses_member_desc.js`, titles `unified_courses_index.js`, exhibit reach `unified_courses_aligned.js` and `kb/exhibits_review.json`, districts `kb/college_identity/2026-11-10/crosswalk.json`, subjects `kb/reference/subject_discipline_map.json`.
 
 This report replaces the first run of this date (#3165, `41eeb44a`). COBIx read it and gave four findings (#2962, comment 6829696579), taken as given: the district guard now covers splits and merges, every case carries its exhibit reach, the cases for Sam are chosen by that reach, and a structural check reads subject codes. The first run's six cases stay below as examples, re-rated.
 
@@ -12,20 +12,20 @@ Course outcomes live in one table, `course_outcomes` on Supabase, and every row 
 
 | Source | Rows | Courses | Colleges |
 |---|---|---|---|
-| SLOs | 46634 | 45447 | 59 |
-| Course objectives | 38505 | 37378 | 49 |
+| SLOs | 47867 | 46647 | 60 |
+| Course objectives | 39738 | 38578 | 50 |
 | PLOs | 0 | 0 | 0 |
-| Descriptions (COCI) | one per member | 91548 members in the M-IDs read here | statewide |
+| Descriptions (COCI) | one per member | 92267 members in the M-IDs read here | statewide |
 
-Of 46669 courses with outcomes text, 42452 match a member of an M-ID (college and code). 17941 M-IDs hold at least one member with text; 5207 hold two or more (the scope of this pass), and 2814 of those are same-college suites, two or more members from one college. That is 10.5% of the 49381 M-IDs.
+Of 47869 courses with outcomes text, 43588 match a member of an M-ID (college and code). 18552 M-IDs hold at least one member with text; 5310 hold two or more (the scope of this pass), and 2861 of those are same-college suites, two or more members from one college. That is 10.8% of the 49381 M-IDs.
 
 ## Method
 
 Each course's outcome and objective statements become word stems, with the lead-ins and generic verbs removed and each stem weighted by how rare it is across all harvested courses; two courses agree when the cosine of their weighted stems reaches 0.30. Inside an M-ID the agreeing courses form groups, and more than one group is a proposed split only when the descriptions or the titles also disagree.
 
-Thresholds: agree at 0.30; strong confirmation at a mean of 0.50 with a second signal; merge candidate at 0.55 across two M-IDs of one Common SUBJ; descriptions agree at 0.30; titles agree at a stem overlap of 0.50, and a strong merge of two titles that each name something the other lacks needs descriptions at 0.50. A course with fewer than 12 stems after stripping is thin and treated as having no text; 5244 statements printed word for word by 4 or more courses were dropped as outline boilerplate.
+Thresholds: agree at 0.30; strong confirmation at a mean of 0.50 with a second signal; merge candidate at 0.55 across two M-IDs of one Common SUBJ; descriptions agree at 0.30; titles agree at a stem overlap of 0.50, and a strong merge of two titles that each name something the other lacks needs descriptions at 0.50. A course with fewer than 12 stems after stripping is thin and treated as having no text; 5424 statements printed word for word by 4 or more courses were dropped as outline boilerplate.
 
-Where the data is strong, the method agrees with the M-IDs: 70246 pairs of same-titled courses at two colleges inside one M-ID score a median of 0.293, and 48% of them reach the agree line. 1164 sampled pairs of differently titled courses in different M-IDs of one Common SUBJ score a median of 0.054, and 2% of them reach it (95th percentile 0.225).
+Where the data is strong, the method agrees with the M-IDs: 72516 pairs of same-titled courses at two colleges inside one M-ID score a median of 0.294, and 48% of them reach the agree line. 1209 sampled pairs of differently titled courses in different M-IDs of one Common SUBJ score a median of 0.052, and 2% of them reach it (95th percentile 0.219).
 
 Confidence uses Sam's three match levels (Open Asks Sheet 181, 2026-11-11): strong, partial and limited. A split the outcomes alone propose is limited, a flag for a person, since an SLO never overrides on its own. A member with no text joins no group and is never the reason for a split. TOP and units are shown and read by nothing.
 
@@ -33,20 +33,20 @@ Blind spots. Word overlap misses a paraphrase: two colleges can teach the same c
 
 One district is one voice. District outlines printed once for several colleges (RCCD, SDCCD, LACCD) agree by construction, so a pair of colleges inside one district counts as one voice everywhere: it never makes a confirmation strong or partial, a merge pair inside one district is limited, and a split is strong only when a group holds outlines from two or more districts. The district is the committed college identity crosswalk's (`kb/_college_identity_latest.py`); a college it does not name is its own voice. The calibration above counts only same-titled pairs from two districts.
 
-## Counts by class and confidence (the 5207 M-IDs in scope)
+## Counts by class and confidence (the 5310 M-IDs in scope)
 
 | Class | Strong | Partial | Limited | All | First run (no district guard) |
 |---|---|---|---|---|---|
-| Confirmed | 140 | 678 | 1419 | 2237 | 557 (221 strong) |
-| Split | 16 | 1135 | 1175 | 2326 | 760 (19 strong) |
-| Merge candidate | 100 | 359 | 0 | 459 | 221 (63 strong) |
-| Not enough text | 0 | 0 | 0 | 185 | 319 |
+| Confirmed | 144 | 691 | 1429 | 2264 | 557 (221 strong) |
+| Split | 17 | 1168 | 1190 | 2375 | 760 (19 strong) |
+| Merge candidate | 103 | 380 | 0 | 483 | 221 (63 strong) |
+| Not enough text | 0 | 0 | 0 | 188 | 319 |
 
 What moved, and why: the district guard. A confirmation or a merge that rested on one district's shared outline is one voice now, so strong confirmations and merge candidates fall the most; an M-ID that had been a merge candidate only through such a pair returns to its own class. The guard changes a split's level, never whether its groups disagree, so the split count is unchanged; its strong splits fall where every group sat inside one district. A second correction moves the merges too: the first run read a title's level word alone, so *Elementary Spanish II* and *Spanish: Beginning I* read as one level and could pair; the level reader now reads the word and the numeral, and a lecture never pairs with its laboratory.
 
 A Merge candidate here is an M-ID whose outcomes otherwise confirm it and whose courses also agree, at partial or strong, with a course in another M-ID of the same Common SUBJ. A Not enough text M-ID in scope holds two members with outcomes text, one or both too thin to judge.
 
-Outliers. 9084 single-member M-IDs carry outcomes text; the outcomes place 355 of them beside a course in another M-ID of the same Common SUBJ at partial or strong, and leave 8729 alone.
+Outliers. 9585 single-member M-IDs carry outcomes text; the outcomes place 367 of them beside a course in another M-ID of the same Common SUBJ at partial or strong, and leave 9218 alone.
 
 ## AGAB M1002, Agricultural Ambassadors
 
@@ -65,7 +65,7 @@ educational opportunities in agriculture at Merced College and beyond. Students 
 
 ## Cases for Sam, by exhibit reach
 
-Sam's rule of 2026-11-12, relayed by COBIx (6829696579 point 2): order a batch by student blast radius, how many students or members of the public a correct call would help. The cases below come from the strong and partial splits and merges, ordered by exhibit reach first and strength second. Reach is the credit-by-exam credentials whose title comes from the M-ID, since a split or a rename retitles them; certifications keep their official names (Sam, 2026-11-12) and are shown, never counted (the two columns agreed on #3111, 6827702046). Of the 5207 M-IDs in scope, 254 carry credit-by-exam reach and 234 carry certifications; 32 strong or partial splits and 257 strong or partial merge pairs reach any credit-by-exam credential.
+Sam's rule of 2026-11-12, relayed by COBIx (6829696579 point 2): order a batch by student blast radius, how many students or members of the public a correct call would help. The cases below come from the strong and partial splits and merges, ordered by exhibit reach first and strength second. Reach is the credit-by-exam credentials whose title comes from the M-ID, since a split or a rename retitles them; certifications keep their official names (Sam, 2026-11-12) and are shown, never counted (the two columns agreed on #3111, 6827702046). Of the 5310 M-IDs in scope, 254 carry credit-by-exam reach and 234 carry certifications; 31 strong or partial splits and 261 strong or partial merge pairs reach any credit-by-exam credential.
 
 Potential-CPL blast radius. The repo holds no committed per-M-ID measure of the students or members of the public a call would reach: `prototype/ccr_cpl.json` and `unified_courses_aligned.js` count credentials and colleges, structural counts only, and students per title (`exhibit_title_students`) are a reviewer-only read in Supabase. So this report shows no such column and orders by credit-by-exam reach, the nearest committed measure; the earning colleges behind each credential are shown beside it.
 
@@ -96,7 +96,7 @@ Group B, proposed title *Introduction to Addiction Counseling* (Mt. San Antonio 
 
 No text, left where they are: ADMJ 300 Introduction to Administration of Justice, American River College; ADJU 1 Introduction to the Administration of Justice, Barstow Community College; AJ 2 Administration of Justice, Butte College; AJ 101 Introduction to Administration of Justice, Cerritos College; ADMJ C101 Introduction to Administration of Justice, Cerro Coso Community College; CJ 1 Introduction to the Criminal Justice System, Chaffey College and 63 more.
 
-Student test: someone who completed *Introduction to Administration of Justice* would not be repeating *Introduction to Addiction Counseling*; their outcomes score at most 0.199 against each other, below the 0.30 agree line, and their descriptions score at most 0.05.
+Student test: someone who completed *Introduction to Administration of Justice* would not be repeating *Introduction to Addiction Counseling*; their outcomes score at most 0.198 against each other, below the 0.30 agree line, and their descriptions score at most 0.05.
 
 Exhibit reach: AJ 110: 4 credit-by-exam credentials titled from it (6 earning colleges), *Introduction to Administration of Justice*; *Administration of Justice*; *Introduction to the Criminal Justice System*; 2 certifications, not counted, since a certification keeps its official name.
 
@@ -191,7 +191,7 @@ Rule 2, an Honors section merges with its base course: a policy call for Sam. Fo
 
 ### Example: MATH 130, Finite Mathematics: proposed split (partial)
 
-69 members, 58 colleges, units 3 to 5. outcomes and the descriptions say the groups differ; the titles do not.
+68 members, 57 colleges, units 3 to 5. outcomes and the descriptions say the groups differ; the titles do not.
 
 Group A, proposed title *Finite Mathematics* (Antelope Valley College, Bakersfield College, Cabrillo College, Chabot College, Coastline Community College, College of Marin, College of the Siskiyous, Columbia College, Diablo Valley College, East Los Angeles College, Feather River College, Las Positas College, Lemoore College, Los Angeles Southwest College, Los Angeles Trade Technical College, Modesto Junior College, Porterville College, Shasta College; 13 districts):
 - Antelope Valley College (MATH 124 Finite Math): "Perform operations with polynomials and rational expressions."
@@ -205,9 +205,9 @@ Group B, proposed title *Quantitative Analysis* (Cabrillo College; 1 district):
 - Cabrillo College (CHEM 5 Quantitative Analysis): "Define the analytical problem, select a suitable method or technique, obtain a representative sample, prepare the sample for analysis, perform any necessary chemical separations, perform the measurement, calculate the results and submit reports."
 - Cabrillo College (CHEM 5 Quantitative Analysis): "Solve analytical chemical problems, including stoichiometric calculations, gravimetric, volumetric, instrumental, separations and kinetic analysis."
 
-No text, left where they are: MATH 12 Mathematics for Business Decisions (Finite Mathematics), Butte College; MATH 125 Elementary Finite Mathematics, Cañada College; MATH 115 Finite Mathematics, Cerritos College; MATH C130 Finite Mathematics, Cerro Coso Community College; BA 39 Finite Mathematics for Business, Clovis Community College; MATH 39 Quantitative Analysis, Coalinga College and 43 more.
+No text, left where they are: MATH 12 Mathematics for Business Decisions (Finite Mathematics), Butte College; MATH 125 Elementary Finite Mathematics, Cañada College; MATH 115 Finite Mathematics, Cerritos College; MATH C130 Finite Mathematics, Cerro Coso Community College; BA 39 Finite Mathematics for Business, Clovis Community College; MATH 39 Quantitative Analysis, Coalinga College and 42 more.
 
-Student test: someone who completed *Finite Mathematics* would not be repeating *Quantitative Analysis*; their outcomes score at most 0.136 against each other, below the 0.30 agree line, and their descriptions score at most 0.19.
+Student test: someone who completed *Finite Mathematics* would not be repeating *Quantitative Analysis*; their outcomes score at most 0.135 against each other, below the 0.30 agree line, and their descriptions score at most 0.19.
 
 Exhibit reach: MATH 130: 1 credit-by-exam credential titled from it (1 earning college), *Finite Mathematics*; 0 certifications, not counted, since a certification keeps its official name.
 
@@ -229,7 +229,7 @@ Group B, proposed title *Geography of Health* (Modesto Junior College; 1 distric
 
 No text, left where they are: ALH 3 Introduction to Public Health, Butte College; HED 102 Introduction to Public Health, Cerritos College; HO 102 Introduction to Public Health, Cerritos College; HS 40 Introduction to Public Health, Coalinga College; PHSC 1 Public and Community Health, College of the Sequoias; AHLTH 1 Introduction to Public Health, Fresno City College and 8 more.
 
-Student test: someone who completed *Introduction to Public Health* would not be repeating *Geography of Health*; their outcomes score at most 0.276 against each other, below the 0.30 agree line, and their descriptions score at most 0.28.
+Student test: someone who completed *Introduction to Public Health* would not be repeating *Geography of Health*; their outcomes score at most 0.277 against each other, below the 0.30 agree line, and their descriptions score at most 0.28.
 
 Exhibit reach: PH 101: 0 credit-by-exam credentials titled from it (0 earning colleges); 0 certifications, not counted, since a certification keeps its official name.
 
@@ -280,13 +280,13 @@ The likely call is a rename plus a split, not a split alone. The M-ID's index ti
 
 A member whose subject code names a different discipline from the rest of its M-ID, read from subject codes alone, with no outcome text (COBIx, 6829696579 point 3). A subject reads as a discipline only through `kb/reference/subject_discipline_map.json`, which leaves ambiguous codes null; TOP is never read (CLAUDE.md Rule 7). A member is flagged when at least three members map, one discipline holds more than half of them, the member's own discipline holds a quarter or less, and its title does not agree with the M-ID's title (an *Introduction to Public Health* filed under ALH is a prefix, not another course). The map is a staging draft and a cross-listed course (an ETHN literature course beside ENGL) is the discipline cross-listing lane's case, so each flag is a candidate for a person.
 
-319 M-IDs hold 918 flagged members. 276 of those M-IDs are in this report's outcomes scope, where the outcomes class them: Confirmed strong 6, Confirmed partial 49, Confirmed limited 27, Split strong 4, Split partial 63, Split limited 123, Not enough text 4.
+319 M-IDs hold 918 flagged members. 277 of those M-IDs are in this report's outcomes scope, where the outcomes class them: Confirmed strong 6, Confirmed partial 50, Confirmed limited 26, Split strong 4, Split partial 65, Split limited 122, Not enough text 4.
 
 | M-ID | Title | Members | Discipline of the rest | Flagged members |
 |---|---|---|---|---|
-| MATH 130 | Finite Mathematics | 69 | Mathematics | BUS 119 Quantitative Methods, College of the Sequoias (Business); BUS 39 Quantitative Analysis, Lemoore College (Business); BUS 014A Mathematical Analysis for Business-Finite, Pasadena City College (Business); CHEM 5 Quantitative Analysis, Cabrillo College (Chemistry) and 3 more |
+| MATH 130 | Finite Mathematics | 68 | Mathematics | BUS 119 Quantitative Methods, College of the Sequoias (Business); BUS 39 Quantitative Analysis, Lemoore College (Business); BUS 014A Mathematical Analysis for Business-Finite, Pasadena City College (Business); CHEM 5 Quantitative Analysis, Cabrillo College (Chemistry) and 3 more |
 | PH 101 | Introduction to Public Health | 32 | Health | GEOG 106 Geography of Health, Modesto Junior College (Geography) |
-| ESOL M9168 | Beginning ESL | 1786 | English as a Second Language | ENGL 71 Spelling I, College of Marin (English); ESL NC 006CE English as a Second Language - 0, Los Angeles Pierce College (English as a Second Language (ESL): Noncredit); ESL NC 006CE English As A Second Language - 0, Los Angeles Southwest College (English as a Second Language (ESL): Noncredit); ESL NC 006CE English as a Second Language - 0, Los Angeles Trade Technical College (English as a Second Language (ESL): Noncredit) and 111 more |
+| ESOL M9168 | Beginning ESL | 1780 | English as a Second Language | ENGL 71 Spelling I, College of Marin (English); ESL NC 006CE English as a Second Language - 0, Los Angeles Pierce College (English as a Second Language (ESL): Noncredit); ESL NC 006CE English As A Second Language - 0, Los Angeles Southwest College (English as a Second Language (ESL): Noncredit); ESL NC 006CE English as a Second Language - 0, Los Angeles Trade Technical College (English as a Second Language (ESL): Noncredit) and 111 more |
 | MUS 180 | Major Ensemble | 850 | Music | MUSC 173 Jazz Ensemble B (Beginning), Antelope Valley College (Commercial Music); MUSC 273 Jazz Ensemble A (Advanced), Antelope Valley College (Commercial Music); MUSC 221 Studio Laboratory Band IV, Citrus College (Commercial Music); MUSC 223 Jazz Ensemble IV, Citrus College (Commercial Music) and 44 more |
 | THTR 191 | Rehearsal and Performance in Production | 361 | Theater Arts | DRAM 11 Youth Outreach Theatre, Butte College (Drama/Theater Arts); DRAM 246 Rehearsal and Performance of a Modern Comedy, College of Marin (Drama/Theater Arts); DRAM 247 Rehearsal and Performance of a Period Play, College of Marin (Drama/Theater Arts); DRAM 248 Rehearsal and Performance of a Play for Young Audiences, College of Marin (Drama/Theater Arts) and 40 more |
 | ESOL M9256 | Intermediate ESL | 964 | English as a Second Language | ESL NC 051CE Intermediate Conversation, East Los Angeles College (English as a Second Language (ESL): Noncredit); ESL NC 051CE Intermediate Conversation, Los Angeles Pierce College (English as a Second Language (ESL): Noncredit); ESL NC 051CE Intermediate Conversation, Los Angeles Southwest College (English as a Second Language (ESL): Noncredit); ESL NC 051CE Intermediate Conversation, Los Angeles Trade Technical College (English as a Second Language (ESL): Noncredit) and 29 more |
@@ -294,7 +294,7 @@ A member whose subject code names a different discipline from the rest of its M-
 | NUTR 110 | Introduction to Nutrition Science | 121 | Dietetics/Nutritional Science | BIOL 310 Nutrition, Cañada College (Biological Sciences); KIN 201 Nutrition for Health, Fitness, and Wellness, Cerritos College (Kinesiology); BIOL 310 Nutrition, College of San Mateo (Biological Sciences); KINE 1011 Nutrition, College of the Siskiyous (Kinesiology) and 20 more |
 | ARTH 100 | Understanding Art | 114 | Art | ARTH 300 Art Appreciation, American River College (Art History); ARTH 1 Introduction to Art, Chabot College (Art History); ARTH 1 Art Appreciation, College of the Sequoias (Art History); ARTH 300 Art Appreciation, Cosumnes River College (Art History) and 16 more |
 | CDEV 100 | Child Growth and Development | 161 | Child Development/Early Childhood Education | PSYC 010G Child Development (The Early Years), De Anza College (Psychology); PSYC 7 Developmental Psychology-Childhood And Adolescence, Irvine Valley College (Psychology); PSYC 31 Child Development: Conception Through Adolescence, Lassen College (Psychology); PSYC 21 Developmental Psychology: The Child, Pasadena City College (Psychology) and 12 more |
-| SOCI 150 | Introduction to Race and Ethnicity | 158 | Sociology | ETHN 210 Race and Ethnic Relations in the U.S, Cerritos College (Chicano Studies); HIST 19 History of Ethnic Relations in the United States, Chaffey College (History); ETHS 141H Race, Ethnicity and Diversity-Honors, Crafton Hills College (Ethnic Studies); ETHS 101HC Honors American Ethnic Studies, Cypress College (Ethnic Studies) and 12 more |
+| SOCI 150 | Introduction to Race and Ethnicity | 157 | Sociology | ETHN 210 Race and Ethnic Relations in the U.S, Cerritos College (Chicano Studies); HIST 19 History of Ethnic Relations in the United States, Chaffey College (History); ETHS 141H Race, Ethnicity and Diversity-Honors, Crafton Hills College (Ethnic Studies); ETHS 101HC Honors American Ethnic Studies, Cypress College (Ethnic Studies) and 12 more |
 | FTVE 105 | Introduction to Media Aesthetics and Cinematic Arts | 63 | Film and Media Studies | HUM 32 Film Appreciation, Coalinga College (Humanities); ENGL 237 Introduction To Film Studies, Cuesta College (English); HUM 3 Introduction to Cinematic Arts, Film and Television, Gavilan College (Humanities); PHOTO 501 Media Aesthetics And Design For Film And Digital Media, Los Angeles City College (Photography) and 12 more |
 | SOCI 160 | Introduction to Crime | 65 | Sociology | AJ 206 Criminology, Antelope Valley College (Administration of Justice); AOJ 29 Criminology, Coalinga College (Administration of Justice); AJ 113 Crime and Violence in America, Evergreen Valley College (Administration of Justice); ADJ 51 Criminology, Hartnell College (Administration of Justice) and 10 more |
 | ESOL M9023 | Vocational ESL | 213 | English as a Second Language | ESL NC 011CE Vocational English as a Second Language, Los Angeles Southwest College (English as a Second Language (ESL): Noncredit); ESL NC 010CE Vocational English As A Second Language, Los Angeles Trade Technical College (English as a Second Language (ESL): Noncredit); ESL NC 360CE Vesl: English For Special Uses, Los Angeles City College (English as a Second Language (ESL): Noncredit); ESL NC 360CE Vesl: English For Special Uses, Los Angeles Harbor College (English as a Second Language (ESL): Noncredit) and 7 more |
@@ -308,13 +308,13 @@ A member whose subject code names a different discipline from the rest of its M-
 | ANTH M1081 | Native American and Indigenous Peoples of the United States | 22 | Anthropology | HIST 121 Indigenous Peoples of California, Mt. San Jacinto College (History); AIS 106 Indigenous Peoples of North America, Imperial Valley College (Native American/American Indian Studies); AIS 108 Indigenous Peoples of the Southwest, Imperial Valley College (Native American/American Indian Studies); ETHN 101 Latin American and Indigenous Peoples History and Culture, College of San Mateo (Chicano Studies) and 3 more |
 | SOCI 130 | Introduction to Marriage and Family | 116 | Sociology | PSYC 354 The Psychology of Family Life and Intimate Relationships in a Diverse Society, American River College (Psychology); PSY 140 Family and Intimate Relationships, College of Marin (Psychology); PSYCH 96 Marriage, Family and Intimate Relationships, Evergreen Valley College (Psychology); PSYC 131 Marriage and Intimate Relationships, Glendale Community College (Psychology) and 2 more |
 | PH 100 | Personal Health and Wellness | 65 | Health | KIN 171H Health and Wellness in Society- Honors, Citrus College (Kinesiology); BIO 35 Health Science, Moreno Valley College (Biological Sciences); BIO 35 Health Science, Norco College (Biological Sciences); BIO 35 Health Science, Riverside City College (Biological Sciences) and 2 more |
-| MUS 160 | Applied Music | 362 | Music | MUSC 009A Individual Instruction I, Pasadena City College (Commercial Music); MUSC 009B Individual Instruction II (Classical), Pasadena City College (Commercial Music); MUSC 009C Individual Instruction III (Classical), Pasadena City College (Commercial Music); MUSC 009D Individual Instruction II (Jazz/Commercial), Pasadena City College (Commercial Music) and 1 more |
+| MUS 160 | Applied Music | 360 | Music | MUSC 009A Individual Instruction I, Pasadena City College (Commercial Music); MUSC 009B Individual Instruction II (Classical), Pasadena City College (Commercial Music); MUSC 009C Individual Instruction III (Classical), Pasadena City College (Commercial Music); MUSC 009D Individual Instruction II (Jazz/Commercial), Pasadena City College (Commercial Music) and 1 more |
 
 Every flagged M-ID and member is in the JSON beside this file (`structural`).
 
 ## Impact track, first batch: Leadership and supervision
 
-Sam, relayed by COBIx, 2026-11-12: "the 3 hours leadership is a gold mine on the surface waiting for its day." 486 M-IDs carry Leadership or Supervision in their title; 183 of them hold a member with outcomes text and 51 hold two or more. The military side, the JST 3-hour Leadership recommendation, is in no committed file this script reads: MAP's ACE recommendation rows live in Supabase (`map_college_cr_unit`, `source_code` ACE, per `docs/military_cr_reference_scope.md`), which the anon key is not known to read. This section stays on the committed data in every run, live or not, and nothing is widened for it; which of these M-IDs those recommendations land on is a read for a later pass.
+Sam, relayed by COBIx, 2026-11-12: "the 3 hours leadership is a gold mine on the surface waiting for its day." 486 M-IDs carry Leadership or Supervision in their title; 193 of them hold a member with outcomes text and 52 hold two or more. The military side, the JST 3-hour Leadership recommendation, is in no committed file this script reads: MAP's ACE recommendation rows live in Supabase (`map_college_cr_unit`, `source_code` ACE, per `docs/military_cr_reference_scope.md`), which the anon key is not known to read. This section stays on the committed data in every run, live or not, and nothing is widened for it; which of these M-IDs those recommendations land on is a read for a later pass.
 
 | M-ID | Title | Members | Colleges | With text | Class | Colleges without outlines on file |
 |---|---|---|---|---|---|---|
@@ -348,5 +348,5 @@ What a good call needs: outlines from the colleges that hold most of these cours
 
 ## Partial or whole
 
-This report reads the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 85139 rows after the newest read per course, the exact count matched). The committed reads hold every row the load receipts record, so this pass covers the outcomes the table held at the last load (18 colleges). A dispatch of `mid-outcomes-compare.yml` reads the table itself and rewrites this report, which matters once a load lands that was not filed here first.
+This report reads the live `course_outcomes` table (source: live; PostgREST with the anon key, read-only, 87605 rows after the newest read per course, the exact count matched). The committed reads hold every row the load receipts record, so this pass covers the outcomes the table held at the last load (18 colleges). A dispatch of `mid-outcomes-compare.yml` reads the table itself and rewrites this report, which matters once a load lands that was not filed here first.
 

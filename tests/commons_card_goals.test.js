@@ -143,7 +143,7 @@ const goalLine = (x, k, metric) => x.d.querySelector('.cmf-card[data-key="' + k 
   /* ── (G7) the in-doubt job's owner ── */
   const owner = BOTS.bots.filter((b) => (b.jobs || []).indexOf("doubt") >= 0).map((b) => b.area);
   check("(G7) ⭐ the in-doubt job belongs to the Courses bot alone", owner.join() === "Courses", owner.join());
-  check("(G7) the page's Write a Bot Prompt for it names Courses", (x.w.CPL_COMMONS_FRONT.botFor("doubt") || {}).area === "Courses");
+  check("(G7) the page's Prompt Bot for it names Courses", (x.w.CPL_COMMONS_FRONT.botFor("doubt") || {}).area === "Courses");
 
   /* ── (G8) College Data Collection folded in ── */
   const col = cardOf(x, "colleges"), CD = J("kb/status/commons_data.json");

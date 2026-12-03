@@ -1,7 +1,7 @@
 {
  "_about": "The Common Course Reference's procedures: each a rule in plain words, with who set it and when. kb/_ccr_seed_recheck_dryrun.py --doubt reads active_discipline and writes the Courses List's Discipline in doubt job (kb/ccr_doubt.json). A person's ruling there, with a reason marked for similar cards, arrives as a kb_curation ccr_procedure_request row; a session writes it here as a rule switched off, measures how many waiting cards it would settle, and switches it on with the person's word.",
- "_updated_at": "2026-11-09",
- "_updated_by": "S614 SkyMilkomeda: the store and the first procedure, from Sam's ask of 2026-11-09",
+ "_updated_at": "2026-12-03",
+ "_updated_by": "S769 SkyKowari: Sam's Nov 28 M1142 first-aid rule written as a procedure, on, for the five job-7 cards he moved to Health on Dec 3",
  "active_discipline": "Kinesiology",
  "procedures": [
   {
@@ -10,10 +10,137 @@
    "kind": "routine",
    "on": true,
    "rule": "A common course keeps its seed discipline when its catalog description fits that discipline with a clear margin and TOP names no other. A card whose description points to another discipline, or whose colleges' TOP codes do, goes to a person, one discipline at a time.",
-   "reads": ["kb/coci_minted_courses.json", "kb/coci_curation.json", "kb/top_discipline_map.json", "the COCI descriptions"],
+   "reads": [
+    "kb/coci_minted_courses.json",
+    "kb/coci_curation.json",
+    "kb/top_discipline_map.json",
+    "the COCI descriptions"
+   ],
    "set_by": "Sam, Open Asks Sheet 173 note, 2026-11-08 (descriptions first, TOP alongside)",
    "owner": "the daily run"
+  },
+  {
+   "id": "first_aid_cpr_aed_to_health",
+   "name": "First aid, CPR and AED courses go to Health",
+   "kind": "ruling",
+   "on": true,
+   "rule": "First Aid, CPR and AED courses go to Health, even when a college codes them under Kinesiology. The common course's discipline moves; each college's local subject code stays as it is.",
+   "set_by": "Sam Lee, ruling on KINE M1142, 2026-11-28; applied by him card by card to KINE M1108, M1470, M1476, M9001 and M9026 on 2026-12-03, 7:31 to 7:37 AM PT (Courses bot chat, relayed in session S769)",
+   "settles": [
+    "KINE M1142",
+    "KINE M1108",
+    "KINE M1470",
+    "KINE M1476",
+    "KINE M9001",
+    "KINE M9026"
+   ],
+   "owner": "COBI (a session writes each card's discipline under a cohort receipt)",
+   "note": "KINE M9026 moves with its first-aid members (Orange Coast KIN A002N, KIN A003N). Its two full lifeguard-training courses, College of the Desert KINE 303 and Orange Coast KIN A001N, moved to KINE M1801 Lifeguarding by Sam's ruling of 2026-12-03 7:43 AM PT (a membership move, not a re-mint)."
   }
  ],
- "requests": []
+ "requests": [
+  {
+   "mid": "KINE M1142",
+   "ruling": "move",
+   "to": "Health",
+   "words": "First Aid, CPR and AED courses go to Health, even when a college codes them under Kinesiology.",
+   "ruled_on": "2026-11-28",
+   "decided_by": "Sam Lee",
+   "state": "written",
+   "owner": "COBI (a session writes the rule, switched off, and counts the cards it would settle)",
+   "recheck_on": "2026-12-09",
+   "written_as": "first_aid_cpr_aed_to_health",
+   "written_on": "2026-12-03"
+  },
+  {
+   "mid": "KINE M1150",
+   "ruling": "keep",
+   "to": null,
+   "words": "because it has KIN local subject code and the description indicates it's a course for athletic or personal trainers more than an anatomy and physiology course.",
+   "ruled_on": "2026-11-09",
+   "decided_by": "Sam Lee",
+   "state": "to_write",
+   "owner": "COBI (a session writes the rule, switched off, and counts the cards it would settle)",
+   "recheck_on": "2026-12-09"
+  },
+  {
+   "mid": "KINE M1152",
+   "ruling": "keep",
+   "to": null,
+   "words": "clear from the description that this course falls in kinesiology and is intended for trainers in activity courses like yoga.",
+   "ruled_on": "2026-11-09",
+   "decided_by": "Sam Lee",
+   "state": "to_write",
+   "owner": "COBI (a session writes the rule, switched off, and counts the cards it would settle)",
+   "recheck_on": "2026-12-09"
+  },
+  {
+   "mid": "KINE M1267",
+   "ruling": "move",
+   "to": "Physical Education Disabled Students",
+   "words": "course title uses the term \"Adapted\" which signals it is adaptive PE for disabled individuals",
+   "ruled_on": "2026-11-24",
+   "decided_by": "Sam Lee",
+   "state": "to_write",
+   "owner": "COBI (a session writes the rule, switched off, and counts the cards it would settle)",
+   "recheck_on": "2026-12-09"
+  },
+  {
+   "mid": "KINE M1553",
+   "ruling": "keep",
+   "to": null,
+   "words": "A course about sport stays in Kinesiology when every course in the group is KIN under TOP 1270, whatever film or identity wording its title has.",
+   "ruled_on": "2026-11-28",
+   "decided_by": "Sam Lee",
+   "state": "to_write",
+   "owner": "COBI (a session writes the rule, switched off, and counts the cards it would settle)",
+   "recheck_on": "2026-12-09"
+  },
+  {
+   "mid": "KINE M1568",
+   "ruling": "move",
+   "to": "Physical Education Disabled Students",
+   "words": "Fitness courses written for students with disabilities, or coded TOP 0835.80, go to Physical Education Disabled Students.",
+   "ruled_on": "2026-11-28",
+   "decided_by": "Sam Lee",
+   "state": "to_write",
+   "owner": "COBI (a session writes the rule, switched off, and counts the cards it would settle)",
+   "recheck_on": "2026-12-09"
+  },
+  {
+   "mid": "KINE M1762",
+   "ruling": "move",
+   "to": "Recreation Administration",
+   "words": "Courses on managing sport or recreation go to Recreation Administration, not to Hospitality and not to Kinesiology by default.",
+   "ruled_on": "2026-11-28",
+   "decided_by": "Sam Lee",
+   "state": "to_write",
+   "owner": "COBI (a session writes the rule, switched off, and counts the cards it would settle)",
+   "recheck_on": "2026-12-09"
+  },
+  {
+   "mid": "KINE M1847",
+   "ruling": "keep",
+   "to": null,
+   "words": "keep kinesiology and also list as Psychology since this appears to be a cross listed course",
+   "ruled_on": "2026-11-10",
+   "decided_by": "Sam Lee",
+   "state": "to_write",
+   "owner": "COBI (a session writes the rule, switched off, and counts the cards it would settle)",
+   "recheck_on": "2026-12-09",
+   "note": "The cross-list to Psychology the words ask for was saved on 2026-12-02 (S766, kb/receipts/sam_rulings_kine_doubt_2026-12-02_s766.sql); the ruling row itself is a plain keep."
+  },
+  {
+   "mid": "KINE M1933",
+   "ruling": "move",
+   "to": "Physical Education Disabled Students",
+   "words": "uses the term adaptive in title",
+   "ruled_on": "2026-11-24",
+   "decided_by": "Sam Lee",
+   "state": "to_write",
+   "owner": "COBI (a session writes the rule, switched off, and counts the cards it would settle)",
+   "recheck_on": "2026-12-09"
+  }
+ ],
+ "_requests_about": "Rulings marked for similar cards (live kb_curation ccr_procedure_request rows with similar true; latest per M-ID), read 2026-12-02 by S766. Each waits to be written as a rule here. The Courses List's doubt page shows the count, the owner and the recheck date."
 }

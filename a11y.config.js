@@ -1291,6 +1291,14 @@ async function seedPriorityList(page, theme, panel) {
   await page.waitForTimeout(600);
 }
 
+// The Collect bar open at its Outlines tab (Sam, 2026-12-02, 3:30 PM PT), reached by its address as a reload lands.
+async function seedCommonsBar(page, theme) {
+  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/bar/outlines") location.hash = "commons/bar/outlines"; });
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForSelector("#cmf-cview[data-open='true'] #cmf-cview-outlines:not([hidden])", { state: "attached", timeout: 60000 });
+  await page.waitForTimeout(300);
+}
+
 // The CPL Commons folded to one card (S729, S730): reached by its address, as a reload or a Needs you link lands.
 async function seedCommonsFold(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/card/courses") location.hash = "commons/card/courses"; });
@@ -1934,13 +1942,14 @@ async function seedLibrary(page, theme, view) {
     window.CPL_LIBRARY.activate();
   });
   if (view === "list") {
-    // The List: a row's title opens its card in the side panel, with What changed and its check.
+    // The List: a row's Open puts its card in the bottom bar, with What changed and its check (Sam's mock, 2026-12-02).
     await page.waitForFunction(() => !!document.querySelector("#libl-host tbody tr"), null, { timeout: 20000 });
     await page.evaluate(() => {
-      const t = Array.prototype.filter.call(document.querySelectorAll("#libl-host tbody button"), (b) => /Seed Starting Points/.test(b.textContent))[0];
+      const tr = Array.prototype.filter.call(document.querySelectorAll("#libl-host tbody tr"), (r) => /Seed Starting Points/.test(r.textContent))[0];
+      const t = tr && tr.querySelector("[data-baropen]");
       if (t) t.click();
     });
-    await page.waitForFunction(() => /Accessibility checked/.test((document.getElementById("libl-panel") || {}).textContent || ""), null, { timeout: 20000 });
+    await page.waitForFunction(() => /Accessibility checked/.test((document.getElementById("lib-bar") || {}).textContent || ""), null, { timeout: 20000 });
     // The create box open, a new piece's fields and More about it shown (one form, 2026-11-06).
     await page.evaluate(() => { ["lib-boxfold", "ls-more"].forEach((id) => { const d = document.getElementById(id); if (d) d.open = true; }); });
     await page.waitForTimeout(150);
@@ -3042,6 +3051,7 @@ module.exports = {
   "library-cpl-overview": { file: "library/cpl-initiative-overview/index.html", title: "The CPL Initiative overview (public Library page)" },
   "library-cpl-overview-dark": { file: "library/cpl-initiative-overview/index.html", title: "The CPL Initiative overview, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
+  "library-adult-ed": { file: "library/adult-ed-cpl-starting-points/index.html", title: "Adult Education and Noncredit CPL Starting Points (public Library page)" },
   "library-dsp": { file: "library/dsp-credit-starting-points/index.html", title: "DSP Credit Starting Points (public Library page)" },
   "library-dsp-dark": { file: "library/dsp-credit-starting-points/index.html", title: "DSP Credit Starting Points, dark", widths: [390, 1280],
     seed: (page) => page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark")) },
@@ -3364,7 +3374,7 @@ module.exports = {
   },
   "library-list": {
     file: "index.html",
-    title: "Library List with the team phrase: every piece a row, a card open in the side panel",
+    title: "Library List with the team phrase: every piece a row, a piece open in the bottom bar",
     routes: [{ hash: "library", name: "list" }],
     widths: [390, 1440],
     seed: (page) => seedLibrary(page, "light", "list"),
@@ -3372,7 +3382,7 @@ module.exports = {
   },
   "library-list-dark": {
     file: "index.html",
-    title: "Library List with the team phrase: every piece a row, a card open in the side panel, dark",
+    title: "Library List with the team phrase: every piece a row, a piece open in the bottom bar, dark",
     routes: [{ hash: "library", name: "list" }],
     widths: [390, 1440],
     seed: (page) => seedLibrary(page, "dark", "list"),
@@ -3977,6 +3987,22 @@ module.exports = {
     routes: [{ hash: "commons/card/courses", name: "fold-courses" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsFold(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-bar": {
+    file: "index.html",
+    title: "CPL Commons: the Collect bar open at its Outlines tab",
+    routes: [{ hash: "commons/bar/outlines", name: "bar-outlines" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsBar(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-bar-dark": {
+    file: "index.html",
+    title: "CPL Commons: the Collect bar open at its Outlines tab, dark",
+    routes: [{ hash: "commons/bar/outlines", name: "bar-outlines-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsBar(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-fold-dark": {

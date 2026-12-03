@@ -1,0 +1,186 @@
+{
+ "college": "Bakersfield College",
+ "control_number": "02023",
+ "shape": "degree",
+ "title": "Electrician Apprenticeship",
+ "award": "A.A. Degree",
+ "source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-associate-of-arts-summer-2018",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6603,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6603,
+    "output_tokens": 1552,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1552,
+  "output_tokens_details": {
+   "thinking_tokens": 646
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05745,
+ "ms": 14324,
+ "seconds": 15.4,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 0,
+   "share": null,
+   "missing": [],
+   "unexplained": [],
+   "none_placed": false,
+   "no_list": {
+    "gap": "no_state_course_list",
+    "words": "The state's Program Course File lists no course for this program, so the record's courses were checked against no list: the catalog page alone names them."
+   },
+   "pass": false
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    16.0,
+    67.0
+   ],
+   "stated": [
+    16.0,
+    67.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Electrician Apprenticeship Associate of Arts",
+   "measure": "units",
+   "total_units": {
+    "min": 16,
+    "max": 67
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "successfully transition to the Journeyman level designation and certification, upon successful completion of requirements by the California Division of Apprenticeship Standards.",
+    "demonstrate measures used by trades in use of tools, techniques, hands-on skills, and competencies for practices in specific occupations.",
+    "identify and use equipment of specific trade in meeting standards for measurement and calibration.",
+    "read, and apply specific trade instructions and design for construction or production outcomes as required by the specific trade practices and standards."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses: Apprenticeship classes for duration of apprentice period (45 units maxiumum)",
+    "rule": "choose_units",
+    "minimum": 12,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 45
+    },
+    "courses": []
+   },
+   {
+    "name": "Work Experience (4 Semesters, 16 units max)",
+    "rule": "choose_units",
+    "minimum": 4,
+    "option_group": null,
+    "stated": {
+     "min": 4,
+     "max": 16
+    },
+    "courses": []
+   },
+   {
+    "name": "Related technical subjects as recommended by JAC",
+    "rule": "choose_units",
+    "minimum": 0,
+    "option_group": null,
+    "stated": {
+     "min": 0,
+     "max": 6
+    },
+    "courses": []
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The section prints no course codes; requirements are given only as unit ranges for apprenticeship classes (12-45), work experience (4-16) and JAC-recommended related technical subjects (0-6). Blocks are recorded with empty course lists and their printed ranges.",
+   "The 'Total 16 - 67' printed under Program Requirements is read as the major/program total (12+4+0 to 45+16+6); general education is referred to only as the catalog's Graduation Requirement, with no named pattern or unit figure, so ge_pattern, ge_units and degree_total are null.",
+   "The 'Related technical subjects as recommended by JAC' row (0-6 units) is counted in the 16-67 total, so it is recorded as a choose_units block with minimum 0 rather than a 'recommended' block; reviewer may wish to check.",
+   "No careers are named for the program beyond the reference to Journeyman level designation in an outcome; careers left empty.",
+   "Program Learning Outcomes are printed for the program page; line breaks inside outcomes were read as spaces. The source URL slug references 'summer-2018', which may indicate the program record originates from an earlier catalog year."
+  ]
+ },
+ "extracted_run": "47059682102",
+ "catalog_year": "2026-2027"
+}

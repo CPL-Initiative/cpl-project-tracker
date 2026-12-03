@@ -85,7 +85,12 @@ finally:
     shutil.rmtree(tmp)
 
 committed = D.get("cor_needed") or {}
-check("the committed data file carries the block the module computes", json.dumps(committed.get("groups"), sort_keys=True) == json.dumps(out["groups"], sort_keys=True))
+same = json.dumps(committed.get("groups"), sort_keys=True) == json.dumps(out["groups"], sort_keys=True)
+# CI builds kb/status/commons_data.json from the PR tree before this runs, so a mismatch there is a real builder/module
+# disagreement and fails (COBIx on #4096). A local run reads the committed copy: build it first, as CI does.
+if not same and not os.environ.get("GITHUB_ACTIONS"):
+    print("HINT locally, run `python3 kb/_build_commons_data_status.py --quiet` first, as CI does")
+check("the committed data file carries the block the module computes", same)
 
 print("%d of %d passed" % (sum(results), len(results)))
 sys.exit(0 if all(results) else 1)

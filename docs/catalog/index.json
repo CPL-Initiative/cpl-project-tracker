@@ -72,7 +72,7 @@
   },
   {
    "blurb": "Distilled, durable, reusable knowledge \u2014 the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).",
-   "count": 611,
+   "count": 612,
    "docs": [
     {
      "created": "2026-08-14",
@@ -1183,6 +1183,25 @@
      "title": "A correct measurement can name the wrong place \u2014 re-check the attribution, not just the number",
      "type": "methodology",
      "updated": "2026-09-06"
+    },
+    {
+     "created": "2026-12-02",
+     "governs": [
+      "scripts/supabase_migrate.py",
+      "tests/supabase_migrate_test.py",
+      "kb/receipts/migration_s765_asl_beginner_reapply_46983652023.json"
+     ],
+     "path": "docs/kb-notes/methodology-a-count-check-cannot-see-an-update-that-changes-nothing.md",
+     "status": "published",
+     "tags": [
+      "methodology",
+      "data-writes",
+      "supabase",
+      "migrations"
+     ],
+     "title": "A count check cannot see an update that changes nothing",
+     "type": "methodology",
+     "updated": "2026-12-02"
     },
     {
      "created": "2026-08-20",
@@ -14268,7 +14287,7 @@
      ],
      "title": "The Commons \u2014 lessons",
      "type": null,
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-11-14",
@@ -14494,7 +14513,7 @@
   },
   {
    "blurb": "Scopes, plans, specs, briefs and workstream handoffs \u2014 everything in `docs/` that is not a lessons doc or a session handoff.",
-   "count": 115,
+   "count": 116,
    "docs": [
     {
      "created": "2026-05-30",
@@ -15187,6 +15206,21 @@
       "session-history"
      ],
      "title": "CPL Project Tracker \u2014 Roadmap Archive, part 8",
+     "type": null,
+     "updated": ""
+    },
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "path": "docs/roadmap_archive_9.md",
+     "status": null,
+     "tags": [
+      "archive",
+      "roadmap",
+      "project-memory",
+      "session-history"
+     ],
+     "title": "CPL Project Tracker \u2014 Roadmap Archive, part 9",
      "type": null,
      "updated": ""
     },
@@ -16308,7 +16342,7 @@
      ],
      "title": "The Commons \u2014 lessons archive, part 2 (S648 onward)",
      "type": null,
-     "updated": "2026-11-22"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-08-19",
@@ -16663,7 +16697,7 @@
   },
   {
    "blurb": "Deep reference `CLAUDE.md` points at rather than carries: the pipeline and build-status pare-downs, and one file per \u00a711 roadmap lane under `reference/lanes/`. PULL \u2014 read the one lane you are working.",
-   "count": 79,
+   "count": 80,
    "docs": [
     {
      "created": "2026-08-28",
@@ -16717,7 +16751,7 @@
      ],
      "title": "CER procedures and the simpler CER tab \u2014 lane state",
      "type": null,
-     "updated": "2026-11-18"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-09-08",
@@ -16788,7 +16822,7 @@
      ],
      "title": "Common Subjects Reference (CSR) \u2014 one Common SUBJ per MQ discipline \u2014 lane state",
      "type": null,
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-08-28",
@@ -17115,7 +17149,7 @@
      ],
      "title": "Program requirements harvest \u2014 lane state",
      "type": null,
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-08-28",
@@ -17257,7 +17291,7 @@
      ],
      "title": "The Commons \u2014 one tracking system for the common references, and a Commons dash \u2014 lane state",
      "type": null,
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-08-28",
@@ -17271,6 +17305,16 @@
      "title": "Title 5 \u00a755050 \u2192 Ed. Code Article 9 \u2014 lane state",
      "type": null,
      "updated": "2026-08-30"
+    },
+    {
+     "created": "",
+     "governs": [],
+     "path": "docs/reference/library_mock/library-mock-spec.md",
+     "status": null,
+     "tags": [],
+     "title": "COBI Library mock: handoff for Sky",
+     "type": null,
+     "updated": ""
     },
     {
      "created": "",
@@ -17679,7 +17723,7 @@
      ],
      "title": "Sam's rulings \u2014 one place to look up what he has ruled, in his words",
      "type": null,
-     "updated": "2026-12-02"
+     "updated": "2026-12-03"
     },
     {
      "created": "2026-10-04",
@@ -17810,8 +17854,92 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 714,
+   "count": 720,
    "docs": [
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "n": 771,
+     "path": "docs/session_771_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 771 handoff (from S770 SkyNumbat, 2026-12-03: the doubt overlay, the merge workflow, Butte outlines, fixing main)",
+     "type": null,
+     "updated": "2026-12-03"
+    },
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "n": 770,
+     "path": "docs/session_770_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 770 handoff (from S769 SkyKowari, 2026-12-03: the acted marker, Collect keeps its cards, Kinesiology job 7)",
+     "type": null,
+     "updated": "2026-12-03"
+    },
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "n": 768,
+     "path": "docs/session_768_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 768 handoff (from S767 SkyNumbat, 2026-12-03: SkyView batch 1 merged, the false Citrus copies dropped, S766's checkpoint fixed)",
+     "type": null,
+     "updated": "2026-12-03"
+    },
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "n": 767,
+     "path": "docs/session_767_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 767 handoff (from S766 SkyQuoll, 2026-12-02: Priority List marks, SkyView's college filter, C-ID pattern folds, the weekly census)",
+     "type": null,
+     "updated": "2026-12-03"
+    },
+    {
+     "created": "2026-12-02",
+     "governs": [],
+     "n": 766,
+     "path": "docs/session_766_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 766 handoff (from S765 SkyPetrel, 2026-12-02: the runner's UPDATE fix, item 1 in review, Mt. SAC's outlines, the noncredit chip)",
+     "type": null,
+     "updated": "2026-12-02"
+    },
+    {
+     "created": "2026-12-02",
+     "governs": [],
+     "n": 765,
+     "path": "docs/session_765_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 765 handoff (from S764 SkyPrion, 2026-12-02: rule A's matcher, the held three landed, the cards' goals, CCSF HLTH 5000 only)",
+     "type": null,
+     "updated": "2026-12-02"
+    },
     {
      "created": "2026-12-02",
      "governs": [],
@@ -29580,5 +29708,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1621
+ "total": 1630
 }

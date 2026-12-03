@@ -78,6 +78,13 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  /* The issuer's page: a link, or, when kb/_check_credential_links.py found it broken (lk), plain words that say
+     when it was checked and no link (2026-12-02). cls names the link's class, if any. */
+  function issuerPage(x, cls) {
+    if (!x || !x.u) return "";
+    if (x.lk === "broken") return '<span class="lk-broken">The issuer’s page (not found when checked on ' + esc(x.lc || "") + ")</span>";
+    return "<a" + (cls ? ' class="' + cls + '"' : "") + ' href="' + esc(x.u) + '" target="_blank" rel="noopener">The issuer’s page</a>';
+  }
   function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
   function units(u) { u = Number(u || 0); return (Math.round(u * 10) / 10).toString(); }
   function plural(n, one, many) { return fmt(n) + " " + (n === 1 ? one : many); }
@@ -111,7 +118,7 @@
   }
 
   function match(c, f, sc, anyStanding) {
-    if (!anyStanding && !f.standing[stdOf(c, sc)]) return false;
+    if (!anyStanding && any(f.standing) && !f.standing[stdOf(c, sc)]) return false;  // no status picked: every status
     if (f.q) {
       var hay = (c.t + " " + (c.aka || []).join(" ") + " " + (c.i || "") + " " + (c.k || "") + " " + (c.c || []).map(function (x) { return x[1] || ""; }).join(" ")).toLowerCase();
       var words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -222,7 +229,7 @@
     state.sc = sc;
     state.cols = cols(D, f);
     state.other = {};
-    if (f.q || any(f.rec)) R.forEach(function (c) { var k = stdOf(c, sc); if (!f.standing[k] && match(c, f, sc, true)) state.other[k] = (state.other[k] || 0) + 1; });
+    if ((f.q || any(f.rec)) && any(f.standing)) R.forEach(function (c) { var k = stdOf(c, sc); if (!f.standing[k] && match(c, f, sc, true)) state.other[k] = (state.other[k] || 0) + 1; });
     if (grouped(f)) {
       var by = {};
       list.forEach(function (c) { var k = groupKey(c); (by[k] = by[k] || []).push(c); });
@@ -901,7 +908,7 @@
     var html = "<h2>" + esc(c.t) + '</h2><p class="meta">' + esc([c.i, types || c.k, groupLabel(D, groupKey(c))].filter(Boolean).join(" · ")) + "</p>"
       + '<div class="pills"><span class="pill ' + (c.std === "harvested" ? "harv" : c.std === "awarded" ? "here" : "std") + '">' + esc(STD[stdOf(c, sc)]) + "</span>" + badgeBtns(c, false) + "</div>"
       + (c.std !== "awarded" && evidence(c) ? '<p class="ev">' + esc(evidence(c)) + "</p>" : "")
-      + (c.u ? '<p class="lines"><a href="' + esc(c.u) + '" target="_blank" rel="noopener">The issuer’s page</a></p>' : "");
+      + (c.u ? '<p class="lines">' + issuerPage(c) + "</p>" : "");
     if (at != null) {
       var cell = cellOf(c, at), who = D.colleges[at][0];
       if (cell && cell.kind === "art") html += '<div class="focus"><b>' + esc(who) + "</b> awards <b>" + esc(units(cell.a[1])) + " units</b> for it." + (cell.a[2] ? '<div class="lines">' + esc(cell.a[2]) + "</div>" : "") + "</div>";
@@ -1021,7 +1028,7 @@
     if (tags.length) html += '<dl class="tags">' + tags.map(function (t) { return "<dt>" + esc(t[0]) + "</dt><dd>" + esc(t[1]) + "</dd>"; }).join("") + "</dl>";
     if (r.r) html += '<p class="says">A related credential from the same issuer already earns credit: ' + esc(r.r) + ".</p>";
     var links = [];
-    if (r.u) links.push('<a class="chip" href="' + esc(r.u) + '" target="_blank" rel="noopener">The issuer’s page</a>');
+    if (r.u) links.push(r.lk === "broken" ? '<span class="chip">' + issuerPage(r) + "</span>" : issuerPage(r, "chip"));
     links.push('<a class="chip" href="' + esc(REGISTRY + r.k) + '" target="_blank" rel="noopener">Its Credential Engine Registry record</a>');
     return html + '<div class="chips">' + links.join("") + "</div>"
       + (r._k != null ? '<div class="chips"><button type="button" class="word" data-review="' + r._k + '">' + ASK + "</button>" + askedWord(r) + "</div>" : "") + "</div></article>";
@@ -1034,7 +1041,7 @@
     var html = "<h2>" + esc(r.t) + '</h2><p class="meta">' + esc([r.i, r.f].filter(Boolean).join(" · ")) + "</p>"
       + '<div class="pills"><span class="pill harv">Worth a faculty review</span></div>'
       + '<p class="lines">No California community college has set credit for it yet. <a href="' + esc(REGISTRY + r.k) + '" target="_blank" rel="noopener">Its Credential Engine Registry record</a>'
-      + (r.u ? ' · <a href="' + esc(r.u) + '" target="_blank" rel="noopener">The issuer&#x27;s page</a>' : "") + "</p>"
+      + (r.u ? " · " + issuerPage(r) : "") + "</p>"
       + requestBlock({ t: r.t, i: r.i });
     $("pn-kicker").textContent = "Credential";
     $("pn-body").innerHTML = html;

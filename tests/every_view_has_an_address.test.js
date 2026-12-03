@@ -103,6 +103,10 @@ const READS_OWN_ROUTE = { "exhibits": 1, "cr-reference": 1, "program-requirement
   // The round trip is in tests/commons_cards_checks.test.js (7).
   check("(E) ⭐ commons/card/<key> opens from its arrival and reports its address",
     /a\[0\] === "card"/.test(COMMONS) && /if \(FRONT\.on && FRONT\.card && !FRONT\.course\) return "commons\/card\/" \+ FRONT\.card;/.test(COMMONS));
+  // The Collect detail view (Sam, 2026-12-03, 6:58 AM PT): #commons/bar/<tab>[/college/<slug>] opens the front page with
+  // the view open at that tab in a bottom bar. The round trips are in tests/commons_collect_view.test.js (V3, V5, V7).
+  check("(E) ⭐ commons/bar/<tab> opens from its arrival and reports its address",
+    /a\[0\] === "bar"/.test(COMMONS) && /if \(FRONT\.on && FRONT\.bar && !FRONT\.course\) return FRONT\.bar;/.test(COMMONS));
   // The Subjects list (S694): #commons/subjects, #commons/subjects/<college slug> and #commons/subjects/disagree.
   // The round trips are in tests/commons_subjects.test.js (4, 5).
   const SUBJJS = fs.readFileSync("commons_subjects.js", "utf8");

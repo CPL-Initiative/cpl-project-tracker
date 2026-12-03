@@ -1,8 +1,8 @@
 {
   "_about": "CER unclassified-triage assignments synced from Supabase kb_curation (_UNCLASSIFIED::<raw_title> namespace). Each entry assigns a raw MAP exhibit title a unified credential title (+ optional issuer). RECORDED here for durability/review; the fold into kb/unified_titles.json + kb/credentials.json is PR-3 (dry-run-first, since it mutates the curated credential KB).",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-11-28T18:57:18Z",
-  "count": 3077,
+  "_synced_at": "2026-12-03T06:34:01Z",
+  "count": 3082,
   "assignments": {
     "1st Receiver Ops & Decon": {
       "issuing_agency": "",
@@ -2430,6 +2430,12 @@
       "reviewed_at": "2026-10-28T14:36:41.831286+00:00",
       "unified_title": "AP Music Theory"
     },
+    "AP Physics": {
+      "issuing_agency": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
+      "unified_title": "AP Physics"
+    },
     "AP Physics 1": {
       "issuing_agency": "College Board",
       "reviewed_by": "cer-ap-fold-s536@bot",
@@ -4332,14 +4338,13 @@
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-10-31T15:39:18.184487+00:00",
-      "unified_title": "American Sign Language 1"
+      "unified_title": "Elementary American Sign Language 1"
     },
     "American Sign Language Intermediate Level - Credit by Exam": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-11-01T22:12:54.291+00:00",
-      "unified_title": "Intermediate American Sign Language",
-      "supersedes": "American Sign Language Intermediate"
+      "unified_title": "Intermediate American Sign Language"
     },
     "American Welding Society B2.2/B2.2M Certification": {
       "issuing_agency": "American Welding Society (AWS)",
@@ -8854,6 +8859,12 @@
       "unified_title": "Elementary American Sign Language 1",
       "supersedes": "American Sign Language 1"
     },
+    "Credit by Exam: Elementary American Sign Language I": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
+      "unified_title": "Elementary American Sign Language 1"
+    },
     "Credit by Exam: Elementary American Sign Language II": {
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
@@ -9112,6 +9123,12 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-07-07T20:44:38.701781+00:00",
       "unified_title": "Architectural Design I"
+    },
+    "DRE Real Estate Salesperson License (Post Jan. 2024)": {
+      "issuing_agency": "California Department of Real Estate (DRE)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
+      "unified_title": "California Real Estate Salesperson License"
     },
     "DRON 130 F Aerial Mapping and Photogrammetry- Credit by Exam": {
       "issuing_agency": "California Community Colleges",
@@ -10426,6 +10443,18 @@
       "reviewed_by": "map@rccd.edu",
       "reviewed_at": "2026-07-09T23:38:18.267306+00:00",
       "unified_title": "Emergency Medical Technician-Paramedic Clinical and Field"
+    },
+    "FIRETEC 1: Emergency Services HSA": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
+      "unified_title": "Principles of Emergency Services"
+    },
+    "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA": {
+      "issuing_agency": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-02T05:03:51.543536+00:00",
+      "unified_title": "Principles of Fire and Emergency Services Safety & Survival"
     },
     "FIRETEC-12: FONTANA HIGH SCHOOL- Safety & Survival": {
       "issuing_agency": "California Community Colleges",
@@ -13509,8 +13538,7 @@
       "issuing_agency": "California Community Colleges",
       "reviewed_by": "slee@cccco.edu",
       "reviewed_at": "2026-11-01T22:12:56.483+00:00",
-      "unified_title": "Intermediate American Sign Language 2",
-      "supersedes": "American Sign Language Intermediate"
+      "unified_title": "Intermediate American Sign Language 2"
     },
     "Intermediate Arc Welding": {
       "issuing_agency": "California Community Colleges",

@@ -174,13 +174,16 @@ jobs:
       # it on main in a job that runs after each merge, and have the PR checks build it but not commit it."). A pull
       # request that changes kb/status/commons_data.json or a file under kb/status/commons_data_programs/ fails here
       # in every mode; commons-data-main.yml commits both after the merge, and the jobs below build them in the runner.
+      # kb/status/priority_items.json fails here too: the same main job builds it (scripts/build_priority_items.js).
+      # kb/status/collect_hunts.json fails here too (Sam, 2026-12-03, 5:23 AM PT: "No PR commits a generated status
+      # file"): every PR rebuilt it, so each merge moved every other PR's head and voided COBIx's clear. Main builds it.
       - name: No pull request commits the Commons data (main builds it)
         if: github.event_name == 'pull_request'
         run: |
-          hits=$(grep -E '^kb/status/commons_data\.json$|^kb/status/commons_data_programs/' "$RUNNER_TEMP/changed.txt" || true)
+          hits=$(grep -E '^kb/status/commons_data\.json$|^kb/status/commons_data_programs/|^kb/status/priority_items\.json$|^kb/status/collect_hunts\.json$' "$RUNNER_TEMP/changed.txt" || true)
           if [ -n "$hits" ]; then
             echo "$hits" | head -5
-            echo "::error::This pull request changes $(echo "$hits" | wc -l) Commons data file(s); .github/workflows/commons-data-main.yml builds them on main after each merge. Fix: git fetch origin main && git merge origin/main, then git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs, and commit."
+            echo "::error::This pull request changes $(echo "$hits" | wc -l) Commons data file(s); .github/workflows/commons-data-main.yml builds them on main after each merge. Fix: git fetch origin main && git merge origin/main, then git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs kb/status/priority_items.json kb/status/collect_hunts.json, and commit."
             exit 1
           fi
           echo "ok: this pull request leaves the Commons data to main"
@@ -250,6 +253,7 @@ jobs:
           sparse-checkout: |
             /*
             !/kb/receipts/*
+            /kb/receipts/course_outcomes_*.json
             /kb/receipts/program_requirement_records_load_2026-10-04.sql
             /kb/receipts/search_college_programs_stored_vectors_2026-09-30.sql
             /kb/receipts/cobi_nav_first_light_magic_link_2026-11-12_s642.sql
@@ -265,7 +269,10 @@ jobs:
       # kb/status/commons_data.json and its sidecars from this tree, uncommitted, before any test reads them. The
       # builder reads no kb/receipts/, which this checkout omits. commons-data-main.yml commits them on main.
       - name: Build the Commons data from this tree (main commits it; a PR never does)
-        run: python3 kb/_build_commons_data_status.py --quiet
+        run: |
+          python3 kb/_build_commons_data_status.py --quiet
+          # The Collect hunt rows read that data and are main's to commit too (Sam, 2026-12-03, 5:23 AM PT).
+          python3 kb/_collect_hunts.py
       # `tests/run.js` runs its files CONCURRENTLY, each in its own process. It
       # sizes the pool from measured peak RSS and the runner's RAM — 4 on a
       # 16 GB ubuntu-latest — and that cap is what bounds one machine. Each
@@ -308,7 +315,10 @@ jobs:
       # The fifth setup step, on every shard (S760): the Commons data built from this tree, uncommitted, before any
       # step reads it. Main builds and commits it (commons-data-main.yml); a PR never does (Sam, 2026-12-01).
       - name: Build the Commons data from this tree (main commits it; a PR never does)
-        run: python3 kb/_build_commons_data_status.py --quiet
+        run: |
+          python3 kb/_build_commons_data_status.py --quiet
+          # The Collect hunt rows read that data and are main's to commit too (Sam, 2026-12-03, 5:23 AM PT).
+          python3 kb/_collect_hunts.py
       # The ONE suite input a docs-shaped diff can still change is
       # docs/catalog/** — regenerated beside the docs index on most docs PRs,
       # and read by exactly one test file. Run that file even when the suite
@@ -336,6 +346,10 @@ jobs:
       - name: COCI description cleanup (no _x000D_, no mojibake in the shards)
         if: matrix.shard == 3
         run: python3 tests/coci_desc_clean_test.py
+      # The false Citrus copies of College of the Desert courses leave the COCI list ingest (COBIx, 2026-12-02; S767).
+      - name: COCI list ingest drops the false Citrus / Desert rows
+        if: matrix.shard == 3
+        run: python3 tests/coci_false_college_rows_test.py
       # The docs-only lint skip (S737): the heavy steps listed in tests/lints_docs_only_skip.json read no docs file
       # (traced under strace), so on a docs-only diff they skip with `&& (needs.gate.outputs.decision == 'run')`.
       # Main's push run and every code PR run them. A step joins the skip only through that list.
@@ -1474,6 +1488,11 @@ jobs:
       - name: The blocked-120 catalog check, pins, bars and flags (S755)
         if: matrix.shard == 5
         run: python3 tests/catalog_check_round_test.py
+      # S765 (handoff 765 item 2): the Programs lightning round, item 1: bucket a's pins, bars and flags, b's letter D,
+      # c's hunt rows, each file against its builder (kb/_item1_round.py).
+      - name: Programs item 1 round (S765)
+        if: matrix.shard == 5
+        run: python3 tests/item1_round_test.py
       # S755 (Sam, 2026-11-29): a round pin refused only by the coarse net or the share binds low, flagged
       # low_page_coverage; a hand pin, a held page, the wrong document and a failed load stay refused; Citrus's pair.
       - name: Round pins bind at low coverage (S755)
@@ -2073,6 +2092,11 @@ jobs:
       - name: Credential catalog fields and MAP join
         if: matrix.shard == 4
         run: python3 tests/credential_catalog_widening_test.py
+      # The issuer key (R1-R5, only the pairs kb/reference/issuer_key_merges.json lists), the industry/CER join
+      # check, the retired credential keys and the broken-link flag (S766, COBIx's audit of 2026-12-02).
+      - name: Credential catalog issuer key, join check and retired keys
+        if: matrix.shard == 4
+        run: python3 tests/credential_catalog_issuer_key_test.py
       # The credential panel's training sites (Sheet 147 step 2): the overlay sync and exhibits.js
       # resolve the list against the one-trainer field by one rule; Mode A3 fills with the first site.
       - name: Credential panel training sites
@@ -2685,6 +2709,13 @@ jobs:
       - name: SkyView member payload lint (kb/_build_ccr_universe.py)
         if: matrix.shard == 6
         run: python3 tests/ccr_universe_members_test.py
+      # SkyView C-ID sidecar (S766) — C-ID and CCN courses are not mapped to
+      # M-IDs, and the members payload carries no C-ID flag. The sidecar is an
+      # exact join; its build must leave the hand-rebuilt layout and members
+      # files byte-identical, and the committed copy must match a fresh build.
+      - name: SkyView C-ID sidecar lint (kb/_build_ccr_universe.py --cid-only)
+        if: matrix.shard == 6
+        run: python3 tests/ccr_universe_cid_test.py
       # SkyView orbit layout (Session 223) — every stand-alone course sits in
       # orbit around the identity it is most aligned to. Guards the alignment
       # floor (TOP + units + credit never earn an orbit alone; the title carries
@@ -2951,6 +2982,12 @@ jobs:
       - name: Course outcomes load (rows, fingerprint, receipt, insert-only)
         if: matrix.shard == 4
         run: python3 tests/course_outcomes_load_test.py
+      # Mt. SAC's WebCMS extract (S765; COBIx's load note, 2026-12-02): the file kept byte for byte, the key rule (trimmed
+      # code, fragment cut), the dedupe rules, the four example courses, the committed read's counts, and the loader
+      # keeping a course no program record names as a flagged row or a counted skip. Pure-stdlib python.
+      - name: Mt. SAC WebCMS objectives (converter, key rule, dedupe, loader skip and flag)
+        if: matrix.shard == 4
+        run: python3 tests/mtsac_webcms_convert_test.py
       # The newer read wins by its date, never by the run number's size (Sam, 2026-11-30): a 14-digit Grok run must
       # not outrank a later tracker reread, in the loader or in the builders that pick a course's newest read.
       # Made-up records, no network. Pure-stdlib python.
@@ -3171,6 +3208,10 @@ jobs:
             echo kb/status/commons_data.json > "$RUNNER_TEMP/commons_data_moved.txt"
           fi
           python3 kb/_build_commons_data_status.py --quiet
+          if ! python3 kb/_collect_hunts.py --check >/dev/null; then
+            echo kb/status/collect_hunts.json >> "$RUNNER_TEMP/commons_data_moved.txt"
+          fi
+          python3 kb/_collect_hunts.py
       - name: Pick the tests that touch the changed files
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}

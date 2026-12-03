@@ -90,7 +90,7 @@ for title, want in (("Geology, Associate in Science Degree for Transfer (AS-T) <
 # S741 pinned two more Orange Coast programs to their own pages (08663 and 08626, each by its printed Control Number,
 # college-page-read run 45953358884); this test's fixture holds S727's three, so it reads those.
 LATER = {"08663", "08626"}
-all_pins = C.site_pin_entries(OCC)
+all_pins = C.site_pin_entries(OCC, item1=False)
 pins = {cn: p for cn, p in all_pins.items() if cn not in LATER}
 check(set(all_pins) == PINNED | LATER and set(pins) == PINNED == set(FIX["pins"]),
       "2 Orange Coast pins %s, and S741's %s (%s)" % (sorted(PINNED), sorted(LATER), sorted(all_pins)))
@@ -162,7 +162,7 @@ WAVE_LEVER = {"Moorpark College": "12383 43405 45352", "Pasadena City College": 
 WAVE_HELD = {"Pasadena City College": {"31599"}}   # its own page prints no award word beside its title (rule A)
 for college, part in sorted(FIX["wave"].items()):
     wpages = [page(u, p) for u, p in part["pages"].items()]
-    wpins = C.site_pin_entries(college)
+    wpins = C.site_pin_entries(college, item1=False)
 
     def wprog(cn, marked=True):
         p = part["programs"][cn]

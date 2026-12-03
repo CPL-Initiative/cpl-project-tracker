@@ -476,7 +476,11 @@ against, and the toggle history are in
   Manual artifact commits only when the workflow itself is broken.
 - **Always watch PRs.** Subscribe to activity and follow through — fixing
   small/clear issues, asking when ambiguous — until merged or closed.
-- **Merge every PR you open on its gates; Sam's review is not a gate (2026-05-30).** A tracker PR merges once `test`
+- **The COBIx merge workflow merges; sessions do not (Sam, 2026-12-03, 11:30 AM PT, with `MERGE_BOT_TOKEN`).**
+  `cobix-merge.yml` sweeps at :07 and :37, after each JS tests run and after each cobi-cto comment; never race it with
+  a session merge. A session posts "Ready for COBIx review on <head SHA>" once `test` passes on its head, and names
+  to Sam any cleared PR the workflow holds (a migration, funding figures for colleges, `hold`).
+- **Every PR merges on its gates; Sam's review is not a gate (2026-05-30).** A tracker PR merges once `test`
   succeeded on its current head and the newest `cobi-cto` `<!-- cobix -->` comment says "No blockers" and names the
   current head SHA, or a head the current one only merged `main` into; never on silence, an older head's own change, or
   another login. It supersedes the signed-in Commons rule in scope for the merge. Squash; branches auto-delete (never `git push origin --delete`); never force-push `main`. Beyond `test`,
@@ -488,6 +492,10 @@ against, and the toggle history are in
   dropped or truncated table or more rows than the PR declares is a hard stop, and the morning brief lists any change
   to people's saves ([`branch_policy`](docs/reference/branch_policy.md#data-writes-the-safety-nets-sam-2026-12-01)).
   Tracker PRs only; the public KB repo is outside it.
+- **End the review/merge loop (Sam, 2026-12-03, 5:23 AM PT).** No PR commits a generated status file
+  (`commons_data.json`, `priority_items.json`, `collect_hunts.json`: main builds them). The workflow merges a PR the
+  moment `test` is green and COBIx's No blockers names its head; re-merge main only on a real conflict; wake on
+  COBIx's comment, never a timer ([`branch_policy`](docs/reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)).
 - **A red `main` is a stop:** fix `main` first (label the fix `fixes-main`), before any new load PR.
 
 ## Presentation rules — every view we ship
@@ -580,6 +588,9 @@ file.
   for narrow work and bottom bar for wide work"*, a sidebar where the row must stay in sight; a bottom bar spans the
   page, as tall as its content, and stacks below another; its tabs act as well as inform. Nothing opens a separate
   tab. Words: `r-sidebar-narrow-bottom-bar-wide-sam-2026-11-24`, `r-bottom-bar-tabs-act-and-inform-sam-2026-11-24`.
+- **A click that opens a new view opens it in a side or bottom bar on the page, never another page (Sam, 2026-12-03,
+  6:58 AM PT, for every Commons card).** He did not ask to move Collect into a bottom bar; the Collect cards stand and
+  open their tables this way. Each other card converts at its UI pass (`r-sbbar-views-sam-2026-12-03`).
 - **Confidence is one 0–100 bar (Sam, 2026-11-24):** *"a simple bar from 0-100 is the most recognizable and quickly
   understood indicator--better that high, medium, low or others."* One component, `CPL_COMMONS.confBar` (`commons.js`),
   its number beside it; each view converts at its UI pass. First built on Subject codes with no title.

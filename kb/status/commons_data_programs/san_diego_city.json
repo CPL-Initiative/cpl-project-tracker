@@ -1,6 +1,6 @@
-{"schema":1,"college":"San Diego City College","slug":"san_diego_city","basis":"live","census_at":"2026-12-02 20:04Z","correction_rules":false,"programs":[
+{"schema":1,"college":"San Diego City College","slug":"san_diego_city","basis":"live","census_at":"2026-12-03 19:09Z","correction_rules":false,"programs":[
 {"cn":"22951","title":"Advanced Air Conditioning & Direct Digital Control","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"05241","title":"Air Conditioning Refrigeration &Environmental Control Techn","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"cn":"05241","title":"Air Conditioning Refrigeration &Environmental Control Techn","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"09443","title":"Applied Biology","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05286","title":"Black Studies","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05238","title":"Electronics","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -8,7 +8,6 @@
 {"cn":"05287","title":"History","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05232","title":"Labor Studies","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"05295","title":"Liberal Arts","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"39358","title":"C++","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"15405","title":"Communications Technician Apprenticeship","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"39387","title":"Energy Analysis and Consultation","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
 {"cn":"39388","title":"Energy Analysis and Consultation","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},

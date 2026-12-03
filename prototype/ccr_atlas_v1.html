@@ -295,6 +295,12 @@ a{color:var(--cobalt)}
            padding:1px 6px;cursor:pointer;color:var(--cobalt);white-space:nowrap}
 .mlist .mv:hover{background:var(--cobalt);color:var(--on-accent);border-color:var(--cobalt)}
 .mlist li.moved{border-color:var(--hunter);background:var(--row-moved)}
+/* A move SAVED to kb_curation that the map has not rebuilt yet (S766): its own
+   tone, a solid cobalt edge, and the words "saved, waiting for the next
+   rebuild" on the chip, so the state never rests on the tint alone. */
+.mlist li.saved{border-color:var(--cobalt);background:var(--row-saved)}
+.chip.saved{background:var(--row-saved);color:var(--text-body);border-color:var(--cobalt)}
+.cidnote{font-size:.74rem;color:var(--text-muted)}
 /* A course STAGED TO MOVE AWAY from this identity (v4 item 7, Sam: "change this
    outline to show it was staged to move"). Listed at its origin until the move
    is written, dashed so the state survives grayscale; the chip carries the
@@ -664,7 +670,7 @@ details.u-views:not([open]) .u-views-menu{display:none}   /* the flat list in th
      have white background and shouldn't") — a near-white card with near-white
      text, in the one place a curator reads their own work back. A role token,
      so the two surfaces that carry it cannot drift apart again. */
-  --row-moved:#EAF1E6;
+  --row-moved:#EAF1E6; --row-saved:#EAF0F9;
   --row-drop:#F4F0FC; --mark-hit:#FBEFC9; --mark-hit-ink:#1C1C1A;
   --chip-warn:#FBF1D8; --chip-warn-ink:#6B4E00; --chip-warn-edge:#8B6800;
   /* The status chips' grounds and edges (S351, the UI pass: they were raw hex in
@@ -727,7 +733,7 @@ body.u-dark{
      "moved here" chip is #1F3320 here, so the row goes a step darker — the
      hunter border and the chip stay the signals, and the tint only says which
      rows they belong to. */
-  --row-moved:#1F2B1D;
+  --row-moved:#1F2B1D; --row-saved:#1A2436;
   --row-drop:#2A2340; --mark-hit:#4A3A10; --mark-hit-ink:#ECE9E2;
   --chip-warn:#3A2E10; --chip-warn-ink:#E3B341; --chip-warn-edge:#6A5410;
   --chip-flag:#3A1A1A; --chip-flag-edge:#6A3030; --chip-gen:#2B2140; --chip-gen-edge:#4C3A72;
@@ -802,6 +808,18 @@ body.u-dark .u-views-menu,body.u-dark .u-show-menu,body.u-dark .sug{box-shadow:0
 .u-show-menu input{width:16px;height:16px;margin:0;accent-color:var(--cobalt);flex:none}
 .u-show-all{display:flex;flex-wrap:wrap;gap:4px 14px}
 .u-show-all .linkish{font-size:.84rem;min-height:24px;display:inline-flex;align-items:center}
+/* The college filter (2026-12-02): the Show menu's pattern, one list of 120
+ * names that scrolls inside its own panel, and a search that narrows it. */
+.u-col-menu{max-height:min(60vh,26rem);overflow-y:auto;width:min(22rem,calc(100vw - 32px));min-width:0}
+.u-col-tools{align-items:center}
+.u-col-qlab{font-size:.78rem;color:var(--text-muted);width:100%}
+.u-show-menu .u-col-tools input[type=text]{width:auto;flex:1 1 10rem;min-width:0;height:auto;min-height:28px;
+  padding:2px 6px;font:inherit;font-size:.84rem;color:var(--text-body);background:var(--surface-opaque);
+  border:1px solid var(--border-strong);border-radius:6px}
+.u-col-menu label[hidden]{display:none}
+.u-colmode .btn.mode[disabled]{cursor:default}
+.u-col-count{font-size:.8rem;color:var(--text-muted);align-self:center;white-space:nowrap}
+@media (max-width:560px){ .u-col-count{white-space:normal;flex:1 1 100%} .u-col-menu{left:0;right:auto} }
 /* the token search (2.1): chips before the box, a wider dropdown whose rows wrap (2.2, 2.4) */
 /* ⭐ THE CHIP ROW RESERVES ITS SPACE (Sam's ruling 3, 2026-09-06: "stability
    wins"). `.u-tokens{display:contents}` makes every chip a flex child of THIS

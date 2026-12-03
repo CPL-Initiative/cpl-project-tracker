@@ -171,6 +171,14 @@ function pick(d, id, key, on) {
   check("list CSV quotes a cell with a quote or comma", A.csvList(DATA, odd).split("\r\n")[1].indexOf('"Spanish, ""Level 2"""') === 0);
   const mx = A.csvMatrix(DATA, R, [0, 1, 2]).split("\r\n");
   check("matrix CSV: units, and A where the college could adopt", mx[1] === "CompTIA Security+,A,3,3");
+  // S766 (Sam, 2026-12-02): an empty Credit status is every status, as every other picker reads empty.
+  const RA = R.concat([{ t: "Phlebotomy Technician", i: "NHA", s: "51", std: "held", a: [], c: [], m: [], y: [] },
+    { t: "AWS Certified Cloud Practitioner", i: "Amazon Web Services", s: "11", std: "harvested", a: [], c: [], m: [], y: [] },
+    { t: "Cisco Networking Essentials", i: "Cisco", s: "11", std: "inmap", a: [], c: [], m: [], y: [] }]);
+  check("no Credit status picked: every row, held and harvested included", A.rows(DATA, RA, F({ standing: {} })).length === 6
+    && A.rows(DATA, RA, F({ standing: {} })).some((c) => c.std === "held") && A.rows(DATA, RA, F({ standing: {} })).some((c) => c.std === "harvested"));
+  check("the opening default still reads Earns credit at a college only", A.rows(DATA, RA, F()).length === 3 && A.rows(DATA, RA, F()).every((c) => c.std === "awarded"));
+  check("an unchecked status ({awarded:false}) reads as every status", A.rows(DATA, RA, F({ standing: { awarded: false } })).length === 6);
   check("the public words for each credit status", A.STD.awarded === "Earns credit at a college" && A.STD.harvested === "Not yet evaluated" && A.STD.held === "Being reviewed");
 
   // The page, opened on a college.
@@ -350,6 +358,17 @@ function pick(d, id, key, on) {
   const nd = await load("", { data: Object.assign({}, DATA, { review: [] }) });
   check("review: no rows, no section", nd.d.getElementById("review").hidden);
 
+  // A broken issuer link (kb/_check_credential_links.py, S766): plain words with the date, no link; u stays on the card.
+  const brk = Object.assign({}, DATA, { review: [Object.assign({}, DATA.review[0], { lk: "broken", lc: "2026-12-03" })] });
+  const bd = (await load("", { data: brk })).d;
+  const bc = bd.querySelector("#ad-review .cred");
+  bc.querySelector("h3 button").click();
+  const bl = Array.from(bc.querySelectorAll("a.chip"));
+  check("review: a broken issuer link is named as not found, with the date and no link",
+    /The issuer’s page \(not found when checked on 2026-12-03\)/.test(bc.textContent)
+    && bl.length === 1 && bl[0].href === "https://credentialengineregistry.org/resources/ce-1"
+    && !bc.querySelector('a[href="https://aws.example/cw"]'));
+
   // Lazy loading in place of Show more (Sam, 2026-11-06).
   const many = Object.assign({}, DATA, { review: [], credentials: Array.from({ length: 100 }, (_, i) => ({ t: "Cred " + String(i).padStart(3, "0"), i: "X", y: [1], s: "11", p: 3, a: [[1, 3, ""]] })) });
   const ios = [];
@@ -395,6 +414,36 @@ function pick(d, id, key, on) {
   d.getElementById("f-ai").click(); await tick(20);
   check("a pressed recommendation figure shows Clear all filters", !ct.hidden);
   ct.click(); await tick(20);
+  // S766 (Sam, 2026-12-02, 4:35 PM PT): clearing Credit status shows every status; it never empties the list.
+  {
+    const all = ["CompTIA Security+", "EMT", "AP Biology", "Phlebotomy Technician", "AWS Certified Cloud Practitioner", "Chainsaws Level 1", "Cisco Networking Essentials"];
+    const every = (dd) => { const t = titles(dd); return t.length === 7 && all.every((x) => t.indexOf(x) >= 0); };
+    const ways = {
+      "the chip's remove button": (dd) => { const b = Array.from(dd.querySelectorAll("#ad-sel button")).filter((x) => /Earns credit at a college/.test(x.getAttribute("aria-label")))[0]; b.click(); },
+      "the picker's Clear": (dd) => { dd.querySelector("#pk-standing .pick-btn").click(); dd.querySelector("#pk-standing .pp-clear").click(); dd.querySelector("#pk-standing .pp-done").click(); },
+      "unchecking the box": (dd) => pick(dd, "pk-standing", "awarded", false),
+    };
+    for (const name of Object.keys(ways)) {
+      const v = await load(); const dd = v.d; await tick(40);
+      const top = dd.getElementById("ad-clear-top");
+      if (name === "the chip's remove button") {
+        check("on load: the chip reads Earns credit at a college, three listed, no Clear all filters",
+          /Credit status<\/b> Earns credit at a college/.test(dd.getElementById("ad-sel").innerHTML) && titles(dd).length === 3 && top.hidden);
+      }
+      ways[name](dd); await tick(20);
+      check("cleared by " + name + ": Every status, all seven listed, Clear all filters shows",
+        /Every status/.test(dd.querySelector("#pk-standing .sum").textContent) && dd.getElementById("ad-empty").hidden && every(dd) && !top.hidden);
+      if (name === "the chip's remove button") {
+        const s = dd.getElementById("ad-q") || dd.querySelector('input[type="search"]');
+        s.value = "aws"; s.dispatchEvent(new dd.defaultView.Event("input", { bubbles: true })); await tick(400);
+        check("a search with Every status names no other status", titles(dd).join() === "AWS Certified Cloud Practitioner" && !/Also matching with another credit status/.test(dd.body.textContent));
+        s.value = ""; s.dispatchEvent(new dd.defaultView.Event("input", { bubbles: true })); await tick(400);
+        check("emptying the search keeps every status listed", every(dd) && dd.getElementById("ad-empty").hidden);
+        top.click(); await tick(20);
+        check("Clear all filters restores Earns credit at a college", titles(dd).length === 3 && top.hidden && /Earns credit at a college/.test(dd.querySelector("#pk-standing .sum").textContent));
+      }
+    }
+  }
   // #3405: the folds. The introduction starts closed; groups start open; each folds and the state is layout.
   check("the introduction, photos and Start with start closed", d.getElementById("ad-intro").hidden && d.getElementById("ad-hero").hidden
     && d.querySelector('[data-fold="intro"]').getAttribute("aria-expanded") === "false" && d.querySelector(".hero").classList.contains("intro-closed"));

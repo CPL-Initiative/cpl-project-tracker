@@ -419,3 +419,46 @@ Fixed by longest-n-gram-per-position, a containment guard with a ratio
 exception, and segmenting on punctuation first. **94.6% of member courses carry
 a description, but only 30.0% of identities have 2+** — stand-alones carry
 exactly one, so each outline states its own evidence.
+
+
+## Moved from the lane (S768 checkpoint)
+
+From `docs/reference/lanes/skyview-ccr-interface.md`, verbatim, 2026-12-03 (the lane passed its 20,000-byte budget):
+
+## Sam's three rulings of 2026-09-22
+
+⚠️ **TWO OF THESE THREE WERE ALREADY BUILT WHEN SAM RULED ON THEM (verified
+2026-09-22, open-asks sheet items 14-16).** They stayed on this list after the
+work landed, so the sheet carried them to him and he spent a ruling on each.
+
+- **① the statewide treatment — ALREADY SHIPPED.** `ccr_universe.js` draws the
+  second ring today, and its comment cites the ask by date: *"A statewide
+  exhibit wears a second ring (Sam, 2026-09-10: 'shown visibly on the sky') — a
+  mark, not a color, so it reads by day and by night; the word rides the label
+  and the card."* The word is on the label (`nd.sw` in the head line) and on the
+  card. Sam's ruling — a persistent mark on the node — describes what exists.
+- **② the `sierra_guidance` CHECK constraint — ALREADY ALIGNED.** Read live:
+  `sierra_guidance_surface_ck` allows `my-college · cobi-assistant · public ·
+  fact-sheet · memory-autogen · memory-briefing · gr-analysis · skyview-ask`.
+  There is no migration to run and no save failure to fix.
+- **③ the phone opening — DONE (S301, 2026-09-29).** See below.
+
+
+③ **The opening width on a phone — RULED "narrow" (Sam, 2026-09-22), DONE
+(S301, 2026-09-29).** Measured on the served page at 390×844 (`__ccrSkyAcross`,
+`skyWindow`): the stereographic scale is proportional to the canvas's width, so
+188° across drew 100 of the 117 islands in view with no stars, and cut 11 of 17
+names at the edges. Every island in view shows its stars at 75° and narrower,
+through a turn of the sky; 80° loses 10 of 43. Narrowing alone never fixed the
+names: about half ran past an edge at every width.
+
+So a phone (a viewport under 700px) opens at the desktop opening's SCALE, 65°
+across at 390px (31 of 31 with stars), and a name there is drawn whole or not at
+all. At 700px and wider the opening stays 188°. The test reads the viewport,
+because the canvas has not settled when the view resets (a tablet read 489px). Screenshots before and after: the S301
+session note. Mechanics: [`skyview_invariants`](../skyview_invariants.md).
+
+⚠️ **Measured, not changed:** a 768px tablet still opens at 188°, where the
+center islands sit below `NODE_ZOOM` (the scale there is about half the
+desktop's), and the desktop cuts 6 of 34 names at 188°. The phone rules would
+apply to both unchanged; neither was in Sam's ruling.

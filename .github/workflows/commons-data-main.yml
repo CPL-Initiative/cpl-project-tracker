@@ -10,9 +10,13 @@ name: Commons data on main
 # picking a side, so each PR merged main and rebuilt again, and the next merge restarted the chain. The dependency
 # map ended the same chain the same way (dependency-map.yml, Sam, 2026-11-18).
 #
+# THE PRIORITY LIST. The same run writes kb/status/priority_items.json with scripts/build_priority_items.js (COBIx,
+# 2026-12-02): the Commons page's Priority List as data, from the page's own code over the files just built, so a bot
+# reads the list the page shows. It commits with the Commons data, and a PR never commits it either.
+#
 # WHAT RUNS. Each push to main rebuilds both from the tree that landed. The builder reads no network and no
 # kb/receipts/ (the checkout leaves them out), takes about 12 s, and its --check ignores written_at, so a merge that
-# moved nothing ends green with no commit. A change commits only those two paths, as github-actions[bot]. A push
+# moved nothing ends green with no commit. A change commits only those two paths and the Priority List, as github-actions[bot]. A push
 # made with the built-in token starts no workflow, so the job's own commit never starts it again.
 #
 # THE CENSUS. harvest-gap-census.yml also builds these files, with the live counts, and commits them to main. While
@@ -24,6 +28,10 @@ name: Commons data on main
 # a force-push (Rule 5), never a rebase into a conflict. Its own concurrency group: a newer pending run replaces an
 # older pending one, and both would build the newer main, so nothing is lost. A failed run on main opens an issue
 # through workflow-failure-watch.yml.
+#
+# THE HUNT ROWS. The same run writes kb/status/collect_hunts.json with kb/_collect_hunts.py (Sam, 2026-12-03, 5:23 AM PT:
+# "No PR commits a generated status file. collect_hunts.json joins commons_data.json"). Every PR rebuilt it, so each
+# merge moved every other open PR's head, voided COBIx's exact-head clear and restarted the wait.
 #
 # PRs build it and never commit it: js-tests.yml rebuilds it in the runner before the tests that read it, and its
 # gate fails a pull request that changes either path; scripts/check_generated.sh reports it as a notice and fails a
@@ -54,7 +62,7 @@ jobs:
       actions: read
     steps:
       # main's newest tree, whatever push started the run. Everything but kb/receipts/ (1.6 GB of the tree), which
-      # the builder never reads.
+      # the Commons builder never reads; the Collect hunt rows read the course-outcome load receipts (11 MB), so those come.
       - uses: actions/checkout@v7
         with:
           ref: main
@@ -64,12 +72,20 @@ jobs:
           sparse-checkout: |
             /*
             !/kb/receipts/*
+            /kb/receipts/course_outcomes_*.json
 
       # The census builds these files on 3.12; the same version here keeps a plain rebuild byte for byte with it.
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+
+      # The Priority List as data (kb/status/priority_items.json, COBIx 2026-12-02) comes from the page's own code in
+      # jsdom, so this job needs Node and the test dependencies; --ignore-scripts downloads no browser.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+      - run: npm install --no-save --ignore-scripts
 
       - name: Rebuild the Commons data from this tree and commit it when it changed
         env:
@@ -89,12 +105,21 @@ jobs:
             fi
             return 1
           }
-          # Rebuild and stage the two paths. True when main's files are already current (written_at aside).
+          # Rebuild and stage the two paths, then the Priority List from the data just built. True when main's files
+          # are already current (written_at, generated_at and head aside: the builders leave an unmoved file alone).
           rebuild() {
-            if python3 kb/_build_commons_data_status.py --check --quiet; then return 0; fi
-            python3 kb/_build_commons_data_status.py --quiet || { echo "::error::kb/_build_commons_data_status.py failed"; exit 1; }
-            git add kb/status/commons_data.json
-            git add -A kb/status/commons_data_programs
+            if ! python3 kb/_build_commons_data_status.py --check --quiet; then
+              python3 kb/_build_commons_data_status.py --quiet || { echo "::error::kb/_build_commons_data_status.py failed"; exit 1; }
+              git add kb/status/commons_data.json
+              git add -A kb/status/commons_data_programs
+            fi
+            # The Collect hunt rows (Sam, 2026-12-03, 5:23 AM PT): from the data just built, before the Priority List reads them.
+            if ! python3 kb/_collect_hunts.py --check >/dev/null; then
+              python3 kb/_collect_hunts.py || { echo "::error::kb/_collect_hunts.py failed"; exit 1; }
+              git add kb/status/collect_hunts.json
+            fi
+            node scripts/build_priority_items.js || { echo "::error::scripts/build_priority_items.js failed"; exit 1; }
+            git add kb/status/priority_items.json
             git diff --cached --quiet
           }
           if census_busy; then exit 0; fi
@@ -110,7 +135,8 @@ jobs:
             # conflict, never a side picked.
             git fetch origin +refs/heads/main:refs/remotes/origin/main
             git reset -q --hard origin/main
-            git clean -fdq -- kb/status/commons_data_programs
+            git checkout -q -- kb/status/collect_hunts.json 2>/dev/null || true
+            git clean -fdq -- kb/status/commons_data_programs kb/status/priority_items.json
             if census_busy; then exit 0; fi
             if rebuild; then
               echo "main already carries current Commons data. Nothing to push."

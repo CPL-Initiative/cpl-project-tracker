@@ -1,0 +1,21 @@
+{
+ "_what": "Receipt for kb/migrations/2026-12-02_s765_asl_beginner_reapply.sql (S765): re-applies #4090's one guarded UPDATE, which the runner's backup trigger undid (it returned OLD on UPDATE).",
+ "migration": "kb/migrations/2026-12-02_s765_asl_beginner_reapply.sql",
+ "rollback": "kb/migrations/2026-12-02_s765_asl_beginner_reapply_rollback.sql",
+ "table": "public.kb_curation",
+ "declared_rows": "-- declared-rows: public.kb_curation 1",
+ "approval": "Sam in session S764, 2026-12-02: \"1&2 yes to your recs\" (carried by #4090)",
+ "status": "not applied",
+ "found": "S765 live read 2026-12-02 after run 46976095990: both supersede rows gone; the Beginner row still 'American Sign Language 1'; kb_curation has no triggers; no PostgREST write to kb_curation after the run; the runner's backup trigger body ends 'return old' for UPDATE and DELETE alike",
+ "before": [
+  {
+   "course_id": "_UNCLASSIFIED::American Sign Language Beginner Level - Credit by Exam",
+   "field": "unified_title_assignment",
+   "value": "American Sign Language 1",
+   "reviewer_email": "slee@cccco.edu",
+   "change": "update value to Elementary American Sign Language 1"
+  }
+ ],
+ "verify": "select value from public.kb_curation where course_id = '_UNCLASSIFIED::American Sign Language Beginner Level - Credit by Exam' and field = 'unified_title_assignment';  -- expect Elementary American Sign Language 1",
+ "undo": "kb/migrations/2026-12-02_s765_asl_beginner_reapply_rollback.sql"
+}

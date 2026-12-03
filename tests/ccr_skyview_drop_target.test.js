@@ -295,5 +295,76 @@ const CX = 480, CY = 300;
     /\.orbits li\.moved\{[^}]*background:var\(--row-moved\)/.test(css) &&
     /:root\{[\s\S]*?--row-moved:#[0-9A-Fa-f]{6}[\s\S]*?\}/.test(css) &&
     /body\.u-dark\{[\s\S]*?--row-moved:#[0-9A-Fa-f]{6}[\s\S]*?\}/.test(css));
+
+  /* ── (15)-(22) A DROP AIMS AT THE IDENTITY, NOT THE NEAREST DOT (S766) ─────
+   * MUSI M1532 "Musicianship" (n=5) has orbiters 9.3 world units out. At zoom
+   * 1.0 the nearest-dot rule dropped MUSL 2A on an orbiter whenever the pointer
+   * sat 6 px above the centre or 5 px out on a diagonal. The fixture puts three
+   * orbiters 9 world units around an n=5 identity: up, on the down-right
+   * diagonal, and left. */
+  const U2 = {
+    _generated_from: "fixture-aim",
+    counts: { identities: 1, stand_alone: 3, points: 4, orbiting: 3, orbiting_cross: 0, rim: 0, disciplines: 1,
+              member_rows: 8, member_rows_all_identities: 8, described_courses: 0 },
+    why_bits: U.why_bits, bounds: U.bounds,
+    islands: [
+      { d: "Music", sh: "music", x: 0, y: 0, r: 60, n: 1, sa: 3, al: 3, p: [
+        { i: "MUSI M1532", x: 0, y: 0, t: "Musicianship", n: 5, s: 0, f: 0, r: 0, u: 2 },
+        { i: "MUSI M11ZC", x: 0, y: -9, t: "Fundamentals of Musicianship", n: 1, s: 0, f: 0, r: 0, u: 2, a: 1, o: "MUSI M1532", q: 10, w: 4 },
+        { i: "MUSI M12AO", x: 6.364, y: 6.364, t: "Harmony and Musicianship 2", n: 1, s: 0, f: 0, r: 0, u: 4, a: 1, o: "MUSI M1532", q: 6, w: 4 },
+        { i: "MUSI M12AM", x: -9, y: 0, t: "Harmony and Musicianship 1", n: 1, s: 0, f: 0, r: 0, u: 4, a: 1, o: "MUSI M1532", q: 6, w: 4 },
+      ] },
+    ],
+  };
+  const MEM2 = {
+    colleges: ["Chabot College", "Citrus College"],
+    counts: { identities: 4, members: 8, dropped_no_key: 0, cn_on_multiple_identities: 0 },
+    m: {
+      "MUSI M1532": [[11, "MUS 1", 1], [12, "MUS 2", 1], [13, "MUS 3", 1], [14, "MUS 4", 1], [15, "MUS 5", 1]],
+      "MUSI M11ZC": [[21, "MUSL 1", 0]], "MUSI M12AO": [[22, "MUSL 2B", 0]], "MUSI M12AM": [[23, "MUSL 2A", 0]],
+    },
+  };
+  const html2 = tpl.replace("__DATA__", safe(ATLAS)).replace("__GRAPHJS__", "")
+    .replace("__ESLDATA__", "null").replace("__ESLJS__", "")
+    .replace("__UNIVDATA__", safe(U2)).replace("__UNIVMEM__", safe(MEM2)).replace("__UNIVJS__", ujs);
+  const dom2 = new JSDOM(html2, {
+    runScripts: "dangerously", pretendToBeVisual: true, url: "https://example.org/prototype/skyview.html",
+    beforeParse(window) {
+      window.CPL_TEAM_PHRASE = { get: () => "fixture-team-phrase" };
+      window.CPL_SKYVIEW_OPENS = "map";
+      const noop = () => {};
+      window.HTMLCanvasElement.prototype.getContext = () => new Proxy({}, {
+        get: (t, k) => (k === "measureText" ? (s) => ({ width: String(s).length * 6 }) :
+                        k === "createRadialGradient" ? () => ({ addColorStop: noop }) : (k in t ? t[k] : noop)),
+        set: (t, k, v) => { t[k] = v; return true; } });
+      window.fetch = () => Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
+    },
+  });
+  const w2 = dom2.window;
+  await new Promise((r) => { if (w2.document.readyState === "complete") r(); else w2.addEventListener("load", r); });
+  await tick();
+  w2.__ccrUniverse({ solo: true });
+  await tick();
+  const aim = (k, dx, dy, forDrop) => {
+    w2.__ccrUniverseFly(0, 0, k);
+    const h = w2.__ccrPickAt(CX + dx, CY + dy, forDrop);
+    return h && h.nd;
+  };
+  const at1 = [["the centre", 0, 0], ["3 px out", 3, 0], ["6 px up", 0, -6], ["the 5,5 diagonal", 5, 5]];
+  at1.forEach(([name, dx, dy], i) => {
+    const got = aim(1, dx, dy, true);
+    check(`(${15 + i}) ⭐ at zoom 1 a drop at ${name} lands on the identity, not an orbiter`,
+      got === "MUSI M1532", String(got));
+  });
+  const orbAt2 = aim(2, 0, -18, true);
+  check("(19) ⭐ at zoom 2 a drop inside an orbiter's own dot lands on the orbiter",
+    orbAt2 === "MUSI M11ZC", String(orbAt2));
+  check("(20) at zoom 2 a drop inside the identity's circle still takes the identity",
+    aim(2, 4, 0, true) === "MUSI M1532", String(aim(2, 4, 0, true)));
+  // Reading is unchanged: the nearest dot within rad+3 still answers a hover.
+  check("(21) ordinary picking is unchanged: 6 px up at zoom 1 still reads the nearest dot (the orbiter)",
+    aim(1, 0, -6, false) === "MUSI M11ZC", String(aim(1, 0, -6, false)));
+  check("(22) ordinary picking at the centre reads the identity",
+    aim(1, 0, 0, false) === "MUSI M1532", String(aim(1, 0, 0, false)));
   done();
 })().catch((e) => { console.error(e); process.exit(1); });

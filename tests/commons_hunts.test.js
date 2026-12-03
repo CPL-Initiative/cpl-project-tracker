@@ -36,8 +36,12 @@ check("(1) the stale eLumen row is gone, Calbright stands alone, and the four sh
   !rows.some((r) => r.key === "hunt-courses-elumen-8" || r.id === "hunt-courses-elumen-8") && rows.some((r) => r.college === "Calbright College")
     && ["Glendale Community College", "Merced College", "Compton College", "Coalinga College"].every((c) => rows.some((r) => r.college === c && (r.also || []).length)));
 check("(1) the Hancock subjects row is gone (released by #4075)", !rows.some((r) => r.id === "hunt-subjects-3"));
-check("(1) Mt. SAC's WebCMS seed folds into its largest outline row (COBIx on #4077)",
-  rows.some((r) => r.college === "Mt. San Antonio College" && r.kind === "outline_reread" && (r.also || []).some((x) => /webcms/.test(x.key || ""))));
+// Pedro delivered the WebCMS extract on 2026-12-02 (#4096): the WebCMS ask is retired, and the SLO fetch seed rewords
+// Mt. SAC's outline_reread row rather than folding in as its own ask (COBIx on #4096).
+check("(1) no WebCMS seed is left, as a row or folded into one (#4096)",
+  !rows.some((r) => /webcms/.test(r.key || "") || (r.also || []).some((x) => /webcms/.test(x.key || ""))));
+check("(1) Mt. SAC's outline_reread row is reworded by the SLO fetch seed (#4096)",
+  rows.some((r) => r.college === "Mt. San Antonio College" && r.kind === "outline_reread" && r.reworded_by === "hunt-courses-mtsac-slo-fetch"));
 check("(1) every row with fewer than two examples says why", rows.every((r) => (r.examples || []).length >= 2 || r.examples_note));
 check("(1) the outline-by-hand rows carry a found date and a recheck date", rows.filter((r) => r.kind === "outline_by_hand").every((r) => r.found_on && r.recheck_on));
 check("(1) the read faults are build items for COBI (the reader fix), not Collect items", rows.filter((r) => r.kind === "outline_read_fault").every((r) => r.pillar === "Build" && /^COBI \(reader fix\)/.test(r.owner)));
@@ -46,6 +50,11 @@ const LOW = (r) => r.kind === "outline_blocked_site";
 check("(1) the rows are ranked by what they free, largest first, the blocked outline sites last",
   rows.every((r, i) => i === 0 || (LOW(rows[i - 1]) === LOW(r) ? rows[i - 1].frees.n >= r.frees.n : !LOW(rows[i - 1]))));
 check("(1) each key is unique", new Set(rows.map((r) => r.key)).size === rows.length);
+// COBIx on the Kinesiology doubt page (2026-12-02): a passed recheck nothing was scheduled to make keeps its date, names
+// its cause and takes a new date, so no row sits "due since October" with no word on why.
+check("(1) a row whose recheck passed with nothing scheduled to make it names its cause and a new date",
+  rows.filter((r) => r.recheck_was).every((r) => r.recheck_cause && /^outcome not recorded: /.test(r.recheck_cause) && r.recheck_on > r.recheck_was)
+    && rows.filter((r) => r.recheck_was).length > 0);
 
 function draw(data, ok) {
   const d = new JSDOM('<!doctype html><html><head></head><body></body></html>', { runScripts: "outside-only" });
@@ -83,6 +92,15 @@ const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, creden
   check("(2) every header cell is scoped and the table sits in a labeled region",
     Array.from(a.sec.querySelectorAll("th")).every((th) => th.getAttribute("scope")) && a.sec.querySelector('[role="region"][aria-label]'));
   check("(2) the lede counts the rows, what they free and the due rows", /3 sources COBI cannot read; reading them frees 30 courses, and 4 credentials\. 2 rows are due/.test(txt(a.sec)), txt(a.sec).slice(0, 160));
+  check("(2) the due count names its sources by kind (COBIx, 2026-12-02: \"86 due for a recheck\" named none)",
+    /2 rows are due for a recheck \(1 outlines to find by hand; 1 no machine route to its course outlines\)/.test(txt(a.sec)), txt(a.sec).slice(0, 260));
+  const moved = await draw({ totals: { rows: 1, frees: 9 }, rows: [{ key: "outline_source|M", kind: "outline_source", college: "M College", source: "Course outlines",
+    reason: "the census found no course outline system", found_on: "2026-10-12", recheck_on: "2999-12-09", recheck_was: "2026-10-19",
+    recheck_cause: "outcome not recorded: the weekly census next runs on 2026-12-06", frees: { n: 9, what: "courses" }, owner: "COBI", examples: ["X 1", "X 2"] }] });
+  check("(2) a passed recheck with no outcome keeps its old date, states its cause and shows its new date",
+    /The recheck of 2026-10-19 passed: outcome not recorded: the weekly census next runs on 2026-12-06\./.test(txt(moved.sec)) &&
+    /1 row's recheck passed with no outcome recorded; each names its cause and its new date \(1 no machine route/.test(txt(moved.sec)) &&
+    moved.sec.querySelector("tbody tr").getAttribute("data-due") === "no", txt(moved.sec).slice(0, 400));
   const b = await draw(null, false);
   check("(2) an unread file says so", /could not be read/.test(txt(b.sec)), txt(b.sec));
 
@@ -94,7 +112,7 @@ const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, creden
   let built = "";
   try { built = execFileSync("python3", ["kb/_collect_hunts.py", "--check"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); }
   catch (e) { built = "STALE " + (e.stdout || e.message); }
-  // Notice only in CI (the daily build rebuilds it from main's Commons data); the check still names a stale file.
+  // Notice only in CI (main builds it after each merge, Sam 2026-12-03; CI builds it in the runner); the check still names a stale file.
   check("(4) kb/_collect_hunts.py --check runs and names the file", /collect_hunts\.json/.test(built), built.trim());
 
   let pass = 0;

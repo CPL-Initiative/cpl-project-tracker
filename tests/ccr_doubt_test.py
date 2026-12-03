@@ -3,7 +3,9 @@
   (1) a card enters when its description points elsewhere (the for_a_curator verdict) or TOP alone does;
   (2) a card the description and TOP confirm, or that stays unsettled with TOP silent, does not;
   (3) the description's cards come first, most colleges first; the counts say which signal put each there;
-  (4) the file names its discipline, and the procedures store names the active discipline it reads.
+  (4) the file names its discipline, and the procedures store names the active discipline it reads;
+  (6) a card leaves only by a ruling or a curation: one the model stops doubting is carried, marked (S766);
+  (7) each ruling marked for similar cards names an owner and a recheck date (COBIx, 2026-12-02).
 Pure stdlib; run from the repo root: python3 tests/ccr_doubt_test.py
 """
 import json
@@ -49,7 +51,7 @@ with tempfile.TemporaryDirectory() as d:
         disk = json.load(open(os.path.join(d, "ccr_doubt.json"), encoding="utf-8"))
     finally:
         R.HERE = old
-check("(3) the counts split the description's cards from TOP's alone", doc["counts"] == {"description": 3, "top_only": 1, "settled": 0} and disk["counts"] == doc["counts"])
+check("(3) the counts split the description's cards from TOP's alone", doc["counts"] == {"description": 3, "top_only": 1, "settled": 0, "carried": 0} and disk["counts"] == doc["counts"])
 check("(4) the file names its discipline", disk["discipline"] == "Kinesiology" and disk["schema"] == 1)
 # (5) Nothing drops silently (Sam's Commons review, 2026-12-02, #3447): a card a ruling drops from the list, and a card a
 # save, a merge or a review settled, is named under `settled` with how, never in `cards`.
@@ -70,7 +72,66 @@ check("(5) settled_how names a move, a merge and a keep, and no reviewer",
       R.settled_how("X", {"discipline": "Kinesiology"}, {"discipline": "Health", "reviewed_at": "2026-11-28T15:28:16Z", "reviewed_by": "a@b"}) == {"moved_to": "Health", "at": "2026-11-28"}
       and R.settled_how("X", {"discipline": "Kinesiology"}, {"merge_into": "KINE M1596"})["merged_into"] == "KINE M1596"
       and R.settled_how("X", {"discipline": "Kinesiology"}, {"discipline": "Kinesiology"})["kept"] == "Kinesiology")
+# (6) A card leaves only when a person rules on it or curates it (S766): a card the last file listed that the model no
+# longer doubts, with no ruling and no curation, stays, marked carried; a curated one leaves; the file says when it was built.
+with tempfile.TemporaryDirectory() as d:
+    R.HERE = d
+    try:
+        prev = {"discipline": "Kinesiology", "cards": [
+            {"id": "KINE M0901", "title": "Model moved", "why": ["description"], "colleges": 2},
+            {"id": "KINE M0902", "title": "Curated since", "why": ["description"], "colleges": 2},
+            {"id": "KINE M0007", "title": "T7", "why": ["description"], "colleges": 5}]}
+        cur3 = {"KINE M0902": {"discipline": "Health", "reviewed_at": "2026-12-02T23:09:00Z"}}
+        doc3 = R.write_doubt("Kinesiology", rows, cur=cur3, prev=prev)
+    finally:
+        R.HERE = old
+by3 = {c["id"]: c for c in doc3["cards"]}
+check("(6) a card the model stopped doubting, with no ruling and no curation, is carried, marked",
+      by3.get("KINE M0901", {}).get("carried") is True and doc3["counts"]["carried"] == 1)
+check("(6) a curated card is not carried, and a card still in doubt is not doubled",
+      "KINE M0902" not in by3 and [c["id"] for c in doc3["cards"]].count("KINE M0007") == 1 and not by3["KINE M0007"].get("carried"))
+check("(6) the file says when it was built, in UTC", str(doc3.get("generated_at", "")).endswith("Z"))
+# COBIx on #4098: a prior card a person ruled on or curated since, which the model no longer flags, is named under
+# settled with how, never dropped from both lists.
+with tempfile.TemporaryDirectory() as d:
+    R.HERE = d
+    try:
+        prev4 = {"discipline": "Kinesiology", "cards": [{"id": "KINE M0901", "why": ["description"]}, {"id": "KINE M0902", "why": ["description"]},
+                                                        {"id": "KINE M0903", "why": ["top"]}]}
+        cur4 = {"KINE M0902": {"discipline": "Health", "reviewed_at": "2026-12-02T23:09:00Z"},
+                "KINE M0903": {"ruling": {"ruling": "keep", "at": "2026-11-09T15:01:58Z"}}}
+        doc4 = R.write_doubt("Kinesiology", {}, "2026-12-02T23:00:00Z", cur4, [], prev4)
+    finally:
+        R.HERE = old
+st4 = {x["id"]: x for x in doc4["settled"]}
+check("(6) ⭐ a carried card ruled or curated since is named in settled with how and its date, never dropped",
+      [c["id"] for c in doc4["cards"]] == ["KINE M0901"] and st4.get("KINE M0902", {}).get("moved_to") == "Health"
+      and st4["KINE M0902"].get("at") == "2026-12-02" and st4.get("KINE M0903", {}).get("kept") == "Kinesiology"
+      and st4["KINE M0903"].get("at") == "2026-11-09")
+# (8) A ruling in kb/ccr_procedures.json requests whose save landed is settled by name even when the model no longer
+# flags the card (S769: Sam kept KINE M1553 on 2026-11-28, live, and neither list named it). A ruling with no save yet,
+# or on another discipline's seed card, stays off the settled list.
+with tempfile.TemporaryDirectory() as d:
+    R.HERE = d
+    try:
+        req5 = [{"mid": "KINE M0951", "ruling": "keep", "ruled_on": "2026-11-28"},
+                {"mid": "KINE M0952", "ruling": "keep", "ruled_on": "2026-11-28"},
+                {"mid": "ARTS M0953", "ruling": "keep", "ruled_on": "2026-11-28"}]
+        cur5 = {"KINE M0951": {"discipline": "Kinesiology", "reviewed_at": "2026-11-28T15:28:16+00:00"},
+                "ARTS M0953": {"discipline": "Art"}}
+        crs5 = {"KINE M0951": {"discipline": "Kinesiology", "common_title": "Sport in Film"},
+                "KINE M0952": {"discipline": "Kinesiology", "common_title": "Unsaved"},
+                "ARTS M0953": {"discipline": "Art", "common_title": "Other"}}
+        doc5 = R.write_doubt("Kinesiology", {}, "2026-12-03T15:00:00Z", cur5, [], None, req5, crs5)
+    finally:
+        R.HERE = old
+st5 = {s["id"]: s for s in doc5["settled"]}
+check("(8) a saved ruling the model no longer flags is settled by name, with its title and date; an unsaved one is not",
+      st5.get("KINE M0951", {}).get("kept") == "Kinesiology" and st5["KINE M0951"].get("at") == "2026-11-28"
+      and st5["KINE M0951"].get("title") == "Sport in Film" and "KINE M0952" not in st5 and "ARTS M0953" not in st5)
 store = json.load(open(os.path.join(ROOT, "kb", "ccr_procedures.json"), encoding="utf-8"))
+check("(7) every ruling marked for similar cards and not yet written has an owner and a recheck date",
+      all(q.get("owner") and q.get("recheck_on") for q in store.get("requests") or [] if q.get("state") != "written"))
 check("(4) the procedures store names the active discipline", bool(store.get("active_discipline")))
 live = json.load(open(os.path.join(ROOT, "kb", "ccr_doubt.json"), encoding="utf-8"))
 check("(4) the committed job file is the active discipline's", live.get("discipline") == store.get("active_discipline"))

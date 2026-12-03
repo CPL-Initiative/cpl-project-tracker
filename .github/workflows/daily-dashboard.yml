@@ -277,6 +277,9 @@ jobs:
             # duplicate-CourseControlNumber errors (one control # → ≥2 courses).
             git add kb/coci_title_corrections.json \
                     kb/coci_duplicate_control_numbers.json 2>/dev/null || true
+            # The false Citrus / College of the Desert rows the ingest dropped, its retitles and any unlisted pair
+            # (kb/reference/coci_false_college_rows.json pins the list; kb/_collect_hunts.py reads unlisted_pairs).
+            git add kb/coci_false_college_rows_dropped.json 2>/dev/null || true
             # Cred-Ref PR-5b/0: credential rename dry-run artifacts (Mode B preview)
             git add kb/cred_rename_dryrun/report.md \
                     kb/cred_rename_dryrun/alias_map.json \

@@ -1,0 +1,201 @@
+// The Priority List sidebar (sb) reads the acts of its card, opens collapsed, and has no intro paragraph
+// (Sam, 2026-12-03, 7:52 AM PT; his Dec 2 3:20 PM PT ruling: the latest action shows with the item collapsed).
+// Booted over the REAL committed files, then with live rows ruling every card on kb/ccr_doubt.json, the state of
+// Dec 3 once Sam ruled the last 14 doubt cards (commons_acted_durable.test.js never boots it). No HELD_FIX.
+//   (S1) ⭐ with every card ruled live, the doubt row reads 0 cards to rule on with Sam acted on this 12-3-26 (S770: it
+//        stays until main's rebuild empties kb/ccr_doubt.json, as the doubt page reads "0 wait, 14 ruled");
+//   (S2) ⭐ the titles row shows "Sam acted on this 12-1-26" from its Subjects card, 30 earlier in Earlier actions;
+//   (S3) ⭐ every row whose card holds acts renders the marker, and every row whose card holds none renders none;
+//   (S4) the Courses card shows "Sam acted on this 12-3-26";
+//   (S5) Prompt Bot sits on the title row, after Detailed View;
+//   (S6) ⭐ the sb opens collapsed: details hidden (never removed), the acted lead visible, Earlier actions closed;
+//   (S7) ⭐ Collapse all after expanding two rows collapses every row and closes the prompt; it then reads Expand all;
+//   (S8) ⭐ Detailed View, Prompt Bot and Next job each expand their row; a redraw keeps an expanded row open;
+//   (S9) a hash naming a job (#commons/jobs/<n>) opens with that row expanded;
+//   (S10) the sb has no .cmf-jobs-sub and no "What blocks the next wave first" sentence.
+// Run from repo root: `npm test` (or `node tests/commons_sidebar_acted.test.js`).
+const fs = require("fs");
+const { JSDOM } = require("jsdom");
+
+const results = [];
+function check(name, cond, why) { results.push([name, !!cond, why]); }
+function txt(el) { return (el && el.textContent || "").replace(/\s+/g, " ").trim(); }
+const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+
+const SRC = { front: fs.readFileSync("commons_front.js", "utf8"), subj: fs.readFileSync("commons_subjects.js", "utf8"), router: fs.readFileSync("commons.js", "utf8") };
+const SCRIPTS = [fs.readFileSync("commons_progress.js", "utf8"), fs.readFileSync("commons_program_records.js", "utf8"), SRC.front, SRC.subj, SRC.router];
+const RULINGS = J("kb/reference/rulings_waiting.json");
+const REST = "https://hvuwhnbuahrtptokpqfh.supabase.co/rest/v1/";
+const ME = { email: "a@rccd.edu", access_token: "tok.en.x", refresh_token: "r" };
+const safeHref = (h) => typeof h === "string" && (/^#[A-Za-z0-9_.~\/-]+$/.test(h) || /^https:\/\//.test(h));
+
+/* The live rows the approved saves become once #4057 applies, with Sam's Accounting filing on top when asked. */
+function liveRows(acct) {
+  const rows = RULINGS.rulings.filter((e) => e.job === "held").map((e) => ({ course_id: e.item_key, field: e.field, value: JSON.stringify(Object.assign({ decided_by: "Sam", decided_at: "2026-12-01" }, e.value)), reviewed_at: "2026-12-02T03:00:00Z" }));
+  ["ACC", "ACCT", "ACCTG", "ACTG"].forEach((c) => rows.push({ course_id: "_SUBJ_DISC::" + c, field: "subject_discipline_confirm", value: acct ? "Accounting" : "Business", reviewed_at: "2026-11-24T12:46:40Z" }));
+  return rows;
+}
+
+function load(hash, opt) {
+  opt = opt || {};
+  const dom = new JSDOM('<!doctype html><html><head></head><body><div class="cpl-tab-pane" id="tab-commons"><div class="main-container"><div id="commons-root">Loading</div></div></div></body></html>',
+    { url: "https://example.org/index.html" + (hash || "#commons"), runScripts: "dangerously", pretendToBeVisual: true });
+  const w = dom.window, store = {}, asked = [];
+  Object.defineProperty(w, "localStorage", { value: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } }, configurable: true });
+  Object.defineProperty(w, "innerWidth", { value: 1400, configurable: true, writable: true });
+  w.Element.prototype.scrollIntoView = function () {};
+  w.CPL_SESSION = { get: () => ME, isFresh: () => true, ensureFresh: () => Promise.resolve(ME), viewAddress: () => {},
+    authHeaders: (x) => Object.assign({ apikey: "ANON", Authorization: "Bearer " + ME.access_token }, x || {}) };
+  w.fetch = function (url, init) {
+    url = String(url); init = init || {};
+    const ok = (body) => Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(JSON.stringify(body))) });
+    if (url.indexOf(REST) === 0) {
+      asked.push(decodeURIComponent(url));
+      if (opt.restFails) return Promise.resolve({ ok: false, status: 500, json: () => Promise.resolve([]) });
+      const rows = opt.rows || [];
+      const ids = /course_id=in\.\(([^)]*)\)/.exec(decodeURIComponent(url));
+      const field = /field=eq\.([a-z_]+)/.exec(url);
+      return ok(rows.filter((r) => (!field || r.field === field[1]) && (!ids || ids[1].indexOf('"' + r.course_id + '"') >= 0)
+        && (url.indexOf("course_id=like.") < 0 || String(r.course_id).indexOf(decodeURIComponent(/course_id=like\.([^&]*)/.exec(url)[1]).replace(/%$/, "")) === 0)));
+    }
+    const path = url.split("?")[0];
+    if (opt.files && path in opt.files) return opt.files[path] ? ok(opt.files[path]) : Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
+    if (fs.existsSync(path) && /\.json$/.test(path)) return ok(J(path));
+    return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error("404")) });
+  };
+  w.CPL_TABS = { loadScript: (src, name, cb) => cb() };
+  SCRIPTS.forEach((s) => { const t = w.document.createElement("script"); t.textContent = s; w.document.body.appendChild(t); });
+  return { w, d: w.document, M: w.CPL_COMMONS, asked };
+}
+const tick = () => new Promise((r) => setTimeout(r, 0));
+async function settle() { for (let i = 0; i < 80; i++) await tick(); }
+const job = (x, key) => x.d.querySelector('#cmf-jobs-list > li[data-job="' + key + '"]');
+const metric = (x, key) => txt((job(x, key) || { querySelector: () => null }).querySelector(".cmf-job-m"));
+const click = (x, el) => { if (el) el.dispatchEvent(new x.w.MouseEvent("click", { bubbles: true, cancelable: true, button: 0 })); };
+const DOUBT = J("kb/ccr_doubt.json");
+const actDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s); return (+m[2]) + "-" + (+m[3]) + "-" + m[1].slice(2); };
+const lead = (n) => txt(n && n.querySelector(".cmf-acted-lead"));
+const card = (x, k) => x.d.querySelector('.cmf-card[data-key="' + k + '"]');
+const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(".cmf-card-acted"); };
+
+(async function () {
+  const ruled = DOUBT.cards.map((c, i) => ({ course_id: "_CCR_PROCEDURE_REQUEST::2026-12-03T14:" + String(10 + i).padStart(2, "0") + ":00Z-" + c.id,
+    field: "ccr_procedure_request", value: JSON.stringify({ mid: c.id, ruling: "keep", discipline_was: "Kinesiology" }), reviewed_at: "2026-12-03T15:00:00Z" }));
+  let x = load("#commons", { rows: ruled });
+  await x.M.boot(); await settle();
+  const F = x.w.CPL_COMMONS_FRONT;
+  const rows = () => Array.from(x.d.querySelectorAll("#cmf-jobs-list > li"));
+  const shut = (li) => li.classList.contains("cmf-job-shut");
+  const toggle = (li) => li.querySelector("button.cmf-job-fold");
+
+  // (S1)
+  const dRow = job(x, "doubt"), dLead = lead(dRow && dRow.querySelector(".cmf-job-acted"));
+  check("(S1) ⭐ with every doubt card ruled live, the doubt row reads 0 cards to rule on", DOUBT.cards.length > 0 && !!dRow
+    && metric(x, "doubt").indexOf("0 cards to rule on; Sam acted on " + DOUBT.cards.length + " more:") === 0 && metric(x, "doubt").indexOf("as of the list") < 0,
+    metric(x, "doubt") || rows().map((li) => li.getAttribute("data-job")).join());
+  check("(S1) ⭐ …with Sam acted on this 12-3-26 on its collapsed row", dLead.indexOf("Sam acted on this 12-3-26:") === 0, dLead);
+  check("(S1) the Courses card's in-doubt figure reads 0 at once", x.w.CPL_COMMONS_FRONT && (function () { const c = card(x, "courses"); return c && !/\b14 in doubt\b/.test(txt(c)); })(), txt(card(x, "courses")).slice(0, 300));
+
+  // (S2)
+  const W = RULINGS.rulings, wDates = W.map((e) => e.date).sort();
+  const ta = job(x, "titles") && job(x, "titles").querySelector(".cmf-job-acted");
+  const tl = ta ? Array.from(ta.querySelectorAll("details.cmf-acted-more li")) : [];
+  check("(S2) ⭐ the titles row renders Sam acted on this 12-1-26 from its Subjects card",
+    !!job(x, "titles") && lead(ta).indexOf("Sam acted on this " + actDay(wDates[wDates.length - 1]) + ":") === 0 && actDay(wDates[wDates.length - 1]) === "12-1-26",
+    job(x, "titles") ? lead(ta) || "no marker on the titles row" : "no titles row");
+  const tm = ta && ta.querySelector("details.cmf-acted-more");
+  check("(S2) ⭐ the other " + (W.length - 1) + " Subjects card actions sit in the collapsed Earlier actions", W.length === 31 && tm && !tm.open && tl.length === 30, tl.length);
+
+  // (S3)
+  const cardOf = (k) => F.JOB_CARD[k] || null;
+  const bad = [];
+  rows().forEach((li) => {
+    const k = li.getAttribute("data-job"), c = cardOf(k), has = !!li.querySelector(".cmf-job-acted");
+    if (!c) return;
+    const n = F.cardActs(c).length;
+    if (n && !has) bad.push(k + " (card " + c + ", " + n + " acts) has no marker");
+    if (!n && has) bad.push(k + " (card " + c + ", no acts) has a marker");
+    if (n && has && lead(li.querySelector(".cmf-job-acted")).indexOf("Sam acted on this " + actDay(F.cardActs(c)[0].date) + ":") !== 0) bad.push(k + " shows the wrong date");
+  });
+  check("(S3) ⭐ every row whose card holds acts renders the marker, and every row whose card holds none renders none", !bad.length && rows().length > 2, bad.join(" | "));
+  const ownOnly = rows().filter((li) => !cardOf(li.getAttribute("data-job")));
+  check("(S3) a row with no card reads its own acts only", ownOnly.every((li) => !!li.querySelector(".cmf-job-acted") === (F.jobActs({ key: li.getAttribute("data-job") }).length > 0)),
+    ownOnly.map((li) => li.getAttribute("data-job")).join());
+
+  // (S4)
+  check("(S4) the Courses card shows Sam acted on this 12-3-26", lead(cardActed(x, "courses")).indexOf("Sam acted on this 12-3-26:") === 0, lead(cardActed(x, "courses")));
+
+  // (S5)
+  const first = rows()[0];
+  const nm = first && first.querySelector(".cmf-job-name");
+  const kids = nm ? Array.from(nm.children).map((c) => c.className) : [];
+  check("(S5) Prompt Bot sits in the title row after Detailed View, and not among the tags",
+    rows().every((li) => li.querySelector(".cmf-job-name > button.cmf-job-pick") && !li.querySelector(".cmf-job-tags .cmf-job-pick")
+      && /^Prompt Bot for /.test(li.querySelector(".cmf-job-pick").getAttribute("aria-label")))
+      && kids.indexOf("cmn-word cmf-job-pick") > kids.indexOf("cmn-word cmf-job-dv"), kids.join(" , "));
+
+  // (S6)
+  const parts = [".cmf-job-m", ".cmf-job-o", ".cmf-job-tags", ".cmf-job-v"];
+  const css = (x.d.getElementById("cmf-css") || {}).textContent || "";
+  check("(S6) ⭐ the sb opens with every row collapsed, each with a disclosure button saying Show details for its name",
+    rows().every((li) => shut(li) && toggle(li) && toggle(li).getAttribute("aria-expanded") === "false"
+      && toggle(li).getAttribute("aria-label") === "Show details for " + txt(li.querySelector(".cmf-job-t"))
+      && li.querySelector(".cmf-job-name").firstElementChild === toggle(li)),
+    rows().map((li) => li.className + "/" + (toggle(li) && toggle(li).getAttribute("aria-expanded"))).join());
+  check("(S6) ⭐ a collapsed row keeps its metric, owner, tags and view line in the DOM, hidden by its class",
+    rows().every((li) => parts.every((s) => li.querySelector(s) && li.querySelector(s).classList.contains("cmf-job-more")))
+      && /li\.cmf-job-shut > \.cmf-job-more \{[^}]*display:none/.test(css), css.indexOf("cmf-job-shut") >= 0 ? "" : "no cmf-job-shut rule");
+  check("(S6) ⭐ the acted lead stays visible on a collapsed row; Earlier actions stays closed inside it",
+    ta && !ta.classList.contains("cmf-job-more") && !ta.closest(".cmf-job-more") && shut(job(x, "titles")) && !tm.open);
+  const all = x.d.getElementById("cmf-jobs-all");
+  check("(S6) the header's control reads Expand all while everything is collapsed, an underlined-word button in the head",
+    all && all.tagName === "BUTTON" && txt(all) === "Expand all" && all.classList.contains("cmn-word") && !!all.closest(".cmf-jobs-head"), all ? txt(all) : "no control");
+
+  // (S7)
+  click(x, toggle(rows()[0])); click(x, toggle(rows()[1])); await settle();
+  check("(S7) expanding two rows opens them and says Hide details", !shut(rows()[0]) && !shut(rows()[1]) && shut(rows()[2] || rows()[1]) !== undefined
+    && toggle(rows()[0])?.getAttribute("aria-expanded") === "true" && /^Hide details for /.test(toggle(rows()[0])?.getAttribute("aria-label")) && txt(all) === "Collapse all", txt(all));
+  click(x, rows()[1].querySelector(".cmf-job-pick")); await settle();
+  check("(S7) a prompt is open before Collapse all", !!x.d.getElementById("cmf-prompt"));
+  click(x, all); await settle();
+  check("(S7) ⭐ Collapse all collapses every row, closes the prompt and then reads Expand all",
+    rows().every(shut) && !x.d.getElementById("cmf-prompt") && txt(all) === "Expand all", txt(all));
+  click(x, all); await settle();
+  check("(S7) Expand all expands every row and then reads Collapse all", rows().every((li) => !shut(li)) && txt(all) === "Collapse all", txt(all));
+  click(x, all); await settle();
+
+  // (S8)
+  const dvRow = rows().find((li) => li.querySelector(".cmf-job-dv"));
+  if (dvRow) click(x, dvRow.querySelector(".cmf-job-dv")); await settle();
+  const dvKey = dvRow && dvRow.getAttribute("data-job");
+  check("(S8) ⭐ Detailed View on a collapsed row expands it", !shut(job(x, dvKey)), dvKey);
+  F.closeBar(false, true); await settle();
+  F.pickJob(1); await settle();
+  check("(S8) ⭐ a redraw in the same visit keeps the expanded row open and the rest collapsed",
+    !shut(job(x, dvKey)) && rows().filter((li) => li.getAttribute("data-job") !== dvKey).every(shut), rows().map((li) => li.getAttribute("data-job") + ":" + shut(li)).join());
+  const w2 = rows()[2] || rows()[rows().length - 1];
+  if (w2) click(x, w2.querySelector(".cmf-job-pick")); await settle();
+  check("(S8) Prompt Bot expands its row", !shut(job(x, w2.getAttribute("data-job"))));
+  const nb = x.d.getElementById("cmf-note-next");
+  if (nb) click(x, nb); await settle();
+  const nx = x.d.querySelector("#cmf-jobs-list > li.cmf-job-on");
+  check("(S8) Next job expands the next row", nb && nx && !shut(nx), nx && nx.getAttribute("data-job"));
+
+  // (S9)
+  const y = load("#commons/jobs/3", { rows: ruled });
+  await y.M.boot(); await settle();
+  const yr = Array.from(y.d.querySelectorAll("#cmf-jobs-list > li"));
+  check("(S9) #commons/jobs/3 opens with job 3 expanded and the rest collapsed",
+    yr.length > 3 && !yr[2].classList.contains("cmf-job-shut") && yr.filter((li, i) => i !== 2).every((li) => li.classList.contains("cmf-job-shut")),
+    yr.map((li) => li.className).join());
+
+  // (S10)
+  const sb = x.d.getElementById("cmf-jobs");
+  check("(S10) the sb has no .cmf-jobs-sub and no intro sentence", sb && !sb.querySelector(".cmf-jobs-sub") && txt(sb).indexOf("What blocks the next wave first") < 0
+    && css.indexOf(".cmf-jobs-sub") < 0);
+
+  let fail = 0;
+  for (const [name, ok, why] of results) { console.log((ok ? "  ok   " : "  FAIL ") + name + (ok || why == null ? "" : "\n         " + String(why).slice(0, 400))); if (!ok) fail++; }
+  console.log("\n" + (results.length - fail) + "/" + results.length + " passed");
+  process.exit(fail ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

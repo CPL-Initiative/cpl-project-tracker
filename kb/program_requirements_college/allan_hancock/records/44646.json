@@ -1,0 +1,305 @@
+{
+ "college": "Allan Hancock College",
+ "control_number": "44646",
+ "shape": "noncredit",
+ "title": "Advanced English Language Development",
+ "award": "Noncredit program",
+ "source_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31406",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 9474,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 9474,
+    "output_tokens": 2038,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 2038,
+  "output_tokens_details": {
+   "thinking_tokens": 726
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.07866,
+ "ms": 17880,
+ "seconds": 19.1,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 5,
+   "listed": 13,
+   "share": 0.385,
+   "missing": [
+    "ELDN7426",
+    "ELDN7501",
+    "ELDN7502",
+    "ELDN7511",
+    "ELDN7521",
+    "ELDN7522",
+    "ELDN7531",
+    "ELDN7532"
+   ],
+   "unexplained": [],
+   "none_placed": false,
+   "pass": true
+  },
+  "invented": {
+   "count": 7,
+   "codes": [
+    "ELD503",
+    "ELD512",
+    "ELD513",
+    "ELD523",
+    "ELD533",
+    "ENGL312",
+    "READ310"
+   ],
+   "flagged": [
+    "ELD503",
+    "ELD512",
+    "ELD513",
+    "ELD523",
+    "ELD533",
+    "ENGL312",
+    "READ310"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    7.0,
+    13.0
+   ],
+   "stated": [
+    13.0,
+    13.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 7.0-13.0; the catalog states 13.0-13.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Certificate of Accomplishment in Advanced English Language Development",
+   "measure": "units",
+   "total_units": {
+    "min": 13,
+    "max": 13
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate reading comprehension across genres.",
+    "Demonstrate writing proficiency for a variety of academic purposes.",
+    "Improve conversational and classroom presentation skills.",
+    "Demonstrate use of appropriate grammatical structures in a variety of contexts."
+   ],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required core courses (10 units):",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 10,
+     "max": 10
+    },
+    "courses": [
+     {
+      "code": "ELD 503",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ELDN 7503",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELD 523",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ELDN 7523",
+        "units": null,
+        "catalog_addition": false
+       },
+       {
+        "code": "ENGL 312",
+        "units": null,
+        "catalog_addition": true
+       },
+       {
+        "code": "READ 310",
+        "units": null,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELD 533",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ELDN 7533",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Plus a minimum of 3 units selected from the following:",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ELD 512",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ELDN 7512",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ELD 513",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ELDN 7513",
+        "units": null,
+        "catalog_addition": false
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ELDN 7426",
+    "why": "not in the text"
+   },
+   {
+    "code": "ELDN 7501",
+    "why": "not in the text"
+   },
+   {
+    "code": "ELDN 7502",
+    "why": "not in the text"
+   },
+   {
+    "code": "ELDN 7511",
+    "why": "not in the text"
+   },
+   {
+    "code": "ELDN 7521",
+    "why": "not in the text"
+   },
+   {
+    "code": "ELDN 7522",
+    "why": "not in the text"
+   },
+   {
+    "code": "ELDN 7531",
+    "why": "not in the text"
+   },
+   {
+    "code": "ELDN 7532",
+    "why": "not in the text"
+   }
+  ],
+  "notes": [
+   "The page describes the credit Certificate of Accomplishment (Award Type: Certificate of Accomplishment, 'The credit English Language Development (ELD) program'), counted in units, not the noncredit program named in the request; no noncredit hours are printed. A reviewer should confirm this is the right source for the noncredit award.",
+   "Requirements are printed as credit ELD courses with 'same as ELDN ...' cross-listings; the ELD codes are recorded as courses (catalog additions) and the ELDN noncredit equivalents (closed-list) as alternatives with units null since no hours are printed for them. ENGL 312 and READ 310 are also printed as 'same as' ELD 523 and recorded as alternatives.",
+   "Closed list writes 'ELDN7533' without a space; the catalog prints 'ELDN 7533'.",
+   "Suggested Course Sequence repeats the same courses and total 13.0; not recorded as separate blocks. It notes ELD 512/513 offered only in summer of odd years and ELD 503 only in spring.",
+   "The outcomes are printed for the Certificate of Accomplishment; 'PLO n:' labels removed."
+  ]
+ },
+ "extracted_run": "47078673351",
+ "catalog_year": "2026-2027"
+}

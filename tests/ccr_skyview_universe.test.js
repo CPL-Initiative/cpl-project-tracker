@@ -578,9 +578,13 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
              // edge (DR-25). Both are one small file for the whole page, and both are
              // ordered so the deployed host's base comes first. This guard is about
              // the PER-DISCIPLINE shard path, which is where a wasted 404 multiplies.
+             // Two more page-level reads joined in S766, each one fetch per page:
+             // the C-ID sidecar and the saved-merges overlay from kb_curation.
              const sh = fetches.filter((u) =>
                !/discipline_canonical_subj4\.json$/.test(u) &&
-               !/subject_discipline_map\.json$/.test(u));
+               !/subject_discipline_map\.json$/.test(u) &&
+               !/ccr_universe_cid\.json$/.test(u) &&
+               !/\/rest\/v1\/kb_curation\?/.test(u));
              return sh.length === 1
                && /supabase\.co\/storage\/v1\/object\/public\/ccr-desc\/welding\.json$/.test(sh[0])
                && !sh.some((u) => /\/ccr_desc\/welding\.json$/.test(u)); })(), fetches.join(" | "));
