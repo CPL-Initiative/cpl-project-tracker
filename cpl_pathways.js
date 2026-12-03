@@ -1489,6 +1489,7 @@
     ".cplpw-gbar-body .list h4 { margin:0 0 6px; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color: var(--seal-blue-text); }",
     ".cplpw-gbar-body .list ul { list-style:none; margin:0; padding:0; display:grid; gap:6px; }",
     ".cplpw-gbar-body .k { color: var(--text-muted); }",
+    ".cplpw-gbar-body .cv { display:block; margin-top:2px; color: var(--text-body); }",
     "@media (max-width: 560px) { .cplpw-rtiles { grid-template-columns:1fr; } .cplpw-gbar-body { height:70vh; } }",
     "@media print { .cplpw-cside, .cplpw-gbar, .cplpw-rtip { display:none !important; } }",
     ".cplpw-outchip { display:inline-block; margin-right:8px; border:0; background:none; padding:0; min-height:24px; font:inherit; font-size:.8rem; font-weight:600; color: var(--accent-link); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }",
@@ -2009,10 +2010,36 @@
     var t = String((e && e.type) || "").trim();
     return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : "";
   }
+  /* The credit version of a noncredit course (Sam approved Dec 3, 2026; docs/notes/noncredit-mirror-chip-2026-12-03.md,
+     section B). The display build copies a same-title credit course's Credit-by-Exam and noncredit-sourced exhibits onto
+     the noncredit course, flagged through_credit_version with the credit course's code. Clarity's words (Dec 2): the
+     chip stays the one CPL tile; a copied line ends "through <credit course>, the credit version of this course"; the
+     Get credit bar adds a sentence that follows the official exhibit type, and, under a pair score of 100, says the
+     match is by title and unconfirmed. An exhibit that belongs to the course keeps its line as it was. */
+  function creditVersionOf(e) {
+    var f = (e && e.flags) || [];
+    return f.indexOf("through_credit_version") >= 0 && e.credit_course ? String(e.credit_course) : "";
+  }
+  var CREDIT_VERSION_EARNS = {
+    "credit by exam": "Passing the exam earns credit for ",
+    "industry certification": "This industry certification can earn credit for ",
+    "portfolio review": "A portfolio review can earn credit for ",
+    "standardized assessment": "This assessment can earn credit for "
+  };
+  var CREDIT_VERSION_UNCONFIRMED = "Matched by course title; the college hasn't confirmed this match yet.";
+  function creditVersionWords(e, college) {
+    var cc = creditVersionOf(e);
+    if (!cc) return [];
+    var earns = CREDIT_VERSION_EARNS[String(e.type || "").trim().toLowerCase()] || "This exhibit can earn credit for ";
+    var out = ["This course has the same title as " + cc + " at " + college + ". " + earns + cc + "."];
+    if (!(Number(e.pair_score) >= 100)) out.push(CREDIT_VERSION_UNCONFIRMED);
+    return out;
+  }
   function exhibitLine(e, cls) {
     var row = el("li", cls || null, exhibitName(e));
     var t = exhibitType(e);
-    if (t) row.appendChild(el("span", "k", " · " + t));
+    var cc = creditVersionOf(e);
+    if (t || cc) row.appendChild(el("span", "k", (t ? " · " + t : "") + (cc ? ", through " + cc + ", the credit version of this course" : "")));
     return row;
   }
 
@@ -2071,7 +2098,11 @@
       var side = el("div", "list");
       side.appendChild(el("h4", null, o.listHead || o.listTitle || "CPL for this course"));
       var ul = el("ul");
-      o.exhibits.forEach(function (e) { ul.appendChild(exhibitLine(e)); });
+      o.exhibits.forEach(function (e) {
+        var li = exhibitLine(e);
+        creditVersionWords(e, o.college).forEach(function (s) { li.appendChild(el("span", "cv", s)); });
+        ul.appendChild(li);
+      });
       side.appendChild(ul);
       body.appendChild(side);
     }
@@ -2546,7 +2577,9 @@
       var li = el("li");
       li.appendChild(el("span", "t", exhibitName(e)));
       var t = exhibitType(e);
-      li.appendChild(el("span", "k", (t ? t + " · " : "") + "MAP exhibit " + (e.exhibit || "not on file")));
+      var cc = creditVersionOf(e);
+      li.appendChild(el("span", "k", (t ? t + " · " : "") + "MAP exhibit " + (e.exhibit || "not on file")
+        + (cc ? ", through " + cc + ", the credit version of this course" : "")));
       var ok = EXHIBIT_CODE.test(String(e.exhibit || "").trim());
       var go = el("button", "cplpw-rgo", ok ? "Get credit on this exhibit" : "Get credit (MAP cannot open this exhibit by its code)");
       go.type = "button";
