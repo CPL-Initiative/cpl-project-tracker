@@ -17854,8 +17854,22 @@
   },
   {
    "blurb": "One per session, newest first. **Only the highest-numbered handoff is authoritative** \u2014 the rest are history.",
-   "count": 719,
+   "count": 720,
    "docs": [
+    {
+     "created": "2026-12-03",
+     "governs": [],
+     "n": 771,
+     "path": "docs/session_771_handoff.md",
+     "status": "internal",
+     "tags": [
+      "handoff",
+      "session"
+     ],
+     "title": "Session 771 handoff (from S770 SkyNumbat, 2026-12-03: the doubt overlay, the merge workflow, Butte outlines, fixing main)",
+     "type": null,
+     "updated": "2026-12-03"
+    },
     {
      "created": "2026-12-03",
      "governs": [],
@@ -29694,5 +29708,5 @@
   }
  ],
  "repo": "CPL-Initiative/cpl-project-tracker",
- "total": 1629
+ "total": 1630
 }

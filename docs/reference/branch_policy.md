@@ -279,17 +279,26 @@ it back.
    to test it. `tests/commons_data_main_built_test.py` pins it. Fix on a branch that carries it:
    `git checkout origin/main -- kb/status/collect_hunts.json`.
 2. **Merge right away.** Green CI plus a cobi-cto `Verdict: No blockers on <current head>` merges at once, in arrival
-   order. Never re-merge main into a cleared PR pre-emptively.
+   order, by the COBIx merge workflow (below), never by a session. Never re-merge main into a cleared PR pre-emptively.
 3. **Re-merge main only on a real conflict.** A clean main merge (the PR's own diff unchanged) gets COBIx's automatic
    carry-over clear on the new head; merge on that.
 4. **Wake on COBIx.** COBIx reviews on every PR opened or pushed, usually within minutes. A session watches its open
-   PRs for a new cobi-cto comment and acts as it lands (merge on No blockers, fix on Blockers), never on a timer.
+   PRs for a new cobi-cto comment and acts as it lands (fix on Blockers; on No blockers the workflow merges), never on
+   a timer.
 
 Other generated files checked on 2026-12-03: `library/adopt/adopt_data.json`, `adopt_more.json` and
 `kb/exhibit_cert_links.json` appear only in #4106, beside a change to their builder, so they cause no loop today. A
 generated file that starts appearing in most PRs joins this list the same way.
 
 ## Fast set, full set and the COBIx merge (in session, 2026-12-01)
+
+**Live since 2026-12-03, 11:30 AM PT: the workflow merges, sessions do not.** Sam added `MERGE_BOT_TOKEN` then, and
+`cobix-merge.yml` ran live at 11:31 (`HAS_BOT` true). It sweeps at :07 and :37, after each JS tests run and after each
+cobi-cto comment, and leaves a PR whose mergeable state GitHub still reads as unknown for the next sweep. A session
+does not merge a tracker PR (no `gh api -X PUT .../pulls/N/merge`; it would race the sweep). It posts "Ready for
+COBIx review on <head SHA>" once `test` passes on its head, and names to Sam a cleared PR the workflow holds by design:
+one under `kb/migrations/`, one with funding figures for colleges, or one labeled `hold`. The session-side merge
+permission (#4133, closed) is not needed; if the workflow is down, a person presses Merge.
 
 The ask, in session 2026-12-01 (S759): *"let's get the tracker out of the test-and-restart loop. COBIx now reviews
 every PR's diff as soon as it opens, without waiting for CI. Its No blockers carries over to a new head that only
@@ -315,10 +324,11 @@ push and the full set in the queue; no CI restart for a main-only merge; a red m
   Actions `test` check succeeded on the head; the newest cobi-cto (a User) `<!-- cobix -->` comment, never edited,
   carries one anchored line `Verdict: No blockers on <40-hex>` naming the head or one of the PR's commits the head
   only merged main into (`Verdict: Blockers` or no verdict line holds it); no reviewer's latest review requests
-  changes; no `hold` label; no funding figures for colleges; nothing under `kb/migrations/`, which a session merges
-  by hand ([the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). The sweep skips a draft, and the
-  workflow runs again when a PR leaves draft (`pull_request_target` on `ready_for_review`, which runs main's
-  scripts), so a PR COBIx cleared as a draft merges once it is marked ready (S770: #4134). While main's last full JS tests run is
+  changes; no `hold` label; no funding figures for colleges. A PR under `kb/migrations/` merges the same way, COBIx having
+  read its SQL (Sam, 2026-12-03, 12:59 PM PT; [the safety nets](#data-writes-the-safety-nets-sam-2026-12-01)). The
+  sweep skips a draft, and the workflow runs again when a PR leaves draft (`pull_request_target` on
+  `ready_for_review`, which runs main's scripts), so a PR COBIx cleared as a draft merges once it is marked ready
+  (S770: #4134). While main's last full JS tests run is
   anything but a success, only a `fixes-main` PR merges, and only after a full-mode `test` on its head: `test` and
   all six `lints (N)` shards green. It reads every comment and review page first. **It merges only with `MERGE_BOT_TOKEN`** (a
   person's or an App's token with contents and pull-requests write): a merge with the built-in token starts no

@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 769,
-  "moniker": "SkyKowari",
+  "session": 770,
+  "moniker": "SkyNumbat",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_770_handoff.md",
+  "handoff": "docs/session_771_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,248 +103,16 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-03T15:54:00Z",
+  "written_at": "2026-12-03T20:53:16Z",
   "project": "course",
   "next_step": {
-    "title": "Merge the Kinesiology rulings",
-    "text": "Merge pull request 4127, Sam's fourteen Kinesiology rulings of December 3 and the two course moves off M9026, once its tests pass and the reviewer clears its head; then read the doubt page after main's rebuild, which should list none."
+    "title": "Fix main, then Butte's outlines",
+    "text": "Merge #4136 on its gate, then open the Butte outlines PR (held for a person: a migration) and run Butte's report probe through CI."
   },
   "changes": [
     {
-      "at": "2026-12-03T15:43:00Z",
-      "text": "Sam ruled the fourteen Kinesiology doubt cards: nine stay in Kinesiology and five move to Health under the first aid and CPR rule; two courses moved off M9026 to M1801. The 30 rows are live; the pull request (4127) waits on review."
-    },
-    {
-      "at": "2026-12-03T15:24:00Z",
-      "text": "A card Sam acted on now says so with the date, read from the settled doubt file, the statewide rulings and the exhibit saves (4123)."
-    },
-    {
-      "at": "2026-12-02T22:35:00Z",
-      "text": "Mt. San Antonio's course outlines from the college's own extract are in review (4096): 2,086 outlines with 60,655 objective items; a course with no program record loads with its flag."
-    },
-    {
-      "at": "2026-12-02T22:20:00Z",
-      "text": "The migration runner now keeps the new row on an update (4092), so a guarded update changes its row; the ASL Beginner rename was applied again and reads Elementary American Sign Language 1."
-    },
-    {
-      "at": "2026-12-02T18:10:00Z",
-      "text": "Each Commons card now states what 100 percent means and computes every figure (4085); a figure with no committed source reads not measured yet."
-    },
-    {
-      "at": "2026-12-02T18:00:00Z",
-      "text": "The Kinesiology doubt page reads one set (4086): 14 listed of 18, two courses folded under PH 100 and PH 107, and one settled in Health on Nov 28."
-    },
-    {
-      "at": "2026-12-02T14:18:16Z",
-      "text": "A COR route a person recorded now outranks a census skip (#4074); Long Beach City's route answers with a challenge page instead of its outlines, so it becomes a hunt row."
-    },
-    {
-      "at": "2026-12-02T13:48:01Z",
-      "text": "The outcomes compare ran on main with the openpyxl fix (#4073, run 46894616036): Adult Education reads 74 M-IDs ready and 53 held."
-    },
-    {
-      "at": "2026-12-02T13:43:16Z",
-      "text": "A reread that found nothing new ranks lower and never waits (#4072, PR 20)."
-    },
-    {
-      "at": "2026-12-02T04:29:18Z",
-      "text": "The outcomes compare now runs nightly and after each Course outcomes load, and judges each M-ID (#4069, PR 14)."
-    },
-    {
-      "at": "2026-11-30T00:05:00Z",
-      "text": "eLumen guest reads loaded on a branch: West Valley 1,958 rows, De Anza 3,571, Marin 2,289 (203 outlines with no SLOs or objectives held out), Solano 1,800."
-    },
-    {
-      "at": "2026-11-29T21:00:00Z",
-      "text": "Bakersfield's eLumen outlines were read and loaded: 1,579 outlines, 3,110 outcome rows. 617 score 30 and load with their flag; the 3 hard stops stay out."
-    },
-    {
-      "at": "2026-11-29T18:30:00Z",
-      "text": "The Los Angeles district's public outline library was read and loaded: 9,833 outlines, 19,187 outcome rows at 9 colleges, each scored. College-course pairs with outcomes rose from 28,470 to 37,712."
-    },
-    {
-      "at": "2026-11-29T17:00:00Z",
-      "text": "COR still needed replaces the blocked outlines list: every college sits in one group by what its course outline of record needs."
-    },
-    {
-      "at": "2026-11-26T01:55Z",
-      "text": "The Honors mint plan was redrawn on the current M-IDs: one pair left (FTVM M10AS and M10AF, both retired by the stray-code re-mint), so 128 Honors M-IDs are ready to mint, and the step-2 rows already applied stay pinned to the plan that wrote them."
-    },
-    {
-      "at": "2026-11-25T06:24Z",
-      "text": "The adapt gather published: none of the 34 merged M-IDs keeps its own member list, and PEDS M1029 holds 293 local courses at 0 to 4 units."
-    },
-    {
-      "at": "2026-11-25T09:40Z",
-      "text": "A Commons card's title folds the page to a trail, CPL Commons: all cards and the card, with that card in full and Open the full list."
-    },
-    {
-      "at": "2026-11-24T21:12Z",
-      "text": "Each band whose common subject is in doubt says why in one line; Cabrillo KIN 38A moved to KINE M1344 Yoga, Beginning."
-    },
-    {
-      "at": "2026-11-24T22:29Z",
-      "text": "Courses ticked under a common course move together, choosing a common subject with its minimum qualifications list and then a common course with its description and units."
-    },
-    {
-      "at": "2026-11-24T23:32Z",
-      "text": "The selected course opens a bottom bar of tabs under the list: Course, Move, Its common course, Catalog and History; every table in it sorts, filters and resizes."
-    },
-    {
-      "at": "2026-11-24T19:05:00Z",
-      "text": "The Courses List's doubt job is now Common subject in doubt: every common subject in both lists with its code, Accept on each band, and a Local subject column."
-    },
-    {
-      "at": "2026-11-23T09:37:00Z",
-      "text": "City College of San Francisco's outlines were read again in four parts: learning outcomes for 3 more courses were loaded, and the other 1,416 matched the rows already live."
-    },
-    {
-      "at": "2026-11-23T07:04:00Z",
-      "text": "The four Peralta colleges' course outlines were loaded: 3,731 rows at Laney, Merritt, College of Alameda and Berkeley City, learning outcomes and objectives for each course, after the load set aside label lines and curriculum-system notes."
-    },
-    {
-      "at": "2026-11-22T14:07:00Z",
-      "text": "The four Peralta colleges' outline pages are being read, 1,869 pages in five parts, after a 12-page trial counted 11 of 12. Each page is read for its outcomes alone."
-    },
-    {
-      "at": "2026-11-22T12:52:00Z",
-      "text": "San Diego College of Continuing Education's course outlines were read and loaded: objectives for 198 courses (1,860 in all), from 199 outline pages, every one read. Six learning outcome rows read field labels and wait for a fix."
-    },
-    {
-      "at": "2026-11-22T11:44:00Z",
-      "text": "City College of San Francisco's outline check was refreshed by a free 12-page trial, 12 of 12 right, so its next outline read can run."
-    },
-    {
-      "at": "2026-11-21T16:41:00Z",
-      "text": "Irvine Valley's course outlines were read and loaded: learning outcomes for 864 courses (2,639 in all) and objectives for 868 courses (6,695 in all), from 868 outline pages, every one read."
-    },
-    {
-      "at": "2026-11-21T03:45:00Z",
-      "text": "The first record of the pile mint is applied: LSKL M9004 Supervised Tutoring, 90 noncredit courses at 80 colleges, insert only, with a receipt that undoes it."
-    },
-    {
-      "at": "2026-11-21T03:10:00Z",
-      "text": "The pile mint now mints only where a route is right 98 times in 100 on courses whose answer is already held. Under that rule it plans nothing on its own; the 572-record plan was not applied."
-    },
-    {
-      "at": "2026-11-21T02:00:00Z",
-      "text": "Special and selected topics are flagged not applicable, as independent study is: 584 courses left the Needs an M-ID pile, which read 1,909."
-    },
-    {
-      "at": "2026-11-21T00:28:00Z",
-      "text": "A dry run planned the mint for the Needs an M-ID pile and applied nothing: 572 records planned, 944 courses held for want of a common subject code, 4 held for Assign as duplicates of an M-ID."
-    },
-    {
-      "at": "2026-11-21T00:26:00Z",
-      "text": "The pile opens on the exhibit links of each course's closest M-ID, counted through the build's folds, and the closest M-ID file rebuilds in the daily build when an input changed."
-    },
-    {
-      "at": "2026-11-20T23:52:00Z",
-      "text": "The daily build places a course assigned from outside the identity file with its subject, credit status and TOP (0 of 12 to 12 of 12 in the dry run), and 15 courses the identity file already held now list under their M-IDs; the pile reads 2,493 after the next daily build."
-    },
-    {
-      "at": "2026-11-20T20:50:00Z",
-      "text": "The Courses List's two gap lists are one, Needs an M-ID: 2,508 courses with no M-ID, no C-ID and no CCN. A Closest M-ID column suggests a common course for each, with a confidence measured on 6,000 known courses (a score of 0.75 or more was right 93% of the time); 82 of the 2,508 score that high, so most need new M-IDs."
-    },
-    {
-      "at": "2026-11-20T20:10:00Z",
-      "text": "Every hand-over box takes a note, and a signed-in reviewer sees each thing handed over by name. Sam handed over 3 catalog links, 8 pasted catalog descriptions and 7 term reports; the change that files the 12 still-taught courses as answered is under review."
-    },
-    {
-      "at": "2026-11-20T18:44:00Z",
-      "text": "Hand it over in place, slice 1: each of the 12 still-taught courses on the CPL Commons opens a panel that takes a dropped outline, a link to try or the pasted data, under a reviewer's own sign-in. The file is private, and the page shows counts of what was handed over."
-    },
-    {
-      "at": "2026-11-20T17:00:00Z",
-      "text": "Sam set two rules for the course cards. Courses and programs a college no longer offers will be set aside, strictly at first, once term reports from Spring 2026 back to Fall 2024 and a catalog check exist; nothing is set aside yet. And a course or a college will open in a side panel where a person can drop a file, try a link or paste the data. A one-college course card counts as done, flagged."
-    },
-    {
-      "at": "2026-11-18T21:03:44Z",
-      "text": "Rules G and M now run last when the waiting course cards are scored, with an apply that keeps an undo for each rule (PR 3513). Nothing is applied yet: rule G would accept 166 cards, and the 47 Music to Commercial Music moves wait for a renumbering."
-    },
-    {
-      "at": "2026-11-18T19:46:55Z",
-      "text": "Merged, retired, inactive and not applicable course cards are flagged and kept, never deleted, and leave the counts, waiting piles and to-do lists (PR 3519, Sam's rule of Nov 17). 3,357 cards are inactive; 1,116 of them leave the counts, and 3 that a person reviewed stay counted."
-    },
-    {
-      "at": "2026-11-17T23:01:00Z",
-      "text": "In CPL Pathways a course matched by its Program Course File id no longer shows as a catalog addition (PR 3469); 617 course mentions at 15 colleges were affected."
-    },
-    {
-      "at": "2026-11-16T18:30:00Z",
-      "text": "The six regrouping cases from the course-outcome comparison are settled. Two were applied earlier (FIRE M1274 into FIRE 130 X, and the BUSI M1228 split), and Sam's rulings keep the other four as they are, so nothing waits to apply."
-    },
-    {
-      "at": "2026-11-15T22:35:00Z",
-      "text": "The Commons Curation ETA, drafted for the top of CPL Commons, gives the common courses a pace from the fall of their remaining cards, people's share counted only where a confirmation lowered it. It is live (PR 3375)."
-    },
-    {
-      "at": "2026-11-15T07:31:00Z",
-      "text": "The Honors step 2 plan merged: 382 rows, 380 to write, 129 mints and 179 rows with the mint held. Nothing is applied; the apply waits on a permission the session did not have."
-    },
-    {
-      "at": "2026-11-15T03:28:00Z",
-      "text": "Honors step 2 was redrawn on anchors: 382 rows, 282 of them with a base plus H mint, 37 held, and 169 clusters named as split candidates. Nothing is applied."
-    },
-    {
-      "at": "2026-11-15T02:34:00Z",
-      "text": "The Honors field's follow-ups merged: the hold covers every base of a list value, the worklist fails closed, and the daily summary counts joined pairs."
-    },
-    {
-      "at": "2026-11-14T18:44:02Z",
-      "text": "Honors step 1 applied: HUMA M10ME is the Honors course of HUMA M1110 and LIBR M10CJ of LIBR M1040, and the two base titles carry the S652 stamp. A rollback file undoes it."
-    },
-    {
-      "at": "2026-11-14T18:07:39Z",
-      "text": "The honors_of field is built: the curation apply carries it, a fold that would join an Honors course to its base is refused, and no M-ID is minted with an H number by the allocator."
-    },
-    {
-      "at": "2026-11-14T15:21:00Z",
-      "text": "A follow-up migration keeps the titles World Religions and Media & Information Literacy and holds each Honors pair apart with a dismissal row, so the matcher does not propose them again."
-    },
-    {
-      "at": "2026-11-14T15:07:00Z",
-      "text": "The two bot rows that folded MiraCosta's Honors courses into HUMA M1110 and LIBR M1040 were deleted on Sam's word (Sheet 197 card 2); the receipt keeps both rows."
-    },
-    {
-      "at": "2026-11-14T14:37:00Z",
-      "text": "Sam answered the Honors cards on Sheet 197: delete the two bot rows; Honors M-IDs numbered base plus H with a two-way equivalence; the field first, then rows for all 508 pairs."
-    },
-    {
-      "at": "2026-11-14T13:49:00Z",
-      "text": "The daily run rebuilt the adoption lists from the new map: the statewide could-adopt count reads 115 (was 114), and five fire and nursing credentials show fewer colleges that could adopt them."
-    },
-    {
-      "at": "2026-11-14T13:40:00Z",
-      "text": "The 625 held identities entries were dropped on Sam's word, 2,941 to 2,316; no articulation record names any of them. The receipt keeps each entry whole."
-    },
-    {
-      "at": "2026-11-25T00:44Z",
-      "text": "Gather: a view of Courses and Programs that finds common courses and local courses by their words and saves them into one common course, each save undoable."
-    },
-    {
-      "at": "2026-11-25T02:35Z",
-      "text": "Gather saves named filters the team opens from their own address; a reviewer changes or retires only their own."
-    },
-    {
-      "at": "2026-11-25T03:00Z",
-      "text": "The Courses List carries Rows: Common courses, one row each, or Local courses under their common course."
-    },
-    {
-      "at": "2026-11-25T03:04Z",
-      "text": "The adapt gather saved: 34 common courses merge and 133 local courses move into PEDS M1029, each row undoable."
-    },
-    {
-      "at": "2026-11-25T08:25Z",
-      "text": "A Commons card's title opens that card's own list."
-    },
-    {
-      "at": "2026-11-25T11:21Z",
-      "text": "A Needs you link folds the Commons page to the card holding its item, and a ruling saved on a card in doubt takes it off the in-doubt count at once."
-    },
-    {
-      "at": "2026-11-25T11:56Z",
-      "text": "The folded card sits under its own heading, card titles meet the 24 pixel target, and a wrapped quick link keeps its bullet on its first line."
+      "at": "2026-12-03T21:05:00Z",
+      "text": "S770: the doubt row and Courses card read Sam's rulings live (#4132); Butte outlines and SBCC's misfiled ART B38 on claude/butte-outlines, pushed"
     }
   ]
 }

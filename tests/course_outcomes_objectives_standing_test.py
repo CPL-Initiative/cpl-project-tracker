@@ -56,7 +56,7 @@ def trial_pages(system):
             if not (os.path.exists(txt) and os.path.exists(page)):
                 continue
             got = read.parse_page(gzip.open(page, "rt").read(), open(txt).read(), sys_, row.get("report"))
-            out.append((os.path.basename(folder), row["code"], {**got, "report": row.get("report")}))
+            out.append((os.path.basename(folder), row["code"], {**got, "report": row.get("report"), "text": open(txt).read()}))
     return out
 
 
@@ -110,9 +110,16 @@ def _():
     assert len(pages) >= 12, len(pages)
     with_slos = [(t, c, g) for t, c, g in pages if has_slos(g)]
     assert len(with_slos) >= 9, len(with_slos)
-    miss = [(t, c) for t, c, g in with_slos if not g["objectives"]]
+    # A miss is a page that prints an objectives heading of its own and files none. Long Beach City's COSS 272 and
+    # LING 1 (trial 47111209599, #4118) print only the section title "Student Learning Outcomes & Course
+    # Objectives" with SLOs under it and no objectives list: nothing to file (S770, fixing main).
+    miss = [(t, c) for t, c, g in with_slos if not g["objectives"] and OBJ_HEADING.search(g["text"])]
     assert not miss, miss
+    assert sum(1 for t, c, g in with_slos if g["objectives"]) >= 9, "fewer than 9 CourseLeaf pages file objectives"
     assert read.OBJECTIVES_BY_SYSTEM["courseleaf"]["printed"] is True
+
+
+OBJ_HEADING = re.compile(r"^[ \t]*(course |measurable |specific )*objectives[ \t]*:?[ \t]*$", re.I | re.M)
 
 
 @check("eLumen (pinned trials): objectives are filed exactly where the visible text prints a heading, never from source")
