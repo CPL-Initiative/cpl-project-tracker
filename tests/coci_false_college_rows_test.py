@@ -82,6 +82,19 @@ def main():
          gen.drop_false_college_rows({"CCC000000001": [ent(0, "A 1", "A"), ent(1, "A 1", "A")]}, {}, {},
                                      COLLEGES, set())["dropped"] == []),
     ]
+    # An unreadable previous queue says so, rather than resetting first_seen in silence.
+    import contextlib
+    import io
+    with open(os.path.join(tmp, gen.FALSE_CN_QUEUE), "w", encoding="utf-8") as f:
+        f.write("{not json")
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        q3 = gen.write_false_college_queue(tmp, out, today="2026-12-17")
+    checks.append(("an unreadable previous queue prints a warning naming the file and the reset",
+                   gen.FALSE_CN_QUEUE in buf.getvalue() and "reset" in buf.getvalue()
+                   and q3["unlisted_pairs"][0]["first_seen"] == "2026-12-17"))
+    os.remove(os.path.join(tmp, gen.FALSE_CN_QUEUE))          # restore the dated queue for the hunt check
+    gen.write_false_college_queue(tmp, out, today="2026-12-03")
     # ⭐ The unlisted pair becomes a hunt row for COBIx, rechecked seven days after it was first seen.
     import importlib.util
     spec = importlib.util.spec_from_file_location("collect_hunts", os.path.join(ROOT, "kb", "_collect_hunts.py"))
