@@ -301,10 +301,24 @@
     var L = CM.live || D.live || {}, LC = L.basis === "live" && L.state === "read" && L.colleges ? L.colleges : null;
     function none(c) { var r = LC && LC[String(c.id)], o = r && r.outcomes; return !!r && !(o && (o.slo_courses_on_active || o.objective_courses_on_active)); }
     var nothing = LC ? CM.colleges.filter(none).map(function (c) { return { slug: X.slugOf(c), name: c.name }; }).sort(function (a, b) { return a.name.localeCompare(b.name); }) : null;
+    /* Each college's programs on one named base (spec 4.1, d-data-collection-two-bases-s648): the live read's Active
+       programs and Active programs with a complete record where the live count holds the college; otherwise the figure
+       it has, labeled with its base and the day its data carries. */
+    function asOf(st) { var ms = stampMs(st); return ms == null ? "date TBA" : shortDay(ptDay(ms)); }
+    var liveDay = asOf(L.read_at), censusAt = (D.census_live && D.census_live.at) || "";
+    function progBase(c) {
+      var r = LC && LC[String(c.id)], lp = r && r.programs, lr = r && r.records;
+      if (lp && typeof lp.active === "number" && lr && typeof lr.active_passing === "number")
+        return { n: lp.active, pass: lr.active_passing, base: "live", label: "live read, " + liveDay };
+      if (c.census_programs != null)
+        return { n: c.census_programs, pass: c.census_passing, base: "census", label: "gap census, as of " + asOf((c.census_basis && c.census_basis.at) || censusAt) };
+      return { n: c.programs, pass: c.passing, base: "read", label: "catalog read, as of " + asOf(c.read_at) };
+    }
     var rows = CM.colleges.map(function (c) {
-      var pr = c.census_programs != null ? { n: c.census_programs, pass: c.census_passing } : { n: c.programs, pass: c.passing };
+      var pr = progBase(c);
       return { slug: X.slugOf(c), name: c.name, catalog: X.catalogState(CM, c), outline: X.outlineState(CM, c), nothing: LC ? none(c) : false,
-        fix: X.stuckFix(c, "catalogs"), year: c.catalog_year || "", programs: pr.n, passing: pr.pass, gap: pr.n != null && pr.pass != null ? pr.n - pr.pass : null };
+        fix: X.stuckFix(c, "catalogs"), year: c.catalog_year || "", programs: pr.n, passing: pr.pass, gap: pr.n != null && pr.pass != null ? pr.n - pr.pass : null,
+        progBase: pr.base, progLabel: pr.label };
     }).sort(function (a, b) { return a.name.localeCompare(b.name); });
     return { all: all, catalogs: line("catalogs"), outlines: line("outlines"), catalogsEta: collectEta.doneN, top: best, moved: moved, nothing: nothing, rows: rows,
       notRead: CM.colleges.filter(function (c) { return !c.harvested; }).map(function (c) { return { slug: X.slugOf(c), name: c.name }; }) };
@@ -3407,7 +3421,9 @@
     if (!c) return null;
     var kids = [el("strong", { text: c.name + ": " })];
     if (tab === "catalogs") kids.push("catalog " + stateWords(c.catalog) + (c.fix ? " (" + c.fix + ")" : "") + (c.year ? "; catalog year " + c.year : "") + ". ");
-    else if (tab === "programs") kids.push(c.programs == null ? "programs TBA. " : fmt(c.passing) + " of " + fmt(c.programs) + " programs pass; " + fmt(c.gap) + " still to pass. ");
+    else if (tab === "programs") kids.push(c.programs == null ? "programs TBA. " : c.progBase === "live"
+      ? fmt(c.passing) + " of " + fmt(c.programs) + " Active programs complete (" + c.progLabel + "); " + fmt(c.gap) + " not complete yet. "
+      : fmt(c.passing) + " of " + fmt(c.programs) + " programs pass (" + c.progLabel + "); " + fmt(c.gap) + " still to pass. ");
     else if (tab === "outlines") kids.push("course outlines " + stateWords(c.outline) + (c.nothing ? "; nothing loaded yet" : "") + ". ");
     else kids.push("catalog " + stateWords(c.catalog) + "; course outlines " + stateWords(c.outline) + ". ");
     kids.push(a("#collect/college/" + c.slug, "Open " + c.name + " on College Data Collection"));
@@ -3439,15 +3455,17 @@
     if (o.method && o.method.length) { var m = more(o.method); kids.push(m.button, m.body); }
     return kids;
   }
+  /* The column names its base: the live read's Active programs complete; a cell on another base says its own. */
+  var BAR_PROG_COL = "Active programs complete, live read";
   function barCollegesPanel(M) {
     var C = M.cdc;
     if (!C) return [p(["TBA: College Data Collection's own lists could not be loaded on this page."])];
     var pick = barCollege(M), rows = pick ? [pick] : C.rows;
     return [p([fmt(rows.length) + " of " + plural(C.all, "college and campus", "colleges and campuses") + (pick ? "" : ", each with its catalog and course outline state") + ". A name opens its College Data Collection panel."], "cmf-cbar-lead"),
-      barTable("Colleges, their catalogs and course outlines", [["College", "34%"], ["Catalog", "22%"], ["Course outlines", "22%"], ["Programs passing", "22%"]],
+      barTable("Colleges, their catalogs and course outlines", [["College", "34%"], ["Catalog", "22%"], ["Course outlines", "22%"], [BAR_PROG_COL, "22%"]],
         rows.map(function (r) {
           return el("tr", { "data-college": r.slug }, [el("th", { scope: "row" }, [a("#collect/college/" + r.slug, r.name)]), el("td", { text: stateWords(r.catalog) }),
-            el("td", { text: stateWords(r.outline) + (r.nothing ? "; nothing loaded" : "") }), el("td", { text: r.programs == null ? "TBA" : fmt(r.passing) + " of " + fmt(r.programs) })]);
+            el("td", { text: stateWords(r.outline) + (r.nothing ? "; nothing loaded" : "") }), el("td", { "data-base": r.progBase, text: r.programs == null ? "TBA" : fmt(r.passing) + " of " + fmt(r.programs) + (r.progBase === "live" ? "" : " (" + r.progLabel + ")") })]);
         }))];
   }
   function barSourcesPanel(M) {
@@ -4512,7 +4530,7 @@
     exhibitsNow: exhibitsNow, crNow: crNow, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, barAddress: barAddress, barNeeds: barNeeds, barFigures: barFigures, redrawBar: redrawBar,
-    BAR_TABS: BAR_TABS, BAR_LINES: BAR_LINES, BAR_H: BAR_H, BAR_FROM_CARD: BAR_FROM_CARD, CBAR: CBAR };
+    BAR_TABS: BAR_TABS, BAR_LINES: BAR_LINES, BAR_H: BAR_H, BAR_FROM_CARD: BAR_FROM_CARD, CBAR: CBAR, BAR_PROG_COL: BAR_PROG_COL };
   /* scripts/build_priority_items.js writes kb/status/priority_items.json from this same code on main (COBIx, Dec 2). */
   window.CPL_COMMONS_FRONT.jobCard = jobCard;
   window.CPL_COMMONS_FRONT.PILLARS = PILLARS;
