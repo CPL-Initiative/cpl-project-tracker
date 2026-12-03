@@ -1,0 +1,623 @@
+{
+ "college": "Cabrillo College",
+ "control_number": "06362",
+ "shape": "degree",
+ "title": "Nursing",
+ "award": "A.S. Degree",
+ "source_url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/nursing-2-0-associate-of-science-a-s-fall-2027",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 9668,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 9668,
+    "output_tokens": 4305,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 4305,
+  "output_tokens_details": {
+   "thinking_tokens": 1202
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.12477,
+ "ms": 32692,
+ "seconds": 33.6,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 10,
+   "share": 0.0,
+   "missing": [
+    "N12",
+    "N16",
+    "N17",
+    "N22",
+    "N26",
+    "N27",
+    "N32",
+    "N37",
+    "N42",
+    "N47"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 37,
+   "codes": [
+    "ALH101",
+    "ANTHR2",
+    "ANTHR2H",
+    "BIO4",
+    "BIO5",
+    "BIO6",
+    "COMM2",
+    "COMMC1000",
+    "COMMC1000H",
+    "ENGLC1000",
+    "ENGLC1000H",
+    "ESL1A",
+    "N109A",
+    "N109B",
+    "N109C",
+    "N109D",
+    "NURS101",
+    "NURS11",
+    "NURS13",
+    "NURS15",
+    "NURS18",
+    "NURS21",
+    "NURS23",
+    "NURS25",
+    "NURS28",
+    "NURS31",
+    "NURS33",
+    "NURS35",
+    "NURS38",
+    "NURS41",
+    "NURS43",
+    "NURS45",
+    "NURS48",
+    "PSYCC1000",
+    "PSYCH1H",
+    "SOC2",
+    "SOC2H"
+   ],
+   "flagged": [
+    "ALH101",
+    "ANTHR2",
+    "ANTHR2H",
+    "BIO4",
+    "BIO5",
+    "BIO6",
+    "COMM2",
+    "COMMC1000",
+    "COMMC1000H",
+    "ENGLC1000",
+    "ENGLC1000H",
+    "ESL1A",
+    "N109A",
+    "N109B",
+    "N109C",
+    "N109D",
+    "NURS101",
+    "NURS11",
+    "NURS13",
+    "NURS15",
+    "NURS18",
+    "NURS21",
+    "NURS23",
+    "NURS25",
+    "NURS28",
+    "NURS31",
+    "NURS33",
+    "NURS35",
+    "NURS38",
+    "NURS41",
+    "NURS43",
+    "NURS45",
+    "NURS48",
+    "PSYCC1000",
+    "PSYCH1H",
+    "SOC2",
+    "SOC2H"
+   ],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    85.0,
+    85.0
+   ],
+   "stated": [
+    70.0,
+    70.0
+   ],
+   "against": "degree",
+   "ge": [
+    21.0,
+    21.0
+   ],
+   "why": [
+    "the blocks and general education sum to 85.0-85.0; the catalog prints 70.0-70.0 for the degree"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 4,
+   "courses": 0,
+   "count": 4,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "read"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Nursing 2.0 - Associate of Science (A.S.)",
+   "measure": "units",
+   "total_units": {
+    "min": null,
+    "max": null
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "Cabrillo College General Education",
+   "degree_total": {
+    "min": 70,
+    "max": 70
+   },
+   "ge_units": {
+    "min": 21,
+    "max": 21
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Manage clinical conditions across the healthcare spectrum.",
+    "Advocate and express concern for patients, families, communities, and self.",
+    "Manage patient safety issues, including intended consequences, unintended consequences, and hazard prevention in clinical situations.",
+    "Provide clinical and ethical leadership, communicate effectively in clinical situations, and promote collaboration."
+   ],
+   "careers": [
+    "nursing"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Biology Prerequisite",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 12,
+     "max": 12
+    },
+    "courses": [
+     {
+      "code": "BIO4",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO5",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "BIO6",
+      "units": 4,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "English Prerequisite",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "ENGLC1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ENGLC1000H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ESL1A",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Required",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 40,
+     "max": 40
+    },
+    "courses": [
+     {
+      "code": "NURS11",
+      "units": 7,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS13",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS15",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS18",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS21",
+      "units": 7,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS23",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS25",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS28",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS31",
+      "units": 8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS33",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS35",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS38",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS41",
+      "units": 8,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS43",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS45",
+      "units": 0.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS48",
+      "units": 1.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Communication Requirement",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "COMMC1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "COMMC1000H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "COMM2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Psychology Requirement",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "PSYCC1000",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "PSYCH1H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Sociology or Anthropology Requirement",
+    "rule": "choose_units",
+    "minimum": 3,
+    "option_group": null,
+    "stated": {
+     "min": 3,
+     "max": 3
+    },
+    "courses": [
+     {
+      "code": "SOC2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "SOC2H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     },
+     {
+      "code": "ANTHR2",
+      "units": 3,
+      "units_max": null,
+      "alternatives": [
+       {
+        "code": "ANTHR2H",
+        "units": 3,
+        "catalog_addition": true
+       }
+      ],
+      "catalog_addition": true
+     }
+    ]
+   },
+   {
+    "name": "Nursing Electives (not required for nursing degree)",
+    "rule": "recommended",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 0,
+     "max": 0
+    },
+    "courses": [
+     {
+      "code": "ALH101",
+      "units": 2,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "NURS101",
+      "units": 1,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "N109A",
+      "units": 1,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "N109B",
+      "units": 1,
+      "units_max": 2,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "N109C",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     },
+     {
+      "code": "N109D",
+      "units": 1,
+      "units_max": 3,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "N 12",
+    "why": "not in the text; curriculum now lists NURS11-NURS48 courses"
+   },
+   {
+    "code": "N 16",
+    "why": "not in the text; curriculum now lists NURS11-NURS48 courses"
+   },
+   {
+    "code": "N 17",
+    "why": "not in the text; curriculum now lists NURS11-NURS48 courses"
+   },
+   {
+    "code": "N 22",
+    "why": "not in the text; curriculum now lists NURS11-NURS48 courses"
+   },
+   {
+    "code": "N 26",
+    "why": "not in the text; curriculum now lists NURS11-NURS48 courses"
+   },
+   {
+    "code": "N 27",
+    "why": "not in the text; curriculum now lists NURS11-NURS48 courses"
+   },
+   {
+    "code": "N 32",
+    "why": "not in the text; curriculum now lists NURS11-NURS48 courses"
+   },
+   {
+    "code": "N 37",
+    "why": "not in the text; curriculum now lists NURS11-NURS48 courses"
+   },
+   {
+    "code": "N 42",
+    "why": "not in the text; curriculum now lists NURS11-NURS48 courses"
+   },
+   {
+    "code": "N 47",
+    "why": "not in the text; curriculum now lists NURS11-NURS48 courses"
+   }
+  ],
+  "notes": [
+   "None of the closed-list courses (N 12 ... N 47) appear in this 2026-2027 'Nursing 2.0' page; the catalog uses a new NURS course set, all recorded as catalog additions. Reviewer should confirm the closed list matches this redesigned program.",
+   "Degree total 70 recorded from 'Complete the following number of credits: 70' (includes 21 units of Cabrillo College General Education). total_units left null: the description says 'at least 64 units required by the major' but prints no major total as such; the block totals (Program Prerequisites 15 + Required 40 + Additional Program Graduation Requirements 9) sum to 64.",
+   "Parent headings 'Program Prerequisites' (15 credits, containing Biology 12 and English 3) and 'Additional Program Graduation Requirements' (9 credits, containing Communication, Psychology, and Sociology or Anthropology, 3 each) are recorded through their sub-blocks. The page notes these prerequisite and graduation courses may also satisfy general education areas.",
+   "Honors versions (ENGLC1000H, COMMC1000H, PSYCH1H, SOC2H, ANTHR2H) recorded as alternatives to their non-honors counterparts.",
+   "Chemistry courses CHEM30A, CHEM32, CHEM3 and 3L are named only as department-recommended options to meet the BIO5/BIO6 chemistry prerequisite; not placed in any block.",
+   "Nursing Electives block is labeled 'not required for nursing degree' with 0 credits; recorded as recommended.",
+   "Science prerequisites (BIO4, BIO5, BIO6) require a combined GPA of 2.5 and completion within six years of application.",
+   "Careers: only 'nursing' (the profession) is named; the text also mentions NCLEX-RN licensure eligibility."
+  ]
+ },
+ "extracted_run": "47076021007",
+ "catalog_year": "2026-2027"
+}

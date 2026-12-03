@@ -939,12 +939,33 @@
   "title": "Cosmetology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "COS301",
+   "COS302",
+   "COS303",
+   "COS304"
+  ],
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31731",
+   "title": "Cosmetology - Associate in Science",
+   "h1": "Cosmetology - Associate in Science",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "as",
+    "section_line": "cosmetology - associate in science",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 4,
-  "text_chars": 0
+  "text_chars": 4137,
+  "text_truncated": false
  },
  {
   "control_number": "05900",
@@ -3108,12 +3129,33 @@
   "title": "Cosmetology",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "COS301",
+   "COS302",
+   "COS303",
+   "COS304"
+  ],
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31732",
+   "title": "Cosmetology - Certificate of Achievement",
+   "h1": "Cosmetology - Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "cosmetology - certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 4,
-  "text_chars": 0
+  "text_chars": 4137,
+  "text_truncated": false
  },
  {
   "control_number": "19935",
@@ -3677,12 +3719,40 @@
   "title": "Kinesiology",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.244,
+  "codes_found": [
+   "ATH106",
+   "BIOL124",
+   "BIOL125",
+   "FSN110",
+   "HED100",
+   "KIN100",
+   "KIN129",
+   "PE106",
+   "REC101",
+   "REC105",
+   "REC107"
+  ],
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30997",
+   "title": "Kinesiology - Associate in Arts",
+   "h1": "Kinesiology - Associate in Arts",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "kinesiology - associate in arts",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 45,
-  "text_chars": 0
+  "text_chars": 9887,
+  "text_truncated": false
  },
  {
   "control_number": "31713",
@@ -5382,12 +5452,28 @@
   "title": "Personal Care Attendant",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31784",
+   "title": "Personal Care Attendant - Certificate of Completion",
+   "h1": "Personal Care Attendant - Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "personal care attendant - certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 7027,
+  "text_truncated": false
  },
  {
   "control_number": "43636",
@@ -5744,12 +5830,29 @@
   "title": "Advanced English Language Development",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.385,
+  "codes_found": [
+   "ELDN7503",
+   "ELDN7512",
+   "ELDN7513",
+   "ELDN7523",
+   "ELDN7533"
+  ],
+  "source": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31406",
+   "title": "Advanced English Language Development - Certificate of Accomplishment",
+   "h1": "Advanced English Language Development - Certificate of Accomplishment",
+   "text_from": "innerText",
+   "label": {
+    "award": null,
+    "title": null
+   },
+   "round": "item1-2026-12-02"
+  },
   "listed": 13,
-  "text_chars": 0
+  "text_chars": 8220,
+  "text_truncated": false
  },
  {
   "control_number": "44658",

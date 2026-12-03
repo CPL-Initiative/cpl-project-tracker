@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 127,
+  "rows": 140,
   "by_area": {
-   "exhibits": 81,
+   "exhibits": 82,
    "subjects": 3,
    "common_crs": 2,
-   "courses": 10,
-   "programs": 25,
+   "courses": 12,
+   "programs": 35,
    "skyview": 4,
    "library": 2
   },
@@ -3589,16 +3589,16 @@
    "key": "hunt-programs-unlanded-item1-paid-read",
    "kind": "programs_unlanded_branch",
    "college": null,
-   "source": "Branch claude/s765-item1-paid-read",
-   "reason": "the 233-pin paid read runs as 35 sequential dispatches from claude/s765-item1-paid-read; its records reach main in a records PR opened after #4094 merges. It leaves when the records PR lands",
+   "source": "Item 1's paid read: one branch per college, claude/s768n-item1-<slug>, from main",
+   "reason": "Each college takes a free capture, then a paid read of the pinned programs its capture_preview.json lists under would_extract, then step=load. 39 records at six colleges are live (19,172 to 19,211) and land in #4115. A second land PR is owed for the 12:12Z firing's reads: Mt. San Antonio 22161 (load 47110736784) and Santa Ana 10565, 24362, 32272 and 43223 (load 47110744898) and San Diego City 39358 (load 47110740951) are live with receipts on their branches. Six more free captures were started at 12:45Z on 2026-12-03 and 14 colleges are not started. It leaves when every item 1 college is read and its land PR merges",
    "examples": [
-    "run 46984555809 (Allan Hancock, 20 programs; in its Capture step since 2:24 PM PT)",
-    "branch head still 7fde5e39 with no records",
-    "the 34 dispatches not yet started (Antelope Valley 35323/44807, Bakersfield 9, College of Marin 29)"
+    "landed in #4115: Bakersfield 9, Victor Valley 14, Napa Valley 2, Cabrillo 6, Fresno City 3, Allan Hancock 5",
+    "live, land PR owed: Mt. San Antonio 1, Santa Ana 4, San Diego City 4 (39358 and three older filed records, 22333, 22352 and 38732) (branches claude/s768n-item1-mtsac, -santaana, -sandiegocity)",
+    "captures to read: Foothill 47108610400, Moreno Valley 47108620916, Orange Coast 47108631374, Imperial Valley 47108642130, Cuesta 47108653735, San Diego Miramar 47108664389"
    ],
    "found_on": "2026-12-02",
-   "owner": "Sky (Programs)",
-   "recheck_on": "2026-12-03",
+   "owner": "The CPL queue (nightly)",
+   "recheck_on": "2026-12-04",
    "frees": {
     "n": 0,
     "what": "programs (not counted)"
@@ -4024,12 +4024,385 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-i1read-marin-pins-untried",
+   "key": "hunt-programs-i1read-marin-pins-untried",
+   "kind": "programs_item1_pin_untried",
+   "college": "College of Marin",
+   "source": "Item 1 pins, free capture 47055519287",
+   "reason": "The capture's site_pins is null on Marin's eLumen catalog, so none of its 29 item 1 pins was tried. A reader fault until shown otherwise. It leaves when a capture tries the pins.",
+   "examples": [
+    "03367",
+    "03368",
+    "21959"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 29,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-i1read-sanjosecity-no-text",
+   "key": "hunt-programs-i1read-sanjosecity-no-text",
+   "kind": "programs_item1_pin_no_text",
+   "college": "San Jose City College",
+   "source": "Item 1 pins, capture 47055541453 and read 47059694973",
+   "reason": "13 pinned programs gave no text: 12 pins did not bind, and 18738 is listed under would_extract yet the read refused it as not_found ($0).",
+   "examples": [
+    "06200",
+    "08863",
+    "18738"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 13,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-i1read-pins-no-text",
+   "key": "hunt-programs-i1read-pins-no-text",
+   "kind": "programs_item1_pin_no_text",
+   "college": null,
+   "source": "Item 1 pins at Allan Hancock, Bakersfield, Victor Valley and Napa Valley (captures 47057203039, 47055557095, 47055534705, 47055572426)",
+   "reason": "Pinned programs whose page gave no course list or whose pin did not bind, so the paid read had nothing to send. The count at the first captures was 25; Hancock's later capture sent 7.",
+   "examples": [
+    "Allan Hancock 05844",
+    "Napa Valley 19942 (listed_twice with 03685)",
+    "Victor Valley 04942"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 0,
+    "what": "programs (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-i1read-fresno-price-refusals",
+   "key": "hunt-programs-i1read-fresno-price-refusals",
+   "kind": "programs_item1_price_refusal",
+   "college": "Fresno City College",
+   "source": "Item 1 paid read 47076892984 (sources_from the free capture)",
+   "reason": "5 of 8 programs that capture_preview.json lists under would_extract are refused at the price step: 'no text in the capture (not_found)'. Each pinned heading prints 'Formerly' and the program's earlier title, which the heading rule refuses; the same fault as San Jose City 18738. A reader fault.",
+   "examples": [
+    "13639 Child Development - Formerly Associate Teacher",
+    "21216 Network Security/Computer Technician - Formerly Networking/Computer Technician",
+    "21225 Computer Aided Drafting and Design - Formerly Drafting"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 5,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-i1read-cabrillo-06362",
+   "key": "hunt-programs-i1read-cabrillo-06362",
+   "kind": "programs_item1_other_program_page",
+   "college": "Cabrillo College",
+   "source": "Item 1 paid read 47076021007, load 47076976421",
+   "reason": "06362 Nursing A.S. was read from the page headed 'Nursing 2.0' (pin confidence 70); its live record places 0 of 10 listed courses and is flagged. 46464 Nursing 2.0 has no record. The no-closed-list census yields the pair (tests/harvest_ncl_lookup_census_test.py, YIELDS_S768N).",
+   "examples": [
+    "06362 Nursing A.S.",
+    "46464 Nursing 2.0"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 2,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-i1read-empty-block-records",
+   "key": "hunt-programs-i1read-empty-block-records",
+   "kind": "programs_item1_empty_blocks",
+   "college": null,
+   "source": "Item 1 loads of 2026-12-03 (#4115)",
+   "reason": "4 pinned pages print no course list, and the loader posts an empty-block record for each (the harvest lane's NEXT (3)).",
+   "examples": [
+    "Bakersfield 02090",
+    "Napa Valley 03685",
+    "Victor Valley 07595"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 4,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-i1read-own-page-places-none",
+   "key": "hunt-programs-i1read-own-page-places-none",
+   "kind": "programs_item1_places_none",
+   "college": null,
+   "source": "Item 1 reads 47078673351, 47076892984 and 47059686015",
+   "reason": "3 programs read from their own pinned page whose record places none of the state's listed courses. Fresno City 30874 prints MM 370 to 372 where the state lists MMCTC370 to 372 (another subject code); Allan Hancock 43479 prints HLTH 7001 and 7002 and places neither; Victor Valley 33025 prints all seven listed courses and places none. Named in tests/reader_page_checks_recall_test.py (REVIEWED) and tests/program_requirements_pin_plural_s742_test.py (PINNED_UNREAD). Mt. San Antonio 22161 Radio Broadcasting: On-Air joins them (read 47108482082: 0 of 8 listed courses placed, loaded flagged).",
+   "examples": [
+    "Allan Hancock 43479 Personal Care Attendant",
+    "Fresno City 30874 Maintenance Mechanic",
+    "Victor Valley 33025 Geography A.A.-T"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 4,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-i1read-pasadena-butte-nothing-to-send",
+   "key": "hunt-programs-i1read-pasadena-butte-nothing-to-send",
+   "kind": "programs_item1_pin_no_text",
+   "college": null,
+   "source": "Item 1 captures 47055527124 (Pasadena City) and 47055549566 (Butte)",
+   "reason": "The capture binds or keeps the pins and lists no program to extract: Pasadena City 3 site pins, Butte 1.",
+   "examples": [
+    "Pasadena City (3 site pins)",
+    "Butte (1 pin)"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 4,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-i1read-hancock-viticulture",
+   "key": "hunt-programs-i1read-hancock-viticulture",
+   "kind": "programs_item1_loader_skip",
+   "college": "Allan Hancock College",
+   "source": "Item 1 load 47079452164",
+   "reason": "2 filed records the loader skips by its hard rule: 'places none of its listed courses (another program's page)'. Both lose the Viticulture page to a program it names more fully.",
+   "examples": [
+    "42208",
+    "42210"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-09",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 2,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-foothill-404-pages",
+   "key": "hunt-courses-foothill-404-pages",
+   "kind": "outline_reread_404",
+   "college": "Foothill College",
+   "source": "Course outcomes reread 47078468453 (4 slices, #4111)",
+   "reason": "20 of 1,253 outline pages answer 404 after the retry with the number's zeros dropped; 1,233 answer 200. 9 are DANC or APSM courses, which may be retired. Each becomes an outline_reread row when the parts load (COBIx on #4111).",
+   "examples": [
+    "APSM 155B",
+    "CHLD 91",
+    "DANC 003B"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-04",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 20,
+    "what": "course outlines"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Collect",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "area": "courses",
+   "id": "hunt-courses-unlanded-4101-4102",
+   "key": "hunt-courses-unlanded-4101-4102",
+   "kind": "unlanded_branch",
+   "college": null,
+   "source": "PRs #4101 (C-ID/CCN pattern folds) and #4102 (the Collect bottom bar)",
+   "reason": "Two open PRs with COBIx's blockers open and conflicts with main; Courses and Commons build work, behind collection on the night runs of 2026-12-03.",
+   "examples": [
+    "#4101: stale folds skipped silently; conflicts in 14 files",
+    "#4102: two bases on the Programs line"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-04",
+   "owner": "Sky (Courses)",
+   "frees": {
+    "n": 0,
+    "what": "not counted"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "area": "exhibits",
+   "id": "hunt-exhibits-unlanded-4106",
+   "key": "hunt-exhibits-unlanded-4106",
+   "kind": "unlanded_branch",
+   "college": null,
+   "source": "PR #4106 (credentials cleanup batch 1)",
+   "reason": "COBIx's blocker is fixed at fa546a8a; still owed are the merge of main (seeds, adopt_data.json, adopt_more.json), the adopt and exhibit_cert_links.json rebuild, and hunt row H5's wording.",
+   "examples": [
+    "adopt_data.json",
+    "adopt_more.json",
+    "hunt row H5's wording"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-04",
+   "owner": "The CPL queue (nightly)",
+   "frees": {
+    "n": 0,
+    "what": "not counted"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S768n night run, 2026-12-03 (docs/session_768_handoff.md, the night section's hunt tables; moved here per COBIx on #4116 and #4115)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-i1read-pins-not-tried",
+   "key": "hunt-programs-i1read-pins-not-tried",
+   "kind": "programs_item1_pin_untried",
+   "college": null,
+   "source": "Item 1 free captures 47079691236 (Mt. San Antonio), 47079701898 (Golden West), 47079721352 (San Diego City), 47079732307 (Santa Ana), 47079742587 (Santa Barbara City)",
+   "reason": "12 item 1 pins the capture's site_pins never tried (Mt. San Antonio 5, Golden West 3, San Diego City 1, Santa Ana 1, Santa Barbara City 1), the same fault as College of Marin's 29, and one refused on its heading (Santa Ana 04197: the pinned page is headed 'Computer Science : A.S.-T Degree for Transfer'). A reader fault until shown otherwise.",
+   "examples": [
+    "Mt. San Antonio 11595, 11596, 24402",
+    "Golden West 03911, 11432, 19385",
+    "Santa Ana 04197 (refused on heading), 35217"
+   ],
+   "found_on": "2026-12-03",
+   "recheck_on": "2026-12-05",
+   "owner": "Sky (Programs)",
+   "frees": {
+    "n": 13,
+    "what": "programs"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "S768n night run, the 12:12Z firing, 2026-12-03"
+  },
+  {
+   "area": "programs",
    "id": "hunt-programs-item1-page-held",
    "key": "programs_item1_page_held|statewide",
    "kind": "programs_item1_page_held",
    "college": null,
    "source": "Item 1 bucket a, page held by another program (kb/reference/programs/item1_round_a_2026-12-02.json)",
-   "reason": "97 candidate pages are already another program's filed source at the college, usually a sister award (25 colleges; Mt. San Antonio College 18, Pasadena City College 14, Rio Hondo College 11). Each needs its own page found, or a call that it shares one. Mt. San Antonio 24088 Landscape Irrigation is on 08049's page with the same title and award: it looks like a duplicate control number, not a sister award.",
+   "reason": "98 candidate pages are already another program's filed source at the college, usually a sister award (25 colleges; Mt. San Antonio College 18, Pasadena City College 14, Rio Hondo College 11). Each needs its own page found, or a call that it shares one. Mt. San Antonio 24088 Landscape Irrigation is on 08049's page with the same title and award: it looks like a duplicate control number, not a sister award.",
    "examples": [
     "Mt. San Antonio 24088 Landscape Irrigation on 08049's page",
     "Rio Hondo 45631 Electronic Digital Instrument on 45795's page",
@@ -4039,7 +4412,7 @@
    "recheck_on": "2026-12-09",
    "owner": "Programs",
    "frees": {
-    "n": 97,
+    "n": 98,
     "what": "programs"
    },
    "actions": [
@@ -4226,5 +4599,5 @@
    "from": "COBIx, 2026-12-02 (bug on Adult Ed CPL Starting Points, confirmed on main and live MAP); added by Sky"
   }
  ],
- "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09. Added 2026-12-03 by Sky (S767), from COBIx's 2026-12-02 note on the Citrus / College of the Desert shared control numbers: three skyview rows (confirm the 98 unsampled numbers on live COCI; CCC000572195, a live COCI collision to flag upstream; CCC000546118, a Riverside City / Norco check before any drop rule). COBIx's review of #4108: hunt-skyview-citrus-desert-confirm-98 narrowed to the five numbers neither MIS CB fall 2025 nor the live COCI sample confirms, renamed hunt-skyview-citrus-desert-confirm. S768 (COBIx on #4103, 2026-12-03): added hunt-subjects-remint-evidence-bar, the re-mint evidence hold from the S766 lane's NEXT (4), owner Subjects (Sam rules), recheck 2026-12-09. S765 (COBIx's Mt. SAC WebCMS load note, 2026-12-02): added hunt-courses-mtsac-outline-42543, the one outline whose blank subject COCI does not resolve, recheck 2026-12-09. S765 (COBIx on #4096, 2026-12-02): retired hunt-courses-mtsac-webcms (Pedro delivered the extract on 2026-12-02, #4096); added hunt-courses-mtsac-slo-fetch, which rewords Mt. SAC's outline_reread row to the SLO fetch, and hunt-courses-mid-compare-mtsac (6 AED M-IDs held until the nightly compare). S768n (night run, 2026-12-03): added hunt-courses-rule-w-wrong-accept (area skyview, owner Sky), held rule W's one wrong auto-accept on the decided cards (KINE M1663) after the nightly sync carried Sam's Dec 2 saves, recheck 2026-12-05. S766 (#4107): added two library rows from the Adult Ed CPL Starting Points student link (the MAP landing page's slow exhibit search; no course parameter on the landing page)."
+ "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09. Added 2026-12-03 by Sky (S767), from COBIx's 2026-12-02 note on the Citrus / College of the Desert shared control numbers: three skyview rows (confirm the 98 unsampled numbers on live COCI; CCC000572195, a live COCI collision to flag upstream; CCC000546118, a Riverside City / Norco check before any drop rule). COBIx's review of #4108: hunt-skyview-citrus-desert-confirm-98 narrowed to the five numbers neither MIS CB fall 2025 nor the live COCI sample confirms, renamed hunt-skyview-citrus-desert-confirm. S768 (COBIx on #4103, 2026-12-03): added hunt-subjects-remint-evidence-bar, the re-mint evidence hold from the S766 lane's NEXT (4), owner Subjects (Sam rules), recheck 2026-12-09. S765 (COBIx's Mt. SAC WebCMS load note, 2026-12-02): added hunt-courses-mtsac-outline-42543, the one outline whose blank subject COCI does not resolve, recheck 2026-12-09. S765 (COBIx on #4096, 2026-12-02): retired hunt-courses-mtsac-webcms (Pedro delivered the extract on 2026-12-02, #4096); added hunt-courses-mtsac-slo-fetch, which rewords Mt. SAC's outline_reread row to the SLO fetch, and hunt-courses-mid-compare-mtsac (6 AED M-IDs held until the nightly compare). S768n (night run, 2026-12-03): added hunt-courses-rule-w-wrong-accept (area skyview, owner Sky), held rule W's one wrong auto-accept on the decided cards (KINE M1663) after the nightly sync carried Sam's Dec 2 saves, recheck 2026-12-05. S768n (the 12:12Z firing, 2026-12-03; COBIx on #4116 and #4115): moved the night section's waiting hunt rows here, 12 new rows (nine item 1 rows, Foothill's 20 pages that answer 404, the unlanded #4101 and #4102, the unlanded #4106), and rewrote hunt-programs-unlanded-item1-paid-read to the per-college road, recheck 2026-12-04. Not carried: the second census run 47053682171 (it belongs to #4110) and the meta row for this move. S768n (later the same firing): added hunt-programs-i1read-pins-not-tried (12 pins untried and 1 refused at five colleges) and brought hunt-programs-unlanded-item1-paid-read to the second land PR owed. S766 (#4107): added two library rows from the Adult Ed CPL Starting Points student link (the MAP landing page's slow exhibit search; no course parameter on the landing page)."
 }

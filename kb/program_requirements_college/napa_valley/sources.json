@@ -75,12 +75,28 @@
   "title": "Digital Design Graphics Technology",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://catalog.napavalley.edu//areas-of-study/digital-design-graphics-technology/",
+   "title": "Digital Design Graphics Technology | Napa Valley College",
+   "h1": "DIGITAL DESIGN GRAPHICS TECHNOLOGY",
+   "text_from": "innerText",
+   "label": {
+    "award": 0,
+    "title": 1.0,
+    "section": null,
+    "section_line": null,
+    "section_fit": 0.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 8,
-  "text_chars": 0
+  "text_chars": 2404,
+  "text_truncated": false
  },
  {
   "control_number": "03686",
@@ -2329,12 +2345,31 @@
   "title": "Entrepreneurship",
   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 0.125,
+  "codes_found": [
+   "BUSI100",
+   "BUSI142"
+  ],
+  "source": {
+   "url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/entrepreneurship-certificate-of-achievement/",
+   "title": "Entrepreneurship: Certificate of Achievement | Napa Valley College",
+   "h1": "ENTREPRENEURSHIP: CERTIFICATE OF ACHIEVEMENT",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "entrepreneurship: certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 16,
-  "text_chars": 0
+  "text_chars": 1998,
+  "text_truncated": false
  },
  {
   "control_number": "36507",
