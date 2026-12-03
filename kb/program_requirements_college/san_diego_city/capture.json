@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 203,
  "with_closed_list": 191,
- "started": "2026-11-27T07:43:50Z",
+ "started": "2026-12-03T09:49:54Z",
  "curriqunet": {
   "catalog": 69,
   "view_prefix": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/",
@@ -18,6 +18,10 @@
   "entries": 228,
   "stopped_at_cap": false,
   "same_title_entries": 0,
+  "group_ends": {
+   "pages": 38,
+   "lines": 38
+  },
   "entries_read": 228,
   "twin_ids": {},
   "failed_calls": 0
@@ -27,101 +31,135 @@
  "pages_answered": 228,
  "listing_failed": 0,
  "banner_h1": null,
+ "site_pins": {
+  "39358": {
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15828",
+   "bound": false,
+   "why": "the pinned page's heading ('C++ - Certificate of Achievement: City') does not print the program's title, or prints another award"
+  }
+ },
  "catalog_lookup": {
   "self_test": {
    "tested": 158,
-   "hits": 1,
-   "recall": 0.006,
+   "hits": 155,
+   "recall": 0.981,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
    "shared": 7,
    "false_matches": [],
    "no_claims_matches": [],
-   "searches": false,
+   "searches": true,
+   "score": 98,
+   "sample": 1.0,
    "catalog_list": null
   },
   "programs": 12,
   "by_result": {
-   "not_searched": 10,
-   "not_matched": 2
+   "not_matched": 8,
+   "found": 4
   },
-  "found": 0,
-  "found_active": 0,
-  "found_pages": 0,
-  "found_programs": [],
-  "other_programs": [
-   {
-    "control_number": "05232",
-    "title": "Labor Studies",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 1 of 158 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
-   },
+  "found": 4,
+  "found_active": 4,
+  "found_pages": 4,
+  "found_programs": [
    {
     "control_number": "05238",
     "title": "Electronics",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 1 of 158 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "05241",
-    "title": "Air Conditioning Refrigeration &Environmental Control Techn",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 1 of 158 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15651",
+    "h1": "Electronics - Certificate of Achievement: City",
+    "page_title": "Electronics - Certificate of Achievement: City",
+    "awards": [
+     "coa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05286",
     "title": "Black Studies",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 1 of 158 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15620",
+    "h1": "Black Studies - Associate of Arts Degree: City",
+    "page_title": "Black Studies - Associate of Arts Degree: City",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "05287",
     "title": "History",
     "award": "A.A. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 1 of 158 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "05295",
-    "title": "Liberal Arts",
-    "award": "A.A. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 1 of 158 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
-   },
-   {
-    "control_number": "09443",
-    "title": "Applied Biology",
-    "award": "A.S. Degree",
-    "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 1 of 158 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15685",
+    "h1": "History - Associate of Arts Degree: City",
+    "page_title": "History - Associate of Arts Degree: City",
+    "awards": [
+     "aa"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
    },
    {
     "control_number": "09476",
     "title": "Geology",
     "award": "A.S. Degree",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 1 of 158 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15675",
+    "h1": "Geology - Associate of Science Degree: City",
+    "page_title": "Geology - Associate of Science Degree: City",
+    "awards": [
+     "as"
+    ],
+    "filed": false,
+    "unfiled": "rule B: a course-descriptions or general-education page"
+   }
+  ],
+  "other_programs": [
+   {
+    "control_number": "05232",
+    "title": "Labor Studies",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "05241",
+    "title": "Air Conditioning Refrigeration &Environmental Control Techn",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "05295",
+    "title": "Liberal Arts",
+    "award": "A.A. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
+   },
+   {
+    "control_number": "09443",
+    "title": "Applied Biology",
+    "award": "A.S. Degree",
+    "status": "Active",
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "17996",
     "title": "CSU General Education: Breadth",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active - Teachout Only",
-    "result": "not_searched",
-    "why": "the matcher found 1 of 158 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "17997",
@@ -136,8 +174,8 @@
     "title": "Advanced Air Conditioning & Direct Digital Control",
     "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
     "status": "Active",
-    "result": "not_searched",
-    "why": "the matcher found 1 of 158 closed-list programs on their own page, 0 on another program's and 0 off their own page (floor 80% of at least 10, none false)"
+    "result": "not_matched",
+    "why": "no page read names it by title and award"
    },
    {
     "control_number": "44738",
@@ -150,16 +188,67 @@
   ],
   "yields": [],
   "yield_unjudged": 0,
-  "yield_refused_passing": 0
+  "yield_refused_passing": 0,
+  "found_read": {
+   "tested": 165,
+   "right": 155,
+   "wrong": 2,
+   "not_found": 8,
+   "recall": 0.939,
+   "wrongs": [
+    {
+     "control_number": "05285",
+     "title": "Anthropology",
+     "award": "A.A. Degree",
+     "found": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15608",
+     "read_from": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15607"
+    },
+    {
+     "control_number": "22360",
+     "title": "Photography",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15711",
+     "read_from": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15667"
+    }
+   ],
+   "not_read": 0,
+   "floor": 0.8,
+   "min_tested": 30,
+   "raw_wrongs": [
+    {
+     "control_number": "05285",
+     "title": "Anthropology",
+     "award": "A.A. Degree",
+     "found": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15608",
+     "read_from": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15607"
+    },
+    {
+     "control_number": "22360",
+     "title": "Photography",
+     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+     "found": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15711",
+     "read_from": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15667"
+    }
+   ],
+   "raw_wrong": 2,
+   "oracle_errors_dropped": [],
+   "clears": false,
+   "reads": true,
+   "bar": 94,
+   "filed": 0,
+   "unfiled": {
+    "rule B": 4
+   }
+  }
  },
  "loads": 1174,
- "seconds": 5534.0,
- "found": 165,
+ "seconds": 5476.5,
+ "found": 166,
  "by_method": {
   "no_closed_list": 12,
-  "not_found": 19,
+  "not_found": 18,
   "page_claimed": 7,
-  "sitemap_page": 165
+  "sitemap_page": 166
  },
  "shared_pages": {
   "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15638": [
@@ -343,15 +432,6 @@
    "status": "Active"
   },
   {
-   "control_number": "39358",
-   "title": "C++",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "why": "no page read names the program"
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "39387",
    "title": "Energy Analysis and Consultation",
    "award": "A.S. Degree",
@@ -476,19 +556,30 @@
  "coverage_bands": {
   "0.5-0.8": 4,
   "0.8-1.0": 6,
-  "1.0": 155
+  "1.0": 156
  },
  "would_extract": {
   "against": "kb/program_requirements_college/san_diego_city",
   "kept": 165,
   "kept_moved": 0,
-  "programs": 0,
-  "list": [],
+  "programs": 1,
+  "list": [
+   {
+    "control_number": "39358",
+    "title": "C++",
+    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
+    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15828",
+    "coverage": 1.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   }
+  ],
   "held_worse_window": [],
   "held_no_gain": [],
   "held_opens_on_list": [],
   "only": [
-   "22367"
+   "39358"
   ],
   "not_named": [],
   "refused_passing": [],
@@ -496,7 +587,7 @@
  },
  "fingerprints": {
   "05223": {
-   "sha256": "8422a24428d6d53d8ce5d97a6340bc980efafdc36b42ad6de2a1af12f9594f92",
+   "sha256": "1b92f5cf67ae1b1eeae157a49774ccec9a97d25161959f4de9b4ea1393d7ec0b",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15671"
   },
   "05224": {
@@ -508,7 +599,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15606"
   },
   "05227": {
-   "sha256": "ec5c3ffc86b0c27ebf6811e90d5349685e9710d2ffb66e517834dfdc91e32a12",
+   "sha256": "1e4ffb65bf99ffda9c7d97d74bc9beacf8ef0ffa75f71d0971b4b95b219143a5",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15735"
   },
   "05236": {
@@ -528,7 +619,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15753"
   },
   "05257": {
-   "sha256": "307e23c34a99f78cb75626f41785f2acb909ffd2580a335063f1200188d41b16",
+   "sha256": "49e1495bb8303060f537302acecd94b3b2fa9f7bbcb563d4b5ea31e15cf60a1c",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15750"
   },
   "05260": {
@@ -540,11 +631,11 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15669"
   },
   "05264": {
-   "sha256": "111f4ca5cfda1f09b5c4ec7c447a292a2f60fdbd8234e1a9f4e675f4114e5fb8",
+   "sha256": "ce383037fa5e53c5fe8752501a8b323309521f7fc06a495ab82d0c54c7506625",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15743"
   },
   "05268": {
-   "sha256": "aadaf0076b160ad688c1c9b13fa3945c65003b6b76ca1ae669125c9ad13f97ec",
+   "sha256": "9f607ab3548078e02c0d0ccff5518155435fe37bb0c30c5592d557fac6f9884c",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15639"
   },
   "05271": {
@@ -584,7 +675,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15715"
   },
   "05290": {
-   "sha256": "54daa391d999565a5649f200fa457275823cd9f88b8ffc1f076460b458e5e97a",
+   "sha256": "b2bff5b1442a0a13a0de2d4faa3ef12c9142c5622a32feb645dd7b431424fd7c",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15739"
   },
   "05293": {
@@ -600,15 +691,15 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15629"
   },
   "09449": {
-   "sha256": "5461e0c3feb95c5b19a467abec1548a22fc84501037ffa632d873820e1e05d0b",
+   "sha256": "dd6161d23e4540743e177f106b92fca7fbbd4093d8fc5e1de0ed0327c0aba73c",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15720"
   },
   "09450": {
-   "sha256": "779beab4fc9360905992aa78661a1073133524f93638530d2c85954ce4cc24e3",
+   "sha256": "b5bf03a14494ca8cbe54cac5e538e911659df0f94d35e46c9de5515c20daf6de",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15756"
   },
   "09451": {
-   "sha256": "ccf88edcaca75f402a7cd1005274a3eeb63c343a84123627e2ba088320b431ac",
+   "sha256": "188eaf7052371005952be78a23b8e48bb2f1401b593ed10e4e23c8bbe2ce6f26",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15622"
   },
   "09455": {
@@ -648,7 +739,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15752"
   },
   "09471": {
-   "sha256": "2dbc1606abc02e3422f53770d35b7baffa69efaba528a22d53080a3ef98c5ac6",
+   "sha256": "ae6971cc1b6adb139a1092bcee6d5de234bd17cac0edc4fcf5805562314d785a",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15700"
   },
   "09473": {
@@ -660,7 +751,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15609"
   },
   "09475": {
-   "sha256": "317379e7c3a95446b60b93b93d9b800bcdeac451e5e04957b72966ce69fdbee8",
+   "sha256": "1fc1bb1dddb50845ed27bfa7432ef995e21b59e252a99c4472aa61d252192d2f",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15614"
   },
   "09486": {
@@ -668,7 +759,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15475"
   },
   "09487": {
-   "sha256": "81c9db6c524d9324aa8511fc8dd00b9e2adf36f34f48addb2e3271df783fdd0e",
+   "sha256": "da0637882dd4b0440f3f9686631e1b36a396beae8c5d1a4a2999e6ed00095262",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15677"
   },
   "09488": {
@@ -680,15 +771,15 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15762"
   },
   "12091": {
-   "sha256": "01e999f3837c1f4a81677c0be5fbd9f7b6621d8c22bcea7d23f6393df1c41c76",
+   "sha256": "592168edcd7aa261a79a63bfe7dba0f3f5ba9805485d809d14130d2d0f759585",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15763"
   },
   "12092": {
-   "sha256": "eac99b6cd9babf1586d304567c83058b992d3efb4af2230bd3ba945c84ca0d92",
+   "sha256": "7d7df56aa8ad87bffd42b9cb4d831a919184745a8a4afbc2955d00d4109937d3",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15765"
   },
   "12093": {
-   "sha256": "f663952cf82eff9c324e2b5601dbff5767517fa887f35c7a773c36e7c62cd6a9",
+   "sha256": "92baec617ddd1fbea63cb959fcb005667ea20393701f4a677a1fb07f8cd98df9",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15764"
   },
   "16748": {
@@ -700,7 +791,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15652"
   },
   "16968": {
-   "sha256": "aa46549f5a104eaeb155c24bf0f3d4559e116ddebeabd55180bef71680e95add",
+   "sha256": "8c5036ab27dca2c17294924a9d5676efe05c9bd2052c353cf14af9d372baab27",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15662"
   },
   "17972": {
@@ -708,7 +799,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15819"
   },
   "17976": {
-   "sha256": "7389a0202c463bc4e5cc20eb32ddc1d3b2dcb53e96d21def623bac8f5ddce513",
+   "sha256": "c3923fa2c989e79fa1bdc13d80b6093df14827e0ebf5673b469da30ffad2c185",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15820"
   },
   "18099": {
@@ -720,19 +811,19 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15809"
   },
   "18101": {
-   "sha256": "b26f37f266f540adfcaca7b08a006709aa77d711a592bcf4260c8d7017b77258",
+   "sha256": "1127ba72fcc48259226c21a06e3c753bce92328f21635fa90947115f9722eb34",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15810"
   },
   "18102": {
-   "sha256": "86afa08a1b09bd22134c42f814cbe4d7d5eb556b70529430b8a043b1f64bb1be",
+   "sha256": "0b3bcb901f936683f6c5231c6566d9595888c73d3ee023a029e72c63dea6c542",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15811"
   },
   "18103": {
-   "sha256": "50b6140ed016883b2b98051fee88b6e133ee4770956dc3f9eb8a4cb17bdff875",
+   "sha256": "8be3291c2ecf36ad2900f0422134e4f9fa969d447a12f49558aed4059d084f2a",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15972"
   },
   "18107": {
-   "sha256": "eaeeaab94a4cf7e52bd66653ce52d75e8bb30768b5ee2f7d1d6c03680ce50c4c",
+   "sha256": "04c2346d1aede83ef8dd02d1c676a8ca3abb66e8cf4730f8685a6ef291f9faf4",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15812"
   },
   "19254": {
@@ -748,7 +839,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15626"
   },
   "22324": {
-   "sha256": "7f87b4aeea265899692d9986f643f953227e1d8f7916cb8395a78883697654e7",
+   "sha256": "a69f8e6cbcd02e5602bc52ce65619fe8c4962c812f7e32a14d5e78ba65ab182d",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15736"
   },
   "22326": {
@@ -792,7 +883,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15667"
   },
   "22361": {
-   "sha256": "4a544081984f32b29ae6e74393f25e40f4a3a4f6c667454a07e313b56edcec40",
+   "sha256": "ea0dedbd1d26394fac8a8b4202c522e0515a9dba68ecb8637a9925a4020143d7",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15678"
   },
   "22365": {
@@ -816,15 +907,15 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15748"
   },
   "30704": {
-   "sha256": "7532c321867830e2b764cc8e9a5135125f3b6b56b3f7469c6bf8196944652704",
+   "sha256": "ed7ad71b21afeadc4ba10baea0ce18ebf84d116d2d2138b6fade2c0ba6ab22c5",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15717"
   },
   "31168": {
-   "sha256": "816a57def3556d8142137edf4b508cbfee1dd37d675ffbce43c3dc70c999f2bd",
+   "sha256": "20d6846051cc40281f94f831adbe000cedac4b87ae16e1e3072f528c7bd4b7f2",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15814"
   },
   "31169": {
-   "sha256": "1079a07cc3861924613c6ea83888d0fa689b40faa0819c3a20f18c26c16bda9f",
+   "sha256": "087618c3415f8d995011bf964a1f0fc98a5d2aaee1fae23fff2f9ad8a23b641b",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15613"
   },
   "31309": {
@@ -860,7 +951,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15714"
   },
   "31972": {
-   "sha256": "88d773b58bfec4ff74e95b5aadbf62a142c73991c40bc6db2b8a65c6cb2b04aa",
+   "sha256": "b5ac4378c7c7770662dd38ef851ffafd220b3951b2ce1c1c078a9a185874500d",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15805"
   },
   "32577": {
@@ -900,11 +991,11 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15804"
   },
   "33160": {
-   "sha256": "6a8052032602fac8d5c0c5e232858bb86ac9ca8da9c07b3067f437bedeb29291",
+   "sha256": "7b8eff9c49dc325e99fe14e5340bdaf5874446cdced9cfa2f8a089288585ce68",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15721"
   },
   "33250": {
-   "sha256": "a9eb72c15f3a3bb83f42eb6be89ad711ffe4d7724d6a9e1c65c23351fa716508",
+   "sha256": "ff25dc07a294f5ee18c0c4122fc81700539691343ac35a9864ffde2c44fd6222",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15757"
   },
   "33312": {
@@ -912,11 +1003,11 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15754"
   },
   "33313": {
-   "sha256": "70b57dac1680aa5e42c04385c398af79c0a3d0a681367703c1002526df416fb8",
+   "sha256": "e29ca0214900eee4a8ec18152060a3c63de8d5af75c0170bc501b0e51a166a6c",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15785"
   },
   "33511": {
-   "sha256": "cc78a07d8fa29db164ecc75b4d472dbbac2b7b1b2a7773a1961864e377d2facf",
+   "sha256": "b85d035bc60f3e9724faa463914ea267a8d95bd239257f03f9fc87a6e65bf335",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15663"
   },
   "33591": {
@@ -936,15 +1027,15 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15615"
   },
   "33678": {
-   "sha256": "f71810e1ac8d17b4c3ba212a1b15b7f575d205e67c3e6c9a2b914e3a3adf27f6",
+   "sha256": "d204a9adc7a5f0b9b0e5c46aa3d208985f7a22b4693cfc2b8925b788440ef948",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15664"
   },
   "33761": {
-   "sha256": "b9a3ccbe4ba80ccc043f4f04b7fe6d241b234865df88bef0cb405adc5cf1a83f",
+   "sha256": "5658a197c0c8d010f757ee9181adae7f32427754e70cd9c46e98117692bf218c",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15623"
   },
   "33825": {
-   "sha256": "0cebe159be73e476fb27335b49e30e2f6aeafed994cdf03006e7e85405d3b3af",
+   "sha256": "13efdf0f314add9edd3ff3ea2a6423656cc1053ea6122a7ebd9b983f5c008979",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15618"
   },
   "35521": {
@@ -960,7 +1051,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15625"
   },
   "35977": {
-   "sha256": "1b40665541a53ae6da916d840db24f620d725f51edd829e7ded2a1d18d36ee6e",
+   "sha256": "88217715828747e8313f8b268b359fd5bedc432fe9918ed277dd77ad6e2916e0",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15666"
   },
   "36118": {
@@ -976,15 +1067,15 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15794"
   },
   "36933": {
-   "sha256": "1be33f52f7a15f0ae57fedaeba4c13b8bc66af87d1c5ec1de72e373b1213cdb6",
+   "sha256": "e77fd45454a68ee19c230387f6fdae5412110cb4e367bed2afd17c498f792b32",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15737"
   },
   "36934": {
-   "sha256": "d651239948b83068a17c376ce6ec58f920c65b9fe9207e06651a5ff2bc01e2bb",
+   "sha256": "3303ba87296a24adb096cc6d1a38d3b645cb2d4e600838e508c0f414712a569d",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15747"
   },
   "37032": {
-   "sha256": "a67409323f40e46127f46c72cbf61fa90f3ceaee2104d59a5819d8b62bd0b62d",
+   "sha256": "dc4245554eb385875983288cffea5c344cb50b094dd9d673bb7c9b95a2ff9771",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15661"
   },
   "37036": {
@@ -1016,7 +1107,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15616"
   },
   "37624": {
-   "sha256": "d0085755de307826e74d99dd109b0f84beec35f41a31e390cfcc09d56ca0ff0a",
+   "sha256": "e3615629c8d8d02450113bb6a0f14d85e866735bf0bbf06d22fde94f64c64f95",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15719"
   },
   "37679": {
@@ -1063,6 +1154,10 @@
    "sha256": "14c29444f8fec7e3101d4298ca490f1003d655d8fb377fba26dc22c7348a459c",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15610"
   },
+  "39358": {
+   "sha256": "1be3df6b63b0879adcb869d62e40d977d7142047647c380424ca102ce0295556",
+   "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15828"
+  },
   "40495": {
    "sha256": "76b94dd27fd775a8085228f5ad25b24061f57f9dc54d6a7b92e8e9f6e3637621",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15679"
@@ -1108,7 +1203,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/15641"
   },
   "43748": {
-   "sha256": "853bfda8c45594a85f138208b67bccc6f5b4439a32f96ea3ee1d101d2d4535f0",
+   "sha256": "fcc1f8f6464c3dc7e3b4c313626f1dfd6fefc1de96a489c787cd90ec5bc83c06",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/17388"
   },
   "43806": {
@@ -1116,7 +1211,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/17224"
   },
   "43836": {
-   "sha256": "24cd67b11ba3c9c93a0c80048785313873030fb785d65ff8e4b71c6e72fa2fee",
+   "sha256": "2959888e5d6901e5e15964349ef65d71262280bab458a6a127cf003c4772abf7",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/17327"
   },
   "44062": {
@@ -1128,7 +1223,7 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/17436"
   },
   "44385": {
-   "sha256": "34fd754795618106c1e560f1e469f75b3e366ddce76b63ad83c02078128bafe6",
+   "sha256": "252af55913c6294b1567f80323edbd8109440d8b68b882cf709bb750b5b39020",
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/17307"
   },
   "44867": {
@@ -1156,5 +1251,10 @@
    "url": "https://sdccd.curriqunet.com/catalog/alias/city26-27/iq/15604/15945/22280"
   }
  },
- "run": "45960365618"
+ "staged_from": {
+  "run": "47079721352",
+  "proof": "text sha256 of 166 programs",
+  "pages_loaded": 0
+ },
+ "run": "47108486457"
 }
