@@ -84,10 +84,15 @@ with tempfile.TemporaryDirectory() as t:
 
 # (4) The committed files.
 real = {r["college"]: r for r in N.queue()[0]}
-for name in ("Foothill College", "Long Beach City College"):
-    r = real[name]
-    check("(4) %s is offered a read of its recorded route, not skipped" % name,
-          r["state"] in ("trial", "read", "load", "reading") and "census found no course outline" not in (r["why"] or ""), r)
+r = real["Long Beach City College"]
+check("(4) Long Beach City College is offered a read of its recorded route, not skipped",
+      r["state"] in ("trial", "read", "load", "reading") and "census found no course outline" not in (r["why"] or ""), r)
+# Foothill is loaded (receipt run 47108269833, COBIx on #4111): the queue reads it as a gap against the committed live
+# snapshot until main's next live pull moves the counts, then done. Never a census skip.
+r = real["Foothill College"]
+check("(4) Foothill College is loaded from its recorded route (receipt 47108269833), not census-skipped",
+      r["state"] in ("gap", "done") and "census found no course outline" not in (r["why"] or "")
+      and os.path.exists(os.path.join(ROOT, "kb", "receipts", "course_outcomes_foothill_47108269833.json")), r)
 spec = importlib.util.spec_from_file_location("reader", os.path.join(ROOT, "kb", "_course_outcomes_read.py"))
 R = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(R)

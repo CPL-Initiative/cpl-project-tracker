@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 226,
  "with_closed_list": 179,
- "started": "2026-11-29T10:53:22Z",
+ "started": "2026-12-03T07:25:55Z",
  "curriqunet": {
   "catalog": 9,
   "view_prefix": "https://hancockcollege.curriqunet.com/catalog/iq/",
@@ -789,13 +789,38 @@
   "43770": {
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31144",
    "bound": true
+  },
+  "05898": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31731",
+   "bound": true
+  },
+  "19934": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31732",
+   "bound": true
+  },
+  "31100": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30997",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 11 of 45 listed courses"
+  },
+  "43479": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31784",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 2 listed courses"
+  },
+  "44646": {
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31406",
+   "bound": false,
+   "why": "the pinned page's heading ('Advanced English Language Development - Certificate of Accomplishment') does not print the program's title, or prints another award"
   }
  },
  "catalog_lookup": {
   "self_test": {
-   "tested": 150,
-   "hits": 140,
-   "recall": 0.933,
+   "tested": 151,
+   "hits": 141,
+   "recall": 0.934,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
@@ -1403,14 +1428,14 @@
   }
  },
  "loads": 1378,
- "seconds": 7417.4,
- "found": 168,
+ "seconds": 7051.5,
+ "found": 170,
  "by_method": {
   "catalog_lookup": 10,
   "no_closed_list": 37,
-  "not_found": 18,
+  "not_found": 16,
   "page_claimed": 3,
-  "sitemap_page": 158
+  "sitemap_page": 160
  },
  "shared_pages": {
   "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31083": [
@@ -1453,33 +1478,6 @@
     "chars": {
      "body": 7369,
      "content": 7369,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "31100",
-   "title": "Kinesiology",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30997",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.244,
-    "body": 0.244,
-    "content": 0.244,
-    "net": 11,
-    "listed": 45,
-    "why": "coarse net: the page's code tokens name 11 of 45 listed courses",
-    "error": null,
-    "chars": {
-     "body": 10104,
-     "content": 10104,
      "tabs": 0
     },
     "tab_panels": []
@@ -1548,33 +1546,6 @@
    "award": "Noncredit program",
    "near_miss": {
     "why": "no page read names the program"
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "44646",
-   "title": "Advanced English Language Development",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31406",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.385,
-    "body": 0.385,
-    "content": 0.385,
-    "net": 5,
-    "listed": 13,
-    "why": "coarse net: the page's code tokens name 5 of 13 listed courses",
-    "error": null,
-    "chars": {
-     "body": 8466,
-     "content": 8466,
-     "tabs": 0
-    },
-    "tab_panels": []
    },
    "status": "Active"
   },
@@ -1789,109 +1760,59 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/allan_hancock",
-  "kept": 114,
+  "kept": 124,
   "kept_moved": 0,
-  "programs": 10,
+  "programs": 5,
   "list": [
    {
-    "control_number": "07172",
-    "title": "Business",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31120",
-    "coverage": 0.0,
+    "control_number": "05898",
+    "title": "Cosmetology",
+    "award": "A.S. Degree",
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31731",
+    "coverage": 1.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "was_method": "not_found"
    },
    {
-    "control_number": "07179",
-    "title": "Sound Technology",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30942",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "19901",
-    "title": "Computer Business Office Technology: Word/Info Processing",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31086",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "19902",
-    "title": "Computer Business Office Tech: Legal Secretarial",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31089",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "19903",
-    "title": "Computer Business Information Systems",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31099",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "19906",
-    "title": "Early Childhood Studies: Elementary Education in Diversity Studies",
+    "control_number": "19934",
+    "title": "Cosmetology",
     "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31057",
-    "coverage": 0.0,
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31732",
+    "coverage": 1.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "was_method": "not_found"
    },
    {
-    "control_number": "19915",
-    "title": "Welding Technology: Pipe Welding",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30917",
-    "coverage": 0.0,
+    "control_number": "31100",
+    "title": "Kinesiology",
+    "award": "A.A. Degree",
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30997",
+    "coverage": 0.244,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "was_method": "not_found"
    },
    {
-    "control_number": "19925",
-    "title": "Early Childhood Studies: General",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31054",
+    "control_number": "43479",
+    "title": "Personal Care Attendant",
+    "award": "Noncredit program",
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31784",
     "coverage": 0.0,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "was_method": "not_found"
    },
    {
-    "control_number": "19926",
-    "title": "Early Childhood Studies: Special Education",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31049",
-    "coverage": 0.0,
+    "control_number": "44646",
+    "title": "Advanced English Language Development",
+    "award": "Noncredit program",
+    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31406",
+    "coverage": 0.385,
     "was_url": null,
     "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "19930",
-    "title": "Fire Technology",
-    "award": "Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31019",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
+    "was_method": "not_found"
    }
   ],
   "held_worse_window": [],
@@ -1907,16 +1828,11 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "07172",
-   "07179",
-   "19901",
-   "19902",
-   "19903",
-   "19906",
-   "19915",
-   "19925",
-   "19926",
-   "19930"
+   "05898",
+   "19934",
+   "31100",
+   "43479",
+   "44646"
   ],
   "not_named": [
    {
@@ -1978,16 +1894,6 @@
     "was_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30954",
     "was_coverage": 0.778,
     "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "05898",
-    "title": "Cosmetology",
-    "award": "A.S. Degree",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31731",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
    },
    {
     "control_number": "07176",
@@ -2098,16 +2004,6 @@
     "was_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31051",
     "was_coverage": 0.958,
     "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "19934",
-    "title": "Cosmetology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31732",
-    "coverage": 1.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
    },
    {
     "control_number": "30363",
@@ -2268,16 +2164,6 @@
     "was_url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31101",
     "was_coverage": 0.833,
     "was_method": "sitemap_page"
-   },
-   {
-    "control_number": "43479",
-    "title": "Personal Care Attendant",
-    "award": "Noncredit program",
-    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31784",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "not_found"
    },
    {
     "control_number": "43636",
@@ -2707,7 +2593,7 @@
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30988"
   },
   "30934": {
-   "sha256": "66162139acca8e1b2c345712dd7c20efab0cc16440bb8ec1556b3f77d33f69a7",
+   "sha256": "f56009c37c458170cea384e251b6c2110e5416891458a2f2110fdecf32d8fc16",
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31017"
   },
   "31001": {
@@ -2721,6 +2607,10 @@
   "31093": {
    "sha256": "5619db064912875be7df3661017c0f1978438ea1b9b1c627943cf4e7d828a70f",
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31396"
+  },
+  "31100": {
+   "sha256": "b5141dee9f8f355ddd8b8110f2ca20201f587551115f82074a798ae38764d9c1",
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/30997"
   },
   "31713": {
    "sha256": "43f7c6a4f0fd4d843225959cd02fb6052baccbab00cc13cb5e65702503611e3c",
@@ -2974,6 +2864,10 @@
    "sha256": "1fbc7ef2c4e86479d9d4a0e5d4a999fc8b657b25d60d91b4cdf359052d92b1ad",
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31136"
   },
+  "44646": {
+   "sha256": "f1f3231b457b8c3a9e568797a385db7f3bf62f2046b68ab7deff0bc1661857b5",
+   "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31406"
+  },
   "44766": {
    "sha256": "f9e2bd0cc4c7b538a1174235ba546541909ebdf84cda93e610488accbe2aed8a",
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31140"
@@ -3007,7 +2901,7 @@
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31663"
   },
   "45969": {
-   "sha256": "a2a36f769c866e22d4bc51e00d3fc83208fe93dc6e99eafab6c0e2f8c65c7512",
+   "sha256": "eb690bf0b98665198d860865a27efbcbce80d0d054edd9c9428793bd2e498bfb",
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31568"
   },
   "46003": {
@@ -3027,5 +2921,10 @@
    "url": "https://hancockcollege.curriqunet.com/catalog/iq/28545/28876/31644"
   }
  },
- "run": "46254428490"
+ "staged_from": {
+  "run": "47057203039",
+  "proof": "text sha256 of 170 programs",
+  "pages_loaded": 0
+ },
+ "run": "47078673351"
 }

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-03T12:19:05Z",
+ "written_at": "2026-12-03T13:07:26Z",
  "sources": {
   "universe": "kb/college_identity/2026-11-10/crosswalk.json",
   "harvest": "kb/program_requirements_college/<slug>/",
@@ -19224,7 +19224,7 @@
       "slo": 0,
       "obj": 0,
       "link": false,
-      "system": null,
+      "system": "Coursedog",
       "gap": 1004
      },
      {
@@ -19313,7 +19313,7 @@
       "slo": 0,
       "obj": 0,
       "link": false,
-      "system": null,
+      "system": "eLumen",
       "gap": 443,
       "note": "Address not found; it may share an eLumen tenant with Woodland."
      },
@@ -19336,7 +19336,7 @@
       "slo": 0,
       "obj": 0,
       "link": false,
-      "system": null,
+      "system": "eLumen",
       "gap": 242,
       "note": "Address guessed: wcc.elumenapp.com."
      }
@@ -19360,7 +19360,7 @@
       "slo": 0,
       "obj": 0,
       "link": false,
-      "system": "eLumen",
+      "system": null,
       "gap": 342,
       "url": "https://pvc.elumenapp.com/catalog/2025-2026/"
      }
@@ -19586,32 +19586,6 @@
       "access": "refused"
      },
      {
-      "college": "Reedley College",
-      "id": 93,
-      "slug": "reedley",
-      "courses": 689,
-      "slo": 0,
-      "obj": 0,
-      "link": true,
-      "system": "CurrIQunet",
-      "gap": 689,
-      "note": "Its CurrIQunet behind a sign-in.",
-      "access": "sign_in"
-     },
-     {
-      "college": "Butte College",
-      "id": 22,
-      "slug": "butte",
-      "courses": 623,
-      "slo": 0,
-      "obj": 0,
-      "link": false,
-      "system": "CurrIQunet",
-      "gap": 623,
-      "note": "Its CurrIQunet behind a sign-in.",
-      "access": "sign_in"
-     },
-     {
       "college": "Gavilan College",
       "id": 57,
       "slug": "gavilan",
@@ -19664,8 +19638,8 @@
       "access": "refused"
      }
     ],
-    "count": 9,
-    "courses": 5920
+    "count": 7,
+    "courses": 4608
    },
    {
     "id": "on_file_no_link",
@@ -20419,6 +20393,17 @@
       "note": "The census or a read recorded that its public view prints no SLOs."
      },
      {
+      "college": "Reedley College",
+      "id": 93,
+      "slug": "reedley",
+      "courses": 689,
+      "slo": 0,
+      "obj": 0,
+      "link": true,
+      "system": "CurrIQunet",
+      "gap": 689
+     },
+     {
       "college": "Imperial Valley College",
       "id": 62,
       "slug": "imperial_valley",
@@ -20454,8 +20439,8 @@
       "note": "The census or a read recorded that its public view prints no SLOs."
      }
     ],
-    "count": 6,
-    "courses": 4415
+    "count": 7,
+    "courses": 5104
    },
    {
     "id": "none_found",
@@ -20631,6 +20616,17 @@
       "gap": 632
      },
      {
+      "college": "Butte College",
+      "id": 22,
+      "slug": "butte",
+      "courses": 623,
+      "slo": 0,
+      "obj": 0,
+      "link": false,
+      "system": "CurrIQunet",
+      "gap": 623
+     },
+     {
       "college": "Sierra College",
       "id": 107,
       "slug": "sierra",
@@ -20708,8 +20704,8 @@
       "gap": 266
      }
     ],
-    "count": 22,
-    "courses": 18175
+    "count": 23,
+    "courses": 18798
    },
    {
     "id": "on_file",

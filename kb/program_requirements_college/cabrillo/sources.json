@@ -755,12 +755,28 @@
   "title": "Nursing",
   "award": "A.S. Degree",
   "shape": "degree",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/nursing-2-0-associate-of-science-a-s-fall-2027",
+   "title": "Nursing 2.0 - Associate of Science (A.S.)",
+   "h1": "Nursing 2.0 - Associate of Science (A.S.)",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "as",
+    "section_line": "nursing 2.0 - associate of science (a.s.)",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 10,
-  "text_chars": 0
+  "text_chars": 10974,
+  "text_truncated": false
  },
  {
   "control_number": "06366",
@@ -4833,24 +4849,62 @@
   "title": "Math PLUS: Preparation for Precalculus and Calculus",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "MATH300PLUS",
+   "MATH304PLUS"
+  ],
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-precalculus-and-calculus-certificate-of-competency-summer-2022",
+   "title": "Math PLUS: Preparation for Precalculus and Calculus Certificate of Competency",
+   "h1": "Math PLUS: Preparation for Precalculus and Calculus Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "math plus: preparation for precalculus and calculus certificate of competency",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 1436,
+  "text_truncated": false
  },
  {
   "control_number": "36680",
   "title": "Math PLUS: Preparation for Algebra and Business Calculus",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "MATH300PLUS",
+   "MATH301PLUS"
+  ],
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-algebra-and-business-calculus-certificate-of-competency-summer-2022",
+   "title": "Math PLUS: Preparation for Algebra and Business Calculus Certificate of Competency",
+   "h1": "Math PLUS: Preparation for Algebra and Business Calculus Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "math plus: preparation for algebra and business calculus certificate of competency",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 1490,
+  "text_truncated": false
  },
  {
   "control_number": "36833",
@@ -4885,12 +4939,31 @@
   "title": "Math PLUS: Preparation for Statistics",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "MATH300PLUS",
+   "MATH312PLUS"
+  ],
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-statistics-certificate-of-competency-summer-2022",
+   "title": "Math PLUS: Preparation for Statistics Certificate of Competency",
+   "h1": "Math PLUS: Preparation for Statistics Certificate of Competency",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "math plus: preparation for statistics certificate of competency",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 1350,
+  "text_truncated": false
  },
  {
   "control_number": "36878",
@@ -5015,12 +5088,31 @@
   "title": "Fundamentals of Teaching with Migrant Student Populations",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "EDUC381MNA",
+   "EDUC381MNB"
+  ],
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/fundamentals-of-teaching-with-migrant-student-populations-certificate-of-completion-spring-2019",
+   "title": "Fundamentals of Teaching with Migrant Student Populations Certificate of Completion",
+   "h1": "Fundamentals of Teaching with Migrant Student Populations Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "fundamentals of teaching with migrant student populations certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 1487,
+  "text_truncated": false
  },
  {
   "control_number": "37905",
@@ -8284,12 +8376,31 @@
   "title": "EMT-B National and State Preparation",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "FT484NRE",
+   "FT484SCW"
+  ],
+  "source": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/emt-b-national-and-state-preparation-certificate-of-completion-fall-2023",
+   "title": "EMT-B National and State Preparation Certificate of Completion",
+   "h1": "EMT-B National and State Preparation Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "emt-b national and state preparation certificate of completion",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 1437,
+  "text_truncated": false
  },
  {
   "control_number": "42749",
