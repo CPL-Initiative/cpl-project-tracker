@@ -205,6 +205,18 @@ def _():
     assert rs[2]["confidence"] == 90 and "control_other_college" not in rs[2]["flags"]
 
 
+@check("a control number COCI files elsewhere yields to the tenant when only the tenant's records carry the code (S770)")
+def _():
+    active = dict(ACTIVE, west_los_angeles={"by_key": {"ART|38": "ART 038"}, "by_norm": {}})
+    coci = dict(COCI, ctrl_college=dict(COCI["ctrl_college"], CCC000000038=COCI["ctrl_college"]["CCC000000007"]))
+    col, conf, flags = R.scored("ART 038", "Asian Art", "CCC000000038", COLLEGES["wlac"], active, coci)
+    assert col["slug"] == "west_los_angeles" and flags == ["coci_control_elsewhere"], (col, flags)
+    assert conf["record_code"] == "ART 038", conf
+    # The routed college holding the code keeps the route (row 7, City's HIST 099).
+    col, conf, flags = R.scored("HIST 099", "A History", "CCC000000007", COLLEGES["wlac"], ACTIVE, COCI)
+    assert col["slug"] == "los_angeles_city" and flags == ["tenant_college_differs"], (col, flags)
+
+
 @check("no outline is dropped: each course is one row, an older version is counted, a hard stop is kept")
 def _():
     rs = rows()
