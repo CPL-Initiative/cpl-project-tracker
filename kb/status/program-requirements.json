@@ -1,15 +1,15 @@
 {
   "schema": 1,
   "project": "program-requirements",
-  "written_at": "2026-12-02T21:06:32Z",
-  "session": 764,
-  "moniker": "SkyPrion",
+  "written_at": "2026-12-03T04:13:38Z",
+  "session": 768,
+  "moniker": "SkyBilby",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_765_handoff.md",
+  "handoff": "docs/session_768_handoff.md",
   "next_step": {
-    "title": "Load the first item of the Programs lightning round",
-    "text": "Merge the item 1 sort and bucket a, in draft pull request 4094: 233 programs pinned to a candidate page and read at $16.47, 147 kept with no pin and a reason; then bucket b (134 flagged as not in the current catalog) and bucket c (hunt rows)."
+    "title": "Merge the first item of the Programs lightning round",
+    "text": "Update pull request 4094 from main and merge it on the reviewer's clear verdict, then 4096 (Mt. SAC outlines), then open the paid read's records pull request from its own branch. Hunt rows are rechecked on Dec 9."
   },
   "calls": [
     {
@@ -337,6 +337,18 @@
     "addenda": "The eight addenda amending loaded colleges' catalogs were read on Oct 14 and filed on Oct 14 as read, each with the programs and courses it changes. The other 71 listed addenda wait for the reader to reach their colleges."
   },
   "changes": [
+    {
+      "at": "2026-12-03T04:20:00Z",
+      "text": "SkyView's mapping batch 1 merged (4105), and the false Citrus copies of College of the Desert courses were dropped (4108). The re-mint evidence hold became a Collect hunt row with an owner and a Dec 9 recheck."
+    },
+    {
+      "at": "2026-12-02T22:40:00Z",
+      "text": "The paid read of the first item's pinned pages started (run 46984555809): 35 runs in sequence over 233 pins, about $16.47. Its records go to a pull request of their own after 4094 merges."
+    },
+    {
+      "at": "2026-12-02T22:30:00Z",
+      "text": "Item 1 of the Programs lightning round is in review (4094): bucket a 380 programs, 222 pinned to a page and 158 kept under a hunt row; bucket b 134 flagged as active on the CO inventory but not in the college catalog; bucket c 187 programs as 21 hunt rows, recheck Dec 9."
+    },
     {
       "at": "2026-12-02T19:50:00Z",
       "text": "Opened for review (4089): blocked program rows for Crafton Hills, Cerro Coso and Clovis with both counts labeled, an owner and recheck date on every Priority List row, and COBI named as owner on pages."
@@ -1398,6 +1410,13 @@
       "complete": 15740,
       "colleges": 118,
       "gaps_noted": 2122
+    },
+    {
+      "day": "2026-12-03",
+      "active": 20282,
+      "complete": 15740,
+      "colleges": 118,
+      "gaps_noted": 2122
     }
   ],
   "next_run": {
@@ -1406,7 +1425,7 @@
     "at": "2026-12-03T06:12:00Z"
   },
   "harvest": {
-    "day": "2026-12-02",
+    "day": "2026-12-03",
     "gaps": 2976,
     "parts": {
       "links": {
