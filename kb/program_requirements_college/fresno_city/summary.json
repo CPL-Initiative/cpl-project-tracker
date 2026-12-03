@@ -2,107 +2,23 @@
  "college": "Fresno City College",
  "programs": 266,
  "with_closed_list": 251,
- "found": 231,
- "extracted": 230,
+ "found": 233,
+ "extracted": 233,
  "errors": 0,
- "passed_machine_checks": 219,
+ "passed_machine_checks": 220,
  "failed": {
-  "coverage": 5,
-  "invented": 0,
+  "coverage": 7,
+  "invented": 1,
   "arithmetic": 6,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.32,
- "cost_usd_filed": 13.87,
- "cost_per_program": 0.0603,
- "extract_calls": 5,
+ "cost_usd_run": 0.15,
+ "cost_usd_filed": 14.02,
+ "cost_per_program": 0.0602,
+ "extract_calls": 3,
  "extract_failed": [],
  "not_found": [
-  {
-   "control_number": "13639",
-   "title": "Child Development",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "near_miss": {
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Child-Development-Programs/6579",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 5,
-    "listed": 5,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 3136,
-     "content": 3136,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "21216",
-   "title": "Networking/Computer Technician",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Information-Technology-Programs/6603",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 10,
-    "listed": 10,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 1270,
-     "content": 1270,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "21225",
-   "title": "Computer Aided Drafting and Design",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Computer-Aided-Drafting-and-Design-Programs/6592",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.25,
-    "body": 0.25,
-    "content": 0.25,
-    "net": 3,
-    "listed": 12,
-    "why": "coarse net: the page's code tokens name 3 of 12 listed courses",
-    "error": null,
-    "chars": {
-     "body": 688,
-     "content": 688,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
   {
    "control_number": "21227",
    "title": "Welding Technology, Metal Fabrication Option",
@@ -124,62 +40,6 @@
     "chars": {
      "body": 1932,
      "content": 1932,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "21242",
-   "title": "Food Services Management",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Food-Service-Management-Programs/7063",
-    "label": {
-     "award": 1,
-     "title": 0.667
-    },
-    "field": "innerText",
-    "coverage": 0.4,
-    "body": 0.4,
-    "content": 0.4,
-    "net": 6,
-    "listed": 15,
-    "why": "coverage 0.40 in innerText, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 1014,
-     "content": 1014,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "21243",
-   "title": "Paralegal Studies",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Paralegal-Programs/6761",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 24,
-    "listed": 24,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 2092,
-     "content": 2092,
      "tabs": 0
     },
     "tab_panels": [],
@@ -239,34 +99,6 @@
      "tabs": 0
     },
     "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "33532",
-   "title": "Clinical Medical Assistant",
-   "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-   "near_miss": {
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Medical-Assistant-Programs/6741",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 7,
-    "listed": 7,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 2306,
-     "content": 2306,
-     "tabs": 0
-    },
-    "tab_panels": [],
-    "page_checks": true
    },
    "status": "Active"
   },
@@ -428,33 +260,6 @@
    "status": "Active"
   },
   {
-   "control_number": "41110",
-   "title": "Competencies for Today’s Evolving Workplace",
-   "award": "Noncredit program",
-   "near_miss": {
-    "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business-Administration-Programs/6542",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 2,
-    "why": "coarse net: the page's code tokens name 0 of 2 listed courses",
-    "error": null,
-    "chars": {
-     "body": 712,
-     "content": 712,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "41634",
    "title": "Basic Employment Skills",
    "award": "Noncredit program",
@@ -491,5 +296,5 @@
    "status": "Active"
   }
  ],
- "run": "46616779514"
+ "run": "47076892984"
 }

@@ -54,3 +54,17 @@ def course_url(template: str, code: str) -> str:
     words = re.sub(r"[^A-Za-z0-9 ]", "", code).split()
     slug = "-".join(words)
     return template.replace("{code}", slug.lower()).replace("{CODE}", slug.upper())
+
+
+ZERO_PAD = re.compile(r"^0+(?=\d)")
+
+
+def course_url_alternates(template: str, code: str) -> list[str]:
+    """The other spellings of one course's address, tried in order when the first answers 404: the number's
+    leading zeros dropped (Foothill's records name ART 015A where its outline lives at ART-15A; read 47057296881,
+    all 50 zero-padded codes answered 404). Empty when the code has no padded number."""
+    words = re.sub(r"[^A-Za-z0-9 ]", "", code).split()
+    bare = [ZERO_PAD.sub("", w) for w in words]
+    if bare == words:
+        return []
+    return [course_url(template, " ".join(bare))]

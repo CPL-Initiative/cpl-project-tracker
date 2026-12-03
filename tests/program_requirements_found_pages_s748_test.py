@@ -109,9 +109,13 @@ BASE = os.path.join(ROOT, "kb", "program_requirements_college")
 # "ADT in", a trailing program code and a Coursedog award code: 32 colleges searched, 3915 tested, 3441 right
 # (87.9%), wrong 0; rule A keeps 3311 of the 3441 (96.2%) and files no wrong one; 49 colleges hold 491 Active
 # no-closed-list programs with a found page.
-PINNED = "2026-12-02, S764 land of the three held colleges"
-TESTED, RIGHT, BAND = 3915, 3441, 150
-FOUND_COLLEGES, FOUND_ACTIVE = 49, 491
+# Pinned again 2026-12-03 for the S768n land of item 1's paid reads at six colleges (Bakersfield, Victor Valley, Napa
+# Valley, Cabrillo, Fresno City, Allan Hancock; claude/s768n-item1-land): Bakersfield joins the colleges searched, so
+# 33 colleges, 4141 tested, 3653 right (88.2%), wrong 0; rule A keeps 3522 of the 3653 (96.4%) and files no wrong one;
+# 50 colleges hold 496 Active no-closed-list programs with a found page.
+PINNED = "2026-12-03, S768n land of item 1's paid reads at six colleges"
+TESTED, RIGHT, BAND = 4141, 3653, 150
+FOUND_COLLEGES, FOUND_ACTIVE = 50, 496
 
 
 def check(ok, what):

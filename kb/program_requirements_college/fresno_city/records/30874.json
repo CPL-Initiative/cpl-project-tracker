@@ -1,0 +1,191 @@
+{
+ "college": "Fresno City College",
+ "control_number": "30874",
+ "shape": "noncredit",
+ "title": "Maintenance Mechanic",
+ "award": "Noncredit program",
+ "source_url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Maintenance-Mechanic-CTC-Programs/6920",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 6574,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 6574,
+    "output_tokens": 1202,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 1202,
+  "output_tokens_details": {
+   "thinking_tokens": 351
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.05034,
+ "ms": 11166,
+ "seconds": 14.5,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "hours",
+  "coverage": {
+   "placed": 0,
+   "listed": 3,
+   "share": 0.0,
+   "missing": [
+    "MMCTC370",
+    "MMCTC371",
+    "MMCTC372"
+   ],
+   "unexplained": [
+    "MMCTC370",
+    "MMCTC371",
+    "MMCTC372"
+   ],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "MM370",
+    "MM371",
+    "MM372"
+   ],
+   "flagged": [],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    899.64,
+    899.64
+   ],
+   "stated": [
+    899.64,
+    899.64
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 3,
+   "courses": 0,
+   "count": 3,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": true,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Maintenance Mechanic, Certificate of Completion - Major #806V",
+   "measure": "hours",
+   "total_units": {
+    "min": 899.64,
+    "max": 899.64
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [
+    "Demonstrate satisfactory knowledge of industrial electricity fundamentals, motors, circuit types, variable frequency drives, schematics, symbols, electrical test instruments, vocabulary and troubleshooting for non-electrical workers and/or technicians as needed by maintenance mechanics.",
+    "Demonstrate satisfactory knowledge of hydraulic, pneumatic, and mechanical drive fundamentals, power transmission components and systems, schematics, pumps, actuators, valves, pipes and fittings, oils and lubrication.",
+    "Demonstrate satisfactory knowledge of Mig welding processes, various equipment maintenance and/or repairs, common hand tools, threads and fasteners, parts and operation of engine lathes, milling machines, drill presses and precision measuring tools."
+   ],
+   "careers": [
+    "maintenance mechanics"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": 899.64,
+     "max": 899.64
+    },
+    "courses": [
+     {
+      "code": "MM 370",
+      "units": 299.88,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MM 371",
+      "units": 299.88,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "MM 372",
+      "units": 299.88,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "The catalog prints the courses as MM 370, MM 371 and MM 372; the closed list stores them as MMCTC 370, MMCTC 371 and MMCTC 372 with identical titles. They are treated as the same courses, so catalog_addition is false. A reviewer should confirm the subject prefix.",
+   "The program is noncredit and counted in hours: 299.88 hours per course and 'Total Hours : 899.64'.",
+   "The Required Courses heading prints '899.6 899.64', apparently the same total shown once rounded. The block's stated total is recorded as 899.64.",
+   "The description requires all three courses to be completed in one continuous sequence in set order with a minimum 'C' grade."
+  ]
+ },
+ "extracted_run": "47076892984",
+ "catalog_year": "2026-2027"
+}

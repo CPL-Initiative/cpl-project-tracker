@@ -488,6 +488,10 @@ against, and the toggle history are in
   dropped or truncated table or more rows than the PR declares is a hard stop, and the morning brief lists any change
   to people's saves ([`branch_policy`](docs/reference/branch_policy.md#data-writes-the-safety-nets-sam-2026-12-01)).
   Tracker PRs only; the public KB repo is outside it.
+- **End the review/merge loop (Sam, 2026-12-03, 5:23 AM PT).** No PR commits a generated status file
+  (`commons_data.json`, `priority_items.json`, `collect_hunts.json`: main builds them). Merge a PR the moment `test` is
+  green and COBIx's No blockers names its head, in arrival order; re-merge main only on a real conflict; wake on
+  COBIx's comment, never a timer ([`branch_policy`](docs/reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)).
 - **A red `main` is a stop:** fix `main` first (label the fix `fixes-main`), before any new load PR.
 
 ## Presentation rules — every view we ship

@@ -43,8 +43,9 @@ SETUP = 5   # checkout, node, npm install, the pip line, the Commons data build 
 setup = steps[:SETUP]
 check("(2) the five setup steps run on every shard", all("if" not in s for s in setup)
       and setup[0].get("uses", "").startswith("actions/checkout") and setup[2].get("run") == "npm install", setup)
-check("(2) the fifth builds the Commons data from the tree, uncommitted, before any step",
-      str(setup[4].get("run", "")).strip() == "python3 kb/_build_commons_data_status.py --quiet", setup[4])
+check("(2) the fifth builds the Commons data, then the Collect hunt rows, from the tree, uncommitted, before any step",
+      [ln.strip() for ln in str(setup[4].get("run", "")).splitlines() if ln.strip() and not ln.strip().startswith("#")]
+      == ["python3 kb/_build_commons_data_status.py --quiet", "python3 kb/_collect_hunts.py"], setup[4])
 pip = setup[3].get("run", "")
 wanted = set()
 for s in steps[SETUP:]:

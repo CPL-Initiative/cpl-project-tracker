@@ -2,50 +2,23 @@
  "college": "Bakersfield College",
  "programs": 249,
  "with_closed_list": 241,
- "found": 230,
- "extracted": 231,
+ "found": 238,
+ "extracted": 239,
  "errors": 0,
- "passed_machine_checks": 210,
+ "passed_machine_checks": 212,
  "failed": {
-  "coverage": 1,
+  "coverage": 7,
   "invented": 0,
-  "arithmetic": 21,
+  "arithmetic": 22,
   "repeated": 0,
   "outcomes": 0
  },
- "cost_usd_run": 0.06,
- "cost_usd_filed": 13.4,
- "cost_per_program": 0.058,
- "extract_calls": 1,
+ "cost_usd_run": 0.5,
+ "cost_usd_filed": 13.9,
+ "cost_per_program": 0.0582,
+ "extract_calls": 8,
  "extract_failed": [],
  "not_found": [
-  {
-   "control_number": "02090",
-   "title": "Liberal Arts",
-   "award": "A.A. Degree",
-   "near_miss": {
-    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/liberal-arts-associate-of-arts-fall-2025",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 179,
-    "why": "coarse net: the page's code tokens name 0 of 179 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2138,
-     "content": 2138,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
   {
    "control_number": "09237",
    "title": "Animal Science",
@@ -156,60 +129,6 @@
    "status": "Active"
   },
   {
-   "control_number": "43364",
-   "title": "Sheet Metal Apprenticeship",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sheet-metal-apprenticeship-certificate-of-achievement-spring-2024",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 1,
-    "listed": 10,
-    "why": "coarse net: the page's code tokens name 1 of 10 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2651,
-     "content": 2651,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "43365",
-   "title": "Electrician Apprenticeship",
-   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-   "near_miss": {
-    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-certificate-of-achievement-spring-2024",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 1.0,
-    "body": 1.0,
-    "content": 1.0,
-    "net": 1,
-    "listed": 10,
-    "why": "coarse net: the page's code tokens name 1 of 10 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2796,
-     "content": 2796,
-     "tabs": 0
-    },
-    "tab_panels": []
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "45809",
    "title": "California General Education Transfer Curriculum (Cal-GETC)",
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
@@ -246,5 +165,19 @@
    "status": "Active"
   }
  ],
- "run": "45802578239"
+ "run": "47059682102",
+ "kept_no_read": [
+  {
+   "control_number": "09237",
+   "title": "Animal Science",
+   "award": "A.S. Degree",
+   "method": "not_found",
+   "status": "Active",
+   "why": "coarse net: the page's code tokens name 6 of 16 listed courses",
+   "lost_pages": [],
+   "passing": false,
+   "filed_source_url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/registered-veterinary-technicians-job-skills-certificate-summer-2019",
+   "filed_run": "38414480070"
+  }
+ ]
 }

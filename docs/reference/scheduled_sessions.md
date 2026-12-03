@@ -581,10 +581,11 @@ newest handoff with the routine's closing line (mode and counts, serving model, 
 waiting on COBIx, hunt rows added), claims no moniker and writes no `docs/session_<N+1>_handoff.md`. Sign off with the
 opening line as CLAUDE.md asks, so Sam can also paste it by hand.
 
-**The vault note merges on its checks (Sam, 2026-11-21, relayed by COBIx on #3358,
-comment 7064588752; `r-vault-notes-merge-on-checks-sam-2026-11-21`).** The checkpoint's
-vault note (step 11) is a draft PR in `samueltlee/CPLBrain` that merges on its own once
-its checks pass, under the Nov 18 rule that yes-style goes are Sky's (COBIx's wording).
+**A vault PR auto-merges (Sam, 2026-12-03: "change the vault rule to auto merge";
+`r-vault-prs-auto-merge-sam-2026-12-03`, replacing `r-vault-notes-merge-on-checks-sam-2026-11-21`).**
+The session that opens a PR in `samueltlee/CPLBrain` (the checkpoint's vault note in step 11, a wiki
+touch, a braindump) squash-merges it right after the push, once any checks on it pass; it waits on no
+review and no go. The rule also lives in the vault's own `CLAUDE.md`, *Session Memory*.
 Bring Sam a vault note only when it changes or adds one of his rulings, and say so in
 one line; the morning brief does not list routine vault merges as his decisions.
 
