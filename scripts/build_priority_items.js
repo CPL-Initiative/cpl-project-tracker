@@ -179,12 +179,8 @@ async function build(opts) {
     delete x.view;
     return x;
   });
-  /* The Commons cards' goals, then the Collect bar's (goals.bar, each line keyed bar/<tab>, as the page's jobCard keys it):
-     the three Collect goals left the cards for the bar, and reading only goals.cards would drop them silently. */
-  const goals = Object.assign({}, (M.goals && M.goals.cards) || {}), cs = F.cardStates(raw);
-  const barGoals = (M.goals && M.goals.bar) || {};
-  Object.keys(barGoals).forEach((t) => { goals["bar/" + t] = barGoals[t]; });
-  const card_items = F.KEYS.concat(Object.keys(barGoals).map((t) => "bar/" + t)).filter((k) => goals[k]).map((k) => {
+  const goals = (M.goals && M.goals.cards) || {}, cs = F.cardStates(raw);
+  const card_items = F.KEYS.filter((k) => goals[k]).map((k) => {
     const lines = (goals[k].lines || []).map((l) => goalLine(F, M, l));
     return { card: k, goal: goals[k].goal, short_of_100: lines.some((l) => !l.met), lines: lines,
       open: lines.filter((l) => !l.met).map((l) => l.label), jobs: items.filter((x) => x.card === k).map((x) => x.id),

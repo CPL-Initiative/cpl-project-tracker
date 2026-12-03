@@ -919,6 +919,7 @@ PRESENTATION_DOCTRINE = {
     "confidence is one 0-100 bar": (r"confidence is one 0.100 bar", r"confbar"),
     # Sam, 2026-11-24 (S724): "so sidebar for narrow work and bottom bar for wide work".
     "sidebar for narrow work, bottom bar for wide work": (r"sidebar for narrow work, bottom bar for wide work", r"one anchor page per commons card"),
+    "a click opens its view in a side or bottom bar": (r"opens it in a side or bottom bar on the page, never another page", r"r-sbbar-views-sam-2026-12-03"),
 }
 
 

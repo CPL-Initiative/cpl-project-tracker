@@ -1,4 +1,4 @@
-// The Collect bar's per-college programs figure names its base (COBIx's blocker 4 on #4102; spec 4.1: a segment must
+// The Collect detail view's per-college programs figure names its base (COBIx's blocker 4 on #4102; spec 4.1: a segment must
 // not show two bases unlabeled; d-data-collection-two-bases-s648: each figure carries its base).
 //
 // WHAT THIS GUARDS:
@@ -60,7 +60,7 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   const x = load("#commons/bar/colleges");
   await x.M.boot(); await settle();
   const SL = (c) => x.w.CPL_COMMONS_DATA.slugOf(c);
-  const panel = x.d.getElementById("cmf-cbar-colleges");
+  const panel = x.d.getElementById("cmf-cview-colleges");
   const heads = Array.from(panel.querySelectorAll("thead th")).map(txt);
   check("(P1) ⭐ the column header names its base", heads.indexOf(x.F.BAR_PROG_COL) >= 0 && /live read/.test(x.F.BAR_PROG_COL) && heads.indexOf("Programs passing") < 0, heads.join(" | "));
   const rows = Array.from(panel.querySelectorAll("tbody tr[data-college]"));
@@ -90,14 +90,14 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   delete D2.live.colleges[String(pick.id)];
   const y = load("#commons/bar/colleges", { "kb/status/commons_data.json": D2 });
   await y.M.boot(); await settle();
-  const cell = y.d.querySelector('#cmf-cbar-colleges tr[data-college="' + SL(pick) + '"] td:nth-of-type(3)');
+  const cell = y.d.querySelector('#cmf-cview-colleges tr[data-college="' + SL(pick) + '"] td:nth-of-type(3)');
   check("(P3) ⭐ a college the live count misses reads the gap census with its base and day",
     cell && cell.getAttribute("data-base") === "census" && txt(cell).indexOf(fmt(pick.census_passing) + " of " + fmt(pick.census_programs) + " (gap census, as of ") === 0, txt(cell));
 
   /* (P4): the Programs-tab college line */
   const z = load("#commons/bar/programs/college/" + SL(norco));
   await z.M.boot(); await settle();
-  const line = txt(z.d.querySelector("#cmf-cbar-programs .cmf-cbar-college-line"));
+  const line = txt(z.d.querySelector("#cmf-cview-programs .cmf-cview-college-line"));
   check("(P4) ⭐ the Programs-tab college line names its base", /\(live read, [A-Z][a-z]{2} \d{1,2}\)/.test(line) && line.indexOf(fmt(nr.records.active_passing) + " of " + fmt(nr.programs.active) + " Active programs complete") >= 0, line);
 
   let bad = 0;
