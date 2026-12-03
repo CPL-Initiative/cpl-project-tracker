@@ -15,7 +15,7 @@ related:
 
 Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [`kb-notes/README.md`](../kb-notes/README.md).
 
-611 document(s).
+612 document(s).
 
 | Title | Type | Status | Created | Updated |
 |---|---|---|---|---|
@@ -75,6 +75,7 @@ Distilled, durable, reusable knowledge — the Obsidian-target lane. Contract: [
 | [A copy detector must read the rendered string, not the lines the author typed](../kb-notes/methodology-a-copy-detector-must-read-the-rendered-string.md) | methodology | published | 2026-08-14 | 2026-08-14 |
 | [A copy with no refresh path is a fossil](../kb-notes/methodology-a-copy-with-no-refresh-path-is-a-fossil.md) | methodology | published | 2026-08-13 | 2026-08-13 |
 | [A correct measurement can name the wrong place — re-check the attribution, not just the number](../kb-notes/methodology-a-correct-measurement-can-name-the-wrong-place.md) | methodology | published | 2026-09-06 | 2026-09-06 |
+| [A count check cannot see an update that changes nothing](../kb-notes/methodology-a-count-check-cannot-see-an-update-that-changes-nothing.md) | methodology | published | 2026-12-02 | 2026-12-02 |
 | [A count gate cannot see a reorder](../kb-notes/methodology-a-count-gate-cannot-see-a-reorder.md) | methodology | published | 2026-08-20 | 2026-08-20 |
 | [A count-based guard passes when its subject disappears](../kb-notes/methodology-a-count-based-guard-passes-when-its-subject-disappears.md) | methodology | published | 2026-09-09 | 2026-09-09 |
 | [A course missing from a program's state list may be on it in a retired version](../kb-notes/methodology-a-missing-course-may-be-a-retired-version.md) | methodology | published | 2026-10-11 | 2026-10-11 |

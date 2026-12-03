@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "session": 764,
-  "moniker": "SkyPrion",
+  "session": 765,
+  "moniker": "SkyPetrel",
   "run": "Sam's session",
   "decider": "Sam",
-  "handoff": "docs/session_765_handoff.md",
+  "handoff": "docs/session_766_handoff.md",
   "calls": [
     {
       "title": "Confirm Kinesiology's 627 where the descriptions and TOP both agree?",
@@ -103,13 +103,21 @@
   ],
   "notes": {},
   "headline": [],
-  "written_at": "2026-12-02T20:03:04Z",
+  "written_at": "2026-12-02T22:48:29Z",
   "project": "course",
   "next_step": {
-    "title": "Reconcile the doubt counts, then the eLumen guest read",
-    "text": "Make the Courses card and the Kinesiology doubt page count one set (16 against 14 today), then read the five eLumen trial colleges as Sam's delegate; nothing is sent to anyone."
+    "title": "Load Mt. San Antonio's course outlines",
+    "text": "Merge pull request 4096, Mt. San Antonio's outline objectives from the college's own extract (2,086 outlines), read the live rows, load them, and read them back; then its student learning outcomes in a pull request of their own."
   },
   "changes": [
+    {
+      "at": "2026-12-02T22:35:00Z",
+      "text": "Mt. San Antonio's course outlines from the college's own extract are in review (4096): 2,086 outlines with 60,655 objective items; a course with no program record loads with its flag."
+    },
+    {
+      "at": "2026-12-02T22:20:00Z",
+      "text": "The migration runner now keeps the new row on an update (4092), so a guarded update changes its row; the ASL Beginner rename was applied again and reads Elementary American Sign Language 1."
+    },
     {
       "at": "2026-12-02T18:10:00Z",
       "text": "Each Commons card now states what 100 percent means and computes every figure (4085); a figure with no committed source reads not measured yet."
