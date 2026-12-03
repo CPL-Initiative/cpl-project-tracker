@@ -59,7 +59,8 @@ const monthDay = (n) => new Date(n * 86400000).toLocaleDateString("en-US", { mon
   const x = load(FILES);
   await x.M.boot(); await settle();
   const d = x.d, page = txt(d.querySelector(".cmf"));
-  const card = (k) => txt(d.querySelector('.cmf-card[data-key="' + k + '"]'));
+  /* Colleges and catalogs and Courses data moved to the Collect bar's Catalogs and Outlines tabs (Sam, 2026-12-02). */
+  const card = (k) => txt(k === "colleges" ? d.getElementById("cmf-cbar-catalogs") : k === "courses-data" ? d.getElementById("cmf-cbar-outlines") : d.querySelector('.cmf-card[data-key="' + k + '"]'));
 
   // (1) the Credentials card
   const CL = STATUS.credential_list;

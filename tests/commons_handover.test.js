@@ -105,7 +105,7 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
   // ── (1) every name is a place to act ──
   let x = load("#commons");
   await x.M.boot(); await settle();
-  const rows = x.d.querySelector('.cmf-card[data-key="courses-data"] .cmf-check[data-ref="outlines"]');   /* S723: the outline list lives in the Courses data card */
+  const rows = x.d.querySelector('#cmf-cbar-outlines .cmf-check[data-ref="outlines"]');   /* S723: the outline list lives in the Courses data card */
   const links = Array.from(rows.querySelectorAll("a[data-course]"));
   check("(1) ⭐ every still-taught course in Needs you is a link", links.length === COURSES.length && COURSES.length > 0, links.length + " links for " + COURSES.length + " courses");
   check("(1) each course's address is its own control number",
@@ -361,7 +361,7 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
   ANS.open = 3; ANS.still_taught_open = 7; ANS.still_taught_answered = 5;
   x = load("#commons", { signedIn: true, hunt: ANS, answers: Object.assign({}, ADDED) });
   await x.M.boot(); await settle();
-  const need = x.d.querySelector('.cmf-card[data-key="courses-data"] .cmf-check[data-ref="outlines"]');
+  const need = x.d.querySelector('#cmf-cbar-outlines .cmf-check[data-ref="outlines"]');
   check("(16) ⭐ the to-do counts only the courses still waiting", /^7 courses still taught at 3 colleges need their course outline from a person\./.test(txt(need.querySelector(".cmf-check-line"))), txt(need.querySelector(".cmf-check-line")));
   check("(16) a college with one course answered keeps only the other on its to-do line",
     txt(need.querySelector('li[data-hunt-college="north_orange_continuing_education"] p')) === "North Orange Continuing Education: " + aNoce.still_taught[0].course + "." && !need.querySelector('li[data-hunt-college="ohlone"]'),
@@ -415,7 +415,7 @@ const STORED = { "storage/v1/object/commons-handover": () => ({ status: 200, bod
     x.H.standing(SUMMARY, { subject_kind: "course", college: OPEN[0].college, course_code: OPEN[0].still_taught[0].course }).join("; ") === "1 file to be opened by our reader");
 
   // ── (12) Term Reports Needed ──
-  const terms = x.d.querySelector('.cmf-card[data-key="courses-data"] .cmf-check[data-ref="terms"]');   /* S723: the term reports live in the Courses data card */
+  const terms = x.d.querySelector('#cmf-cbar-outlines .cmf-check[data-ref="terms"]');   /* S723: the term reports live in the Courses data card */
   check("(12) the term reports check sits in the Courses data card, naming the three terms", terms && /^\d+\. Term reports for the set-aside/.test(txt(terms.querySelector(".cmf-check-h"))) && /Spring 2026, Spring 2025 and Fall 2024/.test(txt(terms)), txt(terms));
   check("(12) its standing line reads the term hand-overs", txt(x.d.querySelector("#cmf-term-standing")) === "Handed over: 1 file to be opened by our reader.", txt(x.d.querySelector("#cmf-term-standing")));
   const fold = terms.querySelector("details");

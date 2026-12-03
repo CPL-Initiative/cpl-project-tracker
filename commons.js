@@ -961,6 +961,8 @@
     /* The collection view's address is #collect/...; inside the tab it reads commons/collect/..., which arrive() opens. */
     if (DATA.on) return "commons/" + (window.CPL_COMMONS_DATA ? CPL_COMMONS_DATA.address() : "collect");
     /* A card the page is folded to (#commons/card/<key>), unless a course's panel is open over it. */
+    /* The Collect bar open at a tab (#commons/bar/<tab>[/college/<slug>]), unless a course's panel is open over it. */
+    if (FRONT.on && FRONT.bar && !FRONT.course) return FRONT.bar;
     if (FRONT.on && FRONT.card && !FRONT.course) return "commons/card/" + FRONT.card;
     if (FRONT.on) return FRONT.course ? "commons/course/" + FRONT.course : FRONT.focus ? (window.CPL_COMMONS_FRONT && CPL_COMMONS_FRONT.jobsAddress ? CPL_COMMONS_FRONT.jobsAddress() : "commons/jobs") : "commons";
     if (RECORD.on) return "commons/details/decisions";
@@ -1023,7 +1025,9 @@
   /* #commons/card/<key> opens the front page folded to that card under its trail (the anchor page, step 3, S729). */
   /* #commons/jobs/<n>/view[/<item>[/panel[/<college>/<code>]]] (Sam, 2026-11-30, the Priority List): job n's Detailed
      View bar, its selected item and its row panel, so a reload keeps the place (FRONT.view). */
-  var FRONT = { on: true, focus: "", job: 0, course: "", card: "", view: null };
+  /* #commons/bar/<tab>[/college/<slug>] opens the front page with the Collect bar open at that tab (Sam, 2026-12-02,
+     3:30 PM PT: Collect as a bottom bar); FRONT.bar holds the address the bar last reported. */
+  var FRONT = { on: true, focus: "", job: 0, course: "", card: "", view: null, bar: "" };
   /* The decision record (#3566, design decision 2): #commons/details/decisions. */
   var RECORD = { on: false };
   function need(src, name) {
@@ -1039,6 +1043,7 @@
           /* The panel reports each course it opens and its close, so the address a sign-in link returns to follows it. */
           course: FRONT.course, onCourse: function (k) { FRONT.course = k || ""; seenHash = String(location.hash || ""); },
           card: FRONT.card, onCard: function (k) { FRONT.card = k || ""; seenHash = String(location.hash || ""); },
+          bar: barOf(FRONT.bar), onBar: function (h) { FRONT.bar = h || ""; if (h) FRONT.card = ""; seenHash = String(location.hash || ""); },
           /* The Priority List moves the address as its bar and panel open and close; the next visit compares against it. */
           jobView: FRONT.view, onJobs: function () { seenHash = String(location.hash || ""); } });
       }).then(null, function (e) {
@@ -1056,6 +1061,11 @@
       .then(function () { return need("commons_data.js", "CPL_COMMONS_DATA"); }).then(go);
   }
   window.addEventListener("cpl-tab-activated", function (e) { if (e && e.detail && e.detail.tab !== "commons") away = true; });
+  /* "commons/bar/<tab>[/college/<slug>]" as { tab, college }; null for any other address. */
+  function barOf(h) {
+    var m = /^commons\/bar\/([a-z]+)(?:\/college\/([^/]+))?$/.exec(String(h || ""));
+    return m ? { tab: m[1], college: m[2] ? decodeURIComponent(m[2]) : "" } : null;
+  }
   function arrive() {
     var h = String(location.hash || ""), visit = away || h !== seenHash;
     away = false; seenHash = h;
@@ -1069,12 +1079,13 @@
     ASE.on = !!(a && a[0] === "ase");
     DATA.on = !!cm || !!(a && a[0] === "data");
     SUBJ.on = !cm && !!(a && a[0] === "subjects");
-    FRONT.on = !ASE.on && !DATA.on && !SUBJ.on && (!a || a[0] === "jobs" || a[0] === "needs-you" || a[0] === "course" || a[0] === "card");
+    FRONT.on = !ASE.on && !DATA.on && !SUBJ.on && (!a || a[0] === "jobs" || a[0] === "needs-you" || a[0] === "course" || a[0] === "card" || a[0] === "bar");
     FRONT.focus = FRONT.on && a && (a[0] === "jobs" || a[0] === "needs-you") ? "jobs" : "";
     FRONT.job = FRONT.focus && a[0] === "jobs" && /^\d+$/.test(a[1] || "") ? +a[1] : 0;
     FRONT.view = FRONT.job && a[2] === "view" ? { view: true, item: a[3] || "", panel: a[4] === "panel", at: a[4] === "panel" ? a[5] || "" : "", code: a[4] === "panel" ? a.slice(6).join("/") : "" } : null;
     FRONT.course = FRONT.on && a && a[0] === "course" ? String(a[1] || "") : "";
     FRONT.card = FRONT.on && a && a[0] === "card" ? String(a[1] || "") : "";
+    FRONT.bar = FRONT.on && a && a[0] === "bar" ? "commons/bar/" + a.slice(1).map(encodeURIComponent).join("/") : "";
     RECORD.on = !!(a && a[0] === "details" && a[1] === "decisions");
     if (ASE.on) { ASE.title = a.slice(1).join("/"); return true; }
     if (SUBJ.on) { SUBJ.view = a.slice(1).join("/"); return true; }
@@ -1097,7 +1108,7 @@
   /* boot() runs once; a later visit on an address that names a filter word redraws the cards on it. */
   window.addEventListener("cpl-tab-activated", function (e) {
     if (!(e && e.detail && e.detail.tab === "commons")) return;
-    var wasAse = ASE.on || DATA.on || SUBJ.on, wasFront = FRONT.on, wasRecord = RECORD.on, hadCourse = FRONT.course, hadCard = FRONT.card, root = document.getElementById(ROOT_ID);
+    var wasAse = ASE.on || DATA.on || SUBJ.on, wasFront = FRONT.on, wasRecord = RECORD.on, hadCourse = FRONT.course, hadCard = FRONT.card, hadBar = FRONT.bar, root = document.getElementById(ROOT_ID);
     var named = arrive();
     if (ASE.on) { if (named) showAse(root); return; }
     if (DATA.on) { if (named) showData(root); return; }
@@ -1113,10 +1124,13 @@
       /* A card's address folds the page to it; leaving that address (browser Back, a link home) unfolds every card. */
       if (F && named && FRONT.card && F.foldCard) F.foldCard(FRONT.card);
       else if (F && hadCard && !FRONT.card && F.unfoldCards) F.unfoldCards();
+      /* The Collect bar's address opens it at its tab; leaving that address (browser Back) collapses it. */
+      if (F && named && FRONT.bar && F.barArrive) F.barArrive(barOf(FRONT.bar));
+      else if (F && hadBar && !FRONT.bar && F.barArrive) F.barArrive(null);
       if (F && named && FRONT.focus) {
         if (F.jobsArrive) F.jobsArrive(FRONT.job, FRONT.view);
         else { if (FRONT.job && F.pickJob) F.pickJob(FRONT.job); F.focusJobs(); }
-      } else if (F && named && !FRONT.course && !FRONT.card && F.jobsLeave) F.jobsLeave();   /* Back to the bare #commons closes the bar */
+      } else if (F && named && !FRONT.course && !FRONT.card && !FRONT.bar && F.jobsLeave) F.jobsLeave();   /* Back to the bare #commons closes the bar */
       return;
     }
     if (RECORD.on) return;

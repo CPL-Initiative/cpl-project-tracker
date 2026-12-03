@@ -117,7 +117,7 @@ async function settle() { for (let i = 0; i < 30; i++) await tick(); }
   x = load("#commons", { "kb/status/local_subject_titles.json": undefined });
   await x.M.boot(); await settle();
   const sc = x.d.querySelector('.cmf-card[data-key="subjects"]');
-  check("(3) a missing titles file reads TBA and the page still draws", sc && /Local subject titles: TBA/.test(txt(sc)) && x.d.querySelectorAll(".cmf-card").length === 10);
+  check("(3) a missing titles file reads TBA and the page still draws", sc && /Local subject titles: TBA/.test(txt(sc)) && x.d.querySelectorAll(".cmf-card").length === 7);
 
   /* (4) the list from its address */
   x = load("#commons/subjects");

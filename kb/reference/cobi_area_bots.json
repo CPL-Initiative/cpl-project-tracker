@@ -1,10 +1,10 @@
 {
   "scheme": "grokbot://app/v1/agent",
-  "_about": "Each area bot: the Priority List jobs it owns (jobs; the first bot naming a job owns it, decision-* by prefix), the jobs it assists on (assists), and the Commons cards it owns (cards). A card sits in held_cards, with the proposed bot and the reason, only while Sam's pick of its owner is pending; a card listed in its owner's no_sweep_cards is a roll-up that no sweep wakes (owner_bot.sweep false). commons_front.js reads jobs; scripts/build_priority_items.js reads all of it. tests/priority_items.test.js fails a job key or card key with no bot.",
+  "_about": "Each area bot: the Priority List jobs it owns (jobs; the first bot naming a job owns it, decision-* by prefix), the jobs it assists on (assists), and the Commons cards it owns (cards; a Collect bar line is bar/<tab>: the Colleges, Programs and Courses data cards moved to bar/catalogs, bar/programs and bar/outlines, and the hunt rows to bar/sources). A card sits in held_cards, with the proposed bot and the reason, only while Sam's pick of its owner is pending; a card listed in its owner's no_sweep_cards is a roll-up that no sweep wakes (owner_bot.sweep false). commons_front.js reads jobs; scripts/build_priority_items.js reads all of it. tests/priority_items.test.js fails a job key or card key with no bot.",
   "bots": [
     { "area": "Subjects",        "id": "fc69e60c-acc4-43ab-a643-bdcb91bc21f2", "jobs": ["held", "titles"], "cards": ["subjects"] },
-    { "area": "Courses",         "id": "443424f4-5f22-4634-ab4f-f050d97d910b", "jobs": ["hunt", "cor", "stuck", "terms", "hunts", "doubt", "owed"], "assists": ["signin"], "cards": ["courses", "courses-data"] },
-    { "area": "Programs",        "id": "445013ca-40b6-4029-b430-82a2336a24ea", "jobs": ["programs", "catalogs", "topfix"], "assists": ["cor", "stuck", "hunts"], "cards": ["programs", "colleges"] },
+    { "area": "Courses",         "id": "443424f4-5f22-4634-ab4f-f050d97d910b", "jobs": ["hunt", "cor", "stuck", "terms", "hunts", "doubt", "owed"], "assists": ["signin"], "cards": ["courses", "bar/outlines"] },
+    { "area": "Programs",        "id": "445013ca-40b6-4029-b430-82a2336a24ea", "jobs": ["programs", "catalogs", "topfix"], "assists": ["cor", "stuck", "hunts"], "cards": ["bar/programs", "bar/catalogs", "bar/sources"] },
     { "area": "Exhibits",        "id": "ff833fba-edf3-407b-a962-23c584262d2a", "jobs": ["exhibit", "nosubj"], "assists": ["skills"], "cards": ["exhibit"] },
     { "area": "Credentials",     "id": "193e1ce6-e0b6-4a85-9564-0b6970ebd657", "jobs": ["skills"], "cards": ["credentials"] },
     { "area": "Common CRs",      "id": "3276c6bc-0311-437a-a375-f34569c3774f", "jobs": [], "cards": ["cr"] },
