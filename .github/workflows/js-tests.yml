@@ -174,10 +174,11 @@ jobs:
       # it on main in a job that runs after each merge, and have the PR checks build it but not commit it."). A pull
       # request that changes kb/status/commons_data.json or a file under kb/status/commons_data_programs/ fails here
       # in every mode; commons-data-main.yml commits both after the merge, and the jobs below build them in the runner.
+      # kb/status/priority_items.json fails here too: the same main job builds it (scripts/build_priority_items.js).
       - name: No pull request commits the Commons data (main builds it)
         if: github.event_name == 'pull_request'
         run: |
-          hits=$(grep -E '^kb/status/commons_data\.json$|^kb/status/commons_data_programs/' "$RUNNER_TEMP/changed.txt" || true)
+          hits=$(grep -E '^kb/status/commons_data\.json$|^kb/status/commons_data_programs/|^kb/status/priority_items\.json$' "$RUNNER_TEMP/changed.txt" || true)
           if [ -n "$hits" ]; then
             echo "$hits" | head -5
             echo "::error::This pull request changes $(echo "$hits" | wc -l) Commons data file(s); .github/workflows/commons-data-main.yml builds them on main after each merge. Fix: git fetch origin main && git merge origin/main, then git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs, and commit."

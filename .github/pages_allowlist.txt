@@ -529,6 +529,8 @@ publish kb/status/mq_view.json
 publish kb/status/noncredit_categories.json
 publish kb/status/noncredit_subject_titles.json
 publish kb/status/outline_hunt.json
+# The Priority List as data (COBIx, 2026-12-02): commons-data-main.yml writes it on main; the area bots read it.
+publish? kb/status/priority_items.json
 publish kb/status/program-requirements-checked.json
 publish kb/status/program-requirements.json
 publish kb/status/program_certs
