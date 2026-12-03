@@ -11,7 +11,7 @@
    "courses": 49169,
    "credentials": 349,
    "other": 617,
-   "programs": 1419
+   "programs": 1420
   },
   "kinds": {
    "cr_map_cr_id": {
@@ -52,7 +52,7 @@
    },
    "programs_item1_page_held": {
     "rows": 1,
-    "frees": 97
+    "frees": 98
    },
    "outline_read_fault": {
     "rows": 3,
@@ -2405,7 +2405,7 @@
    "kind": "programs_item1_page_held",
    "college": "Statewide",
    "source": "Item 1 bucket a, page held by another program (kb/reference/programs/item1_round_a_2026-12-02.json)",
-   "reason": "97 candidate pages are already another program's filed source at the college, usually a sister award (25 colleges; Mt. San Antonio College 18, Pasadena City College 14, Rio Hondo College 11). Each needs its own page found, or a call that it shares one. Mt. San Antonio 24088 Landscape Irrigation is on 08049's page with the same title and award: it looks like a duplicate control number, not a sister award.",
+   "reason": "98 candidate pages are already another program's filed source at the college, usually a sister award (25 colleges; Mt. San Antonio College 18, Pasadena City College 14, Rio Hondo College 11). Each needs its own page found, or a call that it shares one. Mt. San Antonio 24088 Landscape Irrigation is on 08049's page with the same title and award: it looks like a duplicate control number, not a sister award.",
    "examples": [
     "Mt. San Antonio 24088 Landscape Irrigation on 08049's page",
     "Rio Hondo 45631 Electronic Digital Instrument on 45795's page",
@@ -2415,7 +2415,7 @@
    "recheck_on": "2026-12-09",
    "owner": "Programs",
    "frees": {
-    "n": 97,
+    "n": 98,
     "what": "programs"
    },
    "actions": [
@@ -2928,8 +2928,8 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-item1-marin-pins-untried",
-   "key": "hunt-programs-item1-marin-pins-untried",
+   "id": "hunt-programs-i1read-marin-pins-untried",
+   "key": "hunt-programs-i1read-marin-pins-untried",
    "kind": "programs_item1_pin_untried",
    "college": "College of Marin",
    "source": "Item 1 pins, free capture 47055519287",
@@ -3580,8 +3580,8 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-item1-sanjosecity-no-text",
-   "key": "hunt-programs-item1-sanjosecity-no-text",
+   "id": "hunt-programs-i1read-sanjosecity-no-text",
+   "key": "hunt-programs-i1read-sanjosecity-no-text",
    "kind": "programs_item1_pin_no_text",
    "college": "San Jose City College",
    "source": "Item 1 pins, capture 47055541453 and read 47059694973",
@@ -4613,8 +4613,8 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-item1-fresno-price-refusals",
-   "key": "hunt-programs-item1-fresno-price-refusals",
+   "id": "hunt-programs-i1read-fresno-price-refusals",
+   "key": "hunt-programs-i1read-fresno-price-refusals",
    "kind": "programs_item1_price_refusal",
    "college": "Fresno City College",
    "source": "Item 1 paid read 47076892984 (sources_from the free capture)",
@@ -5100,8 +5100,8 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-item1-empty-block-records",
-   "key": "hunt-programs-item1-empty-block-records",
+   "id": "hunt-programs-i1read-empty-block-records",
+   "key": "hunt-programs-i1read-empty-block-records",
    "kind": "programs_item1_empty_blocks",
    "college": "Statewide",
    "source": "Item 1 loads of 2026-12-03 (#4115)",
@@ -5129,8 +5129,8 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-item1-pasadena-butte-nothing-to-send",
-   "key": "hunt-programs-item1-pasadena-butte-nothing-to-send",
+   "id": "hunt-programs-i1read-pasadena-butte-nothing-to-send",
+   "key": "hunt-programs-i1read-pasadena-butte-nothing-to-send",
    "kind": "programs_item1_pin_no_text",
    "college": "Statewide",
    "source": "Item 1 captures 47055527124 (Pasadena City) and 47055549566 (Butte)",
@@ -5398,8 +5398,8 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-item1-own-page-places-none",
-   "key": "hunt-programs-item1-own-page-places-none",
+   "id": "hunt-programs-i1read-own-page-places-none",
+   "key": "hunt-programs-i1read-own-page-places-none",
    "kind": "programs_item1_places_none",
    "college": "Statewide",
    "source": "Item 1 reads 47078673351, 47076892984 and 47059686015",
@@ -5427,8 +5427,8 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-item1-hancock-viticulture",
-   "key": "hunt-programs-item1-hancock-viticulture",
+   "id": "hunt-programs-i1read-hancock-viticulture",
+   "key": "hunt-programs-i1read-hancock-viticulture",
    "kind": "programs_item1_loader_skip",
    "college": "Allan Hancock College",
    "source": "Item 1 load 47079452164",
@@ -5455,8 +5455,8 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-item1-cabrillo-06362",
-   "key": "hunt-programs-item1-cabrillo-06362",
+   "id": "hunt-programs-i1read-cabrillo-06362",
+   "key": "hunt-programs-i1read-cabrillo-06362",
    "kind": "programs_item1_other_program_page",
    "college": "Cabrillo College",
    "source": "Item 1 paid read 47076021007, load 47076976421",
@@ -7876,8 +7876,8 @@
   },
   {
    "area": "programs",
-   "id": "hunt-programs-item1-pins-no-text",
-   "key": "hunt-programs-item1-pins-no-text",
+   "id": "hunt-programs-i1read-pins-no-text",
+   "key": "hunt-programs-i1read-pins-no-text",
    "kind": "programs_item1_pin_no_text",
    "college": "Statewide",
    "source": "Item 1 pins at Allan Hancock, Bakersfield, Victor Valley and Napa Valley (captures 47057203039, 47055557095, 47055534705, 47055572426)",

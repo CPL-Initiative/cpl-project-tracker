@@ -150,7 +150,7 @@ REVIEWED = REVIEWED | {("reedley", "43050")}
 # read 47078673351) and Fresno City 30874 Maintenance Mechanic "Maintenance Mechanic, Certificate of Completion - Major
 # #806V" (read 47076892984): each is the program's own page under the noncredit award. Fresno's record prints MM 370,
 # 371 and 372 where the state lists MMCTC370 to 372, Reedley's case; Hancock's prints HLTH 7001 and 7002 and places
-# neither (hunt-programs-item1-own-page-places-none, owner Sky (Programs), recheck 2026-12-05).
+# neither (hunt-programs-i1read-own-page-places-none, owner Sky (Programs), recheck 2026-12-05).
 REVIEWED = REVIEWED | {("allan_hancock", "43479"), ("fresno_city", "30874")}
 marked = with_page = by_heading = catalogs = 0
 reach = []

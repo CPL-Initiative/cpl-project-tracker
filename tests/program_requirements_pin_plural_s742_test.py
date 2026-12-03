@@ -309,7 +309,7 @@ STAGE_CASE = ("coastline_community", "43057")   # the one page the rule before S
 # r-delta-unlock-sendable-joins-sam-2026-11-29); the five-degree read through the pin files it.
 # Victor Valley 33025 Geography A.A.-T (S768n): the item 1 round pins it (Sam's sort, #4094), capture 47055534705
 # staged the pinned page, and read 47059686015 filed a record that places none of its seven listed courses, so the
-# program still stands refused (hunt-programs-item1-own-page-places-none, recheck 2026-12-05).
+# program still stands refused (hunt-programs-i1read-own-page-places-none, recheck 2026-12-05).
 PINNED_UNREAD = {("college_of_the_canyons", "37868"), ("san_joaquin_delta", "19752"), ("victor_valley", "33025")}
 st = collections.Counter()
 wrong_before, wrong_after, pin_not_entry = [], [], []
