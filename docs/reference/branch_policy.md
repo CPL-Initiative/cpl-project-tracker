@@ -298,7 +298,7 @@ generated file that starts appearing in most PRs joins this list the same way.
 cobi-cto comment, and leaves a PR whose mergeable state GitHub still reads as unknown for the next sweep. A session
 does not merge a tracker PR (no `gh api -X PUT .../pulls/N/merge`; it would race the sweep). It posts "Ready for
 COBIx review on <head SHA>" once `test` passes on its head, and names to Sam a cleared PR the workflow holds by design:
-one under `kb/migrations/`, one with funding figures for colleges, or one labeled `hold`. The session-side merge
+one with funding figures for colleges or one labeled `hold` (a migration PR merges on COBIx's No blockers, Sam, 12:59 PM PT). The session-side merge
 permission (#4133, closed) is not needed; if the workflow is down, a person presses Merge.
 
 The ask, in session 2026-12-01 (S759): *"let's get the tracker out of the test-and-restart loop. COBIx now reviews
