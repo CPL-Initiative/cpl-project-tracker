@@ -29,6 +29,10 @@ name: Commons data on main
 # older pending one, and both would build the newer main, so nothing is lost. A failed run on main opens an issue
 # through workflow-failure-watch.yml.
 #
+# THE HUNT ROWS. The same run writes kb/status/collect_hunts.json with kb/_collect_hunts.py (Sam, 2026-12-03, 5:23 AM PT:
+# "No PR commits a generated status file. collect_hunts.json joins commons_data.json"). Every PR rebuilt it, so each
+# merge moved every other open PR's head, voided COBIx's exact-head clear and restarted the wait.
+#
 # PRs build it and never commit it: js-tests.yml rebuilds it in the runner before the tests that read it, and its
 # gate fails a pull request that changes either path; scripts/check_generated.sh reports it as a notice and fails a
 # branch that commits it. tests/commons_data_main_built_test.py pins all of it.
@@ -58,7 +62,7 @@ jobs:
       actions: read
     steps:
       # main's newest tree, whatever push started the run. Everything but kb/receipts/ (1.6 GB of the tree), which
-      # the builder never reads.
+      # the Commons builder never reads; the Collect hunt rows read the course-outcome load receipts (11 MB), so those come.
       - uses: actions/checkout@v7
         with:
           ref: main
@@ -68,6 +72,7 @@ jobs:
           sparse-checkout: |
             /*
             !/kb/receipts/*
+            /kb/receipts/course_outcomes_*.json
 
       # The census builds these files on 3.12; the same version here keeps a plain rebuild byte for byte with it.
       - name: Set up Python
@@ -108,6 +113,11 @@ jobs:
               git add kb/status/commons_data.json
               git add -A kb/status/commons_data_programs
             fi
+            # The Collect hunt rows (Sam, 2026-12-03, 5:23 AM PT): from the data just built, before the Priority List reads them.
+            if ! python3 kb/_collect_hunts.py --check >/dev/null; then
+              python3 kb/_collect_hunts.py || { echo "::error::kb/_collect_hunts.py failed"; exit 1; }
+              git add kb/status/collect_hunts.json
+            fi
             node scripts/build_priority_items.js || { echo "::error::scripts/build_priority_items.js failed"; exit 1; }
             git add kb/status/priority_items.json
             git diff --cached --quiet
@@ -125,6 +135,7 @@ jobs:
             # conflict, never a side picked.
             git fetch origin +refs/heads/main:refs/remotes/origin/main
             git reset -q --hard origin/main
+            git checkout -q -- kb/status/collect_hunts.json 2>/dev/null || true
             git clean -fdq -- kb/status/commons_data_programs kb/status/priority_items.json
             if census_busy; then exit 0; fi
             if rebuild; then
