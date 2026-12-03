@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 225,
+  "rows": 228,
   "frees": 49071,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -10,7 +10,7 @@
    "colleges": 8,
    "courses": 49071,
    "credentials": 349,
-   "other": 345,
+   "other": 352,
    "programs": 1022
   },
   "kinds": {
@@ -94,9 +94,21 @@
     "rows": 1,
     "frees": 6
    },
+   "coci_cn_confirm": {
+    "rows": 1,
+    "frees": 5
+   },
    "programs_rule_a_recall": {
     "rows": 1,
     "frees": 3
+   },
+   "coci_cn_district_check": {
+    "rows": 1,
+    "frees": 1
+   },
+   "coci_cn_collision": {
+    "rows": 1,
+    "frees": 1
    },
    "programs_read_failed": {
     "rows": 1,
@@ -3888,6 +3900,37 @@
    "key": "outline_by_hand|Cerritos College"
   },
   {
+   "area": "skyview",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "COBIx",
+   "from": "/workspace/cobix/notes/20261202-citrus-cod-shared-cn.md",
+   "rank": null,
+   "id": "hunt-skyview-citrus-desert-confirm",
+   "kind": "coci_cn_confirm",
+   "college": "College of the Desert",
+   "source": "Live COCI (coci2.ccctechcenter.org/courses), Control Number filter, one number at a time",
+   "reason": "110 control numbers in the COCI list export carry both Citrus College and College of the Desert. MIS course basic fall 2025 (kb/reference/cb_course_basic_fall2025.csv) places 103 at College of the Desert alone, and COBIx's live COCI sample of 2026-12-02 covers 2 of the other 7 (CCC000625148, CCC000635371). Five are confirmed by neither. All 110 are pinned in kb/reference/coci_false_college_rows.json with their evidence.",
+   "examples": [
+    "CCC000255006",
+    "CCC000631334",
+    "CCC000649368"
+   ],
+   "frees": {
+    "n": 5,
+    "what": "control numbers"
+   },
+   "actions": [
+    "Check each on live COCI's Control Number filter",
+    "Desert alone: record the evidence in kb/reference/coci_false_college_rows.json",
+    "Listed under Citrus: remove it from the list, which restores the Citrus row at the next regen",
+    "Recheck on 2026-12-09"
+   ],
+   "pillar": "Collect",
+   "what_is_unreachable": "Whether each of the five numbers confirmed by neither MIS nor the live sample is College of the Desert's alone",
+   "key": "coci_cn_confirm|hunt-skyview-citrus-desert-confirm"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-santa-ana-college",
    "kind": "exhibit_no_signal",
@@ -5156,6 +5199,35 @@
    "examples_note": "one item"
   },
   {
+   "area": "skyview",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "COBIx",
+   "from": "/workspace/cobix/notes/20261202-citrus-cod-shared-cn.md",
+   "rank": null,
+   "id": "hunt-skyview-ccc000546118-riverside-norco",
+   "kind": "coci_cn_district_check",
+   "college": "Norco College",
+   "source": "Live COCI plus the Riverside City College and Norco College catalogs",
+   "reason": "Live COCI lists CCC000546118 only as Riverside City College SOC 1H; the COCI list export also files Norco College CHI 11 under it. Same district, so it needs its own catalog check before any drop rule.",
+   "examples": [
+    "Riverside City College SOC 1H",
+    "Norco College CHI 11"
+   ],
+   "frees": {
+    "n": 1,
+    "what": "control numbers"
+   },
+   "actions": [
+    "Check both catalogs for the course and its number",
+    "No drop rule until the catalogs agree",
+    "Recheck on 2026-12-09"
+   ],
+   "pillar": "Collect",
+   "what_is_unreachable": "Whether Norco College's CHI 11 row on CCC000546118 is a false copy",
+   "key": "coci_cn_district_check|hunt-skyview-ccc000546118-riverside-norco"
+  },
+  {
    "area": "exhibits",
    "id": "hunt-exhibits-nosig-ccc-norco-college",
    "kind": "exhibit_no_signal",
@@ -5322,6 +5394,35 @@
    ],
    "key": "outline_by_hand|Santa Ana College",
    "examples_note": "one item"
+  },
+  {
+   "area": "skyview",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "COBIx",
+   "from": "/workspace/cobix/notes/20261202-citrus-cod-shared-cn.md",
+   "rank": null,
+   "id": "hunt-skyview-coci-collision-ccc000572195",
+   "kind": "coci_cn_collision",
+   "college": "Statewide",
+   "source": "Live COCI, Control Number filter",
+   "reason": "CCC000572195 is two Active courses on one number in live COCI: Modesto Junior College PHYS 113 and Rio Hondo College AUTO 350. SkyView keeps refusing a move on it; the fix is upstream in COCI.",
+   "examples": [
+    "Modesto Junior College PHYS 113",
+    "Rio Hondo College AUTO 350"
+   ],
+   "frees": {
+    "n": 1,
+    "what": "control numbers"
+   },
+   "actions": [
+    "Keep it refused in SkyView",
+    "Flag upstream to COCI",
+    "Recheck on 2026-12-09"
+   ],
+   "pillar": "Connect",
+   "what_is_unreachable": "Which college owns CCC000572195",
+   "key": "coci_cn_collision|hunt-skyview-coci-collision-ccc000572195"
   },
   {
    "area": "exhibits",

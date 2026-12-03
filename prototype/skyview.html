@@ -2884,7 +2884,8 @@ try{window.CPL_CCR_UNIVERSE_MEMBERS=JSON.parse(document.getElementById("atlas-un
 <script src="../team_phrase.js"></script>
 <script src="../cpl_session.js"></script>
 <script src="../reviewer_signin.js"></script>
-<script>/* CCR Universe — SkyView, the graph view: the whole corpus on one canvas, with
+<script>window.CPL_COCI_FALSE_COLLEGE_ROWS=["CCC000140168","CCC000184388","CCC000212617","CCC000222782","CCC000231857","CCC000255006","CCC000277563","CCC000280616","CCC000282163","CCC000285368","CCC000286569","CCC000296894","CCC000297849","CCC000304215","CCC000305118","CCC000306065","CCC000324554","CCC000338149","CCC000507532","CCC000507538","CCC000507545","CCC000513214","CCC000513220","CCC000523759","CCC000525441","CCC000529567","CCC000529568","CCC000534635","CCC000570136","CCC000570139","CCC000570140","CCC000570142","CCC000575154","CCC000580628","CCC000580631","CCC000580632","CCC000581665","CCC000581666","CCC000582265","CCC000583678","CCC000583743","CCC000587414","CCC000599870","CCC000599871","CCC000599875","CCC000611424","CCC000611426","CCC000611539","CCC000618743","CCC000623857","CCC000623859","CCC000623982","CCC000625148","CCC000625162","CCC000625514","CCC000626165","CCC000627387","CCC000630460","CCC000630668","CCC000631329","CCC000631334","CCC000631390","CCC000631392","CCC000631395","CCC000631397","CCC000631398","CCC000631399","CCC000631446","CCC000631451","CCC000631453","CCC000631455","CCC000631457","CCC000631459","CCC000631460","CCC000631488","CCC000631838","CCC000631839","CCC000631841","CCC000632414","CCC000634058","CCC000634059","CCC000635360","CCC000635371","CCC000638188","CCC000638529","CCC000640061","CCC000641914","CCC000641915","CCC000642334","CCC000642456","CCC000643615","CCC000643788","CCC000643794","CCC000643846","CCC000644401","CCC000644520","CCC000645512","CCC000645616","CCC000645666","CCC000645700","CCC000646058","CCC000649368","CCC000649738","CCC000649739","CCC000649881","CCC000649882","CCC000651220","CCC000652561","CCC000652701","CCC000652744"];
+/* CCR Universe — SkyView, the graph view: the whole corpus on one canvas, with
  * cross-area repair. (Sam, 2026-08-24: "SkyView" names THIS canvas, not the
  * informational panes around it.)
  *
@@ -4591,7 +4592,7 @@ function colIndex(){
     var mem=(UNIVERSES.courses && UNIVERSES.courses.mem) || window.CPL_CCR_UNIVERSE_MEMBERS;
     if(!mem || !mem.m) return null;
     Object.keys(mem.m).forEach(function(id){
-      mem.m[id].forEach(function(r){ var ci=r[2]; if(ci!=null && colNames[ci]!=null) add(id, ci); });
+      mem.m[id].forEach(function(r){ var ci=r[2]; if(ci!=null && colNames[ci]!=null && !falseCollegeRow(mem, r)) add(id, ci); });
     });
   }
   colOfPt[u]=of; colPts[u]=pts;
@@ -4995,6 +4996,53 @@ function nodeRad(nd, kk){
  * expressed by `CN:<cn>` at all, so it is REFUSED rather than written wrong —
  * see canMove().
  */
+/* ⚠️ CITRUS / COLLEGE OF THE DESERT SHARED CONTROL NUMBERS (COBIx, 2026-12-02,
+ * COB-89 item 6). The ingested COCI list files 110 College of the Desert courses
+ * under BOTH colleges' names, and the members payload copies it: MUS 2 "Music
+ * Theory II" on CCC000184388 reads as a Citrus course and a Desert course, so
+ * canMove refused it as two courses on one key. Live COCI's Control Number
+ * filter returns one row, school DESERT, for 12 of 12 sampled numbers, and
+ * Citrus carries its own counterpart under its own number (MUSE 104 on
+ * CCC000419209). The Citrus rows are false. Dropped here, on read: a control
+ * number whose colleges are EXACTLY {Citrus College, College of the Desert}
+ * keeps its Desert rows only. This is one data error, never a rule for two
+ * colleges sharing a number: collegeKey does not fold these two, and any third
+ * college on the number leaves every row alone. The ingest drops them at the
+ * next members rebuild (skyview-ccr-interface lane). Memoized per payload.
+ *
+ * ⚠️ PINNED (COBIx's review of #4108): only a number in
+ * kb/reference/coci_false_college_rows.json drops, which build_ccr_atlas.py
+ * embeds as window.CPL_COCI_FALSE_COLLEGE_ROWS. An unlisted Citrus + Desert
+ * number keeps both rows, so canMove still refuses it; the ingest's queue files
+ * it as a hunt row. No list on the page drops nothing. */
+var FALSE_CN_DROP="Citrus College", FALSE_CN_KEEP="College of the Desert";
+var _fcMem=null, _fcSet=null;
+function falseCollegeCns(mem){
+  if(!mem || !mem.m || !mem.colleges) return {};
+  if(_fcMem===mem) return _fcSet;
+  var cols=mem.colleges.map(function(n){ return String(n==null?"":n).trim(); });
+  var pin={}, seen={}, out={};
+  (window.CPL_COCI_FALSE_COLLEGE_ROWS||[]).forEach(function(cn){
+    var h=/^CCC(\d{9})$/.exec(String(cn||"").trim().toUpperCase()); if(h) pin[String(parseInt(h[1],10))]=1;
+  });
+  Object.keys(mem.m).forEach(function(id){
+    (mem.m[id]||[]).forEach(function(r){
+      var c=cols[r[2]]; if(c==null) c="";
+      (seen[r[0]]||(seen[r[0]]={}))[c]=1;
+    });
+  });
+  Object.keys(seen).forEach(function(d){
+    var k=Object.keys(seen[d]);
+    if(pin[d] && k.length===2 && seen[d][FALSE_CN_DROP] && seen[d][FALSE_CN_KEEP]) out[d]=1;
+  });
+  _fcMem=mem; _fcSet=out;
+  return out;
+}
+/* Is this members row one of the false Citrus copies? */
+function falseCollegeRow(mem, r){
+  var c=mem.colleges[r[2]];
+  return c!=null && String(c).trim()===FALSE_CN_DROP && !!falseCollegeCns(mem)[r[0]];
+}
 function noteCourse(cn, rec){
   var l=cnCourses[cn]||(cnCourses[cn]=[]);
   for(var i=0;i<l.length;i++) if(l[i].n===rec.n && l[i].c===rec.c) return;
@@ -5041,7 +5089,7 @@ function buildMemberIndex(){
   if(MEM && MEM.m){
     var cols=MEM.colleges||[];
     Object.keys(MEM.m).forEach(function(id){
-      roster[id]=MEM.m[id].map(function(r){
+      roster[id]=MEM.m[id].filter(function(r){ return !falseCollegeRow(MEM, r); }).map(function(r){
         var digits=String(r[0]);
         var cn="CCC"+digits.padStart(9,"0");
         var rec={cn:cn, d:digits, n:r[1]||"", c:cols[r[2]]||"—"};
@@ -7605,7 +7653,7 @@ window.__ccrUniverseState = function(){
   return {view:view, moves:moves, sel:selNode?selNode.i:null,
           members:roster?Object.keys(roster).length:0, memberSource:memberSource,
           memberIndex:memIndex?memIndex.length:0,
-          sharedKeys:shared, canMove:canMove,
+          sharedKeys:shared, canMove:canMove, membersOf:membersOf, falseCollegeCns:function(){ return Object.keys(falseCollegeCns(window.CPL_CCR_UNIVERSE_MEMBERS)); },
           staged:{awayFrom:stagedAwayFrom, here:stagedHere, countHere:stagedCountHere, of:stagedMoveOf, words:stagedWords, unstage:unstageMove},
           proj:proj, sph:{yaw:sph.yaw, pitch:sph.pitch, half:sph.half, dist:sph.dist, spin:sph.spin}, rotating:rotating, reduceMotion:reduceMotion,
           dark:dark, day:dayOn(), darkChoice:darkChoice, namesOn:namesOn, skyState:skyState,
