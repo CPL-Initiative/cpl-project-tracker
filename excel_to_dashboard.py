@@ -8159,18 +8159,38 @@ _MOJIBAKE_HINT = re.compile(r"[ÃÂ]|â€|ã‚â")
 # dropped at ingest. Where the two rows carry the same course code and different
 # titles, the Citrus-labeled row's title is the one live COCI shows, so the
 # Desert row takes it. ONE data error, never a two-college rule: a third college
-# on the number leaves every row alone. SkyView drops the same rows on read
-# (prototype/ccr_universe.js::falseCollegeCns) until the members payload is rebuilt.
+# on the number leaves every row alone.
+#
+# ⚠️ PINNED, NOT OPEN-ENDED (COBIx's review of #4108). Only the numbers in
+# kb/reference/coci_false_college_rows.json drop, each with its evidence. A
+# Citrus + Desert number NOT on that list keeps both rows and is written to the
+# queue's `unlisted_pairs`, which kb/_collect_hunts.py turns into a hunt row, so a
+# new pair or a reverse case is never dropped silently. The queue
+# (kb/coci_false_college_rows_dropped.json) is the undo record: removing a number
+# from the list restores its row at the next regen. SkyView reads the same list
+# (prototype/build_ccr_atlas.py embeds it; prototype/ccr_universe.js::falseCollegeCns).
 FALSE_CN_DROP_COLLEGE = "Citrus College"
 FALSE_CN_KEEP_COLLEGE = "College of the Desert"
+FALSE_CN_LIST = os.path.join("kb", "reference", "coci_false_college_rows.json")
+FALSE_CN_QUEUE = os.path.join("kb", "coci_false_college_rows_dropped.json")
 
 
-def drop_false_college_rows(cn_rows, cid_rows, ccn_rows, colleges):
-    """Drop the false Citrus copies from the COCI-list join indexes, in place.
+def load_false_college_list(root):
+    """The pinned control numbers (a set). A missing file pins nothing, so nothing drops."""
+    path = os.path.join(root, FALSE_CN_LIST)
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding="utf-8") as f:
+        return {r["control_number"] for r in json.load(f).get("rows") or []}
+
+
+def drop_false_college_rows(cn_rows, cid_rows, ccn_rows, colleges, listed):
+    """Drop the false Citrus copies of the LISTED numbers from the COCI-list join indexes, in place.
 
     cn_rows / cid_rows / ccn_rows map a key to ent dicts ({"c": college index,
     "n": code, "t": title, ...}) shared by object across the three indexes.
-    Returns {"numbers": [...], "dropped": n, "retitled": [...]}.
+    Returns {"numbers": [...], "dropped": [...], "retitled": [...], "unlisted_pairs": [...],
+    "listed_not_paired": [...]}.
     """
     def name(e):
         return str(colleges[e["c"]]).strip()
@@ -8178,13 +8198,18 @@ def drop_false_college_rows(cn_rows, cid_rows, ccn_rows, colleges):
     def code(e):
         return " ".join(str(e.get("n") or "").split()).upper()
 
-    numbers, gone, retitled = [], set(), []
+    numbers, gone, dropped, retitled, unlisted = [], set(), [], [], []
     for cn in sorted(cn_rows):
         ents = cn_rows[cn]
         if {name(e) for e in ents} != {FALSE_CN_DROP_COLLEGE, FALSE_CN_KEEP_COLLEGE}:
             continue
         drop = [e for e in ents if name(e) == FALSE_CN_DROP_COLLEGE]
         keep = [e for e in ents if name(e) == FALSE_CN_KEEP_COLLEGE]
+        if cn not in listed:
+            unlisted.append({"control_number": cn,
+                             "citrus": sorted({e.get("n") or "" for e in drop}),
+                             "desert": sorted({e.get("n") or "" for e in keep})})
+            continue
         for k in keep:
             twin = [e for e in drop if code(e) == code(k) and (e.get("t") or "")]
             if twin and twin[0]["t"] != (k.get("t") or ""):
@@ -8193,6 +8218,8 @@ def drop_false_college_rows(cn_rows, cid_rows, ccn_rows, colleges):
                 k["t"] = twin[0]["t"]
         numbers.append(cn)
         gone.update(id(e) for e in drop)
+        dropped.extend({"control_number": cn, "college": FALSE_CN_DROP_COLLEGE,
+                        "code": e.get("n") or "", "title": e.get("t") or ""} for e in drop)
         cn_rows[cn] = keep
     for idx in (cid_rows, ccn_rows):
         for key in list(idx):
@@ -8201,7 +8228,45 @@ def drop_false_college_rows(cn_rows, cid_rows, ccn_rows, colleges):
                 idx[key] = left
             else:
                 del idx[key]
-    return {"numbers": numbers, "dropped": len(gone), "retitled": retitled}
+    return {"numbers": numbers, "dropped": dropped, "retitled": retitled,
+            "unlisted_pairs": unlisted, "listed_not_paired": sorted(set(listed) - set(numbers))}
+
+
+def write_false_college_queue(root, result, today=None):
+    """Write the drop queue beside the other COCI source-error queues. Deterministic: sorted, no
+    timestamp, and an unlisted pair keeps the `first_seen` the previous queue gave it, so the file is
+    a no-op diff while the source is unchanged. `first_seen` dates the hunt row's recheck."""
+    import datetime as _d
+    path = os.path.join(root, FALSE_CN_QUEUE)
+    seen = {}
+    if os.path.exists(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                seen = {u["control_number"]: u.get("first_seen")
+                        for u in json.load(f).get("unlisted_pairs") or []}
+        except (ValueError, KeyError, TypeError):
+            seen = {}
+    day = today or _d.date.today().isoformat()
+    unlisted = [dict(u, first_seen=seen.get(u["control_number"]) or day) for u in result["unlisted_pairs"]]
+    doc = {
+        "_purpose": ("COCI source-data error queue: the false Citrus College copies of College of the Desert "
+                     "courses that the ingest dropped, only for the control numbers pinned in "
+                     "kb/reference/coci_false_college_rows.json (COBIx, 2026-12-02). `retitled` is each Desert "
+                     "row that took live COCI's wording from its Citrus twin. `unlisted_pairs` are Citrus + "
+                     "Desert numbers NOT on the list: both rows are kept and kb/_collect_hunts.py files a hunt "
+                     "row. Removing a number from the list restores its row at the next regen. "
+                     "Regenerated each run by export_unified_courses()."),
+        "listed": len(result["numbers"]) + len(result["listed_not_paired"]),
+        "dropped_count": len(result["dropped"]),
+        "dropped": sorted(result["dropped"], key=lambda x: (x["control_number"], x["code"], x["title"])),
+        "retitled": sorted(result["retitled"], key=lambda x: (x["control_number"], str(x["course"]))),
+        "unlisted_pairs": sorted(unlisted, key=lambda x: x["control_number"]),
+        "listed_not_paired": result["listed_not_paired"],
+    }
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    return doc
 
 
 def _fix_text_encoding(s):
@@ -9173,10 +9238,13 @@ def export_unified_courses():
             if ccnn:
                 ccn_rows.setdefault(ccnn, []).append(ent)
         wb.close()
-        _fc = drop_false_college_rows(cn_rows, cid_rows, ccn_rows, mcolleges)
-        print(f"  Unified Courses: {len(_fc['numbers'])} control numbers filed under both "
-              f"{FALSE_CN_DROP_COLLEGE} and {FALSE_CN_KEEP_COLLEGE} → {_fc['dropped']} false "
-              f"{FALSE_CN_DROP_COLLEGE} rows dropped, {len(_fc['retitled'])} titles taken from live COCI's wording")
+        _fc = drop_false_college_rows(cn_rows, cid_rows, ccn_rows, mcolleges,
+                                      load_false_college_list(SCRIPT_DIR))
+        write_false_college_queue(SCRIPT_DIR, _fc)
+        print(f"  Unified Courses: {len(_fc['numbers'])} pinned control numbers filed under both "
+              f"{FALSE_CN_DROP_COLLEGE} and {FALSE_CN_KEEP_COLLEGE} → {len(_fc['dropped'])} false "
+              f"{FALSE_CN_DROP_COLLEGE} rows dropped, {len(_fc['retitled'])} titles taken from live COCI's wording; "
+              f"{len(_fc['unlisted_pairs'])} unlisted pairs kept for a hunt → {FALSE_CN_QUEUE}")
         # COCI source-correction queue: every raw title the display layer had
         # to repair. Deterministic (sorted, no timestamp) → no-op daily diff
         # while the source data is unchanged; rows leave the queue when the

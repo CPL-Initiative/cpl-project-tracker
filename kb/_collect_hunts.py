@@ -168,6 +168,35 @@ def seed_rows(root):
     return out
 
 
+FALSE_CN_QUEUE = os.path.join("kb", "coci_false_college_rows_dropped.json")
+
+
+def false_college_rows(root):
+    """A Citrus + Desert control number the ingest found but the pinned list does not hold: both rows are kept, and
+    COBIx confirms it on live COCI before it is pinned (COBIx's review of #4108). One row per number, dated by the
+    queue's first_seen; it leaves when the number is pinned or stops pairing."""
+    path = os.path.join(root, FALSE_CN_QUEUE)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        q = json.load(f)
+    out = []
+    for u in q.get("unlisted_pairs") or []:
+        cn = u["control_number"]
+        out.append({"area": "skyview", "kind": "coci_false_college_unlisted", "id": "hunt-skyview-unlisted-" + cn,
+                    "college": "College of the Desert", "source": "Live COCI, Control Number filter",
+                    "reason": "%s is filed under both Citrus College (%s) and College of the Desert (%s) in the COCI list "
+                              "export but is not on kb/reference/coci_false_college_rows.json, so both rows are kept"
+                              % (cn, ", ".join(u.get("citrus") or []) or "no code", ", ".join(u.get("desert") or []) or "no code"),
+                    "found_on": u.get("first_seen"), "recheck_on": recheck(u["first_seen"]) if u.get("first_seen") else None,
+                    "owner": "COBIx", "pillar": "Collect", "examples": [cn],
+                    "frees": {"n": 1, "what": "control numbers"},
+                    "actions": ["Check the number on live COCI", "Desert alone: pin it with its evidence",
+                                "Citrus's own course: leave it off the list"],
+                    "key": "coci_false_college_unlisted|" + cn, "from": FALSE_CN_QUEUE.replace(os.sep, "/")})
+    return out
+
+
 LOW_RANK = {"outline_blocked_site"}
 BLOCKED_PROGRAMS = os.path.join("kb", "reference", "blocked_program_colleges.json")
 
@@ -329,6 +358,7 @@ def build(root=ROOT):
             x["examples"] = sorted((codes_of([slug]).get(slug) or []))[:3] if slug else []
         x.update(pillar="Collect", actions=ACTIONS, key="%s|%s" % (x["kind"], x["college"]))
         out.append(x)
+    out.extend(false_college_rows(root))
     for x in out:
         if len(x.get("examples") or []) < 2 and not x.get("examples_note"):
             x["examples_note"] = "one item" if len(x.get("examples") or []) == 1 else "no examples on file yet"

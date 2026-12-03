@@ -2121,14 +2121,23 @@ function nodeRad(nd, kk){
  * keeps its Desert rows only. This is one data error, never a rule for two
  * colleges sharing a number: collegeKey does not fold these two, and any third
  * college on the number leaves every row alone. The ingest drops them at the
- * next members rebuild (skyview-ccr-interface lane). Memoized per payload. */
+ * next members rebuild (skyview-ccr-interface lane). Memoized per payload.
+ *
+ * ⚠️ PINNED (COBIx's review of #4108): only a number in
+ * kb/reference/coci_false_college_rows.json drops, which build_ccr_atlas.py
+ * embeds as window.CPL_COCI_FALSE_COLLEGE_ROWS. An unlisted Citrus + Desert
+ * number keeps both rows, so canMove still refuses it; the ingest's queue files
+ * it as a hunt row. No list on the page drops nothing. */
 var FALSE_CN_DROP="Citrus College", FALSE_CN_KEEP="College of the Desert";
 var _fcMem=null, _fcSet=null;
 function falseCollegeCns(mem){
   if(!mem || !mem.m || !mem.colleges) return {};
   if(_fcMem===mem) return _fcSet;
   var cols=mem.colleges.map(function(n){ return String(n==null?"":n).trim(); });
-  var seen={}, out={};
+  var pin={}, seen={}, out={};
+  (window.CPL_COCI_FALSE_COLLEGE_ROWS||[]).forEach(function(cn){
+    var h=/^CCC(\d{9})$/.exec(String(cn||"").trim().toUpperCase()); if(h) pin[String(parseInt(h[1],10))]=1;
+  });
   Object.keys(mem.m).forEach(function(id){
     (mem.m[id]||[]).forEach(function(r){
       var c=cols[r[2]]; if(c==null) c="";
@@ -2137,7 +2146,7 @@ function falseCollegeCns(mem){
   });
   Object.keys(seen).forEach(function(d){
     var k=Object.keys(seen[d]);
-    if(k.length===2 && seen[d][FALSE_CN_DROP] && seen[d][FALSE_CN_KEEP]) out[d]=1;
+    if(pin[d] && k.length===2 && seen[d][FALSE_CN_DROP] && seen[d][FALSE_CN_KEEP]) out[d]=1;
   });
   _fcMem=mem; _fcSet=out;
   return out;

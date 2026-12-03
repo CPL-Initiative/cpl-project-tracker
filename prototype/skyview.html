@@ -2884,7 +2884,8 @@ try{window.CPL_CCR_UNIVERSE_MEMBERS=JSON.parse(document.getElementById("atlas-un
 <script src="../team_phrase.js"></script>
 <script src="../cpl_session.js"></script>
 <script src="../reviewer_signin.js"></script>
-<script>/* CCR Universe — SkyView, the graph view: the whole corpus on one canvas, with
+<script>window.CPL_COCI_FALSE_COLLEGE_ROWS=["CCC000140168","CCC000184388","CCC000212617","CCC000222782","CCC000231857","CCC000255006","CCC000277563","CCC000280616","CCC000282163","CCC000285368","CCC000286569","CCC000296894","CCC000297849","CCC000304215","CCC000305118","CCC000306065","CCC000324554","CCC000338149","CCC000507532","CCC000507538","CCC000507545","CCC000513214","CCC000513220","CCC000523759","CCC000525441","CCC000529567","CCC000529568","CCC000534635","CCC000570136","CCC000570139","CCC000570140","CCC000570142","CCC000575154","CCC000580628","CCC000580631","CCC000580632","CCC000581665","CCC000581666","CCC000582265","CCC000583678","CCC000583743","CCC000587414","CCC000599870","CCC000599871","CCC000599875","CCC000611424","CCC000611426","CCC000611539","CCC000618743","CCC000623857","CCC000623859","CCC000623982","CCC000625148","CCC000625162","CCC000625514","CCC000626165","CCC000627387","CCC000630460","CCC000630668","CCC000631329","CCC000631334","CCC000631390","CCC000631392","CCC000631395","CCC000631397","CCC000631398","CCC000631399","CCC000631446","CCC000631451","CCC000631453","CCC000631455","CCC000631457","CCC000631459","CCC000631460","CCC000631488","CCC000631838","CCC000631839","CCC000631841","CCC000632414","CCC000634058","CCC000634059","CCC000635360","CCC000635371","CCC000638188","CCC000638529","CCC000640061","CCC000641914","CCC000641915","CCC000642334","CCC000642456","CCC000643615","CCC000643788","CCC000643794","CCC000643846","CCC000644401","CCC000644520","CCC000645512","CCC000645616","CCC000645666","CCC000645700","CCC000646058","CCC000649368","CCC000649738","CCC000649739","CCC000649881","CCC000649882","CCC000651220","CCC000652561","CCC000652701","CCC000652744"];
+/* CCR Universe — SkyView, the graph view: the whole corpus on one canvas, with
  * cross-area repair. (Sam, 2026-08-24: "SkyView" names THIS canvas, not the
  * informational panes around it.)
  *
@@ -5007,14 +5008,23 @@ function nodeRad(nd, kk){
  * keeps its Desert rows only. This is one data error, never a rule for two
  * colleges sharing a number: collegeKey does not fold these two, and any third
  * college on the number leaves every row alone. The ingest drops them at the
- * next members rebuild (skyview-ccr-interface lane). Memoized per payload. */
+ * next members rebuild (skyview-ccr-interface lane). Memoized per payload.
+ *
+ * ⚠️ PINNED (COBIx's review of #4108): only a number in
+ * kb/reference/coci_false_college_rows.json drops, which build_ccr_atlas.py
+ * embeds as window.CPL_COCI_FALSE_COLLEGE_ROWS. An unlisted Citrus + Desert
+ * number keeps both rows, so canMove still refuses it; the ingest's queue files
+ * it as a hunt row. No list on the page drops nothing. */
 var FALSE_CN_DROP="Citrus College", FALSE_CN_KEEP="College of the Desert";
 var _fcMem=null, _fcSet=null;
 function falseCollegeCns(mem){
   if(!mem || !mem.m || !mem.colleges) return {};
   if(_fcMem===mem) return _fcSet;
   var cols=mem.colleges.map(function(n){ return String(n==null?"":n).trim(); });
-  var seen={}, out={};
+  var pin={}, seen={}, out={};
+  (window.CPL_COCI_FALSE_COLLEGE_ROWS||[]).forEach(function(cn){
+    var h=/^CCC(\d{9})$/.exec(String(cn||"").trim().toUpperCase()); if(h) pin[String(parseInt(h[1],10))]=1;
+  });
   Object.keys(mem.m).forEach(function(id){
     (mem.m[id]||[]).forEach(function(r){
       var c=cols[r[2]]; if(c==null) c="";
@@ -5023,7 +5033,7 @@ function falseCollegeCns(mem){
   });
   Object.keys(seen).forEach(function(d){
     var k=Object.keys(seen[d]);
-    if(k.length===2 && seen[d][FALSE_CN_DROP] && seen[d][FALSE_CN_KEEP]) out[d]=1;
+    if(pin[d] && k.length===2 && seen[d][FALSE_CN_DROP] && seen[d][FALSE_CN_KEEP]) out[d]=1;
   });
   _fcMem=mem; _fcSet=out;
   return out;
