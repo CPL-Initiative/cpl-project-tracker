@@ -190,7 +190,7 @@ def build(csv_path, root=ROOT):
             skipped.append({"college": r["college"], "course": r["course"], "from_mid": r["from_mid"],
                             "reason": "strong or likely, but neither a recommended fold nor a person decision"})
     doc = {"folded": folded}
-    after = cpf.apply_to_members({k: [{"college": mem["colleges"][m["c"]] if isinstance(m.get("c"), int) else "",
+    after, _ = cpf.apply_to_members({k: [{"college": mem["colleges"][m["c"]] if isinstance(m.get("c"), int) else "",
                                        "code": m.get("n") or ""} for m in v] for k, v in members.items()}, doc)
     shrunk = sorted({r["from_mid"] for r in folded if r["from_mid"] in members
                      and len(after.get(r["from_mid"], [])) < len(members[r["from_mid"]])})

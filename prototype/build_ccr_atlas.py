@@ -34,6 +34,19 @@ umem = open(os.path.join(HERE, "ccr_universe_members.json"), encoding="utf-8").r
 json.loads(umem)
 umem = umem.replace("</", "<\\/")
 
+# The pinned Citrus / College of the Desert false rows (COBIx's review of #4108): ccr_universe.js drops a
+# Citrus member row only on a number this list holds. Prefixed to the client in both outputs, so the served
+# page and the built one agree, and ccr_universe.js stays verbatim in each (skyview_built_from_source_test).
+_fl = json.load(open(os.path.join(os.path.dirname(HERE), "kb", "reference", "coci_false_college_rows.json"),
+                     encoding="utf-8"))
+ujs = ("window.CPL_COCI_FALSE_COLLEGE_ROWS=" +
+       json.dumps(sorted(r["control_number"] for r in _fl["rows"]), separators=(",", ":")) + ";\n" + ujs)
+# The count of C-ID pattern folds, so SkyView's hint names how many courses a failed read of the fold file leaves in
+# their old M-IDs (COBIx's review of #4101), counted with the reader's guard: a "with Support" row never folds.
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "kb"))
+import cid_pattern_folds as _cpf  # noqa: E402
+ujs = ("window.CPL_CID_FOLD_COUNT=" + str(len(_cpf.folded_rows(_cpf.load(os.path.dirname(HERE))))) + ";\n" + ujs)
+
 json.loads(data)                     # fail loudly on a malformed payload
 # </script> inside a JSON string would close the host tag
 data = data.replace("</", "<\\/")

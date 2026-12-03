@@ -145,6 +145,13 @@ REVIEWED = {("san_diego_city", "22367"), ("san_diego_city", "38732")}
 # the filed record's required courses are HCI 314, 315 and 316 where the state lists HLTH314, HLTH315 and HLTH316:
 # the program's own page, under another subject code, so the record places none of the state's list.
 REVIEWED = REVIEWED | {("reedley", "43050")}
+# S768n: two noncredit programs the item 1 round pins (Sam's sort, #4094) join them, read on 2026-12-03. Allan Hancock
+# 43479 Personal Care Attendant is headed "Personal Care Attendant - Certificate of Completion" (capture 47057203039,
+# read 47078673351) and Fresno City 30874 Maintenance Mechanic "Maintenance Mechanic, Certificate of Completion - Major
+# #806V" (read 47076892984): each is the program's own page under the noncredit award. Fresno's record prints MM 370,
+# 371 and 372 where the state lists MMCTC370 to 372, Reedley's case; Hancock's prints HLTH 7001 and 7002 and places
+# neither (hunt-programs-i1read-own-page-places-none, owner Sky (Programs), recheck 2026-12-05).
+REVIEWED = REVIEWED | {("allan_hancock", "43479"), ("fresno_city", "30874")}
 marked = with_page = by_heading = catalogs = 0
 reach = []
 reached = set()

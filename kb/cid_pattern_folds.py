@@ -11,7 +11,8 @@ Every surface shows a fold with LABEL's words, which say so.
 
     import cid_pattern_folds as cpf
     folds = cpf.load()                       # {} when the file is absent (a fixture root)
-    members = cpf.apply_to_members(members)  # folded courses leave their M-ID and join their C-ID group
+    members, not_applied = cpf.apply_to_members(members)  # folded courses leave their M-ID, join their C-ID group
+    cpf.summary(not_applied)                 # {"n": ..., "examples": [up to 3]}, for a status output
 
 Standard library only.
 """
@@ -72,17 +73,28 @@ def apply_to_members(members, folds=None, root=ROOT):
     """Move each folded course out of its M-ID's member list and into its C-ID group's.
 
     `members` is {id: [row, ...]} with rows carrying "college" and "code" (kb/_mid_outcomes_compare.py load_members).
-    A moved row gains "fold": the target and "fold_label". Returns a new dict; the input is not changed. A fold whose
-    course is not in its M-ID's list is left alone (the members file moved on), never guessed. An M-ID left with no
-    member is dropped from the result."""
+    A moved row gains "fold": the target and "fold_label". Returns (members, not_applied): a new dict (the input is not
+    changed) and the folds it did not apply, each {college, course, from_mid, target, why}. A fold whose course is not
+    in its M-ID's list (the members file moved on) is never guessed: it is listed, so its caller says so (COBIx's
+    review of #4101: no silent skip). An M-ID left with no member is dropped from the result."""
     folds = load(root) if folds is None else folds
     rows = folded_rows(folds)
     if not rows:
-        return members
+        return members, []
     out = {k: list(v) for k, v in members.items()}
+    not_applied = []
+
+    def skip(r, why):
+        not_applied.append({"college": r.get("college"), "course": r.get("course"), "from_mid": r.get("from_mid"),
+                            "target": r.get("target"), "why": why})
+
     for r in rows:
         src, tgt = r.get("from_mid"), r.get("target")
-        if not src or not tgt or src not in out:
+        if not src or not tgt:
+            skip(r, "the fold names no M-ID or no target")
+            continue
+        if src not in out:
+            skip(r, "its M-ID %s is not in the members file" % src)
             continue
         want = course_key(r.get("college"), r.get("course"))
         # Every row under the course's code moves: COCI lists a few courses twice under one code (two control
@@ -94,10 +106,17 @@ def apply_to_members(members, folds=None, root=ROOT):
             else:
                 keep.append(m)
         if not moved:
+            skip(r, "the course is no longer under %s" % src)
             continue
         out[src] = keep
         out.setdefault(tgt, []).extend(moved)
     # An M-ID left with no member carries none in the counts. It is not deleted: the Commons' Priority List names it
     # for a person to retire (the fold file's emptied_mids).
     emptied = {k for k, v in out.items() if not v and members.get(k)}
-    return {k: v for k, v in out.items() if k not in emptied}
+    return {k: v for k, v in out.items() if k not in emptied}, not_applied
+
+
+def summary(not_applied):
+    """What a status output carries for the folds not applied: the count and up to 3 examples."""
+    not_applied = not_applied or []
+    return {"n": len(not_applied), "examples": not_applied[:3]}

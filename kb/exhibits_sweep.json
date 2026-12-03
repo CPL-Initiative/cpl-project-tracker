@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-11-28T19:03:14Z",
+ "generated_at": "2026-12-03T06:39:40Z",
  "generated_by": "kb/_sweep_exhibit_titles.py",
  "rules": [
   {
@@ -58,9 +58,9 @@
   "language": 0,
   "course-code": 1,
   "level": 0,
-  "fold": 0
+  "fold": 1
  },
- "local_titles": 1,
+ "local_titles": 2,
  "cards": [
   {
    "current": "Artificial Intelligence Portfolio Review",
@@ -77,8 +77,8 @@
      "colleges": [
       "Chaffey College"
      ],
-     "course": "AI 1",
-     "credit": "3 hours in Artificial Intelligence: Prompt Engineering and AI Systems"
+     "course": "AI 3",
+     "credit": "3 hours in Ethics in AI and Technology"
     }
    ],
    "id": "1a582025f38c",
@@ -86,6 +86,33 @@
    "proposed_exists": false,
    "proposed_locals": 0,
    "proposed_issuer": "",
+   "current_locals": 1,
+   "moves_all": true
+  },
+  {
+   "current": "Principles of Fire and Emergency Services Safety & Survival",
+   "proposed": "Principles of Fire and Emergency Services Safety and Survival",
+   "rules": [
+    "fold"
+   ],
+   "why": [
+    "“Principles of Fire and Emergency Services Safety & Survival” and “Principles of Fire and Emergency Services Safety and Survival” differ only in spelling; “Principles of Fire and Emergency Services Safety and Survival” has 7 local titles"
+   ],
+   "locals": [
+    {
+     "raw": "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA",
+     "colleges": [
+      "Chaffey College"
+     ],
+     "course": "FIRETEC 9",
+     "credit": "3 hours in Principles of Fire and Emergency Services Safety & Survival"
+    }
+   ],
+   "id": "a08b5742f933",
+   "issuer": "California Community Colleges",
+   "proposed_exists": true,
+   "proposed_locals": 7,
+   "proposed_issuer": "California Community Colleges",
    "current_locals": 1,
    "moves_all": true
   }

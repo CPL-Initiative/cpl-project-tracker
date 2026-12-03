@@ -1,0 +1,60 @@
+{
+  "folded": [
+    {
+      "raw": "AP Physics",
+      "assigned": "AP Physics",
+      "issuer": "College Board",
+      "reviewed_by": "cer-procedure-brand-family@bot",
+      "reviewed_at": "2026-12-02T05:03:51.543536+00:00"
+    },
+    {
+      "raw": "Credit by Exam: Elementary American Sign Language I",
+      "assigned": "Elementary American Sign Language 1",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-02T05:03:51.543536+00:00"
+    },
+    {
+      "raw": "DRE Real Estate Salesperson License (Post Jan. 2024)",
+      "assigned": "California Real Estate Salesperson License",
+      "issuer": "California Department of Real Estate (DRE)",
+      "reviewed_by": "cer-procedure-classifier@bot",
+      "reviewed_at": "2026-12-02T05:03:51.543536+00:00"
+    },
+    {
+      "raw": "FIRETEC 1: Emergency Services HSA",
+      "assigned": "Principles of Emergency Services",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-02T05:03:51.543536+00:00"
+    },
+    {
+      "raw": "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA",
+      "assigned": "Principles of Fire and Emergency Services Safety & Survival",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-02T05:03:51.543536+00:00"
+    }
+  ],
+  "superseded": [],
+  "revised": [],
+  "credential_moved": [],
+  "credential_retired": [],
+  "held": [],
+  "credential_added": [
+    {
+      "raw": "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA",
+      "assigned": "Principles of Fire and Emergency Services Safety & Survival",
+      "issuer": "California Community Colleges",
+      "reviewed_by": "cer-procedure-course-identity@bot",
+      "reviewed_at": "2026-12-02T05:03:51.543536+00:00"
+    }
+  ],
+  "credential_issuer_fills": [],
+  "credential_issuer_adds": [],
+  "credential_pruned": [],
+  "articulations_repointed": 0,
+  "title_anchors_stamped": 0,
+  "audit_pruned": 5,
+  "unified_titles_count": 6262
+}

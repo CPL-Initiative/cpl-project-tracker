@@ -186,7 +186,12 @@ moves = {r[mc["key"]]: r for r in recs["course_moves"]["rows"]}
 fc = {c: i for i, c in enumerate(recs["courses_flags"]["columns"])}
 flags = recs["courses_flags"]["rows"]
 m = moves.get("CRS:city_of_san_francisco|HLTH|5000")
-check("fixture: CRS:city_of_san_francisco|HLTH|5000 goes to VOCE", m and m[mc["target"]] == "VOCE" and m[mc["state"]] == "apply", m)
+# Sam, 2026-12-02 (#4091): only CCSF HLTH 5000 CPR goes to HLSN, saved at course level. The family rule still
+# names VOCE, and his save guards the row: a person's save wins, so the state reads "guarded", never "apply".
+check("fixture: CRS:city_of_san_francisco|HLTH|5000 still targets VOCE by rule, and Sam's course-level save guards it",
+      m and m[mc["target"]] == "VOCE" and m[mc["state"]] == "guarded", m)
+check("fixture: the guarded row is the only one a person's save holds",
+      [r[mc["key"]] for r in recs["course_moves"]["rows"] if r[mc["state"]] == "guarded"] == ["CRS:city_of_san_francisco|HLTH|5000"])
 check("fixture: Sequoias HLTH 406 goes to VOCE at course level", (moves.get("CRS:college_of_the_sequoias|HLTH|406") or [None] * 11)[mc["state"]] == "apply")
 check("fixture: Sequoias HLTH 405 is not moved", "CRS:college_of_the_sequoias|HLTH|405" not in moves)
 check("fixture: Victor Valley EMC 047A is not moved", "CRS:victor_valley|EMC|047A" not in moves)

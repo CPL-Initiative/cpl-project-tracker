@@ -1319,7 +1319,8 @@
   var JOB_OWNER = { held: "Sam (curator)", hunt: "Sam (curator)", titles: "Sam (curator)", doubt: "Sam (curator)",
     exhibit: "Sam (curator)", nosubj: "Sam (curator)", terms: "Sam (hands over each term report)",
     signin: "Sam (asks the college for access)", catalogs: "COBI", cor: "COBI", stuck: "COBI", hunts: "COBI",
-    programs: "COBI", topfix: "COBI", skills: "COBI", owed: "COBI", foldretire: "Sam (curator)", foldlook: "Sam (curator)" };
+    programs: "COBI", topfix: "COBI", skills: "COBI", owed: "COBI", foldretire: "Sam (curator)", foldlook: "Sam (curator)",
+    foldstale: "COBI" };
   function jobOwner(it) { return String(it.owner || JOB_OWNER[it.key] || (/^decision-/.test(it.key) ? "Sam (curator)" : "COBI")).replace(/\bSky\b/g, "COBI"); }   /* Sky is internal; pages say COBI */
   function jobItems(M, N, opts) {
     var items = [];
@@ -1431,6 +1432,16 @@
       first: FO.examples.map(function (r) { return r.college + " " + r.course + " " + r.title + " to " + r.target + " (" + r.person_flags + ")"; }).join("; ") + ".",
       rule: "Per course: fold it into the C-ID group, or keep it in its M-ID.",
       holds: "A With Support course stays separate from the base C-ID group." });
+    /* A fold whose course is no longer under its M-ID is not applied, and it is said here, never skipped in silence
+       (COBIx's review of #4101): kb/_mid_readiness.py writes the count and up to 3 examples from load_members. */
+    var FN = M.foldsNotApplied;
+    if (FN && FN.n > 0) add({ key: "foldstale", pillar: "Curate", n: FN.n, to: "#coci-lookup/courses",
+      name: "C-ID pattern folds not applied", owner: "COBI", recheck: "2026-12-09",
+      metric: plural(FN.n, "fold", "folds") + " whose course left its M-ID",
+      counted: "kb/status/mid_readiness.json folds_not_applied (kb/_mid_outcomes_compare.py load_members over kb/reference/cid_pattern_folds.json)",
+      first: (FN.examples || []).map(function (x) { return x.college + " " + x.course + " (" + x.from_mid + " to " + x.target + "): " + x.why; }).join("; ") + ".",
+      rule: "Per fold: rebuild the fold list against today's members, or drop the fold.",
+      holds: "The course counts in whatever M-ID holds it now until the fold list is rebuilt." });
     (((opts || {}).decisions || {}).open || []).forEach(function (x, i) {
       var t = String(x.title || x.call && x.call.title || "A decision").split(":")[0].replace(/\?$/, "");
       add({ key: "decision-" + i, pillar: "Curate", n: 1, name: "Decision waiting: " + t, metric: "one decision", to: x.href || "#commons/details/decisions",
@@ -2697,7 +2708,8 @@
      a job can never disagree; a ruled item has already left its job (PR C1), and a fully ruled job is not open. */
   var JOB_CARD = { held: "subjects", titles: "subjects", doubt: "courses", owed: "courses", nosubj: "exhibit", exhibit: "exhibit",
     skills: "credentials", cor: "colleges", catalogs: "colleges", programs: "programs", terms: "courses-data", hunt: "courses-data",
-    stuck: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect", foldretire: "courses", foldlook: "courses" };
+    stuck: "colleges", topfix: "colleges", hunts: "colleges", signin: "interconnect", foldretire: "courses", foldlook: "courses",
+    foldstale: "courses" };
   function jobCard(it) { return it.card || JOB_CARD[it.key] || null; }
   function cardMarks(items) {
     var by = {};
@@ -3538,6 +3550,7 @@
       M.integ = r[9] && Array.isArray(r[9].integrations) ? r[9] : null;
       M.goals = r[13] && r[13].cards ? r[13] : null;
       M.folds = foldsOf(r[14]);
+      M.foldsNotApplied = r[7] && r[7].folds_not_applied || null;   /* kb/_mid_readiness.py: folds whose course left its M-ID */
       if (r[10] && Array.isArray(r[10].bots)) BOTS = { scheme: botScheme(r[10].scheme), bots: r[10].bots };
       if (opts.job) JOBS_PICK.n = opts.job;   /* #commons/jobs/<n>: the job the Priority List selects */
       render(root, M, opts);
@@ -4148,4 +4161,8 @@
     layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, foldsOf: foldsOf, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED };
+  /* scripts/build_priority_items.js writes kb/status/priority_items.json from this same code on main (COBIx, Dec 2). */
+  window.CPL_COMMONS_FRONT.jobCard = jobCard;
+  window.CPL_COMMONS_FRONT.PILLARS = PILLARS;
+  window.CPL_COMMONS_FRONT.SITE = SITE;
 })();

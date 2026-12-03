@@ -1,0 +1,13 @@
+{
+ "name": "row_audit_2026-12-03.md",
+ "kind": "row_audit",
+ "bucket": "cpl-receipts",
+ "object": "row_audit/row_audit_2026-12-03.md",
+ "build": null,
+ "built": "2026-12-03",
+ "bytes": 7120110,
+ "sha256": "becc4a08f38e008c81ba95b7235379137ffc96fa379a240d33b69f90d2c31049",
+ "rows": 124653,
+ "stored_at": "2026-12-03T06:39:07Z",
+ "run": "47048583974"
+}

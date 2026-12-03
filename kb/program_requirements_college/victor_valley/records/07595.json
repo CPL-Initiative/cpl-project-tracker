@@ -1,0 +1,938 @@
+{
+ "college": "Victor Valley College",
+ "control_number": "07595",
+ "shape": "degree",
+ "title": "Fine Arts",
+ "award": "A.A. Degree",
+ "source_url": "https://catalog.vvc.edu//degrees-certificates/fine-arts/fine-arts-aa/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 10006,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 10006,
+    "output_tokens": 5851,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 5851,
+  "output_tokens_details": {
+   "thinking_tokens": 553
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.15704,
+ "ms": 42687,
+ "seconds": 43.5,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 158,
+   "share": 0.0,
+   "missing": [
+    "ART103",
+    "ART104",
+    "ART105",
+    "ART106",
+    "ART107",
+    "ART108",
+    "ART109",
+    "ART110",
+    "ART112",
+    "ART113",
+    "ART114",
+    "ART115",
+    "ART120",
+    "ART121",
+    "ART122",
+    "ART123",
+    "ART124",
+    "ART125",
+    "ART126",
+    "ART141",
+    "ART143",
+    "ART150",
+    "ART151",
+    "ART170",
+    "CART133",
+    "CART134",
+    "KIND1467",
+    "KIND1468",
+    "KIND1469",
+    "KIND1470",
+    "KIND1471",
+    "KIND1472",
+    "KIND1473",
+    "KIND1474",
+    "KIND1475",
+    "KIND152",
+    "KIND160A",
+    "KIND160B",
+    "KIND160C",
+    "KIND161A",
+    "KIND161B",
+    "KIND161C",
+    "KIND162A",
+    "KIND162B",
+    "KIND163A",
+    "KIND163B",
+    "KIND166A",
+    "KIND166B",
+    "KIND166C",
+    "KIND167A",
+    "KIND167B",
+    "KIND167C",
+    "KIND169A",
+    "KIND169B",
+    "KIND169C",
+    "KIND169D",
+    "KIND170A",
+    "KIND170B",
+    "KIND170C",
+    "KIND171A",
+    "KIND171B",
+    "KIND171C",
+    "KIND176B",
+    "KIND176C",
+    "KIND176D",
+    "MUSC100",
+    "MUSC101",
+    "MUSC102",
+    "MUSC103",
+    "MUSC104",
+    "MUSC105",
+    "MUSC110",
+    "MUSC111",
+    "MUSC116",
+    "MUSC117",
+    "MUSC118",
+    "MUSC120A",
+    "MUSC120B",
+    "MUSC122",
+    "MUSC123",
+    "MUSC124",
+    "MUSC125",
+    "MUSC126",
+    "MUSC130",
+    "MUSC131",
+    "MUSC132",
+    "MUSC134A",
+    "MUSC135",
+    "MUSC136",
+    "MUSC139",
+    "MUSC140",
+    "MUSC141",
+    "MUSC144",
+    "MUSC145",
+    "MUSC147",
+    "MUSC202",
+    "MUSC203",
+    "MUSC204",
+    "MUSC205",
+    "MUSC210",
+    "MUSC211",
+    "MUSC220A",
+    "MUSC220B",
+    "MUSC222",
+    "MUSC223",
+    "PHOT100",
+    "PHOT101",
+    "PHOT103",
+    "PHOT105",
+    "PHOT106",
+    "PHOT110",
+    "PHOT111",
+    "PHOT115",
+    "PHOT133",
+    "PHOT1430",
+    "PHOT1480",
+    "PHOT1490",
+    "PHOT154",
+    "TA101",
+    "TA102",
+    "TA104",
+    "TA106",
+    "TA107",
+    "TA109",
+    "TA110",
+    "TA111",
+    "TA113",
+    "TA114",
+    "TA115",
+    "TA1151",
+    "TA1152",
+    "TA1153",
+    "TA1154",
+    "TA116",
+    "TA117",
+    "TA120",
+    "TA1467",
+    "TA160A",
+    "TA160B",
+    "TA160C",
+    "TA161A",
+    "TA161B",
+    "TA161C",
+    "TA166A",
+    "TA166B",
+    "TA166C",
+    "TA167A",
+    "TA167B",
+    "TA167C",
+    "TA170A",
+    "TA170B",
+    "TA170C",
+    "TA171A",
+    "TA171B",
+    "TA171C",
+    "TA175A",
+    "TA182",
+    "TA203"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": false,
+   "status": "unequal",
+   "computed": [
+    0.0,
+    0.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": [
+    "the blocks sum to 0.0-0.0; the catalog states 18.0-18.0"
+   ]
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Fine Arts, AA",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "VVC General Education or CalGETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "ART 103",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 104",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 105",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 106",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 107",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 108",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 109",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 110",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 112",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 113",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 114",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 115",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 120",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 121",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 122",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 123",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 124",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 125",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 126",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 141",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 143",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 150",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 151",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "ART 170",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "CART 133",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "CART 134",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 1467",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 1468",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 1469",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 1470",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 1471",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 1472",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 1473",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 1474",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 1475",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 152",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 160A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 160B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 160C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 161A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 161B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 161C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 162A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 162B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 163A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 163B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 166A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 166B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 166C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 167A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 167B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 167C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 169A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 169B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 169C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 169D",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 170A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 170B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 170C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 171A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 171B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 171C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 176B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 176C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "KIND 176D",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 100",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 101",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 102",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 103",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 104",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 105",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 110",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 111",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 116",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 117",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 118",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 120A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 120B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 122",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 123",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 124",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 125",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 126",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 130",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 131",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 132",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 134A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 135",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 136",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 139",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 140",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 141",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 144",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 145",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 147",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 202",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 203",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 204",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 205",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 210",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 211",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 220A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 220B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 222",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "MUSC 223",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 100",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 101",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 103",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 105",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 106",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 110",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 111",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 115",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 133",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 1430",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 1480",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 1490",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "PHOT 154",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 101",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 102",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 104",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 106",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 107",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 109",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 110",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 111",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 113",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 114",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 115",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 115.1",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 115.2",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 115.3",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 115.4",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 116",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 117",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 120",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 1467",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 160A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 160B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 160C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 161A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 161B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 161C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 166A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 166B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 166C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 167A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 167B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 167C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 170A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 170B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 170C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 171A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 171B",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 171C",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 175A",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 182",
+    "why": "not named in text; covered only by discipline rule"
+   },
+   {
+    "code": "TA 203",
+    "why": "not named in text; covered only by discipline rule"
+   }
+  ],
+  "notes": [
+   "The text prints only the overview: 'complete a minimum of 18 units chosen from any courses within the following disciplines: Art, Commercial Art, Music, Kinesiology Dance, Photography, and Theater Arts (except cooperative work experience, 138 courses).' No course codes are printed, so no blocks were recorded; every closed-list course falls under this discipline rule.",
+   "total_units recorded as 18 from 'a minimum of 18 units'.",
+   "The REQUIREMENTS and PROGRAM MAP tabs appear in the page navigation but their content is not in the text; a reviewer should check whether they list courses or a degree total.",
+   "ge_pattern inferred from the program codes 'FIAR.VVCGE.AA or FIAR.CALGETC.AA' (VVC General Education or CalGETC); no GE units or degree total printed.",
+   "Note printed: the 4-unit physical activity (KIN/KIND/TA) limitation does not apply in this major.",
+   "No program learning outcomes or careers printed in the text."
+  ]
+ },
+ "extracted_run": "47059686015",
+ "catalog_year": "2026-2027"
+}

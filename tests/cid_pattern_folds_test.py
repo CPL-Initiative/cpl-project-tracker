@@ -16,7 +16,10 @@ WHAT THIS GUARDS (each line names the mutation that turns it red):
   (4) the label's words are exact in the reader, the committed rows and SkyView. Red on any rewording;
   (5) the committed file: 808 folded, the 238 person-flagged rows under their own key and none of them folded, every
       flagged row and every emptied M-ID with a recheck date, and nothing unplaced dropped (an unplaced row keeps its
-      place in its list with a null control number). Red when a rebuild drops or merges a list.
+      place in its list with a null control number). Red when a rebuild drops or merges a list;
+  (6) a fold that does not apply is listed, never skipped in silence (COBIx's review of #4101): a fixture whose course
+      moved yields one row with its reason, and mid_readiness, outline_hunt and statewide_subject_codes each carry
+      folds_not_applied. Red when apply_to_members drops a fold unlisted or a status output stops saying the count.
 Run from repo root: python3 tests/cid_pattern_folds_test.py
 """
 import csv
@@ -84,7 +87,8 @@ fx = {"folded": [
      "target_title": "College Algebra With  Support"}]}
 mem = {"MATH M1": [{"college": "A College", "code": "MATH 1"}, {"college": "A College", "code": "MATH 1S"}],
        "MATH M2": [{"college": "B College", "code": "MATH 2"}], "MATH 150": [{"college": "C College", "code": "MATH 9"}]}
-out = cpf.apply_to_members(mem, fx)
+out, skipped = cpf.apply_to_members(mem, fx)
+check("(6) a fold that applied is not listed as not applied", skipped == [], skipped)
 check("(3) a with-Support row stays in its M-ID on read (its title or its target's)",
       [m["code"] for m in out["MATH M1"]] == ["MATH 1S"] and [m["code"] for m in out["MATH M2"]] == ["MATH 2"],
       out)
@@ -92,10 +96,25 @@ check("(2) a folded fixture course leaves its M-ID and joins its C-ID group, lab
       [(m["code"], m.get("fold_label")) for m in out["MATH 150"]]
       == [("MATH 9", None), ("MATH 1", "Pattern-folded into MATH 150, not C-ID approved.")], out["MATH 150"])
 check("(2) the input is not changed", len(mem["MATH M1"]) == 2)
-out2 = cpf.apply_to_members({"X M1": [{"college": "A College", "code": "X 1"}]},
-                            {"folded": [{"college": "A College", "course": "X 001", "from_mid": "X M1", "target": "X 10"}]})
+out2, _ = cpf.apply_to_members({"X M1": [{"college": "A College", "code": "X 1"}]},
+                               {"folded": [{"college": "A College", "course": "X 001", "from_mid": "X M1", "target": "X 10"}]})
 check("(2) an M-ID left with no member carries none (its course matched with the number's zeros out)",
       "X M1" not in out2 and len(out2["X 10"]) == 1, out2)
+
+# (6) a stale fold is listed, never skipped in silence (COBIx's review of #4101): the course has moved from the
+# fold's M-ID to another, so the fold does not apply, and apply_to_members names it with its reason.
+moved_mem = {"MATH M1": [{"college": "A College", "code": "MATH 7"}],
+             "MATH M9": [{"college": "A College", "code": "MATH 1"}]}
+out3, skipped3 = cpf.apply_to_members(moved_mem, {"folded": [fx["folded"][0]]})
+check("(6) ⭐ a fold whose course moved yields one listed row, not a silent no-op",
+      skipped3 == [{"college": "A College", "course": "MATH 1", "from_mid": "MATH M1", "target": "MATH 150",
+                    "why": "the course is no longer under MATH M1"}], skipped3)
+check("(6) …and moves nothing", out3 == moved_mem, out3)
+check("(6) the summary a status output carries: the count and up to 3 examples",
+      cpf.summary(skipped3 * 5) == {"n": 5, "examples": skipped3 * 3} and cpf.summary([]) == {"n": 0, "examples": []})
+gone = cpf.apply_to_members({"MATH M2": []}, {"folded": [fx["folded"][0]]})[1]
+check("(6) a fold whose M-ID is gone from the members is listed too", [x["why"] for x in gone]
+      == ["its M-ID MATH M1 is not in the members file"], gone)
 
 # (3) "with Support": never folded, on build
 B = load("build_cid_pattern_folds", "kb/_build_cid_pattern_folds.py")
@@ -127,9 +146,19 @@ check("(5) a review-tier row gets no row", "ZZ 1" not in [r["course"] for r in b
 
 # (2) on the committed members: folded courses are out of M-ID counts
 C = load("mid_outcomes_compare", "kb/_mid_outcomes_compare.py")
-members, _ = C.load_members(ROOT)
+not_applied = []
+members, _ = C.load_members(ROOT, not_applied=not_applied)
+listed = {(x["college"], x["course"]) for x in not_applied}
+check("(6) load_members hands its caller the folds not applied, each with its reason",
+      all(x.get("why") and x.get("from_mid") for x in not_applied), not_applied[:3])
+for out_path in ("kb/status/mid_readiness.json", "kb/status/outline_hunt.json", "kb/status/statewide_subject_codes.json"):
+    with open(os.path.join(ROOT, out_path), encoding="utf-8") as f:
+        got = json.load(f).get("folds_not_applied")
+    check("(6) %s says how many folds were not applied" % out_path, got == cpf.summary(not_applied), got)
 missing, stayed = [], []
 for r in folded:
+    if (r["college"], r["course"]) in listed:
+        continue                        # not applied and said so, checked under (6)
     key = cpf.course_key(r["college"], r["course"])
     if any(cpf.course_key(m["college"], m["code"]) == key for m in members.get(r["from_mid"], [])):
         stayed.append(r["course"])

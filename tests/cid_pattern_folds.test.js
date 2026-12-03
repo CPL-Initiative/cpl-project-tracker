@@ -10,7 +10,10 @@
 //       names a real example with its flag. Red when either job, its JOB_OWNER or its JOB_CARD entry is removed;
 //   (3) the Priority List, booted from the committed files, draws both rows with "Owner: ... · recheck 2026-12-09".
 //       Red when boot stops reading FILES.folds;
-//   (4) no job says a fold is an approval. Red when a job's words call a folded course C-ID approved.
+//   (4) no job says a fold is an approval. Red when a job's words call a folded course C-ID approved;
+//   (5) a fold not applied (its course left its M-ID; kb/status/mid_readiness.json folds_not_applied) is one COBI job,
+//       rechecked 2026-12-09, drawn exactly when the count is above 0 (COBIx's review of #4101). Red when the job or
+//       its boot read is removed.
 // Run from repo root: node tests/cid_pattern_folds.test.js
 const fs = require("fs");
 const { JSDOM } = require("jsdom");
@@ -67,6 +70,15 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
     L && /^Santa Ana College ART 233 Advanced Drawing to ARTS 205 \(level word differs/.test(L.first), L && L.first);
   check("(2) the emptied job's first line names a real M-ID", R && R.first.indexOf(FOLDS.emptied_mids[0].mid) === 0, R && R.first);
 
+  // (5) a fold not applied is said on the Priority List (COBIx's review of #4101), never skipped in silence
+  const NA = { n: 2, examples: [{ college: "A College", course: "MATH 1", from_mid: "MATH M1", target: "MATH 150", why: "the course is no longer under MATH M1" }] };
+  const S = Object.fromEntries(F.jobItems({ colleges: {}, programs: {}, folds: FO, foldsNotApplied: NA }, { outline: null, term: { wanted: [] } }, {}).map((it) => [it.key, it])).foldstale;
+  check("(5) ⭐ folds not applied are one Curate job, COBI's, rechecked 2026-12-09, on the Courses card, naming an example",
+    S && S.n === 2 && S.owner === "COBI" && S.recheck === "2026-12-09" && F.JOB_CARD.foldstale === "courses"
+      && /^A College MATH 1 \(MATH M1 to MATH 150\): the course is no longer under MATH M1\.$/.test(S.first), S);
+  check("(5) no job when every fold applied", !F.jobItems({ colleges: {}, programs: {}, folds: FO, foldsNotApplied: { n: 0, examples: [] } },
+    { outline: null, term: { wanted: [] } }, {}).some((it) => it.key === "foldstale"));
+
   // (4)
   check("(4) no fold job calls a folded course C-ID approved", [R, L].every((it) => it && !/(?<!not )C-ID approved/i.test(it.name + it.metric + it.rule + it.holds + it.first)));
 
@@ -76,6 +88,11 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
   check("(3) ⭐ the Priority List draws both rows from the committed files with owner and recheck",
     ["foldretire", "foldlook"].every((k) => li(k) && /^Owner: Sam \(curator\) · recheck 2026-12-09$/.test(txt(li(k).querySelector(".cmf-job-o")))),
     ["foldretire", "foldlook"].map((k) => li(k) && txt(li(k).querySelector(".cmf-job-o"))));
+
+  const READY = JSON.parse(fs.readFileSync("kb/status/mid_readiness.json", "utf8")).folds_not_applied;
+  check("(5) the Priority List, booted from the committed files, draws the not-applied row exactly when the readiness file counts one",
+    READY && (READY.n > 0) === !!li("foldstale") && (!li("foldstale") || /^Owner: COBI · recheck 2026-12-09$/.test(txt(li("foldstale").querySelector(".cmf-job-o")))),
+    [READY && READY.n, li("foldstale") && txt(li("foldstale"))]);
 
   let pass = 0;
   results.forEach(([n, ok, got]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "  got: " + JSON.stringify(got))); if (ok) pass++; });

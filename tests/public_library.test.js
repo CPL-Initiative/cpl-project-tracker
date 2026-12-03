@@ -257,9 +257,10 @@ block("(3d)", function () {
     const acts = m.root.querySelector(".lib-acts");
     // Version 22 (Sam, 2026-11-05: "Version 22 looks better") moved Edit into Details, beside the record it edits.
     check("(3d) Edit the record sits in the card's Details, one press away", !!(acts && acts.querySelector('[data-toggle="r1"]')) && !(acts && acts.querySelector('[data-edittop="r1"]')));
-    check("(3d) so does Publish to Public Library", !!(acts && acts.querySelector('[data-pubtop="r1"]')) && acts.querySelector('[data-pubtop="r1"]').textContent === "Publish to Public Library");
-    click(m.w, acts.querySelector('[data-pubtop="r1"]'));
-    check("(3d) Publish to Public Library opens its confirmation under the card", !!m.root.querySelector('[data-pubform="r1"]'));
+    // Sam's mock, 2026-12-02: the card's top press reads Publish and opens the Publish step in the bottom bar.
+    check("(3d) the card offers Publish", !!(acts && acts.querySelector('[data-barpub="r1"]')) && /^Publish\b/.test(acts.querySelector('[data-barpub="r1"]').textContent));
+    click(m.w, acts.querySelector('[data-barpub="r1"]'));
+    check("(3d) Publish opens the Publish step in the bar", !!m.root.querySelector('#lib-bar [data-barpubform="r1"]'));
     if (!m.root.querySelector('[data-edittop="r1"]')) click(m.w, m.root.querySelector('[data-toggle="r1"]'));
     click(m.w, m.root.querySelector('[data-edittop="r1"]'));
     check("(3d) Edit opens the edit form under the card", !!m.root.querySelector('[data-editform="r1"]'));

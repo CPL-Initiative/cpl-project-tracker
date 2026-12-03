@@ -1,22 +1,14 @@
 {
  "_about": "Pre-fills for the CER's unclassified titles, written each night by kb/_cer_procedures.py from the procedures in kb/cer_procedures.json and the classifier. credential_reference.js pre-fills each row. A pre-fill no reason holds is also saved to kb_curation under its procedure's cohort (Open Asks Sheet 94 card 2, 2026-10-18); a held one waits for the curator's Save. Rows with a saved assignment are never here.",
- "_generated_at": "2026-12-02T05:03:49Z",
- "_queue_count": 12,
+ "_generated_at": "2026-12-03T09:31:00Z",
+ "_queue_count": 9,
  "_counts": {
-  "staged": 10,
-  "needs_you": 7,
+  "staged": 6,
+  "needs_you": 9,
   "not_yet_asked": 0
  },
  "_residual": [],
  "staged": {
-  "AP Physics": {
-   "title": "AP Physics",
-   "issuer": "College Board",
-   "via": "family",
-   "confidence": 0.8,
-   "note": "Matched the existing house family 'AP Physics'; issuer from the curated credential KB.",
-   "procedure": "brand-family"
-  },
   "Adult Nursing Laboratory Military CPL": {
    "title": "Adult Nursing Laboratory",
    "issuer": "American Council on Education (ACE)",
@@ -47,50 +39,6 @@
     "Rule 7"
    ],
    "trainer": "U.S. Armed Forces"
-  },
-  "Credit by Exam: Elementary American Sign Language I": {
-   "title": "Elementary American Sign Language 1",
-   "issuer": "California Community Colleges",
-   "via": "classifier",
-   "confidence": 0.92,
-   "note": "Hint mended: the Roman 'I' becomes Arabic '1', which joins the existing house family.",
-   "procedure": "classifier",
-   "rests_on": [
-    "course-identity",
-    "Rule 5c",
-    "arabic-level-numerals",
-    "language-levels",
-    "brand-family"
-   ]
-  },
-  "DRE Real Estate Salesperson License (Post Jan. 2024)": {
-   "title": "California Real Estate Salesperson License",
-   "issuer": "California Department of Real Estate (DRE)",
-   "via": "classifier",
-   "confidence": 0.95,
-   "note": "The version note '(Post Jan. 2024)' is stripped per Rule 3. Joins the existing house family.",
-   "procedure": "classifier",
-   "rests_on": [
-    "brand-family",
-    "Rule 3",
-    "Rule 6"
-   ]
-  },
-  "FIRETEC 1: Emergency Services HSA": {
-   "title": "Principles of Emergency Services",
-   "issuer": "California Community Colleges",
-   "via": "identity",
-   "confidence": 0.8,
-   "note": "Rule 5c: the college's own title for FIRETEC 1; issuer = CCC.",
-   "procedure": "course-identity"
-  },
-  "FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA": {
-   "title": "Principles of Fire and Emergency Services Safety & Survival",
-   "issuer": "California Community Colleges",
-   "via": "identity",
-   "confidence": 0.8,
-   "note": "Rule 5c: the college's own title for FIRETEC 9; issuer = CCC.",
-   "procedure": "course-identity"
   },
   "Hazardous Waste & Emergency Response": {
    "title": "Hazardous Waste Operations and Emergency Response",
@@ -132,6 +80,20 @@
     "brand-family",
     "join-when-likely-one",
     "Rule 4"
+   ]
+  },
+  "OSHA Hazardous Waste Operations 40-hour": {
+   "title": "Hazardous Waste Operations and Emergency Response (HAZWOPER)",
+   "issuer": "U.S. Occupational Safety and Health Administration (OSHA)",
+   "via": "classifier",
+   "confidence": 0.82,
+   "note": "The 40-hour HAZWOPER course is the standard initial training, so the row joins the base HAZWOPER house family. A reviewer may instead prefer the '— Initial' family variant.",
+   "procedure": "classifier",
+   "rests_on": [
+    "brand-family",
+    "issuer-issues-the-card",
+    "join-when-likely-one",
+    "Rule 1"
    ]
   }
  }

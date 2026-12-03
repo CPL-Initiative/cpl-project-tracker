@@ -15,7 +15,7 @@ The 50 local subjects behind the stray M-ID codes whose common subject scores un
 | 63 | Santa Ana College | INFO | Information Studies | 4 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
 | 63 | Santiago Canyon College | INFO | Information Studies | 5 | AI Literacy; Library Research Fundamentals; Researching in the Digital Age | LIBR Library Science |
 | 61 | Palomar College | GCIP | Graphic Communications - Imaging and Publishing | 1 | PAGE LAYOUT AND DESIGN I | ARTS Art |
-| 59 | Palomar College | GCMW | Graphic Communications - Multimedia and Web | 3 | MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAG | ARTS Art |
+| 58 | Palomar College | GCMW | Graphic Communications - Multimedia and Web | 3 | MULTIMEDIA FOR SOCIAL NETWORKING; SEARCH ENGINE OPTIMIZATION (SEO) FOR WEB DESIGN; WEB PAG | ARTS Art |
 | 58 | Sierra College | SKDV | Skill Development | 1 | Information Literacy and Research Skills | LSKL Learning Assistance or Learning Skills |
 | 55 | Contra Costa College | LIBST | Library Studies | 1 | Finding Information on Line and in Print | LIBR Library Science |
 | 50 | Cerro Coso Community College | ARTC | (none) | 1 | Survey of Western Art from Renaissance to Contemporary Honors | ARTS Art |

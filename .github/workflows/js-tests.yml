@@ -174,10 +174,11 @@ jobs:
       # it on main in a job that runs after each merge, and have the PR checks build it but not commit it."). A pull
       # request that changes kb/status/commons_data.json or a file under kb/status/commons_data_programs/ fails here
       # in every mode; commons-data-main.yml commits both after the merge, and the jobs below build them in the runner.
+      # kb/status/priority_items.json fails here too: the same main job builds it (scripts/build_priority_items.js).
       - name: No pull request commits the Commons data (main builds it)
         if: github.event_name == 'pull_request'
         run: |
-          hits=$(grep -E '^kb/status/commons_data\.json$|^kb/status/commons_data_programs/' "$RUNNER_TEMP/changed.txt" || true)
+          hits=$(grep -E '^kb/status/commons_data\.json$|^kb/status/commons_data_programs/|^kb/status/priority_items\.json$' "$RUNNER_TEMP/changed.txt" || true)
           if [ -n "$hits" ]; then
             echo "$hits" | head -5
             echo "::error::This pull request changes $(echo "$hits" | wc -l) Commons data file(s); .github/workflows/commons-data-main.yml builds them on main after each merge. Fix: git fetch origin main && git merge origin/main, then git checkout --no-overlay origin/main -- kb/status/commons_data.json kb/status/commons_data_programs, and commit."
@@ -336,6 +337,10 @@ jobs:
       - name: COCI description cleanup (no _x000D_, no mojibake in the shards)
         if: matrix.shard == 3
         run: python3 tests/coci_desc_clean_test.py
+      # The false Citrus copies of College of the Desert courses leave the COCI list ingest (COBIx, 2026-12-02; S767).
+      - name: COCI list ingest drops the false Citrus / Desert rows
+        if: matrix.shard == 3
+        run: python3 tests/coci_false_college_rows_test.py
       # The docs-only lint skip (S737): the heavy steps listed in tests/lints_docs_only_skip.json read no docs file
       # (traced under strace), so on a docs-only diff they skip with `&& (needs.gate.outputs.decision == 'run')`.
       # Main's push run and every code PR run them. A step joins the skip only through that list.
@@ -1469,6 +1474,11 @@ jobs:
       - name: The blocked-120 catalog check, pins, bars and flags (S755)
         if: matrix.shard == 5
         run: python3 tests/catalog_check_round_test.py
+      # S765 (handoff 765 item 2): the Programs lightning round, item 1: bucket a's pins, bars and flags, b's letter D,
+      # c's hunt rows, each file against its builder (kb/_item1_round.py).
+      - name: Programs item 1 round (S765)
+        if: matrix.shard == 5
+        run: python3 tests/item1_round_test.py
       # S755 (Sam, 2026-11-29): a round pin refused only by the coarse net or the share binds low, flagged
       # low_page_coverage; a hand pin, a held page, the wrong document and a failed load stay refused; Citrus's pair.
       - name: Round pins bind at low coverage (S755)
@@ -2680,6 +2690,13 @@ jobs:
       - name: SkyView member payload lint (kb/_build_ccr_universe.py)
         if: matrix.shard == 6
         run: python3 tests/ccr_universe_members_test.py
+      # SkyView C-ID sidecar (S766) — C-ID and CCN courses are not mapped to
+      # M-IDs, and the members payload carries no C-ID flag. The sidecar is an
+      # exact join; its build must leave the hand-rebuilt layout and members
+      # files byte-identical, and the committed copy must match a fresh build.
+      - name: SkyView C-ID sidecar lint (kb/_build_ccr_universe.py --cid-only)
+        if: matrix.shard == 6
+        run: python3 tests/ccr_universe_cid_test.py
       # SkyView orbit layout (Session 223) — every stand-alone course sits in
       # orbit around the identity it is most aligned to. Guards the alignment
       # floor (TOP + units + credit never earn an orbit alone; the title carries
@@ -2946,6 +2963,12 @@ jobs:
       - name: Course outcomes load (rows, fingerprint, receipt, insert-only)
         if: matrix.shard == 4
         run: python3 tests/course_outcomes_load_test.py
+      # Mt. SAC's WebCMS extract (S765; COBIx's load note, 2026-12-02): the file kept byte for byte, the key rule (trimmed
+      # code, fragment cut), the dedupe rules, the four example courses, the committed read's counts, and the loader
+      # keeping a course no program record names as a flagged row or a counted skip. Pure-stdlib python.
+      - name: Mt. SAC WebCMS objectives (converter, key rule, dedupe, loader skip and flag)
+        if: matrix.shard == 4
+        run: python3 tests/mtsac_webcms_convert_test.py
       # The newer read wins by its date, never by the run number's size (Sam, 2026-11-30): a 14-digit Grok run must
       # not outrank a later tracker reread, in the loader or in the builders that pick a course's newest read.
       # Made-up records, no network. Pure-stdlib python.

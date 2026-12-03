@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "built_from": {
-  "audit": "2026-12-02T03:34:10+00:00",
-  "unified_titles": 6257
+  "audit": "2026-12-03T06:39:07+00:00",
+  "unified_titles": 6262
  },
  "rule": {
   "graded": [
@@ -20277,6 +20277,10 @@
    "group": ""
   },
   "Principles of Fire and Emergency Services": {
+   "type": "CPL type not recorded",
+   "group": ""
+  },
+  "Principles of Fire and Emergency Services Safety & Survival": {
    "type": "CPL type not recorded",
    "group": ""
   },

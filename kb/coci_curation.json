@@ -1,8 +1,8 @@
 {
   "_about": "Human curation overlay for the COCI staging KB. Git-canonical and reviewable. Synced from the Supabase kb_curation table by kb/_apply_curation.py, then applied on top of the AI-drafted coci_* files by excel_to_dashboard.py (export_unified_courses) so curation is regen-safe. Keyed by course_id (M-ID / UC cluster / C-ID). Does NOT touch curated common_courses.json / course_crosswalk.json.",
   "_synced_from": "Supabase project hvuwhnbuahrtptokpqfh, table public.kb_curation",
-  "_synced_at": "2026-12-02T03:29:27Z",
-  "count": 31194,
+  "_synced_at": "2026-12-03T06:33:59Z",
+  "count": 31196,
   "curations": {
     "AF M10AA": {
       "merge_into": "AFXX M1001",
@@ -116681,9 +116681,10 @@
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
     "KINE M1524": {
-      "unified_title": "Introduction to Sport and Exercise Psychology",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "discipline": "Kinesiology",
+      "reviewed_by": "sam-rulings-s766@bot",
+      "reviewed_at": "2026-11-09T15:01:58+00:00",
+      "unified_title": "Introduction to Sport and Exercise Psychology"
     },
     "KINE M1529": {
       "unified_title": "Physiology of Exercise",
@@ -117101,6 +117102,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "KINE M1656": {
+      "discipline": "Health",
+      "reviewed_by": "sam-rulings-s766@bot",
+      "reviewed_at": "2026-12-02T23:09:00+00:00"
+    },
     "KINE M1657": {
       "merge_into": "KINE M1658",
       "reviewed_by": "automerge-titlelane-v1@bot",
@@ -117508,6 +117514,11 @@
       "reviewed_by": "automerge-titlelane-v1@bot",
       "reviewed_at": "2026-06-13T17:47:56.243497+00:00"
     },
+    "KINE M1806": {
+      "discipline": "Kinesiology",
+      "reviewed_by": "sam-rulings-s766@bot",
+      "reviewed_at": "2026-12-02T23:09:00+00:00"
+    },
     "KINE M1807": {
       "unified_title": "Stress Management and Wellness",
       "reviewed_by": "automerge-v1@bot",
@@ -117650,9 +117661,11 @@
       "unified_title": "Power Vinyasa Yoga"
     },
     "KINE M1847": {
-      "unified_title": "Psychology of Sports",
-      "reviewed_by": "automerge-v1@bot",
-      "reviewed_at": "2026-06-12T22:47:01.69179+00:00"
+      "cross_listed_disciplines": "Psychology",
+      "reviewed_by": "sam-rulings-s766@bot",
+      "reviewed_at": "2026-11-10T15:48:43+00:00",
+      "discipline": "Kinesiology",
+      "unified_title": "Psychology of Sports"
     },
     "KINE M1848": {
       "unified_title": "Racquetball Beginning",

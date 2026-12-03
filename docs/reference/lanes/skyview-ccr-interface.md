@@ -42,11 +42,31 @@ staged move is marked on the course itself (S239).
 faces, with **Highlight** (default: chosen colleges' points ringed, the rest faded) and **Isolate** (only
 theirs drawn; `showSig` carries it). The URL holds it (`#skyview?college=norco-college&mode=isolate`).
 Points with no college are counted, faded or hidden, never assigned one. While a course is carried,
-Isolate keeps the identity groups on its island drawn faded as drop targets, never counted. College
+Isolate keeps the identity groups on its island drawn faded as drop targets, never counted (Sam, 2026-12-02,
+8:16 PM PT). College
 names are matched trimmed, because the course payload writes two of them with a trailing space.
 Cañada's mojibake label is repaired for display only. "X Credit" folds into "X" where both exist
-(`collegeKey`: the North Orange and San Diego continuing education pairs, Sam 2026-12-02).
+(`collegeKey`: the North Orange and San Diego continuing education pairs, Sam, 2026-12-02, 4:23 PM PT).
 `tests/ccr_skyview_college.test.js` checks both indexes against the payloads.
+
+**Drops, saves and the C-ID rule (S766 batch 1, 2026-12-03).**
+- *Drop aim.* A drop takes, in order: an identity whose circle holds the pointer; an identity within
+  radius+6 px over a stand-alone; a stand-alone only with the pointer inside its own dot; else the
+  nearest dot. On MUSI M1532 the orbiters sit 9.3 world units out, so at zoom 1 a pointer 6 px up
+  used to land MUSL 2A on an orbiter. Reading is unchanged. The ~9.5 px jump at first pickup was the
+  foot growing a hint line and the flat map re-centring; `fitCanvas` now anchors the top edge.
+- *Staged moves persist* to localStorage `skyview:staged:<members _generated_from>` (moves only),
+  restore once after the roster loads, drop and name stale entries, and arm a `beforeunload` guard
+  only while a move is staged. *Saved moves stay* where they were saved, "saved, waiting for the next
+  rebuild" (`--row-saved`); one anon, Range-paged GET of `kb_curation` merge_into `CN:` rows overlays
+  saves the map has not rebuilt yet. Saved rows are undone in COBI's Common Course Reference tab.
+- *C-ID/CCN rule.* C-ID and CCN courses are not mapped to M-IDs. `prototype/ccr_universe_cid.json`
+  (`kb/_build_ccr_universe.py --cid-only`, an exact join to `cid_articulations.json`, sequence and
+  archived rows out) flags 18,449 control numbers; 234 sit inside 175 M-ID points today. A C-ID course
+  is refused onto an M-ID out loud and offered only C-ID/CCN drop ghosts in Isolate; a course without
+  a C-ID may fold into a C-ID or CCN group. The layout and members files are untouched by the build.
+- *Shared key.* `noteCourse` dedupes on `(code, collegeKey)`, so the 1,322 control numbers that only
+  differed by a "Credit" label move again: refused keys fell from 1,761 to 439.
 
 **Swept end to end:** `npm run sweep` drives the served page through every reader
 and curator action — **230 of 231 as of 2026-09-19**. The one failure is
@@ -93,46 +113,9 @@ record stays open as reading matter; its reviewer panel carries the rung.
 list and the route list AGREE — a view gated in one and not the other is
 invisible on screen.
 
-⛔ **`ccr_atlas_graph.js`'s `__ccrDecision` IS A SECOND CURATION SURFACE**, and
-had no gate: `curationRung()` never saw it because it lives in another file,
-and the suite's *"nothing outside curationRung() decides authorization"* passed
-for the same reason. It asks the exported `window.__ccrRung` now, failing
-CLOSED. **A single-decider guard is only as wide as the files it reads.**
-
-⚠️ **THE BAND NAMES THE CREDENTIAL** (**Read only** · **Team phrase** · **Magic
-link**) — rungs 0 and 1 used to open on the same words. Rungs 1 and 2 add
-*"here and in COBI"*: one origin, one credential. The static `u-ro-line` markup
-no longer ships a COBI link, which painted before the gate could reach it.
-
-Story, measurements and two attribution failures:
-[`ccr_atlas_lessons`](../../ccr_atlas_lessons.md) (2026-09-19).
-
-`curationRung()` is the ONLY place any of it is decided — the rungs moved twice
-inside one conversation, and nothing else reads the storage keys. Its ranking
-matches `nav_overlay.js`'s `AUDIENCE_RANK`, so rung 2 satisfying rung 1 falls out
-rather than being special-cased. **Re-mint is NOT built**: Sam called it the
-process *after* merge execution, and his 2026-09-05 ruling makes a re-mint view a
-queue he approves, never a fire button.
-
-Sign-in and the curation line live in the band inside `#u-full` — the only chrome
-surviving both `body.u-solo` and browser full screen. ⚠️ The staged list
-(`#u-writes`) is in `#u-below`, which solo HIDES, so a Save control there would be
-invisible in the default view. The band's older sentence stays exactly true below
-rung 2: nothing under EXECUTE sends anything anywhere, and Sam shared the page on
-that sentence.
-
-⚠️ **The rung gate is a convenience, not a boundary, and the code says so.**
-Staging writes nothing, so gating it in the browser IS the mechanism; for EXECUTE
-the button is a courtesy and `kb_curation`'s RLS is the real refusal. Withholding
-a view or a COBI link removes the OFFER rather than the access — `pages.yml` serves
-`prototype/` and COBI alike, so anyone holding an address walks in. 12 of the 29
-Everyone-rung tabs render live internal data to a signed-out reader; closing that
-is RLS or the [public/private split](public-private-repo-split.md).
-
-Governance: `tab:skyview-merge-execution` → **DR-04**, the row already governing
-`kb_curation` (Rule 10 a3). The dependency map now derives the same edge —
-`prototype/ccr_universe.js` writes `kb_curation`, and all three phrase RPCs gain
-both SkyView pages as readers.
+**The rung gate's invariants** (the second surface in `ccr_atlas_graph.js`, the band's words, sign-in, RLS as the
+boundary, DR-04): [`skyview_invariants`](../skyview_invariants.md),
+*The curation rungs (moved from the lane, S768)*.
 
 **Current behavior worth knowing before you touch it:** rotation `SPIN` 0.018; a
 dropped course PARKS; a drop that stages nothing ANSWERS (the
@@ -187,43 +170,10 @@ administration strip, placeholder text, and C-ID/CCN being unhandled. **Read the
 before touching the outline**; they are the kind of rule you only look up once you
 already suspect it, which is why the pointer is here.
 
-## Sam's three rulings of 2026-09-22
+## Sam's three rulings of 2026-09-22 — DONE
 
-⚠️ **TWO OF THESE THREE WERE ALREADY BUILT WHEN SAM RULED ON THEM (verified
-2026-09-22, open-asks sheet items 14-16).** They stayed on this list after the
-work landed, so the sheet carried them to him and he spent a ruling on each.
-
-- **① the statewide treatment — ALREADY SHIPPED.** `ccr_universe.js` draws the
-  second ring today, and its comment cites the ask by date: *"A statewide
-  exhibit wears a second ring (Sam, 2026-09-10: 'shown visibly on the sky') — a
-  mark, not a color, so it reads by day and by night; the word rides the label
-  and the card."* The word is on the label (`nd.sw` in the head line) and on the
-  card. Sam's ruling — a persistent mark on the node — describes what exists.
-- **② the `sierra_guidance` CHECK constraint — ALREADY ALIGNED.** Read live:
-  `sierra_guidance_surface_ck` allows `my-college · cobi-assistant · public ·
-  fact-sheet · memory-autogen · memory-briefing · gr-analysis · skyview-ask`.
-  There is no migration to run and no save failure to fix.
-- **③ the phone opening — DONE (S301, 2026-09-29).** See below.
-
-
-③ **The opening width on a phone — RULED "narrow" (Sam, 2026-09-22), DONE
-(S301, 2026-09-29).** Measured on the served page at 390×844 (`__ccrSkyAcross`,
-`skyWindow`): the stereographic scale is proportional to the canvas's width, so
-188° across drew 100 of the 117 islands in view with no stars, and cut 11 of 17
-names at the edges. Every island in view shows its stars at 75° and narrower,
-through a turn of the sky; 80° loses 10 of 43. Narrowing alone never fixed the
-names: about half ran past an edge at every width.
-
-So a phone (a viewport under 700px) opens at the desktop opening's SCALE, 65°
-across at 390px (31 of 31 with stars), and a name there is drawn whole or not at
-all. At 700px and wider the opening stays 188°. The test reads the viewport,
-because the canvas has not settled when the view resets (a tablet read 489px). Screenshots before and after: the S301
-session note. Mechanics: [`skyview_invariants`](../skyview_invariants.md).
-
-⚠️ **Measured, not changed:** a 768px tablet still opens at 188°, where the
-center islands sit below `NODE_ZOOM` (the scale there is about half the
-desktop's), and the desktop cuts 6 of 34 names at 188°. The phone rules would
-apply to both unchanged; neither was in Sam's ruling.
+All three built (the statewide ring, the `sierra_guidance` constraint, the phone opening at 65°, S301): verbatim in
+[`ccr_atlas_lessons_archive_2`](../../ccr_atlas_lessons_archive_2.md), *Moved from the lane (S768 checkpoint)*.
 
 ⚠️ **"An emptied discipline stays DRAWN" is a BUILDER change, not a renderer
 tweak.** `build_islands()` walks `all_discs`, so an emptied discipline is absent
@@ -244,6 +194,26 @@ hover, Put back's hover and the pressed Night word; no route reaches those state
 `tests/ccr_skyview_first_light.test.js`.
 
 ## NEXT
+
+**Open (COBIx on #4105, 2026-12-03; recheck 2026-12-10):** (a) the C-ID join keys on a subject with spaces; a space-free
+subject key is the follow-up; (b) the dead overlay targets skipped at `prototype/ccr_universe.js` near :2637 are skipped
+in silence, so count and show them; (c) while the C-ID list is loading, a Save's hold says "could not be read" (`:7164`,
+`:7169`); say "is still loading" for `cidState==="loading"`.
+
+**Citrus / College of the Desert shared control numbers (COBIx, 2026-12-02; S767).** The COCI list export files 110
+College of the Desert courses under both colleges' names; live COCI lists Desert alone (12 of 12 sampled), and MIS CB
+fall 2025 places 103 of the 110 at Desert alone. **The drop is pinned** to the 110 in
+`kb/reference/coci_false_college_rows.json`, each with its evidence (COBIx's review of #4108). The ingest
+(`drop_false_college_rows` in `excel_to_dashboard.py`) drops only listed numbers, takes live COCI's title for the five
+stale Desert titles, and writes `kb/coci_false_college_rows_dropped.json`, the undo record. A Citrus + Desert number
+off the list keeps both rows and becomes a hunt row through that file's `unlisted_pairs`. SkyView reads the same list
+(`build_ccr_atlas.py` embeds it; `falseCollegeCns` in `prototype/ccr_universe.js`). The members and layout payloads
+were not rebuilt; the next `kb/_build_ccr_universe.py` run after the daily regen carries the drop.
+⚠️ **Three readers still show the false Citrus rows** and should apply the pinned list: `chatbox_college_courses`
+(synced 2026-08-13; the next COCI list refresh re-exports from live COCI rather than the old export),
+`kb/status/subject_courses/citrus.json` (`kb/_build_subject_courses.py`) and `coci_lookup_data.js`
+(`kb/_build_coci_lookup.py`), both built from the same xlsx. Open checks: the three `area: skyview` rows in
+`kb/reference/area_hunt_seeds.json` (recheck 2026-12-09).
 
 **The CCR list's UI pass (S378) left two items:** the Merge, Unify and worklist dialogs still paint about 90 inline hex colors in `unified_courses.js`, and the list's 15 column headers clip (*Commo*, *Memb*). Measure with `npm run a11y ccr-list ccr-list-dark` (the cobi sweep sees only the map).
 

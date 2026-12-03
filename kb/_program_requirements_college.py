@@ -6375,14 +6375,18 @@ def prior_read(spec: str | None, reg: dict, programs: list[dict]) -> tuple[dict 
 # of its own (.../accounting/accounting-certificate-achievement/), and assign() handed 15 of them their sister
 # degree's page or the department's landing page, which prints the title with the award in a list of the
 # department's programs and every listed code in its courses tab (gap census run 45319725062, reader_page_assignment).
-def site_pin_entries(college: str) -> dict[str, dict]:
+def site_pin_entries(college: str, item1: bool = True) -> dict[str, dict]:
     """The college's site_pages pins, {control number: {url, evidence}}; empty when none. Beside the reconcile
     entry's own pins, the pins of a committed catalog-check round (kb/_catalog_check_round.py round_pins: COBIx's
     live check of the blocked 120, Sam's calls of 2026-11-28) where the entry names none for the program: a pin a
-    person wrote in the entry wins."""
+    person wrote in the entry wins. Under both, the item 1 round's bucket a pins (kb/_item1_round.py a_pins: Sam's sort
+    of the 719 page-not-found programs, S765), which either of the others replaces for the same program. item1=False
+    leaves them out: the tests written before the round measure the pins a person or the blocked-120 round named."""
     import _program_requirements_reconcile as R
     import _catalog_check_round as CR
-    pins = dict(CR.round_pins(college))
+    import _item1_round as I1
+    pins = dict((I1.a_pins().get(college) or {}) if item1 else {})
+    pins.update(CR.round_pins(college))
     pins.update((R.load_steps().get(college) or {}).get("site_pages") or {})
     return {str(cn): pin for cn, pin in pins.items() if isinstance(pin, dict) and pin.get("url")}
 

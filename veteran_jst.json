@@ -1,18 +1,18 @@
 {
-  "scraped_at": "2026-12-02T03:29:10.260672+00:00",
+  "scraped_at": "2026-12-03T06:33:47.212775+00:00",
   "source_url": "https://cpldashboardcccco.azurewebsites.net/insights/dashboard",
   "api_url": "https://cpldashboardcccco.azurewebsites.net/api/potential-savings?cpltype=0&indExcludeSA=0",
   "star_threshold": 0.75,
   "statewide": {
     "vets": 34565,
-    "jst": 32948,
+    "jst": 32960,
     "star_colleges": 73
   },
   "computed_star_colleges": 73,
   "colleges": {
     "Los Angeles Pierce College": {
       "vets": 286,
-      "jst": 177,
+      "jst": 178,
       "star": false
     },
     "Santiago Canyon College": {
@@ -22,12 +22,12 @@
     },
     "Chaffey College": {
       "vets": 207,
-      "jst": 423,
+      "jst": 424,
       "star": true
     },
     "City College of San Francisco": {
       "vets": 1326,
-      "jst": 1860,
+      "jst": 1855,
       "star": true
     },
     "San Diego Mesa College": {
@@ -42,7 +42,7 @@
     },
     "Moreno Valley College": {
       "vets": 938,
-      "jst": 1085,
+      "jst": 1089,
       "star": true
     },
     "San Diego Miramar College": {
@@ -52,7 +52,7 @@
     },
     "Bakersfield College": {
       "vets": 431,
-      "jst": 612,
+      "jst": 613,
       "star": true
     },
     "Norco College": {
@@ -87,7 +87,7 @@
     },
     "Riverside City College": {
       "vets": 1508,
-      "jst": 915,
+      "jst": 925,
       "star": false
     },
     "El Camino College": {
@@ -130,15 +130,15 @@
       "jst": 432,
       "star": false
     },
-    "Santa Ana College": {
-      "vets": 392,
-      "jst": 398,
-      "star": true
-    },
     "Modesto Junior College": {
       "vets": 223,
       "jst": 158,
       "star": false
+    },
+    "Santa Ana College": {
+      "vets": 392,
+      "jst": 398,
+      "star": true
     },
     "Mt. San Jacinto College": {
       "vets": 639,
@@ -187,7 +187,7 @@
     },
     "San Joaquin Delta College": {
       "vets": 258,
-      "jst": 495,
+      "jst": 498,
       "star": true
     },
     "Glendale Community College": {
@@ -232,7 +232,7 @@
     },
     "Ventura College": {
       "vets": 238,
-      "jst": 204,
+      "jst": 206,
       "star": true
     },
     "Victor Valley College": {
@@ -242,7 +242,7 @@
     },
     "Golden West College": {
       "vets": 227,
-      "jst": 175,
+      "jst": 177,
       "star": true
     },
     "Evergreen Valley College": {
@@ -275,6 +275,11 @@
       "jst": 220,
       "star": true
     },
+    "Lemoore College": {
+      "vets": 76,
+      "jst": 41,
+      "star": false
+    },
     "Las Positas College": {
       "vets": 234,
       "jst": 134,
@@ -285,14 +290,9 @@
       "jst": 134,
       "star": false
     },
-    "Lemoore College": {
-      "vets": 76,
-      "jst": 20,
-      "star": false
-    },
     "Oxnard College": {
       "vets": 149,
-      "jst": 167,
+      "jst": 169,
       "star": true
     },
     "San Jose City College": {
@@ -400,11 +400,6 @@
       "jst": 90,
       "star": true
     },
-    "American River College": {
-      "vets": 311,
-      "jst": 85,
-      "star": false
-    },
     "Columbia College": {
       "vets": 43,
       "jst": 28,
@@ -424,6 +419,11 @@
       "vets": 21,
       "jst": 30,
       "star": true
+    },
+    "American River College": {
+      "vets": 311,
+      "jst": 51,
+      "star": false
     },
     "Cuesta College": {
       "vets": 208,
@@ -470,6 +470,11 @@
       "jst": 237,
       "star": true
     },
+    "Los Angeles Southwest College": {
+      "vets": 67,
+      "jst": 1,
+      "star": false
+    },
     "Monterey Peninsula College": {
       "vets": 269,
       "jst": 136,
@@ -507,7 +512,7 @@
     },
     "Sacramento City College": {
       "vets": 233,
-      "jst": 125,
+      "jst": 127,
       "star": false
     },
     "Butte College": {
@@ -547,17 +552,12 @@
     },
     "Yuba College": {
       "vets": 78,
-      "jst": 9,
+      "jst": 10,
       "star": false
     },
     "Imperial Valley College": {
       "vets": 561,
       "jst": 1,
-      "star": false
-    },
-    "Los Angeles Southwest College": {
-      "vets": 67,
-      "jst": 0,
       "star": false
     },
     "College of Marin": {

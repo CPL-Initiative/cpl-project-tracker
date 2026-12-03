@@ -36,8 +36,12 @@ check("(1) the stale eLumen row is gone, Calbright stands alone, and the four sh
   !rows.some((r) => r.key === "hunt-courses-elumen-8" || r.id === "hunt-courses-elumen-8") && rows.some((r) => r.college === "Calbright College")
     && ["Glendale Community College", "Merced College", "Compton College", "Coalinga College"].every((c) => rows.some((r) => r.college === c && (r.also || []).length)));
 check("(1) the Hancock subjects row is gone (released by #4075)", !rows.some((r) => r.id === "hunt-subjects-3"));
-check("(1) Mt. SAC's WebCMS seed folds into its largest outline row (COBIx on #4077)",
-  rows.some((r) => r.college === "Mt. San Antonio College" && r.kind === "outline_reread" && (r.also || []).some((x) => /webcms/.test(x.key || ""))));
+// Pedro delivered the WebCMS extract on 2026-12-02 (#4096): the WebCMS ask is retired, and the SLO fetch seed rewords
+// Mt. SAC's outline_reread row rather than folding in as its own ask (COBIx on #4096).
+check("(1) no WebCMS seed is left, as a row or folded into one (#4096)",
+  !rows.some((r) => /webcms/.test(r.key || "") || (r.also || []).some((x) => /webcms/.test(x.key || ""))));
+check("(1) Mt. SAC's outline_reread row is reworded by the SLO fetch seed (#4096)",
+  rows.some((r) => r.college === "Mt. San Antonio College" && r.kind === "outline_reread" && r.reworded_by === "hunt-courses-mtsac-slo-fetch"));
 check("(1) every row with fewer than two examples says why", rows.every((r) => (r.examples || []).length >= 2 || r.examples_note));
 check("(1) the outline-by-hand rows carry a found date and a recheck date", rows.filter((r) => r.kind === "outline_by_hand").every((r) => r.found_on && r.recheck_on));
 check("(1) the read faults are build items for COBI (the reader fix), not Collect items", rows.filter((r) => r.kind === "outline_read_fault").every((r) => r.pillar === "Build" && /^COBI \(reader fix\)/.test(r.owner)));
@@ -92,9 +96,9 @@ const FIX = { totals: { rows: 2, frees: 30, frees_by_unit: { courses: 30, creden
     /2 rows are due for a recheck \(1 outlines to find by hand; 1 no machine route to its course outlines\)/.test(txt(a.sec)), txt(a.sec).slice(0, 260));
   const moved = await draw({ totals: { rows: 1, frees: 9 }, rows: [{ key: "outline_source|M", kind: "outline_source", college: "M College", source: "Course outlines",
     reason: "the census found no course outline system", found_on: "2026-10-12", recheck_on: "2999-12-09", recheck_was: "2026-10-19",
-    recheck_cause: "outcome not recorded: the outline census runs only when dispatched", frees: { n: 9, what: "courses" }, owner: "COBI", examples: ["X 1", "X 2"] }] });
+    recheck_cause: "outcome not recorded: the weekly census next runs on 2026-12-06", frees: { n: 9, what: "courses" }, owner: "COBI", examples: ["X 1", "X 2"] }] });
   check("(2) a passed recheck with no outcome keeps its old date, states its cause and shows its new date",
-    /The recheck of 2026-10-19 passed: outcome not recorded: the outline census runs only when dispatched\./.test(txt(moved.sec)) &&
+    /The recheck of 2026-10-19 passed: outcome not recorded: the weekly census next runs on 2026-12-06\./.test(txt(moved.sec)) &&
     /1 row's recheck passed with no outcome recorded; each names its cause and its new date \(1 no machine route/.test(txt(moved.sec)) &&
     moved.sec.querySelector("tbody tr").getAttribute("data-due") === "no", txt(moved.sec).slice(0, 400));
   const b = await draw(null, false);

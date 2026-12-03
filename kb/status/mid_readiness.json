@@ -6,18 +6,44 @@
   "the outcomes comparison saw every member the reads now give text (per M-ID), and no strong or partial split waits on an answer"
  ],
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-02 03:30",
+  "members": "unified_courses_members.js generated 2026-12-03 06:34",
   "courses": "kb/status/subject_courses/<slug>.json",
   "decisions": "kb/status/subject_decisions.json",
   "subject_map": "kb/reference/subject_discipline_map.json",
   "calls": "kb/status/statewide_subject_codes.json",
   "confident_from": 0.9,
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
-  "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-02.json.gz",
-  "outcomes_compare_rows": 85139,
-  "outcomes_reads_rows": 85542,
-  "outcomes_current": true,
-  "outcomes_stale_mids": 0
+  "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-03.json.gz",
+  "outcomes_compare_rows": 87605,
+  "outcomes_reads_rows": 87628,
+  "outcomes_current": false,
+  "outcomes_stale_mids": 9
+ },
+ "folds_not_applied": {
+  "n": 3,
+  "examples": [
+   {
+    "college": "Citrus College",
+    "course": "COMM 5",
+    "from_mid": "COMM M1043",
+    "target": "COMM 115",
+    "why": "the course is no longer under COMM M1043"
+   },
+   {
+    "college": "Citrus College",
+    "course": "MATH 955",
+    "from_mid": "MATH M1295",
+    "target": "MATH 955",
+    "why": "the course is no longer under MATH M1295"
+   },
+   {
+    "college": "Citrus College",
+    "course": "GEOG 10",
+    "from_mid": "GEOG M1022",
+    "target": "GEOG 140",
+    "why": "the course is no longer under GEOG M1022"
+   }
+  ]
  },
  "scopes": {
   "aed": {
@@ -25,11 +51,11 @@
    "code": "AED",
    "why": "AED (Adult Education) gave 45 shared M-IDs an ELEC prefix through the subject map (f-aed-electricity-gave-elec-m90-s707); AED is unmapped since #3693.",
    "mids": 127,
-   "ready": 74,
-   "held": 53,
-   "members": 3084,
+   "ready": 68,
+   "held": 59,
+   "members": 3078,
    "member_status": {
-    "settled": 2805,
+    "settled": 2799,
     "college not read": 35,
     "call below Confident": 22,
     "category has no common code": 24,
@@ -704,7 +730,7 @@
      ]
     },
     "ELEC M9001": {
-     "ready": true,
+     "ready": false,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -713,7 +739,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
      "held": []
     },
     "ELEC M9002": {
@@ -740,7 +768,7 @@
      ]
     },
     "ELEC M9003": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -749,7 +777,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
      "held": []
     },
     "ELEC M9004": {
@@ -765,7 +795,8 @@
      "shape": "one code",
      "outcomes": null,
      "reasons": [
-      "1 no noncredit category"
+      "1 no noncredit category",
+      "the outcomes comparison has not run on the current reads (1 member read since)"
      ],
      "held": [
       [
@@ -776,7 +807,7 @@
      ]
     },
     "ELEC M9005": {
-     "ready": true,
+     "ready": false,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -785,7 +816,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
      "held": []
     },
     "ELEC M9006": {
@@ -812,7 +845,7 @@
      ]
     },
     "ELEC M9007": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -821,7 +854,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
      "held": []
     },
     "ELEC M9008": {
@@ -838,7 +873,7 @@
      "held": []
     },
     "ELEC M9009": {
-     "ready": true,
+     "ready": false,
      "members": 3,
      "settled": 3,
      "held_members": {},
@@ -847,7 +882,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
      "held": []
     },
     "ELEC M9010": {
@@ -2673,8 +2710,8 @@
     },
     "ESOL M9168": {
      "ready": false,
-     "members": 1786,
-     "settled": 1638,
+     "members": 1780,
+     "settled": 1632,
      "held_members": {
       "college not read": 19,
       "call below Confident": 17,
@@ -2682,8 +2719,8 @@
       "no noncredit category": 110
      },
      "codes": {
-      "ESLN": 1048,
-      "ESOL": 558,
+      "ESLN": 1045,
+      "ESOL": 555,
       "BSKL": 11,
       "CTZN": 7,
       "AUTO": 4,
@@ -2696,15 +2733,13 @@
       "COUN": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
       "19 college not read",
       "17 call below Confident",
       "2 category has no common code",
-      "110 no noncredit category"
+      "110 no noncredit category",
+      "the outcomes comparison has not run on the current reads (15 members read since)"
      ],
      "held": [
       [
@@ -2925,13 +2960,11 @@
       "BSKL": 1
      },
      "shape": "splits along code",
-     "outcomes": {
-      "class": "Split",
-      "level": "limited"
-     },
+     "outcomes": null,
      "reasons": [
       "14 college not read",
-      "54 no noncredit category"
+      "54 no noncredit category",
+      "the outcomes comparison has not run on the current reads (2 members read since)"
      ],
      "held": [
       [
@@ -3150,7 +3183,7 @@
      "held": []
     },
     "IDST M9053": {
-     "ready": true,
+     "ready": false,
      "members": 5,
      "settled": 5,
      "held_members": {},
@@ -3159,7 +3192,9 @@
      },
      "shape": "one code",
      "outcomes": null,
-     "reasons": [],
+     "reasons": [
+      "the outcomes comparison has not run on the current reads (1 member read since)"
+     ],
      "held": []
     },
     "IDST M90SF": {

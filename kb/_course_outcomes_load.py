@@ -76,6 +76,7 @@ def untitled_groups(host: str, row: dict) -> bool:
 # filed read stays as read, so no parser change and no recall gate moves (the conductor, S697).
 LETTER = re.compile(r"[^\W\d_]")
 DROPPED = {"lines": 0, "rows": 0}
+ROWS_IN = {"rows": 0}  # the read rows rows_from saw, for --dry's rows in / filed / skipped line
 # Two more cases from San Diego College of Continuing Education's All Fields report (4), trial 45017581874 (S703).
 # Its Student Learning Objectives field lists each objective under an "Objective Text" label, and the field's Legacy
 # Data subfield follows: on most pages (AUTO 411, HLTH 605) a numbered paragraph repeating the objectives above it,
@@ -241,6 +242,15 @@ def only_kind(rows: list[dict], kind: str) -> tuple[list[dict], int]:
     return kept, len(rows) - len(kept)
 
 
+def flag_counts(rows: list[dict]) -> dict:
+    """{flag: rows carrying it} among the rows to post."""
+    out: dict[str, int] = {}
+    for r in rows:
+        for f in r.get("flags") or []:
+            out[f] = out.get(f, 0) + 1
+    return out
+
+
 def college_of(slug: str) -> str:
     """The registry name a college's loaded records carry."""
     for path in sorted(glob.glob(os.path.join(RECORDS, slug, "records", "*.json"))):
@@ -361,6 +371,18 @@ def page_college_problem(host: str, row: dict, names: dict) -> str | None:
     return None
 
 
+# A read whose source file names its college (Pedro's Mt. SAC WebCMS extract, S765) files each row with
+# college_from_file and the college: the row loads for that college whether or not a loaded program record names the
+# course, and one no record names carries NOT_IN_RECORDS (COBIx's load note, 2026-12-02: before this, colleges_for
+# returned [] for such a course and the row was dropped without a word).
+NOT_IN_RECORDS = "not_in_program_records"
+NO_COLLEGE_WHY = "no loaded program record names the course, and the read names no college"
+
+
+def college_from_file(row: dict) -> bool:
+    return bool(row.get("college_from_file") and row.get("college"))
+
+
 def colleges_for(host: str, row: dict, names: dict) -> list[str]:
     if host in PAGE_COLLEGE_HOSTS:
         return [] if page_college_problem(host, row, names) else [row["college_printed"]]
@@ -368,7 +390,10 @@ def colleges_for(host: str, row: dict, names: dict) -> list[str]:
     printed = [codes[c] for c in row.get("offered_at") or [] if c in codes]
     if printed:
         return printed
-    return [names.setdefault(slug, college_of(slug)) for slug in row.get("named_by") or []]
+    named = [names.setdefault(slug, college_of(slug)) for slug in row.get("named_by") or []]
+    if not named and college_from_file(row):
+        return [row["college"]]
+    return named
 
 
 def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]:
@@ -378,6 +403,7 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
     names: dict[str, str] = {}
     rows, skipped, seen = [], [], set()
     DROPPED.update(lines=0, rows=0)
+    ROWS_IN.update(rows=0)
     LABEL_CLEANED.update(colon=0, scans=0, part=0, placeholder=0, note=0, rows=0)
 
     def add(college, r, block, d, kind="slo"):
@@ -410,6 +436,9 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
             # The no-gate roads (kb/_laccd_elumen_read.py; Sam, 2026-11-28, r-slo-gates-to-bars-restart-nightly-sam-
             # 2026-11-28): each row carries its 0-100 confidence and its flags into the table.
             rows[-1].update(confidence=r.get("confidence"), flags=list(r.get("flags") or []))
+        if college_from_file(r) and not r.get("named_by"):
+            flags = list(rows[-1].get("flags") or [])
+            rows[-1]["flags"] = flags + ([NOT_IN_RECORDS] if NOT_IN_RECORDS not in flags else [])
 
     def add_objectives(colleges, r, d):
         """The course objectives a page printed (Sam, 2026-11-02), one row per college beside its SLOs; a read
@@ -426,12 +455,20 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
 
     for path in paths:
         d = json.load(open(path))
+        # A read that collects objectives alone (the WebCMS extract prints no SLO text) files no SLO, so a row's
+        # empty SLO block is no skip; its SLOs come from another read.
+        slo_read = "slo" in (d.get("collects") or ["slo"])
         for r in d["rows"]:
+            ROWS_IN["rows"] += 1
             why = page_college_problem(host, r, names) if r.get("status") == 200 else None
-            if "confidence" in r and (r.get("why_none") or not r.get("named_by")):
+            if "confidence" in r and (r.get("why_none") or not (r.get("named_by") or college_from_file(r))):
                 # A no-gate road keeps every outline in its read; one that met a hard stop (an empty record, the
                 # wrong document, no SLOs and no objectives) or names no college loads nothing and is listed here.
                 why = r.get("why_none") or "the row names no college"
+            if not why and r.get("status") == 200 and r.get("shape") != "groups" and not colleges_for(host, r, names):
+                # A course no loaded record names and no college the read names: a counted skip with its reason,
+                # never a silent drop (COBIx's load note, 2026-12-02).
+                why = NO_COLLEGE_WHY
             if why:
                 skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": r.get("shape"),
                                 "course_id": r.get("course_id"), "why": why})
@@ -474,6 +511,8 @@ def rows_from(paths: list[str], host: str = "") -> tuple[list[dict], list[dict]]
                                         "why": "the group names no college this host maps"})
                         continue
                     add(college, r, g, d)
+                continue
+            if not slo_read and r.get("status") == 200:
                 continue
             if r.get("status") != 200 or r.get("shape") not in ("list", "paragraph") or not r.get("outcomes"):
                 skipped.append({"course_code": r.get("code"), "status": r.get("status"), "shape": r.get("shape")})
@@ -613,6 +652,12 @@ def main(argv=None) -> int:
           % (len(paths), len(rows), ", ".join("%s %d" % kv for kv in sorted(colleges.items())), len(skipped),
              a.kind, held_back))
     print("dropped as holding no letter: %d line(s); %d row(s) left with none" % (DROPPED["lines"], DROPPED["rows"]))
+    print("rows in: %d; rows filed: %d (%d items); rows skipped: %d%s"
+          % (ROWS_IN["rows"], len(rows), sum(len(r["outcomes"]) for r in rows), len(skipped),
+             "".join("; %s %d" % (f, n) for f, n in sorted(flag_counts(rows).items()))))
+    for s in skipped:
+        if s.get("why"):
+            print("  skipped %s (%s): %s" % (s.get("course_code") or "-", s.get("course_id") or "-", s["why"]))
     if a.host in LABEL_CLEAN_HOSTS:
         print("labels cleaned: %(colon)d leading colon(s) stripped; %(scans)d SCANS line(s), %(part)d Part heading(s), "
               "%(placeholder)d placeholder(s) and %(note)d system note(s) dropped; %(rows)d block(s) left with none"

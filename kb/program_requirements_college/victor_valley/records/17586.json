@@ -1,0 +1,188 @@
+{
+ "college": "Victor Valley College",
+ "control_number": "17586",
+ "shape": "certificate",
+ "title": "Aviation Airframe Technician",
+ "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
+ "source_url": "https://catalog.vvc.edu//degrees-certificates/aviation/aviation-airframe-technician-ca/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 7120,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 7120,
+    "output_tokens": 786,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 786,
+  "output_tokens_details": {
+   "thinking_tokens": 196
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.0442,
+ "ms": 9318,
+ "seconds": 15.4,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 2,
+   "share": 0.0,
+   "missing": [
+    "AVA161",
+    "AVA162"
+   ],
+   "unexplained": [
+    "AVA161",
+    "AVA162"
+   ],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 3,
+   "codes": [
+    "AVA61",
+    "AVA62",
+    "AVA63"
+   ],
+   "flagged": [
+    "AVA63"
+   ],
+   "pass": false
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    31.5,
+    31.5
+   ],
+   "stated": [
+    31.5,
+    31.5
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 1,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "n/a"
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "Aviation Airframe Technician Certificate of Achievement",
+   "measure": "units",
+   "total_units": {
+    "min": 31.5,
+    "max": 31.5
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": null,
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": [
+    "apprentice level airframe technician"
+   ]
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "all",
+    "minimum": null,
+    "option_group": null,
+    "stated": {
+     "min": null,
+     "max": null
+    },
+    "courses": [
+     {
+      "code": "AVA 61",
+      "units": 10.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AVA 62",
+      "units": 10.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": false
+     },
+     {
+      "code": "AVA 63",
+      "units": 10.5,
+      "units_max": null,
+      "alternatives": [],
+      "catalog_addition": true
+     }
+    ]
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [],
+  "notes": [
+   "Closed-list codes AVA0161 and AVA0162 were matched to the catalog's AVA 61 (Airframe 1) and AVA 62 (Airframe 2). The catalog titles are shorter than the state titles ('Airframe Aviation Maintenance Technician 1 Structures', '... 2 Hydraulics - Rigging'); a reviewer should confirm the match.",
+   "AVA 63 (Airframe 3) is not in the closed list, so it is recorded as a catalog addition.",
+   "The requirements state 'Complete all of the following with a C or better.'",
+   "The overview says 'complete the three courses' and calls the award an 'Aviation Technician Certificate of Achievement'.",
+   "No program learning outcomes are printed in the text."
+  ]
+ },
+ "extracted_run": "47059686015",
+ "catalog_year": "2026-2027"
+}

@@ -151,7 +151,8 @@ def build(root=ROOT, courses_out=None):
     cats = B.read_categories(root)          # {control number: COCI noncredit category}
     nc_codes = sd.nc_codes_table()          # {noncredit category: its common code, or None}
     comp = R._compare_module()
-    members, members_at = comp.load_members(root)
+    not_applied = []
+    members, members_at = comp.load_members(root, not_applied=not_applied)
     minted = load_minted(root)
     with open(os.path.join(root, sd.CANONICAL), encoding="utf-8") as f:
         _by_code, by_disc = sd.canonical_codes(json.load(f))
@@ -464,6 +465,7 @@ def build(root=ROOT, courses_out=None):
         "common_codes": sorted([[c, d] for d, c in by_disc.items() if c], key=lambda t: t[1]),
         "calibration": {"title_temperature": temp, "draft_rate": draft_rate, "labelled_codes": len(labelled)},
         "self_recall": self_recall,
+        "folds_not_applied": comp.cpf.summary(not_applied),   # the C-ID pattern folds not applied (COBIx on #4101)
         "codes": out_codes,
     }
 

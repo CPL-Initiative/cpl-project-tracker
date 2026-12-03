@@ -2,21 +2,21 @@
  "college": "Victor Valley College",
  "programs": 219,
  "with_closed_list": 201,
- "found": 184,
- "extracted": 174,
+ "found": 188,
+ "extracted": 186,
  "errors": 0,
- "passed_machine_checks": 142,
+ "passed_machine_checks": 147,
  "failed": {
-  "coverage": 7,
-  "invented": 0,
-  "arithmetic": 26,
+  "coverage": 14,
+  "invented": 5,
+  "arithmetic": 28,
   "repeated": 1,
   "outcomes": 0
  },
- "cost_usd_run": 0.25,
- "cost_usd_filed": 9.91,
- "cost_per_program": 0.0569,
- "extract_calls": 5,
+ "cost_usd_run": 0.92,
+ "cost_usd_filed": 10.73,
+ "cost_per_program": 0.0577,
+ "extract_calls": 14,
  "extract_failed": [],
  "not_found": [
   {
@@ -53,75 +53,6 @@
      ]
     ],
     "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "33025",
-   "title": "Geography",
-   "award": "A.A- T Degree",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/geography/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.857,
-    "body": 0.0,
-    "content": 0.286,
-    "net": 6,
-    "listed": 7,
-    "why": "a candidate, lost to a program the page names more fully",
-    "error": null,
-    "chars": {
-     "body": 5976,
-     "content": 12134,
-     "tabs": 3345
-    },
-    "tab_panels": [
-     [
-      "COURSES",
-      3330
-     ]
-    ],
-    "page_checks": true
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "37067",
-   "title": "Business",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/business-administration/business-administration-as/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.019,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 1,
-    "listed": 52,
-    "why": "coarse net: the page's code tokens name 1 of 52 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2607,
-     "content": 6718,
-     "tabs": 1171
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      1151
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ]
    },
    "status": "Active"
   },
@@ -254,42 +185,6 @@
    "status": "Active"
   },
   {
-   "control_number": "41279",
-   "title": "Automotive Service Management",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-service-management-as/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText+tabs",
-    "coverage": 0.143,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 4,
-    "listed": 7,
-    "why": "coverage 0.14 in innerText+tabs, below 0.50",
-    "error": null,
-    "chars": {
-     "body": 2837,
-     "content": 6783,
-     "tabs": 1019
-    },
-    "tab_panels": [
-     [
-      "REQUIREMENTS",
-      999
-     ],
-     [
-      "PROGRAM MAP",
-      74
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
    "control_number": "42106",
    "title": "Corrections Officer Core",
    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
@@ -346,5 +241,5 @@
    "status": "Active"
   }
  ],
- "run": "46609716954"
+ "run": "47059686015"
 }
