@@ -72,8 +72,8 @@ Every document in `docs/`, by lane. Rebuild with `python3 kb/_build_docs_index.p
 | Lessons docs | 96 | [`catalog/lessons.md`](catalog/lessons.md) |
 | Workstream docs | 116 | [`catalog/workstream-docs.md`](catalog/workstream-docs.md) |
 | Reference (pull-side) | 80 | [`catalog/reference.md`](catalog/reference.md) |
-| Session handoffs | 719 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
-| **total** | **1629** | |
+| Session handoffs | 720 | [`catalog/session-handoffs.md`](catalog/session-handoffs.md) |
+| **total** | **1630** | |
 <!-- /generated:corpus -->
 
 Not covered by a lane catalog:
@@ -124,6 +124,7 @@ Authoritative external sources we've cached:
 - [`reference/`](reference/) — ASCCC / COCI / CCN-CID source documents
 
 ## Update history
+- 2026-12-03 (S770 SkyNumbat, Sam's session, light checkpoint at the context WARN line): #4132 (the doubt overlay, Prompt Bot) merged; #4134 cleared, held by red main; #4136 fixes main; the Butte outlines and merge-trigger branches pushed with no PR; Subjects job 6 approved and handed to S771; handoff 771 (SkyDibbler).
 - 2026-12-03 (S769 SkyKowari, Sam's conductor session, full checkpoint): #4124 (hunt seed fold, main green), #4123 ("Sam acted on this" from durable records), #4126 (Collect keeps its cards; detail in a bottom bar) merged; #4127 (Kinesiology job 7, 30 `kb_curation` rows live) and #4128 open; lane `commons` and `commons_lessons.md` compacted; handoff 770 (SkyNumbat).
 - 2026-12-03 (S767 SkyNumbat, checkpointed by S768 SkyBilby, light): #4108 (the false Citrus copies of College of the Desert courses) and #4105 (SkyView batch 1) merged; S766's checkpoint #4103 carried with COBIx's nine items fixed (the re-mint hold as a hunt row, the 4:23 PM attribution, the memory dump, S766's rulings in `sam_rulings.md`); handoff 768.
 - 2026-12-03 (S766 SkyQuoll, Sam's plain session, full checkpoint): #4097, #4098 (Priority List three-pillar marks, the Kinesiology doubt page), #4099 (SkyView's college filter) merged; 7 `kb_curation` rows (`sam-rulings-s766@bot`); open #4094, #4096, #4100, #4101, #4102; lanes compacted into the new `roadmap_archive_9`; handoff 767 (SkyNumbat).

@@ -789,3 +789,13 @@ What shipped: #4124 (`78619c80`, a folded hunt seed never pulls `recheck_on` bac
 3. **A merge of seed and built rows must move a date one way only.** The hunt fold let a seed's older `recheck_on` overwrite a later one; the rule now is the fold only lowers `recheck_on` when it is past `recheck_was`.
 4. **A ruling relayed second-hand carries that caveat to its receipt.** The Courses bot's job 7 file was unreachable, so the 14 Kinesiology rulings are the relay's words; the receipt, the memory rows and the lane say so. Two individual course moves off M9026 (College of the Desert KINE 303, Orange Coast KIN A001N, to M1801) went in as `merge_into` rows in the same cohort.
 5. **A placeholder record is a kind, not a delete.** Cabrillo's "TEST test" row is flagged by the new `placeholder` kind in `kb/_not_applicable_rule.py`, so it leaves the counts and stays visible.
+
+## S770 (SkyNumbat, Sam's session, 2026-12-03): the doubt overlay, the merge workflow, Butte outlines, fixing main
+
+What shipped: #4132 (`0c2240fa`): the doubt row and Courses card read Sam's rulings live, "Prompt Bot", the hunts metric agrees with its row. #4134 (the workflow merges; sessions do not) cleared, held by red main. #4136 fixes main. Pushed, no PR: `claude/butte-outlines`, `claude/cobix-merge-ready-trigger`. Lanes: [`commons`](reference/lanes/commons.md), [`common-subjects-reference`](reference/lanes/common-subjects-reference.md).
+
+1. **A new top-level helper can shadow an old one by hoisting.** A second `ptDay` in `commons_front.js` replaced the census widget's, failing two tests on CI's fast job. Grep the file for the name before adding a function.
+2. **A stored snippet is not the page.** The census keeps an SLO snippet with its line breaks collapsed, so the line-anchored heading test reads every stored row as failing. Correcting stored rows needs a test written for the stored form (`objectives_lead_in`), kept beside the page test.
+3. **"Loaded" from a receipt is not live.** SBCC read "SLOs are loaded" because a Bakersfield course was filed under it by a COCI control-number route; its live Active-program SLO count was 0. A route by control number now yields to the tenant when only the tenant's records carry the code.
+4. **Read the page before changing a check.** Main's red check expected objectives on two Long Beach City pages that print only the combined section title and no objectives list; the check was wrong, not the reader.
+5. **The merge workflow skips drafts and had no event for leaving draft.** #4134 was cleared as a draft and then sat: a session's comment is skipped and the schedule had not fired. `pull_request_target` on `ready_for_review` runs main's file on main's commit.
