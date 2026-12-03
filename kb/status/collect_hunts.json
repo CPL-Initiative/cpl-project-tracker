@@ -2,13 +2,13 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 225,
-  "frees": 46971,
+  "rows": 227,
+  "frees": 47696,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
-   "courses": 46971,
+   "courses": 47696,
    "credentials": 349,
    "other": 611,
    "programs": 1022
@@ -19,8 +19,8 @@
     "frees": 31055
    },
    "outline_source": {
-    "rows": 50,
-    "frees": 40004
+    "rows": 52,
+    "frees": 40729
    },
    "outline_reread": {
     "rows": 27,
@@ -1399,6 +1399,33 @@
   },
   {
    "kind": "outline_source",
+   "college": "Yuba College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "its eLumen catalog is not the catalog its harvest capture names",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 466,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-12-10",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 10",
+    "ACCT 10A",
+    "ACCT 11"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Yuba College"
+  },
+  {
+   "kind": "outline_source",
    "college": "Clovis Community College",
    "source": "Course outlines (SLOs and objectives)",
    "reason": "the census found no course outline system",
@@ -1830,6 +1857,33 @@
    "rank": 2,
    "what_is_unreachable": "Sam's adoption of the re-mint readiness bar",
    "note": "A Curate ruling for Sam, not a source hunt; the 49 C-ID/CCN candidates stay review-only"
+  },
+  {
+   "kind": "outline_source",
+   "college": "Woodland Community College",
+   "source": "Course outlines (SLOs and objectives)",
+   "reason": "its eLumen catalog is not the catalog its harvest capture names",
+   "found_on": "2026-12-03",
+   "frees": {
+    "n": 259,
+    "what": "courses"
+   },
+   "from": "scripts/next_slo_colleges.py over kb/course_outline_census/",
+   "recheck_on": "2026-12-10",
+   "owner": "COBI (the nightly SLO read)",
+   "pillar": "Collect",
+   "examples": [
+    "ACCT 1",
+    "ACCT 2",
+    "ACCT 3"
+   ],
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "key": "outline_source|Woodland Community College"
   },
   {
    "area": "programs",

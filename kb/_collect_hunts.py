@@ -41,6 +41,19 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join("kb", "status", "collect_hunts.json")
+# The scheduler's skips that are no hunt: each named with its reason, so a skip is a hunt row or is listed here and
+# nothing else (tests/collect_hunts_test.py reads next_slo_colleges --all against both).
+SKIP_EXEMPT = {
+    "North Orange Continuing Education Credit":
+        "a label, not a college: it merges with North Orange Continuing Education (Sam, 2026-12-02, 4:23 PM PT, #4105), "
+        "whose own row stands",
+    "San Diego College of Continuing Education Credit":
+        "a label, not a college: it merges with San Diego College of Continuing Education (Sam, 2026-12-02, 4:23 PM PT, "
+        "#4105)",
+    "California State University Los Angeles":
+        "out of scope: not a California community college; it has no program records and none are collected",
+}
+
 RECHECK_DAYS = 7
 NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the next nightly read (Sam, 2026-12-02)
 OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_reread": "COBI (the nightly SLO read)",
@@ -325,7 +338,10 @@ def build(root=ROOT):
             out.append({"kind": "outline_verdict", "college": name, "source": "Course outlines (SLOs and objectives)",
                         "reason": why, "found_on": str(v.get("on") or "")[:10] or None,
                         "frees": {"n": r.get("courses") or 0, "what": "courses"}, "from": "kb/course_outcomes/queue.json"})
-        elif state == "skip" and (why.startswith("the census") or why.startswith("the read has no reader")):
+        elif state == "skip" and name in SKIP_EXEMPT:
+            continue   # a named exemption, with its reason: never a quiet skip
+        elif state == "skip":
+            # Every skip is a hunt row (COBIx on #4110: Yuba and Woodland were skipped with none), whatever its reason.
             out.append({"kind": "outline_source", "college": name, "source": "Course outlines (SLOs and objectives)",
                         "reason": why, "found_on": cdates.get(name),
                         "frees": {"n": r.get("courses") or 0, "what": "courses"},
