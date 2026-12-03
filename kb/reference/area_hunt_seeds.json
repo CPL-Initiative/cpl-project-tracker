@@ -2,7 +2,7 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 140,
+  "rows": 148,
   "by_area": {
    "exhibits": 82,
    "subjects": 3,
@@ -10,7 +10,8 @@
    "courses": 12,
    "programs": 35,
    "skyview": 4,
-   "library": 2
+   "library": 2,
+   "credentials": 8
   },
   "exhibit_credentials": 349
  },
@@ -4597,7 +4598,240 @@
    ],
    "pillar": "Build",
    "from": "COBIx, 2026-12-02 (bug on Adult Ed CPL Starting Points, confirmed on main and live MAP); added by Sky"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-issuer-review",
+   "key": "hunt-credentials-issuer-review",
+   "kind": "credentials_review",
+   "college": null,
+   "source": "kb/reference/issuer_review_groups.json (the industry credential catalog's issuer review list)",
+   "reason": "Not merged by rule: 1 near-pair (an issuer with a non-acronym parenthetical) and 215 same-name, different-issuer groups (454 rows). The issuer key merges only an acronym, Inc., a leading The, & and case or punctuation; anything else is two issuers until a person says otherwise.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot (prepare); a person decides",
+   "examples": [
+    "American Association of Legal Nurse Consultants (AALNC) vs (Certification Board), Legal Nurse Consultant Certified",
+    "Elanco vs Elanco Animal Health, Elanco Veterinary Medical Applications Certification",
+    "Microsoft vs Certiport, Dynamics 365 Fundamentals (CRM)"
+   ],
+   "frees": {
+    "n": 456,
+    "what": "credentials (catalog rows to review)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-x1-review",
+   "key": "hunt-credentials-x1-review",
+   "kind": "credentials_review",
+   "college": null,
+   "source": "kb/reference/industry_cer_join_check.json, verdict person",
+   "reason": "Industry rows marked 'not in MAP' that share a title with a CER credential, where the issuer string or name leaves it open whether they are the same credential. The row stays as it is until a person sets in_map or related in the check file.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot",
+   "examples": [
+    "Certiport, Microsoft Office Specialist Expert (Office 2019)",
+    "SOLIDWORKS, Certified SOLIDWORKS Associate",
+    "National Restaurant Association Educational Foundation vs National Restaurant Association, ServSafe Food Protection Manager"
+   ],
+   "frees": {
+    "n": 8,
+    "what": "credentials (industry rows)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-recs-ghosts",
+   "key": "hunt-credentials-recs-ghosts",
+   "kind": "credentials_review",
+   "college": null,
+   "source": "Supabase chatbox_credential_recs (Sierra's recommendation rows)",
+   "reason": "59 recommendation rows sit on ghost titles of chatbox_credentials; the recs sync is upsert-only, so the chatbox ghost delete leaves them behind. Plan their delete or re-point the same way, with a receipt.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot",
+   "examples": [
+    "Hydraulics/Pneumatics",
+    "Water/Wastewater Operator Certification",
+    "Standard First Aid/CPR/AED"
+   ],
+   "frees": {
+    "n": 59,
+    "what": "recommendation rows on ghost titles"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-links-unverified",
+   "key": "hunt-credentials-links-unverified",
+   "kind": "credentials_review",
+   "college": null,
+   "source": "kb/reference/credential_link_checks.json (kb/_check_credential_links.py)",
+   "reason": "Issuer links the link check could not confirm (a 403, a bot challenge, a 5xx, a soft 404 or a first-seen 404): 700 as of the 2026-12-02 audit. The committed file is a seed: this sandbox's proxy refused 87% of the hosts, so the first run wrote no results. Run the check where the hosts are reachable, nightly.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot; recheck nightly via the link check",
+   "examples": [
+    "aaham.org/page/CRCP (403)",
+    "aaham.org/page/CCT (403)",
+    "ardms.org RDMS Breast (403)"
+   ],
+   "frees": {
+    "n": 700,
+    "what": "issuer links (unverified, as of the 2026-12-02 audit)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-cer-dups",
+   "key": "hunt-credentials-cer-dups",
+   "kind": "credentials_review",
+   "college": null,
+   "source": "credential_reference_data.js (the CER), likely-duplicate titles",
+   "reason": "40 likely-duplicate CER groups (83 records). A merge goes through the cred-rename apply with its receipt, never this hunt row.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot (prepare); Sam rules",
+   "examples": [
+    "Brakes (ASE A5 standards) vs Brakes (ASE A5)",
+    "Automatic Transmission/Transaxle (ASE A2 standards) vs (ASE A2)",
+    "Automotive Technology vs (AUTO INT) vs (AUTO INTL)"
+   ],
+   "frees": {
+    "n": 83,
+    "what": "credentials (CER records in 40 groups)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-bundles",
+   "key": "hunt-credentials-bundles",
+   "kind": "credentials_review",
+   "college": null,
+   "source": "credential_reference_data.js (the CER), bundled identities",
+   "reason": "135 bundled CER identities outside a declared family (ASE bundles are one), serving 3,534 of 30,078 students (11.7%). Each needs a ruling: split, keep as a bundle, or declare a family.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot (prepare); Sam rules",
+   "examples": [
+    "EMT Certification",
+    "Emergency Medical Responder (12 issuers folded)",
+    "NCCER Certification Bundle (10 Certificates)"
+   ],
+   "frees": {
+    "n": 135,
+    "what": "credentials (bundled CER identities)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-issuer-missing",
+   "key": "hunt-credentials-issuer-missing",
+   "kind": "credentials_review",
+   "college": null,
+   "source": "credential_reference_data.js (the CER), issuer field",
+   "reason": "In the CER, 40 titles carry no issuer and 28 carry 'Local High School'. Name the issuer from the exhibit. The Las Positas apprenticeship rows already have their own row, hunt-exhibits-nosig-issuer-missing-las-positas.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Exhibits area bot (existing rows) and Credentials area bot",
+   "examples": [
+    "Apprenticeship Aerial Work Platform Initial (no issuer)",
+    "Apprenticeship Concrete Techniques (no issuer)",
+    "Engine Repair (Local High School)"
+   ],
+   "frees": {
+    "n": 68,
+    "what": "credentials (40 with no issuer, 28 Local High School)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
+   "also": [
+    {
+     "key": "hunt-exhibits-nosig-issuer-missing-las-positas",
+     "source": "Issuer missing — Las Positas College apprenticeship training-evidence exhibits",
+     "reason": "The Las Positas apprenticeship exhibits among the no-issuer titles; that row hunts them.",
+     "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+     "recheck_on": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-cdi-issuer",
+   "key": "hunt-credentials-cdi-issuer",
+   "kind": "credentials_review",
+   "college": null,
+   "source": "kb/reference/california_occupational_licenses.json and kb/it_ai_credential_catalog.json",
+   "reason": "California insurance agent and adjuster licenses carry the issuer 'California Department of Industrial Relations'; the California Department of Insurance issues them. Cite the Department of Insurance license page, then fix the issuer in batch 2.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot",
+   "examples": [
+    "Limited Lines Automobile Insurance Agent",
+    "Travel Insurance Agent",
+    "Portable Electronics Insurance Agent"
+   ],
+   "frees": {
+    "n": 8,
+    "what": "credentials (license rows)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
   }
  ],
- "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09. Added 2026-12-03 by Sky (S767), from COBIx's 2026-12-02 note on the Citrus / College of the Desert shared control numbers: three skyview rows (confirm the 98 unsampled numbers on live COCI; CCC000572195, a live COCI collision to flag upstream; CCC000546118, a Riverside City / Norco check before any drop rule). COBIx's review of #4108: hunt-skyview-citrus-desert-confirm-98 narrowed to the five numbers neither MIS CB fall 2025 nor the live COCI sample confirms, renamed hunt-skyview-citrus-desert-confirm. S768 (COBIx on #4103, 2026-12-03): added hunt-subjects-remint-evidence-bar, the re-mint evidence hold from the S766 lane's NEXT (4), owner Subjects (Sam rules), recheck 2026-12-09. S765 (COBIx's Mt. SAC WebCMS load note, 2026-12-02): added hunt-courses-mtsac-outline-42543, the one outline whose blank subject COCI does not resolve, recheck 2026-12-09. S765 (COBIx on #4096, 2026-12-02): retired hunt-courses-mtsac-webcms (Pedro delivered the extract on 2026-12-02, #4096); added hunt-courses-mtsac-slo-fetch, which rewords Mt. SAC's outline_reread row to the SLO fetch, and hunt-courses-mid-compare-mtsac (6 AED M-IDs held until the nightly compare). S768n (night run, 2026-12-03): added hunt-courses-rule-w-wrong-accept (area skyview, owner Sky), held rule W's one wrong auto-accept on the decided cards (KINE M1663) after the nightly sync carried Sam's Dec 2 saves, recheck 2026-12-05. S768n (the 12:12Z firing, 2026-12-03; COBIx on #4116 and #4115): moved the night section's waiting hunt rows here, 12 new rows (nine item 1 rows, Foothill's 20 pages that answer 404, the unlanded #4101 and #4102, the unlanded #4106), and rewrote hunt-programs-unlanded-item1-paid-read to the per-college road, recheck 2026-12-04. Not carried: the second census run 47053682171 (it belongs to #4110) and the meta row for this move. S768n (later the same firing): added hunt-programs-i1read-pins-not-tried (12 pins untried and 1 refused at five colleges) and brought hunt-programs-unlanded-item1-paid-read to the second land PR owed. S766 (#4107): added two library rows from the Adult Ed CPL Starting Points student link (the MAP landing page's slow exhibit search; no course parameter on the landing page)."
+ "_edits": "S763, per COBIx's note of 2026-12-02 (after #4075): dropped hunt-courses-elumen-8 (the 8 live eLumen colleges are loaded) and hunt-subjects-3 (Hancock, released by #4075); split hunt-courses-elumen-5-shells into one row per college (Calbright 30, Coalinga 271, Compton 491, Glendale 1,004, Merced about 618), which the builder folds into a college's outline row when one exists. A null frees.n reads 0; a row with no owner takes its area bot, and one with no recheck date takes 2026-12-09. Added 2026-12-02 by Sky, from COBIx's 6:35 AM PT note on the S763n night run: 12 rows (rule A recall at Hartnell, Citrus, Moreno Valley; Santa Monica's timed-out PDF; Mission's unchecked 2026-27 link; the unlanded branches; the page finder's 75 page-not-found programs plus Hancock's 17 rule-B pages). S764 (COBIx on #4087, 2026-12-02): dropped hunt-programs-rulea-citrus and hunt-programs-rulea-morenovalley (#4084 and the land #4087 clear both: Citrus 160 of 160, Moreno Valley 77 of 77); rewrote hunt-programs-rulea-hartnell to its three 'Info' for 'Information' pages (08871, 31592, 31593), recheck 2026-12-09. Added 2026-12-03 by Sky (S767), from COBIx's 2026-12-02 note on the Citrus / College of the Desert shared control numbers: three skyview rows (confirm the 98 unsampled numbers on live COCI; CCC000572195, a live COCI collision to flag upstream; CCC000546118, a Riverside City / Norco check before any drop rule). COBIx's review of #4108: hunt-skyview-citrus-desert-confirm-98 narrowed to the five numbers neither MIS CB fall 2025 nor the live COCI sample confirms, renamed hunt-skyview-citrus-desert-confirm. S768 (COBIx on #4103, 2026-12-03): added hunt-subjects-remint-evidence-bar, the re-mint evidence hold from the S766 lane's NEXT (4), owner Subjects (Sam rules), recheck 2026-12-09. S765 (COBIx's Mt. SAC WebCMS load note, 2026-12-02): added hunt-courses-mtsac-outline-42543, the one outline whose blank subject COCI does not resolve, recheck 2026-12-09. S765 (COBIx on #4096, 2026-12-02): retired hunt-courses-mtsac-webcms (Pedro delivered the extract on 2026-12-02, #4096); added hunt-courses-mtsac-slo-fetch, which rewords Mt. SAC's outline_reread row to the SLO fetch, and hunt-courses-mid-compare-mtsac (6 AED M-IDs held until the nightly compare). S768n (night run, 2026-12-03): added hunt-courses-rule-w-wrong-accept (area skyview, owner Sky), held rule W's one wrong auto-accept on the decided cards (KINE M1663) after the nightly sync carried Sam's Dec 2 saves, recheck 2026-12-05. S768n (the 12:12Z firing, 2026-12-03; COBIx on #4116 and #4115): moved the night section's waiting hunt rows here, 12 new rows (nine item 1 rows, Foothill's 20 pages that answer 404, the unlanded #4101 and #4102, the unlanded #4106), and rewrote hunt-programs-unlanded-item1-paid-read to the per-college road, recheck 2026-12-04. Not carried: the second census run 47053682171 (it belongs to #4110) and the meta row for this move. S768n (later the same firing): added hunt-programs-i1read-pins-not-tried (12 pins untried and 1 refused at five colleges) and brought hunt-programs-unlanded-item1-paid-read to the second land PR owed. S766 (#4107): added two library rows from the Adult Ed CPL Starting Points student link (the MAP landing page's slow exhibit search; no course parameter on the landing page). S766 (COBIx's credential audit, 2026-12-02): added 8 credentials rows, hunt-credentials-issuer-review, -x1-review, -recs-ghosts, -links-unverified, -cer-dups, -bundles, -issuer-missing and -cdi-issuer; hunt-credentials-ghost-held is held back until the chatbox ghost apply holds any."
 }

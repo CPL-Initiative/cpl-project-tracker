@@ -2,15 +2,15 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 267,
+  "rows": 275,
   "frees": 47871,
   "frees_by_unit": {
    "CR rows": 31055,
    "addenda": 71,
    "colleges": 8,
    "courses": 47871,
-   "credentials": 349,
-   "other": 617,
+   "credentials": 1107,
+   "other": 1376,
    "programs": 1434
   },
   "kinds": {
@@ -29,6 +29,10 @@
    "outline_verdict": {
     "rows": 2,
     "frees": 1122
+   },
+   "credentials_review": {
+    "rows": 8,
+    "frees": 1517
    },
    "programs_lookup_held": {
     "rows": 1,
@@ -1101,6 +1105,34 @@
    "key": "outline_source|College of the Sequoias"
   },
   {
+   "area": "credentials",
+   "id": "hunt-credentials-links-unverified",
+   "key": "hunt-credentials-links-unverified",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "kb/reference/credential_link_checks.json (kb/_check_credential_links.py)",
+   "reason": "Issuer links the link check could not confirm (a 403, a bot challenge, a 5xx, a soft 404 or a first-seen 404): 700 as of the 2026-12-02 audit. The committed file is a seed: this sandbox's proxy refused 87% of the hosts, so the first run wrote no results. Run the check where the hosts are reachable, nightly.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot; recheck nightly via the link check",
+   "examples": [
+    "aaham.org/page/CRCP (403)",
+    "aaham.org/page/CCT (403)",
+    "ardms.org RDMS Breast (403)"
+   ],
+   "frees": {
+    "n": 700,
+    "what": "issuer links (unverified, as of the 2026-12-02 audit)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
    "kind": "outline_source",
    "college": "Ohlone College",
    "source": "Course outlines (SLOs and objectives)",
@@ -1523,6 +1555,34 @@
     "No source"
    ],
    "key": "outline_source|Clovis Community College"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-issuer-review",
+   "key": "hunt-credentials-issuer-review",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "kb/reference/issuer_review_groups.json (the industry credential catalog's issuer review list)",
+   "reason": "Not merged by rule: 1 near-pair (an issuer with a non-acronym parenthetical) and 215 same-name, different-issuer groups (454 rows). The issuer key merges only an acronym, Inc., a leading The, & and case or punctuation; anything else is two issuers until a person says otherwise.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot (prepare); a person decides",
+   "examples": [
+    "American Association of Legal Nurse Consultants (AALNC) vs (Certification Board), Legal Nurse Consultant Certified",
+    "Elanco vs Elanco Animal Health, Elanco Veterinary Medical Applications Certification",
+    "Microsoft vs Certiport, Dynamics 365 Fundamentals (CRM)"
+   ],
+   "frees": {
+    "n": 456,
+    "what": "credentials (catalog rows to review)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
   },
   {
    "kind": "outline_source",
@@ -2079,6 +2139,34 @@
    "key": "outline_reread|San Diego Mesa College"
   },
   {
+   "area": "credentials",
+   "id": "hunt-credentials-bundles",
+   "key": "hunt-credentials-bundles",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "credential_reference_data.js (the CER), bundled identities",
+   "reason": "135 bundled CER identities outside a declared family (ASE bundles are one), serving 3,534 of 30,078 students (11.7%). Each needs a ruling: split, keep as a bundle, or declare a family.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot (prepare); Sam rules",
+   "examples": [
+    "EMT Certification",
+    "Emergency Medical Responder (12 issuers folded)",
+    "NCCER Certification Bundle (10 Certificates)"
+   ],
+   "frees": {
+    "n": 135,
+    "what": "credentials (bundled CER identities)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-a2",
    "kind": "programs_lookup_off",
@@ -2396,6 +2484,34 @@
    "key": "outline_read_fault|Golden West College"
   },
   {
+   "area": "credentials",
+   "id": "hunt-credentials-cer-dups",
+   "key": "hunt-credentials-cer-dups",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "credential_reference_data.js (the CER), likely-duplicate titles",
+   "reason": "40 likely-duplicate CER groups (83 records). A merge goes through the cred-rename apply with its receipt, never this hunt row.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot (prepare); Sam rules",
+   "examples": [
+    "Brakes (ASE A5 standards) vs Brakes (ASE A5)",
+    "Automatic Transmission/Transaxle (ASE A2 standards) vs (ASE A2)",
+    "Automotive Technology vs (AUTO INT) vs (AUTO INTL)"
+   ],
+   "frees": {
+    "n": 83,
+    "what": "credentials (CER records in 40 groups)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
    "area": "programs",
    "id": "hunt-programs-d",
    "kind": "programs_addenda_unread",
@@ -2427,6 +2543,43 @@
    "examples_note": "one item"
   },
   {
+   "area": "credentials",
+   "id": "hunt-credentials-issuer-missing",
+   "key": "hunt-credentials-issuer-missing",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "credential_reference_data.js (the CER), issuer field",
+   "reason": "In the CER, 40 titles carry no issuer and 28 carry 'Local High School'. Name the issuer from the exhibit. The Las Positas apprenticeship rows already have their own row, hunt-exhibits-nosig-issuer-missing-las-positas.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Exhibits area bot (existing rows) and Credentials area bot",
+   "examples": [
+    "Apprenticeship Aerial Work Platform Initial (no issuer)",
+    "Apprenticeship Concrete Techniques (no issuer)",
+    "Engine Repair (Local High School)"
+   ],
+   "frees": {
+    "n": 68,
+    "what": "credentials (40 with no issuer, 28 Local High School)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766",
+   "also": [
+    {
+     "key": "hunt-exhibits-nosig-issuer-missing-las-positas",
+     "source": "Issuer missing — Las Positas College apprenticeship training-evidence exhibits",
+     "reason": "The Las Positas apprenticeship exhibits among the no-issuer titles; that row hunts them.",
+     "owner": "Exhibits (recheck the worklist); Collect hunt is Sam's",
+     "recheck_on": "2026-12-09"
+    }
+   ]
+  },
+  {
    "kind": "outline_reread",
    "college": "West Valley College",
    "source": "Course outlines (SLOs and objectives)",
@@ -2452,6 +2605,34 @@
     "No source"
    ],
    "key": "outline_reread|West Valley College"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-recs-ghosts",
+   "key": "hunt-credentials-recs-ghosts",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "Supabase chatbox_credential_recs (Sierra's recommendation rows)",
+   "reason": "59 recommendation rows sit on ghost titles of chatbox_credentials; the recs sync is upsert-only, so the chatbox ghost delete leaves them behind. Plan their delete or re-point the same way, with a receipt.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot",
+   "examples": [
+    "Hydraulics/Pneumatics",
+    "Water/Wastewater Operator Certification",
+    "Standard First Aid/CPR/AED"
+   ],
+   "frees": {
+    "n": 59,
+    "what": "recommendation rows on ghost titles"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
   },
   {
    "kind": "outline_reread",
@@ -4051,6 +4232,62 @@
    ],
    "pillar": "Build",
    "from": "S765 item 1 worker, 2026-12-02 (handoff 765 item 2)"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-cdi-issuer",
+   "key": "hunt-credentials-cdi-issuer",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "kb/reference/california_occupational_licenses.json and kb/it_ai_credential_catalog.json",
+   "reason": "California insurance agent and adjuster licenses carry the issuer 'California Department of Industrial Relations'; the California Department of Insurance issues them. Cite the Department of Insurance license page, then fix the issuer in batch 2.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot",
+   "examples": [
+    "Limited Lines Automobile Insurance Agent",
+    "Travel Insurance Agent",
+    "Portable Electronics Insurance Agent"
+   ],
+   "frees": {
+    "n": 8,
+    "what": "credentials (license rows)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
+  },
+  {
+   "area": "credentials",
+   "id": "hunt-credentials-x1-review",
+   "key": "hunt-credentials-x1-review",
+   "kind": "credentials_review",
+   "college": "Statewide",
+   "source": "kb/reference/industry_cer_join_check.json, verdict person",
+   "reason": "Industry rows marked 'not in MAP' that share a title with a CER credential, where the issuer string or name leaves it open whether they are the same credential. The row stays as it is until a person sets in_map or related in the check file.",
+   "found_on": "2026-12-02",
+   "recheck_on": "2026-12-09",
+   "owner": "Credentials area bot",
+   "examples": [
+    "Certiport, Microsoft Office Specialist Expert (Office 2019)",
+    "SOLIDWORKS, Certified SOLIDWORKS Associate",
+    "National Restaurant Association Educational Foundation vs National Restaurant Association, ServSafe Food Protection Manager"
+   ],
+   "frees": {
+    "n": 8,
+    "what": "credentials (industry rows)"
+   },
+   "actions": [
+    "Read the examples and the file named in the source",
+    "A title-word or issuer-string match is never a decision",
+    "Recheck on 2026-12-09; if nothing moved, keep the row and record 'outcome not recorded'"
+   ],
+   "pillar": "Collect",
+   "from": "COBIx's credential audit, 2026-12-02 (re-derived on main 24fa1204 and live Supabase); added in S766"
   },
   {
    "area": "exhibits",
