@@ -4,7 +4,7 @@
 -- APPLIED 2026-12-03 by the run through execute_sql (3 rows returned, status proposed); the read-back is the last statement.
 -- ROLLBACK:
 --   delete from public.cpl_memory_log where memory_id in (select id from public.cpl_memory where author = 'S768n night run' and slug in ('m-collection-s768n-3','d-item1-pins-count-as-named-pins-s768n','f-s753-rule-loads-older-skipped-records-s768n'));
---   delete from public.cpl_memory where author = 'S768n night run' and slug in ('m-collection-s768n-3','d-item1-pins-count-as-named-pins-s768n','f-s753-rule-loads-older-skipped-records-s768n'));
+--   delete from public.cpl_memory where author = 'S768n night run' and slug in ('m-collection-s768n-3','d-item1-pins-count-as-named-pins-s768n','f-s753-rule-loads-older-skipped-records-s768n');
 
 insert into public.cpl_memory (slug,kind,title,summary,tags,status,source,verified_by,verified_at,author,event_date,related) values
 ('m-collection-s768n-3','fact','S768n night, 12:12Z firing: Foothill''s 2,466 outline rows and 9 program records','2026-12-03: Foothill''s outline reread 47078468453 loaded (run 47108269833): 2,466 course_outcomes rows, 1,233 SLO and 1,233 objective, 85,139 to 87,605; 20 pages answer 404. Item 1 paid reads ($0.33) loaded 9 program records: Mt. San Antonio 1, Santa Ana 4, San Diego City 4 (19,211 to 19,220). Merged #4096, #4116, #4110. The second item 1 land PR is owed.','{program-requirements-harvest,course-outcomes,collection,item-1}','proposed','docs/session_768_handoff.md',null,null,'S768n night run','2026-12-03','{}'),
