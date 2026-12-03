@@ -4174,12 +4174,44 @@
   "title": "Food Services Management",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "ACCTG4A",
+   "BA10",
+   "BT131",
+   "ECON25",
+   "FN1",
+   "FN2",
+   "FN35",
+   "FN40",
+   "FSM11",
+   "FSM15",
+   "FSM19",
+   "FSM25",
+   "FSM35",
+   "FSM38",
+   "MKTG10"
+  ],
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Food-Service-Management-Programs/6678",
+   "title": "Food Service Management, Certificate of Achievement - Major #5691",
+   "h1": "Food Service Management, Certificate of Achievement - Major #5691",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "food service management, certificate of achievement - major #5691",
+    "section_fit": 0.6,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 15,
-  "text_chars": 0
+  "text_chars": 1264,
+  "text_truncated": false
  },
  {
   "control_number": "21243",
@@ -4521,12 +4553,28 @@
   "title": "Maintenance Mechanic",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Maintenance-Mechanic-CTC-Programs/6920",
+   "title": "Maintenance Mechanic, Certificate of Completion - Major #806V",
+   "h1": "Maintenance Mechanic, Certificate of Completion - Major #806V",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "noncredit",
+    "section_line": "maintenance mechanic, certificate of completion - major #806v",
+    "section_fit": 0.5,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 3,
-  "text_chars": 0
+  "text_chars": 1916,
+  "text_truncated": false
  },
  {
   "control_number": "30992",
@@ -7350,12 +7398,23 @@
   "title": "Competencies for Today’s Evolving Workplace",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://fresno.curriqunet.com/catalog/alias/fcc-catalog/iq/2026-27-degree-and-certificate-programs/2025-2026-FCC-Catalog---Business-Administration-Programs/6542",
+   "title": "Competencies for Today's Evolving Workplace - Formerly 21st Century Work Competencies, Certificate - Major #2037",
+   "h1": "Competencies for Today's Evolving Workplace - Formerly 21st Century Work Competencies, Certificate - Major #2037",
+   "text_from": "innerText",
+   "label": {
+    "award": null,
+    "title": null
+   },
+   "round": "item1-2026-12-02"
+  },
   "listed": 2,
-  "text_chars": 0
+  "text_chars": 712,
+  "text_truncated": false
  },
  {
   "control_number": "41131",

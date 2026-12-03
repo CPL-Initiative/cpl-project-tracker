@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 291,
  "with_closed_list": 281,
- "started": "2026-11-29T08:20:22Z",
+ "started": "2026-12-03T07:17:42Z",
  "elumen": {
   "catalog": "2026-2027",
   "read": "publish/content",
@@ -27,6 +27,44 @@
  "pages_answered": 291,
  "listing_failed": 0,
  "banner_h1": null,
+ "site_pins": {
+  "06362": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/nursing-2-0-associate-of-science-a-s-fall-2027",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 10 listed courses"
+  },
+  "36677": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-precalculus-and-calculus-certificate-of-competency-summer-2022",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 2 listed courses"
+  },
+  "36680": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-algebra-and-business-calculus-certificate-of-competency-summer-2022",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 2 listed courses"
+  },
+  "36837": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/math-plus-preparation-for-statistics-certificate-of-competency-summer-2022",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 2 listed courses"
+  },
+  "37545": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/fundamentals-of-teaching-with-migrant-student-populations-certificate-of-completion-spring-2019",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 2 listed courses"
+  },
+  "42748": {
+   "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/emt-b-national-and-state-preparation-certificate-of-completion-fall-2023",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 2 listed courses"
+  }
+ },
  "catalog_lookup": {
   "self_test": {
    "tested": 265,
@@ -240,7 +278,7 @@
   }
  },
  "loads": 364,
- "seconds": 1594.2,
+ "seconds": 1596.9,
  "found": 284,
  "by_method": {
   "catalog_lookup": 9,
@@ -380,116 +418,10 @@
  },
  "would_extract": {
   "against": "kb/program_requirements_college/cabrillo",
-  "kept": 269,
+  "kept": 278,
   "kept_moved": 0,
-  "programs": 9,
+  "programs": 6,
   "list": [
-   {
-    "control_number": "06327",
-    "title": "General Horticulture and Crop Production",
-    "award": "A.S. Degree",
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/general-horticulture-and-crop-production-associate-in-science-a-s-fall-2026",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "10017",
-    "title": "Liberal Arts and Sciences: Emphasis in Interdisciplinary Studies",
-    "award": "A.A. Degree",
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/liberal-arts-and-sciences-emphasis-in-interdisciplinary-studies-associate-in-arts-a-a-fall-2026",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "37012",
-    "title": "Sustainable Agriculture Technology",
-    "award": "A.S. Degree",
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/sustainable-agriculture-technology-associate-in-science-a-s-fall-2026",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "38307",
-    "title": "Sustainable Agriculture Technology",
-    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/sustainable-agriculture-technology-certificate-of-achievement-fall-2024",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "41948",
-    "title": "Graphic Design",
-    "award": "A.S. Degree",
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/graphic-design-associate-in-science-a-s-fall-2026",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "42429",
-    "title": "Berry Production",
-    "award": "Noncredit program",
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/berry-production-certificate-of-completion-summer-2023",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "42538",
-    "title": "Creative Careers",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/creative-careers-certificate-of-achievement-fall-2026",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "42539",
-    "title": "Sustainable and Organic Food Production",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/sustainable-and-organic-food-production-certificate-of-achievement-fall-2026",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   },
-   {
-    "control_number": "43552",
-    "title": "Digital Fabrication and Art Making",
-    "award": "Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units",
-    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/digital-fabrication-and-art-making-certificate-of-achievement-fall-2026",
-    "coverage": 0.0,
-    "was_url": null,
-    "was_coverage": 0.0,
-    "was_method": "no_closed_list"
-   }
-  ],
-  "held_worse_window": [],
-  "held_no_gain": [],
-  "held_opens_on_list": [],
-  "only": [
-   "06327",
-   "10017",
-   "37012",
-   "38307",
-   "41948",
-   "42429",
-   "42538",
-   "42539",
-   "43552"
-  ],
-  "not_named": [
    {
     "control_number": "06362",
     "title": "Nursing",
@@ -551,6 +483,18 @@
     "was_method": "not_found"
    }
   ],
+  "held_worse_window": [],
+  "held_no_gain": [],
+  "held_opens_on_list": [],
+  "only": [
+   "06362",
+   "36677",
+   "36680",
+   "36837",
+   "37545",
+   "42748"
+  ],
+  "not_named": [],
   "refused_passing": [],
   "forced_unbound": []
  },
@@ -1692,5 +1636,10 @@
    "url": "https://cabrillo.elumenapp.com/catalog/2026-2027/program/python-programming-certificate-of-achievement-fall-2026"
   }
  },
- "run": "46242043578"
+ "staged_from": {
+  "run": "47055579792",
+  "proof": "text sha256 of 284 programs",
+  "pages_loaded": 0
+ },
+ "run": "47076021007"
 }

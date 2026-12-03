@@ -1291,6 +1291,14 @@ async function seedPriorityList(page, theme, panel) {
   await page.waitForTimeout(600);
 }
 
+// The Collect bar open at its Outlines tab (Sam, 2026-12-02, 3:30 PM PT), reached by its address as a reload lands.
+async function seedCommonsBar(page, theme) {
+  await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/bar/outlines") location.hash = "commons/bar/outlines"; });
+  if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
+  await page.waitForSelector("#cmf-cbar[data-open='true'] #cmf-cbar-outlines:not([hidden])", { state: "attached", timeout: 60000 });
+  await page.waitForTimeout(300);
+}
+
 // The CPL Commons folded to one card (S729, S730): reached by its address, as a reload or a Needs you link lands.
 async function seedCommonsFold(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/card/courses") location.hash = "commons/card/courses"; });
@@ -3978,6 +3986,22 @@ module.exports = {
     routes: [{ hash: "commons/card/courses", name: "fold-courses" }],
     widths: [390, 1280],
     seed: (page) => seedCommonsFold(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-bar": {
+    file: "index.html",
+    title: "CPL Commons: the Collect bar open at its Outlines tab",
+    routes: [{ hash: "commons/bar/outlines", name: "bar-outlines" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsBar(page, "light"),
+    mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
+  },
+  "commons-bar-dark": {
+    file: "index.html",
+    title: "CPL Commons: the Collect bar open at its Outlines tab, dark",
+    routes: [{ hash: "commons/bar/outlines", name: "bar-outlines-dark" }],
+    widths: [390, 1280],
+    seed: (page) => seedCommonsBar(page, "dark"),
     mayHideBelow: [".cpl-sidebar", ".cpl-sidebar *", ".cpl-tab-pane", ".cpl-tab-pane *"],
   },
   "commons-fold-dark": {

@@ -299,14 +299,20 @@ for slug, holder, taker in RESOLVED_BY_FILING_S759:
           and found[taker].get("url") == json.load(open(rec)).get("source_url"),
           "%s %s stays page_claimed and %s holds the page the lookup found for it, with its record filed from it "
           "(S759)" % (slug, holder, taker))
-expected = sorted((set(YIELDS_S668) | set(YIELDS_S753)) - set(RESOLVED_BY_CLAIM_S676) - set(RESOLVED_BY_NOT_FOUND_S677)
+# Judged in S768n (item 1's paid read at Cabrillo, 2026-12-03, read 47076021007): 06362 Nursing A.S. holds the page
+# headed "Nursing 2.0" (its item 1 pin, confidence 70), its filed record places 0 of 10 listed courses, and 46464
+# Nursing 2.0 has no record. The page is 46464's, so the census yields it; it stays pinned until a filing moves it
+# (hunt row: Cabrillo 06362 Nursing A.S., owner Sky (Programs), recheck 2026-12-05).
+YIELDS_S768N = [("cabrillo", "06362", "46464")]
+expected = sorted((set(YIELDS_S668) | set(YIELDS_S753) | set(YIELDS_S768N)) - set(RESOLVED_BY_CLAIM_S676) - set(RESOLVED_BY_NOT_FOUND_S677)
                   - set(RESOLVED_BY_CLAIM_S754) - set(RESOLVED_BY_FILING_S757) - set(RESOLVED_BY_RETARGET_S758)
                   - set(RESOLVED_BY_FILING_S759))
 moved = sorted((y["college"], y["holder"], y["taker"]) for y in sw["yield_list"])
 check(moved == expected and sw["yields"] == len(expected) and sw["yields_passing_moved"] == 0,
       "the census yields exactly the 13 judged in S668 less the 3 resolved by a page claim in S676, Chaffey 18435 (S677) and the 2 resolved by a page claim in S754, plus the 4 judged in S753 less Marin's, filed in S757, and less "
       "Gavilan's Business, General and Skyline's Dance A.A. and Automotive Advanced Engine Performance Technology, "
-      "filed in S759, whether a filing has applied the rest yet or not: %r" % moved)
+      "filed in S759, plus Cabrillo 06362 (the Nursing 2.0 page, S768n), whether a filing has applied the rest yet or "
+      "not: %r" % moved)
 
 # ── S753 (lane 2, the matcher's fixes): each pattern that held a college under the floor, on a fixture, its limit, and
 # the committed census: every college a fix opened passes on merit, none that passed is lost, no false match anywhere.

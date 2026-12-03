@@ -58,6 +58,9 @@ import _program_requirements_pilot as P  # noqa: E402
 
 checks, failures = [0], []
 MOVED = 37                  # own-page answers the fold moves (2026-11-27, S742's round 2)
+# S768n (item 1's paid reads, 2026-12-03) files one more, a plural aside in the page's own address: Fresno City 21242
+# Food Services Management, read from its pinned page '...Food-Service-Management-Programs/6678'.
+MOVED += 1
 EXACT_ON_SIBLING = (1800, 1799)  # the exact reading's admissions on a sibling's page: 1800 before tonight's live records, 1799 after
 # S752: the found-page read filed Coastline 46330 "Cybersecurity Specialist (Applied)" on its own page, which the exact
 # reading would also admit for 20383 "Cybersecurity" (a title inside a title; 20383 keeps its own page): one more.
@@ -112,6 +115,12 @@ EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1854,)
 # more of the same class, a title inside a longer title, both at Citrus: 40286 Customer Service on 40287 Customer
 # Service and Call Center's and on 40288 Customer Service for Retail's newly filed pages.
 EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1856,)
+# S768n (item 1's paid reads at six colleges, 2026-12-03) files three more of the same class, a title inside a longer
+# title: Victor Valley 46577 Management on 41279 Automotive Service Management's newly filed page; Cabrillo 20418
+# Teaching on 37545 Fundamentals of Teaching with Migrant Student Populations'; and Cabrillo 46464 Nursing 2.0 on the
+# page 06362 Nursing was filed from, a pin at confidence 70 whose heading prints "Nursing 2.0" (it places 0 of 10
+# listed courses; a hunt row in handoff 768, Night run (S768n)).
+EXACT_ON_SIBLING = EXACT_ON_SIBLING + (1859,)
 WRONG =[("coastline_community", "43057", "33014"), ("grossmont", "19823", "19608")]
 # The 2.0 degree's page Coastline's reconcile entry pins for 43057 (site_pages), where paid read 46119872022 filed it.
 COAST_PIN = ("https://catalog.cccd.edu/coastline/pathways/behavior-culture-society/communication-studies/"

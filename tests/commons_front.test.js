@@ -67,15 +67,15 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   // (3) the page in its order
   check("⭐ the bare #commons draws the CPL Commons front page", txt(d.querySelector("#cmf-h")) === "CPL Commons");
   check("Sam's lede, exactly", /^Workspace to collect, curate, and connect common datasets: catalogs with program and course requirements, PLOs, SLOs, objectives, and attributes; CPL credentials and exhibits with credit recommendations and skills; and connections to the related datasets and platforms needed to clarify paths, in one integrated statewide view\.$/.test(txt(d.querySelector(".cmf .cmn-lede"))));
-  const order = Array.from(d.querySelectorAll(".cmf > *")).map((n) => n.className.split(" ")[0]);
-  check("top to bottom: header, the widget, the groups, Building, More collection detail, the scorecard line (S756: Needs you is off the page)",
-    order.join(",") === "cmn-top,cmf-eta,cmf-groups,cmf-planrow,cmf-line,cmf-line,cmf-line");
+  const order = Array.from(d.querySelectorAll(".cmf:not(.cmf-cbar) > *")).map((n) => n.className.split(" ")[0]);
+  check("top to bottom: header, the widget, the groups, Building, the scorecard line (S756: Needs you is off the page; More collection detail moved to the Collect bar's More tab, 2026-12-02)",
+    order.join(",") === "cmn-top,cmf-eta,cmf-groups,cmf-planrow,cmf-line,cmf-line" && /More collection detail/.test(txt(d.getElementById("cmf-cbar-more"))));
   check("⭐ the Jobs sidebar sits beside the page, first in reading order (S756)", !!d.querySelector(".cmf-page > aside#cmf-jobs:first-child + .cmf-main > .cmf") && !d.getElementById("cmf-needs"));
   check("no Pierce and no transcribed units on the page", !/Pierce|transcribed/i.test(txt(d.querySelector(".cmf"))));
   const keys = Array.from(d.querySelectorAll(".cmf-card")).map((c) => c.getAttribute("data-key"));
-  check("⭐ ten cards with their fold keys, in Collect / Curate / Connect order, then the Plan (Sam, 2026-11-21, items 4, 5 and 8; College Data Collection folded into Colleges and catalogs, 2026-12-02)", keys.join(",") === "colleges,programs,courses-data,subjects,courses,exhibit,credentials,cr,interconnect,plan");
-  check("the groups are Collect, Curate and Connect", Array.from(d.querySelectorAll(".cmf-group-h")).map(txt).join(",") === "Collect,Curate,Connect");
-  check("the Courses data card carries id courses-data", d.getElementById("courses-data") && d.getElementById("courses-data").getAttribute("data-key") === "courses-data");
+  check("⭐ seven cards with their fold keys, in Curate / Connect order, then the Plan; Collect is the Collect bar (Sam, 2026-12-02, 3:30 PM PT)", keys.join(",") === "subjects,courses,exhibit,credentials,cr,interconnect,plan");
+  check("the groups are Curate and Connect; Collect is the bar at the foot", Array.from(d.querySelectorAll(".cmf-group-h")).map(txt).join(",") === "Curate,Connect" && !!d.getElementById("cmf-cbar"));
+  check("the Courses data card is gone; its checks sit on the Collect bar's Outlines tab", !d.getElementById("courses-data") && !!d.querySelector('#cmf-cbar-outlines .cmf-check[data-ref="slo"]'));
   const labels = Array.from(d.querySelectorAll(".cmf h2, .cmf h3, .cmf h4, .cmf summary, .cmf button, .cmf-links a")).map(txt);
   check("⭐ no label opens on What, When, How or Why, and none is a question", labels.length > 20 && labels.every((l) => !/^(what|when|how|why)\b/i.test(l) && !/\?$/.test(l)));
   check("no bare issue number in the visible text", !/#\d{3,}/.test(txt(d.querySelector(".cmf"))));
@@ -109,9 +109,9 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   const pair = fmt(last.complete + (last.gaps_noted || 0)) + " of " + fmt(last.active - x.F.ASKED.cociOnly);
   check("⭐ S490: the widget and the Programs card agree on what is left", txt(statRow(0)).indexOf(fmt(left)) >= 0
     && txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")).indexOf("about " + fmt(left) + " Active programs left") >= 0
-    && txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-big')) === pair);
-  check("S490: the Colleges card's programs left to finish is the same target-based figure the date uses", txt(d.querySelector('.cmf-card[data-key="colleges"] .cmf-body')).indexOf("about " + fmt(left) + " Active programs in current catalogs left") >= 0
-    && txt(d.querySelector('.cmf-card[data-key="programs"] .cmf-more-body')).indexOf("about " + fmt(left) + " remain") >= 0);
+    && txt(d.querySelector('#cmf-cbar-programs .cmf-big')) === pair);
+  check("S490: the Colleges card's programs left to finish is the same target-based figure the date uses", txt(d.querySelector('#cmf-cbar-catalogs')).indexOf("about " + fmt(left) + " Active programs in current catalogs left") >= 0
+    && txt(d.querySelector('#cmf-cbar-programs .cmf-more-body')).indexOf("about " + fmt(left) + " remain") >= 0);
   check("no link opens #credentials, which is no route", !d.querySelector('a[href="#credentials"]') && d.querySelector('.cmf-card[data-key="credentials"] .cmf-links a[href="#exhibits/list"]'));
   check("the Collect title's words say program records set its date, and the visible title is the name alone", /Set by program records:/.test(txt(d.querySelector("#cmf-eta-collect .cmf-title1 .cmf-sr")))
     && txt(d.querySelector("#cmf-eta-collect .cmf-title-l")) === "Collect Progress" && txt(d.querySelector("#cmf-eta-curate .cmf-title-l")) === "Curate Progress");
@@ -145,7 +145,7 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   check("⭐ one card folded: the key holds it, the card shows only its title and number", x.store["cplCommons.fold.v1"] === '["cr"]'
     && d.querySelector('.cmf-card[data-key="cr"]').classList.contains("cmf-folded") && txt(d.querySelector('.cmf-card[data-key="cr"] .cmf-fold')) === "Expand");
   all.click();
-  check("Collapse all folds every card and the word reads Expand all", JSON.parse(x.store["cplCommons.fold.v1"]).length === 10 && txt(all) === "Expand all");
+  check("Collapse all folds every card and the word reads Expand all", JSON.parse(x.store["cplCommons.fold.v1"]).length === 7 && txt(all) === "Expand all");
   all.click();
   check("Expand all opens every card and stores []", x.store["cplCommons.fold.v1"] === "[]" && txt(all) === "Collapse all");
 
@@ -154,9 +154,9 @@ const fmt = (n) => Number(n).toLocaleString("en-US");
   check("⭐ migration: the earlier view's order and fold move to their own keys, order.v1 is removed, fold.v1 starts at []",
     m.store["cplCommons.detailsOrder.v1"] === '["exhibit","requirements"]' && m.store["cplCommons.detailsFold.v1"] === '["cr"]'
     && !("cplCommons.order.v1" in m.store) && m.store["cplCommons.fold.v1"] === "[]" && m.store["cplCommons.front.v1"] === "1");
-  const k = load("#commons", { store: { "cplCommons.front.v1": "1", "cplCommons.fold.v1": '["programs","nope"]' } });
+  const k = load("#commons", { store: { "cplCommons.front.v1": "1", "cplCommons.fold.v1": '["exhibit","nope"]' } });
   await k.M.boot(); await settle();
-  check("a kept fold applies after the migration, unknown keys ignored", k.d.querySelector('.cmf-card[data-key="programs"]').classList.contains("cmf-folded")
+  check("a kept fold applies after the migration, unknown keys ignored", k.d.querySelector('.cmf-card[data-key="exhibit"]').classList.contains("cmf-folded")
     && k.d.querySelectorAll(".cmf-card.cmf-folded").length === 1);
 
   // (5) the load-error notice

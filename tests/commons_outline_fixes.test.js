@@ -60,7 +60,7 @@ function withHunt(change) {
   await x.M.boot(); await settle();
   /* S723 (Sam, 2026-11-24): Needs you is the ranked links; the outline list lives in the Courses data card's outlines
      check, and each college's Needs you link lands on that college's own link there. */
-  const OUT = (d) => d.querySelector('.cmf-card[data-key="courses-data"] .cmf-check[data-ref="outlines"]');
+  const OUT = (d) => d.querySelector('#cmf-cbar-outlines .cmf-check[data-ref="outlines"]');
   const box = OUT(x.d), needs = x.d.querySelector("#cmf-jobs");
   const hunted = HUNT.colleges.filter((c) => c.hunted && !c.filed);
   const line = (b) => txt(b.querySelector(".cmf-check-line"));
