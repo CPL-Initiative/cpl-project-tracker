@@ -146,3 +146,49 @@ Verbatim from `docs/reference/lanes/commons.md`, replaced by the S653 state (the
 - **NEXT (the data dashboard), in order:** (1) MIS course matches and (2) COE regional demand (COBIx's items 2 and 3): each waits on a definition of the per-college figure (MIS: which courses are matched against `kb/reference/cb_course_basic_fall2025.csv`, on the course key; COE: which region and occupation join from `kb/regional_cpl_out/`), then a builder read of the committed file; (3) Copper Mountain's registry `catalog_url` to the 10.26.26 PDF at its next capture (a live write); its stored checks carry no `server` field, so "unreachable from here" fires only in the test until the next link check records the server and body size; (4) the Coming next items, each when its source exists (staff directions through a signed-in Sierra among them, Sam's 7:13 AM PT words); the College view on Sam's word.
 - **Catalog links (COBIx's correction on #3229; built S650):** only Copper Mountain's link is broken; the builder's `CATALOG_LINKS` splits the displayed link (`catalog_url`) from the capture root (`capture_root`) and names the file the page links to now (`catalog_now`). Guards `tests/commons_data_catalog_link.test.js`, `tests/commons_data_status_build_test.py` (15b, 15c). The paragraph as it stood: lessons, *Moved from the lane (S652 checkpoint)*.
 - **The strategic plan (S651, plan v2 on #3111, comment 6875146891).** **DECIDED** `d-strategic-plan-generated-in-commons-builder-s651`: `kb/strategic_plan.json` is generated inside `kb/_build_commons_status.py`, plus one hand-kept file, with a read-only view; not built. It overlaps five of #2919's items and leaves out seven. Q5's page counts (a GitHub Pages traffic archive, recommended) await COBIx.
+
+## Moved from commons_lessons (S765 checkpoint, 2026-12-02)
+
+## S730 (SkyDunlin, 2026-11-25): Needs you as the one ranked queue, first slice
+
+**Shipped:** a Needs you link folds the page to the card that holds its item (`data-onpage-fold`, `jump(..., fold)`), the
+item's link focused and highlighted; a decision or a card with no list of its own lands on the whole page. The Common
+subject in doubt count reads the Courses List's saved rulings live (`doubtLive`, the `ccr_procedure_request` rows the
+List writes), so a ruling moves Needs you, the Courses and M-IDs card and Rulings to find at once. **DECIDED**
+`d-needs-you-folds-and-doubt-live-s730`. Guard `tests/commons_needs_you_queue.test.js` (11, mutation-checked);
+`tests/commons_page_clarity.test.js` (1) now expects the fold address where it pinned an unchanged one.
+
+**Lessons:**
+- A live count subtracts only from the file's own list (`M.doubtFile`), so a ruling the build already carried can never
+  come off twice. It is the same shape as the held titles and the hand-overs.
+- A test that clicks a node it looked up must check that the node exists. In the mutation run, a missing trail link
+  crashed the test before it reported, so the guard failed by exit code alone and named nothing.
+- Never mutation-check while a background suite reads the same file: the run reads whichever copy is on disk.
+
+**The checkpoint (SkyDunlin, S730):** #3824 (squash `d012b203`) and #3826 (squash `d077c4ff`, `npm run a11y` on the fold:
+the h2 above the folded card, 24px card titles, quick-link bullets on their first line). Handoff 731.
+
+**S737 (SkyWhimbrel): the Honors redraw, and a mock read against the page.** A dry-run tool whose step already applied
+must refuse to redraw that step's migration: `_honors_of_s653_dryrun.py --plan` rewrote the applied rows SQL until
+#3870 (now `--redraw`, its own folder, diffed against the applied plan). Before building from a dated mock, read the
+page as it stands: the 2026-11-20 mock's NEXT was met by the 11-21 to 11-23 rebuild. Handoff 738.
+
+## S747 (SkyShearwater, 2026-11-28): Commons Clarity items 3 and 4; the click-through's last written difference
+
+**What shipped.** #3938: Exhibits (`#exhibits`, every view) carries *Back to CPL Commons* however it is reached
+(`commonsView` in `commons_front.js` now names the exhibits tab, and the link goes in that tab's own pane by `tabOf`).
+The Aligned course tile reads *None held* instead of *0 of 0*; *Saved, waiting for the nightly run* shows only while a
+save waits. #3941: the click-through's `#exhibits/list/nosubj` rule became an equality (both sides read 597; the List's
+filter now counts credentials). A dispatched run on main passed 13 of 15.
+
+**Not done, and why.** Item 1 (433 against 514): `held_subject_codes.json` read 433 codes at every commit from Nov 26
+to 28 and no Commons data file holds 514, so the source of 514 is unknown. Item 2: opening the lightning round straight
+from Needs you would reverse Sam's S723 ruling that a Needs you item lands on its card link; held for his words.
+
+**Lessons.**
+- A test that uses one tab as its example of *a tab outside the Commons* pins that tab's membership. Three such checks
+  named `#exhibits`; each was re-pointed with its reason in a comment.
+- A written difference in the click-through fails when the two sides come to agree. Read a failure's figures before
+  treating it as a regression.
+- The click-through's cron reads 04:37Z, but GitHub has been starting it near 14:17Z; it takes `workflow_dispatch` and
+  is read-only, so a session can run it on demand.

@@ -695,49 +695,9 @@ COBI on owed fixes. Then the Back link lost on Courses and Programs, and the dou
 - An inline `//` comment inside a one-line object literal swallows the rest of the line; the test caught it as an undefined property.
 - Searching descriptions means reading every one (the shards and the common-course details, about 80 MB): it loads only when Look in asks for it.
 
-## S730 (SkyDunlin, 2026-11-25): Needs you as the one ranked queue, first slice
+## S730 and S747 (moved)
 
-**Shipped:** a Needs you link folds the page to the card that holds its item (`data-onpage-fold`, `jump(..., fold)`), the
-item's link focused and highlighted; a decision or a card with no list of its own lands on the whole page. The Common
-subject in doubt count reads the Courses List's saved rulings live (`doubtLive`, the `ccr_procedure_request` rows the
-List writes), so a ruling moves Needs you, the Courses and M-IDs card and Rulings to find at once. **DECIDED**
-`d-needs-you-folds-and-doubt-live-s730`. Guard `tests/commons_needs_you_queue.test.js` (11, mutation-checked);
-`tests/commons_page_clarity.test.js` (1) now expects the fold address where it pinned an unchanged one.
-
-**Lessons:**
-- A live count subtracts only from the file's own list (`M.doubtFile`), so a ruling the build already carried can never
-  come off twice. It is the same shape as the held titles and the hand-overs.
-- A test that clicks a node it looked up must check that the node exists. In the mutation run, a missing trail link
-  crashed the test before it reported, so the guard failed by exit code alone and named nothing.
-- Never mutation-check while a background suite reads the same file: the run reads whichever copy is on disk.
-
-**The checkpoint (SkyDunlin, S730):** #3824 (squash `d012b203`) and #3826 (squash `d077c4ff`, `npm run a11y` on the fold:
-the h2 above the folded card, 24px card titles, quick-link bullets on their first line). Handoff 731.
-
-**S737 (SkyWhimbrel): the Honors redraw, and a mock read against the page.** A dry-run tool whose step already applied
-must refuse to redraw that step's migration: `_honors_of_s653_dryrun.py --plan` rewrote the applied rows SQL until
-#3870 (now `--redraw`, its own folder, diffed against the applied plan). Before building from a dated mock, read the
-page as it stands: the 2026-11-20 mock's NEXT was met by the 11-21 to 11-23 rebuild. Handoff 738.
-
-## S747 (SkyShearwater, 2026-11-28): Commons Clarity items 3 and 4; the click-through's last written difference
-
-**What shipped.** #3938: Exhibits (`#exhibits`, every view) carries *Back to CPL Commons* however it is reached
-(`commonsView` in `commons_front.js` now names the exhibits tab, and the link goes in that tab's own pane by `tabOf`).
-The Aligned course tile reads *None held* instead of *0 of 0*; *Saved, waiting for the nightly run* shows only while a
-save waits. #3941: the click-through's `#exhibits/list/nosubj` rule became an equality (both sides read 597; the List's
-filter now counts credentials). A dispatched run on main passed 13 of 15.
-
-**Not done, and why.** Item 1 (433 against 514): `held_subject_codes.json` read 433 codes at every commit from Nov 26
-to 28 and no Commons data file holds 514, so the source of 514 is unknown. Item 2: opening the lightning round straight
-from Needs you would reverse Sam's S723 ruling that a Needs you item lands on its card link; held for his words.
-
-**Lessons.**
-- A test that uses one tab as its example of *a tab outside the Commons* pins that tab's membership. Three such checks
-  named `#exhibits`; each was re-pointed with its reason in a comment.
-- A written difference in the click-through fails when the two sides come to agree. Read a failure's figures before
-  treating it as a regression.
-- The click-through's cron reads 04:37Z, but GitHub has been starting it near 14:17Z; it takes `workflow_dispatch` and
-  is read-only, so a session can run it on demand.
+S730's and S747's sections, verbatim in [`commons_lessons_archive_2`](commons_lessons_archive_2.md), *Moved from commons_lessons (S765 checkpoint)*.
 
 ## S755 (SkyAuk, Sam's plain session, 2026-11-29): the held ask, the LA library, COR still needed
 
@@ -841,3 +801,14 @@ What shipped: #4078 (S763 checkpoint), #4081 (the scrape secret's docs), #4084 (
 7. **A file on Sam's machine is not an input until it is committed.** The lightning round's item 1 sort (`item1_sort_20261202.csv`) is in his Downloads; no computer folder is shared with cloud sessions, so the buckets wait on the file landing under `kb/reference/programs/`.
 8. **GitHub Actions can stall with no error.** Runs stopped starting twice (17:36 to about 18:10Z, 18:40 to about 19:05Z) and a `workflow_dispatch` started nothing during the stall; TruffleHog failed once on a ghcr.io image pull (EOF) and passed on one rerun. Read a stall as infrastructure, wait, and rerun once.
 9. **A count check cannot see an UPDATE that changes nothing; read the row back.** #4090's guarded UPDATE ran, `n_tup_upd` counted the row and the receipt read applied with every net true, but the runner's backup trigger ended `return old;`, so the old row was written back. The live row still read "American Sign Language 1". #4092 returns NEW on UPDATE (OLD on DELETE), tests the live value, and re-applies the rename. After any UPDATE file, SELECT the row and compare it to the intended value.
+
+## S765 (SkyPetrel, Sam's plain session, 2026-12-02): the runner's UPDATE fix, item 1 in review, Mt. SAC's outlines, the noncredit chip
+
+What shipped: #4091 (`31175562`, the CCSF HLTH 5000-only record), #4090 (`0d3d6607`, Sam's two ASL answers: its two DELETEs live, its UPDATE did not take), #4089 (`735eb7a9`, blocked docs), #4092 (`e02e95a0`, the runner's backup trigger returns NEW on UPDATE; the rename re-applied, run 46983652023, read back "Elementary American Sign Language 1"), #4093 (`9d0b0c78`, the S764 checkpoint). Open: #4094 (item 1, all three buckets), #4095 (the Library tab to Sam's mock, part A), #4096 (Mt. SAC's WebCMS outlines). Ready, not opened: the noncredit mirror pairs, PR A. Lanes: [`program-requirements-harvest`](reference/lanes/program-requirements-harvest.md), [`commons`](reference/lanes/commons.md), [`nc-learning-partners`](reference/lanes/nc-learning-partners.md), [`library`](reference/lanes/library.md).
+
+1. **A receipt that reads applied is a claim about counts, not values.** #4090's receipt had every net true while the row kept its old title; lesson 9 of S764 records the read-back. The runner's next guard (COBIx on #4092) compares each backup row with its live row after an UPDATE file, so the check moves from a person's read into the runner ([`data_write_rollback`](reference/data_write_rollback.md), *Follow-ups*).
+2. **A pin with no page is a hunt row, not a drop.** Of item 1's bucket a, 158 programs found no page to pin; each sits under a hunt row named by why (`page_held` 97, `pdf_page_candidate` 29, `other_college_page` 21, `weak_heading` 11), so the count stays visible on the Commons and the recheck date says when it is looked at again.
+3. **A paid read on its own branch outlives the PR it serves.** The 35 sequential runs over 233 pins commit to `claude/s765-item1-paid-read`, never to #4094's branch, so a re-review push on #4094 cancels nothing; the records reach `main` in their own PR after #4094 merges, and that PR names the 11 `weak_heading` pins it still read.
+4. **A spec's sample counts are tested, not copied.** The Courses bot's note gave Mt. SAC EMT 90 / VOC EMT90 a 40, Cabrillo ACCT 151A/451A an M1019 and "all 59 at 100"; the built table reads 100, M1020, and 142 rows with 77 at 100. The PR body flags each difference for the reviewer rather than tuning the builder to the note.
+5. **Three open PRs is the limit, so a finished branch waits ready.** The noncredit pair table sat built and tested at `4586df42` while #4094, #4095 and #4096 were open; the handoff names its head so the next session opens it first when one merges.
+6. **A college's own extract outranks a scrape when it arrives.** Pedro's Mt. SAC WebCMS extract (2,086 outlines, 60,655 items) loads with courses absent from program records kept and flagged `not_in_program_records`; the SLO fetch from the public pages (1,348 of 2,104 with text) is a second kind under the same course and source keys, in its own PR.
