@@ -599,6 +599,12 @@ jobs:
       - name: Subjects job 6 saves (2026-12-03, kb/_file_subjects_job6_saves.py)
         if: matrix.shard == 5
         run: python3 tests/subjects_job6_saves_test.py
+      # The three job 6 codes the filer held, ruled by Sam at 2:56 PM PT on 2026-12-03 (S771): Glendale AD ST onto ADST
+      # (13 courses ADDS -> COUN), LATTC DEISLTK and DIESEL onto DIESLTK (38 courses AUTO -> DIES); exact count 3, one
+      # cohort, INSERT only; the rollback deletes that cohort's three keys alone. Pure stdlib.
+      - name: Subjects job 6 held codes (2026-12-03, kb/_file_subjects_job6_held.py)
+        if: matrix.shard == 5
+        run: python3 tests/subjects_job6_held_test.py
       # COBI's common-subject picks (S749): a pick stands ahead of a statewide filing and behind a person's save, never
       # routes a mint, and a noncredit band or a code not yet canonical is refused and listed. Pure stdlib.
       - name: COBI common-subject picks (kb/subject_decisions.py)
