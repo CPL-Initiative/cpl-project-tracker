@@ -1,7 +1,7 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-03T15:08:26Z",
- "head": "78619c802bd585e6f514a88ab4a3fb1c3d4e0446",
+ "generated_at": "2026-12-03T15:27:10Z",
+ "head": "da22a83f46e6c33eebfb56d5ff77ed3c577c559f",
  "items": [
   {
    "id": "cor",
@@ -263,15 +263,111 @@
     "ruling": true,
     "why": "A person's curation: Per card: keep, move to another common subject, or not sure, with a reason."
    },
-   "sam_acted": [],
-   "prompt": "COBI, lightning round: job 8 of 12 on CPL Commons (Curate).\nJob: Common subject in doubt.\nMetric: 14 cards to rule on.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/doubt\nHow it was counted: kb/ccr_doubt.json, less each card a person ruled on since (read live).\nStart with: Card KINE M1427.\nI can rule on: Per card: keep, move to another common subject, or not sure, with a reason.\nHolds: A ruling never changes a college's local subject code.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
+   "sam_acted": [
+    {
+     "id": "KINE M1656",
+     "date": "2026-12-02",
+     "what": "ruled KINE M1656 to Health"
+    },
+    {
+     "id": "KINE M1806",
+     "date": "2026-12-02",
+     "what": "kept KINE M1806 in Kinesiology"
+    },
+    {
+     "id": "KINE M1142",
+     "date": "2026-11-28",
+     "what": "ruled KINE M1142 to Health"
+    },
+    {
+     "id": "KINE M1568",
+     "date": "2026-11-28",
+     "what": "ruled KINE M1568 to Physical Education Disabled Students"
+    },
+    {
+     "id": "KINE M1762",
+     "date": "2026-11-28",
+     "what": "ruled KINE M1762 to Recreation Administration"
+    },
+    {
+     "id": "KINE M9023",
+     "date": "2026-11-25",
+     "what": "kept KINE M9023 in Kinesiology"
+    },
+    {
+     "id": "KINE M1267",
+     "date": "2026-11-24",
+     "what": "ruled KINE M1267 to Physical Education Disabled Students"
+    },
+    {
+     "id": "KINE M1481",
+     "date": "2026-11-24",
+     "what": "kept KINE M1481 in Kinesiology"
+    },
+    {
+     "id": "KINE M1933",
+     "date": "2026-11-24",
+     "what": "ruled KINE M1933 to Physical Education Disabled Students"
+    },
+    {
+     "id": "KINE M1847",
+     "date": "2026-11-10",
+     "what": "kept KINE M1847 in Kinesiology"
+    },
+    {
+     "id": "KINE M1524",
+     "date": "2026-11-09",
+     "what": "kept KINE M1524 in Kinesiology"
+    },
+    {
+     "id": "KINE M1663",
+     "date": "2026-11-09",
+     "what": "ruled KINE M1663 to Nutritional Science/Dietetics"
+    },
+    {
+     "id": "KINE M1765",
+     "date": "2026-11-09",
+     "what": "kept KINE M1765 in Kinesiology"
+    },
+    {
+     "id": "KINE M9020",
+     "date": "2026-11-09",
+     "what": "ruled KINE M9020 to Health and Safety: Noncredit"
+    },
+    {
+     "id": "LSKL M1040",
+     "date": "2026-07-12",
+     "what": "ruled LSKL M1040 to Learning Assistance or Learning Skills"
+    },
+    {
+     "id": "KINE M1862",
+     "date": "2026-07-03",
+     "what": "merged KINE M1862 into KINE M1861"
+    },
+    {
+     "id": "KINE M1283",
+     "date": "2026-06-13",
+     "what": "merged KINE M1283 into KINE M1655"
+    },
+    {
+     "id": "KINE M1556",
+     "date": "2026-06-12",
+     "what": "merged KINE M1556 into KINE M1596"
+    },
+    {
+     "id": "KINE M1732",
+     "date": "2026-06-12",
+     "what": "merged KINE M1732 into ROBO M1001"
+    }
+   ],
+   "prompt": "COBI, lightning round: job 8 of 12 on CPL Commons (Curate).\nSam acted on this 12-2-26: ruled KINE M1656 to Health; kept KINE M1806 in Kinesiology; 11-28-26: ruled KINE M1142 to Health; ruled KINE M1568 to Physical Education Disabled Students; ruled KINE M1762 to Recreation Administration; 11-25-26: kept KINE M9023 in Kinesiology; 11-24-26: ruled KINE M1267 to Physical Education Disabled Students; kept KINE M1481 in Kinesiology; ruled KINE M1933 to Physical Education Disabled Students; 11-10-26: kept KINE M1847 in Kinesiology; 11-9-26: kept KINE M1524 in Kinesiology; ruled KINE M1663 to Nutritional Science/Dietetics; kept KINE M1765 in Kinesiology; ruled KINE M9020 to Health and Safety: Noncredit; 7-12-26: ruled LSKL M1040 to Learning Assistance or Learning Skills; 7-3-26: merged KINE M1862 into KINE M1861; 6-13-26: merged KINE M1283 into KINE M1655; 6-12-26: merged KINE M1556 into KINE M1596; merged KINE M1732 into ROBO M1001.\nJob: Common subject in doubt, what is still open.\nMetric: 14 cards to rule on.\nView: https://cpl-initiative.github.io/cpl-project-tracker/#coci-lookup/list/doubt\nNext need: Curate: needs action; Connect: waits on Curate.\nStart with: Card KINE M1427.\nHolds: A ruling never changes a college's local subject code.\nGo one item at a time. Give me your call and the evidence; I answer keep / change / skip. Nothing goes live without me.",
    "sweep_prompt": null,
    "owner_bot": {
     "area": "Courses",
     "id": "443424f4-5f22-4634-ab4f-f050d97d910b"
    },
    "assist_bots": [],
-   "state_hash": "ad1c55fdbbea262523d47c4f6fc9e5e82a96865afab3540de334ec5a78f7dac3",
+   "state_hash": "254b5214a9ff69941fcaa36218d6952a0eacdb63f1c957e76797aaf59894c86f",
    "live_overlay": "the rulings read live (kb_curation, field ccr_procedure_request, Range-paged): a card ruled on since the build leaves the count"
   },
   {
