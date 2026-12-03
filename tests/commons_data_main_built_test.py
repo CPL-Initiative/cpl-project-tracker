@@ -115,9 +115,15 @@ check("never rebases: a lost push resets to the new main and rebuilds there",
 check("pushes HEAD to main in a five-attempt loop", "for i in 1 2 3 4 5; do" in script
       and "git push origin HEAD:main && exit 0" in script)
 adds = re.findall(r"git add[^\n]*", script)
-check("stages the two paths and the Priority List, and nothing else",
-      sorted(adds) == ["git add -A kb/status/commons_data_programs", "git add kb/status/commons_data.json",
-                       "git add kb/status/priority_items.json"], adds)
+check("stages the two paths, the hunt rows and the Priority List, and nothing else",
+      sorted(adds) == ["git add -A kb/status/commons_data_programs", "git add kb/status/collect_hunts.json",
+                       "git add kb/status/commons_data.json", "git add kb/status/priority_items.json"], adds)
+check("builds the Collect hunt rows after the data and before the Priority List reads them (Sam, 2026-12-03)",
+      script.find("python3 kb/_build_commons_data_status.py --quiet") < script.find("python3 kb/_collect_hunts.py ||")
+      < script.find("node scripts/build_priority_items.js")
+      and "python3 kb/_collect_hunts.py --check" in script)
+check("takes the course-outcome load receipts the hunt builder reads, and no other receipt",
+      "/kb/receipts/course_outcomes_*.json" in str(w.get("sparse-checkout", "")), w)
 check("writes the Priority List from the page's code after the data, with Node set up first (COBIx, 2026-12-02)",
       "node scripts/build_priority_items.js" in script
       and script.find("node scripts/build_priority_items.js") > script.find("python3 kb/_build_commons_data_status.py --quiet")
@@ -157,6 +163,18 @@ out.write_text(json.dumps(d, sort_keys=True) + "\n")
 '''
 
 
+# A stand-in for kb/_collect_hunts.py: the hunt rows follow the Commons data they are built from.
+HUNTS = r'''import json, pathlib, sys
+r = pathlib.Path(__file__).resolve().parents[1]
+d = json.loads((r / "kb" / "status" / "commons_data.json").read_text())
+text = json.dumps({"rows": d["colleges"]}, sort_keys=True) + "\n"
+out = r / "kb" / "status" / "collect_hunts.json"
+if "--check" in sys.argv:
+    sys.exit(0 if out.exists() and out.read_text() == text else 1)
+out.write_text(text)
+'''
+
+
 def scratch():
     d = tempfile.mkdtemp(prefix="commons_data_job_")
     remote = os.path.join(d, "remote.git")
@@ -165,8 +183,10 @@ def scratch():
     git(d, "clone", "-q", remote, seed)
     ident(seed)
     write(seed, "kb/_build_commons_data_status.py", STUB)
+    write(seed, "kb/_collect_hunts.py", HUNTS)
     write(seed, "src/a.txt", "a1\n")
     subprocess.run([sys.executable, "kb/_build_commons_data_status.py"], cwd=seed, check=True)
+    subprocess.run([sys.executable, "kb/_collect_hunts.py"], cwd=seed, check=True)
     subprocess.run([sys.executable, "-c", PRIORITY], cwd=seed, check=True)
     git(seed, "add", "-A")
     git(seed, "commit", "-qm", "seed")
@@ -241,8 +261,9 @@ if shutil.which("git") and script:
     check("job (b): a moved tree pushes one commit with the rebuilt file, its new sidecar and the Priority List, and only those",
           r.returncode == 0 and count(remote) == before + 1
           and (main_json(remote) or {}).get("colleges") == ["a", "b"]
-          and last_files(remote) == ["kb/status/commons_data.json", "kb/status/commons_data_programs/b.json",
-                                     "kb/status/priority_items.json"]
+          and last_files(remote) == ["kb/status/collect_hunts.json", "kb/status/commons_data.json",
+                                     "kb/status/commons_data_programs/b.json", "kb/status/priority_items.json"]
+          and (main_json(remote, "kb/status/collect_hunts.json") or {}).get("rows") == ["a", "b"]
           and (main_json(remote, "kb/status/priority_items.json") or {}).get("items") == ["a", "b"],
           (last_files(remote), r.stdout[-300:] + r.stderr[-300:]))
     shutil.rmtree(d)
@@ -300,6 +321,8 @@ check("the guard compares the index with the merge base of origin/main, and name
       fn is not None and 'git merge-base origin/main HEAD' in fn.group(0)
       and 'git diff --cached --name-only "$mb" -- kb/status/commons_data.json kb/status/commons_data_programs'
       in fn.group(0) and FIX in fn.group(0))
+check("the guard covers the Collect hunt rows too (Sam, 2026-12-03, 5:23 AM PT)",
+      fn is not None and "kb/status/collect_hunts.json)" in fn.group(0))
 
 
 def guard(cwd):
@@ -401,6 +424,8 @@ check("the gate fails a pull request that commits commons_data.json",
       gate_run(["kb/program_requirements_college/x/records/a.json", "kb/status/commons_data.json"]) == 1)
 check("the gate fails a pull request that commits a sidecar", gate_run(["kb/status/commons_data_programs/x.json"]) == 1)
 check("the gate fails a pull request that commits the Priority List", gate_run(["kb/status/priority_items.json"]) == 1)
+check("the gate fails a pull request that commits the Collect hunt rows (Sam, 2026-12-03, 5:23 AM PT)",
+      gate_run(["kb/status/collect_hunts.json"]) == 1)
 check("the gate passes a pull request that changes the builder or a neighbor file but not the data",
       gate_run(["kb/_build_commons_data_status.py", "kb/status/commons.json", "kb/status/commons_history.json"]) == 0)
 
@@ -415,8 +440,14 @@ b = build_index(suite)
 t = next((i for i, s in enumerate(suite) if "node tests/run.js" in str(s.get("run", ""))), None)
 check("each suite shard builds the Commons data before tests/run.js", b is not None and t is not None and b < t, (b, t))
 lints = (jj.get("lints") or {}).get("steps") or []
-check("every lints shard builds it as the fifth setup step, with no shard condition",
-      len(lints) > 4 and str(lints[4].get("run", "")).strip() == BUILD and "if" not in lints[4])
+check("every lints shard builds it, then the hunt rows, as the fifth setup step, with no shard condition",
+      len(lints) > 4 and str(lints[4].get("run", "")).strip().startswith(BUILD)
+      and "python3 kb/_collect_hunts.py" in str(lints[4].get("run", "")) and "if" not in lints[4])
+sb = build_index(suite)
+check("each suite shard builds the hunt rows after the data, with the receipts they read",
+      sb is not None and "python3 kb/_collect_hunts.py" in str(suite[sb].get("run", ""))
+      and any("/kb/receipts/course_outcomes_*.json" in str((s.get("with") or {}).get("sparse-checkout", ""))
+              for s in suite))
 fast = (jj.get("fast") or {}).get("steps") or []
 b = build_index(fast)
 pick = next((i for i, s in enumerate(fast) if "scripts/ci_fast_select.py" in str(s.get("run", ""))), None)

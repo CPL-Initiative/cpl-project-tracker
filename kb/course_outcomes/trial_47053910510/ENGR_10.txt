@@ -1,0 +1,179 @@
+Skip to Content AZ Index Catalog Home Foothill College Home
+Search catalog
+Submit search
+Academic Catalog
+HOME
+COURSES
+INDEX
+2026-2027 EDITION
+Search Courses
+Degrees &​ Certificates
+About Us
+Academic Calendar
+Academic Policies
+Campus Information
+Career Education &​ Apprenticeship Programs
+Common Course Numbering
+Degree &​ Certificate Requirements
+Faculty &​ Staff
+Financial Planning &​ College Costs
+Online Education
+Programs of Study
+Student Life
+Student Services
+Courses A-​Z
+Course Outlines of Record
+ENGR 10: INTRODUCTION TO ENGINEERING
+Addendum
+Catalog Archives
+Index
+ Print Options
+Home›
+Course Outlines of Record›
+ENGR 10: INTRODUCTION TO ENGINEERING
+ENGR 10: INTRODUCTION TO ENGINEERING
+Foothill College Course Outline of Record
+Foothill College Course Outline of Record
+Heading
+	
+Value
+
+Effective Term:	Summer 2024
+Units:	5
+Hours:	4 lecture, 3 laboratory per week (84 total per quarter)
+Advisory:	UC will accept for transfer credit either ENGR 10 or ENGR 49, not both; not open to students with credit in ENGR 20.
+Degree & Credit Status:	Degree-Applicable Credit Course
+Foothill GE:	Non-GE
+Transferable:	CSU/UC
+Grade Type:	Letter Grade (Request for Pass/No Pass)
+Repeatability:	Not Repeatable
+Student Learning Outcomes
+Communicate effectively through written documents and oral presentations
+Identify, formulate and solve problems that have real world constraints
+Work as a contributing member of a functional team
+Description
+A first experience in engineering, this course is open to all students intending to major in engineering or who want to try out engineering. Students will gain experience with project management and design, insights from discussions on ethics and environmental impact, and skills in written and oral technical communication.
+Course Objectives
+
+The student will be able to:
+
+Profession: Describe the branches of engineering, possible careers, and job prospects.
+Education: Identify and describe academic pathways to four-year degrees; develop and apply effective strategies to succeed academically.
+Ethics: Discuss engineering ethical principles and standards.
+Communication: Communicate technical knowledge effectively through written documents and oral presentations.
+Design: Identify, analyze, and develop solutions for engineering problems using the engineering design process.
+Teamwork: Work collaboratively in a team setting.
+Tools: Use modern engineering tools and practices.
+Course Content
+Profession
+Branches of engineering
+Career prospects, such as potential industries/companies, job outlook, and examples of type of work
+Engineering professional associations
+Professional engineers: how to become one and significance of having the title
+Education
+Required academic preparation and college transfer requirements
+College readiness
+Attendance
+Due dates
+Time management
+Tardiness and late work
+Academic success
+Positive attitude, goals, motivation
+Commitment, perseverance, and responsibility
+Creativity
+Study strategies
+Good communication (oral and written) and interpersonal skills
+Good social association and team skills
+Ethics
+Engineers Code
+Workplace expectations
+Ethical decisions that engineers encounter
+Communication
+Written communication
+Research papers
+Emails
+Memos
+Essays
+Proposals
+Formal reports
+Documentation
+Oral communication
+During team meetings
+Informal presentations
+Formal presentations
+Project management
+Task list
+PERT chart
+Gantt chart
+Visual communication
+Design
+Understanding the users and their needs
+Defining problem
+Researching and gathering information
+Prototyping
+Testing
+Iterating
+Teamwork: work collaboratively in a team setting
+Brainstorming
+Facilitating team meetings
+Leadership and team structure
+Project management
+Setting goals
+Agreeing on procedures
+Staying on track
+Tools: use modern engineering tools and practices
+Presentation software
+Internet as a research tool
+Computer programming (such as NXT Lego Mindstorms, Excel, Matlab, and JCreator Pro, or other appropriate programming environment)
+Lab Content
+Orientation to the world of engineering: discuss perspectives on the engineering career and real-life engineering challenges
+Approaching a design situation using simple machine principles, brainstorm and sketch out ways these principles will be used in the design project
+Understanding the principles that govern a machine's actions; perform tests on gears, motors, power, and signals
+Applying the concepts to building the design project: test connections, mechanical assembly, electronics, system integration, computer-robot interface
+Planning and designing added capabilities: sketch prototype, make design decisions, organize tasks
+Designing, building, programming: apply concepts and practice engineering skills
+Making the design project work: testing and troubleshooting is a part of the engineering process
+Demonstration and design review: demonstrate the design project and give reviews on design
+Reflection and lessons learned: discuss engineering experience, other applications
+Special Facilities and/or Equipment
+1. Laboratory equipped with a sufficient number of computers.
+2. Appropriate software, such as: Microsoft Office (Word, PowerPoint, Excel); an appropriate graphics package (Google SketchUp or SolidWorks); for robotics version: NXT Mindstorms Software; for alternative energy version: graphical programming environment (e.g., National Instruments LabView)
+3. Experimental apparatus for testing principles of mechanics and measuring forces; force spring scale, hardware.
+4. Experimental apparatus for testing basic electrical circuits and motors; digital multimeter, wire-strippers, soldering iron.
+5. Prototyping materials.
+6. LEGO NXT robotics kits.
+7. When taught via Foothill Global Access, on-going access to computer with email software and hardware and video conferencing capabilities; email address.
+Method(s) of Evaluation
+Methods of Evaluation may include but are not limited to the following:
+
+
+
+Students will be evaluated based on individual writing assignments (essays) and group writing assignments (memos, proposals, and formal reports)
+Students will be given feedback and opportunities to improve their writing, group projects which may include prototypes and presentations with iterative feedback, and exams as opportunities for students to recall and reflect on their learning
+
+Method(s) of Instruction
+Methods of Instruction may include but are not limited to the following:
+
+
+
+Lecture
+Laboratory
+Demonstration
+Active student learning is encouraged in the asking of questions, small and large-group discussion, and reflection
+
+Representative Text(s) and Other Materials
+
+Oakes. Engineering Your Future: A Comprehensive Introduction to Engineering, 9th ed.. 2018.
+
+We will adopt the next edition of this text when it is available.
+
+Types and/or Examples of Required Reading, Writing, and Outside of Class Assignments
+Weekly reading assignments from text, handouts, web resources, lab notes, and outside sources. Approximately 30 pages of reading each week
+Laboratory exercises: weekly assignments are projects based on student interest and authentic tasks that would be performed as a practicing engineer. Each progressive lab exercise helps prepare the student to learn and apply integrated engineering fundamentals and skills needed to design, build, and test the final project
+Writing assignments: an engineering career-exploration project, a current event summary paper, and a product life cycle analysis
+Discipline(s)
+Engineering
+
+© 2026-2027
+
+Back to top

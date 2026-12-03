@@ -173,7 +173,7 @@ def settled_cards(discipline, courses, memberships, topmap, cur, model=None, des
     return out
 
 
-def write_doubt(discipline, rows, generated_at=None, cur=None, settled=None, prev=None):
+def write_doubt(discipline, rows, generated_at=None, cur=None, settled=None, prev=None, requests=None, courses=None):
     # Second guard (issue 3447): a card with a ruling never returns to the doubt list, whatever classify() did.
     ruled = {cid for cid, c in (cur or {}).items() if isinstance(c, dict) and c.get("ruling")}
     cards = [c for c in doubt_cards(discipline, rows) if c["id"] not in ruled]
@@ -201,6 +201,20 @@ def write_doubt(discipline, rows, generated_at=None, cur=None, settled=None, pre
     settled = list(settled or []) + [{"id": c["id"], "title": c.get("title"), "why": c["why"], "kept": discipline,
                                       "at": (str((cur or {}).get(c["id"], {}).get("reviewed_at") or "")[:10] or None)}
                                      for c in doubt_cards(discipline, rows) if c["id"] in ruled and c["id"] not in known]
+    # A ruling in kb/ccr_procedures.json requests whose save has landed is settled by name too (S769, 2026-12-03): Sam
+    # kept KINE M1553 on 2026-11-28 and the save is live, but the model no longer flags the card, so neither list named it.
+    known = {s["id"] for s in settled}
+    for r in requests or []:
+        mid = r.get("mid") if isinstance(r, dict) else None
+        cc = (cur or {}).get(mid) or {}
+        seed = ((courses or {}).get(mid) or {}) if mid else {}
+        if not mid or mid in known or seed.get("discipline") != discipline or not (cc.get("discipline") or cc.get("merge_into")):
+            continue
+        how = settled_how(mid, {"discipline": discipline}, cc)
+        if not how.get("at"):
+            how["at"] = str(r.get("ruled_on") or "")[:10] or None
+        settled.append(dict({"id": mid, "title": seed.get("common_title"), "why": []}, **how))
+        known.add(mid)
     settled.sort(key=lambda x: x["id"])
     doc = {"_about": "The Courses List's Discipline in doubt job (#coci-lookup/list/doubt), written by "
                      "kb/_ccr_seed_recheck_dryrun.py --doubt. Each card's description points to another discipline, or "
@@ -312,7 +326,8 @@ def main():
         except (OSError, ValueError):
             prev = None
         write_doubt(args.discipline, out.get(args.discipline) or {}, plan.get("_generated_at"), cur,
-                    settled_cards(args.discipline, courses, mem, topmap, cur, model, desc), prev)
+                    settled_cards(args.discipline, courses, mem, topmap, cur, model, desc), prev,
+                    load("ccr_procedures.json").get("requests") or [], courses)
     print("seed re-check dry run:", tot)
     return 0
 

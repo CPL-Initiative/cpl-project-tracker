@@ -401,7 +401,10 @@ def build(root=ROOT):
         host = outline_by_college.get(sd["college"]) if sd["kind"].startswith("outline_") else None
         if host:
             host.setdefault("also", []).append({k: sd.get(k) for k in ("key", "source", "reason", "owner", "recheck_on")})
-            if sd["recheck_on"] and (not host.get("recheck_on") or sd["recheck_on"] < host["recheck_on"]):
+            # An earlier seed date never pulls a row back to the recheck it already marked as passed (recheck_was):
+            # Foothill's 404 seed (2026-12-04) undid its read fault's floor and left recheck_on == recheck_was (S769).
+            if sd["recheck_on"] and (not host.get("recheck_on") or sd["recheck_on"] < host["recheck_on"]) \
+                    and sd["recheck_on"] > host.get("recheck_was", ""):
                 host["recheck_on"] = sd["recheck_on"]
             continue
         out.append(sd)

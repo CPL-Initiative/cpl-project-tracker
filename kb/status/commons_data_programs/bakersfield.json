@@ -1,15 +1,7 @@
-{"schema":1,"college":"Bakersfield College","slug":"bakersfield","basis":"live","census_at":"2026-12-02 20:04Z","correction_rules":false,"programs":[
-{"cn":"36703","title":"ASL Interpreter Training Program","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
+{"schema":1,"college":"Bakersfield College","slug":"bakersfield","basis":"live","census_at":"2026-12-03 19:09Z","correction_rules":false,"programs":[
 {"cn":"35045","title":"Commercial Music","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"02023","title":"Electrician Apprenticeship","award":"A.A. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"09248","title":"Industrial Technology (General)","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"39559","title":"Recruiting and Managing Employees","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"09247","title":"Sheetmetal Apprencticeship","award":"A.S. Degree","cause":"no_closed_list","lever":"program_course_file_refresh","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
-{"cn":"42075","title":"Small Business Development","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
-{"cn":"20265","title":"Welding","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"46263","title":"Basic First Aid and CPR","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"30711","title":"Communication","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"43365","title":"Electrician Apprenticeship","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"02090","title":"Liberal Arts","award":"A.A. Degree","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"43364","title":"Sheet Metal Apprenticeship","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null}
+{"cn":"30711","title":"Communication","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null}
 ]}

@@ -1,4 +1,4 @@
-{"schema":1,"college":"Mt. San Antonio College","slug":"mt_san_antonio","basis":"live","census_at":"2026-12-02 20:04Z","correction_rules":true,"programs":[
+{"schema":1,"college":"Mt. San Antonio College","slug":"mt_san_antonio","basis":"live","census_at":"2026-12-03 19:09Z","correction_rules":true,"programs":[
 {"cn":"37314","title":"Architecture Foundational Skills","award":"Noncredit program","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11596","title":"Business: Small Business Mgmt - Level II","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
 {"cn":"11595","title":"Business: Small Business Mgmt - Level III","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"no_closed_list","lever":"program_course_file_refresh","url":null},
@@ -47,7 +47,6 @@
 {"cn":"24088","title":"Landscape Irrigation","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"24374","title":"Park Management","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"15574","title":"Radio Broadcasting On-the-Air","award":"A.S. Degree","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"C","bar":15,"flags":["not_in_current_catalog_verify"]},
-{"cn":"22161","title":"Radio Broadcasting: On-Air","award":"Certificate of Achievement: 18  or greater semester(or 27  or greater quarter) u","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"43999","title":"Regenerative Communities","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]},
 {"cn":"24075","title":"Sports Turf Management","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"24215","title":"Tree Care and Maintenance","award":null,"cause":"page_not_found","lever":"reader_page_search","url":null}

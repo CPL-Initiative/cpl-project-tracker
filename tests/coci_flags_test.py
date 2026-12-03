@@ -257,7 +257,11 @@ for cid in ("WEXP M1002", "WELD M1006", "MUSI M1466", "ARTS M1450", "COMM M1045"
 check("recall: ETHS M1171 is not flagged not applicable", "not_applicable" not in real.kinds("ETHS M1171"))
 
 # 6. Rule check.
-check("6. the title rule's %d fixed checks pass" % len(R.CHECKS), not R.self_check() and len(R.CHECKS) == 26)
+check("6. the title rule's %d fixed checks pass" % len(R.CHECKS), not R.self_check() and len(R.CHECKS) == 30)
+# Cabrillo's noncredit "TEST test" (2.0 units) is a placeholder, flagged and kept (Sam, 2026-11-30 and 2026-12-03).
+check("6b. Cabrillo's TEST test record reads as a placeholder; a real test-prep course does not",
+      R.kind_of("TEST test \u2014 test") == "placeholder" and R.kind_of("ASE Test Prep - Brakes") is None
+      and "placeholder" in F.NA_COURSE_NOTES and "placeholder" in F.NA_CARD_NOTES)
 
 # 7. Plain words.
 BANNED = ["M-ID", "control number", "merge_into", "seed", "null", "should", "must", "please"]

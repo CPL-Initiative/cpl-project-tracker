@@ -15,10 +15,11 @@ related:
 
 One per session, newest first. **Only the highest-numbered handoff is authoritative** — the rest are history.
 
-718 document(s).
+719 document(s).
 
 | N | Handoff | Created |
 |---|---|---|
+| 770 | [Session 770 handoff (from S769 SkyKowari, 2026-12-03: the acted marker, Collect keeps its cards, Kinesiology job 7)](../session_770_handoff.md) | 2026-12-03 |
 | 768 | [Session 768 handoff (from S767 SkyNumbat, 2026-12-03: SkyView batch 1 merged, the false Citrus copies dropped, S766's checkpoint fixed)](../session_768_handoff.md) | 2026-12-03 |
 | 767 | [Session 767 handoff (from S766 SkyQuoll, 2026-12-02: Priority List marks, SkyView's college filter, C-ID pattern folds, the weekly census)](../session_767_handoff.md) | 2026-12-03 |
 | 766 | [Session 766 handoff (from S765 SkyPetrel, 2026-12-02: the runner's UPDATE fix, item 1 in review, Mt. SAC's outlines, the noncredit chip)](../session_766_handoff.md) | 2026-12-02 |
