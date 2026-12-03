@@ -58,7 +58,8 @@ RECHECK_DAYS = 7
 NIGHTLY = 1                 # a read fault or a hunt flag is rechecked by the next nightly read (Sam, 2026-12-02)
 OWNER = {"outline_source": "COBI (the nightly SLO read)", "outline_reread": "COBI (the nightly SLO read)",
          "outline_verdict": "COBI (the nightly SLO read)", "outline_read_fault": "COBI (reader fix)",
-         "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "COBI (reader fix)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round"}
+         "outline_no_gain": "COBI (the source hunt)", "outline_trial_quiet": "COBI (reader fix)", "outline_trial_blocked": "Sam's lightning round", "outline_by_hand": "Sam's lightning round",
+         "outline_index": "COBI (the nightly SLO read)"}
 ACTIONS = ["Paste a URL", "Name a contact", "Needs a sign-in", "No source"]
 
 
@@ -307,6 +308,7 @@ def build(root=ROOT):
     kb = os.path.join(root, "kb")
     S = _scheduler()
     rows, _census = S.queue(kb)
+    cen_rows = S.census(kb)[0] if hasattr(S, "census") else {}
     cdates = census_dates(kb)
     census_next = next_census(cdates)
     notes = S.ledger(kb)
@@ -330,6 +332,17 @@ def build(root=ROOT):
                         "reason": why, "found_on": r.get("trial_at"), "recheck_days": NIGHTLY,
                         "frees": {"n": r.get("courses") or 0, "what": "courses"},
                         "from": "scripts/next_slo_colleges.py, the trial's own rows"})
+            continue
+        if state in ("index", "reindex"):
+            # A public outline site with a route and no course index yet: a row, never silence (S770: Butte had none).
+            c = cen_rows.get(name) or {}
+            what = ("its outline report prints objectives under an Objectives heading and no SLOs, so the read "
+                    "loads objectives and tries the site's other public reports for SLOs"
+                    if c.get("slo_check") == "objectives_heading" else "the read loads what its outlines print")
+            out.append({"kind": "outline_index", "college": name, "source": "Course outlines, %s" % (c.get("cor_url") or "its public outline site"),
+                        "reason": "%s; %s" % (why, what), "found_on": cdates.get(name), "recheck_days": NIGHTLY,
+                        "frees": {"n": r.get("courses") or 0, "what": "courses"},
+                        "from": "scripts/next_slo_colleges.py, its index step"})
             continue
         if state == "gap" and r.get("trigger") and ("shows a read fault" in why or r.get("hunt")):
             fault = "shows a read fault" in why
@@ -357,7 +370,11 @@ def build(root=ROOT):
                         "from": "scripts/next_slo_colleges.py over kb/course_outline_census/"})
         elif state == "gap" and not r.get("trigger") and "no reread to offer" in why:
             out.append({"kind": "outline_reread", "college": name, "source": "Course outlines (SLOs and objectives)",
-                        "reason": "SLOs are loaded with courses left, and " + why.split("no reread to offer: ", 1)[-1],
+                        # "Loaded" only where the live count holds an SLO: a load receipt can name a college for a
+                        # misfiled row alone (S770: SBCC, one Bakersfield course filed under it, 0 live).
+                        "reason": ("SLOs are loaded with courses left, and " if r.get("have") else
+                                   "no SLO is on an Active-program course yet (a load receipt names it), and ")
+                                  + why.split("no reread to offer: ", 1)[-1],
                         "found_on": cdates.get(name), "frees": {"n": r.get("gap") or 0, "what": "courses"},
                         "from": "scripts/next_slo_colleges.py over kb/status/commons_data.json"})
     out.extend(outline_rows(kb))

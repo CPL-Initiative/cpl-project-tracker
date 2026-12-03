@@ -256,9 +256,10 @@ The safety nets every data write carries:
 - **The morning brief lists any change to people's saves** (a guarded update or delete of a person's or college's
   row), with its receipt and undo line.
 
-**Where each net runs (Sam, S760, 2026-12-01).** The merge bot reads no SQL. `scripts/cobix_merge.py` leaves alone
-any PR that touches `kb/migrations/` (the `.apply` pointer, a rollback file, or a rename out of there), and a session
-merges it by hand once `test` is green and COBIx's `Verdict: No blockers on <head>` is on it. The nets run where the
+**Where each net runs (Sam, S760, 2026-12-01; the merge, Sam, 2026-12-03, 12:59 PM PT).** The merge bot reads no SQL.
+COBIx's review reads it: `scripts/cobix_merge.py` merges a PR that touches `kb/migrations/` (the `.apply` pointer, a
+rollback file, or a rename out of there) like any other, once `test` is green and COBIx's
+`Verdict: No blockers on <head>` is on it. No person or session merges it; this replaces S760's hand merge. The nets run where the
 migration applies, in `scripts/supabase_migrate.py`, the step `supabase-migrate.yml` runs (#4045): one transaction,
 the affected rows backed up first, and a rollback when the rows touched differ from the declared count or the
 migration drops or truncates a table. A migration that writes rows names each table and its count in a
@@ -297,7 +298,7 @@ generated file that starts appearing in most PRs joins this list the same way.
 cobi-cto comment, and leaves a PR whose mergeable state GitHub still reads as unknown for the next sweep. A session
 does not merge a tracker PR (no `gh api -X PUT .../pulls/N/merge`; it would race the sweep). It posts "Ready for
 COBIx review on <head SHA>" once `test` passes on its head, and names to Sam a cleared PR the workflow holds by design:
-one under `kb/migrations/`, one with funding figures for colleges, or one labeled `hold`. The session-side merge
+one with funding figures for colleges or one labeled `hold` (a migration PR merges on COBIx's No blockers, Sam, 12:59 PM PT). The session-side merge
 permission (#4133, closed) is not needed; if the workflow is down, a person presses Merge.
 
 The ask, in session 2026-12-01 (S759): *"let's get the tracker out of the test-and-restart loop. COBIx now reviews

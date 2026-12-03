@@ -72,6 +72,9 @@ DERIVED = [
     {"id": "no_slos_link", "letter": "J", "title": "COR source known, no course SLOs on Active-program courses",
      "next": "Read the source where it prints SLOs; where the census says it prints none, it stays here until a COR that does is found.",
      "defined": "The registry holds a course outline link and no SLOs are loaded on the college's Active-program courses."},
+    {"id": "source_found", "letter": "M", "title": "COR source found, not loaded",
+     "next": "The nightly SLO read builds the site's course index and loads what its outlines print; a hand-over or a load moves it on.",
+     "defined": "The course outline census found a public outline site, the registry holds no course outline link, and no SLOs are loaded on the college's Active-program courses."},
     {"id": "none_found", "letter": "I", "title": "No COR source found yet",
      "next": "COBI scouts each college for a public COR. Hand over a COR file or link if you have one.",
      "defined": "No course outline link in the registry and no SLOs loaded on the college's Active-program courses."},
@@ -226,6 +229,13 @@ def status(root: str, colleges: list, live: dict, outcomes: dict | None = None, 
             if outline == "outline" or (c.get("slo_queue") or {}).get("state") == "none":
                 row["note"] = "The census or a read recorded that its public view prints no SLOs."
             gi["no_slos_link"]["colleges"].append(row)
+        elif access == "public" and cen.get("cor_url") and outline not in (None, "none_found", "not_probed"):
+            # The census marks the source public: counted as found, never as none_found (S770: Butte's
+            # butte.curriqunet.com sat in none_found until a hand-over or a load).
+            row["url"] = cen.get("cor_url")
+            if cen.get("slo_check") == "objectives_heading":
+                row["note"] = "Its outline report prints objectives under an Objectives heading and no SLOs."
+            gi["source_found"]["colleges"].append(row)
         else:
             gi["none_found"]["colleges"].append(row)
     proposed.sort(key=lambda r: r["college"])

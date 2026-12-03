@@ -3,8 +3,8 @@
 
 Guards: a PR merges only on a green `test` and the newest cobi-cto <!-- cobix --> "No blockers" naming its head, or a
 head it only merged main into; a later comment with blockers, another login, an unmarked comment or a named SHA the
-PR's own files moved past all hold it; any file under kb/migrations/ (a hand merge), a `hold` label and a red main (without `fixes-main`) hold
-it; and the workflow merges only with MERGE_BOT_TOKEN, triggers only on cobi-cto's comments, and runs main's code.
+PR's own files moved past all hold it; a `hold` label and a red main (without `fixes-main`) hold
+it; a migration PR merges on No blockers like any other; and the workflow merges only with MERGE_BOT_TOKEN, triggers only on cobi-cto's comments, and runs main's code.
 """
 import os
 import re
@@ -61,8 +61,8 @@ check("holds: the verdict names a commit the head's own change moved past", not 
 check("holds: the verdict names a SHA that is not one of the PR's commits",
       not d(comments=[C(V("c" * 40))], carried=lambda s: True)[0])
 check("holds: a head in another repository", not d(pr=PR(head={"sha": H, "repo": {"full_name": "x/y"}}))[0])
-# Sam, S760 (2026-12-01): the bot reads no SQL. Any PR touching kb/migrations/ is merged by hand after COBIx's
-# No blockers; the safety nets run in scripts/supabase_migrate.py at apply (#4045).
+# Sam, 2026-12-03, 12:59 PM PT: a PR touching kb/migrations/ merges once COBIx has read the SQL and posted No blockers
+# on its head; no person or session merges it. The bot reads no SQL; the nets run at apply (#4045).
 SQL = lambda name, body: {"filename": name, "status": "added", "patch": "\n".join("+" + l for l in body.split("\n"))}  # noqa: E731
 for label, f in (("the .apply pointer alone", {"filename": "kb/migrations/.apply", "status": "modified", "patch": "+file=x.sql"}),
                  ("a migration with its nets", SQL("kb/migrations/x.sql", "-- declared-rows: 3\ndelete from t where id in (1,2,3);")),
@@ -70,7 +70,9 @@ for label, f in (("the .apply pointer alone", {"filename": "kb/migrations/.apply
                  ("a .sql file GitHub shows no patch for", {"filename": "kb/migrations/big.sql", "status": "added"}),
                  ("a file renamed out of kb/migrations/", {"filename": "kb/x.sql", "previous_filename": "kb/migrations/x.sql", "status": "renamed"})):
     got = d(files=[f])
-    check("leaves a migration PR for a hand merge: %s" % label, not got[0] and "by hand" in got[1], got)
+    check("merges a migration PR on No blockers: %s" % label, got[0] and "by hand" not in got[1], got)
+    check("holds a migration PR without No blockers on its head: %s" % label,
+          not d(files=[f], comments=[C(V(OLD))])[0])
 check("the bot reads no SQL: a statement outside kb/migrations/ is not its business",
       d(files=[SQL("scripts/x.sql", "drop table x;")])[0] and not hasattr(M, "HARD_STOP") and not hasattr(M, "held_write"))
 check("holds: funding figures published to colleges (the label, or the public funding pages)",
@@ -139,7 +141,7 @@ with tempfile.TemporaryDirectory() as tmp:
     FAKE["repos/R/pulls/8"] = dict(FAKE["repos/R/pulls/7"], number=8)
     for k in ("issues/%d/comments", "pulls/%d/reviews", "pulls/%d/commits"):
         FAKE["repos/R/" + (k % 8) + "?per_page=100&page=1"] = FAKE["repos/R/" + (k % 7) + "?per_page=100&page=1"]
-    FAKE["repos/R/pulls/8/files?per_page=100&page=1"] = [{"filename": "kb/migrations/.apply", "status": "modified", "patch": "+file=x.sql"}]
+    FAKE["repos/R/pulls/8/files?per_page=100&page=1"] = [{"filename": "cpl_funding_public.html", "status": "modified", "patch": "+x"}]
     json.dump(FAKE, open(fx, "w"))
     gh_bin = os.path.join(tmp, "gh")
     with open(gh_bin, "w") as g:
@@ -155,8 +157,8 @@ with tempfile.TemporaryDirectory() as tmp:
     r = subprocess.run([sys.executable, os.path.join(HERE, "..", "scripts", "cobix_merge.py"), "R", "--dry"],
                        capture_output=True, text=True, env=env)
     sent = [json.loads(l) for l in open(log)] if os.path.exists(log) else []
-    check("the script runs end to end as a subprocess, dry: #7 would merge, #8 (a migration) is left for a hand merge",
-          r.returncode == 0 and "#7 would merge" in r.stdout and "#8 left alone" in r.stdout and "by hand" in r.stdout
+    check("the script runs end to end as a subprocess, dry: #7 would merge, #8 (funding for colleges) is left for Sam",
+          r.returncode == 0 and "#7 would merge" in r.stdout and "#8 left alone" in r.stdout and "wait for Sam" in r.stdout
           and "not decided" not in r.stdout, (r.returncode, r.stdout, r.stderr[-300:]))
     check("the dry run sends no write: every gh call is a GET", sent and not any("-X" in a for a in sent), sent[-3:])
 
