@@ -71,6 +71,13 @@ under 10 reads `<10`; buttons open the college's MAP landing page (`reference_da
 107, 108). The full record: [`library_lessons.md`](../../library_lessons.md), *Moved from the lane (S683 Library side
 job)*.
 
+**Adult Ed CPL Starting Points' *Send a student* now names the card's exhibit (S766, 2026-12-03; COBIx found the bare
+link on main and live MAP, Dec 2).** Both *Get credit at* and *Credit at this college* build the link with
+`studentUrl(landing, MAP ID)`, the MAP ID of the exhibit the chip opens (shared builders included); 253 of the 255
+credit rows carry `?Exhibit=`, and Cerro Coso and Canyons read *CPL page not on file*. Request Quick Adopt is unchanged.
+MAP's side is two hunt rows for Pedro: the `?Exhibit=` course search runs past 60 s, and the landing page takes no
+course parameter (`hunt-library-map-landing-*` in `kb/reference/area_hunt_seeds.json`).
+
 **LIVE (#3909, S744): a Library button opens the landing page on its exhibit** (`?Exhibit=<MAP ID>`): moved verbatim to [`docs/library_lessons.md`](../../library_lessons.md), *Moved from the lane (S753 checkpoint)*.
 
 **The Cable Splicer flyer waits on Sam's press** (`cable-splicer-cpl-opportunities-mwmo31a1`, Apprenticeship Sprint, for
