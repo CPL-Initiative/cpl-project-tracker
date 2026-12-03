@@ -1,14 +1,14 @@
 {
  "about": "The CPL Commons Priority List as data, written by scripts/build_priority_items.js from the page's own code (commons_front.js jobItems, jobNote, jobStates, nextNeed, jobActs) over the committed files, on main after each merge. items is the list in the page's order; card_items holds one entry per Commons card short of 100 percent, off the list. No live read: live_overlay names what the page adds in a browser.",
- "generated_at": "2026-12-03T13:53:33Z",
- "head": "c0cf063a2c90a1145099b5721d92be6b69c0c533",
+ "generated_at": "2026-12-03T14:07:18Z",
+ "head": "50e80dee8cd292b2b3bea7c97af531ac9a2262b2",
  "items": [
   {
    "id": "cor",
    "name": "Course outlines (COR): no source found yet",
    "pillar": "Collect",
    "wave": false,
-   "card": "colleges",
+   "card": "bar/catalogs",
    "metric": "23 colleges",
    "n": 23,
    "to": "#collect/outlines-blocked",
@@ -45,7 +45,7 @@
    "name": "Colleges whose course outlines are stuck",
    "pillar": "Collect",
    "wave": false,
-   "card": "colleges",
+   "card": "bar/outlines",
    "metric": "4 colleges",
    "n": 4,
    "to": "#collect/outlines_stuck",
@@ -82,7 +82,7 @@
    "name": "Sources COBI cannot read",
    "pillar": "Collect",
    "wave": false,
-   "card": "colleges",
+   "card": "bar/sources",
    "metric": "265 sources; reading them frees 47,794 courses; 6 due for a recheck (3 programs unlanded branch, 1 outline sites with no reread to offer, 1 programs old edition, 1 programs read failed); 5 whose recheck passed with no outcome recorded, each with its cause, now set for Dec 9 (3 outline reads with a fault, 2 outline sites held by a verdict)",
    "n": 265,
    "to": "#collect/hunts",
@@ -119,7 +119,7 @@
    "name": "Active programs not collected yet",
    "pillar": "Collect",
    "wave": false,
-   "card": "programs",
+   "card": "bar/programs",
    "metric": "1,663 of 19,569 Active programs",
    "n": 1663,
    "to": "#program-requirements/list",
@@ -151,7 +151,7 @@
    "name": "Catalog reader: colleges the top fix reaches",
    "pillar": "Collect",
    "wave": false,
-   "card": "colleges",
+   "card": "bar/catalogs",
    "metric": "107 colleges",
    "n": 107,
    "to": "#collect/fix_reader_page_search",
@@ -183,7 +183,7 @@
    "name": "Term reports: Spring 2026, Spring 2025, Fall 2024",
    "pillar": "Collect",
    "wave": false,
-   "card": "courses-data",
+   "card": "bar/outlines",
    "metric": "3 terms wanted",
    "n": 3,
    "to": "#commons/jobs/6",
@@ -414,186 +414,6 @@
   }
  ],
  "card_items": [
-  {
-   "card": "colleges",
-   "goal": "Every college's current catalog and any addendums collected, read and unblocked, with a refresh procedure on a schedule, recommended connection improvements, and a known course outline source.",
-   "lines": [
-    {
-     "label": "Catalogs collected",
-     "metric": "catalogs_collected",
-     "n": 118,
-     "of": 118,
-     "value": "118 of 118 colleges",
-     "met": true
-    },
-    {
-     "label": "Catalogs read in full",
-     "metric": "catalogs_read_in_full",
-     "n": 2,
-     "of": 118,
-     "value": "2 of 118 colleges and campuses, every program in the college’s count read",
-     "met": false
-    },
-    {
-     "label": "Catalogs blocked",
-     "metric": "catalogs_blocked",
-     "n": 0,
-     "of": null,
-     "value": "0 colleges",
-     "met": true
-    },
-    {
-     "label": "Course outline source known",
-     "metric": "outline_sources",
-     "n": 95,
-     "of": 118,
-     "value": "95 of 118 colleges",
-     "met": false
-    },
-    {
-     "label": "Addendums collected",
-     "metric": null,
-     "value": "not measured yet",
-     "met": false
-    },
-    {
-     "label": "Refresh procedure on a schedule",
-     "metric": null,
-     "value": "not measured yet",
-     "met": false
-    },
-    {
-     "label": "Recommended connection improvements",
-     "metric": null,
-     "value": "not measured yet",
-     "met": false
-    }
-   ],
-   "open": [
-    "Catalogs read in full",
-    "Course outline source known",
-    "Addendums collected",
-    "Refresh procedure on a schedule",
-    "Recommended connection improvements"
-   ],
-   "jobs": [
-    "cor",
-    "stuck",
-    "hunts",
-    "topfix"
-   ],
-   "pillars": {
-    "Collect": "needs action",
-    "Curate": "waits on Collect",
-    "Connect": "waits on Collect"
-   },
-   "owner_bot": {
-    "area": "Programs",
-    "id": "445013ca-40b6-4029-b430-82a2336a24ea",
-    "held": false
-   }
-  },
-  {
-   "card": "programs",
-   "goal": "Every Active program complete, or collected with a named gap and a confidence score, plus recommended connection improvements.",
-   "lines": [
-    {
-     "label": "Complete or collected with a named gap",
-     "metric": "programs_collected",
-     "n": 17906,
-     "of": 19569,
-     "value": "17906 of 19569 Active programs in current catalogs",
-     "met": false
-    },
-    {
-     "label": "Neither yet",
-     "metric": "programs_neither",
-     "n": 1663,
-     "of": 19569,
-     "value": "1663 of 19569 Active programs in current catalogs",
-     "met": false
-    },
-    {
-     "label": "Confidence score on each collected program",
-     "metric": null,
-     "value": "not measured yet",
-     "met": false
-    },
-    {
-     "label": "Recommended connection improvements",
-     "metric": null,
-     "value": "not measured yet",
-     "met": false
-    }
-   ],
-   "open": [
-    "Complete or collected with a named gap",
-    "Neither yet",
-    "Confidence score on each collected program",
-    "Recommended connection improvements"
-   ],
-   "jobs": [
-    "programs"
-   ],
-   "pillars": {
-    "Collect": "needs action",
-    "Curate": "waits on Collect",
-    "Connect": "waits on Collect"
-   },
-   "owner_bot": {
-    "area": "Programs",
-    "id": "445013ca-40b6-4029-b430-82a2336a24ea",
-    "held": false
-   }
-  },
-  {
-   "card": "courses-data",
-   "goal": "Every course in an Active program has its SLOs and objectives loaded, or a visible hunt row with its reason, owner and recheck date.",
-   "lines": [
-    {
-     "label": "SLOs loaded",
-     "metric": "slo_courses",
-     "n": 37281,
-     "of": 88736,
-     "value": "37281 of 88736 courses in Active programs",
-     "met": false
-    },
-    {
-     "label": "Objectives loaded",
-     "metric": "objective_courses",
-     "n": 29901,
-     "of": 88736,
-     "value": "29901 of 88736 courses in Active programs",
-     "met": false
-    },
-    {
-     "label": "Hunt rows for course outlines",
-     "metric": "course_hunt_rows",
-     "n": 116,
-     "of": null,
-     "value": "116 rows",
-     "met": false
-    }
-   ],
-   "open": [
-    "SLOs loaded",
-    "Objectives loaded",
-    "Hunt rows for course outlines"
-   ],
-   "jobs": [
-    "terms"
-   ],
-   "pillars": {
-    "Collect": "needs action",
-    "Curate": "waits on Collect",
-    "Connect": "waits on Collect"
-   },
-   "owner_bot": {
-    "area": "Courses",
-    "id": "443424f4-5f22-4634-ab4f-f050d97d910b",
-    "held": false
-   }
-  },
   {
    "card": "subjects",
    "goal": "Every local code has its college title and a common code at 90 or better, and no course is held for want of a code.",
@@ -1020,6 +840,185 @@
     "id": "206b3b09-7d88-4a6f-8358-4023903cc933",
     "held": false,
     "sweep": false
+   }
+  },
+  {
+   "card": "bar/catalogs",
+   "goal": "Every college's current catalog and any addendums collected, read and unblocked, with a refresh procedure on a schedule, recommended connection improvements, and a known course outline source.",
+   "lines": [
+    {
+     "label": "Catalogs collected",
+     "metric": "catalogs_collected",
+     "n": 118,
+     "of": 118,
+     "value": "118 of 118 colleges",
+     "met": true
+    },
+    {
+     "label": "Catalogs read in full",
+     "metric": "catalogs_read_in_full",
+     "n": 2,
+     "of": 118,
+     "value": "2 of 118 colleges and campuses, every program in the college’s count read",
+     "met": false
+    },
+    {
+     "label": "Catalogs blocked",
+     "metric": "catalogs_blocked",
+     "n": 0,
+     "of": null,
+     "value": "0 colleges",
+     "met": true
+    },
+    {
+     "label": "Course outline source known",
+     "metric": "outline_sources",
+     "n": 95,
+     "of": 118,
+     "value": "95 of 118 colleges",
+     "met": false
+    },
+    {
+     "label": "Addendums collected",
+     "metric": null,
+     "value": "not measured yet",
+     "met": false
+    },
+    {
+     "label": "Refresh procedure on a schedule",
+     "metric": null,
+     "value": "not measured yet",
+     "met": false
+    },
+    {
+     "label": "Recommended connection improvements",
+     "metric": null,
+     "value": "not measured yet",
+     "met": false
+    }
+   ],
+   "open": [
+    "Catalogs read in full",
+    "Course outline source known",
+    "Addendums collected",
+    "Refresh procedure on a schedule",
+    "Recommended connection improvements"
+   ],
+   "jobs": [
+    "cor",
+    "topfix"
+   ],
+   "pillars": {
+    "Collect": "needs action",
+    "Curate": "waits on Collect",
+    "Connect": "waits on Collect"
+   },
+   "owner_bot": {
+    "area": "Programs",
+    "id": "445013ca-40b6-4029-b430-82a2336a24ea",
+    "held": false
+   }
+  },
+  {
+   "card": "bar/programs",
+   "goal": "Every Active program complete, or collected with a named gap and a confidence score, plus recommended connection improvements.",
+   "lines": [
+    {
+     "label": "Complete or collected with a named gap",
+     "metric": "programs_collected",
+     "n": 17906,
+     "of": 19569,
+     "value": "17906 of 19569 Active programs in current catalogs",
+     "met": false
+    },
+    {
+     "label": "Neither yet",
+     "metric": "programs_neither",
+     "n": 1663,
+     "of": 19569,
+     "value": "1663 of 19569 Active programs in current catalogs",
+     "met": false
+    },
+    {
+     "label": "Confidence score on each collected program",
+     "metric": null,
+     "value": "not measured yet",
+     "met": false
+    },
+    {
+     "label": "Recommended connection improvements",
+     "metric": null,
+     "value": "not measured yet",
+     "met": false
+    }
+   ],
+   "open": [
+    "Complete or collected with a named gap",
+    "Neither yet",
+    "Confidence score on each collected program",
+    "Recommended connection improvements"
+   ],
+   "jobs": [
+    "programs"
+   ],
+   "pillars": {
+    "Collect": "needs action",
+    "Curate": "waits on Collect",
+    "Connect": "waits on Collect"
+   },
+   "owner_bot": {
+    "area": "Programs",
+    "id": "445013ca-40b6-4029-b430-82a2336a24ea",
+    "held": false
+   }
+  },
+  {
+   "card": "bar/outlines",
+   "goal": "Every course in an Active program has its SLOs and objectives loaded, or a visible hunt row with its reason, owner and recheck date.",
+   "lines": [
+    {
+     "label": "SLOs loaded",
+     "metric": "slo_courses",
+     "n": 37281,
+     "of": 88736,
+     "value": "37281 of 88736 courses in Active programs",
+     "met": false
+    },
+    {
+     "label": "Objectives loaded",
+     "metric": "objective_courses",
+     "n": 29901,
+     "of": 88736,
+     "value": "29901 of 88736 courses in Active programs",
+     "met": false
+    },
+    {
+     "label": "Hunt rows for course outlines",
+     "metric": "course_hunt_rows",
+     "n": 116,
+     "of": null,
+     "value": "116 rows",
+     "met": false
+    }
+   ],
+   "open": [
+    "SLOs loaded",
+    "Objectives loaded",
+    "Hunt rows for course outlines"
+   ],
+   "jobs": [
+    "stuck",
+    "terms"
+   ],
+   "pillars": {
+    "Collect": "needs action",
+    "Curate": "waits on Collect",
+    "Connect": "waits on Collect"
+   },
+   "owner_bot": {
+    "area": "Courses",
+    "id": "443424f4-5f22-4634-ab4f-f050d97d910b",
+    "held": false
    }
   }
  ]
