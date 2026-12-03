@@ -254,12 +254,38 @@
   "title": "Electrician Apprenticeship",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-associate-of-arts-summer-2018",
+   "title": "Electrician Apprenticeship Associate of Arts",
+   "h1": "Electrician Apprenticeship Associate of Arts",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2570,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-associate-of-arts-summer-2018",
+    "title": "Electrician Apprenticeship Associate of Arts",
+    "h1": "Electrician Apprenticeship Associate of Arts",
+    "awards": [
+     "aa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "02027",
@@ -557,12 +583,28 @@
   "title": "Liberal Arts",
   "award": "A.A. Degree",
   "shape": "degree",
-  "method": "not_found",
+  "method": "sitemap_page",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/liberal-arts-associate-of-arts-fall-2025",
+   "title": "Liberal Arts Associate of Arts",
+   "h1": "Liberal Arts Associate of Arts",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "aa",
+    "section_line": "liberal arts associate of arts",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 179,
-  "text_chars": 0
+  "text_chars": 2138,
+  "text_truncated": false
  },
  {
   "control_number": "09237",
@@ -1264,12 +1306,38 @@
   "title": "Welding",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/welding-certificate-of-achievement-summer-2019",
+   "title": "Welding Certificate of Achievement",
+   "h1": "Welding Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 2265,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/welding-certificate-of-achievement-summer-2019",
+    "title": "Welding Certificate of Achievement",
+    "h1": "Welding Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "20268",
@@ -3188,12 +3256,38 @@
   "title": "ASL Interpreter Training Program",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/asl-interpreter-training-program-certificate-of-achievement-summer-2019",
+   "title": "ASL Interpreter Training Program Certificate of Achievement",
+   "h1": "ASL Interpreter Training Program Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 3010,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/asl-interpreter-training-program-certificate-of-achievement-summer-2019",
+    "title": "ASL Interpreter Training Program Certificate of Achievement",
+    "h1": "ASL Interpreter Training Program Certificate of Achievement",
+    "awards": [
+     "coa"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "36716",
@@ -4268,12 +4362,38 @@
   "title": "Recruiting and Managing Employees",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/recruiting-and-managing-employees-certificate-of-completion-fall-2020",
+   "title": "Recruiting and Managing Employees Certificate of Completion",
+   "h1": "Recruiting and Managing Employees Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1530,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/recruiting-and-managing-employees-certificate-of-completion-fall-2020",
+    "title": "Recruiting and Managing Employees Certificate of Completion",
+    "h1": "Recruiting and Managing Employees Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "39560",
@@ -5256,12 +5376,38 @@
   "title": "Small Business Development",
   "award": "Noncredit program",
   "shape": "noncredit",
-  "method": "no_closed_list",
+  "method": "catalog_lookup",
   "coverage": 0.0,
   "codes_found": [],
-  "source": null,
+  "source": {
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/small-business-development-certificate-of-completion-summer-2022",
+   "title": "Small Business Development Certificate of Completion",
+   "h1": "Small Business Development Certificate of Completion",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0
+   },
+   "no_closed_list": true
+  },
   "listed": 0,
-  "text_chars": 0
+  "text_chars": 1386,
+  "text_truncated": false,
+  "catalog_lookup": {
+   "result": "found",
+   "page": {
+    "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/small-business-development-certificate-of-completion-summer-2022",
+    "title": "Small Business Development Certificate of Completion",
+    "h1": "Small Business Development Certificate of Completion",
+    "awards": [
+     "noncredit"
+    ],
+    "award": "named",
+    "title_share": 1.0,
+    "heading_share": 1.0
+   },
+   "self_test_score": 97
+  }
  },
  {
   "control_number": "42076",
@@ -6075,24 +6221,78 @@
   "title": "Sheet Metal Apprenticeship",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "APPRB671",
+   "APPRB6710",
+   "APPRB672",
+   "APPRB673",
+   "APPRB674",
+   "APPRB675",
+   "APPRB676",
+   "APPRB677",
+   "APPRB678",
+   "APPRB679"
+  ],
+  "source": {
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/sheet-metal-apprenticeship-certificate-of-achievement-spring-2024",
+   "title": "Sheet Metal Apprenticeship Certificate of Achievement",
+   "h1": "Sheet Metal Apprenticeship Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "sheet metal apprenticeship certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 10,
-  "text_chars": 0
+  "text_chars": 2651,
+  "text_truncated": false
  },
  {
   "control_number": "43365",
   "title": "Electrician Apprenticeship",
   "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
   "shape": "certificate",
-  "method": "not_found",
-  "coverage": 0.0,
-  "codes_found": [],
-  "source": null,
+  "method": "sitemap_page",
+  "coverage": 1.0,
+  "codes_found": [
+   "APPRB601",
+   "APPRB6010",
+   "APPRB602",
+   "APPRB603",
+   "APPRB604",
+   "APPRB605",
+   "APPRB606",
+   "APPRB607",
+   "APPRB608",
+   "APPRB609"
+  ],
+  "source": {
+   "url": "https://bakersfield.elumenapp.com/catalog/2026-2027-Catalog/program/electrician-apprenticeship-certificate-of-achievement-spring-2024",
+   "title": "Electrician Apprenticeship Certificate of Achievement",
+   "h1": "Electrician Apprenticeship Certificate of Achievement",
+   "text_from": "innerText",
+   "label": {
+    "award": 1,
+    "title": 1.0,
+    "section": "coa",
+    "section_line": "electrician apprenticeship certificate of achievement",
+    "section_fit": 1.0,
+    "exact": 0
+   },
+   "pinned": true,
+   "round": "item1-2026-12-02"
+  },
   "listed": 10,
-  "text_chars": 0
+  "text_chars": 2796,
+  "text_truncated": false
  },
  {
   "control_number": "43434",
