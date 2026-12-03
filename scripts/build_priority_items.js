@@ -93,7 +93,7 @@ function goalLine(F, M, line) {
 
 function cardOwner(bots, key) {
   const b = (bots.bots || []).find((x) => (x.cards || []).indexOf(key) >= 0);
-  if (b) return { area: b.area, id: b.id, held: false };
+  if (b) return (b.no_sweep_cards || []).indexOf(key) >= 0 ? { area: b.area, id: b.id, held: false, sweep: false } : { area: b.area, id: b.id, held: false };
   const h = (bots.held_cards || {})[key];
   if (h) {
     const p = (bots.bots || []).find((x) => x.area === h.proposed);

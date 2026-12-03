@@ -95,6 +95,11 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
     || (!owners(k).length && held[k] && held[k].reason && BOTS.bots.some((b) => b.area === held[k].proposed))), cardKeys.filter((k) => owners(k).length !== 1 && !held[k]));
   check("(I5) no card is owned twice, nor both owned and held", cardKeys.every((k) => owners(k).length <= 1 && !(owners(k).length && held[k])));
   check("(I5) every bot carries a card list", BOTS.bots.every((b) => Array.isArray(b.cards)));
+  /* A card's jobs belong to the card's owner, or that owner assists on them (COBIx on #4100, 2026-12-03: the Credentials
+     card's one job, skills, was still swept by Exhibits). */
+  const jobOff = Object.keys(F.JOB_CARD).filter((j) => { const o = owners(F.JOB_CARD[j])[0]; return o && (o.jobs || []).indexOf(j) < 0 && (o.assists || []).indexOf(j) < 0; });
+  check("(I5) ⭐ each card's jobs are owned or assisted by the card's owner", jobOff.length === 0, jobOff);
+  check("(I5) skills is the Credentials bot's job (Sam, 2026-12-02, 8:16 PM PT)", BOTS.bots.some((b) => b.area === "Credentials" && (b.jobs || []).indexOf("skills") >= 0));
   check("(I5) the Viz and Connect bots are on the list", ["Viz", "Connect"].every((a) => BOTS.bots.some((b) => b.area === a)));
   check("(I5) no job is owned by two bots", jobKeys.every((k) => BOTS.bots.filter((b) => (b.jobs || []).indexOf(k) >= 0).length <= 1));
   check("(I5) the bots file's every id is a UUID", BOTS.bots.every((b) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(b.id)));
@@ -104,6 +109,7 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
     && items.every((x) => !("goal" in x)));
   check("(I6) one card item per card short of 100 percent, each naming what is open", doc.card_items.every((c) => goals[c.card] && c.open.length > 0 && c.lines.some((l) => !l.met))
     && new Set(doc.card_items.map((c) => c.card)).size === doc.card_items.length);
+  check("(I6) the Plan card is a roll-up no sweep wakes: its owner reads sweep false", doc.card_items.every((c) => c.card !== "plan" || (c.owner_bot && c.owner_bot.sweep === false)), doc.card_items.map((c) => c.card));
   check("(I6) a held card's item says it is held", doc.card_items.every((c) => !held[c.card] || (c.owner_bot && c.owner_bot.held === true && c.owner_bot.reason)));
   check("(I6) a line not measured yet is never counted as met", doc.card_items.every((c) => c.lines.every((l) => l.value !== F.NOT_MEASURED || !l.met)));
   check("(I6) generated_at is UTC with a Z, and head is the commit given", /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(doc.generated_at) && doc.head === "0123456789abcdef0123456789abcdef01234567");
