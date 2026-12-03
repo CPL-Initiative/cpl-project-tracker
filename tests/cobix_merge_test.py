@@ -95,10 +95,24 @@ _js = open(os.path.join(HERE, "..", ".github", "workflows", "js-tests.yml"), enc
 _lints = _js[_js.index("\n  lints:"):]
 _m = _re.search(r"matrix:\s*\n\s*shard: \[([\d, ]+)\]", _lints)
 check("LINT_SHARDS is js-tests.yml's lints matrix", _m and len(_m.group(1).split(",")) == M.LINT_SHARDS, _m and _m.group(1))
-check("holds: a draft, a closed PR, another base, or GitHub reading it blocked, dirty or behind",
+check("holds: a draft, a closed PR, another base, or GitHub reading it blocked or dirty",
       not any(d(pr=PR(**k))[0] for k in ({"draft": True}, {"state": "closed"}, {"base": {"ref": "x", "repo": REPO}},
-                                          {"mergeable_state": "blocked"}, {"mergeable_state": "dirty"},
-                                          {"mergeable_state": "behind"})))
+                                          {"mergeable_state": "blocked"}, {"mergeable_state": "dirty"})))
+# Sam, 2026-12-03, 5:30 AM PT: "Merge cleared PRs as they stand ... Don't merge main into it first."
+check("merges on behind: a cleared PR is not brought up to date first", d(pr=PR(mergeable_state="behind"))[0])
+# Sam, 2026-12-03, 5:23 AM PT: the verdict carries over a head whose later commits only rebuilt generated status files.
+import pr_change_same as P  # noqa: E402
+_own = [{"filename": "kb/x.py", "status": "modified", "sha": "1" * 40}]
+_gen = lambda sha: [{"filename": n, "status": "modified", "sha": sha} for n in (  # noqa: E731
+    "kb/status/commons_data.json", "kb/status/commons_data_programs/p1.json", "kb/status/priority_items.json",
+    "kb/status/collect_hunts.json")]
+check("carry-over ignores the generated status files: same own diff, generated files rebuilt or added",
+      P.same(_own, _own + _gen("2" * 40)) and P.same(_own + _gen("3" * 40), _own + _gen("4" * 40)))
+check("carry-over still reads a change to the PR's own files, or a file renamed into a generated path, as different",
+      not P.same(_own, [dict(_own[0], sha="5" * 40)] + _gen("2" * 40))
+      and not P.same(_own, _own + [{"filename": "kb/status/collect_hunts.json", "previous_filename": "kb/y.json",
+                                     "status": "renamed", "sha": "6" * 40}])
+      and not P.same(_gen("2" * 40), _gen("3" * 40)))
 check("merges on unstable (a non-required check red)", d(pr=PR(mergeable_state="unstable"))[0])
 
 # COBIx on #4043 (re-review, blocker 1): run() and main() end to end with `gh` stubbed, so a missing helper fails here.

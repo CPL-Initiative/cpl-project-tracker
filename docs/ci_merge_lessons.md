@@ -105,7 +105,9 @@ check read GitHub's `cancelled` conclusion and could stall merges. The main-buil
   removes the conflict instead of re-running the rebuild round per PR
   ([`methodology-chain-prs-when-every-merge-conflicts-a-generated-file`](kb-notes/methodology-chain-prs-when-every-merge-conflicts-a-generated-file.md), *S760*).
 - **A COBIx verdict carries over only a pure merge of main.** A merge that also rebuilds a generated file changes the
-  diff, so it needs a fresh verdict (COBIx said so on #4037).
+  diff, so it needs a fresh verdict (COBIx said so on #4037). *Superseded (Sam, 2026-12-03, 5:23 AM PT): the
+  verdict also carries over commits that only rebuild the generated status files, and no PR commits those files now
+  ([`branch_policy`](reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)).*
 - **An in-process stub of a module function hides its deletion.** #4043's tests stubbed `gh()` and `pages()` in
   process, so deleting them left the suite green. Run the script as a subprocess with a fake `gh` on `PATH`; the
   end-to-end dry-run test failed under the mutation that deletes them.

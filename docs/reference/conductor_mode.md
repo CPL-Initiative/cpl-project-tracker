@@ -102,8 +102,9 @@ at the top of each piece of work so Sam can change the dial before it runs.
   copy it), and run the `consult-doctrine` skill before stating a count the plan acts on.
 - Limits in every brief: no Supabase MCP calls (the worker sends SQL to the conductor); no paid run, dispatch, merge,
   PR subscription or empty commit; `git add`, then `CPL_VAULT_ROOT=/home/user/CPLBrain bash
-  scripts/check_generated.sh`, read its last line, then commit; when `main` moves under an open PR, merge `main` (a
-  merge commit) and regenerate generated files with their tools; a PR that changes a builder of a committed file runs
+  scripts/check_generated.sh`, read its last line, then commit; when `main` moves under an open PR, leave it: merge
+  `main` (a merge commit, pushed once) only on a real conflict (GitHub reads it `dirty`), never into a cleared PR, and
+  never rebuild or commit a generated status file in the PR (Sam, 2026-12-03); a PR that changes a builder of a committed file runs
   the builder (`docs/kb-notes/methodology-a-pr-that-changes-a-builder-runs-the-builder.md`); a clone of
   `cpl-project-tracker` is `git clone --filter=blob:none` (or `--depth=1` without history), never a full clone.
 - The agent definitions in `.claude/agents/` carry the limits above, the trailer and footer and a report cap, so a
@@ -115,9 +116,11 @@ at the top of each piece of work so Sam can change the dial before it runs.
 
 ## Merging (`CLAUDE.md` Branch policy; `docs/reference/branch_policy.md`)
 
-- Every PR merges on a green `test` on the current head, `clean` or `unstable`: `update_pull_request` with
+- Every PR merges on a green `test` on the current head, `clean`, `unstable` or `behind`: `update_pull_request` with
   `draft: false`, poll `get_check_runs` on the current head sha until `test` succeeds, then `merge_pull_request`
-  (squash). Never `enable_pr_auto_merge` (with no required check it merges at once). Never act on a wake's sha. A head
+  (squash) as soon as COBIx's No blockers names the head or carries over to it. Merge cleared PRs as they stand, in
+  arrival order: no main merge first, no push to a cleared PR, no cap on open PRs (Sam, 2026-12-03, 5:23 and 5:30 AM
+  PT; [`branch_policy`](branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)). Never `enable_pr_auto_merge` (with no required check it merges at once). Never act on a wake's sha. A head
   that is a `Receipt: supabase migrate` commit has no checks: push the next real change, never an empty commit.
 - A PR that writes shared data or changes an apply (an `*-apply.yml` workflow, its script, or a file under
   `kb/migrations/.apply`) gets a review of at most 9 agents: independent readers by dimension, then a second reader who
@@ -147,7 +150,7 @@ at the top of each piece of work so Sam can change the dial before it runs.
   `p-one-pending-run-per-branch-s714`, where Cosumnes River's read was canceled before it ran).
 - Dispatch with `actions_run_trigger` (ref `main`, the inputs its `workflow_dispatch` names), read the run with
   `actions_get`, pull its receipt, and confirm with one aggregate live count before telling COBIx or Sam it landed.
-*Superseded in part (Sam, 2026-12-01, 5:17 AM PT): only funding figures for colleges still wait for Sam; a migration apply and a delete merge on the check behind the safety nets ([`branch_policy`](branch_policy.md#data-writes-the-safety-nets-sam-2026-12-01)).*
+*Superseded in part (Sam, 2026-12-01, 5:17 AM PT): only funding figures for colleges still wait for Sam; a migration apply and a delete merge on the check behind the safety nets ([`branch_policy`](branch_policy.md#data-writes-the-safety-nets-sam-2026-12-01)). And (Sam, 2026-12-03): the verdict carries over a head that only merged main or rebuilt generated status files, a cleared PR merges as it stands, and a load, a COR wave's included, runs after the merge, never on the PR branch ([`branch_policy`](branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)).*
 
 - Every tracker PR may merge on a green `test` plus COBIx's check (a `cobi-cto` comment containing `<!-- cobix -->`,
   "No blockers", and the current head SHA; Sam, 2026-11-30, 1:55 PM PT, confirmed in session, the afternoon of 2026-11-30). An
@@ -446,7 +449,9 @@ writer per file.
   boundary readings and a precision count now go in before the second read.
 - **Over the PR cap:** at 11:38Z the run held six open PRs against three; `piles` built on a local branch and opened
   none until the count dropped. Records PRs merge one at a time, each sending the next back to merge `main`, about 25
-  minutes of CI each (`p-records-prs-merge-one-at-a-time-s703`).
+  minutes of CI each (`p-records-prs-merge-one-at-a-time-s703`). *Superseded 2026-12-03: no cap, no main merge
+  before a merge; a cleared PR merges as it stands
+  ([`branch_policy`](branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)).*
 - **A trial filed pages that print a staff name** (`p-lan-not-outcomes-only-filed-names-s703`): Peralta's host was not
   yet outcomes-only. The branch was scrubbed; the 30-day artifact waits on a person.
 - **A merge-commit head starts no page read** (`p-merge-head-push-starts-no-read-s703`), and **a global parser
@@ -471,7 +476,8 @@ only. No session was live at the start; it declared on draft #3639 at 13:17Z. No
   `tests/commons_data_status_build_test.py`.
 - **Every records PR rebuilds the Commons files, so two of them conflict** (`p-commons-files-conflict-between-prs-s697`).
   Merge one, merge `main` into the next, take `main`'s side and rerun both builders, `kb/_build_commons_status.py` and
-  `kb/_build_commons_data_status.py`.
+  `kb/_build_commons_data_status.py`. *Superseded: main builds the Commons files (2026-12-01) and the hunt rows
+  (2026-12-03); no PR commits them, so they no longer conflict.*
 - **A test pinned a college's old pages** (`f-s680-pin-test-pinned-old-pages-s697`): #3645 failed lints on the S680
   pin test once Cosumnes River's pin moved its pages; the test now expects the pin's page.
 - **Two writes never on one table at once** (`d-display-held-for-gaps-apply-s697`): the display build waited for the
@@ -944,7 +950,7 @@ started.
 - A data receipt written as a `do` block cost a round trip: the repo's Supabase guard refuses it. Write one plain statement whose writes hang on one guard CTE. The conductor passes a receipt's text through a tool call, so a receipt that embeds a page costs its length twice.
 - Free disk fell to 5.3 GB with four worktrees. Remove a worker's worktree the moment its PR merges.
 - Worked: resuming a finished worker for the next branch; workers posting their own answer to COBIx on the PR thread; COBIx's reviews arriving within minutes of each push; a free capture before the paid read (College of the Desert's first capture failed for a reason unrelated to the change, at no cost).
-- The afternoon (14:30Z to 16:20Z, Sam in session): three PRs that each regenerate the dependency map cost two extra sync rounds. Merge the first, then have the others merge `main` before their last test run.
+- The afternoon (14:30Z to 16:20Z, Sam in session): three PRs that each regenerate the dependency map cost two extra sync rounds. Merge the first, then have the others merge `main` before their last test run. (Superseded: the map is built on `main` since 2026-11-18, and a cleared PR merges as it stands since 2026-12-03.)
 - A review workflow of three or four agents found real faults in every PR it read after COBIx had cleared it: an inert leak, a key that could reach a committed file, a false privacy sentence. Run it on every view and every keyed job, whatever the diff's size.
 - A worker's TBA reason and COBIx's correction were both wrong about program outcomes until a reader opened a record. Check a claim about the data against a file.
 - A stale index in the shared checkout once held the pre-fix copies of two files. Never commit on a stop-hook's word without reading the staged diff.

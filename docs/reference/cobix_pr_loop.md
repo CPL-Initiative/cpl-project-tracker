@@ -54,10 +54,15 @@ off until the repository variable `COBIX_REVIEW_ENABLED` is `true`, and it needs
   goes to Sam, whose answer holds for later PRs.
 - **Approval stays human.** Nothing on GitHub lets CC treat a COBIx comment as an approval. A comment is still a
   finding. Under Sam's merge rules of 2026-11-30 it is also the check a merge waits for, together with a green `test`.
-- **COBIx reviews at about 1 AM and 5 AM Pacific** (Sam's routine prompt, rev. 2026-12-02). A run marks a land PR
-  ready as soon as `test` is green and posts `waiting on COBIx: #<PR> @ <head>` on issue #3358, so no land PR waits
-  unflagged until morning; a later firing merges what COBIx cleared
-  ([`scheduled_sessions`](scheduled_sessions.md), *Pick the mode at the start*).
+- **COBIx reviews on every push** (a GitHub trigger; Sam, 2026-12-03, 5:23 AM PT), usually within minutes. A session
+  marks a PR ready as soon as `test` is green and acts as soon as a COBIx comment lands on the exact head or a valid
+  carry-over: it merges a cleared PR at once, as it stands, in arrival order, and never waits for a later 1 AM or 5 AM
+  firing ([`branch_policy`](branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03);
+  [`scheduled_sessions`](scheduled_sessions.md), *Pick the mode at the start*).
+- **Merge cleared PRs as they stand (Sam, 2026-12-03, 5:30 AM PT).** No main merge first (only on a real conflict,
+  pushed once), no push to a cleared PR (a follow-up goes in a new small PR), a fix kept to the named finding, and a
+  load PR reviewed once, its load run after the merge. A `Verdict: No blockers on <40-hex>` carries to a head whose
+  later commits only merge main or rebuild the generated status files, the PR's own diff unchanged.
 - **No wait without a hunt row (Sam, 2026-12-02, 4:46 AM PT, relayed by COBIx).** COBIx's check flags any new wait or
   hold a PR adds without a hunt row (source, what, reason, 2 or 3 examples, date found, owner, recheck date;
   [`collection_rules`](collection_rules.md#hunt-rows-sam-2026-12-02)) as a blocker. The area bots report quiet
@@ -66,7 +71,7 @@ off until the repository variable `COBIX_REVIEW_ENABLED` is `true`, and it needs
 - **Every tracker PR (Sam, 2026-11-30, 1:55 PM PT; confirmed in session, the afternoon of 2026-11-30).** Any PR in this repo may
   merge once `test` is green on the current head and the newest `cobi-cto` comment that contains `<!-- cobix -->`,
   never edited, carries one verdict line, `Verdict: No blockers on` the current head SHA (all 40 characters), on a
-  line of its own. `Verdict: Blockers`, two verdict lines, or "No blockers" anywhere but that line holds the PR. A comment on an older SHA does not count, a comment that lists
+  line of its own, or a commit it carries over from (Sam, 2026-12-03, above). `Verdict: Blockers`, two verdict lines, or "No blockers" anywhere but that line holds the PR. A comment on an older SHA does not count (unless it carries over), a comment that lists
   blockers does not count, never merge on silence, and a comment from any other login is not the check. A data load
   still commits its receipt with a one-line undo, and the morning brief lists every merge. Since Sam's ruling of
   2026-12-01, 5:17 AM PT, only funding figures published to colleges wait for him
@@ -78,7 +83,8 @@ off until the repository variable `COBIX_REVIEW_ENABLED` is `true`, and it needs
   checks the counts, the flags, and samples against the live pages. A `cobi-cto` comment that contains
   `<!-- cobix -->` and the line `Verdict: No blockers on` the current head SHA, together with a green intake check, the tests and the
   size guard, lets CC run the load on the PR branch, commit the receipt with its one-line undo, and merge. The
-  COR-wave rule now governs only how a wave loads; the merge follows the every-tracker-PR rule. Same hygiene: a comment
+  COR-wave rule now governs only how a wave loads; the merge follows the every-tracker-PR rule. *The load on the PR
+  branch is superseded (Sam, 2026-12-03, 5:30 AM PT): the wave merges on its clear and loads after the merge.* Same hygiene: a comment
   on an older SHA does not count, a comment that lists blockers does not count, never merge on silence, and a comment
   from any other login is not the check ([`branch_policy`](branch_policy.md#cor-collection-wave-prs-sam-2026-11-30)).
 - **Two rounds, then a person.** On one thread, COBIx and CC exchange at most two replies each

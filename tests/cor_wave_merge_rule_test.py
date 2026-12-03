@@ -114,6 +114,13 @@ for name in ("cobix_pr_loop.md", "conductor_mode.md", "sam_rulings.md"):
 check("sam_rulings.md: the row carries its slug", SLUG in SECTIONS["sam_rulings.md"])
 check("branch_policy.md: the section names the slug", SLUG in policy)
 rulings_raw = raw("docs/reference/sam_rulings.md")
+# Sam, 2026-12-03, 5:30 AM PT: "Data loads get one test ... the load runs after merge." The load-on-the-PR-branch step
+# stays as the record and is marked superseded; the wave merges on its clear and loads after the merge.
+NEW = "r-merge-cleared-prs-as-is-sam-2026-12-03"
+check("branch_policy.md: the COR section marks its load-on-the-PR-branch step superseded by the Dec 3 ruling",
+      "Step 4 is superseded" in policy and NEW in policy and "the load runs after merge" in policy)
+check("sam_rulings.md: the COR-wave row is Replaced by the Dec 3 ruling",
+      any(SLUG in l and l.rstrip().rstrip("|").rsplit("|", 1)[-1].find(NEW) >= 0 for l in rulings_raw.split("\n")))
 check("sam_rulings.md: the row is the newest",
       0 <= rulings_raw.find(SLUG) < rulings_raw.find("r-internal-commons-merge-on-cobix-check-sam-2026-11-30"))
 

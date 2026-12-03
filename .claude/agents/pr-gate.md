@@ -35,5 +35,8 @@ mergeable: <state>
 advice: <one line: merge, wait for test, read the comment first, fix the failure, or merge main>
 ```
 
-The advice follows the repo's gate: merge only on `test` success on the current head and a state of clean or
-unstable, and only after the newest comments are read. Nothing else in the reply.
+The advice follows the repo's gate (Sam, 2026-12-03, 5:23 and 5:30 AM PT): merge on `test` success on the current
+head and a state of clean, unstable or behind, once the newest `cobi-cto` verdict names the head or carries over to it
+(the later commits only merged main or rebuilt generated status files), and only after the newest comments are read.
+Advise "merge main" only when the state is dirty; never for behind, and never into a cleared PR. Nothing else in the
+reply.

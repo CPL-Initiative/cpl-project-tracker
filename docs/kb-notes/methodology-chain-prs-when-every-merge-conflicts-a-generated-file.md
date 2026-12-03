@@ -90,6 +90,12 @@ it on main in a job that runs after each merge, and have the PR checks build it 
 4. **A PR already carrying the file restores `main`'s copy once,** then merges without conflicting. The merge that
    restores it changes the diff, so the reviewer's verdict on the earlier head does not carry over.
 
+**Superseded in part (Sam, 2026-12-03, 5:23 and 5:30 AM PT).** `kb/status/collect_hunts.json` joined the set, and the
+fix in steps 2 and 4 no longer merges main: it restores the copy main had at the branch point
+(`git reset -q "$(git merge-base origin/main HEAD)" -- <the files>`), and the verdict carries over commits that only
+merge main or rebuild these files. A cleared PR merges as it stands
+([`branch_policy`](../reference/branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)).
+
 The same move took the dependency map out of PRs on 2026-11-18. Any file that every PR of a kind rewrites, and that
 can be rebuilt from committed inputs, belongs on `main`.
 

@@ -62,9 +62,11 @@ handoffs that record the counts test it.
 takes the waiting Library briefs, Exhibits-tab rules, re-analysis requests, contacts harvest and credential harvest
 (steps 6 to 10), oldest first.
 
-**COBIx reviews at about 1 AM and 5 AM Pacific.** The run marks a land PR ready as soon as `test` is green and posts
-`waiting on COBIx: #<PR> @ <head>` on issue #3358 and in its handoff or night section. A land PR is never left
-unflagged until morning; a later firing merges what COBIx cleared.
+**COBIx reviews on every push (Sam, 2026-12-03, 5:23 AM PT).** The run marks a land PR ready as soon as `test` is
+green and acts as soon as a COBIx comment lands on the exact head or a valid carry-over: it merges a cleared PR at once,
+as it stands, in arrival order, and never waits for a later 1 AM or 5 AM firing. A land PR still open at the end of
+the run is named in its handoff or night section. A load PR is reviewed once and loads after its merge
+([`branch_policy`](branch_policy.md#ending-the-reviewmerge-loop-sam-2026-12-03)).
 
 **eLumen's guest sign-in (Sam, 2026-11-29, relayed by COBIx).** Sky may use eLumen's built-in guest sign-in as Sam's
 delegate, which replaces the no-guest rule of 2026-11-28 for Sky

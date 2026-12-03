@@ -13,7 +13,9 @@ name: Course outline census
 # It also runs a full census every Sunday about 2 AM PT on main, and on a manual
 # dispatch (Sam, 2026-12-02, 3:43 PM PT: the census had sat since Oct 12). The Collect
 # hunt rows key their recheck off the newest census (kb/_collect_hunts.py
-# next_census), so the commit carries the rebuilt kb/status/collect_hunts.json.
+# next_census), so a run on main carries the rebuilt kb/status/collect_hunts.json; a run on a
+# claude/** branch never commits it (Sam, 2026-12-03, 5:23 AM PT: "No PR commits a generated status
+# file"), and commons-data-main.yml rebuilds it on main after the merge.
 on:
   push:
     branches: ['claude/**']
@@ -90,8 +92,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 kb/_collect_hunts.py || echo "::warning::collect_hunts rebuild failed; the daily run rebuilds it"
-          git add kb/course_outline_census/ kb/status/collect_hunts.json
+          git add kb/course_outline_census/
+          if [ "${{ github.ref_name }}" = main ]; then
+            python3 kb/_collect_hunts.py || echo "::warning::collect_hunts rebuild failed; commons-data-main.yml rebuilds it"
+            git add kb/status/collect_hunts.json
+          fi
           if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
           git commit -m "Course outline census (run ${{ github.run_id }})"
           for i in 1 2 3 4; do
