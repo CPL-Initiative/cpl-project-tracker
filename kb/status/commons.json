@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "written_at": "2026-12-02T05:04:05Z",
+ "written_at": "2026-12-03T06:41:05Z",
  "rows": [
   {
    "key": "requirements",
@@ -15,7 +15,7 @@
    "status_file": "kb/status/program-requirements.json",
    "pair": [
     {
-     "n": 15726,
+     "n": 15727,
      "of": 20282,
      "words": "complete at 118 colleges",
      "open": "#program-requirements/list"
@@ -26,14 +26,14 @@
    ],
    "issues": [
     {
-     "n": 1991,
+     "n": 2016,
      "words": "active programs whose record fails a check",
      "owner": "the college's reading procedure",
      "carry": "routine",
      "open": "#program-requirements/list/fail"
     },
     {
-     "n": 2565,
+     "n": 2539,
      "words": "active programs with no record yet",
      "owner": "the harvest",
      "carry": "routine",
@@ -55,15 +55,15 @@
    ],
    "machine": {
     "what": "the last college read",
-    "at": "2026-12-01T09:28:03Z",
+    "at": "2026-12-02T06:50:11Z",
     "every_hours": null
    },
    "facts": {
     "active": 20282,
-    "complete": 15726,
-    "failing": 1991,
-    "unread": 2565,
-    "records": 19326,
+    "complete": 15727,
+    "failing": 2016,
+    "unread": 2539,
+    "records": 19352,
     "colleges": 118,
     "outside_active": 1609,
     "confirmed": 33,
@@ -90,9 +90,9 @@
    "status_file": "kb/status/exhibit.json",
    "pair": [
     {
-     "n": 3227,
-     "of": 6269,
-     "words": "titles carry a review stamp, counting 12 titles MAP carries with no entry yet; 2,973 credentials, 2,577 of 3,347 records stamped",
+     "n": 3232,
+     "of": 6271,
+     "words": "titles carry a review stamp, counting 9 titles MAP carries with no entry yet; 2,974 credentials, 2,578 of 3,348 records stamped",
      "open": "#exhibits/list"
     }
    ],
@@ -112,7 +112,8 @@
     {
      "n": 600,
      "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-     "owner": "the subject fill, then a curator (kb/exhibit_subject_out/worklist.json)",
+     "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+     "recheck_on": "2026-12-09",
      "carry": "routine",
      "open": "#exhibits/list/nosubj",
      "error": null
@@ -120,7 +121,8 @@
     {
      "n": 814,
      "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-     "owner": "a curator",
+     "owner": "Sam (retire or keep each, as curator)",
+     "recheck_on": "2026-12-09",
      "carry": "keep_call",
      "open": "#exhibits/list/left",
      "error": null
@@ -150,23 +152,23 @@
    ],
    "machine": {
     "what": "the saving run and the fold",
-    "at": "2026-12-02T05:03:51Z",
+    "at": "2026-12-03T06:34:02Z",
     "every_hours": 24
    },
    "facts": {
-    "titles": 6257,
-    "backlog": 12,
-    "stamped": 3227,
+    "titles": 6262,
+    "backlog": 9,
+    "stamped": 3232,
     "person": 1582,
-    "cohort": 1645,
-    "credentials": 2973,
+    "cohort": 1650,
+    "credentials": 2974,
     "confirmed": 1582,
-    "records": 3347,
-    "records_stamped": 2577,
+    "records": 3348,
+    "records_stamped": 2578,
     "saved_at": "2026-12-02T05:03:51Z",
-    "fold_at": "2026-11-28T18:57:19Z",
-    "map_titles": 5455,
-    "unclassified": 12,
+    "fold_at": "2026-12-03T06:34:02Z",
+    "map_titles": 5457,
+    "unclassified": 9,
     "left_map": 814,
     "below_80": 1117,
     "below_60": 235,
@@ -208,9 +210,9 @@
    "status_file": "kb/status/course.json",
    "pair": [
     {
-     "n": 4007,
+     "n": 4008,
      "of": 15871,
-     "words": "cards the auditor scores 0.85 or better; 9,680 at needs review, 2,184 at needs repair, 0 not ready",
+     "words": "cards the auditor scores 0.85 or better; 9,679 at needs review, 2,184 at needs repair, 0 not ready",
      "open": "#coci-lookup/courses"
     }
    ],
@@ -219,7 +221,7 @@
    ],
    "issues": [
     {
-     "n": 9727,
+     "n": 9725,
      "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
      "owner": "the Common Subjects reference",
      "carry": "no_procedure",
@@ -269,13 +271,13 @@
    ],
    "machine": {
     "what": "the auditor",
-    "at": "2026-12-02T03:34:01+00:00",
+    "at": "2026-12-03T06:38:56+00:00",
     "every_hours": 24
    },
    "facts": {
     "total": 15871,
-    "ready": 4007,
-    "needs_review": 9680,
+    "ready": 4008,
+    "needs_review": 9679,
     "needs_repair": 2184,
     "not_ready": 0,
     "cap": 0.79,
@@ -294,7 +296,7 @@
      "blank_description": 5303,
      "discipline_title_mismatch": 948,
      "blank_discipline": 67,
-     "seed_untouched_discipline": 9727,
+     "seed_untouched_discipline": 9725,
      "top_discipline_disagreement": 1041,
      "unit_anomaly": 3200
     }
@@ -473,7 +475,7 @@
    ],
    "machine": {
     "what": "the daily sync of the picks and the daily scan",
-    "at": "2026-12-02T03:29:27Z",
+    "at": "2026-12-03T06:33:59Z",
     "every_hours": 24
    },
    "facts": {
@@ -486,7 +488,7 @@
     "modal": 0,
     "shared": [],
     "missed_alignment": 0,
-    "scanned_at": "2026-12-02",
+    "scanned_at": "2026-12-03",
     "procedures_on": 6
    },
    "sources": [
@@ -669,7 +671,7 @@
      {
       "ref": "course",
       "title": "Common Course Reference",
-      "n": 9727,
+      "n": 9725,
       "words": "common courses (cards) carry a discipline no seed has touched, capped at 0.79",
       "owner": "the Common Subjects reference",
       "open": "#coci-lookup/list/seedless"
@@ -742,8 +744,9 @@
       "title": "Common Exhibit Reference",
       "n": 814,
       "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
-      "owner": "a curator",
-      "open": "#exhibits/list/left"
+      "owner": "Sam (retire or keep each, as curator)",
+      "open": "#exhibits/list/left",
+      "recheck_on": "2026-12-09"
      },
      {
       "ref": "exhibit",
@@ -760,7 +763,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 1991,
+    "n": 2016,
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -768,7 +771,7 @@
    {
     "ref": "requirements",
     "title": "Program Requirements",
-    "n": 2565,
+    "n": 2539,
     "words": "active programs with no record yet",
     "owner": "the harvest",
     "open": "#program-requirements/list/unread"
@@ -778,8 +781,9 @@
     "title": "Common Exhibit Reference",
     "n": 600,
     "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-    "owner": "the subject fill, then a curator (kb/exhibit_subject_out/worklist.json)",
-    "open": "#exhibits/list/nosubj"
+    "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+    "open": "#exhibits/list/nosubj",
+    "recheck_on": "2026-12-09"
    },
    {
     "ref": "course",
@@ -795,9 +799,9 @@
     "ref": "requirements",
     "title": "Program Requirements",
     "kind": "not_shrinking",
-    "n": 1991,
-    "was": 1791,
-    "since": "2026-11-25",
+    "n": 2016,
+    "was": 1736,
+    "since": "2026-11-26",
     "words": "active programs whose record fails a check",
     "owner": "the college's reading procedure",
     "open": "#program-requirements/list/fail"
@@ -808,10 +812,11 @@
     "kind": "not_shrinking",
     "n": 600,
     "was": 597,
-    "since": "2026-11-25",
+    "since": "2026-11-26",
     "words": "credentials with no Common SUBJ (450 exhibits); the nightly subject fill takes what courses and issuer families settle, the rest wait on a person in the worklist",
-    "owner": "the subject fill, then a curator (kb/exhibit_subject_out/worklist.json)",
-    "open": "#exhibits/list/nosubj"
+    "owner": "Sam (curate each one the nightly subject fill leaves, in kb/exhibit_subject_out/worklist.json)",
+    "open": "#exhibits/list/nosubj",
+    "recheck_on": "2026-12-09"
    },
    {
     "ref": "course",
@@ -819,7 +824,7 @@
     "kind": "not_shrinking",
     "n": 5303,
     "was": 5303,
-    "since": "2026-11-25",
+    "since": "2026-11-26",
     "words": "common courses (cards) with a blank catalog description",
     "owner": "the colleges' COCI entries",
     "open": "#coci-lookup/list/nodesc"
@@ -834,34 +839,34 @@
     {
      "name": "classifier",
      "placed": 982,
-     "untouched": 903,
+     "untouched": 905,
      "kept": 4,
      "renamed": 54,
      "moved": 0,
      "by_procedure": 19,
-     "left": 2,
+     "left": 0,
      "looked": 58
     },
     {
      "name": "brand-family",
      "placed": 250,
-     "untouched": 242,
+     "untouched": 243,
      "kept": 0,
      "renamed": 2,
      "moved": 0,
      "by_procedure": 5,
-     "left": 1,
+     "left": 0,
      "looked": 2
     },
     {
      "name": "course-identity",
      "placed": 203,
-     "untouched": 172,
+     "untouched": 174,
      "kept": 0,
      "renamed": 29,
      "moved": 0,
      "by_procedure": 0,
-     "left": 2,
+     "left": 0,
      "looked": 29
     },
     {
@@ -922,12 +927,12 @@
    ],
    "total": {
     "placed": 1513,
-    "untouched": 1370,
+    "untouched": 1375,
     "kept": 23,
     "renamed": 91,
     "moved": 0,
     "by_procedure": 24,
-    "left": 5,
+    "left": 0,
     "looked": 114
    }
   },
@@ -1028,14 +1033,15 @@
  "batches": [
   {
    "kind": "another-look",
-   "n": 1,
-   "of": 1,
+   "n": 2,
+   "of": 2,
    "open": "#exhibits/another-look/batch",
-   "title": "Another look at 1 exhibit title",
+   "title": "Another look at 2 exhibit titles",
    "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
    "stop": "The batch ends when its cards are decided.",
    "rules": [
-    "course-code"
+    "course-code",
+    "fold"
    ],
    "cards": [
     {
@@ -1044,9 +1050,16 @@
      "keys": [
       "_UNCLASSIFIED::AI-1 and AI-3 Portfolio Review KG 11/23/26"
      ]
+    },
+    {
+     "id": "a08b5742f933",
+     "current": "Principles of Fire and Emergency Services Safety & Survival",
+     "keys": [
+      "_UNCLASSIFIED::FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA"
+     ]
     }
    ],
-   "at": "2026-11-28T19:03:14Z"
+   "at": "2026-12-03T06:39:40Z"
   },
   {
    "kind": "job",
@@ -1057,18 +1070,29 @@
    "teaches": "Sam (rule on each and say why; a reason marked for similar cards becomes a procedure)",
    "open": "#coci-lookup/list/doubt",
    "reason": "unsure"
+  },
+  {
+   "kind": "job",
+   "ref": "exhibit",
+   "n": 814,
+   "title": "Common Exhibit Reference",
+   "words": "old titles no MAP exhibit uses any more: nothing breaks while they stay; retire each, or keep one a college may enter again",
+   "teaches": "Sam (retire or keep each, as curator)",
+   "open": "#exhibits/list/left",
+   "reason": "keep_call"
   }
  ],
  "next_batch": {
   "kind": "another-look",
-  "n": 1,
-  "of": 1,
+  "n": 2,
+  "of": 2,
   "open": "#exhibits/another-look/batch",
-  "title": "Another look at 1 exhibit title",
+  "title": "Another look at 2 exhibit titles",
   "teaches": "Keep what works, correct what does not; each answer teaches the next nightly sweep.",
   "stop": "The batch ends when its cards are decided.",
   "rules": [
-   "course-code"
+   "course-code",
+   "fold"
   ],
   "cards": [
    {
@@ -1077,12 +1101,19 @@
     "keys": [
      "_UNCLASSIFIED::AI-1 and AI-3 Portfolio Review KG 11/23/26"
     ]
+   },
+   {
+    "id": "a08b5742f933",
+    "current": "Principles of Fire and Emergency Services Safety & Survival",
+    "keys": [
+     "_UNCLASSIFIED::FIRETEC 9 Principles of Fire and Emergency Services Safety & Survival HSA"
+    ]
    }
   ],
-  "at": "2026-11-28T19:03:14Z"
+  "at": "2026-12-03T06:39:40Z"
  },
  "credential_list": {
-  "of": 2950,
+  "of": 2951,
   "credit": 1603,
   "one": 1261,
   "two5": 247,
@@ -1090,7 +1121,7 @@
   "eleven": 37,
   "max": 32,
   "lines": 4239,
-  "at": "2026-12-02T03:30:44+00:00",
+  "at": "2026-12-03T06:35:11+00:00",
   "source": "credential_reference_data.js"
  },
  "membership": {
