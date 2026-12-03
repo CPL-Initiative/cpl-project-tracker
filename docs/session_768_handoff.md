@@ -147,31 +147,40 @@ red was seen; their CI ran on heads that held `main` from before `929d59c1`.
 7. **#4101** (C-ID pattern folds) and **#4102** (the Collect bottom bar): not touched. Each has COBIx's blockers open
    and conflicts with `main` (#4101 in 14 files, among them `prototype/ccr_universe.js` and `skyview.html`).
 
-**Collection.** Live at 07:22Z: `program_requirement_records` 19,172, `course_outcomes` 85,139; nothing inserted or
-replaced yet tonight.
+**Collection.** Live at 07:22Z: `program_requirement_records` 19,172, `course_outcomes` 85,139. Tonight's reads are
+filed on their branches and **not loaded yet**: 24 program records for $1.52.
 - **Item 1's paid read.** Run 46984555809 (Allan Hancock, from `claude/s765-item1-paid-read`) failed at the price step
   after a 2 h 37 m capture: 15 of the 20 pinned programs had no text and `only=` refuses a run that names one. It sent
   nothing to the model. A retry with `sources_from=46984555809` (47055452579) was refused too, since `sources_from`
-  takes only the capture filed on the branch; $0. So each college now gets a free capture first (`extract=0`) on its own
-  branch from `main`, then a paid read naming only the programs with text. Captures running at sign-off, one branch
-  each, `claude/s768n-item1-<slug>`: Allan Hancock 47057203039, College of Marin 47055519287, Pasadena City
-  47055527124, Victor Valley 47055534705, San Jose City 47055541453, Butte 47055549566, Bakersfield 47055557095, Fresno
-  City 47055564796, Napa Valley 47055572426, Cabrillo 47055579792. **The next firing:** read each branch's
-  `capture_preview.json`, dispatch `step=read extract=1 only=<the pinned programs with text> sources_from=<that run>`
-  (each estimate is under $2), and give the pins with no text a hunt row. 25 colleges are not started; the three RCCD
-  colleges share one host and go one at a time, and Foothill waits for its outline read to end.
+  takes only the capture filed on the branch; $0. So each college gets a free capture first (`extract=0`) on its own
+  branch from `main`, `claude/s768n-item1-<slug>`, then a paid read naming only the pinned programs its
+  `capture_preview.json` lists under `would_extract`.
+  - **Read and filed (paid):** Bakersfield 8 of 9 pinned (capture 47055557095, read 47059682102, $0.50; 09248 had no
+    text); Victor Valley 14 of 17 (47055534705, 47059686015, $0.92; 04942, 07532, 10798 had none); Napa Valley 2 of 8
+    (47055572426, 47059689995, $0.10; 03686, 03698, 19942, 19943, 19947, 35806 had none).
+  - **Captured, nothing to read:** College of Marin 0 of 29 (47055519287: the capture's `site_pins` is null, so no item 1
+    pin was tried on its eLumen catalog); San Jose City 0 of 13 (47055541453; its one `would_extract` program, 18738,
+    was refused as `not_found` by read 47059694973, $0).
+  - **Captures still running at sign-off:** Allan Hancock 47057203039, Pasadena City 47055527124, Butte 47055549566,
+    Fresno City 47055564796, Cabrillo 47055579792.
+  - **The next firing:** run the land PR's recall test over the three filed colleges, then `step=load` for each and one
+    land PR (after #4112); read the five captures and dispatch their paid reads the same way; 25 colleges are not
+    started (the three RCCD colleges share one host and go one at a time; Foothill waits for its outline read to end).
 - **Course outlines (step 11).** Foothill's 12-page trial (47053910510) parsed 9 of 9 pages that answered; objectives
   print. Its full read is running in four slices (47057296881) on `claude/slo-foothill`, #4111. **The next firing:** when
   every slice is filed, run `tests/course_outcomes_objectives_standing_test.py`, then write `.load` with `host=foothill`.
   Long Beach City's trial is the next preparation run.
 
-**Hunt rows (5 added tonight; 1 in the seeds on #4112, 4 here until #4112 merges and the seeds file is free).**
+**Hunt rows (8 added tonight; 1 in the seeds on #4112, 7 here until #4112 merges and the seeds file is free).**
 
 | Source | What | Reason | Examples | Found | Owner | Recheck |
 |---|---|---|---|---|---|---|
 | `kb/_ccr_confidence_score.py`, rule W | A held rule's wrong auto-accept | 1 wrong in 3 on the decided cards after the nightly sync | KINE M1663; the excused word "nutrition"; KINE M1933 (base band) | 2026-12-03 | Sky (Courses) | 2026-12-05 (in the seeds, #4112) |
-| Allan Hancock, item 1 pins | 15 pinned programs with no text in the capture | The pinned page gave no course list (`no_closed_list`) | 05844, 05845, 05862 (also 07181, 09515, 10151, 13700, 15599, 15600, 17480, 19907, 19913, 19914, 19935, 45033) | 2026-12-03 | Sky (Programs) | 2026-12-04, after capture 47057203039 |
-| Item 1's paid read | 25 colleges not started, 10 captures unread | Free capture first; the runner pool was full | Antelope Valley 2, Foothill 14, Santa Ana 6 | 2026-12-03 | the queue | next nightly; updates `hunt-programs-unlanded-item1-paid-read` |
+| College of Marin, item 1 pins | 29 pins never tried | The capture's `site_pins` is null on its eLumen catalog; a reader fault until shown otherwise | 03367, 03368, 21959 | 2026-12-03 | Sky (Programs) | 2026-12-04 |
+| San Jose City, item 1 pins | 13 pinned programs with no text | 12 unbound; 18738 listed under `would_extract` yet refused as `not_found` | 06200, 08863, 18738 | 2026-12-03 | Sky (Programs) | 2026-12-04 |
+| Allan Hancock, Bakersfield, Victor Valley, Napa Valley pins | 25 pinned programs with no text | The pinned page gave no course list, or the pin did not bind | Hancock 05844; Napa 19942 (`listed_twice` with 03685); Victor Valley 04942 | 2026-12-03 | Sky (Programs) | 2026-12-04, Hancock after capture 47057203039 |
+| Item 1's paid read | 24 records filed and not loaded; 5 captures unread; 25 colleges not started | `main` is red; the runner pool was full | Bakersfield 8, Victor Valley 14, Napa Valley 2 | 2026-12-03 | the queue | next nightly; updates `hunt-programs-unlanded-item1-paid-read` |
+| Course outline census run 47053682171 | A second census this UTC day | Pushing #4110's branch changed `kb/course_outline_census/.run` and started it; the permission check denied the cancel | It will file a census on `claude/s768n-weekly-census` | 2026-12-03 | the queue | next nightly: keep the newer census file or drop it from #4110 |
 | #4101 and #4102 | Two PRs with COBIx's blockers open | Courses and Commons build work, behind collection tonight | #4101 stale folds skipped silently; #4102 two bases on the Programs line | 2026-12-03 | Sky (S768) | 2026-12-04 |
 | #4106 | Its merge of `main` and adopt rebuild | Waits on #4112, #4096 and #4107 landing the seeds | `adopt_data.json`, `adopt_more.json`, hunt row H5's wording | 2026-12-03 | Sky (the queue) | next nightly |
 
@@ -179,7 +188,9 @@ replaced yet tonight.
 capture before every item 1 paid read (`f-paid-read-needs-free-capture-first-s768n`); the census on a fresh branch.
 **Pitfall:** `p-nightly-sync-reddens-tests-pinning-presync-data-s768n`.
 
-**Let go.** The run held no PR subscription, check-in or artifact watch. It leaves running: the ten captures above, the
-Foothill read 47057296881, and CI on #4096, #4110, #4111 and #4112.
+**Let go.** The run held no PR subscription, check-in or artifact watch. It leaves running: the five captures above,
+the Foothill read 47057296881, census run 47053682171, and CI on #4110, #4111, #4112 and #4113. It asked to cancel
+three runs to free runners for #4112 (the second census and two CI runs that fail on red `main`); the permission check
+denied it, and nothing was cancelled.
 
-Mode: single (222 pinned pages at 35 colleges in one lane; 1 stale reread; 2 outline trials; 8 open PRs). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $0.00 paid reads; 06:12-07:45 UTC. Collected: 0/0 rows; outline rows 0. Substantive PRs merged: 3. Waiting on COBIx: #4112 @ e6fe59ec, #4110 @ 3ce1ced1, #4096 @ 1c413ef8. Hunt rows added: 5.
+Mode: single (222 pinned pages at 35 colleges in one lane; 1 stale reread; 2 outline trials; 8 open PRs). Serving model: not measured: no get_session; configured: claude-fable-5-2. Cost: ~$ not measured + $1.52 paid reads; 06:12-07:50 UTC. Collected: 0/0 rows live (24 program records filed, not loaded); outline rows 0. Substantive PRs merged: 3. Waiting on COBIx: #4112 @ e6fe59ec, #4110 @ 3ce1ced1, #4096 @ 1c413ef8. Hunt rows added: 8.
