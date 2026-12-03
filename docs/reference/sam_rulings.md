@@ -182,6 +182,19 @@ committed file records them.
 - **Three rulings #3055 names** (Ask an approver for funding only, #3054; the JST funnel; *Collected* for Harvested,
   #3229): [csm-workspace](lanes/csm-workspace.md); [commons](lanes/commons.md).
 - **Nov 25 to Dec 2, 2026, relayed by COBIx** (no committed file holds his words; newest first):
+  - **2026-12-03, 7:43 AM PT** (relayed in session S769): move two full lifeguard-training courses off KINE M9026 onto
+    KINE M1801 Lifeguarding, kept in Kinesiology: College of the Desert KINE 303, Lifeguard Training I, CPR, AED and First
+    Aid (CCC000580069), and Orange Coast KIN A001N, Lifeguard Training, Professional Rescue Non-Credit (CCC000580917).
+    M9026 keeps its first-aid members (Orange Coast KIN A002N, KIN A003N) and still moves to Health. A membership move,
+    not a re-mint; local subject codes stay. Memory `r-kine-m9026-lifeguard-move-sam-2026-12-03`; same receipt as below.
+  - **2026-12-03, 7:31 to 7:37 AM PT** (card by card in the Courses bot's chat, relayed in session S769): the job-7
+    Kinesiology doubt cards. "Keep, Kinesiology" on M1427, M1542, M1801, M1205, M1519, M1736, M1883, M1282 and M1956;
+    "Move to Health" on M1108, M1470, M1476, M9001 and M9026, each a first aid, CPR and AED card under his Nov 28 M1142
+    rule ("First Aid, CPR and AED courses go to Health, even when a college codes them under Kinesiology."), now written
+    as procedure `first_aid_cpr_aed_to_health` in `kb/ccr_procedures.json`. College local subject codes stay as they
+    are.
+    The words are the relay's; his per-card text is in the Courses bot's `common-subject-doubt-job7.md`. Memory
+    `r-kine-doubt-job7-sam-2026-12-03`; receipt `kb/receipts/sam_rulings_kine_doubt_job7_2026-12-03_s769.sql`.
   - **2026-12-02, 8:16 PM PT:** (1) Priority List card owners in `kb/reference/cobi_area_bots.json`: the Credentials card
     goes to the Credentials bot; the Plan card stays a COBIx and Clarity roll-up with no sweep bot (not Viz); Programs to
     Colleges and catalogs, Courses to Courses and M-IDs, Connect to Interconnectivity, as designed; their `held_cards`

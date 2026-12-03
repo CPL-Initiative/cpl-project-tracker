@@ -83,6 +83,8 @@ NA_COURSE_NOTES = {
                   "record; nothing to do."),
     "topics": ("Not applicable: special or selected topics. What a course like this teaches changes from term to "
                "term, so it isn't one course shared across colleges. Kept for the record; nothing to do."),
+    "placeholder": ("Not applicable: a placeholder record titled test, not a real course. Kept for the record; "
+                    "nothing to do."),
 }
 NA_CARD_NOTES = {
     "independent": ("Not applicable: every college's course on this shared course is independent or directed study. "
@@ -93,6 +95,8 @@ NA_CARD_NOTES = {
                    "for the record; nothing to do."),
     "code_only": ("Not applicable: every college's course on this shared course has a number but no title in the "
                   "state's course list. Kept for the record; nothing to do."),
+    "placeholder": ("Not applicable: every college's course on this shared course is a placeholder record titled "
+                    "test, not a real course. Kept for the record; nothing to do."),
     "mixed": ("Not applicable: every college's course on this shared course is independent or directed study, an "
               "internship or work experience, or a listing with a number and no title. Kept for the record; nothing "
               "to do."),
