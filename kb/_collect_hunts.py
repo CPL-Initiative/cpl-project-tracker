@@ -352,7 +352,19 @@ def build(root=ROOT):
     for x in out:   # the college's largest outline row takes a folded seed (COBIx on #4077)
         if x["kind"].startswith("outline_") and x["frees"]["n"] >= outline_by_college.get(x["college"], {"frees": {"n": -1}})["frees"]["n"]:
             outline_by_college[x["college"]] = x
+    by_key = {x["key"]: x for x in out}
     for sd in seed_rows(root):
+        # A seed that names a derived row's key in "rewords" restates that row's wait where the derived reason is
+        # stale (Mt. SAC, S765: its census reason predates Pedro's WebCMS extract; COBIx on #4096). It keeps the row's
+        # frees and examples, and says which seed reworded it.
+        target = by_key.get(sd.get("rewords") or "")
+        if target:
+            for k in ("source", "reason", "found_on", "owner", "recheck_on"):
+                if sd.get(k):
+                    target[k] = sd[k]
+            target["reworded_by"] = sd["key"]
+            target.pop("recheck_basis", None)
+            continue
         host = outline_by_college.get(sd["college"]) if sd["kind"].startswith("outline_") else None
         if host:
             host.setdefault("also", []).append({k: sd.get(k) for k in ("key", "source", "reason", "owner", "recheck_on")})
