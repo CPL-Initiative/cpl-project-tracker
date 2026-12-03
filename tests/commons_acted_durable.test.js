@@ -130,7 +130,7 @@ const cardActed = (x, k) => { const c = card(x, k); return c && c.querySelector(
       const d = actDay(byJob[j].sort().pop()), want = "Sam acted on this " + d + ":";
       const li = job(x, j);
       if (li && lead(li.querySelector(".cmf-job-acted")).indexOf(want) !== 0) bad.push("job " + j + ": " + lead(li.querySelector(".cmf-job-acted")));
-      const k = x.w.CPL_COMMONS_FRONT.JOB_CARD[j];
+      const k = x.w.CPL_COMMONS_FRONT.JOB_CARD[j] || (x.w.CPL_COMMONS_FRONT.ACT_CARD || {})[j];
       if (!k) bad.push("job " + j + " has no card");
       else if (card(x, k) && lead(cardActed(x, k)).indexOf("Sam acted on this ") !== 0) bad.push("card " + k + " has no marker for job " + j);
       else if (!card(x, k) && k.indexOf("bar/") !== 0) bad.push("card " + k + " is not on the page");

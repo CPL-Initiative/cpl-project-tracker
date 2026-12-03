@@ -2365,7 +2365,9 @@
      job left the list once only shell titles remained, and the statewide Replace was never a job). */
   function cardActs(k) {
     var out = [];
-    Object.keys(JOB_CARD).forEach(function (j) { if (JOB_CARD[j] === k) jobActs({ key: j }).forEach(function (a) { out.push(a); }); });
+    [JOB_CARD, ACT_CARD].forEach(function (map) {
+      Object.keys(map).forEach(function (j) { if (map[j] === k) jobActs({ key: j }).forEach(function (a) { out.push(a); }); });
+    });
     return out.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
   }
   function actWhat(e) {
@@ -2725,7 +2727,10 @@
      a job can never disagree; a ruled item has already left its job (PR C1), and a fully ruled job is not open. */
   var JOB_CARD = { held: "subjects", titles: "subjects", doubt: "courses", owed: "courses", nosubj: "exhibit", exhibit: "exhibit",
     skills: "credentials", cor: "bar/catalogs", catalogs: "bar/catalogs", programs: "bar/programs", terms: "bar/outlines", hunt: "bar/outlines",
-    stuck: "bar/outlines", topfix: "bar/catalogs", hunts: "bar/sources", signin: "interconnect", statewide: "subjects" };
+    stuck: "bar/outlines", topfix: "bar/catalogs", hunts: "bar/sources", signin: "interconnect" };
+  /* Acts filed under a key that is never a Priority List job, and the card that carries them: the statewide Replace
+     (rulings_waiting.json job "statewide") belongs on the Subjects card. Read only by cardActs. */
+  var ACT_CARD = { statewide: "subjects" };
   function jobCard(it) { return it.card || JOB_CARD[it.key] || null; }
   function cardMarks(items) {
     var by = {};
@@ -4560,7 +4565,7 @@
   window.CPL_COMMONS_FRONT = { boot: boot, model: model, render: render, migrate: migrate, readFold: readFold, KEYS: KEYS,
     focusJobs: focusJobs, focusNeeds: focusJobs, jobsAddress: jobsAddress, pickJob: function (n) { JOBS_PICK.n = Math.max(1, n | 0); if (NOW.M) redrawJobs(NOW.M); },
     jobsArrive: jobsArrive, jobsLeave: jobsLeave, writePrompt: writePrompt, openView: openView, closeBar: closeBar, closePanel: closePanel, closePrompt: closePrompt, nextJob: nextJob,
-    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
+    layoutFront: layoutFront, botFor: botFor, botHref: botHref, PL: PL, JOB_NAMES: JOB_NAMES, jobItems: jobItems, jobNote: jobNote, needsModel: needsModel, setJobsOpen: setJobsOpen, openCourse: openCourse, closeCourse: closeCourse, foldCard: foldCard, unfoldCards: unfoldCards, foldedTo: function () { return PAGE.cur ? PAGE.cur.key() : ""; }, heldLive: heldLive, heldSplit: heldSplit, GOAL_METRICS: GOAL_METRICS, NOT_MEASURED: NOT_MEASURED, cardMarks: cardMarks, drawMarks: drawMarks, JOB_CARD: JOB_CARD, ACT_CARD: ACT_CARD, rulingsLoad: rulingsLoad, rulingsNow: rulingsNow, rulingMark: rulingMark, ruledTail: ruledTail, actDay: actDay, jobActs: jobActs, cardActs: cardActs, jobStates: jobStates, cardStates: cardStates, JOB_STATES: JOB_STATES, nextNeed: nextNeed, RULED: RULED, owedNow: owedNow, owedAsk: owedAsk, jump: jump, placeBack: placeBack, markBack: markBack, BACK: BACK, LIVE: LIVE,
     exhibitsNow: exhibitsNow, crNow: crNow, crLive: crLive, crFigures: crFigures, redrawCards: redrawCards, CRL: CRL, LIVE_WORDS: LIVE_WORDS,
     FOLD_KEY: FOLD_KEY, ORDER_KEY: ORDER_KEY, DETAILS_ORDER_KEY: DETAILS_ORDER_KEY, DETAILS_FOLD_KEY: DETAILS_FOLD_KEY, FILES: FILES, ASKED: ASKED,
     openBar: openBar, closeCollectBar: closeCollectBar, barArrive: barArrive, barAddress: barAddress, barNeeds: barNeeds, barFigures: barFigures, redrawBar: redrawBar,
