@@ -1,0 +1,376 @@
+{
+ "college": "Victor Valley College",
+ "control_number": "04946",
+ "shape": "degree",
+ "title": "Automotive Technology",
+ "award": "A.S. Degree",
+ "source_url": "https://catalog.vvc.edu//degrees-certificates/automotive-technology/automotive-technology-as/",
+ "record_shape": 6,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "usage": {
+  "input_tokens": 8040,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "iterations": [
+   {
+    "input_tokens": 8040,
+    "output_tokens": 3161,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "type": "message",
+    "model": null
+   }
+  ],
+  "output_tokens": 3161,
+  "output_tokens_details": {
+   "thinking_tokens": 586
+  },
+  "service_tier": "standard",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "cost_usd": 0.09538,
+ "ms": 26362,
+ "seconds": 27.1,
+ "parts": null,
+ "error": null,
+ "score": {
+  "measure": "units",
+  "coverage": {
+   "placed": 0,
+   "listed": 43,
+   "share": 0.0,
+   "missing": [
+    "AUTO100",
+    "AUTO138",
+    "AUTO502",
+    "AUTO51A",
+    "AUTO51B",
+    "AUTO51C",
+    "AUTO52",
+    "AUTO560",
+    "AUTO56A",
+    "AUTO571",
+    "AUTO58",
+    "AUTO59",
+    "AUTO60",
+    "AUTO601",
+    "AUTO602",
+    "AUTO605",
+    "AUTO62",
+    "AUTO68",
+    "AUTO770",
+    "AUTO771",
+    "AUTO772",
+    "AUTO773",
+    "AUTO774",
+    "AUTO79",
+    "AUTO791",
+    "AUTO792",
+    "AUTO793",
+    "AUTO801",
+    "AUTO802",
+    "AUTO851",
+    "AUTO852",
+    "AUTO853",
+    "AUTO85D",
+    "AUTO893",
+    "AUTO894",
+    "AUTO90",
+    "AUTO90A",
+    "AUTO95A8L",
+    "AUTO970",
+    "AUTO991",
+    "AUTO992",
+    "AUTO993",
+    "AUTO994"
+   ],
+   "unexplained": [],
+   "none_placed": true,
+   "pass": false
+  },
+  "invented": {
+   "count": 0,
+   "codes": [],
+   "flagged": [],
+   "pass": true
+  },
+  "arithmetic": {
+   "pass": true,
+   "status": "equal",
+   "computed": [
+    18.0,
+    18.0
+   ],
+   "stated": [
+    18.0,
+    18.0
+   ],
+   "against": "program",
+   "why": []
+  },
+  "repeated": {
+   "codes": [],
+   "pass": true
+  },
+  "outcomes": {
+   "program": 0,
+   "courses": 0,
+   "count": 0,
+   "not_verbatim": [],
+   "why": [],
+   "heading_printed": false,
+   "heading_without_outcomes": false,
+   "pass": true
+  },
+  "careers": {
+   "count": 0,
+   "not_verbatim": [],
+   "pass": true
+  },
+  "degree": {
+   "status": "major only",
+   "why": [
+    "the record names no degree total and no general education units"
+   ]
+  },
+  "pass": false
+ },
+ "record": {
+  "program": {
+   "section_heading": "REQUIREMENTS",
+   "measure": "units",
+   "total_units": {
+    "min": 18,
+    "max": 18
+   },
+   "open_elective_units": null,
+   "degree_elective_units": {
+    "min": null,
+    "max": null
+   },
+   "ge_pattern": "VVC General Education (plus American Institutions and Kinesiology Competencies) or CalGETC",
+   "degree_total": {
+    "min": null,
+    "max": null
+   },
+   "ge_units": {
+    "min": null,
+    "max": null
+   },
+   "electives_fill_degree": false,
+   "outcomes": [],
+   "careers": []
+  },
+  "blocks": [
+   {
+    "name": "Required Courses",
+    "rule": "choose_units",
+    "minimum": 18,
+    "option_group": null,
+    "stated": {
+     "min": 18,
+     "max": 18
+    },
+    "courses": []
+   }
+  ],
+  "course_outcomes": [],
+  "missing_explained": [
+   {
+    "code": "AUTO 100",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 50.2",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 51A",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 51B",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 51C",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 52",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 56A",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 58",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 59",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 60",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 60.1",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 60.2",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 60.5",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 62",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 68",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 770",
+    "why": "not named individually; number above 299, so outside the stated 50-299 range"
+   },
+   {
+    "code": "AUTO 771",
+    "why": "not named individually; number above 299, so outside the stated 50-299 range"
+   },
+   {
+    "code": "AUTO 772",
+    "why": "not named individually; number above 299, so outside the stated 50-299 range"
+   },
+   {
+    "code": "AUTO 773",
+    "why": "not named individually; number above 299, so outside the stated 50-299 range"
+   },
+   {
+    "code": "AUTO 79",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 79.1",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 79.2",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 79.3",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 80.1",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 80.2",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 85.2",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 85.3",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 85D",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 89.3",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 89.4",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 90",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 90.A",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 95A8L",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 99.1",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 99.2",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 99.3",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO 99.4",
+    "why": "not named individually; eligible under rule 'AUTO courses numbered 50-299, except 138'"
+   },
+   {
+    "code": "AUTO0774",
+    "why": "not in the text; numbering unclear relative to the 50-299 rule"
+   },
+   {
+    "code": "AUTO0970",
+    "why": "not in the text; numbering unclear relative to the 50-299 rule"
+   },
+   {
+    "code": "AUTO138",
+    "why": "explicitly excluded from the major; may be used only as elective credit"
+   },
+   {
+    "code": "AUTO560",
+    "why": "not in the text; likely older code (AUTO 56); listed twice in closed list"
+   },
+   {
+    "code": "AUTO571",
+    "why": "not in the text; likely older code"
+   },
+   {
+    "code": "AUTO58",
+    "why": "not in the text by this code; duplicate form of AUTO 58"
+   },
+   {
+    "code": "AUTO851",
+    "why": "not in the text; likely older code"
+   }
+  ],
+  "notes": [
+   "The major is a single open rule: 'Complete 18 units from any of the following: Automotive Technology (AUTO) courses. Select courses numbered 50-299, except 138.' No individual course codes are printed, so the block's course list is empty.",
+   "The description also says the major may use courses required in certificates offered in this discipline; AUTO 770-773 (numbered above 299) may qualify through that route — reviewer should check.",
+   "The 60-unit figure is printed as a general graduation requirement ('60 minimum degree-applicable units'), not as this award's printed total, so degree_total is null.",
+   "No section heading naming the award appears in the extracted text; section_heading uses the tab label 'REQUIREMENTS'. Program code: AUTE.VVCGE.AS or AUTE.CALGETC.AS.",
+   "No program learning outcomes or careers appear in the extracted text (only the REQUIREMENTS tab was captured; OVERVIEW tab content not present)."
+  ]
+ },
+ "extracted_run": "47059686015",
+ "catalog_year": "2026-2027"
+}
