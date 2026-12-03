@@ -34,5 +34,5 @@
 {"cn":"18790","title":"General Electrician, CA","award":"Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
 {"cn":"45985","title":"Healthcare Career Preparation, COM","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"B","bar":25,"flags":["not_in_current_catalog"]},
 {"cn":"38158","title":"Instructional Assistant: Special Education, CA","award":"Certificate of Achievement requiring 16S/24Q to fewer than 30S/45Q units","cause":"page_not_found","lever":"reader_page_search","url":null},
-{"cn":"24467","title":"Secondary Education/GED Preparation","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null}
+{"cn":"24467","title":"Secondary Education/GED Preparation","award":"Noncredit program","cause":"page_not_found","lever":"reader_page_search","url":null,"not_in_catalog":"D","bar":20,"flags":["coci_only_not_in_catalog"]}
 ]}
