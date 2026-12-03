@@ -212,8 +212,13 @@ committed file records them.
     the mode in the URL. Memory `r-skyview-college-filter-sam-2026-12-02`: [skyview-ccr-interface](lanes/skyview-ccr-interface.md) (#4099).
   - **2026-12-02, 3:43 PM PT:** start a full outline census now and run it weekly, with no wait to Dec 9. Memory
     `r-weekly-outline-census-sam-2026-12-02`: [program-requirements-harvest](lanes/program-requirements-harvest.md).
+  - **2026-12-03, 6:58 AM PT:** corrects how his Dec 2, 3:30 PM PT ruling was read: he did not ask to move Collect into a
+    bottom bar. When you click anything that opens a new view, that view opens in a side or bottom bar on the page. The
+    Collect cards return, and their detail tables open in a bottom bar on a click. Memory `r-sbbar-views-sam-2026-12-03`
+    (receipt `kb/receipts/cpl_memory_s769_sbbar_supersede_2026-12-03.sql`): [commons](lanes/commons.md).
   - **2026-12-02, 3:30 PM PT:** "integrate cdc into the commons better...as a bottom bar and delete the redundant cards
-    that sit on it." Memory `r-cdc-bottom-bar-sam-2026-12-02`: [commons](lanes/commons.md) (#4102).
+    that sit on it." Memory `r-cdc-bottom-bar-sam-2026-12-02`: [commons](lanes/commons.md) (#4102). **Replaced by** the
+    2026-12-03, 6:58 AM PT correction above: the "Collect as a bottom bar" reading is superseded.
   - **2026-12-02, 3:20 and 3:22 PM PT:** each Priority List item shows Collect, Curate and Connect marks from one rule, a
     "Sam acted on this M-D-YY" line, and a rebuilt prompt after he acts. Memory `r-priority-list-marks-sam-2026-12-02`:
     [commons](lanes/commons.md) (#4098).

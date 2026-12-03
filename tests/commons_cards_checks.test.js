@@ -35,9 +35,7 @@ const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 
 const SCRIPTS = ["commons_progress.js", "commons_program_records.js", "commons_handover.js", "commons_data.js", "commons_front.js", "commons.js"]
   .map((f) => fs.readFileSync(f, "utf8"));
-/* Colleges and catalogs, Programs and Courses data moved to the Collect bar (Sam, 2026-12-02, 3:30 PM PT); their checks
-   are guarded in tests/commons_collect_bar.test.js. */
-const CONVERTED = ["courses", "exhibit", "credentials", "cr", "interconnect"];
+const CONVERTED = ["colleges", "programs", "courses-data", "courses", "exhibit", "credentials", "cr", "interconnect"];
 const BASE = {};
 ["kb/status/commons.json", "kb/status/program-requirements.json", "kb/status/commons_data.json", "kb/reference/industry_credential_skills.json"]
   .forEach((f) => { BASE[f] = J(f); });
@@ -110,12 +108,12 @@ const jobRow = (d, key) => d.querySelector('#cmf-jobs-list > li[data-job="' + ke
 
   /* (2) every check acts somewhere; every quick link lands on its check */
   const bad2 = [];
-  Array.from(d.querySelectorAll(".cmf-card .cmf-check, #cmf-cbar .cmf-check")).forEach((c) => {
+  Array.from(d.querySelectorAll(".cmf-card .cmf-check")).forEach((c) => {
     const acts = c.querySelectorAll(".cmf-act");
     const links = acts.length === 1 ? Array.from(acts[0].querySelectorAll("a")).filter((l) => (l.getAttribute("href") || "").length > 1) : [];
     if (acts.length !== 1 || !/^Where to act:/.test(txt(acts[0])) || !links.length) bad2.push(c.id);
   });
-  check("(2) ⭐ every check has one Where to act line with at least one link", d.querySelectorAll(".cmf-card .cmf-check, #cmf-cbar .cmf-check").length >= 25 && !bad2.length, bad2.join(", "));
+  check("(2) ⭐ every check has one Where to act line with at least one link", d.querySelectorAll(".cmf-card .cmf-check").length >= 25 && !bad2.length, bad2.join(", "));
   check("(2) ⭐ no card carries a list of what to do: no quick links, no Needs action first",
     !d.querySelector(".cmf-card .cmf-quick") && !Array.from(d.querySelectorAll(".cmf-card")).some((c) => /Needs action first/.test(txt(c))));
   const NAMES = x.w.CPL_COMMONS_FRONT.JOB_NAMES, bad3 = [];
@@ -144,7 +142,7 @@ const jobRow = (d, key) => d.querySelector('#cmf-jobs-list > li[data-job="' + ke
   check("(4) the check itself still shows its zero", /0 with none/.test(txt(d.querySelector('.cmf-card[data-key="exhibit"] .cmf-check:last-of-type .cmf-check-fig'))) || Array.from(cardOf(d, "exhibit").querySelectorAll(".cmf-check-fig")).some((f) => txt(f) === "0 with none"));
 
   // (6) the Commons is home base (the anchor page, step 3): a card's title is its fold control.
-  const LISTS = { subjects: "#commons/subjects",
+  const LISTS = { subjects: "#commons/subjects", colleges: "#collect", programs: "#program-requirements/list", "courses-data": "#coci-lookup/courses/common",
     courses: "#coci-lookup/courses", exhibit: "#exhibits/list", credentials: "#exhibits/list", cr: "#cr-reference" };
   Object.keys(LISTS).forEach((k) => {
     const t = d.querySelector('.cmf-card[data-key="' + k + '"] .cmf-card-t'), l = t && t.querySelector("a.cmf-card-tl");
@@ -180,15 +178,15 @@ const jobRow = (d, key) => d.querySelector('#cmf-jobs-list > li[data-job="' + ke
   x = load(); await x.M.boot(); await settle(); d = x.d;
   const before = shownCards(d);
   /* A card the person collapsed opens whole when folded to, and collapses again on the way back. */
-  cardOf(d, "courses")._fold.click();
-  click(x.w, cardOf(d, "courses").querySelector("a.cmf-card-tl"));
-  foldedOk(d, "courses", "a press on Courses and M-IDs' title folds the page to the trail and that card");
-  check("(7) ⭐ the address names the folded card", x.w.location.hash === "#commons/card/courses", x.w.location.hash);
-  check("(7) the focus lands on the folded card's heading", d.activeElement && d.activeElement.id === "cmf-t-courses", d.activeElement && d.activeElement.id);
-  check("(7) the view reports the folded card's address", x.w.CPL_COMMONS_FRONT.foldedTo() === "courses");
+  cardOf(d, "courses-data")._fold.click();
+  click(x.w, cardOf(d, "courses-data").querySelector("a.cmf-card-tl"));
+  foldedOk(d, "courses-data", "a press on Courses data's title folds the page to the trail and that card");
+  check("(7) ⭐ the address names the folded card", x.w.location.hash === "#commons/card/courses-data", x.w.location.hash);
+  check("(7) the focus lands on the folded card's heading", d.activeElement && d.activeElement.id === "cmf-t-courses-data", d.activeElement && d.activeElement.id);
+  check("(7) the view reports the folded card's address", x.w.CPL_COMMONS_FRONT.foldedTo() === "courses-data");
   const home = d.querySelector("#cmf-foldview a[data-fold-home]");
   click(x.w, home);
-  const back = cardOf(d, "courses");
+  const back = cardOf(d, "courses-data");
   check("(7) ⭐ CPL Commons: all cards restores every card and the address", JSON.stringify(shownCards(d)) === JSON.stringify(before) && x.w.location.hash === "#commons"
     && d.getElementById("cmf-foldview").hasAttribute("hidden") && !wrapOf(d).hasAttribute("hidden") && !d.getElementById("cmf-foldview").children.length,
     shownCards(d).length + " of " + before.length + " cards, " + x.w.location.hash);
@@ -202,21 +200,21 @@ const jobRow = (d, key) => d.querySelector('#cmf-jobs-list > li[data-job="' + ke
   });
   check("(7) after every fold and unfold, every card is in sight again", JSON.stringify(shownCards(d)) === JSON.stringify(before));
   /* Browser Back: the address leaving the card's unfolds (commons.js on the visit the tab router announces). */
-  click(x.w, cardOf(d, "exhibit").querySelector("a.cmf-card-tl"));
+  click(x.w, cardOf(d, "programs").querySelector("a.cmf-card-tl"));
   x.w.history.replaceState(null, "", "#commons");
   x.w.dispatchEvent(new x.w.CustomEvent("cpl-tab-activated", { detail: { tab: "commons" } }));
   await settle();
   check("(7) ⭐ the address leaving a card's unfolds every card", JSON.stringify(shownCards(d)) === JSON.stringify(before), shownCards(d).join(","));
   /* A link to a card behind the fold unfolds first. */
-  click(x.w, cardOf(d, "exhibit").querySelector("a.cmf-card-tl"));
-  const far = d.querySelector('#cmf-cbar-catalogs a[data-onpage="cmf-cbar-outlines"]');
+  click(x.w, cardOf(d, "programs").querySelector("a.cmf-card-tl"));
+  const far = cardOf(d, "colleges").querySelector('a[data-onpage="courses-data"]');
   click(x.w, far);
-  check("(7) a link to the Collect bar's tab unfolds first and opens the bar there", !!far && !x.w.CPL_COMMONS_FRONT.foldedTo() && !d.getElementById("cmf-cbar-outlines").hasAttribute("hidden"));
+  check("(7) a link to a card behind the fold unfolds first", !!far && !x.w.CPL_COMMONS_FRONT.foldedTo() && !cardOf(d, "courses-data").closest("[hidden]"));
 
   /* The address round-trips: a reload on it lands folded. */
-  x = load({}, "#commons/card/courses"); await x.M.boot(); await settle(); d = x.d;
-  foldedOk(d, "courses", "a reload on #commons/card/courses lands folded");
-  check("(7) the reload keeps the address", x.w.location.hash === "#commons/card/courses", x.w.location.hash);
+  x = load({}, "#commons/card/courses-data"); await x.M.boot(); await settle(); d = x.d;
+  foldedOk(d, "courses-data", "a reload on #commons/card/courses-data lands folded");
+  check("(7) the reload keeps the address", x.w.location.hash === "#commons/card/courses-data", x.w.location.hash);
   x = load({}, "#commons/card/interconnect"); await x.M.boot(); await settle(); d = x.d;
   check("(7) a card with no list of its own never folds: its address lands on all cards", !x.w.CPL_COMMONS_FRONT.foldedTo() && shownCards(d).length === before.length && x.w.location.hash === "#commons", x.w.location.hash);
   x = load({}, "#commons/card/nothing-here"); await x.M.boot(); await settle(); d = x.d;

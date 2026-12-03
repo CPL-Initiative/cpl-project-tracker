@@ -1295,7 +1295,7 @@ async function seedPriorityList(page, theme, panel) {
 async function seedCommonsBar(page, theme) {
   await page.evaluate(() => { if (location.hash.replace(/^#/, "") !== "commons/bar/outlines") location.hash = "commons/bar/outlines"; });
   if (theme === "dark") await page.evaluate(() => window.CPL_THEME && window.CPL_THEME.set("dark"));
-  await page.waitForSelector("#cmf-cbar[data-open='true'] #cmf-cbar-outlines:not([hidden])", { state: "attached", timeout: 60000 });
+  await page.waitForSelector("#cmf-cview[data-open='true'] #cmf-cview-outlines:not([hidden])", { state: "attached", timeout: 60000 });
   await page.waitForTimeout(300);
 }
 

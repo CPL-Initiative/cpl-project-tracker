@@ -584,6 +584,9 @@ file.
   for narrow work and bottom bar for wide work"*, a sidebar where the row must stay in sight; a bottom bar spans the
   page, as tall as its content, and stacks below another; its tabs act as well as inform. Nothing opens a separate
   tab. Words: `r-sidebar-narrow-bottom-bar-wide-sam-2026-11-24`, `r-bottom-bar-tabs-act-and-inform-sam-2026-11-24`.
+- **A click that opens a new view opens it in a side or bottom bar on the page, never another page (Sam, 2026-12-03,
+  6:58 AM PT, for every Commons card).** He did not ask to move Collect into a bottom bar; the Collect cards stand and
+  open their tables this way. Each other card converts at its UI pass (`r-sbbar-views-sam-2026-12-03`).
 - **Confidence is one 0–100 bar (Sam, 2026-11-24):** *"a simple bar from 0-100 is the most recognizable and quickly
   understood indicator--better that high, medium, low or others."* One component, `CPL_COMMONS.confBar` (`commons.js`),
   its number beside it; each view converts at its UI pass. First built on Subject codes with no title.
