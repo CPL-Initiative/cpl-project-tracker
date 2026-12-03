@@ -1,0 +1,126 @@
+// kb/status/priority_items.json, the Priority List as data (COBIx's note, 2026-12-02), written by
+// scripts/build_priority_items.js from the page's own code on main.
+//
+// WHAT THIS GUARDS (each a way a bot would work from a list that is not the page's):
+//   (I1) ⭐ the file's items are the page's Priority List: the same ids, in the same order, with the same pillars, as
+//        the rows the page draws and as jobItems returns over the same files;
+//   (I2) ⭐ every item names an owner bot, from kb/reference/cobi_area_bots.json;
+//   (I3) ⭐ an item that needs Sam's ruling never carries a sweep prompt, and one whose own pillar waits on another
+//        carries none either; a sweep prompt names what the bot may and may not do and the state hash;
+//   (I4) ⭐ the state hash moves when the count moves, and not when only the name, prompt or owner does;
+//   (I5) ⭐ every job key and every card key has a bot, and a card whose owner is not confirmed is held with a reason;
+//   (I6) card items sit off the list, one per card short of 100 percent; the file carries generated_at and head;
+//   (I7) ⭐ main builds the file and a PR never commits it: commons-data-main.yml runs the builder and stages the file,
+//        and scripts/check_generated.sh's guard names it;
+//   (I8) the page names the actor COBI, never an internal name, in every prompt.
+// Run from repo root: `npm test` (or `node tests/priority_items.test.js`).
+const fs = require("fs");
+const B = require("../scripts/build_priority_items.js");
+
+const results = [];
+function check(name, cond, why) { results.push([name, !!cond, why]); }
+const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+const BOTS = J("kb/reference/cobi_area_bots.json");
+
+(async function () {
+  const doc = await B.build({ now: "2026-12-03T00:00:00Z", head: "0123456789abcdef0123456789abcdef01234567" });
+  const page = await B.loadPage({});
+  const F = page.F, d = page.w.document;
+  const rows = Array.from(d.querySelectorAll("#cmf-jobs-list > li"));
+  const items = doc.items;
+
+  /* ── (I1) the page's list ── */
+  check("(I1) the file holds items", items.length > 3, items.length);
+  check("(I1) ⭐ the same ids, in the same order, as the rows the page draws",
+    items.map((x) => x.id).join() === rows.map((li) => li.getAttribute("data-job")).join(), items.map((x) => x.id).join() + " | " + rows.map((li) => li.getAttribute("data-job")).join());
+  check("(I1) ⭐ the same pillar on each, as the page draws it", items.every((x, i) => rows[i] && rows[i].getAttribute("data-pillar") === x.pillar));
+  const raw = F.jobItems(page.M, F.needsModel(page.M), page.M._opts || {});
+  check("(I1) ⭐ the same ids, order and pillars as jobItems over the same files",
+    JSON.stringify(raw.map((it) => [it.key, it.pillar])) === JSON.stringify(items.map((x) => [x.id, x.pillar])));
+  check("(I1) each item's pillars are jobStates' output", raw.every((it, i) => JSON.stringify(F.jobStates(it)) === JSON.stringify(items[i].pillars)));
+  check("(I1) each item's metric, count, owner and recheck are the page's", raw.every((it, i) => it.metric === items[i].metric && it.n === items[i].n && it.owner === items[i].owner && it.recheck === items[i].recheck));
+  check("(I1) each item's prompt is the page's jobNote", raw.every((it, i) => F.jobNote(it, i + 1, raw.length) === items[i].prompt));
+  const FIELDS = ["id", "name", "pillar", "card", "metric", "n", "to", "owner", "recheck", "pillars", "needs_sam", "sam_acted", "prompt", "sweep_prompt", "owner_bot", "state_hash", "live_overlay"];
+  check("(I1) every item carries every field", items.every((x) => FIELDS.every((k) => k in x)), FIELDS.filter((k) => !items.every((x) => k in x)));
+
+  /* ── (I2) owner bots ── */
+  const ids = new Set(BOTS.bots.map((b) => b.id));
+  check("(I2) ⭐ every item has an owner bot from the bots file", items.every((x) => x.owner_bot && x.owner_bot.area && ids.has(x.owner_bot.id)),
+    items.filter((x) => !x.owner_bot).map((x) => x.id));
+  check("(I2) the signin job is the Connect bot's, with Courses assisting",
+    !items.some((x) => x.id === "signin") || (items.find((x) => x.id === "signin").owner_bot.area === "Connect"
+      && items.find((x) => x.id === "signin").assist_bots.map((b) => b.area).join() === "Courses"));
+  check("(I2) the hunts job has an owner bot", F.botFor("hunts") && F.botFor("hunts").area === "Courses");
+
+  /* ── (I3) sweep prompts ── */
+  check("(I3) ⭐ an item that needs Sam's ruling never carries a sweep prompt", items.every((x) => !x.needs_sam.ruling || x.sweep_prompt === null),
+    items.filter((x) => x.needs_sam.ruling && x.sweep_prompt).map((x) => x.id));
+  check("(I3) the list holds both kinds (a ruling item and a sweep item)", items.some((x) => x.needs_sam.ruling) && items.some((x) => x.sweep_prompt));
+  check("(I3) needs_sam is { ruling: bool, why }", items.every((x) => typeof x.needs_sam.ruling === "boolean" && "why" in x.needs_sam && (!x.needs_sam.ruling || x.needs_sam.why)));
+  const sw = items.find((x) => x.sweep_prompt);
+  check("(I3) ⭐ a sweep prompt names what the bot may do (a packet, a hunt row) and may not (a ruling, a college, a sign-in, money)",
+    sw && /You may: write a packet/.test(sw.sweep_prompt) && /hunt row/.test(sw.sweep_prompt)
+      && /You may not: save a ruling or any curation, contact a college, sign in anywhere, or spend money/.test(sw.sweep_prompt), sw && sw.sweep_prompt);
+  check("(I3) ⭐ a sweep prompt's packet shape carries the item's state hash", items.filter((x) => x.sweep_prompt).every((x) => x.sweep_prompt.indexOf("\"state_hash\": \"" + x.state_hash + "\"") >= 0));
+  const base = { id: "x", name: "X", pillar: "Curate", metric: "1 thing", n: 1, recheck: "2026-12-09", owner_bot: { area: "Courses" }, next_need: "", view: "",
+    needs_sam: { ruling: false, why: null }, sam_acted: [], state_hash: "h" };
+  check("(I3) ⭐ no sweep prompt when the item's own pillar waits on another",
+    B.sweepPrompt(Object.assign({}, base, { pillars: { Collect: "needs action", Curate: "waits on Collect", Connect: "waits on Curate" } }), 1, 1) === null
+      && typeof B.sweepPrompt(Object.assign({}, base, { pillars: { Collect: "done", Curate: "needs action", Connect: "waits on Curate" } }), 1, 1) === "string");
+  check("(I3) no sweep prompt when the item needs a ruling, whatever its pillars say",
+    B.sweepPrompt(Object.assign({}, base, { needs_sam: { ruling: true, why: "w" }, pillars: { Collect: "done", Curate: "needs action", Connect: "waits on Curate" } }), 1, 1) === null);
+  check("(I3) a decision waiting needs Sam's ruling", B.needsSam({ key: "decision-0", pillar: "Curate", owner: "Sam (curator)", rule: "The decision itself." }).ruling === true);
+
+  /* ── (I4) the state hash ── */
+  const it0 = items[0], h0 = B.stateHash(it0);
+  check("(I4) the state hash is SHA-256 hex", /^[0-9a-f]{64}$/.test(it0.state_hash) && h0 === it0.state_hash);
+  check("(I4) ⭐ the hash changes when n changes", B.stateHash(Object.assign({}, it0, { n: it0.n + 1 })) !== h0);
+  check("(I4) the hash changes when the recheck date or a pillar moves", B.stateHash(Object.assign({}, it0, { recheck: "2099-01-01" })) !== h0
+    && B.stateHash(Object.assign({}, it0, { pillars: Object.assign({}, it0.pillars, { Connect: "done" }) })) !== h0);
+  check("(I4) ⭐ the hash holds when only the name, prompt, owner or bot changes",
+    B.stateHash(Object.assign({}, it0, { name: "Another name", prompt: "Another prompt", owner: "COBI", owner_bot: null, sweep_prompt: "x" })) === h0);
+  const again = await B.build({ now: "2026-12-04T00:00:00Z", head: "f".repeat(40) });
+  check("(I4) a second build over the same files gives the same hashes, and reads as unchanged", again.items.map((x) => x.state_hash).join() === items.map((x) => x.state_hash).join() && B.same(doc, again));
+
+  /* ── (I5) a bot for every job and card ── */
+  const SRC = fs.readFileSync("commons_front.js", "utf8");
+  const ownerKeys = Object.keys(Function("return " + /var JOB_OWNER = (\{[\s\S]*?\});/.exec(SRC)[1])());
+  const jobKeys = Array.from(new Set(Object.keys(F.JOB_CARD).concat(ownerKeys, ["decision-0"])));
+  check("(I5) ⭐ every job key has a bot", jobKeys.every((k) => F.botFor(k)), jobKeys.filter((k) => !F.botFor(k)));
+  const goals = J("kb/reference/commons_card_goals.json").cards;
+  const cardKeys = Array.from(new Set(F.KEYS.concat(Object.keys(goals), Object.values(F.JOB_CARD))));
+  const owners = (k) => BOTS.bots.filter((b) => (b.cards || []).indexOf(k) >= 0);
+  const held = BOTS.held_cards || {};
+  check("(I5) ⭐ every card key has a bot, or is held with a proposed bot and a reason", cardKeys.every((k) => owners(k).length === 1
+    || (!owners(k).length && held[k] && held[k].reason && BOTS.bots.some((b) => b.area === held[k].proposed))), cardKeys.filter((k) => owners(k).length !== 1 && !held[k]));
+  check("(I5) no card is owned twice, nor both owned and held", cardKeys.every((k) => owners(k).length <= 1 && !(owners(k).length && held[k])));
+  check("(I5) every bot carries a card list", BOTS.bots.every((b) => Array.isArray(b.cards)));
+  check("(I5) the Viz and Connect bots are on the list", ["Viz", "Connect"].every((a) => BOTS.bots.some((b) => b.area === a)));
+  check("(I5) no job is owned by two bots", jobKeys.every((k) => BOTS.bots.filter((b) => (b.jobs || []).indexOf(k) >= 0).length <= 1));
+  check("(I5) the bots file's every id is a UUID", BOTS.bots.every((b) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(b.id)));
+
+  /* ── (I6) card items and the header ── */
+  check("(I6) card items sit under their own key, off the list", Array.isArray(doc.card_items) && doc.card_items.every((c) => c.card && !("id" in c))
+    && items.every((x) => !("goal" in x)));
+  check("(I6) one card item per card short of 100 percent, each naming what is open", doc.card_items.every((c) => goals[c.card] && c.open.length > 0 && c.lines.some((l) => !l.met))
+    && new Set(doc.card_items.map((c) => c.card)).size === doc.card_items.length);
+  check("(I6) a held card's item says it is held", doc.card_items.every((c) => !held[c.card] || (c.owner_bot && c.owner_bot.held === true && c.owner_bot.reason)));
+  check("(I6) a line not measured yet is never counted as met", doc.card_items.every((c) => c.lines.every((l) => l.value !== F.NOT_MEASURED || !l.met)));
+  check("(I6) generated_at is UTC with a Z, and head is the commit given", /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(doc.generated_at) && doc.head === "0123456789abcdef0123456789abcdef01234567");
+
+  /* ── (I7) built on main, never committed by a PR ── */
+  const WF = fs.readFileSync(".github/workflows/commons-data-main.yml", "utf8");
+  check("(I7) ⭐ the main job runs the builder and stages the file with the Commons data",
+    /node scripts\/build_priority_items\.js/.test(WF) && /git add kb\/status\/priority_items\.json/.test(WF) && /npm (ci|install)/.test(WF));
+  const GEN = fs.readFileSync("scripts/check_generated.sh", "utf8");
+  check("(I7) ⭐ check_generated.sh's guard fails a branch that commits the file", /git diff --cached --name-only "\$mb" -- kb\/status\/commons_data\.json kb\/status\/commons_data_programs kb\/status\/priority_items\.json/.test(GEN));
+
+  /* ── (I8) the actor is COBI ── */
+  check("(I8) no prompt, sweep prompt or name renders an internal name", !/\bSky\b/.test(JSON.stringify(doc)));
+
+  page.w.close();
+  let fail = 0;
+  results.forEach(([n, ok, why]) => { console.log((ok ? "PASS " : "FAIL ") + n + (ok ? "" : "\n     " + JSON.stringify(why))); if (!ok) fail++; });
+  console.log(results.length - fail + "/" + results.length + " passed");
+  process.exit(fail ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });
