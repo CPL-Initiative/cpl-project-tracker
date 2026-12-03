@@ -82,7 +82,7 @@ check(sorted(pins) == ["21193", "38736", "38898", "45568"]
 
 # ── 3. Allan Hancock: 43770's pin names its own entry; Levels 2 and 3 are named gaps ─────────────────────────────
 AHC = "Allan Hancock College"
-hpins = C.site_pin_entries(AHC)
+hpins = C.site_pin_entries(AHC, item1=False)
 check(sorted(hpins) == ["43770"] and hpins["43770"]["url"].endswith("/28545/28876/31144"),
       "Allan Hancock's reconcile entry pins 43770 alone, to entry 28876/31144")
 own = {"url": hpins.get("43770", {}).get("url"), "title": "Agricultural Science - Associate in Science",
@@ -99,7 +99,7 @@ for slug, want in (("allan_hancock", {"42208", "42210"}), ("east_los_angeles", {
     got_cns = [g["control_number"] for g in ng["programs"]]
     check(sorted(got_cns) == sorted(want) and all(g["reason"] in ng["reasons"] and g.get("note") for g in ng["programs"]),
           "%s: the named gaps are %s, each once with a defined reason and a note" % (slug, sorted(want)))
-    check(not (set(got_cns) & set(C.site_pin_entries(ng["college"])))
+    check(not (set(got_cns) & set(C.site_pin_entries(ng["college"], item1=False)))
           and not (set(got_cns) & set(((STEPS.get(ng["college"]) or {}).get("pdf_pages") or {}))),
           "%s: no named gap is also pinned" % slug)
 

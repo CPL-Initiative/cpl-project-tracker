@@ -801,20 +801,6 @@
    ]
   },
   {
-   "control_number": "CCC000280616",
-   "college": "Citrus College",
-   "courses": [
-    {
-     "code": "ECON 1",
-     "title": "Principles of Macroeconomics"
-    },
-    {
-     "code": "ECON C2002",
-     "title": "Principles of Macroeconomics"
-    }
-   ]
-  },
-  {
    "control_number": "CCC000347127",
    "college": "City College of San Francisco",
    "courses": [
@@ -1161,6 +1147,20 @@
     {
      "code": "ECON C2001",
      "title": "Principles of Microeconomics"
+    }
+   ]
+  },
+  {
+   "control_number": "CCC000280616",
+   "college": "College of the Desert",
+   "courses": [
+    {
+     "code": "ECON 1",
+     "title": "Principles of Macroeconomics"
+    },
+    {
+     "code": "ECON C2002",
+     "title": "Principles of Macroeconomics"
     }
    ]
   },

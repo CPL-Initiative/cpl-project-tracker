@@ -1954,3 +1954,18 @@ Sam asked on 2026-09-21 for a sheet "to manage the adjustments to what we curren
 - **A canvas width read at reset is not the settled width.** A 768px tablet read
   489px there and opened at 80°; the phone test reads the viewport, fitCanvas's own.
 
+
+
+## S767 (SkyNumbat) and S768's checkpoint, 2026-12-03
+
+- **A list export can file one college's course under two colleges.** The COCI list export filed 110 College of the
+  Desert control numbers under Citrus College too; live COCI's control-number filter returned Desert alone for 12 of 12
+  sampled. `canMove` read each pair as two courses and refused real moves. The fix pins the 110 with their evidence
+  (`kb/reference/coci_false_college_rows.json`) instead of a rule, so a new pair off the list becomes a hunt row rather
+  than a silent drop (#4108).
+- **A Save re-checks the rule it staged under.** Batch 1 (#4105) holds a move into an M-ID for a course carrying a C-ID,
+  and also when the C-ID list could not be read; the hold is on screen and lasts the page session, so it needs no hunt
+  row. COBIx's follow-up: say "still loading" while the list is in flight.
+- **An attribution is part of a ruling.** S766 dated Isolate's drop targets to Sam's 4:23 PM words; his words covered
+  the Credit-label fold only. The memory row was corrected by a receipted UPDATE, and `sam_rulings.md` now carries the
+  day's rulings, so the next session reads them there before asking.

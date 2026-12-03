@@ -118,7 +118,7 @@
   }
 
   function match(c, f, sc, anyStanding) {
-    if (!anyStanding && !f.standing[stdOf(c, sc)]) return false;
+    if (!anyStanding && any(f.standing) && !f.standing[stdOf(c, sc)]) return false;  // no status picked: every status
     if (f.q) {
       var hay = (c.t + " " + (c.aka || []).join(" ") + " " + (c.i || "") + " " + (c.k || "") + " " + (c.c || []).map(function (x) { return x[1] || ""; }).join(" ")).toLowerCase();
       var words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -229,7 +229,7 @@
     state.sc = sc;
     state.cols = cols(D, f);
     state.other = {};
-    if (f.q || any(f.rec)) R.forEach(function (c) { var k = stdOf(c, sc); if (!f.standing[k] && match(c, f, sc, true)) state.other[k] = (state.other[k] || 0) + 1; });
+    if ((f.q || any(f.rec)) && any(f.standing)) R.forEach(function (c) { var k = stdOf(c, sc); if (!f.standing[k] && match(c, f, sc, true)) state.other[k] = (state.other[k] || 0) + 1; });
     if (grouped(f)) {
       var by = {};
       list.forEach(function (c) { var k = groupKey(c); (by[k] = by[k] || []).push(c); });

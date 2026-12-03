@@ -462,3 +462,49 @@ short rule and a link here.
   **workspace** (*Disciplines and subjects* tab). Verify such an ask against the screen,
   not the code (`methodology-verify-an-ask-against-what-the-reader-sees`). Files keep
   `ccr_atlas_*` paths; the user-facing name is what changed.
+
+
+## The curation rungs (moved from the lane, S768)
+
+Verbatim from `lanes/skyview-ccr-interface.md`, 2026-12-03; the lane keeps the rung table and the pointer.
+
+⛔ **`ccr_atlas_graph.js`'s `__ccrDecision` IS A SECOND CURATION SURFACE**, and
+had no gate: `curationRung()` never saw it because it lives in another file,
+and the suite's *"nothing outside curationRung() decides authorization"* passed
+for the same reason. It asks the exported `window.__ccrRung` now, failing
+CLOSED. **A single-decider guard is only as wide as the files it reads.**
+
+⚠️ **THE BAND NAMES THE CREDENTIAL** (**Read only** · **Team phrase** · **Magic
+link**) — rungs 0 and 1 used to open on the same words. Rungs 1 and 2 add
+*"here and in COBI"*: one origin, one credential. The static `u-ro-line` markup
+no longer ships a COBI link, which painted before the gate could reach it.
+
+Story, measurements and two attribution failures:
+[`ccr_atlas_lessons`](../ccr_atlas_lessons.md) (2026-09-19).
+
+`curationRung()` is the ONLY place any of it is decided — the rungs moved twice
+inside one conversation, and nothing else reads the storage keys. Its ranking
+matches `nav_overlay.js`'s `AUDIENCE_RANK`, so rung 2 satisfying rung 1 falls out
+rather than being special-cased. **Re-mint is NOT built**: Sam called it the
+process *after* merge execution, and his 2026-09-05 ruling makes a re-mint view a
+queue he approves, never a fire button.
+
+Sign-in and the curation line live in the band inside `#u-full` — the only chrome
+surviving both `body.u-solo` and browser full screen. ⚠️ The staged list
+(`#u-writes`) is in `#u-below`, which solo HIDES, so a Save control there would be
+invisible in the default view. The band's older sentence stays exactly true below
+rung 2: nothing under EXECUTE sends anything anywhere, and Sam shared the page on
+that sentence.
+
+⚠️ **The rung gate is a convenience, not a boundary, and the code says so.**
+Staging writes nothing, so gating it in the browser IS the mechanism; for EXECUTE
+the button is a courtesy and `kb_curation`'s RLS is the real refusal. Withholding
+a view or a COBI link removes the OFFER rather than the access — `pages.yml` serves
+`prototype/` and COBI alike, so anyone holding an address walks in. 12 of the 29
+Everyone-rung tabs render live internal data to a signed-out reader; closing that
+is RLS or the [public/private split](lanes/public-private-repo-split.md).
+
+Governance: `tab:skyview-merge-execution` → **DR-04**, the row already governing
+`kb_curation` (Rule 10 a3). The dependency map now derives the same edge —
+`prototype/ccr_universe.js` writes `kb_curation`, and all three phrase RPCs gain
+both SkyView pages as readers.

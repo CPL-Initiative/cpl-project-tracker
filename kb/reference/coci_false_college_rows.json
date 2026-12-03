@@ -1,0 +1,1781 @@
+{
+ "_what": "The pinned list of COCI control numbers whose Citrus College rows are false copies of a College of the Desert course (COBIx, 2026-12-02, COB-89 item 6; pinned at COBIx's review of #4108). excel_to_dashboard.drop_false_college_rows and prototype/ccr_universe.js drop the Citrus rows ONLY for a number listed here whose colleges are still exactly Citrus College and College of the Desert. A Citrus + Desert number not listed keeps both rows and lands in kb/coci_false_college_rows_dropped.json unlisted_pairs, which _collect_hunts.py turns into a hunt row. Removing a number restores its row at the next regen.",
+ "evidence_key": {
+  "mis_cb_fall2025_desert_only": "kb/reference/cb_course_basic_fall2025.csv (MIS course basic, CB00) lists the number at DESERT, COLLEGE OF THE alone",
+  "live_coci_2026-12-02_desert_only": "COBIx's live COCI Control Number filter, 2026-12-02 PT: recordsFiltered=1, school DESERT"
+ },
+ "count": 110,
+ "rows": [
+  {
+   "control_number": "CCC000140168",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "CM 1",
+     "title": "Introduction to Construction Management"
+    }
+   ],
+   "desert_codes": [
+    "CM 1"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only",
+    "live_coci_2026-12-02_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000184388",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MUS 2",
+     "title": "Music Theory II"
+    }
+   ],
+   "desert_codes": [
+    "MUS 2"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only",
+    "live_coci_2026-12-02_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000212617",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ECON 11",
+     "title": "International Economics"
+    }
+   ],
+   "desert_codes": [
+    "ECON 11"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only",
+    "live_coci_2026-12-02_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000222782",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "HIST 3",
+     "title": "History of World Civilization I"
+    }
+   ],
+   "desert_codes": [
+    "HIST 3"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000231857",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "SOC 14",
+     "title": "Introduction to Race & Ethnicity"
+    }
+   ],
+   "desert_codes": [
+    "SOC 14"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000255006",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 10",
+     "title": "College Algebra"
+    }
+   ],
+   "desert_codes": [
+    "MATH 10"
+   ],
+   "evidence": [
+    "pending: not in MIS CB fall 2025, not in the live COCI sample"
+   ]
+  },
+  {
+   "control_number": "CCC000277563",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ART 005B",
+     "title": "Intermediate Figure Drawing"
+    }
+   ],
+   "desert_codes": [
+    "ART 005B"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000280616",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ECON 1",
+     "title": "Principles of Macroeconomics"
+    }
+   ],
+   "desert_codes": [
+    "ECON 1",
+    "ECON C2002"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only",
+    "live_coci_2026-12-02_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000282163",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "GEOG 2",
+     "title": "Cultural Geography"
+    }
+   ],
+   "desert_codes": [
+    "GEOG  2"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000285368",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "GEOG 10",
+     "title": "Geography Of California"
+    }
+   ],
+   "desert_codes": [
+    "GEOG  10"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000286569",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ART 4",
+     "title": "Three-Dimensional Design"
+    }
+   ],
+   "desert_codes": [
+    "ART 4"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000296894",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ART 005A",
+     "title": "Beginning Figure Drawing"
+    }
+   ],
+   "desert_codes": [
+    "ART 005A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000297849",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "COMM 13",
+     "title": "Small Group Communication"
+    }
+   ],
+   "desert_codes": [
+    "COMM  13"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000304215",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ANTH 2",
+     "title": "Cultural Anthropology"
+    }
+   ],
+   "desert_codes": [
+    "ANTH 2"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000305118",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ARCH 1",
+     "title": "Intro to Architectural Professions"
+    }
+   ],
+   "desert_codes": [
+    "ARCH 1"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000306065",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ANTH 1",
+     "title": "Human Evolution: Introduction to Biological Anthropology"
+    }
+   ],
+   "desert_codes": [
+    "ANTH 1"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000324554",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "PHIL 6",
+     "title": "Introduction to Philosophy"
+    }
+   ],
+   "desert_codes": [
+    "PHIL 6"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000338149",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ART 001A",
+     "title": "Beginning Drawing & Composition"
+    }
+   ],
+   "desert_codes": [
+    "ART 001A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000507532",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ARCH 005B",
+     "title": "Architectural Delineation"
+    }
+   ],
+   "desert_codes": [
+    "ARCH 005B"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000507538",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ESL 52",
+     "title": "Pronunciation"
+    }
+   ],
+   "desert_codes": [
+    "ESL 52"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000507545",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MUS 29",
+     "title": "Jazz Singes"
+    }
+   ],
+   "desert_codes": [
+    "MUS 29"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000513214",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "HIST 21",
+     "title": "California History"
+    }
+   ],
+   "desert_codes": [
+    "HIST 21"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000513220",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MUS 84",
+     "title": "Musical Theatre Performance"
+    }
+   ],
+   "desert_codes": [
+    "MUS 84"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000523759",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 045A",
+     "title": "Introduction to Alternative Fuel Vehicles"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 045A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000525441",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "CS 9",
+     "title": "Data Structures and Algorithms"
+    }
+   ],
+   "desert_codes": [
+    "CS 9"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000529567",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ESL 70",
+     "title": "ESL/Academic English I"
+    }
+   ],
+   "desert_codes": [
+    "ESL 70"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000529568",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ESL 71",
+     "title": "ESL/Academic English II"
+    }
+   ],
+   "desert_codes": [
+    "ESL 71"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000534635",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MUS 4",
+     "title": "Music Theory IV"
+    }
+   ],
+   "desert_codes": [
+    "MUS 4"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000570136",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 9",
+     "title": "Business Calculus"
+    }
+   ],
+   "desert_codes": [
+    "MATH 9"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000570139",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MUS 099A",
+     "title": "Applied Music, Instrumental"
+    }
+   ],
+   "desert_codes": [
+    "MUS 099A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only",
+    "live_coci_2026-12-02_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000570140",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MUS 099B",
+     "title": "Applied Music, Vocal"
+    }
+   ],
+   "desert_codes": [
+    "MUS 099B"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000570142",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "COMM 5",
+     "title": "Survey of Human Communication"
+    }
+   ],
+   "desert_codes": [
+    "COMM  5"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000575154",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "COMM 21",
+     "title": "Introduction to Persuasion"
+    }
+   ],
+   "desert_codes": [
+    "COMM  21"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000580628",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ESL 371",
+     "title": "ESL/Academic English II"
+    }
+   ],
+   "desert_codes": [
+    "ESL 371"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only",
+    "live_coci_2026-12-02_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000580631",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ESL 370",
+     "title": "ESL/Academic English I"
+    }
+   ],
+   "desert_codes": [
+    "ESL 370"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000580632",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ESL 352",
+     "title": "Pronunciation"
+    }
+   ],
+   "desert_codes": [
+    "ESL 352"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000581665",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 301",
+     "title": "Automotive Terminology"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 301"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000581666",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 325",
+     "title": "Automotive Express Service"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 325"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000582265",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 021A",
+     "title": "Automotive Diagnosis and Troubleshooting"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 021A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000583678",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ART 31",
+     "title": "Digital Photography"
+    }
+   ],
+   "desert_codes": [
+    "ART 31"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000583743",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 054D",
+     "title": "Smog Check Inspector Training, Level 1 & 2"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 054D"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000587414",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "CS 007B",
+     "title": "Computer Science II"
+    }
+   ],
+   "desert_codes": [
+    "CS 007B"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000599870",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ANTH 7",
+     "title": "Anthropology of Religion, Magic, Witchcraft, and Healing"
+    }
+   ],
+   "desert_codes": [
+    "ANTH 7"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000599871",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 014B",
+     "title": "Advanced Engine Management"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 014B"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000599875",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "CIS 80",
+     "title": "Database Management Systems"
+    }
+   ],
+   "desert_codes": [
+    "CIS 80"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000611424",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MUS 078A",
+     "title": "Electronic Music Production"
+    }
+   ],
+   "desert_codes": [
+    "MUS 078A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000611426",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MUS 078C",
+     "title": "Live Sound Reinforcement I"
+    }
+   ],
+   "desert_codes": [
+    "MUS 078C"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000611539",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 340D",
+     "title": "CNG Diagnosis with Scan Tool"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 340D"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000618743",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 307",
+     "title": "Automotive Repair Facility Orientation"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 307"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000623857",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ETHN 3",
+     "title": "Introduction to Black Studies"
+    }
+   ],
+   "desert_codes": [
+    "ETHN 3"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000623859",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ETHN 5",
+     "title": "Introduction to Asian American Studies"
+    }
+   ],
+   "desert_codes": [
+    "ETHN 5"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000623982",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ETHN 1",
+     "title": "Introduction to Ethnic Studies"
+    }
+   ],
+   "desert_codes": [
+    "ETHN 1"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000625148",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ARCH 202",
+     "title": "Second Year Design 2"
+    }
+   ],
+   "desert_codes": [
+    "ARCH 202"
+   ],
+   "evidence": [
+    "live_coci_2026-12-02_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000625162",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ARCH 220",
+     "title": "Architectural Programming"
+    }
+   ],
+   "desert_codes": [
+    "ARCH 220"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000625514",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ARCH 120",
+     "title": "Visual Literacy and Civilization: An Architect's View"
+    }
+   ],
+   "desert_codes": [
+    "ARCH 120"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000626165",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "CIS 323A",
+     "title": "Introduction to Amazon Web Services"
+    }
+   ],
+   "desert_codes": [
+    "CIS 323A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000627387",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ART 308",
+     "title": "Wheel Throwing Workshop"
+    }
+   ],
+   "desert_codes": [
+    "ART 308"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000630460",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 370C",
+     "title": "Arithmetic of Integers-Module 1"
+    }
+   ],
+   "desert_codes": [
+    "MATH 370C"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000630668",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "SOC 300",
+     "title": "Statistics EDGE"
+    }
+   ],
+   "desert_codes": [
+    "SOC 300"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631329",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 044B",
+     "title": "Advanced Driver Assist Systems (ADAS) Level 1"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 044B"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631334",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "SPAN 24",
+     "title": "Latin American Short Story"
+    }
+   ],
+   "desert_codes": [
+    "SPAN 24"
+   ],
+   "evidence": [
+    "pending: not in MIS CB fall 2025, not in the live COCI sample"
+   ]
+  },
+  {
+   "control_number": "CCC000631390",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 011C",
+     "title": "Advanced Automotive Electrical Systems"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 011C"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631392",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 013A",
+     "title": "Automotive Braking Systems"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 013A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631395",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 390T",
+     "title": "Snap-on Torque Measurement"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 390T"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631397",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 410A",
+     "title": "Noise, Vibration, and Harshness"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 410A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631398",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 411A",
+     "title": "Automotive Electrical Review"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 411A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631399",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "PSY 23",
+     "title": "Psychology of Women and Gender"
+    }
+   ],
+   "desert_codes": [
+    "PSY 23"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only",
+    "live_coci_2026-12-02_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631446",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 16",
+     "title": "Automotive Manual Transmissions & Drive Train Systems"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 16"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631451",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 043A",
+     "title": "Intro to Hybrid, Electric & Fuel-Cell Vehicle Technology"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 043A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631453",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 390B",
+     "title": "SHOPKEY PRO LEVEL-2"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 390B"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631455",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 390G",
+     "title": "SNAP-ON BATTERY CHARGING"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 390G"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631457",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 390J",
+     "title": "SNAP-ON BATTERY, STARTING, CHARGINGSYSTEMS DIAGNOSIS"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 390J"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631459",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 390R",
+     "title": "SNAP-ON TIRE CHANGER"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 390R"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631460",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "COUN 300",
+     "title": "Student Development EDGE"
+    }
+   ],
+   "desert_codes": [
+    "COUN  300"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631488",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 093A",
+     "title": "Intro to Light & Medium Duty Diesel Systems"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 093A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631838",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 305",
+     "title": "Automotive Safety & Service Information"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 305"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631839",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "SPAN 325A",
+     "title": "Translating in Spanish in the School Environment"
+    }
+   ],
+   "desert_codes": [
+    "SPAN 325A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000631841",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "SPAN 326A",
+     "title": "Translating in Spanish in Health Care"
+    }
+   ],
+   "desert_codes": [
+    "SPAN 326A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000632414",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MUS 080C",
+     "title": "Live Sound Reinforcement II"
+    }
+   ],
+   "desert_codes": [
+    "MUS 080C"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000634058",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ART 310",
+     "title": "Clay Hand-Building Workshop"
+    }
+   ],
+   "desert_codes": [
+    "ART 310"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000634059",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 385",
+     "title": "ASE Exam Preparation"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 385"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000635360",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "AUTO 341B",
+     "title": "Compressed Natural Gas (CNG) Conversion & Installation B"
+    }
+   ],
+   "desert_codes": [
+    "AUTO 341B"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only",
+    "live_coci_2026-12-02_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000635371",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 374",
+     "title": "Beginning Algebra"
+    }
+   ],
+   "desert_codes": [
+    "MATH 374"
+   ],
+   "evidence": [
+    "live_coci_2026-12-02_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000638188",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ART 8",
+     "title": "Fiber Art"
+    }
+   ],
+   "desert_codes": [
+    "ART 8"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000638529",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ART 007B",
+     "title": "Intermediate Ceramics"
+    }
+   ],
+   "desert_codes": [
+    "ART 007B"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000640061",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ART 030A",
+     "title": "Beginning Black & White Photography"
+    }
+   ],
+   "desert_codes": [
+    "ART 030A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000641914",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 20",
+     "title": "Programming and Problem Solving in MATLAB"
+    }
+   ],
+   "desert_codes": [
+    "MATH 20"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000641915",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 310",
+     "title": "Statistics Support"
+    }
+   ],
+   "desert_codes": [
+    "MATH 310"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000642334",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 361",
+     "title": "Math Study Skills – Noncredit"
+    }
+   ],
+   "desert_codes": [
+    "MATH 361"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000642456",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 16",
+     "title": "Finite Mathematics"
+    }
+   ],
+   "desert_codes": [
+    "MATH 16"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000643615",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 955",
+     "title": "Precalculus & Trigonometry"
+    }
+   ],
+   "desert_codes": [
+    "MATH 955"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000643788",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 355A",
+     "title": "Trigonometry Support"
+    }
+   ],
+   "desert_codes": [
+    "MATH 355A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000643794",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ART 095A",
+     "title": "Art Work Experience"
+    }
+   ],
+   "desert_codes": [
+    "ART 095A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000643846",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 410",
+     "title": "Calculus I Support"
+    }
+   ],
+   "desert_codes": [
+    "MATH 410"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000644401",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 350",
+     "title": "College Algebra for Liberal Arts Corequisite Support"
+    }
+   ],
+   "desert_codes": [
+    "MATH 350"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000644520",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MUS 095A",
+     "title": "MUSIC WORK EXPERIENCE"
+    }
+   ],
+   "desert_codes": [
+    "MUS 095A"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only",
+    "live_coci_2026-12-02_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000645512",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 89",
+     "title": "Math/Science Study Center Lab Credit"
+    }
+   ],
+   "desert_codes": [
+    "MATH 89"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000645616",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "SPAN 7",
+     "title": "Spanish Conversation and Composition"
+    }
+   ],
+   "desert_codes": [
+    "SPAN 7"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000645666",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 387",
+     "title": "Math/Science Study Center Lab 1"
+    }
+   ],
+   "desert_codes": [
+    "MATH 387"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000645700",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "CIS 10",
+     "title": "Computer Information Systems"
+    }
+   ],
+   "desert_codes": [
+    "CIS 10"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only",
+    "live_coci_2026-12-02_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000646058",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "PHIL 1",
+     "title": "Logic & Critical Thinking"
+    }
+   ],
+   "desert_codes": [
+    "PHIL 1"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000649368",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 001P",
+     "title": "Calculus Preparation"
+    }
+   ],
+   "desert_codes": [
+    "MATH 001P"
+   ],
+   "evidence": [
+    "pending: not in MIS CB fall 2025, not in the live COCI sample"
+   ]
+  },
+  {
+   "control_number": "CCC000649738",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 009S",
+     "title": "Business Calculus Support"
+    }
+   ],
+   "desert_codes": [
+    "MATH 009S"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000649739",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 150S",
+     "title": "College Algebra for Liberal Arts Corequisite Support Lab"
+    }
+   ],
+   "desert_codes": [
+    "MATH 150S"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000649881",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 010S",
+     "title": "College Algebra for STEM Support"
+    }
+   ],
+   "desert_codes": [
+    "MATH 010S"
+   ],
+   "evidence": [
+    "pending: not in MIS CB fall 2025, not in the live COCI sample"
+   ]
+  },
+  {
+   "control_number": "CCC000649882",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "MATH 210S",
+     "title": "Calculus I Support"
+    }
+   ],
+   "desert_codes": [
+    "MATH 210S"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000651220",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "CIS 023C",
+     "title": "Architecting Using AWS Cloud Services"
+    }
+   ],
+   "desert_codes": [
+    "CIS 023C"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000652561",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "CIS 312",
+     "title": "Cybersecurity Beginner"
+    }
+   ],
+   "desert_codes": [
+    "CIS 312"
+   ],
+   "evidence": [
+    "pending: not in MIS CB fall 2025, not in the live COCI sample"
+   ]
+  },
+  {
+   "control_number": "CCC000652701",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "CIS 314",
+     "title": "Red Team Operator"
+    }
+   ],
+   "desert_codes": [
+    "CIS 314"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  },
+  {
+   "control_number": "CCC000652744",
+   "dropped": [
+    {
+     "college": "Citrus College",
+     "code": "ARCH 101",
+     "title": "Architectural Design Fundamentals 1"
+    }
+   ],
+   "desert_codes": [
+    "ARCH 101"
+   ],
+   "evidence": [
+    "mis_cb_fall2025_desert_only"
+   ]
+  }
+ ]
+}

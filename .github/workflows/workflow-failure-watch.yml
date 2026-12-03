@@ -28,6 +28,7 @@ on:
       - "College contacts harvest"
       - "Commons data on main"
       - "Commons hand-over pickup"
+      - "Course outline census"
       - "Credential catalog sync (Sierra)"
       - "Daily CPL Dashboard"
       - "Dependency map"

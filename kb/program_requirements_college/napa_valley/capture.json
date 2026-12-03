@@ -5,7 +5,7 @@
  "catalog_year": "2026-2027",
  "programs": 127,
  "with_closed_list": 111,
- "started": "2026-11-30T07:35:41Z",
+ "started": "2026-12-03T07:12:51Z",
  "scope": null,
  "sitemap": {
   "url": "https://catalog.napavalley.edu/sitemap.xml",
@@ -24,11 +24,30 @@
  "pages_answered": 182,
  "child_pages": 0,
  "banner_h1": null,
+ "site_pins": {
+  "03685": {
+   "url": "https://catalog.napavalley.edu//areas-of-study/digital-design-graphics-technology/",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 0 of 8 listed courses"
+  },
+  "19942": {
+   "url": "https://catalog.napavalley.edu//areas-of-study/digital-design-graphics-technology/",
+   "bound": false,
+   "why": "listed_twice: program 03685's pin binds the pinned page"
+  },
+  "36505": {
+   "url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/entrepreneurship-certificate-of-achievement/",
+   "bound": true,
+   "low_page_coverage": true,
+   "why": "coarse net: the page's code tokens name 2 of 16 listed courses"
+  }
+ },
  "catalog_lookup": {
   "self_test": {
-   "tested": 95,
+   "tested": 96,
    "hits": 92,
-   "recall": 0.968,
+   "recall": 0.958,
    "false": 0,
    "false_off_own": 0,
    "false_no_claims": 0,
@@ -36,7 +55,7 @@
    "false_matches": [],
    "no_claims_matches": [],
    "searches": true,
-   "score": 97,
+   "score": 96,
    "sample": 1.0,
    "catalog_list": null
   },
@@ -215,11 +234,11 @@
   "yield_unjudged": 0,
   "yield_refused_passing": 0,
   "found_read": {
-   "tested": 88,
-   "right": 82,
+   "tested": 89,
+   "right": 83,
    "wrong": 0,
    "not_found": 6,
-   "recall": 0.932,
+   "recall": 0.933,
    "wrongs": [],
    "not_read": 0,
    "floor": 0.8,
@@ -236,15 +255,15 @@
    }
   }
  },
- "loads": 201,
- "seconds": 942.1,
- "found": 109,
+ "loads": 192,
+ "seconds": 911.3,
+ "found": 111,
  "by_method": {
   "catalog_lookup": 5,
   "no_closed_list": 11,
-  "not_found": 6,
+  "not_found": 4,
   "page_claimed": 1,
-  "sitemap_page": 104
+  "sitemap_page": 106
  },
  "shared_pages": {
   "https://catalog.napavalley.edu//areas-of-study/mathematics/mathematics-2.0-as-t/": [
@@ -261,42 +280,6 @@
   ]
  },
  "not_found": [
-  {
-   "control_number": "03685",
-   "title": "Digital Design Graphics Technology",
-   "award": "A.S. Degree",
-   "near_miss": {
-    "url": "https://catalog.napavalley.edu//areas-of-study/digital-design-graphics-technology/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 8,
-    "why": "coarse net: the page's code tokens name 0 of 8 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2404,
-     "content": 5905,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Curriculum",
-      49
-     ],
-     [
-      "Contact Information",
-      508
-     ]
-    ]
-   },
-   "status": "Active"
-  },
   {
    "control_number": "03696",
    "title": "Vocational Nursing",
@@ -331,60 +314,7 @@
    "award": "Certificate of Achievement requiring 30S/45Q to fewer than 60S/90Q units",
    "near_miss": {
     "url": "https://catalog.napavalley.edu//areas-of-study/digital-design-graphics-technology/",
-    "label": {
-     "award": 0,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.0,
-    "body": 0.0,
-    "content": 0.0,
-    "net": 0,
-    "listed": 9,
-    "why": "coarse net: the page's code tokens name 0 of 9 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2404,
-     "content": 5905,
-     "tabs": 0
-    },
-    "tab_panels": [
-     [
-      "Curriculum",
-      49
-     ],
-     [
-      "Contact Information",
-      508
-     ]
-    ]
-   },
-   "status": "Active"
-  },
-  {
-   "control_number": "36505",
-   "title": "Entrepreneurship",
-   "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
-   "near_miss": {
-    "url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/business-marketing-coa/",
-    "label": {
-     "award": 1,
-     "title": 1.0
-    },
-    "field": "innerText",
-    "coverage": 0.062,
-    "body": 0.062,
-    "content": 0.0,
-    "net": 1,
-    "listed": 16,
-    "why": "coarse net: the page's code tokens name 1 of 16 listed courses",
-    "error": null,
-    "chars": {
-     "body": 2748,
-     "content": 4267,
-     "tabs": 0
-    },
-    "tab_panels": []
+    "why": "the reconcile entry's site_pages pin is refused: listed_twice: program 03685's pin binds the pinned page"
    },
    "status": "Active"
   },
@@ -425,20 +355,30 @@
  "coverage_bands": {
   "0.5-0.8": 5,
   "0.8-1.0": 17,
-  "1.0": 81
+  "1.0": 82
  },
  "would_extract": {
   "against": "kb/program_requirements_college/napa_valley",
   "kept": 104,
   "kept_moved": 0,
-  "programs": 1,
+  "programs": 2,
   "list": [
    {
-    "control_number": "36865",
-    "title": "Ethnic Studies",
-    "award": "A.A. Degree",
-    "url": "https://catalog.napavalley.edu//areas-of-study/ethnic-studies/ethnic-studies-aa/",
-    "coverage": 0.462,
+    "control_number": "03685",
+    "title": "Digital Design Graphics Technology",
+    "award": "A.S. Degree",
+    "url": "https://catalog.napavalley.edu//areas-of-study/digital-design-graphics-technology/",
+    "coverage": 0.0,
+    "was_url": null,
+    "was_coverage": 0.0,
+    "was_method": "not_found"
+   },
+   {
+    "control_number": "36505",
+    "title": "Entrepreneurship",
+    "award": "Certificate of Achievement requiring 8S/12Q to fewer than 16S/24Q units",
+    "url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/entrepreneurship-certificate-of-achievement/",
+    "coverage": 0.125,
     "was_url": null,
     "was_coverage": 0.0,
     "was_method": "not_found"
@@ -457,7 +397,8 @@
   ],
   "held_opens_on_list": [],
   "only": [
-   "36865"
+   "03685",
+   "36505"
   ],
   "not_named": [
    {
@@ -489,6 +430,16 @@
     "was_url": "https://catalog.napavalley.edu//getting-your-degree/",
     "was_coverage": 0.867,
     "was_method": "sitemap_page"
+   },
+   {
+    "control_number": "36865",
+    "title": "Ethnic Studies",
+    "award": "A.A. Degree",
+    "url": "https://catalog.napavalley.edu//getting-your-degree/general-education/",
+    "coverage": 1.0,
+    "was_url": "https://catalog.napavalley.edu//areas-of-study/ethnic-studies/ethnic-studies-aa/",
+    "was_coverage": 0.462,
+    "was_method": "sitemap_page"
    }
   ],
   "refused_passing": [],
@@ -502,6 +453,10 @@
   "03670": {
    "sha256": "c5b9b4ffd1f58c3fdab6943551cb09293de83a74b7355ee5d7d3d018ccbd6f37",
    "url": "https://catalog.napavalley.edu//areas-of-study/accounting/accounting-as/"
+  },
+  "03685": {
+   "sha256": "f1d168801f40f532f6fff2ef02478d3cddef08e1d463184cf97841da80f66d23",
+   "url": "https://catalog.napavalley.edu//areas-of-study/digital-design-graphics-technology/"
   },
   "03687": {
    "sha256": "65e499d5f7fd4f603179f06c6f23c029621f7b94df78497b5bf2b4e6d4f71f90",
@@ -719,6 +674,10 @@
    "sha256": "a0c682ea640eb6830faf612981adf02c5a274badc29f53b94e4483c7925a85c4",
    "url": "https://catalog.napavalley.edu//areas-of-study/addiction-studies/addiction-studies-as/"
   },
+  "36505": {
+   "sha256": "2104860036a5c64d1fbd54531a3ead93b35b60bbdf2c67dae81ea123302702d0",
+   "url": "https://catalog.napavalley.edu//areas-of-study/business-and-entrepreneurship/entrepreneurship-certificate-of-achievement/"
+  },
   "36507": {
    "sha256": "076b1a757290cad7da9ff7633cd174e02e22d05152f615ad551556c84f38cc18",
    "url": "https://catalog.napavalley.edu//areas-of-study/welding-technology/welding-technician-basic-certificate-of-achievement/"
@@ -732,8 +691,8 @@
    "url": "https://catalog.napavalley.edu//getting-your-degree/"
   },
   "36865": {
-   "sha256": "44b03b589eae1a95549821559fa36fb0a07cce1a40614a8a54ee51d79cb71408",
-   "url": "https://catalog.napavalley.edu//areas-of-study/ethnic-studies/ethnic-studies-aa/"
+   "sha256": "4ae62436e439bb57dba74a22e175c51440b3f88cbf61dac077fd3ffd573e4f12",
+   "url": "https://catalog.napavalley.edu//getting-your-degree/general-education/"
   },
   "36866": {
    "sha256": "3dd64229cc6d6544fa5561e9e1598779ef84adee87b5eabcc4faa8846513ab48",
@@ -932,5 +891,10 @@
    "url": "https://catalog.napavalley.edu//areas-of-study/respiratory-care/respiratory-care-bs/"
   }
  },
- "run": "46374790877"
+ "staged_from": {
+  "run": "47055572426",
+  "proof": "text sha256 of 111 programs",
+  "pages_loaded": 0
+ },
+ "run": "47059689995"
 }

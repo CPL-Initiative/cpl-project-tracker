@@ -90,6 +90,14 @@ async function settle() { for (let i = 0; i < 40; i++) await tick(); }
     const li = f.d.querySelector('#cmf-jobs-list > li[data-job="held"]');
     if (li) li.querySelector(".cmf-job-pick").dispatchEvent(new f.w.MouseEvent("click", { bubbles: true, cancelable: true }));
     const start = (/Start with: First row a decision frees: (\S+) at ([^.]+)\./.exec(txt(f.d.getElementById("cmf-note"))) || []);
+    /* S768n (2026-12-03): a file that holds shell titles only has no row a decision frees. The Jobs list then has no
+       held job and no Start line; the view still leads with its first row. Otherwise the two name the same row. */
+    let frees = 0;
+    (files["kb/status/held_subject_codes.json"].codes || []).forEach((c) => { for (const k in (c.by_reason || {})) if (k !== "shell_title_no_convention") frees += c.by_reason[k]; });
+    if (!frees) {
+      check("(2) ⭐ with nothing a decision frees, the Jobs list has no held job and no Start line (" + label + ")", !li && !start.length && !!code);
+      return;
+    }
     check("(2) ⭐ the job's note starts with the held view's first row, same code and college (" + label + ": " + code + " at " + college + ")",
       !!code && !!college && start[1] === code && start[2] === college);
   }

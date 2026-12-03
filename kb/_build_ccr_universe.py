@@ -721,6 +721,89 @@ def write_members(mem_payload, placed_ids, out_rel):
           f"{c['cn_on_multiple_identities']:,} control numbers on >1 identity")
 
 
+CID_ARCHIVED_RE = re.compile(r"archived\s*-\s*for reference only", re.I)
+WS_RE = re.compile(r"\s+")
+
+
+def _cid_norm(s):
+    return WS_RE.sub(" ", str(s or "").strip().upper())
+
+
+def _cid_college(name):
+    """The members payload writes a few college names as mojibake ("CaÃ±ada")
+    and with a trailing space; the C-ID export writes them clean. Undo exactly
+    that (a latin-1 round trip, only when the tell-tale bytes are present) so
+    the join stays EXACT on the name the college really has."""
+    s = str(name or "").strip()
+    if "Ã" in s or "Â" in s:
+        try:
+            s = s.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            pass
+    return s
+
+
+def write_cid_sidecar(members_rel, out_rel):
+    """C-ID numbers per member control number, for SkyView's C-ID/CCN rule (S766).
+
+    C-ID and CCN courses are not mapped to M-IDs, so SkyView must know which
+    member courses carry a C-ID before it stages a move. The members payload
+    carries [control_number, code, college index] and no C-ID flag; this
+    sidecar adds one WITHOUT touching the layout or the members file, which are
+    rebuilt by hand. Reads the members payload as committed on disk.
+
+    The join is EXACT: (college, subject + " " + number) from
+    kb/reference/cid_articulations.json against (college, course code), with
+    only case and whitespace normalized. Never fuzzy, never by title. Sequence
+    rows (multi-course articulations) and rows whose cid_title says "Archived -
+    for reference only" are excluded. COCI's CIDNumber/CCN columns are not read
+    by this builder, so they are not added here.
+
+    Output: {_generated_from, cid: {"<control number int>": ["PH 100", ...]}}.
+    """
+    mem = json.load(open(os.path.join(ROOT, members_rel), encoding="utf-8"))
+    arts = json.load(open(os.path.join(ROOT, "kb", "reference", "cid_articulations.json"),
+                          encoding="utf-8")).get("articulations") or []
+    idx, skipped = defaultdict(set), {"sequence": 0, "archived": 0}
+    for a in arts:
+        if a.get("sequence"):
+            skipped["sequence"] += 1
+            continue
+        if CID_ARCHIVED_RE.search(a.get("cid_title") or ""):
+            skipped["archived"] += 1
+            continue
+        key = (_cid_college(a.get("college")),
+               _cid_norm(a.get("subject")) + " " + _cid_norm(a.get("number")))
+        idx[key].add(str(a.get("cid") or "").strip())
+    cols = [_cid_college(c) for c in (mem.get("colleges") or [])]
+    cid = defaultdict(set)
+    for recs in (mem.get("m") or {}).values():
+        for cn, code, ci in recs:
+            if ci is None or ci >= len(cols):
+                continue
+            hit = idx.get((cols[ci], _cid_norm(code)))
+            if hit:
+                cid[str(cn)].update(c for c in hit if c)
+    payload = {
+        "_about": "SkyView C-ID sidecar — control number (CCC prefix stripped) -> the "
+                  "C-ID numbers its course carries, by an EXACT (college, subject number) "
+                  "join of ccr_universe_members.json to kb/reference/cid_articulations.json. "
+                  "Sequence and archived C-ID rows excluded. READ-ONLY extract; "
+                  "built by kb/_build_ccr_universe.py --cid-only.",
+        "_generated_from": mem.get("_generated_from"),
+        "counts": {"courses": len(cid), "skipped_sequence": skipped["sequence"],
+                   "skipped_archived": skipped["archived"]},
+        "cid": {k: sorted(v) for k, v in sorted(cid.items(), key=lambda kv: int(kv[0]))},
+    }
+    path = os.path.join(ROOT, out_rel)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, separators=(",", ":"), ensure_ascii=False)
+        fh.write("\n")
+    print(f"wrote {out_rel}  ({os.path.getsize(path)/1024:.0f} KB): "
+          f"{len(cid):,} control numbers carry a C-ID")
+    return payload
+
+
 def group_corpus(rows, sa_rows):
     """Group identities and stand-alones by discipline, and decide where every
     stand-alone sits: orbiting a parent in its own discipline, orbiting a parent
@@ -834,7 +917,16 @@ def main():
                          "runs this; the layout payloads stay as committed)")
     ap.add_argument("--no-standalone", dest="include_standalone", action="store_false",
                     default=True, help="omit the stand-alone courses (a lighter payload)")
+    ap.add_argument("--cid-out", default="prototype/ccr_universe_cid.json",
+                    help="the C-ID sidecar: control number -> C-ID numbers")
+    ap.add_argument("--cid-only", action="store_true",
+                    help="write only the C-ID sidecar from the committed members payload; "
+                         "the layout and members files stay byte-identical")
     args = ap.parse_args()
+
+    if args.cid_only:
+        write_cid_sidecar(args.members_out, args.cid_out)
+        return
 
     data = load_js("unified_courses_data.js")
     mem_payload = load_js("unified_courses_members.js")
@@ -899,6 +991,7 @@ def main():
     print(f"wrote {args.out}  ({os.path.getsize(path)/1024:.0f} KB)")
 
     write_members(mem_payload, placed_ids, args.members_out)
+    write_cid_sidecar(args.members_out, args.cid_out)
 
     c = out["counts"]
     print(f"  {c['identities']:,} identities + {c['stand_alone']:,} stand-alone courses "
