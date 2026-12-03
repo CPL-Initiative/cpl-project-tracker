@@ -81,6 +81,12 @@
         + "; recheck " + (a.recheck_on ? (a.recheck_on <= t ? "due since " + a.recheck_on : a.recheck_on) : "due now (no date recorded)") + "."]);
     });
   }
+  /* A count of rows by kind, largest first, in the view's own words (COBIx, 2026-12-02: a due count names its sources). */
+  function breakdown(rs) {
+    var n = {};
+    rs.forEach(function (r) { n[r.kind] = (n[r.kind] || 0) + 1; });
+    return Object.keys(n).sort(function (a, b) { return n[b] - n[a] || (a < b ? -1 : 1); }).map(function (k) { return fmt(n[k]) + " " + kindWord(k).toLowerCase(); }).join("; ");
+  }
   function td(label, kids) { return el("td", { "data-label": label }, Array.isArray(kids) ? kids : [kids]); }
 
   function view(key) {
@@ -92,9 +98,12 @@
       return sec;
     }
     var t = today(), rows = D.rows || [];
-    var due = rows.filter(function (r) { return !r.recheck_on || r.recheck_on <= t; }).length;
+    var dueRows = rows.filter(function (r) { return !r.recheck_on || r.recheck_on <= t; }), due = dueRows.length;
+    var moved = rows.filter(function (r) { return r.recheck_was; });
     sec.appendChild(el("p", { cls: "cdd-src", text: plural(rows.length, "source", "sources") + " COBI cannot read; reading them frees "
-      + plural((D.totals || {}).frees || 0, "course", "courses") + unitsTail(D) + ". " + plural(due, "row is", "rows are") + " due for a recheck. Built by kb/_collect_hunts.py from committed files and the area bots' seeds; the largest first, and the blocked outline sites after every catalog and program hunt." }));
+      + plural((D.totals || {}).frees || 0, "course", "courses") + unitsTail(D) + ". " + plural(due, "row is", "rows are") + " due for a recheck"
+      + (due ? " (" + breakdown(dueRows) + ")" : "") + "."
+      + (moved.length ? " " + plural(moved.length, "row's", "rows'") + " recheck passed with no outcome recorded; each names its cause and its new date (" + breakdown(moved) + ")." : "") + " Built by kb/_collect_hunts.py from committed files and the area bots' seeds; the largest first, and the blocked outline sites after every catalog and program hunt." }));
     sec.appendChild(el("p", { cls: "cdd-of", text: "To clear a row: paste a URL, name a contact, say it needs a sign-in, or say there is no source, in this job's note on the Jobs list. A row leaves when a read succeeds or you resolve it. Nothing goes to a college from COBI." }));
     var table = el("table", { cls: "cdd-table hunt-table", id: "hunt-table" }, [
       el("caption", { cls: "cdd-sr", text: "Each source COBI cannot read: the college, what it holds, the reason, the date found, the recheck date and what reading it frees" }),
@@ -114,6 +123,7 @@
             }), r.counts_note ? [el("span", { cls: "cdd-of hunt-count-note", text: r.counts_note })] : [], alsoLines(r, t))),
           td("Found", r.found_on || "Not recorded"),
           td("Recheck", [el("span", { cls: isDue ? "hunt-due" : "", text: recheckWord(r, t) }),
+            r.recheck_was ? el("span", { cls: "cdd-of hunt-was", text: "The recheck of " + r.recheck_was + " passed: " + (r.recheck_cause || "outcome not recorded") + "." }) : null,
             r.recheck_basis ? el("span", { cls: "cdd-of hunt-basis", text: "The default recheck: no date was recorded" }) : null]),
           td("Frees", r.frees.n ? fmt(r.frees.n) + " " + (r.frees.what || "items") : "Not counted" + (r.frees.what ? " (" + r.frees.what + ")" : ""))]);
       }))]);

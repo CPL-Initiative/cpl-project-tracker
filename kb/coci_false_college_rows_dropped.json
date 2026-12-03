@@ -1,0 +1,701 @@
+{
+ "_purpose": "COCI source-data error queue: the false Citrus College copies of College of the Desert courses that the ingest dropped, only for the control numbers pinned in kb/reference/coci_false_college_rows.json (COBIx, 2026-12-02). `retitled` is each Desert row that took live COCI's wording from its Citrus twin. `unlisted_pairs` are Citrus + Desert numbers NOT on the list: both rows are kept and kb/_collect_hunts.py files a hunt row. Removing a number from the list restores its row at the next regen. Regenerated each run by export_unified_courses().",
+ "listed": 110,
+ "dropped_count": 110,
+ "dropped": [
+  {
+   "control_number": "CCC000140168",
+   "college": "Citrus College",
+   "code": "CM 1",
+   "title": "Introduction to Construction Management"
+  },
+  {
+   "control_number": "CCC000184388",
+   "college": "Citrus College",
+   "code": "MUS 2",
+   "title": "Music Theory II"
+  },
+  {
+   "control_number": "CCC000212617",
+   "college": "Citrus College",
+   "code": "ECON 11",
+   "title": "International Economics"
+  },
+  {
+   "control_number": "CCC000222782",
+   "college": "Citrus College",
+   "code": "HIST 3",
+   "title": "History of World Civilization I"
+  },
+  {
+   "control_number": "CCC000231857",
+   "college": "Citrus College",
+   "code": "SOC 14",
+   "title": "Introduction to Race & Ethnicity"
+  },
+  {
+   "control_number": "CCC000255006",
+   "college": "Citrus College",
+   "code": "MATH 10",
+   "title": "College Algebra"
+  },
+  {
+   "control_number": "CCC000277563",
+   "college": "Citrus College",
+   "code": "ART 005B",
+   "title": "Intermediate Figure Drawing"
+  },
+  {
+   "control_number": "CCC000280616",
+   "college": "Citrus College",
+   "code": "ECON 1",
+   "title": "Principles of Macroeconomics"
+  },
+  {
+   "control_number": "CCC000282163",
+   "college": "Citrus College",
+   "code": "GEOG 2",
+   "title": "Cultural Geography"
+  },
+  {
+   "control_number": "CCC000285368",
+   "college": "Citrus College",
+   "code": "GEOG 10",
+   "title": "Geography Of California"
+  },
+  {
+   "control_number": "CCC000286569",
+   "college": "Citrus College",
+   "code": "ART 4",
+   "title": "Three-Dimensional Design"
+  },
+  {
+   "control_number": "CCC000296894",
+   "college": "Citrus College",
+   "code": "ART 005A",
+   "title": "Beginning Figure Drawing"
+  },
+  {
+   "control_number": "CCC000297849",
+   "college": "Citrus College",
+   "code": "COMM 13",
+   "title": "Small Group Communication"
+  },
+  {
+   "control_number": "CCC000304215",
+   "college": "Citrus College",
+   "code": "ANTH 2",
+   "title": "Cultural Anthropology"
+  },
+  {
+   "control_number": "CCC000305118",
+   "college": "Citrus College",
+   "code": "ARCH 1",
+   "title": "Intro to Architectural Professions"
+  },
+  {
+   "control_number": "CCC000306065",
+   "college": "Citrus College",
+   "code": "ANTH 1",
+   "title": "Human Evolution: Introduction to Biological Anthropology"
+  },
+  {
+   "control_number": "CCC000324554",
+   "college": "Citrus College",
+   "code": "PHIL 6",
+   "title": "Introduction to Philosophy"
+  },
+  {
+   "control_number": "CCC000338149",
+   "college": "Citrus College",
+   "code": "ART 001A",
+   "title": "Beginning Drawing & Composition"
+  },
+  {
+   "control_number": "CCC000507532",
+   "college": "Citrus College",
+   "code": "ARCH 005B",
+   "title": "Architectural Delineation"
+  },
+  {
+   "control_number": "CCC000507538",
+   "college": "Citrus College",
+   "code": "ESL 52",
+   "title": "Pronunciation"
+  },
+  {
+   "control_number": "CCC000507545",
+   "college": "Citrus College",
+   "code": "MUS 29",
+   "title": "Jazz Singes"
+  },
+  {
+   "control_number": "CCC000513214",
+   "college": "Citrus College",
+   "code": "HIST 21",
+   "title": "California History"
+  },
+  {
+   "control_number": "CCC000513220",
+   "college": "Citrus College",
+   "code": "MUS 84",
+   "title": "Musical Theatre Performance"
+  },
+  {
+   "control_number": "CCC000523759",
+   "college": "Citrus College",
+   "code": "AUTO 045A",
+   "title": "Introduction to Alternative Fuel Vehicles"
+  },
+  {
+   "control_number": "CCC000525441",
+   "college": "Citrus College",
+   "code": "CS 9",
+   "title": "Data Structures and Algorithms"
+  },
+  {
+   "control_number": "CCC000529567",
+   "college": "Citrus College",
+   "code": "ESL 70",
+   "title": "ESL/Academic English I"
+  },
+  {
+   "control_number": "CCC000529568",
+   "college": "Citrus College",
+   "code": "ESL 71",
+   "title": "ESL/Academic English II"
+  },
+  {
+   "control_number": "CCC000534635",
+   "college": "Citrus College",
+   "code": "MUS 4",
+   "title": "Music Theory IV"
+  },
+  {
+   "control_number": "CCC000570136",
+   "college": "Citrus College",
+   "code": "MATH 9",
+   "title": "Business Calculus"
+  },
+  {
+   "control_number": "CCC000570139",
+   "college": "Citrus College",
+   "code": "MUS 099A",
+   "title": "Applied Music, Instrumental"
+  },
+  {
+   "control_number": "CCC000570140",
+   "college": "Citrus College",
+   "code": "MUS 099B",
+   "title": "Applied Music, Vocal"
+  },
+  {
+   "control_number": "CCC000570142",
+   "college": "Citrus College",
+   "code": "COMM 5",
+   "title": "Survey of Human Communication"
+  },
+  {
+   "control_number": "CCC000575154",
+   "college": "Citrus College",
+   "code": "COMM 21",
+   "title": "Introduction to Persuasion"
+  },
+  {
+   "control_number": "CCC000580628",
+   "college": "Citrus College",
+   "code": "ESL 371",
+   "title": "ESL/Academic English II"
+  },
+  {
+   "control_number": "CCC000580631",
+   "college": "Citrus College",
+   "code": "ESL 370",
+   "title": "ESL/Academic English I"
+  },
+  {
+   "control_number": "CCC000580632",
+   "college": "Citrus College",
+   "code": "ESL 352",
+   "title": "Pronunciation"
+  },
+  {
+   "control_number": "CCC000581665",
+   "college": "Citrus College",
+   "code": "AUTO 301",
+   "title": "Automotive Terminology"
+  },
+  {
+   "control_number": "CCC000581666",
+   "college": "Citrus College",
+   "code": "AUTO 325",
+   "title": "Automotive Express Service"
+  },
+  {
+   "control_number": "CCC000582265",
+   "college": "Citrus College",
+   "code": "AUTO 021A",
+   "title": "Automotive Diagnosis and Troubleshooting"
+  },
+  {
+   "control_number": "CCC000583678",
+   "college": "Citrus College",
+   "code": "ART 31",
+   "title": "Digital Photography"
+  },
+  {
+   "control_number": "CCC000583743",
+   "college": "Citrus College",
+   "code": "AUTO 054D",
+   "title": "Smog Check Inspector Training, Level 1 & 2"
+  },
+  {
+   "control_number": "CCC000587414",
+   "college": "Citrus College",
+   "code": "CS 007B",
+   "title": "Computer Science II"
+  },
+  {
+   "control_number": "CCC000599870",
+   "college": "Citrus College",
+   "code": "ANTH 7",
+   "title": "Anthropology of Religion, Magic, Witchcraft, and Healing"
+  },
+  {
+   "control_number": "CCC000599871",
+   "college": "Citrus College",
+   "code": "AUTO 014B",
+   "title": "Advanced Engine Management"
+  },
+  {
+   "control_number": "CCC000599875",
+   "college": "Citrus College",
+   "code": "CIS 80",
+   "title": "Database Management Systems"
+  },
+  {
+   "control_number": "CCC000611424",
+   "college": "Citrus College",
+   "code": "MUS 078A",
+   "title": "Electronic Music Production"
+  },
+  {
+   "control_number": "CCC000611426",
+   "college": "Citrus College",
+   "code": "MUS 078C",
+   "title": "Live Sound Reinforcement I"
+  },
+  {
+   "control_number": "CCC000611539",
+   "college": "Citrus College",
+   "code": "AUTO 340D",
+   "title": "CNG Diagnosis with Scan Tool"
+  },
+  {
+   "control_number": "CCC000618743",
+   "college": "Citrus College",
+   "code": "AUTO 307",
+   "title": "Automotive Repair Facility Orientation"
+  },
+  {
+   "control_number": "CCC000623857",
+   "college": "Citrus College",
+   "code": "ETHN 3",
+   "title": "Introduction to Black Studies"
+  },
+  {
+   "control_number": "CCC000623859",
+   "college": "Citrus College",
+   "code": "ETHN 5",
+   "title": "Introduction to Asian American Studies"
+  },
+  {
+   "control_number": "CCC000623982",
+   "college": "Citrus College",
+   "code": "ETHN 1",
+   "title": "Introduction to Ethnic Studies"
+  },
+  {
+   "control_number": "CCC000625148",
+   "college": "Citrus College",
+   "code": "ARCH 202",
+   "title": "Second Year Design 2"
+  },
+  {
+   "control_number": "CCC000625162",
+   "college": "Citrus College",
+   "code": "ARCH 220",
+   "title": "Architectural Programming"
+  },
+  {
+   "control_number": "CCC000625514",
+   "college": "Citrus College",
+   "code": "ARCH 120",
+   "title": "Visual Literacy and Civilization: An Architect's View"
+  },
+  {
+   "control_number": "CCC000626165",
+   "college": "Citrus College",
+   "code": "CIS 323A",
+   "title": "Introduction to Amazon Web Services"
+  },
+  {
+   "control_number": "CCC000627387",
+   "college": "Citrus College",
+   "code": "ART 308",
+   "title": "Wheel Throwing Workshop"
+  },
+  {
+   "control_number": "CCC000630460",
+   "college": "Citrus College",
+   "code": "MATH 370C",
+   "title": "Arithmetic of Integers-Module 1"
+  },
+  {
+   "control_number": "CCC000630668",
+   "college": "Citrus College",
+   "code": "SOC 300",
+   "title": "Statistics EDGE"
+  },
+  {
+   "control_number": "CCC000631329",
+   "college": "Citrus College",
+   "code": "AUTO 044B",
+   "title": "Advanced Driver Assist Systems (ADAS) Level 1"
+  },
+  {
+   "control_number": "CCC000631334",
+   "college": "Citrus College",
+   "code": "SPAN 24",
+   "title": "Latin American Short Story"
+  },
+  {
+   "control_number": "CCC000631390",
+   "college": "Citrus College",
+   "code": "AUTO 011C",
+   "title": "Advanced Automotive Electrical Systems"
+  },
+  {
+   "control_number": "CCC000631392",
+   "college": "Citrus College",
+   "code": "AUTO 013A",
+   "title": "Automotive Braking Systems"
+  },
+  {
+   "control_number": "CCC000631395",
+   "college": "Citrus College",
+   "code": "AUTO 390T",
+   "title": "Snap-on Torque Measurement"
+  },
+  {
+   "control_number": "CCC000631397",
+   "college": "Citrus College",
+   "code": "AUTO 410A",
+   "title": "Noise, Vibration, and Harshness"
+  },
+  {
+   "control_number": "CCC000631398",
+   "college": "Citrus College",
+   "code": "AUTO 411A",
+   "title": "Automotive Electrical Review"
+  },
+  {
+   "control_number": "CCC000631399",
+   "college": "Citrus College",
+   "code": "PSY 23",
+   "title": "Psychology of Women and Gender"
+  },
+  {
+   "control_number": "CCC000631446",
+   "college": "Citrus College",
+   "code": "AUTO 16",
+   "title": "Automotive Manual Transmissions & Drive Train Systems"
+  },
+  {
+   "control_number": "CCC000631451",
+   "college": "Citrus College",
+   "code": "AUTO 043A",
+   "title": "Intro to Hybrid, Electric & Fuel-Cell Vehicle Technology"
+  },
+  {
+   "control_number": "CCC000631453",
+   "college": "Citrus College",
+   "code": "AUTO 390B",
+   "title": "SHOPKEY PRO LEVEL-2"
+  },
+  {
+   "control_number": "CCC000631455",
+   "college": "Citrus College",
+   "code": "AUTO 390G",
+   "title": "SNAP-ON BATTERY CHARGING"
+  },
+  {
+   "control_number": "CCC000631457",
+   "college": "Citrus College",
+   "code": "AUTO 390J",
+   "title": "SNAP-ON BATTERY, STARTING, CHARGINGSYSTEMS DIAGNOSIS"
+  },
+  {
+   "control_number": "CCC000631459",
+   "college": "Citrus College",
+   "code": "AUTO 390R",
+   "title": "SNAP-ON TIRE CHANGER"
+  },
+  {
+   "control_number": "CCC000631460",
+   "college": "Citrus College",
+   "code": "COUN 300",
+   "title": "Student Development EDGE"
+  },
+  {
+   "control_number": "CCC000631488",
+   "college": "Citrus College",
+   "code": "AUTO 093A",
+   "title": "Intro to Light & Medium Duty Diesel Systems"
+  },
+  {
+   "control_number": "CCC000631838",
+   "college": "Citrus College",
+   "code": "AUTO 305",
+   "title": "Automotive Safety & Service Information"
+  },
+  {
+   "control_number": "CCC000631839",
+   "college": "Citrus College",
+   "code": "SPAN 325A",
+   "title": "Translating in Spanish in the School Environment"
+  },
+  {
+   "control_number": "CCC000631841",
+   "college": "Citrus College",
+   "code": "SPAN 326A",
+   "title": "Translating in Spanish in Health Care"
+  },
+  {
+   "control_number": "CCC000632414",
+   "college": "Citrus College",
+   "code": "MUS 080C",
+   "title": "Live Sound Reinforcement II"
+  },
+  {
+   "control_number": "CCC000634058",
+   "college": "Citrus College",
+   "code": "ART 310",
+   "title": "Clay Hand-Building Workshop"
+  },
+  {
+   "control_number": "CCC000634059",
+   "college": "Citrus College",
+   "code": "AUTO 385",
+   "title": "ASE Exam Preparation"
+  },
+  {
+   "control_number": "CCC000635360",
+   "college": "Citrus College",
+   "code": "AUTO 341B",
+   "title": "Compressed Natural Gas (CNG) Conversion & Installation B"
+  },
+  {
+   "control_number": "CCC000635371",
+   "college": "Citrus College",
+   "code": "MATH 374",
+   "title": "Beginning Algebra"
+  },
+  {
+   "control_number": "CCC000638188",
+   "college": "Citrus College",
+   "code": "ART 8",
+   "title": "Fiber Art"
+  },
+  {
+   "control_number": "CCC000638529",
+   "college": "Citrus College",
+   "code": "ART 007B",
+   "title": "Intermediate Ceramics"
+  },
+  {
+   "control_number": "CCC000640061",
+   "college": "Citrus College",
+   "code": "ART 030A",
+   "title": "Beginning Black & White Photography"
+  },
+  {
+   "control_number": "CCC000641914",
+   "college": "Citrus College",
+   "code": "MATH 20",
+   "title": "Programming and Problem Solving in MATLAB"
+  },
+  {
+   "control_number": "CCC000641915",
+   "college": "Citrus College",
+   "code": "MATH 310",
+   "title": "Statistics Support"
+  },
+  {
+   "control_number": "CCC000642334",
+   "college": "Citrus College",
+   "code": "MATH 361",
+   "title": "Math Study Skills – Noncredit"
+  },
+  {
+   "control_number": "CCC000642456",
+   "college": "Citrus College",
+   "code": "MATH 16",
+   "title": "Finite Mathematics"
+  },
+  {
+   "control_number": "CCC000643615",
+   "college": "Citrus College",
+   "code": "MATH 955",
+   "title": "Precalculus & Trigonometry"
+  },
+  {
+   "control_number": "CCC000643788",
+   "college": "Citrus College",
+   "code": "MATH 355A",
+   "title": "Trigonometry Support"
+  },
+  {
+   "control_number": "CCC000643794",
+   "college": "Citrus College",
+   "code": "ART 095A",
+   "title": "Art Work Experience"
+  },
+  {
+   "control_number": "CCC000643846",
+   "college": "Citrus College",
+   "code": "MATH 410",
+   "title": "Calculus I Support"
+  },
+  {
+   "control_number": "CCC000644401",
+   "college": "Citrus College",
+   "code": "MATH 350",
+   "title": "College Algebra for Liberal Arts Corequisite Support"
+  },
+  {
+   "control_number": "CCC000644520",
+   "college": "Citrus College",
+   "code": "MUS 095A",
+   "title": "MUSIC WORK EXPERIENCE"
+  },
+  {
+   "control_number": "CCC000645512",
+   "college": "Citrus College",
+   "code": "MATH 89",
+   "title": "Math/Science Study Center Lab Credit"
+  },
+  {
+   "control_number": "CCC000645616",
+   "college": "Citrus College",
+   "code": "SPAN 7",
+   "title": "Spanish Conversation and Composition"
+  },
+  {
+   "control_number": "CCC000645666",
+   "college": "Citrus College",
+   "code": "MATH 387",
+   "title": "Math/Science Study Center Lab 1"
+  },
+  {
+   "control_number": "CCC000645700",
+   "college": "Citrus College",
+   "code": "CIS 10",
+   "title": "Computer Information Systems"
+  },
+  {
+   "control_number": "CCC000646058",
+   "college": "Citrus College",
+   "code": "PHIL 1",
+   "title": "Logic & Critical Thinking"
+  },
+  {
+   "control_number": "CCC000649368",
+   "college": "Citrus College",
+   "code": "MATH 001P",
+   "title": "Calculus Preparation"
+  },
+  {
+   "control_number": "CCC000649738",
+   "college": "Citrus College",
+   "code": "MATH 009S",
+   "title": "Business Calculus Support"
+  },
+  {
+   "control_number": "CCC000649739",
+   "college": "Citrus College",
+   "code": "MATH 150S",
+   "title": "College Algebra for Liberal Arts Corequisite Support Lab"
+  },
+  {
+   "control_number": "CCC000649881",
+   "college": "Citrus College",
+   "code": "MATH 010S",
+   "title": "College Algebra for STEM Support"
+  },
+  {
+   "control_number": "CCC000649882",
+   "college": "Citrus College",
+   "code": "MATH 210S",
+   "title": "Calculus I Support"
+  },
+  {
+   "control_number": "CCC000651220",
+   "college": "Citrus College",
+   "code": "CIS 023C",
+   "title": "Architecting Using AWS Cloud Services"
+  },
+  {
+   "control_number": "CCC000652561",
+   "college": "Citrus College",
+   "code": "CIS 312",
+   "title": "Cybersecurity Beginner"
+  },
+  {
+   "control_number": "CCC000652701",
+   "college": "Citrus College",
+   "code": "CIS 314",
+   "title": "Red Team Operator"
+  },
+  {
+   "control_number": "CCC000652744",
+   "college": "Citrus College",
+   "code": "ARCH 101",
+   "title": "Architectural Design Fundamentals 1"
+  }
+ ],
+ "retitled": [
+  {
+   "control_number": "CCC000625148",
+   "course": "ARCH 202",
+   "was": "Architectural Design Fundamentals 4",
+   "now": "Second Year Design 2"
+  },
+  {
+   "control_number": "CCC000631399",
+   "course": "PSY 23",
+   "was": "Psychology Of Women",
+   "now": "Psychology of Women and Gender"
+  },
+  {
+   "control_number": "CCC000635360",
+   "course": "AUTO 341B",
+   "was": "CNG Conversion & Installation B",
+   "now": "Compressed Natural Gas (CNG) Conversion & Installation B"
+  },
+  {
+   "control_number": "CCC000635371",
+   "course": "MATH 374",
+   "was": "Algebra Concepts Support – Noncredit",
+   "now": "Beginning Algebra"
+  },
+  {
+   "control_number": "CCC000644520",
+   "course": "MUS 095A",
+   "was": "Music Work Experience",
+   "now": "MUSIC WORK EXPERIENCE"
+  }
+ ],
+ "unlisted_pairs": [],
+ "listed_not_paired": []
+}

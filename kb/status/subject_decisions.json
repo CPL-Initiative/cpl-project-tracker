@@ -19,7 +19,7 @@
   },
   "colleges": 99,
   "statewide": 1320,
-  "courses": 8,
+  "courses": 9,
   "unreadable": 0
  },
  "decisions": [
@@ -15660,6 +15660,18 @@
    "band": "N",
    "who": "Sam",
    "at": "2026-12-01"
+  },
+  {
+   "key": "CRS:city_of_san_francisco|HLTH|5000",
+   "college": "city_of_san_francisco",
+   "code": "HLTH",
+   "number": "5000",
+   "common_code": "HLSN",
+   "from_mid": null,
+   "title": "CPR",
+   "band": "N",
+   "who": "Sam",
+   "at": "2026-12-02"
   },
   {
    "key": "CRS:north_orange_continuing_education|ACAR|100",

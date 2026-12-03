@@ -363,7 +363,7 @@ function load(rows, onFetch) {
     check("F4: Change what you asked opens the card's box with the request in it", !!ta && ta.value === "Add the landing page links.");
     const tgl = m.root.querySelector('[data-toggle="' + waiting.id + '"]'); if (tgl) click(m.w, tgl);
     check("F5: a piece that drafts and publishes on its card offers no File a new version, and no File it beside its card",
-      !m.root.querySelector('[data-newver="' + waiting.id + '"]') && /: draftsOnCard\(r\) \? "" : word\("data-file"/.test(SRC) &&
+      !m.root.querySelector('[data-newver="' + waiting.id + '"]') && /r\.url \|\| draftsOnCard\(r\) \? "" : word\("data-file"/.test(SRC) &&
       /function draftsOnCard\(r\) \{ return isNewPiece\(r\) && canDraftNew\(r\); \}/.test(SRC));
   }
 

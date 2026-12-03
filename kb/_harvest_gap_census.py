@@ -701,6 +701,7 @@ def census(universe: list[dict], committed: dict, records: dict | None, registry
                                  "flags": {code: {"recommendation": k, "bar": bar, "words": B.FLAG_WORDS[code]}
                                            for k, (code, bar) in sorted(B.NOT_IN_CATALOG.items())}},
         "catalog_check": {"source": os.path.relpath(B.CATALOG_CHECK_ROUND, ROOT),
+                          "item1_source": os.path.relpath(B.ITEM1_ROUND_A, ROOT),
                           "programs": dict(sorted(collections.Counter(
                               v["verdict"] for v in B.catalog_checks().values()).items())),
                           "retired_collected": retired_n},

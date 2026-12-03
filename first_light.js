@@ -2377,9 +2377,10 @@
 
   // The CPL Commons page opens without the greeting (Sam's go on #3533: "Cut ... the First Light pop-up"), so a
   // Commons link shown on a screen opens straight to the page. It does not consume the day's greeting: the next
-  // tab opened greets as usual, and the header chip still opens today's painting.
+  // tab opened greets as usual, and the header chip still opens today's painting. The Library opens the same way
+  // (Sam's approved Library mock, 2026-12-02: "Nothing covers the Library when the page loads").
   function onCommons() {
-    try { return /^#(commons|collect)(\/|$)/.test(String(location.hash || "")); } catch (e) { return false; }
+    try { return /^#(commons|collect|library)(\/|$)/.test(String(location.hash || "")); } catch (e) { return false; }
   }
   function maybeGreet() {
     if (lsGet(KEY_OPTOUT) === "1") return;

@@ -1,12 +1,15 @@
 // The Library's List view (Sam, 2026-11-05): "Add a list view option to the Library just like our CPL Commons list
 // views and the current cards you have can be the sidebar details like in the Commons. Also use the new commons format."
+// Rebuilt to Sam's approved mock of 2026-12-02 (docs/reference/library_mock/library-mock-spec.md): the finder, one
+// filter and a count over the table; six columns; the title bold and no control; Open, Publish and Replace with a new
+// version on each row; no bands (a piece in no group reads None); a piece opens in the bottom bar.
 //
 // Guards what the List must not get wrong:
 //   - a bare #library opens the List (as every Commons List opens first); #library/cards the Cards; both report it;
-//   - every piece is a row, banded by its project, with where it stands in words;
-//   - the filter words keep the drafts to review and the changes asked;
-//   - a row's title opens its card beside the table: the state line, its next step, What changed, Details with Edit;
-//   - Revise in the panel opens the card's box there, and a piece found in the top box opens its row's panel;
+//   - every piece is a row, newest change first, with where it stands in words;
+//   - the filter keeps the drafts to review and the changes asked;
+//   - Open puts the piece in the bottom bar: the state line, its next step, What changed, Details with Edit details;
+//   - Ask a session to redraft in the bar opens the card's box there, and a piece found in the top box opens the bar;
 //   - the Library takes the Commons look (commons_look.js names #tab-library).
 //
 // Run from repo root: `npm test` (or `node tests/library_list.test.js`).
@@ -75,93 +78,91 @@ function load(hash, withList) {
   const m = load("#library", true);
   await m.M.activate(); await settle();
   const doc = m.doc;
-  const titles = Array.prototype.map.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent; }).join(" | ");
+  const rowsText = function () { return Array.prototype.map.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent; }); };
+  const titles = rowsText().join(" | ");
   check("⭐ every piece is a row of the List", ROWS.every(function (r) { return titles.indexOf(r.title) >= 0; }), titles.slice(0, 400));
-  check("the List says where each piece stands, in words",
-    /Draft to review/.test(titles) && /Changes asked; a session makes it/.test(titles), titles.slice(0, 400));
-  check("pieces sharing a project sit under its band", /ELL IET CPL/.test(doc.getElementById("lib-list").textContent) && /2 pieces/.test(doc.getElementById("lib-list").textContent));
+  const heads = Array.prototype.map.call(doc.querySelectorAll("#lib-list thead th"), function (th) { return th.textContent.replace(/\s*[↑↓].*$/, "").trim(); });
+  check("⭐ six columns: Title, Grouped with, Kind, Made for, Status, Updated (Sam's mock, 2026-12-02)",
+    heads.join("|") === "Title|Grouped with|Kind|Made for|Status|Updated", JSON.stringify(heads));
+  check("every header is a th with scope col", Array.prototype.every.call(doc.querySelectorAll("#lib-list thead th"), function (th) { return th.getAttribute("scope") === "col"; }));
+  check("no select column and no filter row in the quiet List", !doc.querySelector("#lib-list thead tr + tr") && !doc.querySelector('#lib-list input[type="checkbox"]'));
+  const rowOf = function (title) { return Array.prototype.filter.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent.indexOf(title) >= 0; })[0]; };
+  const cell = function (title, i) { const tr = rowOf(title); return tr ? tr.querySelectorAll("td")[i].textContent.trim() : ""; };
+  check("⭐ a piece in no group reads None in Grouped with, and no band is drawn", cell("Summit deck", 1) === "None" && cell("ELL IET CPL Ideas", 1) === "ELL IET CPL" &&
+    !/Not in a project/.test(doc.getElementById("lib-list").textContent), cell("Summit deck", 1));
+  check("the title is bold and no control", !!rowOf("Summit deck").querySelector("td b.libl-tplain") && !rowOf("Summit deck").querySelector("td:first-child a"));
+  check("⭐ a listed piece carries the Public tag on its title, never in Status",
+    /· Public/.test(rowOf("ELL IET CPL Starting Points").querySelector("td").textContent) && !/Public/.test(cell("ELL IET CPL Starting Points", 4)) && !/· Public/.test(rowOf("A memo").textContent));
+  check("each row offers Open; a listed one Unpublish", !!rowOf("A memo").querySelector('[data-baropen="l4"]') && !!rowOf("ELL IET CPL Starting Points").querySelector('[data-unpub="l1"]'));
   check("three views: List pressed, Cards and Knowledge Base beside it",
     m.root.querySelector('[data-view="list"]').getAttribute("aria-pressed") === "true" && !!m.root.querySelector('[data-view="cards"]') && !!m.root.querySelector('[data-view="kb"]'));
-  check("the box to create or remediate stays above the List", /Create or Remediate a Document/.test(m.root.textContent));
+  check("the box to create or remediate stays above the List", /Create or remediate a document/i.test(m.root.textContent));
   check("and folds shut until opened, so the List leads", !!doc.getElementById("lib-boxfold") && !doc.getElementById("lib-boxfold").open);
-  const order = Array.prototype.map.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent; })
-    .filter(function (t) { return /Summit deck|A memo/.test(t); });
-  check("⭐ last modified first, as the Cards (Sam, 2026-11-05)", order.length === 2 && /Summit deck/.test(order[0]) && /A memo/.test(order[1]), JSON.stringify(order));
-  const bandOrder = Array.prototype.map.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent; })
-    .map(function (t) { return /ELL IET CPL Starting Points|ELL IET CPL Ideas/.test(t) ? "ELL" : /Adopt guide/.test(t) ? "Adopt" : ""; })
-    .filter(Boolean);
-  check("⭐ the project holding the last-modified piece leads, so the modified-date sort holds across bands (Sam, 2026-11-05)",
-    bandOrder[0] === "ELL" && bandOrder.indexOf("Adopt") > bandOrder.lastIndexOf("ELL"), JSON.stringify(bandOrder));
-  const loose = Array.prototype.map.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent; })
-    .map(function (t) { return /Summit deck/.test(t) ? "Summit" : /Adopt guide/.test(t) ? "Adopt" : /ELL IET CPL Ideas/.test(t) ? "ELL" : ""; }).filter(Boolean);
-  check("⭐ a piece in no project sorts by its own modified date, never pushed to the bottom (Sam, 2026-11-06)",
-    loose.join() === "ELL,Summit,Adopt", JSON.stringify(loose));
-  check("and sits under a Not in a project line", /Not in a project/.test(doc.getElementById("lib-list").textContent));
+  const order = rowsText().map(function (t) { return /Starting Points/.test(t) ? "l1" : /Ideas/.test(t) ? "l2" : /Summit deck/.test(t) ? "l3" : /A memo/.test(t) ? "l4" : /Adopt guide/.test(t) ? "l5" : ""; });
+  check("⭐ last modified first, across every piece (Sam, 2026-11-05)", order.join() === "l1,l2,l3,l4,l5", JSON.stringify(order));
   const cards = load("#library/cards", false);
   await cards.M.activate(); await settle();
-  const projs = Array.prototype.map.call(cards.doc.querySelectorAll(".lib-proj .lib-title, .lib-item:not(.lib-proj) .lib-title"), function (h) { return h.textContent; });
-  check("the Cards order their projects the same way: newest piece first", projs.join("|").indexOf("ELL IET CPL") >= 0 &&
-    (projs.indexOf("Adopt guide") < 0 || projs.indexOf("ELL IET CPL") < projs.indexOf("Adopt guide")), JSON.stringify(projs));
-  check("six columns, no Seen by, so the table fits beside the side menu", m.M._state.ls.sort[0].col === 5 && !/>Seen by</.test(doc.querySelector("#lib-list thead").innerHTML));
+  const ctitles = Array.prototype.map.call(cards.doc.querySelectorAll("#lib-register .lib-title"), function (h) { return h.textContent; });
+  check("⭐ the Cards hold one card per piece, so their count is the List's", ctitles.length === doc.querySelectorAll("#lib-list tbody tr").length, JSON.stringify(ctitles));
+  check("the sort reads Updated, newest first", m.M._state.ls.sort[0].col === 5 && m.M._state.ls.sort[0].dir === -1 && !/>Seen by</.test(doc.querySelector("#lib-list thead").innerHTML));
 
   const st = m.M._state;
   st.ls.f = "ready"; m.M.render();
-  const kept = Array.prototype.map.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent; }).join(" | ");
+  const kept = rowsText().join(" | ");
   check("the Draft to review filter keeps only the piece with a draft ready", /ELL IET CPL Starting Points/.test(kept) && !/Summit deck/.test(kept) && !/A memo/.test(kept), kept);
   st.ls.f = "asked"; m.M.render();
-  const asked = Array.prototype.map.call(doc.querySelectorAll("#lib-list tbody tr"), function (tr) { return tr.textContent; }).join(" | ");
+  const asked = rowsText().join(" | ");
   check("the Changes asked filter keeps the waiting request", /Summit deck/.test(asked) && !/A memo/.test(asked), asked);
+  st.ls.f = "public"; m.M.render();
+  const pub = rowsText().join(" | ");
+  check("the In the Public Library filter keeps the listed piece", /Starting Points/.test(pub) && !/Summit deck/.test(pub), pub);
   st.ls.f = ""; m.M.render();
+  check("the filter is one select with its label", !!doc.querySelector('label[for="libl-fsel"]') && !!doc.getElementById("libl-fsel"));
 
-  // A row's title opens its card beside the table.
-  const tbtn = Array.prototype.filter.call(doc.querySelectorAll("#lib-list tbody button, #lib-list tbody a"), function (b) { return /ELL IET CPL Starting Points/.test(b.textContent); })[0];
-  check("a row's title is a control", !!tbtn);
-  if (tbtn) click(m.w, tbtn);
+  // Open puts the piece in the bottom bar.
+  click(m.w, rowOf("ELL IET CPL Starting Points").querySelector('[data-baropen="l1"]'));
   await settle(); await settle();
-  const panel = doc.getElementById("libl-panel");
-  check("⭐ pressing the title opens its card in the side panel", !!panel && /ELL IET CPL Starting Points/.test(panel.textContent), panel ? "" : doc.getElementById("lib-list").textContent.slice(0, 300));
-  check("the panel carries the state line and the next step",
-    !!panel && /Version 3 is ready to review/.test(panel.textContent) && !!panel.querySelector('[data-regenokform="l1"]') && !!panel.querySelector('[data-revise="l1"]'));
-  check("the panel carries What changed, read from the draft", !!panel && /What changed in Version 3/.test(panel.textContent) && /Removed one grantee/.test(panel.textContent));
-  check("and the record's Details with Edit the record", !!panel && !!panel.querySelector('[data-edittop="l1"]') && /Where it lives/.test(panel.textContent));
-  click(m.w, panel.querySelector('[data-revise="l1"]'));
+  const bar = doc.getElementById("lib-bar");
+  check("⭐ Open puts the piece in the bottom bar", !!bar && /ELL IET CPL Starting Points/.test(bar.querySelector("#lib-bar-t").textContent), bar ? "" : m.root.textContent.slice(0, 300));
+  check("the bar carries Close, Open full page and Copy link", !!bar && !!bar.querySelector('[data-barclose="l1"]') && !!bar.querySelector('[data-barfull="l1"]') && !!bar.querySelector("[data-barcopy]"));
+  check("the bar carries the state line and the next step",
+    !!bar && /Version 3 is ready to review/.test(bar.textContent) && !!bar.querySelector('[data-regenokform="l1"]') && !!bar.querySelector('[data-revise="l1"]'));
+  check("the bar carries What changed, read from the draft", !!bar && /What changed in Version 3/.test(bar.textContent) && /Removed one grantee/.test(bar.textContent));
+  check("and the record's Details with Edit details", !!bar && !!bar.querySelector('[data-edittop="l1"]') && /Edit details/.test(bar.textContent) && /Where it lives/.test(bar.textContent));
+  click(m.w, bar.querySelector('[data-revise="l1"]'));
   await settle();
-  const p2 = doc.getElementById("libl-panel");
-  check("⭐ Ask for more changes opens the card's box inside the panel",
-    !!p2 && !!p2.querySelector('form[data-cboxform="l1"]') && /More changes to Version 3/.test(p2.textContent) && doc.activeElement === doc.getElementById("cb-instr-l1"));
-  click(m.w, p2.querySelector('[data-cboxcancel="l1"]'));
+  const b2 = doc.getElementById("lib-bar");
+  check("⭐ Ask for more changes opens the card's box inside the bar",
+    !!b2 && !!b2.querySelector('form[data-cboxform="l1"]') && /More changes to Version 3/.test(b2.textContent) && doc.activeElement === doc.getElementById("cb-instr-l1"));
+  click(m.w, b2.querySelector('[data-cboxcancel="l1"]'));
   await settle();
-  click(m.w, doc.getElementById("libl-panel").querySelector('[data-edittop="l1"]'));
-  check("Edit the record opens its form in the panel", !!doc.querySelector('#libl-panel form[data-editform="l1"]'));
+  click(m.w, doc.getElementById("lib-bar").querySelector('[data-edittop="l1"]'));
+  check("Edit details opens its form in the bar", !!doc.querySelector('#lib-bar form[data-editform="l1"]'));
   m.M._state.edit = null;
+  click(m.w, doc.getElementById("lib-bar").querySelector('[data-barclose="l1"]'));
+  check("Close takes the bar away", !doc.getElementById("lib-bar"));
 
-  // A piece found in the top box opens its row's panel and its box.
+  // A piece found in the top box opens the bar and its box.
   const inp = doc.getElementById("lc-piece");
   inp.value = "A memo (Document)";
   inp.dispatchEvent(new m.w.Event("input", { bubbles: true }));
   await settle();
-  const p3 = doc.getElementById("libl-panel");
-  check("a piece found in the top box opens its row's panel and its Revise box", !!p3 && /A memo/.test(p3.textContent) && !!p3.querySelector('form[data-cboxform="l4"]'),
-    p3 ? p3.textContent.slice(0, 200) : "no panel");
+  const b3 = doc.getElementById("lib-bar");
+  check("a piece found in the top box opens the bar and its redraft box", !!b3 && /A memo/.test(b3.textContent) && !!b3.querySelector('form[data-cboxform="l4"]'),
+    b3 ? b3.textContent.slice(0, 200) : "no bar");
 
   check("⭐ the Library takes the Commons look", /"#tab-library"/.test(LOOK));
   check("the List is commons_list.js, loaded on first use", /loadScript\("commons_list\.js", "CPL_COMMONS_LIST"/.test(SRC) && /CPL_COMMONS_LIST\.create\(listSpec\(\)\)/.test(SRC));
   check("its view reports its address for a sign-in link", /viewAddress\("library"/.test(SRC));
 
-  // The side panel matches the List (Sam, 2026-11-25: "the libraries sidebar should be same height as the listview and
-  // use same font type and size. height should be optimized to window hight"). jsdom has no layout, so these pin the
-  // rules; the edges were measured in Chromium at 1366x900 (PR #3865).
+  // The List's type and height (Sam, 2026-11-25) hold without the side panel: the bar took its place (Sam's mock,
+  // 2026-12-02). jsdom has no layout, so these pin the rules.
   const css = Array.prototype.map.call(doc.querySelectorAll("style"), function (s) { return s.textContent; }).join("\n");
-  check("⭐ the List's rows and the panel's body take one type: the same font size and line height vars",
-    /#library-root \.libl-table\{font-size:var\(--lib-row-font\);line-height:var\(--lib-row-lh\);\}/.test(css) &&
-    /#library-root \.libl-panel \.libl-pbody\{font-family:inherit;font-size:var\(--lib-row-font\);line-height:var\(--lib-row-lh\);\}/.test(css) &&
-    /\.libl-panel \.libl-pbody :is\([^)]*\bp\b[^)]*\bdd\b[^)]*\)\{font-size:inherit;\}/.test(css));
-  check("⭐ beside each other, the List and the panel carry one height, sized to the window",
-    /@media \(min-width: 901px\)\{[^@]*#library-root \.libl-split > \.libl-wrap,#library-root \.libl-split > \.libl-panel\{box-sizing:border-box;height:var\(--lib-fill-h,calc\(100dvh - 160px\)\);max-height:var\(--lib-fill-h/.test(css));
-  check("the height is measured from where the List starts, and the panel's body keeps its own scroller",
-    /^\d+px$/.test(m.root.style.getPropertyValue("--lib-fill-h")) && /getBoundingClientRect\(\)\.top/.test(SRC) &&
-    /panel > \." \+ P \+ "pbody\{flex:1 1 auto;min-height:0;overflow-y:auto/.test(LIST), m.root.style.getPropertyValue("--lib-fill-h"));
-  check("under 900px the panel still covers the view", /@media \(max-width: 900px\)\{\." \+ P \+ "panel\{flex:1 1 100% !important/.test(LIST));
+  check("⭐ the List's rows take the one text size", /#library-root \.libl-table\{font-size:var\(--lib-row-font\);line-height:var\(--lib-row-lh\);\}/.test(css) &&
+    /--lib-fs:13px;--lib-row-font:13px/.test(css));
+  check("the header strip is the pale cobalt token on the List", /#library-root \.libl-table thead th\{[^}]*background:var\(--lib-head-bg\)/.test(css));
+  check("the List's height is measured from where it starts", /^\d+px$/.test(m.root.style.getPropertyValue("--lib-fill-h")) && /getBoundingClientRect\(\)\.top/.test(SRC),
+    m.root.style.getPropertyValue("--lib-fill-h"));
 
   let pass = 0;
   results.forEach(([n, ok, why]) => { if (ok) pass += 1; console.log((ok ? "ok   " : "FAIL ") + n + (ok || !why ? "" : "  — " + why)); });

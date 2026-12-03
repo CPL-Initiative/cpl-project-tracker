@@ -291,7 +291,7 @@ const tick = () => new Promise((r) => setTimeout(r, 0));
   check("(2) the per-island count is memoized on a signature of the switches, not computed per frame",
     /function showSig\(\)/.test(ujs) && /isl\._passSig!==sig/.test(ujs));
   check("(2) ⭐ what is not drawn cannot be picked either",
-    /if\(!islandPass\(isl\)\) continue;/.test(ujs) && /if\(!creditShown\(nd\)\) continue;/.test(ujs));
+    /if\(!islandPass\(isl\)( && !colGhostIsl\(isl\))?\) continue;/.test(ujs) && /if\(!creditShown\(nd\)\) continue;/.test(ujs));
 
   /* ── (3) a pick must land somewhere you can SEE ───────────────────────────
      Dropping an empty discipline from the map created a second-order problem

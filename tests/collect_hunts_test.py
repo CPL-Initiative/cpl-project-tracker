@@ -65,10 +65,17 @@ check("(1) a hunt: true row reaches the file, rechecked the next nightly", h.get
       and h.get("found_on") == "2026-11-20" and h.get("recheck_on") == "2026-11-21" and h["frees"]["n"] == 40, h)
 f = by.get("Fault C") or {}
 check("(2) a read fault reaches it with the read's run and date", f.get("kind") == "outline_read_fault"
-      and f.get("source") == "Course outlines, read run 8" and f.get("recheck_on") == "2026-11-22", f)
-check("(3) a census skip carries its census date and a recheck 7 days later",
-      by["Skip C"]["found_on"] == "2026-10-12" and by["Skip C"]["recheck_on"] == "2026-10-19", by["Skip C"])
-check("(3) a verdict carries its own date", by["Verdict C"]["found_on"] == "2026-11-01" and by["Verdict C"]["recheck_on"] == "2026-11-08")
+      and f.get("source") == "Course outlines, read run 8" and f.get("recheck_was") == "2026-11-22"
+      and f.get("recheck_on") == H.RECHECK_FLOOR and "faulted read of 2026-11-21" in f.get("recheck_cause", ""), f)
+# A recheck that passed with nothing scheduled to make it keeps that date as recheck_was, names its cause and takes the
+# floor (COBIx on the Kinesiology doubt page, 2026-12-02).
+check("(3) a census skip carries its census date; its passed recheck 7 days later is kept, with a cause and a new date",
+      by["Skip C"]["found_on"] == "2026-10-12" and by["Skip C"]["recheck_was"] == "2026-10-19"
+      and by["Skip C"]["recheck_on"] == H.RECHECK_FLOOR and "a dispatch or a claude/** push" in by["Skip C"]["recheck_cause"]
+      and "2026-10-12" in by["Skip C"]["recheck_cause"], by["Skip C"])
+check("(3) a verdict carries its own date, and its passed recheck its cause",
+      by["Verdict C"]["found_on"] == "2026-11-01" and by["Verdict C"]["recheck_was"] == "2026-11-08"
+      and by["Verdict C"]["recheck_on"] == H.RECHECK_FLOOR and by["Verdict C"]["recheck_cause"].startswith("outcome not recorded"), by["Verdict C"])
 check("(3) a gap college with a reread to offer and nothing to say is no hunt row", "Fine C" not in by)
 q = by.get("Quiet C") or {}
 check("(5) a quiet trial is a hunt row for COBI (reader fix), rechecked the next nightly, never an undated verdict ask (COBIx on #4077)",

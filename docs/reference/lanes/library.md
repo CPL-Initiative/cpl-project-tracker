@@ -18,22 +18,15 @@ CPLLibrary folder on the MAP team's SharePoint site; the repos keep only the sou
 
 ## Status
 
-**The check run checks a piece only at its own Pages address (S735 SkyAlvord, 2026-11-25).** `scripts/library_check.py`
-plans a record only when its url is its own Pages copy (`on_pages`); a piece whose record still names claude.ai waits
-with no check row and no progress line. Adult Education CPL Starting Points (`adult-ed-cpl-starting-points`) waited
-that way until its url moved to `library/adult-ed-cpl-starting-points/` (guarded update, rollback beside the receipt;
-memory `p-library-check-needs-pages-url-2026-11-25`). **Publish now** shows only on a card holding an approved
-card-drafted revision, so a piece built in a session and copied with `library_page.py` never sees it
-(`f-library-publish-now-scope-2026-11-25`); its listing is the run's after a passing check and a public summary.
-**RULED (Sam, 2026-11-25):** *"can you have library auto add a summary I can edit so if I forget and click publish,
-we'll still have a summary?"* (`r-library-publish-prefills-public-summary-sam-2026-11-25`) and *"the libraries sidebar
-should be same height as the listview and use same font type and size. height should be optimized to window hight"*
-(`r-library-sidebar-matches-list-sam-2026-11-25`). **LIVE (#3865, S736):** the top *Publish to Public Library* opens
-the form, prefilled from the internal summary; the sidebar matches the list's height and type; a waiting piece shows its
-progress (steps, a bar, and the next `library-publish.yml` run, cron `41 */3 * * *` UTC, a check waits up to three
-hours: `f-library-check-runs-every-3h-s736`) and offers *Add its public summary* while it waits. *File a new version* is
-gone (Sam: *"the file feature is not needed"*). A page under `library/` carries the vault's canonical header (`public-header/apply.py --tracker-logos ../../sierra/`), never the Catalog's adapted copy
-(`tests/library_pages.test.js`).
+**The tab follows Sam's approved mock of 2026-12-02** ([spec](library_mock/library-mock-spec.md), the source of
+truth for wording and behavior; path `docs/reference/library_mock/library-mock-spec.md`). PR A built every approved
+change except the replace step: the gold view tabs, one 13px size, Find a document, the six-column List with None and
+the Public tag, the bottom bar with Copy link, the Publish step on `cpl_library_set_public()`, and Ask a session to
+redraft. Replace with a new version opens a panel that says the step ships in PR B, which holds the database work.
+
+**OPEN (S765): the Library tab to Sam's mock, part A (the UI), #4095** on `claude/focused-keller-s4nslm` (main merged in; its push pending at the checkpoint); the spec is `docs/reference/library_mock/` on that branch. **NEXT:** part B starts from `main` after A merges: the Replace engineering (a migration with `cpl_library_replace_version` and `cpl_library_restore_version`, `kb/reference/library_replace_config.json`, a Now/New preview, version history with Restore, and the optional "Your edits were saved; the listing was not made" message). COBIx's Film to Video blocker is fixed. **RULED (Sam, S765):** keep both departures from the mock: no Note field in Publish, and the Knowledge Base view keeps its magic-link sign-in.
+
+**The check run, the S735 pitfalls and the publish prefill (#3865):** the check-run paragraph as it stood, verbatim in [`library_lessons_archive_3`](../../library_lessons_archive_3.md), *Moved from the lane (S765 checkpoint)*.
 
 **PITFALL (S735): a session cannot write `public_summary` or any other public field.** `cpl_library_guard_public`
 refuses every write of a piece's public fields except through `cpl_library_set_public()` with the team phrase or a

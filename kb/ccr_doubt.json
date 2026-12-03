@@ -2,6 +2,7 @@
  "_about": "The Courses List's Discipline in doubt job (#coci-lookup/list/doubt), written by kb/_ccr_seed_recheck_dryrun.py --doubt. Each card's description points to another discipline, or TOP alone does. A person rules on each in the List's side panel and says why; a reason marked for similar cards is a proposed procedure (kb/ccr_procedures.json). Read-only: the ruling is the write.",
  "cards": [
   {
+   "carried": true,
    "colleges": 4,
    "desc": [
     [
@@ -29,6 +30,7 @@
    ]
   },
   {
+   "carried": true,
    "colleges": 3,
    "desc": [
     [
@@ -56,6 +58,7 @@
    ]
   },
   {
+   "carried": true,
    "colleges": 3,
    "desc": [
     [
@@ -87,11 +90,11 @@
    "desc": [
     [
      "Health",
-     0.4391
+     0.301
     ],
     [
      "Respiratory Technologies",
-     0.1033
+     0.1031
     ],
     [
      "Health Care Ancillaries",
@@ -110,6 +113,7 @@
    ]
   },
   {
+   "carried": true,
    "colleges": 2,
    "desc": [
     [
@@ -137,6 +141,7 @@
    ]
   },
   {
+   "carried": true,
    "colleges": 2,
    "desc": [
     [
@@ -168,15 +173,15 @@
    "desc": [
     [
      "Health",
-     0.3747
+     0.2566
     ],
     [
      "Fire Technology",
-     0.0868
+     0.0869
     ],
     [
      "Art",
-     0.0813
+     0.081
     ]
    ],
    "desc_kind": "desc_differs_clear",
@@ -195,15 +200,15 @@
    "desc": [
     [
      "Recreation Administration",
-     0.1879
-    ],
-    [
-     "Older Adults: Noncredit",
-     0.0928
+     0.1816
     ],
     [
      "Kinesiology",
-     0.0855
+     0.1147
+    ],
+    [
+     "Older Adults: Noncredit",
+     0.0932
     ]
    ],
    "desc_kind": "desc_differs_clear",
@@ -222,15 +227,15 @@
    "desc": [
     [
      "Physical Education Disabled Students",
-     0.2669
+     0.2678
     ],
     [
      "Kinesiology",
-     0.215
+     0.2037
     ],
     [
      "Health Information Technology",
-     0.1048
+     0.1046
     ]
    ],
    "desc_kind": "desc_differs_clear",
@@ -245,6 +250,7 @@
    ]
   },
   {
+   "carried": true,
    "colleges": 2,
    "desc": [
     [
@@ -276,15 +282,15 @@
    "desc": [
     [
      "Health",
-     0.4685
+     0.3212
     ],
     [
      "Art",
-     0.1246
+     0.1238
     ],
     [
      "Respiratory Technologies",
-     0.1067
+     0.1065
     ]
    ],
    "desc_kind": "desc_differs_clear",
@@ -303,15 +309,15 @@
    "desc": [
     [
      "Health",
-     0.4359
+     0.3047
     ],
     [
      "Health Care Ancillaries",
-     0.1762
+     0.1764
     ],
     [
      "Fire Technology",
-     0.1682
+     0.168
     ]
    ],
    "desc_kind": "desc_differs_clear",
@@ -330,15 +336,15 @@
    "desc": [
     [
      "Physical Education Disabled Students",
-     0.3467
+     0.3453
     ],
     [
      "Kinesiology",
-     0.262
+     0.2482
     ],
     [
      "Health and Safety: Noncredit",
-     0.179
+     0.1811
     ]
    ],
    "desc_kind": "desc_differs_clear",
@@ -353,6 +359,7 @@
    ]
   },
   {
+   "carried": true,
    "colleges": 1,
    "desc": [
     [
@@ -378,133 +385,16 @@
    "why": [
     "description"
    ]
-  },
-  {
-   "colleges": 22,
-   "desc": [
-    [
-     "Kinesiology",
-     0.2724
-    ],
-    [
-     "Counseling",
-     0.2385
-    ],
-    [
-     "Health and Safety: Noncredit",
-     0.2213
-    ]
-   ],
-   "desc_kind": "desc_agrees_close",
-   "discipline": "Kinesiology",
-   "id": "KINE M1806",
-   "members": 22,
-   "title": "Stress Management",
-   "verdict": "unsettled",
-   "votes": {
-    "Business": 1,
-    "Health": 6,
-    "Kinesiology": 5
-   },
-   "why": [
-    "top"
-   ]
-  },
-  {
-   "colleges": 7,
-   "desc": [
-    [
-     "Kinesiology",
-     0.2527
-    ],
-    [
-     "Counseling",
-     0.1988
-    ],
-    [
-     "Nutritional Science/Dietetics",
-     0.1915
-    ]
-   ],
-   "desc_kind": "desc_agrees_clear",
-   "discipline": "Kinesiology",
-   "id": "KINE M1847",
-   "members": 7,
-   "title": "Sports Psychology",
-   "verdict": "unsettled",
-   "votes": {
-    "Health": 1,
-    "Kinesiology": 1
-   },
-   "why": [
-    "top"
-   ]
-  },
-  {
-   "colleges": 3,
-   "desc": [
-    [
-     "Kinesiology",
-     0.1914
-    ],
-    [
-     "Recreation Administration",
-     0.1582
-    ],
-    [
-     "Nutritional Science/Dietetics",
-     0.1299
-    ]
-   ],
-   "desc_kind": "desc_agrees_close",
-   "discipline": "Kinesiology",
-   "id": "KINE M1524",
-   "members": 3,
-   "title": "Introduction to Sport and Exercise Psychology",
-   "verdict": "unsettled",
-   "votes": {
-    "Health": 1
-   },
-   "why": [
-    "top"
-   ]
-  },
-  {
-   "colleges": 2,
-   "desc": [
-    [
-     "Kinesiology",
-     0.1828
-    ],
-    [
-     "Addiction Paraprofessional Training",
-     0.1619
-    ],
-    [
-     "Health Information Technology",
-     0.1482
-    ]
-   ],
-   "desc_kind": "desc_agrees_close",
-   "discipline": "Kinesiology",
-   "id": "KINE M1656",
-   "members": 2,
-   "title": "Healthful Living",
-   "verdict": "unsettled",
-   "votes": {
-    "Health": 2
-   },
-   "why": [
-    "top"
-   ]
   }
  ],
  "counts": {
+  "carried": 7,
   "description": 14,
-  "settled": 14,
-  "top_only": 4
+  "settled": 19,
+  "top_only": 0
  },
  "discipline": "Kinesiology",
+ "generated_at": "2026-12-03T06:41:01Z",
  "schema": 1,
  "settled": [
   {
@@ -546,6 +436,15 @@
    ]
   },
   {
+   "at": "2026-11-09",
+   "id": "KINE M1524",
+   "kept": "Kinesiology",
+   "title": "Introduction to Sport and Exercise Psychology",
+   "why": [
+    "top"
+   ]
+  },
+  {
    "at": "2026-06-12",
    "id": "KINE M1556",
    "merged_into": "KINE M1596",
@@ -559,6 +458,16 @@
    "id": "KINE M1568",
    "moved_to": "Physical Education Disabled Students",
    "title": "Low Impact Fitness",
+   "why": [
+    "description",
+    "top"
+   ]
+  },
+  {
+   "at": "2026-12-02",
+   "id": "KINE M1656",
+   "moved_to": "Health",
+   "title": "Healthful Living",
    "why": [
     "description",
     "top"
@@ -599,6 +508,33 @@
    "title": "Introduction to Sports Medicine",
    "why": [
     "top"
+   ]
+  },
+  {
+   "at": "2026-12-02",
+   "id": "KINE M1806",
+   "kept": "Kinesiology",
+   "title": "Stress Management",
+   "why": [
+    "top"
+   ]
+  },
+  {
+   "at": "2026-11-10",
+   "id": "KINE M1847",
+   "kept": "Kinesiology",
+   "title": "Sports Psychology",
+   "why": [
+    "top"
+   ]
+  },
+  {
+   "at": "2026-07-03",
+   "id": "KINE M1862",
+   "merged_into": "KINE M1861",
+   "title": "Sport and United States Society",
+   "why": [
+    "description"
    ]
   },
   {

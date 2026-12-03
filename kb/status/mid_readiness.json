@@ -6,14 +6,14 @@
   "the outcomes comparison saw every member the reads now give text (per M-ID), and no strong or partial split waits on an answer"
  ],
  "_sources": {
-  "members": "unified_courses_members.js generated 2026-12-02 03:30",
+  "members": "unified_courses_members.js generated 2026-12-03 06:34",
   "courses": "kb/status/subject_courses/<slug>.json",
   "decisions": "kb/status/subject_decisions.json",
   "subject_map": "kb/reference/subject_discipline_map.json",
   "calls": "kb/status/statewide_subject_codes.json",
   "confident_from": 0.9,
   "state_list": "coci_lookup_data.js (band and category where a catalog is not filed)",
-  "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-02.json.gz",
+  "outcomes_compare": "kb/status/mid_outcomes_compare_2026-12-03.json.gz",
   "outcomes_compare_rows": 85139,
   "outcomes_reads_rows": 87628,
   "outcomes_current": false,
@@ -27,9 +27,9 @@
    "mids": 127,
    "ready": 68,
    "held": 59,
-   "members": 3084,
+   "members": 3078,
    "member_status": {
-    "settled": 2805,
+    "settled": 2799,
     "college not read": 35,
     "call below Confident": 22,
     "category has no common code": 24,
@@ -2684,8 +2684,8 @@
     },
     "ESOL M9168": {
      "ready": false,
-     "members": 1786,
-     "settled": 1638,
+     "members": 1780,
+     "settled": 1632,
      "held_members": {
       "college not read": 19,
       "call below Confident": 17,
@@ -2693,8 +2693,8 @@
       "no noncredit category": 110
      },
      "codes": {
-      "ESLN": 1048,
-      "ESOL": 558,
+      "ESLN": 1045,
+      "ESOL": 555,
       "BSKL": 11,
       "CTZN": 7,
       "AUTO": 4,
