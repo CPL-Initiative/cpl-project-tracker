@@ -2,13 +2,13 @@
  "_what": "Area-bot hunt-row seeds (Exhibits, Subjects, Common CRs, Courses, Programs), Dec 2, 2026, normalized by COBIx to kb/_collect_hunts.py's row shape at 45c492b4. Drop in as kb/reference/area_hunt_seeds.json; nothing here is derived by machine, so each row needs its own leave rule (a read succeeds or Sam resolves it).",
  "schema_from": "origin/claude/s763-collect-hunts 45c492b4ce08f37246ea23e4b023fc323e645464 kb/_collect_hunts.py build()",
  "totals": {
-  "rows": 117,
+  "rows": 118,
   "by_area": {
    "exhibits": 81,
    "subjects": 2,
    "common_crs": 2,
    "courses": 8,
-   "programs": 24
+   "programs": 25
   },
   "exhibit_credentials": 349
  },
@@ -3614,6 +3614,35 @@
   },
   {
    "area": "programs",
+   "id": "hunt-programs-unlanded-item1-paid-read",
+   "key": "hunt-programs-unlanded-item1-paid-read",
+   "kind": "programs_unlanded_branch",
+   "college": null,
+   "source": "Branch claude/s765-item1-paid-read",
+   "reason": "the 233-pin paid read runs as 35 sequential dispatches from claude/s765-item1-paid-read; its records reach main in a records PR opened after #4094 merges. It leaves when the records PR lands",
+   "examples": [
+    "run 46984555809 (Allan Hancock, 20 programs; in its Capture step since 2:24 PM PT)",
+    "branch head still 7fde5e39 with no records",
+    "the 34 dispatches not yet started (Antelope Valley 35323/44807, Bakersfield 9, College of Marin 29)"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "Sky (Programs)",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 0,
+    "what": "programs (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx review of #4094, 2026-12-02; added by Sky"
+  },
+  {
+   "area": "programs",
    "id": "hunt-programs-unlanded-census-wave",
    "key": "hunt-programs-unlanded-census-wave",
    "kind": "programs_unlanded_branch",
@@ -3888,7 +3917,7 @@
    "kind": "programs_item1_weak_heading",
    "college": null,
    "source": "Item 1 bucket a, page heading names another program (kb/reference/programs/item1_round_a_2026-12-02.json)",
-   "reason": "11 pins were dropped before the paid read: the page's heading names another program (confidence 60 or below and no distinctive title word shared, or a page COBIx read by hand; College of Marin 6, Pasadena City College 2, Foothill College 1). Each needs its own page found.",
+   "reason": "11 pins were dropped before the paid read: the page's heading names another program (confidence 60 or below and no distinctive title word shared, or a page COBIx read by hand; College of Marin 6, Pasadena City College 2, Foothill College 1, Santa Ana College 1, Victor Valley College 1). Each needs its own page found.",
    "examples": [
     "Victor Valley 38575 Basic Firefighter",
     "College of Marin 03411 Social Science",

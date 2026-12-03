@@ -1751,17 +1751,17 @@
   {
    "college": "Irvine Valley College",
    "programs": 11,
-   "why": "a short listing (code S), not a block: Sky's curriQunet or sitemap index work covers it, so no hunt row (the sort's .md)"
+   "why": "a short listing (code S), not a block: Sky's curriQunet or sitemap index work covers it, so it takes no per-college row here; the statewide short-listing hunt row (hunt-programs-item1-short-listing) names it"
   },
   {
    "college": "Feather River College",
    "programs": 6,
-   "why": "a short listing (code S), not a block: Sky's curriQunet or sitemap index work covers it, so no hunt row (the sort's .md)"
+   "why": "a short listing (code S), not a block: Sky's curriQunet or sitemap index work covers it, so it takes no per-college row here; the statewide short-listing hunt row (hunt-programs-item1-short-listing) names it"
   },
   {
    "college": "San Bernardino Valley College",
    "programs": 1,
-   "why": "a short listing (code S), not a block: Sky's curriQunet or sitemap index work covers it, so no hunt row (the sort's .md)"
+   "why": "a short listing (code S), not a block: Sky's curriQunet or sitemap index work covers it, so it takes no per-college row here; the statewide short-listing hunt row (hunt-programs-item1-short-listing) names it"
   }
  ]
 }

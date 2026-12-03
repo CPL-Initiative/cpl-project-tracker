@@ -2,7 +2,7 @@
  "_what": "Every source COBI cannot reach or read by machine: one Collect hunt row each, with its reason, the date the reason was recorded, a recheck date and what it frees (Sam, 2026-12-02, 3:31, 4:37 and 4:38 AM PT). Written by kb/_collect_hunts.py from committed files; nothing here is hand-kept.",
  "_rule": "A row leaves when a read succeeds (its source stops naming it) or a person resolves it. A recheck date is 7 days after the reason was recorded; a row with no recorded date says so.",
  "totals": {
-  "rows": 248,
+  "rows": 249,
   "frees": 49071,
   "frees_by_unit": {
    "CR rows": 31055,
@@ -111,7 +111,7 @@
     "frees": 12
    },
    "programs_unlanded_branch": {
-    "rows": 3,
+    "rows": 4,
     "frees": 8
    },
    "programs_ccsf_held": {
@@ -3483,7 +3483,7 @@
    "kind": "programs_item1_weak_heading",
    "college": "Statewide",
    "source": "Item 1 bucket a, page heading names another program (kb/reference/programs/item1_round_a_2026-12-02.json)",
-   "reason": "11 pins were dropped before the paid read: the page's heading names another program (confidence 60 or below and no distinctive title word shared, or a page COBIx read by hand; College of Marin 6, Pasadena City College 2, Foothill College 1). Each needs its own page found.",
+   "reason": "11 pins were dropped before the paid read: the page's heading names another program (confidence 60 or below and no distinctive title word shared, or a page COBIx read by hand; College of Marin 6, Pasadena City College 2, Foothill College 1, Santa Ana College 1, Victor Valley College 1). Each needs its own page found.",
    "examples": [
     "Victor Valley 38575 Basic Firefighter",
     "College of Marin 03411 Social Science",
@@ -7203,6 +7203,35 @@
    "rank": null,
    "what_is_unreachable": null,
    "note": "suggested owner in the Programs check: Sky fix 4h (routed, not landed)"
+  },
+  {
+   "area": "programs",
+   "id": "hunt-programs-unlanded-item1-paid-read",
+   "key": "hunt-programs-unlanded-item1-paid-read",
+   "kind": "programs_unlanded_branch",
+   "college": "Statewide",
+   "source": "Branch claude/s765-item1-paid-read",
+   "reason": "the 233-pin paid read runs as 35 sequential dispatches from claude/s765-item1-paid-read; its records reach main in a records PR opened after #4094 merges. It leaves when the records PR lands",
+   "examples": [
+    "run 46984555809 (Allan Hancock, 20 programs; in its Capture step since 2:24 PM PT)",
+    "branch head still 7fde5e39 with no records",
+    "the 34 dispatches not yet started (Antelope Valley 35323/44807, Bakersfield 9, College of Marin 29)"
+   ],
+   "found_on": "2026-12-02",
+   "owner": "COBI (Programs)",
+   "recheck_on": "2026-12-03",
+   "frees": {
+    "n": 0,
+    "what": "programs (not counted)"
+   },
+   "actions": [
+    "Paste a URL",
+    "Name a contact",
+    "Needs a sign-in",
+    "No source"
+   ],
+   "pillar": "Build",
+   "from": "COBIx review of #4094, 2026-12-02; added by Sky"
   },
   {
    "kind": "outline_blocked_site",

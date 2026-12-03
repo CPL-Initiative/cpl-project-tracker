@@ -34,7 +34,8 @@ the sort's own reader, 205). The plan (handoff 765 item 2, ruled):
      college was matched against the harvest's own committed capture of its catalog (capture.json, sources.json): the
      harvest read every one of these catalogs (a plain read, or the hand-fetched copies COBIx posted on #3510), so a
      row names what the capture found for the programs, not a host block. The sort's short-listing colleges (code S:
-     Irvine Valley, Feather River, San Bernardino Valley) take no row, as the sort's .md says.
+     Irvine Valley, Feather River, San Bernardino Valley) take no per-college row; one statewide short-listing hunt
+     row names them.
 
 Nothing here writes a table or dispatches a run. Guard: tests/item1_round_test.py.
 """
@@ -350,7 +351,8 @@ def build_c(rows: list[dict]) -> dict:
         if college in C_SHORT:
             skipped.append({"college": college, "programs": len(cns),
                             "why": "a short listing (code S), not a block: Sky's curriQunet or sitemap index work "
-                                   "covers it, so no hunt row (the sort's .md)"})
+                                   "covers it, so it takes no per-college row here; the statewide short-listing "
+                                   "hunt row (hunt-programs-item1-short-listing) names it"})
             continue
         m = matched(college, cns)
         cap = m["capture"]
@@ -471,7 +473,7 @@ def seed_rows_a(a: dict, c: dict | None = None) -> list[dict]:
     reasons["weak_heading"] = (
         "%d pins were dropped before the paid read: the page's heading names another program (confidence 60 or below "
         "and no distinctive title word shared, or a page COBIx read by hand; %s). Each needs its own page found."
-        % (len(wk), _top(wk)))
+        % (len(wk), _top(wk, len(wk))))
     words = {"page_held": "page held by another program", "pdf_page_candidate": "PDF catalog page to file",
              "other_college_page": "page in another college's catalog section",
              "weak_heading": "page heading names another program"}
