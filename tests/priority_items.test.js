@@ -9,7 +9,8 @@
 //        carries none either; a sweep prompt names what the bot may and may not do and the state hash;
 //   (I4) ⭐ the state hash moves when the count moves, and not when only the name, prompt or owner does;
 //   (I5) ⭐ every job key and every card key has a bot, and a card whose owner is not confirmed is held with a reason;
-//   (I6) card items sit off the list, one per card short of 100 percent; the file carries generated_at and head;
+//   (I6) card items sit off the list, one per card short of 100 percent (the Collect bar's goals as bar/<tab>, each
+//        yielding an item or reading met); the file carries generated_at and head;
 //   (I7) ⭐ main builds the file and a PR never commits it: commons-data-main.yml runs the builder and stages the file,
 //        and scripts/check_generated.sh's guard names it;
 //   (I8) the page names the actor COBI, never an internal name, in every prompt.
@@ -87,7 +88,9 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
   const ownerKeys = Object.keys(Function("return " + /var JOB_OWNER = (\{[\s\S]*?\});/.exec(SRC)[1])());
   const jobKeys = Array.from(new Set(Object.keys(F.JOB_CARD).concat(ownerKeys, ["decision-0"])));
   check("(I5) ⭐ every job key has a bot", jobKeys.every((k) => F.botFor(k)), jobKeys.filter((k) => !F.botFor(k)));
-  const goals = J("kb/reference/commons_card_goals.json").cards;
+  /* The cards' goals and the Collect bar's, the bar's keyed bar/<tab> as the page's jobCard keys them (#4102). */
+  const GOALS = J("kb/reference/commons_card_goals.json"), goals = Object.assign({}, GOALS.cards);
+  Object.keys(GOALS.bar || {}).forEach((t) => { goals["bar/" + t] = GOALS.bar[t]; });
   const cardKeys = Array.from(new Set(F.KEYS.concat(Object.keys(goals), Object.values(F.JOB_CARD))));
   const owners = (k) => BOTS.bots.filter((b) => (b.cards || []).indexOf(k) >= 0);
   const held = BOTS.held_cards || {};
@@ -109,6 +112,12 @@ const BOTS = J("kb/reference/cobi_area_bots.json");
     && items.every((x) => !("goal" in x)));
   check("(I6) one card item per card short of 100 percent, each naming what is open", doc.card_items.every((c) => goals[c.card] && c.open.length > 0 && c.lines.some((l) => !l.met))
     && new Set(doc.card_items.map((c) => c.card)).size === doc.card_items.length);
+  /* The three Collect goals moved from the cards to the bar (#4102); a builder that read only goals.cards dropped them. */
+  const barKeys = Object.keys(GOALS.bar || {}).map((t) => "bar/" + t);
+  const barMiss = barKeys.filter((k) => !doc.card_items.some((c) => c.card === k)
+    && !(goals[k].lines || []).every((l) => B.goalLine(F, page.M, l).met));
+  check("(I6) ⭐ every Collect bar goal yields a card item, or reads met", barKeys.length === 3 && barMiss.length === 0, barKeys.join() + " missing: " + barMiss.join());
+  check("(I6) a bar card item names its owner bot", doc.card_items.filter((c) => /^bar\//.test(c.card)).every((c) => c.owner_bot && c.owner_bot.id));
   check("(I6) the Plan card is a roll-up no sweep wakes: its owner reads sweep false", doc.card_items.every((c) => c.card !== "plan" || (c.owner_bot && c.owner_bot.sweep === false)), doc.card_items.map((c) => c.card));
   check("(I6) a held card's item says it is held", doc.card_items.every((c) => !held[c.card] || (c.owner_bot && c.owner_bot.held === true && c.owner_bot.reason)));
   check("(I6) a line not measured yet is never counted as met", doc.card_items.every((c) => c.lines.every((l) => l.value !== F.NOT_MEASURED || !l.met)));

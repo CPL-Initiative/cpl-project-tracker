@@ -84,10 +84,15 @@ with tempfile.TemporaryDirectory() as t:
 
 # (4) The committed files.
 real = {r["college"]: r for r in N.queue()[0]}
-for name in ("Foothill College", "Long Beach City College"):
-    r = real[name]
-    check("(4) %s is offered a read of its recorded route, not skipped" % name,
-          r["state"] in ("trial", "read", "load", "reading") and "census found no course outline" not in (r["why"] or ""), r)
+r = real["Long Beach City College"]
+check("(4) Long Beach City College is offered a read of its recorded route, not skipped",
+      r["state"] in ("trial", "read", "load", "reading") and "census found no course outline" not in (r["why"] or ""), r)
+# Foothill is loaded (receipt run 47108269833, COBIx on #4111): the queue reads it as a gap against the committed live
+# snapshot until main's next live pull moves the counts, then done. Never a census skip.
+r = real["Foothill College"]
+check("(4) Foothill College is loaded from its recorded route (receipt 47108269833), not census-skipped",
+      r["state"] in ("gap", "done") and "census found no course outline" not in (r["why"] or "")
+      and os.path.exists(os.path.join(ROOT, "kb", "receipts", "course_outcomes_foothill_47108269833.json")), r)
 spec = importlib.util.spec_from_file_location("reader", os.path.join(ROOT, "kb", "_course_outcomes_read.py"))
 R = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(R)
@@ -100,6 +105,57 @@ check("(4) Foothill's index fills its recorded template and parses as CourseLeaf
 cc = R.catalog_index("coastline_community")
 check("(4) the Coast district's index is unchanged",
       cc["host"] == "cccd" and next(iter(cc["index"].values()))[0]["reports"][0].startswith("https://catalog.cccd.edu/courses/"))
+
+# (5) A zero-padded number (COBIx on #4111: read 47057296881 answered 404 on all 50 of Foothill's zero-padded codes).
+FH = "https://catalog.foothill.edu/course-outlines/{CODE}/"
+check("(5) a padded number's alternate drops its zeros; an unpadded code has none",
+      T.course_url_alternates(FH, "ART 015A") == ["https://catalog.foothill.edu/course-outlines/ART-15A/"]
+      and T.course_url_alternates(FH, "DANC 003A") == ["https://catalog.foothill.edu/course-outlines/DANC-3A/"]
+      and T.course_url_alternates(FH, "MDIA 002C") == ["https://catalog.foothill.edu/course-outlines/MDIA-2C/"]
+      and T.course_url_alternates(FH, "APSM 154C") == [] and T.course_url_alternates(FH, "ENGL 100") == []
+      and T.course_url_alternates(FH, "C S 1A") == [],
+      (T.course_url_alternates(FH, "ART 015A"), T.course_url_alternates(FH, "ENGL 100")))
+padded = [c for c, e in fi["index"].items() if e[0].get("alt_reports")]
+check("(5) Foothill's index carries the alternate on its zero-padded codes and on no other",
+      len(padded) >= 40 and all(any(w[0] == "0" and w[1:2].isdigit() for w in c.split()) for c in padded)
+      and "ART 015A" in padded and fi["index"]["ART 015A"][0]["alt_reports"] == [FH.replace("{CODE}", "ART-15A")],
+      (len(padded), padded[:3]))
+ANSWERS = {FH.replace("{CODE}", "ART-015A"): 404, FH.replace("{CODE}", "ART-15A"): 200,
+           FH.replace("{CODE}", "HIST-017C"): 404, FH.replace("{CODE}", "HIST-17C"): 404,
+           FH.replace("{CODE}", "ENGL-1A"): 200, FH.replace("{CODE}", "KINS-82"): 404}
+ASKED = []
+
+
+def fake_load(reader, url):
+    ASKED.append(url)
+    status = ANSWERS[url]
+    text = "ART 15A\nStudent Learning Outcomes\n1. Draw.\n" if status == 200 else "Page not found"
+    return {"status": status, "final_url": url, "title": "t", "body": text, "html": "<html><body>%s</body></html>" % text}
+
+
+real_load = R.cor.load_full
+R.cor.load_full = fake_load
+rows = {}
+try:
+    for c in ("ART 015A", "HIST 017C", "ENGL 1A", "KINS 82"):
+        course = {"code": c, "title": None, "course_id": None, "report": T.course_url(FH, c), "named_by": ["foothill"],
+                  **({"alt_reports": T.course_url_alternates(FH, c)} if T.course_url_alternates(FH, c) else {})}
+        filed = [R.read_one(None, course)]
+        R.retry_alternates(None, course, filed)
+        rows[c] = filed[-1]
+finally:
+    R.cor.load_full = real_load
+a, h, e, k = rows["ART 015A"], rows["HIST 017C"], rows["ENGL 1A"], rows["KINS 82"]
+check("(5) a 404 is read again with the zeros dropped, and the row records the slug that answered",
+      a["status"] == 200 and a["report"].endswith("/ART-15A/") and a["report_first"].endswith("/ART-015A/")
+      and a["reports_tried"] == [FH.replace("{CODE}", "ART-015A"), FH.replace("{CODE}", "ART-15A")]
+      and a["code"] == "ART 015A", {x: a.get(x) for x in ("status", "report", "report_first", "reports_tried")})
+check("(5) a code that answers 404 both ways stays a 404 at its first address, both tries on record",
+      h["status"] == 404 and h["report"].endswith("/HIST-017C/") and len(h["reports_tried"]) == 2
+      and "report_first" not in h, {x: h.get(x) for x in ("status", "report", "reports_tried")})
+check("(5) a page that answers, and a 404 with no padded number, are asked once",
+      e["status"] == 200 and "reports_tried" not in e and k["status"] == 404 and "reports_tried" not in k
+      and len(ASKED) == 6 and not any("alt_reports" in r for r in rows.values()), (len(ASKED), sorted(k)))
 
 print("\n" + ("%d FAILED" % len(FAILS) if FAILS else "all passed"))
 sys.exit(1 if FAILS else 0)
