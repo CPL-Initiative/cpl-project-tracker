@@ -10,7 +10,7 @@
 //       program's requirements);
 //   (4) ⭐ every card, legend key and table head that says SLO (or PLO) spells it out first;
 //   (5) the cost card says what "receipts" and "runs" are, why its two totals differ, and "since Nov 17, 2026";
-//   (6) the page's own date says what it is beside the header's Last Updated date; the star on a day's spend is
+//   (6) the page's own date says what it is beside the header's Dashboard last updated date; the star on a day's spend is
 //       explained beside the chart and in the table head.
 //
 // Run from repo root: `npm test` (or `node tests/cdc_plain_words.test.js`).
@@ -126,7 +126,7 @@ function seen(root) {
 
   // (6) dates and the star.
   const stamp = flat(L.root.querySelector("#cdd-stamp").textContent);
-  check("(6) ⭐ the page's date says what it is beside the header's Last Updated date", /gathered \w{3} \d+, \d{4}/.test(stamp) && /Last Updated date in the page header is when the whole site was last published/.test(stamp), stamp.slice(0, 200));
+  check("(6) ⭐ the page's date says what it is beside the header's Dashboard last updated date", /gathered \w{3} \d+, \d{4}/.test(stamp) && /Dashboard last updated date in the page header is when the whole site was last published/.test(stamp), stamp.slice(0, 200));
   const legend = [...E.root.querySelectorAll(".eta-key")].map((n) => flat(n.textContent)).join(" | ");
   check("(6) the star on a day's spend is explained in the legend and the table head", /a day marked \* has a note/.test(legend) &&
     [...E.root.querySelectorAll("thead th")].some((th) => /marked \* has a note/.test(th.textContent)), legend);

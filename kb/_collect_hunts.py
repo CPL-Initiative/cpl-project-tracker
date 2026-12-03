@@ -121,6 +121,23 @@ def failed_pages(kb, run, slug, n=3):
 
 SEEDS = os.path.join("kb", "reference", "area_hunt_seeds.json")
 SEED_RECHECK = "2026-12-09"     # COBIx, 2026-12-02: a seed with no recheck date takes this one
+# A recheck that passed with nothing scheduled to make it (COBIx on the Kinesiology doubt page, 2026-12-02: 75 of the
+# 86 due rows read 2026-10-19). The row keeps the passed date (`recheck_was`), says why no outcome was recorded
+# (`recheck_cause`) and takes RECHECK_FLOOR. Kept a constant so --check stays deterministic: the session that runs the
+# full census or the reader fix moves it, and the rows fall due again on this date if nobody does.
+RECHECK_FLOOR = "2026-12-09"
+STALE_CAUSE = {
+    "outline_source": "outcome not recorded: the outline census (course-outline-census.yml) runs only on a dispatch or a "
+                      "claude/** push that changes kb/course_outline_census/.run, and last covered this college on %s; "
+                      "the nightly SLO read skips a college with no route. COBI triggers a full census before the recheck",
+    "outline_reread": "outcome not recorded: the nightly SLO read has no reread to offer, and the outline census, which "
+                      "runs only on a dispatch or a claude/** push that changes kb/course_outline_census/.run, last "
+                      "covered this college on %s. COBI triggers a full census before the recheck",
+    "outline_read_fault": "outcome not recorded: no newer read of this college has been filed since the faulted read "
+                          "of %s, and the reader fix that read needs is COBI's",
+    "outline_verdict": "outcome not recorded: a recorded verdict holds the row and nothing reopens it on a schedule; the "
+                       "verdict was recorded on %s",
+}
 AREA_BOT = {"exhibits": "Exhibits area bot", "subjects": "Subjects area bot", "common_crs": "Common CRs area bot",
             "courses": "Courses area bot", "programs": "Programs area bot"}
 
@@ -281,6 +298,9 @@ def build(root=ROOT):
         x["recheck_on"] = recheck(x["found_on"], x.pop("recheck_days", RECHECK_DAYS)) if x["found_on"] else None
         if not x["recheck_on"]:   # no recorded date: the default recheck, said as such (S764)
             x["recheck_on"], x["recheck_basis"] = SEED_RECHECK, "default: no date recorded"
+        elif x["kind"] in STALE_CAUSE and x["recheck_on"] < RECHECK_FLOOR:
+            x["recheck_was"], x["recheck_cause"] = x["recheck_on"], STALE_CAUSE[x["kind"]] % x["found_on"]
+            x["recheck_on"] = RECHECK_FLOOR
         x["owner"] = OWNER.get(x["kind"], "COBI")
         # A reader bug is Sky's build item, never one of Sam's Collect items (COBIx, 2026-12-02, 6:35 AM PT).
         x["pillar"] = "Build" if x["kind"] in ("outline_read_fault", "outline_trial_quiet") else "Collect"

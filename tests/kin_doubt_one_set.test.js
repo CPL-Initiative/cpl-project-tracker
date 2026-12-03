@@ -8,7 +8,10 @@
 //   (3) ⭐ no card in the doubt set is silent: a waiting card with no band names why, from its state (folded into
 //       another common course, banded under a larger M-ID, or no local course at all), and a ruled card is named;
 //   (4) ⭐ a card a save or a merge settled (the file's `settled`) is named with how;
-//   (5) ⭐ signed out, Where To? answers from its own directory or in one plain sentence: no error text, no red class.
+//   (5) ⭐ signed out, Where To? answers from its own directory or in one plain sentence: no error text, no red class;
+//   (6) ⭐ the rulings marked for similar cards name an owner and a recheck date (COBIx, 2026-12-02, item 3);
+//   (7) ⭐ an "as of" line dates the file's build and the rulings read, in PT, and calls the header's stamp the
+//       dashboard's (item 5). The headline counts every waiting card, listed or not, as the Commons does (item 1).
 // Mutations that turn it red: jobPass for "doubt" back to r.mids.some(...) (a course banded under a non-doubt M-ID
 // adds a band: 1 fails); dropping the issue substitution in listLine (the line shows 99: 1 fails); dropping the
 // unlisted clause or doubtWhere (2 and 3 fail); dropping the settled paragraph (4 fails); restoring
@@ -62,11 +65,16 @@ const UC = { generated_at: "2026-12-01 03:30", mq_disciplines: ["Health", "Kines
 const card = (id, title, why) => ({ id, title, discipline: "Kinesiology", colleges: 2, members: 2, verdict: "for_a_curator", why,
   desc: [["Health", 0.2]], desc_kind: "desc_differs_clear", votes: {} });
 // counts.description is 7 and the Commons' line says 99 on purpose: neither is the job's count, and neither may show.
-const DOUBT = { schema: 1, discipline: "Kinesiology", counts: { description: 7, top_only: 1, settled: 1 }, cards: [
-  card("KINE M1001", "Foundations of Coaching", ["description"]), card("KINE M1002", "Lifeguarding", ["top"]),
+const DOUBT = { schema: 1, discipline: "Kinesiology", generated_at: "2026-12-02T23:14:04Z", counts: { description: 7, top_only: 1, settled: 1 }, cards: [
+  Object.assign(card("KINE M1001", "Foundations of Coaching", ["description"]), { carried: true }), card("KINE M1002", "Lifeguarding", ["top"]),
   card("KINE M1003", "Sports Psychology", ["description"]), card("KINE M1004", "Healthful Living", ["top"]),
   card("KINE M1005", "Walking", ["description"]), card("KINE M1006", "Stress Management", ["description"])],
   settled: [{ id: "KINE M1142", title: "First Aid and CPR", why: ["description", "top"], moved_to: "Health", at: "2026-11-28" }] };
+// The rulings marked for similar cards, each with an owner and a recheck date (kb/ccr_procedures.json requests).
+const PROCS = { requests: [
+  { mid: "KINE M1150", state: "to_write", owner: "COBI (a session writes the rule)", recheck_on: "2026-12-09" },
+  { mid: "KINE M1847", state: "to_write", owner: "COBI (a session writes the rule)", recheck_on: "2026-12-09" },
+  { mid: "KINE M1999", state: "written", owner: "COBI", recheck_on: "2026-11-01" }] };
 const COMMONS = { written_at: "2026-12-02T10:00:00Z", rows: [{ key: "course", title: "Common Course Reference",
   pair: [{ n: 10, of: 20, words: "cards ready", open: "#coci-lookup/courses" }],
   issues: [{ n: 99, words: "common courses (cards) whose catalog description reads as another discipline", open: "#coci-lookup/list/doubt" }] }] };
@@ -84,6 +92,7 @@ function tab() {
     if (/kb_curation/.test(url) && /ccr_procedure_request/.test(url)) return ok(RULED);
     if (/kb_curation/.test(url)) return ok([]);
     if (/ccr_doubt\.json/.test(url)) return ok(DOUBT);
+    if (/ccr_procedures\.json/.test(url)) return ok(PROCS);
     if (/status\/commons\.json/.test(url)) return ok(COMMONS);
     if (/row_audit\/latest\.json/.test(url)) return ok({ rows: [] });
     if (/csr_out\/latest\.json/.test(url)) return ok({ _mid_codes: { strays: [] } });
@@ -133,20 +142,24 @@ const offline = () => Promise.reject(new TypeError("Failed to fetch"));
     const listed = Number(note.getAttribute("data-doubt-listed"));
     const bands = Array.from(t.d.querySelectorAll("tr.ccl-band")).map((tr) => (/KINE M\d+|PH 100/.exec(txt(tr)) || [""])[0]);
     const lineText = txt(t.d.querySelector(".ccl-linebar, [aria-label='The reference at a glance']"));
-    const head = /Common subject in doubt, Kinesiology: (\d+) common courses? waits? for a ruling/.exec(txt(note));
+    const head = /Common subject in doubt, Kinesiology: (\d+) common courses? waits? for a ruling: (\d+) listed here, and (\d+) more not listed \(([^)]*)\)/.exec(txt(note));
+    const unlN = +note.getAttribute("data-doubt-unlisted");
     const lineN = /(\d+) common courses \(cards\) in doubt wait for a ruling on their common subject \(Kinesiology\)/.exec(lineText);
     check("(1) ⭐ the bands on the page are the waiting cards that have one, and only those",
       bands.slice().sort().join("|") === "KINE M1001|KINE M1002", bands.join("|"));
-    check("(1) ⭐ the note's headline, data-doubt-listed and the bands are one number",
-      head && +head[1] === listed && listed === bands.length && listed === 2, [head && head[1], listed, bands.length]);
-    check("(1) ⭐ the line's figure is the same number, not the Commons build's 99 or the file's description count 7",
-      lineN && +lineN[1] === listed && !/\b99\b/.test(lineText), lineText.slice(0, 400));
+    // COBIx on the Kinesiology doubt page (2026-12-02): the headline counts every waiting card, as the Commons does, and
+    // splits it into listed here and not listed, naming the unlisted.
+    check("(1) ⭐ the note's headline counts every waiting card and splits it: listed (the bands) and not listed (named)",
+      head && +head[1] === listed + unlN && +head[2] === listed && listed === bands.length && listed === 2 && +head[3] === unlN && unlN === 3 &&
+      /KINE M1004/.test(head[4]), [head && head.slice(1), listed, bands.length, unlN]);
+    check("(1) ⭐ the line's figure is the same waiting number, not the Commons build's 99 or the file's description count 7",
+      lineN && +lineN[1] === listed + unlN && !/\b99\b/.test(lineText), lineText.slice(0, 400));
     const all = +note.getAttribute("data-doubt-all"), ruled = +note.getAttribute("data-doubt-ruled"), unl = +note.getAttribute("data-doubt-unlisted");
     check("(2) ⭐ the tally adds up: listed + ruled + waiting and not listed = every card in the file",
       all === DOUBT.cards.length && listed + ruled + unl === all && ruled === 1 && unl === 3, [all, listed, ruled, unl]);
     const tally = txt(t.d.querySelector(".ccl-doubt-tally"));
     check("(2) the tally's words carry the same numbers",
-      new RegExp("left " + all + " common courses in doubt: " + listed + " listed below; " + ruled + " ruled so far \\(KINE M1003\\)").test(tally) &&
+      new RegExp("left " + all + " common courses in doubt: " + listed + " listed below; " + ruled + " ruled so far \\(KINE M1003 on 2026-11-09\\)").test(tally) &&
       new RegExp("and " + unl + " waiting for a ruling but not listed").test(tally), tally);
     check("(3) ⭐ a card folded into another common course names where its local courses sit",
       /KINE M1004, Healthful Living: its local courses now sit under PH 100, Personal Health and Wellness \(common subject Health\)/.test(tally), tally);
@@ -159,6 +172,17 @@ const offline = () => Promise.reject(new TypeError("Failed to fetch"));
     const settled = t.d.querySelector("[data-doubt-settled]");
     check("(4) ⭐ a card a save settled is named with how", settled && settled.getAttribute("data-doubt-settled") === "1" &&
       /KINE M1142, First Aid and CPR, moved to Health on 2026-11-28/.test(txt(settled)), settled && txt(settled));
+    // COBIx on the Kinesiology doubt page (2026-12-02), items 3 and 5.
+    const sim = t.d.querySelector(".ccl-doubt-similar");
+    check("(6) ⭐ the rulings marked for similar cards name an owner and a recheck date, and a written one leaves the count",
+      sim && sim.getAttribute("data-similar-open") === "2" && /2 rulings are marked for similar cards and wait to be written as rules \(KINE M1150, KINE M1847\)\. Owner: COBI; recheck 2026-12-09\./.test(txt(sim)), sim && txt(sim));
+    const carr = t.d.querySelector(".ccl-doubt-carried");
+    check("(6) a carried card is named as staying until a person rules",
+      carr && carr.getAttribute("data-doubt-carried") === "1" && /\(KINE M1001\); a card leaves only when a person rules on it\./.test(txt(carr)), carr && txt(carr));
+    const asof = t.d.querySelector(".ccl-doubt-asof");
+    check("(7) ⭐ the page says when its file was built and when the rulings were read, each in PT, and labels the header's stamp as the dashboard's",
+      asof && /As of: the cards in doubt, kb\/ccr_doubt\.json, built Dec 2, 2026, 3:14 PM PT; the rulings read live from COBI at .+ PT\./.test(txt(asof)) &&
+      /Dashboard last updated time in the page header is when the whole dashboard was last published/.test(txt(asof)), asof && txt(asof));
     const cur = t.d.querySelector("[id$='filters'] [aria-current]");
     check("(1) the filter's count is the listed cards' local courses (4), the unit the List states",
       cur && /^Common subject in doubt \(4\)$/.test(txt(cur)), cur && txt(cur));
