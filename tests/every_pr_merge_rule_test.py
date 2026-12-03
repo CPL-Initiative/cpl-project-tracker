@@ -129,7 +129,7 @@ check("CLAUDE.md: only funding figures published to colleges wait for Sam", bool
 for part in ("migration apply", "college- or person-entered data", "backup table", "undo line", "hard stop",
              "morning brief lists any change to people's saves", "#data-writes-the-safety-nets-sam-2026-12-01"):
     check("CLAUDE.md safety net: %r" % part, part in NEW)
-merge = passage("CLAUDE.md", "- **Merge every PR you open on its gates", ["\n- **", "\n## "])
+merge = passage("CLAUDE.md", "- **Every PR merges on its gates", ["\n- **", "\n## "])
 for part in ("cobi-cto", "<!-- cobix -->", "No blockers", "never on silence", "another", "#every-tracker-pr-sam-2026-11-30"):
     check("CLAUDE.md merge rule names %r" % part.replace("\n  ", " "), part in merge)
 check("CLAUDE.md hold list: for a tracker PR, only funding figures for colleges wait",

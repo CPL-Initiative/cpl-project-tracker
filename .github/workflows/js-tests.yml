@@ -2092,6 +2092,11 @@ jobs:
       - name: Credential catalog fields and MAP join
         if: matrix.shard == 4
         run: python3 tests/credential_catalog_widening_test.py
+      # The issuer key (R1-R5, only the pairs kb/reference/issuer_key_merges.json lists), the industry/CER join
+      # check, the retired credential keys and the broken-link flag (S766, COBIx's audit of 2026-12-02).
+      - name: Credential catalog issuer key, join check and retired keys
+        if: matrix.shard == 4
+        run: python3 tests/credential_catalog_issuer_key_test.py
       # The credential panel's training sites (Sheet 147 step 2): the overlay sync and exhibits.js
       # resolve the list against the one-trainer field by one rule; Mode A3 fills with the first site.
       - name: Credential panel training sites

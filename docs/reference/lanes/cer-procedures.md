@@ -19,6 +19,14 @@ sees only the exceptions. Sam, 2026-10-18 ~02:55Z (vault braindump
 classify and complete common exhibit titles and elements as we go. I don't have enough time to curate the growing list
 and want to further automate so curation is manageable."*
 
+## The Credentials area cleanup (S766, 2026-12-02; COBIx's audit on main 24fa1204)
+
+- **Issuer key (catalog):** `kb/_build_it_ai_credential_catalog.py` merges a CareerOneStop and a Credential Engine row of one credential by `issuer_key` (R1 trailing all-caps acronym, R2 Inc., R3 leading The, R4 & = and, R5 case and punctuation; never `issuer_agrees`, which is fuzzy). It merges only the pairs `kb/reference/issuer_key_merges.json` lists (236; COBIx measured 227); any other key match stays two rows and lands on `kb/reference/issuer_review_groups.json`, and `tests/credential_catalog_issuer_key_test.py` fails. Rewrite the list with `--write-issuer-merges` and read its diff. **DECIDED (S766 worker):** the shown issuer is the acronym-bearing or Credential Engine string, except a catalog issuer's own name (Mile2) stays.
+- **Industry/CER join check:** `kb/reference/industry_cer_join_check.json`, keyed by issuer and name (never ITC id): 16 in_map, 8 related (out of MAP, off the `not_in_map_shares_cer_title` flag), 8 person (hunt row `hunt-credentials-x1-review`).
+- **Retired keys:** the 23 `kb/credentials.json` keys no unified title maps to moved to `kb/credentials_retired.json` (records intact; 16 carry map@rccd.edu reviews). `kb/credential_review_overlay.json` and `kb/unclassified_assignments.json` still name some; untouched.
+- **Issuer links:** `kb/_check_credential_links.py` flags, never deletes (broken: NXDOMAIN, malformed, a loop, a 404/410 two days apart; unverified: 403, a challenge, 5xx, a soft 404, a first 404, a proxy refusal). Run by hand where the hosts are reachable, with `--doh`; the committed `kb/reference/credential_link_checks.json` is a seed (the cloud sandbox's proxy refused 87%). A broken link shows on the Credential Catalog as words with the date, no link.
+- **Sierra ghosts:** plan `kb/receipts/chatbox_ghost_delete_2026-12-03T00-41-15Z` (89 ghosts, 84 aliased, 5 not); the apply (confirm_count=89, allow_unaliased=false) waits on COBIx's read of the plan. Hunt rows `hunt-credentials-*` (8) sit in `kb/reference/area_hunt_seeds.json`.
+
 **The classifier's HTTP 413 (2026-11-07 to #2925, S604) and the procedures report's Pages fix (#2924):** `docs/exhibit_canonicalization_lessons.md`, *Moved from the lane (S640)*. Read each nightly report's `classifier_run.answered` and `errors`.
 
 ## Titles that have left MAP (S678, 2026-11-17; nightly, Rename and Combine, the guard, S679)
